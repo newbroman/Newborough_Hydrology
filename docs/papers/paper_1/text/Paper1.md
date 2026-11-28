@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_117.odt — do not edit. source-sha256=66c57ea6860764e9 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_118.odt — do not edit. source-sha256=bcda21121b6a9370 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Dune-aquifer architecture from manual dipwell records: clusters, coefficients and storage at Newborough Warren
@@ -239,7 +239,7 @@ The volumetric conversion (Table 3) places every cluster under the same 891 mm/y
   C5 Coastal Forest     891   214   677     133    346      544
   --------------------- ----- ----- ------- ------ -------- ----------
 
-![](Pictures/10000000000005BE00000640EA9072DD.jpg){width="15.983cm" height="14.0368cm"}
+![](Pictures/10000000000005BE00000640EA9072DD.jpg){width="15.983cm" height="12.6342cm"}
 
 **Figure 9.** Water-balance decomposition by cluster: (a) the mean monthly head-space balance under the SSM (recharge against atmospheric draw and drainage); (b) the indicative volumetric partition. In (b), the hatched band spans the ET/drainage split given by the SSM and by the ratio of winter to summer recession rates; it shows how far the split depends on the reading and is not a statistical confidence interval. Forest interception is part of the evaporation, not added to it (Section 3.7).
 

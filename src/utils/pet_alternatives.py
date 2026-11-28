@@ -33,7 +33,7 @@ Reproduces, exactly, the scratch runs working/nvc_laurence/scripts/26_e13_scratc
 """
 from __future__ import annotations
 
-__version__ = "1.2.0"  # Hollingham (2026) - 2026-11-25 (Martin, the storm table of Script 40 1.10.0):
+__version__ = "1.3.0"  # 2026-11-28 (Martin: "penman for the cap only"; D-022 Note): pm_ratio_climatology(), each calendar month's Penman-Monteith / Thornthwaite ratio over RECORD_FIT_START onward, and evaporation_cap(), the forest cap on I + ET (PM-scaled PET plus the November-February interception). No PET value used to force a fit changes. Was "1.2.0"  # Hollingham (2026) - 2026-11-25 (Martin, the storm table of Script 40 1.10.0):
 #   midas_hourly_wind() returns the hourly wind speed and direction, the 10-minute maximum gust and MSL pressure
 #   from the same hourly files, deduplicated per hour as midas_daily_pm does. It REFUSES any wind_speed_unit_id
 #   other than 4: each data file's own header defines 4 = "wind speed from anemometer, knots" (the capability file
@@ -293,3 +293,37 @@ def midas_hourly_wind(station_dir: Path, start: str, end: str) -> pd.DataFrame:
     for c in cols[2:]:
         h[c] = pd.to_numeric(h[c], errors="coerce")
     return h.drop(columns=["ob_time", "wind_speed_unit_id"]).groupby("t").first().sort_index()
+
+
+# ── 1.3.0 (D-022 Note, 2026-11-28): the cap on a forest's total evaporative loss ─────────────────────
+_PM_RATIO_CACHE: dict = {}
+
+
+def pm_ratio_climatology(start: str | None = None) -> pd.Series:
+    """Each calendar month's Penman-Monteith / Thornthwaite ratio (index 1-12), from MIDAS hourly weather at Valley
+    over `start` (default config.RECORD_FIT_START) to the end of the MIDAS span. The model is forced with
+    Thornthwaite; this scales Thornthwaite to Penman-Monteith for the evaporation CAP only (Martin, 2026-11-28:
+    "penman for the cap only"). Cached per start."""
+    from utils.config import RECORD_FIT_START, RAF_VALLEY_LAT_DEG
+    from utils.paths import MIDAS_WEATHER_DIR, INT_CLIMATE
+    start = start or RECORD_FIT_START
+    if start in _PM_RATIO_CACHE:
+        return _PM_RATIO_CACHE[start]
+    clim = pd.read_csv(INT_CLIMATE, index_col=0, parse_dates=True).sort_index()
+    a, b = midas_span(MIDAS_WEATHER_DIR)
+    mon, _ = midas_monthly_pm(MIDAS_WEATHER_DIR, RAF_VALLEY_LAT_DEG, clim.loc[a:b, "PET"])
+    m = mon.dropna(subset=["pm"]).loc[start:]
+    r = (m["pm"].groupby(m.index.month).mean() / m["thornthwaite"].groupby(m.index.month).mean()).reindex(range(1, 13))
+    _PM_RATIO_CACHE[start] = r
+    return r
+
+
+def evaporation_cap(pet: pd.Series, interception: pd.Series, winter_months=(11, 12, 1, 2)) -> float:
+    """The cap on a forest's total evaporative loss I + ET over the months of `pet` (Thornthwaite, monthly, indexed
+    by date) and `interception` (same months): Penman-Monteith PET (Thornthwaite scaled by pm_ratio_climatology())
+    plus the interception of the November-February months, the winter allowance for wet-canopy evaporation drawn
+    from the passing air (D-022 Note, 2026-11-28). Same units as the inputs."""
+    r = pm_ratio_climatology()
+    pm = pet * pet.index.month.map(r).to_numpy(dtype=float)
+    win = interception[interception.index.month.isin(winter_months)]
+    return float(pm.sum() + win.sum())

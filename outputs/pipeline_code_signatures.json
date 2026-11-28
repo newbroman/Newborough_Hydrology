@@ -493,12 +493,13 @@
    }
   },
   "16_water_bal.py": {
-   "recorded": "2026-11-27T21:54:50Z",
-   "sig": "16c09eba9cb7c88d",
+   "recorded": "2026-11-28T17:14:27Z",
+   "sig": "33668c98891a0c23",
    "utils": {
     "utils/config.py": "824a3721ffa244f0",
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/paths.py": "b86dff9ba0ce4eca",
+    "utils/pet_alternatives.py": "bb83609b03d6f807",
     "utils/render_utils.py": "d796bb11c2d6072c",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
     "utils/site_observations.py": "4de1de813c0e6312"
@@ -1146,8 +1147,8 @@
    }
   },
   "55_water_balance_drainage.py": {
-   "recorded": "2026-11-27T23:01:14Z",
-   "sig": "1576bb4336dd5948",
+   "recorded": "2026-11-28T17:14:50Z",
+   "sig": "7eafdfc55b5bed05",
    "utils": {
     "utils/cluster_series.py": "96c7d0458d95f4f7",
     "utils/config.py": "95d184235b02a5b1",
@@ -1156,6 +1157,7 @@
     "utils/hindcast_utils.py": "e7ef4fd1c3ae2f0d",
     "utils/model_utils.py": "9be0ea7b20ed7a9f",
     "utils/paths.py": "943ad3cf20f9c486",
+    "utils/pet_alternatives.py": "76e73039bd75fd49",
     "utils/render_utils.py": "e4dcd94759c58330",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }

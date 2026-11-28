@@ -105,7 +105,13 @@ wb_drain_share_median,,,0.29144952308420213,,"per-well median of the annual drai
 wb_drain_share_median_sy_lo,,,0.5457793028908706,,the §7.1 share recomputed at the Stage I LOW-bound winter S_a; spec NRG_spec_water_balance_diagnostic_2026-11-04
 wb_drain_share_median_sy_hi,,,0.3419931825931451,,the §7.1 share recomputed at the Stage I HIGH-bound winter S_a; spec NRG_spec_water_balance_diagnostic_2026-11-04
 wb_interception_close_C4,,,0.14627681435316414,,"the interception fraction at which the booked ET + interception equals PET, by linear interpolation on the per-well median ratio; FOREST_INTERCEPTION stays at 0.24 (D4); spec NRG_spec_water_balance_diagnostic_2026-11-04"
+wb_interception_close_cap_C4,,,0.23729625255507822,,interception fraction at which the median I + ET meets the cap of the D-022 Note (2026-11-28): Penman-Monteith PET plus the November-February interception (winter wet-canopy allowance); NaN if it does not cross on the scan
+wb_atmos_loss_over_cap_at_F_C4,,,1.002525894178356,,median I + ET over the cap (Penman-Monteith PET plus the November-February interception; D-022 Note) at FOREST_INTERCEPTION = 0.24; below 1 means the forest's loss is inside the cap
+wb_atmos_loss_over_pet_at_F_C4,,,1.1561830756487612,,median I + ET over Thornthwaite PET at FOREST_INTERCEPTION = 0.24
 wb_interception_close_C5,,,0.18324479539887992,,"the interception fraction at which the booked ET + interception equals PET, by linear interpolation on the per-well median ratio; FOREST_INTERCEPTION stays at 0.24 (D4); spec NRG_spec_water_balance_diagnostic_2026-11-04"
+wb_interception_close_cap_C5,,,0.31448254474390314,,interception fraction at which the median I + ET meets the cap of the D-022 Note (2026-11-28): Penman-Monteith PET plus the November-February interception (winter wet-canopy allowance); NaN if it does not cross on the scan
+wb_atmos_loss_over_cap_at_F_C5,,,0.9315106341290628,,median I + ET over the cap (Penman-Monteith PET plus the November-February interception; D-022 Note) at FOREST_INTERCEPTION = 0.24; below 1 means the forest's loss is inside the cap
+wb_atmos_loss_over_pet_at_F_C5,,,1.0954603786427881,,median I + ET over Thornthwaite PET at FOREST_INTERCEPTION = 0.24
 wb_nse_fwd_median,,,0.6648047911113415,,"split-sample free-run NSE, forward of MODEL_AB_SPLIT_DATE, S_a from the FITTED window only (D8); median over 66 wells; spec NRG_spec_water_balance_diagnostic_2026-11-04"
 wb_nse_rev_median,,,0.6487942775250569,,"split-sample free-run NSE, reverse of MODEL_AB_SPLIT_DATE, S_a from the FITTED window only (D8); median over 66 wells; spec NRG_spec_water_balance_diagnostic_2026-11-04"
 wb_n_split_wells,,,66.0,count,wells scored in at least one direction; spec NRG_spec_water_balance_diagnostic_2026-11-04

@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T16:12:23",
+ "generated": "2026-11-28T17:14:50",
  "orchestrator": "2.34.0",
  "steps": {
   "00_climate_summary.py": {
@@ -532,8 +532,8 @@
   },
   "16_water_bal.py": {
    "emitted": {
-    "outputs/01_data_prep/pipeline_site_observations.csv": "fa76cf3d14c4508ff8c700e7d66a69b42dc4e185a7191479793371e0286796c3",
-    "outputs/16_water_balance/16_report_numbers.csv": "220df3ca0f28cd20011b08619d125d4eefd698dd7a4bc3a368dd270501a0763c",
+    "outputs/01_data_prep/pipeline_site_observations.csv": "c343d168941fcc869f9c02f86b6ed16ed3fd17e7bd1f1ac56fbf105a65fd9a21",
+    "outputs/16_water_balance/16_report_numbers.csv": "435983cb5cfa490d6586824ee7b184a4fd33fe1bde995dd922328e6343f5903d",
     "outputs/16_water_balance/16_water_bal_bar_lay.png": "dc74bb7a7cdd44ba69126f1e163d01ddafb3a86a9b4b0e04deab5e1798a409ae",
     "outputs/16_water_balance/16_water_bal_bar_ms.png": "23ebe68de77121ecbf20eb125bb88314730f38a38399c0c3b30015f5f445cc90",
     "outputs/16_water_balance/16_water_bal_rec_table.csv": "8b870869c30dd6234310451c893751767ec816faa9cdc9c8979ccd858c81c5e7",
@@ -547,9 +547,9 @@
     "outputs/03_state_space_model/03_16_model_b_persistence.csv": "d784a13968fee413690de382b0b1183d0789cb0846614be7040d437d6f429243"
    },
    "inputs_unresolved": [],
-   "seconds": 1.6,
-   "started": "2026-11-27T21:54:48",
-   "version": "1.22.0"
+   "seconds": 11.2,
+   "started": "2026-11-28T17:14:15",
+   "version": "1.23.0"
   },
   "17_wtf_specific_yield.py": {
    "emitted": {
@@ -1747,7 +1747,7 @@
     "outputs/55_water_balance_drainage/55_06_drainage_share.png": "2ee763cedec77d686c2de02d9c5e667f5f515a4d32406447a7d739ce3b24a228",
     "outputs/55_water_balance_drainage/55_06_et_monthly.csv": "1d25929c552eb435688d791dd7c22232bb14dbda35e3e295c820ecf25270d77c",
     "outputs/55_water_balance_drainage/55_07_sensitivity.csv": "f100b6ef4e7f8c28e7c46930a505c1ad6dc319b409a859e9395123cb975e2869",
-    "outputs/55_water_balance_drainage/55_08_interception_scan.csv": "ed42d3789f92dd84d36f5161c15da54f92df143c607af5b9cb504ecc20a88bbb",
+    "outputs/55_water_balance_drainage/55_08_interception_scan.csv": "82a05261fce7c2715a3c46749595202a69e79d1797fabc51872a53957f22c2eb",
     "outputs/55_water_balance_drainage/55_09_split_sample.csv": "38c584fd26ac484d11413dfb14651e4c60da8a3dbf6b22c908031b6f8d81ed4b",
     "outputs/55_water_balance_drainage/55_10_ccw_hindcast.csv": "4d9dc152bad3fe8df950af0871e9a32c1754176453dc7323815b09001404517d",
     "outputs/55_water_balance_drainage/55_11_dry_month_law_per_well.csv": "d8524db2d3ed2ec7bbb15326513fec03ba91a921f95616961a6e6efcf1d0b275",
@@ -1757,7 +1757,7 @@
     "outputs/55_water_balance_drainage/55_14_winter_sy_by_cluster.csv": "c7770d7265b045424fce7ee4ecdf5144338725254388b56e4cfb3aa3148b5daa",
     "outputs/55_water_balance_drainage/55_15_samebasis_per_well.csv": "076469e1554257438229ede24b24db244e5338fbe10bceeb69e164273fc34e42",
     "outputs/55_water_balance_drainage/55_16_lateral_inflow_tests.csv": "2e7318b00ccaf50d356dec571bbc0f1cc52d85280cda83bcc974ececf607fdfd",
-    "outputs/55_water_balance_drainage/55_report_numbers.csv": "9ee17a0b15d583bc1e1075db993fc355aabf3a2e777c813e48cc2505d54d2ff0"
+    "outputs/55_water_balance_drainage/55_report_numbers.csv": "97862c29a6cadfb3331e1bc4df5176b745d18cf9ff8d3d7d80696d0bf28afadb"
    },
    "fallbacks": [],
    "inputs": {
@@ -1772,9 +1772,9 @@
     "outputs/48_pastas_crosscheck/48_04_model_a_b_diagnostics.csv": "8456b8e220f158b06e2d3ce36fe35b06806aa2a2df53acf968b933aa4b7782dd"
    },
    "inputs_unresolved": [],
-   "seconds": 8.3,
-   "started": "2026-11-27T23:01:06",
-   "version": "1.7.0"
+   "seconds": 19.6,
+   "started": "2026-11-28T17:14:30",
+   "version": "1.8.0"
   },
   "run_09_scraping.py": {
    "emitted": {

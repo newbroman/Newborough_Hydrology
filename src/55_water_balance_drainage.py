@@ -70,7 +70,7 @@ Run directly:  python3 src/55_water_balance_drainage.py [--no-fig]
 """
 from __future__ import annotations
 
-__version__ = "1.7.0"  # 2026-11-27 (D-349 (1) A5, A9, A13; rule 6): the reference wells are cut at RECORD_FIT_START (D-347), as Script 18 cuts the S_a it reads (the climate stays whole for the CCW hindcast); Stage J normalises the well names of 48_04 and 48_01 BEFORE the merge and keeps 48_01's full_record basis only, one row per well (asserted), so Stage K's recharge fractions follow; the per-well canopy correction (P_eff, the free runs, the CCW hindcast) is keyed on the well's Land_Cover, not its group, and a well inside the 2017 clearfell is not corrected from CLEARFELL_DATE_ISO on; Script 17's rows map to groups by its Cluster_ID column, not by label. Was "1.6.0"  # 2026-11-27 (D-348): every per-cluster summary (Stages A, B, E, F, J, K and their figures) over cluster-level wells; CLUSTERS from CLUSTER_LABELS; Script 17's rows mapped to groups by label (C3f no longer read as C3); plot labels C3o and C3f. Was "1.5.0"  # Hollingham (2026) - 2026-11-24 (T-215; Martin: "approve both tests"). Stage K tests the C3
+__version__ = "1.8.0"  # 2026-11-28 (D-022 Note, Martin approved): Stage F also scores I + ET against the cap, Penman-Monteith PET plus the November-February interception (utils.pet_alternatives.evaporation_cap); atmos_loss_over_cap_median, interception_closing_cap and wb_interception_close_cap_C* beside the Thornthwaite columns and keys, which stand. Was "1.7.0"  # 2026-11-27 (D-349 (1) A5, A9, A13; rule 6): the reference wells are cut at RECORD_FIT_START (D-347), as Script 18 cuts the S_a it reads (the climate stays whole for the CCW hindcast); Stage J normalises the well names of 48_04 and 48_01 BEFORE the merge and keeps 48_01's full_record basis only, one row per well (asserted), so Stage K's recharge fractions follow; the per-well canopy correction (P_eff, the free runs, the CCW hindcast) is keyed on the well's Land_Cover, not its group, and a well inside the 2017 clearfell is not corrected from CLEARFELL_DATE_ISO on; Script 17's rows map to groups by its Cluster_ID column, not by label. Was "1.6.0"  # 2026-11-27 (D-348): every per-cluster summary (Stages A, B, E, F, J, K and their figures) over cluster-level wells; CLUSTERS from CLUSTER_LABELS; Script 17's rows mapped to groups by label (C3f no longer read as C3); plot labels C3o and C3f. Was "1.5.0"  # Hollingham (2026) - 2026-11-24 (T-215; Martin: "approve both tests"). Stage K tests the C3
 #   surplus (S_a * beta_1 > 1) for lateral inflow against an S_a overestimate. (a) Spatial: inflow per unit area is
 #   T * laplacian(h), so inflow predicts the surplus is largest where the kriged mean head (01b) is concave up; the
 #   Spearman of S_a*beta_1 on the curvature across C3 wells. (b) Dry summers: inflow keeps arriving when rain stops, so
@@ -134,6 +134,7 @@ from utils.config import (                                    # noqa: E402
 )
 from utils.data_utils import normalize_well_name              # noqa: E402
 from utils.model_utils import simulate_water_balance          # noqa: E402
+from utils.pet_alternatives import evaporation_cap          # noqa: E402  (1.8.0, D-022 Note)
 from utils.hindcast_utils import load_ccw, observed_series, usable_codes, BETA_COLS  # noqa: E402
 from utils.console_utils import (                             # noqa: E402
     banner, phase, step, info, warn, saved, note, result, done, track,
@@ -651,7 +652,7 @@ def stage_f(wells, cl, sy) -> pd.DataFrame:
     for k in FOREST_CIDS:
         g = _lvl(sy)[_lvl(sy)["Cluster"] == k]        # D-348: the per-well median ratio over cluster-level wells
         for f in fracs:
-            tot_loss, tot_pet, ks = [], [], []
+            tot_loss, tot_pet, tot_cap, ks = [], [], [], []
             for r in g.itertuples():
                 df = well_frame(wells, r.col, cl, k, float(r.Sy_median), interception=float(f))
                 if df is None:
@@ -666,28 +667,34 @@ def stage_f(wells, cl, sy) -> pd.DataFrame:
                 d = d[(d["h_prev"] >= lo) & (d["h_prev"] <= hi)]
                 tot_loss.append(float(d["ET_m"].sum() + d["interception"].sum()))
                 tot_pet.append(float(d["PET"].sum()))
+                # 1.8.0 (D-022 Note, 2026-11-28): the cap Martin approved, Penman-Monteith PET plus the winter
+                # (November-February) interception, the allowance for wet-canopy evaporation from the passing air
+                tot_cap.append(evaporation_cap(d["PET"], d["interception"]))
                 ks.append(law["c"] / float(r.Sy_median))
             if not tot_loss:
                 continue
             ratios = [a / b for a, b in zip(tot_loss, tot_pet) if b > 0]
+            ratios_cap = [a / c for a, c in zip(tot_loss, tot_cap) if c > 0]
             rows.append(dict(Cluster=k, Cluster_Label=CLUSTER_LABELS.get(k, ""),
                              interception=float(f), n_wells=len(ratios),
                              atmos_loss_over_pet_median=float(np.median(ratios)),
                              atmos_loss_over_pet_mean=float(np.mean(ratios)),
+                             atmos_loss_over_cap_median=float(np.median(ratios_cap)) if ratios_cap else np.nan,
                              k_median=float(np.median(ks))))
     scan = pd.DataFrame(rows)
     # the closing fraction, by linear interpolation on the median ratio crossing 1
+    def _cross(x, y):
+        for i in range(len(y) - 1):
+            if np.isfinite(y[i]) and np.isfinite(y[i + 1]) and y[i] * y[i + 1] <= 0 and y[i] != y[i + 1]:
+                return float(x[i] - y[i] * (x[i + 1] - x[i]) / (y[i + 1] - y[i]))
+        return np.nan
     closes = []
     for k, g in scan.groupby("Cluster"):
         g = g.sort_values("interception")
-        y = g["atmos_loss_over_pet_median"].values - 1.0
         x = g["interception"].values
-        cross = np.nan
-        for i in range(len(y) - 1):
-            if np.isfinite(y[i]) and np.isfinite(y[i + 1]) and y[i] * y[i + 1] <= 0 and y[i] != y[i + 1]:
-                cross = float(x[i] - y[i] * (x[i + 1] - x[i]) / (y[i + 1] - y[i]))
-                break
-        closes.append(dict(Cluster=k, interception_closing=cross))
+        closes.append(dict(Cluster=k,
+                           interception_closing=_cross(x, g["atmos_loss_over_pet_median"].values - 1.0),
+                           interception_closing_cap=_cross(x, g["atmos_loss_over_cap_median"].values - 1.0)))
     scan = scan.merge(pd.DataFrame(closes), on="Cluster", how="left")
     return scan
 
@@ -1451,6 +1458,18 @@ def main() -> int:
                note=f"the interception fraction at which the booked ET + interception equals PET, by linear "
                     f"interpolation on the per-well median ratio; FOREST_INTERCEPTION stays at "
                     f"{FOREST_INTERCEPTION} (D4); {SPEC}")
+        rr.add(f"wb_interception_close_cap_C{int(r.Cluster)}", r.interception_closing_cap, unit="",
+               note="interception fraction at which the median I + ET meets the cap of the D-022 Note (2026-11-28): "
+                    "Penman-Monteith PET plus the November-February interception (winter wet-canopy allowance); "
+                    "NaN if it does not cross on the scan")
+        _at = f[(f["Cluster"] == r.Cluster) & np.isclose(f["interception"], FOREST_INTERCEPTION)]
+        if len(_at):
+            rr.add(f"wb_atmos_loss_over_cap_at_F_C{int(r.Cluster)}", float(_at["atmos_loss_over_cap_median"].iloc[0]),
+                   unit="", note=f"median I + ET over the cap (Penman-Monteith PET plus the November-February "
+                                 f"interception; D-022 Note) at FOREST_INTERCEPTION = {FOREST_INTERCEPTION}; "
+                                 f"below 1 means the forest's loss is inside the cap")
+            rr.add(f"wb_atmos_loss_over_pet_at_F_C{int(r.Cluster)}", float(_at["atmos_loss_over_pet_median"].iloc[0]),
+                   unit="", note=f"median I + ET over Thornthwaite PET at FOREST_INTERCEPTION = {FOREST_INTERCEPTION}")
     if not gs.empty:
         for d_ in ("fwd", "rev"):
             s = gs[f"nse_{d_}"].dropna()

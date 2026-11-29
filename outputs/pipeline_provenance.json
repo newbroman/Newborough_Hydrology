@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T05:37:09",
+ "generated": "2026-11-29T05:56:40",
  "orchestrator": "2.34.0",
  "steps": {
   "00_climate_summary.py": {
@@ -985,14 +985,15 @@
    "emitted": {
     "outputs/26d_spring_summer_gap/26d_by_year.csv": "0cadebfa4453df8edaf94700d8618051f7e7b00e9dfae5078b0d138aedd42c65",
     "outputs/26d_spring_summer_gap/26d_fall_2005_09_by_year.csv": "c52d8862ddf6d029d5cc0f34db96da43e674f77e70f0f7dd2e5c05dddc9c1bc6",
+    "outputs/26d_spring_summer_gap/26d_fall_2005_09_climate.csv": "b123bd0512e5d5a9acec34de7b283ee0264b5b422e754fd377b56d686222968d",
     "outputs/26d_spring_summer_gap/26d_fall_2005_09_map.png": "cc520c0db7386a866e8d629ce4b7da25b376120d8a0b22ed32126cf5af3e8518",
     "outputs/26d_spring_summer_gap/26d_fall_2005_09_per_well.csv": "5beb216df60800388b5ddd9e48831ff05d1610ee30849a3904712e947b5526f1",
     "outputs/26d_spring_summer_gap/26d_fall_2005_09_timeline.png": "d988ef18645a32bbfe5036de06da17ee196f8a7175afd280f67b4e8564f48365",
     "outputs/26d_spring_summer_gap/26d_group_summary.csv": "460dddb77af9ae4fc06adcf07f06c47cc6b6aee46634ee3f4851f22efd6ee19f",
     "outputs/26d_spring_summer_gap/26d_long_record.csv": "9abbff6ca53a5042ecee1f535968f4e520c1da5393960f831f91104a3c344ac8",
     "outputs/26d_spring_summer_gap/26d_per_well.csv": "36a143cb67efdaac077d3d300e1fc084068c0e55069a2f2b0fd80495562c737d",
-    "outputs/26d_spring_summer_gap/26d_report_numbers.csv": "92fd24c43bb75b02e721c9ad041ff7e41b24e38571257ca46bf61afc1c808c25",
-    "outputs/26d_spring_summer_gap/26d_results.txt": "3a8a3055066429915a7f2c0011873a7c5113f9a4e4bfc1cccdeb446308c4e32d",
+    "outputs/26d_spring_summer_gap/26d_report_numbers.csv": "16a54d304a216648935ff3c89810ab0da59b99337d5eb59762bed373bf61c601",
+    "outputs/26d_spring_summer_gap/26d_results.txt": "84ee5234effa8380a16eda19ce9f0e38eb6dbf4f236a7e07cda7e0e1edd7f667",
     "outputs/26d_spring_summer_gap/26d_robustness.csv": "3173f4cafb73066eada7eebd776dd385ef211e38e3eca231754a309f55aabc0f",
     "outputs/26d_spring_summer_gap/26d_spring_summer_gap.png": "2631f3db924e34219f239e9b3bed204b100e7c03bdc07fafbede16a2c8b882e5",
     "outputs/26d_spring_summer_gap/26d_table.csv": "6486b3c580b0b2d53001c3d53efc6cbe7bf1881a73ffb5152fc68219ad45f318"
@@ -1005,9 +1006,9 @@
     "outputs/26_van_willegen_msl/26_msl_annual_per_well.csv": "b66e8c4d4d210c68c49c0aff0ebe1090a33f4ae719034d815a1e2c7f138c59dc"
    },
    "inputs_unresolved": [],
-   "seconds": 46.9,
-   "started": "2026-11-29T05:36:22",
-   "version": "1.5.0"
+   "seconds": 26.5,
+   "started": "2026-11-29T05:56:14",
+   "version": "1.6.0"
   },
   "28_c3_detrend_check.py": {
    "emitted": {

@@ -45,7 +45,10 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.48.0"  # 2026-11-27 (D-349 B2): 09d/09b columns Delta_storage_sustained_mm / _summer_mm (were Delta_vol_mm_per_month / _summer_). Was "1.47.0"  # Hollingham (2026) — 2026-11-25 (D-343, changelog 2026-11-25f). 14_summer_trend_stats robust_start and
+__version__ = "1.49.0"  # 2026-11-29 (numbers pass, Martin: "every number should be a field and traceable"). CONSTANT_SOURCES
+#   gains src/utils/document_register.py; a module-level dict, list or tuple of numbers in a constant source registers
+#   each member (NAME["k"][i], NAME[i]; dict(k=v) too) through ast, not a regex; and EXTRA_VALUE_TABLES gains the
+#   columns the wave-1 reading pass bound and nothing held (block "numbers pass 2026-11-29"). Was "1.48.0"  # 2026-11-27 (D-349 B2): 09d/09b columns Delta_storage_sustained_mm / _summer_mm (were Delta_vol_mm_per_month / _summer_). Was "1.47.0"  # Hollingham (2026) — 2026-11-25 (D-343, changelog 2026-11-25f). 14_summer_trend_stats robust_start and
 #   25_13_rolling_window.csv (spec, window_years, window_start: delta_0_mm_yr, L_m) registered, for Paper C v1_2 and its SI v1_1.
 # "1.46.0"  # Hollingham (2026) — 2026-11-25 (changelog 2026-11-25e). 22_05 publishes its beta_3 p-values
 #   (OLS and HAC): on the fitted floor (Script 22 1.7.0) the one HAC flip is CEH20's beta_3, quoted in the MS and Paper 1 SI.
@@ -517,6 +520,42 @@ _CONSTANT_RE = re.compile(r"(?m)^([A-Z][A-Za-z0-9_]{2,})\s*=\s*(-?\d+(?:\.\d+)?)
 # DRAWDOWN_K_RANGE_MDAY, DRAWDOWN_B_RANGE_M; the report quotes the members and nothing held them.
 _CONSTANT_TUPLE_RE = re.compile(r"(?m)^([A-Z][A-Za-z0-9_]{2,})\s*=\s*\(\s*(-?\d+(?:\.\d+)?(?:\s*,\s*-?\d+(?:\.\d+)?)+)\s*,?\s*\)\s*(?:#|$)")
 _CONSTANT_DERIVED_RE = re.compile(r"(?m)^([A-Z][A-Za-z0-9_]{2,})\s*=\s*([A-Z][A-Za-z0-9_]*)\s*([-+])\s*([A-Z][A-Za-z0-9_]*)\s*(?:#|$)")
+
+
+def _constant_members(txt: str):
+    """(NAME[...], value) for every number inside a module-level dict, list or tuple literal (or dict(k=v) call)."""
+    import ast
+    try:
+        tree = ast.parse(txt)
+    except SyntaxError:
+        return []
+    out = []
+
+    def walk(node, key):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "dict" and not node.args:
+            for kw in node.keywords:
+                if kw.arg:
+                    walk(kw.value, f'{key}["{kw.arg}"]')
+        elif isinstance(node, ast.Dict):
+            for k, v in zip(node.keys, node.values):
+                if isinstance(k, ast.Constant) and isinstance(k.value, (str, int)):
+                    walk(v, f'{key}["{k.value}"]' if isinstance(k.value, str) else f"{key}[{k.value}]")
+        elif isinstance(node, (ast.List, ast.Tuple)):
+            for i, v in enumerate(node.elts):
+                walk(v, f"{key}[{i}]")
+        elif isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub) and isinstance(node.operand, ast.Constant):
+            if isinstance(node.operand.value, (int, float)) and not isinstance(node.operand.value, bool):
+                out.append((key, -float(node.operand.value)))
+        elif isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
+            if "[" in key:
+                out.append((key, float(node.value)))
+
+    for st in tree.body:
+        tgt = st.targets[0] if isinstance(st, ast.Assign) and len(st.targets) == 1 else (st.target if isinstance(st, ast.AnnAssign) else None)
+        if isinstance(tgt, ast.Name) and re.fullmatch(r"[A-Z][A-Za-z0-9_]{2,}", tgt.id) and st.value is not None:
+            if isinstance(st.value, (ast.Dict, ast.List, ast.Tuple, ast.Call)):
+                walk(st.value, tgt.id)
+    return out
 
 
 HEADLINE_TABLES = [
@@ -1125,6 +1164,30 @@ EXTRA_VALUE_TABLES = [
      ['datum_offset_mad_m']),
     ('outputs/44_ranwell_hindcast/44_05_level_change.csv', ('row', 'site_no'),
      ['dist_eroding_hwm_m', 'sigma_loo_m']),
+    # --- numbers pass 2026-11-29 (working/updates/numbers_2026-11-29): columns the wave-1 reading pass bound in the
+    #     corpus that no value table held. Columns only; a second key column where the decisions name the label.
+    ('outputs/10_clearfell_baci/10e_01_coefficient_shifts.csv', 'Well',
+     ['b1_before', 'b1_after', 'b2_before', 'b2_after', 'b3_before', 'b3_after', 'N_before', 'N_after']),
+    ('outputs/10_clearfell_baci/10a_01_ancova_comparison_table.csv', ('Control', 'Zone'),
+     ['Clearfell_se_hac_m', 'Clearfell_CI_lo_hac_m', 'Clearfell_CI_hi_hac_m', 'Clearfell_p_hac', 'Scraping_step_m',
+      'Scraping_p', 'Scraping_p_hac', 'R2', 'N', 'Oct2023_step_m', 'Oct2023_p']),
+    ('outputs/09_scraping_intervention/09c_09_summer_minima_baci_table.csv', ('Well', 'Test'),
+     ['Paired_shift_mm', 'Paired_p', 'N_pre', 'N_post', 'Climate_shift_mm', 'Climate_p']),
+    ('outputs/07_spatial_coefficients/07_coeff_05_cluster_ranges.csv', 'Cluster',
+     ['n', 'beta_1_recharge_min', 'beta_1_recharge_max', 'beta_2_atmospheric_draw_min', 'beta_2_atmospheric_draw_max',
+      'beta_3_drainage_min', 'beta_3_drainage_max']),
+    ('outputs/51_cluster_gap_fill/51_04_gapfill_scores.csv', ('window', 'rule', 'twins'),
+     ['n_targets', 'n_scored', 'msl_abs_err_median', 'msl_ci_lo', 'msl_ci_hi', 'msl_bias_median', 'rmse_median']),
+    ('outputs/25_coastal_gradient/25_04_baci_corroboration.csv', ('control_tier', 'impact_zone'),
+     ['baci_coef', 'baci_coef_se', 'baci_coef_p', 'baci_absorbs_mm_yr', 'baci_absorbs_se_mm_yr']),
+    ('outputs/08_model_benchmarking/08_cluster_nse_medians.csv', 'Cluster', ['n']),
+    ('outputs/15_depth_dependent_pet/15_03_benchmark_table.csv', 'Cluster', ['SSM_Iterative_NSE', 'DDP_Iterative_NSE']),
+    ('outputs/09_scraping_intervention/09_scrape_04b_beta3_era_summary.csv', ('Well', 'Era'), ['beta_3', 'p_value']),
+    ('outputs/02_clustering/02_13_cluster_mean_levels.csv', 'Cluster_Label', ['n_wells', 'mean_level_m']),
+    ('outputs/16_water_balance/16_water_bal_rec_table.csv', 'Label', ['DDP_drain_frac', 'DDP_ET_frac']),
+    ('outputs/30_c4_drainage_identifiability/30_c4_centroid_sensitivity.csv', 'basis', ['n_members']),
+    ('outputs/01_locations.csv', 'Name', ['ground_elev_m']),
+    ('outputs/25_coastal_gradient/25_03_cluster_partition.csv', 'cluster_label', ['observed_balanced_annual_mean_mm_yr']),
 ]
 
 
@@ -1727,6 +1790,13 @@ def collect_values() -> list[tuple[str, str, float]]:
         for m in _CONSTANT_TUPLE_RE.finditer(_txt):
             for i, v in enumerate(m.group(2).split(",")):
                 vals.append((rel, f"{m.group(1)}[{i}]", float(v)))
+        # 1.49.0: a module-level dict, list or tuple of numbers registers each member, nested: ACT_PERIODS["2005_2025"][0],
+        # ENVELOPE_DRY_YEARS[1], UKCP18_SCENARIOS["2050s"]["sP_s"], WET_AREA_GRID["res"] (dict(k=v)). A name the regexes
+        # above already registered is not registered twice.
+        _seen = {k for r_, k, _ in vals if r_ == rel}
+        for _k, _v in _constant_members(_txt):
+            if _k not in _seen:
+                vals.append((rel, _k, _v)); _seen.add(_k)
         # 1.36.0: a constant defined as the sum or difference of two constants in the same file
         # (CURRELI_SD16_SD15B_GAP_M = SD16 - SD15b) registers its computed value.
         _here = {k: v for r_, k, v in vals if r_ == rel}

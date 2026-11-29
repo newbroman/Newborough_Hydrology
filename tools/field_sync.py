@@ -46,7 +46,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.5.0"  # 2026-11-29: a case-twin pair of declarations in one document is a fault (LibreOffice reads field names case-insensitively). Was "1.4.0"  # Hollingham (2026) — 2026-11-24 (T-204, D-327): declares its inputs (tools/gate_inputs.py);
+__version__ = "1.6.0"  # 2026-11-29 (numbers pass): dates() also reads the ISO date constants of cite_check.CONSTANT_SOURCES (NAME = "YYYY-MM-DD"), keyed (module, NAME). Was "1.5.0"  # 2026-11-29: a case-twin pair of declarations in one document is a fault (LibreOffice reads field names case-insensitively). Was "1.4.0"  # Hollingham (2026) — 2026-11-24 (T-204, D-327): declares its inputs (tools/gate_inputs.py);
 #   SKIP when they are absent by design, FAIL on zero subjects.
 # "1.3.0"  # Hollingham (2026) — 2026-11-23 (J-31; Martin 2026-11-21: "all dates should be fields!"). A DATE
 #   field: a `date` column holds a format (%B %Y -> "January 2018", %y -> "96"), and its value is an ISO date a
@@ -174,6 +174,13 @@ def dates() -> dict[tuple[str, str], str]:
                     if parts:
                         lab = " · ".join([lab] + parts)
                 _DATES[(rel, lab)] = v
+        # 1.6.0: a constant source's ISO date (RECORD_FIT_START = "2010-01-01" in config) is a date as a CSV's is.
+        _iso_const = re.compile(r'(?m)^([A-Z][A-Za-z0-9_]{2,})\s*=\s*["\'](\d{4}(?:-\d{2}(?:-\d{2})?)?)["\']\s*(?:#|$)')
+        for rel in cc.CONSTANT_SOURCES:
+            f = REPO / rel
+            if f.exists():
+                for m in _iso_const.finditer(f.read_text(encoding="utf8")):
+                    _DATES.setdefault((rel, m.group(1)), m.group(2))
     return _DATES
 
 

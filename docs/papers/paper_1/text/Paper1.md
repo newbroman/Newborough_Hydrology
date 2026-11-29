@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_146.odt — do not edit. source-sha256=15a4b1995045e544 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_149.odt — do not edit. source-sha256=6467a9ae904c13f7 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Dune-aquifer architecture from manual dipwell records: clusters, coefficients and storage at Newborough Warren
@@ -207,7 +207,7 @@ Two of the three tests of Section 3.4 ask whether the clusters hold in time. The
 
 The clusters hold either side of the clearfell date. The record from January 2010 was cut at January 2018 into halves of 96 and 98 months (January 2010 -- December 2017 and January 2018 -- February 2026), and each half was clustered alone and placed by the bootstrap consensus, as the partition of the record from 2010 is (Section 3.2). Before that placement, the two halves\' Ward cuts agree with each other at an adjusted Rand index of 0.68, within the range two random halves of the record give (0.37--0.77), so the clearfell moves the partition no more than a different choice of months would. After it, the two partitions of the 66 reference wells agree at 0.73 (p = 0.001), and each agrees with the partition from 2010 (0.73 before 2018, 0.89 after) (Figure 8).
 
-Every well that changes cluster in either half is a boundary well by the rule of Section 3.2: 6 before 2018 and 2 from 2018. C4 Main Forest and C3 Western Dune are identical in both halves. C1 Lake Edge keeps 6 of its 7 wells before 2018 and all 6 from 2018; the well it loses, CEH11, joins C2 Dune. C2 keeps 21 of its 26 wells before 2018 and 24 from 2018; the others join the Western Dune (CEH10, CEH40, CEH41, D9 and D15 before, CEH10 and D38 after). CEH10 moves in both halves; it has the lowest margin in the network (0.05). All four clusters are kept, and the C2/C3 boundary is the least secure of them.
+Every well that changes cluster in either half is a boundary well by the rule of Section 3.2: 6 before 2018 and 2 from 2018. C4 Main Forest and C3 Western Dune are identical in both halves. C1 Lake Edge keeps 6 of its 7 wells before 2018 and all 7 from 2018; the well it loses, CEH11, joins C2 Dune. C2 keeps 21 of its 26 wells before 2018 and 24 from 2018; the others join the Western Dune (CEH10, CEH40, CEH41, D9 and D15 before, CEH10 and D38 after). CEH10 moves in both halves; it has the lowest margin in the network (0.05). All four clusters are kept, and the C2/C3 boundary is the least secure of them.
 
 ![](Pictures/NRG_02_16_period_split_map.png){width="15.84cm" height="6.217cm"}
 

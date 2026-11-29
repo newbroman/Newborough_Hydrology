@@ -35,7 +35,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.5.1"  # Hollingham (2026) — 2026-11-23 (J-31). Never binds inside <svg:desc> or <svg:title>: an image's
+__version__ = "1.5.2"  # 2026-11-29: a %y date field is named _date_yy, never _date_y: LibreOffice reads user-field names case-insensitively, so _date_y and _date_Y were one field (report8 printed "1989 to 96"). Was "1.5.1"  # Hollingham (2026) — 2026-11-23 (J-31). Never binds inside <svg:desc> or <svg:title>: an image's
 #   alt text is plain text in ODF, and the 1.5.0 pass put eight fields there (Paper 1 v1_108, Paper 2 v52), which
 #   paper_refs then read as duplicate captions. The `all=1` rows that reached them now find the caption alone. Nor
 #   inside a <text:index-body> (a table of contents or figure list): LibreOffice rebuilds it from the headings.
@@ -137,7 +137,7 @@ def _stale_spec_for(v: float, quoted: str):
 def field_name(key: str, spec: dict) -> str:
     base = re.sub(r"[^A-Za-z0-9]+", "_", key).strip("_")
     if (spec.get("date") or "").strip():         # 1.5.0: "%B %Y" -> _date_B_Y
-        return base + "_date_" + "_".join(re.findall(r"%([A-Za-z])", spec["date"]))
+        return base + "_date_" + "_".join("yy" if c == "y" else c for c in re.findall(r"%([A-Za-z])", spec["date"]))
     tag = ""
     if spec["scale"] != "1":
         tag += "_x" + spec["scale"].replace(".", "p")

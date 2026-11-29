@@ -46,7 +46,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.4.0"  # Hollingham (2026) — 2026-11-24 (T-204, D-327): declares its inputs (tools/gate_inputs.py);
+__version__ = "1.5.0"  # 2026-11-29: a case-twin pair of declarations in one document is a fault (LibreOffice reads field names case-insensitively). Was "1.4.0"  # Hollingham (2026) — 2026-11-24 (T-204, D-327): declares its inputs (tools/gate_inputs.py);
 #   SKIP when they are absent by design, FAIL on zero subjects.
 # "1.3.0"  # Hollingham (2026) — 2026-11-23 (J-31; Martin 2026-11-21: "all dates should be fields!"). A DATE
 #   field: a `date` column holds a format (%B %Y -> "January 2018", %y -> "96"), and its value is an ISO date a
@@ -301,6 +301,14 @@ def audit(reg, docs):
         if not decls and not gets:
             continue
         spans = []
+        # 1.5.0 (2026-11-29): LibreOffice reads user-field names case-insensitively, so two declarations that differ only
+        # in case show ONE value (Paper 1 v1_141: ccw_record_last_month_date_Y and _date_y printed "1989 to 96")
+        _low = {}
+        for name in decls:
+            _low.setdefault(name.lower(), []).append(name)
+        for twins in (v for v in _low.values() if len(v) > 1):
+            faults.append((p, "case-twin", " / ".join(sorted(twins)),
+                           "names differ only in case; LibreOffice shows one value for both - rename one"))
         for name, (a, b, val) in decls.items():
             row = reg.get(name)
             if row is None:
@@ -388,7 +396,7 @@ def main() -> int:
         print(f"field_sync: {'OK' if not faults else 'FAIL'} — {len(reg)} registered field(s), "
               f"{n_fields} declaration(s) across the documents, {len(faults)} fault(s)")
         return 0 if not faults else 1
-    hard = [f for f in faults if f[1] in ("unregistered", "no-value", "undeclared")]
+    hard = [f for f in faults if f[1] in ("unregistered", "no-value", "undeclared", "case-twin")]
     for p, kind, name, det in hard:
         print(f"  FAIL  {p.name}: {kind} {name}: {det}")
     if hard:

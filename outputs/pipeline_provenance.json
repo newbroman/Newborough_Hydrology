@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T05:56:40",
+ "generated": "2026-11-29T06:07:29",
  "orchestrator": "2.34.0",
  "steps": {
   "00_climate_summary.py": {
@@ -1006,8 +1006,8 @@
     "outputs/26_van_willegen_msl/26_msl_annual_per_well.csv": "b66e8c4d4d210c68c49c0aff0ebe1090a33f4ae719034d815a1e2c7f138c59dc"
    },
    "inputs_unresolved": [],
-   "seconds": 26.5,
-   "started": "2026-11-29T05:56:14",
+   "seconds": 24.0,
+   "started": "2026-11-29T06:07:05",
    "version": "1.6.0"
   },
   "28_c3_detrend_check.py": {
@@ -1320,7 +1320,7 @@
     "outputs/40_shoreline_retreat/40_09_storm_winters.csv": "db900a955313809867ed8530c2e61a181ce05f31c5ac86a6285f458c7f6806e8",
     "outputs/40_shoreline_retreat/40_10_storm_events.csv": "ee147ed83ac6fda16d55f84ed45eeae3f99d7bdcf4d1ca5cfab49ea005a18c69",
     "outputs/40_shoreline_retreat/40_11_storm_winters.png": "ccf94ac8e1f231e4591b0cbb137ab1922881bd98ba8fd93768290a55a85290b5",
-    "outputs/40_shoreline_retreat/40_report_numbers.csv": "1b3e9ffb13b25309bdf98e4ad46ea99930842f6349019c07e6d8bf216ffce6b5"
+    "outputs/40_shoreline_retreat/40_report_numbers.csv": "03b35d127e427099464630a8caf2cd97ed70793ba9245cc764bac41c276cf5ab"
    },
    "fallbacks": [],
    "inputs": {
@@ -1348,9 +1348,9 @@
    "inputs_unresolved": [
     "era5_waves_frontage_hourly.csv"
    ],
-   "seconds": 9.5,
-   "started": "2026-11-28T23:59:52",
-   "version": "1.11.0"
+   "seconds": 13.4,
+   "started": "2026-11-29T06:05:44",
+   "version": "1.12.0"
   },
   "41_canopy_cover.py": {
    "emitted": {},
@@ -1446,14 +1446,14 @@
     "outputs/25_coastal_gradient/25_01_panel_fit_parameters.csv": "6550ba84c4c266233adc16c2c5b2a84f3b66379da5f75a6cec2c5bfba8d4b675",
     "outputs/26_van_willegen_msl/26_msl_annual_per_well.csv": "b66e8c4d4d210c68c49c0aff0ebe1090a33f4ae719034d815a1e2c7f138c59dc",
     "outputs/40_shoreline_retreat/40_01_epoch_series.csv": "773971ce9e63e0f139d96629da09a560a7c07a84d4c68dfa7148227735cbfc05",
-    "outputs/40_shoreline_retreat/40_report_numbers.csv": "1b3e9ffb13b25309bdf98e4ad46ea99930842f6349019c07e6d8bf216ffce6b5",
+    "outputs/40_shoreline_retreat/40_report_numbers.csv": "03b35d127e427099464630a8caf2cd97ed70793ba9245cc764bac41c276cf5ab",
     "outputs/43_ranwell/43_01_ranwell_sites.csv": "cbe27dfdb0679463a51215bc55676a740b0278ba11aa3df78ba4db5a3011a7c5",
     "outputs/43_ranwell/43_03_registration_diagnostic.csv": "4e8dbaa2b65ed15dc352559051c5c06b6c27b5b6a2449bf612410ae8993c5f77",
     "outputs/43_ranwell/43_07_modern_well_basins.csv": "d4938d352e042a18d2a05ca3f3fe519f06fde5fe8b13b262e953493a489dfa92"
    },
    "inputs_unresolved": [],
-   "seconds": 21.5,
-   "started": "2026-11-29T00:00:21",
+   "seconds": 21.8,
+   "started": "2026-11-29T06:06:02",
    "version": "1.17.0"
   },
   "45_wet_area_model.py": {

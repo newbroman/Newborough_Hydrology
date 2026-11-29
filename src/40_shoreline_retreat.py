@@ -47,7 +47,7 @@ Reading order for anyone picking this up
 """
 from __future__ import annotations
 
-__version__ = "1.11.0"  # Hollingham (2026) - 2026-11-25 (latest). Storm table gains ERA5 WAVES (data/waves/,
+__version__ = "1.12.0"  # Hollingham (2026) - 2026-11-29 (Martin: "the storm of 2014 was quite severe and hasn't had a lasting impact"): storm_max_surge_m_<winter>, storm_record_surge_m and _spring_year, and storm_after_record_nearer_* (the nearer-shore springs after the record-surge winter, read from Script 26d's 26d_fall_2005_09_by_year.csv). Additive. Was "1.11.0"  # Hollingham (2026) - 2026-11-25. Storm table gains ERA5 WAVES (data/waves/,
 #   data/WAVES_PROVENANCE.md; hourly Hs, mean direction and peak period at 53.0 N 4.5 W, Caernarfon Bay): per event
 #   day hs_max_m and the period / direction at that hour; per winter max_hs_m, its date, the record's 95th-percentile
 #   daily Hs (hs_threshold_m, STORM_HS_PERCENTILE) and the days, and gale days, above it. BARMOUTH tides beside Holyhead
@@ -1494,6 +1494,27 @@ def _storm_report_rows(winters, events):
         _r(f"storm_gale_days_{tag}", r.gale_days_onshore, "days", r.winter, "40_09 gale_days_onshore")
         _r(f"storm_severe_gale_days_{tag}", r.severe_gale_days_onshore, "days", r.winter,
            "40_09 severe_gale_days_onshore")
+        if "max_surge_m" in winters and pd.notna(r.max_surge_m):              # 1.12.0
+            _r(f"storm_max_surge_m_{tag}", r.max_surge_m, "m", r.winter, "40_09 max_surge_m (Holyhead)")
+    # 1.12.0 (Martin, 2026-11-29: "the storm of 2014 was quite severe and hasn't had a lasting impact"): the winter of
+    # the record surge, and the springs after it at the wells nearer the shore (Script 26d's 2005-09 fall wells, each
+    # spring as its departure from the well's own 2006-09 mean; 26d runs before this step).
+    if "max_surge_m" in winters and winters["max_surge_m"].notna().any():
+        top = winters.loc[winters["max_surge_m"].idxmax()]
+        y_storm = int(str(top["winter"]).split("/")[0]) + 1            # the spring that follows the winter
+        _r("storm_record_surge_m", top["max_surge_m"], "m", top["winter"], "40_09: the largest Holyhead surge of the record")
+        _r("storm_record_surge_spring_year", y_storm, "year", top["winter"], "40_09: the spring after the record-surge winter")
+        by = paths.DIR_26D / "26d_fall_2005_09_by_year.csv"
+        if by.is_file():
+            b = pd.read_csv(by)
+            nb = b[(b["half"] == "nearer") & (b["hydro_year"] >= y_storm)]
+            note = (f"26d_fall_2005_09_by_year.csv, nearer half: the springs from {y_storm} (after the record-surge winter "
+                    f"{top['winter']}) whose median departure from the 2006-09 mean is >= 0")
+            _r("storm_after_record_nearer_springs_at_or_above_pre", int((nb["median_anomaly_m"] >= 0).sum()), "springs",
+               top["winter"], note)
+            _r("storm_after_record_nearer_springs_n", len(nb), "springs", top["winter"], note)
+            _r("storm_after_record_nearer_max_departure_m", nb["median_anomaly_m"].max(), "m", top["winter"],
+               "largest nearer-half median departure after the record-surge winter; " + note)
     return rows
 
 

@@ -309,3 +309,7 @@ data/wu_ianglese3/
 outputs/14_climate_projections/14b_year_of_crossing.csv
 outputs/14_climate_projections/14b_year_of_crossing.png
 outputs/14_climate_projections/14b_year_of_crossing_results.md
+
+# 2026-11-29 (Script 26d 1.9.0): the Welsh Government LiDAR mosaic, a third-party input, lives in the private
+# repository (CLAUDE.md section 4g); tools/build_wide_dem.py rebuilds it and lidar_wg_2020_22_tiles.csv lists its tiles.
+data/geo/lidar_wg_2020_22_10m.tif

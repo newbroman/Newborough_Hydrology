@@ -622,6 +622,8 @@ so each file states its own origin:
 | file | producing tool, per the file | committed | read by |
 |---|---|---|---|
 | `newborough_dem.tif` | NRW LiDAR DTM (not digitised) | yes | `19`, `20`, `map_utils`, `mask_streams_to_land`, `living/` |
+| `lidar_wg_2020_22_10m.tif` | Welsh Government LiDAR DTM 2020–22 (DataMapWales tile catalogue, OGL v3.0, © Welsh Government), 1 m tiles averaged to 10 m over 238–246 km E, 361–370 km N by `tools/build_wide_dem.py` (2026-11-29). Private repository (a third-party input); rebuilt by the tool | yes | `26d` (the catchment of Llyn Rhos Ddu, which the project DEM cuts off at N 366000) |
+| `lidar_wg_2020_22_tiles.csv` | `tools/build_wide_dem.py` — each tile's survey date, URL and sha256 | yes | the tool's `--check` |
 | `site_boundary.kml` | **QGIS export** — see the note below | yes | `make_site_outline` (the source of `site_outline.geojson`) |
 | `site_outline.geojson` | `tools/make_site_outline.py` — the exact union of `site_boundary.kml` (D-204, 2026-09-27) | yes | `map_utils.load_site_outline` → `11b`, `18`/IDW maps, `19`, `20`, `40`, `41`, `45` |
 | `streams.kml` | plain KML, no tool signature — written by `mask_streams_to_land.py` | yes | `20`, `map_utils`, `living/` |

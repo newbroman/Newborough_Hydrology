@@ -416,6 +416,7 @@ DATA_ELLENBERG_EXT  = DATA_DIR / "Ecohydrology_dataset.xlsx"
 
 # Geographic inputs — all resolved via data_geo() (files live in data/geo/).
 DATA_DEM               = data_geo("newborough_dem.tif")
+DATA_DEM_WIDE_10M      = data_geo("lidar_wg_2020_22_10m.tif")   # 2026-11-29: Welsh LiDAR 2020-22 at 10 m, wider than DATA_DEM (tools/build_wide_dem.py; private)
 DATA_KML_FEATURES      = data_geo("Features.kml")
 DATA_KML_STUDY_AREA    = data_geo("hydrological study area.kml")   # Martin, 2026-09-20: the study-area polygon (E27)
 DATA_STUDY_AREA_GEOJSON = data_geo("study_area.geojson")          # D-203: the DEM-derived study area (tools/make_study_area.py)

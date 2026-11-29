@@ -1,5 +1,5 @@
 Cluster,Cluster_Label,n_wells,kept_pre,moved_pre,kept_post,moved_post
-1,C1 (Lake Edge),7,6,CEH11->C3,7,
-2,C2 (Dune),26,19,CEH10->C3; CEH40->C3; CEH41->C3; D9->C3; D15->C3; D38->C3; T41A->C3,19,CEH10->C3; L7->C3; D7->C3; D9->C3; D38->C3; T41A->C3; D43->C3
+1,C1 (Lake Edge),7,6,CEH11->C2,7,
+2,C2 (Dune),26,21,CEH10->C3; CEH40->C3; CEH41->C3; D9->C3; D15->C3,24,CEH10->C3; D38->C3
 3,C3 (Western Dune),24,24,,24,
 4,C4 (Main Forest),9,9,,9,

@@ -34,7 +34,7 @@ Outputs (outputs/26d_spring_summer_gap/):
 """
 from __future__ import annotations
 
-__version__ = "1.8.0"  # 2026-11-29 (Martin: "Add the pipeline number"): 26d_fall_2009_step_order.csv and fall_step_order_* keys: the 2009 step dates (Script 25's 25_21) against distance from Llyn Rhos Ddu, the coast and beta_3. Additive. Was "1.7.0"  # 2026-11-29 (Martin: "include why we can rule out measurement error"; "show me a map of the drop"): fall_wet_gap_m / fall_dry_gap_m, fall_net_{ceh,nw}_* (the gradient within each set of wells), fall_step_from_protocol_start_* (the step from 2007, one reading a month), and 26d_fall_2005_09_panels.png (the drop into 2012, what remains, the climate excess). Additive. Was "1.6.0"  # 2026-11-29 (Martin: "list what we have tried to explain this phenomena and why it is unexplained"): phase 6d, the tests the write-up rests on: the step against easting and distance from the shore (fall_map_step_east_*, _r2_*); winter effective rainfall before and after (fall_winter_er_*); each well's post-2010 rain relation predicting its 2006-09 springs (26d_fall_2005_09_climate.csv, fall_climate_*); wet and dry springs after the lowest (fall_wet_*, fall_dry_*). Additive. Was "1.5.0"  # 2026-11-29 (Martin: "the high period is not uniform and ... the wells behind the coast recover. ... write this up"): phase 6c, the fall-map wells year by year as departures from their own 2006-09 mean (26d_fall_2005_09_by_year.csv, 26d_fall_2005_09_timeline.png), and the recovery after the lowest spring (fall_low_*_half_m, fall_after_low_* keys). Additive. Was "1.4.1"  # 2026-11-29: the fall map's subtitle names the spring as the MSL of van Willegen et al. (2025), not "readings dated March-May" (the MSL is the mean of the levels closing February, March and April, read at the turns of Feb/Mar, Mar/Apr and Apr/May; D-189). Was "1.4.0"  # 2026-11-28 (Martin: "a map of the fall of 2005 to 2010 ... as a surface map"): 26d_fall_2005_09_per_well.csv and 26d_fall_2005_09_map.png, the step in the mean spring level at every well with springs in both blocks, linearly interpolated; fall_map_* keys. Additive. Was "1.3.0"  # 2026-11-28 (Martin: the 2005-09 fall "increased nearer the coast. Is this true?"): the long-record step against distance from the coast (Spearman, and the nearer and farther halves), gap_long_*_step_coast_* and *_half_m keys; per-well table in 26d_results.txt. Additive. Was "1.2.0"  # 2026-11-28: 26d_table.csv, Paper 1 Table 7 (each group over 2010-2025 and without its lowest and highest spring years). Was "1.1.0"  # 2026-11-28 (Martin: "shouldnt it be the post 2010 record?"): the robustness tests (all years; without the lowest spring; without the lowest and highest; from y0+3) for every group on its cluster-level wells, and counts of falling and significantly falling wells; network rows and keys unchanged. Was "1.0.0"  # 2026-11-27 (D-347 (4) Note; Martin 2026-11-27 "include the numbers, add a pipeline step"). First issue.
+__version__ = "1.9.0"  # 2026-11-29 (Martin: "I'd like to see a map of the timescales of the lowering of the drop"; then "it doesn't include all the wells that are monitored during that time"): 26d_fall_2009_step_window.csv, every well read through 2007-2011 given Script 25's step model with the shift searched in 2008-07..2010-06, and 26d_fall_2009_step_map.png, the month of each step mapped with the wells that did not step; fall_step_window_* keys, with a sensitivity (the search opened six months earlier) counting the wells whose month moves; then ("go ahead with the winter shortfall map ... Keep the step map"; "Make the maps surface maps") 26d_fall_winter_peaks.csv and 26d_fall_winter_shortfall_map.png (linear surfaces); then ("trace the lake catchment and go ahead") the ridge (DEM >= 20 m) outside the lake's DEM catchment against the plantation edge, 26d_fall_ridge_distances.csv, 26d_fall_ridge_catchment_map.png and fall_ridge_* / fall_winter_*_{ridge,forest}_* keys, each well's winter peak in 2008/09-2011/12 against its 2006/07-2008/09 mean, every well read then; fall_winter_* keys. Additive. Was "1.8.0"  # 2026-11-29 (Martin: "Add the pipeline number"): 26d_fall_2009_step_order.csv and fall_step_order_* keys: the 2009 step dates (Script 25's 25_21) against distance from Llyn Rhos Ddu, the coast and beta_3. Additive. Was "1.7.0"  # 2026-11-29 (Martin: "include why we can rule out measurement error"; "show me a map of the drop"): fall_wet_gap_m / fall_dry_gap_m, fall_net_{ceh,nw}_* (the gradient within each set of wells), fall_step_from_protocol_start_* (the step from 2007, one reading a month), and 26d_fall_2005_09_panels.png (the drop into 2012, what remains, the climate excess). Additive. Was "1.6.0"  # 2026-11-29 (Martin: "list what we have tried to explain this phenomena and why it is unexplained"): phase 6d, the tests the write-up rests on: the step against easting and distance from the shore (fall_map_step_east_*, _r2_*); winter effective rainfall before and after (fall_winter_er_*); each well's post-2010 rain relation predicting its 2006-09 springs (26d_fall_2005_09_climate.csv, fall_climate_*); wet and dry springs after the lowest (fall_wet_*, fall_dry_*). Additive. Was "1.5.0"  # 2026-11-29 (Martin: "the high period is not uniform and ... the wells behind the coast recover. ... write this up"): phase 6c, the fall-map wells year by year as departures from their own 2006-09 mean (26d_fall_2005_09_by_year.csv, 26d_fall_2005_09_timeline.png), and the recovery after the lowest spring (fall_low_*_half_m, fall_after_low_* keys). Additive. Was "1.4.1"  # 2026-11-29: the fall map's subtitle names the spring as the MSL of van Willegen et al. (2025), not "readings dated March-May" (the MSL is the mean of the levels closing February, March and April, read at the turns of Feb/Mar, Mar/Apr and Apr/May; D-189). Was "1.4.0"  # 2026-11-28 (Martin: "a map of the fall of 2005 to 2010 ... as a surface map"): 26d_fall_2005_09_per_well.csv and 26d_fall_2005_09_map.png, the step in the mean spring level at every well with springs in both blocks, linearly interpolated; fall_map_* keys. Additive. Was "1.3.0"  # 2026-11-28 (Martin: the 2005-09 fall "increased nearer the coast. Is this true?"): the long-record step against distance from the coast (Spearman, and the nearer and farther halves), gap_long_*_step_coast_* and *_half_m keys; per-well table in 26d_results.txt. Additive. Was "1.2.0"  # 2026-11-28: 26d_table.csv, Paper 1 Table 7 (each group over 2010-2025 and without its lowest and highest spring years). Was "1.1.0"  # 2026-11-28 (Martin: "shouldnt it be the post 2010 record?"): the robustness tests (all years; without the lowest spring; without the lowest and highest; from y0+3) for every group on its cluster-level wells, and counts of falling and significantly falling wells; network rows and keys unchanged. Was "1.0.0"  # 2026-11-27 (D-347 (4) Note; Martin 2026-11-27 "include the numbers, add a pipeline step"). First issue.
 SCRIPT_ID = "26d"
 VERSION = __version__
 
@@ -94,6 +94,428 @@ OUT_26D_FALL_PANELS = paths.DIR_26D / "26d_fall_2005_09_panels.png"
 # of data/geo/Features.kml whose name matches FALL_LAKE_NAME_PATTERN (map_utils reads it the same way).
 FALL_LAKE_NAME_PATTERN = "llyn|rhos"
 OUT_26D_FALL_STEP_ORDER = paths.DIR_26D / "26d_fall_2009_step_order.csv"
+OUT_26D_FALL_STEP_MAP = paths.DIR_26D / "26d_fall_2009_step_map.png"   # 1.9.0
+OUT_26D_FALL_STEP_WINDOW = paths.DIR_26D / "26d_fall_2009_step_window.csv"   # 1.9.0
+# 1.9.0 (Martin, 2026-11-29: "it doesn't include all the wells that are monitored during that time"): Script 25's 25_21
+# keeps ONE break per well, the best over the whole record, so a well whose largest break lies in 2014 or 2020 has no
+# 2009 date there. Here every well read through the fit window gets Script 25's model (month effects + the cumulative
+# water balance + one level shift), with the shift searched only inside the search window, and is tested against no
+# shift by Script 25's margin (STEP_DELTA_IC = 2.0, AIC and BIC both). Typed here, not in config, beside their reason.
+FALL_STEP_FIT_WINDOW = ("2007-01-01", "2011-12-01")      # the months each fit sees
+FALL_STEP_SEARCH_WINDOW = ("2008-07-01", "2010-06-01")   # where the shift may fall (the 2009 step and a half-year either side)
+FALL_STEP_MIN_SIDE = 12                                  # readings a well needs in the fit window before and after the search window
+FALL_STEP_DELTA_IC = 2.0                                 # = Script 25 STEP_DELTA_IC
+FALL_STEP_SENS_SEARCH = ("2008-01-01", "2010-06-01")     # sensitivity: the search opened six months earlier
+FALL_STEP_SENS_MIN_SIDE = 9
+OUT_26D_FALL_WINTER_PEAKS = paths.DIR_26D / "26d_fall_winter_peaks.csv"          # 1.9.0
+OUT_26D_FALL_WINTER_MAP = paths.DIR_26D / "26d_fall_winter_shortfall_map.png"    # 1.9.0
+# 1.9.0 (Martin, 2026-11-29: "go ahead with the winter shortfall map"): the hydrographs show the 2009 fall as a winter
+# whose rise fell short, not as a dated break. A well's winter peak is its highest level from December to April (at
+# least FALL_WINTER_MIN_READ readings); its shortfall is that peak minus the mean of its FALL_WINTER_BASE peaks (at
+# least two of them). Every well read in the base winters enters.
+FALL_WINTER_BASE = (2007, 2008, 2009)        # winters 2006/07, 2007/08, 2008/09, named by their January
+FALL_WINTER_SHOW = (2009, 2010, 2011, 2012)  # the winters mapped
+FALL_WINTER_MIN_READ = 3
+GROUP_KEY = {1: "C1", 2: "C2", 3: "C3o", 4: "C4", 5: "C3f"}   # Script 02's group ids (Cluster column)
+
+
+# 1.9.0 (Martin, 2026-11-29: "The 20-meter contour of the LiDAR DEM should give you the rock ridge"; "the Rockridge DEM
+# next to cluster C1 is intercepted by the lake"; "trace the lake catchment and go ahead"): the ridge is the ground at or
+# above FALL_RIDGE_CONTOUR_M; the part that feeds the warren is the ridge outside the lake's catchment.
+FALL_RIDGE_CONTOUR_M = 20.0
+FALL_RIDGE_MIN_PART_M2 = 5000.0      # drop crest fragments smaller than half a hectare
+FALL_CATCH_CELL_M = 10.0             # the catchment is traced on the DEM averaged to this cell
+OUT_26D_FALL_RIDGE_MAP = paths.DIR_26D / "26d_fall_ridge_catchment_map.png"
+OUT_26D_FALL_RIDGE_WELLS = paths.DIR_26D / "26d_fall_ridge_distances.csv"
+
+
+def lake_catchment(dem_path, lake, cell=FALL_CATCH_CELL_M):
+    """1.9.0: the catchment of Llyn Rhos Ddu on the LiDAR DEM. The DEM is averaged to `cell`; its hollows are filled
+    by priority-flood (Barnes et al., 2014), with the grid edge and the lake as outlets; every cell drains to its
+    steepest-descent neighbour (D8); the catchment is every cell whose path ends in the lake. Returns (polygon, grid,
+    transform)."""
+    import heapq
+    import rasterio
+    from rasterio.features import rasterize, shapes
+    from shapely.geometry import shape
+    from shapely.ops import unary_union
+    with rasterio.open(dem_path) as src:
+        f = int(round(cell / src.res[0]))
+        z = src.read(1, out_shape=(src.height // f, src.width // f), resampling=rasterio.enums.Resampling.average).astype(float)
+        if src.nodata is not None: z[z == src.nodata] = np.nan
+        tr = src.transform * src.transform.scale(src.width / z.shape[1], src.height / z.shape[0])
+    nr, nc = z.shape
+    lk = rasterize([(lake, 1)], out_shape=z.shape, transform=tr, fill=0).astype(bool)
+    # priority-flood fill (Barnes et al. 2014): seeds are the grid edge and missing cells
+    filled = np.where(np.isnan(z), -1e9, z).copy(); seen = np.zeros(z.shape, bool); h = []
+    for r in range(nr):
+        for c in range(nc):
+            if r in (0, nr - 1) or c in (0, nc - 1) or np.isnan(z[r, c]) or lk[r, c]:   # the lake is an outlet
+                heapq.heappush(h, (filled[r, c], r, c)); seen[r, c] = True
+    nb = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
+    eps = 1e-5
+    while h:
+        v, r, c = heapq.heappop(h)
+        for dr, dc in nb:
+            rr, cc = r + dr, c + dc
+            if 0 <= rr < nr and 0 <= cc < nc and not seen[rr, cc]:
+                seen[rr, cc] = True
+                filled[rr, cc] = max(filled[rr, cc], v + eps)
+                heapq.heappush(h, (filled[rr, cc], rr, cc))
+    # D8 receiver of every cell; lake cells are sinks
+    rec = -np.ones(z.shape + (2,), int)
+    for r in range(nr):
+        for c in range(nc):
+            if lk[r, c] or np.isnan(z[r, c]): continue
+            best, br = 0.0, None
+            for dr, dc in nb:
+                rr, cc = r + dr, c + dc
+                if 0 <= rr < nr and 0 <= cc < nc:
+                    s = (filled[r, c] - filled[rr, cc]) / (np.hypot(dr, dc) * cell)
+                    if s > best: best, br = s, (rr, cc)
+            if br: rec[r, c] = br
+    # catchment: walk upstream from the lake
+    up = {}
+    for r in range(nr):
+        for c in range(nc):
+            if rec[r, c, 0] >= 0: up.setdefault((rec[r, c, 0], rec[r, c, 1]), []).append((r, c))
+    cat = lk.copy(); stack = list(zip(*np.where(lk)))
+    while stack:
+        p = stack.pop()
+        for q in up.get(p, []):
+            if not cat[q]: cat[q] = True; stack.append(q)
+    poly = unary_union([shape(g) for g, v in shapes(cat.astype("uint8"), mask=cat, transform=tr) if v == 1])
+    return poly, z, tr
+
+
+def ridge_feed(lake):
+    """1.9.0: (ridge, catchment, ridge outside the catchment) as shapely geometries."""
+    import rasterio
+    from rasterio.features import shapes
+    from shapely.geometry import shape
+    from shapely.ops import unary_union
+    with rasterio.open(paths.DATA_DEM) as src:
+        z = src.read(1).astype(float)
+        if src.nodata is not None:
+            z[z == src.nodata] = np.nan
+        m_ = (z >= FALL_RIDGE_CONTOUR_M).astype("uint8")
+        parts = [shape(g) for g, v in shapes(m_, mask=m_.astype(bool), transform=src.transform) if v == 1]
+    ridge = unary_union([q for q in parts if q.area >= FALL_RIDGE_MIN_PART_M2])
+    # the catchment on the wider Welsh LiDAR: the project DEM stops at N 366000, 130 m beyond the catchment it gave,
+    # and the routing treats a grid edge as an outlet (Martin, 2026-11-29: the catchment "should extend up into the
+    # rock ridge"; on the wider DEM its surface divide lies on the ridge crest north of the lake)
+    if not paths.DATA_DEM_WIDE_10M.exists():
+        raise FileNotFoundError(f"{paths.DATA_DEM_WIDE_10M} missing: run tools/build_wide_dem.py")
+    cat, _, _ = lake_catchment(paths.DATA_DEM_WIDE_10M, lake)
+    return ridge, cat, ridge.difference(cat)
+
+
+def _partial_rank(x: pd.DataFrame, a: str, b: str, y: str) -> tuple[float, float]:
+    """Partial Spearman of y on a with b held fixed: Pearson of the rank residuals."""
+    R = x[[a, b, y]].rank()
+    def res(u, v):
+        A = np.column_stack([np.ones(len(R)), R[v]])
+        return R[u] - A @ np.linalg.lstsq(A, R[u], rcond=None)[0]
+    r, p_ = stats.pearsonr(res(a, b), res(y, b))
+    return float(r), float(p_)
+
+
+def plot_ridge_map(wp, ridge, cat, rfeed, forest, lake, out_path) -> None:
+    """1.9.0: the lake's catchment, the ridge that drains to it (hatched) and the ridge that feeds the warren, the
+    plantation boundary, and each well's 2009/10 winter-peak shortfall."""
+    import geopandas as gpd
+    from matplotlib.colors import TwoSlopeNorm
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    from utils.map_utils import load_dem_hillshade
+    fig, ax = plt.subplots(figsize=(11, 9.5), facecolor="white", dpi=200)
+    load_dem_hillshade(ax, paths.DATA_DIR, alpha=0.45, vert_exag=3.0, zorder=1)
+    gpd.GeoSeries([cat]).plot(ax=ax, color="#9cc3e6", alpha=0.35, zorder=2)
+    gpd.GeoSeries([ridge.intersection(cat)]).plot(ax=ax, color="none", edgecolor="steelblue", hatch="//", lw=1, zorder=3)
+    gpd.GeoSeries([rfeed]).boundary.plot(ax=ax, color="saddlebrown", lw=2, zorder=3)
+    gpd.GeoSeries([forest]).boundary.plot(ax=ax, color="darkgreen", lw=1.5, zorder=3)
+    gpd.GeoSeries([lake]).plot(ax=ax, color="#3b7fc4", zorder=4)
+    col = "shortfall_2010_m"
+    sc = ax.scatter(wp["E"], wp["N"], c=wp[col], cmap="RdBu", norm=TwoSlopeNorm(vmin=min(-0.8, wp[col].min()), vcenter=0.0,
+                    vmax=0.3), s=90, edgecolors="black", zorder=5)
+    for _, r in wp.iterrows():
+        ax.annotate(f"{r['well'].upper()} {r[col]:+.2f}", (r["E"], r["N"]), xytext=(4, 3), textcoords="offset points",
+                    fontsize=8, zorder=6)
+    pad = 500.0
+    ax.set_xlim(wp["E"].min() - pad, wp["E"].max() + pad)
+    ax.set_ylim(wp["N"].min() - pad, max(wp["N"].max(), lake.bounds[3]) + 1200.0)
+    ax.set_aspect("equal")
+    fig.colorbar(sc, ax=ax, shrink=0.6).set_label("Winter 2009/10 peak minus the well's 2006/07\u20132008/09 mean (m)")
+    ax.legend(handles=[Patch(fc="#9cc3e6", alpha=0.5, label="catchment of Llyn Rhos Ddu (DEM, D8)"),
+                       Patch(fc="none", ec="steelblue", hatch="//", label="ridge draining to the lake"),
+                       Line2D([0], [0], color="saddlebrown", lw=2, label=f"ridge (\u2265{FALL_RIDGE_CONTOUR_M:g} m) feeding the warren"),
+                       Line2D([0], [0], color="darkgreen", lw=1.5, label="plantation boundary")],
+              loc="lower left", fontsize=8.5, framealpha=0.95)
+    ax.set_title("The rock ridge, the lake's catchment and the 2009/10 shortfall", fontweight="bold")
+    plt.tight_layout()
+    render_figure(fig, out_path, facecolor="white")
+    plt.close(fig)
+
+
+def loo_linear(d: pd.DataFrame, col: str) -> tuple[float, float]:
+    """1.9.0: the test every surface in Paper 1 passes (Section 3.9): each well left out and predicted from the rest,
+    by the linear surface (nearest well outside the hull) and by the network mean. Returns the two median absolute
+    errors; a surface is drawn only if the first is the smaller."""
+    from scipy.interpolate import LinearNDInterpolator, NearestNDInterpolator
+    x = d.dropna(subset=[col, "E", "N"])
+    es, em = [], []
+    for i in range(len(x)):
+        tr, te = x.drop(x.index[i]), x.iloc[i]
+        v = float(LinearNDInterpolator(tr[["E", "N"]].to_numpy(float), tr[col].to_numpy(float))(te["E"], te["N"]))
+        if np.isnan(v):
+            v = float(NearestNDInterpolator(tr[["E", "N"]].to_numpy(float), tr[col].to_numpy(float))(te["E"], te["N"]))
+        es.append(abs(v - te[col])); em.append(abs(float(tr[col].mean()) - te[col]))
+    return float(np.median(es)), float(np.median(em))
+
+
+def winter_peaks(wells: pd.DataFrame) -> pd.DataFrame:
+    """1.9.0: per well, the peak of each winter in FALL_WINTER_BASE + FALL_WINTER_SHOW and its shortfall against the
+    base mean. A winter is "read" with FALL_WINTER_MIN_READ readings or more. With fewer, but enough months found dry to
+    make up the number, the water table stood below the pipe in those months: each dry month's bound is
+    model_utils.dry_bounds() (D-281: the recorded dry depth less the upstand, else the well's floor), and the peak is at
+    most the highest of the readings and those bounds: "dry", with shortfall_{y}_bound_m an upper bound (the shortfall
+    is at least its size). Otherwise "unread". Martin, 2026-11-29: "There seems to be forest wells that have been
+    dropped"; then "I don't believe that the 2012 [wells] were actually not recorded" - they were found dry, recorded or
+    inferred (01_observation_states.csv), which 01_dry_depths.csv alone does not show."""
+    from utils.model_utils import dry_bounds
+    rows = []
+    for c in wells.columns:
+        w = str(c).lower().replace(" ", "")
+        s_ = pd.to_numeric(wells[c], errors="coerce")
+        db = dry_bounds(w)
+        pk, st, bd = {}, {}, {}
+        for y in sorted(set(FALL_WINTER_BASE) | set(FALL_WINTER_SHOW)):
+            a, b = pd.Timestamp(f"{y - 1}-12-01"), pd.Timestamp(f"{y}-04-30")
+            x = s_.loc[a:b].dropna()
+            dm = [float(v) for m, v in db.loc[a:b].items() if m not in x.index] if len(db) else []
+            if len(x) >= FALL_WINTER_MIN_READ:
+                pk[y], st[y], bd[y] = float(x.max()), "read", np.nan
+            elif len(x) + len(dm) >= FALL_WINTER_MIN_READ:
+                pk[y], st[y], bd[y] = np.nan, "dry", float(max(list(x) + dm))
+            else:
+                pk[y], st[y], bd[y] = np.nan, "unread", np.nan
+        bs = [pk[y] for y in FALL_WINTER_BASE if pd.notna(pk[y])]
+        if len(bs) < 2:
+            continue
+        base = float(np.mean(bs))
+        rows.append({"well": w, "base_peak_m": base,
+                     **{f"peak_{y}_m": pk[y] for y in FALL_WINTER_SHOW},
+                     **{f"shortfall_{y}_m": pk[y] - base for y in FALL_WINTER_SHOW},
+                     **{f"shortfall_{y}_bound_m": bd[y] - base for y in FALL_WINTER_SHOW},
+                     **{f"status_{y}": st[y] for y in FALL_WINTER_SHOW}})
+    return pd.DataFrame(rows)
+
+
+def plot_winter_shortfall_map(wp: pd.DataFrame, winter_wb: dict, lake, out_path) -> None:
+    """1.9.0: one panel per winter in FALL_WINTER_SHOW, each well coloured by its winter-peak shortfall, over the
+    hillshade, Llyn Rhos Ddu filled; the panel title gives the winter's October-March P - PET. Interpolated linearly
+    between the wells (map_utils.add_idw_surface, method "linear", as the fall map), one colour scale for all panels
+    (Martin, 2026-11-29: "Make the maps surface maps rather than point maps")."""
+    from matplotlib.colors import TwoSlopeNorm
+    from matplotlib.lines import Line2D
+    from utils.map_utils import load_dem_hillshade, add_idw_surface
+    from utils.config import CLUSTER_LABELS, CLUSTER_MARKERS
+    import geopandas as gpd
+    d = wp.dropna(subset=["E", "N"])
+    lim = float(np.nanmax(np.abs(d[[f"shortfall_{y}_m" for y in FALL_WINTER_SHOW]].to_numpy())))
+    norm = TwoSlopeNorm(vmin=-lim, vcenter=0.0, vmax=max(lim * 0.5, 0.1))
+    fig, axes = plt.subplots(2, 2, figsize=(15, 12.5), facecolor="white", sharex=True, sharey=True)
+    pad = 250.0
+    x0, x1, y0, y1 = d["E"].min() - pad, d["E"].max() + pad, d["N"].min() - pad, max(d["N"].max(), lake.bounds[3]) + pad
+    for ax, y in zip(axes.ravel(), FALL_WINTER_SHOW):
+        load_dem_hillshade(ax, paths.DATA_DIR, alpha=0.35, vert_exag=3.0, zorder=1)
+        gpd.GeoSeries([lake], crs="EPSG:27700").plot(ax=ax, color="#9cc3e6", edgecolor="#1f4e79", zorder=3.5)
+        v = d[f"shortfall_{y}_m"]; ok = v.notna()
+        e_s, e_m = loo_linear(d, f"shortfall_{y}_m")
+        # Every panel is a surface (Martin, 2026-11-29: "make the 2008-2009 surface map coloured ... flag it as an
+        # exception in 3.9"); a panel that fails the Section 3.9 test says so on its face.
+        mesh, gx, gy, surf = add_idw_surface(ax, d[ok], f"shortfall_{y}_m", easting_col="E", northing_col="N",
+                                             cmap=plt.get_cmap("RdBu"), norm=norm, alpha=0.65, zorder=2,
+                                             apply_site_mask=True)
+        cl_ = ax.contour(gx, gy, surf, levels=np.arange(-1.6, 0.81, 0.2), colors="white", linewidths=0.6,
+                         alpha=0.7, zorder=3)
+        ax.clabel(cl_, fmt="%.1f", fontsize=7, colors="white")
+        if not e_s < e_m:
+            ax.text(0.99, 0.01, f"exception to the Section 3.9 test: the surface does not beat the network mean\n"
+                    f"(left-out error {e_s:.2f} m against {e_m:.2f} m); drawn to show that nothing changed",
+                    transform=ax.transAxes, ha="right", va="bottom", fontsize=8,
+                    bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#888888", alpha=0.9), zorder=6)
+        dr = d[d[f"status_{y}"] == "dry"]
+        if len(dr):
+            ax.scatter(dr["E"], dr["N"], s=95, c=dr[f"shortfall_{y}_bound_m"], cmap="RdBu", norm=norm, marker="v",
+                       edgecolors="black", linewidths=1.3, zorder=4)
+        un = d[d[f"status_{y}"] == "unread"]
+        if len(un):
+            ax.scatter(un["E"], un["N"], s=55, c="#888888", marker="x", linewidths=1.6, zorder=4)
+        for cid, g in d[ok].groupby(d["Cluster"].fillna(-1)):
+            mk = CLUSTER_MARKERS.get(int(cid), "o") if cid != -1 else "o"
+            sc = ax.scatter(g["E"], g["N"], c=g[f"shortfall_{y}_m"], cmap="RdBu", norm=norm, s=95, marker=mk,
+                            edgecolors="black", linewidths=0.7, zorder=4)
+        from adjustText import adjust_text
+        from utils.config import LABEL_ADJUST_ITER_LIM
+        ax.set_xlim(x0, x1); ax.set_ylim(y0, y1)
+        def _lab(r):
+            if r[f"status_{y}"] == "read":
+                return f"{r['well'].upper()} {r[f'shortfall_{y}_m']:+.2f}"
+            if r[f"status_{y}"] == "dry":
+                return f"{r['well'].upper()} \u2264{r[f'shortfall_{y}_bound_m']:+.2f} (dry)"
+            return f"{r['well'].upper()} not read"
+        tx = [ax.text(r["E"], r["N"], _lab(r), fontsize=8, zorder=5, color="#111111" if r[f"status_{y}"] != "unread"
+                      else "#666666", bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=0.75))
+              for _, r in d.iterrows()]
+        adjust_text(tx, x=d["E"].to_numpy(float), y=d["N"].to_numpy(float), ax=ax, expand=(1.15, 1.4),
+                    force_text=(0.4, 0.8), force_static=(0.3, 0.6), min_arrow_len=3, iter_lim=LABEL_ADJUST_ITER_LIM,
+                    arrowprops=dict(arrowstyle="-", color="gray", lw=0.5))
+        ax.set_title(f"Winter {y - 1}/{str(y)[2:]}: October\u2013March P \u2212 PET {winter_wb[y]:.0f} mm",
+                     loc="left", fontsize=11, fontweight="bold")
+        ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.set_aspect("equal"); ax.grid(alpha=0.25)
+    ax0 = axes[0, 0]
+    ax0.annotate("Llyn Rhos Ddu", (lake.centroid.x, lake.centroid.y), xytext=(0, -14), textcoords="offset points",
+                 ha="center", fontsize=9, fontstyle="italic", color="#1f4e79", zorder=6)
+    handles = [Line2D([0], [0], marker=CLUSTER_MARKERS[c], color="w", markerfacecolor="#cccccc", markeredgecolor="black",
+                      markersize=9, label=CLUSTER_LABELS[c]) for c in sorted(CLUSTER_LABELS) if c in CLUSTER_MARKERS
+               and c in set(d["Cluster"].dropna().astype(int))]
+    handles.append(Line2D([0], [0], marker="o", color="w", markerfacecolor="#cccccc", markeredgecolor="black",
+                          markersize=9, label="extended network"))
+    handles.append(Line2D([0], [0], marker="v", color="w", markerfacecolor="#cccccc", markeredgecolor="black",
+                          markeredgewidth=1.3, markersize=10, label="found dry: the water table below the pipe; peak at most the value shown (\u2264)"))
+    handles.append(Line2D([0], [0], marker="x", color="#888888", ls="", markeredgewidth=1.6, markersize=8,
+                          label="not read that winter"))
+    fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, title="Marker: group, or the well's state")
+    base = ", ".join(f"{y - 1}/{str(y)[2:]}" for y in FALL_WINTER_BASE)
+    fig.subplots_adjust(left=0.05, right=0.88, bottom=0.11, top=0.93, wspace=0.05, hspace=0.12)
+    cax = fig.add_axes([0.90, 0.25, 0.015, 0.5])
+    fig.colorbar(sc, cax=cax).set_label(f"Winter peak minus the well's mean peak of {base} (m; negative = lower)",
+                                        labelpad=10)
+    fig.suptitle(f"The 2009 fall winter by winter: each well's winter peak (December\u2013April) against its own "
+                 f"{base} mean, {len(d)} wells; linear interpolation between the wells", fontweight="bold", fontsize=12)
+    render_figure(fig, out_path, facecolor="white")
+    plt.close(fig)
+
+
+def windowed_steps(wells: pd.DataFrame, cwb: pd.Series, search=None, min_side=None) -> pd.DataFrame:
+    """1.9.0: per well read through FALL_STEP_FIT_WINDOW, the best single level shift inside FALL_STEP_SEARCH_WINDOW
+    (Script 25's step model) and whether AIC and BIC both prefer it to no shift by FALL_STEP_DELTA_IC. `search` and
+    `min_side` override the window and the readings needed either side (the sensitivity run)."""
+    a, b = (pd.Timestamp(x) for x in FALL_STEP_FIT_WINDOW)
+    sa, sb = (pd.Timestamp(x) for x in (search or FALL_STEP_SEARCH_WINDOW))
+    FALL_STEP_MIN_SIDE_ = min_side or FALL_STEP_MIN_SIDE
+    rows = []
+    for w in wells.columns:
+        g = pd.DataFrame({"h": pd.to_numeric(wells[w], errors="coerce")}).loc[a:b].join(cwb.rename("cwb"), how="inner")
+        g = g.dropna()
+        if (g.index < sa).sum() < FALL_STEP_MIN_SIDE_ or (g.index > sb).sum() < FALL_STEP_MIN_SIDE_:
+            continue
+        y = g["h"].to_numpy(float); n = len(y)
+        months = pd.get_dummies(g.index.month, prefix="m", drop_first=True).to_numpy(float)
+        base = np.column_stack([np.ones(n), months, g["cwb"].to_numpy(float)])
+        b0, *_ = np.linalg.lstsq(base, y, rcond=None)
+        rss0 = float(np.sum((y - base @ b0) ** 2))
+        best = (np.inf, None, np.nan)
+        for i in np.where((g.index >= sa) & (g.index <= sb))[0]:
+            X = np.column_stack([base, (np.arange(n) >= i).astype(float)])
+            bs, *_ = np.linalg.lstsq(X, y, rcond=None)
+            rss = float(np.sum((y - X @ bs) ** 2))
+            if rss < best[0]:
+                best = (rss, i, float(bs[-1]))
+        rss1, i1, size = best
+        ll0, ll1 = n * np.log(max(rss0, 1e-300) / n), n * np.log(max(rss1, 1e-300) / n)
+        k0 = base.shape[1] + 1; k1 = k0 + 2                   # + shift + its date
+        daic = (ll0 + 2 * k0) - (ll1 + 2 * k1); dbic = (ll0 + k0 * np.log(n)) - (ll1 + k1 * np.log(n))
+        d = g.index[i1]
+        rows.append({"well": str(w).lower().replace(" ", ""), "n_obs": n, "step_date": f"{d:%Y-%m}",
+                     "step_date_decimal": d.year + (d.month - 0.5) / 12.0, "step_size_mm": size * 1000.0,
+                     "delta_aic": daic, "delta_bic": dbic,
+                     "step": bool(daic > FALL_STEP_DELTA_IC and dbic > FALL_STEP_DELTA_IC)})
+    return pd.DataFrame(rows)
+
+
+def plot_step_order_map(so: pd.DataFrame, out_path) -> None:
+    """1.9.0 (Martin, 2026-11-29: "I'd like to see a map of the timescales of the lowering of the drop"): the month of
+    each well's 2009 step (Script 25's 25_21), as months from January 2009, interpolated piecewise-linearly between the
+    wells as the fall map is, with two-monthly contours. Each well is labelled with its step month and size; Llyn Rhos
+    Ddu is outlined. A view of the order, not a fitted surface: it rests on the wells that carry a dated 2009 step."""
+    from matplotlib.lines import Line2D
+    from matplotlib.colors import Normalize
+    from utils.map_utils import load_dem_hillshade, add_kml_features, add_en_axes, add_idw_surface
+    from utils.config import CLUSTER_COLOURS, CLUSTER_LABELS, CLUSTER_MARKERS
+    allw = so.dropna(subset=["E", "N"]).copy()
+    d = allw[allw["step"].astype(bool) & (allw["step_size_mm"] < 0)].copy()
+    rest = allw.drop(d.index)
+    d["months"] = (d["step_date_decimal"] - 2009.0) * 12.0
+    fig, ax = plt.subplots(figsize=(12, 10), facecolor="white", dpi=200)
+    add_en_axes(ax)
+    _, dem_loaded, *_ = load_dem_hillshade(ax, paths.DATA_DIR, alpha=0.35, vert_exag=3.0, zorder=1)
+    if not dem_loaded:
+        ax.set_facecolor("#EEF2F6")
+    lo, hi = float(np.floor(d["months"].min())), float(np.ceil(d["months"].max()))
+    cb_ticks = np.arange(np.floor(lo / 2) * 2, hi + 1, 2)
+    mesh, gx, gy, surf = add_idw_surface(ax, d, "months", easting_col="E", northing_col="N",
+                                         cmap=plt.get_cmap("viridis"), norm=Normalize(vmin=lo, vmax=hi),
+                                         alpha=0.6, zorder=2, apply_site_mask=True)
+    cl = ax.contour(gx, gy, surf, levels=cb_ticks, colors="white", linewidths=0.8, alpha=0.8, zorder=3)
+    _lab = lambda v: f"{pd.Timestamp('2009-01-01') + pd.DateOffset(months=int(round(v))):%b %y}"
+    ax.clabel(cl, fmt=_lab, fontsize=8, colors="white")
+    feats = []
+    try:
+        feats = add_kml_features(ax, paths.DATA_DIR)
+    except Exception as e:   # noqa: BLE001 - the map stands without the overlays
+        note(f"KML features failed: {e}")
+    cb = fig.colorbar(mesh, ax=ax, fraction=0.025, pad=0.01, shrink=0.75)
+    cb.set_ticks(cb_ticks); cb.set_ticklabels([_lab(v) for v in cb_ticks])
+    cb.set_label("Month of the step", labelpad=10)
+    handles = []
+    for cid, g in d.groupby("Cluster", dropna=False):
+        if pd.isna(cid):
+            ax.scatter(g["E"], g["N"], c="#BBBBBB", s=55, marker="o", edgecolors="black", linewidths=0.6, zorder=5)
+            handles.append(Line2D([0], [0], marker="o", color="w", markerfacecolor="#BBBBBB", markeredgecolor="black",
+                                  markersize=9, label="extended network"))
+            continue
+        cid = int(cid)
+        ax.scatter(g["E"], g["N"], c=CLUSTER_COLOURS[cid], s=70, marker=CLUSTER_MARKERS[cid], edgecolors="black",
+                   linewidths=0.7, zorder=5)
+        handles.append(Line2D([0], [0], marker=CLUSTER_MARKERS[cid], color="w", markerfacecolor=CLUSTER_COLOURS[cid],
+                              markeredgecolor="black", markersize=10, label=CLUSTER_LABELS[cid]))
+    ax.scatter(rest["E"], rest["N"], s=60, facecolors="white", edgecolors="black", linewidths=1.2, zorder=5)
+    handles.append(Line2D([0], [0], marker="o", color="w", markerfacecolor="white", markeredgecolor="black",
+                          markersize=9, label=f"no step {pd.Timestamp(FALL_STEP_SEARCH_WINDOW[0]):%b %Y}\u2013"
+                                              f"{pd.Timestamp(FALL_STEP_SEARCH_WINDOW[1]):%b %Y} (any group)"))
+    from adjustText import adjust_text
+    from utils.config import LABEL_ADJUST_ITER_LIM
+    texts = [ax.text(r["E"], r["N"], f"{str(r['well']).upper()} {pd.Timestamp(str(r['step_date'])):%b %y}  "
+                     f"{r['step_size_mm'] / 1000:+.2f} m", fontsize=9, color="#111111", zorder=6,
+                     bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.8)) for _, r in d.iterrows()]
+    texts += [ax.text(r["E"], r["N"], f"{str(r['well']).upper()}", fontsize=8, color="#555555", zorder=6)
+              for _, r in rest.iterrows()]
+    adjust_text(texts, x=allw["E"].to_numpy(float), y=allw["N"].to_numpy(float), ax=ax, expand=(1.2, 1.5),
+                force_text=(0.5, 0.9), force_static=(0.3, 0.6), min_arrow_len=3, iter_lim=LABEL_ADJUST_ITER_LIM,
+                arrowprops=dict(arrowstyle="-", color="gray", lw=0.6))
+    try:   # name the lake the step is measured from
+        from shapely.geometry import Point  # noqa: F401
+        from utils.map_utils import _safe_read_kml
+        _f = _safe_read_kml(paths.DATA_KML_FEATURES).set_crs(epsg=4326, allow_override=True).to_crs("EPSG:27700")
+        _lk = _f[_f.get("Name", pd.Series("", index=_f.index)).fillna("").astype(str)
+                 .str.contains(FALL_LAKE_NAME_PATTERN, case=False)].geometry.union_all()
+        ax.annotate("Llyn Rhos Ddu", (_lk.centroid.x, _lk.centroid.y), xytext=(0, -16), textcoords="offset points",
+                    ha="center", fontsize=10, fontstyle="italic", color="#1f4e79", zorder=6)
+    except Exception as e:   # noqa: BLE001 - the map stands without the name
+        note(f"lake label failed: {e}")
+    lg = ax.legend(handles=handles, loc="lower left", title="Group", fontsize=8, framealpha=0.95); ax.add_artist(lg)
+    if feats:
+        dedup = {h.get_label(): h for h in feats}
+        ax.legend(handles=list(dedup.values()), title="Site Features", loc="upper left", fontsize=8, framealpha=0.95)
+    ax.set_title(f"When the 2009 step came: {len(d)} of the {len(allw)} wells read through it stepped down\n"
+                 "colour: month of the step, linear between the stepped wells, contours every two months; labels: month "
+                 "and size; hollow: no step", 
+                 fontweight="bold", fontsize=11)
+    plt.tight_layout()
+    render_figure(fig, out_path, facecolor="white")
+    plt.close(fig)
 
 
 def plot_fall_map(fw: pd.DataFrame, out_path, y0: int, y1: int, ly0: int) -> None:
@@ -692,6 +1114,134 @@ def main() -> int:
     so = so.merge(mst[["w", "beta_3_drainage"]].rename(columns={"w": "well"}), on="well", how="left")
     so.round(4).to_csv(OUT_26D_FALL_STEP_ORDER, index=False)
     saved(OUT_26D_FALL_STEP_ORDER)
+    # 1.9.0: every well read through the step, by Script 25's model inside the search window
+    _wc = pd.read_csv(paths.INT_WELLS_CLEAN, index_col=0, parse_dates=True)
+    _cl = pd.read_csv(paths.INT_CLIMATE, index_col=0, parse_dates=True)
+    _wb = (pd.to_numeric(_cl["P_m"], errors="coerce") - pd.to_numeric(_cl["PET"], errors="coerce")).dropna() * 1000.0
+    _cwb = (_wb - _wb.mean()).cumsum()                     # = Script 25's load_cwb()
+    sw = windowed_steps(_wc, _cwb)
+    _m = sw.merge(L[["E", "N", "dist_coast_m"]].reset_index().rename(columns={"w": "well"}), on="well", how="left")
+    _cs = pd.read_csv(paths.INT_CLUSTER_STATS)
+    _m = _m.merge(_cs.assign(well=_cs["Name_Original"].astype(str).str.lower().str.replace(" ", ""))[["well", "Cluster"]],
+                  on="well", how="left")
+    _m["dist_lake_m"] = [lake.distance(Point(float(e), float(n_))) if pd.notna(e) else np.nan
+                         for e, n_ in zip(_m["E"], _m["N"])]
+    _m.round(4).to_csv(OUT_26D_FALL_STEP_WINDOW, index=False)
+    saved(OUT_26D_FALL_STEP_WINDOW)
+    plot_step_order_map(_m, OUT_26D_FALL_STEP_MAP)
+    saved(OUT_26D_FALL_STEP_MAP)
+    _dm = _m[_m["step"] & (_m["step_size_mm"] < 0)].assign(months=lambda x: (x["step_date_decimal"] - 2009.0) * 12.0)
+    _es, _em = loo_linear(_dm, "months")
+    rpt.add("fall_step_window_loo_surface_months", _es, unit="months", note="median left-out error of the step-month "
+            "surface (Paper 1 Section 3.9 test), wells that step down")
+    rpt.add("fall_step_window_loo_mean_months", _em, unit="months", note="median left-out error of the mean step month")
+    _dn = _m[_m["step"] & (_m["step_size_mm"] < 0)]
+    nw_ = (f"every well read through {FALL_STEP_FIT_WINDOW[0][:7]}..{FALL_STEP_FIT_WINDOW[1][:7]} ({FALL_STEP_MIN_SIDE}+ "
+           f"readings either side of the search window {FALL_STEP_SEARCH_WINDOW[0][:7]}..{FALL_STEP_SEARCH_WINDOW[1][:7]}); "
+           "Script 25's step model, AIC and BIC both by 2.0 (26d_fall_2009_step_window.csv)")
+    rpt.add("fall_step_window_n_wells", len(_m), unit="wells", note=nw_)
+    rpt.add("fall_step_window_n_down", len(_dn), unit="wells", note="a preferred downward step; " + nw_)
+    if len(_dn):
+        _r, _p = stats.spearmanr(_dn["dist_lake_m"], _dn["step_date_decimal"], nan_policy="omit")
+        rpt.add("fall_step_window_lake_rho", float(_r), unit="", note="Spearman, step date against distance from the lake; " + nw_)
+        rpt.add("fall_step_window_lake_p", float(_p), unit="", note="its p; " + nw_)
+        rpt.add("fall_step_window_first_month", str(_dn.sort_values("step_date_decimal")["step_date"].iloc[0]), unit="date",
+                note="earliest: " + ", ".join(_dn.loc[_dn["step_date_decimal"] == _dn["step_date_decimal"].min(), "well"].str.upper()))
+        rpt.add("fall_step_window_last_month", str(_dn.sort_values("step_date_decimal")["step_date"].iloc[-1]), unit="date",
+                note="latest: " + ", ".join(_dn.loc[_dn["step_date_decimal"] == _dn["step_date_decimal"].max(), "well"].str.upper()))
+        result("2009 step, every well read", f"{len(_dn)} of {len(_m)} stepped down; date against distance from the lake "
+               f"rho {_r:+.2f} (p {_p:.4f})")
+    _sens = windowed_steps(_wc, _cwb, search=FALL_STEP_SENS_SEARCH, min_side=FALL_STEP_SENS_MIN_SIDE)
+    _cmp = _m[["well", "step_date"]].merge(_sens[["well", "step_date"]], on="well", suffixes=("", "_sens"))
+    rpt.add("fall_step_window_sens_n_wells", len(_cmp), unit="wells",
+            note=f"wells in both runs: the search from {FALL_STEP_SEARCH_WINDOW[0][:7]} and from {FALL_STEP_SENS_SEARCH[0][:7]}")
+    rpt.add("fall_step_window_sens_n_moved", int((_cmp["step_date"] != _cmp["step_date_sens"]).sum()), unit="wells",
+            note="of those, wells whose step month changes when the search opens six months earlier: "
+                 + ", ".join(_cmp.loc[_cmp["step_date"] != _cmp["step_date_sens"], "well"].str.upper()))
+    # 1.9.0: the winter-peak shortfall, every well read in the base winters
+    wp = winter_peaks(_wc)
+    wp = wp.merge(L[["E", "N"]].reset_index().rename(columns={"w": "well"}), on="well", how="left")
+    wp = wp.merge(_cs.assign(well=_cs["Name_Original"].astype(str).str.lower().str.replace(" ", ""))[["well", "Cluster"]],
+                  on="well", how="left")
+    wp["dist_lake_m"] = [lake.distance(Point(float(e), float(n_))) if pd.notna(e) else np.nan
+                         for e, n_ in zip(wp["E"], wp["N"])]
+    _wbm = (pd.to_numeric(_cl["P_m"], errors="coerce") - pd.to_numeric(_cl["PET"], errors="coerce")) * 1000.0
+    winter_wb = {y: float(_wbm.loc[f"{y - 1}-10-01":f"{y}-03-31"].sum()) for y in set(FALL_WINTER_BASE) | set(FALL_WINTER_SHOW)}
+    wp.round(4).to_csv(OUT_26D_FALL_WINTER_PEAKS, index=False)
+    saved(OUT_26D_FALL_WINTER_PEAKS)
+    plot_winter_shortfall_map(wp, winter_wb, lake, OUT_26D_FALL_WINTER_MAP)
+    saved(OUT_26D_FALL_WINTER_MAP)
+    nwp = (f"winter peak (Dec-Apr max, {FALL_WINTER_MIN_READ}+ readings) minus the well's mean peak of winters "
+           f"{FALL_WINTER_BASE} (2+ of them); 26d_fall_winter_peaks.csv")
+    rpt.add("fall_winter_n_wells", len(wp), unit="wells", note="wells read in the base winters; " + nwp)
+    for y in sorted(set(FALL_WINTER_BASE) | set(FALL_WINTER_SHOW)):
+        rpt.add(f"fall_winter_wb_{y}_mm", winter_wb[y], unit="mm", note=f"October {y - 1} to March {y} P - PET, RAF Valley")
+    rpt.add("fall_winter_wb_base_mean_mm", float(np.mean([winter_wb[y] for y in FALL_WINTER_BASE])), unit="mm",
+            note=f"mean October-March P - PET of winters {FALL_WINTER_BASE}")
+    _grp = wp["Cluster"].map(lambda c: GROUP_KEY.get(int(c), "ext") if pd.notna(c) else "ext")
+    for y in FALL_WINTER_SHOW:
+        col = f"shortfall_{y}_m"
+        rpt.add(f"fall_winter_{y}_median_m", float(wp[col].median()), unit="m", note=f"median shortfall, all wells; " + nwp)
+        for gk, g in wp.groupby(_grp):
+            if g[col].notna().any():
+                rpt.add(f"fall_winter_{y}_{gk}_median_m", float(g[col].median()), unit="m",
+                        note=f"median shortfall, group {gk} ({int(g[col].notna().sum())} wells); " + nwp)
+                rpt.add(f"fall_winter_{y}_{gk}_min_m", float(g[col].min()), unit="m",
+                        note=f"largest shortfall, group {gk}; " + nwp)
+                rpt.add(f"fall_winter_{y}_{gk}_max_m", float(g[col].max()), unit="m",
+                        note=f"smallest shortfall (or largest excess), group {gk}; " + nwp)
+        for _st in ("dry", "unread"):
+            _ws = wp.loc[wp[f"status_{y}"] == _st, "well"].str.upper()
+            rpt.add(f"fall_winter_{y}_n_{_st}", len(_ws), unit="wells",
+                    note=f"wells read in the base winters that were {_st} in winter {y - 1}/{str(y)[2:]}: "
+                         + (", ".join(_ws) or "none") + "; " + nwp)
+        _es, _em = loo_linear(wp, col)
+        rpt.add(f"fall_winter_{y}_loo_surface_m", _es, unit="m",
+                note="median left-out error of the linear surface (Paper 1 Section 3.9 test); " + nwp)
+        rpt.add(f"fall_winter_{y}_loo_mean_m", _em, unit="m", note="median left-out error of the network mean; " + nwp)
+        ok = wp[[col, "dist_lake_m"]].dropna()
+        _rl, _pl = stats.spearmanr(ok["dist_lake_m"], ok[col])
+        rpt.add(f"fall_winter_{y}_lake_rho", float(_rl), unit="", note="Spearman, shortfall against distance from the lake; " + nwp)
+        rpt.add(f"fall_winter_{y}_lake_p", float(_pl), unit="", note="its p; " + nwp)
+    # 1.9.0: the ridge that feeds the warren (outside the lake's catchment) against the plantation edge
+    ridge, cat, rfeed = ridge_feed(lake)
+    _feats = _safe_read_kml(paths.DATA_KML_FEATURES).set_crs(epsg=4326, allow_override=True).to_crs("EPSG:27700")
+    forest = _feats[_feats.get("Name", pd.Series("", index=_feats.index)).fillna("") == "Forest"].geometry.union_all()
+    wp["d_ridge_feed_m"] = [rfeed.distance(Point(float(e), float(n_))) for e, n_ in zip(wp["E"], wp["N"])]
+    wp["d_forest_edge_m"] = [(-1.0 if forest.contains(Point(float(e), float(n_))) else 1.0)
+                             * forest.exterior.distance(Point(float(e), float(n_))) for e, n_ in zip(wp["E"], wp["N"])]
+    wp["in_lake_catchment"] = [bool(cat.contains(Point(float(e), float(n_)))) for e, n_ in zip(wp["E"], wp["N"])]
+    wp[["well", "E", "N", "Cluster", "d_ridge_feed_m", "d_forest_edge_m", "in_lake_catchment", "dist_lake_m"]
+       + [f"shortfall_{y}_m" for y in FALL_WINTER_SHOW]].round(4).to_csv(OUT_26D_FALL_RIDGE_WELLS, index=False)
+    saved(OUT_26D_FALL_RIDGE_WELLS)
+    nrg = (f"ridge = project DEM at or above {FALL_RIDGE_CONTOUR_M:g} m; the lake's surface catchment traced by priority-flood "
+           f"and D8 on the Welsh LiDAR 2020-22 at {FALL_CATCH_CELL_M:g} m (data/geo/lidar_wg_2020_22_10m.tif); "
+           "26d_fall_ridge_distances.csv")
+    rpt.add("fall_ridge_area_ha", ridge.area / 1e4, unit="ha", note=nrg)
+    rpt.add("fall_lake_catchment_ha", cat.area / 1e4, unit="ha", note=nrg)
+    rpt.add("fall_ridge_in_catchment_ha", ridge.intersection(cat).area / 1e4, unit="ha", note="ridge draining to the lake; " + nrg)
+    rpt.add("fall_lake_catchment_wells", int(wp["in_lake_catchment"].sum()), unit="wells",
+            note="wells inside the lake's catchment: " + ", ".join(wp.loc[wp["in_lake_catchment"], "well"].str.upper()))
+    _rr, _ = stats.spearmanr(wp["d_ridge_feed_m"], wp["d_forest_edge_m"])
+    rpt.add("fall_ridge_forest_dist_rho", float(_rr), unit="", note="Spearman between the two distances; " + nrg)
+    for y in FALL_WINTER_SHOW:
+        col = f"shortfall_{y}_m"
+        x = wp.copy()
+        x[col] = x[col].fillna(x[f"shortfall_{y}_bound_m"])   # a dry well enters by its bound
+        x = x.dropna(subset=[col, "d_ridge_feed_m", "d_forest_edge_m"])
+        for nm, v in (("ridge", "d_ridge_feed_m"), ("forest", "d_forest_edge_m")):
+            r_, p_ = stats.spearmanr(x[v], x[col])
+            rpt.add(f"fall_winter_{y}_{nm}_rho", float(r_), unit="", note=f"Spearman, shortfall against {v} ({len(x)} wells, dry wells by their bound); " + nrg)
+            rpt.add(f"fall_winter_{y}_{nm}_p", float(p_), unit="", note="its p")
+        for nm, a, b in (("ridge_given_forest", "d_ridge_feed_m", "d_forest_edge_m"),
+                         ("forest_given_ridge", "d_forest_edge_m", "d_ridge_feed_m")):
+            r_, p_ = _partial_rank(x, a, b, col)
+            rpt.add(f"fall_winter_{y}_{nm}_partial", r_, unit="", note=f"partial Spearman, {a} with {b} held fixed; " + nrg)
+            rpt.add(f"fall_winter_{y}_{nm}_partial_p", p_, unit="", note="its p")
+    plot_ridge_map(wp, ridge, cat, rfeed, forest, lake, OUT_26D_FALL_RIDGE_MAP)
+    saved(OUT_26D_FALL_RIDGE_MAP)
+    result("2009 fall by winter", "; ".join(f"{y - 1}/{str(y)[2:]} median {wp[f'shortfall_{y}_m'].median():+.2f} m"
+                                          for y in FALL_WINTER_SHOW))
     s_ = so.dropna(subset=["dist_lake_m", "step_date_decimal"])
     r_d, p_d = stats.spearmanr(s_["dist_lake_m"], s_["step_date_decimal"])
     r_s, p_s = stats.spearmanr(s_["dist_lake_m"], s_["step_size_mm"])

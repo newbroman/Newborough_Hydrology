@@ -14,8 +14,8 @@ Outputs (final — outputs/02_clustering/):
     02_02_validation_plots.png
 """
 
-__version__ = "1.26.0"  # 2026-11-29 (D-352; Martin: "I approve D-352"): the boundary wells are those whose consensus margin lies below the largest gap in the sorted margins (boundary_gap(), searched at or below config.BOUNDARY_GAP_BELOW_QUANTILE); no cutoff is typed; boundary_gap_lo / _hi replace boundary_margin; the core/weak tiers leave the membership map (member or boundary). Was "1.25.0"  # 2026-11-28 (Martin: "Redraw figure 5 markers on the consensus margin, and add the spaghetti plot to paper 1"; BOUNDARY_MARGIN 0.40): new 02_17_membership_margin_map.png, every well marked core / weak / boundary by its consensus margin, edge wells ringed (Paper 1 Figure 5); the spaghetti figure states its own window and quantity, and draws boundary wells dashed (Paper 1 Figure 7, beside 02_03 as Figure 6); _water_balance_panel_series() is 02_03 panel (a)'s series, moved into a function, unchanged. Was "1.24.0"  # 2026-11-27 (D-349 A11): 02_13 and the cluster_mean_level rows carry the group labels (C3o, C3f) and count In_Cluster_Level members. Was "1.23.0"  # 2026-11-27 (D-349): the Edge flag (50 m from the clearfell or broadleaf restock) and its rule for mixed clusters; consensus-placed wells are boundary wells; silhouette key named for the chosen k. Was "1.22.0"  # 2026-11-27 (D-348): k = 4 (pipeline_params), anchors for four clusters, membership by bootstrap consensus, the Boundary flag, land cover and the cluster-level groups (C3o, C3f), the k = 7 sub-group. Was "1.21.0"  # 2026-11-27: Ward on sqrt(2(1 - r)), the Euclidean distance between standardized series, not 1 - r (Fable review; Martin: "decide after a full test"). Was "1.20.0"  # Hollingham (2026) — 2026-11-26 (D-347): the partition and every diagnostic is
-#   formed on config.RECORD_FIT_START onward (January 2010); the C3 anchor is ceh10 (nw1 joins C2 on that record);
+__version__ = "1.27.0"  # 2026-11-29 (Martin's Paper 1 notes on the v18 page): the period split places each half by bootstrap consensus, as the 2010-2025 partition is (raw Ward cut kept beside it; new keys cluster_period_ari_*_full_ward, cluster_period_n_moved_*[_boundary]); the dendrogram colours by Ward's cut and stars consensus-placed wells (D9); 02_03 panel (b) draws from the first reading with a line at the 2010 start; boundary wells in the spaghetti figure are drawn dark and dashed. Was "1.26.0"  # 2026-11-29 (D-352; Martin: "I approve D-352"): the boundary wells are those whose consensus margin lies below the largest gap in the sorted margins (boundary_gap(), searched at or below config.BOUNDARY_GAP_BELOW_QUANTILE); no cutoff is typed; boundary_gap_lo / _hi replace boundary_margin; the core/weak tiers leave the membership map (member or boundary). Was "1.25.0"  # 2026-11-28 (Martin: "Redraw figure 5 markers on the consensus margin, and add the spaghetti plot to paper 1"; BOUNDARY_MARGIN 0.40): new 02_17_membership_margin_map.png, every well marked core / weak / boundary by its consensus margin, edge wells ringed (Paper 1 Figure 5); the spaghetti figure states its own window and quantity, and draws boundary wells dashed (Paper 1 Figure 7, beside 02_03 as Figure 6); _water_balance_panel_series() is 02_03 panel (a)'s series, moved into a function, unchanged. Was "1.24.0"  # 2026-11-27 (D-349 A11): 02_13 and the cluster_mean_level rows carry the group labels (C3o, C3f) and count In_Cluster_Level members. Was "1.23.0"  # 2026-11-27 (D-349): the Edge flag (50 m from the clearfell or broadleaf restock) and its rule for mixed clusters; consensus-placed wells are boundary wells; silhouette key named for the chosen k. Was "1.22.0"  # 2026-11-27 (D-348): k = 4 (pipeline_params), anchors for four clusters, membership by bootstrap consensus, the Boundary flag, land cover and the cluster-level groups (C3o, C3f), the k = 7 sub-group. Was "1.21.0"  # 2026-11-27: Ward on sqrt(2(1 - r)), the Euclidean distance between standardized series, not 1 - r (Fable review; Martin: "decide after a full test"). Was "1.20.0"  # Hollingham (2026) — 2026-11-26 (D-347): the partition and every diagnostic is
+#   formed on config.RECORD_FIT_START onward (January 2010); the C3 anchor was ceh10 then (ceh18 and ceh4 since D-348; nw1 joins C2 on that record);
 #   C3 is named Western Dune (config). The period split now reads 2010-17 against 2018-26.
 # 1.19.0  # Hollingham (2026) — 2026-11-25 (D-343; Martin: "I want to see the pre 2018 cluster results and
 #   map"; "I think we need to include the new clustering results in paper 1"). The period split gains a per-cluster
@@ -925,7 +925,9 @@ def plot_period_split_map(rows: pd.DataFrame, out_path) -> None:
         return [("#9a9a9a" if r[f"{h}_group_raw"] in mixed else CLUSTER_COLOURS.get(int(c), "#777777"))
                 for (_, r), c in zip(m.iterrows(), lab)]
     split = pd.Timestamp(MODEL_AB_SPLIT_DATE)
-    panels = [("(a) Full record", [CLUSTER_COLOURS.get(int(c), "#777777") for c in m["full_cluster"]], None),
+    from utils.config import RECORD_FIT_START
+    _w0 = pd.Timestamp(RECORD_FIT_START)   # 1.27.0: "(a) Full record" read as from 2005 (Martin, 2026-11-29)
+    panels = [(f"(a) From {_w0:%B %Y}", [CLUSTER_COLOURS.get(int(c), "#777777") for c in m["full_cluster"]], None),
               (f"(b) Before {split:%B %Y}", colour_of("pre"), "pre"),
               (f"(c) From {split:%B %Y}", colour_of("post"), "post")]
     fig, axes = plt.subplots(1, 3, figsize=(11, 4.6), sharex=True, sharey=True)
@@ -945,7 +947,7 @@ def plot_period_split_map(rows: pd.DataFrame, out_path) -> None:
                for c in sorted(CLUSTER_LABELS) if c in CLUSTER_COLOURS]
     handles += [Line2D([], [], marker="o", ls="", mfc="#9a9a9a", mec="white", ms=8, label="mixed group"),
                 Line2D([], [], marker="o", ls="", mfc="white", mec="black", mew=1.5, ms=8,
-                       label="outside its full-record cluster")]
+                       label=f"outside its cluster in (a)")]
     fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False)
     plt.tight_layout(rect=(0, 0.09, 1, 1))
     render_figure(fig, out_path, facecolor="white")
@@ -1017,10 +1019,12 @@ def plot_membership_margin_map(cluster_df: pd.DataFrame, out_path) -> None:
     plt.close(fig)
 
 
-def period_split_stability(wells_ref: pd.DataFrame, full_labels: pd.Series, k: int) -> tuple[pd.DataFrame, dict]:
+def period_split_stability(wells_ref: pd.DataFrame, full_labels: pd.Series, k: int,
+                           full_boundary: pd.Series | None = None) -> tuple[pd.DataFrame, dict]:
     """Cluster the record before and after MODEL_AB_SPLIT_DATE separately and compare the partitions.
 
-    The same method as the main partition (Ward's on 1 - r, k clusters), run on each half of the record alone:
+    The same method as the main partition (Ward's on sqrt(2(1 - r)), k clusters, then placement by bootstrap
+    consensus, D-348 (3); the consensus step since 1.27.0), run on each half of the record alone:
     'pre' is every month before MODEL_AB_SPLIT_DATE (to December 2017, the clearfell month), 'post' every month
     from it. A well enters a half only with two full seasonal cycles there (2 x CLUSTER_MONTH_BLOCK_MONTHS
     months). Agreement is the adjusted Rand index (label-free): each half against the full-record partition, and
@@ -1039,18 +1043,32 @@ def period_split_stability(wells_ref: pd.DataFrame, full_labels: pd.Series, k: i
         d = d[keep]
         n_months[h] = int(len(d.index))
         _, sq = _correlation_distance(d)
-        raw = pd.Series(fcluster(linkage(squareform(sq, checks=False), method="ward"), t=k, criterion="maxclust"),
-                        index=d.columns)
+        ward = fcluster(linkage(squareform(sq, checks=False), method="ward"), t=k, criterion="maxclust")
+        # 1.27.0 (Martin, 2026-11-29: "wells that are in c2 in the full record and c3 in both halves. that cant be
+        # right"): the full-record partition is Ward's cut placed by bootstrap consensus (D-348 (3)), so each half is
+        # placed the same way. Before 1.27.0 the halves were the raw Ward cut, and wells that correlate more with C2
+        # than with C3 in both halves (D9, D38, T41A) were read as having moved.
+        cons = consensus_membership(d, ward, k)
+        raw = pd.Series(cons["Cluster"].values, index=d.columns)
         ct = pd.crosstab(full_labels.reindex(raw.index), raw)
         r_idx, c_idx = linear_sum_assignment(-ct.values)
         to_canon = {ct.columns[c]: ct.index[r] for r, c in zip(r_idx, c_idx)}
         labels[h] = raw.map(lambda v: to_canon.get(v, np.nan))
         labels[h + "_raw"] = raw
+        ctw = pd.crosstab(full_labels.reindex(d.columns), ward)
+        rw, cw = linear_sum_assignment(-ctw.values)
+        to_w = {ctw.columns[c]: ctw.index[r] for r, c in zip(rw, cw)}
+        labels[h + "_ward"] = pd.Series(ward, index=d.columns).map(lambda v: to_w.get(v, np.nan))
+        labels[h + "_margin"] = cons["Consensus_Margin"]
     rows = pd.DataFrame({"well": full_labels.index, "full_cluster": full_labels.values})
+    if full_boundary is not None:
+        rows["full_boundary"] = rows["well"].map(full_boundary).astype(bool)
     for h in ("pre", "post"):
         rows[f"{h}_cluster"] = rows["well"].map(labels[h])
         rows[f"{h}_group_raw"] = rows["well"].map(labels[h + "_raw"])
         rows[f"same_{h}"] = rows[f"{h}_cluster"] == rows["full_cluster"]
+        rows[f"{h}_ward_cluster"] = rows["well"].map(labels[h + "_ward"])
+        rows[f"{h}_margin"] = rows["well"].map(labels[h + "_margin"])
     stats = {}
     for h in ("pre", "post"):
         w = labels[h + "_raw"].index
@@ -1058,11 +1076,21 @@ def period_split_stability(wells_ref: pd.DataFrame, full_labels: pd.Series, k: i
         stats[f"n_wells_{h}"] = int(len(w))
         stats[f"n_months_{h}"] = n_months[h]
         stats[f"same_share_{h}"] = float(rows.loc[rows["well"].isin(w), f"same_{h}"].mean())
+        stats[f"ari_{h}_full_ward"] = float(adjusted_rand_score(full_labels.reindex(w).values,
+                                                                labels[h + "_ward"].reindex(w).values))
+        mv = rows[rows["well"].isin(w) & ~rows[f"same_{h}"]]
+        stats[f"n_moved_{h}"] = int(len(mv))
+        if full_boundary is not None:
+            stats[f"n_moved_{h}_boundary"] = int(mv["full_boundary"].sum())
     both = labels["pre_raw"].index.intersection(labels["post_raw"].index)
     a_, b_ = labels["pre_raw"].reindex(both).values, labels["post_raw"].reindex(both).values
     ari = float(adjusted_rand_score(a_, b_))
     rng = np.random.default_rng(CLUSTER_BOOT_SEED)
     null = np.array([adjusted_rand_score(a_, rng.permutation(b_)) for _ in range(CLUSTER_BOOT_N)])
+    # 1.27.0: the halves' raw Ward cuts against each other, the like-for-like comparison with the random-halves null
+    # (split_half_ari, which forms each half by Ward's cut alone)
+    stats["ari_pre_post_ward"] = float(adjusted_rand_score(labels["pre_ward"].reindex(both).values,
+                                                           labels["post_ward"].reindex(both).values))
     stats.update(ari_pre_post=ari, ari_pre_post_p=float((1 + (null >= ari).sum()) / (1 + len(null))),
                  n_wells_both=int(len(both)),
                  same_share_both=float((rows.set_index("well").reindex(both)[["same_pre", "same_post"]].all(axis=1)).mean()))
@@ -1522,6 +1550,10 @@ def make_cluster_hydrograph_wb_figure() -> pd.DataFrame:
         if available:
             regional[f"C{cid}"] = wells_all[available].mean(axis=1)
 
+    # 1.27.0 (Martin, 2026-11-29: "we should show the well records from 2005 - we just need to add a line to indicate
+    # the 2010 start of the clustering"): panel (b) draws every month from the first reading to the window's end,
+    # with a line at CLUSTER_HYDRO_WINDOW_START; the returned frame, and the means quoted from it, keep the window.
+    regional_plot = regional.loc[regional.index <= CLUSTER_HYDRO_WINDOW_END].dropna(how="all")
     regional = regional.loc[
         (regional.index >= CLUSTER_HYDRO_WINDOW_START)
         & (regional.index <= CLUSTER_HYDRO_WINDOW_END)
@@ -1584,8 +1616,8 @@ def make_cluster_hydrograph_wb_figure() -> pd.DataFrame:
     # the figure remains correct if the partition changes.
     for cid in sorted(int(c[1:]) for c in regional.columns if c.startswith("C")):
         ax_h.plot(
-            regional.index,
-            regional[f"C{cid}"].values,
+            regional_plot.index,
+            regional_plot[f"C{cid}"].values,
             color=CLUSTER_COLOURS[cid],
             label=GROUP_LABELS[cid],
             lw=LW.get(cid, 1.6),
@@ -1594,6 +1626,11 @@ def make_cluster_hydrograph_wb_figure() -> pd.DataFrame:
         )
 
     ax_h.axhline(0, color="black", lw=0.7, ls=":", alpha=0.35)
+    _w0 = pd.Timestamp(CLUSTER_HYDRO_WINDOW_START)
+    for _a in (ax_wb, ax_h):
+        _a.axvline(_w0, color="black", lw=1.1, ls="-", alpha=0.7, zorder=6)
+    ax_h.annotate(f"clustering and model fits from {_w0:%B %Y}", xy=(_w0, 1.0), xycoords=("data", "axes fraction"),
+                  xytext=(5, -4), textcoords="offset points", ha="left", va="top", fontsize=8.5)
     ax_h.set_ylabel("Water level (m, below ground)", fontsize=9)
     ax_h.set_xlabel("Date", fontsize=9)
     ax_h.yaxis.set_major_locator(ticker.MultipleLocator(0.25))
@@ -1761,8 +1798,14 @@ def make_cluster_spaghetti_figure() -> None:
         cm = wells_all[_lvl].mean(axis=1)
         _bnd = set(cluster_df_local.loc[cluster_df_local["Boundary"].astype(bool), "Name_Original"].astype(str))
         for wl in avail:   # 1.25.0: boundary wells dashed
-            ax.plot(wells_all.index, wells_all[wl].values, color=CLUSTER_COLOURS[cid], lw=0.6, alpha=0.45, zorder=2,
-                    ls=(0, (3, 2)) if wl in _bnd else "-")
+            # 1.27.0 (Martin, 2026-11-29: "I cant see any dashed lines here"): at 0.6 pt and 45 % opacity under the
+            # other wells a dash did not show. A boundary well is drawn dark, heavier, on top, with a longer dash.
+            if wl in _bnd:
+                ax.plot(wells_all.index, wells_all[wl].values, color="#222222", lw=1.0, alpha=0.9, zorder=4,
+                        ls=(0, (5, 3)))
+            else:
+                ax.plot(wells_all.index, wells_all[wl].values, color=CLUSTER_COLOURS[cid], lw=0.6, alpha=0.45,
+                        zorder=2)
         ax.plot(wells_all.index, cm.values,
                 color=CLUSTER_COLOURS[cid], lw=2.2, alpha=0.98, zorder=5)
         n_wells += len(avail)
@@ -1803,7 +1846,7 @@ def make_cluster_spaghetti_figure() -> None:
     fig.suptitle(
         f"Per-well water level by cluster \u2014 {n_wells} reference "
         f"wells, {_w0:%b %Y} \u2013 {_w1:%b %Y}\n"
-        "(thin = individual wells, dashed = boundary wells, bold = mean of the cluster-level wells)",
+        "(thin = individual wells, dark dashed = boundary wells, bold = mean of the cluster-level wells)",
         fontsize=11.5, y=0.995)
     for a_ in axes[:-1]:
         a_.tick_params(labelbottom=False)
@@ -2259,7 +2302,8 @@ if __name__ == "__main__":
     step(f"Saved cluster stats: {INT_CLUSTER_STATS.name}")
     # 1.18.0: does the partition hold either side of MODEL_AB_SPLIT_DATE (the December 2017 clearfell)?
     _full = pd.Series(sub_clusters, index=wells_ref.columns)
-    _ps_rows, _ps = period_split_stability(wells_ref, _full, WARDS_K)
+    _ps_rows, _ps = period_split_stability(wells_ref, _full, WARDS_K,
+                                           pd.Series(_cons["Boundary"].values, index=wells_ref.columns))
     _ps_rows.to_csv(OUT_02_PERIOD_SPLIT, index=False)
     _ps_by = period_split_by_cluster(_ps_rows)   # 1.19.0
     _ps_by.to_csv(OUT_02_PERIOD_SPLIT_BY_CLUSTER, index=False)
@@ -2299,6 +2343,17 @@ if __name__ == "__main__":
            note="wells carried by both halves")
     rr.add("cluster_period_same_share_both", _ps["same_share_both"], unit="fraction", era=_per,
            note="share of the wells both halves carry that sit in their full-record cluster in both")
+    rr.add("cluster_period_ari_pre_post_ward", _ps["ari_pre_post_ward"], unit="", era=_per,
+           note="ARI between the two halves' raw Ward cuts (before consensus placement): the like-for-like comparison "
+                "with cluster_splithalf_ari_p05/_p95, whose random halves are formed by Ward's cut alone")
+    for _h in ("pre", "post"):   # 1.27.0: the raw Ward cut beside the consensus placement, and who moved
+        rr.add(f"cluster_period_ari_{_h}_full_ward", _ps[f"ari_{_h}_full_ward"], unit="", era=_per,
+               note=f"ARI of the {_h}-split half's raw Ward cut (before consensus placement) against the 2010-2025 "
+                    "partition; for comparison only, the reported halves are placed by consensus as the whole is")
+        rr.add(f"cluster_period_n_moved_{_h}", _ps[f"n_moved_{_h}"], unit="count", era=_per,
+               note=f"wells the {_h}-split partition places outside their 2010-2025 cluster")
+        rr.add(f"cluster_period_n_moved_{_h}_boundary", _ps[f"n_moved_{_h}_boundary"], unit="count", era=_per,
+               note=f"of those, boundary wells on the 2010-2025 record (D-352)")
     # 1.22.0 (D-348): Script 02's own numbers describe the hydrogeological clusters; the groups are counted beside them
     _hyd = cluster_df.assign(Group=cluster_df["Cluster"], Cluster=cluster_df["Hydro_Cluster"])
     add_cluster_geography_numbers(rr, _hyd)
@@ -2335,22 +2390,54 @@ if __name__ == "__main__":
 
     _clr = CLUSTER_COLOURS_BW if BW_MODE else CLUSTER_COLOURS
 
+    # 1.27.0: every link takes the colour of Ward's cluster when all the leaves under it share one, grey above.
+    # Before, color_threshold=Z[-WARDS_K, 2] (the merge INSIDE a cluster that takes k + 1 to k) left that cluster's top
+    # link grey, and scipy's own palette coloured the internal links (orange, red, purple, brown) under the overlay.
+    _n = len(wells_ref.columns)
+    _wc = {normalize_well_name(r["Name_Original"]): int(r["Ward_Cluster"]) for _, r in cluster_df.iterrows()}
+    _leaf_c = [_wc.get(normalize_well_name(c)) for c in wells_ref.columns]
+    _link_c = {}
+    for _i, (_a, _b) in enumerate(Z[:, :2].astype(int)):
+        _ca = _leaf_c[_a] if _a < _n else _link_c[_a]
+        _cb = _leaf_c[_b] if _b < _n else _link_c[_b]
+        _link_c[_n + _i] = _ca if (_ca == _cb and _ca is not None) else None
     dendro = dendrogram(
         Z, labels=wells_ref.columns, leaf_rotation=90.0, leaf_font_size=8.0,
-        color_threshold=Z[-WARDS_K, 2], above_threshold_color="#BBBBBB",
+        link_color_func=lambda i: _clr.get(_link_c.get(i), "#BBBBBB"),
         ax=ax,
     )
-    label_to_cluster = {}
+    # 1.27.0 (Martin, 2026-11-29: "why is D9 green in the dendrogram? the c2 label is in the wrong place"): the tree is
+    # Ward's, so its branches, leaves and cluster labels follow Ward's cut. A well that consensus places in another
+    # cluster (D-348 (3)) is starred and its name takes the colour of the cluster it is placed in. Before 1.27.0 every
+    # leaf took its consensus colour, so D9 (Ward C3, placed in C2) drew green on a C3 branch and stretched C2's span,
+    # which moved the C2 label onto a C3 merge.
+    label_to_cluster, placed_in = {}, {}
     for _, row in cluster_df.iterrows():
-        label_to_cluster[normalize_well_name(row["Name_Original"])] = int(row["Hydro_Cluster"])
+        _k = normalize_well_name(row["Name_Original"])
+        label_to_cluster[_k] = int(row["Ward_Cluster"])
+        if int(row["Ward_Cluster"]) != int(row["Hydro_Cluster"]):
+            placed_in[_k] = int(row["Hydro_Cluster"])
 
-    # Colour tick labels by cluster
-    for tick in ax.get_xmajorticklabels():
-        cid = label_to_cluster.get(normalize_well_name(tick.get_text()))
+    # Colour tick labels by cluster; star a consensus-placed well and colour it by the cluster it is placed in
+    _ticks = ax.get_xmajorticklabels()
+    for tick in _ticks:
+        _k = normalize_well_name(tick.get_text())
+        cid = placed_in.get(_k, label_to_cluster.get(_k))
+        if _k in placed_in:
+            tick.set_text(tick.get_text() + "*")
+            tick.set_fontweight("bold")
         if cid in _clr:
             tick.set_color(_clr[cid])
             if BW_MODE:
                 tick.set_fontweight("bold")
+    ax.set_xticks(ax.get_xticks(), [t.get_text() for t in _ticks])
+    for tick, _old in zip(ax.get_xmajorticklabels(), _ticks):
+        tick.set_color(_old.get_color()); tick.set_fontweight(_old.get_fontweight())
+        tick.set_rotation(90); tick.set_fontsize(8)
+    if placed_in:
+        ax.text(0.01, 0.98, "* placed by bootstrap consensus in " + ", ".join(
+            f"C{c} ({w.upper()})" for w, c in sorted(placed_in.items())) + ";\n  its branch shows Ward's cut",
+            transform=ax.transAxes, ha="left", va="top", fontsize=9)
 
     leaf_clusters = [label_to_cluster.get(normalize_well_name(lbl), None) for lbl in dendro["ivl"]]
     leaf_idx_to_cluster = {i: cid for i, cid in enumerate(leaf_clusters) if cid is not None}
@@ -2367,8 +2454,11 @@ if __name__ == "__main__":
         if BW_MODE and cid in _bw_ls:
             ax.plot(xs, ys, color=_clr.get(cid, "#BBBBBB"), zorder=2,
                     **_bw_ls[cid])
-        else:
-            ax.plot(xs, ys, color=_clr.get(cid, "#BBBBBB"), lw=2.2, zorder=2)
+    # 1.27.0: the colour comes from link_color_func; only the weight is set here (the old overlay recoloured links that
+    # touch a leaf by their leftmost leaf, and left the others in scipy's palette)
+    if not BW_MODE:
+        for _coll in ax.collections:
+            _coll.set_linewidth(2.0)
 
     # --- Cluster labels on their branch horizontal lines ---
     cluster_leaf_xs = {}

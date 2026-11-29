@@ -43,6 +43,10 @@ water_balance_et_total_over_pet,C1 (Lake Edge),,0.8339045977461774,ratio,total e
 water_balance_cap_mm_yr,C1 (Lake Edge),,669.2298960605784,mm/yr,"cap on the total evaporative loss I + ET: Penman-Monteith PET (Thornthwaite scaled by the 2010-2023 monthly ratios), plus the November-February interception at the forest groups (D-022 Note)"
 water_balance_et_total_over_cap,C1 (Lake Edge),,0.8145777938003275,ratio,"total evaporation, interception included, over the cap (D-022 Note); at most 1 is allowed"
 water_balance_et_total_bydiff_over_cap,C1 (Lake Edge),,0.8158765147497821,ratio,"total evaporation of the split taken by difference (recharge less atmospheric draw, Model B) over the cap: C4's row, whose beta_3 is not identified, is permitted but not identified when this is at most 1"
+water_balance_pet_pm_mm_yr,C1 (Lake Edge),,669.2298960605784,mm/yr,"Penman-Monteith PET over the record-fit window: Thornthwaite scaled by the 2010-2023 monthly ratios (the cap's first part, D-022 Note)"
+water_balance_winter_allowance_mm_yr,C1 (Lake Edge),,0.0,mm/yr,"the winter wet-canopy allowance: the November-February interception, added to the cap at the forest groups only (D-022 Note)"
+water_balance_et_total_bydiff_mm_yr,C1 (Lake Edge),,546.0089551642636,mm/yr,"total evaporation of the split taken by difference (recharge less atmospheric draw, Model B), mm/yr: the numerator of water_balance_et_total_bydiff_over_cap"
+water_balance_drain_floor_mm_yr,C1 (Lake Edge),,216.9388539394214,mm/yr,gross rainfall less the cap: the least drainage the cap leaves (D-022 Note)
 water_balance_partition_identified,C1 (Lake Edge),,1.0,flag,"1 = Model B identifies beta_3 (p < 0.05); 0 = it does not, and this cluster's split is not an estimate (D-349 (3): C4's row is flagged)"
 water_balance_residual_B_pct,C1 (Lake Edge),,0.15918106796503761,%,|Residual_B_m_month| / total Model B loss of 16_water_bal_table.csv
 water_balance_drain_share_pct,C2 (Dune),,45.8264220351998,%,"drainage share of the modelled loss, the headline (Model B, D-283)"
@@ -59,6 +63,10 @@ water_balance_et_total_over_pet,C2 (Dune),,0.7343657591469013,ratio,total evapor
 water_balance_cap_mm_yr,C2 (Dune),,669.2298960605784,mm/yr,"cap on the total evaporative loss I + ET: Penman-Monteith PET (Thornthwaite scaled by the 2010-2023 monthly ratios), plus the November-February interception at the forest groups (D-022 Note)"
 water_balance_et_total_over_cap,C2 (Dune),,0.7173458948963176,ratio,"total evaporation, interception included, over the cap (D-022 Note); at most 1 is allowed"
 water_balance_et_total_bydiff_over_cap,C2 (Dune),,0.7137842165167739,ratio,"total evaporation of the split taken by difference (recharge less atmospheric draw, Model B) over the cap: C4's row, whose beta_3 is not identified, is permitted but not identified when this is at most 1"
+water_balance_pet_pm_mm_yr,C2 (Dune),,669.2298960605784,mm/yr,"Penman-Monteith PET over the record-fit window: Thornthwaite scaled by the 2010-2023 monthly ratios (the cap's first part, D-022 Note)"
+water_balance_winter_allowance_mm_yr,C2 (Dune),,0.0,mm/yr,"the winter wet-canopy allowance: the November-February interception, added to the cap at the forest groups only (D-022 Note)"
+water_balance_et_total_bydiff_mm_yr,C2 (Dune),,477.685737029202,mm/yr,"total evaporation of the split taken by difference (recharge less atmospheric draw, Model B), mm/yr: the numerator of water_balance_et_total_bydiff_over_cap"
+water_balance_drain_floor_mm_yr,C2 (Dune),,216.9388539394214,mm/yr,gross rainfall less the cap: the least drainage the cap leaves (D-022 Note)
 water_balance_partition_identified,C2 (Dune),,1.0,flag,"1 = Model B identifies beta_3 (p < 0.05); 0 = it does not, and this cluster's split is not an estimate (D-349 (3): C4's row is flagged)"
 water_balance_residual_B_pct,C2 (Dune),,0.4989853091631404,%,|Residual_B_m_month| / total Model B loss of 16_water_bal_table.csv
 water_balance_drain_share_pct,"C3o (Western Dune, open)",,54.11475861196923,%,"drainage share of the modelled loss, the headline (Model B, D-283)"
@@ -75,6 +83,10 @@ water_balance_et_total_over_pet,"C3o (Western Dune, open)",,0.6220107918191168,r
 water_balance_cap_mm_yr,"C3o (Western Dune, open)",,669.2298960605784,mm/yr,"cap on the total evaporative loss I + ET: Penman-Monteith PET (Thornthwaite scaled by the 2010-2023 monthly ratios), plus the November-February interception at the forest groups (D-022 Note)"
 water_balance_et_total_over_cap,"C3o (Western Dune, open)",,0.6075948974132317,ratio,"total evaporation, interception included, over the cap (D-022 Note); at most 1 is allowed"
 water_balance_et_total_bydiff_over_cap,"C3o (Western Dune, open)",,0.6052271749550077,ratio,"total evaporation of the split taken by difference (recharge less atmospheric draw, Model B) over the cap: C4's row, whose beta_3 is not identified, is permitted but not identified when this is at most 1"
+water_balance_pet_pm_mm_yr,"C3o (Western Dune, open)",,669.2298960605784,mm/yr,"Penman-Monteith PET over the record-fit window: Thornthwaite scaled by the 2010-2023 monthly ratios (the cap's first part, D-022 Note)"
+water_balance_winter_allowance_mm_yr,"C3o (Western Dune, open)",,0.0,mm/yr,"the winter wet-canopy allowance: the November-February interception, added to the cap at the forest groups only (D-022 Note)"
+water_balance_et_total_bydiff_mm_yr,"C3o (Western Dune, open)",,405.03611938817727,mm/yr,"total evaporation of the split taken by difference (recharge less atmospheric draw, Model B), mm/yr: the numerator of water_balance_et_total_bydiff_over_cap"
+water_balance_drain_floor_mm_yr,"C3o (Western Dune, open)",,216.9388539394214,mm/yr,gross rainfall less the cap: the least drainage the cap leaves (D-022 Note)
 water_balance_partition_identified,"C3o (Western Dune, open)",,1.0,flag,"1 = Model B identifies beta_3 (p < 0.05); 0 = it does not, and this cluster's split is not an estimate (D-349 (3): C4's row is flagged)"
 water_balance_residual_B_pct,"C3o (Western Dune, open)",,0.3912121854740262,%,|Residual_B_m_month| / total Model B loss of 16_water_bal_table.csv
 water_balance_drain_share_pct,C4 (Main Forest),,25.66262416799866,%,"drainage share of the modelled loss, the headline (Model B, D-283)"
@@ -91,6 +103,10 @@ water_balance_et_total_over_pet,C4 (Main Forest),,1.0911925379783125,ratio,total
 water_balance_cap_mm_yr,C4 (Main Forest),,753.7833960605784,mm/yr,"cap on the total evaporative loss I + ET: Penman-Monteith PET (Thornthwaite scaled by the 2010-2023 monthly ratios), plus the November-February interception at the forest groups (D-022 Note)"
 water_balance_et_total_over_cap,C4 (Main Forest),,0.946338159363676,ratio,"total evaporation, interception included, over the cap (D-022 Note); at most 1 is allowed"
 water_balance_et_total_bydiff_over_cap,C4 (Main Forest),,0.9423140744478489,ratio,"total evaporation of the split taken by difference (recharge less atmospheric draw, Model B) over the cap: C4's row, whose beta_3 is not identified, is permitted but not identified when this is at most 1"
+water_balance_pet_pm_mm_yr,C4 (Main Forest),,669.2298960605784,mm/yr,"Penman-Monteith PET over the record-fit window: Thornthwaite scaled by the 2010-2023 monthly ratios (the cap's first part, D-022 Note)"
+water_balance_winter_allowance_mm_yr,C4 (Main Forest),,84.55349999999997,mm/yr,"the winter wet-canopy allowance: the November-February interception, added to the cap at the forest groups only (D-022 Note)"
+water_balance_et_total_bydiff_mm_yr,C4 (Main Forest),,710.3007031929802,mm/yr,"total evaporation of the split taken by difference (recharge less atmospheric draw, Model B), mm/yr: the numerator of water_balance_et_total_bydiff_over_cap"
+water_balance_drain_floor_mm_yr,C4 (Main Forest),,132.3853539394214,mm/yr,gross rainfall less the cap: the least drainage the cap leaves (D-022 Note)
 water_balance_partition_identified,C4 (Main Forest),,0.0,flag,"1 = Model B identifies beta_3 (p < 0.05); 0 = it does not, and this cluster's split is not an estimate (D-349 (3): C4's row is flagged)"
 water_balance_residual_B_pct,C4 (Main Forest),,0.6095589315757945,%,|Residual_B_m_month| / total Model B loss of 16_water_bal_table.csv
 water_balance_drain_share_pct,"C3f (Western Dune, forest)",,58.76763376521518,%,"drainage share of the modelled loss, the headline (Model B, D-283)"
@@ -107,5 +123,9 @@ water_balance_et_total_over_pet,"C3f (Western Dune, forest)",,0.7501314215172851
 water_balance_cap_mm_yr,"C3f (Western Dune, forest)",,753.7833960605784,mm/yr,"cap on the total evaporative loss I + ET: Penman-Monteith PET (Thornthwaite scaled by the 2010-2023 monthly ratios), plus the November-February interception at the forest groups (D-022 Note)"
 water_balance_et_total_over_cap,"C3f (Western Dune, forest)",,0.6505524589040346,ratio,"total evaporation, interception included, over the cap (D-022 Note); at most 1 is allowed"
 water_balance_et_total_bydiff_over_cap,"C3f (Western Dune, forest)",,0.6509832354527083,ratio,"total evaporation of the split taken by difference (recharge less atmospheric draw, Model B) over the cap: C4's row, whose beta_3 is not identified, is permitted but not identified when this is at most 1"
+water_balance_pet_pm_mm_yr,"C3f (Western Dune, forest)",,669.2298960605784,mm/yr,"Penman-Monteith PET over the record-fit window: Thornthwaite scaled by the 2010-2023 monthly ratios (the cap's first part, D-022 Note)"
+water_balance_winter_allowance_mm_yr,"C3f (Western Dune, forest)",,84.55349999999997,mm/yr,"the winter wet-canopy allowance: the November-February interception, added to the cap at the forest groups only (D-022 Note)"
+water_balance_et_total_bydiff_mm_yr,"C3f (Western Dune, forest)",,490.7003539980456,mm/yr,"total evaporation of the split taken by difference (recharge less atmospheric draw, Model B), mm/yr: the numerator of water_balance_et_total_bydiff_over_cap"
+water_balance_drain_floor_mm_yr,"C3f (Western Dune, forest)",,132.3853539394214,mm/yr,gross rainfall less the cap: the least drainage the cap leaves (D-022 Note)
 water_balance_partition_identified,"C3f (Western Dune, forest)",,1.0,flag,"1 = Model B identifies beta_3 (p < 0.05); 0 = it does not, and this cluster's split is not an estimate (D-349 (3): C4's row is flagged)"
 water_balance_residual_B_pct,"C3f (Western Dune, forest)",,0.1167946120153178,%,|Residual_B_m_month| / total Model B loss of 16_water_bal_table.csv

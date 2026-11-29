@@ -80,7 +80,7 @@ References:
       for water table depths. WRR 36(1), 181–188.
 """
 
-__version__ = "1.23.0"  # 2026-11-28 (D-022 Note, Martin approved): site_cap_means(); report numbers water_balance_cap_mm_yr, water_balance_et_total_over_cap and water_balance_et_total_bydiff_over_cap per group, the cap being Penman-Monteith PET plus the November-February interception at the forest groups; the C4 comment no longer gives "its total evaporation exceeds PET" as a reason for the flag. No existing value moves. Was "1.22.0"  # 2026-11-27 (D-349 (3) B1, A14): the volumetric split at the forest groups is of THROUGHFALL, rain less FOREST_INTERCEPTION: drainage = P_net*df, evaporation after interception = P_net*(1-df), total evaporation = I + P_net*(1-df). Interception sits in recharge, not in evaporation (a fit on gross rain absorbs I = F*P as (1-F)*beta_1; C3f's beta_1 is 0.751 of C3o's), so the 1.15.0 rationale (beta_2*PET carries the canopy loss) is withdrawn. Open groups are unchanged (P_net = P). Partition_identified (Model B beta_3 p < 0.05) flags the row whose split is not an estimate (C4); report numbers carry it. The rainfall note and docstring state the window: complete calendar years from RECORD_FIT_START (2010-2025), Script 00's mean_annual_rain_record_fit_window, not mean_annual_rain_well_record (2006-2025). Was "1.21.0"  # 2026-11-27 (D-348): comments name the forest groups C4 and C3f; the balance reads Script 03's cluster-level centroids, no code change. Was "1.20.0"  # Hollingham (2026) — 2026-11-26 (D-347): the water balance is computed from
+__version__ = "1.24.0"  # 2026-11-29 (Martin: "have script 16 output the [forest] evaporation figures so they can be quoted"): per group water_balance_pet_pm_mm_yr, water_balance_winter_allowance_mm_yr, water_balance_et_total_bydiff_mm_yr and water_balance_drain_floor_mm_yr (the 669 / 84 / 710 / 132 mm/yr Paper 1 and Paper M quote). Additive. Was "1.23.0"  # 2026-11-28 (D-022 Note, Martin approved): site_cap_means(); report numbers water_balance_cap_mm_yr, water_balance_et_total_over_cap and water_balance_et_total_bydiff_over_cap per group, the cap being Penman-Monteith PET plus the November-February interception at the forest groups; the C4 comment no longer gives "its total evaporation exceeds PET" as a reason for the flag. No existing value moves. Was "1.22.0"  # 2026-11-27 (D-349 (3) B1, A14): the volumetric split at the forest groups is of THROUGHFALL, rain less FOREST_INTERCEPTION: drainage = P_net*df, evaporation after interception = P_net*(1-df), total evaporation = I + P_net*(1-df). Interception sits in recharge, not in evaporation (a fit on gross rain absorbs I = F*P as (1-F)*beta_1; C3f's beta_1 is 0.751 of C3o's), so the 1.15.0 rationale (beta_2*PET carries the canopy loss) is withdrawn. Open groups are unchanged (P_net = P). Partition_identified (Model B beta_3 p < 0.05) flags the row whose split is not an estimate (C4); report numbers carry it. The rainfall note and docstring state the window: complete calendar years from RECORD_FIT_START (2010-2025), Script 00's mean_annual_rain_record_fit_window, not mean_annual_rain_well_record (2006-2025). Was "1.21.0"  # 2026-11-27 (D-348): comments name the forest groups C4 and C3f; the balance reads Script 03's cluster-level centroids, no code change. Was "1.20.0"  # Hollingham (2026) — 2026-11-26 (D-347): the water balance is computed from
 #   config.RECORD_FIT_START (January 2010), the window of the coefficients it uses.
 # 1.19.1  # Hollingham (2026) — 2026-11-24. The site-wide P and PET are the mean over COMPLETE calendar
 #   years (site_annual_means, Script 00's definition: 891 mm), not mean monthly x 12 over every reporting month, which the
@@ -1156,6 +1156,20 @@ def save_report_numbers(summary, path, recession=None, ddp=None, excluded_datum=
              (I_yr + Pn * s["et_draw_B"] / s["recharge_B"]) / _cap if s.get("recharge_B") else np.nan, "ratio",
              "total evaporation of the split taken by difference (recharge less atmospheric draw, Model B) over the "
              "cap: C4's row, whose beta_3 is not identified, is permitted but not identified when this is at most 1"),
+            # 1.24.0 (Martin, 2026-11-29: "have Script 16 output the forest evaporation figures so they can be
+            # quoted"): the cap's parts, the by-difference total in mm/yr and the drainage floor the cap leaves
+            ("water_balance_pet_pm_mm_yr", site_cap[0] if site_cap else np.nan, "mm/yr",
+             "Penman-Monteith PET over the record-fit window: Thornthwaite scaled by the 2010-2023 monthly ratios (the "
+             "cap's first part, D-022 Note)"),
+            ("water_balance_winter_allowance_mm_yr", (site_cap[1] if (site_cap and cid in FOREST_CIDS) else 0.0), "mm/yr",
+             "the winter wet-canopy allowance: the November-February interception, added to the cap at the forest "
+             "groups only (D-022 Note)"),
+            ("water_balance_et_total_bydiff_mm_yr",
+             (I_yr + Pn * s["et_draw_B"] / s["recharge_B"]) if s.get("recharge_B") else np.nan, "mm/yr",
+             "total evaporation of the split taken by difference (recharge less atmospheric draw, Model B), mm/yr: the "
+             "numerator of water_balance_et_total_bydiff_over_cap"),
+            ("water_balance_drain_floor_mm_yr", (Pn + I_yr) - _cap, "mm/yr",
+             "gross rainfall less the cap: the least drainage the cap leaves (D-022 Note)"),
             ("water_balance_partition_identified", int(pd.notna(s.get("p_b3_B")) and s["p_b3_B"] < 0.05), "flag",
              "1 = Model B identifies beta_3 (p < 0.05); 0 = it does not, and this cluster's split is not an estimate "
              "(D-349 (3): C4's row is flagged)"),

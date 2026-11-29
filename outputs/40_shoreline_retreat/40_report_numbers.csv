@@ -30,39 +30,63 @@ storm_n_events,,2004/05-2022/23,71.0,days,40_10: days with an onshore hourly mea
 storm_max_onshore_mean_kt,,2004/05-2022/23,51.0,kt,40_09: strongest onshore hourly mean of the record
 storm_gale_days_2004_05,,2004/05,22.0,days,40_09 gale_days_onshore
 storm_severe_gale_days_2004_05,,2004/05,3.0,days,40_09 severe_gale_days_onshore
+storm_max_surge_m_2004_05,,2004/05,0.9717,m,40_09 max_surge_m (Holyhead)
 storm_gale_days_2005_06,,2005/06,12.0,days,40_09 gale_days_onshore
 storm_severe_gale_days_2005_06,,2005/06,1.0,days,40_09 severe_gale_days_onshore
+storm_max_surge_m_2005_06,,2005/06,0.7194,m,40_09 max_surge_m (Holyhead)
 storm_gale_days_2006_07,,2006/07,37.0,days,40_09 gale_days_onshore
 storm_severe_gale_days_2006_07,,2006/07,7.0,days,40_09 severe_gale_days_onshore
+storm_max_surge_m_2006_07,,2006/07,1.156,m,40_09 max_surge_m (Holyhead)
 storm_gale_days_2007_08,,2007/08,15.0,days,40_09 gale_days_onshore
 storm_severe_gale_days_2007_08,,2007/08,3.0,days,40_09 severe_gale_days_onshore
+storm_max_surge_m_2007_08,,2007/08,0.8703,m,40_09 max_surge_m (Holyhead)
 storm_gale_days_2008_09,,2008/09,13.0,days,40_09 gale_days_onshore
 storm_severe_gale_days_2008_09,,2008/09,2.0,days,40_09 severe_gale_days_onshore
+storm_max_surge_m_2008_09,,2008/09,0.892,m,40_09 max_surge_m (Holyhead)
 storm_gale_days_2009_10,,2009/10,8.0,days,40_09 gale_days_onshore
 storm_severe_gale_days_2009_10,,2009/10,1.0,days,40_09 severe_gale_days_onshore
+storm_max_surge_m_2009_10,,2009/10,0.868,m,40_09 max_surge_m (Holyhead)
 storm_gale_days_2010_11,,2010/11,16.0,days,40_09 gale_days_onshore
 storm_severe_gale_days_2010_11,,2010/11,5.0,days,40_09 severe_gale_days_onshore
+storm_max_surge_m_2010_11,,2010/11,0.786,m,40_09 max_surge_m (Holyhead)
 storm_gale_days_2011_12,,2011/12,18.0,days,40_09 gale_days_onshore
 storm_severe_gale_days_2011_12,,2011/12,5.0,days,40_09 severe_gale_days_onshore
+storm_max_surge_m_2011_12,,2011/12,0.614,m,40_09 max_surge_m (Holyhead)
 storm_gale_days_2012_13,,2012/13,14.0,days,40_09 gale_days_onshore
 storm_severe_gale_days_2012_13,,2012/13,2.0,days,40_09 severe_gale_days_onshore
+storm_max_surge_m_2012_13,,2012/13,0.789,m,40_09 max_surge_m (Holyhead)
 storm_gale_days_2013_14,,2013/14,17.0,days,40_09 gale_days_onshore
 storm_severe_gale_days_2013_14,,2013/14,8.0,days,40_09 severe_gale_days_onshore
+storm_max_surge_m_2013_14,,2013/14,1.479,m,40_09 max_surge_m (Holyhead)
 storm_gale_days_2014_15,,2014/15,12.0,days,40_09 gale_days_onshore
 storm_severe_gale_days_2014_15,,2014/15,3.0,days,40_09 severe_gale_days_onshore
+storm_max_surge_m_2014_15,,2014/15,1.13,m,40_09 max_surge_m (Holyhead)
 storm_gale_days_2015_16,,2015/16,32.0,days,40_09 gale_days_onshore
 storm_severe_gale_days_2015_16,,2015/16,5.0,days,40_09 severe_gale_days_onshore
+storm_max_surge_m_2015_16,,2015/16,1.14,m,40_09 max_surge_m (Holyhead)
 storm_gale_days_2016_17,,2016/17,4.0,days,40_09 gale_days_onshore
 storm_severe_gale_days_2016_17,,2016/17,2.0,days,40_09 severe_gale_days_onshore
+storm_max_surge_m_2016_17,,2016/17,0.915,m,40_09 max_surge_m (Holyhead)
 storm_gale_days_2017_18,,2017/18,14.0,days,40_09 gale_days_onshore
 storm_severe_gale_days_2017_18,,2017/18,3.0,days,40_09 severe_gale_days_onshore
+storm_max_surge_m_2017_18,,2017/18,1.231,m,40_09 max_surge_m (Holyhead)
 storm_gale_days_2018_19,,2018/19,14.0,days,40_09 gale_days_onshore
 storm_severe_gale_days_2018_19,,2018/19,2.0,days,40_09 severe_gale_days_onshore
+storm_max_surge_m_2018_19,,2018/19,1.023,m,40_09 max_surge_m (Holyhead)
 storm_gale_days_2019_20,,2019/20,16.0,days,40_09 gale_days_onshore
 storm_severe_gale_days_2019_20,,2019/20,4.0,days,40_09 severe_gale_days_onshore
+storm_max_surge_m_2019_20,,2019/20,1.159,m,40_09 max_surge_m (Holyhead)
 storm_gale_days_2020_21,,2020/21,21.0,days,40_09 gale_days_onshore
 storm_severe_gale_days_2020_21,,2020/21,2.0,days,40_09 severe_gale_days_onshore
+storm_max_surge_m_2020_21,,2020/21,1.029,m,40_09 max_surge_m (Holyhead)
 storm_gale_days_2021_22,,2021/22,10.0,days,40_09 gale_days_onshore
 storm_severe_gale_days_2021_22,,2021/22,2.0,days,40_09 severe_gale_days_onshore
+storm_max_surge_m_2021_22,,2021/22,0.95,m,40_09 max_surge_m (Holyhead)
 storm_gale_days_2022_23,,2022/23,11.0,days,40_09 gale_days_onshore
 storm_severe_gale_days_2022_23,,2022/23,1.0,days,40_09 severe_gale_days_onshore
+storm_max_surge_m_2022_23,,2022/23,0.914,m,40_09 max_surge_m (Holyhead)
+storm_record_surge_m,,2013/14,1.479,m,40_09: the largest Holyhead surge of the record
+storm_record_surge_spring_year,,2013/14,2014.0,year,40_09: the spring after the record-surge winter
+storm_after_record_nearer_springs_at_or_above_pre,,2013/14,4.0,springs,"26d_fall_2005_09_by_year.csv, nearer half: the springs from 2014 (after the record-surge winter 2013/14) whose median departure from the 2006-09 mean is >= 0"
+storm_after_record_nearer_springs_n,,2013/14,12.0,springs,"26d_fall_2005_09_by_year.csv, nearer half: the springs from 2014 (after the record-surge winter 2013/14) whose median departure from the 2006-09 mean is >= 0"
+storm_after_record_nearer_max_departure_m,,2013/14,0.2103,m,"largest nearer-half median departure after the record-surge winter; 26d_fall_2005_09_by_year.csv, nearer half: the springs from 2014 (after the record-surge winter 2013/14) whose median departure from the 2006-09 mean is >= 0"

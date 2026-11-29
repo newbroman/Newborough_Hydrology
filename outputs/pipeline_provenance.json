@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T19:57:28",
+ "generated": "2026-11-29T20:56:49",
  "orchestrator": "2.34.0",
  "steps": {
   "00_climate_summary.py": {
@@ -1866,10 +1866,10 @@
   "run_10_clearfell.py": {
    "emitted": {
     "outputs/01_data_prep/pipeline_scenario_params.csv": "9fdd6a6ac897701a4244d06bb41497455c1aa7ad1606b7eb43bfc2fdc2d0f80a",
-    "outputs/01_data_prep/pipeline_site_observations.csv": "c7e3fa4652517fabf1317f5ebe7575b17c29e4a235c19399305c6a35da373aee",
+    "outputs/01_data_prep/pipeline_site_observations.csv": "0e82d11f0975f4b944b17f96a4af7e8fb4892e5859503afc1eb9416d19a12e75",
     "outputs/10_clearfell_baci/10_16_seasonal_step_table.csv": "d061f9a48d6460577661423cfffb7ec95da82faf1b52436b955dcac8ac7a0dcf",
     "outputs/10_clearfell_baci/10_17_robustness_table.csv": "3934271dccd1393d81cb7fd0b5a2a58e0cecd18044f94cbc42a0dcae68f8fa83",
-    "outputs/10_clearfell_baci/10_consolidated_report_numbers.csv": "29f11ba003c9fbe6e0ace700f7be73be09e74005f3b382303852e5bea8bf8175",
+    "outputs/10_clearfell_baci/10_consolidated_report_numbers.csv": "b520e590fab7fa204ab56b4a2348d6739f3e1b80e638965e0302ecdf3eabb8fe",
     "outputs/10_clearfell_baci/10a_01_ancova_comparison_table.csv": "3b15902bab37ff70886098168bd560f038661aa71fe42b2b79e54440015ffdb2",
     "outputs/10_clearfell_baci/10a_02_ancova_full_coefficients.csv": "03f103415ee8158dde0223721c284d9e14240616b2773fe80aca3aaed69eee99",
     "outputs/10_clearfell_baci/10a_02b_drift_design_equivalence.csv": "80d4506b614ecd4ed1743d5f16ad4e6f3dde32cb32360340d1bcf197e63524de",
@@ -1897,7 +1897,7 @@
     "outputs/10_clearfell_baci/10b_spatial_scrape_corrected.png": "2de9e6968f0a85d49168f3edc90978a87137c825988773f388b2d9bf371c3b18",
     "outputs/10_clearfell_baci/10b_spatial_scrape_raw.png": "6e97383bf8a8cb2da8e31c568f22ac0189cdd3b713b823485ff003cf95e1c2d0",
     "outputs/10_clearfell_baci/10b_spatial_step_data.csv": "174f1d7d73afbef8481dfe8352e0d14f7f2a17359a358b7d489c8e93d263f4c9",
-    "outputs/10_clearfell_baci/10c_report_numbers.csv": "f1c39b516aea58a82e3eeee7121d1da7d28899f81d8ae324b7ac322709a88117",
+    "outputs/10_clearfell_baci/10c_report_numbers.csv": "7934fd61d52d8d2b422af6617a93ea695bbbe6dce24c47a685c90f8bb9deba67",
     "outputs/10_clearfell_baci/10d_01_summer_minima.csv": "74f4ef99ad475fcca0c763b0ef6ce8ff0d74d87f7394793ebdb10b969015ad43",
     "outputs/10_clearfell_baci/10d_02_summer_minima_shifts.csv": "98310fb63c6be06d2445f36b6011df5d8517315d2a5061d0e8d7d23967b9fe3e",
     "outputs/10_clearfell_baci/10d_03_mixed_model_results.csv": "7e1979720a6d77a6f445520d1b884deac5e69b688ac03c3589450f0a33680b0c",
@@ -2000,8 +2000,8 @@
    "inputs_unresolved": [
     "3.geojson"
    ],
-   "seconds": 114.9,
-   "started": "2026-11-29T16:23:18",
+   "seconds": 111.3,
+   "started": "2026-11-29T20:54:57",
    "version": "1.3.0"
   }
  }

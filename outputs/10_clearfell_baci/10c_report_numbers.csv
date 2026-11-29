@@ -2,3 +2,11 @@ Parameter,Well,Era,Value,Unit,Note
 forest_zone_n_wells,,,14.0,wells,wells in the forest-zone comparison (Cluster_ID in FOREST_CIDS: C4 9 + C3f 5)
 R2_easting_only,beta_1_recharge,,0.229396470100413,,"R2 of beta_1 on easting alone over the forest-zone wells (Pearson r squared, r = 0.4790), n=14"
 nw10_beta1_z_vs_c4,NW10,,2.3037718219757304,SD,"NW10 beta_1 minus the C4 mean, in C4 sample standard deviations (ddof=1), over the n=9 C4 wells including NW10"
+c4_centroid_r_C1,,,0.5756256379065697,,"r of the C4 and C1 mean standardized hydrographs; Pearson r over 2010-01-01 onward, the reference wells' levels (Script 02's measure); clusters are 02_cluster_stats Hydro_Cluster"
+c4_centroid_r_C2,,,0.781032555580059,,"r of the C4 and C2 mean standardized hydrographs; Pearson r over 2010-01-01 onward, the reference wells' levels (Script 02's measure); clusters are 02_cluster_stats Hydro_Cluster"
+c4_centroid_r_C3,,,0.9020497346799724,,"r of the C4 and C3 mean standardized hydrographs; Pearson r over 2010-01-01 onward, the reference wells' levels (Script 02's measure); clusters are 02_cluster_stats Hydro_Cluster"
+c4_n_nearest_C1,,,0.0,wells,"C4 wells whose nearest other cluster (mean r with its members) is C1, of 9; Pearson r over 2010-01-01 onward, the reference wells' levels (Script 02's measure); clusters are 02_cluster_stats Hydro_Cluster"
+c4_n_nearest_C2,,,0.0,wells,"C4 wells whose nearest other cluster (mean r with its members) is C2, of 9; Pearson r over 2010-01-01 onward, the reference wells' levels (Script 02's measure); clusters are 02_cluster_stats Hydro_Cluster"
+c4_n_nearest_C3,,,9.0,wells,"C4 wells whose nearest other cluster (mean r with its members) is C3, of 9; Pearson r over 2010-01-01 onward, the reference wells' levels (Script 02's measure); clusters are 02_cluster_stats Hydro_Cluster"
+c4_n_wells_neighbour_test,,,9.0,wells,"C4 wells in the neighbour test; Pearson r over 2010-01-01 onward, the reference wells' levels (Script 02's measure); clusters are 02_cluster_stats Hydro_Cluster"
+c2_n_nearest_C4,,,0.0,wells,"C2 wells whose nearest other cluster is C4; Pearson r over 2010-01-01 onward, the reference wells' levels (Script 02's measure); clusters are 02_cluster_stats Hydro_Cluster"

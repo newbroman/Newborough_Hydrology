@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T09:24:54",
+ "generated": "2026-11-29T11:05:24",
  "orchestrator": "2.34.0",
  "steps": {
   "00_climate_summary.py": {
@@ -826,7 +826,9 @@
     "outputs/25_coastal_gradient/25_02_per_well_spring_mean_slopes.csv": "936c368a9e17b94b6c84094ecffef27de70272774593a5a42c9e927d2ed64237",
     "outputs/25_coastal_gradient/25_02_per_well_summer_min_slopes.csv": "aa464be657fe7ac3a41a7fd8df0d5c80e0130d16822e5ea707a6d381ff9a3c04",
     "outputs/25_coastal_gradient/25_03_cluster_partition.csv": "c6e97d5d96afbfbb0a61457078a5654c4a4f6d4ad7d9dbf04a0eabcd03607585",
+    "outputs/25_coastal_gradient/25_03_cluster_partition_from_2010.csv": "6481c5891ce0beeaaccb531b757a51c5754655ec0354fce798d7c4e284c8ae09",
     "outputs/25_coastal_gradient/25_03_cluster_partition_spring.csv": "3c4601ce8800569451249686cda2de2a2641364b38a91cedb44605b41e2d741c",
+    "outputs/25_coastal_gradient/25_03_cluster_partition_spring_from_2010.csv": "1bddd81756dbdde121311fa7d320103cec75ae1a6550a116954e1827a19ba24d",
     "outputs/25_coastal_gradient/25_04_baci_corroboration.csv": "71bfbbc883750f383cef5a22dff395235d834083d7e6a789b47a2d09b4d8e172",
     "outputs/25_coastal_gradient/25_04b_baci_corroboration_spread.csv": "3ce272b5086f9d51921659f146c783b462a9cd7e9e30c695af37fdd994fb4e27",
     "outputs/25_coastal_gradient/25_05_fit_diagnostic.jpg": "96abb3e2037cbfd2ee52294787c0d9be87565719e9f4631d29d554c2963246f2",
@@ -880,9 +882,9 @@
    "inputs_unresolved": [
     "2015.kml"
    ],
-   "seconds": 85.0,
-   "started": "2026-11-29T07:23:56",
-   "version": "1.43.0"
+   "seconds": 106.1,
+   "started": "2026-11-29T11:03:38",
+   "version": "1.44.0"
   },
   "26_van_willegen_msl.py": {
    "emitted": {

@@ -14,7 +14,7 @@ Outputs (final — outputs/02_clustering/):
     02_02_validation_plots.png
 """
 
-__version__ = "1.24.0"  # 2026-11-27 (D-349 A11): 02_13 and the cluster_mean_level rows carry the group labels (C3o, C3f) and count In_Cluster_Level members. Was "1.23.0"  # 2026-11-27 (D-349): the Edge flag (50 m from the clearfell or broadleaf restock) and its rule for mixed clusters; consensus-placed wells are boundary wells; silhouette key named for the chosen k. Was "1.22.0"  # 2026-11-27 (D-348): k = 4 (pipeline_params), anchors for four clusters, membership by bootstrap consensus, the Boundary flag, land cover and the cluster-level groups (C3o, C3f), the k = 7 sub-group. Was "1.21.0"  # 2026-11-27: Ward on sqrt(2(1 - r)), the Euclidean distance between standardized series, not 1 - r (Fable review; Martin: "decide after a full test"). Was "1.20.0"  # Hollingham (2026) — 2026-11-26 (D-347): the partition and every diagnostic is
+__version__ = "1.25.0"  # 2026-11-28 (Martin: "Redraw figure 5 markers on the consensus margin, and add the spaghetti plot to paper 1"; BOUNDARY_MARGIN 0.40): new 02_17_membership_margin_map.png, every well marked core / weak / boundary by its consensus margin, edge wells ringed (Paper 1 Figure 5); the spaghetti figure states its own window and quantity, and draws boundary wells dashed (Paper 1 Figure 7, beside 02_03 as Figure 6); _water_balance_panel_series() is 02_03 panel (a)'s series, moved into a function, unchanged. Was "1.24.0"  # 2026-11-27 (D-349 A11): 02_13 and the cluster_mean_level rows carry the group labels (C3o, C3f) and count In_Cluster_Level members. Was "1.23.0"  # 2026-11-27 (D-349): the Edge flag (50 m from the clearfell or broadleaf restock) and its rule for mixed clusters; consensus-placed wells are boundary wells; silhouette key named for the chosen k. Was "1.22.0"  # 2026-11-27 (D-348): k = 4 (pipeline_params), anchors for four clusters, membership by bootstrap consensus, the Boundary flag, land cover and the cluster-level groups (C3o, C3f), the k = 7 sub-group. Was "1.21.0"  # 2026-11-27: Ward on sqrt(2(1 - r)), the Euclidean distance between standardized series, not 1 - r (Fable review; Martin: "decide after a full test"). Was "1.20.0"  # Hollingham (2026) — 2026-11-26 (D-347): the partition and every diagnostic is
 #   formed on config.RECORD_FIT_START onward (January 2010); the C3 anchor is ceh10 (nw1 joins C2 on that record);
 #   C3 is named Western Dune (config). The period split now reads 2010-17 against 2018-26.
 # 1.19.0  # Hollingham (2026) — 2026-11-25 (D-343; Martin: "I want to see the pre 2018 cluster results and
@@ -159,7 +159,7 @@ from utils.config import (
     HYDRO_CLUSTER_LABELS as CLUSTER_LABELS,   # 1.22.0 (D-348): every label in this script is a hydrogeological cluster
     CLUSTER_LABELS as GROUP_LABELS,           #   ... and the cluster-level groups only where the membership is written
     CLUSTER_SHORT,                            # 1.24.0 (D-349 A11): the groups' short labels (C3o, C3f)
-    GROUP_HYDRO_CLUSTER, BOUNDARY_MARGIN, CONSENSUS_SEEDS, CONSENSUS_N_BOOT, CLUSTER_SUBGROUP_K,
+    GROUP_HYDRO_CLUSTER, BOUNDARY_MARGIN, CORE_MARGIN, CONSENSUS_SEEDS, CONSENSUS_N_BOOT, CLUSTER_SUBGROUP_K,
     LANDCOVER_EDGE_M,
     REFERENCE_CUTOFF_DATE, BW_MODE, BW_LINESTYLES, MIN_RECORD_MONTHS,
     CLUSTER_K_SWEEP_MIN, CLUSTER_K_SWEEP_MAX, CLUSTER_BOOT_K_RANGE, CLUSTER_BOOT_N,
@@ -875,6 +875,7 @@ def plot_month_stability(well_stab: pd.Series, month_stab: pd.Series,
 OUT_02_PERIOD_SPLIT = DIR_02 / "02_14_period_split.csv"
 OUT_02_PERIOD_SPLIT_BY_CLUSTER = DIR_02 / "02_15_period_split_by_cluster.csv"   # 1.19.0
 OUT_02_PERIOD_SPLIT_MAP = DIR_02 / "02_16_period_split_map.png"                 # 1.19.0
+OUT_02_MARGIN_MAP = DIR_02 / "02_17_membership_margin_map.png"                   # 1.25.0
 
 
 def period_split_by_cluster(rows: pd.DataFrame) -> pd.DataFrame:
@@ -930,6 +931,74 @@ def plot_period_split_map(rows: pd.DataFrame, out_path) -> None:
                        label="outside its full-record cluster")]
     fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False)
     plt.tight_layout(rect=(0, 0.09, 1, 1))
+    render_figure(fig, out_path, facecolor="white")
+    plt.close(fig)
+
+
+def plot_membership_margin_map(cluster_df: pd.DataFrame, out_path) -> None:
+    """1.25.0: every reference well on the site map, coloured by its hydrogeological cluster and marked by its consensus
+    margin (D-348 (3)-(4)): core (margin >= CORE_MARGIN, filled circle), weak (BOUNDARY_MARGIN to CORE_MARGIN, filled
+    triangle), boundary (below BOUNDARY_MARGIN or consensus-placed, hollow circle). Edge wells (D-349 (8)) are ringed in
+    black. Weak and boundary wells are named. Replaces Script 05's Core/Fuzzy/Spy markers as Paper 1's Figure 5: those
+    test a well's correlation with the cluster means, which C2 and C3o share, not how firmly it belongs."""
+    import geopandas as gpd
+    from matplotlib.lines import Line2D
+    from utils.map_utils import load_dem_layer, add_kml_features, add_osm_basemap, add_en_axes
+    from utils.paths import DATA_DIR
+    loc = pd.read_csv(INT_LOCATIONS)
+    loc["k"] = loc["Name"].map(normalize_well_name)
+    m = cluster_df.assign(k=cluster_df["Name_Original"].map(normalize_well_name)).merge(
+        loc[["k", "E", "N"]], on="k", how="left").dropna(subset=["E", "N"])
+    marg = m["Consensus_Margin"].astype(float)
+    bnd = m["Boundary"].astype(bool)
+    cls = np.where(bnd, "boundary", np.where(marg >= CORE_MARGIN, "core", "weak"))
+    fig, ax = plt.subplots(figsize=(12, 10))
+    dem_layer, dem_loaded = load_dem_layer(ax, DATA_DIR)
+    if not dem_loaded:
+        add_osm_basemap(ax, gpd.GeoDataFrame(m, geometry=gpd.points_from_xy(m["E"], m["N"]), crs="EPSG:27700"))
+    add_en_axes(ax)
+    if dem_layer is not None and not BW_MODE:
+        fig.colorbar(dem_layer, ax=ax, shrink=0.55, pad=0.02, extend="both").set_label(
+            "Elevation (m AOD)", rotation=270, labelpad=18)
+    feats = add_kml_features(ax, DATA_DIR, include_scrapes=False)
+    cols = np.array([CLUSTER_COLOURS.get(int(h), "#777777") for h in m["Hydro_Cluster"]], dtype=object)
+    core, weak = cls == "core", cls == "weak"
+    ax.scatter(m["E"][core], m["N"][core], s=110, c=cols[core], marker="o", edgecolors="black", linewidths=0.6, zorder=5)
+    ax.scatter(m["E"][weak], m["N"][weak], s=130, c=cols[weak], marker="^", edgecolors="black", linewidths=0.6, zorder=5)
+    b = cls == "boundary"
+    ax.scatter(m["E"][b], m["N"][b], s=120, facecolors="white", edgecolors=cols[b], marker="o", linewidths=2.2, zorder=5)
+    edge = m["Edge"].astype(bool).to_numpy()
+    ax.scatter(m["E"][edge], m["N"][edge], s=300, facecolors="none", edgecolors="black", marker="o", linewidths=1.1,
+               zorder=4)
+    from adjustText import adjust_text
+    from utils.config import LABEL_ADJUST_ITER_LIM
+    lab = m[cls != "core"]
+    texts = [ax.text(r["E"], r["N"], f"{str(r['Name_Original']).upper()} {float(r['Consensus_Margin']):.2f}",
+                     fontsize=10, zorder=7, bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.8))
+             for _, r in lab.iterrows()]
+    if texts:
+        adjust_text(texts, x=m["E"].to_numpy(dtype=float), y=m["N"].to_numpy(dtype=float), ax=ax,
+                    expand=(1.2, 1.4), force_text=(0.4, 0.8), force_static=(0.3, 0.6), min_arrow_len=3,
+                    iter_lim=LABEL_ADJUST_ITER_LIM, arrowprops=dict(arrowstyle="-", color="gray", lw=0.6))
+    ax.set_title("Cluster membership by consensus margin, reference network", fontweight="bold")
+    ax.grid(True, linestyle="--", alpha=0.4)
+    n = {c: int((cls == c).sum()) for c in ("core", "weak", "boundary")}
+    status = [Line2D([], [], marker="o", ls="", mfc="grey", mec="black", ms=9,
+                     label=f"core: margin \u2265 {CORE_MARGIN:.2f} ({n['core']})"),
+              Line2D([], [], marker="^", ls="", mfc="grey", mec="black", ms=10,
+                     label=f"weak: {BOUNDARY_MARGIN:.2f}\u2013{CORE_MARGIN:.2f} ({n['weak']}; named, with margin)"),
+              Line2D([], [], marker="o", ls="", mfc="white", mec="grey", mew=2.2, ms=9,
+                     label=f"boundary: below {BOUNDARY_MARGIN:.2f} or placed by consensus ({n['boundary']})"),
+              Line2D([], [], marker="o", ls="", mfc="none", mec="black", mew=1.1, ms=15,
+                     label=f"edge well, within {LANDCOVER_EDGE_M:g} m of the clearfell or restock")]
+    l1 = ax.legend(handles=status, title="Membership", loc="upper left", frameon=True); ax.add_artist(l1)
+    hcl = [Line2D([], [], marker="o", ls="", mfc=CLUSTER_COLOURS[c], mec="black", ms=9, label=CLUSTER_LABELS[c])
+           for c in sorted(CLUSTER_LABELS) if c in CLUSTER_COLOURS]
+    l2 = ax.legend(handles=hcl, title="Cluster", loc="lower right", frameon=True); ax.add_artist(l2)
+    if feats:
+        dedup = {h.get_label(): h for h in feats}
+        ax.legend(handles=list(dedup.values()), title="Site Features", loc="lower left", frameon=True)
+    plt.tight_layout()
     render_figure(fig, out_path, facecolor="white")
     plt.close(fig)
 
@@ -1367,13 +1436,10 @@ def add_cluster_geography_numbers(rr: ReportNumbers, cluster_df: pd.DataFrame) -
              f"most isolated {iso} ({nearest[i]:.0f} m from {near})")
 
 
-def make_cluster_hydrograph_wb_figure() -> pd.DataFrame:
-    """Create 02_03 with top panel matching script 00 short water-balance panel.
-
-    Returns the panel (b) frame: one column per canonical cluster ("C1".."C5"),
-    the monthly mean of the member wells over CLUSTER_HYDRO_WINDOW_START/_END,
-    in m relative to ground (negative below). add_cluster_mean_level_numbers()
-    emits its column means, so the numbers are the lines the figure draws."""
+def _water_balance_panel_series():
+    """1.25.0: the leveled cumulative P - PET and its 12-month rolling mean, as Script 00's short water-balance panel
+    draws them. Shared by 02_03 panel (a) and the spaghetti figure's top panel, so the two cannot drift.
+    Returns (climate_clip, cum_balance_corrected, net_roll_12_plot, detrend_mean)."""
     climate = pd.read_csv(INT_CLIMATE, index_col=0, parse_dates=True).sort_index()
     wells = pd.read_csv(INT_WELLS_CLEAN, index_col=0, parse_dates=True).sort_index()
     wells = wells.apply(pd.to_numeric, errors="coerce")
@@ -1413,6 +1479,18 @@ def make_cluster_hydrograph_wb_figure() -> pd.DataFrame:
         net_roll_12_plot = net_roll_12.where(trend_mask, np.nan)
     else:
         net_roll_12_plot = net_roll_12 * np.nan
+
+    return climate_clip, cum_balance_corrected, net_roll_12_plot, detrend_mean
+
+
+def make_cluster_hydrograph_wb_figure() -> pd.DataFrame:
+    """Create 02_03 with top panel matching script 00 short water-balance panel.
+
+    Returns the panel (b) frame: one column per canonical cluster ("C1".."C5"),
+    the monthly mean of the member wells over CLUSTER_HYDRO_WINDOW_START/_END,
+    in m relative to ground (negative below). add_cluster_mean_level_numbers()
+    emits its column means, so the numbers are the lines the figure draws."""
+    climate_clip, cum_balance_corrected, net_roll_12_plot, detrend_mean = _water_balance_panel_series()
 
     # Build cluster hydrographs directly from wells_clean and cluster assignments
     # so this figure is self-contained and independent of script 03 output.
@@ -1652,10 +1730,10 @@ def make_cluster_spaghetti_figure() -> None:
     GAP_M = 0.16         # min vertical spacing between adjacent labels (m)
     GUTTER_DAYS = 760    # right-hand margin reserved for the labels (days)
 
-    fig, axes = plt.subplots(len(cids), 1, figsize=(12, 12),
-                             sharex=True, sharey=True, dpi=300)
+    fig, axes = plt.subplots(len(cids), 1, figsize=(12, 12), sharex=True, sharey=True, dpi=300)
     if len(cids) == 1:
         axes = [axes]
+    axes = list(axes)
 
     for ax, cid in zip(axes, cids):
         members = cluster_df_local[
@@ -1667,9 +1745,10 @@ def make_cluster_spaghetti_figure() -> None:
         # 1.22.0 (D-348): thin lines for every well of the group; the bold mean from its cluster-level members
         _lvl = [c for c in cluster_level_members(cluster_df_local, cid) if c in wells_all.columns] or avail
         cm = wells_all[_lvl].mean(axis=1)
-        for wl in avail:
-            ax.plot(wells_all.index, wells_all[wl].values,
-                    color=CLUSTER_COLOURS[cid], lw=0.6, alpha=0.45, zorder=2)
+        _bnd = set(cluster_df_local.loc[cluster_df_local["Boundary"].astype(bool), "Name_Original"].astype(str))
+        for wl in avail:   # 1.25.0: boundary wells dashed
+            ax.plot(wells_all.index, wells_all[wl].values, color=CLUSTER_COLOURS[cid], lw=0.6, alpha=0.45, zorder=2,
+                    ls=(0, (3, 2)) if wl in _bnd else "-")
         ax.plot(wells_all.index, cm.values,
                 color=CLUSTER_COLOURS[cid], lw=2.2, alpha=0.98, zorder=5)
         n_wells += len(avail)
@@ -1702,13 +1781,19 @@ def make_cluster_spaghetti_figure() -> None:
     axes[-1].xaxis.set_major_locator(mdates.YearLocator(2))
     axes[-1].xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     axes[-1].set_xlabel("Date", fontsize=10)
-    fig.supylabel("Water level (m, below ground)", fontsize=11)
+    for a_ in axes:
+        a_.set_ylabel("Level (m)", fontsize=9)
+    fig.text(0.005, 0.5, "Water level relative to ground (m; negative = below ground)", rotation=90, va="center",
+             fontsize=11)
+    _w0, _w1 = wells_all.dropna(how="all").index[[0, -1]]   # 1.25.0: the window the figure draws, not a typed one
     fig.suptitle(
-        f"Per-well relative water level by cluster \u2014 {n_wells} reference "
-        "wells, Dec 2006 \u2013 Dec 2025\n"
-        "(thin = individual wells, bold = cluster mean)",
+        f"Per-well water level by cluster \u2014 {n_wells} reference "
+        f"wells, {_w0:%b %Y} \u2013 {_w1:%b %Y}\n"
+        "(thin = individual wells, dashed = boundary wells, bold = mean of the cluster-level wells)",
         fontsize=11.5, y=0.995)
-    fig.tight_layout(rect=[0.02, 0, 1, 0.99])
+    for a_ in axes[:-1]:
+        a_.tick_params(labelbottom=False)
+    fig.subplots_adjust(left=0.08, right=0.97, top=0.93, bottom=0.05, hspace=0.3)
     render_figure(plt.gcf(), OUT_02_SPAGHETTI, facecolor="white")
     plt.close(fig)
     saved(f"{OUT_02_SPAGHETTI.name}")
@@ -2164,6 +2249,8 @@ if __name__ == "__main__":
     _ps_by = period_split_by_cluster(_ps_rows)   # 1.19.0
     _ps_by.to_csv(OUT_02_PERIOD_SPLIT_BY_CLUSTER, index=False)
     plot_period_split_map(_ps_rows, OUT_02_PERIOD_SPLIT_MAP)
+    plot_membership_margin_map(cluster_df, OUT_02_MARGIN_MAP)   # 1.25.0
+    step(f"Saved {OUT_02_MARGIN_MAP.name}")
     step(f"Saved {OUT_02_PERIOD_SPLIT_BY_CLUSTER.name} and {OUT_02_PERIOD_SPLIT_MAP.name}")
     for _, _r in _ps_by.iterrows():
         for _h in ("pre", "post"):

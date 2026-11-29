@@ -58,7 +58,7 @@ References:
     Freeman, S. (2008) Hydrological impact of Corsican pine at Newborough Warren.
 """
 
-__version__ = "1.25.0"  # 2026-11-27 (D-349 rule 4, A13; D-349 (1)): the per-well canopy correction (reference, windowed and extended wells) is keyed on the well's Land_Cover (the polygon; 01_locations.in_forest for an extended well), not its group, and a well inside the 2017 clearfell is not corrected from CLEARFELL_DATE_ISO on; the open-dune plane is the open wells less the land-cover edge wells (Edge), and the within-forest correlations select forest by Land_Cover; the extended wells are cut at RECORD_FIT_START as the reference wells are (D-347). Was "1.24.0"  # 2026-11-27 (D-348): cluster summaries of per-well values (t½ ranges and Table 6 summary, cluster-mean Sy, synthesis-figure cluster means) from cluster-level wells; per-well maps and tables keep every well; text names C3f. Was "1.23.0"  # Hollingham (2026) — 2026-11-26 (D-347): WTF S_a events are read from config.RECORD_FIT_START (January 2010).
+__version__ = "1.25.2"  # 2026-11-28: the five map titles name the fit window from RECORD_FIT_START (D-347), not "2005"; no number changes. Was "1.25.1"  # 2026-11-28 (D-320 Note, Martin: "use apparent specific yield everywhere"): S_a is labelled the apparent specific yield (Healy and Cook, 2002) in figure titles, axis labels and the banner; no number changes. Was "1.25.0"  # 2026-11-27 (D-349 rule 4, A13; D-349 (1)): the per-well canopy correction (reference, windowed and extended wells) is keyed on the well's Land_Cover (the polygon; 01_locations.in_forest for an extended well), not its group, and a well inside the 2017 clearfell is not corrected from CLEARFELL_DATE_ISO on; the open-dune plane is the open wells less the land-cover edge wells (Edge), and the within-forest correlations select forest by Land_Cover; the extended wells are cut at RECORD_FIT_START as the reference wells are (D-347). Was "1.24.0"  # 2026-11-27 (D-348): cluster summaries of per-well values (t½ ranges and Table 6 summary, cluster-mean Sy, synthesis-figure cluster means) from cluster-level wells; per-well maps and tables keep every well; text names C3f. Was "1.23.0"  # Hollingham (2026) — 2026-11-26 (D-347): WTF S_a events are read from config.RECORD_FIT_START (January 2010).
 # 1.22.0  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
 #   replaces this script's inline rcParams dict, so MPL_DEFAULTS (fonts, T-176's hinting pins) reaches its figures;
 #   only the keys where it departs from the house are set after it. Figures move on the next run.
@@ -194,6 +194,7 @@ make_all_dirs()
 
 # ── Dynamic end year for map titles ───────────────────────────────────────────
 _END_YEAR = pd.Timestamp(REFERENCE_CUTOFF_DATE).year
+_START_YEAR = pd.Timestamp(RECORD_FIT_START).year   # 1.25.2: titles name the fit window (D-347), not 2005
 
 
 # Wells excluded from contour interpolation — physically outside sand aquifer
@@ -609,7 +610,7 @@ def plot_spatial_map(well_results, out_path):
     plot_metric_map(
         map_df      = map_df,
         value_col   = "WTF_Sy_median",
-        title       = (f"WTF apparent storage coefficient $S_a$ (event median) — Newborough Warren 2005–{_END_YEAR}\n"
+        title       = (f"WTF apparent specific yield $S_a$ (event median) — Newborough Warren {_START_YEAR}–{_END_YEAR}\n"
                        f"Forest group values (C4, C3f) corrected for {FOREST_INTERCEPTION:.0%} canopy interception "
                        "(Freeman, 2008); spatial canopy variability means "
                        "Forest estimates are approximate"),
@@ -669,7 +670,7 @@ def plot_contour_map(well_results, out_path):
 
     # Colourbar
     cbar = fig.colorbar(mesh, ax=ax, fraction=0.025, pad=0.01, shrink=0.75)
-    cbar.set_label("Apparent storage coefficient $S_a$  (WTF event median, linear interpolation)",
+    cbar.set_label("Apparent specific yield $S_a$  (WTF event median, linear interpolation)",
                    fontsize=10, labelpad=10)
 
     cluster_handles = []
@@ -709,7 +710,7 @@ def plot_contour_map(well_results, out_path):
                   framealpha=0.95, edgecolor="#CCCCCC")
 
     ax.set_title(
-        f"Interpolated WTF Apparent Storage Coefficient ($S_a$) Surface — Newborough Warren 2005–{_END_YEAR}\n"
+        f"Interpolated WTF Apparent Specific Yield ($S_a$) Surface — Newborough Warren {_START_YEAR}–{_END_YEAR}\n"
         "Linear griddata interpolation of event-based median S_a per well  |  "
         "Greyscale hillshade DEM + KML overlays\n"
         "Forest group values (C4, C3f) interception-corrected (Freeman, 2008) — "
@@ -871,7 +872,7 @@ def plot_contour_map_extended(ref_results, ext_results, out_path):
         warn(f"KML features failed: {e}")
 
     cbar = fig.colorbar(mesh, ax=ax, fraction=0.025, pad=0.01, shrink=0.75)
-    cbar.set_label('Apparent storage coefficient $S_a$  (WTF event median, linear interpolation)',
+    cbar.set_label('Apparent specific yield $S_a$  (WTF event median, linear interpolation)',
                    fontsize=10, labelpad=10)
 
     cluster_handles = []
@@ -957,8 +958,8 @@ def plot_contour_map_extended(ref_results, ext_results, out_path):
                   framealpha=0.95, edgecolor='#CCCCCC')
 
     ax.set_title(
-        f'Interpolated WTF Apparent Storage Coefficient ($S_a$) Surface — Reference + Extended Network\n'
-        f'Newborough Warren 2005–{_END_YEAR}  |  Linear griddata interpolation  |  '
+        f'Interpolated WTF Apparent Specific Yield ($S_a$) Surface — Reference + Extended Network\n'
+        f'Newborough Warren {_START_YEAR}–{_END_YEAR}  |  Linear griddata interpolation  |  '
         'Greyscale hillshade DEM + KML overlays\n'
         'Filled markers = reference wells; open markers = extended wells  |  '
         'Forest groups (C4, C3f) interception-corrected (Freeman, 2008)',
@@ -1317,7 +1318,7 @@ def plot_halflife_map(rb3_df, out_path):
                   framealpha=0.95, edgecolor="#CCCCCC")
 
     ax.set_title(
-        f"Drainage Decay Half-life  t½ = ln(2)/β₃  — Newborough Warren 2005–{_END_YEAR}\n"
+        f"Drainage Decay Half-life  t½ = ln(2)/β₃  — Newborough Warren {_START_YEAR}–{_END_YEAR}\n"
         f"Linear griddata interpolation  |  β₃ from the SSM per-well fit, "
         f"{PER_WELL_RECESSION_BASIS.replace('_', ' ')} basis (D-192)\n"
         "High t½ (red): excess groundwater persists longer after recharge  |  "
@@ -1470,7 +1471,7 @@ def plot_aquifer_diagnostic_synthesis(rb3_df, out_path):
     ax.set_xlabel("ΔNSE  (iterative NSE improvement: SSM − TLM)", fontsize=11)
     ax.set_ylabel("Drainage decay half-life  t½ = ln(2)/β₃  (months)", fontsize=11)
     ax.set_title(
-        f"Aquifer Diagnostic Synthesis — Newborough Warren 2005–{_END_YEAR}\n"
+        f"Aquifer Diagnostic Synthesis — Newborough Warren {_START_YEAR}–{_END_YEAR}\n"
         "Three independently derived parameters triangulate aquifer architecture\n"
         "t½ (drainage decay half-life) vs ΔNSE (drainage sensitivity), "
         "point size ∝ S_a (storage capacity)",

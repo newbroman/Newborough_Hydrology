@@ -5,5 +5,5 @@ clearfell,Clearfell (canopy removed),Forest management,step,gain,observed,108.2,
 broadleaf,Broadleaf restock (canopy added),Forest management,progressive,loss,modelled,-56.2,-2752.2,-7672.2,66.0,0.0,0.0,0.0,0.0,-2.899341585462207,3.4024614129326167
 scrape_onsite,Scrape on-site (slack rise),Dune scraping,step,gain,observed,128.1,606.7,2131.8,66.0,0.0,0.0,0.0,1.0,0.6391361601264156,0.7500448147758952
 scrape_offsite,Scrape off-site (drain cone),Dune scraping,redistributive,loss,modelled,-29.8,-14503.7,-50962.1,66.0,0.0,0.0,1.0,0.0,-15.279115090861207,17.930484555901028
-climate,"Unexplained residual decline (central estimate, applied uniformly by assumption)",Unexplained (residual),assumed uniform,loss,modelled,-175.0,-166140.9,-583773.4,66.0,0.0,0.0,24.0,0.0,-175.02333421121938,205.3949572559758
+climate,"Unexplained residual decline (central estimate, applied uniformly by assumption)",Unexplained (residual),assumed uniform,loss,modelled,-177.4,-168374.3,-591620.8,66.0,0.0,0.0,24.0,0.0,-177.37613905715037,208.15604195899292
 scrape_net,Scrape NET (on-site + off-site),Dune scraping,redistributive,net,observed+modelled,,-13897.0,-48830.3,,,,,,-14.63997893073479,17.180439741125127

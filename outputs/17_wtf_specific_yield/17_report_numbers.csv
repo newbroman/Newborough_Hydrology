@@ -2,9 +2,9 @@ Parameter,Well,Era,Value,Unit,Note
 sy_event_clip_shift,C1 (Lake Edge),,0.06827299725295852,,Sy_event_median_unclipped minus Sy_event_median: the shift of the event median when the plausibility ceiling is lifted (uncorrected run)
 sy_ols_to_event_ratio,C1 (Lake Edge),,1.0801592900845753,,Sy_OLS_winter / Sy_event_median (uncorrected run)
 sy_estimator_range,C1 (Lake Edge),,0.04682139819907524,,"max minus min of Sy_event_median, Sy_OLS_winter and Sy_rapid_median, uncorrected run; at the forest groups the rapid-event estimate is on the Corrected=True row, so the range spans the two uncorrected estimators (D-349 (7): one basis per row)"
-sy_event_clip_shift,C2 (Dune),,0.10148278732819976,,Sy_event_median_unclipped minus Sy_event_median: the shift of the event median when the plausibility ceiling is lifted (uncorrected run)
-sy_ols_to_event_ratio,C2 (Dune),,0.9439180140490904,,Sy_OLS_winter / Sy_event_median (uncorrected run)
-sy_estimator_range,C2 (Dune),,0.015123698535133123,,"max minus min of Sy_event_median, Sy_OLS_winter and Sy_rapid_median, uncorrected run; at the forest groups the rapid-event estimate is on the Corrected=True row, so the range spans the two uncorrected estimators (D-349 (7): one basis per row)"
+sy_event_clip_shift,C2 (Dune),,0.10039376982487203,,Sy_event_median_unclipped minus Sy_event_median: the shift of the event median when the plausibility ceiling is lifted (uncorrected run)
+sy_ols_to_event_ratio,C2 (Dune),,0.9513806058084713,,Sy_OLS_winter / Sy_event_median (uncorrected run)
+sy_estimator_range,C2 (Dune),,0.0171838863737917,,"max minus min of Sy_event_median, Sy_OLS_winter and Sy_rapid_median, uncorrected run; at the forest groups the rapid-event estimate is on the Corrected=True row, so the range spans the two uncorrected estimators (D-349 (7): one basis per row)"
 sy_event_clip_shift,"C3o (Western Dune, open)",,0.12220246148560149,,Sy_event_median_unclipped minus Sy_event_median: the shift of the event median when the plausibility ceiling is lifted (uncorrected run)
 sy_ols_to_event_ratio,"C3o (Western Dune, open)",,0.7237910810773306,,Sy_OLS_winter / Sy_event_median (uncorrected run)
 sy_estimator_range,"C3o (Western Dune, open)",,0.09831439510913365,,"max minus min of Sy_event_median, Sy_OLS_winter and Sy_rapid_median, uncorrected run; at the forest groups the rapid-event estimate is on the Corrected=True row, so the range spans the two uncorrected estimators (D-349 (7): one basis per row)"
@@ -14,14 +14,14 @@ sy_estimator_range,C4 (Main Forest),,0.04672427522226347,,"max minus min of Sy_e
 sy_event_clip_shift,"C3f (Western Dune, forest)",,0.2880323903607988,,Sy_event_median_unclipped minus Sy_event_median: the shift of the event median when the plausibility ceiling is lifted (uncorrected run)
 sy_ols_to_event_ratio,"C3f (Western Dune, forest)",,0.917574514900615,,Sy_OLS_winter / Sy_event_median (uncorrected run)
 sy_estimator_range,"C3f (Western Dune, forest)",,0.030104154834835695,,"max minus min of Sy_event_median, Sy_OLS_winter and Sy_rapid_median, uncorrected run; at the forest groups the rapid-event estimate is on the Corrected=True row, so the range spans the two uncorrected estimators (D-349 (7): one basis per row)"
-sy_ols_to_event_ratio_mean,,,0.9047067228546226,,mean of sy_ols_to_event_ratio over the n=5 clusters (uncorrected run)
+sy_ols_to_event_ratio_mean,,,0.9061992412064986,,mean of sy_ols_to_event_ratio over the n=5 clusters (uncorrected run)
 sy_ols_to_event_ratio_n_above_1,,,1.0,clusters,"clusters whose Sy_OLS_winter exceeds Sy_event_median, of n=5"
 sy_event_n_min,,,27.0,events,"fewest qualifying rising-limb events (Sy_event_n) in any cluster run, all n=7 runs including interception-corrected forest rows"
 sy_event_n_max,,,52.0,events,"most qualifying rising-limb events (Sy_event_n) in any cluster run, all n=7 runs including interception-corrected forest rows"
 sy_event_n_pass_r_min,,,117.0,months,"fewest months meeting the net-recharge criterion (Sy_event_n_pass_R), n=5 uncorrected clusters"
 sy_event_n_pass_r_max,,,117.0,months,"most months meeting the net-recharge criterion (Sy_event_n_pass_R), n=5 uncorrected clusters"
 sy_event_n_pass_dh_min,,,75.0,months,"fewest months meeting the water-table rise criterion (Sy_event_n_pass_dh), all n=7 runs"
-sy_event_n_pass_dh_max,,,90.0,months,"most months meeting the water-table rise criterion (Sy_event_n_pass_dh), all n=7 runs"
+sy_event_n_pass_dh_max,,,89.0,months,"most months meeting the water-table rise criterion (Sy_event_n_pass_dh), all n=7 runs"
 sy_event_pct_censored_min,,,35.80246913580247,%,"lowest percent of months clearing both criteria censored by the S_a ceiling 0.5 (Sy_event_pct_censored), n=5 uncorrected clusters"
 sy_event_median_unclipped_min,,,0.27979919497624134,,"lowest event-median S_a with the ceiling lifted (Sy_event_median_unclipped), n=5 uncorrected clusters"
 wtf_a_n_clusters_model_b_excluded_datum,,,0.0,clusters,clusters with no Approach A S_a: Model B centroid implied base DRAINAGE_DATUM - alpha/beta_3 not below ground (D-332)

@@ -64,18 +64,18 @@ C1 Eastern lake-buffer (observed),observed,9,Sep,0.6354
 C1 Eastern lake-buffer (observed),observed,10,Oct,0.3885
 C1 Eastern lake-buffer (observed),observed,11,Nov,0.2535
 C1 Eastern lake-buffer (observed),observed,12,Dec,0.0683
-C2 Eastern mature dune (observed),observed,1,Jan,0.1251
-C2 Eastern mature dune (observed),observed,2,Feb,0.1104
-C2 Eastern mature dune (observed),observed,3,Mar,0.2207
-C2 Eastern mature dune (observed),observed,4,Apr,0.4001
-C2 Eastern mature dune (observed),observed,5,May,0.5445
-C2 Eastern mature dune (observed),observed,6,Jun,0.7446
-C2 Eastern mature dune (observed),observed,7,Jul,0.8914
-C2 Eastern mature dune (observed),observed,8,Aug,0.9871
-C2 Eastern mature dune (observed),observed,9,Sep,0.9469
-C2 Eastern mature dune (observed),observed,10,Oct,0.7279
-C2 Eastern mature dune (observed),observed,11,Nov,0.4815
-C2 Eastern mature dune (observed),observed,12,Dec,0.2556
+C2 Eastern mature dune (observed),observed,1,Jan,0.1495
+C2 Eastern mature dune (observed),observed,2,Feb,0.1345
+C2 Eastern mature dune (observed),observed,3,Mar,0.2557
+C2 Eastern mature dune (observed),observed,4,Apr,0.4379
+C2 Eastern mature dune (observed),observed,5,May,0.5836
+C2 Eastern mature dune (observed),observed,6,Jun,0.7891
+C2 Eastern mature dune (observed),observed,7,Jul,0.9348
+C2 Eastern mature dune (observed),observed,8,Aug,1.0391
+C2 Eastern mature dune (observed),observed,9,Sep,0.9837
+C2 Eastern mature dune (observed),observed,10,Oct,0.7559
+C2 Eastern mature dune (observed),observed,11,Nov,0.5066
+C2 Eastern mature dune (observed),observed,12,Dec,0.282
 
 # BLOCK 2 — trough / separation summary. Sep_vs_baseline_at_baseline_trough_m anchors all series at the baseline trough month; Max_summer_separation_m is the largest Jun-Sep departure from baseline.
 Series,Series_type,Trough_month,Trough_month_num,Trough_depth_m,Sep_vs_baseline_at_baseline_trough_m,Max_summer_separation_m,Max_summer_separation_month
@@ -84,4 +84,4 @@ Observed C4 baseline,observed,Sep,9,1.9963,0.0,0.0,Jun
 "Clearfell observed step, annual",benchmark,Sep,9,1.8881,0.1082,0.1082,Jun
 "Clearfell observed step, by season",benchmark,Sep,9,1.9973,-0.001,-0.001,Jun
 C1 Eastern lake-buffer (observed),observed,Aug,8,0.813,1.3609,1.3609,Sep
-C2 Eastern mature dune (observed),observed,Aug,8,0.9871,1.0494,1.0494,Sep
+C2 Eastern mature dune (observed),observed,Aug,8,1.0391,1.0126,1.0126,Sep

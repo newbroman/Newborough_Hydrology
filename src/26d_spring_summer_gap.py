@@ -34,7 +34,7 @@ Outputs (outputs/26d_spring_summer_gap/):
 """
 from __future__ import annotations
 
-__version__ = "1.4.0"  # 2026-11-28 (Martin: "a map of the fall of 2005 to 2010 ... as a surface map"): 26d_fall_2005_09_per_well.csv and 26d_fall_2005_09_map.png, the step in the mean spring level at every well with springs in both blocks, linearly interpolated; fall_map_* keys. Additive. Was "1.3.0"  # 2026-11-28 (Martin: the 2005-09 fall "increased nearer the coast. Is this true?"): the long-record step against distance from the coast (Spearman, and the nearer and farther halves), gap_long_*_step_coast_* and *_half_m keys; per-well table in 26d_results.txt. Additive. Was "1.2.0"  # 2026-11-28: 26d_table.csv, Paper 1 Table 7 (each group over 2010-2025 and without its lowest and highest spring years). Was "1.1.0"  # 2026-11-28 (Martin: "shouldnt it be the post 2010 record?"): the robustness tests (all years; without the lowest spring; without the lowest and highest; from y0+3) for every group on its cluster-level wells, and counts of falling and significantly falling wells; network rows and keys unchanged. Was "1.0.0"  # 2026-11-27 (D-347 (4) Note; Martin 2026-11-27 "include the numbers, add a pipeline step"). First issue.
+__version__ = "1.4.1"  # 2026-11-29: the fall map's subtitle names the spring as the MSL of van Willegen et al. (2025), not "readings dated March-May" (the MSL is the mean of the levels closing February, March and April, read at the turns of Feb/Mar, Mar/Apr and Apr/May; D-189). Was "1.4.0"  # 2026-11-28 (Martin: "a map of the fall of 2005 to 2010 ... as a surface map"): 26d_fall_2005_09_per_well.csv and 26d_fall_2005_09_map.png, the step in the mean spring level at every well with springs in both blocks, linearly interpolated; fall_map_* keys. Additive. Was "1.3.0"  # 2026-11-28 (Martin: the 2005-09 fall "increased nearer the coast. Is this true?"): the long-record step against distance from the coast (Spearman, and the nearer and farther halves), gap_long_*_step_coast_* and *_half_m keys; per-well table in 26d_results.txt. Additive. Was "1.2.0"  # 2026-11-28: 26d_table.csv, Paper 1 Table 7 (each group over 2010-2025 and without its lowest and highest spring years). Was "1.1.0"  # 2026-11-28 (Martin: "shouldnt it be the post 2010 record?"): the robustness tests (all years; without the lowest spring; without the lowest and highest; from y0+3) for every group on its cluster-level wells, and counts of falling and significantly falling wells; network rows and keys unchanged. Was "1.0.0"  # 2026-11-27 (D-347 (4) Note; Martin 2026-11-27 "include the numbers, add a pipeline step"). First issue.
 SCRIPT_ID = "26d"
 VERSION = __version__
 
@@ -121,7 +121,7 @@ def plot_fall_map(fw: pd.DataFrame, out_path, y0: int, y1: int, ly0: int) -> Non
         dedup = {h.get_label(): h for h in feats}
         ax.legend(handles=list(dedup.values()), title="Site Features", loc="upper left", fontsize=8, framealpha=0.95)
     ax.set_title(f"The fall in the mean spring level: mean {y0}\u2013{y1} minus mean {ly0}\u2013{y0 - 1}, "
-                 f"{len(fw)} wells\nlinear interpolation between the wells; spring = readings dated March\u2013May",
+                 f"{len(fw)} wells\nlinear interpolation between the wells; spring = mean spring level (MSL) of van Willegen et al. (2025)",
                  fontweight="bold", fontsize=11)
     plt.tight_layout()
     render_figure(fig, out_path, facecolor="white")

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_139.odt — do not edit. source-sha256=4b4046e86f4f0d46 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_144.odt — do not edit. source-sha256=1cc774db41495fae pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Dune-aquifer architecture from manual dipwell records: clusters, coefficients and storage at Newborough Warren
@@ -19,8 +19,8 @@ Draft --- 2026
 
 Highlights
 
--   Four aquifer units: SSM departures decay in 2 months at the lake edge, 9 in the west
--   Coefficients return 79--91 % of wells to their cluster; storage shows no step
+-   Hydrograph analysis resolves four aquifer units, one split by vegetation cover
+-   Aquifer units verified by SSM: coefficients return 79--91 % of wells to their cluster
 -   Recharge, drainage and ET are mapped well by well; the balance closes at 61 of 65
 -   No trend since 2010 outlasts its end years; the fall was a step in winter 2009/10
 -   Hand-read dipwells and one weather station suffice: no coring or flow model
@@ -434,7 +434,7 @@ The simplest mechanism consistent with the surface geology, though not directly 
 
 The gradient within C3 is consistent with this. Across the 17 C3 wells that carry a coastal distance, recharge sensitivity β₁ rises inland (r = +0.84, p \< 0.001). The drainage coefficient shows no gradient (r = +0.17, p = 0.51). Sₐ falls inland, from 0.40 at the south-western margin (CEH21) to 0.18 at the north-east (NW11; r = −0.84, p \< 0.001). The 17 wells include forest and boundary wells, and the low end, NW11, is a forest well at a land-cover edge whose Sₐ is interception-corrected. The response therefore becomes more buffered toward the coast, the opposite of the flashier response a discharge boundary alone would produce. Because β₁ varies inversely with Sₐ (Section 3.5), one control accounts for both gradients: a south-westward rise in the apparent specific yield, the direction in which a dipping base would thicken the sand column. Coastal proximity, the plantation margin and the inferred clay dip all run along the same south-western axis, however, so the gradient supports the transitional reading without isolating the clay dip as its cause. Testing it directly would need a cored or geophysical transect (Section 5.7). The coastal-retreat reach mapped in Hollingham (2026b) takes in most of the C3 wells, while the C2 wells lie beyond it. The inland reach of the plantation\'s drawdown is estimated in the same paper.
 
-[]{#anchor-10}The clustering (Figures 4 and 5) and the mechanistic coefficients (Figures 11--13 and Table 1) show the same structure. Grouped on their fitted coefficients alone, the cluster-level wells fall into the same four clusters: a left-out well returns to its own cluster in 79--91 % of cases, at every cutoff tested for the boundary wells. The test is independent of the cluster labels, though not of the data. It is consistent with a partition that reflects the aquifer rather than the linkage method. The mean-reversion time (Figure 14) orders the clusters the same way: C1 Lake Edge recovers fastest and the Main Forest slowest. The forest wells of C3 recover at the pace of the open wells around them (10.1 against 9.4 months), not at the pace of the Main Forest (39.7 months), with which they share a canopy.
+[]{#anchor-10}The clustering (Figures 4 and 5) and the mechanistic coefficients (Figures 11--13 and Table 1) show the same structure. Grouped on their fitted coefficients alone, the cluster-level wells fall into the same four clusters: a left-out well returns to its own cluster in 79--91 % of cases, at every cutoff tested for the boundary wells. The test is independent of the cluster labels, though not of the data. It is consistent with a partition that reflects the aquifer rather than the linkage method. The mean-reversion time (Figure 14) orders the clusters the same way: C1 Lake Edge recovers fastest and the Main Forest slowest. The forest wells of C3 recover at the pace of the open wells around them (10.1 against 9.4 months under the SSM), not at the pace of the Main Forest (39.7 months), with which they share a canopy.
 
 ## []{#anchor-11}5.2 Substrate versus surface control: interpreting the coefficients
 

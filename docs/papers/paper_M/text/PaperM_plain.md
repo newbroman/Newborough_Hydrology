@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_13.odt — do not edit. source-sha256=0a0dd0b4d3e7679e pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_14.odt — do not edit. source-sha256=f3cd34e6269a2322 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 What monthly water levels can tell us: a plain-language guide to the methods paper
@@ -67,7 +67,7 @@ At each well the traditional linear model and Model B were fitted on the common 
 
 ## []{#anchor}4.2 Within the recorded climate
 
-Fitted on the years before January 2018 and run freely over the years after, Model B's median skill is 0.76; run the other way round, 0.79. It does well in every group of wells but one: from 0.80 to 0.85 by group and direction. Under the main forest it fails, at 0.12 forward and 0.20 back. The felling of December 2017 beside the forest falls at the split, but it touches only a handful of wells and cannot explain the forest's failure, which is the same running back from numbers fitted after it.
+Fitted on the years before January 2018 and run freely over the years after, Model B's median skill is 0.76; run the other way round, 0.79. It does well in every group of wells but one: from 0.80 to 0.86 by group and direction. Under the main forest it fails, at 0.12 forward and 0.20 back. The felling of December 2017 beside the forest falls at the split, but it touches only a handful of wells and cannot explain the forest's failure, which is the same running back from numbers fitted after it.
 
 ## []{#anchor}4.3 How much record it needs
 
@@ -83,7 +83,7 @@ The warren hindcast shows how wet the open dune as a whole would have been under
 
 ## []{#anchor}4.5 Neighbouring wells
 
-The wells fall into groups from the shape of their records alone, so a new well can be placed in a group by comparing its record with the group averages, without fitting it. Can it then borrow the group's numbers? Across the 2018 split the group's numbers score 0.74 forward against 0.76 for each well's own, and on Ranwell's seasons 0.85 against 0.83. Two years of readings put a new well in the right group at 68 % of wells, and three years at 89 %. Placed from two years and given its group's numbers, it forecasts at 0.72.
+The wells fall into groups from the shape of their records alone, so a new well can be placed in a group by comparing its record with the group averages, without fitting it. Can it then borrow the group's numbers? Across the 2018 split the group's numbers score 0.74 forward against 0.76 for each well's own, and on Ranwell's seasons 0.86 against 0.83. Two years of readings put a new well in the right group at 70 % of wells, and three years at 89 %. Placed from two years and given its group's numbers, it forecasts at 0.72.
 
 Where a well's own record has a gap, it is better filled from a measured neighbour than from any model. With stretches of 54 months hidden in turn, each well's average spring level was put back from its nearest neighbour in the same group with a typical miss of 0.041 metres, against 0.143 metres from a model run on the weather. The direct test, one well's model run month by month at its neighbour, has still to be run with Model B.
 
@@ -93,7 +93,7 @@ For the coming years, any of the ways of using it will do: a well's own numbers 
 
 ## []{#anchor}4.7 A check that uses no model
 
-The return time can be measured without the model. Take each month's level less the usual level for that calendar month, and ask how much of an unusual month is still there the month after. The model-free answer is a return time of 5.4 months at the median well, against Model B's 6.4, and group by group Model B sits with it: at the lake edge 2.1 months against 2.0 measured, and under the coastal forest 10.1 against 7.9. A short return time also means one spring's level says little about the next: the readings give a link of −0.11 between successive springs, on a scale where 0 means none. So the drainage number measures how quickly the water table recovers, not drainage to a real floor.
+The return time can be measured without the model. Take each month's level less the usual level for that calendar month, and ask how much of an unusual month is still there the month after. The model-free answer is a return time of 5.4 months at the median well, against Model B's 6.4, and group by group Model B sits with it: at the lake edge 2.0 months against 2.0 measured, and under the coastal forest 10.1 against 7.9. A short return time also means one spring's level says little about the next: the readings give a link of −0.11 between successive springs, on a scale where 0 means none. So the drainage number measures how quickly the water table recovers, not drainage to a real floor.
 
 # []{#anchor}5. Where the model falls short
 

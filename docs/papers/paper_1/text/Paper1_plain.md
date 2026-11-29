@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_plain_v1_8.odt — do not edit. source-sha256=46b84161ff5642fb pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_plain_v1_10.odt — do not edit. source-sha256=e3dbf9723359b55c pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Reading the water table: a plain-language guide to the dune-aquifer paper
@@ -75,7 +75,7 @@ Drainage needs something to drain *towards*. Rather than assume a floor, the mod
 
 ## []{#anchor-1}What the numbers say
 
-**Rain.** The Lake Edge responds most. About 27--28 mm of rain lifts the water table by 100 mm in the open dune, but 41--43 mm under the pines: about two-fifths more rain for the same rise, consistent with the canopy catching part of it.
+**Rain.** The Lake Edge responds most. About 26--28 mm of rain lifts the water table by 100 mm in the open dune, but 41--43 mm under the pines: about two-fifths more rain for the same rise, consistent with the canopy catching part of it.
 
 **Evaporation.** Atmospheric draw is highest at the Lake Edge, where the water table stands shallowest, and lowest in the Coastal Forest, which loses only about half as much as the Main Forest under the same trees.
 
@@ -111,11 +111,11 @@ At individual wells the leftover (the **water-balance residual**) is small. Its 
 
 ## []{#anchor-1}Drainage or evaporation?
 
-The model puts drainage at 38% of the water lost at the Lake Edge, 45% in the Dune, 56% in the Western Residual and 61% in the Coastal Forest. In the Main Forest the record is too short to pin it down. The split cannot be read from water levels alone. A separate water budget, which uses how much water the sand appears to release as the water table falls, gives about 31% at a typical well. What the record does show is that, in the open dune, drainage must take at least the surplus of rain over evaporative demand, about 237 mm a year.
+The fitted-floor model puts drainage at 38% of the water lost at the Lake Edge, 45% in the Dune, 56% in the Western Residual and 61% in the Coastal Forest. In the Main Forest the record is too short to pin it down. The split cannot be read from water levels alone. A separate water budget, which uses how much water the sand appears to release as the water table falls, gives about 31% at a typical well. What the record does show is that, in the open dune, drainage must take at least the surplus of rain over evaporative demand, about 237 mm a year.
 
 ## []{#anchor-1}How quickly does it recover?
 
-How quickly the water table settles back after a wet or dry spell is its **mean-reversion time**: the time a departure takes to shrink to about a third of its size. The model (the fitted-floor model of the sister paper) gives 2.1 months for the Lake Edge group, 4.4 for the Dune and 9.4 for the Western Residual; in the Main Forest it cannot say.
+How quickly the water table settles back after a wet or dry spell is its **mean-reversion time**: the time a departure takes to shrink to about a third of its size. The model (the fitted-floor model of the sister paper) gives 2.0 months for the Lake Edge group, 4.4 for the Dune and 9.4 for the Western Residual; in the Main Forest it cannot say.
 
 The sister paper (Hollingham, 2026c) shows that the readings give the same times with no model at all, so the drainage coefficient measures how fast the water table recovers, not drainage to a real floor.
 

@@ -34,7 +34,7 @@ Outputs (outputs/26d_spring_summer_gap/):
 """
 from __future__ import annotations
 
-__version__ = "1.4.1"  # 2026-11-29: the fall map's subtitle names the spring as the MSL of van Willegen et al. (2025), not "readings dated March-May" (the MSL is the mean of the levels closing February, March and April, read at the turns of Feb/Mar, Mar/Apr and Apr/May; D-189). Was "1.4.0"  # 2026-11-28 (Martin: "a map of the fall of 2005 to 2010 ... as a surface map"): 26d_fall_2005_09_per_well.csv and 26d_fall_2005_09_map.png, the step in the mean spring level at every well with springs in both blocks, linearly interpolated; fall_map_* keys. Additive. Was "1.3.0"  # 2026-11-28 (Martin: the 2005-09 fall "increased nearer the coast. Is this true?"): the long-record step against distance from the coast (Spearman, and the nearer and farther halves), gap_long_*_step_coast_* and *_half_m keys; per-well table in 26d_results.txt. Additive. Was "1.2.0"  # 2026-11-28: 26d_table.csv, Paper 1 Table 7 (each group over 2010-2025 and without its lowest and highest spring years). Was "1.1.0"  # 2026-11-28 (Martin: "shouldnt it be the post 2010 record?"): the robustness tests (all years; without the lowest spring; without the lowest and highest; from y0+3) for every group on its cluster-level wells, and counts of falling and significantly falling wells; network rows and keys unchanged. Was "1.0.0"  # 2026-11-27 (D-347 (4) Note; Martin 2026-11-27 "include the numbers, add a pipeline step"). First issue.
+__version__ = "1.5.0"  # 2026-11-29 (Martin: "the high period is not uniform and ... the wells behind the coast recover. ... write this up"): phase 6c, the fall-map wells year by year as departures from their own 2006-09 mean (26d_fall_2005_09_by_year.csv, 26d_fall_2005_09_timeline.png), and the recovery after the lowest spring (fall_low_*_half_m, fall_after_low_* keys). Additive. Was "1.4.1"  # 2026-11-29: the fall map's subtitle names the spring as the MSL of van Willegen et al. (2025), not "readings dated March-May" (the MSL is the mean of the levels closing February, March and April, read at the turns of Feb/Mar, Mar/Apr and Apr/May; D-189). Was "1.4.0"  # 2026-11-28 (Martin: "a map of the fall of 2005 to 2010 ... as a surface map"): 26d_fall_2005_09_per_well.csv and 26d_fall_2005_09_map.png, the step in the mean spring level at every well with springs in both blocks, linearly interpolated; fall_map_* keys. Additive. Was "1.3.0"  # 2026-11-28 (Martin: the 2005-09 fall "increased nearer the coast. Is this true?"): the long-record step against distance from the coast (Spearman, and the nearer and farther halves), gap_long_*_step_coast_* and *_half_m keys; per-well table in 26d_results.txt. Additive. Was "1.2.0"  # 2026-11-28: 26d_table.csv, Paper 1 Table 7 (each group over 2010-2025 and without its lowest and highest spring years). Was "1.1.0"  # 2026-11-28 (Martin: "shouldnt it be the post 2010 record?"): the robustness tests (all years; without the lowest spring; without the lowest and highest; from y0+3) for every group on its cluster-level wells, and counts of falling and significantly falling wells; network rows and keys unchanged. Was "1.0.0"  # 2026-11-27 (D-347 (4) Note; Martin 2026-11-27 "include the numbers, add a pipeline step"). First issue.
 SCRIPT_ID = "26d"
 VERSION = __version__
 
@@ -73,6 +73,12 @@ FALL_MAP_MIN_PRE_SPRINGS = 3
 FALL_MAP_MIN_POST_SPRINGS = 8
 OUT_26D_FALL_PER_WELL = paths.DIR_26D / "26d_fall_2005_09_per_well.csv"
 OUT_26D_FALL_MAP = paths.DIR_26D / "26d_fall_2005_09_map.png"
+# 1.5.0 (Martin, 2026-11-29: "the high period is not uniform and ... the wells behind the coast recover"): the same wells
+# year by year, each spring as its departure from the well's own pre-window mean, and the recovery after the lowest
+# network spring. FALL_RECOVERY_MIN_SPRINGS springs after that year admit a well to the recovery.
+FALL_RECOVERY_MIN_SPRINGS = 5
+OUT_26D_FALL_BY_YEAR = paths.DIR_26D / "26d_fall_2005_09_by_year.csv"
+OUT_26D_FALL_TIMELINE = paths.DIR_26D / "26d_fall_2005_09_timeline.png"
 
 
 def plot_fall_map(fw: pd.DataFrame, out_path, y0: int, y1: int, ly0: int) -> None:
@@ -125,6 +131,37 @@ def plot_fall_map(fw: pd.DataFrame, out_path, y0: int, y1: int, ly0: int) -> Non
                  fontweight="bold", fontsize=11)
     plt.tight_layout()
     render_figure(fig, out_path, facecolor="white")
+    plt.close(fig)
+
+
+def plot_fall_timeline(an: pd.DataFrame, med: pd.DataFrame, out_path, y0: int, ly0: int, lo_year: int,
+                       cut: float) -> None:
+    """Each well's spring level as its departure from its own ly0..y0-1 mean, coloured by distance from the coast, with
+    the median of the nearer and the farther half (split at `cut`) drawn bold."""
+    fig, ax = plt.subplots(figsize=(8.0, 4.6))
+    norm = matplotlib.colors.Normalize(vmin=float(an["dist_coast_m"].min()), vmax=float(an["dist_coast_m"].max()))
+    cmap = plt.get_cmap("viridis")
+    for _w, g in an.groupby("well"):
+        g = g.sort_values("hydro_year")
+        ax.plot(g["hydro_year"], g["anomaly_m"], "-", lw=0.7, alpha=0.45, color=cmap(norm(g["dist_coast_m"].iloc[0])))
+    for half, sty in (("nearer", dict(color="tab:red", marker="o")), ("farther", dict(color="tab:blue", marker="s"))):
+        m = med[med["half"] == half].sort_values("hydro_year")
+        ax.plot(m["hydro_year"], m["median_anomaly_m"], "-", lw=2.4, ms=5,
+                label=f"median, {half} half ({'<=' if half == 'nearer' else '>'} {cut:.0f} m from the shore)", **sty)
+    ax.axhline(0, color="0.3", lw=0.8)
+    ax.axvspan(ly0 - 0.5, y0 - 0.5, color="0.9", zorder=0)
+    ax.axvline(lo_year, color="0.5", ls=":", lw=1)
+    ax.text(lo_year, ax.get_ylim()[1], f" lowest spring {lo_year}", va="top", fontsize=8, color="0.3")
+    ax.set_xlabel("year of the spring")
+    ax.set_ylabel(f"spring level minus the well's {ly0}\u2013{y0 - 1} mean (m)")
+    ax.set_title(f"The fall after {y0 - 1}, well by well: {an['well'].nunique()} wells, shaded {ly0}\u2013{y0 - 1}; "
+                 "spring = MSL of van Willegen et al. (2025)", fontsize=9)
+    sm = plt.cm.ScalarMappable(norm=norm, cmap=cmap)
+    cb = fig.colorbar(sm, ax=ax, pad=0.01)
+    cb.set_label("distance from the shore (m)", fontsize=8)
+    ax.legend(fontsize=8, loc="lower left", frameon=False)
+    ax.grid(alpha=0.3)
+    render_figure(fig, out_path)
     plt.close(fig)
 
 
@@ -437,6 +474,42 @@ def main() -> int:
     saved(OUT_26D_FALL_MAP)
     lines += ["", f"2005-09 fall as a surface: {len(fw)} wells, Spearman {rho:+.2f} (p {pv:.4f}); nearer half "
               f"{nearf:+.2f} m, farther half {farf:+.2f} m"]
+
+    phase("6c", "The 2005-09 fall year by year, and the recovery (1.5.0)")
+    an = sp_all[sp_all["well"].isin(fw.index)].merge(fw[["mean_pre", "dist_coast_m"]].rename(columns={"mean_pre": "pre"}).reset_index(), on="well")
+    an = an.assign(anomaly_m=an["spring"] - an["pre"], half=np.where(an["dist_coast_m"] <= cutf, "nearer", "farther"))
+    med = (an.groupby(["hydro_year", "half"])
+             .agg(n_wells=("well", "nunique"), median_anomaly_m=("anomaly_m", "median"), median_spring_m=("spring", "median"))
+             .reset_index())
+    med.round(4).to_csv(OUT_26D_FALL_BY_YEAR, index=False)
+    saved(OUT_26D_FALL_BY_YEAR)
+    nr = (f"the {len(fw)} fall-map wells; each spring minus the well's own {lyf}-{y0 - 1} mean; halves split at "
+          f"{cutf:.0f} m from the shore; lowest network spring {lo_year} (gap_lowest_spring_year)")
+    for half in ("nearer", "farther"):
+        lo_ = med[(med["half"] == half) & (med["hydro_year"] == lo_year)]
+        rpt.add(f"fall_low_{half}_half_m", float(lo_["median_anomaly_m"].iloc[0]), unit="m",
+                note=f"median departure in {lo_year}, {half} half; " + nr)
+    after = an[an["hydro_year"] > lo_year].groupby("well").agg(n=("anomaly_m", "size"), rec=("anomaly_m", "mean"),
+                                                               d=("dist_coast_m", "first"))
+    after = after[after["n"] >= FALL_RECOVERY_MIN_SPRINGS]
+    rho_r, p_r = stats.spearmanr(after["d"], after["rec"])
+    near_r = float(after.loc[after["d"] <= cutf, "rec"].median())
+    far_r = float(after.loc[after["d"] > cutf, "rec"].median())
+    na = (f"after the lowest spring: each well's mean departure over {lo_year + 1}-{y1} (>= {FALL_RECOVERY_MIN_SPRINGS} "
+          "springs); " + nr)
+    rpt.add("fall_after_low_n_wells", len(after), unit="wells", note=na)
+    rpt.add("fall_after_low_nearer_half_m", near_r, unit="m", note="median, nearer half; " + na)
+    rpt.add("fall_after_low_farther_half_m", far_r, unit="m", note="median, farther half; " + na)
+    rpt.add("fall_after_low_coast_rho", float(rho_r), unit="", note="Spearman against dist_coast_m; " + na)
+    rpt.add("fall_after_low_coast_p", float(p_r), unit="", note="Spearman p; " + na)
+    result("2005-09 fall, after the lowest spring", f"{len(after)} wells, {lo_year + 1}-{y1}: nearer half "
+           f"{near_r:+.2f} m, farther half {far_r:+.2f} m below their {lyf}-{y0 - 1} mean; Spearman {rho_r:+.2f} "
+           f"(p {p_r:.4f})")
+    lines += ["", f"2005-09 fall year by year ({lyf}-{y1}), median departure from each well's {lyf}-{y0 - 1} mean:",
+              med.pivot(index="hydro_year", columns="half", values="median_anomaly_m").round(2).to_string(),
+              f"after {lo_year}: nearer half {near_r:+.2f} m, farther half {far_r:+.2f} m; Spearman {rho_r:+.2f} (p {p_r:.4f})"]
+    plot_fall_timeline(an, med, OUT_26D_FALL_TIMELINE, y0, lyf, lo_year, cutf)
+    saved(OUT_26D_FALL_TIMELINE)
 
     phase(7, "Figure and report numbers")
     fig, ax = plt.subplots(figsize=(7.0, 4.0))

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_plain_v1_8.odt — do not edit. source-sha256=a7a9c3def6511b2a pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_plain_v1_8.odt — do not edit. source-sha256=46b84161ff5642fb pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Reading the water table: a plain-language guide to the dune-aquifer paper
@@ -75,7 +75,7 @@ Drainage needs something to drain *towards*. Rather than assume a floor, the mod
 
 ## []{#anchor-1}What the numbers say
 
-**Rain.** The Lake Edge responds most. About 27--29 mm of rain lifts the water table by 100 mm in the open dune, but 39--41 mm under the pines: about two-fifths more rain for the same rise, consistent with the canopy catching part of it.
+**Rain.** The Lake Edge responds most. About 27--28 mm of rain lifts the water table by 100 mm in the open dune, but 41--43 mm under the pines: about two-fifths more rain for the same rise, consistent with the canopy catching part of it.
 
 **Evaporation.** Atmospheric draw is highest at the Lake Edge, where the water table stands shallowest, and lowest in the Coastal Forest, which loses only about half as much as the Main Forest under the same trees.
 
@@ -115,13 +115,13 @@ The model puts drainage at 38% of the water lost at the Lake Edge, 45% in the Du
 
 ## []{#anchor-1}How quickly does it recover?
 
-How quickly the water table settles back after a wet or dry spell is its **mean-reversion time**: the time a departure takes to shrink to about a third of its size. The model (the fitted-floor model of the sister paper) gives 2.1 months for the Lake Edge group, 4.4 for the Dune and 7.4 for the Western Residual; in the Main Forest it cannot say.
+How quickly the water table settles back after a wet or dry spell is its **mean-reversion time**: the time a departure takes to shrink to about a third of its size. The model (the fitted-floor model of the sister paper) gives 2.1 months for the Lake Edge group, 4.4 for the Dune and 9.4 for the Western Residual; in the Main Forest it cannot say.
 
 The sister paper (Hollingham, 2026c) shows that the readings give the same times with no model at all, so the drainage coefficient measures how fast the water table recovers, not drainage to a real floor.
 
 # []{#anchor-2}7. How well does it forecast?
 
-The fair test is to give a model only the weather and the first reading, and let it run month after month without seeing the real levels, so that a weak model drifts away. The paper compared its model with a simpler one with rain and evaporation but no drainage. On a scale where 1 is perfect and 0 is no better than always guessing the average (the **Nash--Sutcliffe efficiency**), the typical well scores 0.38 with the simpler model and 0.83 with drainage added. The full model beats the average at all 64 wells tested, the simpler one at 53. Drainage stops the drift by pulling the water table back towards a normal level.
+The fair test is to give a model only the weather and the first reading, and let it run month after month without seeing the real levels, so that a weak model drifts away. The paper compared its model with a simpler one with rain and evaporation but no drainage. On a scale where 1 is perfect and 0 is no better than always guessing the average (the **Nash--Sutcliffe efficiency**), the typical well scores 0.38 with the simpler model and 0.83 with drainage added. The full model beats the average at all 63 wells tested, the simpler one at 58. Drainage stops the drift by pulling the water table back towards a normal level.
 
 The gain is largest at the Lake Edge, where drainage is strongest, and smallest under the forest, where it is weakest. So a map of where the drainage term helps is a map of where drainage controls the aquifer, drawn without drilling a hole.
 

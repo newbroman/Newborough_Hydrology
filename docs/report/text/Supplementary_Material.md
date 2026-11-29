@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Supplementary_Material_v1_71.odt — do not edit. source-sha256=7496eb08bc68cfed pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Supplementary_Material_v1_73.odt — do not edit. source-sha256=320677f4ef27e1a9 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Supplementary Material
@@ -39,16 +39,16 @@ The tracer test reported by Betson et al. (2002) provides the single direct esti
 
 The physical interpretation of β₁ is the fraction of a unit rainfall pulse that reaches the water table as a head rise, integrated over the monthly timestep. In an unconfined aquifer, this is governed by the depth of the unsaturated zone and the specific yield: a thick unsaturated zone above a large storage volume attenuates the rainfall-to-head transfer, producing a low β₁. A shallow, low-storage aquifer (thin unsaturated zone, low Sy) produces a high β₁ --- rainfall arrives at the water table quickly and raises it sharply. Although β₁ cannot be inverted algebraically to yield aquifer thickness without independent knowledge of the recharge flux and specific yield, its spatial pattern is a reliable proxy for the relative contrast in aquifer thickness across the site.
 
-The Eastern Block (C1: β₁ = 3.715; C2: β₁ = 3.500) and Western Residual cluster (C3: β₁ = 3.604) contrast is consistent with the geological interpretation of Stratford et al. (2007): the Eastern Block sits on shallow till and estuarine deposits, producing a thin, storage-limited aquifer with a flashy response; the Western Residual Cluster occupies deep, clean aeolian sand, producing a capacious, buffered aquifer with an attenuated response. The Forest cluster (C4: β₁ = 2.578) is anomalously low even relative to C3, reflecting canopy interception rather than additional aquifer depth --- consistent with the depth-dependent PET analysis (Script 15), which finds only weak depth coupling at C4 (best 1/L_E = 0.20 m⁻¹, against 0.95 and 1.05 m⁻¹ at C3 and C5, and 0.00 m⁻¹ at C1), indicating that capillary disconnection at depth is not the primary control. C5 (Coastal Forest: β₁ = 2.463) shows a comparable value to C4, consistent with both clusters carrying the same Corsican pine canopy on the same deep sand substrate.
+The Eastern Block (C1: β₁ = 3.739; C2: β₁ = 3.531) and Western Residual cluster (C3: β₁ = 3.114) contrast is consistent with the geological interpretation of Stratford et al. (2007): the Eastern Block sits on shallow till and estuarine deposits, producing a thin, storage-limited aquifer with a flashy response; the Western Residual Cluster occupies deep, clean aeolian sand, producing a capacious, buffered aquifer with an attenuated response. The Forest cluster (C4: β₁ = 2.465) is anomalously low even relative to C3, reflecting canopy interception rather than additional aquifer depth --- consistent with the depth-dependent PET analysis (Script 15), which finds only weak depth coupling at C4 (best 1/L_E = 0.20 m⁻¹, against 0.90 and 1.05 m⁻¹ at C3 and C5, and 0.00 m⁻¹ at C1), indicating that capillary disconnection at depth is not the primary control. C5 (Coastal Forest: β₁ = 2.336) shows a comparable value to C4, consistent with both clusters carrying the same Corsican pine canopy on the same deep sand substrate.
 
-  --------- ------------------ ------- ------- ------- -----------------------------------------------------------------------------------
-  Cluster   Label              β₁      β₂      β₃      Geological context
-  C1        Lake Edge          3.715   3.144   0.354   Shallow till/estuarine substrate (NH1, NH2 boreholes: 6.5 m); rapid lake exchange
-  C2        Dune               3.500   2.619   0.167   Shallow till substrate consistent with C1; mature open dune
-  C3        Western Residual   3.604   2.126   0.103   Deep aeolian sand; Water borehole ≥12.8 m; DEM ridge geometry
-  C4        Main Forest        2.578   2.499   0.010   Same deep sand substrate as C3; low β₁ reflects 24% canopy interception
-  C5        Coastal Forest     2.463   1.335   0.045   Pine canopy on coastal sand; geomorphological thinning toward Menai Strait
-  --------- ------------------ ------- ------- ------- -----------------------------------------------------------------------------------
+  --------- ---------------------------- ------- ------- ------- -----------------------------------------------------------------------------------
+  Cluster   Label                        β₁      β₂      β₃      Geological context
+  C1        Lake Edge                    3.739   3.076   0.349   Shallow till/estuarine substrate (NH1, NH2 boreholes: 6.5 m); rapid lake exchange
+  C2        Dune                         3.531   2.601   0.176   Shallow till substrate consistent with C1; mature open dune
+  C3        C3o (Western Dune, open)     3.114   1.945   0.087   Deep aeolian sand; Water borehole ≥12.8 m; DEM ridge geometry
+  C4        Main Forest                  2.465   2.489   0.013   Same deep sand substrate as C3; low β₁ reflects 24% canopy interception
+  C5        C3f (Western Dune, forest)   2.336   1.318   0.081   Pine canopy on coastal sand; geomorphological thinning toward Menai Strait
+  --------- ---------------------------- ------- ------- ------- -----------------------------------------------------------------------------------
 
 **Table S2.2.*** Cluster mechanistic coefficients (from Table 4, displacement-formulation SSM) and geological context. The β₁ contrast between Eastern Block (C1/C2) and Western Residual cluster (C3) is consistent with the stratigraphic interpretation of Stratford et al. (2007). C3 and C4 share the same deep aeolian sand body, confirmed by β₁ similarity after correcting for canopy interception and by Pearson affinity persistence post-felling. Borehole 3 (3.65 m, eastern margin) confirms progressive thinning toward the coast.*
 
@@ -128,11 +128,11 @@ Three limitations on the interpretation of these outputs apply. First, the pertu
 
 Forest management scenarios (full clearfell, 50% thinning, broadleaf conversion) apply canopy parameter changes only to the C4 and C5 Forest wells, and the framework correctly produces a response confined to the C4/C5 zone. This is a feature of the framework, not a bug: under the SSM parameterisation, canopy management directly affects only the wells beneath the canopy, and there is no structural mechanism for canopy effects to propagate into the open dune clusters beyond the hydraulic gradient already implicit in the baseline heads. The BACI monitoring record provides empirical corroboration of this structural feature: post-felling displacement is concentrated at the core impact wells, and wells outside the C4 cluster show no detectable felling-specific response once common-mode climate variability is accounted for (§4.6.4).
 
-The clearfell scenario leaves β₂ unchanged and is anchored instead on the observed control-differenced BACI step at the felled well (WMC3 against the Forest controls, Script 10e): +0.108 m over the year and +0.128 m over October--March, at the scale of the 4.2 ha compartment. Its flux sensitivity returns a share f of the canopy interception as recharge (20%, the share that reproduces that step), carried to a level only where Model B identifies β₃ (C5, not C4). The 4.2 ha compartment is narrower than the drawdown reach, so a recharge gain there would spread into the surrounding forest: at WMC3 a disc of its size keeps about 15% of a full local gain (Script 20), which the felled well's β₁ cannot distinguish from none. Removing the canopy entirely is bounded by the open-dune end state (+0.498 m at C5, +0.898 m at C4).
+The clearfell scenario leaves β₂ unchanged and is anchored instead on the observed control-differenced BACI step at the felled well (WMC3 against the Forest controls, Script 10e): +0.108 m over the year and +0.128 m over October--March, at the scale of the 4.2 ha compartment. Its flux sensitivity returns a share f of the canopy interception as recharge (21%, the share that reproduces that step), carried to a level only where Model B identifies β₃ (C5, not C4). The 4.2 ha compartment is narrower than the drawdown reach, so a recharge gain there would spread into the surrounding forest: at WMC3 a disc of its size keeps about 15% of a full local gain (Script 20), which the felled well's β₁ cannot distinguish from none. Removing the canopy entirely is bounded by the open-dune end state (+0.534 m at C5, +0.812 m at C4).
 
 The thinning scenario is set at most half of the clearfell step and of its returned share, again with β₂ unchanged. That is an upper bound: after thinning the remaining trees and the understorey take up part of the water released, and the saving shrinks as the stand recovers (Gebhardt et al., 2014).
 
-The broadleaf conversion scenario applies the seasonal β₂ profile (winter ×0.882, summer ×1.075) with interception unchanged. Weighted by evaporative demand, the summer increase outweighs the winter saving, and the framework predicts a small fall in level at C5 (−0.019 m). With the lower interception of a broadleaf canopy (15%, following the temperate deciduous meta-analysis of Komatsu et al., 2011) returned as recharge, it predicts a rise instead (+0.117 m at C5). C4 is not projected, because its drainage term is not identified; catchment modelling on sandy soils favours that end (Sonnenborg et al., 2017). The phenological mechanism of §5.5.2 --- a larger winter recharge pulse under leafless canopy, drained before summer --- is a dynamical trajectory response that the equilibrium framework does not resolve.
+The broadleaf conversion scenario applies the seasonal β₂ profile (winter ×0.882, summer ×1.075) with interception unchanged. Weighted by evaporative demand, the summer increase outweighs the winter saving, and the framework predicts a small fall in level at C5 (−0.019 m). With the lower interception of a broadleaf canopy (15%, following the temperate deciduous meta-analysis of Komatsu et al., 2011) returned as recharge, it predicts a rise instead (+0.161 m at C5). C4 is not projected, because its drainage term is not identified; catchment modelling on sandy soils favours that end (Sonnenborg et al., 2017). The phenological mechanism of §5.5.2 --- a larger winter recharge pulse under leafless canopy, drained before summer --- is a dynamical trajectory response that the equilibrium framework does not resolve.
 
 For the Figure 82 hydrograph (§5.7.4), a seasonally-varying β₂ is applied to the broadleaf scenario to represent the full-LAI summer canopy and leafless winter canopy. This seasonal parameterisation is a visualisation device and is not part of the §4.13 Results; it is used specifically to communicate the phenological argument from §5.5.2 alongside the BACI-observed record. The annual-mean output in 19_scenario_summary.csv remains the quantitatively citeable framework result.
 
@@ -173,15 +173,17 @@ The per-well equilibrium framework and climate/forestry scenario calculations ar
 **Table S4.1.** Individual Well WTF Specific Yield Estimates --- Newborough Warren 2005--2026: event-based median apparent storage coefficient (Sₐ) derived from the water table fluctuation (WTF) method (Healy and Cook, 2002) for the 66 reference-network wells. Cl. = cluster under the k = 5 partition (C1 Lake Edge, C2 Dune, C3 Western Residual, C4 Main Forest, C5 Coastal Forest). n = number of qualifying monthly rising-limb events (criteria: Δh \> 5 mm, net recharge P − PET \> 10 mm). Q25/Q75 = interquartile range; a wide IQR reflects month-to-month variability in event estimates rather than measurement error. Wells in the forest clusters C4 and C5, marked Int. corr. = Yes, have net recharge adjusted for 24% canopy interception (Freeman, 2008). CEH12 (bedrock ridge --- WTF response reflects fractured rock) and CEH15 (forest slack floor --- slack topography dominates water table dynamics) are excluded from the IDW interpolation surface and do not appear here. Source: 18_wtf_01_well_sy_estimates.csv.
 
   ------- ---- ---- ------- ------- ------- -----
-  CEH11   C1   56   0.236   0.164   0.311   
+  CEH11   C1   48   0.236   0.164   0.315   
   CEH23   C1   42   0.206   0.111   0.252   
   CEH25   C1   55   0.179   0.132   0.267   
   CEH26   C1   48   0.212   0.114   0.271   
   CEH27   C1   55   0.225   0.144   0.315   
-  CEH5    C1   66   0.201   0.159   0.277   
-  CEH6    C1   68   0.211   0.122   0.345   
+  CEH5    C1   57   0.208   0.165   0.277   
+  CEH6    C1   56   0.207   0.120   0.345   
   D10     C2   49   0.277   0.224   0.377   
+  D15     C2   54   0.290   0.237   0.363   
   D17     C2   55   0.273   0.204   0.362   
+  D38     C2   53   0.222   0.180   0.288   
   D41     C2   46   0.248   0.204   0.317   
   D43     C2   61   0.295   0.212   0.347   
   D44     C2   50   0.228   0.163   0.319   
@@ -189,56 +191,54 @@ The per-well equilibrium framework and climate/forestry scenario calculations ar
   D6      C2   58   0.268   0.200   0.365   
   D7      C2   52   0.290   0.237   0.331   
   D8      C2   47   0.262   0.200   0.381   
-  L7      C2   64   0.292   0.241   0.357   
+  D9      C2   50   0.273   0.207   0.373   
+  L7      C2   62   0.290   0.236   0.349   
+  T41A    C2   55   0.245   0.178   0.336   
   T41B    C2   46   0.233   0.174   0.322   
   T41C    C2   47   0.229   0.200   0.316   
   T41D    C2   47   0.268   0.204   0.339   
-  WMC1    C2   51   0.283   0.227   0.417   
+  WMC1    C2   48   0.286   0.228   0.413   
+  CEH10   C2   54   0.266   0.168   0.373   
   CEH24   C2   52   0.252   0.179   0.327   
   CEH28   C2   41   0.244   0.189   0.313   
-  NW3     C2   52   0.278   0.199   0.355   
-  NW4     C2   55   0.255   0.167   0.337   
-  NW4B    C2   56   0.252   0.161   0.328   
-  D15     C3   54   0.290   0.237   0.363   
+  CEH40   C2   28   0.286   0.247   0.320   
+  CEH41   C2   38   0.307   0.261   0.355   
+  NW3     C2   42   0.278   0.199   0.355   
+  NW4     C2   46   0.253   0.181   0.338   
+  NW4B    C2   47   0.246   0.167   0.328   
   D25     C3   46   0.312   0.262   0.396   
-  D38     C3   53   0.222   0.180   0.288   
-  D9      C3   50   0.273   0.207   0.373   
-  T41A    C3   55   0.245   0.178   0.336   
-  WMC2    C3   52   0.352   0.306   0.419   
-  CEH1    C3   69   0.274   0.225   0.347   
-  CEH10   C3   63   0.264   0.164   0.372   
-  CEH18   C3   57   0.366   0.288   0.439   
+  WMC2    C3   51   0.353   0.306   0.421   
+  CEH1    C3   56   0.287   0.227   0.378   
+  CEH18   C3   52   0.377   0.288   0.441   
   CEH21   C3   27   0.400   0.353   0.440   
   CEH36   C3   36   0.366   0.311   0.428   
   CEH39   C3   37   0.350   0.302   0.403   
-  CEH4    C3   52   0.350   0.252   0.400   
-  CEH40   C3   28   0.286   0.247   0.320   
-  CEH41   C3   38   0.307   0.261   0.355   
+  CEH4    C3   44   0.352   0.247   0.409   
   CEH42   C3   35   0.352   0.290   0.386   
-  CEH9    C3   52   0.340   0.272   0.389   
-  NW1     C3   73   0.258   0.210   0.355   
-  NW11    C3   69   0.284   0.226   0.356   
+  CEH9    C3   42   0.343   0.271   0.387   
+  NW1     C3   58   0.254   0.206   0.363   
   NW13    C3   48   0.253   0.214   0.344   
-  NW2     C3   69   0.254   0.212   0.357   
-  NW5     C3   57   0.311   0.250   0.350   
-  NW6     C3   47   0.282   0.218   0.365   
-  NW7     C3   48   0.333   0.284   0.404   
-  WMC3    C3   38   0.339   0.289   0.427   
+  NW2     C3   57   0.264   0.212   0.360   
+  NW5     C3   45   0.311   0.246   0.350   
+  NW6     C3   37   0.282   0.221   0.387   
+  NW7     C3   40   0.333   0.284   0.397   
   WMC4    C3   52   0.257   0.210   0.349   
   CEH32   C4   50   0.242   0.181   0.355   Yes
-  CEH13   C4   51   0.231   0.175   0.317   Yes
-  CEH14   C4   56   0.199   0.128   0.265   Yes
-  CEH2    C4   60   0.236   0.192   0.308   Yes
-  CEH20   C4   52   0.253   0.217   0.325   Yes
+  CEH13   C4   42   0.228   0.170   0.320   Yes
+  CEH14   C4   45   0.204   0.120   0.278   Yes
+  CEH2    C4   47   0.233   0.194   0.285   Yes
+  CEH20   C4   49   0.252   0.214   0.323   Yes
   CEH30   C4   50   0.274   0.215   0.350   Yes
   CEH33   C4   50   0.259   0.204   0.348   Yes
   CEH34   C4   51   0.261   0.211   0.340   Yes
-  NW10    C4   67   0.262   0.195   0.341   Yes
-  CEH16   C5   52   0.285   0.241   0.395   Yes
-  CEH17   C5   40   0.322   0.246   0.400   Yes
-  CEH19   C5   41   0.341   0.278   0.426   Yes
+  NW10    C4   58   0.252   0.194   0.338   Yes
+  CEH16   C5   47   0.285   0.240   0.397   Yes
+  CEH17   C5   34   0.331   0.247   0.402   Yes
+  CEH19   C5   38   0.349   0.280   0.427   Yes
   CEH31   C5   43   0.294   0.234   0.384   Yes
-  NW9     C5   62   0.308   0.243   0.403   Yes
+  NW11    C5   57   0.180   0.148   0.245   Yes
+  NW9     C5   51   0.327   0.247   0.401   Yes
+  WMC3    C5   39   0.302   0.227   0.384   Yes
   ------- ---- ---- ------- ------- ------- -----
 
 ## S4.2 Reproducibility
@@ -275,7 +275,7 @@ Wells excluded from the test: CEH3 (tidal boundary --- outside the SSM operation
 
 The test metric is the Spearman rank correlation between each well's peak-correlation lag N\* and its Euclidean distance from the ridge reference point at (E = 241750, N = 364500, OSGB36) --- a representative coordinate for the nearest point of the northern rock ridge to the dune field. Under the ridge-transport hypothesis, Spearman ρ should be significantly positive.
 
-Of 66 wells fitted, 49 had a peak cross-correlation that exceeded the Bartlett significance threshold. Across these 49 wells the peak lag has a mean of 2.49 months, a median of 2 months and a standard deviation of 1.91 months: 42 wells peak at lag 2, five at lag 3, one at lag 11 and one at lag 12, with no systematic geographic pattern. The Spearman rank correlation between peak lag and ridge distance was ρ = −0.028 (p = 0.85) --- no distance structure whatever. Cluster mean peak lags are 2.00 months at C1, C2 and C3 and 3.67 at C4; one C5 well reaches the significance threshold, at lag 11. Forty-eight of the forty-nine carry a cluster assignment --- CEH22 is fitted and significant but sits outside the k = 5 partition, so the per-cluster counts sum to 48. A Mann-Whitney comparison of the C4 ridge-adjacent wells against the C2 and C3 dune-body wells does return significantly longer lags at C4 (3.67 against 2.00 months; U = 232.5, p \< 0.001, computed from the peak lags in 23_ridge_lag_fits.csv), but that ordering is a cluster-level contrast in drainage behaviour rather than a distance effect: within the network as a whole, lag is uncorrelated with ridge distance. The hypothesis of distance-dependent ridge transport is not supported.
+Of 66 wells fitted, 49 had a peak cross-correlation that exceeded the Bartlett significance threshold. Across these 49 wells the peak lag has a mean of 2.49 months, a median of 2 months and a standard deviation of 1.91 months: 42 wells peak at lag 2, five at lag 3, one at lag 11 and one at lag 12, with no systematic geographic pattern. The Spearman rank correlation between peak lag and ridge distance was ρ = −0.028 (p = 0.85) --- no distance structure whatever. Cluster mean peak lags are 2.00 months at C1, C2 and C3 and 3.67 at C4; one C5 well reaches the significance threshold, at lag 11. Forty-eight of the forty-nine carry a cluster assignment --- CEH22 is fitted and significant but sits outside the k = 5 partition, so the per-cluster counts sum to 48. A Mann-Whitney comparison of the C4 ridge-adjacent wells against the C2 and C3 dune-body wells does return significantly longer lags at C4 (3.67 against 2.00 months; U = 184.0, p \< 0.001, computed from the peak lags in 23_ridge_lag_fits.csv), but that ordering is a cluster-level contrast in drainage behaviour rather than a distance effect: within the network as a whole, lag is uncorrelated with ridge distance. The hypothesis of distance-dependent ridge transport is not supported.
 
 The magnitude of coupling does not single out the ridge margin. Mean peak \|r\| among significant wells is highest at C1 (0.269) and C2 (0.222), and the ridge-adjacent C4 wells (0.190) sit within the same narrow band as the geologically separate C3 wells (0.182). At the individual wells previously highlighted, CEH14 peaks at r = +0.21, CEH34 at +0.20, CEH2 at +0.18 and CEH13 at +0.16, against NW10 at +0.19 and NW1 at +0.13 in C3 --- a spread too narrow to support a ridge-specific coupling signal. Neither the strength of rainfall coupling nor its timing is distance-structured.
 

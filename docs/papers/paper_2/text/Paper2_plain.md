@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_2/Paper2_plain_v1_8.odt — do not edit. source-sha256=6428853a5fd80f0f pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_2/Paper2_plain_v1_8.odt — do not edit. source-sha256=148fa85ccfaf0cf6 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 What felling and scraping did to the water table: a plain-language guide to the dune-restoration paper
@@ -129,7 +129,7 @@ The paper also models three forest treatments from each well's three numbers:
 -   **Thinning by half** gives at most half that, because the remaining trees take up part of the water released.
 -   **Broadleaf conversion**, if the leaves catch as much rain as the pines, gives a small loss: a canopy in full leaf draws more in summer than a leafless one saves in winter. If the broadleaf canopy catches less rain, the result would be a gain instead. The record cannot test either end.
 
-The Main Forest gains more than the Coastal Forest from the same felling, because its slower drainage carries the reduced draw further. These are the low end of the range. The 4.2 ha block is narrower than the distance over which the forest's effect spreads, so any gain in rain reaching the ground there would leak into the surrounding forest. A wider felling could keep it, up to the level of open dune; with open-dune behaviour the forest clusters would stand some 0.5--0.9 m higher, whereas the felled well's recovery is about a tenth of a metre.
+The Main Forest gains more than the Coastal Forest from the same felling, because its slower drainage carries the reduced draw further. These are the low end of the range. The 4.2 ha block is narrower than the distance over which the forest's effect spreads, so any gain in rain reaching the ground there would leak into the surrounding forest. A wider felling could keep it, up to the level of open dune; with open-dune behaviour the forest clusters would stand some 0.5--0.8 m higher, whereas the felled well's recovery is about a tenth of a metre.
 
 All three are small beside a dry-climate scenario, an order of magnitude larger. And they are worked out well by well, with no flow between wells, so they cannot show any effect at the open-dune clusters.
 

@@ -18,7 +18,7 @@ ceh5,ceh5,1,1,1,open,False,0.9247128205128206,False,1,True,C1 (Lake Edge),C1 (La
 ceh6,ceh6,1,1,1,open,False,0.935771794871795,False,1,True,C1 (Lake Edge),C1 (Lake Edge)
 ceh9,ceh9,3,3,3,open,False,0.7263448160535116,False,5,True,"C3o (Western Dune, open)",C3 (Western Dune)
 ceh10,ceh10,2,2,2,open,False,0.04686666666666668,True,2,False,C2 (Dune),C2 (Dune)
-ceh11,ceh11,1,1,1,open,False,0.4049076923076923,False,1,True,C1 (Lake Edge),C1 (Lake Edge)
+ceh11,ceh11,1,1,1,open,False,0.4049076923076923,True,1,False,C1 (Lake Edge),C1 (Lake Edge)
 ceh13,ceh13,4,4,4,forest,False,0.9988166666666668,False,4,True,C4 (Main Forest),C4 (Main Forest)
 ceh14,ceh14,4,4,4,forest,True,0.9988166666666668,False,4,True,C4 (Main Forest),C4 (Main Forest)
 ceh16,ceh16,5,3,3,forest,False,0.7383091973244148,False,5,True,"C3f (Western Dune, forest)",C3 (Western Dune)

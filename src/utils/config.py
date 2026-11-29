@@ -44,7 +44,7 @@ PIPELINE_RELEASE_DATE = "2026-10-02"    # ISO date this release string was cut
 #   result as a literal — "NSE -3.21" — against the no-hardcoded-values rule,
 #   and it had drifted. The reason string now names the condition without the
 #   number; the value lives in 08_perwell_nse.csv. Behaviour unchanged.
-__version__ = "1.139.0"  # 2026-11-28 (D-348 (4), Martin: "Move the threshold to 0.4"): BOUNDARY_MARGIN 0.25 -> 0.40; CORE_MARGIN = 0.70 marks the core wells on the membership map (Script 02, Paper 1 Figure 5). Was "1.138.0"  # 2026-11-27 (D-347 (4) Note): SPRING_SUMMER_GAP_MIN_YEARS, _LONG_START, _LONG_MIN_YEARS for Script 26d. Was "1.137.0"  # 2026-11-27 (D-349 (12)): PRECANOPY_ANALOGUE {4: 3, 5: 3} (C3f -> C3o). Was "1.136.0"  # 2026-11-27 (D-349 (8)): LANDCOVER_EDGE_M = 50 and LANDCOVER_EDGE_POLYGONS replace LANDCOVER_SET_ASIDE_WELLS (the edge rule). Was "1.135.0"  # 2026-11-27 (D-348): four hydrogeological clusters; five cluster-level groups (C3o, C3f); HYDRO_CLUSTER_LABELS, CLUSTER_SHORT, GROUP_HYDRO_CLUSTER, BOUNDARY_MARGIN, CONSENSUS_*, CLUSTER_SUBGROUP_K, LANDCOVER_SET_ASIDE_WELLS. Was "1.134.0"  # Hollingham (2026) - 2026-11-26 (D-347). RECORD_FIT_START = 2010-01-01: one record window for
+__version__ = "1.140.0"  # 2026-11-29 (D-352): BOUNDARY_MARGIN and CORE_MARGIN retired; BOUNDARY_GAP_BELOW_QUANTILE = 0.5 bounds the search for the gap in the consensus margins that sets the boundary wells (Script 02). Was "1.139.0"  # 2026-11-28 (D-348 (4), Martin: "Move the threshold to 0.4"): BOUNDARY_MARGIN 0.25 -> 0.40; CORE_MARGIN = 0.70 marks the core wells on the membership map (Script 02, Paper 1 Figure 5). Was "1.138.0"  # 2026-11-27 (D-347 (4) Note): SPRING_SUMMER_GAP_MIN_YEARS, _LONG_START, _LONG_MIN_YEARS for Script 26d. Was "1.137.0"  # 2026-11-27 (D-349 (12)): PRECANOPY_ANALOGUE {4: 3, 5: 3} (C3f -> C3o). Was "1.136.0"  # 2026-11-27 (D-349 (8)): LANDCOVER_EDGE_M = 50 and LANDCOVER_EDGE_POLYGONS replace LANDCOVER_SET_ASIDE_WELLS (the edge rule). Was "1.135.0"  # 2026-11-27 (D-348): four hydrogeological clusters; five cluster-level groups (C3o, C3f); HYDRO_CLUSTER_LABELS, CLUSTER_SHORT, GROUP_HYDRO_CLUSTER, BOUNDARY_MARGIN, CONSENSUS_*, CLUSTER_SUBGROUP_K, LANDCOVER_SET_ASIDE_WELLS. Was "1.134.0"  # Hollingham (2026) - 2026-11-26 (D-347). RECORD_FIT_START = 2010-01-01: one record window for
 #   every partition and model fit (fit_ssm's default, model_utils 1.15.0; Script 02's clustering; the full-record
 #   cluster and water-balance series). CLUSTER_HYDRO_WINDOW_START follows it. CLUSTER_LABELS[3] is "C3 (Western Dune)"
 #   (Martin: "c3, rename to western dune"); ids and colours unchanged.
@@ -698,12 +698,12 @@ GROUP_HYDRO_CLUSTER = {1: 1, 2: 2, 3: 3, 4: 4, 5: 3}              # group id -> 
 # D-348 (3)-(4): membership by bootstrap consensus and the boundary flag (Script 02). Year-block bootstrap of the
 # clustering window, CONSENSUS_N_BOOT replicates per seed; a well's margin is its co-assignment with its own cluster
 # minus that with its nearest other cluster, averaged over the seeds. Margin < 0: placed in the other cluster.
-# Margin < BOUNDARY_MARGIN: a boundary well, left out of every cluster-level quantity. 0.25 until 2026-11-28; raised to
-# 0.40 by Martin ("Move the threshold to 0.4"): it takes D15, CEH40 and CEH41 out of C2 and moves no other group.
-BOUNDARY_MARGIN   = 0.40
-# Margin >= CORE_MARGIN: a core well; between the two, a weak member (still at cluster level). Drawn on the membership
-# map only; nothing is fitted to it. 0.70 sits in the gap in the 2026-11-28 margins (0.63 to 0.72).
-CORE_MARGIN       = 0.70
+# D-352 (2026-11-29): no cutoff is typed. A boundary well is one whose margin lies below the largest gap in the sorted
+# margins, searched among the margins at or below this quantile of the network's margins (the well-placed upper part
+# bounds the search). Script 02 finds the gap on every run and records both ends (boundary_gap_lo / _hi). A boundary
+# well is left out of every cluster-level quantity. (The typed cutoffs of D-348 and its Note, and the core tier of
+# D-351, are retired: D-352.)
+BOUNDARY_GAP_BELOW_QUANTILE = 0.5
 CONSENSUS_SEEDS   = (11, 1, 2, 3, 4)
 CONSENSUS_N_BOOT  = 2000
 # D-348 (6): the Ward tree's k = 7 cut, reported as the sub-structure inside the four clusters; nothing is fitted to it.

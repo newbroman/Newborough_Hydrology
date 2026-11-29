@@ -1,6 +1,6 @@
 Parameter,Well,Era,Value,Unit,Note
-water_balance_residual_pct,C1 (Lake Edge),,0.07145520824423048,%,Model B (D-332): |Residual_B_m_month| / (ET_draw_B + Drainage_B) of 16_water_bal_table.csv
-water_balance_residual_pct_model_a,C1 (Lake Edge),,1.3905413267556699,%,Model A at DRAINAGE_DATUM: |Residual_m_month| / Total_loss_m_month of 16_water_bal_table.csv
+water_balance_residual_pct,C1 (Lake Edge),,0.15918106796503761,%,Model B (D-332): |Residual_B_m_month| / (ET_draw_B + Drainage_B) of 16_water_bal_table.csv
+water_balance_residual_pct_model_a,C1 (Lake Edge),,1.487720039551501,%,Model A at DRAINAGE_DATUM: |Residual_m_month| / Total_loss_m_month of 16_water_bal_table.csv
 water_balance_residual_pct,C2 (Dune),,0.4989853091631404,%,Model B (D-332): |Residual_B_m_month| / (ET_draw_B + Drainage_B) of 16_water_bal_table.csv
 water_balance_residual_pct_model_a,C2 (Dune),,0.524331242572121,%,Model A at DRAINAGE_DATUM: |Residual_m_month| / Total_loss_m_month of 16_water_bal_table.csv
 water_balance_residual_pct,"C3o (Western Dune, open)",,0.39121218547402614,%,Model B (D-332): |Residual_B_m_month| / (ET_draw_B + Drainage_B) of 16_water_bal_table.csv
@@ -28,23 +28,23 @@ water_balance_P_mm_yr_min,,,886.1687499999998,mm/yr,lowest cluster annual rainfa
 water_balance_P_mm_yr_max,,,886.1687499999998,mm/yr,highest cluster annual rainfall (Table 7 P_mm_yr); one site value since 1.19.1
 water_balance_P_mm_yr_mean,,,886.1687499999998,mm/yr,"annual rainfall at every cluster (Table 7 P_mm_yr): the site mean over the complete calendar years from RECORD_FIT_START (D-347), as Script 00's mean_annual_rain_record_fit_window; not mean_annual_rain_well_record, which runs from 2006 (1.22.0, D-349 A14)"
 water_balance_closure_max_pct,,,0.6095589315757945,%,Model B (D-332): largest per-cluster residual as a share of total losses (C4 (Main Forest)): the balance closes to within this at every cluster
-water_balance_closure_max_pct_model_a,,,1.3905413267556699,%,Model A at DRAINAGE_DATUM: largest per-cluster residual as a share of total losses (C1 (Lake Edge))
-water_balance_drain_share_pct,C1 (Lake Edge),,39.8441153384084,%,"drainage share of the modelled loss, the headline (Model B, D-283)"
-water_balance_et_share_pct,C1 (Lake Edge),,60.15588466159161,%,"evaporation share of the modelled loss, the headline (Model B, D-283)"
-water_balance_drain_share_lo_pct,C1 (Lake Edge),,39.8441153384084,%,"lowest drainage share of the two range estimators (Model B and the recession ratio; D-334, T-221)"
-water_balance_drain_share_hi_pct,C1 (Lake Edge),,64.45673435414432,%,"highest drainage share of the two range estimators (Model B and the recession ratio; D-334, T-221)"
-water_balance_drain_share_A_pct,C1 (Lake Edge),,87.08846663785974,%,drainage share of the modelled loss under Model A at DRAINAGE_DATUM (bracket)
-water_balance_drain_share_B_pct,C1 (Lake Edge),,39.8441153384084,%,drainage share of the modelled loss under Model B (the headline)
-water_balance_drain_mm_yr,C1 (Lake Edge),,353.0860988429319,mm/yr,"drainage, headline share of throughfall (gross rain in the open; Table 7 Drain_mid_mm_yr; 1.22.0, D-349 (3))"
-water_balance_et_wt_mm_yr,C1 (Lake Edge),,533.082651157068,mm/yr,evaporation after interception: the headline evaporation share of throughfall (Table 7 ET_mid_mm_yr)
+water_balance_closure_max_pct_model_a,,,1.487720039551501,%,Model A at DRAINAGE_DATUM: largest per-cluster residual as a share of total losses (C1 (Lake Edge))
+water_balance_drain_share_pct,C1 (Lake Edge),,38.48352108125586,%,"drainage share of the modelled loss, the headline (Model B, D-283)"
+water_balance_et_share_pct,C1 (Lake Edge),,61.51647891874414,%,"evaporation share of the modelled loss, the headline (Model B, D-283)"
+water_balance_drain_share_lo_pct,C1 (Lake Edge),,38.48352108125586,%,"lowest drainage share of the two range estimators (Model B and the recession ratio; D-334, T-221)"
+water_balance_drain_share_hi_pct,C1 (Lake Edge),,62.703247243994056,%,"highest drainage share of the two range estimators (Model B and the recession ratio; D-334, T-221)"
+water_balance_drain_share_A_pct,C1 (Lake Edge),,88.06178963990264,%,drainage share of the modelled loss under Model A at DRAINAGE_DATUM (bracket)
+water_balance_drain_share_B_pct,C1 (Lake Edge),,38.48352108125586,%,drainage share of the modelled loss under Model B (the headline)
+water_balance_drain_mm_yr,C1 (Lake Edge),,341.02893772175145,mm/yr,"drainage, headline share of throughfall (gross rain in the open; Table 7 Drain_mid_mm_yr; 1.22.0, D-349 (3))"
+water_balance_et_wt_mm_yr,C1 (Lake Edge),,545.1398122782484,mm/yr,evaporation after interception: the headline evaporation share of throughfall (Table 7 ET_mid_mm_yr)
 water_balance_interception_mm_yr,C1 (Lake Edge),,0.0,mm/yr,"canopy interception, FOREST_INTERCEPTION of P at the forest clusters, else 0"
-water_balance_et_total_mm_yr,C1 (Lake Edge),,533.082651157068,mm/yr,"total evaporation, interception included: I plus the headline evaporation share of throughfall (Table 7 ET_total_mid_mm_yr)"
-water_balance_et_total_over_pet,C1 (Lake Edge),,0.8154606648903124,ratio,total evaporation over Thornthwaite PET over the cluster's months
+water_balance_et_total_mm_yr,C1 (Lake Edge),,545.1398122782484,mm/yr,"total evaporation, interception included: I plus the headline evaporation share of throughfall (Table 7 ET_total_mid_mm_yr)"
+water_balance_et_total_over_pet,C1 (Lake Edge),,0.8339045977461774,ratio,total evaporation over Thornthwaite PET over the cluster's months
 water_balance_cap_mm_yr,C1 (Lake Edge),,669.2298960605784,mm/yr,"cap on the total evaporative loss I + ET: Penman-Monteith PET (Thornthwaite scaled by the 2010-2023 monthly ratios), plus the November-February interception at the forest groups (D-022 Note)"
-water_balance_et_total_over_cap,C1 (Lake Edge),,0.7965613226412311,ratio,"total evaporation, interception included, over the cap (D-022 Note); at most 1 is allowed"
-water_balance_et_total_bydiff_over_cap,C1 (Lake Edge),,0.7971309141959487,ratio,"total evaporation of the split taken by difference (recharge less atmospheric draw, Model B) over the cap: C4's row, whose beta_3 is not identified, is permitted but not identified when this is at most 1"
+water_balance_et_total_over_cap,C1 (Lake Edge),,0.8145777938003275,ratio,"total evaporation, interception included, over the cap (D-022 Note); at most 1 is allowed"
+water_balance_et_total_bydiff_over_cap,C1 (Lake Edge),,0.8158765147497821,ratio,"total evaporation of the split taken by difference (recharge less atmospheric draw, Model B) over the cap: C4's row, whose beta_3 is not identified, is permitted but not identified when this is at most 1"
 water_balance_partition_identified,C1 (Lake Edge),,1.0,flag,"1 = Model B identifies beta_3 (p < 0.05); 0 = it does not, and this cluster's split is not an estimate (D-349 (3): C4's row is flagged)"
-water_balance_residual_B_pct,C1 (Lake Edge),,0.07145520824423048,%,|Residual_B_m_month| / total Model B loss of 16_water_bal_table.csv
+water_balance_residual_B_pct,C1 (Lake Edge),,0.15918106796503761,%,|Residual_B_m_month| / total Model B loss of 16_water_bal_table.csv
 water_balance_drain_share_pct,C2 (Dune),,45.8264220351998,%,"drainage share of the modelled loss, the headline (Model B, D-283)"
 water_balance_et_share_pct,C2 (Dune),,54.1735779648002,%,"evaporation share of the modelled loss, the headline (Model B, D-283)"
 water_balance_drain_share_lo_pct,C2 (Dune),,45.8264220351998,%,"lowest drainage share of the two range estimators (Model B and the recession ratio; D-334, T-221)"

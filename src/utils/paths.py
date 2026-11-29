@@ -680,6 +680,7 @@ OUT_07_CLUSTER_COEFF_MEANS  = DIR_07 / "07_cluster_coeff_means.csv"   # §4.9 pe
 OUT_07_REPORT_NUMBERS       = DIR_07 / "07_report_numbers.csv"        # §4.9 cited coefficient stats
 OUT_07_CLUSTERS_VS_COVARIATES = DIR_07 / "07_05_clusters_vs_covariates.csv"  # T-73: per-well β on six covariates, with and without cluster labels
 OUT_07_COEFF_CLUSTER_TEST  = DIR_07 / "07_06_coeff_cluster_test.csv"   # D-347: do the per-well coefficients alone recover the partition?
+OUT_07_COEFF_CLUSTER_SWEEP = DIR_07 / "07_07_coeff_cluster_sweep.csv"  # D-352: the test and the group means at every boundary cutoff
 
 # Script 08 — Model benchmarking
 OUT_08_SHOWDOWN             = DIR_08 / "08_lcsc_01_ceh6_showdown.png"

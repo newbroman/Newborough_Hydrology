@@ -8,11 +8,11 @@ depth_dependent_pet_L_E_m,C2,,1.3333333333333333,m,"attenuation length of evapor
 depth_dependent_pet_L_E_m,C3,,1.1111111111111112,m,"attenuation length of evaporative draw L_E (the 1/e decay depth), the reciprocal of the best-fit inverse length (depth_dependent_pet_best_inv_L_E), unrounded"
 depth_dependent_pet_L_E_m,C4,,5.0,m,"attenuation length of evaporative draw L_E (the 1/e decay depth), the reciprocal of the best-fit inverse length (depth_dependent_pet_best_inv_L_E), unrounded"
 depth_dependent_pet_L_E_m,C5,,0.9523809523809523,m,"attenuation length of evaporative draw L_E (the 1/e decay depth), the reciprocal of the best-fit inverse length (depth_dependent_pet_best_inv_L_E), unrounded"
-depth_dependent_pet_drainage_share_ssm_full_pct,C1,,38.506010543142494,%,"Model B (D-332): drainage share of the modelled mean loss, standard SSM, centroid on the full record from 2010-01 (D-347; n = 194)"
-depth_dependent_pet_drainage_share_ddp_full_pct,C1,,39.46240148095316,%,"Model B (D-332): the same share with the PET term attenuated by exp(-d / L_E), L_E from a full-record grid search"
-depth_dependent_pet_drainage_share_shift_full_pts,C1,,0.9563909378106672,percentage points,"Model B: depth-dependent minus standard, full record"
-depth_dependent_pet_best_inv_L_E_full,C1,,0.3,m^-1,Model B: best-fit inverse attenuation length 1/L_E on the full record (grid-search argmax NSE_iterative)
-depth_dependent_pet_check_ssm_full_vs_03,C1,,-1.273178461175604,percentage points,identity check (D-332): full-record Model B standard share less the share of Script 03's Model B centroid coefficients (03_03) on the same months (expected 0)
+depth_dependent_pet_drainage_share_ssm_full_pct,C1,,36.762742094369855,%,"Model B (D-332): drainage share of the modelled mean loss, standard SSM, centroid on the full record from 2010-01 (D-347; n = 194)"
+depth_dependent_pet_drainage_share_ddp_full_pct,C1,,37.16705992641431,%,"Model B (D-332): the same share with the PET term attenuated by exp(-d / L_E), L_E from a full-record grid search"
+depth_dependent_pet_drainage_share_shift_full_pts,C1,,0.40431783204445537,percentage points,"Model B: depth-dependent minus standard, full record"
+depth_dependent_pet_best_inv_L_E_full,C1,,0.15,m^-1,Model B: best-fit inverse attenuation length 1/L_E on the full record (grid-search argmax NSE_iterative)
+depth_dependent_pet_check_ssm_full_vs_03,C1,,-1.6530349063509036,percentage points,identity check (D-332): full-record Model B standard share less the share of Script 03's Model B centroid coefficients (03_03) on the same months (expected 0)
 depth_dependent_pet_drainage_share_ssm_full_pct,C2,,45.40623382689368,%,"Model B (D-332): drainage share of the modelled mean loss, standard SSM, centroid on the full record from 2010-01 (D-347; n = 194)"
 depth_dependent_pet_drainage_share_ddp_full_pct,C2,,48.00127506525996,%,"Model B (D-332): the same share with the PET term attenuated by exp(-d / L_E), L_E from a full-record grid search"
 depth_dependent_pet_drainage_share_shift_full_pts,C2,,2.595041238366278,percentage points,"Model B: depth-dependent minus standard, full record"
@@ -33,11 +33,11 @@ depth_dependent_pet_drainage_share_ddp_full_pct,C5,,62.68198946375954,%,"Model B
 depth_dependent_pet_drainage_share_shift_full_pts,C5,,3.8405245187914687,percentage points,"Model B: depth-dependent minus standard, full record"
 depth_dependent_pet_best_inv_L_E_full,C5,,1.2,m^-1,Model B: best-fit inverse attenuation length 1/L_E on the full record (grid-search argmax NSE_iterative)
 depth_dependent_pet_check_ssm_full_vs_03,C5,,0.06867842504608745,percentage points,identity check (D-332): full-record Model B standard share less the share of Script 03's Model B centroid coefficients (03_03) on the same months (expected 0)
-depth_dependent_pet_best_inv_L_E_model_a,C1,,2.4,m^-1,Model A at DRAINAGE_DATUM: best-fit 1/L_E on the comparison window
-depth_dependent_pet_L_E_m_model_a,C1,,0.4166666666666667,m,Model A at DRAINAGE_DATUM: attenuation length L_E on the comparison window
-depth_dependent_pet_drainage_share_ssm_pct_model_a,C1,,93.73851336318673,%,"Model A at DRAINAGE_DATUM: drainage share, standard SSM, centroid on the comparison window"
-depth_dependent_pet_drainage_share_ddp_pct_model_a,C1,,68.89025090213325,%,"Model A at DRAINAGE_DATUM: drainage share, depth-dependent, comparison window"
-depth_dependent_pet_drainage_share_shift_pts_model_a,C1,,-24.84826246105348,percentage points,Model A: depth-dependent minus standard
+depth_dependent_pet_best_inv_L_E_model_a,C1,,2.5,m^-1,Model A at DRAINAGE_DATUM: best-fit 1/L_E on the comparison window
+depth_dependent_pet_L_E_m_model_a,C1,,0.4,m,Model A at DRAINAGE_DATUM: attenuation length L_E on the comparison window
+depth_dependent_pet_drainage_share_ssm_pct_model_a,C1,,94.30893784743756,%,"Model A at DRAINAGE_DATUM: drainage share, standard SSM, centroid on the comparison window"
+depth_dependent_pet_drainage_share_ddp_pct_model_a,C1,,70.45087697819316,%,"Model A at DRAINAGE_DATUM: drainage share, depth-dependent, comparison window"
+depth_dependent_pet_drainage_share_shift_pts_model_a,C1,,-23.858060869244397,percentage points,Model A: depth-dependent minus standard
 depth_dependent_pet_best_inv_L_E_model_a,C2,,1.05,m^-1,Model A at DRAINAGE_DATUM: best-fit 1/L_E on the comparison window
 depth_dependent_pet_L_E_m_model_a,C2,,0.9523809523809523,m,Model A at DRAINAGE_DATUM: attenuation length L_E on the comparison window
 depth_dependent_pet_drainage_share_ssm_pct_model_a,C2,,72.59975151391292,%,"Model A at DRAINAGE_DATUM: drainage share, standard SSM, centroid on the comparison window"
@@ -58,11 +58,11 @@ depth_dependent_pet_L_E_m_model_a,C5,,2.5,m,Model A at DRAINAGE_DATUM: attenuati
 depth_dependent_pet_drainage_share_ssm_pct_model_a,C5,,63.35522441131399,%,"Model A at DRAINAGE_DATUM: drainage share, standard SSM, centroid on the comparison window"
 depth_dependent_pet_drainage_share_ddp_pct_model_a,C5,,58.00337702813445,%,"Model A at DRAINAGE_DATUM: drainage share, depth-dependent, comparison window"
 depth_dependent_pet_drainage_share_shift_pts_model_a,C5,,-5.351847383179539,percentage points,Model A: depth-dependent minus standard
-depth_dependent_pet_drainage_share_ssm_full_pct_model_a,C1,,86.43149688106165,%,"Model A at DRAINAGE_DATUM: drainage share, standard SSM, full record"
-depth_dependent_pet_drainage_share_ddp_full_pct_model_a,C1,,54.749122908796835,%,"Model A at DRAINAGE_DATUM: drainage share, depth-dependent, full record"
-depth_dependent_pet_drainage_share_shift_full_pts_model_a,C1,,-31.682373972264813,percentage points,"Model A: depth-dependent minus standard, full record"
-depth_dependent_pet_best_inv_L_E_full_model_a,C1,,2.2,m^-1,Model A at DRAINAGE_DATUM: best-fit 1/L_E on the full record
-depth_dependent_pet_check_ssm_full_vs_03_model_a,C1,,-0.5804216809443545,percentage points,"identity check: full-record Model A standard share less Script 03's partition at the project datum (03_12, Model A) (expected 0)"
+depth_dependent_pet_drainage_share_ssm_full_pct_model_a,C1,,87.26470432313288,%,"Model A at DRAINAGE_DATUM: drainage share, standard SSM, full record"
+depth_dependent_pet_drainage_share_ddp_full_pct_model_a,C1,,55.328614043503705,%,"Model A at DRAINAGE_DATUM: drainage share, depth-dependent, full record"
+depth_dependent_pet_drainage_share_shift_full_pts_model_a,C1,,-31.93609027962917,percentage points,"Model A: depth-dependent minus standard, full record"
+depth_dependent_pet_best_inv_L_E_full_model_a,C1,,2.35,m^-1,Model A at DRAINAGE_DATUM: best-fit 1/L_E on the full record
+depth_dependent_pet_check_ssm_full_vs_03_model_a,C1,,-0.7445202525107533,percentage points,"identity check: full-record Model A standard share less Script 03's partition at the project datum (03_12, Model A) (expected 0)"
 depth_dependent_pet_drainage_share_ssm_full_pct_model_a,C2,,68.05070736644657,%,"Model A at DRAINAGE_DATUM: drainage share, standard SSM, full record"
 depth_dependent_pet_drainage_share_ddp_full_pct_model_a,C2,,55.23341096855673,%,"Model A at DRAINAGE_DATUM: drainage share, depth-dependent, full record"
 depth_dependent_pet_drainage_share_shift_full_pts_model_a,C2,,-12.81729639788984,percentage points,"Model A: depth-dependent minus standard, full record"
@@ -90,9 +90,9 @@ ddp_per_well_n_bound_binds,,,14.0,count,reference wells whose Model B depth-depe
 ddp_per_well_dnse_median,,,0.003996357438787235,,"median iterative NSE gain of the depth-dependent set over the 1/L_E = 0 refit, per well"
 ddp_per_well_check_b3_k0_vs_03,,,0.07421879016043334,,"identity check (D-332, Model B): max |beta_3 at 1/L_E = 0 less 03_master_data beta_3_drainage (Model B)| over the wells (expected near 0; Script 03 fits dry months censored, this script fits the filled frame)"
 ddp_per_well_check_b3_k0_vs_03_model_a,,,0.005706466334532333,,"identity check, Model A: max |beta_3 at 1/L_E = 0, no intercept, less 03_master_data beta_3_drainage_model_a| over the wells"
-depth_dependent_pet_drainage_share_ssm_pct,C1,,54.15225745671476,%,"Model B (D-332): drainage share of the modelled mean loss, standard SSM (1/L_E = 0), this script's centroid on the comparison window; head units, Sy-free"
-depth_dependent_pet_drainage_share_ddp_pct,C1,,54.152257456714906,%,the same share with the PET term attenuated by exp(-d / L_E) at the best-fit L_E
-depth_dependent_pet_drainage_share_shift_pts,C1,,1.4921397450962104e-13,percentage points,depth-dependent minus standard drainage share; negative = loss moved from drainage to ET
+depth_dependent_pet_drainage_share_ssm_pct,C1,,53.01122304450052,%,"Model B (D-332): drainage share of the modelled mean loss, standard SSM (1/L_E = 0), this script's centroid on the comparison window; head units, Sy-free"
+depth_dependent_pet_drainage_share_ddp_pct,C1,,53.01122304450004,%,the same share with the PET term attenuated by exp(-d / L_E) at the best-fit L_E
+depth_dependent_pet_drainage_share_shift_pts,C1,,-4.760636329592671e-13,percentage points,depth-dependent minus standard drainage share; negative = loss moved from drainage to ET
 depth_dependent_pet_drainage_share_ssm_pct,C2,,50.203371170189406,%,"Model B (D-332): drainage share of the modelled mean loss, standard SSM (1/L_E = 0), this script's centroid on the comparison window; head units, Sy-free"
 depth_dependent_pet_drainage_share_ddp_pct,C2,,55.4045938325435,%,the same share with the PET term attenuated by exp(-d / L_E) at the best-fit L_E
 depth_dependent_pet_drainage_share_shift_pts,C2,,5.201222662354091,percentage points,depth-dependent minus standard drainage share; negative = loss moved from drainage to ET

@@ -44,7 +44,7 @@ Outputs:
 ====================================================================================
 """
 
-__version__ = "1.11.0"  # 2026-11-27 (D-349 A7, B9): the cluster summary, ranges and means on In_Cluster_Level wells;
+__version__ = "1.12.0"  # 2026-11-29 (D-352): 07_07_coeff_cluster_sweep.csv, the coefficient test and the group coefficient means at every boundary cutoff (every distinct margin from 0 to the network median); coeff_cluster_{loo,ari}_sweep_min/_max and the sweep's extent as keys. Additive. Was "1.11.0"  # 2026-11-27 (D-349 A7, B9): the cluster summary, ranges and means on In_Cluster_Level wells;
 #   the coefficient test and the F-test against Hydro_Cluster (the four clusters); the test's headline on the
 #   cluster-level wells, the every-well value beside it (07_06 basis column; coeff_cluster_*_all_wells).
 # 1.10.0  # Hollingham (2026) — 2026-11-26 (D-347 (3)). coeff_cluster_test(): the wells grouped
@@ -120,7 +120,7 @@ from utils.paths import (
     OUT_07_CLUSTER_COEFF_MEANS,
     OUT_07_REPORT_NUMBERS,
     OUT_07_CLUSTERS_VS_COVARIATES,
-    OUT_07_COEFF_CLUSTER_TEST,
+    OUT_07_COEFF_CLUSTER_TEST, OUT_07_COEFF_CLUSTER_SWEEP,
 )
 from utils.render_utils import apply_house_style  # noqa: E402  (T-178)
 from utils.report_numbers_utils import ReportNumbers
@@ -650,6 +650,33 @@ def coeff_cluster_test(df: pd.DataFrame, seed: int = 11, n_perm: int = 5000, n_p
     return pd.DataFrame(rows)
 
 
+def coeff_cluster_sweep(df: pd.DataFrame) -> pd.DataFrame:
+    """1.12.0 (D-352): the coefficient test and the group coefficient means at every boundary cutoff, so that no result
+    rests on where the line is drawn. The cutoffs are every distinct consensus margin at or below the network's
+    BOUNDARY_GAP_BELOW_QUANTILE quantile (the range Script 02 searches for the gap), plus 0: at each, the wells with a
+    margin below it leave; wells out of the cluster level for another reason (the edge rule, D-349 (8)) stay out
+    throughout. Fewer permutations than the headline test (1000 / 200): the sweep reports ranges, not p-values."""
+    from utils.config import BOUNDARY_GAP_BELOW_QUANTILE
+    cols = ["beta_1_recharge", "beta_2_atmospheric_draw", "beta_3_drainage"]
+    d = df.dropna(subset=cols + ["Hydro_Cluster", "Consensus_Margin"]).copy()
+    m = d["Consensus_Margin"].astype(float)
+    other_out = ~d["In_Cluster_Level"].astype(bool) & ~d["Boundary"].astype(bool)
+    cuts = [0.0] + sorted(v for v in m.unique() if 0.0 < v <= m.quantile(BOUNDARY_GAP_BELOW_QUANTILE))
+    rows = []
+    for t in cuts:
+        sub = d[(m >= t) & ~other_out]
+        res = coeff_cluster_test(sub, n_perm=1000, n_perm_loo=200)
+        row = {"cutoff": float(t), "n_wells": len(sub), "n_out_by_margin": int(((m < t) & ~other_out).sum())}
+        for _, r in res[res["test"].isin(["ari", "loo"])].iterrows():
+            row[r["test"]] = float(r["value"]); row[f"{r['test']}_chance"] = float(r["chance_mean"])
+        for gid, g in sub.groupby("Cluster_ID"):
+            for c in cols:
+                row[f"{c}_mean_g{int(gid)}"] = float(g[c].mean())
+            row[f"n_g{int(gid)}"] = len(g)
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
 if __name__ == "__main__":
     make_all_dirs()
     DIR_07.mkdir(parents=True, exist_ok=True)
@@ -830,6 +857,12 @@ if __name__ == "__main__":
              f"n {int(_a['n_wells'])}, k {int(_a['k'])}")
     pd.concat([cct, cct_all], ignore_index=True).to_csv(OUT_07_COEFF_CLUSTER_TEST, index=False)
     saved(OUT_07_COEFF_CLUSTER_TEST)
+    # 1.12.0 (D-352): the same test, and the group means, at every boundary cutoff
+    sweep = coeff_cluster_sweep(df)
+    sweep.to_csv(OUT_07_COEFF_CLUSTER_SWEEP, index=False)
+    saved(OUT_07_COEFF_CLUSTER_SWEEP)
+    info(f"  sweep over {len(sweep)} cutoffs ({sweep['cutoff'].min():.2f}-{sweep['cutoff'].max():.2f}): left-out "
+         f"{sweep['loo'].min():.3f}-{sweep['loo'].max():.3f}, Ward-cut ARI {sweep['ari'].min():.3f}-{sweep['ari'].max():.3f}")
     hr()
 
     rpt = ReportNumbers()
@@ -843,6 +876,16 @@ if __name__ == "__main__":
                     note="permutation p of that value (07_06 perm_p)")
             rpt.add(f"coeff_cluster_{_r['test']}{_sfx}_chance", float(_r["chance_mean"]), unit="",
                     note="its mean under shuffled labels (07_06 chance_mean)")
+    _ns = (f"D-352 sweep (07_07_coeff_cluster_sweep.csv): {len(sweep)} boundary cutoffs, every distinct consensus margin "
+           f"from 0 to the network median ({sweep['cutoff'].max():.3f}); wells kept {int(sweep['n_wells'].min())}-"
+           f"{int(sweep['n_wells'].max())}")
+    for _t in ("loo", "ari"):
+        rpt.add(f"coeff_cluster_{_t}_sweep_min", float(sweep[_t].min()), unit="", note=f"lowest {_t}; " + _ns)
+        rpt.add(f"coeff_cluster_{_t}_sweep_max", float(sweep[_t].max()), unit="", note=f"highest {_t}; " + _ns)
+    rpt.add("coeff_cluster_sweep_n_cutoffs", len(sweep), unit="cutoffs", note=_ns)
+    rpt.add("coeff_cluster_sweep_n_wells_min", int(sweep["n_wells"].min()), unit="wells", note=_ns)
+    rpt.add("coeff_cluster_sweep_n_wells_max", int(sweep["n_wells"].max()), unit="wells", note=_ns)
+    rpt.add("coeff_cluster_sweep_cutoff_max", float(sweep["cutoff"].max()), unit="", note=_ns)
     for _, _r in _means_df.iterrows():
         _cl = f"C{int(_r['Cluster_ID'])}"            # the key keeps the group id (C5 = C3f); the note names the group
         _gl = CLUSTER_SHORT.get(int(_r["Cluster_ID"]), _cl)

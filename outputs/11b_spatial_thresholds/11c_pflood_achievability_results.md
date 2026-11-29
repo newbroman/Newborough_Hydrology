@@ -38,7 +38,7 @@ The open and forest zone tallies leave out the 10 edge wells (within the D-349 e
 The cluster pattern reflects the underlying mechanism. The open dune groups
 (C1 Lake Edge, C2 Dune, C3o Western Dune, open) sit on the shallow-substrate or
 deep-sponge aquifer parcels where summer minima respond to winter recharge
-with high efficiency (group-centroid β₁ 3.11–3.74). The forest groups (C4 Main
+with high efficiency (group-centroid β₁ 3.11–3.78). The forest groups (C4 Main
 Forest, C3f Western Dune forest) carry canopy interception losses and lower β₁
 (2.34–2.46), and C3f additionally carries the coastal-retreat gradient (Script
 25), pushing its summer-minimum baseline progressively further below the

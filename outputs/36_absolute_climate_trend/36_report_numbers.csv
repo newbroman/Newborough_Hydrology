@@ -1,7 +1,7 @@
 Parameter,Well,Era,Value,Unit,Note
-abs_climate_trend_cluster_mean,C1 (Lake Edge),2005-2025,-0.29256918209067767,mm/yr,"mean of per-well climate-removed secular trend (joint h ~ CWB + t fit), cluster-level wells mapped in the primary window, n=3"
-abs_climate_trend_cluster_median,C1 (Lake Edge),2005-2025,-0.4884509744420562,mm/yr,"median of per-well climate-removed secular trend (joint h ~ CWB + t fit), cluster-level wells mapped in the primary window, n=3"
-abs_climate_trend_cluster_n,C1 (Lake Edge),2005-2025,3.0,wells,wells mapped in the primary window
+abs_climate_trend_cluster_mean,C1 (Lake Edge),2005-2025,1.377495746222368,mm/yr,"mean of per-well climate-removed secular trend (joint h ~ CWB + t fit), cluster-level wells mapped in the primary window, n=2"
+abs_climate_trend_cluster_median,C1 (Lake Edge),2005-2025,1.377495746222368,mm/yr,"median of per-well climate-removed secular trend (joint h ~ CWB + t fit), cluster-level wells mapped in the primary window, n=2"
+abs_climate_trend_cluster_n,C1 (Lake Edge),2005-2025,2.0,wells,wells mapped in the primary window
 abs_climate_trend_cluster_mean,C2 (Dune),2005-2025,0.24249153433071022,mm/yr,"mean of per-well climate-removed secular trend (joint h ~ CWB + t fit), cluster-level wells mapped in the primary window, n=5"
 abs_climate_trend_cluster_median,C2 (Dune),2005-2025,-3.354720051655491,mm/yr,"median of per-well climate-removed secular trend (joint h ~ CWB + t fit), cluster-level wells mapped in the primary window, n=5"
 abs_climate_trend_cluster_n,C2 (Dune),2005-2025,5.0,wells,wells mapped in the primary window

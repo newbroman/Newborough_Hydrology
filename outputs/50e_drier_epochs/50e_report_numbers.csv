@@ -95,13 +95,13 @@ ranwell_epoch_swing_ratio_modern_nw5,,,1.0618627117956672,,"SD observed / SD mod
 ranwell_epoch_swing_ratio_epoch_nw5,,,0.8670913382833974,,"SD observed / SD modelled, 1951-53"
 ranwell_epoch_swing_smaller_pct_min,,,-0.8458590203046512,%,"1951-53 swing relative to the model, smaller than today's by at least"
 ranwell_epoch_swing_smaller_pct_max,,,18.34242518817719,%,and by at most
-ranwell_epoch_forest_k_beta1,,,1.2535261911122484,x,"open-ground wells beyond the forest's drawdown reach over those within it, median coefficient"
-ranwell_epoch_forest_k_beta2,,,0.9332751605652184,x,"open-ground wells beyond the forest's drawdown reach over those within it, median coefficient"
-ranwell_epoch_forest_k_beta3,,,1.1833508394062933,x,"open-ground wells beyond the forest's drawdown reach over those within it, median coefficient"
-ranwell_epoch_forest_shift_pct_max,,,25.35261911122484,%,largest of those differences
+ranwell_epoch_forest_k_beta1,,,1.2569357548353606,x,"open-ground wells beyond the forest's drawdown reach over those within it, median coefficient"
+ranwell_epoch_forest_k_beta2,,,0.9030703149892017,x,"open-ground wells beyond the forest's drawdown reach over those within it, median coefficient"
+ranwell_epoch_forest_k_beta3,,,1.2190542535483673,x,"open-ground wells beyond the forest's drawdown reach over those within it, median coefficient"
+ranwell_epoch_forest_shift_pct_max,,,25.69357548353606,%,largest of those differences
 ranwell_epoch_forest_n_pairs_within,,,5.0,pairs,pairs within the drawdown reach of today's forest
 ranwell_epoch_forest_n_sites_within,,,1.0,sites,Ranwell sites with a pair within it ([4])
-ranwell_epoch_forest_nse_median,,,0.46734534205555667,,median NSE with the forest's difference removed at the pairs within its reach
+ranwell_epoch_forest_nse_median,,,0.4612725398564743,,median NSE with the forest's difference removed at the pairs within its reach
 ranwell_epoch_cand_open_dune_cover_recharge_nse_at_k_low,,,0.5733449018828471,,open_dune_cover_recharge: median NSE at the low end of its range
 ranwell_epoch_cand_open_dune_cover_recharge_k_low,,,1.0,x,"open_dune_cover_recharge: beta_1 scale, low end"
 ranwell_epoch_cand_open_dune_cover_recharge_nse_at_k_high,,,-0.01618101770057767,,open_dune_cover_recharge: median NSE at the high end of its range
@@ -118,9 +118,9 @@ ranwell_epoch_cand_sea_level_nse_at_k_low,,,0.5751034140553093,,sea_level: media
 ranwell_epoch_cand_sea_level_k_low,,,0.9821191954401302,x,"sea_level: beta_3 scale, low end"
 ranwell_epoch_cand_sea_level_nse_at_k_high,,,0.5763653840662838,,sea_level: median NSE at the high end of its range
 ranwell_epoch_cand_sea_level_k_high,,,0.9705497221749,x,"sea_level: beta_3 scale, high end"
-ranwell_epoch_cand_modern_forest_nse_at_k_low,,,0.46734534205555667,,modern_forest: median NSE at the low end of its range
-ranwell_epoch_cand_modern_forest_k_low,,,0.9332751605652184,x,"modern_forest: beta_1, beta_2, beta_3 scale, low end"
-ranwell_epoch_cand_modern_forest_k_high,,,1.2535261911122484,x,"modern_forest: beta_1, beta_2, beta_3 scale, high end"
+ranwell_epoch_cand_modern_forest_nse_at_k_low,,,0.4612725398564743,,modern_forest: median NSE at the low end of its range
+ranwell_epoch_cand_modern_forest_k_low,,,0.9030703149892017,x,"modern_forest: beta_1, beta_2, beta_3 scale, low end"
+ranwell_epoch_cand_modern_forest_k_high,,,1.2569357548353606,x,"modern_forest: beta_1, beta_2, beta_3 scale, high end"
 ranwell_epoch_cand_on_site_rain_nse_at_k_low,,,-0.33555100310488695,,on_site_rain: median NSE at the low end of its range
 ranwell_epoch_cand_pipe_foot_nse_at_k_low,,,0.5739419093160203,,pipe_foot: median NSE at the low end of its range
 e13_verdict_hargreaves,,,not supported,text,"E13 Hargreaves: the rule at C3, C4, C5, Model A (D-273)"
@@ -424,30 +424,30 @@ e19_rmse_cut_threshold_m,,,0.05,m,"E19 rule: RMSE must fall by at least this (co
 e19_n_months,,,67.0,months,"CCW months scored, every admitted well uncensored; film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
 e19_n_months_dropped,,,15.0,months,CCW months dropped because an admitted well was censored at its pipe base (E19)
 e19_n_wells_ccw,,,9.0,wells,"admitted CCW wells in the median (Script 39's admission, E19)"
-e19_rmse_raw_m,,,0.38760452786281735,m,"RMSE, raw run, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
-e19_bias_raw_m,,,0.33727389463968144,m,"bias (modelled minus observed), raw run, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
-e19_nse_raw,,,-1.1779090050040981,,"NSE, raw run, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
-e19_rmse_map_m,,,0.31003195005487166,m,"RMSE, mapped arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
-e19_bias_map_m,,,0.23849205590479244,m,"bias (modelled minus observed), mapped arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
-e19_nse_map,,,-0.39339725655398183,,"NSE, mapped arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
-e19_rmse_cut_map_m,,,0.07757257780794569,m,"raw RMSE less this arm's, mapped arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
+e19_rmse_raw_m,,,0.38870962275925636,m,"RMSE, raw run, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
+e19_bias_raw_m,,,0.3371284901519259,m,"bias (modelled minus observed), raw run, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
+e19_nse_raw,,,-1.1903455321740424,,"NSE, raw run, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
+e19_rmse_map_m,,,0.3148362780716166,m,"RMSE, mapped arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
+e19_bias_map_m,,,0.24251289255699784,m,"bias (modelled minus observed), mapped arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
+e19_nse_map,,,-0.4369166808646021,,"NSE, mapped arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
+e19_rmse_cut_map_m,,,0.07387334468763973,m,"raw RMSE less this arm's, mapped arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
 e19_n_years_improved_map,,,6.0,years,hydrology years where the mapped arm lowers RMSE (E19)
 e19_pass_map,,,1.0,,"E19 rule on the mapped arm: kept (1) or not (0), D-292"
-e19_rmse_offset_m,,,0.3078374257360995,m,"RMSE, offset arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
-e19_bias_offset_m,,,0.24141311204963564,m,"bias (modelled minus observed), offset arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
-e19_nse_offset,,,-0.3737410767867546,,"NSE, offset arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
-e19_rmse_cut_offset_m,,,0.07976710212671784,m,"raw RMSE less this arm's, offset arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
+e19_rmse_offset_m,,,0.31147893981176533,m,"RMSE, offset arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
+e19_bias_offset_m,,,0.24408928283055617,m,"bias (modelled minus observed), offset arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
+e19_nse_offset,,,-0.4064342139592765,,"NSE, offset arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
+e19_rmse_cut_offset_m,,,0.07723068294749103,m,"raw RMSE less this arm's, offset arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
 e19_n_years_improved_offset,,,6.0,years,hydrology years where the offset arm lowers RMSE (E19)
 e19_pass_offset,,,1.0,,"E19 rule on the offset arm: kept (1) or not (0), D-292"
 e19_n_years,,,6.0,years,D-207 hydrology years with at least E19_MIN_MONTHS_PER_YEAR scored months (E19)
-e19_offset_m,,,-0.09586078259004577,m,the offset arm: mean observed minus modelled over the film's calibration months (E19)
-e19_modern_bias_raw_m,,,0.09586078259004577,m,"bias, raw: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
-e19_modern_bias_mapped_m,,,-1.4737473778210042e-18,m,"bias, mapped: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
-e19_modern_rmse_raw_m,,,0.16565547168797728,m,"RMSE, raw: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
-e19_modern_rmse_mapped_m,,,0.1377232533362346,m,"RMSE, mapped: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
-e19_modern_wet_end_bias_raw_m,,,0.017107977601108104,m,"wet-end bias, raw: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
-e19_modern_wet_end_bias_mapped_m,,,-0.03734444444444446,m,"wet-end bias, mapped: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
-e19_century_level_max_raw_m,,,0.5099376969000374,m,"highest monthly level of the film's century run, raw (Script 47's calibrate, read by E19)"
-e19_century_level_max_mapped_m,,,0.19143166529392397,m,"highest monthly level of the film's century run, mapped (Script 47's calibrate, read by E19)"
+e19_offset_m,,,-0.09303920732136983,m,the offset arm: mean observed minus modelled over the film's calibration months (E19)
+e19_modern_bias_raw_m,,,0.09303920732136983,m,"bias, raw: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
+e19_modern_bias_mapped_m,,,-4.912491259403347e-19,m,"bias, mapped: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
+e19_modern_rmse_raw_m,,,0.16525176793404875,m,"RMSE, raw: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
+e19_modern_rmse_mapped_m,,,0.13873047912030828,m,"RMSE, mapped: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
+e19_modern_wet_end_bias_raw_m,,,0.016357520274332914,m,"wet-end bias, raw: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
+e19_modern_wet_end_bias_mapped_m,,,-0.03717777777777778,m,"wet-end bias, mapped: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
+e19_century_level_max_raw_m,,,0.5119750299564233,m,"highest monthly level of the film's century run, raw (Script 47's calibrate, read by E19)"
+e19_century_level_max_mapped_m,,,0.18624416475803438,m,"highest monthly level of the film's century run, mapped (Script 47's calibrate, read by E19)"
 e19_composition_mean_m,,,-0.019699805924191165,m,"modern record: the CCW wells' median less the network median, mean over 252 months (context, not scored)"
 e19_composition_sd_m,,,0.10719433883475706,m,"the same difference, standard deviation (E19 context)"

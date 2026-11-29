@@ -30,7 +30,7 @@ S.12 §"Forest interception correction"; see also `wtf_interception_methodology.
 in the project store.
 """
 
-__version__ = "1.13.0"  # 2026-11-27 (D-349 (1) A5, (7) B5): the frame is cut at RECORD_FIT_START (D-347); Approach C's interception-corrected forest value is written on the Corrected=True row, not the uncorrected one; the interception sweep is reported as a robustness check that does not discriminate (C4 inside the open-dune range uncorrected), with the unclipped event median beside it; the interception evidence is C3f against C3o (same cluster, other cover): unclipped event medians and the beta_1 ratio from 03_03 (report numbers and summary); a Cluster_ID column so no consumer reads a group id from a label. Was "1.12.0"  # 2026-11-27 (D-348): text and notes name the forest groups C4 and C3f; the cluster series are Script 03's cluster-level centroids, no code change. Was "1.11.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
+__version__ = "1.13.1"  # 2026-11-28 (D-320 Note, Martin: "use apparent specific yield everywhere"): S_a is labelled the apparent specific yield (Healy and Cook, 2002) in figure titles, axis labels and the banner; no number changes. Was "1.13.0"  # 2026-11-27 (D-349 (1) A5, (7) B5): the frame is cut at RECORD_FIT_START (D-347); Approach C's interception-corrected forest value is written on the Corrected=True row, not the uncorrected one; the interception sweep is reported as a robustness check that does not discriminate (C4 inside the open-dune range uncorrected), with the unclipped event median beside it; the interception evidence is C3f against C3o (same cluster, other cover): unclipped event medians and the beta_1 ratio from 03_03 (report numbers and summary); a Cluster_ID column so no consumer reads a group id from a label. Was "1.12.0"  # 2026-11-27 (D-348): text and notes name the forest groups C4 and C3f; the cluster series are Script 03's cluster-level centroids, no code change. Was "1.11.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
 #   replaces this script's inline rcParams dict, so MPL_DEFAULTS (fonts, T-176's hinting pins) reaches its figures;
 #   only the keys where it departs from the house are set after it. Figures move on the next run.
 # "1.10.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b; Martin 2026-11-12: the drainage correction
@@ -712,7 +712,7 @@ def plot_rapid_events(c_results, out_path):
     ax.set_xticks(positions)
     ax.set_xticklabels([CLUSTER_LABELS[c] for c in cids],
                        fontsize=8, rotation=20, ha="right")
-    ax.set_ylabel("Apparent storage coefficient $S_a$ (WTF); dashed: assumed specific yield Sy")
+    ax.set_ylabel("Apparent specific yield $S_a$ (WTF); dashed: specific yield Sy of the sand (assumed)")
     ax.set_ylim(0, 0.55)
     ax.axhline(0.12, color="gray", lw=1.0, ls=":", alpha=0.7,
                label="Assumed Sy non-C1 = 0.12")
@@ -721,7 +721,7 @@ def plot_rapid_events(c_results, out_path):
     ax.legend(fontsize=8.5, framealpha=0.9, loc="upper left")
     ax.grid(axis="y", lw=0.4, alpha=0.5)
     ax.set_title(
-        "Approach C — WTF apparent storage coefficient $S_a$: Rapid-Recharge-Event Method\n"
+        "Approach C — WTF apparent specific yield $S_a$: Rapid-Recharge-Event Method\n"
         "Cluster median with 95% bootstrap CI; faint points = per-episode S_a\n"
         f"Episode: ≥{WTF_C_DRY_BASELINE} mo Δh≤0 baseline, rise ≥"
         f"{WTF_C_MIN_RISE_M*1000:.0f} mm over ≤{WTF_C_MAX_DURATION} mo "
@@ -793,7 +793,7 @@ def plot_regression(df, a_results, out_path):
         ax.set_visible(False)
 
     fig.suptitle(
-        "Approach A — WTF apparent storage coefficient $S_a$: Drainage-Corrected OLS Regression\n"
+        "Approach A — WTF apparent specific yield $S_a$: Drainage-Corrected OLS Regression\n"
         f"Newborough Warren {RECORD_FIT_START[:4]}–2026 (D-347)  |  Winter months (Nov–Mar, PET < 25 mm/month)\n"
         "Δh corrected for Model B drainage: Δh_corr = Δh + β₃·(h_prev + z), z = implied base (D-332)",
         fontsize=10, fontweight="bold", y=1.02,
@@ -866,7 +866,7 @@ def plot_event_boxplot(b_results, out_path):
 
     ax.set_xticks(positions)
     ax.set_xticklabels(tick_labels, fontsize=9, rotation=0, ha="center")
-    ax.set_ylabel("Apparent storage coefficient $S_a$ (WTF); dashed: assumed specific yield Sy")
+    ax.set_ylabel("Apparent specific yield $S_a$ (WTF); dashed: specific yield Sy of the sand (assumed)")
     # Raised from 0.45 so the plausibility ceiling is ON the axis (the clipped
     # boxes alone cannot show that 39-60% of qualifying events were censored),
     # and on to 0.70 so the legend sits in clear headroom ABOVE the ceiling
@@ -881,7 +881,7 @@ def plot_event_boxplot(b_results, out_path):
     ax.legend(fontsize=9, framealpha=0.92, loc="upper left", ncol=2)
     ax.grid(axis="y", lw=0.4, alpha=0.5)
     ax.set_title(
-        "Approach B — WTF apparent storage coefficient $S_a$: Event-Based Estimates\n"
+        "Approach B — WTF apparent specific yield $S_a$: Event-Based Estimates\n"
         "Monthly S_a from rising-limb events "
         f"(Δh > {WTF_EVENT_MIN_RISE_M * 1000:g} mm, net R > {WTF_EVENT_MIN_NET_RECH_M * 1000:g} mm, "
         f"{WTF_EVENT_SY_MIN:g} < S_a < {WTF_EVENT_SY_MAX:g})\n"
@@ -1236,7 +1236,7 @@ def write_summary(a_results, b_results, c_results, out_path, df=None, sweep=None
 
 def main():
     # ── Paths ──────────────────────────────────────────────────────────────
-    banner("17", "WTF apparent storage coefficient (S_a)", version=__version__)
+    banner("17", "WTF apparent specific yield (S_a)", version=__version__)
     out_root     = OUT_DIR
     out_dir      = DIR_17
     path_table   = OUT_17_SY_TABLE

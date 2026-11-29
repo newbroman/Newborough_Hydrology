@@ -11,15 +11,15 @@ two_store_C1_ccw_bias_single_m,,,,m,"C1: median CCW 1989-96 bias at the cluster'
 two_store_C1_ccw_bias_double_m,,,,m,"C1: median CCW 1989-96 bias at the cluster's CCW wells, double (E8, D-231)"
 two_store_C1_test1,,,0.0,flag,"C1: test 1 passed (1) or not (0) (E8, D-231)"
 two_store_C1_test4,,,0.0,flag,"C1: test 4 passed (1) or not (0) (E8, D-231)"
-two_store_C2_slow_share,,,3.4551021381936367e-10,,"C2: share of the recharge through the slow store, double exponential (E8, D-231)"
+two_store_C2_slow_share,,,6.817899873723782e-12,,"C2: share of the recharge through the slow store, double exponential (E8, D-231)"
 two_store_C2_slow_efold_months,,,,months,"C2: slow store's e-folding time, double exponential; blank where the store carries under 0.01 of the response (not identified, D-266) (E8, D-231)"
-two_store_C2_bic_double_minus_single,,,11.212922208886084,,"C2: BIC, double minus single (negative favours two stores) (E8, D-231)"
-two_store_C2_split_nse_single,,,0.7700868017821467,,"C2: median split-test NSE, single exponential (E8, D-231)"
-two_store_C2_split_nse_double,,,0.7644468422774185,,"C2: median split-test NSE, double exponential (E8, D-231)"
-two_store_C2_early_resid_single_m,,,0.21896216847642924,m,"C2: mean residual 2006-2008, single (E8, D-231)"
-two_store_C2_early_resid_double_m,,,0.21902845573830265,m,"C2: mean residual 2006-2008, double (E8, D-231)"
-two_store_C2_ccw_bias_single_m,,,0.1578743879369782,m,"C2: median CCW 1989-96 bias at the cluster's CCW wells, single (E8, D-231)"
-two_store_C2_ccw_bias_double_m,,,0.1583007333569219,m,"C2: median CCW 1989-96 bias at the cluster's CCW wells, double (E8, D-231)"
+two_store_C2_bic_double_minus_single,,,11.209302144043477,,"C2: BIC, double minus single (negative favours two stores) (E8, D-231)"
+two_store_C2_split_nse_single,,,0.771341631982303,,"C2: median split-test NSE, single exponential (E8, D-231)"
+two_store_C2_split_nse_double,,,0.7656363323840817,,"C2: median split-test NSE, double exponential (E8, D-231)"
+two_store_C2_early_resid_single_m,,,0.22283800787522864,m,"C2: mean residual 2006-2008, single (E8, D-231)"
+two_store_C2_early_resid_double_m,,,0.22293427503863025,m,"C2: mean residual 2006-2008, double (E8, D-231)"
+two_store_C2_ccw_bias_single_m,,,0.16076248182620387,m,"C2: median CCW 1989-96 bias at the cluster's CCW wells, single (E8, D-231)"
+two_store_C2_ccw_bias_double_m,,,0.16117363296685466,m,"C2: median CCW 1989-96 bias at the cluster's CCW wells, double (E8, D-231)"
 two_store_C2_test1,,,0.0,flag,"C2: test 1 passed (1) or not (0) (E8, D-231)"
 two_store_C2_test4,,,0.0,flag,"C2: test 4 passed (1) or not (0) (E8, D-231)"
 two_store_C3_slow_share,,,6.55687286004272e-28,,"C3: share of the recharge through the slow store, double exponential (E8, D-231)"
@@ -88,7 +88,7 @@ surface_verdict,,,0.0,code,"not supported (1 supported at a majority of clusters
 surface_C1_passes,,,0.0,flag,C1: surface flow passes tests 1-3 (E8c)
 surface_C1_threshold_m,,,0.05,m,"C1: fitted surface-flow threshold, best form threshold, level relative to ground (E8c)"
 surface_C2_passes,,,0.0,flag,C2: surface flow passes tests 1-3 (E8c)
-surface_C2_threshold_m,,,-0.16697980968520396,m,"C2: fitted surface-flow threshold, best form tarso, level relative to ground (E8c)"
+surface_C2_threshold_m,,,-0.17106981458009116,m,"C2: fitted surface-flow threshold, best form tarso, level relative to ground (E8c)"
 surface_C3_passes,,,0.0,flag,C3: surface flow passes tests 1-3 (E8c)
 surface_C3_threshold_m,,,-0.7965548551312365,m,"C3: fitted surface-flow threshold, best form tarso, level relative to ground (E8c)"
 surface_C4_passes,,,0.0,flag,C4: surface flow passes tests 1-3 (E8c)

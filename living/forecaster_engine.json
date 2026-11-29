@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-27T16:37:01Z",
- "last_changed": "2026-11-27T16:37:01Z",
- "hash": "1b9bc90cf5fa5722",
+ "generated": "2026-11-28T21:03:36Z",
+ "last_changed": "2026-11-28T21:03:36Z",
+ "hash": "54375d41fdcefd2f",
  "schema": "nw-engine-1",
  "source": "11b_spatial_thresholds DATA (base_layer excluded)",
  "cluster_coeffs": {
@@ -35,29 +35,29 @@
   },
   "C2": {
    "label": "C2 (Dune)",
-   "b1": 0.003488788195042317,
-   "b2": 0.002564587155049457,
-   "b3": 0.1683868349841473,
-   "alpha": 0.4157072306706629,
-   "implied_datum_m": 1.2312367459736429,
+   "b1": 0.0035307847527381963,
+   "b2": 0.002601159244499257,
+   "b3": 0.1758811164246089,
+   "alpha": 0.4372713968969444,
+   "implied_datum_m": 1.2138240773882063,
    "peak_month": 2,
-   "slope_A": 167.5787539437065,
-   "intercept_B": 405.99372667542144,
+   "slope_A": 161.0177513649782,
+   "intercept_B": 412.3279777054274,
    "P_clim_total_mm": 460.647619047619,
    "horizon_months": 5,
    "monthly_clim": {
-    "1": -0.15212591244470947,
-    "2": -0.1508361849790421,
-    "3": -0.1921832732951411,
-    "4": -0.35446065994768583,
-    "5": -0.5050509689332663,
-    "6": -0.6644756830165122,
-    "7": -0.7994912067085292,
-    "8": -0.8733915817070136,
-    "9": -0.8577447145148547,
-    "10": -0.6570111341728164,
-    "11": -0.3973994919191296,
-    "12": -0.21408761985556768
+    "1": -0.15378617928716865,
+    "2": -0.1531222500696185,
+    "3": -0.19576805640599404,
+    "4": -0.36052835692872687,
+    "5": -0.5130075097900588,
+    "6": -0.6736941189869149,
+    "7": -0.8088154513169092,
+    "8": -0.8814281997518436,
+    "9": -0.8627587660911006,
+    "10": -0.6576792118616941,
+    "11": -0.3972360606784155,
+    "12": -0.2145204141626042
    },
    "trough_month": 8
   },
@@ -169,19 +169,19 @@
   },
   "Eastern_Block": {
    "winter": {
-    "b1": 0.0013388677208232,
-    "b2": 0.170081758717403,
-    "c": -0.6232447081416206,
-    "r2": 0.4599319525494119,
+    "b1": 0.0013365786726349,
+    "b2": 0.1716210385443626,
+    "c": -0.6208884486559971,
+    "r2": 0.458034464414745,
     "clusters": [
      "C2"
     ]
    },
    "summer": {
-    "b1": 0.0021532456256118,
-    "b2": 0.7074470964852917,
-    "c": -1.6829186094995463,
-    "r2": 0.5452132596788825,
+    "b1": 0.0021542994974695,
+    "b2": 0.6964267318390093,
+    "c": -1.6927625759646765,
+    "r2": 0.5376078171292404,
     "clusters": [
      "C2"
     ]
@@ -486,8 +486,8 @@
    "ground_elev": 5.778,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.8085000000000001,
     "2": -0.8375,
@@ -513,8 +513,8 @@
    "ground_elev": 5.808,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": 0.023750000000000007,
     "2": 0.03687500000000001,
@@ -540,8 +540,8 @@
    "ground_elev": 10.536,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.09714285714285713,
     "2": -0.07214285714285715,
@@ -567,8 +567,8 @@
    "ground_elev": 6.02,
    "cluster": "C2",
    "nearest_cluster_only": true,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": 4.625929269271485e-18,
     "2": -0.010833333333333334,
@@ -594,8 +594,8 @@
    "ground_elev": 7.77,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.3258333333333333,
     "2": -0.3158333333333333,
@@ -621,8 +621,8 @@
    "ground_elev": 7.15,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.18916666666666668,
     "2": -0.15833333333333335,
@@ -648,8 +648,8 @@
    "ground_elev": 5.379,
    "cluster": "C2",
    "nearest_cluster_only": true,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.07950000000000002,
     "2": -0.128,
@@ -675,8 +675,8 @@
    "ground_elev": 5.494,
    "cluster": "C2",
    "nearest_cluster_only": true,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.2692307692307692,
     "2": -0.2597307692307692,
@@ -702,8 +702,8 @@
    "ground_elev": 9.603,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.0753125,
     "2": -0.050625,
@@ -729,8 +729,8 @@
    "ground_elev": 10.371,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.0025000000000000022,
     "2": 0.024375000000000008,
@@ -756,8 +756,8 @@
    "ground_elev": 7.929,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.0371875,
     "2": 0.019375000000000003,
@@ -783,8 +783,8 @@
    "ground_elev": 4.661,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.2278125,
     "2": -0.21125,
@@ -810,8 +810,8 @@
    "ground_elev": 5.84,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.073125,
     "2": -0.08562499999999999,
@@ -837,8 +837,8 @@
    "ground_elev": 6.907,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.20906249999999998,
     "2": -0.18625,
@@ -864,8 +864,8 @@
    "ground_elev": 5.73,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.314375,
     "2": -0.30812500000000004,
@@ -891,8 +891,8 @@
    "ground_elev": 10.5,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.2084375,
     "2": -0.19,
@@ -918,8 +918,8 @@
    "ground_elev": 10.825,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.1325,
     "2": -0.129375,
@@ -945,8 +945,8 @@
    "ground_elev": 9.775,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.1359375,
     "2": -0.089375,
@@ -972,8 +972,8 @@
    "ground_elev": 9.276,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.1003125,
     "2": -0.063125,
@@ -999,8 +999,8 @@
    "ground_elev": 9.136,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.14100000000000001,
     "2": -0.07066666666666667,
@@ -1026,8 +1026,8 @@
    "ground_elev": 10.86,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -1.1629411764705881,
     "2": -1.133529411764706,
@@ -1053,8 +1053,8 @@
    "ground_elev": 10.656,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.13208333333333333,
     "2": -0.1741269841269841,
@@ -1080,8 +1080,8 @@
    "ground_elev": 9.16,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.06808333333333333,
     "2": -0.0675,
@@ -1107,8 +1107,8 @@
    "ground_elev": 9.256,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.08875,
     "2": -0.08785714285714286,
@@ -1134,8 +1134,8 @@
    "ground_elev": 5.15,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185
   },
   {
    "name": "pw",
@@ -1145,8 +1145,8 @@
    "ground_elev": 6.88,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185
   },
   {
    "name": "t41a",
@@ -1156,8 +1156,8 @@
    "ground_elev": 5.49,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": 0.01625,
     "2": 0.03749999999999999,
@@ -1183,8 +1183,8 @@
    "ground_elev": 5.71,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.009687500000000002,
     "2": -0.025,
@@ -1210,8 +1210,8 @@
    "ground_elev": 5.8,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.046875,
     "2": -0.053125,
@@ -1237,8 +1237,8 @@
    "ground_elev": 6.19,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.268125,
     "2": -0.26437499999999997,
@@ -1264,8 +1264,8 @@
    "ground_elev": 7.285,
    "cluster": "C2",
    "nearest_cluster_only": false,
-   "default_h_prev": -0.8733915817070136,
-   "default_h_max": -0.1508361849790421,
+   "default_h_prev": -0.8814281997518436,
+   "default_h_max": -0.1531222500696185,
    "monthly_clim": {
     "1": -0.23749999999999996,
     "2": -0.255,

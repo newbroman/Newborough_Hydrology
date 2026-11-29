@@ -10,17 +10,17 @@ transfer_B_d_abs_bias_m_C1,,,0.029496843994004145,m,"median neighbour |bias| les
 transfer_B_shape_holds_C1,,,1.0,flag,"1 if the median neighbour r2 is within 0.05 of own (Martin's criterion, 2026-11-20)"
 transfer_B_level_holds_C1,,,1.0,flag,1 if the median neighbour |bias| is within 0.05 m of own (Martin's criterion)
 transfer_B_wells_n_C1,,,7.0,count,wells in the Model B transfer test (C1)
-transfer_B_median_r2_own_C2,,,0.8414031810332352,,"Model B neighbour transfer (T-173): median post-2018 r2, own coefficients (intercept borrowed with the betas); n = 22 wells (C2)"
-transfer_B_median_r2_neighbour_C2,,,0.8220995609174412,,"Model B neighbour transfer (T-173): median post-2018 r2, neighbour coefficients (intercept borrowed with the betas); n = 22 wells (C2)"
-transfer_B_median_r2_centroid_C2,,,0.8308880862381176,,"Model B neighbour transfer (T-173): median post-2018 r2, centroid coefficients (intercept borrowed with the betas); n = 22 wells (C2)"
-transfer_B_median_abs_bias_m_own_C2,,,0.07315663618232393,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, own coefficients (intercept borrowed with the betas); n = 22 wells (C2)"
-transfer_B_median_abs_bias_m_neighbour_C2,,,0.09702322319657533,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, neighbour coefficients (intercept borrowed with the betas); n = 22 wells (C2)"
-transfer_B_median_abs_bias_m_centroid_C2,,,0.07865740227445486,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, centroid coefficients (intercept borrowed with the betas); n = 22 wells (C2)"
-transfer_B_d_r2_C2,,,-0.019303620115794007,,"median neighbour r2 less median own r2, Model B (C2)"
-transfer_B_d_abs_bias_m_C2,,,0.0238665870142514,m,"median neighbour |bias| less median own |bias|, Model B (C2)"
+transfer_B_median_r2_own_C2,,,0.8423967580757354,,"Model B neighbour transfer (T-173): median post-2018 r2, own coefficients (intercept borrowed with the betas); n = 19 wells (C2)"
+transfer_B_median_r2_neighbour_C2,,,0.8262107463228449,,"Model B neighbour transfer (T-173): median post-2018 r2, neighbour coefficients (intercept borrowed with the betas); n = 19 wells (C2)"
+transfer_B_median_r2_centroid_C2,,,0.8227131039666251,,"Model B neighbour transfer (T-173): median post-2018 r2, centroid coefficients (intercept borrowed with the betas); n = 19 wells (C2)"
+transfer_B_median_abs_bias_m_own_C2,,,0.06750380067764185,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, own coefficients (intercept borrowed with the betas); n = 19 wells (C2)"
+transfer_B_median_abs_bias_m_neighbour_C2,,,0.09375154659825775,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, neighbour coefficients (intercept borrowed with the betas); n = 19 wells (C2)"
+transfer_B_median_abs_bias_m_centroid_C2,,,0.22753143091907044,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, centroid coefficients (intercept borrowed with the betas); n = 19 wells (C2)"
+transfer_B_d_r2_C2,,,-0.016186011752890583,,"median neighbour r2 less median own r2, Model B (C2)"
+transfer_B_d_abs_bias_m_C2,,,0.026247745920615906,m,"median neighbour |bias| less median own |bias|, Model B (C2)"
 transfer_B_shape_holds_C2,,,1.0,flag,"1 if the median neighbour r2 is within 0.05 of own (Martin's criterion, 2026-11-20)"
 transfer_B_level_holds_C2,,,1.0,flag,1 if the median neighbour |bias| is within 0.05 m of own (Martin's criterion)
-transfer_B_wells_n_C2,,,22.0,count,wells in the Model B transfer test (C2)
+transfer_B_wells_n_C2,,,19.0,count,wells in the Model B transfer test (C2)
 transfer_B_median_r2_own_C3,,,0.7927547049883165,,"Model B neighbour transfer (T-173): median post-2018 r2, own coefficients (intercept borrowed with the betas); n = 12 wells (C3)"
 transfer_B_median_r2_neighbour_C3,,,0.8023847667048782,,"Model B neighbour transfer (T-173): median post-2018 r2, neighbour coefficients (intercept borrowed with the betas); n = 12 wells (C3)"
 transfer_B_median_r2_centroid_C3,,,0.7788009031803935,,"Model B neighbour transfer (T-173): median post-2018 r2, centroid coefficients (intercept borrowed with the betas); n = 12 wells (C3)"
@@ -56,10 +56,10 @@ transfer_B_level_holds_C5,,,0.0,flag,1 if the median neighbour |bias| is within 
 transfer_B_wells_n_C5,,,5.0,count,wells in the Model B transfer test (C5)
 transfer_B_median_r2_own_open_dune,,,0.8317895414094711,,"Model B neighbour transfer (T-173): median post-2018 r2, own coefficients (intercept borrowed with the betas); n = 48 wells (open_dune)"
 transfer_B_median_r2_neighbour_open_dune,,,0.8203337923151528,,"Model B neighbour transfer (T-173): median post-2018 r2, neighbour coefficients (intercept borrowed with the betas); n = 48 wells (open_dune)"
-transfer_B_median_r2_centroid_open_dune,,,0.8210186651378792,,"Model B neighbour transfer (T-173): median post-2018 r2, centroid coefficients (intercept borrowed with the betas); n = 48 wells (open_dune)"
+transfer_B_median_r2_centroid_open_dune,,,0.8086871188978845,,"Model B neighbour transfer (T-173): median post-2018 r2, centroid coefficients (intercept borrowed with the betas); n = 48 wells (open_dune)"
 transfer_B_median_abs_bias_m_own_open_dune,,,0.0713766745668492,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, own coefficients (intercept borrowed with the betas); n = 48 wells (open_dune)"
 transfer_B_median_abs_bias_m_neighbour_open_dune,,,0.09702322319657533,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, neighbour coefficients (intercept borrowed with the betas); n = 48 wells (open_dune)"
-transfer_B_median_abs_bias_m_centroid_open_dune,,,0.11338826265649017,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, centroid coefficients (intercept borrowed with the betas); n = 48 wells (open_dune)"
+transfer_B_median_abs_bias_m_centroid_open_dune,,,0.18675727833379466,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, centroid coefficients (intercept borrowed with the betas); n = 48 wells (open_dune)"
 transfer_B_d_r2_open_dune,,,-0.011455749094318346,,"median neighbour r2 less median own r2, Model B (open_dune)"
 transfer_B_d_abs_bias_m_open_dune,,,0.025646548629726137,m,"median neighbour |bias| less median own |bias|, Model B (open_dune)"
 transfer_B_shape_holds_open_dune,,,1.0,flag,"1 if the median neighbour r2 is within 0.05 of own (Martin's criterion, 2026-11-20)"
@@ -78,10 +78,10 @@ transfer_B_level_holds_forest,,,1.0,flag,1 if the median neighbour |bias| is wit
 transfer_B_wells_n_forest,,,11.0,count,wells in the Model B transfer test (forest)
 transfer_B_median_r2_own_all,,,0.8187803899102525,,"Model B neighbour transfer (T-173): median post-2018 r2, own coefficients (intercept borrowed with the betas); n = 66 wells (all)"
 transfer_B_median_r2_neighbour_all,,,0.7985411741971364,,"Model B neighbour transfer (T-173): median post-2018 r2, neighbour coefficients (intercept borrowed with the betas); n = 66 wells (all)"
-transfer_B_median_r2_centroid_all,,,0.8007203822345652,,"Model B neighbour transfer (T-173): median post-2018 r2, centroid coefficients (intercept borrowed with the betas); n = 66 wells (all)"
+transfer_B_median_r2_centroid_all,,,0.7907675165231991,,"Model B neighbour transfer (T-173): median post-2018 r2, centroid coefficients (intercept borrowed with the betas); n = 66 wells (all)"
 transfer_B_median_abs_bias_m_own_all,,,0.0777098338090936,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, own coefficients (intercept borrowed with the betas); n = 66 wells (all)"
 transfer_B_median_abs_bias_m_neighbour_all,,,0.13094551818485128,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, neighbour coefficients (intercept borrowed with the betas); n = 66 wells (all)"
-transfer_B_median_abs_bias_m_centroid_all,,,0.13919957721077753,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, centroid coefficients (intercept borrowed with the betas); n = 66 wells (all)"
+transfer_B_median_abs_bias_m_centroid_all,,,0.19938044217616263,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, centroid coefficients (intercept borrowed with the betas); n = 66 wells (all)"
 transfer_B_d_r2_all,,,-0.020239215713116043,,"median neighbour r2 less median own r2, Model B (all)"
 transfer_B_d_abs_bias_m_all,,,0.05323568437575768,m,"median neighbour |bias| less median own |bias|, Model B (all)"
 transfer_B_shape_holds_all,,,1.0,flag,"1 if the median neighbour r2 is within 0.05 of own (Martin's criterion, 2026-11-20)"
@@ -102,7 +102,7 @@ transfer_median_nse_centroid,,,0.331714676934258,,"median post-2018 NSE, centroi
 transfer_fail_neighbour_n,,,13.0,,wells where a neighbour's coefficients score below -1 NSE
 transfer_fail_own_n,,,2.0,,wells where their OWN coefficients score below -1 NSE
 transfer_median_gain_C1,,,-0.02603939573324343,,"median change in NSE from borrowing, this cluster"
-transfer_median_gain_C2,,,-0.09617069562434971,,"median change in NSE from borrowing, this cluster"
+transfer_median_gain_C2,,,-0.09241150907044293,,"median change in NSE from borrowing, this cluster"
 transfer_median_gain_C3,,,-0.04909905072274506,,"median change in NSE from borrowing, this cluster"
 transfer_median_gain_C4,,,0.4194083492700642,,"median change in NSE from borrowing, this cluster"
 transfer_median_gain_C5,,,-1.9292954158594,,"median change in NSE from borrowing, this cluster"
@@ -110,8 +110,8 @@ transfer_median_nse_own_mhw,,,0.44868021676985037,,"median post-2018 NSE, own co
 transfer_fail_own_n_mhw,,,4.0,,"wells scoring below -1 NSE on own coefficients, Model A at mean high water"
 transfer_median_nse_neighbour_mhw,,,-0.3391502466689982,,"median post-2018 NSE, neighbour coefficients, Model A at each well's depth to mean high water (run at the target well's floor); n = 66 wells"
 transfer_fail_neighbour_n_mhw,,,26.0,,"wells scoring below -1 NSE on neighbour coefficients, Model A at mean high water"
-transfer_median_nse_centroid_mhw,,,-6.310632317651249,,"median post-2018 NSE, centroid coefficients, Model A at each well's depth to mean high water (run at the target well's floor); n = 66 wells"
-transfer_fail_centroid_n_mhw,,,47.0,,"wells scoring below -1 NSE on centroid coefficients, Model A at mean high water"
+transfer_median_nse_centroid_mhw,,,-5.930110051781572,,"median post-2018 NSE, centroid coefficients, Model A at each well's depth to mean high water (run at the target well's floor); n = 66 wells"
+transfer_fail_centroid_n_mhw,,,51.0,,"wells scoring below -1 NSE on centroid coefficients, Model A at mean high water"
 transfer_wells_n_mhw,,,66.0,,wells in the neighbour transfer test at mean high water (a ground level and a pre-2018 fit)
 transfer_band_lt0p1_median,,,-0.01214216938035484,,"median change in NSE, this band of mean-depth difference"
 transfer_band_lt0p1_frac_lose,,,0.16129032258064516,fraction,share of pairs in this band losing more than 0.25 NSE
@@ -137,7 +137,7 @@ basis_ranwell_nse_median_cluster_A,,,0.4908603275471686,m,"Model A, Ranwell 1951
 basis_split_nse_median_well_A_fwd,,,0.5982419687737515,m,"Model A, split-sample test (fwd): median NSE on the well basis, E12, D-268"
 basis_split_nse_median_well_A_rev,,,0.6923537541780255,m,"Model A, split-sample test (rev): median NSE on the well basis, E12, D-268"
 basis_split_nse_median_cluster_A_fwd,,,0.6028495434405055,m,"Model A, split-sample test (fwd): median NSE on the cluster basis, E12, D-268"
-basis_split_nse_median_cluster_A_rev,,,0.6649373183364402,m,"Model A, split-sample test (rev): median NSE on the cluster basis, E12, D-268"
+basis_split_nse_median_cluster_A_rev,,,0.6666828094073096,m,"Model A, split-sample test (rev): median NSE on the cluster basis, E12, D-268"
 basis_verdict_B,,,2.0,code,"Model B: cluster better for transfer (2 cluster better for transfer, 1 basis-robust, 0 basis matters; the rule fixed before the run, D-268)"
 basis_ccw_holds_B,,,1.0,flag,"Model B, ccw: the cluster basis holds (1) or not (0), E12, D-268"
 basis_ranwell_holds_B,,,1.0,flag,"Model B, ranwell: the cluster basis holds (1) or not (0), E12, D-268"
@@ -151,20 +151,20 @@ basis_ranwell_nse_median_cluster_B,,,0.8549279891315305,m,"Model B, Ranwell 1951
 basis_split_nse_median_well_B_fwd,,,0.7626495468991876,m,"Model B, split-sample test (fwd): median NSE on the well basis, E12, D-268"
 basis_split_nse_median_well_B_rev,,,0.7916685597168265,m,"Model B, split-sample test (rev): median NSE on the well basis, E12, D-268"
 basis_split_nse_median_cluster_B_fwd,,,0.7355021479820825,m,"Model B, split-sample test (fwd): median NSE on the cluster basis, E12, D-268"
-basis_split_nse_median_cluster_B_rev,,,0.7834123934147624,m,"Model B, split-sample test (rev): median NSE on the cluster basis, E12, D-268"
+basis_split_nse_median_cluster_B_rev,,,0.7838945293620385,m,"Model B, split-sample test (rev): median NSE on the cluster basis, E12, D-268"
 basis_ranwell_nse_median_all_well_A,,,0.5733449018828469,m,"Model A, Ranwell 1951-53, all 11 pairings: median NSE after the offset on the well basis, E12, D-268"
 basis_ranwell_range_ratio_median_well_A,,,1.0828171463278746,m,"Model A, Ranwell 1951-53, all pairings: median model/observed seasonal range on the well basis, E12, D-268"
 basis_ranwell_nse_median_all_cluster_A,,,0.6595922518924213,m,"Model A, Ranwell 1951-53, all 11 pairings: median NSE after the offset on the cluster basis, E12, D-268"
 basis_ranwell_range_ratio_median_cluster_A,,,0.9235784589915693,m,"Model A, Ranwell 1951-53, all pairings: median model/observed seasonal range on the cluster basis, E12, D-268"
 basis_ranwell_nse_median_all_well_B,,,0.6711492920429689,m,"Model B, Ranwell 1951-53, all 11 pairings: median NSE after the offset on the well basis, E12, D-268"
 basis_ranwell_range_ratio_median_well_B,,,1.0483556690571443,m,"Model B, Ranwell 1951-53, all pairings: median model/observed seasonal range on the well basis, E12, D-268"
-basis_ranwell_nse_median_all_cluster_B,,,0.7211422883027558,m,"Model B, Ranwell 1951-53, all 11 pairings: median NSE after the offset on the cluster basis, E12, D-268"
+basis_ranwell_nse_median_all_cluster_B,,,0.7301481321267628,m,"Model B, Ranwell 1951-53, all 11 pairings: median NSE after the offset on the cluster basis, E12, D-268"
 basis_ranwell_range_ratio_median_cluster_B,,,0.909266002316563,m,"Model B, Ranwell 1951-53, all pairings: median model/observed seasonal range on the cluster basis, E12, D-268"
 basis_vs48_max_abs_nse_diff,,,9.71445146547012e-17,m,E12 identity: the per-well arm against the published script (D-268)
 basis_vs44_max_abs_nse_diff,,,3.3809727795208744e-08,m,E12 identity: the per-well arm against the published script (D-268)
 placement_L24_n_wells,,,66.0,wells,"E12b: reference wells with at least 24 months of record, placed from their first 24 months (D-282)"
-placement_L24_share_correct_pct,,,69.6969696969697,%,E12b: share of wells whose first 24 months place them in their own cluster (D-282)
-placement_L24_share_correct_pct_C1,,,85.71428571428571,%,E12b: share of C1 wells placed in C1 from their first 24 months (D-282)
+placement_L24_share_correct_pct,,,68.18181818181817,%,E12b: share of wells whose first 24 months place them in their own cluster (D-282)
+placement_L24_share_correct_pct_C1,,,71.42857142857143,%,E12b: share of C1 wells placed in C1 from their first 24 months (D-282)
 placement_L24_share_correct_pct_C2,,,80.76923076923077,%,E12b: share of C2 wells placed in C2 from their first 24 months (D-282)
 placement_L24_share_correct_pct_C3,,,47.05882352941176,%,E12b: share of C3 wells placed in C3 from their first 24 months (D-282)
 placement_L24_share_correct_pct_C4,,,88.88888888888889,%,E12b: share of C4 wells placed in C4 from their first 24 months (D-282)
@@ -175,9 +175,9 @@ placement_L24_ranwell_holds_A,,,1.0,flag,"E12b, Model A, ranwell, placed from 24
 placement_L24_split_holds_A,,,1.0,flag,"E12b, Model A, split, placed from 24 months: holds (1) or not (0), D-282"
 placement_L24_ccw_nse_median_A,,,0.15978017918090115,m,"E12b, Model A, ccw, placed from 24 months: median NSE (D-282)"
 placement_L24_ccw_absbias_median_A,,,0.17668158944998208,m,"E12b, Model A, CCW 1989-96, placed from 24 months: median |bias| (D-282)"
-placement_L24_ranwell_nse_median_A,,,0.6782281074388923,m,"E12b, Model A, ranwell, placed from 24 months: median NSE (D-282)"
-placement_L24_split_nse_median_A_fwd,,,0.5920393171774192,m,"E12b, Model A, split fwd, placed from 24 months: median NSE (D-282)"
-placement_L24_split_nse_median_A_rev,,,0.6514307455955102,m,"E12b, Model A, split rev, placed from 24 months: median NSE (D-282)"
+placement_L24_ranwell_nse_median_A,,,0.6629363457463834,m,"E12b, Model A, ranwell, placed from 24 months: median NSE (D-282)"
+placement_L24_split_nse_median_A_fwd,,,0.5929257471982188,m,"E12b, Model A, split fwd, placed from 24 months: median NSE (D-282)"
+placement_L24_split_nse_median_A_rev,,,0.65490744791044,m,"E12b, Model A, split rev, placed from 24 months: median NSE (D-282)"
 placement_L24_verdict_B,,,2.0,code,"E12b, Model B, placed from 24 months: cluster better for transfer against the per-well basis (E12's rule, D-282)"
 placement_L24_ccw_holds_B,,,1.0,flag,"E12b, Model B, ccw, placed from 24 months: holds (1) or not (0), D-282"
 placement_L24_ranwell_holds_B,,,1.0,flag,"E12b, Model B, ranwell, placed from 24 months: holds (1) or not (0), D-282"
@@ -185,8 +185,8 @@ placement_L24_split_holds_B,,,1.0,flag,"E12b, Model B, split, placed from 24 mon
 placement_L24_ccw_nse_median_B,,,0.23316293276608568,m,"E12b, Model B, ccw, placed from 24 months: median NSE (D-282)"
 placement_L24_ccw_absbias_median_B,,,0.1663000194619365,m,"E12b, Model B, CCW 1989-96, placed from 24 months: median |bias| (D-282)"
 placement_L24_ranwell_nse_median_B,,,0.8549279891315305,m,"E12b, Model B, ranwell, placed from 24 months: median NSE (D-282)"
-placement_L24_split_nse_median_B_fwd,,,0.7228306387891293,m,"E12b, Model B, split fwd, placed from 24 months: median NSE (D-282)"
-placement_L24_split_nse_median_B_rev,,,0.78309302447072,m,"E12b, Model B, split rev, placed from 24 months: median NSE (D-282)"
+placement_L24_split_nse_median_B_fwd,,,0.7223790023405467,m,"E12b, Model B, split fwd, placed from 24 months: median NSE (D-282)"
+placement_L24_split_nse_median_B_rev,,,0.7814024577358282,m,"E12b, Model B, split rev, placed from 24 months: median NSE (D-282)"
 placement_L36_n_wells,,,66.0,wells,"E12b: reference wells with at least 36 months of record, placed from their first 36 months (D-282)"
 placement_L36_share_correct_pct,,,89.39393939393939,%,E12b: share of wells whose first 36 months place them in their own cluster (D-282)
 placement_L36_share_correct_pct_C1,,,85.71428571428571,%,E12b: share of C1 wells placed in C1 from their first 36 months (D-282)
@@ -198,11 +198,11 @@ placement_L36_verdict_A,,,2.0,code,"E12b, Model A, placed from 36 months: cluste
 placement_L36_ccw_holds_A,,,1.0,flag,"E12b, Model A, ccw, placed from 36 months: holds (1) or not (0), D-282"
 placement_L36_ranwell_holds_A,,,1.0,flag,"E12b, Model A, ranwell, placed from 36 months: holds (1) or not (0), D-282"
 placement_L36_split_holds_A,,,1.0,flag,"E12b, Model A, split, placed from 36 months: holds (1) or not (0), D-282"
-placement_L36_ccw_nse_median_A,,,0.01600553267835203,m,"E12b, Model A, ccw, placed from 36 months: median NSE (D-282)"
-placement_L36_ccw_absbias_median_A,,,0.20400121979203928,m,"E12b, Model A, CCW 1989-96, placed from 36 months: median |bias| (D-282)"
-placement_L36_ranwell_nse_median_A,,,0.6782281074388923,m,"E12b, Model A, ranwell, placed from 36 months: median NSE (D-282)"
+placement_L36_ccw_nse_median_A,,,0.020631533310023653,m,"E12b, Model A, ccw, placed from 36 months: median NSE (D-282)"
+placement_L36_ccw_absbias_median_A,,,0.20012113802735979,m,"E12b, Model A, CCW 1989-96, placed from 36 months: median |bias| (D-282)"
+placement_L36_ranwell_nse_median_A,,,0.6629363457463834,m,"E12b, Model A, ranwell, placed from 36 months: median NSE (D-282)"
 placement_L36_split_nse_median_A_fwd,,,0.608867754463712,m,"E12b, Model A, split fwd, placed from 36 months: median NSE (D-282)"
-placement_L36_split_nse_median_A_rev,,,0.6522137405501811,m,"E12b, Model A, split rev, placed from 36 months: median NSE (D-282)"
+placement_L36_split_nse_median_A_rev,,,0.656924295361754,m,"E12b, Model A, split rev, placed from 36 months: median NSE (D-282)"
 placement_L36_verdict_B,,,1.0,code,"E12b, Model B, placed from 36 months: basis-robust against the per-well basis (E12's rule, D-282)"
 placement_L36_ccw_holds_B,,,1.0,flag,"E12b, Model B, ccw, placed from 36 months: holds (1) or not (0), D-282"
 placement_L36_ranwell_holds_B,,,1.0,flag,"E12b, Model B, ranwell, placed from 36 months: holds (1) or not (0), D-282"
@@ -210,8 +210,8 @@ placement_L36_split_holds_B,,,1.0,flag,"E12b, Model B, split, placed from 36 mon
 placement_L36_ccw_nse_median_B,,,0.12537895931829002,m,"E12b, Model B, ccw, placed from 36 months: median NSE (D-282)"
 placement_L36_ccw_absbias_median_B,,,0.18834063649937968,m,"E12b, Model B, CCW 1989-96, placed from 36 months: median |bias| (D-282)"
 placement_L36_ranwell_nse_median_B,,,0.8549279891315305,m,"E12b, Model B, ranwell, placed from 36 months: median NSE (D-282)"
-placement_L36_split_nse_median_B_fwd,,,0.7428571925023386,m,"E12b, Model B, split fwd, placed from 36 months: median NSE (D-282)"
-placement_L36_split_nse_median_B_rev,,,0.7799965452667077,m,"E12b, Model B, split rev, placed from 36 months: median NSE (D-282)"
+placement_L36_split_nse_median_B_fwd,,,0.7404656846991833,m,"E12b, Model B, split fwd, placed from 36 months: median NSE (D-282)"
+placement_L36_split_nse_median_B_rev,,,0.7813207220363045,m,"E12b, Model B, split rev, placed from 36 months: median NSE (D-282)"
 placement_L60_n_wells,,,66.0,wells,"E12b: reference wells with at least 60 months of record, placed from their first 60 months (D-282)"
 placement_L60_share_correct_pct,,,90.9090909090909,%,E12b: share of wells whose first 60 months place them in their own cluster (D-282)
 placement_L60_share_correct_pct_C1,,,85.71428571428571,%,E12b: share of C1 wells placed in C1 from their first 60 months (D-282)
@@ -224,10 +224,10 @@ placement_L60_ccw_holds_A,,,1.0,flag,"E12b, Model A, ccw, placed from 60 months:
 placement_L60_ranwell_holds_A,,,1.0,flag,"E12b, Model A, ranwell, placed from 60 months: holds (1) or not (0), D-282"
 placement_L60_split_holds_A,,,1.0,flag,"E12b, Model A, split, placed from 60 months: holds (1) or not (0), D-282"
 placement_L60_ccw_nse_median_A,,,-0.09713837454769947,m,"E12b, Model A, ccw, placed from 60 months: median NSE (D-282)"
-placement_L60_ccw_absbias_median_A,,,0.20326711262895034,m,"E12b, Model A, CCW 1989-96, placed from 60 months: median |bias| (D-282)"
-placement_L60_ranwell_nse_median_A,,,0.6782281074388923,m,"E12b, Model A, ranwell, placed from 60 months: median NSE (D-282)"
-placement_L60_split_nse_median_A_fwd,,,0.6097217372512123,m,"E12b, Model A, split fwd, placed from 60 months: median NSE (D-282)"
-placement_L60_split_nse_median_A_rev,,,0.6649700620810639,m,"E12b, Model A, split rev, placed from 60 months: median NSE (D-282)"
+placement_L60_ccw_absbias_median_A,,,0.19882882025661214,m,"E12b, Model A, CCW 1989-96, placed from 60 months: median |bias| (D-282)"
+placement_L60_ranwell_nse_median_A,,,0.6629363457463834,m,"E12b, Model A, ranwell, placed from 60 months: median NSE (D-282)"
+placement_L60_split_nse_median_A_fwd,,,0.6116481343658136,m,"E12b, Model A, split fwd, placed from 60 months: median NSE (D-282)"
+placement_L60_split_nse_median_A_rev,,,0.6739129808332908,m,"E12b, Model A, split rev, placed from 60 months: median NSE (D-282)"
 placement_L60_verdict_B,,,1.0,code,"E12b, Model B, placed from 60 months: basis-robust against the per-well basis (E12's rule, D-282)"
 placement_L60_ccw_holds_B,,,1.0,flag,"E12b, Model B, ccw, placed from 60 months: holds (1) or not (0), D-282"
 placement_L60_ranwell_holds_B,,,1.0,flag,"E12b, Model B, ranwell, placed from 60 months: holds (1) or not (0), D-282"
@@ -235,8 +235,8 @@ placement_L60_split_holds_B,,,1.0,flag,"E12b, Model B, split, placed from 60 mon
 placement_L60_ccw_nse_median_B,,,0.1344105210130595,m,"E12b, Model B, ccw, placed from 60 months: median NSE (D-282)"
 placement_L60_ccw_absbias_median_B,,,0.1865937460716952,m,"E12b, Model B, CCW 1989-96, placed from 60 months: median |bias| (D-282)"
 placement_L60_ranwell_nse_median_B,,,0.8549279891315305,m,"E12b, Model B, ranwell, placed from 60 months: median NSE (D-282)"
-placement_L60_split_nse_median_B_fwd,,,0.7593351660965608,m,"E12b, Model B, split fwd, placed from 60 months: median NSE (D-282)"
-placement_L60_split_nse_median_B_rev,,,0.792186454691342,m,"E12b, Model B, split rev, placed from 60 months: median NSE (D-282)"
+placement_L60_split_nse_median_B_fwd,,,0.7587558511279329,m,"E12b, Model B, split fwd, placed from 60 months: median NSE (D-282)"
+placement_L60_split_nse_median_B_rev,,,0.793264882974118,m,"E12b, Model B, split rev, placed from 60 months: median NSE (D-282)"
 e_qm_rmse_cut_threshold_m,,,0.05,m,"E18 rule: the median RMSE must fall by at least this (config.E18_RMSE_CUT_M, D-290)"
 e_qm_transfers,,,1.0,,"E18 verdict on the well basis: a modern-record quantile map transfers to CCW 1989-96 (1) or not (0), D-290"
 e_qm_n_wells_well,,,9.0,wells,"wells scored, CCW 1989-96, Model A at the project datum, well basis, 9 wells (E18, D-290)"

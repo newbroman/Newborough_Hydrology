@@ -35,7 +35,7 @@ After de-trending against the un-de-trended cluster centroids:
 
 | Source cluster | n (with drift) | Stays in cluster | % retained |
 |---|---|---|---|
-| C2 | 20 | 20 | 100% |
+| C2 | 19 | 19 | 100% |
 | C4 | 2 | 2 | 100% |
 | C3f | 1 | 0 | 0% |
 

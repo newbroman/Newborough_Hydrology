@@ -1,11 +1,11 @@
 Parameter,Well,Era,Value,Unit,Note
 C1_mean_elevation_aod,C1 (Lake Edge),2010-01 onward,8.455385557137152,m AOD,"mean water-table elevation, C1 (Lake Edge), 2010 onward (D-347) — mean of each cluster-level member well's own mean AOD over that window (D-348: 7 In_Cluster_Level wells; boundary and set-aside wells out)"
-C2_mean_elevation_aod,C2 (Dune),2010-01 onward,7.799113768668403,m AOD,"mean water-table elevation, C2 (Dune), 2010 onward (D-347) — mean of each cluster-level member well's own mean AOD over that window (D-348: 22 In_Cluster_Level wells; boundary and set-aside wells out)"
+C2_mean_elevation_aod,C2 (Dune),2010-01 onward,7.776474638588806,m AOD,"mean water-table elevation, C2 (Dune), 2010 onward (D-347) — mean of each cluster-level member well's own mean AOD over that window (D-348: 19 In_Cluster_Level wells; boundary and set-aside wells out)"
 C3_mean_elevation_aod,"C3o (Western Dune, open)",2010-01 onward,5.443656420723951,m AOD,"mean water-table elevation, C3o (Western Dune, open), 2010 onward (D-347) — mean of each cluster-level member well's own mean AOD over that window (D-348: 12 In_Cluster_Level wells; boundary and set-aside wells out)"
 C4_mean_elevation_aod,C4 (Main Forest),2010-01 onward,9.218521942921662,m AOD,"mean water-table elevation, C4 (Main Forest), 2010 onward (D-347) — mean of each cluster-level member well's own mean AOD over that window (D-348: 9 In_Cluster_Level wells; boundary and set-aside wells out)"
 C5_mean_elevation_aod,"C3f (Western Dune, forest)",2010-01 onward,4.340497140208502,m AOD,"mean water-table elevation, C3f (Western Dune, forest), 2010 onward (D-347) — mean of each cluster-level member well's own mean AOD over that window (D-348: 5 In_Cluster_Level wells; boundary and set-aside wells out)"
 datum_R2_span_admissible,C1 (Lake Edge),datum 1.8 to 8 m,0.08492675849597853,,"max minus min centroid R² over the admissible datum range (03_08, 63 datums); lower bound = all_beta3_pos_sig_from_m (03_18)"
-datum_R2_span_admissible,C2 (Dune),datum 1.8 to 8 m,0.04123184362607102,,"max minus min centroid R² over the admissible datum range (03_08, 63 datums); lower bound = all_beta3_pos_sig_from_m (03_18)"
+datum_R2_span_admissible,C2 (Dune),datum 1.8 to 8 m,0.043560027524974565,,"max minus min centroid R² over the admissible datum range (03_08, 63 datums); lower bound = all_beta3_pos_sig_from_m (03_18)"
 datum_R2_span_admissible,"C3o (Western Dune, open)",datum 1.8 to 8 m,0.014784368373315315,,"max minus min centroid R² over the admissible datum range (03_08, 63 datums); lower bound = all_beta3_pos_sig_from_m (03_18)"
 datum_R2_span_admissible,C4 (Main Forest),datum 1.8 to 8 m,0.005031237146456591,,"max minus min centroid R² over the admissible datum range (03_08, 63 datums); lower bound = all_beta3_pos_sig_from_m (03_18)"
 datum_R2_span_admissible,"C3f (Western Dune, forest)",datum 1.8 to 8 m,0.01359680651106232,,"max minus min centroid R² over the admissible datum range (03_08, 63 datums); lower bound = all_beta3_pos_sig_from_m (03_18)"
@@ -53,7 +53,7 @@ model_b_n_wells_base_above_ground,,,1.0,wells,"reference wells whose Model B imp
 datum0_n_clusters_beta3_negative,,,2.0,count,"cluster centroids with beta_3 < 0 under Model A at DATUM_RAW_DEPTH_M (raw depth, no drainage base): C4, C5 (03_19_datum_zero_fit.csv)"
 datum0_n_clusters_beta3_pos_sig,,,2.0,count,cluster centroids with beta_3 > 0 and p < 0.05 at DATUM_RAW_DEPTH_M (03_19_datum_zero_fit.csv)
 window_beta3_ratio_to_min,C1 (Lake Edge),,32.2657335837505,ratio,"comparison-window centroid beta_3 of this cluster / that of C4 (Main Forest), the smallest (03_14_centroid_window_sensitivity.csv)"
-window_beta3_ratio_to_min,C2 (Dune),,16.59717139744503,ratio,"comparison-window centroid beta_3 of this cluster / that of C4 (Main Forest), the smallest (03_14_centroid_window_sensitivity.csv)"
+window_beta3_ratio_to_min,C2 (Dune),,17.364045419222556,ratio,"comparison-window centroid beta_3 of this cluster / that of C4 (Main Forest), the smallest (03_14_centroid_window_sensitivity.csv)"
 window_beta3_ratio_to_min,"C3o (Western Dune, open)",,7.736602686363009,ratio,"comparison-window centroid beta_3 of this cluster / that of C4 (Main Forest), the smallest (03_14_centroid_window_sensitivity.csv)"
 window_beta3_ratio_to_min,"C3f (Western Dune, forest)",,7.889109572741387,ratio,"comparison-window centroid beta_3 of this cluster / that of C4 (Main Forest), the smallest (03_14_centroid_window_sensitivity.csv)"
 window_beta3_ratio_to_min_min,"C3o (Western Dune, open)",,7.736602686363009,ratio,min over the other clusters of window_beta3_ratio_to_min (relative to C4 (Main Forest)); the Well cell is the cluster
@@ -65,13 +65,13 @@ partition_drainage_flux_m_month_at_datum,C1 (Lake Edge),datum 3.7 m,0.2993776304
 partition_drainage_share_pct_at_max_datum,C1 (Lake Edge),datum 8 m,90.4829390319801,%,"drainage share of losses (drainage / (drainage + atmospheric draw)), centroid, Model A at 8 m; admissible range 1.8-8 m (03_12, 03_18)"
 partition_drainage_flux_m_month_at_max_datum,C1 (Lake Edge),datum 8 m,0.30810024326825725,m/month,"mean drainage flux beta_3 * mean h_disp_prev, centroid, Model A at 8 m (03_12)"
 partition_drainage_flux_ratio_datum_to_deepest,C1 (Lake Edge),3.7 m / 8 m,0.9716890428956132,ratio,drainage flux at DRAINAGE_DATUM as a fraction of its value at the deepest swept datum (03_12)
-partition_drainage_share_pct_at_min_datum,C2 (Dune),datum 1.8 m,58.517393815606425,%,"drainage share of losses (drainage / (drainage + atmospheric draw)), centroid, Model A at 1.8 m; admissible range 1.8-8 m (03_12, 03_18)"
-partition_drainage_flux_m_month_at_min_datum,C2 (Dune),datum 1.8 m,0.1664887778089494,m/month,"mean drainage flux beta_3 * mean h_disp_prev, centroid, Model A at 1.8 m (03_12)"
-partition_drainage_share_pct_at_datum,C2 (Dune),datum 3.7 m,67.63333670322318,%,"drainage share of losses (drainage / (drainage + atmospheric draw)), centroid, Model A at 3.7 m; admissible range 1.8-8 m (03_12, 03_18)"
-partition_drainage_flux_m_month_at_datum,C2 (Dune),datum 3.7 m,0.20166476910937872,m/month,"mean drainage flux beta_3 * mean h_disp_prev, centroid, Model A at 3.7 m (03_12)"
-partition_drainage_share_pct_at_max_datum,C2 (Dune),datum 8 m,69.76330217898033,%,"drainage share of losses (drainage / (drainage + atmospheric draw)), centroid, Model A at 8 m; admissible range 1.8-8 m (03_12, 03_18)"
-partition_drainage_flux_m_month_at_max_datum,C2 (Dune),datum 8 m,0.20799940383904336,m/month,"mean drainage flux beta_3 * mean h_disp_prev, centroid, Model A at 8 m (03_12)"
-partition_drainage_flux_ratio_datum_to_deepest,C2 (Dune),3.7 m / 8 m,0.9695449380491178,ratio,drainage flux at DRAINAGE_DATUM as a fraction of its value at the deepest swept datum (03_12)
+partition_drainage_share_pct_at_min_datum,C2 (Dune),datum 1.8 m,59.23691301009106,%,"drainage share of losses (drainage / (drainage + atmospheric draw)), centroid, Model A at 1.8 m; admissible range 1.8-8 m (03_12, 03_18)"
+partition_drainage_flux_m_month_at_min_datum,C2 (Dune),datum 1.8 m,0.17155198299656932,m/month,"mean drainage flux beta_3 * mean h_disp_prev, centroid, Model A at 1.8 m (03_12)"
+partition_drainage_share_pct_at_datum,C2 (Dune),datum 3.7 m,68.52768377506577,%,"drainage share of losses (drainage / (drainage + atmospheric draw)), centroid, Model A at 3.7 m; admissible range 1.8-8 m (03_12, 03_18)"
+partition_drainage_flux_m_month_at_datum,C2 (Dune),datum 3.7 m,0.20789029404452486,m/month,"mean drainage flux beta_3 * mean h_disp_prev, centroid, Model A at 3.7 m (03_12)"
+partition_drainage_share_pct_at_max_datum,C2 (Dune),datum 8 m,70.72578956841507,%,"drainage share of losses (drainage / (drainage + atmospheric draw)), centroid, Model A at 8 m; admissible range 1.8-8 m (03_12, 03_18)"
+partition_drainage_flux_m_month_at_max_datum,C2 (Dune),datum 8 m,0.2143980265051099,m/month,"mean drainage flux beta_3 * mean h_disp_prev, centroid, Model A at 8 m (03_12)"
+partition_drainage_flux_ratio_datum_to_deepest,C2 (Dune),3.7 m / 8 m,0.9696464908438421,ratio,drainage flux at DRAINAGE_DATUM as a fraction of its value at the deepest swept datum (03_12)
 partition_drainage_share_pct_at_min_datum,"C3o (Western Dune, open)",datum 1.8 m,49.66591125687399,%,"drainage share of losses (drainage / (drainage + atmospheric draw)), centroid, Model A at 1.8 m; admissible range 1.8-8 m (03_12, 03_18)"
 partition_drainage_flux_m_month_at_min_datum,"C3o (Western Dune, open)",datum 1.8 m,0.11302716714852498,m/month,"mean drainage flux beta_3 * mean h_disp_prev, centroid, Model A at 1.8 m (03_12)"
 partition_drainage_share_pct_at_datum,"C3o (Western Dune, open)",datum 3.7 m,62.03737358499911,%,"drainage share of losses (drainage / (drainage + atmospheric draw)), centroid, Model A at 3.7 m; admissible range 1.8-8 m (03_12, 03_18)"
@@ -105,11 +105,11 @@ datum_frame_r2,,,0.749936,-,R2 of that regression (03_11)
 datum_frame_n_wells,,,66.0,count,reference wells with an R2-max datum and a ground elevation (03_11)
 datum_frame_ground_range_m,,,10.886,m,spread of ground elevation across those wells (03_11)
 datum_frame_corr_datum_meandepth_r,,,0.603963,Pearson r,"R2-max datum against the well's mean depth to water, n = 66 (03_11): the confound"
-warren_open_beta_1,,,3.4788102197786754,,"beta_1, Model B (free intercept), full record, on the median hydrograph of every member well of C1+C2+C3 (03_22, T-129; D-332)"
-warren_open_beta_2,,,2.497259668299295,,"beta_2, Model B (free intercept), full record, on the median hydrograph of every member well of C1+C2+C3 (03_22, T-129; D-332)"
-warren_open_beta_3,,,0.1708909939976385,/month,"beta_3, Model B (free intercept), full record, on the median hydrograph of every member well of C1+C2+C3 (03_22, T-129; D-332)"
-warren_open_r2,,,0.8034523340533973,,"R2, Model B (free intercept), full record, on the median hydrograph of every member well of C1+C2+C3 (03_22, T-129; D-332)"
-warren_open_n_wells,,,41.0,wells,"member wells, Model B (free intercept), full record, on the median hydrograph of every member well of C1+C2+C3 (03_22, T-129; D-332)"
+warren_open_beta_1,,,3.5132071940035043,,"beta_1, Model B (free intercept), full record, on the median hydrograph of every member well of C1+C2+C3 (03_22, T-129; D-332)"
+warren_open_beta_2,,,2.526155133969243,,"beta_2, Model B (free intercept), full record, on the median hydrograph of every member well of C1+C2+C3 (03_22, T-129; D-332)"
+warren_open_beta_3,,,0.17659081349045902,/month,"beta_3, Model B (free intercept), full record, on the median hydrograph of every member well of C1+C2+C3 (03_22, T-129; D-332)"
+warren_open_r2,,,0.8083530670324542,,"R2, Model B (free intercept), full record, on the median hydrograph of every member well of C1+C2+C3 (03_22, T-129; D-332)"
+warren_open_n_wells,,,38.0,wells,"member wells, Model B (free intercept), full record, on the median hydrograph of every member well of C1+C2+C3 (03_22, T-129; D-332)"
 warren_open_n_months,,,193.0,months,"months fitted, Model B (free intercept), full record, on the median hydrograph of every member well of C1+C2+C3 (03_22, T-129; D-332)"
-warren_open_alpha,,,0.42057548039950565,m/month,"intercept alpha, Model B (free intercept), full record, on the median hydrograph of every member well of C1+C2+C3 (03_22, T-129; D-332)"
-warren_open_implied_datum,,,1.2389254251437176,m,"implied drainage base DRAINAGE_DATUM - alpha/beta_3 below ground, Model B (free intercept), full record, on the median hydrograph of every member well of C1+C2+C3 (03_22, T-129; D-332)"
+warren_open_alpha,,,0.43717063290961733,m/month,"intercept alpha, Model B (free intercept), full record, on the median hydrograph of every member well of C1+C2+C3 (03_22, T-129; D-332)"
+warren_open_implied_datum,,,1.2243863241321038,m,"implied drainage base DRAINAGE_DATUM - alpha/beta_3 below ground, Model B (free intercept), full record, on the median hydrograph of every member well of C1+C2+C3 (03_22, T-129; D-332)"

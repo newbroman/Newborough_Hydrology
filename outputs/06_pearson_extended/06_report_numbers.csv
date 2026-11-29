@@ -7,6 +7,6 @@ n_ref_spy,,,3.0,wells,"reference wells classed Spy (best match differs from assi
 n_ext_core,,,6.0,wells,"extended wells classed Ext_Core (dr >= 0.05), of n=19"
 n_ext_fuzzy,,,13.0,wells,"extended wells classed Ext_Fuzzy (dr < 0.05), of n=19"
 n_ref_confirmed,,,63.0,wells,"reference wells whose best-match cluster is their assigned cluster (Core + Fuzzy), of n=66"
-n_ref_mca_flagged,,,26.0,wells,"reference wells with r > 0.9 to three or more cluster centroids (MCA_Flag), of n=66"
+n_ref_mca_flagged,,,25.0,wells,"reference wells with r > 0.9 to three or more cluster centroids (MCA_Flag), of n=66"
 n_ref_reclassified_at_delta,,0.03,22.0,wells,"reference wells (best match = assigned cluster) whose Core/Fuzzy tier changes when the dr threshold moves from 0.05 to 0.03, of n=63"
 n_ref_reclassified_at_delta,,0.1,22.0,wells,"reference wells (best match = assigned cluster) whose Core/Fuzzy tier changes when the dr threshold moves from 0.05 to 0.1, of n=63"

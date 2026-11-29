@@ -34,7 +34,7 @@ Outputs (outputs/26d_spring_summer_gap/):
 """
 from __future__ import annotations
 
-__version__ = "1.2.0"  # 2026-11-28: 26d_table.csv, Paper 1 Table 7 (each group over 2010-2025 and without its lowest and highest spring years). Was "1.1.0"  # 2026-11-28 (Martin: "shouldnt it be the post 2010 record?"): the robustness tests (all years; without the lowest spring; without the lowest and highest; from y0+3) for every group on its cluster-level wells, and counts of falling and significantly falling wells; network rows and keys unchanged. Was "1.0.0"  # 2026-11-27 (D-347 (4) Note; Martin 2026-11-27 "include the numbers, add a pipeline step"). First issue.
+__version__ = "1.4.0"  # 2026-11-28 (Martin: "a map of the fall of 2005 to 2010 ... as a surface map"): 26d_fall_2005_09_per_well.csv and 26d_fall_2005_09_map.png, the step in the mean spring level at every well with springs in both blocks, linearly interpolated; fall_map_* keys. Additive. Was "1.3.0"  # 2026-11-28 (Martin: the 2005-09 fall "increased nearer the coast. Is this true?"): the long-record step against distance from the coast (Spearman, and the nearer and farther halves), gap_long_*_step_coast_* and *_half_m keys; per-well table in 26d_results.txt. Additive. Was "1.2.0"  # 2026-11-28: 26d_table.csv, Paper 1 Table 7 (each group over 2010-2025 and without its lowest and highest spring years). Was "1.1.0"  # 2026-11-28 (Martin: "shouldnt it be the post 2010 record?"): the robustness tests (all years; without the lowest spring; without the lowest and highest; from y0+3) for every group on its cluster-level wells, and counts of falling and significantly falling wells; network rows and keys unchanged. Was "1.0.0"  # 2026-11-27 (D-347 (4) Note; Martin 2026-11-27 "include the numbers, add a pipeline step"). First issue.
 SCRIPT_ID = "26d"
 VERSION = __version__
 
@@ -61,8 +61,71 @@ from utils.report_numbers_utils import ReportNumbers
 #   INT_CLUSTER_STATS      (02_cluster_stats.csv)        groups and cluster-level wells (D-348)
 #   INT_WELLS_CLEAN        (01_wells_clean.csv)          monthly levels, for the dry-summer sensitivity
 #   INT_DRY_DEPTHS         (01_dry_depths.csv)           the months a well was dry, and its depth
+#   INT_LOCATIONS          (01_locations.csv)            E, N and dist_coast_m (1.3.0)
 
 QUANTITIES = ("spring", "summer_min", "gap")
+
+# 1.4.0 (Martin, 2026-11-28: "produce a map of the fall of 2005 to 2010 and have it as a surface map"). Every well with
+# a mean spring level (Script 26's valid springs) in both blocks enters, not only the long-record wells: at least
+# FALL_MAP_MIN_PRE_SPRINGS springs before RECORD_FIT_START and FALL_MAP_MIN_POST_SPRINGS from it. Local constants and
+# paths, as Script 02's 02_17 map (additive; config and paths move at the next ship).
+FALL_MAP_MIN_PRE_SPRINGS = 3
+FALL_MAP_MIN_POST_SPRINGS = 8
+OUT_26D_FALL_PER_WELL = paths.DIR_26D / "26d_fall_2005_09_per_well.csv"
+OUT_26D_FALL_MAP = paths.DIR_26D / "26d_fall_2005_09_map.png"
+
+
+def plot_fall_map(fw: pd.DataFrame, out_path, y0: int, y1: int, ly0: int) -> None:
+    """The step in the mean spring level, mean y0..y1 minus mean ly0..y0-1, at every well that has both, interpolated
+    piecewise-linearly between the wells (map_utils.add_idw_surface, method "linear", as the coefficient and S_a
+    maps), over the hillshade, with each well's value labelled and its marker by group."""
+    from matplotlib.colors import TwoSlopeNorm
+    from matplotlib.lines import Line2D
+    from utils.map_utils import load_dem_hillshade, add_kml_features, add_en_axes, add_idw_surface
+    from utils.config import CLUSTER_COLOURS, CLUSTER_LABELS, CLUSTER_MARKERS
+    fig, ax = plt.subplots(figsize=(12, 10), facecolor="white", dpi=200)
+    add_en_axes(ax)
+    _, dem_loaded, *_ = load_dem_hillshade(ax, paths.DATA_DIR, alpha=0.35, vert_exag=3.0, zorder=1)
+    if not dem_loaded:
+        ax.set_facecolor("#EEF2F6")
+    hi = float(max(fw["step_m"].abs().max(), 0.05)); lo = -hi   # symmetric: a small rise must not read as a large one
+    mesh, gx, gy, surf = add_idw_surface(ax, fw, "step_m", easting_col="E", northing_col="N",
+                                         cmap=plt.get_cmap("RdBu"), norm=TwoSlopeNorm(vmin=lo, vcenter=0.0, vmax=hi),
+                                         alpha=0.65, zorder=2, apply_site_mask=True)
+    cl = ax.contour(gx, gy, surf, levels=8, colors="white", linewidths=0.6, alpha=0.6, zorder=3)
+    ax.clabel(cl, fmt="%.2f", fontsize=7, colors="white")
+    feats = []
+    try:
+        feats = add_kml_features(ax, paths.DATA_DIR)
+    except Exception as e:   # noqa: BLE001 - the map stands without the overlays
+        note(f"KML features failed: {e}")
+    fig.colorbar(mesh, ax=ax, fraction=0.025, pad=0.01, shrink=0.75).set_label(
+        f"Change in mean spring level, {y0}\u2013{y1} minus {ly0}\u2013{y0 - 1} (m; negative = fall)", labelpad=10)
+    handles = []
+    for cid, g in fw.groupby("Cluster", dropna=False):
+        if pd.isna(cid):
+            ax.scatter(g["E"], g["N"], c="#BBBBBB", s=55, marker="o", edgecolors="black", linewidths=0.6, zorder=5)
+            handles.append(Line2D([0], [0], marker="o", color="w", markerfacecolor="#BBBBBB", markeredgecolor="black",
+                                  markersize=9, label="extended network"))
+            continue
+        cid = int(cid)
+        ax.scatter(g["E"], g["N"], c=CLUSTER_COLOURS[cid], s=70, marker=CLUSTER_MARKERS[cid], edgecolors="black",
+                   linewidths=0.7, zorder=5)
+        handles.append(Line2D([0], [0], marker=CLUSTER_MARKERS[cid], color="w", markerfacecolor=CLUSTER_COLOURS[cid],
+                              markeredgecolor="black", markersize=10, label=CLUSTER_LABELS[cid]))
+    for _, r in fw.iterrows():
+        ax.annotate(f"{r['step_m']:+.2f}", (r["E"], r["N"]), xytext=(4, 4), textcoords="offset points", fontsize=9,
+                    color="#111111", zorder=6)
+    lg = ax.legend(handles=handles, loc="lower left", title="Group", fontsize=8, framealpha=0.95); ax.add_artist(lg)
+    if feats:
+        dedup = {h.get_label(): h for h in feats}
+        ax.legend(handles=list(dedup.values()), title="Site Features", loc="upper left", fontsize=8, framealpha=0.95)
+    ax.set_title(f"The fall in the mean spring level: mean {y0}\u2013{y1} minus mean {ly0}\u2013{y0 - 1}, "
+                 f"{len(fw)} wells\nlinear interpolation between the wells; spring = readings dated March\u2013May",
+                 fontweight="bold", fontsize=11)
+    plt.tight_layout()
+    render_figure(fig, out_path, facecolor="white")
+    plt.close(fig)
 
 
 def _slope(years, values):
@@ -319,6 +382,61 @@ def main() -> int:
                 note=f"wells read from {ly[0]} (>= {config.SPRING_SUMMER_GAP_LONG_MIN_YEARS} valid years, first by "
                      f"{config.SPRING_SUMMER_GAP_LONG_START + 2}), {ly[0]}-{y1}; *_step_*: mean {y0}-{y1} minus mean {ly[0]}-{y0 - 1}")
     lines += ["", "Long record:", L.round(4).to_string(index=False)]
+    # 1.3.0 (Martin, 2026-11-28: "I don't think it was site-wide. I think it was increased nearer the coast. Is this
+    # true?"): the step against distance from the coast, per well, over the same long-record wells.
+    loc = pd.read_csv(paths.INT_LOCATIONS)
+    loc["well"] = loc["Match_ID"].astype(str).str.lower().str.strip()
+    sd_ = step.join(loc.set_index("well")["dist_coast_m"], how="inner").dropna(subset=["dist_coast_m"])
+    cut = float(sd_["dist_coast_m"].median())
+    lines += ["", f"Long-record step against distance from the coast ({len(sd_)} wells; split at the median, {cut:.0f} m):"]
+    for q in ("spring", "summer_min"):
+        rho, pv = stats.spearmanr(sd_["dist_coast_m"], sd_[q])
+        near = float(sd_.loc[sd_["dist_coast_m"] <= cut, q].median()); far = float(sd_.loc[sd_["dist_coast_m"] > cut, q].median())
+        note_ = (f"long-record wells ({len(sd_)}), step mean {y0}-{y1} minus mean {ly[0]}-{y0 - 1} against "
+                 f"01_locations dist_coast_m; halves split at the median distance {cut:.0f} m")
+        rpt.add(f"gap_long_{q}_step_coast_rho", float(rho), unit="", note="Spearman, " + note_)
+        rpt.add(f"gap_long_{q}_step_coast_p", float(pv), unit="", note="Spearman p, " + note_)
+        rpt.add(f"gap_long_{q}_step_near_half_m", near, unit="m", note="median step, nearer half, " + note_)
+        rpt.add(f"gap_long_{q}_step_far_half_m", far, unit="m", note="median step, farther half, " + note_)
+        lines.append(f"  {q}: Spearman rho {rho:+.2f} (p {pv:.4f}); median step nearer half {near:+.2f} m, "
+                     f"farther half {far:+.2f} m")
+    rpt.add("gap_long_step_coast_split_m", cut, unit="m", note="median distance from the coast of the long-record wells")
+    lines += [sd_.sort_values("dist_coast_m").round(3).to_string()]
+
+    phase("6b", "The 2005-09 fall as a surface (1.4.0)")
+    sp_all = spring.dropna(subset=["spring"])
+    pre_n = sp_all[sp_all["hydro_year"] < y0].groupby("well")["spring"].agg(["mean", "size"])
+    post_n = sp_all[sp_all["hydro_year"] >= y0].groupby("well")["spring"].agg(["mean", "size"])
+    fw = pre_n.join(post_n, lsuffix="_pre", rsuffix="_post", how="inner")
+    fw = fw[(fw["size_pre"] >= FALL_MAP_MIN_PRE_SPRINGS) & (fw["size_post"] >= FALL_MAP_MIN_POST_SPRINGS)]
+    fw = fw.assign(step_m=fw["mean_post"] - fw["mean_pre"]).join(
+        loc.set_index("well")[["E", "N", "dist_coast_m"]], how="inner").dropna(subset=["E", "N"])
+    cs_ = cs.assign(well=cs["Match_ID"].astype(str).str.lower().str.strip()).set_index("well")
+    fw = fw.join(cs_[["Hydro_Cluster", "Cluster", "Cluster_Label"]], how="left")
+    fw.index.name = "well"
+    fw.rename(columns={"size_pre": "n_springs_pre", "size_post": "n_springs_post", "mean_pre": "spring_mean_pre_m",
+                       "mean_post": "spring_mean_post_m"}).round(4).to_csv(OUT_26D_FALL_PER_WELL)
+    saved(OUT_26D_FALL_PER_WELL)
+    lyf = int(sp_all["hydro_year"].min())
+    rho, pv = stats.spearmanr(fw["dist_coast_m"], fw["step_m"])
+    cutf = float(fw["dist_coast_m"].median())
+    nearf = float(fw.loc[fw["dist_coast_m"] <= cutf, "step_m"].median())
+    farf = float(fw.loc[fw["dist_coast_m"] > cutf, "step_m"].median())
+    nf = (f"every well with >= {FALL_MAP_MIN_PRE_SPRINGS} springs before {y0} and >= {FALL_MAP_MIN_POST_SPRINGS} from it; "
+          f"step = mean spring level {y0}-{y1} minus {lyf}-{y0 - 1}; halves split at the median distance {cutf:.0f} m")
+    rpt.add("fall_map_n_wells", len(fw), unit="wells", note=nf)
+    rpt.add("fall_map_step_median_m", float(fw["step_m"].median()), unit="m", note=nf)
+    rpt.add("fall_map_step_coast_rho", float(rho), unit="", note="Spearman against dist_coast_m, " + nf)
+    rpt.add("fall_map_step_coast_p", float(pv), unit="", note="Spearman p, " + nf)
+    rpt.add("fall_map_step_near_half_m", nearf, unit="m", note="median step, nearer half, " + nf)
+    rpt.add("fall_map_step_far_half_m", farf, unit="m", note="median step, farther half, " + nf)
+    rpt.add("fall_map_split_m", cutf, unit="m", note=nf)
+    result("2005-09 fall", f"{len(fw)} wells; median step {fw['step_m'].median():+.2f} m; Spearman with distance "
+           f"from the coast {rho:+.2f} (p {pv:.4f}); nearer half {nearf:+.2f}, farther half {farf:+.2f} m")
+    plot_fall_map(fw.reset_index(), OUT_26D_FALL_MAP, y0, y1, lyf)
+    saved(OUT_26D_FALL_MAP)
+    lines += ["", f"2005-09 fall as a surface: {len(fw)} wells, Spearman {rho:+.2f} (p {pv:.4f}); nearer half "
+              f"{nearf:+.2f} m, farther half {farf:+.2f} m"]
 
     phase(7, "Figure and report numbers")
     fig, ax = plt.subplots(figsize=(7.0, 4.0))

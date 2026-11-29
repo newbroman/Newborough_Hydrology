@@ -12,12 +12,12 @@ modelab_nse_fwd_share_B_better_C1,,,1.0,fraction,"share of wells where Model B's
 modelab_nse_rev_A_median_C1,,,0.42308790142775043,,"median out-of-sample NSE, Model A, fitted from 2018-01-01, free-run over the other side; n = 7 wells (C1)"
 modelab_nse_rev_B_median_C1,,,0.8240682081354574,,"median out-of-sample NSE, Model B, fitted from 2018-01-01, free-run over the other side; n = 7 wells (C1)"
 modelab_nse_rev_share_B_better_C1,,,1.0,fraction,"share of wells where Model B's out-of-sample NSE beats Model A's (rev, C1, n = 7)"
-modelab_nse_fwd_A_median_C2,,,0.5668119943329818,,"median out-of-sample NSE, Model A, fitted before 2018-01-01, free-run over the other side; n = 22 wells (C2)"
-modelab_nse_fwd_B_median_C2,,,0.7902654929603017,,"median out-of-sample NSE, Model B, fitted before 2018-01-01, free-run over the other side; n = 22 wells (C2)"
-modelab_nse_fwd_share_B_better_C2,,,1.0,fraction,"share of wells where Model B's out-of-sample NSE beats Model A's (fwd, C2, n = 22)"
-modelab_nse_rev_A_median_C2,,,0.7029181352551634,,"median out-of-sample NSE, Model A, fitted from 2018-01-01, free-run over the other side; n = 22 wells (C2)"
-modelab_nse_rev_B_median_C2,,,0.7977795445876192,,"median out-of-sample NSE, Model B, fitted from 2018-01-01, free-run over the other side; n = 22 wells (C2)"
-modelab_nse_rev_share_B_better_C2,,,0.8636363636363636,fraction,"share of wells where Model B's out-of-sample NSE beats Model A's (rev, C2, n = 22)"
+modelab_nse_fwd_A_median_C2,,,0.5768160451443662,,"median out-of-sample NSE, Model A, fitted before 2018-01-01, free-run over the other side; n = 19 wells (C2)"
+modelab_nse_fwd_B_median_C2,,,0.7902695706158455,,"median out-of-sample NSE, Model B, fitted before 2018-01-01, free-run over the other side; n = 19 wells (C2)"
+modelab_nse_fwd_share_B_better_C2,,,1.0,fraction,"share of wells where Model B's out-of-sample NSE beats Model A's (fwd, C2, n = 19)"
+modelab_nse_rev_A_median_C2,,,0.7046292489929494,,"median out-of-sample NSE, Model A, fitted from 2018-01-01, free-run over the other side; n = 19 wells (C2)"
+modelab_nse_rev_B_median_C2,,,0.8059016858307102,,"median out-of-sample NSE, Model B, fitted from 2018-01-01, free-run over the other side; n = 19 wells (C2)"
+modelab_nse_rev_share_B_better_C2,,,0.8421052631578947,fraction,"share of wells where Model B's out-of-sample NSE beats Model A's (rev, C2, n = 19)"
 modelab_nse_fwd_A_median_C3,,,0.5453694158502516,,"median out-of-sample NSE, Model A, fitted before 2018-01-01, free-run over the other side; n = 12 wells (C3)"
 modelab_nse_fwd_B_median_C3,,,0.7012402008105345,,"median out-of-sample NSE, Model B, fitted before 2018-01-01, free-run over the other side; n = 12 wells (C3)"
 modelab_nse_fwd_share_B_better_C3,,,1.0,fraction,"share of wells where Model B's out-of-sample NSE beats Model A's (fwd, C3, n = 12)"
@@ -50,13 +50,13 @@ modelab_nse_rev_share_M_better_C1,,,0.14285714285714285,fraction,"share of wells
 modelab_datum_mhw_m_median_C1,,,7.707999999999999,,"median: depth from ground to MHW (form M's datum), m; full record, n = 7 wells (C1)"
 modelab_drainage_share_A_median_C1,,,0.8655502982041745,,"median: drainage share of losses, Model A; full record, n = 7 wells (C1)"
 modelab_drainage_share_M_median_C1,,,0.8878573047438425,,"median: drainage share of losses, Model A at the MHW datum; full record, n = 7 wells (C1)"
-modelab_nse_fwd_M_median_C2,,,0.4715646743349388,,"median out-of-sample NSE, Model A at each well's depth to MHW, fitted before 2018-01-01; n = 22 wells (C2)"
-modelab_nse_fwd_share_M_better_C2,,,0.0,fraction,"share of wells where the MHW datum's out-of-sample NSE beats the 3.7 m datum's (fwd, C2, n = 22)"
-modelab_nse_rev_M_median_C2,,,0.520941239428102,,"median out-of-sample NSE, Model A at each well's depth to MHW, fitted from 2018-01-01; n = 22 wells (C2)"
-modelab_nse_rev_share_M_better_C2,,,0.0,fraction,"share of wells where the MHW datum's out-of-sample NSE beats the 3.7 m datum's (rev, C2, n = 22)"
-modelab_datum_mhw_m_median_C2,,,6.6645,,"median: depth from ground to MHW (form M's datum), m; full record, n = 22 wells (C2)"
-modelab_drainage_share_A_median_C2,,,0.7036724789656061,,"median: drainage share of losses, Model A; full record, n = 22 wells (C2)"
-modelab_drainage_share_M_median_C2,,,0.7154129175972637,,"median: drainage share of losses, Model A at the MHW datum; full record, n = 22 wells (C2)"
+modelab_nse_fwd_M_median_C2,,,0.491293364419205,,"median out-of-sample NSE, Model A at each well's depth to MHW, fitted before 2018-01-01; n = 19 wells (C2)"
+modelab_nse_fwd_share_M_better_C2,,,0.0,fraction,"share of wells where the MHW datum's out-of-sample NSE beats the 3.7 m datum's (fwd, C2, n = 19)"
+modelab_nse_rev_M_median_C2,,,0.5298470788747067,,"median out-of-sample NSE, Model A at each well's depth to MHW, fitted from 2018-01-01; n = 19 wells (C2)"
+modelab_nse_rev_share_M_better_C2,,,0.0,fraction,"share of wells where the MHW datum's out-of-sample NSE beats the 3.7 m datum's (rev, C2, n = 19)"
+modelab_datum_mhw_m_median_C2,,,7.28,,"median: depth from ground to MHW (form M's datum), m; full record, n = 19 wells (C2)"
+modelab_drainage_share_A_median_C2,,,0.7128635698897955,,"median: drainage share of losses, Model A; full record, n = 19 wells (C2)"
+modelab_drainage_share_M_median_C2,,,0.7212869375779103,,"median: drainage share of losses, Model A at the MHW datum; full record, n = 19 wells (C2)"
 modelab_nse_fwd_M_median_C3,,,0.5298490982505135,,"median out-of-sample NSE, Model A at each well's depth to MHW, fitted before 2018-01-01; n = 12 wells (C3)"
 modelab_nse_fwd_share_M_better_C3,,,0.5,fraction,"share of wells where the MHW datum's out-of-sample NSE beats the 3.7 m datum's (fwd, C3, n = 12)"
 modelab_nse_rev_M_median_C3,,,0.7155216024454418,,"median out-of-sample NSE, Model A at each well's depth to MHW, fitted from 2018-01-01; n = 12 wells (C3)"
@@ -93,13 +93,13 @@ modelab_drainage_share_B_p10_C1,,,0.28820041131286606,,"10th percentile over wel
 modelab_drainage_share_B_p90_C1,,,0.47368426428858446,,"90th percentile over wells: drainage share of losses, Model B; full record, n = 7 (C1)"
 modelab_drainage_share_M_p10_C1,,,0.7673861094512641,,"10th percentile over wells: drainage share of losses, Model A at the MHW datum; full record, n = 7 (C1)"
 modelab_drainage_share_M_p90_C1,,,1.0005052601231599,,"90th percentile over wells: drainage share of losses, Model A at the MHW datum; full record, n = 7 (C1)"
-modelab_drainage_share_B_median_C2,,,0.41783917114135416,,"median: drainage share of losses, Model B; full record, n = 22 wells (C2)"
-modelab_drainage_share_A_p10_C2,,,0.5863071667234439,,"10th percentile over wells: drainage share of losses, Model A; full record, n = 22 (C2)"
-modelab_drainage_share_A_p90_C2,,,0.7435161541989754,,"90th percentile over wells: drainage share of losses, Model A; full record, n = 22 (C2)"
-modelab_drainage_share_B_p10_C2,,,0.3506459137417991,,"10th percentile over wells: drainage share of losses, Model B; full record, n = 22 (C2)"
-modelab_drainage_share_B_p90_C2,,,0.4861329334246434,,"90th percentile over wells: drainage share of losses, Model B; full record, n = 22 (C2)"
-modelab_drainage_share_M_p10_C2,,,0.6395223399561041,,"10th percentile over wells: drainage share of losses, Model A at the MHW datum; full record, n = 22 (C2)"
-modelab_drainage_share_M_p90_C2,,,0.7542370106125674,,"90th percentile over wells: drainage share of losses, Model A at the MHW datum; full record, n = 22 (C2)"
+modelab_drainage_share_B_median_C2,,,0.42022838123231276,,"median: drainage share of losses, Model B; full record, n = 19 wells (C2)"
+modelab_drainage_share_A_p10_C2,,,0.6460064173940642,,"10th percentile over wells: drainage share of losses, Model A; full record, n = 19 (C2)"
+modelab_drainage_share_A_p90_C2,,,0.7458710989368531,,"90th percentile over wells: drainage share of losses, Model A; full record, n = 19 (C2)"
+modelab_drainage_share_B_p10_C2,,,0.3930404790786987,,"10th percentile over wells: drainage share of losses, Model B; full record, n = 19 (C2)"
+modelab_drainage_share_B_p90_C2,,,0.48783575410400226,,"90th percentile over wells: drainage share of losses, Model B; full record, n = 19 (C2)"
+modelab_drainage_share_M_p10_C2,,,0.6664581177198607,,"10th percentile over wells: drainage share of losses, Model A at the MHW datum; full record, n = 19 (C2)"
+modelab_drainage_share_M_p90_C2,,,0.7547661757697577,,"90th percentile over wells: drainage share of losses, Model A at the MHW datum; full record, n = 19 (C2)"
 modelab_drainage_share_B_median_C3,,,0.508288518202956,,"median: drainage share of losses, Model B; full record, n = 12 wells (C3)"
 modelab_drainage_share_A_p10_C3,,,0.5204605636521762,,"10th percentile over wells: drainage share of losses, Model A; full record, n = 12 (C3)"
 modelab_drainage_share_A_p90_C3,,,0.7409506372838721,,"90th percentile over wells: drainage share of losses, Model A; full record, n = 12 (C3)"
@@ -137,10 +137,10 @@ modelab_efold_obs_months_median_C1,,,2.039446262831259,months,"median e-folding 
 modelab_efold_A_months_median_C1,,,10.97089805038963,months,"median e-folding memory: Model A, -1/ln(1 - beta_3); full record, n = 7 wells (C1)"
 modelab_efold_B_months_median_C1,,,2.088298592821318,months,"median e-folding memory: Model B, -1/ln(1 - beta_3); full record, n = 7 wells (C1)"
 modelab_efold_M_months_median_C1,,,24.11124148874378,months,"median e-folding memory: Model A at each well's depth to MHW, -1/ln(1 - beta_3); full record, n = 7 wells (C1)"
-modelab_efold_obs_months_median_C2,,,4.306522726414625,months,"median e-folding memory: observed deseasonalised level, lag-1 autocorrelation; full record, n = 22 wells (C2)"
-modelab_efold_A_months_median_C2,,,15.059960806297477,months,"median e-folding memory: Model A, -1/ln(1 - beta_3); full record, n = 22 wells (C2)"
-modelab_efold_B_months_median_C2,,,4.823891415493042,months,"median e-folding memory: Model B, -1/ln(1 - beta_3); full record, n = 22 wells (C2)"
-modelab_efold_M_months_median_C2,,,33.64705922597895,months,"median e-folding memory: Model A at each well's depth to MHW, -1/ln(1 - beta_3); full record, n = 22 wells (C2)"
+modelab_efold_obs_months_median_C2,,,4.193173582161289,months,"median e-folding memory: observed deseasonalised level, lag-1 autocorrelation; full record, n = 19 wells (C2)"
+modelab_efold_A_months_median_C2,,,14.885512003309481,months,"median e-folding memory: Model A, -1/ln(1 - beta_3); full record, n = 19 wells (C2)"
+modelab_efold_B_months_median_C2,,,4.430374133924467,months,"median e-folding memory: Model B, -1/ln(1 - beta_3); full record, n = 19 wells (C2)"
+modelab_efold_M_months_median_C2,,,29.184547509828214,months,"median e-folding memory: Model A at each well's depth to MHW, -1/ln(1 - beta_3); full record, n = 19 wells (C2)"
 modelab_efold_obs_months_median_C3,,,7.567583161754819,months,"median e-folding memory: observed deseasonalised level, lag-1 autocorrelation; full record, n = 12 wells (C3)"
 modelab_efold_A_months_median_C3,,,18.497006566028286,months,"median e-folding memory: Model A, -1/ln(1 - beta_3); full record, n = 12 wells (C3)"
 modelab_efold_B_months_median_C3,,,9.390900131400103,months,"median e-folding memory: Model B, -1/ln(1 - beta_3); full record, n = 12 wells (C3)"
@@ -175,15 +175,15 @@ modelab_asym_neg_pos_ratio_median_C1,,,0.8835884701937918,,median over wells of 
 modelab_asym_n_sig_C1,,,0.0,wells,"wells whose wet/dry difference is significant at p < 0.05 (detrended; of 7 fitted, C1)"
 modelab_asym_n_sig_dry_slower_C1,,,0.0,wells,"of those, dry anomalies revert more slowly (C1)"
 modelab_asym_n_sig_wet_slower_C1,,,0.0,wells,"of those, wet anomalies revert more slowly (C1)"
-modelab_efold_obs_detr_months_median_C2,,,4.198569170501241,months,"median mean-reversion time, model-free: detrended (12 calendar-month means and a linear trend, fitted jointly), lag-1; full record, n = 22 wells (C2)"
-modelab_efold_obs_yw_months_median_C2,,,5.586859665739136,months,"median mean-reversion time, model-free: calendar-month anomaly, noise-corrected rho2/rho1; full record, n = 22 wells (C2)"
-modelab_efold_obs_yw_detr_months_median_C2,,,5.301167014174376,months,"median mean-reversion time, model-free: detrended, noise-corrected rho2/rho1; full record, n = 22 wells (C2)"
-modelab_efold_obs_sgi_months_median_C2,,,4.423222057833936,months,"median mean-reversion time, model-free: detrended and divided by its calendar month's standard deviation (SGI-style), lag-1; full record, n = 22 wells (C2)"
-modelab_efold_pos_detr_months_median_C2,,,4.447191074976607,months,"median mean-reversion time, model-free: detrended, wet anomalies (a > 0), two-regime AR(1); full record, n = 22 wells (C2)"
-modelab_efold_neg_detr_months_median_C2,,,3.6465127101028276,months,"median mean-reversion time, model-free: detrended, dry anomalies (a < 0), two-regime AR(1); full record, n = 22 wells (C2)"
-modelab_trend_m_per_year_median_C2,,,0.010584566247918939,m/yr,median linear trend of the monthly level (joint fit with calendar-month means); n = 22 wells (C2)
-modelab_asym_neg_pos_ratio_median_C2,,,0.8208061006706246,,median over wells of dry/wet reversion-time ratio (detrended); n = 22 wells (C2)
-modelab_asym_n_sig_C2,,,0.0,wells,"wells whose wet/dry difference is significant at p < 0.05 (detrended; of 22 fitted, C2)"
+modelab_efold_obs_detr_months_median_C2,,,3.9815626359202474,months,"median mean-reversion time, model-free: detrended (12 calendar-month means and a linear trend, fitted jointly), lag-1; full record, n = 19 wells (C2)"
+modelab_efold_obs_yw_months_median_C2,,,5.6336125509001445,months,"median mean-reversion time, model-free: calendar-month anomaly, noise-corrected rho2/rho1; full record, n = 19 wells (C2)"
+modelab_efold_obs_yw_detr_months_median_C2,,,5.339316131347276,months,"median mean-reversion time, model-free: detrended, noise-corrected rho2/rho1; full record, n = 19 wells (C2)"
+modelab_efold_obs_sgi_months_median_C2,,,4.332886327824905,months,"median mean-reversion time, model-free: detrended and divided by its calendar month's standard deviation (SGI-style), lag-1; full record, n = 19 wells (C2)"
+modelab_efold_pos_detr_months_median_C2,,,4.303472041775115,months,"median mean-reversion time, model-free: detrended, wet anomalies (a > 0), two-regime AR(1); full record, n = 19 wells (C2)"
+modelab_efold_neg_detr_months_median_C2,,,3.6441019569571758,months,"median mean-reversion time, model-free: detrended, dry anomalies (a < 0), two-regime AR(1); full record, n = 19 wells (C2)"
+modelab_trend_m_per_year_median_C2,,,0.0096051536690826,m/yr,median linear trend of the monthly level (joint fit with calendar-month means); n = 19 wells (C2)
+modelab_asym_neg_pos_ratio_median_C2,,,0.8217175474953081,,median over wells of dry/wet reversion-time ratio (detrended); n = 19 wells (C2)
+modelab_asym_n_sig_C2,,,0.0,wells,"wells whose wet/dry difference is significant at p < 0.05 (detrended; of 19 fitted, C2)"
 modelab_asym_n_sig_dry_slower_C2,,,0.0,wells,"of those, dry anomalies revert more slowly (C2)"
 modelab_asym_n_sig_wet_slower_C2,,,0.0,wells,"of those, wet anomalies revert more slowly (C2)"
 modelab_efold_obs_detr_months_median_C3,,,7.46816132214636,months,"median mean-reversion time, model-free: detrended (12 calendar-month means and a linear trend, fitted jointly), lag-1; full record, n = 12 wells (C3)"
@@ -410,10 +410,10 @@ pastas_vs_ssmB_base_level_m_median_diff_identified_full,,,-0.3111518681303793,m,
 pastas_vs_ssmA_base_level_m_r_identified_full,,,,,"Pearson r, Pastas (AR1 noise) base_level_m against SSM ssmA at n = 63 wells (identified, full_record)"
 pastas_vs_ssmA_base_level_m_rho_identified_full,,,,,"Spearman rho, Pastas (AR1 noise) base_level_m against SSM ssmA at n = 63 wells (identified, full_record)"
 pastas_vs_ssmA_base_level_m_median_diff_identified_full,,,1.8133752702700274,m,"median Pastas minus ssmA base level (identified, full_record)"
-pastas_synthetic_beta_1_recharge_ratio_median,,,1.0041601678483016,,median over the five synthetic centroid wells of Pastas-recovered / generating beta_1_recharge: the unit conversion check
-pastas_synthetic_beta_2_atmospheric_draw_ratio_median,,,0.9930274237750096,,median over the five synthetic centroid wells of Pastas-recovered / generating beta_2_atmospheric_draw: the unit conversion check
-pastas_synthetic_beta_3_drainage_ratio_median,,,1.0053113055106035,,median over the five synthetic centroid wells of Pastas-recovered / generating beta_3_drainage: the unit conversion check
+pastas_synthetic_beta_1_recharge_ratio_median,,,1.0043359104534544,,median over the five synthetic centroid wells of Pastas-recovered / generating beta_1_recharge: the unit conversion check
+pastas_synthetic_beta_2_atmospheric_draw_ratio_median,,,0.9928146337513807,,median over the five synthetic centroid wells of Pastas-recovered / generating beta_2_atmospheric_draw: the unit conversion check
+pastas_synthetic_beta_3_drainage_ratio_median,,,1.0056495569743944,,median over the five synthetic centroid wells of Pastas-recovered / generating beta_3_drainage: the unit conversion check
 pastas_synthetic_gain_ratio_median,,,0.9991189976335764,,median over the five synthetic centroid wells of Pastas-recovered / generating gain: the unit conversion check
-pastas_synthetic_efold_months_ratio_median,,,0.9941982064439362,,median over the five synthetic centroid wells of Pastas-recovered / generating efold_months: the unit conversion check
-pastas_synthetic_f_evap_ratio_median,,,0.9889133781345387,,median over the five synthetic centroid wells of Pastas-recovered / generating f_evap: the unit conversion check
-pastas_synthetic_base_level_diff_median,,,-0.00929082602472553,m,median Pastas-recovered minus generating base level on the synthetic wells
+pastas_synthetic_efold_months_ratio_median,,,0.994139546379547,,median over the five synthetic centroid wells of Pastas-recovered / generating efold_months: the unit conversion check
+pastas_synthetic_f_evap_ratio_median,,,0.9881465144742452,,median over the five synthetic centroid wells of Pastas-recovered / generating f_evap: the unit conversion check
+pastas_synthetic_base_level_diff_median,,,-0.009435466907415924,m,median Pastas-recovered minus generating base level on the synthetic wells

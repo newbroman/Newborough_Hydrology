@@ -39,7 +39,7 @@ COMPARISON TABLE
       SD15b (wet-slack, 610 mm): worsen=0  relieve=0   SD16 (dry-slack, 980 mm): worsen=1  relieve=0  (n=66)
 
   Unexplained residual decline (central estimate, applied uniformly by assumption) [Unexplained (residual), assumed uniform, loss, modelled]
-      peak=-175.0 mm  area=-166140.9 mm·ha  volume=-583773.4 m³
+      peak=-177.4 mm  area=-168374.3 mm·ha  volume=-591620.8 m³
       SD15b (wet-slack, 610 mm): worsen=0  relieve=0   SD16 (dry-slack, 980 mm): worsen=24  relieve=0  (n=66)
 
   Scrape NET (on-site + off-site)        [Dune scraping, redistributive, net, observed+modelled]

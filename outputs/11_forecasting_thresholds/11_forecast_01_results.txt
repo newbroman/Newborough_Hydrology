@@ -8,9 +8,9 @@ SECTION 1: MECHANISTIC STATE-SPACE EQUATIONS  (Model B: dh = alpha + b1*P - b2*P
   Cluster-centroid SSM coefficients from Script 03
   Source: 03_03_cluster_mechanistic_coefficients.csv
 
-  C1 (Lake Edge):  dh = +1.0448 + (0.003739*P) - (0.003076*PET) - (0.3492*(3.7 + h_prev))   |  R2 = 0.815   n = 193
-        = (0.003739*P) - (0.003076*PET) - (0.3492*(z + h_prev)),  z = 3.7 - alpha/b3 = 0.708 m below ground
-        p-values:  P = 9.8180e-47   PET = 3.5864e-19   h_prev = 1.6081e-27   alpha = 2.3178e-18
+  C1 (Lake Edge):  dh = +1.1099 + (0.003777*P) - (0.003180*PET) - (0.3654*(3.7 + h_prev))   |  R2 = 0.814   n = 193
+        = (0.003777*P) - (0.003180*PET) - (0.3654*(z + h_prev)),  z = 3.7 - alpha/b3 = 0.663 m below ground
+        p-values:  P = 2.4634e-46   PET = 2.3726e-19   h_prev = 2.0434e-28   alpha = 3.1003e-19
   C2 (Dune):  dh = +0.4373 + (0.003531*P) - (0.002601*PET) - (0.1759*(3.7 + h_prev))   |  R2 = 0.819   n = 193
         = (0.003531*P) - (0.002601*PET) - (0.1759*(z + h_prev)),  z = 3.7 - alpha/b3 = 1.214 m below ground
         p-values:  P = 2.4962e-48   PET = 1.6715e-21   h_prev = 4.9837e-15   alpha = 9.0674e-08
@@ -31,9 +31,9 @@ SECTION 2: PEAK FLOOD TRANSFER FUNCTIONS  (h_peak = a_P·P_winter + a_h·h_min +
   Blocks (one per cluster-level group, D-348): Lake_Edge (C1), Eastern_Block (C2), Western_Block (C3o), Forest (C4), Coastal_Forest (C3f).
 
   Lake_Edge:
-    h_peak = (0.00108·P_winter) + (-0.047·h_min) - 0.550
-    R² = 0.481   |   n = 19 hydrological years
-    p-values:  P_winter = 0.0018   h_min = 0.8233   intercept = 0.0549
+    h_peak = (0.00100·P_winter) + (0.051·h_min) - 0.386
+    R² = 0.411   |   n = 19 hydrological years
+    p-values:  P_winter = 0.0057   h_min = 0.8190   intercept = 0.1727
 
   Eastern_Block:
     h_peak = (0.00134·P_winter) + (0.172·h_min) - 0.621
@@ -63,9 +63,9 @@ SECTION 4: SUMMER DROUGHT TRANSFER FUNCTIONS  (h_min = a_P·P_summer + a_h·h_ma
   Predicting summer minimum from antecedent winter peak and summer rain.
 
   Lake_Edge:
-    h_min_summer = (0.00139·P_summer) + (0.427·h_max_winter) - 1.399
-    R² = 0.419   |   n = 19 hydrological years
-    p-values:  P_summer = 0.0047   h_max_winter = 0.0404   intercept = 0.0000
+    h_min_summer = (0.00144·P_summer) + (0.438·h_max_winter) - 1.413
+    R² = 0.435   |   n = 19 hydrological years
+    p-values:  P_summer = 0.0039   h_max_winter = 0.0330   intercept = 0.0000
 
   Eastern_Block:
     h_min_summer = (0.00215·P_summer) + (0.696·h_max_winter) - 1.693
@@ -95,16 +95,16 @@ SECTION 3: CRITICAL RAINFALL THRESHOLD EQUATIONS  (P_flood - iterated)
   Monthly rainfall scales by λ; PET from RAF Valley climatology.
 
   C1 (Lake Edge)
-    h_0 = -0.757 m  (long-term mean of month-of-minimum)
+    h_0 = -0.734 m  (long-term mean of month-of-minimum)
     horizon: [10, 11, 12, 1]  (n = 4 months, peak = month 1)
-    z = 0.708 m below ground (Model B implied datum, D - α_B/β₃; α_B = +1.0448 m/month)
-    ρ = 1 - β₃ = 0.6508   ρⁿ = 0.1794
-    S_P =   223.9 mm    S_E =    54.7 mm
+    z = 0.663 m below ground (Model B implied datum, D - α_B/β₃; α_B = +1.1099 m/month)
+    ρ = 1 - β₃ = 0.6346   ρⁿ = 0.1622
+    S_P =   217.9 mm    S_E =    52.8 mm
     climatological totals: P = 400 mm   PET = 113 mm
-    λ = 1.057
-    P_flood (iterated)    =   422 mm    [1.06x climatology]
-    P_flood (old 1-step)  =   198 mm    [reference only]
-    Collapsed form:  P_flood =  85.64 * d + 357.47   (d in m below ground)
+    λ = 1.024
+    P_flood (iterated)    =   409 mm    [1.02x climatology]
+    P_flood (old 1-step)  =   187 mm    [reference only]
+    Collapsed form:  P_flood =  78.76 * d + 351.30   (d in m below ground)
 
   C2 (Dune)
     h_0 = -0.881 m  (long-term mean of month-of-minimum)
@@ -167,9 +167,9 @@ SECTION 5: SPRING MSL TRANSFER FUNCTIONS  (MSL_y from winter peak and Oct-Apr fo
   Predicting next-year MSL from antecedent winter peak.
 
   Lake_Edge:
-    MSL_y = (+0.386·h_max_winter) + (+0.00105·P_win_to_spr) + (-0.00123·PET_win_to_spr) + -0.531
-    R² = 0.822   |   n = 19 hydro years
-    p-values:  h_max_winter = 0.0255   P = 0.0006   PET = 0.3068   intercept = 0.0559
+    MSL_y = (+0.336·h_max_winter) + (+0.00101·P_win_to_spr) + (-0.00090·PET_win_to_spr) + -0.570
+    R² = 0.770   |   n = 19 hydro years
+    p-values:  h_max_winter = 0.0487   P = 0.0011   PET = 0.4925   intercept = 0.0574
 
   Eastern_Block:
     MSL_y = (+0.717·h_max_winter) + (+0.00076·P_win_to_spr) + (-0.00142·PET_win_to_spr) + -0.286

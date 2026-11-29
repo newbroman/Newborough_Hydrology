@@ -1,8 +1,8 @@
 Parameter,Well,Era,Value,Unit,Note
-msl5_shift_mean_m_c1_lake_edge_2050s,C1 (Lake Edge),2050s,0.02362092678127684,m,"Mean over window-ends of the MSL5 shift: sustained level response, Model B (D-216; 26b_msl5_ukcp18_projection_summary.csv, msl5_shift_mean_m)."
-msl5_shift_sustained_m_c1_lake_edge_2050s,C1 (Lake Edge),2050s,0.02307869807265345,m,"Sustained spring level response to the scenario climatology, Model B (D-216)."
-msl5_shift_mean_m_c1_lake_edge_2080s,C1 (Lake Edge),2080s,0.05165446663105329,m,"Mean over window-ends of the MSL5 shift: sustained level response, Model B (D-216; 26b_msl5_ukcp18_projection_summary.csv, msl5_shift_mean_m)."
-msl5_shift_sustained_m_c1_lake_edge_2080s,C1 (Lake Edge),2080s,0.050588105599056236,m,"Sustained spring level response to the scenario climatology, Model B (D-216)."
+msl5_shift_mean_m_c1_lake_edge_2050s,C1 (Lake Edge),2050s,0.024572003662386665,m,"Mean over window-ends of the MSL5 shift: sustained level response, Model B (D-216; 26b_msl5_ukcp18_projection_summary.csv, msl5_shift_mean_m)."
+msl5_shift_sustained_m_c1_lake_edge_2050s,C1 (Lake Edge),2050s,0.02399596503182888,m,"Sustained spring level response to the scenario climatology, Model B (D-216)."
+msl5_shift_mean_m_c1_lake_edge_2080s,C1 (Lake Edge),2080s,0.05318577509992139,m,"Mean over window-ends of the MSL5 shift: sustained level response, Model B (D-216; 26b_msl5_ukcp18_projection_summary.csv, msl5_shift_mean_m)."
+msl5_shift_sustained_m_c1_lake_edge_2080s,C1 (Lake Edge),2080s,0.05205039878997874,m,"Sustained spring level response to the scenario climatology, Model B (D-216)."
 msl5_shift_mean_m_c2_dune_2050s,C2 (Dune),2050s,-0.032624282822093176,m,"Mean over window-ends of the MSL5 shift: sustained level response, Model B (D-216; 26b_msl5_ukcp18_projection_summary.csv, msl5_shift_mean_m)."
 msl5_shift_sustained_m_c2_dune_2050s,C2 (Dune),2050s,-0.031958856915236505,m,"Sustained spring level response to the scenario climatology, Model B (D-216)."
 msl5_shift_mean_m_c2_dune_2080s,C2 (Dune),2080s,-0.04839312183680016,m,"Mean over window-ends of the MSL5 shift: sustained level response, Model B (D-216; 26b_msl5_ukcp18_projection_summary.csv, msl5_shift_mean_m)."
@@ -20,10 +20,10 @@ msl5_projection_n_wells_beta3_bound,,,0.0,count,"03_16 reference wells whose Mod
 msl5_projection_n_clusters_withheld,,,1.0,count,clusters whose Model B beta_3 fails Script 48's identifiability rule and are not projected: C4 (Main Forest)
 msl5_shift_largest_cluster_2050s,,2050s,"C3o (Western Dune, open)",,Cluster with the largest-magnitude msl5_shift_mean_m for this scenario.
 msl5_shift_largest_cluster_2080s,,2080s,"C3o (Western Dune, open)",,Cluster with the largest-magnitude msl5_shift_mean_m for this scenario.
-msl5_shift_mean_m_c1_lake_edge_2050s_model_a,C1 (Lake Edge),2050s,-0.026715550243473805,m,"Mean over window-ends of the MSL5 shift: sustained level response, Model A (D-224; 26b_msl5_ukcp18_projection_summary_model_a.csv)."
-msl5_shift_sustained_m_c1_lake_edge_2050s_model_a,C1 (Lake Edge),2050s,-0.023795940636930826,m,"Sustained spring level response to the scenario climatology, Model A (D-224)."
-msl5_shift_mean_m_c1_lake_edge_2080s_model_a,C1 (Lake Edge),2080s,-0.03913621846691433,m,"Mean over window-ends of the MSL5 shift: sustained level response, Model A (D-224; 26b_msl5_ukcp18_projection_summary_model_a.csv)."
-msl5_shift_sustained_m_c1_lake_edge_2080s_model_a,C1 (Lake Edge),2080s,-0.03323634630927915,m,"Sustained spring level response to the scenario climatology, Model A (D-224)."
+msl5_shift_mean_m_c1_lake_edge_2050s_model_a,C1 (Lake Edge),2050s,-0.019570581089439345,m,"Mean over window-ends of the MSL5 shift: sustained level response, Model A (D-224; 26b_msl5_ukcp18_projection_summary_model_a.csv)."
+msl5_shift_sustained_m_c1_lake_edge_2050s_model_a,C1 (Lake Edge),2050s,-0.01669221276270593,m,"Sustained spring level response to the scenario climatology, Model A (D-224)."
+msl5_shift_mean_m_c1_lake_edge_2080s_model_a,C1 (Lake Edge),2080s,-0.02605899699001769,m,"Mean over window-ends of the MSL5 shift: sustained level response, Model A (D-224; 26b_msl5_ukcp18_projection_summary_model_a.csv)."
+msl5_shift_sustained_m_c1_lake_edge_2080s_model_a,C1 (Lake Edge),2080s,-0.02024693121218755,m,"Sustained spring level response to the scenario climatology, Model A (D-224)."
 msl5_shift_mean_m_c2_dune_2050s_model_a,C2 (Dune),2050s,-0.1918095923692975,m,"Mean over window-ends of the MSL5 shift: sustained level response, Model A (D-224; 26b_msl5_ukcp18_projection_summary_model_a.csv)."
 msl5_shift_sustained_m_c2_dune_2050s_model_a,C2 (Dune),2050s,-0.187326652532702,m,"Sustained spring level response to the scenario climatology, Model A (D-224)."
 msl5_shift_mean_m_c2_dune_2080s_model_a,C2 (Dune),2080s,-0.33736420110242193,m,"Mean over window-ends of the MSL5 shift: sustained level response, Model A (D-224; 26b_msl5_ukcp18_projection_summary_model_a.csv)."

@@ -52,18 +52,18 @@ Observed C4 baseline,observed,12,Dec,1.4492
 "Clearfell observed step, by season",benchmark,10,Oct,1.778
 "Clearfell observed step, by season",benchmark,11,Nov,1.4948
 "Clearfell observed step, by season",benchmark,12,Dec,1.3216
-C1 Eastern lake-buffer (observed),observed,1,Jan,0.1437
-C1 Eastern lake-buffer (observed),observed,2,Feb,0.1509
-C1 Eastern lake-buffer (observed),observed,3,Mar,0.1689
-C1 Eastern lake-buffer (observed),observed,4,Apr,0.3876
-C1 Eastern lake-buffer (observed),observed,5,May,0.5367
-C1 Eastern lake-buffer (observed),observed,6,Jun,0.7099
-C1 Eastern lake-buffer (observed),observed,7,Jul,0.7913
-C1 Eastern lake-buffer (observed),observed,8,Aug,0.813
-C1 Eastern lake-buffer (observed),observed,9,Sep,0.6354
-C1 Eastern lake-buffer (observed),observed,10,Oct,0.3885
-C1 Eastern lake-buffer (observed),observed,11,Nov,0.2535
-C1 Eastern lake-buffer (observed),observed,12,Dec,0.0683
+C1 Eastern lake-buffer (observed),observed,1,Jan,0.0419
+C1 Eastern lake-buffer (observed),observed,2,Feb,0.0614
+C1 Eastern lake-buffer (observed),observed,3,Mar,0.1325
+C1 Eastern lake-buffer (observed),observed,4,Apr,0.3634
+C1 Eastern lake-buffer (observed),observed,5,May,0.5057
+C1 Eastern lake-buffer (observed),observed,6,Jun,0.6742
+C1 Eastern lake-buffer (observed),observed,7,Jul,0.7551
+C1 Eastern lake-buffer (observed),observed,8,Aug,0.7734
+C1 Eastern lake-buffer (observed),observed,9,Sep,0.65
+C1 Eastern lake-buffer (observed),observed,10,Oct,0.3995
+C1 Eastern lake-buffer (observed),observed,11,Nov,0.2069
+C1 Eastern lake-buffer (observed),observed,12,Dec,0.0213
 C2 Eastern mature dune (observed),observed,1,Jan,0.1495
 C2 Eastern mature dune (observed),observed,2,Feb,0.1345
 C2 Eastern mature dune (observed),observed,3,Mar,0.2557
@@ -83,5 +83,5 @@ Baseline (Corsican pine),scenario,Sep,9,1.9963,0.0,0.0,Jun
 Observed C4 baseline,observed,Sep,9,1.9963,0.0,0.0,Jun
 "Clearfell observed step, annual",benchmark,Sep,9,1.8881,0.1082,0.1082,Jun
 "Clearfell observed step, by season",benchmark,Sep,9,1.9973,-0.001,-0.001,Jun
-C1 Eastern lake-buffer (observed),observed,Aug,8,0.813,1.3609,1.3609,Sep
+C1 Eastern lake-buffer (observed),observed,Aug,8,0.7734,1.3463,1.3463,Sep
 C2 Eastern mature dune (observed),observed,Aug,8,1.0391,1.0126,1.0126,Sep

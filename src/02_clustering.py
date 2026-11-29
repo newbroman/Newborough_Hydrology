@@ -14,7 +14,7 @@ Outputs (final — outputs/02_clustering/):
     02_02_validation_plots.png
 """
 
-__version__ = "1.25.0"  # 2026-11-28 (Martin: "Redraw figure 5 markers on the consensus margin, and add the spaghetti plot to paper 1"; BOUNDARY_MARGIN 0.40): new 02_17_membership_margin_map.png, every well marked core / weak / boundary by its consensus margin, edge wells ringed (Paper 1 Figure 5); the spaghetti figure states its own window and quantity, and draws boundary wells dashed (Paper 1 Figure 7, beside 02_03 as Figure 6); _water_balance_panel_series() is 02_03 panel (a)'s series, moved into a function, unchanged. Was "1.24.0"  # 2026-11-27 (D-349 A11): 02_13 and the cluster_mean_level rows carry the group labels (C3o, C3f) and count In_Cluster_Level members. Was "1.23.0"  # 2026-11-27 (D-349): the Edge flag (50 m from the clearfell or broadleaf restock) and its rule for mixed clusters; consensus-placed wells are boundary wells; silhouette key named for the chosen k. Was "1.22.0"  # 2026-11-27 (D-348): k = 4 (pipeline_params), anchors for four clusters, membership by bootstrap consensus, the Boundary flag, land cover and the cluster-level groups (C3o, C3f), the k = 7 sub-group. Was "1.21.0"  # 2026-11-27: Ward on sqrt(2(1 - r)), the Euclidean distance between standardized series, not 1 - r (Fable review; Martin: "decide after a full test"). Was "1.20.0"  # Hollingham (2026) — 2026-11-26 (D-347): the partition and every diagnostic is
+__version__ = "1.26.0"  # 2026-11-29 (D-352; Martin: "I approve D-352"): the boundary wells are those whose consensus margin lies below the largest gap in the sorted margins (boundary_gap(), searched at or below config.BOUNDARY_GAP_BELOW_QUANTILE); no cutoff is typed; boundary_gap_lo / _hi replace boundary_margin; the core/weak tiers leave the membership map (member or boundary). Was "1.25.0"  # 2026-11-28 (Martin: "Redraw figure 5 markers on the consensus margin, and add the spaghetti plot to paper 1"; BOUNDARY_MARGIN 0.40): new 02_17_membership_margin_map.png, every well marked core / weak / boundary by its consensus margin, edge wells ringed (Paper 1 Figure 5); the spaghetti figure states its own window and quantity, and draws boundary wells dashed (Paper 1 Figure 7, beside 02_03 as Figure 6); _water_balance_panel_series() is 02_03 panel (a)'s series, moved into a function, unchanged. Was "1.24.0"  # 2026-11-27 (D-349 A11): 02_13 and the cluster_mean_level rows carry the group labels (C3o, C3f) and count In_Cluster_Level members. Was "1.23.0"  # 2026-11-27 (D-349): the Edge flag (50 m from the clearfell or broadleaf restock) and its rule for mixed clusters; consensus-placed wells are boundary wells; silhouette key named for the chosen k. Was "1.22.0"  # 2026-11-27 (D-348): k = 4 (pipeline_params), anchors for four clusters, membership by bootstrap consensus, the Boundary flag, land cover and the cluster-level groups (C3o, C3f), the k = 7 sub-group. Was "1.21.0"  # 2026-11-27: Ward on sqrt(2(1 - r)), the Euclidean distance between standardized series, not 1 - r (Fable review; Martin: "decide after a full test"). Was "1.20.0"  # Hollingham (2026) — 2026-11-26 (D-347): the partition and every diagnostic is
 #   formed on config.RECORD_FIT_START onward (January 2010); the C3 anchor is ceh10 (nw1 joins C2 on that record);
 #   C3 is named Western Dune (config). The period split now reads 2010-17 against 2018-26.
 # 1.19.0  # Hollingham (2026) — 2026-11-25 (D-343; Martin: "I want to see the pre 2018 cluster results and
@@ -159,7 +159,7 @@ from utils.config import (
     HYDRO_CLUSTER_LABELS as CLUSTER_LABELS,   # 1.22.0 (D-348): every label in this script is a hydrogeological cluster
     CLUSTER_LABELS as GROUP_LABELS,           #   ... and the cluster-level groups only where the membership is written
     CLUSTER_SHORT,                            # 1.24.0 (D-349 A11): the groups' short labels (C3o, C3f)
-    GROUP_HYDRO_CLUSTER, BOUNDARY_MARGIN, CORE_MARGIN, CONSENSUS_SEEDS, CONSENSUS_N_BOOT, CLUSTER_SUBGROUP_K,
+    GROUP_HYDRO_CLUSTER, BOUNDARY_GAP_BELOW_QUANTILE, CONSENSUS_SEEDS, CONSENSUS_N_BOOT, CLUSTER_SUBGROUP_K,
     LANDCOVER_EDGE_M,
     REFERENCE_CUTOFF_DATE, BW_MODE, BW_LINESTYLES, MIN_RECORD_MONTHS,
     CLUSTER_K_SWEEP_MIN, CLUSTER_K_SWEEP_MAX, CLUSTER_BOOT_K_RANGE, CLUSTER_BOOT_N,
@@ -453,8 +453,10 @@ def consensus_membership(wells_ref: pd.DataFrame, labels: np.ndarray, k: int) ->
     averaged over the seeds.
       - margin < 0: the well co-assigns more with another cluster, and is placed there (D-348 (3)); the margin is then
         recomputed against the new membership.
-      - margin < BOUNDARY_MARGIN: a boundary well (D-348 (4)).
-    Returns one row per well: Ward_Cluster, Cluster (after placement), Consensus_Margin, Boundary.
+      - a boundary well (D-352): margin below the largest gap in the sorted margins at or below the network's
+        BOUNDARY_GAP_BELOW_QUANTILE quantile (boundary_gap()); no cutoff is typed.
+    Returns one row per well: Ward_Cluster, Cluster (after placement), Consensus_Margin, Boundary; the gap's ends are
+    in the frame's attrs ("boundary_gap").
     """
     years = sorted(set(wells_ref.index.year))
     by_year = {y: wells_ref[wells_ref.index.year == y] for y in years}
@@ -486,8 +488,23 @@ def consensus_membership(wells_ref: pd.DataFrame, labels: np.ndarray, k: int) ->
     placed = np.where(marg < 0, best, ward)
     if (placed != ward).any():
         marg, _ = margins(placed)
-    return pd.DataFrame({"Ward_Cluster": ward, "Cluster": placed, "Consensus_Margin": marg,
-                         "Boundary": marg < BOUNDARY_MARGIN}, index=wells_ref.columns)
+    lo, hi = boundary_gap(marg)
+    out = pd.DataFrame({"Ward_Cluster": ward, "Cluster": placed, "Consensus_Margin": marg,
+                        "Boundary": marg <= lo}, index=wells_ref.columns)
+    out.attrs["boundary_gap"] = (lo, hi)
+    return out
+
+
+def boundary_gap(marg: np.ndarray) -> tuple[float, float]:
+    """D-352: the largest gap in the sorted consensus margins at or below the BOUNDARY_GAP_BELOW_QUANTILE quantile of
+    the network's margins. Returns its ends (lo, hi): a well with margin <= lo is a boundary well. The line therefore
+    never sits on a well, and a rerun that nudges one margin cannot carry a well across it."""
+    m = np.sort(np.asarray(marg, float))
+    low = m[m <= np.quantile(m, BOUNDARY_GAP_BELOW_QUANTILE)]
+    if len(low) < 2:
+        raise ValueError("boundary_gap: fewer than two margins below the search limit")
+    i = int(np.argmax(np.diff(low)))
+    return float(low[i]), float(low[i + 1])
 
 
 def k_sweep_validation(wells_ref: pd.DataFrame, k_values: range) -> pd.DataFrame:
@@ -937,9 +954,9 @@ def plot_period_split_map(rows: pd.DataFrame, out_path) -> None:
 
 def plot_membership_margin_map(cluster_df: pd.DataFrame, out_path) -> None:
     """1.25.0: every reference well on the site map, coloured by its hydrogeological cluster and marked by its consensus
-    margin (D-348 (3)-(4)): core (margin >= CORE_MARGIN, filled circle), weak (BOUNDARY_MARGIN to CORE_MARGIN, filled
-    triangle), boundary (below BOUNDARY_MARGIN or consensus-placed, hollow circle). Edge wells (D-349 (8)) are ringed in
-    black. Weak and boundary wells are named. Replaces Script 05's Core/Fuzzy/Spy markers as Paper 1's Figure 5: those
+    margin: a member (filled circle) or a boundary well (hollow circle: margin at or below the gap that boundary_gap()
+    finds, or placed by consensus; D-352, which retired the core/weak tiers). Edge wells (D-349 (8)) are ringed in
+    black. Boundary wells are named with their margin. Replaces Script 05's Core/Fuzzy/Spy markers as Paper 1's Figure 5: those
     test a well's correlation with the cluster means, which C2 and C3o share, not how firmly it belongs."""
     import geopandas as gpd
     from matplotlib.lines import Line2D
@@ -951,7 +968,7 @@ def plot_membership_margin_map(cluster_df: pd.DataFrame, out_path) -> None:
         loc[["k", "E", "N"]], on="k", how="left").dropna(subset=["E", "N"])
     marg = m["Consensus_Margin"].astype(float)
     bnd = m["Boundary"].astype(bool)
-    cls = np.where(bnd, "boundary", np.where(marg >= CORE_MARGIN, "core", "weak"))
+    cls = np.where(bnd, "boundary", "member")
     fig, ax = plt.subplots(figsize=(12, 10))
     dem_layer, dem_loaded = load_dem_layer(ax, DATA_DIR)
     if not dem_loaded:
@@ -962,9 +979,8 @@ def plot_membership_margin_map(cluster_df: pd.DataFrame, out_path) -> None:
             "Elevation (m AOD)", rotation=270, labelpad=18)
     feats = add_kml_features(ax, DATA_DIR, include_scrapes=False)
     cols = np.array([CLUSTER_COLOURS.get(int(h), "#777777") for h in m["Hydro_Cluster"]], dtype=object)
-    core, weak = cls == "core", cls == "weak"
-    ax.scatter(m["E"][core], m["N"][core], s=110, c=cols[core], marker="o", edgecolors="black", linewidths=0.6, zorder=5)
-    ax.scatter(m["E"][weak], m["N"][weak], s=130, c=cols[weak], marker="^", edgecolors="black", linewidths=0.6, zorder=5)
+    mem = cls == "member"
+    ax.scatter(m["E"][mem], m["N"][mem], s=110, c=cols[mem], marker="o", edgecolors="black", linewidths=0.6, zorder=5)
     b = cls == "boundary"
     ax.scatter(m["E"][b], m["N"][b], s=120, facecolors="white", edgecolors=cols[b], marker="o", linewidths=2.2, zorder=5)
     edge = m["Edge"].astype(bool).to_numpy()
@@ -972,7 +988,7 @@ def plot_membership_margin_map(cluster_df: pd.DataFrame, out_path) -> None:
                zorder=4)
     from adjustText import adjust_text
     from utils.config import LABEL_ADJUST_ITER_LIM
-    lab = m[cls != "core"]
+    lab = m[cls == "boundary"]
     texts = [ax.text(r["E"], r["N"], f"{str(r['Name_Original']).upper()} {float(r['Consensus_Margin']):.2f}",
                      fontsize=10, zorder=7, bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.8))
              for _, r in lab.iterrows()]
@@ -982,13 +998,11 @@ def plot_membership_margin_map(cluster_df: pd.DataFrame, out_path) -> None:
                     iter_lim=LABEL_ADJUST_ITER_LIM, arrowprops=dict(arrowstyle="-", color="gray", lw=0.6))
     ax.set_title("Cluster membership by consensus margin, reference network", fontweight="bold")
     ax.grid(True, linestyle="--", alpha=0.4)
-    n = {c: int((cls == c).sum()) for c in ("core", "weak", "boundary")}
-    status = [Line2D([], [], marker="o", ls="", mfc="grey", mec="black", ms=9,
-                     label=f"core: margin \u2265 {CORE_MARGIN:.2f} ({n['core']})"),
-              Line2D([], [], marker="^", ls="", mfc="grey", mec="black", ms=10,
-                     label=f"weak: {BOUNDARY_MARGIN:.2f}\u2013{CORE_MARGIN:.2f} ({n['weak']}; named, with margin)"),
+    n = {c: int((cls == c).sum()) for c in ("member", "boundary")}
+    status = [Line2D([], [], marker="o", ls="", mfc="grey", mec="black", ms=9, label=f"member ({n['member']})"),
               Line2D([], [], marker="o", ls="", mfc="white", mec="grey", mew=2.2, ms=9,
-                     label=f"boundary: below {BOUNDARY_MARGIN:.2f} or placed by consensus ({n['boundary']})"),
+                     label=f"boundary: margin below the gap in the margins, or placed by consensus ({n['boundary']}; "
+                           "named, with margin)"),
               Line2D([], [], marker="o", ls="", mfc="none", mec="black", mew=1.1, ms=15,
                      label=f"edge well, within {LANDCOVER_EDGE_M:g} m of the clearfell or restock")]
     l1 = ax.legend(handles=status, title="Membership", loc="upper left", frameon=True); ax.add_artist(l1)
@@ -2240,7 +2254,8 @@ if __name__ == "__main__":
     cluster_df.to_csv(INT_CLUSTER_STATS, index=False)
     for _c, _g in cluster_df.groupby("Cluster"):
         note(f"  group {GROUP_LABELS.get(int(_c))}: {len(_g)} wells, {int(_g['In_Cluster_Level'].sum())} at cluster level")
-    note(f"  boundary wells (margin < {BOUNDARY_MARGIN}): {', '.join(cluster_df.loc[cluster_df['Boundary'], 'Name_Original'])}")
+    _gap = _cons.attrs["boundary_gap"]
+    note(f"  boundary wells (margin at or below the gap {_gap[0]:.3f}-{_gap[1]:.3f}, D-352): {', '.join(cluster_df.loc[cluster_df['Boundary'], 'Name_Original'])}")
     step(f"Saved cluster stats: {INT_CLUSTER_STATS.name}")
     # 1.18.0: does the partition hold either side of MODEL_AB_SPLIT_DATE (the December 2017 clearfell)?
     _full = pd.Series(sub_clusters, index=wells_ref.columns)
@@ -2295,10 +2310,13 @@ if __name__ == "__main__":
                well=GROUP_LABELS.get(int(_c), f"C{int(_c)}"),
                note="wells the group's cluster-level quantities use: boundary and set-aside wells left out (D-348)")
     rr.add("boundary_n_wells", int(cluster_df["Boundary"].sum()), unit="wells",
-           note=f"wells whose consensus margin is below config.BOUNDARY_MARGIN = {BOUNDARY_MARGIN} (D-348 (4))")
+           note="wells whose consensus margin lies below the largest gap in the margins (D-352), or placed by consensus")
     rr.add("consensus_placed_n_wells", int(len(_moved)), unit="wells",
            note="wells placed by consensus in another cluster than Ward's (D-348 (3)): " + (", ".join(_moved) or "none"))
-    rr.add("boundary_margin", BOUNDARY_MARGIN, unit="", note="config.BOUNDARY_MARGIN (D-348 (4))")
+    _gap = _cons.attrs["boundary_gap"]
+    rr.add("boundary_gap_lo", _gap[0], unit="", note="D-352: lower end of the largest gap in the sorted consensus "
+           f"margins at or below their {BOUNDARY_GAP_BELOW_QUANTILE:g} quantile; a well at or below it is a boundary well")
+    rr.add("boundary_gap_hi", _gap[1], unit="", note="D-352: upper end of that gap (the lowest member's margin)")
     rr.add("consensus_n_boot", CONSENSUS_N_BOOT * len(CONSENSUS_SEEDS), unit="replicates",
            note=f"year-block bootstrap replicates of the consensus ({len(CONSENSUS_SEEDS)} seeds x {CONSENSUS_N_BOOT})")
     rr.add("amplitude_min_obs_per_window", AMP_MIN_OBS_PER_WIN, unit="count",

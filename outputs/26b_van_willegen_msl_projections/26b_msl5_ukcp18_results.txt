@@ -12,18 +12,18 @@ under each UKCP18 scenario's perturbed climatology.
 Per-cluster results:
 ------------------------------------------------------------
 Cluster 1 (C1 (Lake Edge))  2050s:
-  Model B β₁ = 3.7387   β₂ = 3.0760   β₃ = 0.3492   identified: True
-  Sustained spring shift:       +0.023 m
-  Observed window MSL5 mean:    -0.196 m
-  Perturbed window MSL5 mean:   -0.172 m
-  Mean shift:                   +0.024 m  (over 15 common window-ends)
+  Model B β₁ = 3.7765   β₂ = 3.1802   β₃ = 0.3654   identified: True
+  Sustained spring shift:       +0.024 m
+  Observed window MSL5 mean:    -0.176 m
+  Perturbed window MSL5 mean:   -0.152 m
+  Mean shift:                   +0.025 m  (over 15 common window-ends)
 
 Cluster 1 (C1 (Lake Edge))  2080s:
-  Model B β₁ = 3.7387   β₂ = 3.0760   β₃ = 0.3492   identified: True
-  Sustained spring shift:       +0.051 m
-  Observed window MSL5 mean:    -0.196 m
-  Perturbed window MSL5 mean:   -0.144 m
-  Mean shift:                   +0.052 m  (over 15 common window-ends)
+  Model B β₁ = 3.7765   β₂ = 3.1802   β₃ = 0.3654   identified: True
+  Sustained spring shift:       +0.052 m
+  Observed window MSL5 mean:    -0.176 m
+  Perturbed window MSL5 mean:   -0.123 m
+  Mean shift:                   +0.053 m  (over 15 common window-ends)
 
 Cluster 2 (C2 (Dune))  2050s:
   Model B β₁ = 3.5308   β₂ = 2.6012   β₃ = 0.1759   identified: True

@@ -6,7 +6,7 @@ Winter-minus-summer SSM residual contrast by cluster
 (positive = model under-predicts the monthly rise more in winter):
 
   Cluster                   Δ(win−sum)                95% CI         p
-  C1 (Lake Edge)                5.6 mm   [  -0.3,   13.8]     0.216
+  C1 (Lake Edge)                7.0 mm   [   0.6,   15.3]     0.187
   C2 (Dune)                     0.1 mm   [  -3.7,    3.4]     0.974
   C3o (Western Dune, open)      9.2 mm   [   6.6,   12.2]     0.000
   C4 (Main Forest)              4.0 mm   [   0.4,    7.6]     0.089

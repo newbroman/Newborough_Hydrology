@@ -140,12 +140,12 @@ slack_floor_reach_not_elevated_n,10,count,"of those, wells whose excess does not
 slack_floor_reach_elevated_excess_min_m,0.37250000000000005,m,smallest annual-minimum excess over the inland baseline among the elevated wells
 slack_floor_reach_elevated_excess_max_m,0.7275000000000003,m,largest annual-minimum excess over the inland baseline among the elevated wells
 slack_floor_reach_not_elevated_excess_max_m,0.1725000000000001,m,largest annual-minimum excess among the wells that are not elevated
-slack_floor_depth_min_median_C1_m,0.85,m,C1: median depth of the annual minimum below the floor
-slack_floor_depth_spring_median_C1_m,0.1983333333333333,m,C1: median depth of the spring level below the floor
-slack_floor_excess_min_median_C1_m,-0.03749999999999998,m,C1: median excess of the annual-minimum depth over the inland baseline
+slack_floor_depth_min_median_C1_m,0.845,m,C1: median depth of the annual minimum below the floor
+slack_floor_depth_spring_median_C1_m,0.1858333333333333,m,C1: median depth of the spring level below the floor
+slack_floor_excess_min_median_C1_m,-0.04249999999999998,m,C1: median excess of the annual-minimum depth over the inland baseline
 slack_floor_retreat_expectation_median_C1_m,0.0,m,"C1: median MODELLED retreat response, coastal_h0_per_metre x 1899-2026 retreat, capped at L (extrapolated)"
-slack_floor_residual_min_median_C1_m,-0.04749999999999999,m,C1: median excess less the modelled retreat response
-slack_floor_wells_within_reach_C1,1,count,C1: wells nearer the eroding shoreline than L
+slack_floor_residual_min_median_C1_m,-0.04249999999999998,m,C1: median excess less the modelled retreat response
+slack_floor_wells_within_reach_C1,0,count,C1: wells nearer the eroding shoreline than L
 slack_floor_depth_min_median_C2_m,0.89,m,C2: median depth of the annual minimum below the floor
 slack_floor_depth_spring_median_C2_m,0.19,m,C2: median depth of the spring level below the floor
 slack_floor_excess_min_median_C2_m,0.0025000000000000577,m,C2: median excess of the annual-minimum depth over the inland baseline

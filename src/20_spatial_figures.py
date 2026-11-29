@@ -108,7 +108,7 @@ References
   Curreli et al. (2013) — eco-hydrological thresholds (config.SD15b / config.SD16)
 """
 
-__version__ = "1.70.0"  # 2026-11-28 (D-348, review stage 2): residual_cluster_median/_mean and the Script 16 gap over each group's cluster-level wells (In_Cluster_Level). Was "1.69.0"  # 2026-11-27 (D-349 A8): the C3o Sy behind lambda, D and the drain-cone maps from the group's cluster-level wells (_c3_sy(), one helper for the seven reads; was every well whose Sy-table Cluster was 3). Was "1.68.0"  # 2026-11-27 (D-348): comments and docstrings name C3f and C3o; no code change. Was "1.67.0"  # Hollingham (2026) - 2026-11-24 (J-16 §4.5, Martin: "0.35 would seem about right"). The
+__version__ = "1.71.0"  # 2026-11-29 (Martin: "every number should be a field"): residual_close_band_m. Additive. Was "1.70.0"  # 2026-11-28 (D-348, review stage 2): residual_cluster_median/_mean and the Script 16 gap over each group's cluster-level wells (In_Cluster_Level). Was "1.69.0"  # 2026-11-27 (D-349 A8): the C3o Sy behind lambda, D and the drain-cone maps from the group's cluster-level wells (_c3_sy(), one helper for the seven reads; was every well whose Sy-table Cluster was 3). Was "1.68.0"  # 2026-11-27 (D-348): comments and docstrings name C3f and C3o; no code change. Was "1.67.0"  # Hollingham (2026) - 2026-11-24 (J-16 §4.5, Martin: "0.35 would seem about right"). The
 #   inferred CEH36 cut depth divides by CEH36's own Sy (0.366) instead of the C3 median (0.298): 0.43 -> 0.35 m. CEH36's
 #   own S_a x beta_1 is 0.89, so the C3 surplus (T-215) gives no reason to lower it. New key scrape_sy_ceh36; the C3
 #   median stays for lambda. Moves one published number (scrape_inferred_cut_depth_m).
@@ -1224,8 +1224,12 @@ def plot_residual_ssm(wt, features, dpi=300):
     rrpt.add("residual_median", float(_r.median()), unit="m/month", note="median α over the wells")
     rrpt.add("residual_mean", float(_r.mean()), unit="m/month", note="mean α over the wells")
     rrpt.add("residual_n_wells", int(len(_r)), unit="wells", note="wells carrying a residual")
-    rrpt.add("residual_n_within_0p01", int((_r.abs() <= 0.01).sum()), unit="wells",
-             note="wells with |α| <= 0.01 m/month")
+    # 1.71.0 (Martin, 2026-11-29: "every number should be a field"): the band is emitted beside the count it bounds,
+    # so a document quoting "within ±0.01 m/month" binds it
+    _band = 0.01
+    rrpt.add("residual_close_band_m", _band, unit="m/month", note="the |α| band residual_n_within_0p01 counts within")
+    rrpt.add("residual_n_within_0p01", int((_r.abs() <= _band).sum()), unit="wells",
+             note=f"wells with |α| <= {_band} m/month")
     rrpt.add("residual_n_negative", int((_r < 0).sum()), unit="wells", note="wells with α < 0")
     rrpt.add("residual_n_positive", int((_r > 0).sum()), unit="wells", note="wells with α > 0")
     for _k in range(3):

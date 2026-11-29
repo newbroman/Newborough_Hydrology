@@ -1524,6 +1524,8 @@ coastal_spec_range_L_max_dp0,outputs/25_coastal_gradient/25_report_numbers.csv,c
 coastal_spec_range_L_min_dp0,outputs/25_coastal_gradient/25_report_numbers.csv,coastal_spec_range_L_min,1,,0,,−,,born a field in PaperC,
 coastal_spec_range_delta0_max_dp1,outputs/25_coastal_gradient/25_report_numbers.csv,coastal_spec_range_delta0_max,1,,1,,−,,converted from citation_index (docs/report/text/Newborough_Methods_Supplement.md),
 coastal_spec_range_delta0_min_dp1,outputs/25_coastal_gradient/25_report_numbers.csv,coastal_spec_range_delta0_min,1,,1,,−,,born a field in PaperC,
+coeff_cluster_loo_sweep_max_x100_dp0,outputs/07_spatial_coefficients/07_report_numbers.csv,coeff_cluster_loo_sweep_max,100,,0,,−,,bound by Paper1_v138_highlights_bind.csv (docs/papers/paper_1/text/Paper1.md),
+coeff_cluster_loo_sweep_min_x100_dp0,outputs/07_spatial_coefficients/07_report_numbers.csv,coeff_cluster_loo_sweep_min,100,,0,,−,,bound by Paper1_v138_highlights_bind.csv (docs/papers/paper_1/text/Paper1.md),
 comparison_window_end_date_B_Y,outputs/01_data_prep/01_report_numbers.csv,comparison_window_end,,,,,,,bound by report8.csv (report_edits/text/report8.md),%B %Y
 comparison_window_end_date_Y,outputs/01_data_prep/01_report_numbers.csv,comparison_window_end,,,,,,,bound by report.csv (report_edits/text/report.md),%Y
 comparison_window_start_date_B_Y,outputs/01_data_prep/01_report_numbers.csv,comparison_window_start,,,,,,,bound by report8.csv (report_edits/text/report8.md),%B %Y
@@ -1750,6 +1752,8 @@ exponential_gamma_spring_modulation_dp3_plus,outputs/25_coastal_gradient/25_09_s
 exponential_gamma_t_dp2,outputs/25_coastal_gradient/25_09_season_interaction_test.csv,exponential · gamma_t,1,,2,,−,,born a field in PaperC_SI,
 extended_relSE_beta3_vs_nobs_spearman_p_dp2,outputs/26_van_willegen_msl/26_report_numbers.csv,extended_relSE_beta3_vs_nobs_spearman_p,1,,2,,−,,bound by r9_bulk.csv (report_edits/text/report9.md),
 extended_relSE_beta3_vs_nobs_spearman_r_dp2,outputs/26_van_willegen_msl/26_report_numbers.csv,extended_relSE_beta3_vs_nobs_spearman_r,1,,2,,−,,bound by r9_bulk.csv (report_edits/text/report9.md),
+fall_first_short_winter_end_date_y,outputs/26d_spring_summer_gap/26d_report_numbers.csv,fall_first_short_winter_end,,,,,,,bound by Paper1_v138_highlights_bind.csv (docs/papers/paper_1/text/Paper1.md),%y
+fall_first_short_winter_start_date_Y,outputs/26d_spring_summer_gap/26d_report_numbers.csv,fall_first_short_winter_start,,,,,,,bound by Paper1_v138_highlights_bind.csv (docs/papers/paper_1/text/Paper1.md),%Y
 fall_lake_catchment_ha_dp0,outputs/26d_spring_summer_gap/26d_report_numbers.csv,fall_lake_catchment_ha,1,,0,,−,,bound by Paper1_v136_bind_final.csv (docs/papers/paper_1/text/Paper1.md),
 fall_low_n_dry_bound_dp0,outputs/26d_spring_summer_gap/26d_report_numbers.csv,fall_low_n_dry_bound,1,,0,,−,,bound by Paper1_v136_bind_final.csv (docs/papers/paper_1/text/Paper1.md),
 fall_map_step_near_half_m_xneg1_dp2,outputs/26d_spring_summer_gap/26d_report_numbers.csv,fall_map_step_near_half_m,-1,,2,,−,,bound by Paper1_v136_bind_final.csv (docs/papers/paper_1/text/Paper1.md),
@@ -1960,6 +1964,7 @@ gap26d_wo_spring_trend_abs_dp1,outputs/26d_spring_summer_gap/26d_report_numbers.
 gap26d_wo_summer_trend_abs_dp1,outputs/26d_spring_summer_gap/26d_report_numbers.csv,gap_robust_without_lowest_highest_summer_min_median_mm_yr,1,1,1,,−,,"bound by paper1_v116_edit.py (Paper 1 §4.11 from Script 26d, 2026-11-28)",
 gap_long_n_wells_dp0,outputs/26d_spring_summer_gap/26d_report_numbers.csv,gap_long_n_wells,1,,0,,−,,bound by Paper1_v136_bind_final.csv (docs/papers/paper_1/text/Paper1.md),
 gap_long_spring_step_median_m_xneg1_dp2,outputs/26d_spring_summer_gap/26d_report_numbers.csv,gap_long_spring_step_median_m,-1,,2,,−,,bound by Paper1_v136_bind_final.csv (docs/papers/paper_1/text/Paper1.md),
+gap_window_start_date_Y,outputs/26d_spring_summer_gap/26d_report_numbers.csv,gap_window_start,,,,,,,bound by Paper1_v138_highlights_bind.csv (docs/papers/paper_1/text/Paper1.md),%Y
 gapfill_ccw_ari_dp2,outputs/51_cluster_gap_fill/51_report_numbers.csv,gapfill_ccw_ari,1,,2,,−,,bound by Paper1.csv (docs/papers/paper_1/text/Paper1.md),
 gapfill_ccw_control_ari_dp2,outputs/51_cluster_gap_fill/51_report_numbers.csv,gapfill_ccw_control_ari,1,,2,,−,,bound by Paper1.csv (docs/papers/paper_1/text/Paper1.md),
 gapfill_ccw_martin_similar_n_dp0,outputs/51_cluster_gap_fill/51_report_numbers.csv,gapfill_ccw_martin_similar_n,1,,0,,−,,bound by report9.csv (report_edits/text/report9.md),
@@ -2044,8 +2049,10 @@ modelab_drainage_share_M_p10_all_x100_dp0,outputs/48_pastas_crosscheck/48_report
 modelab_drainage_share_M_p90_all_x100_dp0,outputs/48_pastas_crosscheck/48_report_numbers.csv,modelab_drainage_share_M_p90_all,100,,0,,−,,born a field in PaperM,
 modelab_efold_A_months_median_all_dp0,outputs/48_pastas_crosscheck/48_report_numbers.csv,modelab_efold_A_months_median_all,1,,0,,−,,born a field in PaperM,
 modelab_efold_A_months_median_all_dp1,outputs/48_pastas_crosscheck/48_report_numbers.csv,modelab_efold_A_months_median_all,1,,1,,−,,born a field in PaperM,
+modelab_efold_B_months_median_C1_dp0,outputs/48_pastas_crosscheck/48_report_numbers.csv,modelab_efold_B_months_median_C1,1,,0,,−,,bound by Paper1_v138_highlights_bind.csv (docs/papers/paper_1/text/Paper1.md),
 modelab_efold_B_months_median_C1_dp1,outputs/48_pastas_crosscheck/48_report_numbers.csv,modelab_efold_B_months_median_C1,1,,1,,−,,born a field in PaperM,
 modelab_efold_B_months_median_C2_dp1,outputs/48_pastas_crosscheck/48_report_numbers.csv,modelab_efold_B_months_median_C2,1,,1,,−,,born a field in PaperM,
+modelab_efold_B_months_median_C3_dp0,outputs/48_pastas_crosscheck/48_report_numbers.csv,modelab_efold_B_months_median_C3,1,,0,,−,,bound by Paper1_v138_highlights_bind.csv (docs/papers/paper_1/text/Paper1.md),
 modelab_efold_B_months_median_C3_dp1,outputs/48_pastas_crosscheck/48_report_numbers.csv,modelab_efold_B_months_median_C3,1,,1,,−,,born a field in PaperM,
 modelab_efold_B_months_median_C5_dp1,outputs/48_pastas_crosscheck/48_report_numbers.csv,modelab_efold_B_months_median_C5,1,,1,,−,,born a field in PaperM,
 modelab_efold_B_months_median_all_dp1,outputs/48_pastas_crosscheck/48_report_numbers.csv,modelab_efold_B_months_median_all,1,,1,,−,,born a field in PaperM,

@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T20:56:49",
+ "generated": "2026-11-29T21:11:14",
  "orchestrator": "2.34.0",
  "steps": {
   "00_climate_summary.py": {
@@ -658,7 +658,7 @@
     "outputs/20_spatial_figures/20_public_drivers_panel.png": "7b3233086a3006a6c3786297394ea4ef253371485dca571fec3a286c912fa77f",
     "outputs/20_spatial_figures/20_report_numbers.csv": "99e17e122c8a4245008ae7d5d700ee77bd8e92e31b02a43875194b36356136f5",
     "outputs/20_spatial_figures/20_residual_perwell.csv": "5b05ae4104f840d969b30ef28bd9ef78f9bd5da27ac58ea4772052c9aaf262da",
-    "outputs/20_spatial_figures/20_residual_report_numbers.csv": "5f1961b4701d0517b9c8f752b6f8e46d55f872d0da003c763ed6369799459292",
+    "outputs/20_spatial_figures/20_residual_report_numbers.csv": "05be243b4346282415c524ab3eb444fbaad49ee3bdeb8ae2f3099e0930aa680c",
     "outputs/20_spatial_figures/20_residual_ssm.png": "732778c6db2cdc45a5dc27d7f31b32c77a314d2619f830666b1875f1f771c486",
     "outputs/20_spatial_figures/20_scrape_drawdown_nohead.png": "203d18d09c3b7b558d6feb646c21057d053ce8cdf65bc36cabd141735aaff899",
     "outputs/20_spatial_figures/20_scrape_drawdown_perwell.csv": "cabebc7022bd7f769cebd41818df6764566666ac95641df87df813f668b69f10",
@@ -693,9 +693,9 @@
    "inputs_unresolved": [
     "17_wtf_well_sy.csv"
    ],
-   "seconds": 101.2,
-   "started": "2026-11-29T16:29:55",
-   "version": "1.70.0"
+   "seconds": 96.0,
+   "started": "2026-11-29T21:06:27",
+   "version": "1.71.0"
   },
   "21_forestry_scenarios.py": {
    "emitted": {
@@ -1005,8 +1005,8 @@
     "outputs/26d_spring_summer_gap/26d_group_summary.csv": "ee38a6ef7549ebd8ea62b11c0f163dbed488b0efdc82c02070e30e3f1309cf8b",
     "outputs/26d_spring_summer_gap/26d_long_record.csv": "9abbff6ca53a5042ecee1f535968f4e520c1da5393960f831f91104a3c344ac8",
     "outputs/26d_spring_summer_gap/26d_per_well.csv": "70d2d9d6a78ad5753154be23996d329a234ae26394bfd26627f4e33965ca59cf",
-    "outputs/26d_spring_summer_gap/26d_report_numbers.csv": "34b7a8f5522af6ccd57ba90b1c514c5e978a59081e424104b6493a13deb4b904",
-    "outputs/26d_spring_summer_gap/26d_results.txt": "cd4a4747cdb4dbba55ad725e69638459ce109f31c64aec9354f370616530e768",
+    "outputs/26d_spring_summer_gap/26d_report_numbers.csv": "9196c1433f5bcbfb75115fde4fbf19c0098ea206ba15c1a8bf14f8d328ac21e2",
+    "outputs/26d_spring_summer_gap/26d_results.txt": "0669adb104dcc2c2e7c1c98ee0b046075c65e3e2731c94b8a267e9dc4f7a622c",
     "outputs/26d_spring_summer_gap/26d_robustness.csv": "5eebf30840e1bb5c952a791495d0ac29384ce1b4f9e88f23136dc8d565946815",
     "outputs/26d_spring_summer_gap/26d_spring_summer_gap.png": "2631f3db924e34219f239e9b3bed204b100e7c03bdc07fafbede16a2c8b882e5",
     "outputs/26d_spring_summer_gap/26d_table.csv": "e11507914634dced512e7fda7e86c1d4214776e240ca26dd24c2c815ea392959"
@@ -1019,9 +1019,9 @@
     "outputs/26_van_willegen_msl/26_msl_annual_per_well.csv": "b66e8c4d4d210c68c49c0aff0ebe1090a33f4ae719034d815a1e2c7f138c59dc"
    },
    "inputs_unresolved": [],
-   "seconds": 228.4,
-   "started": "2026-11-29T19:53:40",
-   "version": "1.10.2"
+   "seconds": 187.4,
+   "started": "2026-11-29T21:08:07",
+   "version": "1.10.3"
   },
   "28_c3_detrend_check.py": {
    "emitted": {

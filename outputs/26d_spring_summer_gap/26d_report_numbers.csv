@@ -372,6 +372,7 @@ fall_net_nw_east_rho,,,0.9,,"Spearman of the step against easting; the fall-map 
 fall_net_nw_east_p,,,0.0009430623223403288,,"Spearman p; the fall-map wells named NW* (the older pipes of the CCW network), 9 wells; step as fall_map_step_median_m"
 fall_step_from_protocol_start_median_m,,,-0.2373333333333333,m,"step with the pre-window from 2007 only (one end-of-month reading a month, as since), 21 fall-map wells"
 fall_step_from_protocol_start_n_wells,,,21.0,wells,"step with the pre-window from 2007 only (one end-of-month reading a month, as since), 21 fall-map wells"
+fall_low_n_dry_bound,,,6.0,wells,"fall-map wells found dry in spring 2012, entered by their bound (the mean of February-April readings or dry bounds, model_utils.dry_bounds, D-281): CEH13, CEH14, CEH2, NW3, NW6, NW7"
 fall_step_window_loo_surface_months,,,2.0000000000009095,months,"median left-out error of the step-month surface (Paper 1 Section 3.9 test), wells that step down"
 fall_step_window_loo_mean_months,,,3.6923076923076925,months,median left-out error of the mean step month
 fall_step_window_n_wells,,,27.0,wells,"every well read through 2007-01..2011-12 (12+ readings either side of the search window 2008-07..2010-06); Script 25's step model, AIC and BIC both by 2.0 (26d_fall_2009_step_window.csv)"
@@ -524,6 +525,29 @@ fall_winter_2012_ridge_given_forest_partial,,,-0.2627212528108342,,"partial Spea
 fall_winter_2012_ridge_given_forest_partial_p,,,0.17679915926555395,,its p
 fall_winter_2012_forest_given_ridge_partial,,,0.6538952277814281,,"partial Spearman, d_forest_edge_m with d_ridge_feed_m held fixed; ridge = project DEM at or above 20 m; the lake's surface catchment traced by priority-flood and D8 on the Welsh LiDAR 2020-22 at 10 m (data/geo/lidar_wg_2020_22_10m.tif); 26d_fall_ridge_distances.csv"
 fall_winter_2012_forest_given_ridge_partial_p,,,0.00016077728290695011,,its p
+fall_prefall_b3_n_wells,,,25.0,wells,"wells with a pre-fall fit; beta_3 by the headline model (fit_ssm, intercept, dry months bounded), 2005-01-01 to 2009-06-30 ('pre', 24+ months) and from 2010-01-01 ('post'); 26d_fall_prefall_beta3.csv"
+fall_prefall_b3_n_months_min,,,25.0,months,"fewest months in a pre-fall fit; beta_3 by the headline model (fit_ssm, intercept, dry months bounded), 2005-01-01 to 2009-06-30 ('pre', 24+ months) and from 2010-01-01 ('post'); 26d_fall_prefall_beta3.csv"
+fall_prefall_b3_n_months_max,,,51.0,months,"most months in a pre-fall fit; beta_3 by the headline model (fit_ssm, intercept, dry months bounded), 2005-01-01 to 2009-06-30 ('pre', 24+ months) and from 2010-01-01 ('post'); 26d_fall_prefall_beta3.csv"
+fall_prefall_b3_n_at_bound,,,3.0,wells,"pre-fall fits at the model's lower bound (config.MODEL_B_BETA3_MIN, D-332): NW10, CEH2, CEH14"
+fall_prefall_b3_no_fit,,,4.0,wells,"wells read too briefly before the fall for a fit: CEH15, CEH16, CEH17, CEH18"
+fall_prefall_b3_pre_post_rho,,,0.7675136993263051,,"Spearman, pre-fall beta_3 against beta_3 from 2010-01-01, 25 wells; beta_3 by the headline model (fit_ssm, intercept, dry months bounded), 2005-01-01 to 2009-06-30 ('pre', 24+ months) and from 2010-01-01 ('post'); 26d_fall_prefall_beta3.csv"
+fall_pre_b3_winter_2010_rho,,,0.8206314979757685,,"Spearman, pre-fall beta_3 against the winter 2009/10 shortfall (25 wells, dry wells by their bound); beta_3 by the headline model (fit_ssm, intercept, dry months bounded), 2005-01-01 to 2009-06-30 ('pre', 24+ months) and from 2010-01-01 ('post'); 26d_fall_prefall_beta3.csv"
+fall_pre_b3_winter_2010_p,,,5.067158735502857e-07,,its p
+fall_pre_b3_winter_2010_b3_given_forest_partial,,,0.6830796179626668,,"partial Spearman with the shortfall, b3_pre with d_forest_edge_m held fixed (25 wells); beta_3 by the headline model (fit_ssm, intercept, dry months bounded), 2005-01-01 to 2009-06-30 ('pre', 24+ months) and from 2010-01-01 ('post'); 26d_fall_prefall_beta3.csv"
+fall_pre_b3_winter_2010_b3_given_forest_partial_p,,,0.00016784522150806196,,its p
+fall_pre_b3_winter_2010_forest_given_b3_partial,,,0.358812928121827,,"partial Spearman with the shortfall, d_forest_edge_m with b3_pre held fixed (25 wells); beta_3 by the headline model (fit_ssm, intercept, dry months bounded), 2005-01-01 to 2009-06-30 ('pre', 24+ months) and from 2010-01-01 ('post'); 26d_fall_prefall_beta3.csv"
+fall_pre_b3_winter_2010_forest_given_b3_partial_p,,,0.07816915964574837,,its p
+fall_pre_b3_winter_2012_rho,,,0.6832030437801415,,"Spearman, pre-fall beta_3 against the winter 2011/12 shortfall (24 wells, dry wells by their bound); beta_3 by the headline model (fit_ssm, intercept, dry months bounded), 2005-01-01 to 2009-06-30 ('pre', 24+ months) and from 2010-01-01 ('post'); 26d_fall_prefall_beta3.csv"
+fall_pre_b3_winter_2012_p,,,0.0002336399467730167,,its p
+fall_post_b3_winter_2010_rho,,,0.7182266009852215,,"Spearman, post-fall beta_3 against the winter 2009/10 shortfall (29 wells, dry wells by their bound); beta_3 by the headline model (fit_ssm, intercept, dry months bounded), 2005-01-01 to 2009-06-30 ('pre', 24+ months) and from 2010-01-01 ('post'); 26d_fall_prefall_beta3.csv"
+fall_post_b3_winter_2010_p,,,1.1483737329200506e-05,,its p
+fall_post_b3_winter_2010_b3_given_forest_partial,,,0.38503489866733953,,"partial Spearman with the shortfall, b3_post with d_forest_edge_m held fixed (29 wells); beta_3 by the headline model (fit_ssm, intercept, dry months bounded), 2005-01-01 to 2009-06-30 ('pre', 24+ months) and from 2010-01-01 ('post'); 26d_fall_prefall_beta3.csv"
+fall_post_b3_winter_2010_b3_given_forest_partial_p,,,0.039154882093534044,,its p
+fall_post_b3_winter_2010_forest_given_b3_partial,,,0.37191421741489394,,"partial Spearman with the shortfall, d_forest_edge_m with b3_post held fixed (29 wells); beta_3 by the headline model (fit_ssm, intercept, dry months bounded), 2005-01-01 to 2009-06-30 ('pre', 24+ months) and from 2010-01-01 ('post'); 26d_fall_prefall_beta3.csv"
+fall_post_b3_winter_2010_forest_given_b3_partial_p,,,0.04696283820886989,,its p
+fall_post_b3_winter_2012_rho,,,0.8653530377668308,,"Spearman, post-fall beta_3 against the winter 2011/12 shortfall (28 wells, dry wells by their bound); beta_3 by the headline model (fit_ssm, intercept, dry months bounded), 2005-01-01 to 2009-06-30 ('pre', 24+ months) and from 2010-01-01 ('post'); 26d_fall_prefall_beta3.csv"
+fall_post_b3_winter_2012_p,,,2.8020000562995665e-09,,its p
+fall_prefall_b3_slowest,,,4.0,wells,"the slowest-draining wells before the fall: NW10, CEH2, CEH14, CEH13"
 fall_step_order_n_wells,,,15.0,wells,"Script 25's 2009 steps (25_21, first_step_group 2009), 15 wells; distance from Llyn Rhos Ddu (data/geo/Features.kml)"
 fall_step_order_lake_rho,,,0.802957641044907,,"Spearman, step date against distance from the lake; Script 25's 2009 steps (25_21, first_step_group 2009), 15 wells; distance from Llyn Rhos Ddu (data/geo/Features.kml)"
 fall_step_order_lake_p,,,0.00031306293481644205,,"its p; Script 25's 2009 steps (25_21, first_step_group 2009), 15 wells; distance from Llyn Rhos Ddu (data/geo/Features.kml)"

@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T17:56:34",
+ "generated": "2026-11-29T18:28:43",
  "orchestrator": "2.34.0",
  "steps": {
   "00_climate_summary.py": {
@@ -990,21 +990,23 @@
     "outputs/26d_spring_summer_gap/26d_fall_2005_09_by_year.csv": "c52d8862ddf6d029d5cc0f34db96da43e674f77e70f0f7dd2e5c05dddc9c1bc6",
     "outputs/26d_spring_summer_gap/26d_fall_2005_09_climate.csv": "b123bd0512e5d5a9acec34de7b283ee0264b5b422e754fd377b56d686222968d",
     "outputs/26d_spring_summer_gap/26d_fall_2005_09_map.png": "cc520c0db7386a866e8d629ce4b7da25b376120d8a0b22ed32126cf5af3e8518",
-    "outputs/26d_spring_summer_gap/26d_fall_2005_09_panels.png": "7c1002bfbc48fd14320177d1c0b019fd9babded7afa50c7d226d705be0c59e3e",
+    "outputs/26d_spring_summer_gap/26d_fall_2005_09_panels.png": "b8b9ff9f152954824fcb2151d339666160ff8a71269290ab48c8f30241edae80",
     "outputs/26d_spring_summer_gap/26d_fall_2005_09_per_well.csv": "5beb216df60800388b5ddd9e48831ff05d1610ee30849a3904712e947b5526f1",
     "outputs/26d_spring_summer_gap/26d_fall_2005_09_timeline.png": "d988ef18645a32bbfe5036de06da17ee196f8a7175afd280f67b4e8564f48365",
     "outputs/26d_spring_summer_gap/26d_fall_2009_step_map.png": "3ac86d968b0ac88983e84ad561889e2e11e27b2c62257c4638cdbbdfabd1ed3d",
     "outputs/26d_spring_summer_gap/26d_fall_2009_step_order.csv": "33cd72f864aef6d424fae45c1fab81492734b614cbfcb49b3f730aa6f3bcc838",
     "outputs/26d_spring_summer_gap/26d_fall_2009_step_window.csv": "2b60da8414154a3773d44173c08c542ff7c833b5b71286a6305cb886c51c9a3b",
+    "outputs/26d_spring_summer_gap/26d_fall_prefall_beta3.csv": "6b943725df5a51cc5ca7781dfa404ce459f4aa9dc1040d7a8edbd9b712c5af10",
+    "outputs/26d_spring_summer_gap/26d_fall_prefall_beta3_map.png": "b06555d702950761fb69d96212e471ba70747ff1ac4f0d37738624a16c716f2d",
     "outputs/26d_spring_summer_gap/26d_fall_ridge_catchment_map.png": "73f6e06fcca87013dd500b5a84d9207e755dbd80521226518c40ef6fa6a2d014",
     "outputs/26d_spring_summer_gap/26d_fall_ridge_distances.csv": "2e1eaef90baf38a845735d3aa6323667aa6d477dc89e3cb7eb9a04a3e7776a27",
     "outputs/26d_spring_summer_gap/26d_fall_winter_peaks.csv": "4d85712af3bfcea2316624ec411aaccbb2df04c57aa57e328ed6227cbc303154",
-    "outputs/26d_spring_summer_gap/26d_fall_winter_shortfall_map.png": "eef1db2fbae5ae0152fc1d54a04c1d8f9fb7d55a1a350fb2de78a0fba419aef3",
+    "outputs/26d_spring_summer_gap/26d_fall_winter_shortfall_map.png": "23ee878ea4bb825cd2883b25d8ea76ad08204e40ef350e6c71ae0e1fdadb6ce5",
     "outputs/26d_spring_summer_gap/26d_group_summary.csv": "ee38a6ef7549ebd8ea62b11c0f163dbed488b0efdc82c02070e30e3f1309cf8b",
     "outputs/26d_spring_summer_gap/26d_long_record.csv": "9abbff6ca53a5042ecee1f535968f4e520c1da5393960f831f91104a3c344ac8",
     "outputs/26d_spring_summer_gap/26d_per_well.csv": "70d2d9d6a78ad5753154be23996d329a234ae26394bfd26627f4e33965ca59cf",
-    "outputs/26d_spring_summer_gap/26d_report_numbers.csv": "9aba2b6e0fed710cc5cddc5cc36dbee00873fa3355ad59e8a15482fc310e5a5e",
-    "outputs/26d_spring_summer_gap/26d_results.txt": "810c444c6befba19ab0366417b4197b31b822f43e72395dc29ca9727941c916a",
+    "outputs/26d_spring_summer_gap/26d_report_numbers.csv": "7e435a9eb8fa09cfc624038b34127a7cc98fdb18e3d33bef5e4e18f8eb91deab",
+    "outputs/26d_spring_summer_gap/26d_results.txt": "abe188adaab235540ac38b6ec803971f47ae67836d2ccaff2b158e9624c94c8a",
     "outputs/26d_spring_summer_gap/26d_robustness.csv": "5eebf30840e1bb5c952a791495d0ac29384ce1b4f9e88f23136dc8d565946815",
     "outputs/26d_spring_summer_gap/26d_spring_summer_gap.png": "2631f3db924e34219f239e9b3bed204b100e7c03bdc07fafbede16a2c8b882e5",
     "outputs/26d_spring_summer_gap/26d_table.csv": "e11507914634dced512e7fda7e86c1d4214776e240ca26dd24c2c815ea392959"
@@ -1017,9 +1019,9 @@
     "outputs/26_van_willegen_msl/26_msl_annual_per_well.csv": "b66e8c4d4d210c68c49c0aff0ebe1090a33f4ae719034d815a1e2c7f138c59dc"
    },
    "inputs_unresolved": [],
-   "seconds": 177.8,
-   "started": "2026-11-29T16:34:07",
-   "version": "1.9.0"
+   "seconds": 229.4,
+   "started": "2026-11-29T18:24:54",
+   "version": "1.10.0"
   },
   "28_c3_detrend_check.py": {
    "emitted": {

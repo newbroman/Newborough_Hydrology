@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_118.odt — do not edit. source-sha256=bcda21121b6a9370 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_123.odt — do not edit. source-sha256=c46282f36bf4670f pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Dune-aquifer architecture from manual dipwell records: clusters, coefficients and storage at Newborough Warren
@@ -194,14 +194,14 @@ The model, fitted to each cluster-centroid hydrograph, characterizes the five cl
 
 **Table 1.** Cluster mechanistic characterization. β₁ = recharge sensitivity (mm rise per mm rainfall); β₂ = atmospheric draw (mm decline per mm PET); −β₃ = proportional drainage decay (the fraction of a departure from the cluster\'s own fitted base level recovered each month); LCSC = 100/β₁, the reciprocal of β₁ (mm of rainfall per 100 mm of water-table rise); R² = one-step diagnostic fit. Every coefficient shown is significant at p \< 0.001 except −β₃ at C4 Main Forest (p = 0.447).
 
-  --------------------- --------- ------- ------- ------- ---------- -------
-  Cluster               n wells   β₁      β₂      −β₃     LCSC (%)   R²
-  C1 Lake Edge          7         3.715   3.144   0.354   26.918     0.818
-  C2 Dune               19        3.500   2.619   0.167   28.571     0.789
-  C3 Western Residual   26        3.604   2.126   0.103   27.749     0.832
-  C4 Main Forest        9         2.578   2.499   0.010   38.790     0.733
-  C5 Coastal Forest     5         2.463   1.335   0.045   40.609     0.706
-  --------------------- --------- ------- ------- ------- ---------- -------
+  ---------------------------- --------- ------- ------- ------- ---------- -------
+  Cluster                      n wells   β₁      β₂      −β₃     LCSC (%)   R²
+  C1 Lake Edge                 7         3.739   3.076   0.349   26.747     0.815
+  C2 Dune                      19        3.531   2.601   0.176   28.322     0.819
+  C3o (Western Dune, open)     12        3.114   1.945   0.087   32.111     0.832
+  C4 Main Forest               9         2.465   2.489   0.013   40.576     0.730
+  C3f (Western Dune, forest)   5         2.336   1.318   0.081   42.815     0.776
+  ---------------------------- --------- ------- ------- ------- ---------- -------
 
 []{#cluster-mechanistic-coefficients}Recharge sensitivity β₁ is highest at the Lake Edge (C1: 3.715), with the Western Residual (C3: 3.604) and the Dune (C2: 3.500) close behind, so a millimetre of rainfall raises the water table by a similar amount across the open dune. The two forested clusters have much lower recharge sensitivities (C4: 2.578, C5: 2.463), consistent with canopy interception reducing the rainfall that reaches the water table. As LCSC (100/β₁), 27--29 mm of rainfall raises the water table by 100 mm across the open dune, against 39--41 mm beneath the plantation: roughly 40% more rain for the same rise.
 
@@ -217,27 +217,27 @@ How the loss divides between drainage and atmospheric draw is not identified fro
 
 **Table 2.** Mean monthly head-space water balance (m/month), SSM, 2005--2026. Identical climate forcing at every cluster (P̄ ≈ 74.4 mm/month, PET̄ ≈ 54.5 mm/month). Drainage is β₃ times the height above each cluster's fitted base level. The drainage/ET split is not identified from heads alone (Section 4.5). At C4, the SSM's β₃ is not significant (p = 0.45), so its drainage and split (†) are taken by difference, recharge less atmospheric draw, and are not estimates of β₃; its residual is therefore zero by construction and is not shown.
 
-  --------------------- ---------- ----------- ---------- ------------ ---------- ----------------
-  Cluster               Recharge   Atm. draw   Drainage   Total loss   Residual   Drain % / ET %
-  C1 Lake Edge          0.276      0.171       0.105      0.277        \<0.001    38 / 62
-  C2 Dune               0.259      0.142       0.117      0.259        \<0.001    45 / 55
-  C3 Western Residual   0.267      0.116       0.150      0.266        +0.002     56 / 44
-  C4 Main Forest        0.192      0.136       0.056†     0.192        ---†       29 / 71†
-  C5 Coastal Forest     0.183      0.072       0.114      0.186        −0.003     61 / 39
-  --------------------- ---------- ----------- ---------- ------------ ---------- ----------------
+  ---------------------------- ---------- ----------- ---------- ------------ ---------- ----------------
+  Cluster                      Recharge   Atm. draw   Drainage   Total loss   Residual   Drain % / ET %
+  C1 Lake Edge                 0.276      0.166       0.110      0.277        \<0.001    40 / 60
+  C2 Dune                      0.261      0.141       0.119      0.260        +0.001     46 / 54
+  C3o (Western Dune, open)     0.230      0.105       0.124      0.229        +0.001     54 / 46
+  C4 Main Forest               0.182      0.135       0.048†     0.181        ---†       26 / 74†
+  C3f (Western Dune, forest)   0.173      0.071       0.102      0.173        \<0.001    59 / 41
+  ---------------------------- ---------- ----------- ---------- ------------ ---------- ----------------
 
 The volumetric conversion (Table 3) places every cluster under the same 891 mm/yr of rainfall, the mean over the complete years of the record. At the forested clusters canopy interception removes 214 mm/yr. Split by the SSM, drainage runs from 339 mm/yr at C1 to 544 mm/yr at C5; at C4 it is not identified. Evapotranspiration after interception runs from 133 mm/yr at C5 to 552 mm/yr at C1. A forest's total evaporative loss is I + ET: 346 mm/yr at C5, against 489 mm/yr at C2. The C5 figures are the least secure in the table. The record fixes C5's base level poorly (its intercept is not significant), its large drainage share follows from that, and a coastal forest that evaporates less than the open dune is therefore not a finding. The split is least certain at C1, where the three estimators of Figure 9b span 38--60% drainage, and most certain at C3 (56--66%).
 
 **Table 3.** Indicative annual volumetric water balance (mm/yr). P is the RAF Valley rainfall averaged over the record, the same at every cluster. I = canopy interception (24% of P; Freeman, 2008), forested clusters only; I is part of the evaporation, not added to it (Section 3.7). ET is the evaporative loss after interception, from throughfall and the water table, so the total evaporative loss is I + ET. It is computed before rounding and can differ by one from the sum of the rounded columns. ET and drainage split the losses by the SSM's head-space ratio (Table 2). Heads alone do not identify the split; Figure 9b shows its range, from the SSM to the recession ratio (Section 4.5). At C4, where the SSM does not identify β₃, the split (†) is taken by difference (Table 2).
 
-  --------------------- ----- ----- ------- ------ -------- ----------
-  Cluster               P     I     P_net   ET     I + ET   Drainage
-  C1 Lake Edge          891   0     891     552    552      339
-  C2 Dune               891   0     891     489    489      402
-  C3 Western Residual   891   0     891     388    388      503
-  C4 Main Forest        891   214   677     419†   633†     258†
-  C5 Coastal Forest     891   214   677     133    346      544
-  --------------------- ----- ----- ------- ------ -------- ----------
+  ---------------------------- ----- ----- ------- ------ -------- ----------
+  Cluster                      P     I     P_net   ET     I + ET   Drainage
+  C1 Lake Edge                 886   0     886     533    533      353
+  C2 Dune                      886   0     886     480    480      406
+  C3o (Western Dune, open)     886   0     886     407    407      480
+  C4 Main Forest               886   213   673     498†   710†     176†
+  C3f (Western Dune, forest)   886   213   673     278    490      396
+  ---------------------------- ----- ----- ------- ------ -------- ----------
 
 ![](Pictures/10000000000005BE00000640EA9072DD.jpg){width="15.983cm" height="12.6342cm"}
 
@@ -278,14 +278,14 @@ Interpolating the per-well coefficients gives continuous surfaces (per-well rang
 
 **Table 5.** Per-well SSM coefficient ranges by cluster.
 
-  --------------------- -------------- -------------- --------------
-  Cluster               β₁ range       β₂ range       β₃ range
-  C1 Lake Edge          3.229--4.929   2.082--3.455   0.249--0.415
-  C2 Dune               2.692--4.352   2.126--3.162   0.140--0.241
-  C3 Western Residual   2.152--4.914   1.246--2.708   0.057--0.191
-  C4 Main Forest        1.661--3.581   2.099--4.210   0.010--0.036
-  C5 Coastal Forest     1.743--2.565   1.025--1.820   0.055--0.127
-  --------------------- -------------- -------------- --------------
+  ---------------------------- -------------- -------------- --------------
+  Cluster                      β₁ range       β₂ range       β₃ range
+  C1 Lake Edge                 3.229--4.929   2.082--3.455   0.249--0.415
+  C2 Dune                      2.692--4.352   2.126--3.162   0.140--0.241
+  C3o (Western Dune, open)     2.152--4.482   1.246--2.428   0.057--0.140
+  C4 Main Forest               1.661--3.581   2.099--4.210   0.010--0.036
+  C3f (Western Dune, forest)   1.743--2.565   1.025--1.820   0.055--0.127
+  ---------------------------- -------------- -------------- --------------
 
 ![](Pictures/100000010000094B0000077E3B314DC1.png){width="14.774cm" height="11.9111cm"}
 
@@ -346,7 +346,7 @@ The record before 2010 is thinner. At the 17 wells read from 2005, the summer mi
   -------------------------- ------- -------- ------------- ------- -------- ------------- ------
   Group                      Wells   Spring   Summer min.   Gap     Spring   Summer min.   Gap
   C1 Lake Edge               6       +12.6    −8.2          +20.7   +0.1     −6.3          +6.4
-  C2 Dune                    17      +16.0    −0.6          +15.0   −5.0     −6.5          −1.0
+  C2 Dune                    16      +15.6    −0.8          +14.9   −3.4     −6.5          −0.8
   C3o Western Dune, open     7       +13.8    −0.6          +14.3   −14.0    −10.0         +1.6
   C4 Main Forest             6       +28.8    +15.0         +12.6   −3.0     −7.5          +2.8
   C3f Western Dune, forest   4       +6.7     −2.2          +8.9    −12.9    −12.9         +0.2

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_153.odt — do not edit. source-sha256=2a64abf938f0d45b pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_158.odt — do not edit. source-sha256=51e879d69f287ae7 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -7,7 +7,7 @@ Hollingham (2026) --- Hydrogeological Dynamics, Behavioural Clustering and Manag
 
 This document accompanies report.pdf and Supplementary_Material.pdf. It is the per-script methodological record of the analytical pipeline.
 
-Document version: 2.0.153 (November 2026).
+Document version: 2.0.158 (November 2026).
 
 ## []{#anchor-2}[]{#anchor-3}[]{#anchor-4}Pipeline at a glance
 
@@ -781,14 +781,14 @@ The per-well master table (*03_master_data.csv*, written by this block) is the s
 
 The cluster-centroid coefficients under the live partition are:
 
-  ----------------------- ----- ------- ------- ------- ------- --------
-  Cluster                 n     β₁      β₂      β₃      R²      LCSC
-  C1 (Lake Edge)          238   3.715   3.144   0.354   0.818   26.918
-  C2 (Dune)               251   3.500   2.619   0.167   0.789   28.571
-  C3 (Western Residual)   251   3.604   2.126   0.103   0.832   27.749
-  C4 (Main Forest)        238   2.578   2.499   0.010   0.733   38.790
-  C5 (Coastal Forest)     240   2.463   1.335   0.045   0.706   40.609
-  ----------------------- ----- ------- ------- ------- ------- --------
+  ---------------------------- ----- ------- ------- ------- ------- --------
+  Cluster                      n     β₁      β₂      β₃      R²      LCSC
+  C1 (Lake Edge)               193   3.739   3.076   0.349   0.815   26.747
+  C2 (Dune)                    193   3.531   2.601   0.176   0.819   28.322
+  C3o (Western Dune, open)     193   3.114   1.945   0.087   0.832   32.111
+  C4 (Main Forest)             193   2.465   2.489   0.013   0.730   40.576
+  C3f (Western Dune, forest)   193   2.336   1.318   0.081   0.776   42.815
+  ---------------------------- ----- ------- ------- ------- ------- --------
 
 These are read directly from *03_03_cluster_mechanistic_coefficients.csv*. The triplet plus LCSC is the "mechanistic signature" of each cluster.
 
@@ -2273,14 +2273,14 @@ The principal downstream consumer is the §5.2.2 *Displacement Formulation and D
 
 The depth-coupled model improves iterative NSE over the canonical SSM at three of the five clusters (C3, C4 and C5); at C1 and C2 the gain is nil. Differences are graded:
 
-  --------------------- --------- ------------------- ------- ------------------ ------------------
-  Cluster               SSM NSE   Depth-coupled NSE   Δ NSE   Best 1/L_E (m⁻¹)   Mean upstand (m)
-  C1 Lake Edge          0.90      0.90                −0.00   0.00               0.06
-  C2 Dune               0.86      0.86                +0.00   0.75               0.06
-  C3 Western Residual   0.85      0.87                +0.02   0.95               0.10
-  C4 Main Forest        0.67      0.69                +0.03   0.20               0.14
-  C5 Coastal Forest     0.80      0.82                +0.02   1.05               0.10
-  --------------------- --------- ------------------- ------- ------------------ ------------------
+  ---------------------------- --------- ------------------- ------- ------------------ ------------------
+  Cluster                      SSM NSE   Depth-coupled NSE   Δ NSE   Best 1/L_E (m⁻¹)   Mean upstand (m)
+  C1 Lake Edge                 0.90      0.90                −0.00   0.00               0.06
+  C2 Dune                      0.86      0.86                +0.00   0.75               0.06
+  C3o (Western Dune, open)     0.82      0.85                +0.03   0.90               0.05
+  C4 Main Forest               0.67      0.69                +0.03   0.20               0.14
+  C3f (Western Dune, forest)   0.80      0.82                +0.02   1.05               0.10
+  ---------------------------- --------- ------------------- ------- ------------------ ------------------
 
 Three observations on the pattern. First, under Model B there is no depth coupling at C1 Lake Edge, the cluster whose water table sits closest to the ground surface for the largest fraction of the record: its best 1/L_E is 0.00 m⁻¹, which is the canonical SSM exactly. C2 Dune takes a best 1/L_E of 0.75 m⁻¹ but gains nothing by it. At C1 the absence may reflect the model form rather than the site: Model B's free intercept absorbs a constant loss, and a lake-edge evaporation term may now sit there rather than in a depth-dependent draw. That is an interpretation, not a finding. Second, the coupling is clearest at C3 Western Residual (1/L_E = 0.95 m⁻¹, L_E = 1.05 m) and C5 Coastal Forest (1/L_E = 1.05 m⁻¹, L_E = 0.95 m). Third, C4 Main Forest's coupling is weak (1/L_E = 0.20 m⁻¹, L_E = 5.0 m), although its gain in iterative NSE (+0.03) is the same size as at C3 and C5. At C3, C4 and C5 the best depth-coupled fit carries β₃ at its lower bound (0.0001 month⁻¹): there the attenuated PET term takes over the recession that the canonical model assigns to drainage, and the gain should be read with that in mind.
 
@@ -3437,14 +3437,14 @@ Script 26 cross-checks MSL5 against the five-year mean annual minimum (MIN5) ---
 
 The offset is approximately constant across clusters, varying only over the range 0.56 to 0.78 m at window-end 2025:
 
-  --------------------- ---- ---------- ------------------------------ -----------------
-  Cluster               n    MSL5 (m)   5-yr mean annual minimum (m)   MIN5 − MSL5 (m)
-  C1 Lake Edge          8    −0.13      −0.87                          −0.74
-  C2 Dune               17   −0.21      −0.95                          −0.75
-  C3 Western Residual   24   −0.38      −1.12                          −0.74
-  C4 Main Forest        8    −0.80      −1.58                          −0.78
-  C5 Coastal Forest     9    −1.12      −1.68                          −0.56
-  --------------------- ---- ---------- ------------------------------ -----------------
+  ---------------------------- ---- ---------- ------------------------------ -----------------
+  Cluster                      n    MSL5 (m)   5-yr mean annual minimum (m)   MIN5 − MSL5 (m)
+  C1 Lake Edge                 8    −0.13      −0.87                          −0.74
+  C2 Dune                      18   −0.22      −0.96                          −0.74
+  C3o (Western Dune, open)     12   −0.48      −1.13                          −0.65
+  C4 Main Forest               9    −0.83      −1.61                          −0.77
+  C3f (Western Dune, forest)   6    −1.13      −1.69                          −0.55
+  ---------------------------- ---- ---------- ------------------------------ -----------------
 
 The two metrics measure essentially the same multi-year hydrological state through different seasonal windows. MSL5 is shallower because spring water tables, refreshed by winter recharge, sit roughly 0.7 m above the year\'s minimum at each cluster. The implication for the report's analytical structure is that MSL5 does not add new *predictive* capacity beyond the existing summer-minimum forecasting framework --- the two are essentially co-linear at the 5-year window scale. What MSL5 does add is the *calibrated link to the van Willegen vegetation framework* at the 20 quadrat wells (17 stations), plus a metric that can be computed from spring readings alone for managers who prefer that monitoring cadence.
 
@@ -3604,14 +3604,14 @@ The annual-aggregation strictness rules match those of S.18: three of three spri
 
 The five-cluster table of fitted coefficients is reproduced below (full numerical values are written to *outputs/11_forecasting_thresholds/11_forecast_spring_transfer_functions.csv*).
 
-  --------------------- ------------------ -------------- ---------------- --------------- ------- ----
-  Cluster               β(h_max, winter)   β(P_win→spr)   β(PET_win→spr)   Intercept (m)   R²      n
-  C1 Lake Edge          +0.386             +0.00105       −0.00123         −0.531          0.822   19
-  C2 Dune               +0.717             +0.00076       −0.00142         −0.286          0.910   20
-  C3 Western Residual   +0.701             +0.00096       −0.00161         −0.462          0.946   20
-  C4 Main Forest        +0.886             +0.00075       −0.00051         −0.494          0.981   19
-  C5 Coastal Forest     +0.798             +0.00050       −0.00131         −0.315          0.977   19
-  --------------------- ------------------ -------------- ---------------- --------------- ------- ----
+  ------------------- ------------------ -------------- ---------------- --------------- ------- ----
+  Cluster             β(h_max, winter)   β(P_win→spr)   β(PET_win→spr)   Intercept (m)   R²      n
+  C1 Lake Edge        +0.386             +0.00105       −0.00123         −0.531          0.822   19
+  C2 Dune             +0.717             +0.00076       −0.00142         −0.286          0.910   20
+  C3 Western Dune     +0.827             +0.00067       −0.00129         −0.295          0.955   20
+  C4 Main Forest      +0.886             +0.00075       −0.00051         −0.493          0.981   19
+  C5 Coastal Forest   +0.798             +0.00050       −0.00131         −0.315          0.977   19
+  ------------------- ------------------ -------------- ---------------- --------------- ------- ----
 
 Coefficients on h_max_winter and P_win_to_spr are positive and statistically significant (p \< 0.05) at every cluster; the winter-peak coefficient is smallest at Lake Edge (+0.386, p = 0.026) and the rainfall coefficient weakest at Coastal Forest (p = 0.009). PET_win_to_spr coefficients are negative at every cluster but statistically non-significant (p = 0.18 to 0.63). Physical interpretation: rainfall over the October-to-April window raises the next spring\'s MSL; potential evapotranspiration lowers it; and the previous winter peak --- when statistically distinguishable from zero --- carries information about the antecedent groundwater state.
 
@@ -3669,14 +3669,14 @@ A standard UKCP18 caveat applies: the multipliers used are 50th-percentile centr
 
 Per-cluster projected ΔMSL5 values are reproduced below (full numerical values are written to *outputs/26b_van_willegen_msl_projections/26b_msl5_ukcp18_projection_summary.csv*).
 
-  --------------------- ------ ------ ----------------- -----------------
-  Cluster               β₁     β₂     ΔMSL5 2050s (m)   ΔMSL5 2080s (m)
-  C1 Lake Edge          3.72   3.14   +0.023            +0.051
-  C2 Dune               3.50   2.62   −0.042            −0.065
-  C3 Western Residual   3.60   2.13   −0.106            −0.181
-  C4 Main Forest        2.58   2.50                     
-  C5 Coastal Forest     2.46   1.34   −0.249            −0.444
-  --------------------- ------ ------ ----------------- -----------------
+  ---------------------------- ------ ------ ----------------- -----------------
+  Cluster                      β₁     β₂     ΔMSL5 2050s (m)   ΔMSL5 2080s (m)
+  C1 Lake Edge                 3.74   3.08   +0.024            +0.052
+  C2 Dune                      3.53   2.60   −0.033            −0.048
+  C3o (Western Dune, open)     3.11   1.95   −0.137            −0.239
+  C4 Main Forest               2.46   2.49                     
+  C3f (Western Dune, forest)   2.34   1.32   −0.104            −0.181
+  ---------------------------- ------ ------ ----------------- -----------------
 
 The table gives the centroid pathway on Model B: each cluster's β₁ and β₂ as fitted, and ΔMSL5 as the mean over the windows. C1's spring level rises (+0.024 m by the 2050s, +0.052 m by the 2080s); the other clusters fall, most at C5 (−0.228 and −0.406 m), whose centroid drains slowest of the projected clusters (β₃ 0.046) and so carries the projected summer deficit furthest into the following spring. C4 is withheld: its Model B β₃ is not identified. These are the responses of a cluster-mean water table; the report quotes the per-well aggregation, which is smaller where drainage is slow, for the reasons given in S.18b.3.8.
 

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_13.odt — do not edit. source-sha256=a2d81611158fd0e2 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_13.odt — do not edit. source-sha256=0a0dd0b4d3e7679e pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 What monthly water levels can tell us: a plain-language guide to the methods paper
@@ -37,7 +37,7 @@ The model says exactly this, one month at a time, and predicts how far the water
 
 ## []{#anchor}Where it comes from: Pastas
 
-**Pastas** is widely used free software for exactly this job: it fits a well's record against rainfall and evaporation. It finds the level the water table rests at for itself, so it never needs to know where the water drains to. The paper's model, called **Model B**, is the Pastas model written one month at a time. Fitted to the same wells, the two agree well by well, with rank correlations of 1.00, 0.96 and 0.98 for the rain, evaporation and drainage numbers on 63 wells. That shows the code does what it should; it is not evidence that the model is right.
+**Pastas** is widely used free software for exactly this job: it fits a well's record against rainfall and evaporation. It finds the level the water table rests at for itself, so it never needs to know where the water drains to. The paper's model, called **Model B**, is the Pastas model written one month at a time. Fitted to the same wells, the two agree well by well, with rank correlations of 1.00, 0.97 and 0.98 for the rain, evaporation and drainage numbers on 63 wells. That shows the code does what it should; it is not evidence that the model is right.
 
 ## []{#anchor}What the drainage number means
 
@@ -55,7 +55,7 @@ Newborough Warren is a coastal dune system of 865 hectares. The 88 dipwells are 
 
 The study uses a reference network of 66 wells: those with at least 100 months of record that are still being read at the end of it. Their records are longer than that minimum, with a median of 192 months (from 140 to 252).
 
-The wells fall into five groups that rise and fall together, found from the shape of their records before any model was fitted. Three groups are open dune (the Lake Edge, the Dune and the Western Residual) and two are under pine (the Main Forest and the Coastal Forest). The groups are stable when wells or months are left out at random, but groups built separately from two halves of the record agree only moderately (a score of 0.53 where 1 is identical). So they are a useful way of dividing one continuous aquifer, not sharply bounded units.
+The wells fall into five groups that rise and fall together, found from the shape of their records before any model was fitted. Three groups are open dune (the Lake Edge, the Dune and the Western Residual) and two are under pine (the Main Forest and the Coastal Forest). The groups are stable when wells or months are left out at random, but groups built separately from two halves of the record agree only moderately (a score of 0.55 where 1 is identical). So they are a useful way of dividing one continuous aquifer, not sharply bounded units.
 
 The numbers a study reports belong to the stretch of record they were fitted on, so the paper says which applies to every result. One basis is the average hydrograph of each group, fitted on every month available. The other is each well on its own, on its full record or on a common window, the same 98 months at every well, ending in February 2026, so that wells are compared under the same weather. A month when a well was dry still counts, as a level too low for the pipe to read. The tests that split the record fit each well on the years before January 2018 and test it on the years after.
 
@@ -63,15 +63,15 @@ The numbers a study reports belong to the stretch of record they were fitted on,
 
 ## []{#anchor}4.1 What the drainage term adds
 
-At each well the traditional linear model and Model B were fitted on the common window and run freely over the same months. Across 64 wells the traditional linear model scores 0.38 at the median well, and at 11 wells it does worse than simply guessing the average. Adding the drainage term lifts the median to 0.83, positive at all 64 wells. A model without drainage cannot forecast.
+At each well the traditional linear model and Model B were fitted on the common window and run freely over the same months. Across 64 wells the traditional linear model scores 0.38 at the median well, and at 6 wells it does worse than simply guessing the average. Adding the drainage term lifts the median to 0.83, positive at all 63 wells. A model without drainage cannot forecast.
 
 ## []{#anchor}4.2 Within the recorded climate
 
-Fitted on the years before January 2018 and run freely over the years after, Model B's median skill is 0.79; run the other way round, 0.78. It does well in every group of wells but one: from 0.72 to 0.85 by group and direction. Under the main forest it fails, at 0.08 forward and 0.20 back. The felling of December 2017 beside the forest falls at the split, but it touches only a handful of wells and cannot explain the forest's failure, which is the same running back from numbers fitted after it.
+Fitted on the years before January 2018 and run freely over the years after, Model B's median skill is 0.76; run the other way round, 0.79. It does well in every group of wells but one: from 0.80 to 0.85 by group and direction. Under the main forest it fails, at 0.12 forward and 0.20 back. The felling of December 2017 beside the forest falls at the split, but it touches only a handful of wells and cannot explain the forest's failure, which is the same running back from numbers fitted after it.
 
 ## []{#anchor}4.3 How much record it needs
 
-Less than you might expect for a forecast, more for the drainage number. Fitted on only 24 months before 2018, Model B's median skill is already 0.71, against 0.79 with all of them. Model B's drainage number itself settles, to within 20 % of its full-record value, only after 60 months at a typical well, which is 8.7 return times. Under the main forest it settles at only 6 wells, and only after 144 months.
+Less than you might expect for a forecast, more for the drainage number. Fitted on only 24 months before 2018, Model B's median skill is already 0.71, against 0.76 with all of them. Model B's drainage number itself settles, to within 20 % of its full-record value, only after 60 months at a typical well, which is 7.9 return times. Under the main forest it settles at only 7 wells, and only after 144 months.
 
 ## []{#anchor}4.4 The two hindcasts
 
@@ -83,9 +83,9 @@ The warren hindcast shows how wet the open dune as a whole would have been under
 
 ## []{#anchor}4.5 Neighbouring wells
 
-The wells fall into groups from the shape of their records alone, so a new well can be placed in a group by comparing its record with the group averages, without fitting it. Can it then borrow the group's numbers? Across the 2018 split the group's numbers score 0.80 forward against 0.79 for each well's own, and on Ranwell's seasons 0.84 against 0.83. Two years of readings put a new well in the right group at 62 % of wells, and three years at 76 %. Placed from two years and given its group's numbers, it forecasts at 0.76.
+The wells fall into groups from the shape of their records alone, so a new well can be placed in a group by comparing its record with the group averages, without fitting it. Can it then borrow the group's numbers? Across the 2018 split the group's numbers score 0.74 forward against 0.76 for each well's own, and on Ranwell's seasons 0.85 against 0.83. Two years of readings put a new well in the right group at 68 % of wells, and three years at 89 %. Placed from two years and given its group's numbers, it forecasts at 0.72.
 
-Where a well's own record has a gap, it is better filled from a measured neighbour than from any model. With stretches of 54 months hidden in turn, each well's average spring level was put back from its nearest neighbour in the same group with a typical miss of 0.041 metres, against 0.139 metres from a model run on the weather. The direct test, one well's model run month by month at its neighbour, has still to be run with Model B.
+Where a well's own record has a gap, it is better filled from a measured neighbour than from any model. With stretches of 54 months hidden in turn, each well's average spring level was put back from its nearest neighbour in the same group with a typical miss of 0.041 metres, against 0.143 metres from a model run on the weather. The direct test, one well's model run month by month at its neighbour, has still to be run with Model B.
 
 ## []{#anchor}4.6 What the model lets you predict
 
@@ -93,7 +93,7 @@ For the coming years, any of the ways of using it will do: a well's own numbers 
 
 ## []{#anchor}4.7 A check that uses no model
 
-The return time can be measured without the model. Take each month's level less the usual level for that calendar month, and ask how much of an unusual month is still there the month after. The model-free answer is a return time of 5.1 months at the median well, against Model B's 6.5, and group by group Model B sits with it: at the lake edge 2.1 months against 2.0 measured, and under the coastal forest 13.3 against 12.0. A short return time also means one spring's level says little about the next: the readings give a link of −0.11 between successive springs, on a scale where 0 means none. So the drainage number measures how quickly the water table recovers, not drainage to a real floor.
+The return time can be measured without the model. Take each month's level less the usual level for that calendar month, and ask how much of an unusual month is still there the month after. The model-free answer is a return time of 5.4 months at the median well, against Model B's 6.4, and group by group Model B sits with it: at the lake edge 2.1 months against 2.0 measured, and under the coastal forest 10.1 against 7.9. A short return time also means one spring's level says little about the next: the readings give a link of −0.11 between successive springs, on a scale where 0 means none. So the drainage number measures how quickly the water table recovers, not drainage to a real floor.
 
 # []{#anchor}5. Where the model falls short
 
@@ -107,7 +107,7 @@ Under the main forest the drainage number cannot be worked out from the record, 
 
 ## []{#anchor}5.3 The resting level is not a real floor
 
-The model's constant and its drainage number are almost interchangeable: their estimates correlate at 0.96 at the median well. So the level its drainage refers to is fitted rather than physical, and lies about 1.6 metres below ground at the median well. It describes the water level, not the bottom of the aquifer.
+The model's constant and its drainage number are almost interchangeable: their estimates correlate at 0.96 at the median well. So the level its drainage refers to is fitted rather than physical, and lies about 1.5 metres below ground at the median well. It describes the water level, not the bottom of the aquifer.
 
 ## []{#anchor}5.4 What the record projects
 
@@ -117,13 +117,13 @@ Under the Met Office's high-emissions climate scenario (UKCP18), the typical las
 
 Water levels alone cannot say how much of the water lost each month drains away underground and how much is taken by evaporation and plants, because the answer depends on the level drainage is measured from, and the model's level is fitted. One thing can be said without measuring anything: evaporation cannot take more than the weather asks for, and over this long a record the water stored has not drifted, so drainage must carry at least the rain left over. That is a floor on drainage, not a split.
 
-The paper gives three readings. Model B itself puts drainage at 45 % of the loss at the median well. The seasons give a second, with no model at all: winter falls are nearly all drainage and summer falls are drainage and evaporation together, so their ratio is a drainage share. A water balance gives a third, using a storage figure measured from how far the water table rises after rain, the **apparent storage**, which is not a property of the sand alone: it puts drainage at 31 % at the median well, or 36--55 % with a second way of estimating the storage figure. The three agree on the dune and differ most in the west and in the coastal forest. Only a direct measurement of one of the flows would settle it.
+The paper gives three readings. Model B itself puts drainage at 46 % of the loss at the median well. The seasons give a second, with no model at all: winter falls are nearly all drainage and summer falls are drainage and evaporation together, so their ratio is a drainage share. A water balance gives a third, using a storage figure measured from how far the water table rises after rain, the **apparent storage**, which is not a property of the sand alone: it puts drainage at 29 % at the median well, or 34--55 % with a second way of estimating the storage figure. The three agree on the dune and differ most in the west and in the coastal forest. Only a direct measurement of one of the flows would settle it.
 
-Under the pine forest the trees catch part of the rain, which evaporates before it reaches the ground. The model already carries that loss, so it is counted inside the evaporation, not added on top. So counted, the main forest's total evaporation is 631 millimetres a year, 0.97 times what the weather asks for: within what the weather allows.
+Under the pine forest the trees catch part of the rain, which evaporates before it reaches the ground. The model already carries that loss, so it is counted inside the evaporation, not added on top. So counted, the main forest's total evaporation is 713 millimetres a year, 1.09 times what the weather asks for: within what the weather allows.
 
 # []{#anchor}7. A fixed floor: tried, and not adopted
 
-The obvious alternative is to fix the floor that drainage runs towards in advance, so that drainage runs to a real level: 3.7 metres below ground at every well, or each well's depth to the sea at mean high water, the one real drainage level that can be named. Neither was adopted. It forecast no better (0.61 and 0.46, against Model B's 0.79). Choosing the floor that fits best simply turns it into Model B. Its own results depend on where the floor is put, and nothing measured fixes that. And at one forest well, CEH14, it still gave drainage running the wrong way, and its forecast fell apart (a skill of −11.54, against 0.38 for Model B).
+The obvious alternative is to fix the floor that drainage runs towards in advance, so that drainage runs to a real level: 3.7 metres below ground at every well, or each well's depth to the sea at mean high water, the one real drainage level that can be named. Neither was adopted. It forecast no better (0.60 and 0.45, against Model B's 0.76). Choosing the floor that fits best simply turns it into Model B. Its own results depend on where the floor is put, and nothing measured fixes that. And at one forest well, CEH14, it still gave drainage running the wrong way, and its forecast fell apart (a skill of −3.53, against 0.28 for Model B).
 
 It keeps two jobs. It is a check: a result counts as a finding only if it holds with the fixed floor too, and several results that seemed to show what forest management does to drainage did not, so they are not reported. And it gives the bound on a drier climate, because its slower return carries a dry spell forward.
 

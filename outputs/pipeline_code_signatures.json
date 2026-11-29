@@ -639,12 +639,12 @@
    }
   },
   "25_coastal_gradient.py": {
-   "recorded": "2026-11-29T07:25:21Z",
-   "sig": "cdd929e3fe7459ee",
+   "recorded": "2026-11-29T11:05:24Z",
+   "sig": "630ccc3c650a8f07",
    "utils": {
     "utils/clearfell_common.py": "a1c2f40569207913",
     "utils/cluster_series.py": "8533e8b31421be65",
-    "utils/config.py": "b5047b8caab83f23",
+    "utils/config.py": "5cd632a49135651b",
     "utils/console_utils.py": "397ca4551f9b01c2",
     "utils/kml_io.py": "847160926d675cb0",
     "utils/model_utils.py": "dae7076769b06f48",

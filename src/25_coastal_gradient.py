@@ -150,7 +150,7 @@ EPSG:27700. See data/COASTLINE_PROVENANCE.md.
 
 from __future__ import annotations
 
-__version__ = "1.43.0"  # 2026-11-27 (D-348; Martin: "report 'not estimable'"): a partition row needs PARTITION_MIN_WELLS = 3 panel wells; C3f has two (NW9, NW11: four of its six wells are in the BACI clearfell zone) and is written not estimable. Was "1.42.0"  # 2026-11-27 (D-348): cluster partition rows (25_03 and the record-length table) and the C3-only fit from cluster-level wells (boundary and set-aside reference wells out); per-well panels keep every well; C5 rows annotated as C3f. Was "1.41.1"  # Hollingham (2026) — 2026-11-26 (D-347 (5)): the before/after-step fits keep the
+__version__ = "1.44.0"  # 2026-11-29 (Martin: Paper 2's coastal section, "we need to do option A and option B"): the cluster partition is also written on the D-347 window (25_03_cluster_partition_from_2010.csv and the spring twin): the forest-free headline refitted, and the per-well and balanced-mean trends recomputed, from RECORD_FIT_START; the 2005-2025 partition is unchanged. Additive. Was "1.43.0"  # 2026-11-27 (D-348; Martin: "report 'not estimable'"): a partition row needs PARTITION_MIN_WELLS = 3 panel wells; C3f has two (NW9, NW11: four of its six wells are in the BACI clearfell zone) and is written not estimable. Was "1.42.0"  # 2026-11-27 (D-348): cluster partition rows (25_03 and the record-length table) and the C3-only fit from cluster-level wells (boundary and set-aside reference wells out); per-well panels keep every well; C5 rows annotated as C3f. Was "1.41.1"  # Hollingham (2026) — 2026-11-26 (D-347 (5)): the before/after-step fits keep the
 #   whole record (start=None); their subject is the 2009 step. Nothing else changes.
 # 1.41.0  # Hollingham (2026) - 2026-11-25 (later; Martin, Paper C). (1) THE RIDGE BUFFER ("We do have a
 #   ridge outline - it's the 20 m contour. Use 200 m from the 20 m contour"): ridge_distances() takes the bedrock ridge as
@@ -720,7 +720,7 @@ from utils.config import (  # noqa: E402
     MSL_SPRING_MONTHS, MSL_MIN_MONTHS_PER_SPRING,
     COASTAL_REFERENCE_DISTANCE_M, COASTAL_GRADIENT_EXCLUDED_WELLS,
     ROLLING_WINDOW_YEARS, ROLLING_WINDOW_STEP_MONTHS,
-    COVARIATE_SWEEP_HALF_LIVES_MO,
+    COVARIATE_SWEEP_HALF_LIVES_MO, RECORD_FIT_START,
 )
 from utils.clearfell_common import (  # noqa: E402
     IMPACT_WELLS, EDGE_WELLS, FOREST_CONTROL_WELLS,
@@ -5786,6 +5786,29 @@ def main() -> None:
                                  L_ci=(_ls["L_well_basis_ci_lo_m"], _ls["L_well_basis_ci_hi_m"]),
                                  loo=loo)
         part.to_csv(m["out_partition"], index=False)
+        # 1.44.0 (Martin, 2026-11-29: Paper 2's coastal section, "option A and option B"): the same decomposition on
+        # the D-347 window. The 2005-2025 partition above keeps the 2005-09 high stand (D-347 (5)), so its balanced
+        # decline is dominated by the 2009 step; this one refits the forest-free headline and recomputes every trend
+        # from RECORD_FIT_START, so the two can be quoted side by side.
+        _w0 = pd.Timestamp(RECORD_FIT_START)
+        _ff10 = long_ff[long_ff["date"] >= _w0]
+        _full10 = long_full[long_full["date"] >= _w0]
+        try:
+            _fit10 = fit_panel(build_design(_ff10, cwb), model_linear_capped, p0=[-30.0, 1000.0, -5.0],
+                               bounds=([-200, 100, -30], [50, 10000, 30]), label=f"ff_lincap_from_{_w0:%Y}")
+            _pw10 = compute_per_well_slopes(_full10, m["key"])
+            _ann10, _yc10 = annual_metric_by_well(_full10, m["key"])
+            _part10 = cluster_partition(_pw10, _ann10, _yc10, _fit10, s14,
+                                        cwb_trend(cwb, _fit10["date_min"], _fit10["date_max"]))
+            _part10.insert(0, "window", f"{_fit10['date_min']:%Y-%m} to {_fit10['date_max']:%Y-%m}")
+            _out10 = m["out_partition"].with_name(m["out_partition"].stem + f"_from_{_w0:%Y}.csv")
+            _part10.to_csv(_out10, index=False)
+            saved(_out10.name)
+            for _, _r in _part10[_part10["estimable"].astype(bool)].iterrows():
+                info(f"  from {_w0:%Y}: {_r['cluster_label']}: balanced {_r[DECOMPOSITION_BASIS_COLUMN]:+.1f} mm/yr, "
+                     f"coastal {_r['coastal_gradient_mm_yr']:+.1f}, unexplained {_r['unexplained_mm_yr']:+.1f}")
+        except Exception as _e:   # noqa: BLE001 - the 2005-2025 partition stands without it; say so loudly
+            warn(f"the from-{_w0:%Y} partition failed ({m['key']}): {_e}")
         _ne = part[~part["estimable"].astype(bool)]
         for _, _r in _ne.iterrows():
             info(f"  {_r['cluster_label']}: not estimable ({_r['not_estimable_reason']})")

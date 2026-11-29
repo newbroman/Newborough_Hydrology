@@ -34,7 +34,7 @@ Outputs (outputs/26d_spring_summer_gap/):
 """
 from __future__ import annotations
 
-__version__ = "1.5.0"  # 2026-11-29 (Martin: "the high period is not uniform and ... the wells behind the coast recover. ... write this up"): phase 6c, the fall-map wells year by year as departures from their own 2006-09 mean (26d_fall_2005_09_by_year.csv, 26d_fall_2005_09_timeline.png), and the recovery after the lowest spring (fall_low_*_half_m, fall_after_low_* keys). Additive. Was "1.4.1"  # 2026-11-29: the fall map's subtitle names the spring as the MSL of van Willegen et al. (2025), not "readings dated March-May" (the MSL is the mean of the levels closing February, March and April, read at the turns of Feb/Mar, Mar/Apr and Apr/May; D-189). Was "1.4.0"  # 2026-11-28 (Martin: "a map of the fall of 2005 to 2010 ... as a surface map"): 26d_fall_2005_09_per_well.csv and 26d_fall_2005_09_map.png, the step in the mean spring level at every well with springs in both blocks, linearly interpolated; fall_map_* keys. Additive. Was "1.3.0"  # 2026-11-28 (Martin: the 2005-09 fall "increased nearer the coast. Is this true?"): the long-record step against distance from the coast (Spearman, and the nearer and farther halves), gap_long_*_step_coast_* and *_half_m keys; per-well table in 26d_results.txt. Additive. Was "1.2.0"  # 2026-11-28: 26d_table.csv, Paper 1 Table 7 (each group over 2010-2025 and without its lowest and highest spring years). Was "1.1.0"  # 2026-11-28 (Martin: "shouldnt it be the post 2010 record?"): the robustness tests (all years; without the lowest spring; without the lowest and highest; from y0+3) for every group on its cluster-level wells, and counts of falling and significantly falling wells; network rows and keys unchanged. Was "1.0.0"  # 2026-11-27 (D-347 (4) Note; Martin 2026-11-27 "include the numbers, add a pipeline step"). First issue.
+__version__ = "1.6.0"  # 2026-11-29 (Martin: "list what we have tried to explain this phenomena and why it is unexplained"): phase 6d, the tests the write-up rests on: the step against easting and distance from the shore (fall_map_step_east_*, _r2_*); winter effective rainfall before and after (fall_winter_er_*); each well's post-2010 rain relation predicting its 2006-09 springs (26d_fall_2005_09_climate.csv, fall_climate_*); wet and dry springs after the lowest (fall_wet_*, fall_dry_*). Additive. Was "1.5.0"  # 2026-11-29 (Martin: "the high period is not uniform and ... the wells behind the coast recover. ... write this up"): phase 6c, the fall-map wells year by year as departures from their own 2006-09 mean (26d_fall_2005_09_by_year.csv, 26d_fall_2005_09_timeline.png), and the recovery after the lowest spring (fall_low_*_half_m, fall_after_low_* keys). Additive. Was "1.4.1"  # 2026-11-29: the fall map's subtitle names the spring as the MSL of van Willegen et al. (2025), not "readings dated March-May" (the MSL is the mean of the levels closing February, March and April, read at the turns of Feb/Mar, Mar/Apr and Apr/May; D-189). Was "1.4.0"  # 2026-11-28 (Martin: "a map of the fall of 2005 to 2010 ... as a surface map"): 26d_fall_2005_09_per_well.csv and 26d_fall_2005_09_map.png, the step in the mean spring level at every well with springs in both blocks, linearly interpolated; fall_map_* keys. Additive. Was "1.3.0"  # 2026-11-28 (Martin: the 2005-09 fall "increased nearer the coast. Is this true?"): the long-record step against distance from the coast (Spearman, and the nearer and farther halves), gap_long_*_step_coast_* and *_half_m keys; per-well table in 26d_results.txt. Additive. Was "1.2.0"  # 2026-11-28: 26d_table.csv, Paper 1 Table 7 (each group over 2010-2025 and without its lowest and highest spring years). Was "1.1.0"  # 2026-11-28 (Martin: "shouldnt it be the post 2010 record?"): the robustness tests (all years; without the lowest spring; without the lowest and highest; from y0+3) for every group on its cluster-level wells, and counts of falling and significantly falling wells; network rows and keys unchanged. Was "1.0.0"  # 2026-11-27 (D-347 (4) Note; Martin 2026-11-27 "include the numbers, add a pipeline step"). First issue.
 SCRIPT_ID = "26d"
 VERSION = __version__
 
@@ -79,6 +79,10 @@ OUT_26D_FALL_MAP = paths.DIR_26D / "26d_fall_2005_09_map.png"
 FALL_RECOVERY_MIN_SPRINGS = 5
 OUT_26D_FALL_BY_YEAR = paths.DIR_26D / "26d_fall_2005_09_by_year.csv"
 OUT_26D_FALL_TIMELINE = paths.DIR_26D / "26d_fall_2005_09_timeline.png"
+# 1.6.0 (Martin, 2026-11-29: "list what we have tried to explain this phenomena and why it is unexplained"): the
+# three tests the write-up rests on. Winter effective rainfall is P - PET over config.WINTER_RECHARGE_MONTHS ending
+# in the spring's year; a well's own post-window relation of spring level on it predicts its pre-window springs.
+OUT_26D_FALL_CLIMATE = paths.DIR_26D / "26d_fall_2005_09_climate.csv"
 
 
 def plot_fall_map(fw: pd.DataFrame, out_path, y0: int, y1: int, ly0: int) -> None:
@@ -510,6 +514,83 @@ def main() -> int:
               f"after {lo_year}: nearer half {near_r:+.2f} m, farther half {far_r:+.2f} m; Spearman {rho_r:+.2f} (p {p_r:.4f})"]
     plot_fall_timeline(an, med, OUT_26D_FALL_TIMELINE, y0, lyf, lo_year, cutf)
     saved(OUT_26D_FALL_TIMELINE)
+
+    phase("6d", "The 2005-09 fall: easting, climate, wet and dry springs (1.6.0)")
+    clim = pd.read_csv(paths.INT_CLIMATE, parse_dates=["Date"])
+    clim = clim[clim["Date"].dt.month.isin(config.WINTER_RECHARGE_MONTHS)]
+    clim = clim.assign(yr=np.where(clim["Date"].dt.month >= 10, clim["Date"].dt.year + 1, clim["Date"].dt.year),
+                       er=(clim["P_m"] - clim["PET"]) * 1000.0)
+    wer = clim.groupby("yr")["er"].sum()
+    wer = wer[clim.groupby("yr")["er"].size() == len(config.WINTER_RECHARGE_MONTHS)]
+    er_pre, er_post = float(wer.loc[lyf:y0 - 1].mean()), float(wer.loc[y0:y1].mean())
+    nc = (f"winter effective rainfall, P - PET summed over months {config.WINTER_RECHARGE_MONTHS} ending in the spring's "
+          "year (01_climate.csv), mm")
+    rpt.add("fall_winter_er_pre_mm", er_pre, unit="mm", note=f"mean {lyf}-{y0 - 1}; " + nc)
+    rpt.add("fall_winter_er_post_mm", er_post, unit="mm", note=f"mean {y0}-{y1}; " + nc)
+    # easting against distance from the shore
+    fe = fw.dropna(subset=["E", "dist_coast_m", "step_m"])
+    rho_e, p_e = stats.spearmanr(fe["E"], fe["step_m"])
+    z = lambda x: (x - x.mean()) / x.std(ddof=0)
+    def _r2(cols):
+        X = np.column_stack([np.ones(len(fe))] + [z(fe[c]).to_numpy() for c in cols])
+        b, *_ = np.linalg.lstsq(X, fe["step_m"].to_numpy(), rcond=None)
+        res = fe["step_m"].to_numpy() - X @ b
+        return 1.0 - (res ** 2).sum() / ((fe["step_m"] - fe["step_m"].mean()) ** 2).sum()
+    ne = f"step_m of the {len(fe)} fall-map wells; OLS on standardized predictors"
+    rpt.add("fall_map_step_east_rho", float(rho_e), unit="", note="Spearman of the step against easting E; " + ne)
+    rpt.add("fall_map_step_east_p", float(p_e), unit="", note="Spearman p, easting; " + ne)
+    rpt.add("fall_map_step_r2_east", float(_r2(["E"])), unit="", note="R2, step on easting alone; " + ne)
+    rpt.add("fall_map_step_r2_coast", float(_r2(["dist_coast_m"])), unit="", note="R2, step on distance from the shore alone; " + ne)
+    rpt.add("fall_map_step_r2_both", float(_r2(["E", "dist_coast_m"])), unit="", note="R2, step on both; " + ne)
+    # each well's own post-window rain relation, predicting its pre-window springs
+    rows_ = []
+    for wid, g in an.groupby("well"):
+        g = g.assign(er=g["hydro_year"].map(wer)).dropna(subset=["er", "spring"])
+        post_, pre_ = g[g["hydro_year"] >= y0], g[g["hydro_year"] < y0]
+        if len(post_) < FALL_MAP_MIN_POST_SPRINGS or pre_.empty:
+            continue
+        sl, ic, r_, _p, _se = stats.linregress(post_["er"], post_["spring"])
+        rows_.append(dict(well=wid, dist_coast_m=float(g["dist_coast_m"].iloc[0]), slope_m_per_100mm=sl * 100.0,
+                          r2_post=r_ ** 2, n_post=len(post_), n_pre=len(pre_),
+                          pre_observed_m=float(pre_["spring"].mean()), pre_predicted_m=float((ic + sl * pre_["er"]).mean())))
+    cl = pd.DataFrame(rows_).assign(excess_m=lambda d: d["pre_observed_m"] - d["pre_predicted_m"])
+    cl = cl.merge(fw[["E", "step_m"]].reset_index(), on="well", how="left")
+    cl.round(4).to_csv(OUT_26D_FALL_CLIMATE, index=False)
+    saved(OUT_26D_FALL_CLIMATE)
+    rho_x, p_x = stats.spearmanr(cl["dist_coast_m"], cl["excess_m"])
+    nx = (f"{len(cl)} fall-map wells: each well's {y0}-{y1} spring level regressed on winter effective rainfall, "
+          f"predicting its {lyf}-{y0 - 1} springs; excess = observed minus predicted {lyf}-{y0 - 1} mean; halves split at {cutf:.0f} m")
+    rpt.add("fall_climate_n_wells", len(cl), unit="wells", note=nx)
+    rpt.add("fall_climate_excess_median_m", float(cl["excess_m"].median()), unit="m", note=nx)
+    rpt.add("fall_climate_excess_nearer_half_m", float(cl.loc[cl["dist_coast_m"] <= cutf, "excess_m"].median()), unit="m", note=nx)
+    rpt.add("fall_climate_excess_farther_half_m", float(cl.loc[cl["dist_coast_m"] > cutf, "excess_m"].median()), unit="m", note=nx)
+    rpt.add("fall_climate_excess_coast_rho", float(rho_x), unit="", note="Spearman against dist_coast_m; " + nx)
+    rpt.add("fall_climate_excess_coast_p", float(p_x), unit="", note="Spearman p; " + nx)
+    rpt.add("fall_climate_r2_post_median", float(cl["r2_post"].median()), unit="", note="median R2 of the per-well relation; " + nx)
+    rpt.add("fall_climate_slope_nearer_half_m_per_100mm", float(cl.loc[cl["dist_coast_m"] <= cutf, "slope_m_per_100mm"].median()),
+            unit="m per 100 mm", note="median slope, nearer half; " + nx)
+    rpt.add("fall_climate_slope_farther_half_m_per_100mm", float(cl.loc[cl["dist_coast_m"] > cutf, "slope_m_per_100mm"].median()),
+            unit="m per 100 mm", note="median slope, farther half; " + nx)
+    # wet and dry springs after the lowest one
+    yrs_after = [y for y in range(lo_year + 1, y1 + 1) if y in wer.index]
+    med_er = float(wer.loc[y0:y1].median())
+    wet = [y for y in yrs_after if wer.loc[y] > med_er]
+    dry = [y for y in yrs_after if wer.loc[y] <= med_er]
+    nw = (f"each well's mean departure from its {lyf}-{y0 - 1} mean over the springs after {lo_year} whose winter effective "
+          f"rainfall is above (wet: {', '.join(map(str, wet))}) or at or below (dry: {', '.join(map(str, dry))}) the "
+          f"{y0}-{y1} median {med_er:.0f} mm; median over the wells of each half")
+    for tag, ys in (("wet", wet), ("dry", dry)):
+        d_ = an[an["hydro_year"].isin(ys)].groupby("well").agg(dep=("anomaly_m", "mean"), d=("dist_coast_m", "first"))
+        rpt.add(f"fall_{tag}_nearer_half_m", float(d_.loc[d_["d"] <= cutf, "dep"].median()), unit="m", note="nearer half; " + nw)
+        rpt.add(f"fall_{tag}_farther_half_m", float(d_.loc[d_["d"] > cutf, "dep"].median()), unit="m", note="farther half; " + nw)
+        rpt.add(f"fall_{tag}_n_years", len(ys), unit="years", note=nw)
+    result("2005-09 fall: tests", f"easting rho {rho_e:+.2f} against shore {rho:+.2f} (R2 {_r2(['E']):.2f} / "
+           f"{_r2(['dist_coast_m']):.2f} / both {_r2(['E', 'dist_coast_m']):.2f}); winter ER {er_pre:.0f} mm before, "
+           f"{er_post:.0f} after; climate excess median {cl['excess_m'].median():+.2f} m (rho with distance {rho_x:+.2f})")
+    lines += ["", f"2005-09 fall tests: easting rho {rho_e:+.2f}, shore rho {rho:+.2f}; R2 east {_r2(['E']):.2f}, "
+              f"shore {_r2(['dist_coast_m']):.2f}, both {_r2(['E', 'dist_coast_m']):.2f}",
+              f"winter effective rainfall {lyf}-{y0 - 1} {er_pre:.0f} mm, {y0}-{y1} {er_post:.0f} mm; wet springs {wet}, dry {dry}",
+              cl.sort_values("dist_coast_m").round(3).to_string(index=False)]
 
     phase(7, "Figure and report numbers")
     fig, ax = plt.subplots(figsize=(7.0, 4.0))

@@ -1507,14 +1507,16 @@ TABLES = [
         "header": ["Cluster", "Sy assumed", "Sₐ WTF median (uncorr.)",
                    "Sₐ WTF median (corrected)"],
         "columns": [
-            {"col": "Cluster", "fmt": "text", "re": [r"^(C\d) \(([^)]+)\)$", r"\1 \2"]},
+            # 2026-11-29 (Paper 1 v1_124): the four-group partition (D-348) labels the Western Dune C3o and C3f;
+            # the patterns take the letter, and the corrected rows are C4 and C3f
+            {"col": "Cluster", "fmt": "text", "re": [r"^(C\d[of]?) \(([^)]+)\)$", r"\1 \2"]},
             {"col": "Sy_assumed",      "fmt": "fixed", "dp": 2},   # the assumed constants, as published
             {"col": "Sy_event_median", "fmt": "fixed", "dp": 3},
             {"lookup": {"source": "sy", "key": "Cluster", "col": "Sy_event_median",
                         "where": {"Corrected": "True"},
-                        "key_re": r"^(C\d \([^)]+\))"},
+                        "key_re": r"^(C\d[of]? \([^)]+\))"},
              "fmt": "fixed", "dp": 3,
-             "when": {"Cluster": ["C4 (Main Forest)", "C5 (Coastal Forest)"]}, "else": "—"},
+             "when": {"Cluster": ["C4 (Main Forest)", "C3f (Western Dune, forest)"]}, "else": "—"},
         ],
     },
     # 2026-10-08 (D-244): paper1/Table5 (the TLM/SSM benchmark summary) moved to Paper M as paperM/Table1.

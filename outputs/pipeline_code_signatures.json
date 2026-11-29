@@ -693,8 +693,8 @@
    }
   },
   "26d_spring_summer_gap.py": {
-   "recorded": "2026-11-29T19:31:55Z",
-   "sig": "0c753e92b71a340c",
+   "recorded": "2026-11-29T19:57:28Z",
+   "sig": "490cfce87ae6e6b3",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "ac03525cda876a54",

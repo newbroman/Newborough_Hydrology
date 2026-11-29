@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_144.odt — do not edit. source-sha256=1cc774db41495fae pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_146.odt — do not edit. source-sha256=15a4b1995045e544 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Dune-aquifer architecture from manual dipwell records: clusters, coefficients and storage at Newborough Warren

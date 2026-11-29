@@ -547,8 +547,8 @@
    }
   },
   "20_spatial_figures.py": {
-   "recorded": "2026-11-29T16:31:37Z",
-   "sig": "92e3d9135ed89f49",
+   "recorded": "2026-11-29T21:08:03Z",
+   "sig": "a19d53debbc5972b",
    "utils": {
     "utils/clearfell_common.py": "37b939062bf2400f",
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -693,8 +693,8 @@
    }
   },
   "26d_spring_summer_gap.py": {
-   "recorded": "2026-11-29T19:57:28Z",
-   "sig": "490cfce87ae6e6b3",
+   "recorded": "2026-11-29T21:11:14Z",
+   "sig": "27e9bb41652471e4",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "ac03525cda876a54",

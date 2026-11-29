@@ -10,6 +10,7 @@ residual_min,CEH25,,-0.01141680533383338,m/month,most negative SSM water-balance
 residual_median,,,-0.004432400977635892,m/month,median α over the wells
 residual_mean,,,-0.0028903766197041067,m/month,mean α over the wells
 residual_n_wells,,,65.0,wells,wells carrying a residual
+residual_close_band_m,,,0.01,m/month,the |α| band residual_n_within_0p01 counts within
 residual_n_within_0p01,,,61.0,wells,wells with |α| <= 0.01 m/month
 residual_n_negative,,,49.0,wells,wells with α < 0
 residual_n_positive,,,16.0,wells,wells with α > 0

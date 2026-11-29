@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_137.odt — do not edit. source-sha256=8e51fe1ef32be9ea pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_139.odt — do not edit. source-sha256=4b4046e86f4f0d46 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Dune-aquifer architecture from manual dipwell records: clusters, coefficients and storage at Newborough Warren
@@ -19,11 +19,11 @@ Draft --- 2026
 
 Highlights
 
--   Hand-read dipwells and one weather station resolve four units in one dune aquifer
--   Fitted coefficients alone return 79--91 % of wells to their cluster
--   Water-table departures decay in 2 months at the lake edge but 11 on the western dune
--   Apparent specific yield is two to three times the sand\'s: an upper bound on storage
--   In the wet winter of 2009/10 the west fell 0.3--0.5 m; the lake edge held
+-   Four aquifer units: SSM departures decay in 2 months at the lake edge, 9 in the west
+-   Coefficients return 79--91 % of wells to their cluster; storage shows no step
+-   Recharge, drainage and ET are mapped well by well; the balance closes at 61 of 65
+-   No trend since 2010 outlasts its end years; the fall was a step in winter 2009/10
+-   Hand-read dipwells and one weather station suffice: no coring or flow model
 
 # 1. Introduction
 

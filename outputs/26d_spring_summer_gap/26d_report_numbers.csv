@@ -384,6 +384,7 @@ fall_step_window_last_month,,,2009-12,date,latest: CEH13
 fall_step_window_sens_n_wells,,,23.0,wells,wells in both runs: the search from 2008-07 and from 2008-01
 fall_step_window_sens_n_moved,,,1.0,wells,"of those, wells whose step month changes when the search opens six months earlier: NW6"
 fall_winter_n_wells,,,29.0,wells,"wells read in the base winters; winter peak (Dec-Apr max, 3+ readings) minus the well's mean peak of winters (2007, 2008, 2009) (2+ of them); 26d_fall_winter_peaks.csv"
+gap_window_start,,,2010-01-01,date,"the first month of the spring-level and summer-minimum window (config.RECORD_FIT_START, D-347)"
 fall_winter_wb_2007_mm,,,384.29611435559707,mm,"October 2006 to March 2007 P - PET, RAF Valley"
 fall_winter_wb_2008_mm,,,279.12498916637736,mm,"October 2007 to March 2008 P - PET, RAF Valley"
 fall_winter_wb_2009_mm,,,281.05321006315705,mm,"October 2008 to March 2009 P - PET, RAF Valley"
@@ -439,6 +440,8 @@ fall_winter_2010_n_dry,,,0.0,wells,"wells read in the base winters that were dry
 fall_winter_2010_n_unread,,,0.0,wells,"wells read in the base winters that were unread in winter 2009/10: none; winter peak (Dec-Apr max, 3+ readings) minus the well's mean peak of winters (2007, 2008, 2009) (2+ of them); 26d_fall_winter_peaks.csv"
 fall_winter_2010_loo_surface_m,,,0.07495094284820192,m,"median left-out error of the linear surface (Paper 1 Section 3.9 test); winter peak (Dec-Apr max, 3+ readings) minus the well's mean peak of winters (2007, 2008, 2009) (2+ of them); 26d_fall_winter_peaks.csv"
 fall_winter_2010_loo_mean_m,,,0.23717857142857135,m,"median left-out error of the network mean; winter peak (Dec-Apr max, 3+ readings) minus the well's mean peak of winters (2007, 2008, 2009) (2+ of them); 26d_fall_winter_peaks.csv"
+fall_first_short_winter_start,,,2009-12-01,date,"first winter (December-April) with a median winter-peak shortfall below -0.1 m: its December; winter peak (Dec-Apr max, 3+ readings) minus the well's mean peak of winters (2007, 2008, 2009) (2+ of them); 26d_fall_winter_peaks.csv"
+fall_first_short_winter_end,,,2010-04-30,date,"the same winter's April; winter peak (Dec-Apr max, 3+ readings) minus the well's mean peak of winters (2007, 2008, 2009) (2+ of them); 26d_fall_winter_peaks.csv"
 fall_winter_2010_lake_rho,,,-0.3748768472906403,,"Spearman, shortfall against distance from the lake; winter peak (Dec-Apr max, 3+ readings) minus the well's mean peak of winters (2007, 2008, 2009) (2+ of them); 26d_fall_winter_peaks.csv"
 fall_winter_2010_lake_p,,,0.04510008397154677,,"its p; winter peak (Dec-Apr max, 3+ readings) minus the well's mean peak of winters (2007, 2008, 2009) (2+ of them); 26d_fall_winter_peaks.csv"
 fall_winter_2011_median_m,,,-0.6466666666666667,m,"median shortfall, all wells; winter peak (Dec-Apr max, 3+ readings) minus the well's mean peak of winters (2007, 2008, 2009) (2+ of them); 26d_fall_winter_peaks.csv"

@@ -505,7 +505,8 @@ def _excluded(rel: str) -> bool:
 # same line the report draws between Methods and Results (D-075).
 # 1.45.0 (D-341 draft): src/utils/publication.py holds the publication year of each of Martin's cited works, so a
 # citation year can be a field. No pipeline script imports it, so editing it re-runs nothing (code_signature).
-CONSTANT_SOURCES = ["src/utils/config.py", "src/utils/pipeline_params.py", "src/utils/publication.py"]
+CONSTANT_SOURCES = ["src/utils/config.py", "src/utils/pipeline_params.py", "src/utils/publication.py",
+                    "src/utils/document_register.py"]   # 2026-11-29: the documents' registered numbers (Martin: "every number should be a field and traceable")
 # A constant is a module-level name beginning with a capital that is assigned a
 # bare number. It used to require ALL CAPS, which silently dropped the wet-slack
 # threshold family — `SD15b = 0.61`, `SD15b_REC`, `SD15b_WINTER` — from the value

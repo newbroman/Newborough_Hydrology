@@ -50,7 +50,7 @@ Outputs:
 ====================================================================================
 """
 
-__version__ = "1.5.0"  # 2026-11-27 (D-349 (8)): the hand-typed CLEARFELL_NAMES (which named LIS1 and missed CEH20) is replaced by the clearfell polygon: a clearfell well is inside data/geo/clearfell.geojson or within config.LANDCOVER_EDGE_M of it; C3f, a land-cover group of the mixed cluster C3, leaves out its edge wells (NW11; WMC3, now group 5), while C4, a single-cover cluster, keeps them; the summary names each clearfell well instead of reading the first row as WMC3. Was "1.4.0"  # 2026-11-27 (D-348): C4 vs C5 becomes C4 vs C3f (group 5, every group-4 and group-5 well, NW11 included); titles, notes and summary text relabelled; C5_* column names kept (C5 = C3f). Was "1.3.1"  # Hollingham (2026) - 2026-10-01. The C4/C5 boundary map no longer asks for
+__version__ = "1.6.0"  # 2026-11-29 (Martin: "it could be argued that C4 is c2 with trees"; "add the C4 sentence to the paper"): c4_neighbour_keys(), c4_centroid_r_C{k}, c4_n_nearest_C{k}, c2_n_nearest_C4. Additive. Was "1.5.0"  # 2026-11-27 (D-349 (8)): the hand-typed CLEARFELL_NAMES (which named LIS1 and missed CEH20) is replaced by the clearfell polygon: a clearfell well is inside data/geo/clearfell.geojson or within config.LANDCOVER_EDGE_M of it; C3f, a land-cover group of the mixed cluster C3, leaves out its edge wells (NW11; WMC3, now group 5), while C4, a single-cover cluster, keeps them; the summary names each clearfell well instead of reading the first row as WMC3. Was "1.4.0"  # 2026-11-27 (D-348): C4 vs C5 becomes C4 vs C3f (group 5, every group-4 and group-5 well, NW11 included); titles, notes and summary text relabelled; C5_* column names kept (C5 = C3f). Was "1.3.1"  # Hollingham (2026) - 2026-10-01. The C4/C5 boundary map no longer asks for
 #     streams.kml (include_streams=True dropped): surface routing is kept only on figures that
 #     compare directly with groundwater flow (D-215; map_utils 1.10.0). Figure only.
 # 1.3.0  # Hollingham (2026) - 2026-09-29. T-96 (batch 2): first report-numbers file,
@@ -117,6 +117,45 @@ from utils.console_utils import (
 from utils.render_utils import render_figure
 
 
+def c4_neighbour_keys(rpt):
+    """1.6.0 (Martin, 2026-11-29: "it could be argued that C4 is c2 with trees ... Do the boundary wells agree?"; then
+    "add the C4 sentence to the paper"): which cluster the Main Forest is nearest, on Script 02's own measure (Pearson r
+    of the reference wells' levels over RECORD_FIT_START onward, the hydrological clusters of 02_cluster_stats).
+    - c4_centroid_r_C{k}: r of C4's mean standardized hydrograph with cluster k's;
+    - c4_n_nearest_C{k}: C4 wells whose nearest other cluster (mean r with that cluster's members) is k;
+    - c2_n_nearest_C4: C2 wells whose nearest other cluster is C4."""
+    from utils.paths import INT_WELLS_REFERENCE, INT_CLUSTER_STATS
+    from utils.config import RECORD_FIT_START
+    W = pd.read_csv(INT_WELLS_REFERENCE, index_col=0, parse_dates=True).apply(pd.to_numeric, errors="coerce")
+    W = W[W.index >= pd.Timestamp(RECORD_FIT_START)].dropna(axis=1, how="all")
+    W.columns = [str(c).lower().replace(" ", "") for c in W.columns]
+    cs = pd.read_csv(INT_CLUSTER_STATS)
+    lab = pd.Series(cs["Hydro_Cluster"].values, index=cs["Match_ID"].astype(str).str.lower().str.replace(" ", "")).reindex(W.columns)
+    C = W.corr()
+    ks = sorted(int(k) for k in lab.dropna().unique())
+    z = W.apply(lambda s: (s - s.mean()) / s.std())
+    cent = pd.DataFrame({k: z[lab.index[lab == k]].mean(axis=1) for k in ks}).corr()
+    note = (f"Pearson r over {RECORD_FIT_START} onward, the reference wells' levels (Script 02's measure); clusters are "
+            "02_cluster_stats Hydro_Cluster")
+    for k in ks:
+        if k != 4:
+            rpt.add(f"c4_centroid_r_C{k}", float(cent.loc[4, k]), unit="",
+                    note=f"r of the C4 and C{k} mean standardized hydrographs; " + note)
+
+    def nearest(w):
+        own = int(lab[w])
+        m = {k: C.loc[w, [v for v in lab.index[lab == k] if v != w]].mean() for k in ks if k != own}
+        return max(m, key=m.get)
+    near4 = [nearest(w) for w in lab.index[lab == 4]]
+    for k in ks:
+        if k != 4:
+            rpt.add(f"c4_n_nearest_C{k}", int(sum(1 for x in near4 if x == k)), unit="wells",
+                    note=f"C4 wells whose nearest other cluster (mean r with its members) is C{k}, of {len(near4)}; " + note)
+    rpt.add("c4_n_wells_neighbour_test", len(near4), unit="wells", note="C4 wells in the neighbour test; " + note)
+    rpt.add("c2_n_nearest_C4", int(sum(1 for w in lab.index[lab == 2] if nearest(w) == 4)), unit="wells",
+            note="C2 wells whose nearest other cluster is C4; " + note)
+
+
 def write_report_numbers(forest, c4):
     """T-96: the forest-zone quantities report9 SS4.4 quotes, stored unrounded (D-035)."""
     rpt = ReportNumbers()
@@ -136,6 +175,7 @@ def write_report_numbers(forest, c4):
                       f"over the n={len(_b1)} C4 wells including NW10"))
     else:
         warn("NW10 not in C4 - nw10_beta1_z_vs_c4 not emitted")
+    c4_neighbour_keys(rpt)
     n_saved = rpt.save(OUT_10C_REPORT)
     saved(f"{OUT_10C_REPORT.name} ({n_saved} rows)")
 

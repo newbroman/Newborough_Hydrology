@@ -11,7 +11,7 @@ Intermediate files (read by downstream scripts) live in OUT_DIR root.
 Final outputs (figures, tables, reports) live in per-script subfolders.
 """
 
-__version__ = "2.10.0"  # 2026-11-30: OUT_25_FALL_* (Script 25, the 2009 fall decomposed), OUT_38_CEH21_22, OUT_40_SEA_LEVEL, OUT_40_STORM_EXCESS, OUT_09E_BASELINE, OUT_09C_BASELINE. Additive. Was "2.9.0"  # 2026-11-28: OUT_26D_TABLE (Paper 1 Table 7). Was "2.8.0"  # 2026-11-27 (D-347 (4) Note): DIR_26D and the OUT_26D_* outputs of Script 26d (spring level against summer minimum). Additive. Was "2.7.0"  # Hollingham (2026) - 2026-11-26. OUT_07_COEFF_CLUSTER_TEST (Script 07 1.10.0, D-347). Additive.
+__version__ = "2.12.0"  # 2026-11-30: OUT_25_FALL_WINDOWS (25_29). Additive. Was "2.11.0"  # 2026-11-30: OUT_25_DISTANCE_BANDS_SPRING (25_17c). Additive. Was "2.10.0"  # 2026-11-30: OUT_25_FALL_* (Script 25, the 2009 fall decomposed), OUT_38_CEH21_22, OUT_40_SEA_LEVEL, OUT_40_STORM_EXCESS, OUT_09E_BASELINE, OUT_09C_BASELINE. Additive. Was "2.9.0"  # 2026-11-28: OUT_26D_TABLE (Paper 1 Table 7). Was "2.8.0"  # 2026-11-27 (D-347 (4) Note): DIR_26D and the OUT_26D_* outputs of Script 26d (spring level against summer minimum). Additive. Was "2.7.0"  # Hollingham (2026) - 2026-11-26. OUT_07_COEFF_CLUSTER_TEST (Script 07 1.10.0, D-347). Additive.
 # 2.6.0  # Hollingham (2026) - 2026-11-26. OUT_10A_CTRL_STEP_2014 (Script 10a 1.28.0). Additive.
 # 2.5.0  # Hollingham (2026) - 2026-11-25 (latest). DATA_TIDES_BARMOUTH and DATA_WAVES_ERA5 (Script 40
 #   1.11.0). Additive.
@@ -1334,6 +1334,7 @@ OUT_25_DELTA0_LOO_FIG                   = DIR_25 / "25_16_delta0_leave_one_out.p
 # Paper C (Martin 2026-11-25): the decline split by distance from the shore, the before/after-2011 test of the
 # headline specification, and the breach tests (step vs trend per well; drainage change about the step).
 OUT_25_DISTANCE_BANDS                   = DIR_25 / "25_17_distance_band_decomposition.csv"
+OUT_25_DISTANCE_BANDS_SPRING            = DIR_25 / "25_17c_distance_band_decomposition_spring.csv"  # 2026-11-30: the mean spring level
 OUT_25_DISTANCE_BAND_WELLS              = DIR_25 / "25_17b_distance_band_wells.csv"
 OUT_25_DISTANCE_BAND_SERIES             = DIR_25 / "25_18_distance_band_series.csv"
 OUT_25_DISTANCE_BAND_FIG                = DIR_25 / "25_19_distance_bands.png"
@@ -1346,6 +1347,7 @@ OUT_25_FALL_RESIDUAL                    = DIR_25 / "25_25_fall_residual_monthly.
 OUT_25_FALL_MEMORY_COVARIATE            = DIR_25 / "25_26_memory_covariate_fit.csv"      # the headline panel fit with a per-well memory covariate
 OUT_25_SCRAPE_FREE_SPLIT                = DIR_25 / "25_27_post2011_without_scrape_wells.csv"  # D-344's test in the pipeline
 OUT_25_FALL_FIG                         = DIR_25 / "25_28_fall_excess_and_timing.png"     # Paper C Figures 3-4
+OUT_25_FALL_WINDOWS                     = DIR_25 / "25_29_fall_window_sensitivity.csv"   # 2026-11-30: the fall on other windows, incl. all wells wet
 
 
 # --- Script 39: SSM hindcast against the 1989-96 CCW record (standalone) -------

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_C/PaperC_v1_3.odt — do not edit. source-sha256=dc12d4109f3da843 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_C/PaperC_v1_4.odt — do not edit. source-sha256=fe0721d13186ac97 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 The 2009 fall of a dune water table: a wet period draining and a near-shore excess in a 21-year dipwell record
@@ -13,13 +13,13 @@ M. Hollingham
 
 **Study focus:** The water table fell across the warren in 2009--10, and fell most near the shore. We ask how much of that fall was the aquifer draining a wet period at each well's own rate, and how much was not. Each well's state-space model, fitted on the years after the fall, is run forward over it on the observed weather. What the models cannot reproduce is set against distance from the shore, against shorelines digitized for 2006--2026, and against wind, tide-gauge and wave records.
 
-**New hydrological insights for the region:** Weather acting through each well's own drainage rate reproduces 49% of the fall in the summer minimum between 2005--08 and 2010--13, and the order in which wells fell. The rest was a high stand in 2005--08 that the wells' own models cannot reproduce. It was about 0.4 m at the shoreline and faded over about 2 km, following distance from the shore and not the wells' drainage rates. It drained at nearly the same time everywhere, which rules out a drawdown spreading inland from the retreating shore. It was not a storm, high-sea or clay-layer effect. Where the nearest shore built seaward in 2006--09 and then retreated, the excess tended to be largest, but distance alone explains that as well. After 2011 the coastal signal cannot be separated from the dune scrapes of April 2015.
+**New hydrological insights for the region:** Weather acting through each well's own drainage rate reproduces the order in which wells fell, and part of the fall; how large a part depends on the years compared and on whether the fall is measured in the summer minimum or the mean spring level. The rest, on every comparison, was a high stand in 2005--08 that the wells' own models cannot reproduce. It was about 0.4 m at the shoreline and faded over about 2 km, following distance from the shore and not the wells' drainage rates. It drained at nearly the same time everywhere, which rules out a drawdown spreading inland from the retreating shore. It was not a storm, high-sea or clay-layer effect. Where the nearest shore built seaward in 2006--09 and then retreated, the excess tended to be largest, but distance alone explains that as well. After 2011 the coastal signal cannot be separated from the dune scrapes of April 2015.
 
 **Highlights**
 
--   The 2009--10 fall was about half a wet-period surplus draining at each well's own rate.
--   Each well's own model, fitted after the fall, reproduces that half and the order wells fell in.
--   The other half was a near-shore high stand that faded over about 2 km and drained everywhere at once.
+-   Part of the 2009--10 fall was a wet-period surplus draining at each well's own rate.
+-   The near-shore part of the fall is found on every comparison window and both measures; the drained part's size is not.
+-   The rest was a near-shore high stand that faded over about 2 km and drained everywhere at once.
 -   Its timing rules out a drawdown spreading inland from the retreating shore; storms and sea level do not explain it.
 -   Climate acts the same at every distance from the shore; the near-shore excess did not.
 
@@ -35,7 +35,7 @@ Models fitted to observation-well records are an established way of separating c
 
 # []{#anchor}2. Study site
 
-Newborough Warren is a coastal sand body on the south-west coast of Anglesey, bounded by the Menai Strait to the south-east and Caernarfon Bay to the west. The back dunes carry a mature Corsican pine plantation; the open dune to the east holds the dune slacks and the lake Llyn Rhos-Ddu. The groundwater body is unconfined dune sand over glacial till and bedrock, with a bedrock ridge rising above 20 m in the north. The site is a National Nature Reserve and part of a Special Area of Conservation; Ranwell (1959) described its slacks and their seasonal water table.
+Newborough Warren is a coastal sand body on the south-west coast of Anglesey, bounded by the Menai Strait to the south-east and Caernarfon Bay to the west. A mature Corsican pine plantation runs parallel to the coast along the ridge and reaches the shore; the open dune to the east holds the dune slacks and the lake Llyn Rhos-Ddu. The groundwater body is unconfined dune sand over glacial till and bedrock, with a bedrock ridge rising above 20 m in the north. The site is a National Nature Reserve and part of a Special Area of Conservation; Ranwell (1959) described its slacks and their seasonal water table.
 
 The Caernarfon Bay shoreline is the only eroding boundary considered. Retreat along it is not uniform: Pye and Blott (2024) record progradation in the north and chronic retreat at the southern frontage. The wells are grouped here by distance from that shoreline (Figure 1), not by cluster: 0--300, 300--600, 600--900, 900--1300 and beyond 1300 m.
 
@@ -45,7 +45,7 @@ The Caernarfon Bay shoreline is the only eroding boundary considered. Retreat al
 
 Monthly water-table levels span March 2005 to February 2026; their preparation is that of Hollingham (2026a). Wells in the 2017 clearfell zone and the 2015 scrape are excluded from the coastal fits because they carry a management forcing (Hollingham, 2026b). Every quantity is indexed by *d*, the distance from a well to the eroding Caernarfon Bay high-water mark.
 
-The fall is measured on the summer minimum, the lowest reading of April to September: its mean over 2005--08 minus its mean over 2010--13, for wells read in at least two summers of each period (27 wells).
+The fall is measured two ways, and both are reported. The mean spring level is the mean of the readings dated March to May, used only where all three are read (van Willegen et al., 2025); it is complete wherever it is reported. The summer minimum is the lowest reading of April to September; it is missing where a summer month goes unread, and it is the level the slack vegetation meets at its driest (Curreli et al., 2013). Where a well runs dry its summer minimum records only the bottom of the pipe, which lies above the water table. Of the 14 summer-minimum wells that ran dry in a summer of 2005--13, 12 ran dry after the fall, 11 of them for the first time (12 wells in 2011, 8 in 2012), so their later summer minima read too high and the summer-minimum fall is a lower bound. Leaving those wells out would remove the wells that fell furthest, so they are kept on both measures. Instead the fall is also measured on windows in which no well, or only one, was dry (Section 4.1). For each, the fall is its mean over 2005--08 minus its mean over 2010--13, for wells with at least two complete years in each period (23 wells for the spring level, 27 for the summer minimum).
 
 ## []{#anchor}3.2 What weather and each well's drainage alone would have done
 
@@ -81,35 +81,52 @@ The panel regression (Section 3.3) is fitted over the whole record and on the ye
 
 ## []{#anchor}4.1 The fall, and what weather and drainage reproduce
 
-Between 2005--08 and 2010--13 the summer minimum fell 0.39 m on average (Table 1). Run forward on the weather, the wells' own models reproduce 0.19 m of it (49%; per well, median 49%). They also reproduce the order in which wells fell (Spearman ρ 0.66 without the two ridge wells). The slowest-draining wells, the small-β₃ wells of the western sand and the forest, fell most; wells held near a fixed outlet at the lake edge fell least.
+Between 2005--08 and 2010--13 the mean spring level fell 0.40 m on average, and the summer minimum 0.39 m (Table 1). Run forward on the weather, the wells' own models reproduce, on these windows, 55% of the summer-minimum fall (per well, median 50%) but only 24% of the spring fall (median 24%), the two ridge wells left out of both. In both they reproduce the order in which wells fell (Spearman ρ 0.66 for the summer minimum, 0.57 for the spring level). The slowest-draining wells, the small-β₃ wells of the western sand and the forest, fell most; wells held near a fixed outlet at the lake edge fell least. The two measures differ because the excess the models cannot hold up sat mostly in the winter and spring high stand: the summer minimum, reached after months of drainage, is closer to what each well's drainage rate sets. The summer-minimum fall is also understated where wells ran dry after the fall, which raises the share the models reproduce on that measure.
 
 The models fit their own years well (median R² of level 0.79 over 2018--26) and reproduce the levels of 2010--13 almost without bias (mean +0.04 m). Before 2009 they sit below the observations: the wells stood higher in 2005--08 than their own drainage allows (mean −0.19 m).
 
-**Table 1.** The fall in the summer minimum, 2005--08 to 2010--13, by distance from the shore (m; positive = fell). Simulated: each well's own model run forward on the weather. Bias: simulated minus observed level over 2005--08.
+**Table 1.** The fall, 2005--08 to 2010--13, by distance from the shore, in the mean spring level and in the summer minimum (m; positive = fell). Simulated: each well's own model run forward on the weather. Unexplained: observed minus simulated.
 
-  --------------- ---- ------ ------ ------ -------
-  0--300 m        2    0.55   0.21   0.34   −0.46
-  300--600 m      6    0.52   0.30   0.22   −0.29
-  600--900 m      4    0.38   0.12   0.26   −0.12
-  900--1300 m     4    0.40   0.27   0.12   −0.12
-  beyond 1300 m   11   0.28   0.12   0.17   −0.08
-  --------------- ---- ------ ------ ------ -------
+  --------------- --- ------ ------ ------ ---- ------ ------ ------
+  0--300 m        2   0.54   0.10   0.44   2    0.55   0.21   0.34
+  300--600 m      4   0.55   0.17   0.38   6    0.52   0.30   0.22
+  600--900 m      4   0.40   0.02   0.38   4    0.38   0.12   0.26
+  900--1300 m     4   0.49   0.14   0.35   4    0.40   0.27   0.12
+  beyond 1300 m   9   0.25   0.00   0.25   11   0.28   0.12   0.17
+  --------------- --- ------ ------ ------ ---- ------ ------ ------
+
+The share the models reproduce is not a stable quantity (Table 2). The summers in which every well held water were 2006--08 before the fall and only 2010 after it (1 well was dry in 2013). Compared on those summers, the models reproduce 77% of the summer-minimum fall and 6% of the spring fall; with 2013 or 2014 in the later window the models' spring level ends higher than it began, and most of the observed spring fall goes with it. Those windows are chosen by the weather, since the wells stayed wet in the less dry summers, and 2010 sits on the median half-way date of the fall (Section 4.3), so no one of them is the right one. What does not change is the coastal part: on every window and both measures the unexplained fall is 0.18--0.47 m at the shoreline and declines with distance (p ≤ 0.03).
+
+**Table 2.** The fall measured on other comparison windows (m; positive = fell; degenerate wells out). All wet: the summers in which no summer-minimum well was dry; all wet but one: at most one well dry, its dry summer left out. Unexplained at the shore and per km: observed minus simulated, regressed on distance from the shore.
+
+  ---------------------------------------- -------------- ---- ------ ------- ------ ------- -------
+  2005--08 v 2010--13                      spring level   21   0.39   0.09    0.47   −0.16   0.001
+  2005--08 v 2010--13                      summer min.    25   0.36   0.20    0.30   −0.13   0.004
+  all wet: 2006--08 v 2010                 spring level   21   0.25   0.01    0.40   −0.15   0.005
+  all wet: 2006--08 v 2010                 summer min.    25   0.26   0.20    0.18   −0.11   0.009
+  all wet but one: 2006--08 v 2010, 2013   spring level   21   0.16   −0.10   0.41   −0.14   0.005
+  all wet but one: 2006--08 v 2010, 2013   summer min.    25   0.26   0.20    0.22   −0.16   0.000
+  2006--08 v 2013--14                      spring level   21   0.00   −0.24   0.36   −0.11   0.032
+  2006--08 v 2013--14                      summer min.    25   0.29   0.15    0.30   −0.16   0.000
+  2006--08 v 2010, 2013--14                spring level   21   0.09   −0.15   0.38   −0.13   0.007
+  2006--08 v 2010, 2013--14                summer min.    25   0.28   0.17    0.26   −0.14   0.000
+  ---------------------------------------- -------------- ---- ------ ------- ------ ------- -------
 
 ## []{#anchor}4.2 The part they do not reproduce is coastal
 
-The unexplained fall declines with distance from the shore: 0.30 m at the shoreline, less 0.12 m per km (p = 0.006, 25 wells). β₃ adds nothing once distance is included (p = 0.40).
+On both measures the unexplained fall declines with distance from the shore. In the mean spring level it is 0.47 m at the shoreline, less 0.16 m per km (p = 0.001, 21 wells); in the summer minimum 0.30 m, less 0.12 m per km (p = 0.006, 25 wells). β₃ adds nothing once distance is included (p = 0.12 and 0.40).
 
-The early excess is sharper (Figure 3a). It is about 0.41 m at the shoreline and falls 0.17 m per km inland (Spearman ρ −0.74 with distance, p \< 0.001). β₃ again adds nothing (p = 0.94). The nearest well, CEH3, drains fast and has the largest excess, the opposite of what slow drainage would give.
+The early excess is sharper (Figure 2a). It is about 0.41 m at the shoreline and falls 0.17 m per km inland (Spearman ρ −0.74 with distance, p \< 0.001). β₃ again adds nothing (p = 0.94). The nearest well, CEH3, drains fast and has the largest excess, the opposite of what slow drainage would give.
 
 The coastal gradient survives a climate term with each well's own drainage rate. With the common water balance, the forest-free fit gives δ₀ = −31.3 mm/yr; with each well's own model response in its place, −28.9 ± 1.4 mm/yr, and with the water balance decaying at each well's own β₃, −27.5 mm/yr. The residual sum of squares falls from 590 to 290 m².
 
 ## []{#anchor}4.3 The excess drained everywhere at once
 
-The residual reached its half-way point, in decimal years, between 2008.6 and 2011.2 at every well, with a median of 2010.0 (Figure 3b; 20 wells). The date drifts by 0.5 years per km inland (p = 0.17). A front propagating inland would arrive about 1.4 years later at 500 m and 4.6 years later at 900 m. After 2011 it is the wells nearest the shore that keep falling against their own models (Spearman ρ 0.53 between distance and the 2011--19 residual slope; within 600 m, −13 to −30 mm/yr), not the inland wells a propagating front would still be reaching.
+The residual reached its half-way point, in decimal years, between 2008.6 and 2011.2 at every well, with a median of 2010.0 (Figure 2b; 20 wells). The date drifts by 0.5 years per km inland (p = 0.17). A front propagating inland would arrive about 1.4 years later at 500 m and 4.6 years later at 900 m. After 2011 it is the wells nearest the shore that keep falling against their own models (Spearman ρ 0.53 between distance and the 2011--19 residual slope; within 600 m, −13 to −30 mm/yr), not the inland wells a propagating front would still be reaching.
 
 ## []{#anchor}4.4 Not storms, not the sea, not the clay, not the ridge
 
-**Storms and waves.** Across 18 winters, the change in the near-shore excess shows no relation to onshore gale days (ρ 0.25), severe gales (ρ 0.10), the largest surge (ρ 0.01) or the largest wave height (ρ 0.09). Gale days at high water come closest (ρ 0.41, p = 0.09). The excess grew most in winter 2005/06 (+0.22 m), a quiet winter, and in 2006/07 (+0.16 m), the stormiest of the record (Figure 4).
+**Storms and waves.** Across 18 winters, the change in the near-shore excess shows no relation to onshore gale days (ρ 0.25), severe gales (ρ 0.10), the largest surge (ρ 0.01) or the largest wave height (ρ 0.09). Gale days at high water come closest (ρ 0.41, p = 0.09). The excess grew most in winter 2005/06 (+0.22 m), a quiet winter, and in 2006/07 (+0.16 m), the stormiest of the record (Figure 3).
 
 **Sea level.** Holyhead's annual mean level was 3.26--3.31 m in 2005--08 and 3.28--3.40 m after. The sea was not high when the excess was.
 
@@ -125,25 +142,25 @@ Along the whole frontage the shoreline moved little between 2006 and 2009 (1.0 m
 
 Over the whole record the water table at 150 m from the shoreline deepens 26.4 mm/yr faster than far inland (95% CI 19.5 to 33.2), with a reach of 902 m; across fitting windows the reach runs from 455 to 904 m. That rate is dominated by the fall. Fitted from 2012, the rate at 150 m is −13.6 ± 2.6 mm/yr with a reach of 524 m. Without the 10 wells within 200 m of the April 2015 scrapes it is −4.0 ± 4.8 mm/yr, indistinguishable from zero. After 2011 the coastal signal cannot be separated from the scrapes.
 
-**Table 2.** The summer-minimum decline by distance from the shore (balanced annual mean, mm/yr) and the part the whole-record coastal term accounts for. The decline in each band is the slope of one line fitted through the yearly averages of the band's wells; the coastal part is the fitted coastal line read at each well's distance and averaged over the band.
+**Table 3.** The decline by distance from the shore over the whole record (balanced annual mean, mm/yr), in the mean spring level and in the summer minimum, and the coastal term of the whole-record fit. The decline in each band is the slope of one line fitted through the yearly averages of the band's wells; the coastal term is the fitted coastal line read at each well's distance and averaged over the band.
 
-  --------------- ---- ------- ------- ------
-  0--300 m        6    −28.3   −24.2   −4.1
-  300--600 m      11   −22.5   −16.4   −6.1
-  600--900 m      8    −3.5    −3.2    −0.3
-  900--1300 m     6    −7.3    0.0     −7.3
-  beyond 1300 m   38   −4.1    0.0     −4.1
-  --------------- ---- ------- ------- ------
+  --------------- ---- ------- ---- ------- -------
+  0--300 m        6    −18.4   6    −28.3   −24.2
+  300--600 m      11   −16.3   11   −22.5   −16.4
+  600--900 m      8    6.2     8    −3.5    −3.2
+  900--1300 m     6    5.6     6    −7.3    0.0
+  beyond 1300 m   38   9.3     38   −4.1    0.0
+  --------------- ---- ------- ---- ------- -------
 
 ## []{#anchor}4.7 The two nearest open-dune wells
 
-Along the CEH22--NW4 transect the spring coast-to-inland difference deepened 27.8 mm/yr over 2010--2023 (95% CI 19.3 to 36.1; Figure 5). Against the six inland open-dune wells, CEH22 falls 34.4 ± 5.3 mm/yr, and 27.5 ± 5.4 mm/yr once each well's own model is removed. CEH21 falls 20.5 ± 8.3 mm/yr, and 13.8 ± 9.5 mm/yr on the model residuals. Neither has a step in winter 2014/15: BIC prefers no step in 7 of 8 fits. The shore at the transects nearest CEH22 retreated 1.8 m/yr in 2009--17 and 5.8 m/yr in 2021--26; CEH22's decline did not change after 2021 (+8.9 ± 21.6 mm/yr). Both wells lie within 200 m of an April 2015 scrape.
+Along the CEH22--NW4 transect the spring coast-to-inland difference deepened 27.8 mm/yr over 2010--2023 (95% CI 19.3 to 36.1; Figure 4). Against the six inland open-dune wells, CEH22 falls 34.4 ± 5.3 mm/yr, and 27.5 ± 5.4 mm/yr once each well's own model is removed. CEH21 falls 20.5 ± 8.3 mm/yr, and 13.8 ± 9.5 mm/yr on the model residuals. Neither has a step in winter 2014/15: BIC prefers no step in 7 of 8 fits. The shore at the transects nearest CEH22 retreated 1.8 m/yr in 2009--17 and 5.8 m/yr in 2021--26; CEH22's decline did not change after 2021 (+8.9 ± 21.6 mm/yr). Both wells lie within 200 m of an April 2015 scrape.
 
 # []{#anchor}5. Discussion
 
-## []{#anchor}5.1 Two halves of one fall
+## []{#anchor}5.1 Two parts of one fall
 
-The 2009--10 fall was not one process. About half was the aquifer draining a wet period at each well's own rate: the order in which wells fell is the order of their drainage rates, and models fitted after the fall reproduce it. Groundwater droughts propagate and persist according to aquifer storage in the same way (Bloomfield et al., 2015; Van Loon and Laaha, 2015). The other half was a near-shore high stand that the same models cannot hold up, which collapsed at about the same time across the network.
+The 2009--10 fall was not one process. Part of it was the aquifer draining a wet period at each well's own rate. How large that part was depends on which years are compared and on the measure, from little of the spring fall to most of the summer-minimum fall (Table 2), so this record does not fix it. In every comparison, the order in which wells fell is the order of their drainage rates, and models fitted after the fall reproduce it. Groundwater droughts propagate and persist according to aquifer storage in the same way (Bloomfield et al., 2015; Van Loon and Laaha, 2015). The rest was a near-shore high stand that the same models cannot hold up, which collapsed at about the same time across the network; it is found on every window and both measures.
 
 ## []{#anchor}5.2 What the near-shore excess was
 
@@ -173,7 +190,7 @@ Few wells lie within 300 m of the shore. Two ridge wells cannot be judged by the
 
 # []{#anchor}6. Conclusions
 
-1.  The water-table fall of 2009--10 at Newborough Warren was about half a wet-period surplus draining at each well's own rate, and half a near-shore excess that collapsed.
+1.  Part of the water-table fall of 2009--10 at Newborough Warren was a wet-period surplus draining at each well's own rate. Its size depends on the years compared and on the measure, and this record does not fix it. The rest, on every comparison, was a near-shore excess that collapsed.
 2.  The near-shore excess faded over about 2 km from the shore. It followed distance from the shore and not the wells' drainage rates.
 3.  It drained at nearly the same time everywhere. It was not a drawdown spreading inland from the retreating shore, and not storms, sea level, the clay exposure or the ridge.
 4.  It was largest where the nearest shore built seaward in 2006--09 and then retreated, but distance accounts for that too; whether the shore or a near-shore response to wet years held it up is left open.
@@ -185,21 +202,17 @@ Few wells lie within 300 m of the shore. Two ridge wells cannot be judged by the
 
 **Figure 1.** The shore-normal transects and the digitized coastlines of 2006, 2009, 2017, 2021 and 2026 along the Caernarfon Bay frontage. (Source: 40_08_transect_map.png.)
 
-![](Pictures/1.png){width="6.3in" height="7.986534334763948in"}
+![](Pictures/1.png){width="6.3in" height="2.471512560128274in"}
 
-**Figure 2.** The summer minimum by distance from the shore, 2005--2025, with the whole-record coastal term. (Source: 25_19_distance_bands.png.)
+**Figure 2.** (a) The early excess of each well (its 2006--08 residual against its own model, less its 2012--23 residual) against distance from the shore, coloured by β₃, with the fitted line. (b) The half-way date of each well's residual against distance, with the delays a boundary propagating inland would show (dashed). (Source: 25_28_fall_excess_and_timing.png.)
 
-![](Pictures/2.png){width="6.3in" height="2.471512560128274in"}
+![](Pictures/2.png){width="6.3in" height="2.9913183279742763in"}
 
-**Figure 3.** (a) The early excess of each well (its 2006--08 residual against its own model, less its 2012--23 residual) against distance from the shore, coloured by β₃, with the fitted line. (b) The half-way date of each well's residual against distance, with the delays a boundary propagating inland would show (dashed). (Source: 25_28_fall_excess_and_timing.png.)
+**Figure 3.** Onshore gale days, surges and wave heights per winter at Valley, Holyhead and the ERA5 frontage point. (Source: 40_11_storm_winters.png.)
 
-![](Pictures/3.png){width="6.3in" height="2.9913183279742763in"}
+![](Pictures/3.jpg){width="5.9in" height="3.659012875536481in"}
 
-**Figure 4.** Onshore gale days, surges and wave heights per winter at Valley, Holyhead and the ERA5 frontage point. (Source: 40_11_storm_winters.png.)
-
-![](Pictures/4.jpg){width="5.9in" height="3.659012875536481in"}
-
-**Figure 5.** The spring coast-to-inland head difference (CEH22 minus NW4) against year, with its AR(1)-corrected trend. (Source: 38_coast_inland_difference.jpg.)
+**Figure 4.** The spring coast-to-inland head difference (CEH22 minus NW4) against year, with its AR(1)-corrected trend. (Source: 38_coast_inland_difference.jpg.)
 
 # []{#anchor}Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
 
@@ -244,6 +257,8 @@ Shapoori, V., Peterson, T.J., Western, A.W. and Costelloe, J.F. (2015) Decomposi
 Townley, L.R. (1995) The response of aquifers to periodic forcing. *Advances in Water Resources* 18(3), 125--146. doi:10.1016/0309-1708(95)00008-7
 
 Van Loon, A.F. (2015) Hydrological drought explained. *WIREs Water* 2, 359--392. doi:10.1002/wat2.1085
+
+van Willegen, L., Wallace, H., Curreli, A., Dwyer, C., Ratcliffe, J., Jones, D.L., Williams, G., Hollingham, M. and Jones, L. (2025) Five-year carry-over effects in dune slack vegetation response to hydrology. *Ecological Indicators* 170, 113016. doi:10.1016/j.ecolind.2024.113016
 
 Van Loon, A.F. and Laaha, G. (2015) Hydrological drought severity explained by climate and catchment characteristics. *Journal of Hydrology* 526, 3--14. doi:10.1016/j.jhydrol.2014.10.059
 

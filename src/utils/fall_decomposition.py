@@ -6,9 +6,10 @@ one) is fitted on the years AFTER the fall and run open-loop from the well's fir
 The simulated fall is weather plus that well's memory; observed minus simulated is what neither explains.
 
 Quantities, each per well:
-  fall           mean summer minimum (Apr-Sep, hydrological year) over FALL_EARLY_YEARS minus over FALL_LATE_YEARS (m,
-                 positive = fell); FALL_MIN_SUMMERS summers required on each side.
-  sim_fall       the same from the free run, on the summers the well was read.
+  fall           mean spring level (MSL: MSL_SPRING_MONTHS, all MSL_MIN_MONTHS_PER_SPRING months read; D-189) over
+                 FALL_EARLY_YEARS minus over FALL_LATE_YEARS (m, positive = fell); FALL_MIN_SPRINGS complete springs on
+                 each side. 1.2.0: was the April-September minimum, which a dry or unread month leaves incomplete.
+  sim_fall       the same from the free run, on the springs the well was read.
   early_excess   mean (observed - free run) over TWO_STORE_EARLY_YEARS minus over E8E_LATER_YEARS: E13's "2006-08
                  excess" (Script 50e, D-273) per well.
   t_half         first month after FALL_HALF_SEARCH[0] at which the FALL_HALF_SMOOTH-month centred mean of the residual
@@ -26,7 +27,7 @@ Hollingham (2026) — 1.0.0 — 2026-11-30 (Paper C replacement; chat '2009 fall
 """
 from __future__ import annotations
 
-__version__ = "1.1.0"  # 2026-11-30: local_shore() - the early excess against the behaviour of the nearest shore (Script 40 normals). Was "1.0.0"
+__version__ = "1.4.0"  # 2026-11-30 (Martin: "shorten the comparison window to only where all wells have water in them during the summer"): window_sensitivity() - the fall on FALL_SENSITIVITY_WINDOWS and on the derived all-wet windows, both measures (25_29; keys fall_win_*), and the dry-summer counts per year (fall_dry_summer_wells_*). Was "1.3.0"  # 2026-11-30 (Martin: "I think we need to present both, which is more honest"): the fall on the mean spring level (fall_*) AND on the summer minimum (fall_smin_*), each on its own complete wells; the excess, timing and shore tests are unchanged. Was "1.2.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall and its simulation are on the mean spring level, observed springs 3-of-3, the free run read on the same years. Was "1.1.0"  # 2026-11-30: local_shore() - the early excess against the behaviour of the nearest shore (Script 40 normals). Was "1.0.0"
 
 import numpy as np
 import pandas as pd
@@ -37,11 +38,13 @@ from utils import paths
 from utils.model_utils import fit_ssm, dry_bounds
 from utils.config import (DRAINAGE_DATUM, HEADLINE_LAG, LCSC_DATA_LIMIT, RECORD_FIT_START, SSM_MIN_OBS,
                           TWO_STORE_EARLY_YEARS, E8E_LATER_YEARS,
-                          FALL_EARLY_YEARS, FALL_LATE_YEARS, FALL_MIN_SUMMERS, FALL_INIT_LAST, FALL_SUMMER_MONTHS,
+                          FALL_EARLY_YEARS, FALL_LATE_YEARS, FALL_MIN_SPRINGS, FALL_MIN_SUMMERS, FALL_SUMMER_MONTHS, FALL_INIT_LAST,
+                          MSL_SPRING_MONTHS, MSL_MIN_MONTHS_PER_SPRING,
                           FALL_DEGENERATE_R2, FALL_HALF_SEARCH, FALL_HALF_SMOOTH, FALL_HALF_MIN_DROP_M,
                           FALL_EXCESS_EARLY_FOR_HALF, FALL_EXCESS_LATE_FOR_HALF, FALL_POST_WINDOW,
                           FALL_HEAD_WINDOW, FALL_RIDGE_FED_M, FALL_GRID_M, FALL_NEAR_MAX_M, FALL_FAR_MIN_M,
-                          FALL_DIFFUSION_DELAY_YR)
+                          FALL_DIFFUSION_DELAY_YR, FALL_SENSITIVITY_WINDOWS, FALL_WET_SEARCH_EARLY,
+                          FALL_WET_SEARCH_LATE, FALL_DRY_COUNT_YEARS, FALL_WIN_MIN_EARLY, FALL_WIN_MIN_LATE)
 
 
 def _monthly(df: pd.DataFrame) -> pd.DataFrame:
@@ -65,10 +68,20 @@ def climate_frame() -> pd.DataFrame:
 
 
 def summer_min(s: pd.Series) -> pd.Series:
-    """Annual minimum over FALL_SUMMER_MONTHS, calendar year (the months lie in one year)."""
+    """Annual minimum over FALL_SUMMER_MONTHS (calendar year). 1.3.0: reported beside the spring level; it is
+    understated where a well ran dry and missing where a summer month went unread."""
     x = s.dropna()
     x = x[x.index.month.isin(FALL_SUMMER_MONTHS)]
     return x.groupby(x.index.year).min()
+
+
+def spring_level(s: pd.Series) -> pd.Series:
+    """The mean spring level per calendar year: the mean over MSL_SPRING_MONTHS, only for years with all
+    MSL_MIN_MONTHS_PER_SPRING of them read (the strict 3-of-3 rule of Scripts 25 and 26)."""
+    x = s.dropna()
+    x = x[x.index.month.isin(MSL_SPRING_MONTHS)]
+    g = x.groupby(x.index.year)
+    return g.mean()[g.count() >= MSL_MIN_MONTHS_PER_SPRING]
 
 
 def model_b(wells: pd.DataFrame, climate: pd.DataFrame, well: str):
@@ -165,6 +178,9 @@ def ridge_fed(G: pd.DataFrame, ridge_contour_m: float) -> pd.DataFrame:
     return out
 
 
+LAST_SIMS: dict = {}  # 1.4.0: each well's free run from the last decompose(), for window_sensitivity()
+
+
 def decompose(dist: pd.DataFrame, s25_ridge_distances=None, clay_geom=None, ridge_contour_m: float = 20.0):
     """Per-well table and the monthly residual frame. `dist` has index well and columns E, N, dist_coast_m."""
     W = wells_frame()
@@ -172,13 +188,19 @@ def decompose(dist: pd.DataFrame, s25_ridge_distances=None, clay_geom=None, ridg
     end = W.index.max()
     smo_all = {}
     rows, resid, sims = [], {}, {}
+    LAST_SIMS.clear()
     for w in W.columns:
         if w not in dist.index:
             continue
         s = W[w].dropna()
-        smo = summer_min(s)
+        smo = spring_level(s)
         e, l = smo.loc[FALL_EARLY_YEARS[0]:FALL_EARLY_YEARS[1]], smo.loc[FALL_LATE_YEARS[0]:FALL_LATE_YEARS[1]]
-        if len(e) < FALL_MIN_SUMMERS or len(l) < FALL_MIN_SUMMERS:
+        ok_msl = len(e) >= FALL_MIN_SPRINGS and len(l) >= FALL_MIN_SPRINGS
+        # 1.3.0 (Martin: "present both, which is more honest"): the summer minimum beside the spring level
+        smn = summer_min(s)
+        es, ls = smn.loc[FALL_EARLY_YEARS[0]:FALL_EARLY_YEARS[1]], smn.loc[FALL_LATE_YEARS[0]:FALL_LATE_YEARS[1]]
+        ok_smin = len(es) >= FALL_MIN_SUMMERS and len(ls) >= FALL_MIN_SUMMERS
+        if not (ok_msl or ok_smin):
             continue
         s0 = s.loc[:FALL_INIT_LAST]
         if s0.empty:
@@ -187,9 +209,11 @@ def decompose(dist: pd.DataFrame, s25_ridge_distances=None, clay_geom=None, ridg
         if fit is None:
             continue
         h = free_run(s0.iloc[0], s0.index[0], fit, C, end)
-        sms = summer_min(h).reindex(smo.index)
+        sms = spring_level(h).reindex(smo.index)
+        smm = summer_min(h).reindex(smn.index)
         r = (s - h.reindex(s.index)).dropna()
         resid[w], sims[w] = r, h
+        LAST_SIMS[w] = h
         fit_win = s.index[-LCSC_DATA_LIMIT:] if len(s) >= LCSC_DATA_LIMIT else s.index
         ea, la = r.loc[str(TWO_STORE_EARLY_YEARS[0]):str(TWO_STORE_EARLY_YEARS[1])], r.loc[str(E8E_LATER_YEARS[0]):str(E8E_LATER_YEARS[1])]
         sm12 = r.rolling(FALL_HALF_SMOOTH, center=True, min_periods=int(0.67 * FALL_HALF_SMOOTH)).mean()
@@ -206,9 +230,12 @@ def decompose(dist: pd.DataFrame, s25_ridge_distances=None, clay_geom=None, ridg
             "beta_1": fit["beta_1_recharge"], "beta_2": fit["beta_2_atmospheric_draw"],
             "beta_3": fit["beta_3_drainage"], "alpha": fit.get("alpha", np.nan), "R2_fit": fit["R2"],
             "r2_level_fit_window": _r2(s.reindex(fit_win), h.reindex(fit_win)),
-            "obs_fall_m": float(e.mean() - l.mean()),
+            "obs_fall_m": float(e.mean() - l.mean()) if ok_msl else np.nan,
             "sim_fall_m": float(sms.loc[FALL_EARLY_YEARS[0]:FALL_EARLY_YEARS[1]].mean()
-                                - sms.loc[FALL_LATE_YEARS[0]:FALL_LATE_YEARS[1]].mean()),
+                                - sms.loc[FALL_LATE_YEARS[0]:FALL_LATE_YEARS[1]].mean()) if ok_msl else np.nan,
+            "smin_obs_fall_m": float(es.mean() - ls.mean()) if ok_smin else np.nan,
+            "smin_sim_fall_m": float(smm.loc[FALL_EARLY_YEARS[0]:FALL_EARLY_YEARS[1]].mean()
+                                     - smm.loc[FALL_LATE_YEARS[0]:FALL_LATE_YEARS[1]].mean()) if ok_smin else np.nan,
             "bias_early_m": float((h - s).loc[str(FALL_EARLY_YEARS[0]):str(FALL_EARLY_YEARS[1])].mean()),
             "bias_late_m": float((h - s).loc[str(FALL_LATE_YEARS[0]):str(FALL_LATE_YEARS[1])].mean()),
             "early_excess_m": float(ea.mean() - la.mean()) if len(ea) >= 12 else np.nan,
@@ -218,6 +245,7 @@ def decompose(dist: pd.DataFrame, s25_ridge_distances=None, clay_geom=None, ridg
         })
     T = pd.DataFrame(rows).set_index("well")
     T["resid_fall_m"] = T["obs_fall_m"] - T["sim_fall_m"]
+    T["smin_resid_fall_m"] = T["smin_obs_fall_m"] - T["smin_sim_fall_m"]
     T["degenerate"] = T["r2_level_fit_window"] < FALL_DEGENERATE_R2
     if s25_ridge_distances is not None:
         G = _ridge_and_clay(dist.loc[T.index, ["E", "N"]], s25_ridge_distances, clay_geom)
@@ -246,27 +274,33 @@ def summary_rows(T: pd.DataFrame, bands) -> tuple[list[dict], pd.DataFrame]:
                      "Unit": unit, "Note": f"25_23 fall decomposition ({__version__}): {note}."})
 
     span = f"{FALL_EARLY_YEARS[0]}-{str(FALL_EARLY_YEARS[1])[2:]} to {FALL_LATE_YEARS[0]}-{str(FALL_LATE_YEARS[1])[2:]}"
-    add("n_wells", len(T), "wells", f"wells with the summer-minimum fall {span} and a Model B fit")
     add("n_degenerate", int(T["degenerate"].sum()), "wells", "wells whose free run fails on its own fit window (left out)")
-    add("obs_mean_m", T["obs_fall_m"].mean(), "m", f"mean observed fall in the summer minimum, {span}")
-    add("sim_mean_m", T["sim_fall_m"].mean(), "m", "mean fall of the free run (weather and each well's own memory)")
-    add("sim_share_pct", 100 * T["sim_fall_m"].mean() / T["obs_fall_m"].mean(), "%", "simulated as a share of observed")
-    add("sim_share_median_pct", 100 * (T["sim_fall_m"] / T["obs_fall_m"]).median(), "%", "median per-well share")
-    r = spearmanr(T["obs_fall_m"], T["sim_fall_m"])
-    add("rho_obs_sim", r[0], "rho", "Spearman, observed against simulated fall, all wells")
-    add("rho_obs_sim_p", r[1], "p", "its p-value")
-    r = spearmanr(U["obs_fall_m"], U["sim_fall_m"])
-    add("rho_obs_sim_nondeg", r[0], "rho", "the same, degenerate wells out")
-    add("r2_fit_window_median", U["r2_level_fit_window"].median(), "R2", "median R2 of the free run's level on its own fit window")
     add("bias_early_mean_m", U["bias_early_m"].mean(), "m", f"mean free run minus observed, {FALL_EARLY_YEARS[0]}-{FALL_EARLY_YEARS[1]}")
     add("bias_late_mean_m", U["bias_late_m"].mean(), "m", f"mean free run minus observed, {FALL_LATE_YEARS[0]}-{FALL_LATE_YEARS[1]}")
-    o = _ols(U["resid_fall_m"], U[["dist_coast_m"]])
-    add("resid_const_m", o["params"]["const"], "m", "unexplained fall at the shoreline (OLS on distance)")
-    add("resid_slope_m_per_km", o["params"]["dist_coast_m"] * 1000, "m/km", "unexplained fall per km from the shore")
-    add("resid_slope_p", o["p"]["dist_coast_m"], "p", "its p-value")
-    o2 = _ols(U["resid_fall_m"], U[["dist_coast_m", "beta_3"]])
-    add("resid_beta3_p", o2["p"]["beta_3"], "p", "beta_3 with distance in the model (unexplained fall)")
-    add("n_regression", o["n"], "wells", "wells in the regressions")
+    add("r2_fit_window_median", U["r2_level_fit_window"].median(), "R2", "median R2 of the free run's level on its own fit window")
+    add("n_regression", int(U["early_excess_m"].notna().sum()), "wells", "wells in the excess, timing and shore regressions")
+    # 1.3.0 (Martin: "present both, which is more honest"): each measure on its own complete wells.
+    for pre, oc, sc, rc, what in (("", "obs_fall_m", "sim_fall_m", "resid_fall_m", "the mean spring level"),
+                                  ("smin_", "smin_obs_fall_m", "smin_sim_fall_m", "smin_resid_fall_m", "the summer minimum")):
+        Tm, Um = T.dropna(subset=[oc]), U.dropna(subset=[oc])
+        add(f"{pre}n_wells", len(Tm), "wells", f"wells with the fall in {what} {span} and a Model B fit")
+        add(f"{pre}n_nondeg", len(Um), "wells", f"the same, degenerate wells out")
+        add(f"{pre}obs_mean_m", Tm[oc].mean(), "m", f"mean observed fall in {what}, {span}")
+        add(f"{pre}sim_mean_m", Tm[sc].mean(), "m", f"mean fall of the free run in {what}, all wells")
+        add(f"{pre}sim_share_all_pct", 100 * Tm[sc].mean() / Tm[oc].mean(), "%", f"simulated as a share of observed, {what}, all wells")
+        add(f"{pre}obs_mean_nondeg_m", Um[oc].mean(), "m", f"mean observed fall in {what}, degenerate wells out")
+        add(f"{pre}sim_mean_nondeg_m", Um[sc].mean(), "m", f"mean simulated fall in {what}, degenerate wells out")
+        add(f"{pre}sim_share_pct", 100 * Um[sc].mean() / Um[oc].mean(), "%", f"simulated as a share of observed, {what}, degenerate wells out")
+        add(f"{pre}sim_share_median_pct", 100 * (Um[sc] / Um[oc]).median(), "%", f"median per-well share, {what}, degenerate wells out")
+        r = spearmanr(Um[oc], Um[sc])
+        add(f"{pre}rho_obs_sim_nondeg", r[0], "rho", f"Spearman, observed against simulated fall in {what}, degenerate wells out")
+        add(f"{pre}rho_obs_sim_nondeg_p", r[1], "p", "its p-value")
+        o = _ols(Um[rc], Um[["dist_coast_m"]])
+        add(f"{pre}resid_const_m", o["params"]["const"], "m", f"unexplained fall in {what} at the shoreline (OLS on distance)")
+        add(f"{pre}resid_slope_m_per_km", o["params"]["dist_coast_m"] * 1000, "m/km", f"unexplained fall in {what} per km from the shore")
+        add(f"{pre}resid_slope_p", o["p"]["dist_coast_m"], "p", "its p-value")
+        o2 = _ols(Um[rc], Um[["dist_coast_m", "beta_3"]])
+        add(f"{pre}resid_beta3_p", o2["p"]["beta_3"], "p", f"beta_3 with distance in the model (unexplained fall in {what})")
     r = spearmanr(U["dist_coast_m"], U["early_excess_m"], nan_policy="omit")
     add("excess_mean_m", U["early_excess_m"].mean(), "m", f"mean early excess ({TWO_STORE_EARLY_YEARS[0]}-{TWO_STORE_EARLY_YEARS[1]} minus {E8E_LATER_YEARS[0]}-{E8E_LATER_YEARS[1]} residual)")
     add("excess_rho_dist", r[0], "rho", "Spearman, early excess against distance from the shore")
@@ -315,9 +349,13 @@ def summary_rows(T: pd.DataFrame, bands) -> tuple[list[dict], pd.DataFrame]:
                   "wells": " ".join(sorted(sub.index)),
                   "obs_fall_m": sub["obs_fall_m"].mean(), "sim_fall_m": sub["sim_fall_m"].mean(),
                   "resid_fall_m": sub["resid_fall_m"].mean(), "bias_early_m": sub["bias_early_m"].mean(),
+                  "n_wells_msl": int(sub["obs_fall_m"].notna().sum()), "n_wells_smin": int(sub["smin_obs_fall_m"].notna().sum()),
+                  "smin_obs_fall_m": sub["smin_obs_fall_m"].mean(), "smin_sim_fall_m": sub["smin_sim_fall_m"].mean(),
+                  "smin_resid_fall_m": sub["smin_resid_fall_m"].mean(),
                   "early_excess_m": sub["early_excess_m"].mean()})
-        for c in ("n_wells", "obs_fall_m", "sim_fall_m", "resid_fall_m", "bias_early_m"):
-            add(f"band_{key}_{c}", B[-1][c], "wells" if c == "n_wells" else "m", f"band {key} m: {c}")
+        for c in ("n_wells", "n_wells_msl", "n_wells_smin", "obs_fall_m", "sim_fall_m", "resid_fall_m", "bias_early_m",
+                  "smin_obs_fall_m", "smin_sim_fall_m", "smin_resid_fall_m"):
+            add(f"band_{key}_{c}", B[-1][c], "wells" if c.startswith("n_wells") else "m", f"band {key} m: {c}")
     return rows, pd.DataFrame(B)
 
 
@@ -398,3 +436,83 @@ def local_shore(T: pd.DataFrame, dist: pd.DataFrame) -> tuple[pd.DataFrame, list
             rows.append({"Parameter": f"fall_shore_{w}_{key}_m_yr", "Well": w.upper(), "Era": "", "Value": float(near.at[w, col]),
                          "Unit": "m/yr", "Note": f"25_23 ({__version__}): mean retreat at the nearest normals, {key[:2]}-{key[2:]}."})
     return T, rows
+
+
+def _summer_dry_years(w: str) -> set:
+    db = dry_bounds(w)
+    return set() if db is None or db.empty else set(db.index[db.index.month.isin(FALL_SUMMER_MONTHS)].year)
+
+
+def window_sensitivity(T: pd.DataFrame) -> tuple[list[dict], pd.DataFrame]:
+    """1.4.0 (Martin, 2026-11-30): the fall re-measured on other comparison windows, both measures, from the free runs
+    of the last decompose(). The all-wet windows are derived: the years in FALL_WET_SEARCH_* in which no summer-minimum
+    well (all_wet), or at most one (wet_but_one), was dry in a summer month. On the summer minimum a well's own dry
+    years are left out of its means. Keys fall_win_{window}_{measure}_*, and fall_dry_summer_wells_{year}."""
+    W = wells_frame()
+    rows = []
+
+    def add(k, v, unit, note):
+        rows.append({"Parameter": f"fall_{k}", "Well": "", "Era": "", "Value": float(v) if pd.notna(v) else np.nan,
+                     "Unit": unit, "Note": f"25_29 fall window sensitivity ({__version__}): {note}."})
+
+    smin_wells = [w for w in T.index if pd.notna(T.at[w, "smin_obs_fall_m"])]
+    dry = {w: _summer_dry_years(w) for w in T.index}
+    count = {y: sum(y in dry[w] for w in smin_wells) for y in range(FALL_DRY_COUNT_YEARS[0], FALL_DRY_COUNT_YEARS[1] + 1)}
+    for y, n in count.items():
+        add(f"dry_summer_wells_{y}", n, "wells", f"summer-minimum wells with a dry month in {FALL_SUMMER_MONTHS[0]}-{FALL_SUMMER_MONTHS[-1]} of {y}")
+    ever = [w for w in smin_wells if dry[w] & set(range(FALL_WET_SEARCH_EARLY[0], FALL_WET_SEARCH_LATE[1] + 1))]
+    after = [w for w in ever if dry[w] & set(range(FALL_WET_SEARCH_LATE[0], FALL_WET_SEARCH_LATE[1] + 1))]
+    add("smin_n_dry_any", len(ever), "wells", f"summer-minimum wells with a dry summer month {FALL_WET_SEARCH_EARLY[0]}-{FALL_WET_SEARCH_LATE[1]}")
+    add("smin_n_dry_late", len(after), "wells", f"of those, dry in a summer of {FALL_WET_SEARCH_LATE[0]}-{FALL_WET_SEARCH_LATE[1]} (after the fall)")
+    add("smin_n_dry_late_only", sum(not (dry[w] & set(range(FALL_WET_SEARCH_EARLY[0], FALL_WET_SEARCH_EARLY[1] + 1))) for w in after),
+        "wells", "of those, never dry before the fall")
+
+    def wet(span, k):
+        return tuple(y for y in range(span[0], span[1] + 1) if count.get(y, 0) <= k)
+    wins = [("headline", tuple(range(FALL_EARLY_YEARS[0], FALL_EARLY_YEARS[1] + 1)),
+             tuple(range(FALL_LATE_YEARS[0], FALL_LATE_YEARS[1] + 1))),
+            ("all_wet", wet(FALL_WET_SEARCH_EARLY, 0), wet(FALL_WET_SEARCH_LATE, 0)),
+            ("wet_but_one", wet(FALL_WET_SEARCH_EARLY, 1), wet(FALL_WET_SEARCH_LATE, 1))] + list(FALL_SENSITIVITY_WINDOWS)
+    out = []
+    for key, early, late in wins:
+        for meas, f in (("msl", spring_level), ("smin", summer_min)):
+            recs = []
+            for w in T.index:
+                if w not in LAST_SIMS:
+                    continue
+                o = f(W[w].dropna())
+                h = f(LAST_SIMS[w]).reindex(o.index)
+                skip = dry[w] if meas == "smin" else set()
+                ey = [y for y in early if y in o.index and y not in skip]
+                ly = [y for y in late if y in o.index and y not in skip]
+                if len(ey) < FALL_WIN_MIN_EARLY or len(ly) < FALL_WIN_MIN_LATE:
+                    continue
+                recs.append({"well": w, "dist_coast_m": T.at[w, "dist_coast_m"], "degenerate": bool(T.at[w, "degenerate"]),
+                             "obs": o[ey].mean() - o[ly].mean(), "sim": h[ey].mean() - h[ly].mean()})
+            D = pd.DataFrame(recs)
+            U = D[~D["degenerate"]] if len(D) else D
+            res = {"window": key, "measure": meas, "early_years": " ".join(map(str, early)), "late_years": " ".join(map(str, late)),
+                   "n_wells": len(D), "n_nondeg": len(U)}
+            if len(U) >= 3:
+                ols = _ols(U["obs"] - U["sim"], U[["dist_coast_m"]])
+                share = 100 * U["sim"].mean() / U["obs"].mean() if U["obs"].mean() > 0 and U["sim"].mean() > 0 else np.nan
+                res.update({"obs_mean_m": U["obs"].mean(), "sim_mean_m": U["sim"].mean(), "sim_share_pct": share,
+                            "resid_const_m": ols["params"]["const"], "resid_slope_m_per_km": ols["params"]["dist_coast_m"] * 1000,
+                            "resid_slope_p": ols["p"]["dist_coast_m"]})
+            out.append(res)
+            what = "the mean spring level" if meas == "msl" else "the summer minimum"
+            span = f"{'/'.join(map(str, early))} v {'/'.join(map(str, late))}"
+            for col, unit, note in (("n_nondeg", "wells", "wells, degenerate out"),
+                                    ("obs_mean_m", "m", "mean observed fall"), ("sim_mean_m", "m", "mean fall of the free run"),
+                                    ("sim_share_pct", "%", "simulated as a share of observed (blank where either is not positive)"),
+                                    ("resid_const_m", "m", "unexplained fall at the shoreline"),
+                                    ("resid_slope_m_per_km", "m/km", "unexplained fall per km from the shore"),
+                                    ("resid_slope_p", "p", "its p-value")):
+                add(f"win_{key}_{meas}_{col}", res.get(col, np.nan), unit, f"{note}, {what}, {span}")
+    O = pd.DataFrame(out)
+    if "resid_const_m" in O:
+        add("win_resid_const_min_m", O["resid_const_m"].min(), "m", "smallest unexplained fall at the shoreline over all windows and both measures")
+        add("win_resid_const_max_m", O["resid_const_m"].max(), "m", "largest unexplained fall at the shoreline over all windows and both measures")
+        add("win_resid_slope_max_m_per_km", O["resid_slope_m_per_km"].max(), "m/km", "least steep decline of the unexplained fall per km, over all windows")
+        add("win_resid_slope_p_max", O["resid_slope_p"].max(), "p", "largest p of the distance slope over all windows and both measures")
+    return rows, O

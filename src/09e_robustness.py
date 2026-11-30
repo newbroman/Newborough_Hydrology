@@ -28,7 +28,7 @@ Hollingham (2026), §4.5.  Part of the Script 09 scraping analysis suite.
 ====================================================================================
 """
 
-__version__ = "2.5.0"  # Hollingham (2026) — 2026-11-25 (D-332, D-343). The CEH36 forward residual fits the fitted-floor SSM
+__version__ = "2.6.0"  # Hollingham (2026) - 2026-11-30 (the replacement Paper C; Martin: "we need to examine paper 2 scraping benefit range"): the raw BACI and synthetic-control steps also on a baseline starting after the 2012 step CEH36 and CEH4 share (SCRAPE_BASELINE_AFTER_STEP); keys CEH36_*_step_after_2012. The published keys are unchanged. Was "2.5.0"  # Hollingham (2026) — 2026-11-25 (D-332, D-343). The CEH36 forward residual fits the fitted-floor SSM
 #   (intercept alpha) on the pre-2015 baseline and steps it forward with alpha, as the headline model; it was the
 #   no-intercept form at DRAINAGE_DATUM. Paper 2's +0.100 m moves.
 # "2.4.0"  # Hollingham (2026) — 2026-09-25. D-195 (a monthly change is one calendar month): the CEH36 SSM frame keeps months
@@ -221,6 +221,28 @@ def main():
          "Unit": "m", "Note": "SSM calibrated on pre-2015 baseline"},
         {"Parameter": "CEH36_synthetic_control_n_donors", "Value": len(donors),
          "Unit": "count", "Note": "donor wells in the synthetic-control composite (DONOR_CANDIDATES present in the record)"},
+    ]
+    # 2.6.0: the same two control-based steps with the baseline after the shared 2012 step.
+    from utils.config import SCRAPE_BASELINE_AFTER_STEP
+    base2 = (wells.index >= SCRAPE_BASELINE_AFTER_STEP) & baseline_mask
+    raw_step2 = gap_raw[scraping_mask].mean() - gap_raw[base2].mean()
+    X2 = wells.loc[base2, donors].dropna()
+    y2 = ceh36.loc[X2.index]
+    ok2 = y2.notna()
+    X2, y2 = X2.loc[ok2], y2.loc[ok2]
+    if len(X2) >= 12:
+        w2 = pd.Series(sm.OLS(y2.values, X2.values).fit().params, index=donors)
+        g2 = ceh36 - wells[donors].dot(w2)
+        syn_step2 = g2[scraping_mask].mean() - g2[base2].mean()
+    else:
+        syn_step2 = np.nan
+    print(f"   After the 2012 step: raw {raw_step2:+.3f} m, synthetic {syn_step2:+.3f} m ({len(X2)} baseline months)")
+    report_rows += [
+        {"Parameter": "CEH36_raw_BACI_step_after_2012", "Value": float(raw_step2), "Unit": "m",
+         "Note": f"CEH36 minus CEH4, baseline {SCRAPE_BASELINE_AFTER_STEP[:7]} to the scrape (after the 2012 step both wells share; sensitivity)"},
+        {"Parameter": "CEH36_synthetic_control_step_after_2012",
+         "Value": float(syn_step2) if pd.notna(syn_step2) else "", "Unit": "m",
+         "Note": f"synthetic control refitted on the baseline from {SCRAPE_BASELINE_AFTER_STEP[:7]} ({len(X2)} months; sensitivity)"},
     ]
     pd.DataFrame(report_rows).to_csv(OUT_09E_REPORT_NUMBERS, index=False)
     saved(f"{OUT_09E_REPORT_NUMBERS.name}")

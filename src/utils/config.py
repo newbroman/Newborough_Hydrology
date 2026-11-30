@@ -44,7 +44,7 @@ PIPELINE_RELEASE_DATE = "2026-10-02"    # ISO date this release string was cut
 #   result as a literal — "NSE -3.21" — against the no-hardcoded-values rule,
 #   and it had drifted. The reason string now names the condition without the
 #   number; the value lives in 08_perwell_nse.csv. Behaviour unchanged.
-__version__ = "1.140.0"  # 2026-11-29 (D-352): BOUNDARY_MARGIN and CORE_MARGIN retired; BOUNDARY_GAP_BELOW_QUANTILE = 0.5 bounds the search for the gap in the consensus margins that sets the boundary wells (Script 02). Was "1.139.0"  # 2026-11-28 (D-348 (4), Martin: "Move the threshold to 0.4"): BOUNDARY_MARGIN 0.25 -> 0.40; CORE_MARGIN = 0.70 marks the core wells on the membership map (Script 02, Paper 1 Figure 5). Was "1.138.0"  # 2026-11-27 (D-347 (4) Note): SPRING_SUMMER_GAP_MIN_YEARS, _LONG_START, _LONG_MIN_YEARS for Script 26d. Was "1.137.0"  # 2026-11-27 (D-349 (12)): PRECANOPY_ANALOGUE {4: 3, 5: 3} (C3f -> C3o). Was "1.136.0"  # 2026-11-27 (D-349 (8)): LANDCOVER_EDGE_M = 50 and LANDCOVER_EDGE_POLYGONS replace LANDCOVER_SET_ASIDE_WELLS (the edge rule). Was "1.135.0"  # 2026-11-27 (D-348): four hydrogeological clusters; five cluster-level groups (C3o, C3f); HYDRO_CLUSTER_LABELS, CLUSTER_SHORT, GROUP_HYDRO_CLUSTER, BOUNDARY_MARGIN, CONSENSUS_*, CLUSTER_SUBGROUP_K, LANDCOVER_SET_ASIDE_WELLS. Was "1.134.0"  # Hollingham (2026) - 2026-11-26 (D-347). RECORD_FIT_START = 2010-01-01: one record window for
+__version__ = "1.141.0"  # 2026-11-30 (Martin: "Add every number marked into the pipeline"; Paper C replacement): the FALL_* constants of utils/fall_decomposition.py (Script 25 25_23..25_26). Was "1.140.0"  # 2026-11-29 (D-352): BOUNDARY_MARGIN and CORE_MARGIN retired; BOUNDARY_GAP_BELOW_QUANTILE = 0.5 bounds the search for the gap in the consensus margins that sets the boundary wells (Script 02). Was "1.139.0"  # 2026-11-28 (D-348 (4), Martin: "Move the threshold to 0.4"): BOUNDARY_MARGIN 0.25 -> 0.40; CORE_MARGIN = 0.70 marks the core wells on the membership map (Script 02, Paper 1 Figure 5). Was "1.138.0"  # 2026-11-27 (D-347 (4) Note): SPRING_SUMMER_GAP_MIN_YEARS, _LONG_START, _LONG_MIN_YEARS for Script 26d. Was "1.137.0"  # 2026-11-27 (D-349 (12)): PRECANOPY_ANALOGUE {4: 3, 5: 3} (C3f -> C3o). Was "1.136.0"  # 2026-11-27 (D-349 (8)): LANDCOVER_EDGE_M = 50 and LANDCOVER_EDGE_POLYGONS replace LANDCOVER_SET_ASIDE_WELLS (the edge rule). Was "1.135.0"  # 2026-11-27 (D-348): four hydrogeological clusters; five cluster-level groups (C3o, C3f); HYDRO_CLUSTER_LABELS, CLUSTER_SHORT, GROUP_HYDRO_CLUSTER, BOUNDARY_MARGIN, CONSENSUS_*, CLUSTER_SUBGROUP_K, LANDCOVER_SET_ASIDE_WELLS. Was "1.134.0"  # Hollingham (2026) - 2026-11-26 (D-347). RECORD_FIT_START = 2010-01-01: one record window for
 #   every partition and model fit (fit_ssm's default, model_utils 1.15.0; Script 02's clustering; the full-record
 #   cluster and water-balance series). CLUSTER_HYDRO_WINDOW_START follows it. CLUSTER_LABELS[3] is "C3 (Western Dune)"
 #   (Martin: "c3, rename to western dune"); ids and colours unchanged.
@@ -3746,3 +3746,66 @@ WB_INFLOW_LAPLACE_STEP_M = 100.0             # T-215 Stage K: the stencil step (
 WB_DRY_WINTER_MONTHS    = (11, 12, 1, 2, 3)   # the dry-winter subset of Stage H (D9: March included, to give the
 #   subset enough months per well). Deliberately not WB_WINTER_MONTHS.
 # Stage I reuses WINTER_RECESSION_MONTHS (Nov-Feb), so Script 16 and this step share one winter definition (D10).
+
+
+# ── Paper C: the 2009 fall decomposed (utils/fall_decomposition.py; Martin 2026-11-30, chat '2009 fall analysis') ──
+# The fall is the mean summer minimum over FALL_EARLY_YEARS minus over FALL_LATE_YEARS (FALL_MIN_SUMMERS each side,
+# FALL_SUMMER_MONTHS as Script 25's summer_min). Each well's Model B is run open-loop from its first reading up to
+# FALL_INIT_LAST (the oldest wells: March 2005; CEH16/CEH17: July 2007).
+FALL_EARLY_YEARS = (2005, 2008)
+FALL_LATE_YEARS = (2010, 2013)
+FALL_MIN_SUMMERS = 2
+FALL_SUMMER_MONTHS = (4, 5, 6, 7, 8, 9)
+FALL_INIT_LAST = "2007-07-31"
+# A free run whose level R2 on its own fit window is below this is degenerate (the beta_3 ~ 0.01 ridge wells).
+FALL_DEGENERATE_R2 = 0.0
+# Half-way date: the FALL_HALF_SMOOTH-month centred mean of the residual first falls below half-way between its
+# FALL_EXCESS_EARLY_FOR_HALF and FALL_EXCESS_LATE_FOR_HALF means, searched over FALL_HALF_SEARCH; wells whose drop
+# exceeds FALL_HALF_MIN_DROP_M only.
+FALL_HALF_SMOOTH = 12
+FALL_HALF_SEARCH = ("2007-06-01", "2013-12-01")
+FALL_HALF_MIN_DROP_M = 0.10
+FALL_EXCESS_EARLY_FOR_HALF = (2006, 2008)
+FALL_EXCESS_LATE_FOR_HALF = (2011, 2013)
+# The residual slope after the fall (does the inland keep falling, as a propagating front would make it?).
+FALL_POST_WINDOW = ("2011-01-01", "2019-12-01")
+# The water-table surface for the ridge-fed trace, its grid, and the closest approach to the ridge that counts.
+FALL_HEAD_WINDOW = ("2018-01-01", "2026-12-01")
+FALL_GRID_M = 20.0
+FALL_RIDGE_FED_M = 300.0
+# Near and far for the winter-by-winter storm comparison (Script 40) and the near-minus-far residual.
+FALL_NEAR_MAX_M = 600.0
+FALL_FAR_MIN_M = 1300.0
+# Paper C's diffusion argument (the 2026-11-25 brief): a boundary propagating inland arrives this many years later.
+FALL_DIFFUSION_DELAY_YR = {500.0: 1.4, 900.0: 4.6}
+# Script 40 1.13.0: a Holyhead month counts in the sea-level table when this share of its 15-minute values is clean.
+SEA_LEVEL_MIN_MONTH_COVERAGE = 0.6
+# Script 38 1.9.0 (the replacement Paper C): CEH21/CEH22 against inland open-dune wells. The references are open
+# ground, 1.1-1.5 km from the shore and not ridge-fed (25_23); the lake-edge cluster is a different regime and left out.
+# CEH21 is cut before its October 2023 scrape. The step is tested at Dec 2014 and its date scanned; the hinge is the
+# 2021 coastline epoch, after which the local retreat tripled.
+CASE_WELLS = ("ceh22", "ceh21")
+CASE_REFERENCES = ("nw1", "nw2", "nw3", "nw4", "nw4b", "ceh10")
+CASE_CUT = {"ceh21": "2023-09-01"}
+CASE_START = "2010-01-01"
+CASE_STEP = "2014-12-01"
+CASE_STEP_SCAN = ("2013-06-01", "2016-06-01")
+CASE_HINGE = "2021-04-01"
+CASE_HAC_LAGS = 12
+CASE_NEAREST_NORMALS = 3
+# fall_decomposition 1.1.0: the early excess against the nearest shore (Script 40 normals); "near" = within the reach.
+FALL_NEAREST_NORMALS = 3
+FALL_LOCAL_SHORE_MAX_M = 900.0
+# Scripts 09c 1.11.0 / 09e 2.6.0 (the replacement Paper C; Martin: "we need to examine paper 2 scraping benefit
+# range"): CEH36 and its control CEH4 stepped down together in mid-2012 (Script 50d E8f dates CEH4's step 2012-06).
+# Each published CEH36 estimate is also computed with the baseline starting after that step - a sensitivity beside
+# the published value, never in its place.
+SCRAPE_BASELINE_AFTER_STEP = "2012-07-01"
+SCRAPE_SUMMER_BASELINE_AFTER_STEP_FIRST_YEAR = 2013
+# Script 25 1.45.0: the post-2011 coastal fit without the wells near the April 2015 scrapes (D-344's test, now in the
+# pipeline): footprints and the buffer as the 2026-11-26 analysis (post2010_signal.py).
+SCRAPES_APRIL_2015_KML = ("ceh36_scrape.kml", "Scrape_A.kml", "Scrape_B.kml")
+SCRAPE_NEAR_BUFFER_M = 200.0
+# Script 40 1.13.0: a quarter of the near-minus-far fall residual counts as "high" at or above this (the 2006-09
+# excess against the transient rises of later wet winters).
+STORM_EXCESS_HIGH_M = 0.15

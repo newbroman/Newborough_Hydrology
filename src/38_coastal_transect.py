@@ -127,7 +127,7 @@ from utils.data_utils import normalize_well_name
 from utils.console_utils import banner, phase, step, info, note, result, saved, done, warn
 from utils.render_utils import render_figure
 
-__version__ = "1.8.0"  # 2026-11-27 (D-348): note and docstring name the forest groups C4/C3f. Was "1.7.0"  # Hollingham (2026) — 2026-09-22. EMITS the decomposition
+__version__ = "1.9.0"  # 2026-11-30 (the replacement Paper C): phase 5b - CEH21 and CEH22 against six inland open-dune wells, on levels and on each well's own Model B residual; a Dec-2014 step, its date scanned, a hinge at the 2021 coastline epoch, and the retreat at the nearest Script 40 normals (38_ceh21_ceh22_case.csv; report keys case_*). Was "1.8.0"  # 2026-11-27 (D-348): note and docstring name the forest groups C4/C3f. Was "1.7.0"  # Hollingham (2026) — 2026-09-22. EMITS the decomposition
 #   the documents quote beside the trend and had no committed source for: the
 #   AR(1)-corrected absolute slope of each anchor over the window
 #   (transect_coast_abs_slope_mm_yr, transect_inland_abs_slope_mm_yr) and the
@@ -492,6 +492,98 @@ def make_difference_plot(years: np.ndarray, diff: np.ndarray, fit: dict | None,
 # Main
 # =================================================================================
 
+
+def case_study():
+    """1.9.0. CEH21 and CEH22 (CASE_WELLS) differenced against the mean of CASE_REFERENCES, monthly from CASE_START
+    (CEH21 cut at CASE_CUT): month effects + linear trend + a step at CASE_STEP, HAC(CASE_HAC_LAGS) errors; the step
+    date also scanned over CASE_STEP_SCAN by BIC; a hinge in the trend at CASE_HINGE. Two bases: levels, and each
+    well's own Model B residual (utils.fall_decomposition, free run from CASE_START). Then the retreat at the
+    CASE_NEAREST_NORMALS Script 40 normals nearest each well, per coastline epoch."""
+    import statsmodels.api as sm
+    from utils.config import (CASE_WELLS, CASE_REFERENCES, CASE_CUT, CASE_START, CASE_STEP, CASE_STEP_SCAN,
+                              CASE_HINGE, CASE_HAC_LAGS, CASE_NEAREST_NORMALS)
+    from utils import fall_decomposition as fdec
+    W, C = fdec.wells_frame(), fdec.climate_frame()
+    end = W.index.max()
+
+    def resid(w):
+        f = fdec.model_b(W, C, w)
+        s = W[w].loc[CASE_START:].dropna()
+        return W[w] - fdec.free_run(s.iloc[0], s.index[0], f, C, end)
+
+    def design(D, extra):
+        D = D.dropna()
+        t = np.asarray((D.index - pd.Timestamp(CASE_START)).days / 365.25)
+        X = pd.get_dummies(D.index.month, prefix="m", drop_first=True).astype(float)
+        X.index = D.index
+        X["t"] = t
+        for k, fn in extra.items():
+            X[k] = fn(D.index, t)
+        return sm.OLS(D.values, sm.add_constant(X)).fit(cov_type="HAC", cov_kwds={"maxlags": CASE_HAC_LAGS})
+
+    step_fn = lambda d: (lambda i, t: (i >= d).astype(float))
+    res_cache = {}
+    rows, out = [], []
+    for basis in ("levels", "own-model residual"):
+        for refname, refs in (("open-dune 6", list(CASE_REFERENCES)), ("NW4", ["nw4"])):
+            for w in CASE_WELLS:
+                if basis == "levels":
+                    y, R = W[w], W[refs].mean(axis=1)
+                else:
+                    for x in [w] + refs:
+                        if x not in res_cache:
+                            res_cache[x] = resid(x)
+                    y, R = res_cache[w], pd.concat([res_cache[x] for x in refs], axis=1).mean(axis=1)
+                D = (y - R).loc[CASE_START:CASE_CUT.get(w, end)]
+                f0 = design(D, {})
+                f1 = design(D, {"step": step_fn(CASE_STEP)})
+                scan = [(design(D, {"step": step_fn(d)}).bic, d) for d in pd.date_range(*CASE_STEP_SCAN, freq="MS")]
+                bic, d_best = min(scan)
+                h0 = (pd.Timestamp(CASE_HINGE) - pd.Timestamp(CASE_START)).days / 365.25
+                fh = design(D, {"after": lambda i, t: np.clip(t - h0, 0, None)})
+                r = {"basis": basis, "reference": refname, "well": w, "n": int(f1.nobs),
+                     "trend_mm_yr": f1.params["t"] * 1000, "trend_se": f1.bse["t"] * 1000, "trend_p": f1.pvalues["t"],
+                     "step_mm": f1.params["step"] * 1000, "step_se": f1.bse["step"] * 1000, "step_p": f1.pvalues["step"],
+                     "dbic_step_vs_none": f0.bic - f1.bic, "best_step_date": d_best.strftime("%Y-%m"),
+                     "trend_before_hinge_mm_yr": fh.params["t"] * 1000,
+                     "trend_change_after_hinge_mm_yr": fh.params["after"] * 1000,
+                     "trend_change_after_hinge_se": fh.bse["after"] * 1000, "trend_change_after_hinge_p": fh.pvalues["after"],
+                     "months_after_hinge": int((D.dropna().index >= CASE_HINGE).sum())}
+                out.append(r)
+                tag = f"case_{w}_{'lev' if basis == 'levels' else 'res'}_{'ref6' if refname.startswith('open') else 'nw4'}"
+                for k, u in (("trend_mm_yr", "mm/yr"), ("trend_se", "mm/yr"), ("trend_p", "p"), ("step_mm", "mm"),
+                             ("step_se", "mm"), ("step_p", "p"), ("dbic_step_vs_none", "BIC"),
+                             ("trend_change_after_hinge_mm_yr", "mm/yr"), ("trend_change_after_hinge_se", "mm/yr"),
+                             ("trend_change_after_hinge_p", "p"), ("trend_before_hinge_mm_yr", "mm/yr")):
+                    rows.append({"Parameter": f"{tag}_{k}", "Well": w.upper(), "Era": "", "Value": float(r[k]), "Unit": u,
+                                 "Note": f"38 case study (1.9.0): {basis}, against {refname}: {k}."})
+    T = pd.DataFrame(out)
+    rows.append({"Parameter": "case_n_bic_prefers_no_step", "Well": "", "Era": "",
+                 "Value": float((T["dbic_step_vs_none"] < 0).sum()), "Unit": "fits",
+                 "Note": f"38 case study (1.9.0): of {len(T)} fits, those where BIC prefers no step at {CASE_STEP[:7]}."})
+    if paths.OUT_40_NORMALS.exists() and paths.OUT_40_EPOCH_SERIES.exists():
+        N = pd.read_csv(paths.OUT_40_NORMALS)
+        Ep = pd.read_csv(paths.OUT_40_EPOCH_SERIES)
+        Ep = Ep[Ep["basis"] == "pair_extent"]
+        loc = pd.read_csv(paths.DATA_DIST_COAST)
+        loc["well"] = loc["Name"].str.strip().str.lower()
+        loc = loc.drop_duplicates("well").set_index("well")
+        for w in CASE_WELLS:
+            k = N.assign(d=np.hypot(N["E_osgb"] - loc.at[w, "E"], N["N_osgb"] - loc.at[w, "N"])).nsmallest(CASE_NEAREST_NORMALS, "d")
+            for a, b in (("2006", "2009"), ("2009", "2017"), ("2017", "2021"), ("2021", "2026")):
+                col = f"common_{a}_{b}_m"
+                e = Ep[(Ep["from_epoch"].astype(str) == a) & (Ep["to_epoch"].astype(str) == b)]
+                if col not in k or e.empty:
+                    continue
+                yrs = float(e["years"].iloc[0])
+                rows.append({"Parameter": f"case_{w}_retreat_{a}_{b}_m_yr", "Well": w.upper(), "Era": f"{a}-{b}",
+                             "Value": float(k[col].mean()) / yrs, "Unit": "m/yr",
+                             "Note": f"38 case study (1.9.0): mean retreat at the {CASE_NEAREST_NORMALS} Script 40 normals nearest "
+                                     f"{w.upper()} ({k['d'].min():.0f}-{k['d'].max():.0f} m away), {a}-{b}, over {yrs:.2f} yr."})
+    else:
+        warn("Script 40 normals/epochs absent: case-study retreat rows not written")
+    return T, rows
+
 def main() -> int:
     banner(SCRIPT_ID, "Coast-to-inland MAM transect (observational delta_0 test)", VERSION)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -722,6 +814,16 @@ def main() -> int:
                      columns=["Parameter", "Well", "Era", "Value", "Unit", "Note"]
                      ).to_csv(paths.OUT_38_REPORT_NUMBERS, index=False)
         saved(paths.OUT_38_REPORT_NUMBERS, extra=f"{len(report_rows)} value(s)")
+
+    phase(6, "CEH21 and CEH22 against inland open-dune wells (1.9.0)")
+    case, case_rows = case_study()
+    case.to_csv(paths.OUT_38_CASE_STUDY, index=False)
+    saved(paths.OUT_38_CASE_STUDY, extra=f"{len(case)} fits")
+    print(case.round(3).to_string(index=False))
+    if case_rows:
+        _rn_all = pd.concat([pd.read_csv(paths.OUT_38_REPORT_NUMBERS), pd.DataFrame(case_rows)], ignore_index=True)
+        _rn_all.to_csv(paths.OUT_38_REPORT_NUMBERS, index=False)
+        saved(paths.OUT_38_REPORT_NUMBERS, extra=f"{len(_rn_all)} value(s), case_* included")
 
     done(SCRIPT_ID)
     return 0

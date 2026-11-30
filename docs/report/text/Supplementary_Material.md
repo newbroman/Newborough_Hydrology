@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Supplementary_Material_v1_73.odt — do not edit. source-sha256=320677f4ef27e1a9 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Supplementary_Material_v1_74.odt — do not edit. source-sha256=9ab0c8fc945b5ec2 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Supplementary Material
@@ -43,7 +43,7 @@ The Eastern Block (C1: β₁ = 3.739; C2: β₁ = 3.531) and Western Residual cl
 
   --------- ---------------------------- ------- ------- ------- -----------------------------------------------------------------------------------
   Cluster   Label                        β₁      β₂      β₃      Geological context
-  C1        Lake Edge                    3.739   3.076   0.349   Shallow till/estuarine substrate (NH1, NH2 boreholes: 6.5 m); rapid lake exchange
+  C1        Lake Edge                    3.777   3.180   0.365   Shallow till/estuarine substrate (NH1, NH2 boreholes: 6.5 m); rapid lake exchange
   C2        Dune                         3.531   2.601   0.176   Shallow till substrate consistent with C1; mature open dune
   C3        C3o (Western Dune, open)     3.114   1.945   0.087   Deep aeolian sand; Water borehole ≥12.8 m; DEM ridge geometry
   C4        Main Forest                  2.465   2.489   0.013   Same deep sand substrate as C3; low β₁ reflects 24% canopy interception

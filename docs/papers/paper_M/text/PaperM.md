@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_65.odt — do not edit. source-sha256=58f38ca11d36b1e0 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_66.odt — do not edit. source-sha256=d66cff29eb851997 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 One model for a dune water table: what a monthly linear-reservoir model fitted to dipwell levels can forecast, and how far to trust it
@@ -185,7 +185,7 @@ A water balance reads the split with the storage coefficient taken from outside 
 **Table 2.** The drainage share of the mean loss per cluster, three ways (%). Fitted floor: the cluster-centroid partition. Recession ratio: the winter over the summer mean monthly recession rate, with no model. Water balance: the drainage share of the mean annual loss with Sₐ from the fluctuation method. ---: β₃ not identified at C4. The water balance counts every loss of the rain, including water that evaporates before it reaches the water table, so its share is not on quite the same footing as the other two.
 
   ------------------- ----- ---- ----
-  C1 Lake Edge        40    64   47
+  C1 Lake Edge        38    63   48
   C2 Dune             46    49   36
   C3 Western Dune     54    72   29
   C4 Main Forest      ---   47   16
@@ -242,7 +242,7 @@ Table 4 sets out what the procedure gives at Newborough.
 **Table 4.** The procedure applied at Newborough, per cluster. Coefficients and closure residual (Residual): the fitted-floor model fitted to each cluster centroid; the residual of the mean water balance is in units of water-table change. Drainage share: the fitted-floor model's partition of the mean loss at the centroid. τ_B, mean-reversion time: median over the cluster's wells of the fitted-floor model's e-folding time; τ_obs, the model-free estimate from the level's lag-1 autocorrelation (Section 4.7). L_B, record for a stable β₃: median, over the wells that reach it within the lengths tested, of the shortest record on which the median departure from the full-record β₃ is within 20 % (Section 4.3). n.i.: not identified on the record.
 
   ------------------- ------- ------- ------- ------ ------ ------------ -----
-  C1 Lake Edge        3.739   3.076   0.349   40     −0.2   2.1 / 2.0    24
+  C1 Lake Edge        3.777   3.180   0.365   38     −0.4   2.0 / 2.0    42
   C2 Dune             3.531   2.601   0.176   46     1.3    4.4 / 4.2    36
   C3 Western Dune     3.114   1.945   0.087   54     0.9    9.4 / 7.6    60
   C4 Main Forest      2.465   2.489   0.013   n.i.   1.1    n.i.         144

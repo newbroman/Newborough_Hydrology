@@ -150,7 +150,7 @@ EPSG:27700. See data/COASTLINE_PROVENANCE.md.
 
 from __future__ import annotations
 
-__version__ = "1.45.0"  # 2026-11-30 (Martin: "Add every number marked into the pipeline"; the replacement Paper C): the 2009 fall decomposed by each well's own Model B run forward from its first reading (utils/fall_decomposition.py): 25_23 per well, 25_24 by distance band, 25_25 the monthly residual and its near-minus-far series (Script 40 reads it), 25_26 the headline panel fit with a per-well memory covariate; report keys fall_* and memcov_*. Was "1.44.0"  # 2026-11-29 (Martin: Paper 2's coastal section, "we need to do option A and option B"): the cluster partition is also written on the D-347 window (25_03_cluster_partition_from_2010.csv and the spring twin): the forest-free headline refitted, and the per-well and balanced-mean trends recomputed, from RECORD_FIT_START; the 2005-2025 partition is unchanged. Additive. Was "1.43.0"  # 2026-11-27 (D-348; Martin: "report 'not estimable'"): a partition row needs PARTITION_MIN_WELLS = 3 panel wells; C3f has two (NW9, NW11: four of its six wells are in the BACI clearfell zone) and is written not estimable. Was "1.42.0"  # 2026-11-27 (D-348): cluster partition rows (25_03 and the record-length table) and the C3-only fit from cluster-level wells (boundary and set-aside reference wells out); per-well panels keep every well; C5 rows annotated as C3f. Was "1.41.1"  # Hollingham (2026) — 2026-11-26 (D-347 (5)): the before/after-step fits keep the
+__version__ = "1.47.0"  # 2026-11-30 (Martin: "Could we shorten the comparison window to only where all wells have water in them during the summer"): the fall window sensitivity, 25_29 (utils/fall_decomposition 1.4.0 window_sensitivity; keys fall_win_*, fall_dry_summer_wells_*, fall_smin_n_dry_*). Additive. Was "1.46.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall decomposition (25_23/25_24, utils/fall_decomposition 1.2.0) is on the mean spring level; distance_band_decomposition takes a metric, and the spring band table is written beside the summer one (25_17c; keys band_spring_*). The summer tables and keys are unchanged. Was "1.45.0"  # 2026-11-30 (Martin: "Add every number marked into the pipeline"; the replacement Paper C): the 2009 fall decomposed by each well's own Model B run forward from its first reading (utils/fall_decomposition.py): 25_23 per well, 25_24 by distance band, 25_25 the monthly residual and its near-minus-far series (Script 40 reads it), 25_26 the headline panel fit with a per-well memory covariate; report keys fall_* and memcov_*. Was "1.44.0"  # 2026-11-29 (Martin: Paper 2's coastal section, "we need to do option A and option B"): the cluster partition is also written on the D-347 window (25_03_cluster_partition_from_2010.csv and the spring twin): the forest-free headline refitted, and the per-well and balanced-mean trends recomputed, from RECORD_FIT_START; the 2005-2025 partition is unchanged. Additive. Was "1.43.0"  # 2026-11-27 (D-348; Martin: "report 'not estimable'"): a partition row needs PARTITION_MIN_WELLS = 3 panel wells; C3f has two (NW9, NW11: four of its six wells are in the BACI clearfell zone) and is written not estimable. Was "1.42.0"  # 2026-11-27 (D-348): cluster partition rows (25_03 and the record-length table) and the C3-only fit from cluster-level wells (boundary and set-aside reference wells out); per-well panels keep every well; C5 rows annotated as C3f. Was "1.41.1"  # Hollingham (2026) — 2026-11-26 (D-347 (5)): the before/after-step fits keep the
 #   whole record (start=None); their subject is the 2009 step. Nothing else changes.
 # 1.41.0  # Hollingham (2026) - 2026-11-25 (later; Martin, Paper C). (1) THE RIDGE BUFFER ("We do have a
 #   ridge outline - it's the 20 m contour. Use 200 m from the 20 m contour"): ridge_distances() takes the bedrock ridge as
@@ -4364,6 +4364,7 @@ def _coastal_term(d, fit: dict) -> np.ndarray:
 
 def distance_band_decomposition(long_band: pd.DataFrame, fit_headline: dict,
                                 spec: str = "network", min_wells: int = 0,
+                                metric: str = "summer_min",
                                 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """25_17 and 25_18: the observed summer-minimum decline per distance band
     beside the coastal term the headline fit assigns to the band's wells.
@@ -4378,7 +4379,9 @@ def distance_band_decomposition(long_band: pd.DataFrame, fit_headline: dict,
     own summer-minimum OLS slope, land cover (in_forest) and short_record
     (< BAND_FIXED_MIN_YEARS years) — the wells that separate the two bases.
     """
-    annual, year_col = annual_metric_by_well(long_band, "summer_min")
+    # 1.46.0: metric "spring_mean" (the mean spring level, 3-of-3) gives the 25_17c table; the series columns keep
+    # their summer names for the summer metric only, which is what 25_18 and the figure read.
+    annual, year_col = annual_metric_by_well(long_band, metric)
     n_years_panel = int(annual[year_col].nunique())
     yrs_per_well = annual.groupby("well")[year_col].nunique()
     dist = annual.groupby("well")["dist_coast_m"].first()
@@ -6085,6 +6088,12 @@ def main() -> None:
     fall_wells, fall_resid = fdec.decompose(_wm, ridge_distances, _clay_line_osgb(), RIDGE_CONTOUR_M)
     fall_rows, fall_bands = fdec.summary_rows(fall_wells, DISTANCE_BANDS_M)
     fall_wells, _shore_rows = fdec.local_shore(fall_wells, _wm)
+    # 1.47.0 (Martin: "shorten the comparison window to only where all wells have water in them"): window sensitivity.
+    win_rows, win_tab = fdec.window_sensitivity(fall_wells)
+    win_tab.to_csv(paths.OUT_25_FALL_WINDOWS, index=False)
+    saved(paths.OUT_25_FALL_WINDOWS.name, f"{win_tab['window'].nunique()} windows x 2 measures")
+    print(win_tab.round(3).to_string(index=False))
+    _shore_rows = _shore_rows + win_rows
     fall_rows = fall_rows + _shore_rows
     fall_wells.reset_index().to_csv(paths.OUT_25_FALL_PER_WELL, index=False)
     fall_bands.to_csv(paths.OUT_25_FALL_BANDS, index=False)
@@ -6102,6 +6111,17 @@ def main() -> None:
     saved(paths.OUT_25_SCRAPE_FREE_SPLIT.name, f"{len(sf_tab)} fits")
     print(sf_tab.drop(columns=["wells_dropped"]).round(2).to_string(index=False))
     paper_c_rows = paper_c_rows + fall_rows + memcov_rows + sf_rows
+    # 1.46.0: the decline by distance band on the mean spring level (Martin: summer minima are incomplete).
+    bands_sp, _bs_sp, _bw_sp = distance_band_decomposition(long_band, fit_ff_l, spec="network", metric="spring_mean")
+    bands_sp.to_csv(paths.OUT_25_DISTANCE_BANDS_SPRING, index=False)
+    saved(paths.OUT_25_DISTANCE_BANDS_SPRING.name)
+    print(bands_sp[["band", "n_wells", "observed_mm_yr", "coastal_mm_yr", "observed_less_coastal_mm_yr"]].round(1).to_string(index=False))
+    for r in bands_sp.itertuples():
+        for col, unit in (("n_wells", "wells"), ("observed_mm_yr", "mm/yr"), ("observed_se_mm_yr", "mm/yr"),
+                          ("coastal_mm_yr", "mm/yr"), ("observed_less_coastal_mm_yr", "mm/yr")):
+            paper_c_rows.append({"Parameter": f"band_spring_{r.key}_{col}", "Well": "", "Era": "",
+                                 "Value": float(getattr(r, col)), "Unit": unit,
+                                 "Note": "25_17c distance-band decomposition, mean spring level (3-of-3), balanced annual mean (1.46.0)."})
 
     # ── Spring-vs-summer comparison (needs both metrics) ──
     if "summer_min" in partitions and "spring_mean" in partitions:

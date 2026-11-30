@@ -44,7 +44,7 @@ PIPELINE_RELEASE_DATE = "2026-10-02"    # ISO date this release string was cut
 #   result as a literal — "NSE -3.21" — against the no-hardcoded-values rule,
 #   and it had drifted. The reason string now names the condition without the
 #   number; the value lives in 08_perwell_nse.csv. Behaviour unchanged.
-__version__ = "1.141.0"  # 2026-11-30 (Martin: "Add every number marked into the pipeline"; Paper C replacement): the FALL_* constants of utils/fall_decomposition.py (Script 25 25_23..25_26). Was "1.140.0"  # 2026-11-29 (D-352): BOUNDARY_MARGIN and CORE_MARGIN retired; BOUNDARY_GAP_BELOW_QUANTILE = 0.5 bounds the search for the gap in the consensus margins that sets the boundary wells (Script 02). Was "1.139.0"  # 2026-11-28 (D-348 (4), Martin: "Move the threshold to 0.4"): BOUNDARY_MARGIN 0.25 -> 0.40; CORE_MARGIN = 0.70 marks the core wells on the membership map (Script 02, Paper 1 Figure 5). Was "1.138.0"  # 2026-11-27 (D-347 (4) Note): SPRING_SUMMER_GAP_MIN_YEARS, _LONG_START, _LONG_MIN_YEARS for Script 26d. Was "1.137.0"  # 2026-11-27 (D-349 (12)): PRECANOPY_ANALOGUE {4: 3, 5: 3} (C3f -> C3o). Was "1.136.0"  # 2026-11-27 (D-349 (8)): LANDCOVER_EDGE_M = 50 and LANDCOVER_EDGE_POLYGONS replace LANDCOVER_SET_ASIDE_WELLS (the edge rule). Was "1.135.0"  # 2026-11-27 (D-348): four hydrogeological clusters; five cluster-level groups (C3o, C3f); HYDRO_CLUSTER_LABELS, CLUSTER_SHORT, GROUP_HYDRO_CLUSTER, BOUNDARY_MARGIN, CONSENSUS_*, CLUSTER_SUBGROUP_K, LANDCOVER_SET_ASIDE_WELLS. Was "1.134.0"  # Hollingham (2026) - 2026-11-26 (D-347). RECORD_FIT_START = 2010-01-01: one record window for
+__version__ = "1.143.0"  # 2026-11-30 (Martin: "shorten the comparison window to only where all wells have water in them during the summer"): FALL_SENSITIVITY_WINDOWS, FALL_WET_SEARCH_*, FALL_DRY_COUNT_YEARS, FALL_WIN_MIN_* (Script 25, 25_29). Additive. Was "1.142.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"; then "present both, which is more honest"): the fall on the mean spring level (MSL_SPRING_MONTHS, MSL_MIN_MONTHS_PER_SPRING, FALL_MIN_SPRINGS) and on the summer minimum beside it (FALL_SUMMER_MONTHS, FALL_MIN_SUMMERS). Was "1.141.0"  # 2026-11-30 (Martin: "Add every number marked into the pipeline"; Paper C replacement): the FALL_* constants of utils/fall_decomposition.py (Script 25 25_23..25_26). Was "1.140.0"  # 2026-11-29 (D-352): BOUNDARY_MARGIN and CORE_MARGIN retired; BOUNDARY_GAP_BELOW_QUANTILE = 0.5 bounds the search for the gap in the consensus margins that sets the boundary wells (Script 02). Was "1.139.0"  # 2026-11-28 (D-348 (4), Martin: "Move the threshold to 0.4"): BOUNDARY_MARGIN 0.25 -> 0.40; CORE_MARGIN = 0.70 marks the core wells on the membership map (Script 02, Paper 1 Figure 5). Was "1.138.0"  # 2026-11-27 (D-347 (4) Note): SPRING_SUMMER_GAP_MIN_YEARS, _LONG_START, _LONG_MIN_YEARS for Script 26d. Was "1.137.0"  # 2026-11-27 (D-349 (12)): PRECANOPY_ANALOGUE {4: 3, 5: 3} (C3f -> C3o). Was "1.136.0"  # 2026-11-27 (D-349 (8)): LANDCOVER_EDGE_M = 50 and LANDCOVER_EDGE_POLYGONS replace LANDCOVER_SET_ASIDE_WELLS (the edge rule). Was "1.135.0"  # 2026-11-27 (D-348): four hydrogeological clusters; five cluster-level groups (C3o, C3f); HYDRO_CLUSTER_LABELS, CLUSTER_SHORT, GROUP_HYDRO_CLUSTER, BOUNDARY_MARGIN, CONSENSUS_*, CLUSTER_SUBGROUP_K, LANDCOVER_SET_ASIDE_WELLS. Was "1.134.0"  # Hollingham (2026) - 2026-11-26 (D-347). RECORD_FIT_START = 2010-01-01: one record window for
 #   every partition and model fit (fit_ssm's default, model_utils 1.15.0; Script 02's clustering; the full-record
 #   cluster and water-balance series). CLUSTER_HYDRO_WINDOW_START follows it. CLUSTER_LABELS[3] is "C3 (Western Dune)"
 #   (Martin: "c3, rename to western dune"); ids and colours unchanged.
@@ -3749,14 +3749,32 @@ WB_DRY_WINTER_MONTHS    = (11, 12, 1, 2, 3)   # the dry-winter subset of Stage H
 
 
 # ── Paper C: the 2009 fall decomposed (utils/fall_decomposition.py; Martin 2026-11-30, chat '2009 fall analysis') ──
-# The fall is the mean summer minimum over FALL_EARLY_YEARS minus over FALL_LATE_YEARS (FALL_MIN_SUMMERS each side,
-# FALL_SUMMER_MONTHS as Script 25's summer_min). Each well's Model B is run open-loop from its first reading up to
-# FALL_INIT_LAST (the oldest wells: March 2005; CEH16/CEH17: July 2007).
+# The fall is the mean spring level (MSL: MSL_SPRING_MONTHS, all MSL_MIN_MONTHS_PER_SPRING months required; D-189)
+# over FALL_EARLY_YEARS minus over FALL_LATE_YEARS, FALL_MIN_SPRINGS complete springs each side. 1.142.0 (Martin,
+# 2026-11-30): "The fall should be indexed by msl as summer minima are incomplete" - a dry or unread summer month
+# leaves a summer minimum understated or missing; was the April-September minimum. Each well's Model B is run
+# open-loop from its first reading up to FALL_INIT_LAST (the oldest wells: March 2005).
 FALL_EARLY_YEARS = (2005, 2008)
 FALL_LATE_YEARS = (2010, 2013)
-FALL_MIN_SUMMERS = 2
+FALL_MIN_SPRINGS = 2
+# Martin, 2026-11-30: "I think we need to present both, which is more honest". The summer minimum (April-September,
+# FALL_MIN_SUMMERS each side) is reported beside the spring level; the two differ in what the wells' own models reproduce.
 FALL_SUMMER_MONTHS = (4, 5, 6, 7, 8, 9)
+FALL_MIN_SUMMERS = 2
 FALL_INIT_LAST = "2007-07-31"
+# 1.143.0 (Martin, 2026-11-30: "Could we shorten the comparison window to only where all wells have water in them
+# during the summer?"): the fall re-measured on other windows, reported as a sensitivity beside the headline
+# (25_29). Each is (key, early years, late years). "all_wet" and "wet_but_one" are not listed: they are DERIVED from the
+# dry months (dry_bounds) as the years in FALL_WET_SEARCH_EARLY / FALL_WET_SEARCH_LATE in which no summer-minimum well,
+# or at most one, was dry in FALL_SUMMER_MONTHS; on the summer minimum a well's own dry years are left out of its means.
+# A window needs FALL_WIN_MIN_EARLY early and FALL_WIN_MIN_LATE late years per well.
+FALL_SENSITIVITY_WINDOWS = (("late_2013_14", (2006, 2007, 2008), (2013, 2014)),
+                            ("late_2010_13_14", (2006, 2007, 2008), (2010, 2013, 2014)))
+FALL_WET_SEARCH_EARLY = (2005, 2008)
+FALL_WET_SEARCH_LATE = (2010, 2013)
+FALL_DRY_COUNT_YEARS = (2005, 2015)
+FALL_WIN_MIN_EARLY = 2
+FALL_WIN_MIN_LATE = 1
 # A free run whose level R2 on its own fit window is below this is degenerate (the beta_3 ~ 0.01 ridge wells).
 FALL_DEGENERATE_R2 = 0.0
 # Half-way date: the FALL_HALF_SMOOTH-month centred mean of the residual first falls below half-way between its

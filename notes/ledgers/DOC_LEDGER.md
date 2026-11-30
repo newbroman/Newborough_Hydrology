@@ -5,7 +5,7 @@
 
 *Generated from `docs/PDF_MANIFEST.txt` with the live lag state from `tools/export_lag.py`. Living current-state; regenerate, do not hand-edit. `tools/export_lag.py` is the live authority.*
 
-**13 published PDFs** — 7 version-current, 1 lagging, 5 unversioned (mtime-only, not version-tracked).
+**13 published PDFs** — 8 version-current, 0 lagging, 5 unversioned (mtime-only, not version-tracked).
 
 | Published PDF | Source ODT (recorded) | Built (UTC) | State |
 |---|---|---|---|
@@ -17,9 +17,9 @@
 | `docs/public_summaries/Newborough_Warren_Podsumowanie.pdf` | `public_summary_PL.odt` | 2026-11-29T22:25:17Z | unversioned |
 | `docs/public_summaries/Newborough_Warren_Public_Summary.pdf` | `public_summary_EN.odt` | 2026-11-29T22:25:16Z | unversioned |
 | `docs/public_summaries/Niwbwrch_Crynodeb_Cyhoeddus.pdf` | `public_summary_CY.odt` | 2026-11-29T22:25:16Z | unversioned |
-| `docs/report/Newborough_Methods_Supplement.pdf` | `Newborough_Methods_Supplement_v2_0_159.odt` | 2026-11-30T08:32:28Z | current |
-| `docs/report/Supplementary_Material.pdf` | `Supplementary_Material_v1_73.odt` | 2026-11-29T22:25:11Z | current |
-| `docs/report/report.pdf` | `report.odm+chapters sha256:1ea398b35ff9692c` | 2026-11-29T22:26:20Z | **STALE** |
+| `docs/report/Newborough_Methods_Supplement.pdf` | `Newborough_Methods_Supplement_v2_0_160.odt` | 2026-11-30T13:43:30Z | current |
+| `docs/report/Supplementary_Material.pdf` | `Supplementary_Material_v1_74.odt` | 2026-11-30T13:43:31Z | current |
+| `docs/report/report.pdf` | `report.odm+chapters sha256:73e004b488d40b7d` | 2026-11-30T13:44:35Z | current |
 | `docs/web_tools/NRG_Web_Tools_Technical_Note.pdf` | `NRG_Web_Tools_Technical_Note.odt` | 2026-11-29T22:25:17Z | unversioned |
 | `docs/web_tools/NRG_Web_Tools_User_Manual.pdf` | `NRG_Web_Tools_User_Manual.odt` | 2026-11-29T22:25:17Z | unversioned |
 

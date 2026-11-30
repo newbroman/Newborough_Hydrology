@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_C/PaperC_v1_4.odt — do not edit. source-sha256=fe0721d13186ac97 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_C/PaperC_v1_7.odt — do not edit. source-sha256=b15aae8182a65ad9 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 The 2009 fall of a dune water table: a wet period draining and a near-shore excess in a 21-year dipwell record
@@ -51,7 +51,7 @@ The fall is measured two ways, and both are reported. The mean spring level is t
 
 Each well's water table follows the state-space model of Hollingham (2026a). Each month's change is recharge from rain (β₁), draw by evaporative demand (β₂), and drainage in proportion to how far the water table stands above a fitted floor (β₃). β₃ is the well's drainage rate: a well with a small β₃ drains slowly and holds a wet or a dry spell for longer.
 
-The model is fitted to each well over its comparison window, 2018--2026, eight years after the fall. It is then run forward from the well's first reading (March 2005 for the oldest wells) on the observed rainfall and evaporative demand, never reset to the observations. The simulated fall is what weather and drainage alone would have produced; observed minus simulated is the unexplained fall. The same residual, month by month, gives each well's early excess: its mean over 2006--08 minus its mean over 2012--23. Two wells on the forest ridge, whose free runs fail on their own fit years (β₃ about 0.01), are left out of every regression; the method cannot judge their fall.
+The model is fitted to each well over its comparison window, 2018--2026, eight years after the fall. It is then run forward from the well's first reading (March 2005 for the oldest wells) on the observed rainfall and evaporative demand, never reset to the observations. The simulated fall is what weather and drainage alone would have produced; observed minus simulated is the unexplained fall. The same residual, month by month, gives each well's early excess: its mean over 2006--08 minus its mean over 2012--23. Two wells on the flank of the forest ridge, CEH13 and CEH14, whose free runs fail on their own fit years (β₃ about 0.01), are left out of every regression; the method cannot judge their fall.
 
 ## []{#anchor}3.3 Is the unexplained part coastal, or drainage?
 
@@ -75,13 +75,13 @@ A breach of a low-permeability layer at the mapped clay exposure predicts an exc
 
 ## []{#anchor}3.7 The coastal gradient before and after the fall
 
-The panel regression (Section 3.3) is fitted over the whole record and on the years from 2012, with the rate quoted at 150 m from the shoreline, near the nearest wells. After 2011 it is fitted again without the wells within 200 m of the three dune scrapes of April 2015. CEH21 and CEH22, the two open-dune wells nearest the shore, are also differenced month by month against six inland open-dune wells (NW1--NW4, NW4b, CEH10), with a step allowed in winter 2014/15; CEH21 is cut before its own October 2023 scrape.
+The panel regression (Section 3.3) is fitted from January 2010, the window used for every model fit in this record (Hollingham, 2026a), and on the years from 2012, with the rate quoted at 150 m from the shoreline, near the nearest wells. After 2011 it is fitted again without the wells within 200 m of the three dune scrapes of April 2015. CEH21 and CEH22, the two open-dune wells nearest the shore, are also differenced month by month against six inland open-dune wells (NW1--NW4, NW4b, CEH11), with a step allowed in winter 2014/15; CEH21 is cut before its own October 2023 scrape. To show what the fall does to the fit, it is also refitted on every window that starts between March 2005 and 2014 and ends in February 2026.
 
 # []{#anchor}4. Results
 
 ## []{#anchor}4.1 The fall, and what weather and drainage reproduce
 
-Between 2005--08 and 2010--13 the mean spring level fell 0.40 m on average, and the summer minimum 0.39 m (Table 1). Run forward on the weather, the wells' own models reproduce, on these windows, 55% of the summer-minimum fall (per well, median 50%) but only 24% of the spring fall (median 24%), the two ridge wells left out of both. In both they reproduce the order in which wells fell (Spearman ρ 0.66 for the summer minimum, 0.57 for the spring level). The slowest-draining wells, the small-β₃ wells of the western sand and the forest, fell most; wells held near a fixed outlet at the lake edge fell least. The two measures differ because the excess the models cannot hold up sat mostly in the winter and spring high stand: the summer minimum, reached after months of drainage, is closer to what each well's drainage rate sets. The summer-minimum fall is also understated where wells ran dry after the fall, which raises the share the models reproduce on that measure.
+Between 2005--08 and 2010--13 the mean spring level fell 0.40 m on average, and the summer minimum 0.39 m (Table 1). Run forward on the weather, the wells' own models reproduce, on these windows, 55% of the summer-minimum fall (per well, median 50%) but only 24% of the spring fall (median 24%), the two ridge-flank wells left out of both. In both they reproduce the order in which wells fell (Spearman ρ 0.66 for the summer minimum, 0.57 for the spring level). The slowest-draining wells, the small-β₃ wells of the western sand and the forest, fell most; wells held near a fixed outlet at the lake edge fell least. The two measures differ because the excess the models cannot hold up sat mostly in the winter and spring, when the water table stood high: the summer minimum, reached after months of drainage, is closer to what each well's drainage rate sets. The summer-minimum fall is also understated where wells ran dry after the fall, which raises the share the models reproduce on that measure.
 
 The models fit their own years well (median R² of level 0.79 over 2018--26) and reproduce the levels of 2010--13 almost without bias (mean +0.04 m). Before 2009 they sit below the observations: the wells stood higher in 2005--08 than their own drainage allows (mean −0.19 m).
 
@@ -97,7 +97,7 @@ The models fit their own years well (median R² of level 0.79 over 2018--26) and
 
 The share the models reproduce is not a stable quantity (Table 2). The summers in which every well held water were 2006--08 before the fall and only 2010 after it (1 well was dry in 2013). Compared on those summers, the models reproduce 77% of the summer-minimum fall and 6% of the spring fall; with 2013 or 2014 in the later window the models' spring level ends higher than it began, and most of the observed spring fall goes with it. Those windows are chosen by the weather, since the wells stayed wet in the less dry summers, and 2010 sits on the median half-way date of the fall (Section 4.3), so no one of them is the right one. What does not change is the coastal part: on every window and both measures the unexplained fall is 0.18--0.47 m at the shoreline and declines with distance (p ≤ 0.03).
 
-**Table 2.** The fall measured on other comparison windows (m; positive = fell; degenerate wells out). All wet: the summers in which no summer-minimum well was dry; all wet but one: at most one well dry, its dry summer left out. Unexplained at the shore and per km: observed minus simulated, regressed on distance from the shore.
+**Table 2.** The fall measured on other comparison windows (m; positive = fell; degenerate wells out). All wet: the summers in which no summer-minimum well was dry; all wet but one: at most one well dry, its dry summer left out. Unexplained at the shore and per km: the line fitted to each well\'s unexplained fall (observed minus simulated) against its distance from the shore, read at the shoreline and as its change per km.
 
   ---------------------------------------- -------------- ---- ------ ------- ------ ------- -------
   2005--08 v 2010--13                      spring level   21   0.39   0.09    0.47   −0.16   0.001
@@ -114,11 +114,11 @@ The share the models reproduce is not a stable quantity (Table 2). The summers i
 
 ## []{#anchor}4.2 The part they do not reproduce is coastal
 
-On both measures the unexplained fall declines with distance from the shore. In the mean spring level it is 0.47 m at the shoreline, less 0.16 m per km (p = 0.001, 21 wells); in the summer minimum 0.30 m, less 0.12 m per km (p = 0.006, 25 wells). β₃ adds nothing once distance is included (p = 0.12 and 0.40).
+On both measures the unexplained fall declines with distance from the shore. In the mean spring level it is 0.47 m at the shoreline, less 0.16 m per km (p = 0.001, 21 wells); in the summer minimum 0.30 m, less 0.12 m per km (p = 0.006, 25 wells). β₃ adds nothing once distance is included (p = 0.12 and 0.40). That is, once distance from the shore is in the regression, adding each well\'s drainage rate explains none of what is left: wells at the same distance carry the same unexplained fall whether they drain fast or slowly, so the unexplained part is not a slow-draining well still holding the wet period.
 
 The early excess is sharper (Figure 2a). It is about 0.41 m at the shoreline and falls 0.17 m per km inland (Spearman ρ −0.74 with distance, p \< 0.001). β₃ again adds nothing (p = 0.94). The nearest well, CEH3, drains fast and has the largest excess, the opposite of what slow drainage would give.
 
-The coastal gradient survives a climate term with each well's own drainage rate. With the common water balance, the forest-free fit gives δ₀ = −31.3 mm/yr; with each well's own model response in its place, −28.9 ± 1.4 mm/yr, and with the water balance decaying at each well's own β₃, −27.5 mm/yr. The residual sum of squares falls from 590 to 290 m².
+The coastal gradient survives a climate term with each well's own drainage rate. With the common water balance, the forest-free fit gives δ₀ = −33.2 mm/yr; with each well's own model response in its place, −36.6 ± 4.5 mm/yr, and with the water balance decaying at each well's own β₃, −43.0 mm/yr. The residual sum of squares falls from 499 to 201 m².
 
 ## []{#anchor}4.3 The excess drained everywhere at once
 
@@ -140,21 +140,21 @@ Along the whole frontage the shoreline moved little between 2006 and 2009 (1.0 m
 
 ## []{#anchor}4.6 The coastal gradient before and after the fall
 
-Over the whole record the water table at 150 m from the shoreline deepens 26.4 mm/yr faster than far inland (95% CI 19.5 to 33.2), with a reach of 902 m; across fitting windows the reach runs from 455 to 904 m. That rate is dominated by the fall. Fitted from 2012, the rate at 150 m is −13.6 ± 2.6 mm/yr with a reach of 524 m. Without the 10 wells within 200 m of the April 2015 scrapes it is −4.0 ± 4.8 mm/yr, indistinguishable from zero. After 2011 the coastal signal cannot be separated from the scrapes.
+From 2010 the water table at 150 m from the shoreline deepens 16.1 mm/yr faster than far inland (95% CI 9.3 to 22.9), with a reach of 483 m (95% CI 423 to 543 m). Fitted over the whole record, March 2005 to February 2026, the same model gives a reach of 902 m. The reach shortens as the window's start moves past the fall: across all windows it runs from 455 to 904 m, and every window that starts after 2007 gives about half the whole-record reach. The longer reach is the fall read as a trend. Fitted from 2012, the rate at 150 m is −13.6 ± 2.6 mm/yr with a reach of 524 m. Without the 10 wells within 200 m of the April 2015 scrapes it is −4.0 ± 4.8 mm/yr, indistinguishable from zero. After 2011 the coastal signal cannot be separated from the scrapes.
 
-**Table 3.** The decline by distance from the shore over the whole record (balanced annual mean, mm/yr), in the mean spring level and in the summer minimum, and the coastal term of the whole-record fit. The decline in each band is the slope of one line fitted through the yearly averages of the band's wells; the coastal term is the fitted coastal line read at each well's distance and averaged over the band.
+**Table 3.** The decline by distance from the shore from 2010 (balanced annual mean, mm/yr; negative = falling), in the mean spring level and in the summer minimum, and the coastal term of the fit from 2010. The decline in each band is the slope of one line fitted through the yearly averages of the band's wells; the coastal term is the fitted coastal line read at each well's distance and averaged over the band.
 
-  --------------- ---- ------- ---- ------- -------
-  0--300 m        6    −18.4   6    −28.3   −24.2
-  300--600 m      11   −16.3   11   −22.5   −16.4
-  600--900 m      8    6.2     8    −3.5    −3.2
-  900--1300 m     6    5.6     6    −7.3    0.0
-  beyond 1300 m   38   9.3     38   −4.1    0.0
-  --------------- ---- ------- ---- ------- -------
+  --------------- ---- ------ ---- ------- -------
+  0--300 m        6    −5.1   6    −11.8   −19.2
+  300--600 m      11   14.9   11   2.6     −4.2
+  600--900 m      8    19.6   8    5.6     0.0
+  900--1300 m     6    24.8   6    3.7     0.0
+  beyond 1300 m   38   22.6   38   1.7     0.0
+  --------------- ---- ------ ---- ------- -------
 
 ## []{#anchor}4.7 The two nearest open-dune wells
 
-Along the CEH22--NW4 transect the spring coast-to-inland difference deepened 27.8 mm/yr over 2010--2023 (95% CI 19.3 to 36.1; Figure 4). Against the six inland open-dune wells, CEH22 falls 34.4 ± 5.3 mm/yr, and 27.5 ± 5.4 mm/yr once each well's own model is removed. CEH21 falls 20.5 ± 8.3 mm/yr, and 13.8 ± 9.5 mm/yr on the model residuals. Neither has a step in winter 2014/15: BIC prefers no step in 7 of 8 fits. The shore at the transects nearest CEH22 retreated 1.8 m/yr in 2009--17 and 5.8 m/yr in 2021--26; CEH22's decline did not change after 2021 (+8.9 ± 21.6 mm/yr). Both wells lie within 200 m of an April 2015 scrape.
+Along the CEH22--NW4 transect the spring coast-to-inland difference deepened 27.8 mm/yr over 2010--2023 (95% CI 19.3 to 36.1; Figure 4). Against the six inland open-dune wells, CEH22 falls 31.4 ± 4.5 mm/yr, and 26.4 ± 5.4 mm/yr once each well's own model is removed. CEH21 falls 19.7 ± 7.0 mm/yr, and 12.5 ± 9.3 mm/yr on the model residuals. Neither has a step in winter 2014/15: BIC prefers no step in 8 of 8 fits. The shore at the transects nearest CEH22 retreated 1.8 m/yr in 2009--17 and 5.8 m/yr in 2021--26; CEH22's decline did not change after 2021 (+11.2 ± 18.1 mm/yr). Both wells lie within 200 m of an April 2015 scrape.
 
 # []{#anchor}5. Discussion
 
@@ -164,7 +164,7 @@ The 2009--10 fall was not one process. Part of it was the aquifer draining a wet
 
 ## []{#anchor}5.2 What the near-shore excess was
 
-The excess depends on distance from the eroding shore and on nothing else tested. Its timing rules out a drawdown spreading inland from a retreating boundary, the mechanism the earlier version of this analysis assumed. Two readings remain, and this record cannot separate them.
+The excess depends on distance from the eroding shore and on nothing else tested. Its timing rules out a drawdown spreading inland from a retreating boundary. Two readings remain, and this record cannot separate them.
 
 **A boundary change felt quickly.** Where the nearest shore built seaward in 2006--09 and then retreated, the excess was largest, though distance accounts for that as well (Section 4.5). If the near-shore water table in 2005--08 was held up by a frontage that was stable or building, the onset of retreat would lower the outlet, and every well within reach would begin to drain together. The half-way dates measure when each well's excess drained, not when a front arrived, so a simultaneous start is not by itself evidence against the coast. Dune-front erosion steepens the seaward gradient and lowers the dune water table, and accretion does the reverse (Clarke and Sanitwong Na Ayutthaya, 2010).
 
@@ -174,7 +174,7 @@ A monitoring point on the frontage that built in 2006--09, or a model that carri
 
 ## []{#anchor}5.3 After the fall
 
-The whole-record coastal gradient is mostly the fall read as a trend. After 2011 a coastal gradient remains in the fit, but it rests on the wells near the April 2015 scrapes and disappears without them. The two open-dune wells nearest the shore fall steadily against inland wells, but they too lie within 200 m of a scrape, and their decline did not follow the local retreat rate on a scale of a few years. A coastal drawdown after 2011 is therefore not established by this record.
+The whole-record coastal gradient is mostly the fall read as a trend: its reach of about 900 m halves once the fit starts after the fall. After 2011 a coastal gradient remains in the fit, but it rests on the wells near the April 2015 scrapes and disappears without them. The two open-dune wells nearest the shore fall steadily against inland wells, but they too lie within 200 m of a scrape, and their decline did not follow the local retreat rate on a scale of a few years. A coastal drawdown after 2011 is therefore not established by this record.
 
 ## []{#anchor}5.4 Sea level
 

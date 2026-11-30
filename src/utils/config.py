@@ -44,7 +44,7 @@ PIPELINE_RELEASE_DATE = "2026-10-02"    # ISO date this release string was cut
 #   result as a literal — "NSE -3.21" — against the no-hardcoded-values rule,
 #   and it had drifted. The reason string now names the condition without the
 #   number; the value lives in 08_perwell_nse.csv. Behaviour unchanged.
-__version__ = "1.143.0"  # 2026-11-30 (Martin: "shorten the comparison window to only where all wells have water in them during the summer"): FALL_SENSITIVITY_WINDOWS, FALL_WET_SEARCH_*, FALL_DRY_COUNT_YEARS, FALL_WIN_MIN_* (Script 25, 25_29). Additive. Was "1.142.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"; then "present both, which is more honest"): the fall on the mean spring level (MSL_SPRING_MONTHS, MSL_MIN_MONTHS_PER_SPRING, FALL_MIN_SPRINGS) and on the summer minimum beside it (FALL_SUMMER_MONTHS, FALL_MIN_SUMMERS). Was "1.141.0"  # 2026-11-30 (Martin: "Add every number marked into the pipeline"; Paper C replacement): the FALL_* constants of utils/fall_decomposition.py (Script 25 25_23..25_26). Was "1.140.0"  # 2026-11-29 (D-352): BOUNDARY_MARGIN and CORE_MARGIN retired; BOUNDARY_GAP_BELOW_QUANTILE = 0.5 bounds the search for the gap in the consensus margins that sets the boundary wells (Script 02). Was "1.139.0"  # 2026-11-28 (D-348 (4), Martin: "Move the threshold to 0.4"): BOUNDARY_MARGIN 0.25 -> 0.40; CORE_MARGIN = 0.70 marks the core wells on the membership map (Script 02, Paper 1 Figure 5). Was "1.138.0"  # 2026-11-27 (D-347 (4) Note): SPRING_SUMMER_GAP_MIN_YEARS, _LONG_START, _LONG_MIN_YEARS for Script 26d. Was "1.137.0"  # 2026-11-27 (D-349 (12)): PRECANOPY_ANALOGUE {4: 3, 5: 3} (C3f -> C3o). Was "1.136.0"  # 2026-11-27 (D-349 (8)): LANDCOVER_EDGE_M = 50 and LANDCOVER_EDGE_POLYGONS replace LANDCOVER_SET_ASIDE_WELLS (the edge rule). Was "1.135.0"  # 2026-11-27 (D-348): four hydrogeological clusters; five cluster-level groups (C3o, C3f); HYDRO_CLUSTER_LABELS, CLUSTER_SHORT, GROUP_HYDRO_CLUSTER, BOUNDARY_MARGIN, CONSENSUS_*, CLUSTER_SUBGROUP_K, LANDCOVER_SET_ASIDE_WELLS. Was "1.134.0"  # Hollingham (2026) - 2026-11-26 (D-347). RECORD_FIT_START = 2010-01-01: one record window for
+__version__ = "1.146.0"  # 2026-11-30 (Martin: "CEH10 is not the best well. It is topped up when the NW4 slack tops up. Ceh8 or ceh9, or 11 would be better"; chose CEH11): CASE_REFERENCES ceh10 -> ceh11 (Script 38 case study). Was "1.145.0"  # 2026-11-30 (D-354, Martin: "Easting"): BACI_DRIFT_DESIGN coastal_free -> easting; the 2010 coastal fit gives no Impact-Forest coastal differential. Was "1.144.0"  # 2026-11-30 (D-354): COASTAL_FIT_START = RECORD_FIT_START, Script 25's headline coastal fit window. Was "1.143.0"  # 2026-11-30 (Martin: "shorten the comparison window to only where all wells have water in them during the summer"): FALL_SENSITIVITY_WINDOWS, FALL_WET_SEARCH_*, FALL_DRY_COUNT_YEARS, FALL_WIN_MIN_* (Script 25, 25_29). Additive. Was "1.142.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"; then "present both, which is more honest"): the fall on the mean spring level (MSL_SPRING_MONTHS, MSL_MIN_MONTHS_PER_SPRING, FALL_MIN_SPRINGS) and on the summer minimum beside it (FALL_SUMMER_MONTHS, FALL_MIN_SUMMERS). Was "1.141.0"  # 2026-11-30 (Martin: "Add every number marked into the pipeline"; Paper C replacement): the FALL_* constants of utils/fall_decomposition.py (Script 25 25_23..25_26). Was "1.140.0"  # 2026-11-29 (D-352): BOUNDARY_MARGIN and CORE_MARGIN retired; BOUNDARY_GAP_BELOW_QUANTILE = 0.5 bounds the search for the gap in the consensus margins that sets the boundary wells (Script 02). Was "1.139.0"  # 2026-11-28 (D-348 (4), Martin: "Move the threshold to 0.4"): BOUNDARY_MARGIN 0.25 -> 0.40; CORE_MARGIN = 0.70 marks the core wells on the membership map (Script 02, Paper 1 Figure 5). Was "1.138.0"  # 2026-11-27 (D-347 (4) Note): SPRING_SUMMER_GAP_MIN_YEARS, _LONG_START, _LONG_MIN_YEARS for Script 26d. Was "1.137.0"  # 2026-11-27 (D-349 (12)): PRECANOPY_ANALOGUE {4: 3, 5: 3} (C3f -> C3o). Was "1.136.0"  # 2026-11-27 (D-349 (8)): LANDCOVER_EDGE_M = 50 and LANDCOVER_EDGE_POLYGONS replace LANDCOVER_SET_ASIDE_WELLS (the edge rule). Was "1.135.0"  # 2026-11-27 (D-348): four hydrogeological clusters; five cluster-level groups (C3o, C3f); HYDRO_CLUSTER_LABELS, CLUSTER_SHORT, GROUP_HYDRO_CLUSTER, BOUNDARY_MARGIN, CONSENSUS_*, CLUSTER_SUBGROUP_K, LANDCOVER_SET_ASIDE_WELLS. Was "1.134.0"  # Hollingham (2026) - 2026-11-26 (D-347). RECORD_FIT_START = 2010-01-01: one record window for
 #   every partition and model fit (fit_ssm's default, model_utils 1.15.0; Script 02's clustering; the full-record
 #   cluster and water-balance series). CLUSTER_HYDRO_WINDOW_START follows it. CLUSTER_LABELS[3] is "C3 (Western Dune)"
 #   (Martin: "c3, rename to western dune"); ids and colours unchanged.
@@ -1127,7 +1127,12 @@ WTF_EVENT_SY_MAX         = 0.50    # per-event Sy plausibility ceiling (exclusiv
 # genuine spatial interaction rather than a rescaled time trend, so the
 # equivalence does not carry and the same substitution there is a real design
 # change with its own answer (D-111 Revisit-if).
-BACI_DRIFT_DESIGN = "coastal_free"
+# D-354 (Martin, 2026-11-30: "Easting"): the headline coastal fit now starts in 2010 (COASTAL_FIT_START) and its reach
+# (~480 m) lies inside the Impact well (553 m) and the Forest controls (955 m), so the coastal differential between them
+# is zero and the coastal column would remove no drift (clearfell step ~16 mm). D-111's premise - coastal_free is the
+# easting design re-parameterised - no longer holds; the easting design, which fits the differential drift the data
+# show (pre-fell Impact - Forest -13.3 mm/yr, p = 0.006), is the headline again. Was "coastal_free" (D-111).
+BACI_DRIFT_DESIGN = "easting"
 
 # Which row of 25_14_correction_diagnostic.csv donates the coastal amplitude.
 # The all-season canopy fit, per M14's decision-4 note: 10a's BACI displacement
@@ -3221,6 +3226,9 @@ CLUSTER_BOOT_N          = 1000       # resamples per k (the rebuild handover's v
 # the 2009 drop; analyses whose subject it is pass start=None to fit_ssm (Script 25's step tests).
 RECORD_FIT_START = "2010-01-01"
 CLUSTER_HYDRO_WINDOW_START = RECORD_FIT_START       # D-347; was "2006-12-01"
+# D-354 (Martin, 2026-11-30: "yes move to the 2010 window"): Script 25's headline coastal fits start here. On the whole
+# record the fitted reach is ~900 m, the footprint of the 2009-10 fall; from 2010 it is ~510 m.
+COASTAL_FIT_START = RECORD_FIT_START
 # Script 26d (D-347 (4) Note, Martin 2026-11-27: "include the numbers, add a pipeline step"): spring level against
 # summer minimum from RECORD_FIT_START. A well enters when Script 26 marks both its spring mean (valid) and its summer
 # minimum (min_valid) in at least this many hydrological years of the window; per-well OLS slopes, medians over wells.
@@ -3799,11 +3807,14 @@ FALL_DIFFUSION_DELAY_YR = {500.0: 1.4, 900.0: 4.6}
 # Script 40 1.13.0: a Holyhead month counts in the sea-level table when this share of its 15-minute values is clean.
 SEA_LEVEL_MIN_MONTH_COVERAGE = 0.6
 # Script 38 1.9.0 (the replacement Paper C): CEH21/CEH22 against inland open-dune wells. The references are open
-# ground, 1.1-1.5 km from the shore and not ridge-fed (25_23); the lake-edge cluster is a different regime and left out.
+# ground, 0.8-1.5 km from the shore and not ridge-fed (25_23); the lake-edge cluster is a different regime and left out.
+# CEH11 replaced CEH10 on 2026-11-30 (Martin: "CEH10 is not the best well. It is topped up when the NW4 slack tops
+# up"): CEH11 has 192 of 194 months from 2010, barely fell in 2009 (25_23 smin_resid_fall_m 0.04) and lies beyond the
+# 483 m reach of the 2010 fit. CEH9 carried the fall itself (0.21 m); CEH8's record stops in September 2019.
 # CEH21 is cut before its October 2023 scrape. The step is tested at Dec 2014 and its date scanned; the hinge is the
 # 2021 coastline epoch, after which the local retreat tripled.
 CASE_WELLS = ("ceh22", "ceh21")
-CASE_REFERENCES = ("nw1", "nw2", "nw3", "nw4", "nw4b", "ceh10")
+CASE_REFERENCES = ("nw1", "nw2", "nw3", "nw4", "nw4b", "ceh11")
 CASE_CUT = {"ceh21": "2023-09-01"}
 CASE_START = "2010-01-01"
 CASE_STEP = "2014-12-01"

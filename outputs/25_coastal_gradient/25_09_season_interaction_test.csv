@@ -1,3 +1,3 @@
 source,model,n_obs,delta_0_mm_yr,L_m,c_mm_yr,gamma_spring_modulation,gamma_se,gamma_t,gamma_p,gradient_seasonal_at_0.05,interpretation
-forest_free,linear_capped,10909,-30.01,894.0,0.2,0.309,0.06,5.16,0.0,yes,gamma = fractional change in the coastal-gradient drift rate in Mar-May vs the rest of the year; H0: gamma=0 (season-independent). gamma>0 = steeper gradient in spring.
-forest_free,exponential,10909,-41.93,406.0,1.39,0.304,0.059,5.15,0.0,yes,gamma = fractional change in the coastal-gradient drift rate in Mar-May vs the rest of the year; H0: gamma=0 (season-independent). gamma>0 = steeper gradient in spring.
+forest_free,linear_capped,9905,-26.32,460.0,5.4,1.061,0.183,5.81,0.0,yes,gamma = fractional change in the coastal-gradient drift rate in Mar-May vs the rest of the year; H0: gamma=0 (season-independent). gamma>0 = steeper gradient in spring.
+forest_free,exponential,9905,-57.99,137.0,5.42,1.101,0.192,5.73,0.0,yes,gamma = fractional change in the coastal-gradient drift rate in Mar-May vs the rest of the year; H0: gamma=0 (season-independent). gamma>0 = steeper gradient in spring.

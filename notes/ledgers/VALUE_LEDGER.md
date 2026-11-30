@@ -46,16 +46,16 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | 2005_2025 / C1 (Lake Edge) · slope_mean_mm_yr |  |  | `32_cluster_summary.csv` | 3.64816 |  | site_geography | ok |
 | 2005_2025 / C4 (Main Forest) · n_wells |  |  | `32_cluster_summary.csv` | 7 |  | Supplementary_Material | ok |
 | 2005_2025 / primary · n |  |  | `37_scale_factors_by_window.csv` | 20 |  | report9 | ok |
-| 2005_2025 / primary · s_cf |  |  | `37_scale_factors_by_window.csv` | -0.4686 |  | report9 | ok |
-| 2005_2025 / primary · s_cf_ci_hi |  |  | `37_scale_factors_by_window.csv` | 2.7249 |  | report9 | ⚠ 1 |
-| 2005_2025 / primary · s_cf_ci_lo |  |  | `37_scale_factors_by_window.csv` | -3.662 |  | report9 | ⚠ 1 |
-| 2005_2025 / primary · s_coast | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `37_scale_factors_by_window.csv` | 0.4762 |  | Newborough_Methods_Supplement, report9 | ok |
+| 2005_2025 / primary · s_cf |  |  | `37_scale_factors_by_window.csv` | -1.5738 |  | report9 | ⚠ 1 |
+| 2005_2025 / primary · s_cf_ci_hi |  |  | `37_scale_factors_by_window.csv` | 1.6932 |  | report9 | ⚠ 1 |
+| 2005_2025 / primary · s_cf_ci_lo |  |  | `37_scale_factors_by_window.csv` | -4.8408 |  | report9 | ⚠ 1 |
+| 2005_2025 / primary · s_coast | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `37_scale_factors_by_window.csv` | 0.4803 |  | Newborough_Methods_Supplement, report9 | ok |
 | 2006 / 2017 / modern_common_frontage · rate_m_yr |  |  | `40_01_epoch_series.csv` | 1.80899 |  | report8 | ok |
-| 2006_2012 / primary · c |  |  | `37_scale_factors_by_window.csv` | -520.1 |  | Newborough_Methods_Supplement | ok |
-| 2006_2012 / primary · c_ci_hi |  |  | `37_scale_factors_by_window.csv` | -451.2 |  | report9 | ok |
-| 2006_2012 / primary · c_ci_lo |  |  | `37_scale_factors_by_window.csv` | -588.9 |  | report9 | ok |
-| 2006_2012 / primary · s_coast | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `37_scale_factors_by_window.csv` | 2.6155 |  | Newborough_Methods_Supplement, report9 | ok |
-| 2006_2012 / primary · s_coast_ci_hi | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `37_scale_factors_by_window.csv` | 5.0982 |  | Newborough_Methods_Supplement, report9 | ok |
+| 2006_2012 / primary · c |  |  | `37_scale_factors_by_window.csv` | -532.7 |  | Newborough_Methods_Supplement | ⚠ 1 |
+| 2006_2012 / primary · c_ci_hi |  |  | `37_scale_factors_by_window.csv` | -467.8 |  | report9 | ⚠ 1 |
+| 2006_2012 / primary · c_ci_lo |  |  | `37_scale_factors_by_window.csv` | -597.5 |  | report9 | ⚠ 1 |
+| 2006_2012 / primary · s_coast | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `37_scale_factors_by_window.csv` | 3.809 |  | Newborough_Methods_Supplement, report9 | ⚠ 2 |
+| 2006_2012 / primary · s_coast_ci_hi | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `37_scale_factors_by_window.csv` | 9.0565 |  | Newborough_Methods_Supplement, report9 | ⚠ 2 |
 | 2007 · P_PET_ratio | p | significance probability | `00_01_annual_climate_summary.csv` | 1.21633 |  | report9 | ok |
 | 2010 · P_PET_ratio | p | significance probability | `00_01_annual_climate_summary.csv` | 1.20214 |  | Newborough_Methods_Supplement, PIPELINE_README, report9 | ok |
 | 2011 · P_PET_ratio | p | significance probability | `00_01_annual_climate_summary.csv` | 1.12885 |  | Newborough_Methods_Supplement | ok |
@@ -64,16 +64,16 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | 2016 · P_PET_ratio | p | significance probability | `00_01_annual_climate_summary.csv` | 1.31462 |  | report10, report9 | ok |
 | 2017 / 2021 / modern_common_frontage · rate_m_yr |  |  | `40_01_epoch_series.csv` | 2.37119 |  | report8 | ok |
 | 2017 · P_PET_ratio | p | significance probability | `00_01_annual_climate_summary.csv` | 1.32226 |  | report9 | ok |
-| 2018_2025 / primary · c |  |  | `37_scale_factors_by_window.csv` | 273 |  | Newborough_Methods_Supplement, report9 | ok |
-| 2018_2025 / primary · c_ci_hi |  |  | `37_scale_factors_by_window.csv` | 319.7 |  | report9 | ok |
-| 2018_2025 / primary · c_ci_lo |  |  | `37_scale_factors_by_window.csv` | 226.4 |  | report9 | ok |
+| 2018_2025 / primary · c |  |  | `37_scale_factors_by_window.csv` | 272.3 |  | Newborough_Methods_Supplement, report9 | ⚠ 2 |
+| 2018_2025 / primary · c_ci_hi |  |  | `37_scale_factors_by_window.csv` | 318 |  | report9 | ⚠ 1 |
+| 2018_2025 / primary · c_ci_lo |  |  | `37_scale_factors_by_window.csv` | 226.7 |  | report9 | ⚠ 1 |
 | 2018_2025 / primary · n |  |  | `37_scale_factors_by_window.csv` | 40 |  | report9 | ok |
-| 2018_2025 / primary · s_cf |  |  | `37_scale_factors_by_window.csv` | 2.0166 |  | Newborough_Methods_Supplement | ⚠ 1 |
-| 2018_2025 / primary · s_cf_ci_hi |  |  | `37_scale_factors_by_window.csv` | 3.5574 |  | Newborough_Methods_Supplement, report9 | ⚠ 2 |
-| 2018_2025 / with_broadleaf_covariate · s_bl |  |  | `37_scale_factors_by_window.csv` | -3.8458 |  | Newborough_Methods_Supplement, report9 | ⚠ 2 |
-| 2018_2025 / with_broadleaf_covariate · s_bl_ci_lo |  |  | `37_scale_factors_by_window.csv` | -6.8259 |  | Newborough_Methods_Supplement, report9 | ok |
-| 2018_2025 / with_broadleaf_covariate · s_cf |  |  | `37_scale_factors_by_window.csv` | 1.8064 |  | report9 | ok |
-| 2018_2025 / with_broadleaf_covariate · s_cf_ci_hi |  |  | `37_scale_factors_by_window.csv` | 2.8114 |  | report9 | ok |
+| 2018_2025 / primary · s_cf |  |  | `37_scale_factors_by_window.csv` | 1.5832 |  | Newborough_Methods_Supplement | ⚠ 1 |
+| 2018_2025 / primary · s_cf_ci_hi |  |  | `37_scale_factors_by_window.csv` | 2.7833 |  | Newborough_Methods_Supplement, report9 | ⚠ 2 |
+| 2018_2025 / with_broadleaf_covariate · s_bl |  |  | `37_scale_factors_by_window.csv` | -3.8452 |  | Newborough_Methods_Supplement, report9 | ⚠ 2 |
+| 2018_2025 / with_broadleaf_covariate · s_bl_ci_lo |  |  | `37_scale_factors_by_window.csv` | -6.8073 |  | Newborough_Methods_Supplement, report9 | ok |
+| 2018_2025 / with_broadleaf_covariate · s_cf |  |  | `37_scale_factors_by_window.csv` | 1.6483 |  | report9 | ⚠ 1 |
+| 2018_2025 / with_broadleaf_covariate · s_cf_ci_hi |  |  | `37_scale_factors_by_window.csv` | 2.5248 |  | report9 | ⚠ 1 |
 | 2019 · P_PET_ratio | p | significance probability | `00_01_annual_climate_summary.csv` | 1.28373 |  | report9 | ok |
 | 2021 / 2026 / modern_common_frontage · rate_m_yr |  |  | `40_01_epoch_series.csv` | 2.14312 |  | report8 | ok |
 | 2021 · P_PET_ratio | p | significance probability | `00_01_annual_climate_summary.csv` | 1.37259 |  | report10, report9 | ok |
@@ -83,13 +83,12 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | 2026 · Months_complete |  |  | `00_01_annual_climate_summary.csv` | 2 |  | Newborough_Methods_Supplement, Supplementary_Material | ok |
 | 2026 · P_PET_ratio | p | significance probability | `00_01_annual_climate_summary.csv` | 4.58221 |  | Newborough_Methods_Supplement | ok |
 | 3 · beta_2_atmospheric_draw_max | β₂ | atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `07_coeff_05_cluster_ranges.csv` | 2.42815 |  | report10 | ok |
-| 4 / C1 (Lake Edge) · MINw_current_m_bg |  |  | `26_curreli_min_cluster_threshold_summary.csv` | -0.869643 |  | report9 | ok |
-| 4 / C1 (Lake Edge) · MSL5_current_m_bg |  |  | `26_curreli_min_cluster_threshold_summary.csv` | -0.118476 |  | Supplementary_Material, report9 | ok |
+| 4 / C1 (Lake Edge) · MSL5_current_m_bg |  |  | `26_curreli_min_cluster_threshold_summary.csv` | -0.118476 |  | Supplementary_Material | ok |
 | 4 / C2 (Dune) · MSL5_current_m_bg |  |  | `26_curreli_min_cluster_threshold_summary.csv` | -0.197859 |  | report9 | ok |
 | 4 / C4 (Main Forest) · MINw_current_m_bg |  |  | `26_curreli_min_cluster_threshold_summary.csv` | -1.50525 |  | report9 | ok |
 | 4 / C4 (Main Forest) · MSL5_current_m_bg |  |  | `26_curreli_min_cluster_threshold_summary.csv` | -0.814594 |  | report9 | ok |
 | 4 · beta_1_recharge_max | β₁ | recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `07_coeff_05_cluster_ranges.csv` | 3.58124 |  | Hollingham_2026_Paper2_amended, report10 | ok |
-| 5 / C1 (Lake Edge) · MSL5_current_m_bg |  |  | `26_curreli_min_cluster_threshold_summary.csv` | -0.118476 |  | Supplementary_Material, report9 | ok |
+| 5 / C1 (Lake Edge) · MSL5_current_m_bg |  |  | `26_curreli_min_cluster_threshold_summary.csv` | -0.118476 |  | Supplementary_Material | ok |
 | 5 / C2 (Dune) · MSL5_current_m_bg |  |  | `26_curreli_min_cluster_threshold_summary.csv` | -0.197859 |  | report9 | ok |
 | 5 / C4 (Main Forest) · MSL5_current_m_bg |  |  | `26_curreli_min_cluster_threshold_summary.csv` | -0.814594 |  | report9 | ok |
 | 5 · beta_1_recharge_max | β₁ | recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `07_coeff_05_cluster_ranges.csv` | 2.56511 |  | Newborough_Methods_Supplement | ok |
@@ -102,7 +101,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_ci_hi_hac |  |  | `10_consolidated_report_numbers.csv` | 0.171932 |  | Hollingham_2026_Paper2_amended | ok |
 | ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_p_hac |  |  | `10_consolidated_report_numbers.csv` | 0.103551 |  | Newborough_Methods_Supplement | ok |
 | ANCOVA_B_WMC3+FE2_Climate_clearfell_ci_lo_hac |  |  | `10_consolidated_report_numbers.csv` | -0.123584 |  | Newborough_Methods_Supplement, report9 | ok |
-| ANCOVA_B_WMC3+FE2_Climate_clearfell_p |  |  | `10_consolidated_report_numbers.csv` | 0.20277 |  | Hollingham_2026_Paper2_amended, Newborough_Methods_Supplement, report9 | ok |
+| ANCOVA_B_WMC3+FE2_Climate_clearfell_p |  |  | `10_consolidated_report_numbers.csv` | 0.20277 |  | Hollingham_2026_Paper2_amended, report9 | ok |
 | ANCOVA_B_WMC3+FE2_Climate_clearfell_p_hac |  |  | `10_consolidated_report_numbers.csv` | 0.394875 |  | Newborough_Methods_Supplement | ok |
 | ANCOVA_B_WMC3+FE2_Combined_R2 | R² | coefficient of determination | `10_consolidated_report_numbers.csv` | 0.349405 |  | Supplementary_Material | ok |
 | ANCOVA_B_WMC3+FE2_Forest_clearfell_ci_hi_hac |  |  | `10_consolidated_report_numbers.csv` | 0.211908 |  | Hollingham_2026_Paper2_amended | ok |
@@ -121,13 +120,11 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | ANCOVA_Climate_Edge_clearfell_step |  |  | `10_consolidated_report_numbers.csv` | -0.105923 |  | Hollingham_2026_Paper2_amended, report9 | ok |
 | ANCOVA_Climate_Edge_clearfell_step_ci_lo_hac |  |  | `10_consolidated_report_numbers.csv` | -0.207813 |  | Hollingham_2026_Paper2_amended, report9 | ok |
 | ANCOVA_Climate_Edge_coeff_clearfell |  |  | `10_consolidated_report_numbers.csv` | -0.105923 |  | Hollingham_2026_Paper2_amended, report9 | ok |
-| ANCOVA_Climate_Edge_coeff_coastal_x_time |  |  | `10_consolidated_report_numbers.csv` | 44.2041 |  | report9 | ok |
 | ANCOVA_Climate_Edge_coeff_scraping |  |  | `10_consolidated_report_numbers.csv` | 0.273005 |  | Hollingham_2026_Paper2_amended, report9 | ok |
 | ANCOVA_Climate_Edge_scraping_step |  |  | `10_consolidated_report_numbers.csv` | 0.273005 |  | Hollingham_2026_Paper2_amended, report9 | ok |
 | ANCOVA_Climate_Edge_scraping_step_p |  |  | `10_consolidated_report_numbers.csv` | 0.513094 |  | Hollingham_2026_Paper2_amended | ok |
 | ANCOVA_Climate_Impact_R2 | R² | coefficient of determination | `10_consolidated_report_numbers.csv` | 0.18876 |  | Hollingham_2026_Paper2_amended, Newborough_Methods_Supplement, report9 | ok |
 | ANCOVA_Climate_Impact_clearfell_step_p_hac |  |  | `10_consolidated_report_numbers.csv` | 0.624294 |  | Hollingham_2026_Paper2_amended, report9 | ok |
-| ANCOVA_Climate_Impact_coeff_coastal_x_time |  |  | `10_consolidated_report_numbers.csv` | -8.71257 |  | report9 | ok |
 | ANCOVA_Climate_Impact_scraping_step_p |  |  | `10_consolidated_report_numbers.csv` | 0.914114 |  | Hollingham_2026_Paper2_amended, report9 | ok |
 | ANCOVA_Climate_Impact_scraping_step_se_hac |  |  | `10_consolidated_report_numbers.csv` | 0.139663 |  | Hollingham_2026_Paper2_amended, report9 | ok |
 | ANCOVA_Combined_Edge_R2 | R² | coefficient of determination | `10_consolidated_report_numbers.csv` | 0.451478 |  | Hollingham_2026_Paper2_amended, report9 | ok |
@@ -138,15 +135,13 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | ANCOVA_Combined_Edge_scraping_step_se_hac |  |  | `10_consolidated_report_numbers.csv` | 0.198863 |  | report9 | ok |
 | ANCOVA_Combined_Impact_R2 | R² | coefficient of determination | `10_consolidated_report_numbers.csv` | 0.259226 |  | Hollingham_2026_Paper2_amended, report9 | ok |
 | ANCOVA_Combined_Impact_clearfell_step_ci_hi_hac |  |  | `10_consolidated_report_numbers.csv` | 0.118844 |  | Hollingham_2026_Paper2_amended, report9 | ok |
-| ANCOVA_Combined_Impact_coeff_coastal_x_time |  |  | `10_consolidated_report_numbers.csv` | 1.12901 |  | Newborough_Methods_Supplement, report11 | ok |
-| ANCOVA_Combined_Impact_s_coast |  |  | `10_consolidated_report_numbers.csv` | 1.12901 |  | Newborough_Methods_Supplement, report11 | ok |
+| ANCOVA_Combined_Impact_s_coast |  |  | `10_consolidated_report_numbers.csv` | -1.69767 |  | Newborough_Methods_Supplement, report11 | ok |
 | ANCOVA_Combined_Impact_scraping_step_p |  |  | `10_consolidated_report_numbers.csv` | 0.376429 |  | Hollingham_2026_Paper2_amended | ok |
 | ANCOVA_FarField_Edge_clearfell_step_p |  |  | `10_consolidated_report_numbers.csv` | 0.0200345 |  | report9 | ok |
 | ANCOVA_FarField_Impact_scraping_step_se_hac |  |  | `10_consolidated_report_numbers.csv` | 0.192162 |  | report9 | ok |
 | ANCOVA_Forest_Edge_R2 | R² | coefficient of determination | `10_consolidated_report_numbers.csv` | 0.454687 |  | Newborough_Methods_Supplement | ok |
 | ANCOVA_Forest_Edge_coeff_cwb2_x_fell |  |  | `10_consolidated_report_numbers.csv` | -8.38544 |  | Newborough_Methods_Supplement | ok |
 | ANCOVA_Forest_Edge_curv_dAIC |  |  | `10_consolidated_report_numbers.csv` | -1.36029 |  | report9 | ok |
-| ANCOVA_Forest_Edge_s_coast |  |  | `10_consolidated_report_numbers.csv` | 1.18265 |  | PIPELINE_README | ok |
 | ANCOVA_Forest_Edge_scraping_step_se_hac |  |  | `10_consolidated_report_numbers.csv` | 0.183502 |  | Newborough_Methods_Supplement | ok |
 | ANCOVA_Forest_Impact_R2 | R² | coefficient of determination | `10_consolidated_report_numbers.csv` | 0.231519 |  | Newborough_Methods_Supplement | ok |
 | ANCOVA_Forest_Impact_clearfell_step |  |  | `10_consolidated_report_numbers.csv` | 0.10823 |  | Hollingham_2026_Paper2_amended, Newborough_Methods_Supplement, Supplementary_Material, academic_Summary, report9 | ok |
@@ -155,9 +150,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | ANCOVA_Forest_Impact_clearfell_step_winter |  |  | `10_consolidated_report_numbers.csv` | 0.127569 |  | Hollingham_2026_Paper2_amended | ok |
 | ANCOVA_Forest_Impact_clearfell_step_winter_ci_hi_hac |  |  | `10_consolidated_report_numbers.csv` | 0.254062 |  | Hollingham_2026_Paper2_amended, academic_Summary, report9 | ok |
 | ANCOVA_Forest_Impact_coeff_clearfell |  |  | `10_consolidated_report_numbers.csv` | 0.10823 |  | Hollingham_2026_Paper2_amended, Newborough_Methods_Supplement, Supplementary_Material, academic_Summary, report9 | ok |
-| ANCOVA_Forest_Impact_coeff_coastal_x_time |  |  | `10_consolidated_report_numbers.csv` | 1.51269 |  | Hollingham_2026_Paper2_amended | ok |
 | ANCOVA_Forest_Impact_coeff_scraping |  |  | `10_consolidated_report_numbers.csv` | 0.315507 |  | Hollingham_2026_Paper2_amended | ok |
-| ANCOVA_Forest_Impact_s_coast |  |  | `10_consolidated_report_numbers.csv` | 1.51269 |  | Hollingham_2026_Paper2_amended | ok |
 | ANCOVA_Forest_Impact_scraping_step |  |  | `10_consolidated_report_numbers.csv` | 0.315507 |  | Hollingham_2026_Paper2_amended | ok |
 | ANCOVA_Forest_Impact_scraping_step_se_hac |  |  | `10_consolidated_report_numbers.csv` | 0.134823 |  | Supplementary_Material | ok |
 | ANCOVA_Forest_Impact_summer_R2 | R² | coefficient of determination | `10_consolidated_report_numbers.csv` | 0.343602 |  | Newborough_Methods_Supplement, report9 | ok |
@@ -182,7 +175,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | C1 (Lake Edge) / 2024 · MAX5_m_bg_mean |  |  | `26_msl_5yr_per_cluster.csv` | 0.157429 |  | Newborough_Methods_Supplement | ok |
 | C1 (Lake Edge) / 2024 · MAX5_m_bg_median |  |  | `26_msl_5yr_per_cluster.csv` | 0.188 |  | Supplementary_Material | ok |
 | C1 (Lake Edge) / 2024 · MSL5_m_bg_mean |  |  | `26_msl_5yr_per_cluster.csv` | -0.0937143 |  | Supplementary_Material | ok |
-| C1 (Lake Edge) / 2025 · MSL5_m_bg_mean |  |  | `26_msl_5yr_per_cluster.csv` | -0.118476 |  | Supplementary_Material, report9 | ok |
+| C1 (Lake Edge) / 2025 · MSL5_m_bg_mean |  |  | `26_msl_5yr_per_cluster.csv` | -0.118476 |  | Supplementary_Material | ok |
 | C1 (Lake Edge) / False · Sy_OLS_R2 | S_y | specific yield — WTF storage coefficient | `17_wtf_01_sy_estimates.csv` | 0.877747 |  | Newborough_Methods_Supplement, PaperM | ok |
 | C1 (Lake Edge) / False · Sy_OLS_winter | S_y | specific yield — WTF storage coefficient | `17_wtf_01_sy_estimates.csv` | 0.225357 |  | Newborough_Methods_Supplement, Supplementary_Material, report9 | ok |
 | C1 (Lake Edge) / False · Sy_event_Q25 | S_y | specific yield — WTF storage coefficient | `17_wtf_01_sy_estimates.csv` | 0.123645 |  | Newborough_Methods_Supplement | ok |
@@ -191,17 +184,13 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | C1 (Lake Edge) / False · Sy_rapid_CI_hi | S_y | specific yield — WTF storage coefficient | `17_wtf_01_sy_estimates.csv` | 0.227723 |  | Newborough_Methods_Supplement, report9 | ok |
 | C1 (Lake Edge) / False · Sy_rapid_CI_lo | S_y | specific yield — WTF storage coefficient | `17_wtf_01_sy_estimates.csv` | 0.0995 |  | Hollingham_2026_Paper2_amended, Newborough_Methods_Supplement, report9 | ok |
 | C1 (Lake Edge) / False · Sy_rapid_median | S_y | specific yield — WTF storage coefficient | `17_wtf_01_sy_estimates.csv` | 0.174218 |  | Newborough_Methods_Supplement, academic_Summary, crynodeb_academaidd, report9 | ok |
-| C1 (Lake Edge) / comparison_window · LCSC_percent |  |  | `03_14_centroid_window_sensitivity.csv` | 24.4507 |  | report9 | ok |
-| C1 (Lake Edge) / comparison_window · R2 | R² | coefficient of determination | `03_14_centroid_window_sensitivity.csv` | 0.844788 |  | report9 | ok |
-| C1 (Lake Edge) / comparison_window · beta_1_recharge | β₁ | recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_14_centroid_window_sensitivity.csv` | 4.08987 |  | report9 | ok |
-| C1 (Lake Edge) / comparison_window · beta_2_atmospheric_draw | β₂ | atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_14_centroid_window_sensitivity.csv` | 2.63704 |  | report9 | ok |
 | C1 (Lake Edge) / comparison_window · beta_3_drainage | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_14_centroid_window_sensitivity.csv` | 0.320906 |  | report9 | ok |
 | C1 (Lake Edge) / full_record · R2 | R² | coefficient of determination | `03_14_centroid_window_sensitivity.csv` | 0.814224 |  | Paper1, report8, report9 | ok |
 | C1 (Lake Edge) / full_record · beta_1_recharge | β₁ | recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_14_centroid_window_sensitivity.csv` | 3.77655 |  | Newborough_Methods_Supplement, academic_Summary, report9 | ok |
 | C1 (Lake Edge) / full_record · beta_2_atmospheric_draw | β₂ | atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_14_centroid_window_sensitivity.csv` | 3.18016 |  | academic_Summary, report10, report12, report9 | ok |
 | C1 (Lake Edge) / full_record · beta_3_drainage | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_14_centroid_window_sensitivity.csv` | 0.365421 |  | academic_Summary, report12, report9 | ok |
 | C1 (Lake Edge) · Drainage_B_m_month |  |  | `16_water_bal_table.csv` | 0.107632 |  | Newborough_Methods_Supplement, Paper1, report9 | ok |
-| C1 (Lake Edge) · MSL5_m_bg_mean |  |  | `26_msl5_vs_min5_per_cluster.csv` | -0.118476 |  | Supplementary_Material, report9 | ok |
+| C1 (Lake Edge) · MSL5_m_bg_mean |  |  | `26_msl5_vs_min5_per_cluster.csv` | -0.118476 |  | Supplementary_Material | ok |
 | C1 (Lake Edge) · R2 | R² | coefficient of determination | `03_03_cluster_mechanistic_coefficients.csv` | 0.814224 |  | Newborough_Methods_Supplement, Paper1, report8, report9 | ok |
 | C1 (Lake Edge) · R2_at_datum |  |  | `03_18_datum_invariance.csv` | 0.715457 |  | report8 | ⚠ 1 |
 | C1 (Lake Edge) · R2_at_optimum |  |  | `03_18_datum_invariance.csv` | 0.814061 |  | Paper1, report8, report9 | ⚠ 1 |
@@ -215,7 +204,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | C1 (Lake Edge) · beta_1_recharge | β₁ | recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_03_cluster_mechanistic_coefficients.csv` | 3.77655 |  | Newborough_Methods_Supplement, academic_Summary, report9 | ⚠ 1 |
 | C1 (Lake Edge) · beta_2_atmospheric_draw | β₂ | atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_03_cluster_mechanistic_coefficients.csv` | 3.18016 |  | academic_Summary, report10, report12, report9 | ok |
 | C1 (Lake Edge) · beta_3_drainage | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_03_cluster_mechanistic_coefficients.csv` | 0.365421 |  | academic_Summary, report12, report9 | ok |
-| C1 (Lake Edge) · climate_plus_far_field_mm_yr |  |  | `25_03_cluster_partition.csv` | 2.64902 |  | report9 | ok |
+| C1 (Lake Edge) · climate_plus_far_field_mm_yr |  |  | `25_03_cluster_partition.csv` | 10.61 |  | report9 | ok |
 | C1 (Lake Edge) · corr_PET_hd |  |  | `30_c4_identifiability_by_cluster.csv` | -0.626581 |  | report9 | ⚠ 1 |
 | C1 (Lake Edge) · delta_AIC_datum_vs_optimum |  |  | `03_18_datum_invariance.csv` | 82.1143 |  | report8 | ⚠ 1 |
 | C1 (Lake Edge) · flux_frac_ge_80pct_from_m |  |  | `03_18_datum_invariance.csv` | 1.6 |  | report8 | ⚠ 1 |
@@ -224,9 +213,9 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | C1 (Lake Edge) · m_P |  |  | `11b_06_pflood_cluster_summary.csv` | 1.01826 |  | Paper1, report9 | ok |
 | C1 (Lake Edge) · median_p90_p10_post2018 |  |  | `02_09_cluster_amplitude_summary.csv` | 1.002 |  | PAPER1_SI_methods, report9 | ok |
 | C1 (Lake Edge) · model_b_zero_drainage_level_m |  |  | `03_18_datum_invariance.csv` | 0.662693 |  | report8 | ⚠ 1 |
-| C1 (Lake Edge) · observed_balanced_annual_mean_mm_yr_summer |  |  | `25_08_spring_vs_summer_comparison.csv` | -12.3662 |  | report9 | ok |
+| C1 (Lake Edge) · observed_balanced_annual_mean_mm_yr_summer |  |  | `25_08_spring_vs_summer_comparison.csv` | -7.27318 |  | report9 | ok |
 | C1 (Lake Edge) · p_value | p | significance probability | `24b_02_peak_winter_minus_summer.csv` | 0.18674 |  | Newborough_Methods_Supplement, Supplementary_Material | ok |
-| C1 (Lake Edge) · unexplained_mm_yr |  |  | `25_03_cluster_partition.csv` | -15.0152 |  | report9 | ok |
+| C1 (Lake Edge) · unexplained_mm_yr |  |  | `25_03_cluster_partition.csv` | -17.8832 |  | report9 | ok |
 | C1 (Lake Edge) · well_median_max_R2_datum_m |  |  | `03_18_datum_invariance.csv` | 0.8 |  | report9 | ok |
 | C1 / 2006 / Summer_Min · Value_m |  |  | `14_annual_extremes.csv` | -0.803 |  | Supplementary_Material | ok |
 | C1 / 2013 / Winter_Max · Value_m |  |  | `14_annual_extremes.csv` | 0.2067 |  | report9 | ok |
@@ -311,20 +300,20 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | C2 (Dune) · beta_1_recharge | β₁ | recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_03_cluster_mechanistic_coefficients.csv` | 3.53078 |  | academic_Summary, report12, report9 | ⚠ 1 |
 | C2 (Dune) · beta_2_atmospheric_draw | β₂ | atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_03_cluster_mechanistic_coefficients.csv` | 2.60116 |  | Newborough_Methods_Supplement, academic_Summary, report9 | ⚠ 1 |
 | C2 (Dune) · beta_3_drainage | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_03_cluster_mechanistic_coefficients.csv` | 0.175881 |  | Newborough_Methods_Supplement, Supplementary_Material, academic_Summary, report12, report9 | ok |
-| C2 (Dune) · climate_plus_far_field_mm_yr |  |  | `25_03_cluster_partition.csv` | 2.64902 |  | report9 | ok |
+| C2 (Dune) · climate_plus_far_field_mm_yr |  |  | `25_03_cluster_partition.csv` | 10.61 |  | report9 | ok |
 | C2 (Dune) · delta_AIC_datum_vs_optimum |  |  | `03_18_datum_invariance.csv` | 29.2383 |  | report8 | ⚠ 1 |
-| C2 (Dune) · far_field_offset_mm_yr |  |  | `25_03_cluster_partition.csv` | -0.298936 |  | Supplementary_Material | ok |
+| C2 (Dune) · far_field_offset_mm_yr |  |  | `25_03_cluster_partition.csv` | 6.80785 |  | Supplementary_Material | ok |
 | C2 (Dune) · flux_frac_ge_80pct_from_m |  |  | `03_18_datum_invariance.csv` | 1.8 |  | report8 | ⚠ 1 |
 | C2 (Dune) · flux_frac_ge_90pct_from_m |  |  | `03_18_datum_invariance.csv` | 2.5 |  | report8 | ⚠ 1 |
 | C2 (Dune) · flux_fraction_of_deepest |  |  | `03_18_datum_invariance.csv` | 0.969646 |  | report8 | ⚠ 1 |
 | C2 (Dune) · m_P |  |  | `11b_06_pflood_cluster_summary.csv` | 1.18551 |  | report9 | ok |
-| C2 (Dune) · mean_slope_long_mm_yr |  |  | `25_10_record_length_composition.csv` | -11.5025 |  | Newborough_Methods_Supplement | ok |
+| C2 (Dune) · mean_slope_long_mm_yr |  |  | `25_10_record_length_composition.csv` | 3.26474 |  | Newborough_Methods_Supplement | ⚠ 1 |
 | C2 (Dune) · median_summer_min_post2018 |  |  | `02_09_cluster_amplitude_summary.csv` | -1.13 |  | Supplementary_Material | ok |
 | C2 (Dune) · model_b_zero_drainage_level_m |  |  | `03_18_datum_invariance.csv` | 1.21382 |  | report8 | ⚠ 1 |
-| C2 (Dune) · n_years_min |  |  | `25_10_record_length_composition.csv` | 11 |  | Newborough_Methods_Supplement | ok |
-| C2 (Dune) · observed_balanced_annual_mean_mm_yr_summer |  |  | `25_08_spring_vs_summer_comparison.csv` | -14.561 |  | report9 | ok |
+| C2 (Dune) · n_years_min |  |  | `25_10_record_length_composition.csv` | 10 |  | Newborough_Methods_Supplement | ok |
+| C2 (Dune) · observed_balanced_annual_mean_mm_yr_summer |  |  | `25_08_spring_vs_summer_comparison.csv` | 2.10962 |  | report9 | ok |
 | C2 (Dune) · p_value | p | significance probability | `24b_02_peak_winter_minus_summer.csv` | 0.974469 |  | Newborough_Methods_Supplement | ok |
-| C2 (Dune) · unexplained_mm_yr |  |  | `25_03_cluster_partition.csv` | -17.2101 |  | report9 | ok |
+| C2 (Dune) · unexplained_mm_yr |  |  | `25_03_cluster_partition.csv` | -8.50041 |  | report9 | ok |
 | C2 (Dune) · well_max_R2_gain |  |  | `03_18_datum_invariance.csv` | 0.0613179 |  | report9 | ok |
 | C2 (Dune) · well_median_max_R2_datum_m |  |  | `03_18_datum_invariance.csv` | 1.1 |  | report9 | ok |
 | C2 / 2014 / Summer_Min · Value_m |  |  | `14_annual_extremes.csv` | -1.0258 |  | Supplementary_Material | ok |
@@ -351,6 +340,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | C3 / 2020 / Summer_Min · Value_m |  |  | `14_annual_extremes.csv` | -1.096 |  | Supplementary_Material | ok |
 | C3 / 2023 / Summer_Min · Value_m |  |  | `14_annual_extremes.csv` | -1.105 |  | Supplementary_Material | ok |
 | C3 / 2025 / Summer_Min · Value_m |  |  | `14_annual_extremes.csv` | -1.3019 |  | Supplementary_Material | ok |
+| C3 · NSE_Iterative |  |  | `15_04_best_params.csv` | 0.852569 |  | report9 | ok |
 | C3 · R2 | R² | coefficient of determination | `14_spring_trend_stats.csv` | 0.038 |  | report9 | ok |
 | C3 · SSM_NSE |  |  | `15_04_best_params.csv` | 0.82537 |  | report9 | ok |
 | C3 · Slope_m_per_yr |  |  | `14_spring_trend_stats.csv` | -0.0111 |  | report9 | ok |
@@ -422,22 +412,22 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | C4 (Main Forest) · aic_optimal_datum_m |  |  | `03_18_datum_invariance.csv` | 4.9 |  | report8 | ⚠ 1 |
 | C4 (Main Forest) · beta_1_recharge | β₁ | recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_03_cluster_mechanistic_coefficients.csv` | 2.46452 |  | Newborough_Methods_Supplement, academic_Summary, report10, report9 | ok |
 | C4 (Main Forest) · beta_2_atmospheric_draw | β₂ | atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_03_cluster_mechanistic_coefficients.csv` | 2.48869 |  | academic_Summary, report, report10, report12, report9 | ⚠ 1 |
-| C4 (Main Forest) · climate_plus_far_field_mm_yr |  |  | `25_03_cluster_partition.csv` | 2.64902 |  | report9 | ok |
-| C4 (Main Forest) · coastal_gradient_mm_yr |  |  | `25_03_cluster_partition.csv` | -4.82091 |  | Newborough_Methods_Supplement, report9 | ok |
-| C4 (Main Forest) · coastal_gradient_mm_yr_spring |  |  | `25_08_spring_vs_summer_comparison.csv` | -4.82091 |  | Newborough_Methods_Supplement, report9 | ok |
+| C4 (Main Forest) · climate_plus_far_field_mm_yr |  |  | `25_03_cluster_partition.csv` | 10.61 |  | report9 | ok |
+| C4 (Main Forest) · coastal_gradient_mm_yr |  |  | `25_03_cluster_partition.csv` | -0.0224776 |  | Newborough_Methods_Supplement, report9 | ok |
+| C4 (Main Forest) · coastal_gradient_mm_yr_spring |  |  | `25_08_spring_vs_summer_comparison.csv` | -0.0224776 |  | Newborough_Methods_Supplement, report9 | ok |
 | C4 (Main Forest) · corr_PET_hd |  |  | `30_c4_identifiability_by_cluster.csv` | -0.0523952 |  | report9 | ⚠ 1 |
 | C4 (Main Forest) · delta_AIC_datum_vs_optimum |  |  | `03_18_datum_invariance.csv` | 0.14406 |  | Newborough_Methods_Supplement, Supplementary_Material, report10, report8, report9 | ⚠ 1 |
 | C4 (Main Forest) · durbin_watson |  |  | `22_06_ssm_cluster_mean_inference.csv` | 1.8492 |  | Paper1 | ok |
 | C4 (Main Forest) · flux_frac_ge_80pct_from_m |  |  | `03_18_datum_invariance.csv` | 3.3 |  | report8 | ⚠ 1 |
 | C4 (Main Forest) · flux_frac_ge_90pct_from_m |  |  | `03_18_datum_invariance.csv` | 4.2 |  | report8 | ⚠ 1 |
 | C4 (Main Forest) · flux_fraction_of_deepest |  |  | `03_18_datum_invariance.csv` | 0.856482 |  | report8 | ⚠ 1 |
-| C4 (Main Forest) · m_P |  |  | `11b_06_pflood_cluster_summary.csv` | 1.84307 |  | crynodeb_academaidd, report9 | ok |
+| C4 (Main Forest) · m_P |  |  | `11b_06_pflood_cluster_summary.csv` | 1.84307 |  | crynodeb_academaidd | ok |
 | C4 (Main Forest) · median_p90_p10_post2018 |  |  | `02_09_cluster_amplitude_summary.csv` | 1.086 |  | report9 | ok |
 | C4 (Main Forest) · model_b_zero_drainage_level_m |  |  | `03_18_datum_invariance.csv` | 4.92884 |  | report8 | ⚠ 1 |
-| C4 (Main Forest) · observed_balanced_annual_mean_mm_yr_summer |  |  | `25_08_spring_vs_summer_comparison.csv` | -6.51229 |  | Newborough_Methods_Supplement, report9 | ok |
+| C4 (Main Forest) · observed_balanced_annual_mean_mm_yr_summer |  |  | `25_08_spring_vs_summer_comparison.csv` | 21.9217 |  | Newborough_Methods_Supplement, report9 | ok |
 | C4 (Main Forest) · p3 |  |  | `30_c4_identifiability_by_cluster.csv` | 0.363494 |  | Supplementary_Material, report9 | ok |
 | C4 (Main Forest) · pvalue_beta_3 | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_03_cluster_mechanistic_coefficients.csv` | 0.37031 |  | Supplementary_Material, report9 | ok |
-| C4 (Main Forest) · unexplained_mm_yr |  |  | `25_03_cluster_partition.csv` | -4.34041 |  | report9 | ok |
+| C4 (Main Forest) · unexplained_mm_yr |  |  | `25_03_cluster_partition.csv` | 11.3341 |  | report9 | ok |
 | C4 (Main Forest) · well_max_max_R2_datum_m |  |  | `03_18_datum_invariance.csv` | 8 |  | report9 | ok |
 | C4 (Main Forest) · well_median_max_R2_datum_m |  |  | `03_18_datum_invariance.csv` | 3.5 |  | report10, report9 | ok |
 | C4 (Main Forest) · well_min_max_R2_datum_m |  |  | `03_18_datum_invariance.csv` | 0.7 |  | report9 | ok |
@@ -572,7 +562,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | C5 · median_ModelB_NSE |  |  | `08_cluster_nse_medians.csv` | 0.809897 |  | PaperM | ok |
 | C5 · median_SSM_NSE |  |  | `08_cluster_nse_medians.csv` | 0.809897 |  | PaperM | ok |
 | C5 · median_TLM_NSE |  |  | `08_cluster_nse_medians.csv` | 0.530378 |  | PaperM | ok |
-| C5 · median_dNSE |  |  | `08_cluster_nse_medians.csv` | 0.279519 |  | report10, report9 | ok |
+| C5 · median_dNSE |  |  | `08_cluster_nse_medians.csv` | 0.279519 |  | report10 | ok |
 | C5 · median_dNSE_ModelB |  |  | `08_cluster_nse_medians.csv` | 0.279519 |  | report10 | ok |
 | C5 · positive_ModelB_NSE |  |  | `08_cluster_nse_medians.csv` | 7 |  | report9 | ok |
 | C5 · positive_SSM_NSE |  |  | `08_cluster_nse_medians.csv` | 7 |  | report9 | ok |
@@ -741,11 +731,10 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | CEH36 / 2019 · Gap_climate_m |  |  | `09c_01_summer_minima.csv` | 0.24 |  | report9 | ok |
 | CEH36 / 2022 · Gap_paired_m |  |  | `09c_01_summer_minima.csv` | 0.22 |  | Newborough_Methods_Supplement, report9 | ok |
 | CEH36 / 2023 · Gap_paired_m |  |  | `09c_01_summer_minima.csv` | 0.1 |  | Hollingham_2026_Paper2_amended, report9 | ok |
-| CEH36 / 2024 · Gap_climate_m |  |  | `09c_01_summer_minima.csv` | 0.166 |  | report9 | ok |
 | CEH36 / 2_Pure_Scraping · Conf_High |  |  | `09_scrape_02_beta3_significance.csv` | 0.230859 |  | report9 | ok |
 | CEH36 / 2_Pure_Scraping · beta_3_drainage | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `09_scrape_02_beta3_significance.csv` | 0.150931 |  | Newborough_Methods_Supplement, report9 | ok |
 | CEH36 / 3_Felling_Pulse · Conf_High |  |  | `09_scrape_02_beta3_significance.csv` | 0.195224 |  | report9 | ok |
-| CEH36 / 3_Felling_Pulse · beta_3_drainage | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `09_scrape_02_beta3_significance.csv` | 0.138659 |  | Newborough_Methods_Supplement, report9 | ok |
+| CEH36 / 3_Felling_Pulse · beta_3_drainage | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `09_scrape_02_beta3_significance.csv` | 0.138659 |  | Newborough_Methods_Supplement | ok |
 | CEH36 / Climate · Shift_m |  |  | `09c_02_summer_minima_shifts.csv` | 0.161 |  | Hollingham_2026_Paper2_amended | ok |
 | CEH36 / Paired · Shift_m |  |  | `09c_02_summer_minima_shifts.csv` | 0.1945 |  | Hollingham_2026_Paper2_amended | ok |
 | CEH36 · EWI_m_bg |  |  | `26_ewi_msl5_comparison.csv` | -0.670473 |  | Supplementary_Material | ok |
@@ -816,23 +805,20 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | CEH9 · b3_before | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `10e_01_coefficient_shifts.csv` | 0.0763 |  | report9 | ok |
 | CEH9 · db1 |  |  | `10e_01_coefficient_shifts.csv` | -0.373 |  | report9 | ok |
 | COAST_CHRONIC_YEARS |  |  | `config.py` | 5 |  | report9 | ok |
-| Canopy_controlled_delta_0 |  |  | `25_report_numbers.csv` | -32.2594 |  | Newborough_Methods_Supplement | ok |
-| Canopy_era_Impact_early_step |  |  | `10_consolidated_report_numbers.csv` | 0.151528 |  | Hollingham_2026_Paper2_amended, Newborough_Methods_Supplement | ok |
+| Canopy_controlled_delta_0 |  |  | `25_report_numbers.csv` | -32.7153 |  | Newborough_Methods_Supplement | ok |
+| Canopy_era_Impact_early_step |  |  | `10_consolidated_report_numbers.csv` | 0.120344 |  | Hollingham_2026_Paper2_amended, Newborough_Methods_Supplement | ok |
 | Canopy_n_controls_in_block |  |  | `10_consolidated_report_numbers.csv` | 2 |  | NRG_Web_Tools_User_Manual | ok |
 | Ceh32 · Sy_median | S_y | specific yield — WTF storage coefficient | `18_wtf_01_well_sy_estimates.csv` | 0.2424 |  | Supplementary_Material | ok |
 | Ceh32 · beta3 | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `30_c4_perwell_beta3.csv` | 0.0106418 |  | Supplementary_Material | ok |
 | Ceh32 · beta_3_drainage | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `07_coeff_maps_data.csv` | 0.0106418 |  | Supplementary_Material | ok |
-| Check2_msl5raw_vs_summermin_pearson_r |  |  | `25_report_numbers.csv` | 0.431 |  | report11 | ok |
+| Check2_msl5raw_vs_summermin_pearson_r |  |  | `25_report_numbers.csv` | 0.161 |  | report11 | ⚠ 1 |
 | Climate / Coastal Ctrl · Clearfell_coef_m |  |  | `10d_08_spring_mixed_model_results.csv` | -0.1271 |  | report9 | ok |
 | Climate / Edge · Clearfell_step_m |  |  | `10a_01_ancova_comparison_table.csv` | -0.105923 |  | Hollingham_2026_Paper2_amended, report9 | ok |
 | Climate / Edge · Scraping_p |  |  | `10d_08_spring_mixed_model_results.csv` | 0.6244 |  | Hollingham_2026_Paper2_amended, report9 | ok |
-| Climate / Edge · s_coast | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `10a_09_coastal_scale_factor.csv` | 44.2041 |  | report9 | ok |
-| Climate / Edge · s_coast_se | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `10a_09_coastal_scale_factor.csv` | 16.2098 |  | report9 | ok |
 | Climate / Impact · Scraping_p |  |  | `10d_08_spring_mixed_model_results.csv` | 0.784978 |  | Hollingham_2026_Paper2_amended, report9 | ok |
-| Climate / Impact · s_coast | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `10a_09_coastal_scale_factor.csv` | -8.71257 |  | report9 | ok |
-| Climate / Impact · s_coast_se | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `10a_09_coastal_scale_factor.csv` | 3.52099 |  | report9 | ok |
+| Climate / Impact · s_coast | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `10a_09_coastal_scale_factor.csv` | 4.27191 |  | report9 | ok |
+| Climate / Impact · s_coast_se | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `10a_09_coastal_scale_factor.csv` | 1.72639 |  | report9 | ok |
 | Climate Ctrl (CEH9, NW / Post-fell 2018+ · Mean_depth_m |  |  | `21_forestry_04_baci_zone_means.csv` | 1.1828 |  | report9 | ok |
-| Climate Ctrl (CEH9, NW / Post-fell 2018+ · SD_depth_m |  |  | `21_forestry_04_baci_zone_means.csv` | 0.1664 |  | report9 | ok |
 | Climate Ctrl (CEH9, NW / Pre-2015 · Mean_depth_m |  |  | `21_forestry_04_baci_zone_means.csv` | 1.1715 |  | Supplementary_Material | ok |
 | Coastal_Forest · R2 | R² | coefficient of determination | `11_forecast_spring_transfer_functions.csv` | 0.976539 |  | report9 | ok |
 | Coastal_Forest · p_value_P_winter | p | significance probability | `11_forecast_winter_transfer_functions.csv` | 0.388081 |  | report10, report9 | ok |
@@ -959,8 +945,8 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | CoeffShift_WMC3_db1 |  |  | `10_consolidated_report_numbers.csv` | -0.1957 |  | report9 | ok |
 | Combined / Impact · Clearfell_CI_hi_m |  |  | `10a_01_ancova_comparison_table.csv` | 0.102588 |  | report9 | ok |
 | Combined / Impact · Scraping_p |  |  | `10a_01_ancova_comparison_table.csv` | 0.376429 |  | Hollingham_2026_Paper2_amended | ok |
-| Combined / Impact · s_coast | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `10a_09_coastal_scale_factor.csv` | 1.12901 |  | Newborough_Methods_Supplement, report11 | ok |
-| Combined / Impact · s_coast_fitted | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `10a_10_coastal_fixed1_sensitivity.csv` | 1.12901 |  | Newborough_Methods_Supplement, report11 | ok |
+| Combined / Impact · s_coast | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `10a_09_coastal_scale_factor.csv` | -1.69767 |  | Newborough_Methods_Supplement, report11 | ok |
+| Combined / Impact · s_coast_fitted | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `10a_10_coastal_fixed1_sensitivity.csv` | -1.69767 |  | Newborough_Methods_Supplement, report11 | ok |
 | D10 · EWI_m_bg |  |  | `26_ewi_msl5_comparison.csv` | -0.412639 |  | Supplementary_Material | ok |
 | D10 · Sy_median | S_y | specific yield — WTF storage coefficient | `18_wtf_01_well_sy_estimates.csv` | 0.276644 |  | Supplementary_Material | ok |
 | D10 · beta3 | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `30_c4_perwell_beta3.csv` | 0.152423 |  | Supplementary_Material | ok |
@@ -998,7 +984,6 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | D43 · EWI_m_bg |  |  | `26_ewi_msl5_comparison.csv` | -0.606136 |  | Supplementary_Material | ok |
 | D43 · MSL5_obs_m_bg |  |  | `26_ewi_msl5_comparison.csv` | -0.207333 |  | Supplementary_Material | ok |
 | D43 · MSL5_pred_m_bg |  |  | `26_ewi_msl5_comparison.csv` | -0.273783 |  | Supplementary_Material | ok |
-| D43 · R2 | R² | coefficient of determination | `22_model_b_fits.csv` | 0.844454 |  | report9 | ok |
 | D43 · Sy_median | S_y | specific yield — WTF storage coefficient | `18_wtf_01_well_sy_estimates.csv` | 0.295452 |  | Supplementary_Material | ok |
 | D43 · beta3 | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `30_c4_perwell_beta3.csv` | 0.159395 |  | Supplementary_Material | ok |
 | D43 · beta_3_drainage | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `07_coeff_maps_data.csv` | 0.159395 |  | Supplementary_Material | ok |
@@ -1026,7 +1011,6 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | D7 · EWI_m_bg |  |  | `26_ewi_msl5_comparison.csv` | -0.520136 |  | Supplementary_Material | ok |
 | D7 · MSL5_obs_m_bg |  |  | `26_ewi_msl5_comparison.csv` | -0.108 |  | Supplementary_Material | ok |
 | D7 · MSL5_pred_m_bg |  |  | `26_ewi_msl5_comparison.csv` | -0.191032 |  | Supplementary_Material | ok |
-| D7 · SSM_NSE |  |  | `08_perwell_nse.csv` | 0.908059 |  | report9 | ok |
 | D7 · Sy_median | S_y | specific yield — WTF storage coefficient | `18_wtf_01_well_sy_estimates.csv` | 0.289927 |  | Supplementary_Material | ok |
 | D7 · beta3 | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `30_c4_perwell_beta3.csv` | 0.149151 |  | Supplementary_Material | ok |
 | D7 · beta_3_drainage | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `07_coeff_maps_data.csv` | 0.149151 |  | Supplementary_Material | ok |
@@ -1042,8 +1026,8 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | D9 · beta3 | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `30_c4_perwell_beta3.csv` | 0.113004 |  | Supplementary_Material | ok |
 | D9 · beta_2_atmospheric_draw | β₂ | atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `07_coeff_maps_data.csv` | 2.49842 |  | report, report10, report9 | ok |
 | D9 · beta_3_drainage | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `07_coeff_maps_data.csv` | 0.113004 |  | Supplementary_Material | ok |
-| DeltaAIC_lincap_vs_exp_c3_only |  |  | `25_report_numbers.csv` | -12.5935 |  | Newborough_Methods_Supplement | ⚠ 1 |
-| DeltaAIC_lincap_vs_exp_full |  |  | `25_report_numbers.csv` | -5.07226 |  | Newborough_Methods_Supplement | ok |
+| DeltaAIC_lincap_vs_exp_c3_only |  |  | `25_report_numbers.csv` | 8.41616 |  | Newborough_Methods_Supplement | ⚠ 1 |
+| DeltaAIC_lincap_vs_exp_full |  |  | `25_report_numbers.csv` | 7.62676 |  | Newborough_Methods_Supplement | ⚠ 1 |
 | Distance to coast (Caernarfon Bay) / dist_coast_m · ari_recoverability |  |  | `31b_separation_vs_recoverability.csv` | 0.272 |  | report9 | ok |
 | E13B_RESID_WINTER_MONTHS[2] |  |  | `config.py` | 2 |  | Newborough_Methods_Supplement, Supplementary_Material | ok |
 | E13B_SEASON_A_MONTHS[0] |  |  | `config.py` | 1 |  | NRG_Web_Tools_User_Manual | ok |
@@ -1061,7 +1045,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | Edge (CEH31, CEH20, CE / Pre-2015 · Max_depth_m |  |  | `21_forestry_04_baci_zone_means.csv` | 2.11 |  | report9 | ok |
 | Edge · R2 | R² | coefficient of determination | `10l_01_four_zone_summer_results.csv` | 0.7242 |  | Newborough_Methods_Supplement, report9 | ok |
 | Edge · clearfell_p |  |  | `10l_01_four_zone_summer_results.csv` | 0.162246 |  | Newborough_Methods_Supplement | ok |
-| Edge-Forest5 / fixed_s25 / 2021-01..2026-02 · se_mm |  |  | `10a_13_era_split.csv` | 17.8882 |  | report9 | ok |
+| Edge-Forest5 / fixed_s25 / 2021-01..2026-02 · se_mm |  |  | `10a_13_era_split.csv` | 17.2532 |  | report9 | ok |
 | Elevation_m · C4_max |  |  | `10c_forest_zone_cluster_summary.csv` | 14.42 |  | Newborough_Methods_Supplement, Supplementary_Material, report9, site_geography | ok |
 | Elevation_m · C4_mean |  |  | `10c_forest_zone_cluster_summary.csv` | 10.601 |  | Paper1, report9 | ok |
 | FE1 · EWI_m_bg |  |  | `26_ewi_msl5_comparison.csv` | -0.857198 |  | Supplementary_Material | ok |
@@ -1088,24 +1072,20 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | Forest / Climate Ctrl · Clearfell_p |  |  | `10d_08_spring_mixed_model_results.csv` | 0.0309949 |  | report9 | ok |
 | Forest / Coastal Ctrl · Clearfell_SE_m |  |  | `10d_08_spring_mixed_model_results.csv` | 0.1079 |  | Hollingham_2026_Paper2_amended, Newborough_Methods_Supplement, Paper2_plain, Supplementary_Material, academic_Summary, report, report9 | ok |
 | Forest / Edge · baci_absorbs_se_mm_yr |  |  | `25_04_baci_corroboration.csv` | 3.5 |  | report12 | ok |
-| Forest / Edge · s_coast | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `10a_09_coastal_scale_factor.csv` | 1.18265 |  | PIPELINE_README | ok |
-| Forest / Edge · s_coast_fitted | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `10a_10_coastal_fixed1_sensitivity.csv` | 1.18265 |  | PIPELINE_README | ok |
+| Forest / Edge · s_coast | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `10a_09_coastal_scale_factor.csv` | 6.98296 |  | PIPELINE_README | ok |
+| Forest / Edge · s_coast_se | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `10a_09_coastal_scale_factor.csv` | 2.15577 |  | Newborough_Methods_Supplement | ok |
 | Forest / Far-field Ctrl · Clearfell_p |  |  | `10d_08_spring_mixed_model_results.csv` | 0.0816865 |  | Hollingham_2026_Paper2_amended, report9 | ok |
 | Forest / Impact · Clearfell_step_m |  |  | `10a_01_ancova_comparison_table.csv` | 0.10823 |  | Hollingham_2026_Paper2_amended, Newborough_Methods_Supplement, Supplementary_Material, academic_Summary, report9 | ok |
-| Forest / Impact · clearfell_step_free_m |  |  | `10a_10_coastal_fixed1_sensitivity.csv` | 0.10823 |  | Hollingham_2026_Paper2_amended, Newborough_Methods_Supplement, Supplementary_Material, academic_Summary, report9 | ok |
-| Forest / Impact · s_coast | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `10a_09_coastal_scale_factor.csv` | 1.51269 |  | Hollingham_2026_Paper2_amended | ok |
-| Forest / Impact · s_coast_fitted | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `10a_10_coastal_fixed1_sensitivity.csv` | 1.51269 |  | Hollingham_2026_Paper2_amended, report10 | ok |
-| Forest / Impact · s_coast_se | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `10a_09_coastal_scale_factor.csv` | 0.447092 |  | report9 | ok |
 | Forest · R2 | R² | coefficient of determination | `11_forecast_spring_transfer_functions.csv` | 0.981382 |  | Newborough_Methods_Supplement, report10, report9 | ok |
 | Forest · a_P_winter |  |  | `11_forecast_winter_transfer_functions.csv` | -7.20782e-05 |  | report9 | ok |
 | Forest · p_value_P_winter | p | significance probability | `11_forecast_winter_transfer_functions.csv` | 0.901693 |  | report9 | ok |
-| ForestFree_d0_disagreement_lincap_vs_exp |  |  | `25_report_numbers.csv` | 9.30906 |  | Newborough_Methods_Supplement | ok |
-| ForestFree_exponential_c |  |  | `25_report_numbers.csv` | 2.0144 |  | Newborough_Methods_Supplement | ok |
+| ForestFree_d0_disagreement_lincap_vs_exp |  |  | `25_report_numbers.csv` | 46.1096 |  | Newborough_Methods_Supplement | ⚠ 1 |
+| ForestFree_exponential_c |  |  | `25_report_numbers.csv` | 6.79984 |  | Newborough_Methods_Supplement | ⚠ 1 |
 | FourZoneSummer_R2 | R² | coefficient of determination | `10_consolidated_report_numbers.csv` | 0.724187 |  | Newborough_Methods_Supplement, report9 | ok |
 | FourZone_Impact_easting_sensitivity_step_delta_mm |  |  | `10_consolidated_report_numbers.csv` | 1.98523 |  | report10 | ok |
 | FourZone_R2 | R² | coefficient of determination | `10_consolidated_report_numbers.csv` | 0.847751 |  | Newborough_Methods_Supplement, report9 | ok |
-| Headline_fit_c |  |  | `25_report_numbers.csv` | -0.3 |  | Newborough_Methods_Supplement | ok |
-| Headline_fit_delta_0 |  |  | `25_report_numbers.csv` | -31.28 |  | Newborough_Methods_Supplement | ok |
+| Headline_fit_c |  |  | `25_report_numbers.csv` | 6.81 |  | Newborough_Methods_Supplement | ⚠ 1 |
+| Headline_fit_delta_0 |  |  | `25_report_numbers.csv` | -33.24 |  | Newborough_Methods_Supplement | ⚠ 2 |
 | Impact (WMC3) / Pre-2015 · Mean_depth_m |  |  | `21_forestry_04_baci_zone_means.csv` | 1.5733 |  | report10 | ok |
 | Impact · R2 | R² | coefficient of determination | `10l_01_four_zone_summer_results.csv` | 0.7242 |  | Newborough_Methods_Supplement, report9 | ok |
 | LEAF_OFF_MONTHS[0] |  |  | `config.py` | 11 |  | Newborough_Methods_Supplement | ok |
@@ -1199,8 +1179,8 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | NW9 · MSL5_pred_m_bg |  |  | `26_ewi_msl5_comparison.csv` | -0.555558 |  | Supplementary_Material | ok |
 | Net_benefit · CEH36 · Felling_Pulse |  |  | `09_scrape_report_numbers.csv` | -0.0549028 |  | report10, report9 | ok |
 | Net_benefit · CEH36 · Pure_Scraping |  |  | `09_scrape_report_numbers.csv` | 0.144153 |  | Newborough_Methods_Supplement | ok |
-| OpenDune_balanced_less_coastal · C2 (Dune) |  |  | `25_report_numbers.csv` | -14.561 |  | report9 | ok |
-| OpenDune_balanced_less_coastal_mean |  |  | `25_report_numbers.csv` | -9.53017 |  | report10 | ⚠ 1 |
+| OpenDune_balanced_less_coastal · C2 (Dune) |  |  | `25_report_numbers.csv` | 2.10962 |  | report9 | ok |
+| OpenDune_balanced_less_coastal_mean |  |  | `25_report_numbers.csv` | -0.908496 |  | report10 | ⚠ 1 |
 | Pre_felling_baseline_years_max · CEH16 · Edge |  |  | `10_consolidated_report_numbers.csv` | 10.3381 |  | report8 | ok |
 | Pre_felling_baseline_years_max · CEH17 · Coastal control |  |  | `10_consolidated_report_numbers.csv` | 10.3381 |  | report8 | ok |
 | Pre_felling_baseline_years_max · CEH2 · Forest control |  |  | `10_consolidated_report_numbers.csv` | 11.5866 |  | report8 | ok |
@@ -1231,11 +1211,11 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | SLACK_FLOW_RIDGE_DEPTH_SENS_M[2] |  |  | `config.py` | 2 |  | Newborough_Methods_Supplement, Supplementary_Material | ok |
 | SLACK_FLOW_RIDGE_MIN_MONTHS |  |  | `config.py` | 1 |  | NRG_Web_Tools_Technical_Note | ok |
 | Scraping_distance_weight · CEH30 |  |  | `10_consolidated_report_numbers.csv` | 0.213923 |  | Supplementary_Material | ok |
+| Scraping_distance_weight · NW7 |  |  | `10_consolidated_report_numbers.csv` | 0.278864 |  | report9 | ok |
 | Sensitivity_lambda200_Climate_Edge_clearfell |  |  | `10_consolidated_report_numbers.csv` | -0.105923 |  | Hollingham_2026_Paper2_amended, report9 | ok |
 | Sensitivity_lambda200_Forest_Impact_clearfell |  |  | `10_consolidated_report_numbers.csv` | 0.10823 |  | Hollingham_2026_Paper2_amended, Newborough_Methods_Supplement, Supplementary_Material, academic_Summary, report9 | ok |
 | Sensitivity_lambda500_Climate_Edge_clearfell |  |  | `10_consolidated_report_numbers.csv` | -0.105923 |  | Hollingham_2026_Paper2_amended, report9 | ok |
 | Sensitivity_lambda500_Forest_Impact_clearfell |  |  | `10_consolidated_report_numbers.csv` | 0.10823 |  | Hollingham_2026_Paper2_amended, Newborough_Methods_Supplement, Supplementary_Material, academic_Summary, report9 | ok |
-| Spring_mean_era_change_vs_first · CEH18 · 3_After_Scraping |  |  | `09c_report_numbers.csv` | 0.109762 |  | report9 | ok |
 | Spring_mean_era_change_vs_first · CEH36 · 2_Pure_Scraping |  |  | `09c_report_numbers.csv` | 0.270533 |  | PIPELINE_README | ok |
 | Spring_mean_era_change_vs_first · CEH36 · 3_Felling_Pulse |  |  | `09c_report_numbers.csv` | 0.167617 |  | report9 | ok |
 | SummerMin_ForestCtrl_era_mean · Forest Ctrl · Post_felling |  |  | `10_consolidated_report_numbers.csv` | -1.7659 |  | report10 | ok |
@@ -1333,7 +1313,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | WMC3 · b1_after | β₁ | recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `10e_01_coefficient_shifts.csv` | 2.2123 |  | report9 | ok |
 | WMC3 · b3_before | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `10e_01_coefficient_shifts.csv` | 0.0788 |  | report9 | ok |
 | WMC3 · db1 |  |  | `10e_01_coefficient_shifts.csv` | -0.1957 |  | report9 | ok |
-| WMC3-Forest5 / fixed_s25 / 2021-01..2026-02 · p |  |  | `10a_13_era_split.csv` | 0.108171 |  | Hollingham_2026_Paper2_amended, Newborough_Methods_Supplement, academic_Summary, crynodeb_academaidd, report9 | ok |
+| WMC3-Forest5 / fixed_s25 / 2021-01..2026-02 · p |  |  | `10a_13_era_split.csv` | 0.123324 |  | Hollingham_2026_Paper2_amended, Newborough_Methods_Supplement, academic_Summary, crynodeb_academaidd, report9 | ok |
 | WMC3_ANCOVA_clearfell_step_ref |  |  | `10_consolidated_report_numbers.csv` | 0.10823 |  | Hollingham_2026_Paper2_amended, Newborough_Methods_Supplement, Supplementary_Material, academic_Summary, report9 | ok |
 | WMC4 · EWI_m_bg |  |  | `26_ewi_msl5_comparison.csv` | -0.81199 |  | Supplementary_Material | ok |
 | WMC4 · MSL5_obs_m_bg |  |  | `26_ewi_msl5_comparison.csv` | -0.368667 |  | Supplementary_Material | ok |
@@ -1422,20 +1402,17 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | beta3_era · CEH22 · 1_Baseline |  |  | `09_scrape_report_numbers.csv` | 0.168067 |  | report9 | ok |
 | beta3_era · CEH22 · 2_Coastal_Drawdown |  |  | `09_scrape_report_numbers.csv` | 0.197804 |  | report9 | ok |
 | beta3_era · CEH36 · 2_Pure_Scraping |  |  | `09_scrape_report_numbers.csv` | 0.150931 |  | Newborough_Methods_Supplement, report9 | ok |
-| beta3_era · CEH36 · 3_Felling_Pulse |  |  | `09_scrape_report_numbers.csv` | 0.138659 |  | report9 | ok |
 | beta3_era · CEH4 · 2_Pure_Scraping |  |  | `09_scrape_report_numbers.csv` | 0.168111 |  | report9 | ok |
 | beta3_era · CEH4 · 3_Felling_Pulse |  |  | `09_scrape_report_numbers.csv` | 0.13022 |  | report9 | ok |
-| beta_1_recharge · full_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.778083 |  | Newborough_Methods_Supplement | ok |
-| beta_1_recharge · full_adj_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.677211 |  | Newborough_Methods_Supplement | ok |
-| beta_1_recharge · strongest_unique_delta_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.0730414 |  | Newborough_Methods_Supplement | ok |
-| beta_2_atmospheric_draw · full_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.791403 |  | Newborough_Methods_Supplement | ok |
-| beta_2_atmospheric_draw · full_adj_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.696586 |  | Newborough_Methods_Supplement | ok |
-| beta_2_atmospheric_draw · strongest_unique_delta_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.347197 |  | Newborough_Methods_Supplement | ok |
+| beta_1_recharge · full_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.776538 |  | Newborough_Methods_Supplement | ok |
+| beta_1_recharge · strongest_unique_delta_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.0718598 |  | Newborough_Methods_Supplement | ok |
+| beta_2_atmospheric_draw · strongest_unique_delta_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.284409 |  | Newborough_Methods_Supplement | ok |
 | beta_3_c3 | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `20_report_numbers.csv` | 0.0866495 |  | Newborough_Methods_Supplement, academic_Summary, crynodeb_academaidd, report8, report9 | ok |
-| beta_3_drainage · full_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.320613 |  | Newborough_Methods_Supplement | ok |
-| beta_3_drainage · full_adj_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.0118002 |  | Newborough_Methods_Supplement | ok |
-| beta_3_drainage · strongest_unique_delta_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.243583 |  | Hollingham_2026_Paper2_amended, Newborough_Methods_Supplement | ok |
+| beta_3_drainage · full_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.325103 |  | Newborough_Methods_Supplement | ok |
+| beta_3_drainage · full_adj_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.0183312 |  | Newborough_Methods_Supplement | ok |
+| beta_3_drainage · strongest_unique_delta_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.248073 |  | Hollingham_2026_Paper2_amended, Newborough_Methods_Supplement | ok |
 | broadleaf / annual / C3 · we_mean_mm | Δh | water-level change / amplitude | `19_scenario_summary.csv` | 0 |  | Supplementary_Material | ok |
+| broadleaf / summer / SITE · we_mean_mm | Δh | water-level change / amplitude | `19_scenario_summary.csv` | -0.946856 |  | report9 | ok |
 | broadleaf_interception_bound / annual / C5 · dh_mean_m | Δh | water-level change / amplitude | `19_scenario_summary.csv` | 0.160562 |  | Supplementary_Material, report, report10, report9 | ok |
 | broadleaf_interception_bound / annual / level_sustained_model_a / C5 · dh_mean_m | Δh | water-level change / amplitude | `19_scenario_summary_model_a.csv` | 0.410217 |  | academic_Summary, crynodeb_academaidd | ok |
 | broadleaf_interception_bound / winter / C5 · dh_median_m | Δh | water-level change / amplitude | `19_scenario_summary.csv` | 0.16899 |  | report, report10 | ok |
@@ -1466,18 +1443,18 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | c3_only / 2007-11 / 2026-02 · c_mm_yr |  |  | `25_12_window_sweep.csv` | 0.0706986 |  | site_geography | ok |
 | c3_only / 2011-10 / 2026-02 · c_mm_yr |  |  | `25_12_window_sweep.csv` | 14.3755 |  | GEOMETRY_ARCHITECTURE_SPEC | ok |
 | c3_only / 2012-12 / 2026-02 · c_mm_yr |  |  | `25_12_window_sweep.csv` | 11.4382 |  | report9 | ok |
-| c3_only / exponential_cfix · c_mm_yr |  |  | `25_01_panel_fit_parameters.csv` | 2.01 |  | Newborough_Methods_Supplement | ok |
-| c3_only / exponential_cfix · delta_0_se |  |  | `25_01_panel_fit_parameters.csv` | 3.08 |  | Newborough_Methods_Supplement | ok |
-| c3_only / linear_capped_cfix · delta_ref_mm_yr |  |  | `25_01_panel_fit_parameters.csv` | -24.9783 |  | Newborough_Methods_Supplement | ok |
-| c3_only / linear_capped_cfix · delta_ref_se |  |  | `25_01_panel_fit_parameters.csv` | 1.55329 |  | PAPER1_SI_methods, report9 | ok |
+| c3_only / exponential_cfix · c_mm_yr |  |  | `25_01_panel_fit_parameters.csv` | 6.8 |  | Newborough_Methods_Supplement | ok |
+| c3_only / exponential_cfix · delta_0_se |  |  | `25_01_panel_fit_parameters.csv` | 25.6 |  | Newborough_Methods_Supplement | ok |
+| c3_only / linear_capped_cfix · delta_ref_mm_yr |  |  | `25_01_panel_fit_parameters.csv` | -16.4769 |  | Newborough_Methods_Supplement | ok |
+| c3_only / linear_capped_cfix · delta_ref_se |  |  | `25_01_panel_fit_parameters.csv` | 2.01529 |  | PAPER1_SI_methods, report9 | ok |
 | c4_centroid_beta3_p | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `30_c4_report_numbers.csv` | 0.363494 |  | Supplementary_Material, report9 | ok |
 | c4_closure_flat |  |  | `30_c4_report_numbers.csv` | 1 |  | NRG_Web_Tools_Technical_Note, PAPER1_SI_methods, report9 | ok |
 | c4_mean_amplification_excl_msl5_excluded |  |  | `33_report_numbers.csv` | 1.55907 |  | report10, report9 | ok |
 | c4_perwell_sig_fullrecord |  |  | `30_c4_report_numbers.csv` | 1 |  | Newborough_Methods_Supplement, Supplementary_Material | ok |
 | c4_perwell_sig_fullrecord_model_a |  |  | `30_c4_report_numbers.csv` | 7 |  | Supplementary_Material | ok |
 | c4_vif |  |  | `30_c4_report_numbers.csv` | 1.10577 |  | report9 | ok |
-| c_far_well_basis_ci_lo_mm_yr |  |  | `25_report_numbers.csv` | -3.15479 |  | Newborough_Methods_Supplement | ok |
-| c_far_well_basis_se_mm_yr |  |  | `25_report_numbers.csv` | 1.45707 |  | report9 | ok |
+| c_far_well_basis_ci_lo_mm_yr |  |  | `25_report_numbers.csv` | 5.52047 |  | Newborough_Methods_Supplement | ok |
+| c_far_well_basis_se_mm_yr |  |  | `25_report_numbers.csv` | 0.656829 |  | report9 | ok |
 | canonical / C4 (Main Forest) · amplification_mean |  |  | `33_cluster_summary.csv` | 1.66281 |  | Newborough_Methods_Supplement, academic_Summary, crynodeb_academaidd, report, report10, report12, report9 | ok |
 | canonical / C4 (Main Forest) · dry_m_mean |  |  | `33_cluster_summary.csv` | -1.6741 |  | report9 | ok |
 | canopy_index_clearfell_full_leaf_median |  |  | `41_report_numbers.csv` | 0.13077 |  | Newborough_Methods_Supplement | ok |
@@ -1498,7 +1475,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | ceh10 · Sy_median | S_y | specific yield — WTF storage coefficient | `18_wtf_01_well_sy_estimates.csv` | 0.265862 |  | Supplementary_Material | ok |
 | ceh10 · beta3 | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `30_c4_perwell_beta3.csv` | 0.136928 |  | Supplementary_Material | ok |
 | ceh10 · beta_3_drainage | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `07_coeff_maps_data.csv` | 0.136928 |  | Supplementary_Material | ok |
-| ceh10 · d_delta_0_mm_yr |  |  | `25_16_delta0_leave_one_out.csv` | -0.164935 |  | Supplementary_Material | ok |
+| ceh10 · d_delta_0_mm_yr |  |  | `25_16_delta0_leave_one_out.csv` | 0.0794105 |  | Supplementary_Material | ok |
 | ceh10 · se |  |  | `35_per_well_amplification.csv` | 0.128269 |  | Hollingham_2026_Paper2_amended, Newborough_Methods_Supplement, Paper2_plain, academic_Summary, report10, report9 | ok |
 | ceh11 / 2017 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.188667 |  | report9 | ok |
 | ceh11 / 2025 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.233333 |  | Supplementary_Material | ok |
@@ -1669,6 +1646,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | ceh4 · beta_3_drainage | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `07_coeff_maps_data.csv` | 0.12429 |  | Supplementary_Material | ok |
 | ceh4 · ci_hi |  |  | `35_per_well_amplification.csv` | 1.15459 |  | Supplementary_Material | ok |
 | ceh4 · model_R2 | R² | coefficient of determination | `29_within_c3_variance.csv` | 0.824885 |  | Newborough_Methods_Supplement | ok |
+| ceh4 · r_C2 |  |  | `06_pear_membership_audit_sitewide.csv` | 0.9432 |  | report9 | ok |
 | ceh40 / 2025 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.309333 |  | Supplementary_Material | ok |
 | ceh40 · Sy_median | S_y | specific yield — WTF storage coefficient | `18_wtf_01_well_sy_estimates.csv` | 0.285897 |  | Supplementary_Material, crynodeb_academaidd | ok |
 | ceh40 · beta3 | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `30_c4_perwell_beta3.csv` | 0.146657 |  | Supplementary_Material | ok |
@@ -1753,7 +1731,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | clearfell / annual / nw9 · dh_m |  |  | `19_scenario_perwell.csv` | 0.142987 |  | Hollingham_2026_Paper2_amended | ok |
 | clearfell / summer / C5 · dh_median_m | Δh | water-level change / amplitude | `19_scenario_summary.csv` | 0.091 |  | Supplementary_Material | ok |
 | clearfell · equivalent_depth_site_mean_mm |  |  | `37b_driver_footing.csv` | 4.14475 |  | report9 | ok |
-| clearfell · pct_of_coast |  |  | `37b_driver_footing.csv` | 4.86398 |  | report9 | ok |
+| clearfell · pct_of_coast |  |  | `37b_driver_footing.csv` | 9.31076 |  | report9 | ok |
 | clearfell_anchor_step_m · WMC3 · annual |  |  | `21_report_numbers.csv` | 0.10823 |  | Hollingham_2026_Paper2_amended, Newborough_Methods_Supplement, Paper2_plain, academic_Summary, report9 | ok |
 | clearfell_anchor_step_m · WMC3 · winter |  |  | `21_report_numbers.csv` | 0.127569 |  | Hollingham_2026_Paper2_amended, academic_Summary, crynodeb_academaidd | ok |
 | clearfell_anchor_step_m_ci_hi · WMC3 · annual |  |  | `21_report_numbers.csv` | 0.237031 |  | Newborough_Methods_Supplement | ok |
@@ -1780,7 +1758,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | cluster_well_recession_time_min_months · C1 (Lake Edge) |  |  | `03_report_numbers.csv` | 2.41237 |  | site_geography | ok |
 | clusters_vs_covariates_F_p_beta_1 | β₁ | recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `07_report_numbers.csv` | 0.211478 |  | Supplementary_Material | ok |
 | coastal_retreat_rate |  |  | `20_report_numbers.csv` | 2.32071 |  | Newborough_Methods_Supplement, report8, report9 | ok |
-| coastal_spec_range_delta0_max | δ₀ | coast-edge decline rate at zero distance (def. report8 §3.6) | `25_report_numbers.csv` | -28.6123 |  | Newborough_Methods_Supplement | ok |
+| coastal_spec_range_delta0_max | δ₀ | coast-edge decline rate at zero distance (def. report8 §3.6) | `25_report_numbers.csv` | -29.8916 |  | Newborough_Methods_Supplement | ⚠ 1 |
 | cumbal_wl_r2 | R² | coefficient of determination | `00_report_numbers.csv` | 0.528319 |  | report9 | ok |
 | curreli_min4_c2_min_m |  |  | `26_report_numbers.csv` | -1.06595 |  | Supplementary_Material, report9 | ok |
 | curreli_min4_c3_max_m |  |  | `26_report_numbers.csv` | -1.13991 |  | Supplementary_Material, report9 | ok |
@@ -1805,6 +1783,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | d17 · obs_years |  |  | `28_c3_detrend.csv` | 15.9233 |  | report10 | ok |
 | d25 / 2024 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.133333 |  | Supplementary_Material | ok |
 | d25 · obs_years |  |  | `28_c3_detrend.csv` | 15.9233 |  | report10 | ok |
+| d25 · p_ar_2005_2025 | p | significance probability | `32_differential_movement_per_well.csv` | 0.279019 |  | report9 | ok |
 | d25 · r_C2 |  |  | `06_pear_membership_audit_sitewide.csv` | 0.9635 |  | report9 | ok |
 | d38 / 2018 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.322667 |  | Supplementary_Material | ok |
 | d38 / 2025 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.256667 |  | Supplementary_Material | ok |
@@ -1825,7 +1804,6 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | d6 · obs_years |  |  | `28_c3_detrend.csv` | 15.9233 |  | report10 | ok |
 | d6 · r_C3 |  |  | `06_pear_membership_audit_sitewide.csv` | 0.9335 |  | report9 | ok |
 | d7 / 2025 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.108 |  | Supplementary_Material | ok |
-| d7 · d_delta_0_mm_yr |  |  | `25_16_delta0_leave_one_out.csv` | 0.211547 |  | report9 | ok |
 | d7 · obs_years |  |  | `28_c3_detrend.csv` | 15.9233 |  | report10 | ok |
 | d7 · p_ar_2011_2025 | p | significance probability | `32_differential_movement_per_well.csv` | 0.156895 |  | report9 | ok |
 | d8 / 2016 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.162 |  | Supplementary_Material | ok |
@@ -1834,12 +1812,13 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | d9 · obs_years |  |  | `28_c3_detrend.csv` | 15.9233 |  | report10 | ok |
 | dNSE_vs_beta2_p | β₂ | atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `08_report_numbers.csv` | 0.125937 |  | report9 | ok |
 | damping_p_east |  |  | `01b_report_numbers.csv` | 0.100779 |  | Hollingham_2026_Paper2_amended | ok |
-| delta_ref_well_basis_ci_hi_mm_yr |  |  | `25_report_numbers.csv` | -19.53 |  | Newborough_Methods_Supplement | ok |
-| delta_ref_well_basis_ci_lo_mm_yr |  |  | `25_report_numbers.csv` | -33.2269 |  | Newborough_Methods_Supplement | ok |
-| delta_ref_well_basis_se_mm_yr |  |  | `25_report_numbers.csv` | 3.4941 |  | Newborough_Methods_Supplement | ok |
+| delta_ref_well_basis_ci_hi_mm_yr |  |  | `25_report_numbers.csv` | -9.32181 |  | Newborough_Methods_Supplement | ok |
+| delta_ref_well_basis_ci_lo_mm_yr |  |  | `25_report_numbers.csv` | -22.8857 |  | Newborough_Methods_Supplement | ok |
+| delta_ref_well_basis_se_mm_yr |  |  | `25_report_numbers.csv` | 3.46018 |  | Newborough_Methods_Supplement | ok |
 | depth_dependent_pet_L_E_m · C2 |  |  | `15_report_numbers.csv` | 1.33333 |  | report9 | ok |
 | depth_dependent_pet_L_E_m · C3 |  |  | `15_report_numbers.csv` | 1.11111 |  | Supplementary_Material, report9 | ok |
 | depth_dependent_pet_L_E_m · C4 |  |  | `15_report_numbers.csv` | 5 |  | report9 | ok |
+| depth_dependent_pet_L_E_m · C5 |  |  | `15_report_numbers.csv` | 0.952381 |  | report9 | ok |
 | depth_dependent_pet_L_E_m_model_a · C3 |  |  | `15_report_numbers.csv` | 2 |  | Newborough_Methods_Supplement, Supplementary_Material, report10 | ok |
 | depth_dependent_pet_L_E_m_model_a · C5 |  |  | `15_report_numbers.csv` | 2.5 |  | report, report10, report12, report9 | ok |
 | depth_dependent_pet_best_inv_L_E · C5 |  |  | `15_report_numbers.csv` | 1.05 |  | Newborough_Methods_Supplement, report9 | ok |
@@ -1948,9 +1927,9 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | ewi_msl5_n_calibration |  |  | `26_report_numbers.csv` | 60 |  | Newborough_Methods_Supplement, report9 | ⚠ 2 |
 | ewi_msl5_open_dune_max_abs_residual_mm |  |  | `26_report_numbers.csv` | 247.473 |  | report9 | ⚠ 1 |
 | ewi_msl5_slope_b |  |  | `26_report_numbers.csv` | 0.962216 |  | Newborough_Methods_Supplement, report9 | ⚠ 2 |
-| exp_c_far_well_basis_se_mm_yr |  |  | `25_report_numbers.csv` | 2.69525 |  | report10, report12 | ok |
-| exponential · gamma_spring_modulation |  |  | `25_09_season_interaction_test.csv` | 0.304 |  | Newborough_Methods_Supplement, Supplementary_Material | ok |
-| exponential · gamma_t |  |  | `25_09_season_interaction_test.csv` | 5.15 |  | Newborough_Methods_Supplement, Supplementary_Material | ok |
+| exp_c_far_well_basis_se_mm_yr |  |  | `25_report_numbers.csv` | 0.619997 |  | report10, report12 | ok |
+| exponential · gamma_spring_modulation |  |  | `25_09_season_interaction_test.csv` | 1.101 |  | Newborough_Methods_Supplement, Supplementary_Material | ok |
+| exponential · gamma_t |  |  | `25_09_season_interaction_test.csv` | 5.73 |  | Newborough_Methods_Supplement, Supplementary_Material | ok |
 | extended_relSE_beta3_vs_nobs_spearman_p_model_a | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `26_report_numbers.csv` | 0.573862 |  | report9 | ok |
 | fe1 / 2025 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.354667 |  | Supplementary_Material | ok |
 | fe1 · Best_r |  |  | `06_pear_membership_audit_sitewide.csv` | 0.9893 |  | report9 | ok |
@@ -1995,20 +1974,20 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | flood_freq_n_ever · C5 |  |  | `11b_report_numbers.csv` | 2 |  | NRG_Web_Tools_Technical_Note, Newborough_Methods_Supplement, PAPER1_SI_methods | ok |
 | flood_freq_n_wells · C5 |  |  | `11b_report_numbers.csv` | 9 |  | Newborough_Methods_Supplement | ok |
 | floor_mask_area_ha |  |  | `45_report_numbers.csv` | 306.97 |  | NRG_Web_Tools_User_Manual, Newborough_Methods_Supplement, readme, report, report8, report9 | ok |
-| forest_floor_felled_vs_canopy_mw_p |  |  | `44_report_numbers.csv` | 0.367677 |  | Newborough_Methods_Supplement | ok |
+| forest_floor_felled_vs_canopy_mw_p |  |  | `44_report_numbers.csv` | 0.460606 |  | Newborough_Methods_Supplement | ok |
 | forest_floor_litter_allowance_m |  |  | `44_report_numbers.csv` | 0.2 |  | report9 | ok |
 | forest_floor_modelled_drawdown_at_wells_m |  |  | `44_report_numbers.csv` | 0.15 |  | report9 | ok |
 | forest_floor_n_C5 |  |  | `44_report_numbers.csv` | 5 |  | report9 | ok |
 | forest_floor_n_clearfell_2017 |  |  | `44_report_numbers.csv` | 1 |  | NRG_Web_Tools_Technical_Note, NRG_Web_Tools_User_Manual, Newborough_Methods_Supplement, readme | ok |
-| forest_floor_residual_after_climate_and_retreat_modern_median_C4_m_model_a |  |  | `44_report_numbers.csv` | 0.650833 |  | report9 | ok |
-| forest_floor_residual_less_litter_median_C4_m |  |  | `44_report_numbers.csv` | 0.4525 |  | report10, report9 | ⚠ 2 |
-| forest_floor_residual_max_C4_m |  |  | `44_report_numbers.csv` | 1.3325 |  | report9 | ⚠ 1 |
-| forest_floor_residual_max_replant_1998_m |  |  | `44_report_numbers.csv` | 1.3325 |  | report9 | ok |
-| forest_floor_residual_median_C4_m |  |  | `44_report_numbers.csv` | 0.6525 |  | report9 | ⚠ 1 |
-| forest_floor_residual_median_C5_m |  |  | `44_report_numbers.csv` | -0.492423 |  | report9 | ⚠ 1 |
-| forest_floor_residual_median_canopy_m |  |  | `44_report_numbers.csv` | 0.475753 |  | report9 | ⚠ 1 |
-| forest_floor_residual_median_felled_1993_m |  |  | `44_report_numbers.csv` | 0.638892 |  | report9 | ⚠ 1 |
-| forest_floor_residual_min_C4_m |  |  | `44_report_numbers.csv` | 0.445813 |  | report9 | ⚠ 1 |
+| forest_floor_residual_after_climate_and_retreat_modern_median_C4_m_model_a |  |  | `44_report_numbers.csv` | 0.698912 |  | report9 | ok |
+| forest_floor_residual_less_litter_median_C4_m |  |  | `44_report_numbers.csv` | 0.5 |  | report10, report9 | ⚠ 2 |
+| forest_floor_residual_max_C4_m |  |  | `44_report_numbers.csv` | 1.34 |  | report9 | ⚠ 1 |
+| forest_floor_residual_max_replant_1998_m |  |  | `44_report_numbers.csv` | 1.33 |  | report9 | ok |
+| forest_floor_residual_median_C4_m |  |  | `44_report_numbers.csv` | 0.7 |  | report9 | ⚠ 1 |
+| forest_floor_residual_median_C5_m |  |  | `44_report_numbers.csv` | 0.299519 |  | report9 | ⚠ 1 |
+| forest_floor_residual_median_canopy_m |  |  | `44_report_numbers.csv` | 0.58 |  | report9 | ⚠ 1 |
+| forest_floor_residual_median_felled_1993_m |  |  | `44_report_numbers.csv` | 0.875 |  | report9 | ⚠ 1 |
+| forest_floor_residual_min_C4_m |  |  | `44_report_numbers.csv` | 0.49 |  | report9 | ⚠ 1 |
 | forest_floor_retreat_since_preplant_modern_m |  |  | `44_report_numbers.csv` | 126.923 |  | report9 | ok |
 | forest_floor_retreat_since_preplant_steady_m |  |  | `44_report_numbers.csv` | 78.618 |  | report9 | ok |
 | forest_forcing_best_variant_C4 |  |  | `50e_report_numbers.csv` | 0 |  | NRG_Web_Tools_Technical_Note, PAPER1_SI_methods, report9 | ok |
@@ -2037,19 +2016,19 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | forest_free / 2014-02 / 2026-02 · c_mm_yr |  |  | `25_12_window_sweep.csv` | 23.9644 |  | Newborough_Methods_Supplement | ok |
 | forest_free / beta_1_recharge · R2_adj_with_clusters |  |  | `07_05_clusters_vs_covariates.csv` | 0.234994 |  | Newborough_Methods_Supplement | ok |
 | forest_free / beta_1_recharge · n |  |  | `07_05_clusters_vs_covariates.csv` | 50 |  | report8 | ok |
-| forest_free / exponential · c_mm_yr |  |  | `25_01_panel_fit_parameters.csv` | 2.01 |  | Newborough_Methods_Supplement | ok |
-| forest_free / exponential · c_se |  |  | `25_01_panel_fit_parameters.csv` | 1.11 |  | Newborough_Methods_Supplement, report9 | ok |
-| forest_free / exponential · delta_0_mm_yr |  |  | `25_01_panel_fit_parameters.csv` | -40.59 |  | Newborough_Methods_Supplement | ok |
-| forest_free / linear_capped · delta_0_mm_yr |  |  | `25_01_panel_fit_parameters.csv` | -31.28 |  | Newborough_Methods_Supplement | ok |
-| forest_free / linear_capped · delta_0_se |  |  | `25_01_panel_fit_parameters.csv` | 1.97 |  | Newborough_Methods_Supplement, Supplementary_Material | ok |
-| forest_free / linear_capped · delta_ref_mm_yr |  |  | `25_01_panel_fit_parameters.csv` | -26.3784 |  | Newborough_Methods_Supplement | ok |
-| forest_free / linear_capped · delta_ref_se |  |  | `25_01_panel_fit_parameters.csv` | 1.4459 |  | Newborough_Methods_Supplement | ok |
-| forest_free_linear_capped / cumulative_water_balance · delta_0_mm_yr |  |  | `25_15_covariate_specification_range.csv` | -31.2787 |  | Newborough_Methods_Supplement | ok |
-| forest_free_mam / exponential · c_se |  |  | `25_01_panel_fit_parameters.csv` | 1.71 |  | report10 | ok |
-| forest_free_mam / linear_capped · c_se |  |  | `25_01_panel_fit_parameters.csv` | 1.03 |  | Paper1, VALUE_REGISTER | ok |
-| forest_free_mam / linear_capped · delta_0_mm_yr |  |  | `25_01_panel_fit_parameters.csv` | -34.06 |  | Newborough_Methods_Supplement | ok |
-| forest_free_mam / linear_capped · delta_0_se |  |  | `25_01_panel_fit_parameters.csv` | 3.72 |  | Newborough_Methods_Supplement, Supplementary_Material | ok |
-| forest_free_mam / linear_capped · delta_ref_mm_yr |  |  | `25_01_panel_fit_parameters.csv` | -25.8719 |  | Newborough_Methods_Supplement | ok |
+| forest_free / exponential · c_mm_yr |  |  | `25_01_panel_fit_parameters.csv` | 6.8 |  | Newborough_Methods_Supplement | ok |
+| forest_free / exponential · c_se |  |  | `25_01_panel_fit_parameters.csv` | 0.57 |  | Newborough_Methods_Supplement, report9 | ok |
+| forest_free / exponential · delta_0_mm_yr |  |  | `25_01_panel_fit_parameters.csv` | -79.35 |  | Newborough_Methods_Supplement | ok |
+| forest_free / linear_capped · delta_0_mm_yr |  |  | `25_01_panel_fit_parameters.csv` | -33.24 |  | Newborough_Methods_Supplement | ⚠ 1 |
+| forest_free / linear_capped · delta_0_se |  |  | `25_01_panel_fit_parameters.csv` | 3.56 |  | Newborough_Methods_Supplement, Supplementary_Material | ok |
+| forest_free / linear_capped · delta_ref_mm_yr |  |  | `25_01_panel_fit_parameters.csv` | -16.1038 |  | Newborough_Methods_Supplement | ⚠ 1 |
+| forest_free / linear_capped · delta_ref_se |  |  | `25_01_panel_fit_parameters.csv` | 2.07583 |  | Newborough_Methods_Supplement | ok |
+| forest_free_linear_capped / cumulative_water_balance · delta_0_mm_yr |  |  | `25_15_covariate_specification_range.csv` | -33.2382 |  | Newborough_Methods_Supplement | ok |
+| forest_free_mam / exponential · c_se |  |  | `25_01_panel_fit_parameters.csv` | 1.04 |  | report10 | ok |
+| forest_free_mam / linear_capped · c_se |  |  | `25_01_panel_fit_parameters.csv` | 1.02 |  | Paper1, VALUE_REGISTER | ok |
+| forest_free_mam / linear_capped · delta_0_mm_yr |  |  | `25_01_panel_fit_parameters.csv` | -41.13 |  | Newborough_Methods_Supplement | ⚠ 1 |
+| forest_free_mam / linear_capped · delta_0_se |  |  | `25_01_panel_fit_parameters.csv` | 6.43 |  | Newborough_Methods_Supplement, Supplementary_Material | ok |
+| forest_free_mam / linear_capped · delta_ref_mm_yr |  |  | `25_01_panel_fit_parameters.csv` | -18.6714 |  | Newborough_Methods_Supplement | ⚠ 1 |
 | forest_in_view / 2006-01-01 / aerial 1-1-2006.png · ratio_to_conifer |  |  | `41_01_canopy_index.csv` | 1 |  | PaperM_plain | ok |
 | forest_in_view / 2009-04-20 / aerial20-4-2009.png · ratio_to_conifer |  |  | `41_01_canopy_index.csv` | 1 |  | PaperM_plain | ok |
 | forest_in_view / 2012-05-26 / aerial26-5-2012.png · ratio_to_conifer |  |  | `41_01_canopy_index.csv` | 1 |  | PaperM_plain | ok |
@@ -2063,12 +2042,12 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | forest_in_view / 2020-03-31 / aerial31-3-2020.png · ratio_to_conifer |  |  | `41_01_canopy_index.csv` | 1 |  | PaperM_plain | ok |
 | forest_in_view / 2020-04-24 / aerial24-4-2020.png · ratio_to_conifer |  |  | `41_01_canopy_index.csv` | 1 |  | PaperM_plain | ok |
 | forest_in_view / 2026-03-31 / aerial31-3-2026.png · ratio_to_conifer |  |  | `41_01_canopy_index.csv` | 1 |  | PaperM_plain | ok |
-| full / exponential · delta_ref_se |  |  | `25_01_panel_fit_parameters.csv` | 1.73667 |  | Newborough_Methods_Supplement | ok |
-| full / linear_capped · delta_ref_se |  |  | `25_01_panel_fit_parameters.csv` | 1.43801 |  | Newborough_Methods_Supplement | ok |
-| full_canopy / linear_capped · delta_0_mm_yr |  |  | `25_01_panel_fit_parameters.csv` | -32.26 |  | Newborough_Methods_Supplement | ok |
-| full_canopy / linear_capped · delta_ref_se |  |  | `25_01_panel_fit_parameters.csv` | 1.43981 |  | Newborough_Methods_Supplement | ok |
-| full_mam / exponential · c_se |  |  | `25_01_panel_fit_parameters.csv` | 2.32 |  | Newborough_Methods_Supplement, report10, report12, report8, report9 | ok |
-| full_mam / linear_capped · c_se |  |  | `25_01_panel_fit_parameters.csv` | 1.07 |  | Newborough_Methods_Supplement, report10 | ok |
+| full / exponential · delta_ref_se |  |  | `25_01_panel_fit_parameters.csv` | 2.77592 |  | Newborough_Methods_Supplement | ok |
+| full / linear_capped · delta_ref_se |  |  | `25_01_panel_fit_parameters.csv` | 2.12873 |  | Newborough_Methods_Supplement | ok |
+| full_canopy / linear_capped · delta_0_mm_yr |  |  | `25_01_panel_fit_parameters.csv` | -32.72 |  | Newborough_Methods_Supplement | ok |
+| full_canopy / linear_capped · delta_ref_se |  |  | `25_01_panel_fit_parameters.csv` | 2.1139 |  | Newborough_Methods_Supplement | ok |
+| full_mam / exponential · c_se |  |  | `25_01_panel_fit_parameters.csv` | 1.09 |  | Newborough_Methods_Supplement, report10, report12, report8, report9 | ok |
+| full_mam / linear_capped · c_se |  |  | `25_01_panel_fit_parameters.csv` | 1.06 |  | Newborough_Methods_Supplement, report10 | ok |
 | full_record / 2 · p_value | p | significance probability | `00_06_pet_monthly_trends.csv` | 0.141883 |  | report9 | ok |
 | full_record / 5 · r2 | R² | coefficient of determination | `00_06_pet_monthly_trends.csv` | 0.101616 |  | report9 | ok |
 | gapfill_early_adopted_to_model_b_msl_err_ratio |  |  | `51_report_numbers.csv` | 0.304146 |  | Supplementary_Material | ok |
@@ -2085,8 +2064,8 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | hysteresis_dh_p_wet_floor |  |  | `45_report_numbers.csv` | 0.0387636 |  | report9 | ok |
 | hysteresis_ratio_open_water |  |  | `45_report_numbers.csv` | 2.21275 |  | report9 | ok |
 | hysteresis_ratio_wet_floor |  |  | `45_report_numbers.csv` | 1.15319 |  | report9 | ok |
-| linear_capped · gamma_spring_modulation |  |  | `25_09_season_interaction_test.csv` | 0.309 |  | Newborough_Methods_Supplement, Supplementary_Material | ok |
-| linear_capped · gamma_t |  |  | `25_09_season_interaction_test.csv` | 5.16 |  | Newborough_Methods_Supplement, Supplementary_Material | ok |
+| linear_capped · gamma_spring_modulation |  |  | `25_09_season_interaction_test.csv` | 1.061 |  | Newborough_Methods_Supplement, Supplementary_Material | ok |
+| linear_capped · gamma_t |  |  | `25_09_season_interaction_test.csv` | 5.81 |  | Newborough_Methods_Supplement, Supplementary_Material | ok |
 | lis1 / 2025 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.318667 |  | Supplementary_Material | ok |
 | lis1 · Best_r |  |  | `06_pear_membership_audit_sitewide.csv` | 0.9736 |  | report9 | ok |
 | lis1 · p_ar_2011_2025 | p | significance probability | `32_differential_movement_per_well.csv` | 0.355384 |  | Supplementary_Material | ok |
@@ -2240,7 +2219,6 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | nw5 · Sy_median | S_y | specific yield — WTF storage coefficient | `18_wtf_01_well_sy_estimates.csv` | 0.310951 |  | Supplementary_Material | ok |
 | nw5 · beta3 | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `30_c4_perwell_beta3.csv` | 0.0896805 |  | Supplementary_Material | ok |
 | nw5 · beta_3_drainage | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `07_coeff_maps_data.csv` | 0.0896805 |  | Supplementary_Material | ok |
-| nw5 · se |  |  | `35_per_well_amplification.csv` | 0.110286 |  | report9 | ok |
 | nw6 / 2025 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.198667 |  | Supplementary_Material | ok |
 | nw6 / ukcp18_2050s / annual / level_sustained_model_a · dh_m |  |  | `19_scenario_perwell_model_a.csv` | -0.254158 |  | Supplementary_Material | ok |
 | nw6 · Sy_median | S_y | specific yield — WTF storage coefficient | `18_wtf_01_well_sy_estimates.csv` | 0.282125 |  | Supplementary_Material | ok |
@@ -2250,7 +2228,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | nw6 · pearson_r |  |  | `39_01_hindcast_per_well.csv` | 0.846843 |  | Newborough_Methods_Supplement | ok |
 | nw6 · residual_wb |  |  | `20_residual_perwell.csv` | 0.010302 |  | report9 | ok |
 | nw6 · se3_full |  |  | `30_c4_perwell_beta3.csv` | 0.0201902 |  | report9 | ok |
-| nw6 · total_drift_m |  |  | `28_c3_detrend.csv` | -0.289864 |  | Supplementary_Material | ok |
+| nw6 · total_drift_m |  |  | `28_c3_detrend.csv` | -0 |  | Supplementary_Material | ok |
 | nw7 / 2025 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.922667 |  | Supplementary_Material | ok |
 | nw7 · Sy_median | S_y | specific yield — WTF storage coefficient | `18_wtf_01_well_sy_estimates.csv` | 0.332621 |  | Supplementary_Material | ok |
 | nw7 · amplification |  |  | `33_envelope_per_well.csv` | 1.42129 |  | Supplementary_Material | ok |
@@ -2259,7 +2237,6 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | nw7 · beta_3_drainage | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `07_coeff_maps_data.csv` | 0.0569463 |  | Supplementary_Material | ok |
 | nw8 / 2015 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -1.322 |  | Supplementary_Material | ok |
 | nw8 · r_C2 |  |  | `06_pear_membership_audit_sitewide.csv` | 0.8967 |  | Newborough_Methods_Supplement | ok |
-| nw8 · se |  |  | `35_per_well_amplification.csv` | 0.212184 |  | report9 | ok |
 | nw8b / 2025 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -1.12467 |  | Supplementary_Material | ok |
 | nw9 / 2025 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.591667 |  | Supplementary_Material | ok |
 | nw9 · Sy_median | S_y | specific yield — WTF storage coefficient | `18_wtf_01_well_sy_estimates.csv` | 0.326913 |  | Newborough_Methods_Supplement, PIPELINE_README | ok |
@@ -2327,15 +2304,15 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | projection_2080s_summer_room_left_min_at_supported |  |  | `50b_report_numbers.csv` | 0.101771 |  | Newborough_Methods_Supplement | ok |
 | rain_mean_modern_m_yr |  |  | `39_report_numbers.csv` | 0.889338 |  | report9 | ok |
 | rain_mean_window_m_yr |  |  | `39_report_numbers.csv` | 0.770071 |  | report9 | ok |
-| ranwell_depth_change_inland_mad_m |  |  | `44_report_numbers.csv` | 0.208117 |  | report10, report9 | ok |
+| ranwell_depth_change_inland_mad_m |  |  | `44_report_numbers.csv` | 0.167483 |  | report10, report9 | ⚠ 1 |
 | ranwell_depth_max_1951_53_site1_m |  |  | `44_report_numbers.csv` | 1.082 |  | report9 | ok |
 | ranwell_depth_max_1951_53_site8_m |  |  | `44_report_numbers.csv` | 0.779 |  | report9 | ok |
 | ranwell_depth_mean_1951_53_site1_m |  |  | `44_report_numbers.csv` | 0.501127 |  | report9 | ok |
 | ranwell_depth_mean_1951_53_site4_m |  |  | `44_report_numbers.csv` | 0.342984 |  | report9 | ok |
 | ranwell_epoch_swing_ratio_epoch_nw5 |  |  | `50e_report_numbers.csv` | 0.867091 |  | Supplementary_Material | ok |
 | ranwell_epoch_swing_ratio_modern_nw5 |  |  | `50e_report_numbers.csv` | 1.06186 |  | report9 | ok |
-| ranwell_floor_lowering_inland_mad_m |  |  | `44_report_numbers.csv` | 0.125 |  | report10, report9 | ok |
-| ranwell_floor_lowering_inland_median_m |  |  | `44_report_numbers.csv` | 0.0662505 |  | report9 | ok |
+| ranwell_floor_lowering_inland_mad_m |  |  | `44_report_numbers.csv` | 0.1475 |  | report10, report9 | ⚠ 1 |
+| ranwell_floor_lowering_inland_median_m |  |  | `44_report_numbers.csv` | 0.15125 |  | report9 | ⚠ 1 |
 | ranwell_floor_lowering_site11_m |  |  | `44_report_numbers.csv` | 0.1 |  | report9 | ok |
 | ranwell_floor_lowering_site8_m |  |  | `44_report_numbers.csv` | 0.5325 |  | report10 | ok |
 | ranwell_forcing_r_1951_53 |  |  | `44_report_numbers.csv` | 0.920586 |  | report11 | ok |
@@ -2344,12 +2321,10 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | ranwell_need_joint_nse |  |  | `50e_report_numbers.csv` | 0.833648 |  | report9 | ok |
 | ranwell_nse_dry_year_median_model_b |  |  | `50b_report_numbers.csv` | 0.92385 |  | Newborough_Methods_Supplement, report9 | ok |
 | ranwell_nse_median_model_b |  |  | `50b_report_numbers.csv` | 0.827484 |  | report9 | ok |
-| ranwell_sites_within_coastal_reach |  |  | `44_report_numbers.csv` | 2 |  | Supplementary_Material | ok |
+| ranwell_sites_within_coastal_reach |  |  | `44_report_numbers.csv` | 0 |  | Supplementary_Material | ok |
 | recent / C4 (Main Forest) · amplification_mean |  |  | `33_cluster_summary.csv` | 1.6197 |  | report9 | ⚠ 1 |
 | recent / C4 (Main Forest) · n_wells |  |  | `33_cluster_summary.csv` | 12 |  | Newborough_Methods_Supplement | ok |
-| recession_time_months · full_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.395652 |  | Newborough_Methods_Supplement | ok |
-| recession_time_months · full_adj_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.120949 |  | Newborough_Methods_Supplement | ok |
-| recession_time_months · strongest_unique_delta_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.286937 |  | Newborough_Methods_Supplement | ok |
+| recession_time_months · strongest_unique_delta_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.255702 |  | Newborough_Methods_Supplement | ok |
 | reclen_beta3_reldev_A_median_L24_C2 | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `50a_report_numbers.csv` | 0.170057 |  | report9 | ok |
 | reclen_beta3_reldev_A_median_L36_C1 | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `50a_report_numbers.csv` | 0.0985436 |  | Newborough_Methods_Supplement | ok |
 | reclen_beta3_reldev_A_median_L36_C3 | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `50a_report_numbers.csv` | 0.137757 |  | Newborough_Methods_Supplement | ok |
@@ -2550,9 +2525,8 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | scrape_propagation_near_db3_t |  |  | `09b_report_numbers.csv` | -6.05463 |  | report9 | ⚠ 1 |
 | scrape_propagation_near_n_positive |  |  | `09b_report_numbers.csv` | 0 |  | Newborough_Methods_Supplement | ok |
 | scrape_sy_c3_median |  |  | `20_scrape_report_numbers.csv` | 0.351372 |  | Newborough_Methods_Supplement, report8 | ok |
-| seasonal_amplitude_m · full_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.815732 |  | Newborough_Methods_Supplement | ok |
-| seasonal_amplitude_m · full_adj_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.731973 |  | Newborough_Methods_Supplement | ok |
-| seasonal_amplitude_m · strongest_unique_delta_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.0514383 |  | Newborough_Methods_Supplement | ok |
+| seasonal_amplitude_m · full_adj_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.728956 |  | Newborough_Methods_Supplement | ok |
+| seasonal_amplitude_m · strongest_unique_delta_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.0493121 |  | Newborough_Methods_Supplement | ok |
 | shield_ratio_canopy_off · Impact |  |  | `10_consolidated_report_numbers.csv` | 1.07593 |  | report10 | ok |
 | shield_ratio_canopy_off_model_a · Impact |  |  | `10_consolidated_report_numbers.csv` | 1.20755 |  | Newborough_Methods_Supplement, report9 | ok |
 | shield_ratio_canopy_off_net · Impact |  |  | `10_consolidated_report_numbers.csv` | 1.06149 |  | Newborough_Methods_Supplement | ok |
@@ -2560,23 +2534,23 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | shield_ratio_canopy_on_net · Impact |  |  | `10_consolidated_report_numbers.csv` | 1.00196 |  | PaperM_plain, VALUE_REGISTER | ok |
 | site_mean_spring_n_years |  |  | `26_report_numbers.csv` | 20 |  | report9 | ok |
 | site_mean_spring_rho_lag1 |  |  | `26_report_numbers.csv` | -0.0257009 |  | report9 | ok |
-| slack_floor_baseline_depth_mean_m |  |  | `44_report_numbers.csv` | 0.405249 |  | report9 | ⚠ 1 |
-| slack_floor_baseline_depth_min_m |  |  | `44_report_numbers.csv` | 0.8875 |  | report10, report9 | ⚠ 1 |
-| slack_floor_baseline_depth_min_mad_m |  |  | `44_report_numbers.csv` | 0.065 |  | report9 | ⚠ 1 |
-| slack_floor_baseline_depth_spring_m |  |  | `44_report_numbers.csv` | 0.194167 |  | report10, report9 | ⚠ 1 |
-| slack_floor_baseline_n |  |  | `44_report_numbers.csv` | 26 |  | report9 | ⚠ 1 |
+| slack_floor_baseline_depth_mean_m |  |  | `44_report_numbers.csv` | 0.414113 |  | report9 | ⚠ 1 |
+| slack_floor_baseline_depth_min_m |  |  | `44_report_numbers.csv` | 0.89 |  | report10, report9 | ⚠ 1 |
+| slack_floor_baseline_depth_min_mad_m |  |  | `44_report_numbers.csv` | 0.07 |  | report9 | ⚠ 1 |
+| slack_floor_baseline_depth_spring_m |  |  | `44_report_numbers.csv` | 0.201667 |  | report10, report9 | ⚠ 1 |
+| slack_floor_baseline_n |  |  | `44_report_numbers.csv` | 31 |  | report9 | ⚠ 1 |
 | slack_floor_depth_min_median_C4_m |  |  | `44_report_numbers.csv` | 1.59 |  | report9 | ok |
 | slack_floor_depth_min_median_C5_m |  |  | `44_report_numbers.csv` | 1.22 |  | report9 | ok |
 | slack_floor_depth_spring_median_C2_m |  |  | `44_report_numbers.csv` | 0.19 |  | Supplementary_Material | ok |
 | slack_floor_depth_spring_median_C4_m |  |  | `44_report_numbers.csv` | 0.943333 |  | report9 | ok |
 | slack_floor_depth_spring_median_C5_m |  |  | `44_report_numbers.csv` | 0.866667 |  | report9 | ok |
-| slack_floor_excess_min_median_C3_m |  |  | `44_report_numbers.csv` | 0.1275 |  | Newborough_Methods_Supplement, report9 | ok |
-| slack_floor_excess_min_median_C4_m |  |  | `44_report_numbers.csv` | 0.7025 |  | report9 | ⚠ 1 |
-| slack_floor_excess_min_median_C5_m |  |  | `44_report_numbers.csv` | 0.3325 |  | report9 | ⚠ 1 |
-| slack_floor_residual_min_median_C4_m |  |  | `44_report_numbers.csv` | 0.6525 |  | report10 | ⚠ 1 |
-| slack_floor_retreat_expectation_median_C4_m |  |  | `44_report_numbers.csv` | 0.0236345 |  | Supplementary_Material | ok |
+| slack_floor_excess_min_median_C3_m |  |  | `44_report_numbers.csv` | 0.125 |  | Newborough_Methods_Supplement, report9 | ok |
+| slack_floor_excess_min_median_C4_m |  |  | `44_report_numbers.csv` | 0.7 |  | report9 | ⚠ 1 |
+| slack_floor_excess_min_median_C5_m |  |  | `44_report_numbers.csv` | 0.33 |  | report9 | ⚠ 1 |
+| slack_floor_residual_min_median_C4_m |  |  | `44_report_numbers.csv` | 0.7 |  | report10 | ⚠ 1 |
+| slack_floor_retreat_expectation_median_C4_m |  |  | `44_report_numbers.csv` | 0 |  | Supplementary_Material | ok |
 | slack_floor_wells_within_reach_C1 |  |  | `44_report_numbers.csv` | 0 |  | NRG_Web_Tools_Technical_Note, Newborough_Methods_Supplement, PAPER1_SI_methods, report9 | ok |
-| slack_floor_wells_within_reach_C4 |  |  | `44_report_numbers.csv` | 5 |  | report9 | ok |
+| slack_floor_wells_within_reach_C4 |  |  | `44_report_numbers.csv` | 0 |  | report9 | ok |
 | slack_floor_wells_within_reach_C5 |  |  | `44_report_numbers.csv` | 5 |  | report9 | ok |
 | spring_mam / 2011_2025 · p_ar | p | significance probability | `32_site_mean_trend.csv` | 0.2845 |  | report9 | ok |
 | spring_sd_mm_median_c2 |  |  | `26_report_numbers.csv` | 251.968 |  | report9 | ok |
@@ -2586,8 +2560,8 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | study_area_envelope_n_km |  |  | `12_report_numbers.csv` | 3.92931 |  | report7 | ok |
 | study_area_ha |  |  | `12_report_numbers.csv` | 864.764 |  | report6, report7 | ok |
 | summary / corr_upstand_vs_d_beta_3 · value |  |  | `03_17_upstand_frame_sensitivity.csv` | -0.846262 |  | report8 | ok |
-| summer_min_depth_m · full_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.991491 |  | Newborough_Methods_Supplement | ok |
-| summer_min_depth_m · strongest_unique_delta_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.627197 |  | report9 | ok |
+| summer_min_depth_m · full_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.991518 |  | Newborough_Methods_Supplement | ok |
+| summer_min_depth_m · strongest_unique_delta_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.661415 |  | report9 | ok |
 | summer_min_zone_count · wet slack (< SD15b) · Reference (n=66) |  |  | `11b_report_numbers.csv` | 1 |  | NRG_Web_Tools_Technical_Note, Supplementary_Material | ok |
 | summer_trend_slope_ratio_steepest_to · C3 |  |  | `14_report_numbers.csv` | 1.53669 |  | report9 | ok |
 | surplus_mean_modern_m_yr |  |  | `39_report_numbers.csv` | 0.23668 |  | Newborough_Methods_Supplement, report9 | ok |
@@ -2686,7 +2660,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | wb_d_surface_negatives_C4 |  |  | `55_report_numbers.csv` | 2 |  | Newborough_Methods_Supplement, Supplementary_Material | ok |
 | wb_drain_share_C4 |  |  | `55_report_numbers.csv` | 0.156299 |  | report9 | ok |
 | wb_drain_share_C5 |  |  | `55_report_numbers.csv` | 0.209447 |  | Newborough_Methods_Supplement, report9 | ok |
-| wb_et_pet_year_C2 |  |  | `55_report_numbers.csv` | 0.885064 |  | report9 | ok |
+| wb_et_pet_summer_C3 |  |  | `55_report_numbers.csv` | 0.897633 |  | report9 | ok |
 | wb_et_pet_year_C4 |  |  | `55_report_numbers.csv` | 0.820541 |  | Supplementary_Material | ok |
 | wb_h0_m_C3 |  |  | `55_report_numbers.csv` | 0.973044 |  | PaperM | ok |
 | wb_h0_m_C5 |  |  | `55_report_numbers.csv` | 1.269 |  | report9 | ok |
@@ -2734,7 +2708,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | window_change_envelope_min_mm |  |  | `34_report_numbers.csv` | -161.065 |  | report10 | ok |
 | window_change_n_admissible_pairs |  |  | `34_report_numbers.csv` | 55 |  | report10 | ok |
 | window_full_beta3_ratio_median_C2 | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `50a_report_numbers.csv` | 1.08129 |  | Newborough_Methods_Supplement | ok |
-| window_full_beta3_ratio_median_C3 | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `50a_report_numbers.csv` | 0.992097 |  | Supplementary_Material, report9 | ok |
+| window_full_beta3_ratio_median_C3 | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `50a_report_numbers.csv` | 0.992097 |  | Supplementary_Material | ok |
 | window_full_beta3_ratio_median_all | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `50a_report_numbers.csv` | 1.04696 |  | Newborough_Methods_Supplement | ok |
 | window_full_beta3_ratio_p10_C1 | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `50a_report_numbers.csv` | 1.10793 |  | Newborough_Methods_Supplement, report9 | ok |
 | window_full_beta3_ratio_p10_C2 | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `50a_report_numbers.csv` | 1.03789 |  | Newborough_Methods_Supplement | ok |
@@ -2744,7 +2718,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | window_full_beta3_ratio_p90_C5 | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `50a_report_numbers.csv` | 0.974796 |  | PIPELINE_README, report9 | ok |
 | window_full_beta3_ratio_p90_all | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `50a_report_numbers.csv` | 1.13236 |  | Supplementary_Material, report9 | ok |
 | winter2019_20_displacement_median_m |  |  | `40_report_numbers.csv` | 8.94835 |  | Newborough_Methods_Supplement | ok |
-| winter_max_depth_m · full_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.974448 |  | Paper1, report9 | ok |
+| winter_max_depth_m · full_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.97382 |  | Paper1, report9 | ok |
 | wmc1 / 2017 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.234667 |  | Supplementary_Material | ok |
 | wmc1 / 2025 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.234667 |  | Supplementary_Material | ok |
 | wmc1 · MSL5_bg_2017_m |  |  | `20_msl5_change_perwell.csv` | -0.234667 |  | Supplementary_Material | ok |

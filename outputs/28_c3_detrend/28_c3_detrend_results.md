@@ -7,10 +7,10 @@
 
 | Parameter | Value |
 |---|---|
-| δ₀ (coast-edge slope) | **-31.28 mm/yr** |
-| L (decay length)      | **902 m** |
-| Sensitivity δ₀ (full fit) | -31.58 mm/yr |
-| Sensitivity L (full fit)  | 1005 m |
+| δ₀ (coast-edge slope) | **-33.24 mm/yr** |
+| L (decay length)      | **483 m** |
+| Sensitivity δ₀ (full fit) | -33.19 mm/yr |
+| Sensitivity L (full fit)  | 521 m |
 
 ## Headline result — C3 hydrographs after forest-free monthly-uniform de-trending
 
@@ -37,7 +37,7 @@ After de-trending against the un-de-trended cluster centroids:
 |---|---|---|---|
 | C2 | 19 | 19 | 100% |
 | C4 | 2 | 2 | 100% |
-| C3f | 1 | 0 | 0% |
+| C3f | 1 | 1 | 100% |
 
 A high C2 retention is required for the procedure to be valid (C2 wells should
 not be perturbed by a small δ(d) correction). Low C2 retention would indicate

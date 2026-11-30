@@ -24,7 +24,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.11.0"  # Hollingham (2026) — 2026-11-26 (the Fable gate review; D-327): declares the ODTs as an input - SKIP without them
+__version__ = "1.12.0"  # 2026-11-30 (D-354): PaperC_SI retired - no longer a mirror source, so field_sync no longer checks it. Was "1.11.0"  # Hollingham (2026) — 2026-11-26 (the Fable gate review; D-327): declares the ODTs as an input - SKIP without them
 #   (a session without the Drive secret) instead of a crash or a false "STALE, regenerate"; a WRITE without them is
 #   refused, because it rebuilt the committed file from nothing (87 provenance-ledger lines deleted in the review).
 # 1.10.0  # Hollingham (2026) - 2026-11-23 (J-32 for J-29). PaperC_SI_v*.odt, the SI of Paper C, joins the mirrors
@@ -115,7 +115,8 @@ SOURCES = [
     # Paper M's plain-language companion (D-258): born with number fields, the same fields as the paper.
     ("docs/papers/paper_M/PaperM_plain_v*.odt", "docs/papers/paper_M/text", True),
     ("docs/papers/paper_C/PaperC_v*.odt", "docs/papers/paper_C/text", True),   # 1.9.0
-    ("docs/papers/paper_C/PaperC_SI_v*.odt", "docs/papers/paper_C/text", True),   # 1.10.0
+    # 1.10.0 added PaperC_SI_v*.odt here; retired 2026-11-30 (D-354, Martin: "retire the SI"): it backed Paper C v1_1
+    # (the coastal-gradient paper), its decomposition does not survive the 2010 headline window, and v1_4 cites none of it.
     # Reader-facing documents. They quote the same pipeline numbers as the
     # report, and until 2026-08-18 nothing would have told us when one drifted.
     ("docs/academic_summaries/academic_Summary_v*.odt",

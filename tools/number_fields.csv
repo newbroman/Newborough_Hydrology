@@ -2525,6 +2525,7 @@ forest_free_18_0_2005_12_L_m_dp0,outputs/25_coastal_gradient/25_13_rolling_windo
 forest_free_18_0_2007_06_delta_0_mm_yr_dp2,outputs/25_coastal_gradient/25_13_rolling_window.csv,forest_free / 18.0 / 2007-06 · delta_0_mm_yr,1,,2,,−,,bound by bind_paperC_SI.csv (docs/papers/paper_C/text/PaperC_SI.md),
 forest_free_18_0_2007_09_delta_0_mm_yr_dp2,outputs/25_coastal_gradient/25_13_rolling_window.csv,forest_free / 18.0 / 2007-09 · delta_0_mm_yr,1,,2,,−,,bound by bind_paperC_SI.csv (docs/papers/paper_C/text/PaperC_SI.md),
 forest_free_18_0_2008_03_L_m_dp0,outputs/25_coastal_gradient/25_13_rolling_window.csv,forest_free / 18.0 / 2008-03 · L_m,1,,0,,−,,bound by bind_paperC_SI.csv (docs/papers/paper_C/text/PaperC_SI.md),
+forest_free_2005_03_2026_02_L_m_dp0,outputs/25_coastal_gradient/25_12_window_sweep.csv,forest_free / 2005-03 / 2026-02 · L_m,1,,0,,−,,born a field in PaperC,
 forest_free_2005_03_2026_02_L_m_dpm1,outputs/25_coastal_gradient/25_12_window_sweep.csv,forest_free / 2005-03 / 2026-02 · L_m,1,,-1,,−,,bound by r9_traced.csv (report_edits/text/report9.md),
 forest_free_2005_03_2026_02_c_mm_yr_dp2,outputs/25_coastal_gradient/25_12_window_sweep.csv,forest_free / 2005-03 / 2026-02 · c_mm_yr,1,,2,,−,,converted from citation_index (docs/report/text/Newborough_Methods_Supplement.md),
 forest_free_2005_03_2026_02_delta_0_mm_yr_x-1_dp1,outputs/25_coastal_gradient/25_12_window_sweep.csv,forest_free / 2005-03 / 2026-02 · delta_0_mm_yr,-1,,1,,−,,bound by r9_bulk.csv (report_edits/text/report9.md),

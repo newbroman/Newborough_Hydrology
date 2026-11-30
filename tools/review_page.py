@@ -26,7 +26,7 @@ tools/odt_edit.py as the next version. Numbers are fields: the page says so, and
 """
 from __future__ import annotations
 
-__version__ = "1.2.0"  # Hollingham (2026) — 2026-11-26 (Martin: "change the existing editing document to include the
+__version__ = "1.3.0"  # 2026-11-30 (Martin: "no figures or table headings in the paper c review doc"): tables are read from the ODT with their header rows (pandoc's ODT reader drops them from the mirror); odt_tables(), table_text(). Was "1.2.0"  # Hollingham (2026) — 2026-11-26 (Martin: "change the existing editing document to include the
 #   new drafts, so I can review them in place"). --compare-to CURRENT_MIRROR: the page is built from a DRAFT mirror and
 #   every block that differs from the current one is marked - "chg": "changed" (with "was", the current text, shown
 #   one click away) or "new" - and every block the draft removes is shown struck through ("k": "del", read only). A
@@ -156,6 +156,57 @@ def extract_figures(odt: pathlib.Path, blocks: list[dict], out: pathlib.Path) ->
     return total
 
 
+TNS = "urn:oasis:names:tc:opendocument:xmlns:table:1.0"
+
+
+def odt_tables(odt: pathlib.Path) -> list[list[list[str]]]:
+    """1.3.0: every top-level table of the ODT, in document order, as rows of cell texts, HEADER ROWS INCLUDED.
+    pandoc's ODT reader drops a table's header row (table:table-header-rows), so a mirror table has no column
+    headings; the page shows the table as the ODT holds it. Read only: the zip is opened, never written."""
+    import xml.etree.ElementTree as ET
+    with zipfile.ZipFile(odt) as z:
+        root = ET.fromstring(z.read("content.xml"))
+    out = []
+
+    def cell_text(c):
+        return re.sub(r"\s+", " ", "".join(c.itertext())).strip()
+
+    def rows_of(t):
+        rows = []
+        for el in t.iter():
+            if el.tag == f"{{{TNS}}}table-row":
+                cells = []
+                for c in el:
+                    if c.tag in (f"{{{TNS}}}table-cell", f"{{{TNS}}}covered-table-cell"):
+                        rep = int(c.get(f"{{{TNS}}}number-columns-repeated", "1") or 1)
+                        cells += [cell_text(c)] * min(rep, 50)
+                while cells and not cells[-1]:
+                    cells.pop()
+                if cells:
+                    rows.append(cells)
+        return rows
+
+    def walk(el, inside):
+        for ch in el:
+            if ch.tag == f"{{{TNS}}}table":
+                if not inside:
+                    out.append(rows_of(ch))
+                walk(ch, True)
+            else:
+                walk(ch, inside)
+    walk(root, False)
+    return out
+
+
+def table_text(rows: list[list[str]]) -> str:
+    """Rows -> aligned plain text, a rule under the first (header) row."""
+    n = max(len(r) for r in rows)
+    rows = [r + [""] * (n - len(r)) for r in rows]
+    w = [max(len(r[i]) for r in rows) for i in range(n)]
+    line = lambda r: "  ".join(c.ljust(w[i]) for i, c in enumerate(r)).rstrip()
+    return "\n".join([line(rows[0]), "  ".join("-" * x for x in w)] + [line(r) for r in rows[1:]])
+
+
 def keep_ids(blocks: list[dict], old: list[dict]) -> int:
     """Give a block the id an earlier page used for the same text, so edits already saved on that page stay attached
     to their paragraphs. Matched on the displayed text, first unused match in order; a changed paragraph gets a new
@@ -243,6 +294,14 @@ def build(mirror: pathlib.Path, title: str | None = None, out_root: pathlib.Path
     figbytes = 0
     if odt_rel and (REPO / odt_rel).is_file():
         figbytes = extract_figures(REPO / odt_rel, blocks, out)
+        tb = [x for x in blocks if x["k"] == "table"]
+        ot = [t for t in odt_tables(REPO / odt_rel) if t]
+        if len(tb) == len(ot):
+            for x, rows in zip(tb, ot):
+                x["t"] = table_text(rows)          # 1.3.0: with its header row; src (and so the id) unchanged
+        elif tb:
+            print(f"  note: {len(tb)} mirror table(s) but {len(ot)} in the ODT - tables shown as the mirror has them",
+                  file=sys.stderr)
     version = pathlib.Path(odt_rel).stem if odt_rel else name
     short = re.sub(r"^[A-Za-z]+\d*_", "", version) if re.search(r"_v\d", version) else version
     if version_label:

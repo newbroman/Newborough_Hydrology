@@ -11,7 +11,7 @@ Intermediate files (read by downstream scripts) live in OUT_DIR root.
 Final outputs (figures, tables, reports) live in per-script subfolders.
 """
 
-__version__ = "2.9.0"  # 2026-11-28: OUT_26D_TABLE (Paper 1 Table 7). Was "2.8.0"  # 2026-11-27 (D-347 (4) Note): DIR_26D and the OUT_26D_* outputs of Script 26d (spring level against summer minimum). Additive. Was "2.7.0"  # Hollingham (2026) - 2026-11-26. OUT_07_COEFF_CLUSTER_TEST (Script 07 1.10.0, D-347). Additive.
+__version__ = "2.10.0"  # 2026-11-30: OUT_25_FALL_* (Script 25, the 2009 fall decomposed), OUT_38_CEH21_22, OUT_40_SEA_LEVEL, OUT_40_STORM_EXCESS, OUT_09E_BASELINE, OUT_09C_BASELINE. Additive. Was "2.9.0"  # 2026-11-28: OUT_26D_TABLE (Paper 1 Table 7). Was "2.8.0"  # 2026-11-27 (D-347 (4) Note): DIR_26D and the OUT_26D_* outputs of Script 26d (spring level against summer minimum). Additive. Was "2.7.0"  # Hollingham (2026) - 2026-11-26. OUT_07_COEFF_CLUSTER_TEST (Script 07 1.10.0, D-347). Additive.
 # 2.6.0  # Hollingham (2026) - 2026-11-26. OUT_10A_CTRL_STEP_2014 (Script 10a 1.28.0). Additive.
 # 2.5.0  # Hollingham (2026) - 2026-11-25 (latest). DATA_TIDES_BARMOUTH and DATA_WAVES_ERA5 (Script 40
 #   1.11.0). Additive.
@@ -1122,6 +1122,7 @@ OUT_38_RESULTS     = DIR_38 / "38_results.txt"
 # grounds of D-105 was outside every check. A text file is for a reader; a
 # report-numbers file is what a gate can hold.
 OUT_38_REPORT_NUMBERS = DIR_38 / "38_report_numbers.csv"
+OUT_38_CASE_STUDY = OUT_38_REPORT_NUMBERS.with_name("38_ceh21_ceh22_case.csv")      # 2026-11-30: Script 38 1.9.0
 
 # Script 24b — cluster-stratified residual climatology (supplementary diagnostic)
 DIR_24B = OUT_DIR / "24b_residual_climatology"
@@ -1339,6 +1340,12 @@ OUT_25_DISTANCE_BAND_FIG                = DIR_25 / "25_19_distance_bands.png"
 OUT_25_SPLIT_2011                       = DIR_25 / "25_20_split_2011.csv"
 OUT_25_STEP_VS_TREND                    = DIR_25 / "25_21_step_vs_trend.csv"
 OUT_25_DRAINAGE_CHANGE                  = DIR_25 / "25_22_drainage_change.csv"
+OUT_25_FALL_PER_WELL                    = DIR_25 / "25_23_fall_decomposition.csv"        # 2026-11-30: per-well 2009 fall, own-model free run
+OUT_25_FALL_BANDS                       = DIR_25 / "25_24_fall_by_distance_band.csv"
+OUT_25_FALL_RESIDUAL                    = DIR_25 / "25_25_fall_residual_monthly.csv"     # observed minus free run; near_minus_far_m (Script 40 reads it)
+OUT_25_FALL_MEMORY_COVARIATE            = DIR_25 / "25_26_memory_covariate_fit.csv"      # the headline panel fit with a per-well memory covariate
+OUT_25_SCRAPE_FREE_SPLIT                = DIR_25 / "25_27_post2011_without_scrape_wells.csv"  # D-344's test in the pipeline
+OUT_25_FALL_FIG                         = DIR_25 / "25_28_fall_excess_and_timing.png"     # Paper C Figures 3-4
 
 
 # --- Script 39: SSM hindcast against the 1989-96 CCW record (standalone) -------
@@ -1399,6 +1406,9 @@ OUT_40_SENSITIVITY     = DIR_40 / "40_06_coastal_sensitivity.csv"
 OUT_40_STORM_PAIR      = DIR_40 / "40_07_storm_pair.csv"
 OUT_40_REPORT_NUMBERS  = DIR_40 / "40_report_numbers.csv"
 OUT_40_STORM_WINTERS   = DIR_40 / "40_09_storm_winters.csv"   # 1.10.0: onshore gales per July-June winter
+OUT_40_SEA_LEVEL                        = DIR_40 / "40_12_holyhead_sea_level.csv"        # 2026-11-30: Script 40 1.13.0
+OUT_40_STORM_EXCESS                     = DIR_40 / "40_13_storm_vs_near_shore_excess.csv"
+OUT_40_SEA_LEVEL_MONTHLY                = DIR_40 / "40_12b_holyhead_monthly.csv"
 OUT_40_STORM_EVENTS    = DIR_40 / "40_10_storm_events.csv"    # 1.10.0: days with an onshore mean >= 40 kt
 
 # ── Script 41 — canopy and forest cover from the dated aerial series ──────────

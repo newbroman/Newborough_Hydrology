@@ -52,7 +52,7 @@ Hollingham (2026), §4.5.  Part of the Script 09 scraping analysis suite.
 ====================================================================================
 """
 
-__version__ = "1.10.0"  # Hollingham (2026) — 2026-11-24. CEH18 and CEH21 get TWO tests, three eras (J-16 §4.5
+__version__ = "1.11.0"  # Hollingham (2026) - 2026-11-30 (the replacement Paper C; Martin: "we need to examine paper 2 scraping benefit range"): CEH36's summer-minimum shifts (paired, climate centroid) also against the summers after the 2012 step CEH36 and CEH4 share, from the published annual gaps (Welch t); keys CEH36_summer_min_*_after_2012. The published keys are unchanged. Was "1.10.0"  # Hollingham (2026) — 2026-11-24. CEH18 and CEH21 get TWO tests, three eras (J-16 §4.5
 #   Q2, Martin: "ceh 18 and 21 weren't scrapped in 2015 ... however the areas near ceh 18 and 21 were scrapped
 #   so there may be a detectable" effect). Until now every well was split at the April 2015 CEH36 scrape alone,
 #   with 2024-25 (after each well's OWN October 2023 scrape) counted as "post". Now, for a well in
@@ -309,6 +309,22 @@ def main():
     for spec in _METRICS:
         report_rows += _run_metric(spec, wells, wells_provenance,
                                    all_wells, first_year, last_year)
+
+    # 1.11.0: CEH36's summer-minimum shift against the summers after the shared 2012 step (sensitivity).
+    from scipy import stats as _st
+    from utils.config import SCRAPE_SUMMER_BASELINE_AFTER_STEP_FIRST_YEAR as _y0
+    _t = pd.read_csv(OUT_09C_SUMMER_MINIMA)
+    _t = _t[_t["Well"] == "CEH36"].set_index("Year")
+    for _col, _lab in (("Gap_paired_m", "paired"), ("Gap_climate_m", "climate")):
+        _pre, _post = _t.loc[_y0:2014, _col].dropna(), _t.loc[2015:last_year, _col].dropna()
+        if len(_pre) >= 2 and len(_post) >= 2:
+            _tt, _p = _st.ttest_ind(_post, _pre, equal_var=False)
+            report_rows += [
+                {"Parameter": f"CEH36_summer_min_{_lab}_shift_after_2012", "Well": "CEH36", "Era": "", "Value": float(_post.mean() - _pre.mean()),
+                 "Unit": "m", "Note": f"{_lab} gap, 2015-{last_year} minus {_y0}-2014 (the summers after the 2012 step CEH36 and CEH4 share; sensitivity)"},
+                {"Parameter": f"CEH36_summer_min_{_lab}_p_after_2012", "Well": "CEH36", "Era": "", "Value": float(_p),
+                 "Unit": "p", "Note": f"Welch t, n pre {len(_pre)}, n post {len(_post)}"}]
+            print(f"   CEH36 {_lab} shift after the 2012 step: {float(_post.mean() - _pre.mean()):+.3f} m (p {_p:.3f})")
 
     # ── Report numbers — one registry for both metrics ────────────────────
     phase(6, "Exporting report numbers")

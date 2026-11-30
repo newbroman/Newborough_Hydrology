@@ -150,7 +150,7 @@ EPSG:27700. See data/COASTLINE_PROVENANCE.md.
 
 from __future__ import annotations
 
-__version__ = "1.44.0"  # 2026-11-29 (Martin: Paper 2's coastal section, "we need to do option A and option B"): the cluster partition is also written on the D-347 window (25_03_cluster_partition_from_2010.csv and the spring twin): the forest-free headline refitted, and the per-well and balanced-mean trends recomputed, from RECORD_FIT_START; the 2005-2025 partition is unchanged. Additive. Was "1.43.0"  # 2026-11-27 (D-348; Martin: "report 'not estimable'"): a partition row needs PARTITION_MIN_WELLS = 3 panel wells; C3f has two (NW9, NW11: four of its six wells are in the BACI clearfell zone) and is written not estimable. Was "1.42.0"  # 2026-11-27 (D-348): cluster partition rows (25_03 and the record-length table) and the C3-only fit from cluster-level wells (boundary and set-aside reference wells out); per-well panels keep every well; C5 rows annotated as C3f. Was "1.41.1"  # Hollingham (2026) — 2026-11-26 (D-347 (5)): the before/after-step fits keep the
+__version__ = "1.45.0"  # 2026-11-30 (Martin: "Add every number marked into the pipeline"; the replacement Paper C): the 2009 fall decomposed by each well's own Model B run forward from its first reading (utils/fall_decomposition.py): 25_23 per well, 25_24 by distance band, 25_25 the monthly residual and its near-minus-far series (Script 40 reads it), 25_26 the headline panel fit with a per-well memory covariate; report keys fall_* and memcov_*. Was "1.44.0"  # 2026-11-29 (Martin: Paper 2's coastal section, "we need to do option A and option B"): the cluster partition is also written on the D-347 window (25_03_cluster_partition_from_2010.csv and the spring twin): the forest-free headline refitted, and the per-well and balanced-mean trends recomputed, from RECORD_FIT_START; the 2005-2025 partition is unchanged. Additive. Was "1.43.0"  # 2026-11-27 (D-348; Martin: "report 'not estimable'"): a partition row needs PARTITION_MIN_WELLS = 3 panel wells; C3f has two (NW9, NW11: four of its six wells are in the BACI clearfell zone) and is written not estimable. Was "1.42.0"  # 2026-11-27 (D-348): cluster partition rows (25_03 and the record-length table) and the C3-only fit from cluster-level wells (boundary and set-aside reference wells out); per-well panels keep every well; C5 rows annotated as C3f. Was "1.41.1"  # Hollingham (2026) — 2026-11-26 (D-347 (5)): the before/after-step fits keep the
 #   whole record (start=None); their subject is the 2009 step. Nothing else changes.
 # 1.41.0  # Hollingham (2026) - 2026-11-25 (later; Martin, Paper C). (1) THE RIDGE BUFFER ("We do have a
 #   ridge outline - it's the 20 m contour. Use 200 m from the 20 m contour"): ridge_distances() takes the bedrock ridge as
@@ -5250,6 +5250,121 @@ def plot_distance_bands(series: pd.DataFrame, bands: pd.DataFrame,
 
 # ── Main ─────────────────────────────────────────────────────────────────────
 
+
+def memory_covariate_fit(distances: pd.DataFrame, fdec) -> tuple[list[dict], pd.DataFrame]:
+    """1.45.0. The headline coastal fit (forest-free and full; linear-capped and exponential, the published p0 and
+    bounds) with the common cumulative water balance replaced by a covariate whose memory differs by well
+    (fdec.memory_covariates). Does delta_0 survive a climate term that carries each well's own memory?"""
+    specs = {"forest_free": load_panel(distances, exclude_forested=True),
+             "full": load_panel(distances, exclude_forested=False)}
+    shapes = (("linear_capped", model_linear_capped, [-30.0, 1000.0, -5.0], ([-200, 100, -30], [50, 10000, 30])),
+              ("exponential", model_exp, [-40.0, 600.0, -5.0], ([-200, 50, -30], [50, 5000, 30])))
+    rows, tab = [], []
+    for spec, long in specs.items():
+        cov = fdec.memory_covariates(sorted(long["well"].unique()), _wb_anomaly())
+        have = set(cov["own_ssm_response"])
+        L0 = long[long["well"].isin(have)]
+        for cname, cmap in [("common_cwb", None)] + list(cov.items()):
+            if cmap is None:
+                df = build_design(L0, load_cwb())
+            else:
+                parts = []
+                for w, g in L0.groupby("well"):
+                    g = g.copy()
+                    g["cwb"] = g["date"].map(cmap[w])
+                    parts.append(g)
+                L = pd.concat(parts).dropna(subset=["h_depth", "cwb", "dist_coast_m"]).copy()
+                L["t_years"] = (L["date"] - L["date"].min()).dt.days / 365.25
+                L["month"] = L["date"].dt.month
+                df = L
+            for shape, fn, p0, bd in shapes:
+                f = fit_panel(df, fn, p0=p0, bounds=bd, label=f"memcov_{spec}_{cname}_{shape}")
+                tab.append({"spec": spec, "covariate": cname, "model": shape, "n_wells": int(df["well"].nunique()),
+                            "n_wells_panel": int(long["well"].nunique()), "n_obs": int(f["n"]),
+                            "delta_0_mm_yr": float(f["popt"][0]), "delta_0_se": float(f["perr"][0]),
+                            "L_m": float(f["popt"][1]), "c_mm_yr": float(f["popt"][2]), "rss": float(f["rss"])})
+    T = pd.DataFrame(tab)
+    for _, r in T[T["model"] == "linear_capped"].iterrows():
+        k = f"memcov_{r['spec']}_{r['covariate']}"
+        for col, unit, note in (("delta_0_mm_yr", "mm/yr", "delta_0"), ("delta_0_se", "mm/yr", "its standard error"),
+                                ("L_m", "m", "reach L"), ("rss", "m2", "residual sum of squares"),
+                                ("n_wells", "wells", "wells with a Model B fit (the panel used)")):
+            rows.append({"Parameter": f"{k}_{col}", "Well": "", "Era": "", "Value": float(r[col]), "Unit": unit,
+                         "Note": f"25_26 memory-covariate fit (1.45.0): {r['spec']}, {r['covariate']}, linear-capped: {note}."})
+    return rows, T
+
+
+def scrape_free_after_split(long_ff: pd.DataFrame, long_od_ff: pd.DataFrame, cwb: pd.Series,
+                            start: str) -> tuple[list[dict], pd.DataFrame]:
+    """1.45.0 (D-344's test, Paper C). The headline fit (forest-free panel and the open-dune set; linear-capped, the
+    published p0/bounds) on the window from `start` (the 25_20 headline split's after-window), with and without
+    every well within SCRAPE_NEAR_BUFFER_M of an April 2015 scrape footprint (SCRAPES_APRIL_2015_KML). Rate at the
+    reference distance and its error, as 25_20."""
+    from shapely.geometry import Point
+    from utils.kml_io import read_kml
+    from utils.config import SCRAPES_APRIL_2015_KML, SCRAPE_NEAR_BUFFER_M
+    geoms = [read_kml(paths.data_geo(f), quiet=True).to_crs(27700).geometry.union_all() for f in SCRAPES_APRIL_2015_KML]
+    loc = long_ff.groupby("well")[["easting", "northing"]].first()
+    near = {w for w, r in loc.iterrows() if min(g.distance(Point(r["easting"], r["northing"])) for g in geoms) <= SCRAPE_NEAR_BUFFER_M}
+    p0, bd = [-30.0, 1000.0, -5.0], ([-200, 100, -30], [50, 10000, 30])
+    rows, tab = [], []
+    for spec, long in (("network", long_ff), ("open_dune", long_od_ff)):
+        d = build_design(long, cwb)
+        d = d[d["date"] >= pd.Timestamp(start)]
+        for variant, sub in (("all", d), ("no_scrape_near", d[~d["well"].isin(near)])):
+            f = fit_panel(sub, model_linear_capped, p0=p0, bounds=bd, label=f"scrapefree_{spec}_{variant}")
+            ref = delta_at_distance(f, model_linear_capped, COASTAL_REFERENCE_DISTANCE_M)
+            r = {"spec": spec, "variant": variant, "start": start, "n_wells": int(sub["well"].nunique()),
+                 "n_obs": int(f["n"]), "delta_0_mm_yr": float(f["popt"][0]), "delta_0_se": float(f["perr"][0]),
+                 "L_m": float(f["popt"][1]), "rate_ref_mm_yr": float(ref["value"]),
+                 "rate_ref_se": float(ref["se"]) if ref["se"] is not None else np.nan,
+                 "wells_dropped": " ".join(sorted(near & set(long["well"]))) if variant != "all" else ""}
+            tab.append(r)
+            for k, u in (("rate_ref_mm_yr", "mm/yr"), ("rate_ref_se", "mm/yr"), ("L_m", "m"), ("n_wells", "wells")):
+                rows.append({"Parameter": f"scrapefree_{spec}_{variant}_{k}", "Well": "", "Era": "", "Value": r[k], "Unit": u,
+                             "Note": f"25_27 (1.45.0): {spec}, {variant.replace('_', ' ')}, from {start[:7]}: {k} "
+                                     f"(rate at {COASTAL_REFERENCE_DISTANCE_M:g} m; buffer {SCRAPE_NEAR_BUFFER_M:g} m from the April 2015 scrapes)."})
+    rows.append({"Parameter": "scrapefree_n_wells_near", "Well": "", "Era": "", "Value": float(len(near & set(long_ff["well"]))),
+                 "Unit": "wells", "Note": f"25_27 (1.45.0): headline-panel wells within {SCRAPE_NEAR_BUFFER_M:g} m of an April 2015 scrape."})
+    return rows, pd.DataFrame(tab)
+
+
+def plot_fall_decomposition(T: pd.DataFrame, fig_path) -> None:
+    """1.45.0 (Paper C Figures 3-4). (a) The early excess of each well against distance from the shore, coloured by
+    the well's beta_3, with the OLS line on distance; (b) the half-way date of the residual against distance, with
+    the delays a boundary propagating inland would show (FALL_DIFFUSION_DELAY_YR) drawn from the shore-most date."""
+    from utils.config import FALL_DIFFUSION_DELAY_YR
+    U = T[~T["degenerate"].astype(bool)]
+    fig, ax = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    sc = ax[0].scatter(U["dist_coast_m"], U["early_excess_m"], c=U["beta_3"], cmap="viridis", s=36, edgecolor="k", lw=0.4)
+    b = np.polyfit(U["dist_coast_m"], U["early_excess_m"], 1)
+    xx = np.linspace(0, U["dist_coast_m"].max(), 50)
+    ax[0].plot(xx, np.polyval(b, xx), color="0.3", lw=1)
+    ax[0].axhline(0, color="0.6", lw=0.6)
+    for w, r in U.iterrows():
+        if r["dist_coast_m"] < 300 or r["early_excess_m"] > 0.42:
+            ax[0].annotate(w.upper(), (r["dist_coast_m"], r["early_excess_m"]), fontsize=7, xytext=(3, 3), textcoords="offset points")
+    fig.colorbar(sc, ax=ax[0], label="β₃ (month⁻¹)")
+    ax[0].set_xlabel("Distance from the eroding shoreline (m)")
+    ax[0].set_ylabel("Early excess, 2006–08 minus 2012–23 (m)")
+    ax[0].set_title("(a) What each well's own model cannot hold up", fontsize=10)
+    v = U.dropna(subset=["t_half_decimal"])
+    ax[1].scatter(v["dist_coast_m"], v["t_half_decimal"], s=36, color="C0", edgecolor="k", lw=0.4, label="half-way date")
+    if len(v) > 2:
+        b2 = np.polyfit(v["dist_coast_m"], v["t_half_decimal"], 1)
+        ax[1].plot(xx, np.polyval(b2, xx), color="C0", lw=1, label="fitted drift")
+        t0 = float(np.polyval(b2, 0.0))
+        d = [0.0] + sorted(FALL_DIFFUSION_DELAY_YR)
+        ax[1].plot(d, [t0] + [t0 + FALL_DIFFUSION_DELAY_YR[k] for k in sorted(FALL_DIFFUSION_DELAY_YR)], "--", color="C3",
+                   label="a front propagating inland")
+    ax[1].set_xlabel("Distance from the eroding shoreline (m)")
+    ax[1].set_ylabel("Year")
+    ax[1].set_title("(b) When the excess drained", fontsize=10)
+    ax[1].legend(fontsize=8, loc="upper left")
+    fig.tight_layout()
+    render_figure(fig, fig_path)
+    plt.close(fig)
+
 def main() -> None:
     banner("25", "Coastal Gradient Analysis", version=__version__)
     paths.make_all_dirs()
@@ -5960,6 +6075,33 @@ def main() -> None:
         result("breach", _line)
     paper_c_rows = (distance_band_rows(bands) + split_2011_rows(split)
                     + breach_rows(steps, prop, drain, t_split) + two_step_rows(steps))
+
+    # 1.45.0: the 2009 fall decomposed (utils/fall_decomposition.py) and the coastal fit with a per-well memory.
+    step("Paper C: the 2009 fall — each well's own model run forward from its first reading")
+    from utils import fall_decomposition as fdec
+    _wm = pd.read_csv(paths.DATA_DIST_COAST).rename(columns={"Name": "well"})
+    _wm["well"] = _wm["well"].str.strip().str.lower()
+    _wm = _wm.drop_duplicates("well").set_index("well")[["E", "N", "dist_coast_m"]]
+    fall_wells, fall_resid = fdec.decompose(_wm, ridge_distances, _clay_line_osgb(), RIDGE_CONTOUR_M)
+    fall_rows, fall_bands = fdec.summary_rows(fall_wells, DISTANCE_BANDS_M)
+    fall_wells, _shore_rows = fdec.local_shore(fall_wells, _wm)
+    fall_rows = fall_rows + _shore_rows
+    fall_wells.reset_index().to_csv(paths.OUT_25_FALL_PER_WELL, index=False)
+    fall_bands.to_csv(paths.OUT_25_FALL_BANDS, index=False)
+    fall_resid.to_csv(paths.OUT_25_FALL_RESIDUAL, index_label="date")
+    saved(paths.OUT_25_FALL_PER_WELL.name, f"{len(fall_wells)} wells, {int(fall_wells['degenerate'].sum())} degenerate")
+    print(fall_bands.round(3).to_string(index=False))
+    plot_fall_decomposition(fall_wells, paths.OUT_25_FALL_FIG)
+    saved(paths.OUT_25_FALL_FIG.name)
+    memcov_rows, memcov_tab = memory_covariate_fit(distances, fdec)
+    memcov_tab.to_csv(paths.OUT_25_FALL_MEMORY_COVARIATE, index=False)
+    saved(paths.OUT_25_FALL_MEMORY_COVARIATE.name, f"{len(memcov_tab)} fits")
+    print(memcov_tab.round(2).to_string(index=False))
+    sf_rows, sf_tab = scrape_free_after_split(long_ff, long_od_ff, cwb, f"{SPLIT_HEADLINE_YEAR + 1}-01-01")
+    sf_tab.to_csv(paths.OUT_25_SCRAPE_FREE_SPLIT, index=False)
+    saved(paths.OUT_25_SCRAPE_FREE_SPLIT.name, f"{len(sf_tab)} fits")
+    print(sf_tab.drop(columns=["wells_dropped"]).round(2).to_string(index=False))
+    paper_c_rows = paper_c_rows + fall_rows + memcov_rows + sf_rows
 
     # ── Spring-vs-summer comparison (needs both metrics) ──
     if "summer_min" in partitions and "spring_mean" in partitions:

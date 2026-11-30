@@ -47,7 +47,7 @@ Reading order for anyone picking this up
 """
 from __future__ import annotations
 
-__version__ = "1.12.0"  # Hollingham (2026) - 2026-11-29 (Martin: "the storm of 2014 was quite severe and hasn't had a lasting impact"): storm_max_surge_m_<winter>, storm_record_surge_m and _spring_year, and storm_after_record_nearer_* (the nearer-shore springs after the record-surge winter, read from Script 26d's 26d_fall_2005_09_by_year.csv). Additive. Was "1.11.0"  # Hollingham (2026) - 2026-11-25. Storm table gains ERA5 WAVES (data/waves/,
+__version__ = "1.13.0"  # Hollingham (2026) - 2026-11-30 (the replacement Paper C; Martin: "Add every number marked into the pipeline"): phase 10 - Holyhead annual mean level and mean surge residual (40_12), and the winter-by-winter change in Script 25's near-minus-far fall residual against the storm table (40_13); report keys sealevel_* and stormexcess_*. Was "1.12.0"  # Hollingham (2026) - 2026-11-29 (Martin: "the storm of 2014 was quite severe and hasn't had a lasting impact"): storm_max_surge_m_<winter>, storm_record_surge_m and _spring_year, and storm_after_record_nearer_* (the nearer-shore springs after the record-surge winter, read from Script 26d's 26d_fall_2005_09_by_year.csv). Additive. Was "1.11.0"  # Hollingham (2026) - 2026-11-25. Storm table gains ERA5 WAVES (data/waves/,
 #   data/WAVES_PROVENANCE.md; hourly Hs, mean direction and peak period at 53.0 N 4.5 W, Caernarfon Bay): per event
 #   day hs_max_m and the period / direction at that hour; per winter max_hs_m, its date, the record's 95th-percentile
 #   daily Hs (hs_threshold_m, STORM_HS_PERCENTILE) and the days, and gale days, above it. BARMOUTH tides beside Holyhead
@@ -1605,6 +1605,93 @@ def _transect_map(epoch_line, base, lat0, lon0, out_path):
 
 
 # ======================================================================
+
+def _sea_level_table():
+    """1.13.0. Holyhead (BODC, flags honoured as _read_bodc does) monthly mean level and mean residual; a month counts
+    when at least SEA_LEVEL_MIN_MONTH_COVERAGE of its 15-minute values are clean; annual means of the counted months.
+    Report keys: the 2005-08 and 2013-24 annual-mean ranges, so Paper C can say whether the sea stood high when the
+    near-shore excess did."""
+    from utils.config import SEA_LEVEL_MIN_MONTH_COVERAGE, FALL_EARLY_YEARS
+    tz = _read_bodc(paths.DATA_TIDES_HOLYHEAD)
+    if tz is None:
+        warn("no Holyhead tide files: sea-level table not written")
+        return None, []
+    m = tz.resample("MS").agg(["mean", "count"])
+    m.columns = ["level_m", "n_level", "residual_m", "n_residual"]
+    full = m.index.days_in_month * 96
+    m.loc[m["n_level"] < SEA_LEVEL_MIN_MONTH_COVERAGE * full, "level_m"] = np.nan
+    m.loc[m["n_residual"] < SEA_LEVEL_MIN_MONTH_COVERAGE * full, "residual_m"] = np.nan
+    y = m.groupby(m.index.year).agg(level_m=("level_m", "mean"), residual_m=("residual_m", "mean"),
+                                    months=("level_m", "count"))
+    e = y.loc[FALL_EARLY_YEARS[0]:FALL_EARLY_YEARS[1], "level_m"]
+    l = y.loc[FALL_EARLY_YEARS[1] + 1:, "level_m"]
+    rows = []
+    for k, v, note in (("early_min_m", e.min(), f"lowest annual mean level {FALL_EARLY_YEARS[0]}-{FALL_EARLY_YEARS[1]}"),
+                       ("early_max_m", e.max(), f"highest annual mean level {FALL_EARLY_YEARS[0]}-{FALL_EARLY_YEARS[1]}"),
+                       ("later_min_m", l.min(), f"lowest annual mean level {FALL_EARLY_YEARS[1] + 1} onward"),
+                       ("later_max_m", l.max(), f"highest annual mean level {FALL_EARLY_YEARS[1] + 1} onward")):
+        rows.append({"Parameter": f"sealevel_holyhead_{k}", "Well": "", "Era": "", "Value": float(v), "Unit": "m ACD",
+                     "Note": f"40_12 (1.13.0): {note}; months with >= {SEA_LEVEL_MIN_MONTH_COVERAGE:.0%} clean values."})
+    m.to_csv(paths.OUT_40_SEA_LEVEL_MONTHLY, index_label="month")
+    return y, rows
+
+
+def _storm_excess(winters, sl):
+    """1.13.0. Per winter (as 40_09), the change from autumn (Sep-Nov) to spring (Mar-May) in Script 25's
+    near-minus-far fall residual (25_25), against the storm metrics; Spearman for each. Also the 12-month means of the
+    residual against Holyhead's monthly level and surge residual."""
+    from scipy.stats import spearmanr
+    from utils.config import STORM_EXCESS_HIGH_M
+    if not paths.OUT_25_FALL_RESIDUAL.exists():
+        warn(f"{paths.OUT_25_FALL_RESIDUAL.name} absent (Script 25 1.45.0 writes it): storm-excess test skipped")
+        return None, []
+    D = pd.read_csv(paths.OUT_25_FALL_RESIDUAL, index_col=0, parse_dates=True)["near_minus_far_m"]
+    out = []
+    for _, r in winters.iterrows():
+        y0 = int(str(r["winter"])[:4])
+        a = D.loc[f"{y0}-09-01":f"{y0}-11-01"].mean()
+        b = D.loc[f"{y0 + 1}-03-01":f"{y0 + 1}-05-01"].mean()
+        out.append({"winter": r["winter"], "near_minus_far_autumn_m": a, "near_minus_far_spring_m": b, "change_m": b - a})
+    E = pd.DataFrame(out).merge(winters, on="winter")
+    rows = []
+    cols = ["gale_days_onshore", "severe_gale_days_onshore", "gale_days_above_hw_threshold", "max_surge_m",
+            "max_hs_m", "days_hs_above_threshold"]
+    V = E.dropna(subset=["change_m"])
+    rows.append({"Parameter": "stormexcess_n_winters", "Well": "", "Era": "", "Value": float(len(V)), "Unit": "winters",
+                 "Note": "40_13 (1.13.0): winters with the near-minus-far fall residual in both autumn and spring."})
+    for c in cols:
+        v = V.dropna(subset=[c])
+        if len(v) < 5:
+            continue
+        rho, p = spearmanr(v[c], v["change_m"])
+        for k, val, u in (("rho", rho, "rho"), ("p", p, "p")):
+            rows.append({"Parameter": f"stormexcess_{c}_{k}", "Well": "", "Era": "", "Value": float(val), "Unit": u,
+                         "Note": f"40_13 (1.13.0): Spearman, winter change in the near-minus-far residual against {c}."})
+    for _, r in E.iterrows():
+        if pd.notna(r["change_m"]):
+            rows.append({"Parameter": f"stormexcess_change_m_{str(r['winter']).replace('/', '_')}", "Well": "",
+                         "Era": str(r["winter"]), "Value": float(r["change_m"]), "Unit": "m",
+                         "Note": "40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual."})
+    q = D.resample("QS").mean()
+    qa = q.loc["2012-01-01":]
+    _n_high = 0
+    _run = 0
+    for v in q.loc[:"2011-12-01"].values:          # the longest run of quarters at or above STORM_EXCESS_HIGH_M
+        _run = _run + 1 if v >= STORM_EXCESS_HIGH_M else 0
+        _n_high = max(_n_high, _run)
+    _n_high_after, _run = 0, 0
+    for v in qa.values:
+        _run = _run + 1 if v >= STORM_EXCESS_HIGH_M else 0
+        _n_high_after = max(_n_high_after, _run)
+    for k, v, u in (("peak_after_2012_m", qa.max(), "m"), ("peak_after_2012_quarter", qa.idxmax().year + (qa.idxmax().month - 1) / 12, "year"),
+                    ("longest_high_run_before_2012_quarters", _n_high, "quarters"), ("longest_high_run_after_2012_quarters", _n_high_after, "quarters")):
+        rows.append({"Parameter": f"stormexcess_residual_{k}", "Well": "", "Era": "", "Value": float(v), "Unit": u,
+                     "Note": f"40_13 (1.13.0): quarterly near-minus-far residual; 'high' = at or above {STORM_EXCESS_HIGH_M:g} m."})
+    for k, v in (("peak_m", q.max()), ("peak_quarter", q.idxmax().year + (q.idxmax().month - 1) / 12)):
+        rows.append({"Parameter": f"stormexcess_residual_{k}", "Well": "", "Era": "", "Value": float(v),
+                     "Unit": "m" if k == "peak_m" else "year", "Note": "40_13 (1.13.0): quarterly near-minus-far residual."})
+    return E[["winter", "near_minus_far_autumn_m", "near_minus_far_spring_m", "change_m"] + cols], rows
+
 def main():
     banner(SCRIPT_ID, "Shoreline retreat from the digitised coastline epochs",
            VERSION)
@@ -1887,6 +1974,20 @@ def main():
     rn_df = pd.concat([rn_df, pd.DataFrame(_storm_report_rows(winters, events))], ignore_index=True)
     rn_df.to_csv(paths.OUT_40_REPORT_NUMBERS, index=False)
     saved(paths.OUT_40_REPORT_NUMBERS.name, f"{len(rn_df)} value(s), storm_* included")
+
+    phase(10, "Sea level and the near-shore excess (Paper C, 1.13.0)")
+    sl, sl_rows = _sea_level_table()
+    if sl is not None:
+        sl.to_csv(paths.OUT_40_SEA_LEVEL, index_label="year")
+        saved(paths.OUT_40_SEA_LEVEL.name, f"{len(sl)} years")
+    se, se_rows = _storm_excess(winters, sl)
+    if se is not None:
+        se.to_csv(paths.OUT_40_STORM_EXCESS, index=False)
+        saved(paths.OUT_40_STORM_EXCESS.name, f"{len(se)} winters")
+        print(se.round(3).to_string(index=False))
+    rn_df = pd.concat([rn_df, pd.DataFrame(sl_rows + se_rows)], ignore_index=True)
+    rn_df.to_csv(paths.OUT_40_REPORT_NUMBERS, index=False)
+    saved(paths.OUT_40_REPORT_NUMBERS.name, f"{len(rn_df)} value(s), sealevel_* and stormexcess_* included")
 
     for a in (reg, syn):
         if a is not None and not a["passed"]:

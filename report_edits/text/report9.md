@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of report_edits/odt/report9.odt — do not edit. source-sha256=995b5bbd59793ad1 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of report_edits/odt/report9.odt — do not edit. source-sha256=046297aaddec3e67 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Results
@@ -92,7 +92,7 @@ The cluster-mean hydrographs (Figure 9b) are stacked in depth (Table 2):
 -   **Climate.** Every cluster follows the levelled cumulative water balance (Figure 9a) throughout the record.
 
   ---------------------------- ---- ------- ------
-  C1 Lake Edge                 7    −0.39   8.46
+  C1 Lake Edge                 6    −0.37   9.36
   C2 Dune                      19   −0.54   7.78
   C3o (Western Dune, open)     12   −0.78   5.44
   C4 Main Forest               9    −1.43   9.22
@@ -120,7 +120,7 @@ The cluster-mean hydrographs (Figure 9b) are stacked in depth (Table 2):
 **Per-well seasonal amplitude (Table 3).** The inter-decile amplitude (p90 − p10) of each well, over the full record, pre-2018 and post-2018. Table 3 gives the cluster medians.
 
   ---------------------------- ---- ------ ------ ------ ------
-  C1 Lake Edge                 7    0.86   1.00   +15%   +11%
+  C1 Lake Edge                 6    0.84   1.00   +19%   +14%
   C2 Dune                      19   0.99   0.97   −3%    −8%
   C3o (Western Dune, open)     12   0.92   0.90   −2%    −3%
   C4 Main Forest               9    1.14   1.09   −5%    −5%
@@ -185,8 +185,8 @@ The β coefficients combine vegetation, storage and soil-moisture effects. Separ
 
   ---------------------------- ---------------------- ------- ------- ------- --------- --------- ---------- -------
   Cluster                      Basis                  n       β₁      β₂      −β₃       p(β₃)     LCSC (%)   R²
-  C1 Lake Edge                 full record (193 mo)   7       3.739   3.076   0.349     \<0.001   26.747     0.815
-  98-month window (98 mo)      7                      4.038   2.539   0.309   \<0.001   24.763    0.844      
+  C1 Lake Edge                 full record (193 mo)   6       3.777   3.180   0.365     \<0.001   26.479     0.814
+  98-month window (98 mo)      6                      4.090   2.637   0.321   \<0.001   24.451    0.845      
   C2 Dune                      full record (193 mo)   19      3.531   2.601   0.176     \<0.001   28.322     0.819
   98-month window (98 mo)      19                     3.586   2.424   0.167   \<0.001   27.883    0.828      
   C3o (Western Dune, open)     full record (193 mo)   12      3.114   1.945   0.087     \<0.001   32.111     0.832
@@ -214,7 +214,7 @@ The small coefficient is not caused by the predictors overlapping. Script 30 tes
 -   **Without the ridge-flank wells (Table 6).** Excluding CEH13 and CEH14 raises Model B\'s β₃ from 0.010 to 0.019 month⁻¹ (neither significant) and shortens the recession time 1/β₃ from 103 to 53 months. This is a sensitivity, not the adopted cluster value.
 
   ---------------------------- ------ ------- ------
-  C1 Lake Edge                 1.78   −0.62   0.35
+  C1 Lake Edge                 1.81   −0.63   0.35
   C2 Dune                      1.37   −0.42   0.37
   C3o (Western Dune, open)     1.22   −0.30   0.36
   C4 Main Forest               1.11   −0.05   0.45
@@ -237,7 +237,7 @@ What these diagnostics mean is discussed in Section 5.2.3.
 ### []{#anchor-7} **Recharge and Losses: A Cluster-Level Water Balance**
 
   ---------------------------- ---- -------------- -------------- --------------
-  C1 Lake Edge                 7    3.229--4.929   2.082--3.455   0.249--0.415
+  C1 Lake Edge                 6    3.229--4.929   2.408--3.455   0.265--0.415
   C2 Dune                      19   2.692--4.352   2.126--3.162   0.140--0.241
   C3o (Western Dune, open)     12   2.152--4.482   1.246--2.428   0.057--0.140
   C4 Main Forest               9    1.661--3.581   2.099--4.210   0.010--0.036
@@ -262,7 +262,7 @@ The storage coefficient Sₐ (the \'apparent specific yield\' of Healy and Cook,
 
   --------- ---------------------------- ---------- -------------------- --------------------- -------------------- ---------------------- --------------------
   Cluster   Label                        LCSC (%)   Recharge (m/month)   Atm. Draw (m/month)   Drainage (m/month)   Total Loss (m/month)   Residual (m/month)
-  C1        Lake Edge                    26.7       0.276                0.166                 0.110                0.277                  −0.000
+  C1        Lake Edge                    26.5       0.279                0.172                 0.108                0.280                  −0.000
   C2        Dune                         28.3       0.261                0.141                 0.119                0.260                  +0.001
   C3        C3o (Western Dune, open)     32.1       0.230                0.105                 0.124                0.229                  +0.001
   C4        Main Forest                  40.6       0.182                0.135                 0.046                0.181                  +0.001
@@ -282,7 +282,7 @@ The storage coefficient Sₐ (the \'apparent specific yield\' of Healy and Cook,
 
   ---------------------------- --------------------------- --------------------------- --------------------------------- -------------------------- ------------------------------- ---------------------------------------------------
   Cluster                      Winter decline (mm/month)   Summer decline (mm/month)   ET = summer − winter (mm/month)   n months (winter/summer)   Drainage fraction (recession)   Drainage fraction: Model B; depth-dependent model
-  C1 Lake Edge                 99.7                        154.7                       55.0                              21 / 42                    0.64                            0.40; 0.39
+  C1 Lake Edge                 98.6                        157.3                       58.7                              22 / 42                    0.63                            0.38; 0.37
   C2 Dune                      80.1                        163.1                       82.9                              13 / 46                    0.49                            0.46; 0.48
   C3o (Western Dune, open)     87.9                        122.5                       34.6                              12 / 51                    0.72                            0.54; 0.58
   C4 Main Forest               60.1                        127.3                       67.1                              12 / 58                    0.47                            0.26; 0.27
@@ -306,7 +306,7 @@ The storage coefficient Sₐ (the \'apparent specific yield\' of Healy and Cook,
 |         |                            |          |        |         |               |                  |                    |
 |         |                            | (mm/yr)  | mm/yr) | (mm/yr) | mm/yr)        | (mm/yr)          | (mm/yr)            |
 +---------+----------------------------+----------+--------+---------+---------------+------------------+--------------------+
-| C1      | Lake Edge                  | 886      | 0      | 886     | 533           | 533              | 353                |
+| C1      | Lake Edge                  | 886      | 0      | 886     | 545           | 545              | 341                |
 +---------+----------------------------+----------+--------+---------+---------------+------------------+--------------------+
 | C2      | Dune                       | 886      | 0      | 886     | 480           | 480              | 406                |
 +---------+----------------------------+----------+--------+---------+---------------+------------------+--------------------+
@@ -342,7 +342,7 @@ A third, independent WTF estimator --- the rapid-recharge-event method of Crosbi
 Individual well Sₐ values underlying the spatial mapping of Figure 13 are considered separately below. All five WTF medians exceed the literature specific yields for unconfined dune sand and, at C1, glacial till (C1: 0.08; C2--C5: 0.12; Fetter, 2001) --- benchmark values, not inputs to the Sₐ-free water balance of Section 4.2.3 --- by a factor of two to three, consistent with the known tendency of monthly WTF to conflate gravity drainage with capillary fringe release (Healy and Cook, 2002; Scanlon et al., 2002). The WTF estimates should therefore be interpreted as upper bounds on effective storage. Direct field measurement by slug test or pumping test at representative wells per cluster is identified as a priority for future work.
 
   ---------------------------------------- -------------- ------- ------------ --------------- ------------- --------------- -----
-  C1 Lake Edge                             ****0.08****   0.212   52           ****0.228****   ****49****    ****0.182****   16
+  C1 Lake Edge                             ****0.08****   0.207   50           ****0.225****   ****50****    ****0.174****   16
   C2 Dune                                  0.12           0.265   52           ****0.252****   ****50****    ****0.269****   15
   C3o (Western Dune, open)                 ****0.12****   0.356   ****46****   ****0.258****   ****49****    ****0.317****   10
   C4 Main Forest                           0.12           0.329   42           ****0.283****   45            ****            
@@ -453,7 +453,7 @@ The count measures how much of each hydrograph the clusters share (the rainfall 
   Nearest cluster-mate (adopted)   0.063   0.037   0.041
   Nearest well                     0.075   0.037   0.041
   Best-correlated well             0.083   0.036   0.043
-  Cluster median                   0.072   0.057   0.059
+  Cluster median                   0.072   0.056   0.060
   Climate model (Model B)          0.207   0.082   0.091
   -------------------------------- ------- ------- -------
 
@@ -521,7 +521,7 @@ The count measures how much of each hydrograph the clusters share (the rainfall 
 **Table : **Iterative NSE by cluster, traditional linear model (TLM) against the state-space model (SSM, Model B), over the comparison window (January 2018 to February 2026) at each benchmark well. NSE values are medians over the cluster's wells; ΔNSE is the median of the per-well gains, not the difference of the two medians; n is the number of benchmark wells. The SSM's NSE is positive at every well, so the last column gives the TLM's count against the cluster total. (Source: 08_cluster_nse_medians.csv).
 
   ------------------- ------- ------- -------- ------
-  C1 Lake Edge        0.898   0.898   0.000    none
+  C1 Lake Edge        0.900   0.900   0.000    none
   C2 Dune             0.860   0.860   0.000    1.33
   C3 Western Dune     0.825   0.853   +0.027   1.11
   C4 Main Forest      0.665   0.690   +0.025   5.00
@@ -1202,7 +1202,7 @@ Two individual coefficients require comment. The negative h_min coefficient at L
 
   --------------------- --------------------------------------------------- ------ ---- ------------- ----------
   Block                 Equation                                            R²     n    p(P_winter)   p(h_min)
-  Lake Edge (C1)        h_peak = 0.00108·P_winter − 0.047·h_min − 0.550     0.48   19   0.002         0.823
+  Lake Edge (C1)        h_peak = 0.00100·P_winter + 0.051·h_min − 0.386     0.41   19   0.006         0.819
   Dune (C2)             h_peak = 0.00134·P_winter + 0.172·h_min − 0.621     0.46   20   0.011         0.398
   Western Dune (C3)     h_peak = 0.00122·P_winter + 0.914·h_min + 0.023     0.72   20   0.044         0.001
   Main Forest (C4)      h_peak = − 0.00007·P_winter + 1.253·h_min + 1.203   0.87   19   0.902         \<0.001
@@ -1217,7 +1217,7 @@ The summer drought prediction equations performed better than the winter peak fu
 
   --------------------- ------------------------------------------------------- ------- ------------- ----------
   Block                 Equation                                                R²      p(P_summer)   p(h_max)
-  Lake Edge (C1)        h_min = 0.00139·P_summer + 0.427·h_max_winter − 1.399   0.419   0.005         0.040
+  Lake Edge (C1)        h_min = 0.00144·P_summer + 0.438·h_max_winter − 1.413   0.435   0.004         0.033
   Dune (C2)             h_min = 0.00215·P_summer + 0.696·h_max_winter − 1.693   0.538   0.003         0.001
   Western Dune (C3)     h_min = 0.00141·P_summer + 0.603·h_max_winter − 1.410   0.791   0.003         \<0.001
   Forest (C4)           h_min = 0.00140·P_summer + 0.764·h_max_winter − 1.486   0.930   0.002         \<0.001
@@ -1234,13 +1234,13 @@ The summer minimum depth map (Figure 41; Section 3.6.5) classifies each well\'s 
 
 The P_flood map (Figure 51) quantifies the rainfall demand implied by these summer minima and reveals a progressive, cluster-ordered closure of the operational window (Table 33). Under Model B, 84 of the 87 wells in the classified network require winter rainfall above their climatological mean to reach the slack floor (CEH14 is left out: its implied drainage base lies above ground). The three that do not are lake-edge wells, CEH6 (m_P = 0.92), CEH25 (0.96) and CEH27 (0.98), which flood in an average winter. Under mildly wet winters ****(1.0 ≤ m_P \< 1.5), 58 wells (67%)**** become reachable; ****a further 24 (28%) require wet winters of varying rarity (1.5 ≤ m_P \< 2.5). The remaining 5 wells (6%) have m_P ≥ 2.5 --- they require at least 2.5 times the climatological mean winter rainfall, a total well beyond the wettest winter in the \~95-year RAF Valley record. For these wells the slack floor is not reachable under any winter rainfall yet observed: the wettest October--February on record (701 mm, in 1959/60, 1.52× the climatological mean over the same months) delivers only 61% of the m_P = 2.5 demand.****
 
-  --------------------- ---- ------------ ------- ------
-  C1 Lake Edge          9    375--500     413     1.03
-  C2 Dune               24   488--901     539     1.17
-  C3 Western Residual   31   480--917     603     1.31
-  C4 Main Forest        12   674--1,236   819     1.78
-  C5 Coastal Forest     11   760--1,701   1,086   2.36
-  --------------------- ---- ------------ ------- ------
+  ---------------------------- ---- ------------ ------- ------
+  C1 Lake Edge                 7    375--448     407     1.02
+  C2 Dune                      24   488--901     546     1.19
+  C3o (Western Dune, open)     19   526--866     630     1.37
+  C4 Main Forest               12   674--1,236   849     1.84
+  C3f (Western Dune, forest)   7    760--1,701   1,191   2.58
+  ---------------------------- ---- ------------ ------- ------
 
 **Table :** Per-cluster P_flood summary across the 88-well classified network. m_P = P_flood / Σ P_clim; values above 1.0 indicate rainfall above the climatological mean is required. (Source: 11b_06_pflood_cluster_summary.csv; m_P is the cluster median).
 
@@ -1270,7 +1270,7 @@ As a worked example, at a typical C3 well with a mean summer minimum of 1.0 m be
 
   --------- ---------------------------- ----------------- ----------------------- ---------------
   Cluster   Label                        Horizon           P_flood equation (mm)   Σ P_clim (mm)
-  C1        Lake Edge                    Oct--Jan (4 mo)   85.64·d_w + 357.47      400
+  C1        Lake Edge                    Oct--Jan (4 mo)   78.76·d_w + 351.30      400
   C2        Dune                         Oct--Feb (5 mo)   161.02·d_w + 412.33     461
   C3        C3o (Western Dune, open)     Oct--Feb (5 mo)   248.59·d_w + 396.62     461
   C4        Main Forest                  Oct--Feb (5 mo)   391.14·d_w + 266.21     461
@@ -1326,7 +1326,7 @@ The MSL5 metric requires a five-year record of valid spring measurements. The ea
 The headline reading of Figure 45 is therefore twofold. MSL5 orders the clusters from the lake edge to the coastal forest and holds that order through the recorded window-ends, with the forest clusters 0.6--1.0 m below C1 at window-end 2025. The four-year mean annual minimum keeps the open-dune clusters above the forest clusters throughout. The 2024 step is climatic and is held at 2025. Implications for the climate trajectory are taken up in Section 4.13.1; the relation between this reading and the summer-minimum reading of Section 4.8.1 is returned to in Section 5.1.
 
   ---------------------------- ---- -------- --------
-  C1 Lake Edge                 8    −0.133   −0.885
+  C1 Lake Edge                 7    −0.118   −0.870
   C2 Dune                      18   −0.198   −0.967
   C3o (Western Dune, open)     12   −0.510   −1.140
   C4 Main Forest               11   −0.815   −1.505
@@ -1694,7 +1694,7 @@ A complementary analysis (Section 3.8.1) places the drivers on a common footing 
 
   ----------------------- ------------------------------------- ----------------------------- -----------------
   Driver                  Equivalent depth (site-mean, 20 yr)   Relative to coastal retreat   Character
-  Unexplained (uniform)   −177 mm                               208%                          assumed uniform
+  Unexplained (uniform)   −191 mm                               224%                          assumed uniform
   Coastal retreat         −85 mm                                100%                          progressive
   Dune scrape (net)       −15 mm                                17%                           redistributive
   Clearfell (relief)      +4 mm                                 +5%                           step

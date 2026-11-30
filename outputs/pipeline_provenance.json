@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T19:33:39",
+ "generated": "2026-11-30T22:41:52",
  "orchestrator": "2.34.0",
  "steps": {
   "00_climate_summary.py": {
@@ -867,7 +867,12 @@
     "outputs/25_coastal_gradient/25_27_post2011_without_scrape_wells.csv": "2a9da319d76c2c0f5ea0cb558729b78b813158b8c1d487a471c9ece93f2fb3d0",
     "outputs/25_coastal_gradient/25_28_fall_excess_and_timing.png": "a646a2eec6c75d7e05995725d1f290c24c43c30f646b507a995bd698b8218acc",
     "outputs/25_coastal_gradient/25_29_fall_window_sensitivity.csv": "b5fa050982284a9754156c6c80bd5cf46b4eb7a66978a9eaef3587556d53be14",
-    "outputs/25_coastal_gradient/25_report_numbers.csv": "1cc7a43f06c471ec0b43dd6d87b5a509bb63a306c5b97138ec2b00a5c4d788fa"
+    "outputs/25_coastal_gradient/25_30_reference_check.csv": "c3581acb0145a621601bf5c61cfae2ca06879931e17a967af95d82dcee6e07ad",
+    "outputs/25_coastal_gradient/25_31_drawdown_source_models.csv": "6d53f82cdb955e44d4c92ad361059cb57924603864dcfea5c94f778fb6eb68b7",
+    "outputs/25_coastal_gradient/25_31b_drawdown_source_grid.csv": "c0e903ded4fc5b0a5bea788689846373f34f6b4cf96e361ef61ed1141178472c",
+    "outputs/25_coastal_gradient/25_31c_drawdown_source_wells.csv": "48b5e24496555d6ab66034c70ec6aeea60886929ff237764127afcdf9e7a14a0",
+    "outputs/25_coastal_gradient/25_32_drawdown_source.png": "288e42c2c5b0e50478560e39b6e2fc3ed0d54bd5106cba91c5c4b7283d7f5e75",
+    "outputs/25_coastal_gradient/25_report_numbers.csv": "1ab3322ca0ff1b0b13a0c3b4262cd37753f1e781dbcd5b49fecd30e254daa858"
    },
    "fallbacks": [],
    "inputs": {
@@ -890,9 +895,9 @@
    "inputs_unresolved": [
     "2015.kml"
    ],
-   "seconds": 87.5,
-   "started": "2026-11-30T18:23:46",
-   "version": "1.48.0"
+   "seconds": 458.0,
+   "started": "2026-11-30T22:33:06",
+   "version": "1.49.0"
   },
   "26_van_willegen_msl.py": {
    "emitted": {
@@ -1170,8 +1175,8 @@
     "outputs/06_pear_membership_audit_sitewide.csv": "8c1be099f2396c2c13304423e4b08c3f2d1a147808cb5c79cad19e25a6718602"
    },
    "inputs_unresolved": [],
-   "seconds": 37.2,
-   "started": "2026-11-30T18:29:56",
+   "seconds": 52.8,
+   "started": "2026-11-30T22:40:48",
    "version": "1.10.0"
   },
   "34_window_sensitivity.py": {
@@ -1297,8 +1302,8 @@
     "outputs/25_coastal_gradient/25_01_panel_fit_parameters.csv": "6ca78b38e10ca03b09a285eab798d24e20f9af47f71b4c16cbf26644e8bb0a14"
    },
    "inputs_unresolved": [],
-   "seconds": 5.6,
-   "started": "2026-11-30T18:32:10",
+   "seconds": 7.5,
+   "started": "2026-11-30T22:41:45",
    "version": "1.9.0"
   },
   "39_ccw_hindcast.py": {

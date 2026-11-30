@@ -27,7 +27,7 @@ Hollingham (2026) — 1.0.0 — 2026-11-30 (Paper C replacement; chat '2009 fall
 """
 from __future__ import annotations
 
-__version__ = "1.4.0"  # 2026-11-30 (Martin: "shorten the comparison window to only where all wells have water in them during the summer"): window_sensitivity() - the fall on FALL_SENSITIVITY_WINDOWS and on the derived all-wet windows, both measures (25_29; keys fall_win_*), and the dry-summer counts per year (fall_dry_summer_wells_*). Was "1.3.0"  # 2026-11-30 (Martin: "I think we need to present both, which is more honest"): the fall on the mean spring level (fall_*) AND on the summer minimum (fall_smin_*), each on its own complete wells; the excess, timing and shore tests are unchanged. Was "1.2.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall and its simulation are on the mean spring level, observed springs 3-of-3, the free run read on the same years. Was "1.1.0"  # 2026-11-30: local_shore() - the early excess against the behaviour of the nearest shore (Script 40 normals). Was "1.0.0"
+__version__ = "1.5.0"  # 2026-11-30 (Martin: "use ceh11. I think we can test if it's coast affected"; "we aren't fitting a theis curve to the coastal draw down ... if we find the source of this drawdown"): reference_check() - each inland reference against the others per coastline epoch (25_30, keys fall_ref_*); source_fit() - the 2009 drawdown as a diffusive arrival from the shore, the plantation edge, the 1998 fellings or a free point, against one drop everywhere at once (25_31/25_32, keys fall_src_*). Was "1.4.0"  # 2026-11-30 (Martin: "shorten the comparison window to only where all wells have water in them during the summer"): window_sensitivity() - the fall on FALL_SENSITIVITY_WINDOWS and on the derived all-wet windows, both measures (25_29; keys fall_win_*), and the dry-summer counts per year (fall_dry_summer_wells_*). Was "1.3.0"  # 2026-11-30 (Martin: "I think we need to present both, which is more honest"): the fall on the mean spring level (fall_*) AND on the summer minimum (fall_smin_*), each on its own complete wells; the excess, timing and shore tests are unchanged. Was "1.2.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall and its simulation are on the mean spring level, observed springs 3-of-3, the free run read on the same years. Was "1.1.0"  # 2026-11-30: local_shore() - the early excess against the behaviour of the nearest shore (Script 40 normals). Was "1.0.0"
 
 import numpy as np
 import pandas as pd
@@ -44,7 +44,10 @@ from utils.config import (DRAINAGE_DATUM, HEADLINE_LAG, LCSC_DATA_LIMIT, RECORD_
                           FALL_EXCESS_EARLY_FOR_HALF, FALL_EXCESS_LATE_FOR_HALF, FALL_POST_WINDOW,
                           FALL_HEAD_WINDOW, FALL_RIDGE_FED_M, FALL_GRID_M, FALL_NEAR_MAX_M, FALL_FAR_MIN_M,
                           FALL_DIFFUSION_DELAY_YR, FALL_SENSITIVITY_WINDOWS, FALL_WET_SEARCH_EARLY,
-                          FALL_WET_SEARCH_LATE, FALL_DRY_COUNT_YEARS, FALL_WIN_MIN_EARLY, FALL_WIN_MIN_LATE)
+                          FALL_WET_SEARCH_LATE, FALL_DRY_COUNT_YEARS, FALL_WIN_MIN_EARLY, FALL_WIN_MIN_LATE,
+                          FALL_NEAREST_NORMALS, REF_CHECK_SPAN, REF_CHECK_EPOCHS, REF_CHECK_MIN_MONTHS,
+                          SOURCE_WINDOW, SOURCE_MIN_MONTHS, SOURCE_GRID_M, SOURCE_GRID_PAD_M, SOURCE_T0_START,
+                          SOURCE_W_START_YR, SOURCE_D_START_KM2_YR, SOURCE_BIC_STRONG)
 
 
 def _monthly(df: pd.DataFrame) -> pd.DataFrame:
@@ -516,3 +519,229 @@ def window_sensitivity(T: pd.DataFrame) -> tuple[list[dict], pd.DataFrame]:
         add("win_resid_slope_max_m_per_km", O["resid_slope_m_per_km"].max(), "m/km", "least steep decline of the unexplained fall per km, over all windows")
         add("win_resid_slope_p_max", O["resid_slope_p"].max(), "p", "largest p of the distance slope over all windows and both measures")
     return rows, O
+
+
+# ── 1.5.0: is an inland reference coast-affected? (Martin, 2026-11-30: "use ceh11. I think we can test if it's coast
+#    affected") ─────────────────────────────────────────────────────────────────────────────────────────────────────
+def _slope_mm_yr(r: pd.Series, a: str, b: str) -> float:
+    s = r.loc[a:b].dropna()
+    if len(s) < REF_CHECK_MIN_MONTHS:
+        return np.nan
+    x = (s.index - s.index[0]).days / 365.25
+    return float(np.polyfit(x, s.values, 1)[0] * 1000)
+
+
+def reference_check(R: pd.DataFrame, refs, dist: pd.DataFrame) -> tuple[list[dict], pd.DataFrame]:
+    """Each reference's own-model residual slope (mm/yr) over REF_CHECK_SPAN and per coastline epoch, against the
+    other references; the retreat of its nearest shore per epoch. Verdict by the rule in config (REF_CHECK_*)."""
+    N = pd.read_csv(paths.OUT_40_NORMALS) if paths.OUT_40_NORMALS.exists() else None
+    Ep = pd.read_csv(paths.OUT_40_EPOCH_SERIES) if paths.OUT_40_EPOCH_SERIES.exists() else None
+    yrs = ({(str(a), str(b)): float(y) for a, b, y in zip(Ep["from_epoch"], Ep["to_epoch"], Ep["years"])}
+           if Ep is not None else {})
+    refs = [w for w in refs if w in R.columns]
+    S = {w: {"span": _slope_mm_yr(R[w], *REF_CHECK_SPAN),
+             **{f"{a}_{b}": _slope_mm_yr(R[w], s0, s1) for a, b, s0, s1 in REF_CHECK_EPOCHS}} for w in refs}
+    out, rows = [], []
+    for w in refs:
+        others = [o for o in refs if o != w]
+        rec = {"well": w, "dist_coast_m": float(dist.at[w, "dist_coast_m"]), "slope_mm_yr": S[w]["span"],
+               "others_min_mm_yr": min(S[o]["span"] for o in others), "others_mean_mm_yr": float(np.mean([S[o]["span"] for o in others]))}
+        k = None
+        if N is not None:
+            k = N.assign(d=np.hypot(N["E_osgb"] - dist.at[w, "E"], N["N_osgb"] - dist.at[w, "N"])).nsmallest(FALL_NEAREST_NORMALS, "d")
+            rec["shore_normal_dist_m"] = float(k["d"].mean())
+        for a, b, _, _ in REF_CHECK_EPOCHS:
+            e = f"{a}_{b}"
+            rec[f"slope_{e}_mm_yr"] = S[w][e]
+            rec[f"excess_{e}_mm_yr"] = S[w][e] - float(np.nanmean([S[o][e] for o in others]))
+            col = f"common_{a}_{b}_m"
+            rec[f"retreat_{e}_m_yr"] = (float(k[col].mean()) / yrs[(a, b)]
+                                        if k is not None and col in k and (a, b) in yrs else np.nan)
+        ex = {e: rec[f"excess_{e}_mm_yr"] for e in (f"{a}_{b}" for a, b, _, _ in REF_CHECK_EPOCHS)}
+        rt = {e: rec[f"retreat_{e}_m_yr"] for e in ex}
+        rec["p1_below_every_other"] = bool(rec["slope_mm_yr"] < rec["others_min_mm_yr"])
+        ok = [e for e in ex if np.isfinite(ex[e]) and np.isfinite(rt[e])]
+        rec["fastest_retreat_epoch"] = max(ok, key=lambda e: rt[e]) if ok else ""
+        rec["most_negative_excess_epoch"] = min(ok, key=lambda e: ex[e]) if ok else ""
+        rec["p2_excess_follows_retreat"] = bool(ok and rec["fastest_retreat_epoch"] == rec["most_negative_excess_epoch"])
+        rec["coast_affected"] = rec["p1_below_every_other"] and rec["p2_excess_follows_retreat"]
+        out.append(rec)
+        for col, unit, note in (("slope_mm_yr", "mm/yr", f"own-model residual slope {REF_CHECK_SPAN[0][:4]}-{REF_CHECK_SPAN[1][:4]}"),
+                                ("others_mean_mm_yr", "mm/yr", "the other references' mean residual slope"),
+                                ("others_min_mm_yr", "mm/yr", "the other references' lowest residual slope"),
+                                ("coast_affected", "flag", "1 = coast-affected by the REF_CHECK rule (P1 and P2)"),
+                                ("p1_below_every_other", "flag", "P1: slope below every other reference's"),
+                                ("p2_excess_follows_retreat", "flag", "P2: most negative excess in the epoch of fastest local retreat")):
+            rows.append({"Parameter": f"fall_ref_{w}_{col}", "Well": w.upper(), "Era": "", "Value": float(rec[col]),
+                         "Unit": unit, "Note": f"25_30 ({__version__}): {note}."})
+        for a, b, _, _ in REF_CHECK_EPOCHS:
+            for col, unit in ((f"excess_{a}_{b}_mm_yr", "mm/yr"), (f"retreat_{a}_{b}_m_yr", "m/yr")):
+                rows.append({"Parameter": f"fall_ref_{w}_{col}", "Well": w.upper(), "Era": f"{a}-{b}", "Value": float(rec[col]),
+                             "Unit": unit, "Note": f"25_30 ({__version__}): {'slope less the other references mean' if col.startswith('excess') else 'retreat at the nearest normals, + = landward'}."})
+    T = pd.DataFrame(out)
+    rows.append({"Parameter": "fall_ref_n_coast_affected", "Well": "", "Era": "", "Value": float(T["coast_affected"].sum()),
+                 "Unit": "wells", "Note": f"25_30 ({__version__}): references coast-affected by the REF_CHECK rule, of {len(T)}."})
+    return rows, T
+
+
+# ── 1.5.0: where the 2009 drawdown came from (Martin: "we aren't fitting a theis curve to the coastal draw down ...
+#    if we find the source of this drawdown, where it's coming from") ─────────────────────────────────────────────
+def _geom_distances(dist: pd.DataFrame, wells) -> pd.DataFrame:
+    """Distance (m) from each well to the plantation boundary and to the nearest 1998 felling."""
+    import json
+    from shapely.geometry import shape, Point
+    from shapely.ops import unary_union
+    def load(p):
+        g = json.loads(p.read_text())
+        return unary_union([shape(f["geometry"]) for f in g["features"]])
+    forest = load(paths.DATA_FOREST_BOUNDARY)
+    fell = unary_union([load(p) for p in (paths.DATA_FELLING_1998_1, paths.DATA_FELLING_1998_2, paths.DATA_FELLING_1998_3)])
+    out = {}
+    for w in wells:
+        pt = Point(dist.at[w, "E"], dist.at[w, "N"])
+        out[w] = {"dist_forest_edge_m": float(forest.boundary.distance(pt)), "in_forest": bool(forest.contains(pt)),
+                  "dist_felling_1998_m": float(fell.distance(pt))}
+    return pd.DataFrame(out).T
+
+
+def _source_sse(Y, Tm, taus, w):
+    from scipy.stats import norm
+    sse, A, B = 0.0, [], []
+    for y, t, tau in zip(Y, Tm, taus):
+        x = 1.0 - norm.cdf((t - tau) / w)
+        X = np.c_[np.ones_like(x), x]
+        c, *_ = np.linalg.lstsq(X, y, rcond=None)
+        sse += float(((y - X @ c) ** 2).sum())
+        B.append(c[0]); A.append(c[1])
+    return sse, np.array(A), np.array(B)
+
+
+def _fit_source(Y, Tm, d_km, t0_seed=None):
+    """Best (t0, w, D) for distances d_km (None = the null: every well at t0). Nelder-Mead from several starts."""
+    from scipy.optimize import minimize
+    def f(p):
+        t0, lw = p[0], p[1]
+        taus = (np.full(len(Y), t0) if d_km is None else t0 + d_km ** 2 / (4 * np.exp(p[2])))
+        return _source_sse(Y, Tm, taus, np.exp(lw))[0]
+    starts = ([[SOURCE_T0_START, np.log(SOURCE_W_START_YR)], [SOURCE_T0_START - 0.7, np.log(SOURCE_W_START_YR)],
+               [SOURCE_T0_START + 0.7, np.log(SOURCE_W_START_YR)]] if d_km is None else
+              [[t0, np.log(SOURCE_W_START_YR), np.log(D)] for t0 in (SOURCE_T0_START - 0.7, SOURCE_T0_START)
+               for D in (SOURCE_D_START_KM2_YR / 10, SOURCE_D_START_KM2_YR, SOURCE_D_START_KM2_YR * 10)]
+              if t0_seed is None else
+              [[t0_seed, np.log(SOURCE_W_START_YR), np.log(D)] for D in (SOURCE_D_START_KM2_YR, SOURCE_D_START_KM2_YR * 10)])
+    best = min((minimize(f, s, method="Nelder-Mead", options={"xatol": 1e-3, "fatol": 1e-6, "maxiter": 2000}) for s in starts),
+               key=lambda r: r.fun)
+    t0, w = best.x[0], np.exp(best.x[1])
+    D = np.exp(best.x[2]) if d_km is not None else np.nan
+    taus = np.full(len(Y), t0) if d_km is None else t0 + d_km ** 2 / (4 * D)
+    sse, A, B = _source_sse(Y, Tm, taus, w)
+    return {"t0": t0, "w_yr": w, "D_km2_yr": D, "sse": sse, "A": A, "taus": taus}
+
+
+def source_fit(T: pd.DataFrame, R: pd.DataFrame, dist: pd.DataFrame) -> tuple[list[dict], pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Diffusive arrival of the 2009 drawdown from candidate sources against one drop everywhere at once (config
+    SOURCE_*). Returns report rows, the model table, the free-point grid and the per-well table."""
+    wells = [w for w in T.index[~T["degenerate"]] if w in R.columns
+             and R[w].loc[SOURCE_WINDOW[0]:SOURCE_WINDOW[1]].notna().sum() >= SOURCE_MIN_MONTHS]
+    Y, Tm = [], []
+    for w in wells:
+        s = R[w].loc[SOURCE_WINDOW[0]:SOURCE_WINDOW[1]].dropna()
+        Y.append(s.values); Tm.append(s.index.year + (s.index.month - 0.5) / 12)
+    n = int(sum(len(y) for y in Y))
+    G = _geom_distances(dist, wells)
+    E = dist.loc[wells, "E"].values.astype(float); Nn = dist.loc[wells, "N"].values.astype(float)
+    null = _fit_source(Y, Tm, None)
+    # n_eff from the null model's residual lag-1 autocorrelation, pooled over wells
+    from scipy.stats import norm
+    pairs = []
+    for y, t in zip(Y, Tm):
+        x = 1.0 - norm.cdf((t - null["t0"]) / null["w_yr"])
+        X = np.c_[np.ones_like(x), x]
+        e = y - X @ np.linalg.lstsq(X, y, rcond=None)[0]
+        pairs += list(zip(e[:-1], e[1:]))
+    P = np.array(pairs)
+    rho = float(np.corrcoef(P[:, 0], P[:, 1])[0, 1])
+    neff = n * (1 - rho) / (1 + rho)
+    k0 = 2 * len(wells) + 2
+    def bic(sse, k):
+        return neff * np.log(sse / n) + k * np.log(neff)
+    models = [{"model": "null", "source": "everywhere at once", **{k: null[k] for k in ("t0", "w_yr", "D_km2_yr", "sse")},
+               "k": k0, "bic": bic(null["sse"], k0)}]
+    fits = {"null": null}
+    lines = {"shore": dist.loc[wells, "dist_coast_m"].values.astype(float) / 1000,
+             "forest_edge": G["dist_forest_edge_m"].values.astype(float) / 1000,
+             "felling_1998": G["dist_felling_1998_m"].values.astype(float) / 1000}
+    for name, d in lines.items():
+        r = _fit_source(Y, Tm, d); fits[name] = r
+        models.append({"model": "line", "source": name, **{k: r[k] for k in ("t0", "w_yr", "D_km2_yr", "sse")},
+                       "k": k0 + 1, "bic": bic(r["sse"], k0 + 1)})
+    ge = np.arange(E.min() - SOURCE_GRID_PAD_M, E.max() + SOURCE_GRID_PAD_M + 1, SOURCE_GRID_M)
+    gn = np.arange(Nn.min() - SOURCE_GRID_PAD_M, Nn.max() + SOURCE_GRID_PAD_M + 1, SOURCE_GRID_M)
+    grid = []
+    for e in ge:
+        for nn in gn:
+            r = _fit_source(Y, Tm, np.hypot(E - e, Nn - nn) / 1000, t0_seed=null["t0"])
+            grid.append({"E": e, "N": nn, "t0": r["t0"], "w_yr": r["w_yr"], "D_km2_yr": r["D_km2_yr"], "sse": r["sse"],
+                         "bic": bic(r["sse"], k0 + 3)})
+    Gd = pd.DataFrame(grid)
+    Gd["dbic_vs_null"] = Gd["bic"] - models[0]["bic"]
+    bp = Gd.loc[Gd["bic"].idxmin()]
+    dpt = np.hypot(E - bp["E"], Nn - bp["N"]) / 1000
+    fits["point"] = _fit_source(Y, Tm, dpt)
+    models.append({"model": "point", "source": f"E{bp['E']:.0f} N{bp['N']:.0f}",
+                   **{k: fits["point"][k] for k in ("t0", "w_yr", "D_km2_yr", "sse")}, "k": k0 + 3,
+                   "bic": bic(fits["point"]["sse"], k0 + 3), "E": bp["E"], "N": bp["N"]})
+    M = pd.DataFrame(models)
+    M["dbic_vs_null"] = M["bic"] - M.loc[0, "bic"]
+    M["supported"] = M["dbic_vs_null"] <= -SOURCE_BIC_STRONG
+    M["n_wells"], M["n_obs"], M["rho_lag1"], M["n_eff"] = len(wells), n, rho, neff
+    # the best point's position against the candidate lines
+    from shapely.geometry import Point
+    import json
+    from shapely.geometry import shape
+    from shapely.ops import unary_union
+    fb = unary_union([shape(f["geometry"]) for f in json.loads(paths.DATA_FOREST_BOUNDARY.read_text())["features"]])
+    W = pd.DataFrame({"well": wells, "dist_coast_m": dist.loc[wells, "dist_coast_m"].values, **{c: G[c].values for c in G.columns}})
+    for key, r in fits.items():
+        W[f"A_{key}_m"] = r["A"]; W[f"tau_{key}"] = r["taus"]
+    W["dist_best_point_m"] = dpt * 1000
+    sup = M[M["supported"]].sort_values("bic")
+    best = sup.iloc[0] if len(sup) else M.iloc[0]
+    rows = []
+    def add(key, v, unit, note):
+        rows.append({"Parameter": f"fall_src_{key}", "Well": "", "Era": "", "Value": float(v), "Unit": unit,
+                     "Note": f"25_31 ({__version__}): {note}."})
+    for r in M.itertuples():
+        tag = r.source if r.model == "line" else r.model
+        add(f"{tag}_dbic", r.dbic_vs_null, "BIC", f"{r.model} {r.source}: BIC less the null's (negative = better)")
+        add(f"{tag}_t0", r.t0, "yr", f"{r.model} {r.source}: arrival at the source (decimal year)")
+        add(f"{tag}_w_yr", r.w_yr, "yr", f"{r.model} {r.source}: width of the drop")
+        if r.model != "null":
+            add(f"{tag}_D_km2_yr", r.D_km2_yr, "km2/yr", f"{r.model} {r.source}: diffusivity of the arrival")
+            add(f"{tag}_delay_1km_yr", 1.0 / (4 * r.D_km2_yr), "yr", f"{r.model} {r.source}: arrival delay 1 km from the source")
+    add("point_E", bp["E"], "m", "best free point source, easting (OSGB36)")
+    add("point_N", bp["N"], "m", "best free point source, northing (OSGB36)")
+    add("point_dist_forest_edge_m", fb.boundary.distance(Point(bp["E"], bp["N"])), "m", "best point's distance from the plantation boundary")
+    add("point_in_forest", float(fb.contains(Point(bp["E"], bp["N"]))), "flag", "best point inside the plantation")
+    add("n_wells", len(wells), "wells", "wells fitted (non-degenerate, enough months in the window)")
+    add("n_eff", neff, "obs", f"effective observations (lag-1 rho {rho:.2f})")
+    add("n_supported", float(M["supported"].sum()), "models", f"sources beating the null by {SOURCE_BIC_STRONG:g} BIC")
+    rho_a = spearmanr(W["dist_coast_m"], W["A_null_m"])
+    add("null_rho_amp_shore", rho_a[0], "rho", "Spearman, the drained excess (null model) against distance from the shore")
+    add("null_rho_amp_shore_p", rho_a[1], "p", "its p-value")
+    for c in ("dist_forest_edge_m", "dist_felling_1998_m"):
+        r_ = spearmanr(W[c], W["A_null_m"])
+        add(f"null_rho_amp_{c[5:-2]}", r_[0], "rho", f"Spearman, the drained excess against {c}")
+        add(f"null_rho_amp_{c[5:-2]}_p", r_[1], "p", "its p-value")
+    def _partial(y, x, z):
+        d = pd.DataFrame({"y": y, "x": x, "z": z}).dropna().rank()
+        rx = d["x"] - np.polyval(np.polyfit(d["z"], d["x"], 1), d["z"])
+        ry = d["y"] - np.polyval(np.polyfit(d["z"], d["y"], 1), d["z"])
+        return float(np.corrcoef(rx, ry)[0, 1])
+    cand = {"shore": W["dist_coast_m"], "forest_edge": W["dist_forest_edge_m"], "felling_1998": W["dist_felling_1998_m"]}
+    for a in cand:
+        for b in cand:
+            if a != b:
+                add(f"null_prho_amp_{a}_given_{b}", _partial(W["A_null_m"], cand[a], cand[b]), "rho",
+                    f"partial Spearman, the drained excess against distance from the {a.replace('_', ' ')}, the {b.replace('_', ' ')} held fixed")
+    return rows, M, Gd, W

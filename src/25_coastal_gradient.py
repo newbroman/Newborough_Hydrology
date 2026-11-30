@@ -150,7 +150,7 @@ EPSG:27700. See data/COASTLINE_PROVENANCE.md.
 
 from __future__ import annotations
 
-__version__ = "1.48.0"  # 2026-11-30 (D-354, Martin: "yes move to the 2010 window"): the headline coastal fits (full, forest-free, C3-only, canopy-controlled) and everything built on them - delete-one-well errors, covariate range, seasonality, cluster partition, distance bands - start at COASTAL_FIT_START (= RECORD_FIT_START, D-347). The window sweep, rolling windows, before/after-2011 split and step tests keep the whole record (their subject is the window or the step). Was "1.47.0"  # 2026-11-30 (Martin: "Could we shorten the comparison window to only where all wells have water in them during the summer"): the fall window sensitivity, 25_29 (utils/fall_decomposition 1.4.0 window_sensitivity; keys fall_win_*, fall_dry_summer_wells_*, fall_smin_n_dry_*). Additive. Was "1.46.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall decomposition (25_23/25_24, utils/fall_decomposition 1.2.0) is on the mean spring level; distance_band_decomposition takes a metric, and the spring band table is written beside the summer one (25_17c; keys band_spring_*). The summer tables and keys are unchanged. Was "1.45.0"  # 2026-11-30 (Martin: "Add every number marked into the pipeline"; the replacement Paper C): the 2009 fall decomposed by each well's own Model B run forward from its first reading (utils/fall_decomposition.py): 25_23 per well, 25_24 by distance band, 25_25 the monthly residual and its near-minus-far series (Script 40 reads it), 25_26 the headline panel fit with a per-well memory covariate; report keys fall_* and memcov_*. Was "1.44.0"  # 2026-11-29 (Martin: Paper 2's coastal section, "we need to do option A and option B"): the cluster partition is also written on the D-347 window (25_03_cluster_partition_from_2010.csv and the spring twin): the forest-free headline refitted, and the per-well and balanced-mean trends recomputed, from RECORD_FIT_START; the 2005-2025 partition is unchanged. Additive. Was "1.43.0"  # 2026-11-27 (D-348; Martin: "report 'not estimable'"): a partition row needs PARTITION_MIN_WELLS = 3 panel wells; C3f has two (NW9, NW11: four of its six wells are in the BACI clearfell zone) and is written not estimable. Was "1.42.0"  # 2026-11-27 (D-348): cluster partition rows (25_03 and the record-length table) and the C3-only fit from cluster-level wells (boundary and set-aside reference wells out); per-well panels keep every well; C5 rows annotated as C3f. Was "1.41.1"  # Hollingham (2026) — 2026-11-26 (D-347 (5)): the before/after-step fits keep the
+__version__ = "1.49.0"  # 2026-11-30 (Martin: "start with CEH11 and the source fit"): 25_30 reference check (fdec.reference_check: is each inland reference coast-affected?); 25_31/25_31b/25_31c/25_32 the 2009 drawdown as a diffusive arrival from the shore, the plantation edge, the 1998 fellings or a free point, against one drop everywhere at once (fdec.source_fit). Was "1.48.0"  # 2026-11-30 (D-354, Martin: "yes move to the 2010 window"): the headline coastal fits (full, forest-free, C3-only, canopy-controlled) and everything built on them - delete-one-well errors, covariate range, seasonality, cluster partition, distance bands - start at COASTAL_FIT_START (= RECORD_FIT_START, D-347). The window sweep, rolling windows, before/after-2011 split and step tests keep the whole record (their subject is the window or the step). Was "1.47.0"  # 2026-11-30 (Martin: "Could we shorten the comparison window to only where all wells have water in them during the summer"): the fall window sensitivity, 25_29 (utils/fall_decomposition 1.4.0 window_sensitivity; keys fall_win_*, fall_dry_summer_wells_*, fall_smin_n_dry_*). Additive. Was "1.46.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall decomposition (25_23/25_24, utils/fall_decomposition 1.2.0) is on the mean spring level; distance_band_decomposition takes a metric, and the spring band table is written beside the summer one (25_17c; keys band_spring_*). The summer tables and keys are unchanged. Was "1.45.0"  # 2026-11-30 (Martin: "Add every number marked into the pipeline"; the replacement Paper C): the 2009 fall decomposed by each well's own Model B run forward from its first reading (utils/fall_decomposition.py): 25_23 per well, 25_24 by distance band, 25_25 the monthly residual and its near-minus-far series (Script 40 reads it), 25_26 the headline panel fit with a per-well memory covariate; report keys fall_* and memcov_*. Was "1.44.0"  # 2026-11-29 (Martin: Paper 2's coastal section, "we need to do option A and option B"): the cluster partition is also written on the D-347 window (25_03_cluster_partition_from_2010.csv and the spring twin): the forest-free headline refitted, and the per-well and balanced-mean trends recomputed, from RECORD_FIT_START; the 2005-2025 partition is unchanged. Additive. Was "1.43.0"  # 2026-11-27 (D-348; Martin: "report 'not estimable'"): a partition row needs PARTITION_MIN_WELLS = 3 panel wells; C3f has two (NW9, NW11: four of its six wells are in the BACI clearfell zone) and is written not estimable. Was "1.42.0"  # 2026-11-27 (D-348): cluster partition rows (25_03 and the record-length table) and the C3-only fit from cluster-level wells (boundary and set-aside reference wells out); per-well panels keep every well; C5 rows annotated as C3f. Was "1.41.1"  # Hollingham (2026) — 2026-11-26 (D-347 (5)): the before/after-step fits keep the
 #   whole record (start=None); their subject is the 2009 step. Nothing else changes.
 # 1.41.0  # Hollingham (2026) - 2026-11-25 (later; Martin, Paper C). (1) THE RIDGE BUFFER ("We do have a
 #   ridge outline - it's the 20 m contour. Use 200 m from the 20 m contour"): ridge_distances() takes the bedrock ridge as
@@ -5334,6 +5334,44 @@ def scrape_free_after_split(long_ff: pd.DataFrame, long_od_ff: pd.DataFrame, cwb
     return rows, pd.DataFrame(tab)
 
 
+def plot_drawdown_source(M: pd.DataFrame, G: pd.DataFrame, W: pd.DataFrame, dist: pd.DataFrame, fig_path) -> None:
+    """1.49.0 (Martin: "if we find the source of this drawdown, where it's coming from"). (a) Map: BIC of a diffusive
+    arrival from each free point, less the null's (one drop everywhere at once; negative = the point explains the
+    timing better), with the shoreline, the plantation boundary and the wells sized by the excess that drained.
+    (b) The drained excess against distance from the plantation edge and from the shore."""
+    import json
+    from shapely.geometry import shape
+    fig, ax = plt.subplots(1, 2, figsize=(12.5, 5.4), gridspec_kw={"width_ratios": [1.25, 1]})
+    P = G.pivot(index="N", columns="E", values="dbic_vs_null")
+    vmax = max(abs(np.nanmin(P.values)), abs(np.nanmax(P.values)), 1.0)
+    cf = ax[0].contourf(P.columns, P.index, P.values, levels=21, cmap="RdBu", vmin=-vmax, vmax=vmax)
+    fig.colorbar(cf, ax=ax[0], label="BIC less the null's (negative = a source here explains the timing better)")
+    for path, kw in ((paths.DATA_FOREST_BOUNDARY, {"color": "darkgreen", "lw": 2.0, "label": "plantation boundary"}),
+                     (paths.DATA_COASTLINE_HWM, {"color": "navy", "lw": 1.6, "label": "high-water mark"})):
+        for f in json.loads(path.read_text())["features"]:
+            g = shape(f["geometry"])
+            for part in getattr(g, "geoms", [g]):
+                xy = np.asarray(part.exterior.coords if hasattr(part, "exterior") else part.coords)
+                ax[0].plot(xy[:, 0], xy[:, 1], **kw); kw = {k: v for k, v in kw.items() if k != "label"}
+    xy = dist.loc[W["well"], ["E", "N"]].values
+    ax[0].scatter(xy[:, 0], xy[:, 1], s=20 + 400 * W["A_null_m"].clip(lower=0), facecolor="orange", edgecolor="k", lw=0.5,
+                  zorder=3, label="well (size = excess drained)")
+    pt = M[M["model"] == "point"].iloc[0]
+    ax[0].plot(pt["E"], pt["N"], "k*", ms=14, zorder=4, label=f"best free point (dBIC {pt['dbic_vs_null']:+.1f})")
+    ax[0].set_xlim(P.columns.min(), P.columns.max()); ax[0].set_ylim(P.index.min(), P.index.max())
+    ax[0].set_aspect("equal"); ax[0].set_xlabel("Easting (m, OSGB36)"); ax[0].set_ylabel("Northing (m, OSGB36)")
+    ax[0].legend(loc="lower left", fontsize=7.5)
+    lines = M[M["model"] == "line"].set_index("source")["dbic_vs_null"]
+    ax[0].set_title("(a) Where a source would explain the timing\n" + ", ".join(f"{k.replace('_', ' ')} {v:+.1f}" for k, v in lines.items())
+                    + " (BIC less the null's)", fontsize=9)
+    for c, col, lab in (("dist_forest_edge_m", "darkgreen", "plantation edge"), ("dist_coast_m", "navy", "shore")):
+        ax[1].scatter(W[c], W["A_null_m"], color=col, s=28, alpha=0.8, label=f"distance from the {lab}")
+    ax[1].set_xlabel("Distance (m)"); ax[1].set_ylabel("Excess that drained in 2009-10 (m)")
+    ax[1].legend(fontsize=8); ax[1].grid(alpha=0.3)
+    ax[1].set_title("(b) The excess against distance from the plantation edge and the shore", fontsize=9)
+    fig.tight_layout(); fig.savefig(fig_path, dpi=200); plt.close(fig)
+
+
 def plot_fall_decomposition(T: pd.DataFrame, fig_path) -> None:
     """1.45.0 (Paper C Figures 3-4). (a) The early excess of each well against distance from the shore, coloured by
     the well's beta_3, with the OLS line on distance; (b) the half-way date of the residual against distance, with
@@ -6108,6 +6146,23 @@ def main() -> None:
     saved(paths.OUT_25_FALL_WINDOWS.name, f"{win_tab['window'].nunique()} windows x 2 measures")
     print(win_tab.round(3).to_string(index=False))
     _shore_rows = _shore_rows + win_rows
+    # 1.49.0 (Martin: "use ceh11. I think we can test if it's coast affected"): each inland reference against the others.
+    from utils.config import CASE_REFERENCES
+    ref_rows, ref_tab = fdec.reference_check(fall_resid, CASE_REFERENCES, _wm)
+    ref_tab.to_csv(paths.OUT_25_REF_CHECK, index=False)
+    saved(paths.OUT_25_REF_CHECK.name, f"{len(ref_tab)} references, {int(ref_tab['coast_affected'].sum())} coast-affected")
+    print(ref_tab[["well", "slope_mm_yr", "others_min_mm_yr", "p1_below_every_other", "p2_excess_follows_retreat",
+                   "coast_affected"]].round(2).to_string(index=False))
+    # 1.49.0 (Martin: "if we find the source of this drawdown, where it's coming from"): the diffusive-arrival source fit.
+    src_rows, src_mod, src_grid, src_wells = fdec.source_fit(fall_wells, fall_resid, _wm)
+    src_mod.to_csv(paths.OUT_25_SOURCE_MODELS, index=False)
+    src_grid.to_csv(paths.OUT_25_SOURCE_GRID, index=False)
+    src_wells.to_csv(paths.OUT_25_SOURCE_WELLS, index=False)
+    saved(paths.OUT_25_SOURCE_MODELS.name, f"{len(src_mod)} models, {int(src_mod['supported'].sum())} beat the null")
+    print(src_mod[["model", "source", "t0", "w_yr", "D_km2_yr", "dbic_vs_null", "supported"]].round(3).to_string(index=False))
+    plot_drawdown_source(src_mod, src_grid, src_wells, _wm, paths.OUT_25_SOURCE_FIG)
+    saved(paths.OUT_25_SOURCE_FIG.name)
+    _shore_rows = _shore_rows + ref_rows + src_rows
     fall_rows = fall_rows + _shore_rows
     fall_wells.reset_index().to_csv(paths.OUT_25_FALL_PER_WELL, index=False)
     fall_bands.to_csv(paths.OUT_25_FALL_BANDS, index=False)

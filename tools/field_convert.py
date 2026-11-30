@@ -35,7 +35,13 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.5.2"  # 2026-11-29: a %y date field is named _date_yy, never _date_y: LibreOffice reads user-field names case-insensitively, so _date_y and _date_Y were one field (report8 printed "1989 to 96"). Was "1.5.1"  # Hollingham (2026) — 2026-11-23 (J-31). Never binds inside <svg:desc> or <svg:title>: an image's
+__version__ = "1.6.0"  # 2026-11-30 (Martin: "add the audit to field_convert, so a wrong key is refused at binding time"). Before a
+#   conversion replaces the document, the candidate result is read by tools/field_meaning_audit.py and every field THIS
+#   run creates is judged in its sentence (section scope, subject/quantity anchors, the paragraph's other fields, scale
+#   and p-value form). A flagged field refuses the whole run - nothing written, nothing registered - and the refusal
+#   names the sentence, the failed tests and, where one exists, a better key. The audit is 32 % precise at its
+#   threshold (changelog 2026-11-30a), so a binding row may carry `meaning_ok` (a reason): that field is let through
+#   and the reason is kept in its register note. --dry-run reports what would be refused. Was "1.5.2"  # 2026-11-29: a %y date field is named _date_yy, never _date_y: LibreOffice reads user-field names case-insensitively, so _date_y and _date_Y were one field (report8 printed "1989 to 96"). Was "1.5.1"  # Hollingham (2026) — 2026-11-23 (J-31). Never binds inside <svg:desc> or <svg:title>: an image's
 #   alt text is plain text in ODF, and the 1.5.0 pass put eight fields there (Paper 1 v1_108, Paper 2 v52), which
 #   paper_refs then read as duplicate captions. The `all=1` rows that reached them now find the caption alone. Nor
 #   inside a <text:index-body> (a table of contents or figure list): LibreOffice rebuilds it from the headings.
@@ -211,6 +217,24 @@ def _plain_around(xml: str, a: int, b: int, width: int = 60):
     return _norm(before)[-width:], _norm(after)[:width]
 
 
+def _meaning_refusals(src, xml, spans, reg, new_fields, ok_why):
+    """1.6.0: the audit's flags on the fields this run creates, read from the candidate document (never written)."""
+    import zipfile
+    import field_meaning_audit as fma
+    out = xml
+    for x0, x1, rep_ in sorted(spans, key=lambda t: (t[0], t[1]), reverse=True):
+        out = out[:x0] + rep_ + out[x1:]
+    with tempfile.TemporaryDirectory() as tmp:
+        cand = pathlib.Path(tmp) / pathlib.Path(src).name
+        with zipfile.ZipFile(src) as zin, zipfile.ZipFile(cand, "w") as zout:
+            for info in zin.infolist():
+                zout.writestr(info, out.encode("utf-8") if info.filename == "content.xml" else zin.read(info.filename))
+        text, uses = fma.read_marked(cand)
+        merged = dict(reg); merged.update(new_fields)
+        rows = fma.audit_text(str(pathlib.Path(src).resolve().relative_to(REPO)), fma.stem_of(pathlib.Path(src)), text, uses, merged)
+    return [r for r in rows if r.get("flag") and r["field"] in new_fields and r["field"] not in ok_why]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("stem", help="mirror stem, e.g. report8, Paper1, Newborough_Methods_Supplement")
@@ -257,6 +281,7 @@ def main() -> int:
     reg = fs.load_register()
     vals = fs.values()
     spans, new_fields, skipped = [], {}, []
+    ok_why: dict = {}                                # 1.6.0: field -> the binder's reason for overruling the meaning check
     stale_log = []
     taken = set()
     for r in rows:
@@ -338,6 +363,9 @@ def main() -> int:
             name = re.sub(r"[^A-Za-z0-9]+", "_", pathlib.Path(r["source_csv"]).stem).strip("_") + "__" + name
         row = dict(spec, field=name, source_csv=r["source_csv"], key=r["key"], note=origin)
         row.setdefault("date", "")
+        if (r.get("meaning_ok") or "").strip():          # 1.6.0: a flag the binder has read and overruled, with why
+            ok_why[name] = r["meaning_ok"].strip()
+            row["note"] = f"{origin}; meaning_ok: {ok_why[name]}"
         if name in reg and any((reg[name].get(k) or "") != (row.get(k) or "") for k in ("source_csv", "key", "scale", "abs", "dp", "plus", "minus", "thousands", "date")):
             skipped.append((r, f"field {name} already registered with a different spec")); continue
         if name in reg and reg[name].get("note"):    # 1.4.0: a registered field keeps its provenance note
@@ -374,7 +402,21 @@ def main() -> int:
             w = csv.DictWriter(fh, fieldnames=list(stale_log[0]))
             w.writeheader(); w.writerows(stale_log)
         print(f"  {len(stale_log)} moved value(s) bound in their quoted rendering -> {_sp.relative_to(REPO)}")
-    if a.dry_run or not taken:
+    if not taken:
+        return 0
+    if src is not None and new_fields:
+        bad = _meaning_refusals(src, xml, spans, reg, new_fields, ok_why)
+        if bad:
+            print(f"  MEANING: {len(bad)} new field(s) bound to a key their sentence does not name "
+                  f"(tools/field_meaning_audit.py; add meaning_ok=<reason> to the binding row to overrule)")
+            for b in bad:
+                alt = f"; better: {b['better']} [{b['better_source']}]" if b.get("better") else ""
+                print(f"   refuse  {b['field']} = {b['shown']!r}  ({b['key']})  failed: {b['failed']}{alt}")
+                print(f"           …{b['sentence'][:200]}…")
+            if not a.dry_run:
+                print("  REFUSED - nothing written, nothing registered")
+                return 2
+    if a.dry_run:
         return 0
     if a.content:
         out = xml

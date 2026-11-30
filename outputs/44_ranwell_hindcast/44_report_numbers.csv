@@ -76,17 +76,17 @@ ranwell_dist_nearest_forest_well_m_CG_min,123.52530105205167,m,"CG (sites 4, 11,
 ranwell_dist_nearest_forest_well_m_CG_max,431.5061297362993,m,"CG (sites 4, 11, 12, 13): largest distance from a placed position to the nearest in_forest well (01_locations), at site 11"
 ranwell_dist_nearest_forest_well_m_AS_min,592.3451509534129,m,"AS (sites 8, 18): smallest distance from a placed position to the nearest in_forest well (01_locations), at site 18"
 ranwell_dist_nearest_forest_well_m_AS_max,615.1390709896476,m,"AS (sites 8, 18): largest distance from a placed position to the nearest in_forest well (01_locations), at site 8"
-ranwell_coastal_fit_delta0_mm_yr,-31.28,mm/yr,Script 25 forest_free linear_capped delta_0 used for the coastal expectation
-ranwell_coastal_fit_L_m,902.0,m,Script 25 forest_free linear_capped reach L
-ranwell_sites_within_coastal_reach,2,count,sites nearer the eroding shoreline than L
+ranwell_coastal_fit_delta0_mm_yr,-33.24,mm/yr,Script 25 forest_free linear_capped delta_0 used for the coastal expectation
+ranwell_coastal_fit_L_m,483.0,m,Script 25 forest_free linear_capped reach L
+ranwell_sites_within_coastal_reach,0,count,sites nearer the eroding shoreline than L
 ranwell_coastal_expectation_m_site1,0.0,m,"site 1: Script 25 rate at 2209 m from the eroding shoreline, carried across the interval (extrapolated)"
 ranwell_coastal_expectation_m_site4,0.0,m,"site 4: Script 25 rate at 1544 m from the eroding shoreline, carried across the interval (extrapolated)"
-ranwell_coastal_expectation_m_site8,-0.9482508238928196,m,"site 8: Script 25 rate at 489 m from the eroding shoreline, carried across the interval (extrapolated)"
+ranwell_coastal_expectation_m_site8,0.0,m,"site 8: Script 25 rate at 489 m from the eroding shoreline, carried across the interval (extrapolated)"
 ranwell_coastal_expectation_m_site11,0.0,m,"site 11: Script 25 rate at 1646 m from the eroding shoreline, carried across the interval (extrapolated)"
 ranwell_coastal_expectation_m_site12,0.0,m,"site 12: Script 25 rate at 1297 m from the eroding shoreline, carried across the interval (extrapolated)"
 ranwell_coastal_expectation_m_site13,0.0,m,"site 13: Script 25 rate at 1276 m from the eroding shoreline, carried across the interval (extrapolated)"
 ranwell_coastal_expectation_m_site16,0.0,m,"site 16: Script 25 rate at 1923 m from the eroding shoreline, carried across the interval (extrapolated)"
-ranwell_coastal_expectation_m_site18,-0.5121549840156567,m,"site 18: Script 25 rate at 679 m from the eroding shoreline, carried across the interval (extrapolated)"
+ranwell_coastal_expectation_m_site18,0.0,m,"site 18: Script 25 rate at 679 m from the eroding shoreline, carried across the interval (extrapolated)"
 ranwell_sigma_m_combined_all,0.09259574584945975,m,COMBINED_ALL: standard error
 ranwell_delta_m_combined_all,-0.1688653927782246,m,COMBINED_ALL: inverse-variance mean over 8 sites (Model B)
 ranwell_chi2_dof_combined_all,1.3803056852860394,-,COMBINED_ALL: chi-square per degree of freedom (Model B)
@@ -113,62 +113,62 @@ ranwell_rate_mm_yr_combined_constrained_model_a,-2.387802508917916,mm/yr,COMBINE
 ranwell_resolved_combined_constrained_model_a,0,flag,COMBINED_CONSTRAINED: |delta| > 2 sigma (Model A at 3.7 m)
 ranwell_delta_lower_2sigma_m_combined_constrained_model_a,-0.3446014361979326,m,COMBINED_CONSTRAINED: delta - 2 x standard error; a fall larger than this is excluded (Model A at 3.7 m)
 ranwell_delta_upper_2sigma_m_combined_constrained_model_a,0.02841658730871885,m,COMBINED_CONSTRAINED: delta + 2 x standard error; a rise larger than this is excluded (Model A at 3.7 m)
-ranwell_sigma_m_combined_beyond_reach,0.0978101265786615,m,COMBINED_BEYOND_REACH: standard error
-ranwell_delta_m_combined_beyond_reach,-0.0958193217448624,m,COMBINED_BEYOND_REACH: inverse-variance mean over 6 sites (Model B)
-ranwell_chi2_dof_combined_beyond_reach,0.5585286374207833,-,COMBINED_BEYOND_REACH: chi-square per degree of freedom (Model B)
-ranwell_rate_mm_yr_combined_beyond_reach,-1.4472395984120203,mm/yr,COMBINED_BEYOND_REACH: delta over the interval (Model B)
+ranwell_sigma_m_combined_beyond_reach,0.09259574584945975,m,COMBINED_BEYOND_REACH: standard error
+ranwell_delta_m_combined_beyond_reach,-0.1688653927782246,m,COMBINED_BEYOND_REACH: inverse-variance mean over 8 sites (Model B)
+ranwell_chi2_dof_combined_beyond_reach,1.3803056852860394,-,COMBINED_BEYOND_REACH: chi-square per degree of freedom (Model B)
+ranwell_rate_mm_yr_combined_beyond_reach,-2.550515687021646,mm/yr,COMBINED_BEYOND_REACH: delta over the interval (Model B)
 ranwell_resolved_combined_beyond_reach,0,flag,COMBINED_BEYOND_REACH: |delta| > 2 sigma (Model B)
-ranwell_delta_lower_2sigma_m_combined_beyond_reach,-0.2914395749021854,m,COMBINED_BEYOND_REACH: delta - 2 x standard error; a fall larger than this is excluded (Model B)
-ranwell_delta_upper_2sigma_m_combined_beyond_reach,0.0998009314124606,m,COMBINED_BEYOND_REACH: delta + 2 x standard error; a rise larger than this is excluded (Model B)
-ranwell_delta_m_combined_beyond_reach_model_a,-0.08544956314321993,m,COMBINED_BEYOND_REACH: inverse-variance mean over 6 sites (Model A at 3.7 m)
-ranwell_chi2_dof_combined_beyond_reach_model_a,0.544352781909024,-,COMBINED_BEYOND_REACH: chi-square per degree of freedom (Model A at 3.7 m)
-ranwell_rate_mm_yr_combined_beyond_reach_model_a,-1.290616435139887,mm/yr,COMBINED_BEYOND_REACH: delta over the interval (Model A at 3.7 m)
+ranwell_delta_lower_2sigma_m_combined_beyond_reach,-0.3540568844771441,m,COMBINED_BEYOND_REACH: delta - 2 x standard error; a fall larger than this is excluded (Model B)
+ranwell_delta_upper_2sigma_m_combined_beyond_reach,0.016326098920694893,m,COMBINED_BEYOND_REACH: delta + 2 x standard error; a rise larger than this is excluded (Model B)
+ranwell_delta_m_combined_beyond_reach_model_a,-0.1525967366675149,m,COMBINED_BEYOND_REACH: inverse-variance mean over 8 sites (Model A at 3.7 m)
+ranwell_chi2_dof_combined_beyond_reach_model_a,1.296831925725432,-,COMBINED_BEYOND_REACH: chi-square per degree of freedom (Model A at 3.7 m)
+ranwell_rate_mm_yr_combined_beyond_reach_model_a,-2.304796526129869,mm/yr,COMBINED_BEYOND_REACH: delta over the interval (Model A at 3.7 m)
 ranwell_resolved_combined_beyond_reach_model_a,0,flag,COMBINED_BEYOND_REACH: |delta| > 2 sigma (Model A at 3.7 m)
-ranwell_delta_lower_2sigma_m_combined_beyond_reach_model_a,-0.28106981630054295,m,COMBINED_BEYOND_REACH: delta - 2 x standard error; a fall larger than this is excluded (Model A at 3.7 m)
-ranwell_delta_upper_2sigma_m_combined_beyond_reach_model_a,0.11017069001410308,m,COMBINED_BEYOND_REACH: delta + 2 x standard error; a rise larger than this is excluded (Model A at 3.7 m)
-slack_floor_baseline_depth_mean_m,0.4052494287503253,m,"inland baseline: median depth of the full-record mean below the slack floor, C1/C2/C3o cluster-level wells at or beyond L (D-348)"
-slack_floor_baseline_depth_mean_mad_m,0.043087287356882664,m,inland baseline (full-record mean): median absolute deviation
-slack_floor_baseline_depth_spring_m,0.19416666666666665,m,"inland baseline: median depth of the spring level (D-189/D-207) below the slack floor, C1/C2/C3o cluster-level wells at or beyond L (D-348)"
-slack_floor_baseline_depth_spring_mad_m,0.05333333333333337,m,inland baseline (spring level (D-189/D-207)): median absolute deviation
-slack_floor_baseline_depth_min_m,0.8875,m,"inland baseline: median depth of the annual minimum below the slack floor, C1/C2/C3o cluster-level wells at or beyond L (D-348)"
-slack_floor_baseline_depth_min_mad_m,0.065,m,inland baseline (annual minimum): median absolute deviation
-slack_floor_baseline_n,26,count,wells in the inland baseline
-slack_floor_reach_open_dune_n,13,count,"open-dune wells (land cover open, edge wells out, D-349) within the coastal reach"
+ranwell_delta_lower_2sigma_m_combined_beyond_reach_model_a,-0.3377882283664344,m,COMBINED_BEYOND_REACH: delta - 2 x standard error; a fall larger than this is excluded (Model A at 3.7 m)
+ranwell_delta_upper_2sigma_m_combined_beyond_reach_model_a,0.032594755031404604,m,COMBINED_BEYOND_REACH: delta + 2 x standard error; a rise larger than this is excluded (Model A at 3.7 m)
+slack_floor_baseline_depth_mean_m,0.414113369517058,m,"inland baseline: median depth of the full-record mean below the slack floor, C1/C2/C3o cluster-level wells at or beyond L (D-348)"
+slack_floor_baseline_depth_mean_mad_m,0.051452423478806575,m,inland baseline (full-record mean): median absolute deviation
+slack_floor_baseline_depth_spring_m,0.2016666666666666,m,"inland baseline: median depth of the spring level (D-189/D-207) below the slack floor, C1/C2/C3o cluster-level wells at or beyond L (D-348)"
+slack_floor_baseline_depth_spring_mad_m,0.07166666666666671,m,inland baseline (spring level (D-189/D-207)): median absolute deviation
+slack_floor_baseline_depth_min_m,0.89,m,"inland baseline: median depth of the annual minimum below the slack floor, C1/C2/C3o cluster-level wells at or beyond L (D-348)"
+slack_floor_baseline_depth_min_mad_m,0.07000000000000006,m,inland baseline (annual minimum): median absolute deviation
+slack_floor_baseline_n,31,count,wells in the inland baseline
+slack_floor_reach_open_dune_n,6,count,"open-dune wells (land cover open, edge wells out, D-349) within the coastal reach"
 slack_floor_reach_elevated_threshold_m,0.1851914916989195,m,ELEVATED threshold on the annual-minimum excess over the inland baseline: 2 x ranwell_sigma_m_combined_all
-slack_floor_reach_elevated_n,3,count,"of those, wells whose excess exceeds 2 x ranwell_sigma_m_combined_all"
-slack_floor_reach_not_elevated_n,10,count,"of those, wells whose excess does not exceed 2 x ranwell_sigma_m_combined_all"
-slack_floor_reach_elevated_excess_min_m,0.37250000000000005,m,smallest annual-minimum excess over the inland baseline among the elevated wells
-slack_floor_reach_elevated_excess_max_m,0.7275000000000003,m,largest annual-minimum excess over the inland baseline among the elevated wells
-slack_floor_reach_not_elevated_excess_max_m,0.1725000000000001,m,largest annual-minimum excess among the wells that are not elevated
+slack_floor_reach_elevated_n,2,count,"of those, wells whose excess exceeds 2 x ranwell_sigma_m_combined_all"
+slack_floor_reach_not_elevated_n,4,count,"of those, wells whose excess does not exceed 2 x ranwell_sigma_m_combined_all"
+slack_floor_reach_elevated_excess_min_m,0.37,m,smallest annual-minimum excess over the inland baseline among the elevated wells
+slack_floor_reach_elevated_excess_max_m,0.4600000000000001,m,largest annual-minimum excess over the inland baseline among the elevated wells
+slack_floor_reach_not_elevated_excess_max_m,0.13,m,largest annual-minimum excess among the wells that are not elevated
 slack_floor_depth_min_median_C1_m,0.845,m,C1: median depth of the annual minimum below the floor
 slack_floor_depth_spring_median_C1_m,0.1858333333333333,m,C1: median depth of the spring level below the floor
-slack_floor_excess_min_median_C1_m,-0.04249999999999998,m,C1: median excess of the annual-minimum depth over the inland baseline
+slack_floor_excess_min_median_C1_m,-0.04500000000000004,m,C1: median excess of the annual-minimum depth over the inland baseline
 slack_floor_retreat_expectation_median_C1_m,0.0,m,"C1: median MODELLED retreat response, coastal_h0_per_metre x 1899-2026 retreat, capped at L (extrapolated)"
-slack_floor_residual_min_median_C1_m,-0.04249999999999998,m,C1: median excess less the modelled retreat response
+slack_floor_residual_min_median_C1_m,-0.04500000000000004,m,C1: median excess less the modelled retreat response
 slack_floor_wells_within_reach_C1,0,count,C1: wells nearer the eroding shoreline than L
 slack_floor_depth_min_median_C2_m,0.89,m,C2: median depth of the annual minimum below the floor
 slack_floor_depth_spring_median_C2_m,0.19,m,C2: median depth of the spring level below the floor
-slack_floor_excess_min_median_C2_m,0.0025000000000000577,m,C2: median excess of the annual-minimum depth over the inland baseline
+slack_floor_excess_min_median_C2_m,0.0,m,C2: median excess of the annual-minimum depth over the inland baseline
 slack_floor_retreat_expectation_median_C2_m,0.0,m,"C2: median MODELLED retreat response, coastal_h0_per_metre x 1899-2026 retreat, capped at L (extrapolated)"
-slack_floor_residual_min_median_C2_m,0.0025000000000000577,m,C2: median excess less the modelled retreat response
+slack_floor_residual_min_median_C2_m,0.0,m,C2: median excess less the modelled retreat response
 slack_floor_wells_within_reach_C2,0,count,C2: wells nearer the eroding shoreline than L
 slack_floor_depth_min_median_C3_m,1.0150000000000001,m,C3: median depth of the annual minimum below the floor
 slack_floor_depth_spring_median_C3_m,0.4875,m,C3: median depth of the spring level below the floor
-slack_floor_excess_min_median_C3_m,0.12750000000000006,m,C3: median excess of the annual-minimum depth over the inland baseline
-slack_floor_retreat_expectation_median_C3_m,0.7964340161423703,m,"C3: median MODELLED retreat response, coastal_h0_per_metre x 1899-2026 retreat, capped at L (extrapolated)"
-slack_floor_residual_min_median_C3_m,-0.7520791929096491,m,C3: median excess less the modelled retreat response
-slack_floor_wells_within_reach_C3,11,count,C3: wells nearer the eroding shoreline than L
+slack_floor_excess_min_median_C3_m,0.125,m,C3: median excess of the annual-minimum depth over the inland baseline
+slack_floor_retreat_expectation_median_C3_m,0.04376687605912694,m,"C3: median MODELLED retreat response, coastal_h0_per_metre x 1899-2026 retreat, capped at L (extrapolated)"
+slack_floor_residual_min_median_C3_m,-0.02488888402428964,m,C3: median excess less the modelled retreat response
+slack_floor_wells_within_reach_C3,6,count,C3: wells nearer the eroding shoreline than L
 slack_floor_depth_min_median_C4_m,1.59,m,C4: median depth of the annual minimum below the floor
 slack_floor_depth_spring_median_C4_m,0.9433333333333334,m,C4: median depth of the spring level below the floor
-slack_floor_excess_min_median_C4_m,0.7025000000000001,m,C4: median excess of the annual-minimum depth over the inland baseline
-slack_floor_retreat_expectation_median_C4_m,0.023634527316790572,m,"C4: median MODELLED retreat response, coastal_h0_per_metre x 1899-2026 retreat, capped at L (extrapolated)"
-slack_floor_residual_min_median_C4_m,0.6525000000000001,m,C4: median excess less the modelled retreat response
-slack_floor_wells_within_reach_C4,5,count,C4: wells nearer the eroding shoreline than L
+slack_floor_excess_min_median_C4_m,0.7000000000000001,m,C4: median excess of the annual-minimum depth over the inland baseline
+slack_floor_retreat_expectation_median_C4_m,0.0,m,"C4: median MODELLED retreat response, coastal_h0_per_metre x 1899-2026 retreat, capped at L (extrapolated)"
+slack_floor_residual_min_median_C4_m,0.7000000000000001,m,C4: median excess less the modelled retreat response
+slack_floor_wells_within_reach_C4,0,count,C4: wells nearer the eroding shoreline than L
 slack_floor_depth_min_median_C5_m,1.22,m,C5: median depth of the annual minimum below the floor
 slack_floor_depth_spring_median_C5_m,0.8666666666666667,m,C5: median depth of the spring level below the floor
-slack_floor_excess_min_median_C5_m,0.3325,m,C5: median excess of the annual-minimum depth over the inland baseline
-slack_floor_retreat_expectation_median_C5_m,0.9195357556924602,m,"C5: median MODELLED retreat response, coastal_h0_per_metre x 1899-2026 retreat, capped at L (extrapolated)"
-slack_floor_residual_min_median_C5_m,-0.49242338453406465,m,C5: median excess less the modelled retreat response
+slack_floor_excess_min_median_C5_m,0.32999999999999996,m,C5: median excess of the annual-minimum depth over the inland baseline
+slack_floor_retreat_expectation_median_C5_m,0.2477759234723862,m,"C5: median MODELLED retreat response, coastal_h0_per_metre x 1899-2026 retreat, capped at L (extrapolated)"
+slack_floor_residual_min_median_C5_m,0.29951879292139433,m,C5: median excess less the modelled retreat response
 slack_floor_wells_within_reach_C5,5,count,C5: wells nearer the eroding shoreline than L
 ranwell_floor_m_od_site1,9.11,m OD,"site 1: Ranwell's floor, level + depth from the digitised readings (fig4_readings)"
 ranwell_depth_mean_1951_53_site1_m,0.5011272727272729,m,site 1: 1951-53 mean depth below his floor
@@ -238,50 +238,50 @@ ranwell_local_floor_site18_m_od,6.867499828338623,m OD,site 18: the modern local
 ranwell_floor_lowering_site18_m,0.20250017166137724,m,site 18: Ranwell's floor minus the modern local floor (positive = the floor is lower now)
 ranwell_depth_change_site18_m,0.17313913105049028,m,"site 18: modern depth below the local floor (kriged mean level, climate-adjusted with Model B) minus his 1951-53 mean depth below his floor (positive = deeper now)"
 ranwell_depth_change_site18_m_model_a,0.06281957676773142,m,"site 18: the same, climate-adjusted with Model A at 3.7 m"
-ranwell_floor_lowering_inland_median_m,0.06625053405761694,m,"median over the 6 sites beyond L: floor lowering, his floor minus the local floor"
-ranwell_floor_lowering_inland_mad_m,0.1249999809265141,m,"median absolute deviation over the sites beyond L: floor lowering, his floor minus the local floor"
-ranwell_floor_lowering_inland_n,6,count,sites beyond L in the median
-ranwell_depth_change_inland_median_m,0.04999466021603158,m,"median over the 6 sites beyond L: depth change below the floor, climate-adjusted (Model B)"
-ranwell_depth_change_inland_mad_m,0.20811722199985705,m,"median absolute deviation over the sites beyond L: depth change below the floor, climate-adjusted (Model B)"
-ranwell_depth_change_inland_n,6,count,sites beyond L in the median
-ranwell_depth_change_inland_median_m_model_a,0.0425176286716967,m,"median over the 6 sites beyond L: depth change below the floor, climate-adjusted with Model A at 3.7 m"
-ranwell_depth_change_inland_mad_m_model_a,0.20797538862638976,m,"median absolute deviation over the sites beyond L: depth change below the floor, climate-adjusted with Model A at 3.7 m"
-ranwell_depth_change_inland_n_model_a,6,count,sites beyond L in the median
-ranwell_floor_fit_bias_inland_local_floor_m,-0.056166629791259894,m,"local_floor minus Ranwell's floor, mean over the 6 reading sites beyond L"
-ranwell_floor_fit_rmse_inland_local_floor_m,0.251239125807896,m,"local_floor against Ranwell's floor, RMSE over the 6 reading sites beyond L"
-ranwell_floor_fit_bias_inland_floor_mask_mean_m,0.18667027048863746,m,"floor_mask_mean minus Ranwell's floor, mean over the 6 reading sites beyond L"
-ranwell_floor_fit_rmse_inland_floor_mask_mean_m,0.34060587404731846,m,"floor_mask_mean against Ranwell's floor, RMSE over the 6 reading sites beyond L"
-forest_floor_residual_median_C4_m,0.6525000000000001,m,"C4: median excess of the annual-minimum depth over the open-dune baseline, less the modelled retreat response"
-forest_floor_residual_min_C4_m,0.44581292322761407,m,C4: smallest residual
-forest_floor_residual_max_C4_m,1.3325000000000002,m,C4: largest residual
+ranwell_floor_lowering_inland_median_m,0.1512503147125246,m,"median over the 8 sites beyond L: floor lowering, his floor minus the local floor"
+ranwell_floor_lowering_inland_mad_m,0.14750021934509316,m,"median absolute deviation over the sites beyond L: floor lowering, his floor minus the local floor"
+ranwell_floor_lowering_inland_n,8,count,sites beyond L in the median
+ranwell_depth_change_inland_median_m,0.11329313144031564,m,"median over the 8 sites beyond L: depth change below the floor, climate-adjusted (Model B)"
+ranwell_depth_change_inland_mad_m,0.16748338636172022,m,"median absolute deviation over the sites beyond L: depth change below the floor, climate-adjusted (Model B)"
+ranwell_depth_change_inland_n,8,count,sites beyond L in the median
+ranwell_depth_change_inland_median_m_model_a,0.05718331079451311,m,"median over the 8 sites beyond L: depth change below the floor, climate-adjusted with Model A at 3.7 m"
+ranwell_depth_change_inland_mad_m_model_a,0.20680932532536253,m,"median absolute deviation over the sites beyond L: depth change below the floor, climate-adjusted with Model A at 3.7 m"
+ranwell_depth_change_inland_n_model_a,8,count,sites beyond L in the median
+ranwell_floor_fit_bias_inland_local_floor_m,-0.13399997949600229,m,"local_floor minus Ranwell's floor, mean over the 8 reading sites beyond L"
+ranwell_floor_fit_rmse_inland_local_floor_m,0.2964981107999714,m,"local_floor against Ranwell's floor, RMSE over the 8 reading sites beyond L"
+ranwell_floor_fit_bias_inland_floor_mask_mean_m,0.15746585138849933,m,"floor_mask_mean minus Ranwell's floor, mean over the 8 reading sites beyond L"
+ranwell_floor_fit_rmse_inland_floor_mask_mean_m,0.30130708756507435,m,"floor_mask_mean against Ranwell's floor, RMSE over the 8 reading sites beyond L"
+forest_floor_residual_median_C4_m,0.7000000000000001,m,"C4: median excess of the annual-minimum depth over the open-dune baseline, less the modelled retreat response"
+forest_floor_residual_min_C4_m,0.4899999999999999,m,C4: smallest residual
+forest_floor_residual_max_C4_m,1.3400000000000003,m,C4: largest residual
 forest_floor_n_C4,9,count,C4 wells in 44_10
-forest_floor_residual_over_modelled_drawdown_median_C4,4.3500000000000005,-,C4: median residual over the MODELLED canopy drawdown at the wells (Script 20 dd_mm)
-forest_floor_residual_median_C5_m,-0.49242338453406465,m,"C3f: median excess of the annual-minimum depth over the open-dune baseline, less the modelled retreat response"
-forest_floor_residual_min_C5_m,-0.7980357556924602,m,C3f: smallest residual
-forest_floor_residual_max_C5_m,0.46264018200903556,m,C3f: largest residual
+forest_floor_residual_over_modelled_drawdown_median_C4,4.666666666666667,-,C4: median residual over the MODELLED canopy drawdown at the wells (Script 20 dd_mm)
+forest_floor_residual_median_C5_m,0.29951879292139433,m,"C3f: median excess of the annual-minimum depth over the open-dune baseline, less the modelled retreat response"
+forest_floor_residual_min_C5_m,-0.18494187393266337,m,C3f: smallest residual
+forest_floor_residual_max_C5_m,1.038052353588101,m,C3f: largest residual
 forest_floor_n_C5,5,count,C3f wells in 44_10
-forest_floor_residual_over_modelled_drawdown_median_C5,-3.282822563560431,-,C3f: median residual over the MODELLED canopy drawdown at the wells (Script 20 dd_mm)
-forest_floor_residual_median_canopy_m,0.47575282734612245,m,canopy: median residual after retreat over 8 forest wells
-forest_floor_residual_min_canopy_m,-0.7216612869821326,m,canopy: smallest residual after retreat
-forest_floor_residual_max_canopy_m,0.7025000000000001,m,canopy: largest residual after retreat
+forest_floor_residual_over_modelled_drawdown_median_C5,1.9967919528092957,-,C3f: median residual over the MODELLED canopy drawdown at the wells (Script 20 dd_mm)
+forest_floor_residual_median_canopy_m,0.58,m,canopy: median residual after retreat over 8 forest wells
+forest_floor_residual_min_canopy_m,-0.18494187393266337,m,canopy: smallest residual after retreat
+forest_floor_residual_max_canopy_m,1.038052353588101,m,canopy: largest residual after retreat
 forest_floor_n_canopy,8,count,forest wells in the canopy group
-forest_floor_residual_median_clearfell_2017_m,-0.023053856542404216,m,clearfell_2017: median residual after retreat over 1 forest wells
-forest_floor_residual_min_clearfell_2017_m,-0.023053856542404216,m,clearfell_2017: smallest residual after retreat
-forest_floor_residual_max_clearfell_2017_m,-0.023053856542404216,m,clearfell_2017: largest residual after retreat
+forest_floor_residual_median_clearfell_2017_m,0.64,m,clearfell_2017: median residual after retreat over 1 forest wells
+forest_floor_residual_min_clearfell_2017_m,0.64,m,clearfell_2017: smallest residual after retreat
+forest_floor_residual_max_clearfell_2017_m,0.64,m,clearfell_2017: largest residual after retreat
 forest_floor_n_clearfell_2017,1,count,forest wells in the clearfell_2017 group
-forest_floor_residual_median_felled_1993_m,0.6388917939020966,m,felled_1993: median residual after retreat over 4 forest wells
-forest_floor_residual_min_felled_1993_m,-0.49242338453406465,m,felled_1993: smallest residual after retreat
-forest_floor_residual_max_felled_1993_m,0.8322826702357996,m,felled_1993: largest residual after retreat
+forest_floor_residual_median_felled_1993_m,0.8749999999999998,m,felled_1993: median residual after retreat over 4 forest wells
+forest_floor_residual_min_felled_1993_m,0.29951879292139433,m,felled_1993: smallest residual after retreat
+forest_floor_residual_max_felled_1993_m,1.3400000000000003,m,felled_1993: largest residual after retreat
 forest_floor_n_felled_1993,4,count,forest wells in the felled_1993 group
-forest_floor_residual_median_open_1989_m,-0.7980357556924602,m,open_1989: median residual after retreat over 1 forest wells
-forest_floor_residual_min_open_1989_m,-0.7980357556924602,m,open_1989: smallest residual after retreat
-forest_floor_residual_max_open_1989_m,-0.7980357556924602,m,open_1989: largest residual after retreat
+forest_floor_residual_median_open_1989_m,-0.1287759234723863,m,open_1989: median residual after retreat over 1 forest wells
+forest_floor_residual_min_open_1989_m,-0.1287759234723863,m,open_1989: smallest residual after retreat
+forest_floor_residual_max_open_1989_m,-0.1287759234723863,m,open_1989: largest residual after retreat
 forest_floor_n_open_1989,1,count,forest wells in the open_1989 group
-forest_floor_residual_median_replant_1998_m,0.7768011879806748,m,replant_1998: median residual after retreat over 2 forest wells
-forest_floor_residual_min_replant_1998_m,0.2211023759613493,m,replant_1998: smallest residual after retreat
-forest_floor_residual_max_replant_1998_m,1.3325000000000002,m,replant_1998: largest residual after retreat
+forest_floor_residual_median_replant_1998_m,1.1486450589713053,m,replant_1998: median residual after retreat over 2 forest wells
+forest_floor_residual_min_replant_1998_m,0.9672901179426104,m,replant_1998: smallest residual after retreat
+forest_floor_residual_max_replant_1998_m,1.33,m,replant_1998: largest residual after retreat
 forest_floor_n_replant_1998,2,count,forest wells in the replant_1998 group
-forest_floor_felled_vs_canopy_mw_p,0.3676767676767677,p,"two-sided Mann-Whitney, felled wells (n 4) against unfelled canopy (n 8), residual after retreat"
+forest_floor_felled_vs_canopy_mw_p,0.46060606060606063,p,"two-sided Mann-Whitney, felled wells (n 4) against unfelled canopy (n 8), residual after retreat"
 forest_floor_felled_vs_canopy_differs,0.0,flag,1 if the felled and canopy residuals differ at p < 0.05 (0: they do not)
 forest_floor_preplant_window,1953-01 to 1960-12,-,the pre-planting window the climate-only hindcast is compared over (config)
 forest_floor_climate_change_since_preplant_mean_median_C4_m,0.06696199848225581,m,"C4: median climate-only change in the mean level, pre-planting window minus the well's record (own or cluster coefficients driven by RAF Valley from 1930; + = the window stood higher); Model B"
@@ -290,8 +290,8 @@ forest_floor_climate_change_since_preplant_min_median_C4_analogue_m,0.0135547926
 forest_floor_climate_change_since_preplant_mean_median_C4_analogue_m,0.05110551891807191,m,"C4: the mean-level change with its open-dune analogue's coefficients (C3, D-254); Model B"
 forest_floor_climate_change_since_preplant_min_median_C5_analogue_m,0.013554792668009519,m,"C3f (key C5, D-348): annual-minimum change with its open-dune analogue's coefficients (C3, D-254); n = 5 wells; Model B"
 forest_floor_climate_change_since_preplant_mean_median_C5_analogue_m,0.04671248708070164,m,"C3f (key C5, D-348): mean-level change with its open-dune analogue's coefficients (C3, D-254); n = 5 wells; Model B"
-forest_floor_residual_after_climate_and_retreat_steady_median_C4_m,0.6552490001058899,m,C4: median excess of the annual minimum after the climate-only change and the steady-epoch retreat term; Model B
-forest_floor_residual_after_climate_and_retreat_modern_median_C4_m,0.645665940354041,m,C4: the same with the modern-rate retreat sensitivity; Model B
+forest_floor_residual_after_climate_and_retreat_steady_median_C4_m,0.6527490001058899,m,C4: median excess of the annual minimum after the climate-only change and the steady-epoch retreat term; Model B
+forest_floor_residual_after_climate_and_retreat_modern_median_C4_m,0.6527490001058899,m,C4: the same with the modern-rate retreat sensitivity; Model B
 forest_floor_wells_cluster_coefficients,10,count,forest wells hindcast with cluster coefficients because beta_3 is not identified (p >= 0.05); Model B
 forest_floor_climate_change_since_preplant_mean_median_C4_m_model_a,0.07590199006468223,m,"C4: median climate-only change in the mean level, pre-planting window minus the well's record (own or cluster coefficients driven by RAF Valley from 1930; + = the window stood higher); Model A at 3.7 m"
 forest_floor_climate_change_since_preplant_min_median_C4_m_model_a,-0.004865281843833724,m,C4: the same for the annual minimum; Model A at 3.7 m
@@ -299,14 +299,14 @@ forest_floor_climate_change_since_preplant_min_median_C4_analogue_m_model_a,-0.0
 forest_floor_climate_change_since_preplant_mean_median_C4_analogue_m_model_a,0.05911842021108393,m,"C4: the mean-level change with its open-dune analogue's coefficients (C3, D-254); Model A at 3.7 m"
 forest_floor_climate_change_since_preplant_min_median_C5_analogue_m_model_a,-0.0333400917637694,m,"C3f (key C5, D-348): annual-minimum change with its open-dune analogue's coefficients (C3, D-254); n = 5 wells; Model A at 3.7 m"
 forest_floor_climate_change_since_preplant_mean_median_C5_analogue_m_model_a,0.056985436384101584,m,"C3f (key C5, D-348): mean-level change with its open-dune analogue's coefficients (C3, D-254); n = 5 wells; Model A at 3.7 m"
-forest_floor_residual_after_climate_and_retreat_steady_median_C4_m_model_a,0.7014115908319121,m,C4: median excess of the annual minimum after the climate-only change and the steady-epoch retreat term; Model A at 3.7 m
-forest_floor_residual_after_climate_and_retreat_modern_median_C4_m_model_a,0.650833375062146,m,C4: the same with the modern-rate retreat sensitivity; Model A at 3.7 m
+forest_floor_residual_after_climate_and_retreat_steady_median_C4_m_model_a,0.698911590831912,m,C4: median excess of the annual minimum after the climate-only change and the steady-epoch retreat term; Model A at 3.7 m
+forest_floor_residual_after_climate_and_retreat_modern_median_C4_m_model_a,0.698911590831912,m,C4: the same with the modern-rate retreat sensitivity; Model A at 3.7 m
 forest_floor_wells_cluster_coefficients_model_a,6,count,forest wells hindcast with cluster coefficients because beta_3 is not identified (p >= 0.05); Model A at 3.7 m
 forest_floor_retreat_since_preplant_steady_m,78.61795838876313,m,"shoreline retreat since the window, the 1899-2006 epoch spread evenly (assumption) plus 2006-2026"
 forest_floor_retreat_since_preplant_modern_m,126.922893015752,m,"sensitivity: the 2006-2026 rate carried back over the interval, capped at the measured total since 1899"
 forest_floor_modelled_drawdown_at_wells_m,0.15,m,median MODELLED canopy drawdown at the forest wells (Script 20 dd_mm; config.DRAWDOWN_H0_MM inside the forest)
 forest_floor_litter_allowance_m,0.2,m,"upper bound on the litter above the mineral floor under the canopy (config, Martin 2026-09-29)"
-forest_floor_residual_less_litter_median_C4_m,0.45250000000000007,m,C4: median residual after retreat less the litter allowance (lower bound on the mineral-floor excess)
+forest_floor_residual_less_litter_median_C4_m,0.5,m,C4: median residual after retreat less the litter allowance (lower bound on the mineral-floor excess)
 forest_floor_channel_lines,Line 23,-,"Features.kml line(s) taken as drainage channels (Martin, 2026-09-29)"
 forest_floor_wells_channel_bed_above_floor,15,count,forest wells whose nearest channel bed lies above their floor
 forest_floor_wells_ploughed,2,count,forest wells on ground recorded as prepared before planting (data/forest_ground_prep.csv)

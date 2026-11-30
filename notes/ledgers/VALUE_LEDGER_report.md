@@ -29,11 +29,9 @@
 - **2010 · P_PET_ratio** [p] — quoted 1.20 vs committed 1.20214  ·  `00_01_annual_climate_summary.csv`  — _significance probability_
 - **check1_msl5_window_excess_in_se · window-end 2025**  — quoted 1.35 vs committed 1.35189  ·  `20_msl5_report_numbers.csv`
 - **Spring_mean_era_change_vs_first · CEH36 · 2_Pure_Scraping**  — quoted 0.271 vs committed 0.270533  ·  `09c_report_numbers.csv`
-- **ANCOVA_Forest_Edge_s_coast**  — quoted 1.18 vs committed 1.18265  ·  `10_consolidated_report_numbers.csv`
 - **pastas_n_not_identified_C5_comparison_window**  — quoted 2.000 vs committed 3 ⚠  ·  `48_report_numbers.csv`
 - **window_full_beta3_ratio_p90_C5** [β₃] — quoted 1.01 vs committed 0.974796 ⚠  ·  `50a_report_numbers.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
-- **Forest / Edge · s_coast** [δ(d)] — quoted 1.18 vs committed 1.18265  ·  `10a_09_coastal_scale_factor.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
-- **Forest / Edge · s_coast_fitted** [δ(d)] — quoted 1.18 vs committed 1.18265  ·  `10a_10_coastal_fixed1_sensitivity.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
+- **Forest / Edge · s_coast** [δ(d)] — quoted 1.18 vs committed 6.98296 ⚠  ·  `10a_09_coastal_scale_factor.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
 - **C4 (Main Forest) (corrected) / True · Sy_event_median_unclipped** [S_y] — quoted 0.308 vs committed 0.310029 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
 - **nw9 · Sy_median** [S_y] — quoted 0.308 vs committed 0.326913 ⚠  ·  `18_wtf_01_well_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
 - **paired_placebo_winter_n_as_large**  — quoted 2.000 vs committed 2  ·  `10_consolidated_report_numbers.csv`
@@ -65,13 +63,12 @@
 - **scenario_dh_mean_broadleaf_interception_bound_annual_C5_model_a** [Δh] — quoted 0.308 vs committed 0.410217 ⚠  ·  `19_report_numbers.csv`  — _water-level change / amplitude_
 - **modelab_drainage_share_B_median_C4**  — quoted 0.286 vs committed 0.285868  ·  `48_report_numbers.csv`
 - **reclen_rho_ar1_expected_full_B_median_C5**  — quoted 0.406 vs committed 0.303349 ⚠  ·  `50a_report_numbers.csv`
-- **WMC3-Forest5 / fixed_s25 / 2021-01..2026-02 · p**  — quoted 0.108 vs committed 0.108171  ·  `10a_13_era_split.csv`
+- **WMC3-Forest5 / fixed_s25 / 2021-01..2026-02 · p**  — quoted 0.108 vs committed 0.123324 ⚠  ·  `10a_13_era_split.csv`
 - **Forest / Coastal Ctrl · Clearfell_SE_m**  — quoted 0.108 vs committed 0.1079  ·  `10d_08_spring_mixed_model_results.csv`
 - **ceh31 · p_ar_2005_2025** [p] — quoted 0.237 vs committed 0.237284  ·  `32_differential_movement_per_well.csv`  — _significance probability_
 - **ceh10 · se**  — quoted 0.128 vs committed 0.128269  ·  `35_per_well_amplification.csv`
 - **ceh21 · se**  — quoted 0.108 vs committed 0.10825  ·  `35_per_well_amplification.csv`
 - **Forest / Impact · Clearfell_step_m**  — quoted 0.108 vs committed 0.10823  ·  `10a_01_ancova_comparison_table.csv`
-- **Forest / Impact · clearfell_step_free_m**  — quoted 0.108 vs committed 0.10823  ·  `10a_10_coastal_fixed1_sensitivity.csv`
 - **ceh25 · r_C4**  — quoted 0.506 vs committed 0.504 ⚠  ·  `06_pear_membership_audit_sitewide.csv`
 - **C2 (Dune) / full_record · beta_2_atmospheric_draw** [β₂] — quoted 2.619 vs committed 2.60116 ⚠  ·  `03_14_centroid_window_sensitivity.csv`  — _atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **C4 (Main Forest) (corrected) / True · Sy_event_median_unclipped** [S_y] — quoted 0.308 vs committed 0.310029 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
@@ -178,8 +175,7 @@
 - **canonical / C4 (Main Forest) · amplification_mean**  — quoted 1.66 vs committed 1.66281  ·  `33_cluster_summary.csv`
 - **ANCOVA_C_WMC3_only_Forest_net_clearfell**  — quoted 0.128 vs committed 0.127532  ·  `10_consolidated_report_numbers.csv`
 - **scenario_dh_mean_broadleaf_interception_bound_annual_C5_model_a** [Δh] — quoted 0.308 vs committed 0.410217 ⚠  ·  `19_report_numbers.csv`  — _water-level change / amplitude_
-- **WMC3-Forest5 / fixed_s25 / 2021-01..2026-02 · p**  — quoted 0.108 vs committed 0.108171  ·  `10a_13_era_split.csv`
-- **C4 (Main Forest) · m_P**  — quoted 1.778 vs committed 1.84307 ⚠  ·  `11b_06_pflood_cluster_summary.csv`
+- **WMC3-Forest5 / fixed_s25 / 2021-01..2026-02 · p**  — quoted 0.108 vs committed 0.123324 ⚠  ·  `10a_13_era_split.csv`
 - **ceh31 · p_ar_2005_2025** [p] — quoted 0.237 vs committed 0.237284  ·  `32_differential_movement_per_well.csv`  — _significance probability_
 - **C2 (Dune) / False · Sy_rapid_CI_lo** [S_y] — quoted 0.213 vs committed 0.134817 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
 - **ceh25 · r_C4**  — quoted 0.506 vs committed 0.504 ⚠  ·  `06_pear_membership_audit_sitewide.csv`
@@ -192,6 +188,7 @@
 - **beta_3_c3** [β₃] — quoted 0.103 vs committed 0.0866495 ⚠  ·  `20_report_numbers.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **clearfell_anchor_step_m · WMC3 · winter**  — quoted 0.128 vs committed 0.127569  ·  `21_report_numbers.csv`
 - **reclen_beta3_reldev_M_median_L36_C3** [β₃] — quoted 0.128 vs committed 0.135161 ⚠  ·  `50a_report_numbers.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
+- **C4 (Main Forest) · m_P**  — quoted 1.778 vs committed 1.84307 ⚠  ·  `11b_06_pflood_cluster_summary.csv`
 - **scenario_dh_mean_broadleaf_interception_bound_winter_C4_model_a** [Δh] — quoted 0.506 vs committed 0.699357 ⚠  ·  `19_report_numbers.csv`  — _water-level change / amplitude_
 - **β₁_recharge · C4_min**  — quoted 1.66 vs committed 1.661  ·  `10c_forest_zone_cluster_summary.csv`
 - **broadleaf_interception_bound / winter / level_sustained_model_a / C4 · dh_mean_m** [Δh] — quoted 0.506 vs committed 0.699357 ⚠  ·  `19_scenario_summary_model_a.csv`  — _water-level change / amplitude_
@@ -331,7 +328,7 @@
 - **e17_cluster_pass_C1**  — quoted 1.00 vs committed 1  ·  `50b_report_numbers.csv`
 - **SLACK_FLOOR_BASELINE_CLUSTERS[0]**  — quoted 1.00 vs committed 1  ·  `config.py`
 - **FILM_WARREN_CLUSTERS[0]**  — quoted 1.00 vs committed 1  ·  `config.py`
-- **c3_only / linear_capped_cfix · delta_ref_se**  — quoted 1.87 vs committed 1.55329 ⚠  ·  `25_01_panel_fit_parameters.csv`
+- **c3_only / linear_capped_cfix · delta_ref_se**  — quoted 1.87 vs committed 2.01529 ⚠  ·  `25_01_panel_fit_parameters.csv`
 - **wmc4 · durbin_watson**  — quoted 2.28 vs committed 2.27739  ·  `22_05_ssm_residual_autocorrelation.csv`
 - **ceh34 · r_C4**  — quoted 1.00 vs committed 0.9963  ·  `06_pear_membership_audit_sitewide.csv`
 - **C1 (Lake Edge) · median_p90_p10_post2018**  — quoted 1.00 vs committed 1.002  ·  `02_09_cluster_amplitude_summary.csv`
@@ -457,7 +454,7 @@
 - **β₁_recharge · p_vs_Dist_from_ridge** [p] — quoted 0.120 vs committed 0.1198  ·  `10c_forest_zone_correlations.csv`  — _significance probability_
 - **β₂_atm_draw · R2_elevation_only**  — quoted 0.929 vs committed 0.929  ·  `10c_forest_zone_correlations.csv`
 - **fe1 · r_C4**  — quoted 0.989 vs committed 0.9893  ·  `06_pear_membership_audit_sitewide.csv`
-- **forest_free_mam / linear_capped · c_se**  — quoted 1.03 vs committed 1.03  ·  `25_01_panel_fit_parameters.csv`
+- **forest_free_mam / linear_capped · c_se**  — quoted 1.03 vs committed 1.02 ⚠  ·  `25_01_panel_fit_parameters.csv`
 - **B2_multiplier_thinning_impact** [β₂] — quoted 1.03 vs committed 1.03259  ·  `10_consolidated_report_numbers.csv`  — _atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **wb_k_dry_all_C3**  — quoted 0.261 vs committed 0.27999 ⚠  ·  `55_report_numbers.csv`
 - **C1 (Lake Edge) / 0 · R2** [R²] — quoted 0.818 vs committed 0.814224 ⚠  ·  `03_04_lag_diagnostic.csv`  — _coefficient of determination_
@@ -488,7 +485,7 @@
 - **β₃_drainage · r_vs_Elevation**  — quoted -0.818 vs committed -0.818  ·  `10c_forest_zone_correlations.csv`
 - **β₃_drainage · r_vs_Dist_from_ridge**  — quoted 0.743 vs committed 0.743  ·  `10c_forest_zone_correlations.csv`
 - **β₃_drainage · r_vs_Easting**  — quoted -0.561 vs committed -0.561  ·  `10c_forest_zone_correlations.csv`
-- **winter_max_depth_m · full_R2** [R²] — quoted 0.964 vs committed 0.974448 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
+- **winter_max_depth_m · full_R2** [R²] — quoted 0.964 vs committed 0.97382 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
 - **CEH6 · b3_after** [β₃] — quoted 0.415 vs committed 0.4152  ·  `10e_01_coefficient_shifts.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 
 ### § (unsectioned)
@@ -752,8 +749,6 @@
 - **ANCOVA_Forest_Impact_clearfell_step_ci_hi_hac**  — quoted 0.237 vs committed 0.237031  ·  `10_consolidated_report_numbers.csv`
 - **ANCOVA_Forest_Impact_scraping_step**  — quoted 0.316 vs committed 0.315507  ·  `10_consolidated_report_numbers.csv`
 - **ANCOVA_Forest_Impact_coeff_scraping**  — quoted 0.316 vs committed 0.315507  ·  `10_consolidated_report_numbers.csv`
-- **ANCOVA_Forest_Impact_coeff_coastal_x_time**  — quoted 1.51 vs committed 1.51269  ·  `10_consolidated_report_numbers.csv`
-- **ANCOVA_Forest_Impact_s_coast**  — quoted 1.51 vs committed 1.51269  ·  `10_consolidated_report_numbers.csv`
 - **ANCOVA_Climate_Impact_clearfell_step_p_hac**  — quoted 0.624 vs committed 0.624294  ·  `10_consolidated_report_numbers.csv`
 - **ANCOVA_Climate_Impact_scraping_step_p**  — quoted 0.914 vs committed 0.914114  ·  `10_consolidated_report_numbers.csv`
 - **ANCOVA_Climate_Impact_scraping_step_se_hac**  — quoted 0.140 vs committed 0.139663  ·  `10_consolidated_report_numbers.csv`
@@ -771,7 +766,7 @@
 - **ANCOVA_Forest_Impact_clearfell_step_winter_ci_hi_hac**  — quoted 0.254 vs committed 0.254062  ·  `10_consolidated_report_numbers.csv`
 - **Sensitivity_lambda200_Forest_Impact_clearfell**  — quoted 0.108 vs committed 0.10823  ·  `10_consolidated_report_numbers.csv`
 - **Sensitivity_lambda500_Forest_Impact_clearfell**  — quoted 0.108 vs committed 0.10823  ·  `10_consolidated_report_numbers.csv`
-- **Canopy_era_Impact_early_step**  — quoted 0.152 vs committed 0.151528  ·  `10_consolidated_report_numbers.csv`
+- **Canopy_era_Impact_early_step**  — quoted 0.152 vs committed 0.120344 ⚠  ·  `10_consolidated_report_numbers.csv`
 - **MixedModel_Forest_Far-field Ctrl_clearfell_p**  — quoted 0.101 vs committed 0.100898  ·  `10_consolidated_report_numbers.csv`
 - **Synth_Impact_step**  — quoted 0.101 vs committed 0.1013  ·  `10_consolidated_report_numbers.csv`
 - **NW10_trend_p**  — quoted 0.101 vs committed 0.101414  ·  `10_consolidated_report_numbers.csv`
@@ -795,7 +790,7 @@
 - **CEH21 / 2016 · Gap_climate_m**  — quoted -0.208 vs committed -0.208  ·  `09c_01_summer_minima.csv`
 - **CEH36 / 2023 · Gap_paired_m**  — quoted 0.100 vs committed 0.1  ·  `09c_01_summer_minima.csv`
 - **CEH36 / 2013 · Gap_climate_m**  — quoted -0.106 vs committed 0.036  ·  `09c_01_summer_minima.csv`
-- **WMC3-Forest5 / fixed_s25 / 2021-01..2026-02 · p**  — quoted 0.108 vs committed 0.108171  ·  `10a_13_era_split.csv`
+- **WMC3-Forest5 / fixed_s25 / 2021-01..2026-02 · p**  — quoted 0.108 vs committed 0.123324 ⚠  ·  `10a_13_era_split.csv`
 - **Forest / Coastal Ctrl · Clearfell_SE_m**  — quoted 0.108 vs committed 0.1079  ·  `10d_08_spring_mixed_model_results.csv`
 - **Climate / Edge · Scraping_p**  — quoted 0.624 vs committed 0.6244  ·  `10d_08_spring_mixed_model_results.csv`
 - **Climate / Edge · Scraping_p**  — quoted 0.513 vs committed 0.6244  ·  `10d_08_spring_mixed_model_results.csv`
@@ -805,9 +800,6 @@
 - **ceh21 · se**  — quoted 0.108 vs committed 0.10825  ·  `35_per_well_amplification.csv`
 - **C1 (Lake Edge) / False · Sy_rapid_CI_lo** [S_y] — quoted 0.101 vs committed 0.0995 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
 - **Forest / Impact · Clearfell_step_m**  — quoted 0.108 vs committed 0.10823  ·  `10a_01_ancova_comparison_table.csv`
-- **Forest / Impact · s_coast** [δ(d)] — quoted 1.51 vs committed 1.51269  ·  `10a_09_coastal_scale_factor.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
-- **Forest / Impact · clearfell_step_free_m**  — quoted 0.108 vs committed 0.10823  ·  `10a_10_coastal_fixed1_sensitivity.csv`
-- **Forest / Impact · s_coast_fitted** [δ(d)] — quoted 1.51 vs committed 1.51269  ·  `10a_10_coastal_fixed1_sensitivity.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
 - **B (WMC3+FE2) / Climate / clearfell · p**  — quoted 0.203 vs committed 0.20277  ·  `10h_03_ancova_full_coefficients.csv`
 - **B (WMC3+FE2) / Combined / easting_x_time · p**  — quoted 0.273 vs committed 0.273004  ·  `10h_03_ancova_full_coefficients.csv`
 - **C (WMC3 only) / Climate / scraping · p**  — quoted 0.914 vs committed 0.914114  ·  `10h_03_ancova_full_coefficients.csv`
@@ -825,7 +817,7 @@
 - **clearfell_anchor_step_m_ci_hi · WMC3 · winter**  — quoted 0.254 vs committed 0.254062  ·  `21_report_numbers.csv`
 - **reclen_beta3_reldev_B_median_L48_C3** [β₃] — quoted 0.212 vs committed 0.293374 ⚠  ·  `50a_report_numbers.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **e15_response_control_2008_C3_model_a**  — quoted 0.105 vs committed 0.247962 ⚠  ·  `54_report_numbers.csv`
-- **beta_3_drainage · strongest_unique_delta_R2** [R²] — quoted 0.237 vs committed 0.243583 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
+- **beta_3_drainage · strongest_unique_delta_R2** [R²] — quoted 0.237 vs committed 0.248073 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
 - **cluster_well_median_beta_1_recharge · C4 (Main Forest)**  — quoted 2.29 vs committed 2.29189  ·  `03_report_numbers.csv`
 - **scenario_clearfell_C5_dh_max_m**  — quoted 0.101 vs committed 0.142987 ⚠  ·  `19_report_numbers.csv`
 - **envelope_amp_vs_beta2_p** [β₂] — quoted 0.316 vs committed 0.315637  ·  `33_report_numbers.csv`  — _atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
@@ -1246,7 +1238,6 @@
 - **ANCOVA_Forest_Impact_clearfell_step_summer_noCWB**  — quoted 0.123 vs committed 0.0914818 ⚠  ·  `10_consolidated_report_numbers.csv`
 - **synth_FE1_R2_cal**  — quoted 0.998 vs committed 0.997837  ·  `10_consolidated_report_numbers.csv`
 - **synth_FE2_R2_cal**  — quoted 0.994 vs committed 0.994378  ·  `10_consolidated_report_numbers.csv`
-- **ANCOVA_B_WMC3+FE2_Climate_clearfell_p**  — quoted 0.203 vs committed 0.20277  ·  `10_consolidated_report_numbers.csv`
 - **FourZone_R2** [R²] — quoted 0.848 vs committed 0.847751  ·  `10_consolidated_report_numbers.csv`  — _coefficient of determination_
 - **FourZoneSummer_R2** [R²] — quoted 0.724 vs committed 0.724187  ·  `10_consolidated_report_numbers.csv`  — _coefficient of determination_
 - **coastal_retreat_rate**  — quoted 2.32 vs committed 2.32071  ·  `20_report_numbers.csv`
@@ -1268,8 +1259,6 @@
 - **β₂_atm_draw · R2_elevation_only_LOO**  — quoted 0.955 vs committed 0.880106 ⚠  ·  `10c_forest_zone_correlations.csv`
 - **C2 (Dune) / False · Sy_OLS_winter** [S_y] — quoted 0.254 vs committed 0.25168 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
 - **C2 (Dune) / False · Sy_event_Q25** [S_y] — quoted 0.202 vs committed 0.201907  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
-- **C2 (Dune) / False · Sy_event_Q75** [S_y] — quoted 0.370 vs committed 0.343731 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
-- **C2 (Dune) / False · Sy_event_Q75** [S_y] — quoted 0.341 vs committed 0.343731 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
 - **C2 (Dune) / False · Sy_rapid_CI_hi** [S_y] — quoted 0.334 vs committed 0.336285 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
 - **C3/Warren · clearfell_p**  — quoted 0.257 vs committed 0.257214  ·  `10l_01_four_zone_summer_results.csv`
 - **C3/Warren · clearfell_p**  — quoted 0.526 vs committed 0.257214  ·  `10l_01_four_zone_summer_results.csv`
@@ -1315,12 +1304,12 @@
 - **C4 Main forest / Scraping era 2015–17 · SD_depth_m**  — quoted 0.256 vs committed 0.256  ·  `21_forestry_02_distributions_means.csv`
 - **nw11 · depth_to_water_m**  — quoted 0.835 vs committed 0.835123  ·  `29_within_c3_variance.csv`
 - **ceh21 · depth_to_water_m**  — quoted 1.07 vs committed 1.06945  ·  `29_within_c3_variance.csv`
-- **full / linear_capped · delta_ref_se**  — quoted 1.44 vs committed 1.43801  ·  `25_01_panel_fit_parameters.csv`
-- **forest_free / linear_capped · delta_0_mm_yr**  — quoted -31.35 vs committed -31.28 ⚠  ·  `25_01_panel_fit_parameters.csv`
-- **forest_free / linear_capped · delta_0_mm_yr**  — quoted −31.28 vs committed -31.28  ·  `25_01_panel_fit_parameters.csv`
-- **forest_free / linear_capped · delta_0_se**  — quoted 1.97 vs committed 1.97  ·  `25_01_panel_fit_parameters.csv`
-- **forest_free / linear_capped · delta_ref_se**  — quoted 1.45 vs committed 1.4459  ·  `25_01_panel_fit_parameters.csv`
-- **full_canopy / linear_capped · delta_ref_se**  — quoted 1.44 vs committed 1.43981  ·  `25_01_panel_fit_parameters.csv`
+- **full / linear_capped · delta_ref_se**  — quoted 1.44 vs committed 2.12873 ⚠  ·  `25_01_panel_fit_parameters.csv`
+- **forest_free / linear_capped · delta_0_mm_yr**  — quoted -31.35 vs committed -33.24 ⚠  ·  `25_01_panel_fit_parameters.csv`
+- **forest_free / linear_capped · delta_0_mm_yr**  — quoted −31.28 vs committed -33.24 ⚠  ·  `25_01_panel_fit_parameters.csv`
+- **forest_free / linear_capped · delta_0_se**  — quoted 1.97 vs committed 3.56 ⚠  ·  `25_01_panel_fit_parameters.csv`
+- **forest_free / linear_capped · delta_ref_se**  — quoted 1.45 vs committed 2.07583 ⚠  ·  `25_01_panel_fit_parameters.csv`
+- **full_canopy / linear_capped · delta_ref_se**  — quoted 1.44 vs committed 2.1139 ⚠  ·  `25_01_panel_fit_parameters.csv`
 - **C1 (Lake Edge) / 2024 · MAX5_m_bg_mean**  — quoted 0.137 vs committed 0.157429 ⚠  ·  `26_msl_5yr_per_cluster.csv`
 - **all_members · R2** [R²] — quoted 0.733 vs committed 0.730448 ⚠  ·  `30_c4_centroid_sensitivity.csv`  — _coefficient of determination_
 - **broadleaf_restock / 2017-04-22 / aerial22-4-2017.png · index**  — quoted 1.045 vs committed 1.04524  ·  `41_01_canopy_index.csv`
@@ -1347,21 +1336,21 @@
 - **ceh11 · se**  — quoted 0.123 vs committed 0.123097  ·  `35_per_well_amplification.csv`
 - **ceh19 · se**  — quoted 0.104 vs committed 0.104483  ·  `35_per_well_amplification.csv`
 - **ceh3 · se**  — quoted 0.139 vs committed 0.139048  ·  `35_per_well_amplification.csv`
-- **2006_2012 / primary · s_coast** [δ(d)] — quoted 2.62 vs committed 2.6155  ·  `37_scale_factors_by_window.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
-- **2006_2012 / primary · s_coast_ci_hi** [δ(d)] — quoted 5.10 vs committed 5.0982  ·  `37_scale_factors_by_window.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
-- **2018_2025 / primary · s_cf_ci_hi**  — quoted 3.55 vs committed 3.5574 ⚠  ·  `37_scale_factors_by_window.csv`
-- **2005_2025 / primary · s_coast** [δ(d)] — quoted 0.48 vs committed 0.4762  ·  `37_scale_factors_by_window.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
-- **2018_2025 / primary · c**  — quoted 273 vs committed 273  ·  `37_scale_factors_by_window.csv`
-- **2018_2025 / with_broadleaf_covariate · s_bl**  — quoted -3.86 vs committed -3.8458 ⚠  ·  `37_scale_factors_by_window.csv`
-- **2018_2025 / primary · s_cf**  — quoted 2.01 vs committed 2.0166 ⚠  ·  `37_scale_factors_by_window.csv`
-- **2006_2012 / primary · c**  — quoted -520 vs committed -520.1  ·  `37_scale_factors_by_window.csv`
+- **2006_2012 / primary · s_coast** [δ(d)] — quoted 2.62 vs committed 3.809 ⚠  ·  `37_scale_factors_by_window.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
+- **2006_2012 / primary · s_coast_ci_hi** [δ(d)] — quoted 5.10 vs committed 9.0565 ⚠  ·  `37_scale_factors_by_window.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
+- **2018_2025 / primary · s_cf_ci_hi**  — quoted 3.55 vs committed 2.7833 ⚠  ·  `37_scale_factors_by_window.csv`
+- **2005_2025 / primary · s_coast** [δ(d)] — quoted 0.48 vs committed 0.4803  ·  `37_scale_factors_by_window.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
+- **2018_2025 / primary · c**  — quoted 273 vs committed 272.3 ⚠  ·  `37_scale_factors_by_window.csv`
+- **2018_2025 / with_broadleaf_covariate · s_bl**  — quoted -3.86 vs committed -3.8452 ⚠  ·  `37_scale_factors_by_window.csv`
+- **2018_2025 / primary · s_cf**  — quoted 2.01 vs committed 1.5832 ⚠  ·  `37_scale_factors_by_window.csv`
+- **2006_2012 / primary · c**  — quoted -520 vs committed -532.7 ⚠  ·  `37_scale_factors_by_window.csv`
 - **transect_coastal_end_spearman_raw**  — quoted -0.209 vs committed -0.208791  ·  `38_report_numbers.csv`
 - **transect_coastal_end_spearman_anchored**  — quoted -0.793 vs committed -0.793407  ·  `38_report_numbers.csv`
 - **2011_2025 / C1 (Lake Edge) · n_sig_ar**  — quoted 1.000 vs committed 0 ⚠  ·  `32_cluster_summary.csv`
 - **canonical / C4 (Main Forest) · amplification_mean**  — quoted 1.66 vs committed 1.66281  ·  `33_cluster_summary.csv`
-- **linear_capped · gamma_spring_modulation**  — quoted 0.309 vs committed 0.309  ·  `25_09_season_interaction_test.csv`
-- **exponential · gamma_spring_modulation**  — quoted 0.304 vs committed 0.304  ·  `25_09_season_interaction_test.csv`
-- **C4 (Main Forest) · observed_balanced_annual_mean_mm_yr_summer**  — quoted -6.51 vs committed -6.51229  ·  `25_08_spring_vs_summer_comparison.csv`
+- **linear_capped · gamma_spring_modulation**  — quoted 0.309 vs committed 1.061 ⚠  ·  `25_09_season_interaction_test.csv`
+- **exponential · gamma_spring_modulation**  — quoted 0.304 vs committed 1.101 ⚠  ·  `25_09_season_interaction_test.csv`
+- **C4 (Main Forest) · observed_balanced_annual_mean_mm_yr_summer**  — quoted -6.51 vs committed 21.9217 ⚠  ·  `25_08_spring_vs_summer_comparison.csv`
 - **msl5_min5_window_r**  — quoted 0.941 vs committed 0.940762  ·  `26_report_numbers.csv`
 - **C2 (Dune) · aic_optimal_datum_m**  — quoted 1.20 vs committed 1.2  ·  `03_18_datum_invariance.csv`
 - **C4 (Main Forest) · delta_AIC_datum_vs_optimum**  — quoted 0.733 vs committed 0.14406 ⚠  ·  `03_18_datum_invariance.csv`
@@ -1378,9 +1367,9 @@
 - **surplus_mean_modern_m_yr**  — quoted 0.237 vs committed 0.23668  ·  `39_report_numbers.csv`
 - **residual_mean_open**  — quoted -0.124 vs committed -0.124258  ·  `39_report_numbers.csv`
 - **ceh34 · baci_db3_pct**  — quoted -156 vs committed -162.122 ⚠  ·  `09b_01_individual_well_baci.csv`
-- **Headline_fit_delta_0**  — quoted −31.28 vs committed -31.28  ·  `25_report_numbers.csv`
+- **Headline_fit_delta_0**  — quoted −31.28 vs committed -33.24 ⚠  ·  `25_report_numbers.csv`
 - **winter2019_20_displacement_median_m**  — quoted 8.9 vs committed 8.94835  ·  `40_report_numbers.csv`
-- **Headline_fit_c**  — quoted −0.30 vs committed -0.3  ·  `25_report_numbers.csv`
+- **Headline_fit_c**  — quoted −0.30 vs committed 6.81 ⚠  ·  `25_report_numbers.csv`
 - **ewi_msl5_n_calibration**  — quoted 61 vs committed 60 ⚠  ·  `26_report_numbers.csv`
 - **BACI_min_detectable_step · CEH18 · CEH18 vs CEH4, 2023 re-scrape**  — quoted 80.2 vs committed 80.2415  ·  `09_scrape_report_numbers.csv`
 - **BACI_min_detectable_step · CEH21 · CEH21 vs CEH22, 2023 re-scrape**  — quoted 110.4 vs committed 110.415  ·  `09_scrape_report_numbers.csv`
@@ -1388,12 +1377,12 @@
 - **msl5_min5_window_n**  — quoted 619 vs committed 619  ·  `26_report_numbers.csv`
 - **scrape_offsite · peak_mm** [Δh] — quoted -29.6 vs committed -29.8 ⚠  ·  `37b_driver_footing.csv`  — _water-level change / amplitude_
 - **ANCOVA_Forest_Edge_coeff_cwb2_x_fell**  — quoted −8.39 vs committed -8.38544  ·  `10_consolidated_report_numbers.csv`
-- **forest_free_mam / linear_capped · delta_0_mm_yr**  — quoted −34.06 vs committed -34.06  ·  `25_01_panel_fit_parameters.csv`
-- **forest_free / linear_capped · delta_ref_mm_yr**  — quoted −26.38 vs committed -26.3784  ·  `25_01_panel_fit_parameters.csv`
-- **forest_free_mam / linear_capped · delta_ref_mm_yr**  — quoted −25.87 vs committed -25.8719  ·  `25_01_panel_fit_parameters.csv`
+- **forest_free_mam / linear_capped · delta_0_mm_yr**  — quoted −34.06 vs committed -41.13 ⚠  ·  `25_01_panel_fit_parameters.csv`
+- **forest_free / linear_capped · delta_ref_mm_yr**  — quoted −26.38 vs committed -16.1038 ⚠  ·  `25_01_panel_fit_parameters.csv`
+- **forest_free_mam / linear_capped · delta_ref_mm_yr**  — quoted −25.87 vs committed -18.6714 ⚠  ·  `25_01_panel_fit_parameters.csv`
 - **forest_free / 2005-03 / 2026-02 · c_mm_yr**  — quoted −0.30 vs committed -0.298936  ·  `25_12_window_sweep.csv`
 - **forest_free / 2014-02 / 2026-02 · c_mm_yr**  — quoted 23.96 vs committed 23.9644  ·  `25_12_window_sweep.csv`
-- **C2 (Dune) · mean_slope_long_mm_yr**  — quoted −11.5 vs committed -11.5025  ·  `25_10_record_length_composition.csv`
+- **C2 (Dune) · mean_slope_long_mm_yr**  — quoted −11.5 vs committed 3.26474 ⚠  ·  `25_10_record_length_composition.csv`
 - **ceh14 · ar1_phi** [φ] — quoted 0.33 vs committed 0.368648 ⚠  ·  `22_05_ssm_residual_autocorrelation.csv`  — _AR(1) residual autocorrelation (def. report8 §3.4)_
 - **forest_free / 2005-06 / 2026-02 · delta_0_mm_yr**  — quoted −31.35 vs committed -31.3507  ·  `25_12_window_sweep.csv`
 - **nw6 · pearson_r**  — quoted 0.85 vs committed 0.846843  ·  `39_01_hindcast_per_well.csv`
@@ -1404,11 +1393,11 @@
 - **alpha_phi_pearson_r**  — quoted −0.13 vs committed -0.130696  ·  `22_report_numbers.csv`
 - **ssm_resid_phi_mean**  — quoted −0.14 vs committed -0.135837  ·  `22_report_numbers.csv`
 - **WindowSweep_c_vs_farfield_observed_r**  — quoted 0.54 vs committed 0.536656  ·  `25_report_numbers.csv`
-- **coastal_spec_range_delta0_max** [δ₀] — quoted -28.6 vs committed -28.6123  ·  `25_report_numbers.csv`  — _coast-edge decline rate at zero distance (def. report8 §3.6)_
-- **ForestFree_exponential_c**  — quoted 2.01 vs committed 2.0144  ·  `25_report_numbers.csv`
-- **ForestFree_d0_disagreement_lincap_vs_exp**  — quoted 9.3 vs committed 9.30906  ·  `25_report_numbers.csv`
-- **DeltaAIC_lincap_vs_exp_full**  — quoted −5.1 vs committed -5.07226  ·  `25_report_numbers.csv`
-- **DeltaAIC_lincap_vs_exp_c3_only**  — quoted −9.9 vs committed -12.5935 ⚠  ·  `25_report_numbers.csv`
+- **coastal_spec_range_delta0_max** [δ₀] — quoted -28.6 vs committed -29.8916 ⚠  ·  `25_report_numbers.csv`  — _coast-edge decline rate at zero distance (def. report8 §3.6)_
+- **ForestFree_exponential_c**  — quoted 2.01 vs committed 6.79984 ⚠  ·  `25_report_numbers.csv`
+- **ForestFree_d0_disagreement_lincap_vs_exp**  — quoted 9.3 vs committed 46.1096 ⚠  ·  `25_report_numbers.csv`
+- **DeltaAIC_lincap_vs_exp_full**  — quoted −5.1 vs committed 7.62676 ⚠  ·  `25_report_numbers.csv`
+- **DeltaAIC_lincap_vs_exp_c3_only**  — quoted −9.9 vs committed 8.41616 ⚠  ·  `25_report_numbers.csv`
 - **WindowSweep_farfield_observed_full_window**  — quoted −6.35 vs committed -6.3512  ·  `25_report_numbers.csv`
 - **ridge_lag_test_n_wells_analysed**  — quoted 66 vs committed 66  ·  `23_report_numbers.csv`
 - **ridge_lag_mean_b11_C5**  — quoted 0.48 vs committed 0.5213 ⚠  ·  `23_report_numbers.csv`
@@ -1439,13 +1428,12 @@
 - **ANCOVA_Forest_Edge_scraping_step_se_hac**  — quoted 0.184 vs committed 0.183502  ·  `10_consolidated_report_numbers.csv`
 - **ANCOVA_Forest_Edge_R2** [R²] — quoted 0.455 vs committed 0.454687  ·  `10_consolidated_report_numbers.csv`  — _coefficient of determination_
 - **ANCOVA_Climate_Impact_R2** [R²] — quoted 0.189 vs committed 0.18876  ·  `10_consolidated_report_numbers.csv`  — _coefficient of determination_
-- **ANCOVA_Combined_Impact_coeff_coastal_x_time**  — quoted 1.13 vs committed 1.12901  ·  `10_consolidated_report_numbers.csv`
-- **ANCOVA_Combined_Impact_s_coast**  — quoted 1.13 vs committed 1.12901  ·  `10_consolidated_report_numbers.csv`
+- **ANCOVA_Combined_Impact_s_coast**  — quoted 1.13 vs committed -1.69767 ⚠  ·  `10_consolidated_report_numbers.csv`
 - **ANCOVA_Combined_Edge_scraping_step_p_hac**  — quoted 0.131 vs committed 0.130906  ·  `10_consolidated_report_numbers.csv`
 - **ancova_forest_impact_summer_nocwb_p**  — quoted 0.163 vs committed 0.163036  ·  `10_consolidated_report_numbers.csv`
 - **Sensitivity_lambda200_Forest_Impact_clearfell**  — quoted 0.108 vs committed 0.10823  ·  `10_consolidated_report_numbers.csv`
 - **Sensitivity_lambda500_Forest_Impact_clearfell**  — quoted 0.108 vs committed 0.10823  ·  `10_consolidated_report_numbers.csv`
-- **Canopy_era_Impact_early_step**  — quoted 0.152 vs committed 0.151528  ·  `10_consolidated_report_numbers.csv`
+- **Canopy_era_Impact_early_step**  — quoted 0.152 vs committed 0.120344 ⚠  ·  `10_consolidated_report_numbers.csv`
 - **CoeffShift_Network_mean_b1_after**  — quoted 2.58 vs committed 2.57554  ·  `10_consolidated_report_numbers.csv`
 - **synth_fe_r2_cal_min**  — quoted 0.994 vs committed 0.994378  ·  `10_consolidated_report_numbers.csv`
 - **ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_p_hac**  — quoted 0.104 vs committed 0.103551  ·  `10_consolidated_report_numbers.csv`
@@ -1468,11 +1456,11 @@
 - **scrape_sy_c3_median**  — quoted 0.2982 vs committed 0.351372 ⚠  ·  `20_scrape_report_numbers.csv`
 - **ridge_lag_mean_peak_lag_C4**  — quoted 3.67 vs committed 4 ⚠  ·  `23_report_numbers.csv`
 - **ridge_lag_mean_peak_lag_C2C3**  — quoted 2.00 vs committed 2  ·  `23_report_numbers.csv`
-- **Canopy_controlled_delta_0**  — quoted -32.26 vs committed -32.2594  ·  `25_report_numbers.csv`
-- **delta_ref_well_basis_se_mm_yr**  — quoted 3.49 vs committed 3.4941  ·  `25_report_numbers.csv`
-- **delta_ref_well_basis_ci_lo_mm_yr**  — quoted -33.23 vs committed -33.2269  ·  `25_report_numbers.csv`
-- **delta_ref_well_basis_ci_hi_mm_yr**  — quoted -19.53 vs committed -19.53  ·  `25_report_numbers.csv`
-- **c_far_well_basis_ci_lo_mm_yr**  — quoted -3.15 vs committed -3.15479  ·  `25_report_numbers.csv`
+- **Canopy_controlled_delta_0**  — quoted -32.26 vs committed -32.7153 ⚠  ·  `25_report_numbers.csv`
+- **delta_ref_well_basis_se_mm_yr**  — quoted 3.49 vs committed 3.46018 ⚠  ·  `25_report_numbers.csv`
+- **delta_ref_well_basis_ci_lo_mm_yr**  — quoted -33.23 vs committed -22.8857 ⚠  ·  `25_report_numbers.csv`
+- **delta_ref_well_basis_ci_hi_mm_yr**  — quoted -19.53 vs committed -9.32181 ⚠  ·  `25_report_numbers.csv`
+- **c_far_well_basis_ci_lo_mm_yr**  — quoted -3.15 vs committed 5.52047 ⚠  ·  `25_report_numbers.csv`
 - **msl5_early_nwells_c4_max**  — quoted 2.00 vs committed 2  ·  `26_report_numbers.csv`
 - **msl9_handbook_c3_n_wells**  — quoted 11.00 vs committed 9 ⚠  ·  `26_report_numbers.csv`
 - **msl9_handbook_c4_n_wells**  — quoted 2.00 vs committed 2  ·  `26_report_numbers.csv`
@@ -1482,9 +1470,9 @@
 - **msl9_window_change_c4_n_negative**  — quoted 11.00 vs committed 11  ·  `34_report_numbers.csv`
 - **canopy_ratio_restock_conifer_full_leaf_median**  — quoted 1.177 vs committed 1.17717  ·  `41_report_numbers.csv`
 - **slack_floor_wells_within_reach_C1**  — quoted 1.000 vs committed 0 ⚠  ·  `44_report_numbers.csv`
-- **slack_floor_excess_min_median_C3_m**  — quoted 0.108 vs committed 0.1275 ⚠  ·  `44_report_numbers.csv`
+- **slack_floor_excess_min_median_C3_m**  — quoted 0.108 vs committed 0.125 ⚠  ·  `44_report_numbers.csv`
 - **forest_floor_n_clearfell_2017**  — quoted 1.00 vs committed 1  ·  `44_report_numbers.csv`
-- **forest_floor_felled_vs_canopy_mw_p**  — quoted 0.368 vs committed 0.367677  ·  `44_report_numbers.csv`
+- **forest_floor_felled_vs_canopy_mw_p**  — quoted 0.368 vs committed 0.460606 ⚠  ·  `44_report_numbers.csv`
 - **modelab_nse_fwd_share_B_better_C1**  — quoted 1.000 vs committed 1  ·  `48_report_numbers.csv`
 - **modelab_nse_rev_share_B_better_C1**  — quoted 1.000 vs committed 1  ·  `48_report_numbers.csv`
 - **modelab_nse_fwd_A_median_C4**  — quoted 0.211 vs committed 0.201036 ⚠  ·  `48_report_numbers.csv`
@@ -1582,19 +1570,19 @@
 - **C4 (Main Forest) · R2_at_optimum**  — quoted 0.733 vs committed 0.730455 ⚠  ·  `03_18_datum_invariance.csv`
 - **C4 (Main Forest) · R2_at_datum**  — quoted 0.733 vs committed 0.730254 ⚠  ·  `03_18_datum_invariance.csv`
 - **C1 · median_ModelB_NSE**  — quoted 0.878 vs committed 0.87774  ·  `08_cluster_nse_medians.csv`
-- **WMC3-Forest5 / fixed_s25 / 2021-01..2026-02 · p**  — quoted 0.108 vs committed 0.108171  ·  `10a_13_era_split.csv`
+- **WMC3-Forest5 / fixed_s25 / 2021-01..2026-02 · p**  — quoted 0.108 vs committed 0.123324 ⚠  ·  `10a_13_era_split.csv`
 - **(CEH32+CEH33)-(CEH34+CEH2) / fixed_s25 / 2017-12..2020-12 · p**  — quoted 0.139 vs committed 0.138875  ·  `10a_13_era_split.csv`
 - **(CEH32+CEH33)-(CEH34+CEH2) / none / 2017-12..2020-12 · p**  — quoted 0.139 vs committed 0.138875  ·  `10a_13_era_split.csv`
 - **WMC2 / Climate Ctrl / Climate · Pre_mean_gap_m**  — quoted 0.104 vs committed 0.1038  ·  `10d_02_summer_minima_shifts.csv`
 - **Forest / Coastal Ctrl · Clearfell_SE_m**  — quoted 0.108 vs committed 0.1079  ·  `10d_08_spring_mixed_model_results.csv`
-- **full / exponential · delta_ref_se**  — quoted 1.74 vs committed 1.73667  ·  `25_01_panel_fit_parameters.csv`
-- **forest_free / exponential · delta_0_mm_yr**  — quoted -40.59 vs committed -40.59  ·  `25_01_panel_fit_parameters.csv`
-- **forest_free / exponential · c_mm_yr**  — quoted 2.01 vs committed 2.01  ·  `25_01_panel_fit_parameters.csv`
-- **c3_only / linear_capped_cfix · delta_ref_mm_yr**  — quoted -24.42 vs committed -24.9783 ⚠  ·  `25_01_panel_fit_parameters.csv`
-- **c3_only / exponential_cfix · c_mm_yr**  — quoted 2.01 vs committed 2.01  ·  `25_01_panel_fit_parameters.csv`
-- **full_canopy / linear_capped · delta_0_mm_yr**  — quoted -32.26 vs committed -32.26  ·  `25_01_panel_fit_parameters.csv`
-- **forest_free_mam / linear_capped · delta_0_se**  — quoted 3.72 vs committed 3.72  ·  `25_01_panel_fit_parameters.csv`
-- **C4 (Main Forest) · coastal_gradient_mm_yr**  — quoted -4.82 vs committed -4.82091  ·  `25_03_cluster_partition.csv`
+- **full / exponential · delta_ref_se**  — quoted 1.74 vs committed 2.77592 ⚠  ·  `25_01_panel_fit_parameters.csv`
+- **forest_free / exponential · delta_0_mm_yr**  — quoted -40.59 vs committed -79.35 ⚠  ·  `25_01_panel_fit_parameters.csv`
+- **forest_free / exponential · c_mm_yr**  — quoted 2.01 vs committed 6.8 ⚠  ·  `25_01_panel_fit_parameters.csv`
+- **c3_only / linear_capped_cfix · delta_ref_mm_yr**  — quoted -24.42 vs committed -16.4769 ⚠  ·  `25_01_panel_fit_parameters.csv`
+- **c3_only / exponential_cfix · c_mm_yr**  — quoted 2.01 vs committed 6.8 ⚠  ·  `25_01_panel_fit_parameters.csv`
+- **full_canopy / linear_capped · delta_0_mm_yr**  — quoted -32.26 vs committed -32.72 ⚠  ·  `25_01_panel_fit_parameters.csv`
+- **forest_free_mam / linear_capped · delta_0_se**  — quoted 3.72 vs committed 6.43 ⚠  ·  `25_01_panel_fit_parameters.csv`
+- **C4 (Main Forest) · coastal_gradient_mm_yr**  — quoted -4.82 vs committed -0.0224776 ⚠  ·  `25_03_cluster_partition.csv`
 - **ceh24 · p_ar_2011_2025** [p] — quoted 0.744 vs committed 0.744381  ·  `32_differential_movement_per_well.csv`  — _significance probability_
 - **ceh31 · p_ar_2005_2025** [p] — quoted 0.237 vs committed 0.237284  ·  `32_differential_movement_per_well.csv`  — _significance probability_
 - **fe2 · p_ar_2005_2025** [p] — quoted 0.189 vs committed 0.188671  ·  `32_differential_movement_per_well.csv`  — _significance probability_
@@ -1602,9 +1590,9 @@
 - **felling_experiment / 2012-05-26 / aerial26-5-2012.png · ratio_to_conifer**  — quoted 1.10 vs committed 1.09927  ·  `41_01_canopy_index.csv`
 - **clearfell / 2017-04-22 / aerial22-4-2017.png · index**  — quoted 1.243 vs committed 1.24317  ·  `41_01_canopy_index.csv`
 - **felling_experiment / 2018-07-08 / aerial8-7-2018.png · ratio_to_conifer**  — quoted 0.123 vs committed 0.122955  ·  `41_01_canopy_index.csv`
-- **linear_capped · gamma_t**  — quoted 5.16 vs committed 5.16  ·  `25_09_season_interaction_test.csv`
-- **exponential · gamma_t**  — quoted 5.15 vs committed 5.15  ·  `25_09_season_interaction_test.csv`
-- **C4 (Main Forest) · coastal_gradient_mm_yr_spring**  — quoted -4.82 vs committed -4.82091  ·  `25_08_spring_vs_summer_comparison.csv`
+- **linear_capped · gamma_t**  — quoted 5.16 vs committed 5.81 ⚠  ·  `25_09_season_interaction_test.csv`
+- **exponential · gamma_t**  — quoted 5.15 vs committed 5.73 ⚠  ·  `25_09_season_interaction_test.csv`
+- **C4 (Main Forest) · coastal_gradient_mm_yr_spring**  — quoted -4.82 vs committed -0.0224776 ⚠  ·  `25_08_spring_vs_summer_comparison.csv`
 - **recent / C4 (Main Forest) · n_wells**  — quoted 11.00 vs committed 12 ⚠  ·  `33_cluster_summary.csv`
 - **C2 (Dune) · R2** [R²] — quoted 0.745 vs committed 0.819446 ⚠  ·  `03_03_cluster_mechanistic_coefficients.csv`  — _coefficient of determination_
 - **C2 (Dune) · R2** [R²] — quoted 0.789 vs committed 0.819446 ⚠  ·  `03_03_cluster_mechanistic_coefficients.csv`  — _coefficient of determination_
@@ -1616,12 +1604,12 @@
 - **C2 (Dune) · p_value** [p] — quoted 0.585 vs committed 0.974469 ⚠  ·  `24b_02_peak_winter_minus_summer.csv`  — _significance probability_
 - **C1 (Lake Edge) / False · Sy_event_Q75** [S_y] — quoted 0.258 vs committed 0.261099 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
 - **C1 (Lake Edge) / False · Sy_rapid_CI_lo** [S_y] — quoted 0.101 vs committed 0.0995 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
+- **C2 (Dune) / False · Sy_event_Q75** [S_y] — quoted 0.341 vs committed 0.343731 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
 - **C2 (Dune) / False · Sy_rapid_CI_lo** [S_y] — quoted 0.213 vs committed 0.134817 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
 - **C4 (Main Forest) (corrected) / True · Sy_event_Q75** [S_y] — quoted 0.337 vs committed 0.342463 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
 - **Forest / Impact · Clearfell_step_m**  — quoted 0.108 vs committed 0.10823  ·  `10a_01_ancova_comparison_table.csv`
-- **Combined / Impact · s_coast** [δ(d)] — quoted 1.13 vs committed 1.12901  ·  `10a_09_coastal_scale_factor.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
-- **Forest / Impact · clearfell_step_free_m**  — quoted 0.108 vs committed 0.10823  ·  `10a_10_coastal_fixed1_sensitivity.csv`
-- **Combined / Impact · s_coast_fitted** [δ(d)] — quoted 1.13 vs committed 1.12901  ·  `10a_10_coastal_fixed1_sensitivity.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
+- **Combined / Impact · s_coast** [δ(d)] — quoted 1.13 vs committed -1.69767 ⚠  ·  `10a_09_coastal_scale_factor.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
+- **Combined / Impact · s_coast_fitted** [δ(d)] — quoted 1.13 vs committed -1.69767 ⚠  ·  `10a_10_coastal_fixed1_sensitivity.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
 - **C2 (Dune) / full_record · R2** [R²] — quoted 0.789 vs committed 0.819446 ⚠  ·  `03_14_centroid_window_sensitivity.csv`  — _coefficient of determination_
 - **forest_free / 2005-03 / 2026-02 · far_field_observed_mm_yr**  — quoted -6.35 vs committed -6.3512  ·  `25_12_window_sweep.csv`
 - **forest_free / 2005-04 / 2026-02 · far_field_observed_mm_yr**  — quoted -6.35 vs committed -6.3512  ·  `25_12_window_sweep.csv`
@@ -1633,8 +1621,8 @@
 - **forest_free / 2005-10 / 2026-02 · far_field_observed_mm_yr**  — quoted -6.35 vs committed -6.3512  ·  `25_12_window_sweep.csv`
 - **forest_free / 2005-11 / 2026-02 · far_field_observed_mm_yr**  — quoted -6.35 vs committed -6.3512  ·  `25_12_window_sweep.csv`
 - **forest_free / 2005-12 / 2026-02 · far_field_observed_mm_yr**  — quoted -6.35 vs committed -6.3512  ·  `25_12_window_sweep.csv`
-- **forest_free_linear_capped / cumulative_water_balance · delta_0_mm_yr**  — quoted -31.28 vs committed -31.2787  ·  `25_15_covariate_specification_range.csv`
-- **C2 (Dune) · n_years_min**  — quoted 11.00 vs committed 11  ·  `25_10_record_length_composition.csv`
+- **forest_free_linear_capped / cumulative_water_balance · delta_0_mm_yr**  — quoted -31.28 vs committed -33.2382 ⚠  ·  `25_15_covariate_specification_range.csv`
+- **C2 (Dune) · n_years_min**  — quoted 11.00 vs committed 10 ⚠  ·  `25_10_record_length_composition.csv`
 - **D5 · R2** [R²] — quoted 0.770 vs committed 0.770077  ·  `22_model_b_fits.csv`  — _coefficient of determination_
 - **D44 · R2** [R²] — quoted 0.745 vs committed 0.745094  ·  `22_model_b_fits.csv`  — _coefficient of determination_
 - **ceh4 · Delta**  — quoted 0.0144 vs committed 0.0259 ⚠  ·  `06_pear_membership_audit_sitewide.csv`
@@ -1644,17 +1632,15 @@
 - **nw8 · r_C2**  — quoted 0.825 vs committed 0.8967 ⚠  ·  `06_pear_membership_audit_sitewide.csv`
 - **ceh3 · Delta**  — quoted 0.183 vs committed 0.0315 ⚠  ·  `06_pear_membership_audit_sitewide.csv`
 - **ceh8 · r_C4**  — quoted 0.822 vs committed 0.8106 ⚠  ·  `06_pear_membership_audit_sitewide.csv`
-- **beta_1_recharge · strongest_unique_delta_R2** [R²] — quoted 0.189 vs committed 0.0730414 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
-- **beta_1_recharge · strongest_unique_delta_R2** [R²] — quoted 0.203 vs committed 0.0730414 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
-- **beta_2_atmospheric_draw · strongest_unique_delta_R2** [R²] — quoted 0.361 vs committed 0.347197 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
-- **beta_2_atmospheric_draw · strongest_unique_delta_R2** [R²] — quoted 0.169 vs committed 0.347197 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
-- **beta_2_atmospheric_draw · strongest_unique_delta_R2** [R²] — quoted 0.211 vs committed 0.347197 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
-- **beta_3_drainage · full_adj_R2** [R²] — quoted 0.585 vs committed 0.0118002 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
-- **beta_3_drainage · full_adj_R2** [R²] — quoted 0.370 vs committed 0.0118002 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
-- **summer_min_depth_m · full_R2** [R²] — quoted 0.994 vs committed 0.991491 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
-- **seasonal_amplitude_m · full_R2** [R²] — quoted 0.806 vs committed 0.815732 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
-- **seasonal_amplitude_m · full_adj_R2** [R²] — quoted 0.741 vs committed 0.731973 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
-- **seasonal_amplitude_m · strongest_unique_delta_R2** [R²] — quoted 0.127 vs committed 0.0514383 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
+- **beta_1_recharge · strongest_unique_delta_R2** [R²] — quoted 0.189 vs committed 0.0718598 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
+- **beta_2_atmospheric_draw · strongest_unique_delta_R2** [R²] — quoted 0.361 vs committed 0.284409 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
+- **beta_2_atmospheric_draw · strongest_unique_delta_R2** [R²] — quoted 0.169 vs committed 0.284409 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
+- **beta_2_atmospheric_draw · strongest_unique_delta_R2** [R²] — quoted 0.211 vs committed 0.284409 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
+- **beta_3_drainage · full_adj_R2** [R²] — quoted 0.585 vs committed 0.0183312 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
+- **beta_3_drainage · full_adj_R2** [R²] — quoted 0.365 vs committed 0.0183312 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
+- **summer_min_depth_m · full_R2** [R²] — quoted 0.994 vs committed 0.991518 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
+- **seasonal_amplitude_m · full_adj_R2** [R²] — quoted 0.741 vs committed 0.728956 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
+- **seasonal_amplitude_m · strongest_unique_delta_R2** [R²] — quoted 0.127 vs committed 0.0493121 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
 - **C2 (Dune) / full_record · beta_2_atmospheric_draw** [β₂] — quoted 2.62 vs committed 2.60116 ⚠  ·  `03_14_centroid_window_sensitivity.csv`  — _atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **C4 (Main Forest) (corrected) / True · Sy_event_median_unclipped** [S_y] — quoted 0.308 vs committed 0.310029 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
 - **C4 / 0.0 · open_dune_max**  — quoted 0.312 vs committed 0.355942 ⚠  ·  `17_wtf_06_interception_sweep.csv`
@@ -1710,9 +1696,9 @@
 - **MSL5 · rmse_ebf**  — quoted 0.337 vs committed 0.336579  ·  `26_ebf_prediction_summary.csv`
 - **dry / nw1 · error_m**  — quoted 0.183 vs committed 0.182975  ·  `01b_02_loo_per_well.csv`
 - **dry / nw9 · error_m**  — quoted 0.120 vs committed 0.120262  ·  `01b_02_loo_per_well.csv`
-- **forest_free / exponential · c_se**  — quoted 1.11 vs committed 1.11  ·  `25_01_panel_fit_parameters.csv`
-- **full_mam / linear_capped · c_se**  — quoted 1.07 vs committed 1.07  ·  `25_01_panel_fit_parameters.csv`
-- **full_mam / exponential · c_se**  — quoted 2.32 vs committed 2.32  ·  `25_01_panel_fit_parameters.csv`
+- **forest_free / exponential · c_se**  — quoted 1.11 vs committed 0.57 ⚠  ·  `25_01_panel_fit_parameters.csv`
+- **full_mam / linear_capped · c_se**  — quoted 1.07 vs committed 1.06 ⚠  ·  `25_01_panel_fit_parameters.csv`
+- **full_mam / exponential · c_se**  — quoted 2.32 vs committed 1.09 ⚠  ·  `25_01_panel_fit_parameters.csv`
 - **C1_median_SSM_NSE**  — quoted 0.878 vs committed 0.87774  ·  `08_report_numbers.csv`
 - **scrape_propagation_near_n_positive**  — quoted 1.000 vs committed 0 ⚠  ·  `09b_report_numbers.csv`
 - **CoeffShift_CEH31_b3_before**  — quoted 0.105 vs committed 0.105  ·  `10_consolidated_report_numbers.csv`
@@ -1797,10 +1783,11 @@
 - **C1 (Lake Edge) / False · Sy_OLS_winter** [S_y] — quoted 0.236 vs committed 0.225357 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
 - **C1 (Lake Edge) / False · Sy_OLS_R2** [S_y] — quoted 0.878 vs committed 0.877747  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
 - **C2 (Dune) / False · Sy_OLS_R2** [S_y] — quoted 0.888 vs committed 0.910881 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
+- **Forest / Edge · s_coast_se** [δ(d)] — quoted 0.365 vs committed 2.15577 ⚠  ·  `10a_09_coastal_scale_factor.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
 - **C1 (Lake Edge) · Drainage_B_m_month**  — quoted 0.105 vs committed 0.107632 ⚠  ·  `16_water_bal_table.csv`
 - **C4 (forest uphill) · baci_db3_pct_model_a**  — quoted 7.79 vs committed 9.2994 ⚠  ·  `09b_02_centroid_summaries.csv`
-- **beta_3_drainage · strongest_unique_delta_R2** [R²] — quoted 0.256 vs committed 0.243583 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
-- **beta_3_drainage · strongest_unique_delta_R2** [R²] — quoted 0.237 vs committed 0.243583 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
+- **beta_3_drainage · strongest_unique_delta_R2** [R²] — quoted 0.256 vs committed 0.248073 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
+- **beta_3_drainage · strongest_unique_delta_R2** [R²] — quoted 0.237 vs committed 0.248073 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
 - **C1 (Lake Edge) / full_record · beta_1_recharge** [β₁] — quoted 3.72 vs committed 3.77655 ⚠  ·  `03_14_centroid_window_sensitivity.csv`  — _recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **C2 (Dune) / full_record · beta_3_drainage** [β₃] — quoted 0.167 vs committed 0.175881 ⚠  ·  `03_14_centroid_window_sensitivity.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **C2 (Dune) / comparison_window · beta_3_drainage** [β₃] — quoted 0.167 vs committed 0.16653  ·  `03_14_centroid_window_sensitivity.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
@@ -1844,19 +1831,14 @@
 - **D8 · TLM_NSE**  — quoted 0.315 vs committed 0.315378  ·  `08_perwell_nse.csv`
 - **WMC4 · TLM_NSE**  — quoted 0.347 vs committed 0.34681  ·  `08_perwell_nse.csv`
 - **ceh4 · model_R2** [R²] — quoted 0.825 vs committed 0.824885  ·  `29_within_c3_variance.csv`  — _coefficient of determination_
-- **c3_only / exponential_cfix · delta_0_se**  — quoted 3.330 vs committed 3.08 ⚠  ·  `25_01_panel_fit_parameters.csv`
+- **c3_only / exponential_cfix · delta_0_se**  — quoted 3.330 vs committed 25.6 ⚠  ·  `25_01_panel_fit_parameters.csv`
 - **d38 · se**  — quoted 0.124 vs committed 0.12422  ·  `35_per_well_amplification.csv`
 - **β₁_recharge · C4_min**  — quoted 1.66 vs committed 1.661  ·  `10c_forest_zone_cluster_summary.csv`
 - **β₁_recharge · C5_sd**  — quoted 0.337 vs committed 0.337  ·  `10c_forest_zone_cluster_summary.csv`
-- **2018_2025 / with_broadleaf_covariate · s_bl_ci_lo**  — quoted -6.84 vs committed -6.8259 ⚠  ·  `37_scale_factors_by_window.csv`
-- **beta_1_recharge · full_R2** [R²] — quoted 0.770 vs committed 0.778083 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
-- **beta_1_recharge · full_adj_R2** [R²] — quoted 0.694 vs committed 0.677211 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
-- **beta_2_atmospheric_draw · full_R2** [R²] — quoted 0.759 vs committed 0.791403 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
-- **beta_2_atmospheric_draw · full_adj_R2** [R²] — quoted 0.678 vs committed 0.696586 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
-- **beta_3_drainage · full_R2** [R²] — quoted 0.527 vs committed 0.320613 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
-- **recession_time_months · full_R2** [R²] — quoted 0.471 vs committed 0.395652 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
-- **recession_time_months · full_adj_R2** [R²] — quoted 0.294 vs committed 0.120949 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
-- **recession_time_months · strongest_unique_delta_R2** [R²] — quoted 0.246 vs committed 0.286937 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
+- **2018_2025 / with_broadleaf_covariate · s_bl_ci_lo**  — quoted -6.84 vs committed -6.8073 ⚠  ·  `37_scale_factors_by_window.csv`
+- **beta_1_recharge · full_R2** [R²] — quoted 0.770 vs committed 0.776538 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
+- **beta_3_drainage · full_R2** [R²] — quoted 0.527 vs committed 0.325103 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
+- **recession_time_months · strongest_unique_delta_R2** [R²] — quoted 0.246 vs committed 0.255702 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
 - **5 · beta_1_recharge_max** [β₁] — quoted 2.57 vs committed 2.56511  ·  `07_coeff_05_cluster_ranges.csv`  — _recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **t41c / ukcp18_2080s / winter / level_sustained_model_a · dh_m**  — quoted -0.315 vs committed -0.315242  ·  `19_scenario_perwell_model_a.csv`
 - **ukcp18_2080s / msl5 / level_sustained_model_a / C5 · dh_mean_m** [Δh] — quoted -0.315 vs committed -0.314834  ·  `19_scenario_summary_model_a.csv`  — _water-level change / amplitude_
@@ -2444,26 +2426,22 @@
 - **nw4b · abs_diff_m**  — quoted 0.174 vs committed 0.173861  ·  `01_dist_coast_validation.csv`
 - **well / C2 (Dune) / D9 · alpha_B**  — quoted 0.279 vs committed 0.210172 ⚠  ·  `03_16_model_b_persistence.csv`
 - **NW6 / Climate Ctrl / Climate · Pre_mean_gap_m**  — quoted 0.259 vs committed 0.259  ·  `10d_02_summer_minima_shifts.csv`
-- **forest_free / linear_capped · delta_0_se**  — quoted 1.97 vs committed 1.97  ·  `25_01_panel_fit_parameters.csv`
-- **C1 (Lake Edge) / 2025 · MSL5_m_bg_mean**  — quoted -0.133 vs committed -0.118476 ⚠  ·  `26_msl_5yr_per_cluster.csv`
+- **forest_free / linear_capped · delta_0_se**  — quoted 1.97 vs committed 3.56 ⚠  ·  `25_01_panel_fit_parameters.csv`
 - **C4 (Main Forest) / 0 · R2** [R²] — quoted 0.733 vs committed 0.730448 ⚠  ·  `03_04_lag_diagnostic.csv`  — _coefficient of determination_
 - **pet_calendar_undefined_n_months**  — quoted 2.00 vs committed 2  ·  `01_report_numbers.csv`
 - **BACI_step_below_floor · CEH21 · CEH21 vs CEH22, 2023 re-scrape**  — quoted 1.00 vs committed 1  ·  `09_scrape_report_numbers.csv`
 - **BACI_step_below_floor · CEH18 · CEH18 vs CEH4, 2023 re-scrape**  — quoted 1.00 vs committed 1  ·  `09_scrape_report_numbers.csv`
 - **Scraping_distance_weight · CEH30**  — quoted 0.214 vs committed 0.213923  ·  `10_consolidated_report_numbers.csv`
-- **4 / C1 (Lake Edge) · MSL5_current_m_bg**  — quoted -0.133 vs committed -0.118476 ⚠  ·  `26_curreli_min_cluster_threshold_summary.csv`
-- **5 / C1 (Lake Edge) · MSL5_current_m_bg**  — quoted -0.133 vs committed -0.118476 ⚠  ·  `26_curreli_min_cluster_threshold_summary.csv`
 - **ceh16 · p_ar_2011_2025** [p] — quoted 0.194 vs committed 0.194708 ⚠  ·  `32_differential_movement_per_well.csv`  — _significance probability_
 - **ceh16 · p_ar_2011_2025** [p] — quoted 0.195 vs committed 0.194708  ·  `32_differential_movement_per_well.csv`  — _significance probability_
 - **ceh20 · p_ar_2011_2025** [p] — quoted 0.128 vs committed 0.127997  ·  `32_differential_movement_per_well.csv`  — _significance probability_
 - **nw10 · wet_m**  — quoted -0.117 vs committed -0.269167  ·  `33_envelope_per_well.csv`
 - **ceh14 · wet_m**  — quoted 0.170 vs committed -0.0841667  ·  `33_envelope_per_well.csv`
 - **fe2 · se**  — quoted 0.143 vs committed 0.143109  ·  `35_per_well_amplification.csv`
-- **linear_capped · gamma_spring_modulation**  — quoted 0.323 vs committed 0.309 ⚠  ·  `25_09_season_interaction_test.csv`
-- **linear_capped · gamma_spring_modulation**  — quoted 0.309 vs committed 0.309  ·  `25_09_season_interaction_test.csv`
-- **exponential · gamma_spring_modulation**  — quoted 0.323 vs committed 0.304 ⚠  ·  `25_09_season_interaction_test.csv`
-- **exponential · gamma_spring_modulation**  — quoted 0.304 vs committed 0.304  ·  `25_09_season_interaction_test.csv`
-- **C1 (Lake Edge) · MSL5_m_bg_mean**  — quoted -0.133 vs committed -0.118476 ⚠  ·  `26_msl5_vs_min5_per_cluster.csv`
+- **linear_capped · gamma_spring_modulation**  — quoted 0.323 vs committed 1.061 ⚠  ·  `25_09_season_interaction_test.csv`
+- **linear_capped · gamma_spring_modulation**  — quoted 0.309 vs committed 1.061 ⚠  ·  `25_09_season_interaction_test.csv`
+- **exponential · gamma_spring_modulation**  — quoted 0.323 vs committed 1.101 ⚠  ·  `25_09_season_interaction_test.csv`
+- **exponential · gamma_spring_modulation**  — quoted 0.304 vs committed 1.101 ⚠  ·  `25_09_season_interaction_test.csv`
 - **C2 (Dune) · aic_optimal_datum_m**  — quoted 1.20 vs committed 1.2  ·  `03_18_datum_invariance.csv`
 - **C4 (Main Forest) · delta_AIC_datum_vs_optimum**  — quoted 0.733 vs committed 0.14406 ⚠  ·  `03_18_datum_invariance.csv`
 - **Eastern_Block · p_value_P_winter** [p] — quoted 0.0109 vs committed 0.0109233  ·  `11_forecast_winter_transfer_functions.csv`  — _significance probability_
@@ -2471,6 +2449,7 @@
 - **c3_n_moves_to_c2_forest_free**  — quoted 2.00 vs committed 0 ⚠  ·  `28_report_numbers.csv`
 - **abs_climate_trend_cluster_mean · C2 (Dune) · 2005-2025**  — quoted 0.242 vs committed 0.242492  ·  `36_report_numbers.csv`
 - **mca_label_n · C2/C3/C4**  — quoted 1.00 vs committed 4 ⚠  ·  `05_report_numbers.csv`
+- **C3_median_dNSE**  — quoted 0.311 vs committed 0.346765 ⚠  ·  `08_report_numbers.csv`
 - **ANCOVA_Forest_Impact_scraping_step_se_hac**  — quoted 0.135 vs committed 0.134823  ·  `10_consolidated_report_numbers.csv`
 - **Sensitivity_lambda200_Forest_Impact_clearfell**  — quoted 0.108 vs committed 0.10823  ·  `10_consolidated_report_numbers.csv`
 - **Sensitivity_lambda500_Forest_Impact_clearfell**  — quoted 0.108 vs committed 0.10823  ·  `10_consolidated_report_numbers.csv`
@@ -2508,7 +2487,7 @@
 - **msl5_gap_c4_c5_m**  — quoted 0.369 vs committed 0.342882 ⚠  ·  `26_report_numbers.csv`
 - **msl9_handbook_c4_n_wells**  — quoted 2.00 vs committed 2  ·  `26_report_numbers.csv`
 - **msl9_latest_c1_m**  — quoted -0.159 vs committed -0.134182 ⚠  ·  `26_report_numbers.csv`
-- **ranwell_sites_within_coastal_reach**  — quoted 2.00 vs committed 2  ·  `44_report_numbers.csv`
+- **ranwell_sites_within_coastal_reach**  — quoted 2.00 vs committed 0 ⚠  ·  `44_report_numbers.csv`
 - **slack_floor_depth_spring_median_C2_m**  — quoted 0.190 vs committed 0.19  ·  `44_report_numbers.csv`
 - **oos_C_wet_floor_median_ratio**  — quoted 0.955 vs committed 0.955233  ·  `45_report_numbers.csv`
 - **modelab_nse_fwd_share_B_better_C2**  — quoted 1.00 vs committed 1  ·  `48_report_numbers.csv`
@@ -2591,6 +2570,7 @@
 - **nw1 · beta_3_drainage** [β₃] — quoted 0.1261 vs committed 0.126128  ·  `07_coeff_maps_data.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **ceh11 · beta_3_drainage** [β₃] — quoted 0.0925 vs committed 0.249466 ⚠  ·  `07_coeff_maps_data.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **ceh11 · beta_3_drainage** [β₃] — quoted 0.2495 vs committed 0.249466  ·  `07_coeff_maps_data.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
+- **C3 · median_dNSE**  — quoted 0.311 vs committed 0.346765 ⚠  ·  `08_cluster_nse_medians.csv`
 - **CEH4 / 2014 · Climate_ctrl_centroid_m**  — quoted -1.12 vs committed -1.12  ·  `09c_01_summer_minima.csv`
 - **CEH4 / 2020 · Climate_ctrl_centroid_m**  — quoted -1.15 vs committed -1.146  ·  `09c_01_summer_minima.csv`
 - **(CEH32+CEH33)-(CEH34+CEH2) / free_per_era / 2017-12..2020-12 · p**  — quoted 0.132 vs committed 0.13208  ·  `10a_13_era_split.csv`
@@ -2602,16 +2582,19 @@
 - **C2 (Dune) · Lo_drain_frac**  — quoted 0.348 vs committed 0.4583 ⚠  ·  `16_water_bal_rec_table.csv`
 - **wmc1 · MSL5_bg_2017_m**  — quoted -0.235 vs committed -0.234667  ·  `20_msl5_change_perwell.csv`
 - **ceh1 · summer_min_depth_m**  — quoted 1.10 vs committed 1.103  ·  `29_within_c3_variance.csv`
-- **forest_free_mam / linear_capped · delta_0_se**  — quoted 3.72 vs committed 3.72  ·  `25_01_panel_fit_parameters.csv`
-- **C2 (Dune) · far_field_offset_mm_yr**  — quoted -0.299 vs committed -0.298936  ·  `25_03_cluster_partition.csv`
-- **ceh10 · d_delta_0_mm_yr**  — quoted -0.165 vs committed -0.164935  ·  `25_16_delta0_leave_one_out.csv`
+- **forest_free_mam / linear_capped · delta_0_se**  — quoted 3.72 vs committed 6.43 ⚠  ·  `25_01_panel_fit_parameters.csv`
+- **C2 (Dune) · far_field_offset_mm_yr**  — quoted -0.299 vs committed 6.80785 ⚠  ·  `25_03_cluster_partition.csv`
+- **ceh10 · d_delta_0_mm_yr**  — quoted -0.165 vs committed 0.0794105 ⚠  ·  `25_16_delta0_leave_one_out.csv`
 - **all / C2 (Dune) · rho_lag1_mean**  — quoted -0.118 vs committed -0.118333  ·  `26_index_precision_by_cluster.csv`
 - **all / C4 (Main Forest) · n_wells_with_springs**  — quoted 7.00 vs committed 7  ·  `26_index_precision_by_cluster.csv`
 - **reference / C4 (Main Forest) · n_wells_with_springs**  — quoted 7.00 vs committed 7  ·  `26_index_precision_by_cluster.csv`
+- **4 / C1 (Lake Edge) · MSL5_current_m_bg**  — quoted -0.133 vs committed -0.118476 ⚠  ·  `26_curreli_min_cluster_threshold_summary.csv`
+- **5 / C1 (Lake Edge) · MSL5_current_m_bg**  — quoted -0.133 vs committed -0.118476 ⚠  ·  `26_curreli_min_cluster_threshold_summary.csv`
 - **C1 (Lake Edge) / 2014 · MSL5_m_bg_median**  — quoted -0.235 vs committed -0.214944 ⚠  ·  `26_msl_5yr_per_cluster.csv`
 - **C1 (Lake Edge) / 2015 · MSL5_m_bg_median**  — quoted -0.269 vs committed -0.26861  ·  `26_msl_5yr_per_cluster.csv`
 - **C1 (Lake Edge) / 2024 · MSL5_m_bg_mean**  — quoted -0.107 vs committed -0.0937143 ⚠  ·  `26_msl_5yr_per_cluster.csv`
 - **C1 (Lake Edge) / 2024 · MAX5_m_bg_median**  — quoted 0.107 vs committed 0.188 ⚠  ·  `26_msl_5yr_per_cluster.csv`
+- **C1 (Lake Edge) / 2025 · MSL5_m_bg_mean**  — quoted -0.133 vs committed -0.118476 ⚠  ·  `26_msl_5yr_per_cluster.csv`
 - **C2 (Dune) / 2013 · MAX5_m_bg_median**  — quoted -0.205 vs committed -0.205  ·  `26_msl_5yr_per_cluster.csv`
 - **C2 (Dune) / 2015 · MSL5_m_bg_mean**  — quoted -0.396 vs committed -0.405851 ⚠  ·  `26_msl_5yr_per_cluster.csv`
 - **C2 (Dune) / 2017 · MSL5_m_bg_median**  — quoted -0.162 vs committed -0.162  ·  `26_msl_5yr_per_cluster.csv`
@@ -2630,11 +2613,12 @@
 - **felling_1998_1 / 2017-04-22 / aerial22-4-2017.png · ratio_to_conifer**  — quoted 0.725 vs committed 0.725068  ·  `41_01_canopy_index.csv`
 - **felling_1998_2 / 2018-07-08 / aerial8-7-2018.png · ratio_to_conifer**  — quoted 0.627 vs committed 0.626892  ·  `41_01_canopy_index.csv`
 - **felling_1998_2 / 2019-09-11 / aerial11-9-2019.png · ratio_to_conifer**  — quoted 0.586 vs committed 0.585708  ·  `41_01_canopy_index.csv`
-- **linear_capped · gamma_t**  — quoted 5.16 vs committed 5.16  ·  `25_09_season_interaction_test.csv`
-- **exponential · gamma_t**  — quoted 5.15 vs committed 5.15  ·  `25_09_season_interaction_test.csv`
+- **C1 (Lake Edge) · MSL5_m_bg_mean**  — quoted -0.133 vs committed -0.118476 ⚠  ·  `26_msl5_vs_min5_per_cluster.csv`
+- **linear_capped · gamma_t**  — quoted 5.16 vs committed 5.81 ⚠  ·  `25_09_season_interaction_test.csv`
+- **exponential · gamma_t**  — quoted 5.15 vs committed 5.73 ⚠  ·  `25_09_season_interaction_test.csv`
 - **2011_2025 / C4 (Main Forest) · n_wells**  — quoted 7.00 vs committed 7  ·  `32_cluster_summary.csv`
 - **2005_2025 / C4 (Main Forest) · n_wells**  — quoted 7.00 vs committed 7  ·  `32_cluster_summary.csv`
-- **nw6 · total_drift_m**  — quoted -0.290 vs committed -0.289864  ·  `28_c3_detrend.csv`
+- **nw6 · total_drift_m**  — quoted -0.290 vs committed -0 ⚠  ·  `28_c3_detrend.csv`
 - **nw2 · ci_hi**  — quoted 1.31 vs committed 1.31487  ·  `35_per_well_amplification.csv`
 - **ceh9 · amp_coefficient**  — quoted 1.13 vs committed 1.12641  ·  `35_per_well_amplification.csv`
 - **d15 · amp_coefficient**  — quoted 1.03 vs committed 1.03367  ·  `35_per_well_amplification.csv`
@@ -2645,7 +2629,6 @@
 - **C1 (Lake Edge) · p_value** [p] — quoted 0.3613 vs committed 0.18674 ⚠  ·  `24b_02_peak_winter_minus_summer.csv`  — _significance probability_
 - **C4 (Main Forest) / False · Sy_event_Q25** [S_y] — quoted 0.259 vs committed 0.262729 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
 - **Forest / Impact · Clearfell_step_m**  — quoted 0.108 vs committed 0.10823  ·  `10a_01_ancova_comparison_table.csv`
-- **Forest / Impact · clearfell_step_free_m**  — quoted 0.108 vs committed 0.10823  ·  `10a_10_coastal_fixed1_sensitivity.csv`
 - **Climate Ctrl (CEH9, NW / Pre-2015 · Mean_depth_m**  — quoted 1.17 vs committed 1.1715  ·  `21_forestry_04_baci_zone_means.csv`
 - **c3_only / 2006-01 / 2026-02 · far_field_observed_mm_yr**  — quoted -1.15 vs committed -9.19298 ⚠  ·  `25_12_window_sweep.csv`
 - **c3_only / 2006-02 / 2026-02 · far_field_observed_mm_yr**  — quoted -1.15 vs committed -9.19298 ⚠  ·  `25_12_window_sweep.csv`
@@ -2967,7 +2950,7 @@
 - **c4_centroid_beta3_p** [β₃] — quoted 0.447 vs committed 0.363494 ⚠  ·  `30_c4_report_numbers.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **c4_perwell_sig_fullrecord**  — quoted 2.00 vs committed 1 ⚠  ·  `30_c4_report_numbers.csv`
 - **c4_perwell_sig_fullrecord_model_a**  — quoted 7.00 vs committed 7  ·  `30_c4_report_numbers.csv`
-- **slack_floor_retreat_expectation_median_C4_m**  — quoted 0.0236 vs committed 0.0236345  ·  `44_report_numbers.csv`
+- **slack_floor_retreat_expectation_median_C4_m**  — quoted 0.0236 vs committed 0 ⚠  ·  `44_report_numbers.csv`
 - **transfer_B_median_abs_bias_m_centroid_C2**  — quoted 0.228 vs committed 0.227531  ·  `50c_report_numbers.csv`
 - **transfer_B_shape_holds_C2**  — quoted 1.00 vs committed 1  ·  `50c_report_numbers.csv`
 - **transfer_B_level_holds_C2**  — quoted 1.00 vs committed 1  ·  `50c_report_numbers.csv`
@@ -3090,7 +3073,6 @@
 - **C2_beta3_mean** [β₃] — quoted 0.188 vs committed 0.187593  ·  `07_report_numbers.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **clusters_vs_covariates_F_p_beta_1** [β₁] — quoted 0.0109 vs committed 0.211478 ⚠  ·  `07_report_numbers.csv`  — _recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **C2_median_TLM_NSE**  — quoted 0.336 vs committed 0.372727 ⚠  ·  `08_report_numbers.csv`
-- **C3_median_dNSE**  — quoted 0.311 vs committed 0.346765 ⚠  ·  `08_report_numbers.csv`
 - **C3_median_dNSE_model_a**  — quoted 0.290 vs committed 0.326813 ⚠  ·  `08_report_numbers.csv`
 - **C4_positive_TLM_NSE**  — quoted 7.00 vs committed 8 ⚠  ·  `08_report_numbers.csv`
 - **C4_median_dNSE_model_a**  — quoted 0.204 vs committed 0.204292  ·  `08_report_numbers.csv`
@@ -3207,7 +3189,6 @@
 - **D44 · beta_3_drainage** [β₃] — quoted 0.212 vs committed 0.212441  ·  `07_coeff_maps_data.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **D44 · beta_3_drainage** [β₃] — quoted 0.2124 vs committed 0.212441  ·  `07_coeff_maps_data.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **C2 · median_TLM_NSE**  — quoted 0.336 vs committed 0.372727 ⚠  ·  `08_cluster_nse_medians.csv`
-- **C3 · median_dNSE**  — quoted 0.311 vs committed 0.346765 ⚠  ·  `08_cluster_nse_medians.csv`
 - **C3 · median_dNSE_ModelB**  — quoted 0.311 vs committed 0.346765 ⚠  ·  `08_cluster_nse_medians.csv`
 - **C4 · positive_TLM_NSE**  — quoted 7.00 vs committed 8 ⚠  ·  `08_cluster_nse_medians.csv`
 - **CEH2 · TLM_NSE**  — quoted 0.447 vs committed 0.446925  ·  `08_perwell_nse.csv`
@@ -3737,7 +3718,7 @@
 - **CCW_BETA1_SCALINGS[1]** [β₁] — quoted 1.03 vs committed 1.03  ·  `config.py`  — _recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **CCW_BETA1_SCALINGS[2]** [β₁] — quoted 1.06 vs committed 1.06  ·  `config.py`  — _recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **CCW_BETA1_SCALINGS[3]** [β₁] — quoted 1.10 vs committed 1.1  ·  `config.py`  — _recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
-- **forest_free_mam / linear_capped · c_se**  — quoted 1.03 vs committed 1.03  ·  `25_01_panel_fit_parameters.csv`
+- **forest_free_mam / linear_capped · c_se**  — quoted 1.03 vs committed 1.02 ⚠  ·  `25_01_panel_fit_parameters.csv`
 - **benchmark_negative_NSE_SSM_model_a**  — quoted 1.00 vs committed 2 ⚠  ·  `08_report_numbers.csv`
 - **shield_ratio_canopy_on_net · Impact**  — quoted 1.00 vs committed 1.00196  ·  `10_consolidated_report_numbers.csv`
 
@@ -3778,9 +3759,9 @@
 - **C5 · broadleaf_b2_winter**  — quoted 0.8817 vs committed 0.8817  ·  `pipeline_scenario_params.csv`
 - **C4 Main forest / Scraping era 2015–17 · SD_depth_m**  — quoted 0.256 vs committed 0.256  ·  `21_forestry_02_distributions_means.csv`
 - **Rolling_b1_c3_post**  — quoted 3.76 vs committed 3.2315 ⚠  ·  `10_consolidated_report_numbers.csv`
-- **scenario_dh_mean_clearfell_interception_bound_annual_C5** [Δh] — quoted 0.364 vs committed 0.478531 ⚠  ·  `19_report_numbers.csv`  — _water-level change / amplitude_
 - **C4 (Main Forest) / 2018 · MSL5_m_bg_std**  — quoted 0.364 vs committed 0.363894  ·  `26_msl_5yr_per_cluster.csv`
 - **CoeffShift_CEH34_b1_before**  — quoted 2.48 vs committed 2.4835  ·  `10_consolidated_report_numbers.csv`
+- **scenario_dh_mean_clearfell_interception_bound_annual_C5** [Δh] — quoted 0.364 vs committed 0.478531 ⚠  ·  `19_report_numbers.csv`  — _water-level change / amplitude_
 - **clearfell_interception_bound / annual / C5 · dh_mean_m** [Δh] — quoted 0.364 vs committed 0.478531 ⚠  ·  `19_scenario_summary.csv`  — _water-level change / amplitude_
 - **C4 (Main Forest) / comparison_window · beta_1_recharge** [β₁] — quoted 2.41 vs committed 2.40906  ·  `03_14_centroid_window_sensitivity.csv`  — _recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 
@@ -4013,8 +3994,8 @@
 - **2021 · P_PET_ratio** [p] — quoted 1.37 vs committed 1.37259  ·  `00_01_annual_climate_summary.csv`  — _significance probability_
 - **Long-term mean · P_PET_ratio** [p] — quoted 1.37 vs committed 1.34779  ·  `00_01_annual_climate_summary.csv`  — _significance probability_
 - **reference_record_years_median**  — quoted 15.9 vs committed 15.9233  ·  `00_report_numbers.csv`
-- **slack_floor_baseline_depth_min_m**  — quoted 0.9 vs committed 0.8875  ·  `44_report_numbers.csv`
-- **slack_floor_residual_min_median_C4_m**  — quoted 0.6 vs committed 0.6525 ⚠  ·  `44_report_numbers.csv`
+- **slack_floor_baseline_depth_min_m**  — quoted 0.9 vs committed 0.89  ·  `44_report_numbers.csv`
+- **slack_floor_residual_min_median_C4_m**  — quoted 0.6 vs committed 0.7 ⚠  ·  `44_report_numbers.csv`
 - _(untracked)_ 88 wells — …21-year dipwell network spanning 88 wells across the full geomorphologi…
 - _(untracked)_ 24% — …elevated LCSC partly reflects the 24% rainfall interception by the…
 - _(untracked)_ 3.7 m — …ch references drainage to a datum 3.7 m below the ground surface, res…
@@ -4057,13 +4038,13 @@
 
 ### §5.2.4 Predictive Skill and Operational Forecasting
 
-- **C5 · median_dNSE**  — quoted 0.280 vs committed 0.279519  ·  `08_cluster_nse_medians.csv`
 - **check1_gap_on_site_level_carryover**  — quoted +0.28 vs committed 0.282032  ·  `20_msl5_report_numbers.csv`
 - **reclen_beta3_reldev_A_median_L48_C5** [β₃] — quoted 0.161 vs committed 0.0854799 ⚠  ·  `50a_report_numbers.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **C4 · median_dNSE**  — quoted 0.161 vs committed 0.268809 ⚠  ·  `08_cluster_nse_medians.csv`
 - **C4 · median_dNSE_ModelB**  — quoted 0.161 vs committed 0.268809 ⚠  ·  `08_cluster_nse_medians.csv`
 - **C5_median_dNSE**  — quoted 0.280 vs committed 0.279519  ·  `08_report_numbers.csv`
 - **reclen_beta3_reldev_A_median_L48_C4** [β₃] — quoted 0.280 vs committed 0.265319 ⚠  ·  `50a_report_numbers.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
+- **C5 · median_dNSE**  — quoted 0.280 vs committed 0.279519  ·  `08_cluster_nse_medians.csv`
 - **C5 · median_dNSE_ModelB**  — quoted 0.280 vs committed 0.279519  ·  `08_cluster_nse_medians.csv`
 - _(untracked)_ 64 wells — …M returns a positive NSE at 63 of 64 wells against 58 of 64 for the TLM…
 
@@ -4102,7 +4083,7 @@
 - **ceh14 · amplification**  — quoted 2.32 vs committed 2.31873  ·  `33_envelope_per_well.csv`
 - **canonical / C4 (Main Forest) · amplification_mean**  — quoted 1.66 vs committed 1.66281  ·  `33_cluster_summary.csv`
 - **c4_mean_amplification_excl_msl5_excluded**  — quoted 1.56 vs committed 1.55907  ·  `33_report_numbers.csv`
-- **full_mam / exponential · c_se**  — quoted 2.32 vs committed 2.32  ·  `25_01_panel_fit_parameters.csv`
+- **full_mam / exponential · c_se**  — quoted 2.32 vs committed 1.09 ⚠  ·  `25_01_panel_fit_parameters.csv`
 - _(untracked)_ 3.7 m — …cant; referencing drainage to the 3.7 m datum resolves it to a clearl…
 - _(untracked)_ 890 mm/yr — …ll clusters receive approximately 890 mm/yr of rainfall (889--893 mm/yr b…
 - _(untracked)_ 893 mm/yr — …mately 890 mm/yr of rainfall (889--893 mm/yr by cluster); for the forested…
@@ -4158,7 +4139,6 @@
 
 - **1938 · P_PET_ratio** [p] — quoted 1.51 vs committed 1.51179  ·  `00_01_annual_climate_summary.csv`  — _significance probability_
 - **1950 · P_PET_ratio** [p] — quoted 1.51 vs committed 1.50706  ·  `00_01_annual_climate_summary.csv`  — _significance probability_
-- **Forest / Impact · s_coast_fitted** [δ(d)] — quoted 1.51 vs committed 1.51269  ·  `10a_10_coastal_fixed1_sensitivity.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
 - **wmc3 · r_C3**  — quoted 0.954 vs committed 0.9687 ⚠  ·  `06_pear_membership_audit_sitewide.csv`
 - **d8 · r_C3**  — quoted 0.961 vs committed 0.9314 ⚠  ·  `06_pear_membership_audit_sitewide.csv`
 - **fe2 · r_C3**  — quoted 0.954 vs committed 0.9695 ⚠  ·  `06_pear_membership_audit_sitewide.csv`
@@ -4205,7 +4185,7 @@
 - **Easting_vs_dist_coast_r**  — quoted +0.022 vs committed 0.0220596  ·  `10_consolidated_report_numbers.csv`
 - **CoeffShift_Network_mean_b1_after**  — quoted 2.70 vs committed 2.57554 ⚠  ·  `10_consolidated_report_numbers.csv`
 - **CoeffShift_Network_mean_b1_after**  — quoted 2.58 vs committed 2.57554  ·  `10_consolidated_report_numbers.csv`
-- **exp_c_far_well_basis_se_mm_yr**  — quoted 2.70 vs committed 2.69525  ·  `25_report_numbers.csv`
+- **exp_c_far_well_basis_se_mm_yr**  — quoted 2.70 vs committed 0.619997 ⚠  ·  `25_report_numbers.csv`
 - **C4 (Main Forest) · beta_1_recharge** [β₁] — quoted 2.58 vs committed 2.46452 ⚠  ·  `03_03_cluster_mechanistic_coefficients.csv`  — _recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **all_members · beta_1_recharge** [β₁] — quoted 2.58 vs committed 2.46452 ⚠  ·  `30_c4_centroid_sensitivity.csv`  — _recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **C4 (Main Forest) / full_record · beta_1_recharge** [β₁] — quoted 2.58 vs committed 2.46452 ⚠  ·  `03_14_centroid_window_sensitivity.csv`  — _recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
@@ -4260,7 +4240,7 @@
 - **C4 (Main Forest) · R2_at_datum**  — quoted 0.733 vs committed 0.730254 ⚠  ·  `03_18_datum_invariance.csv`
 - **C2 (Dune) · R2** [R²] — quoted 0.789 vs committed 0.819446 ⚠  ·  `03_03_cluster_mechanistic_coefficients.csv`  — _coefficient of determination_
 - **C2 (Dune) / full_record · R2** [R²] — quoted 0.789 vs committed 0.819446 ⚠  ·  `03_14_centroid_window_sensitivity.csv`  — _coefficient of determination_
-- **full_mam / linear_capped · c_se**  — quoted 1.07 vs committed 1.07  ·  `25_01_panel_fit_parameters.csv`
+- **full_mam / linear_capped · c_se**  — quoted 1.07 vs committed 1.06 ⚠  ·  `25_01_panel_fit_parameters.csv`
 - **shield_ratio_canopy_off · Impact**  — quoted 1.07 vs committed 1.07593 ⚠  ·  `10_consolidated_report_numbers.csv`
 - **C2 (Dune) · R2_at_optimum**  — quoted 0.789 vs committed 0.819451 ⚠  ·  `03_18_datum_invariance.csv`
 - **C2 (Dune) / 0 · R2** [R²] — quoted 0.789 vs committed 0.819446 ⚠  ·  `03_04_lag_diagnostic.csv`  — _coefficient of determination_
@@ -4297,7 +4277,7 @@
 - **scenario_dh_mean_broadleaf_interception_bound_annual_C5** [Δh] — quoted 0.125 vs committed 0.160562 ⚠  ·  `19_report_numbers.csv`  — _water-level change / amplitude_
 - **abs_climate_trend_well · ceh10 · 2005-2025**  — quoted 1.71 vs committed 1.70905  ·  `36_report_numbers.csv`
 - **broadleaf_interception_bound / annual / C5 · dh_mean_m** [Δh] — quoted 0.125 vs committed 0.160562 ⚠  ·  `19_scenario_summary.csv`  — _water-level change / amplitude_
-- **forest_free_mam / exponential · c_se**  — quoted 1.71 vs committed 1.71  ·  `25_01_panel_fit_parameters.csv`
+- **forest_free_mam / exponential · c_se**  — quoted 1.71 vs committed 1.04 ⚠  ·  `25_01_panel_fit_parameters.csv`
 - **NW10 · Step_m**  — quoted 0.125 vs committed 0.0809 ⚠  ·  `10f_01_ssm_residual_results.csv`
 - **cluster_well_median_beta_1_recharge · C4 (Main Forest)**  — quoted 2.292 vs committed 2.29189  ·  `03_report_numbers.csv`
 - **cluster_well_median_beta_2_atmospheric_draw · C4 (Main Forest)**  — quoted 2.574 vs committed 2.57434  ·  `03_report_numbers.csv`
@@ -4456,11 +4436,11 @@
 - **open_epoch_shift_median**  — quoted −0.347 vs committed -0.346629  ·  `39_report_numbers.csv`
 - **residual_mean_open**  — quoted -0.124 vs committed -0.124258  ·  `39_report_numbers.csv`
 - **epoch_rate_if_linear_mm_yr**  — quoted 15.2 vs committed 15.1806  ·  `39_report_numbers.csv`
-- **slack_floor_baseline_depth_spring_m**  — quoted 0.2 vs committed 0.194167  ·  `44_report_numbers.csv`
-- **ranwell_floor_lowering_inland_mad_m**  — quoted 0.1 vs committed 0.125  ·  `44_report_numbers.csv`
-- **ranwell_depth_change_inland_mad_m**  — quoted 0.2 vs committed 0.208117  ·  `44_report_numbers.csv`
+- **slack_floor_baseline_depth_spring_m**  — quoted 0.2 vs committed 0.201667  ·  `44_report_numbers.csv`
+- **ranwell_floor_lowering_inland_mad_m**  — quoted 0.1 vs committed 0.1475  ·  `44_report_numbers.csv`
+- **ranwell_depth_change_inland_mad_m**  — quoted 0.2 vs committed 0.167483  ·  `44_report_numbers.csv`
 - **ranwell_floor_lowering_site8_m**  — quoted 0.53 vs committed 0.5325  ·  `44_report_numbers.csv`
-- **forest_floor_residual_less_litter_median_C4_m**  — quoted 0.4 vs committed 0.4525 ⚠  ·  `44_report_numbers.csv`
+- **forest_floor_residual_less_litter_median_C4_m**  — quoted 0.4 vs committed 0.5 ⚠  ·  `44_report_numbers.csv`
 - **NW4B / Far-field Ctrl / Climate · Pre_mean_gap_m**  — quoted 0.347 vs committed 0.3466  ·  `10d_02_summer_minima_shifts.csv`
 - **ceh22 · se**  — quoted 0.158 vs committed 0.158348  ·  `35_per_well_amplification.csv`
 - **per_well / ceh6 · beta_3_ground_frame** [β₃] — quoted 0.124 vs committed 0.124025  ·  `03_17_upstand_frame_sensitivity.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
@@ -4522,7 +4502,7 @@
 
 ### §5.8.2 Climate Trajectory as the Binding Constraint
 
-- **OpenDune_balanced_less_coastal_mean**  — quoted −8.5 vs committed -9.53017 ⚠  ·  `25_report_numbers.csv`
+- **OpenDune_balanced_less_coastal_mean**  — quoted −8.5 vs committed -0.908496 ⚠  ·  `25_report_numbers.csv`
 - _(untracked)_ 108 mm — …ember, and the annual-mean step (+108 mm) is not significant on its ow…
 - _(untracked)_ 220 m — …sed, decay exponentially over λ ≈ 220 m and are spatially confined; t…
 - _(untracked)_ 8.9 m — …at (the measured 2019--20 winter, 8.9 m) imposes only a shallow edge…
@@ -4637,10 +4617,9 @@
 
 - **ranwell_forcing_ratio_1951_53**  — quoted 0.97 vs committed 0.966359  ·  `44_report_numbers.csv`
 - **ranwell_forcing_r_1951_53**  — quoted 0.92 vs committed 0.920586  ·  `44_report_numbers.csv`
-- **ANCOVA_Combined_Impact_coeff_coastal_x_time**  — quoted 1.13 vs committed 1.12901  ·  `10_consolidated_report_numbers.csv`
-- **ANCOVA_Combined_Impact_s_coast**  — quoted 1.13 vs committed 1.12901  ·  `10_consolidated_report_numbers.csv`
-- **Combined / Impact · s_coast** [δ(d)] — quoted 1.13 vs committed 1.12901  ·  `10a_09_coastal_scale_factor.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
-- **Combined / Impact · s_coast_fitted** [δ(d)] — quoted 1.13 vs committed 1.12901  ·  `10a_10_coastal_fixed1_sensitivity.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
+- **ANCOVA_Combined_Impact_s_coast**  — quoted 1.13 vs committed -1.69767 ⚠  ·  `10_consolidated_report_numbers.csv`
+- **Combined / Impact · s_coast** [δ(d)] — quoted 1.13 vs committed -1.69767 ⚠  ·  `10a_09_coastal_scale_factor.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
+- **Combined / Impact · s_coast_fitted** [δ(d)] — quoted 1.13 vs committed -1.69767 ⚠  ·  `10a_10_coastal_fixed1_sensitivity.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
 - _(untracked)_ 15% — …te evaporative demand by about 10--15% in humid maritime climates (D…
 - _(untracked)_ 1% — …rom the same station within about 1% (Section 4.1.1). Its bias is…
 - _(untracked)_ 30% — …s bias is seasonal instead, about 30% low from January to April and…
@@ -4663,7 +4642,7 @@
 
 ### §6.11 MSL5 metric: application beyond its intended domain
 
-- **Check2_msl5raw_vs_summermin_pearson_r**  — quoted 0.43 vs committed 0.431  ·  `25_report_numbers.csv`
+- **Check2_msl5raw_vs_summermin_pearson_r**  — quoted 0.43 vs committed 0.161 ⚠  ·  `25_report_numbers.csv`
 - _(untracked)_ 133 mm — …5 the Forest Control wells stand +133 mm above their 2013--2017 baseli…
 - _(untracked)_ 29 mm — …dune Climate Controls also stand +29 mm above theirs, and of the +103…
 - _(untracked)_ 103 mm — …+29 mm above theirs, and of the +103 mm excess between the two, 2024…
@@ -4701,7 +4680,7 @@
 - **ANCOVA_B_WMC3+FE2_Forest_clearfell_p**  — quoted 0.002 vs committed 0.00245008  ·  `10_consolidated_report_numbers.csv`
 - **CoeffShift_Network_mean_b1_after**  — quoted 2.70 vs committed 2.57554 ⚠  ·  `10_consolidated_report_numbers.csv`
 - **CoeffShift_Network_mean_b1_after**  — quoted 2.58 vs committed 2.57554  ·  `10_consolidated_report_numbers.csv`
-- **exp_c_far_well_basis_se_mm_yr**  — quoted 2.70 vs committed 2.69525  ·  `25_report_numbers.csv`
+- **exp_c_far_well_basis_se_mm_yr**  — quoted 2.70 vs committed 0.619997 ⚠  ·  `25_report_numbers.csv`
 - **curreli_min_gap_c4_c5_m**  — quoted 0.210 vs committed 0.177466 ⚠  ·  `26_report_numbers.csv`
 - **C4 / 0.0 · open_dune_min**  — quoted 0.210 vs committed 0.20692 ⚠  ·  `17_wtf_06_interception_sweep.csv`
 - **C4 / 0.02 · open_dune_min**  — quoted 0.210 vs committed 0.20692 ⚠  ·  `17_wtf_06_interception_sweep.csv`
@@ -4724,7 +4703,7 @@
 - **C4 / 0.36 · open_dune_min**  — quoted 0.210 vs committed 0.20692 ⚠  ·  `17_wtf_06_interception_sweep.csv`
 - **C4 / 0.38 · open_dune_min**  — quoted 0.210 vs committed 0.20692 ⚠  ·  `17_wtf_06_interception_sweep.csv`
 - **C4 / 0.4 · open_dune_min**  — quoted 0.210 vs committed 0.20692 ⚠  ·  `17_wtf_06_interception_sweep.csv`
-- **full_mam / exponential · c_se**  — quoted 2.32 vs committed 2.32  ·  `25_01_panel_fit_parameters.csv`
+- **full_mam / exponential · c_se**  — quoted 2.32 vs committed 1.09 ⚠  ·  `25_01_panel_fit_parameters.csv`
 - **CoeffShift_NW6_b3_after**  — quoted 0.167 vs committed 0.1668  ·  `10_consolidated_report_numbers.csv`
 - **CoeffShift_L7_b2_after**  — quoted 3.14 vs committed 3.1369  ·  `10_consolidated_report_numbers.csv`
 - **annual_extreme_winter_max · C1 · 2016**  — quoted 0.167 vs committed 0.198167 ⚠  ·  `14_report_numbers.csv`
@@ -5096,7 +5075,7 @@
 - **scrape_sy_c3_median**  — quoted 0.298 vs committed 0.351372 ⚠  ·  `20_scrape_report_numbers.csv`
 - **SHORELINE_1899_GEOREF_RMSE_M**  — quoted 5.95 vs committed 5.95  ·  `config.py`
 - **C2 (Dune) · Total_loss_m_month**  — quoted 0.298 vs committed 0.299782 ⚠  ·  `16_water_bal_table.csv`
-- **full_mam / exponential · c_se**  — quoted 2.32 vs committed 2.32  ·  `25_01_panel_fit_parameters.csv`
+- **full_mam / exponential · c_se**  — quoted 2.32 vs committed 1.09 ⚠  ·  `25_01_panel_fit_parameters.csv`
 - **CoeffShift_NW5_b3_before**  — quoted 0.1034 vs committed 0.1034  ·  `10_consolidated_report_numbers.csv`
 - **beta_3_c3** [β₃] — quoted 0.1034 vs committed 0.0866495 ⚠  ·  `20_report_numbers.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **NW5 · b3_before** [β₃] — quoted 0.1034 vs committed 0.1034  ·  `10e_01_coefficient_shifts.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
@@ -5289,7 +5268,7 @@
 - **reference_summer_min_shallowest**  — quoted −0.71 vs committed -0.714  ·  `00_report_numbers.csv`
 - **reference_summer_min_deepest**  — quoted −2.32 vs committed -2.31526  ·  `00_report_numbers.csv`
 - **slack_floor_depth_min_median_C5_m**  — quoted 1.22 vs committed 1.22  ·  `44_report_numbers.csv`
-- **ranwell_depth_change_inland_mad_m**  — quoted 0.21 vs committed 0.208117  ·  `44_report_numbers.csv`
+- **ranwell_depth_change_inland_mad_m**  — quoted 0.21 vs committed 0.167483 ⚠  ·  `44_report_numbers.csv`
 - **pflood_example2_mP · C2 · h_0 = 1 m** [h₀] — quoted 1.22 vs committed 1.24465 ⚠  ·  `11b_report_numbers.csv`  — _coastal head-change scale_
 - **modelab_asym_neg_pos_ratio_median_C4**  — quoted 1.20 vs committed 0.890328 ⚠  ·  `48_report_numbers.csv`
 - **modelab_asym_neg_pos_ratio_median_C5**  — quoted 1.31 vs committed 1.05372 ⚠  ·  `48_report_numbers.csv`
@@ -5299,10 +5278,10 @@
 - **e13b_measured_th_month_02_mean_mm**  — quoted 19.51 vs committed 19.5075  ·  `50e_report_numbers.csv`
 - **1984 · anomaly_vs_pre2013**  — quoted 1.84 vs committed 1.83943  ·  `00_03_summer_warming_stats.csv`
 - **2025 · anomaly_vs_pre2013**  — quoted 1.84 vs committed 1.83943  ·  `00_03_summer_warming_stats.csv`
-- **Edge-Forest5 / fixed_s25 / 2021-01..2026-02 · se_mm**  — quoted 17.89 vs committed 17.8882  ·  `10a_13_era_split.csv`
+- **Edge-Forest5 / fixed_s25 / 2021-01..2026-02 · se_mm**  — quoted 17.89 vs committed 17.2532 ⚠  ·  `10a_13_era_split.csv`
 - **c3_only / 2007-01 / 2026-02 · c_mm_yr**  — quoted 1.22 vs committed -5.63131 ⚠  ·  `25_12_window_sweep.csv`
 - **C2 (Dune) / full_record · beta_2_atmospheric_draw** [β₂] — quoted 1.84 vs committed 2.60116 ⚠  ·  `03_14_centroid_window_sensitivity.csv`  — _atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
-- **forest_free / exponential · c_se**  — quoted 1.11 vs committed 1.11  ·  `25_01_panel_fit_parameters.csv`
+- **forest_free / exponential · c_se**  — quoted 1.11 vs committed 0.57 ⚠  ·  `25_01_panel_fit_parameters.csv`
 - **shield_ratio_canopy_off_model_a · Impact**  — quoted 1.20 vs committed 1.20755 ⚠  ·  `10_consolidated_report_numbers.csv`
 - **shield_ratio_canopy_off_net_model_a · Impact**  — quoted 1.11 vs committed 1.10599  ·  `10_consolidated_report_numbers.csv`
 - **depth_dependent_pet_L_E_m · C2**  — quoted 1.33 vs committed 1.33333  ·  `15_report_numbers.csv`
@@ -5372,8 +5351,7 @@
 - **Transect_gradient_mm_per_100m**  — quoted −0.5 vs committed -0.452794  ·  `10_consolidated_report_numbers.csv`
 - **ANCOVA_Forest_Edge_curv_dAIC**  — quoted −1.4 vs committed -1.36029  ·  `10_consolidated_report_numbers.csv`
 - **C2_mean_elevation_aod**  — quoted 7.78 vs committed 7.77647  ·  `03_report_numbers.csv`
-- **RollingWindow_c_mean · forest_free · 18-year windows**  — quoted −0.39 vs committed -0.394597  ·  `25_report_numbers.csv`
-- **slack_floor_baseline_n**  — quoted 38 vs committed 26 ⚠  ·  `44_report_numbers.csv`
+- **slack_floor_baseline_n**  — quoted 38 vs committed 31 ⚠  ·  `44_report_numbers.csv`
 - **wt_mean_elev_aod_network_mean**  — quoted 7.45 vs committed 7.44865  ·  `01_report_numbers.csv`
 - **wt_mean_elev_aod · ceh11**  — quoted 3.02 vs committed 3.0231  ·  `01_report_numbers.csv`
 - **wt_mean_elev_aod · ceh21**  — quoted 3.10 vs committed 3.10255  ·  `01_report_numbers.csv`
@@ -5499,7 +5477,7 @@
 - **Combined / Impact · Clearfell_CI_hi_m**  — quoted 0.103 vs committed 0.102588  ·  `10a_01_ancova_comparison_table.csv`
 - **beta3_era · CEH21 · 1_Baseline**  — quoted 0.103 vs committed 0.113877 ⚠  ·  `09_scrape_report_numbers.csv`
 - **CEH36 / 2019 · Gap_climate_m**  — quoted 0.167 vs committed 0.24  ·  `09c_01_summer_minima.csv`
-- **2018_2025 / with_broadleaf_covariate · s_cf_ci_hi**  — quoted 2.81 vs committed 2.8114  ·  `37_scale_factors_by_window.csv`
+- **2018_2025 / with_broadleaf_covariate · s_cf_ci_hi**  — quoted 2.81 vs committed 2.5248 ⚠  ·  `37_scale_factors_by_window.csv`
 - **fe2 · amplification**  — quoted 1.21 vs committed 1.21158  ·  `33_envelope_per_well.csv`
 - **C4 (Main Forest) · well_median_max_R2_datum_m**  — quoted 3.50 vs committed 3.5  ·  `03_18_datum_invariance.csv`
 - **C1_halflife_max** [τ] — quoted 2.50 vs committed 2.36689 ⚠  ·  `18_report_numbers.csv`  — _storage–drainage index S_y/β₃ (residence time) (def. MS §S.12)_
@@ -5508,17 +5486,15 @@
 - **nw10 · beta_2_atmospheric_draw** [β₂] — quoted 2.58 vs committed 2.58435  ·  `07_coeff_maps_data.csv`  — _atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **MSL5 · pearson_r**  — quoted 0.83 vs committed 0.828958  ·  `26_ebf_prediction_summary.csv`
 - **fe4 · Delta**  — quoted 0.003 vs committed 0.0093 ⚠  ·  `06_pear_membership_audit_sitewide.csv`
-- **slack_floor_excess_min_median_C5_m**  — quoted 0.29 vs committed 0.3325 ⚠  ·  `44_report_numbers.csv`
-- **ranwell_floor_lowering_inland_median_m**  — quoted 0.07 vs committed 0.0662505  ·  `44_report_numbers.csv`
-- **forest_floor_residual_median_canopy_m**  — quoted 0.44 vs committed 0.475753 ⚠  ·  `44_report_numbers.csv`
+- **slack_floor_excess_min_median_C5_m**  — quoted 0.29 vs committed 0.33 ⚠  ·  `44_report_numbers.csv`
+- **ranwell_floor_lowering_inland_median_m**  — quoted 0.07 vs committed 0.15125 ⚠  ·  `44_report_numbers.csv`
+- **forest_floor_residual_median_canopy_m**  — quoted 0.44 vs committed 0.58 ⚠  ·  `44_report_numbers.csv`
 - **Rolling_b1_impact_pre**  — quoted 2.50 vs committed 2.49583  ·  `10_consolidated_report_numbers.csv`
 - **curreli_min_gap_c2_c3_m**  — quoted 0.133 vs committed 0.173026 ⚠  ·  `26_report_numbers.csv`
 - **CEH22 / 2014 · Gap_climate_m**  — quoted 0.103 vs committed 0.35  ·  `09c_01_summer_minima.csv`
-- **C4 (Main Forest) · m_P**  — quoted 1.78 vs committed 1.84307 ⚠  ·  `11b_06_pflood_cluster_summary.csv`
 - **β₂_atm_draw · C5_min**  — quoted 0.776 vs committed 1.025 ⚠  ·  `10c_forest_zone_cluster_summary.csv`
 - **β₂_atm_draw · C5_min**  — quoted 1.025 vs committed 1.025  ·  `10c_forest_zone_cluster_summary.csv`
 - **C1 (Lake Edge) / comparison_window · beta_3_drainage** [β₃] — quoted 0.103 vs committed 0.320906 ⚠  ·  `03_14_centroid_window_sensitivity.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
-- **C1 (Lake Edge) / comparison_window · beta_3_drainage** [β₃] — quoted 0.309 vs committed 0.320906 ⚠  ·  `03_14_centroid_window_sensitivity.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **C2 (Dune) / full_record · beta_2_atmospheric_draw** [β₂] — quoted 2.62 vs committed 2.60116 ⚠  ·  `03_14_centroid_window_sensitivity.csv`  — _atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **C4 (Main Forest) / comparison_window · pvalue_beta_3** [β₃] — quoted 0.176 vs committed 0.672981 ⚠  ·  `03_14_centroid_window_sensitivity.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **C4 (Main Forest) / comparison_window · pvalue_beta_3** [β₃] — quoted 0.673 vs committed 0.672981  ·  `03_14_centroid_window_sensitivity.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
@@ -5577,11 +5553,7 @@
 - **CEH9 / Climate Ctrl / Climate · p_value** [p] — quoted 0.673 vs committed 0.673163  ·  `10d_02_summer_minima_shifts.csv`  — _significance probability_
 - **β₂_atm_draw · C4_max**  — quoted 4.210 vs committed 4.21  ·  `10c_forest_zone_cluster_summary.csv`
 - **Model_R² · C5_max**  — quoted 0.756 vs committed 0.756  ·  `10c_forest_zone_cluster_summary.csv`
-- **C1 (Lake Edge) / comparison_window · R2** [R²] — quoted 0.844 vs committed 0.844788 ⚠  ·  `03_14_centroid_window_sensitivity.csv`  — _coefficient of determination_
-- **C1 (Lake Edge) / comparison_window · LCSC_percent**  — quoted 24.763 vs committed 24.4507 ⚠  ·  `03_14_centroid_window_sensitivity.csv`
 - **C4 (Main Forest) / comparison_window · R2** [R²] — quoted 0.756 vs committed 0.755972  ·  `03_14_centroid_window_sensitivity.csv`  — _coefficient of determination_
-- **C1 (Lake Edge) / comparison_window · beta_1_recharge** [β₁] — quoted 4.038 vs committed 4.08987 ⚠  ·  `03_14_centroid_window_sensitivity.csv`  — _recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
-- **C1 (Lake Edge) / comparison_window · beta_2_atmospheric_draw** [β₂] — quoted 2.539 vs committed 2.63704 ⚠  ·  `03_14_centroid_window_sensitivity.csv`  — _atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **C2 (Dune) / comparison_window · beta_2_atmospheric_draw** [β₂] — quoted 2.424 vs committed 2.42433  ·  `03_14_centroid_window_sensitivity.csv`  — _atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **C4 (Main Forest) / comparison_window · beta_1_recharge** [β₁] — quoted 2.409 vs committed 2.40906  ·  `03_14_centroid_window_sensitivity.csv`  — _recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **C4 (Main Forest) / comparison_window · beta_2_atmospheric_draw** [β₂] — quoted 2.597 vs committed 2.59724  ·  `03_14_centroid_window_sensitivity.csv`  — _atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
@@ -5607,44 +5579,54 @@
 ### §4.2.3 Recharge and Losses: A Cluster-Level Water Balance
 
 - **CEH36_synthetic_control_step**  — quoted 0.141 vs committed 0.1414  ·  `09e_report_numbers.csv`
+- **ANCOVA_Forest_Impact_clearfell_step**  — quoted 0.108 vs committed 0.10823  ·  `10_consolidated_report_numbers.csv`
 - **ANCOVA_Combined_Impact_R2** [R²] — quoted 0.259 vs committed 0.259226  ·  `10_consolidated_report_numbers.csv`  — _coefficient of determination_
-- **C3_Sy_max**  — quoted 0.40 vs committed 0.399778  ·  `29_report_numbers.csv`
+- **CoeffShift_NW7_b2_before**  — quoted 2.408 vs committed 2.4079  ·  `10_consolidated_report_numbers.csv`
+- **CoeffShift_WMC3_b1_before**  — quoted 2.408 vs committed 2.408  ·  `10_consolidated_report_numbers.csv`
 - **C2 (Dune) / False · Sy_rapid_median** [S_y] — quoted 0.260 vs committed 0.268864 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
 - **C4 (Main Forest) (corrected) / True · Sy_event_Q25** [S_y] — quoted 0.182 vs committed 0.185596 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
+- **ANCOVA_Forest_Impact_coeff_clearfell**  — quoted 0.108 vs committed 0.10823  ·  `10_consolidated_report_numbers.csv`
 - **ANCOVA_Climate_Edge_R2** [R²] — quoted 0.241 vs committed 0.20321 ⚠  ·  `10_consolidated_report_numbers.csv`  — _coefficient of determination_
 - **C4 (Main Forest) · ET_draw_m_month**  — quoted 0.140 vs committed 0.136447 ⚠  ·  `16_water_bal_table.csv`
-- **CEH36 / 3_Felling_Pulse · beta_3_drainage** [β₃] — quoted 0.110 vs committed 0.138659 ⚠  ·  `09_scrape_02_beta3_significance.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
+- **CEH18 / 3_After_Scraping · Conf_High**  — quoted 0.279 vs committed 0.288835 ⚠  ·  `09_scrape_02_beta3_significance.csv`
 - **CEH22 / 1_Baseline · beta_3_drainage** [β₃] — quoted 0.140 vs committed 0.168067 ⚠  ·  `09_scrape_02_beta3_significance.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **CEH22 / 1_Baseline · Conf_High**  — quoted 0.192 vs committed 0.217629 ⚠  ·  `09_scrape_02_beta3_significance.csv`
 - **CEH22 / 2_Coastal_Drawdown · beta_3_drainage** [β₃] — quoted 0.140 vs committed 0.197804 ⚠  ·  `09_scrape_02_beta3_significance.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **WMC3 / Impact / Forest · Pre_mean_gap_m**  — quoted 0.127 vs committed 0.127  ·  `10d_02_summer_minima_shifts.csv`
-- **beta3_era · CEH36 · 3_Felling_Pulse**  — quoted 0.110 vs committed 0.138659 ⚠  ·  `09_scrape_report_numbers.csv`
 - **beta3_era · CEH22 · 1_Baseline**  — quoted 0.140 vs committed 0.168067 ⚠  ·  `09_scrape_report_numbers.csv`
 - **beta3_era · CEH22 · 2_Coastal_Drawdown**  — quoted 0.140 vs committed 0.197804 ⚠  ·  `09_scrape_report_numbers.csv`
 - **wmc3 · p_ar_2005_2025** [p] — quoted 0.119 vs committed 0.118758  ·  `32_differential_movement_per_well.csv`  — _significance probability_
-- **2005_2025 / primary · s_coast** [δ(d)] — quoted 0.48 vs committed 0.4762  ·  `37_scale_factors_by_window.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
+- **2005_2025 / primary · s_coast** [δ(d)] — quoted 0.48 vs committed 0.4803  ·  `37_scale_factors_by_window.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
 - **water_balance_P_mean_mm_min**  — quoted 74.1 vs committed 73.9397 ⚠  ·  `16_report_numbers.csv`
 - **water_balance_P_mean_mm_max**  — quoted 74.4 vs committed 73.9397 ⚠  ·  `16_report_numbers.csv`
 - **water_balance_PET_mean_mm_max**  — quoted 54.5 vs committed 54.1013 ⚠  ·  `16_report_numbers.csv`
 - **water_balance_PET_mean_mm · C2 (Dune)**  — quoted 54.4 vs committed 54.1013 ⚠  ·  `16_report_numbers.csv`
-- **Spring_mean_era_change_vs_first · CEH18 · 3_After_Scraping**  — quoted 0.110 vs committed 0.109762  ·  `09c_report_numbers.csv`
 - **ANCOVA_Climate_Impact_scraping_step_se_hac**  — quoted 0.140 vs committed 0.139663  ·  `10_consolidated_report_numbers.csv`
 - **ANCOVA_Combined_Impact_clearfell_step_ci_hi_hac**  — quoted 0.119 vs committed 0.118844  ·  `10_consolidated_report_numbers.csv`
 - **ANCOVA_FarField_Impact_scraping_step_se_hac**  — quoted 0.192 vs committed 0.192162  ·  `10_consolidated_report_numbers.csv`
+- **Sensitivity_lambda200_Forest_Impact_clearfell**  — quoted 0.108 vs committed 0.10823  ·  `10_consolidated_report_numbers.csv`
+- **Sensitivity_lambda500_Forest_Impact_clearfell**  — quoted 0.108 vs committed 0.10823  ·  `10_consolidated_report_numbers.csv`
+- **Scraping_distance_weight · NW7**  — quoted 0.279 vs committed 0.278864  ·  `10_consolidated_report_numbers.csv`
+- **ANCOVA_C_WMC3_only_Forest_clearfell_step**  — quoted 0.108 vs committed 0.10823  ·  `10_consolidated_report_numbers.csv`
 - **ANCOVA_C_WMC3_only_Combined_clearfell_ci_hi_hac**  — quoted 0.119 vs committed 0.118844  ·  `10_consolidated_report_numbers.csv`
 - **ANCOVA_C_WMC3_only_Combined_R2** [R²] — quoted 0.259 vs committed 0.259226  ·  `10_consolidated_report_numbers.csv`  — _coefficient of determination_
+- **WMC3_ANCOVA_clearfell_step_ref**  — quoted 0.108 vs committed 0.10823  ·  `10_consolidated_report_numbers.csv`
 - **e13_share_removed_pm_wind_at_its_mean_C3**  — quoted 0.183 vs committed 0.131932 ⚠  ·  `50e_report_numbers.csv`
 - **CEH21 / Climate · p_value** [p] — quoted 0.173 vs committed 0.491959 ⚠  ·  `09c_02_summer_minima_shifts.csv`  — _significance probability_
-- **nw5 · se**  — quoted 0.110 vs committed 0.110286  ·  `35_per_well_amplification.csv`
+- **Forest / Coastal Ctrl · Clearfell_SE_m**  — quoted 0.108 vs committed 0.1079  ·  `10d_08_spring_mixed_model_results.csv`
+- **d25 · p_ar_2005_2025** [p] — quoted 0.279 vs committed 0.279019  ·  `32_differential_movement_per_well.csv`  — _significance probability_
+- **ceh21 · se**  — quoted 0.108 vs committed 0.10825  ·  `35_per_well_amplification.csv`
 - **C4 (Main Forest) / False · Sy_event_Q25** [S_y] — quoted 0.259 vs committed 0.262729 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
+- **Forest / Impact · Clearfell_step_m**  — quoted 0.108 vs committed 0.10823  ·  `10a_01_ancova_comparison_table.csv`
 - **CEH17 · b1_after** [β₁] — quoted 2.099 vs committed 1.9499 ⚠  ·  `10e_01_coefficient_shifts.csv`  — _recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
+- **scenario_clearfell_anchor_step_m · WMC3 · annual**  — quoted 0.108 vs committed 0.10823  ·  `19_report_numbers.csv`
+- **clearfell_anchor_step_m · WMC3 · annual**  — quoted 0.108 vs committed 0.10823  ·  `21_report_numbers.csv`
 - **reclen_beta3_reldev_A_median_L24_C2** [β₃] — quoted 0.183 vs committed 0.170057 ⚠  ·  `50a_report_numbers.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **e15_response_control_2014_C4**  — quoted 0.267 vs committed 0.266659  ·  `54_report_numbers.csv`
 - **wb_k_dry_winter_C2**  — quoted 0.192 vs committed 0.212084 ⚠  ·  `55_report_numbers.csv`
 - **wb_k_dry_all_C3**  — quoted 0.261 vs committed 0.27999 ⚠  ·  `55_report_numbers.csv`
 - **wb_k_dry_winter_C3**  — quoted 0.182 vs committed 0.176198 ⚠  ·  `55_report_numbers.csv`
 - **full_record / 5 · r2** [R²] — quoted 0.102 vs committed 0.101616  ·  `00_06_pet_monthly_trends.csv`  — _coefficient of determination_
-- **CEH36 / 2024 · Gap_climate_m**  — quoted 0.166 vs committed 0.166  ·  `09c_01_summer_minima.csv`
 - **β₃_drainage · C5_max**  — quoted 0.127 vs committed 0.127  ·  `10c_forest_zone_cluster_summary.csv`
 - **C1 (Lake Edge) · Recharge_B_m_month**  — quoted 0.276 vs committed 0.279237 ⚠  ·  `16_water_bal_table.csv`
 - **C1 (Lake Edge) · Drainage_B_m_month**  — quoted 0.105 vs committed 0.107632 ⚠  ·  `16_water_bal_table.csv`
@@ -5652,7 +5634,6 @@
 - **C2 (Dune) · Total_loss_B_m_month**  — quoted 0.259 vs committed 0.259769 ⚠  ·  `16_water_bal_table.csv`
 - **C4 (Main Forest) · Recharge_B_m_month**  — quoted 0.192 vs committed 0.182226 ⚠  ·  `16_water_bal_table.csv`
 - **C4 (Main Forest) · Total_loss_B_m_month**  — quoted 0.192 vs committed 0.181122 ⚠  ·  `16_water_bal_table.csv`
-- **Climate Ctrl (CEH9, NW / Post-fell 2018+ · SD_depth_m**  — quoted 0.166 vs committed 0.1664  ·  `21_forestry_04_baci_zone_means.csv`
 - **C2 (Dune) / comparison_window · beta_3_drainage** [β₃] — quoted 0.182 vs committed 0.16653 ⚠  ·  `03_14_centroid_window_sensitivity.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **C2_median_dNSE_model_a**  — quoted 0.415 vs committed 0.393496 ⚠  ·  `08_report_numbers.csv`
 - **ceh31 · beta_3_at_max** [β₃] — quoted 0.127 vs committed 0.126924  ·  `03_09_well_optimal_datums.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
@@ -5701,20 +5682,18 @@
 - **C2 (Dune) / False · Sy_rapid_CI_hi** [S_y] — quoted 0.334 vs committed 0.336285 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
 - **NW10 · db1**  — quoted 0.264 vs committed 0.5529 ⚠  ·  `10e_01_coefficient_shifts.csv`
 - **1990 · P_PET_ratio** [p] — quoted 1.18 vs committed 1.18489  ·  `00_01_annual_climate_summary.csv`  — _significance probability_
-- **C5 · median_dNSE**  — quoted 0.212 vs committed 0.279519 ⚠  ·  `08_cluster_nse_medians.csv`
 - **CEH36 / 2_Pure_Scraping · Conf_High**  — quoted 0.220 vs committed 0.230859 ⚠  ·  `09_scrape_02_beta3_significance.csv`
 - **CEH18 / 3_After_Scraping · Conf_High**  — quoted 0.311 vs committed 0.288835 ⚠  ·  `09_scrape_02_beta3_significance.csv`
 - **CEH36 / 2022 · Gap_paired_m**  — quoted 0.220 vs committed 0.22  ·  `09c_01_summer_minima.csv`
 - **C4 Main forest / Scraping era 2015–17 · SD_depth_m**  — quoted 0.256 vs committed 0.256  ·  `21_forestry_02_distributions_means.csv`
 - **nw10 · p_ar_2011_2025** [p] — quoted 0.264 vs committed 0.264418  ·  `32_differential_movement_per_well.csv`  — _significance probability_
+- **C3_median_dNSE**  — quoted 0.311 vs committed 0.346765 ⚠  ·  `08_report_numbers.csv`
 - **MixedModel_Forest_Far-field Ctrl_clearfell_p**  — quoted 0.101 vs committed 0.100898  ·  `10_consolidated_report_numbers.csv`
 - **well_sy_cluster_mean_c1**  — quoted 0.210 vs committed 0.20621 ⚠  ·  `18_report_numbers.csv`
 - **well_sy_cluster_mean_c2**  — quoted 0.264 vs committed 0.263115 ⚠  ·  `18_report_numbers.csv`
 - **well_sy_cluster_mean_c3**  — quoted 0.305 vs committed 0.342238 ⚠  ·  `18_report_numbers.csv`
 - **well_sy_cluster_mean_c4**  — quoted 0.246 vs committed 0.245025 ⚠  ·  `18_report_numbers.csv`
 - **well_sy_cluster_mean_c5**  — quoted 0.310 vs committed 0.317225 ⚠  ·  `18_report_numbers.csv`
-- **scenario_dh_mean_clearfell_interception_bound_annual_C5** [Δh] — quoted 0.389 vs committed 0.478531 ⚠  ·  `19_report_numbers.csv`  — _water-level change / amplitude_
-- **scenario_dh_mean_clearfell_interception_bound_annual_C5** [Δh] — quoted 0.364 vs committed 0.478531 ⚠  ·  `19_report_numbers.csv`  — _water-level change / amplitude_
 - **curreli_min_gap_c4_c5_m**  — quoted 0.210 vs committed 0.177466 ⚠  ·  `26_report_numbers.csv`
 - **curreli_min_max_below_sd16_m_c3**  — quoted 0.281 vs committed 0.322018 ⚠  ·  `26_report_numbers.csv`
 - **modelab_drainage_share_A_median_C4**  — quoted 0.311 vs committed 0.281139 ⚠  ·  `48_report_numbers.csv`
@@ -5722,10 +5701,8 @@
 - **e13_fwd_rmse_change_pm_wind_at_its_mean_C3**  — quoted 0.389 vs committed 0.4558 ⚠  ·  `50e_report_numbers.csv`
 - **e13_excess_thornthwaite_full_C3**  — quoted 0.305 vs committed 0.49713 ⚠  ·  `50e_report_numbers.csv`
 - **e13b_resid_thornthwaite_full_C3_rmse_median**  — quoted 0.101 vs committed 0.0900198 ⚠  ·  `50e_report_numbers.csv`
-- **D7 · SSM_NSE**  — quoted 0.212 vs committed 0.908059 ⚠  ·  `08_perwell_nse.csv`
-- **d7 · d_delta_0_mm_yr**  — quoted 0.212 vs committed 0.211547  ·  `25_16_delta0_leave_one_out.csv`
+- **C3 · median_dNSE**  — quoted 0.311 vs committed 0.346765 ⚠  ·  `08_cluster_nse_medians.csv`
 - **ceh13 · se**  — quoted 0.256 vs committed 0.256121  ·  `35_per_well_amplification.csv`
-- **nw8 · se**  — quoted 0.212 vs committed 0.212184  ·  `35_per_well_amplification.csv`
 - **Distance to coast (Caernarfon Bay) / dist_coast_m · ari_recoverability**  — quoted 0.210 vs committed 0.272 ⚠  ·  `31b_separation_vs_recoverability.csv`
 - **C1 (Lake Edge) / False · Sy_rapid_CI_lo** [S_y] — quoted 0.101 vs committed 0.0995 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
 - **C2 (Dune) / False · Sy_rapid_CI_lo** [S_y] — quoted 0.213 vs committed 0.134817 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
@@ -5818,6 +5795,8 @@
 - **ceh30 · Sy_median** [S_y] — quoted 0.274 vs committed 0.273884  ·  `18_wtf_01_well_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
 - **Forest / Far-field Ctrl · Clearfell_p**  — quoted 0.101 vs committed 0.0816865  ·  `10d_08_spring_mixed_model_results.csv`
 - **C4 (Main Forest) / 2018 · MSL5_m_bg_std**  — quoted 0.364 vs committed 0.363894  ·  `26_msl_5yr_per_cluster.csv`
+- **scenario_dh_mean_clearfell_interception_bound_annual_C5** [Δh] — quoted 0.389 vs committed 0.478531 ⚠  ·  `19_report_numbers.csv`  — _water-level change / amplitude_
+- **scenario_dh_mean_clearfell_interception_bound_annual_C5** [Δh] — quoted 0.364 vs committed 0.478531 ⚠  ·  `19_report_numbers.csv`  — _water-level change / amplitude_
 - **transfer_B_median_abs_bias_m_neighbour_C4**  — quoted 0.243 vs committed 0.227794 ⚠  ·  `50c_report_numbers.csv`
 - **reclen_nse_fwd_M_median_L36_C5**  — quoted 0.305 vs committed 0.304624  ·  `50a_report_numbers.csv`
 - **reclen_beta3_reldev_B_median_L100_C3** [β₃] — quoted 0.101 vs committed 0.0866045 ⚠  ·  `50a_report_numbers.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
@@ -5828,10 +5807,8 @@
 - **ceh19 · beta3_full** [β₃] — quoted 0.101 vs committed 0.110122 ⚠  ·  `30_c4_perwell_beta3.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **C1 (Lake Edge) / False · Sy_OLS_winter** [S_y] — quoted 0.236 vs committed 0.225357 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
 - **CEH2 · db1**  — quoted 0.101 vs committed 0.1014  ·  `10e_01_coefficient_shifts.csv`
-- **C3_median_dNSE**  — quoted 0.311 vs committed 0.346765 ⚠  ·  `08_report_numbers.csv`
 - **clearfell_interception_bound / annual / C5 · dh_mean_m** [Δh] — quoted 0.364 vs committed 0.478531 ⚠  ·  `19_scenario_summary.csv`  — _water-level change / amplitude_
 - **T41a · beta_3_drainage** [β₃] — quoted 0.180 vs committed 0.179524  ·  `07_coeff_maps_data.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
-- **C3 · median_dNSE**  — quoted 0.311 vs committed 0.346765 ⚠  ·  `08_cluster_nse_medians.csv`
 - **C3 · median_dNSE_ModelB**  — quoted 0.311 vs committed 0.346765 ⚠  ·  `08_cluster_nse_medians.csv`
 - **β₁_recharge · C5_sd**  — quoted 0.337 vs committed 0.337  ·  `10c_forest_zone_cluster_summary.csv`
 - _(untracked)_ 10 mm — …alifies when net recharge exceeds 10 mm, the cluster-mean water table…
@@ -5847,6 +5824,8 @@
 
 ### §4.3 Checking the Clusters: Pearson Affinity Analysis
 
+- **CoeffShift_CEH33_db2**  — quoted 0.060 vs committed 0.0598  ·  `10_consolidated_report_numbers.csv`
+- **C3_Sy_max**  — quoted 0.40 vs committed 0.399778  ·  `29_report_numbers.csv`
 - **β₂_atm_draw · R2_elevation_only_LOO**  — quoted 0.970 vs committed 0.880106 ⚠  ·  `10c_forest_zone_correlations.csv`
 - **C3 · p_value** [p] — quoted 0.968 vs committed 0.412 ⚠  ·  `14_spring_trend_stats.csv`  — _significance probability_
 - **ceh41 · p_ar_2011_2025** [p] — quoted 0.968 vs committed 0.96847  ·  `32_differential_movement_per_well.csv`  — _significance probability_
@@ -5901,7 +5880,7 @@
 - **msl9_handbook_c5_n_wells**  — quoted 5.00 vs committed 3 ⚠  ·  `26_report_numbers.csv`
 - **abs_climate_trend_cluster_n · C4 (Main Forest) · 2005-2025**  — quoted 5.00 vs committed 5  ·  `36_report_numbers.csv`
 - **ranwell_hindcast_nse_median**  — quoted 0.827 vs committed 0.827484  ·  `44_report_numbers.csv`
-- **slack_floor_wells_within_reach_C4**  — quoted 5.00 vs committed 5  ·  `44_report_numbers.csv`
+- **slack_floor_wells_within_reach_C4**  — quoted 5.00 vs committed 0 ⚠  ·  `44_report_numbers.csv`
 - **slack_floor_wells_within_reach_C5**  — quoted 5.00 vs committed 5  ·  `44_report_numbers.csv`
 - **forest_floor_n_C5**  — quoted 5.00 vs committed 5  ·  `44_report_numbers.csv`
 - **transfer_B_wells_n_C5**  — quoted 5.00 vs committed 5  ·  `50c_report_numbers.csv`
@@ -5918,8 +5897,6 @@
 - **e17_split_nse_median_C5_R**  — quoted 0.690 vs committed 0.753736 ⚠  ·  `50b_report_numbers.csv`
 - **COAST_CHRONIC_YEARS**  — quoted 5.00 vs committed 5  ·  `config.py`
 - **SLACK_FLOW_COAST_MIN_WELLS**  — quoted 5.00 vs committed 5  ·  `config.py`
-- **C1 · NSE_Iterative**  — quoted 0.898 vs committed 0.900101 ⚠  ·  `15_04_best_params.csv`
-- **C1 · SSM_NSE**  — quoted 0.898 vs committed 0.900101 ⚠  ·  `15_04_best_params.csv`
 - **C2 · NSE_Iterative**  — quoted 0.860 vs committed 0.860322  ·  `15_04_best_params.csv`
 - **C2 · SSM_NSE**  — quoted 0.860 vs committed 0.860247  ·  `15_04_best_params.csv`
 - **C4 · SSM_NSE**  — quoted 0.665 vs committed 0.664744  ·  `15_04_best_params.csv`
@@ -5957,10 +5934,8 @@
 
 ### §4.5.3 Drainage Coefficient Response
 
-- **ANCOVA_Forest_Impact_clearfell_step**  — quoted 0.108 vs committed 0.10823  ·  `10_consolidated_report_numbers.csv`
 - **CoeffShift_CEH34_db2**  — quoted 0.157 vs committed 0.1566  ·  `10_consolidated_report_numbers.csv`
 - **C2 (Dune) / False · Sy_assumed** [S_y] — quoted 0.120 vs committed 0.12  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
-- **ANCOVA_Forest_Impact_coeff_clearfell**  — quoted 0.108 vs committed 0.10823  ·  `10_consolidated_report_numbers.csv`
 - **ANCOVA_Climate_Edge_scraping_step**  — quoted 0.289 vs committed 0.273005 ⚠  ·  `10_consolidated_report_numbers.csv`
 - **ANCOVA_Climate_Edge_coeff_scraping**  — quoted 0.289 vs committed 0.273005 ⚠  ·  `10_consolidated_report_numbers.csv`
 - **C2 (Dune) / False · Sy_event_Q25** [S_y] — quoted 0.195 vs committed 0.201907 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
@@ -5979,22 +5954,12 @@
 - **Transect_control_baseline_m**  — quoted 0.089 vs committed 0.0894979  ·  `10_consolidated_report_numbers.csv`
 - **partition_drainage_flux_m_month_at_datum · C2 (Dune) · datum 3.7 m**  — quoted 0.198 vs committed 0.20789 ⚠  ·  `03_report_numbers.csv`
 - **Spring_mean_era_change_vs_first · CEH36 · 3_Felling_Pulse**  — quoted 0.168 vs committed 0.167617  ·  `09c_report_numbers.csv`
-- **Sensitivity_lambda200_Forest_Impact_clearfell**  — quoted 0.108 vs committed 0.10823  ·  `10_consolidated_report_numbers.csv`
-- **Sensitivity_lambda500_Forest_Impact_clearfell**  — quoted 0.108 vs committed 0.10823  ·  `10_consolidated_report_numbers.csv`
-- **ANCOVA_C_WMC3_only_Forest_clearfell_step**  — quoted 0.108 vs committed 0.10823  ·  `10_consolidated_report_numbers.csv`
-- **WMC3_ANCOVA_clearfell_step_ref**  — quoted 0.108 vs committed 0.10823  ·  `10_consolidated_report_numbers.csv`
 - **reclen_rho_ar1_expected_full_B_median_C3**  — quoted 0.198 vs committed 0.278637 ⚠  ·  `50a_report_numbers.csv`
 - **(CEH32+CEH33)-(CEH34+CEH2) / fixed_s25 / 2017-12..2020-12 · p**  — quoted 0.139 vs committed 0.138875  ·  `10a_13_era_split.csv`
 - **(CEH32+CEH33)-(CEH34+CEH2) / none / 2017-12..2020-12 · p**  — quoted 0.139 vs committed 0.138875  ·  `10a_13_era_split.csv`
 - **(CEH32+CEH33)-(CEH34+CEH2) / free_per_era / 2017-12..2020-12 · p**  — quoted 0.132 vs committed 0.13208  ·  `10a_13_era_split.csv`
-- **Forest / Coastal Ctrl · Clearfell_SE_m**  — quoted 0.108 vs committed 0.1079  ·  `10d_08_spring_mixed_model_results.csv`
-- **ceh21 · se**  — quoted 0.108 vs committed 0.10825  ·  `35_per_well_amplification.csv`
 - **β₁_recharge · p_vs_Dist_from_ridge** [p] — quoted 0.120 vs committed 0.1198  ·  `10c_forest_zone_correlations.csv`  — _significance probability_
-- **Forest / Impact · Clearfell_step_m**  — quoted 0.108 vs committed 0.10823  ·  `10a_01_ancova_comparison_table.csv`
-- **Forest / Impact · clearfell_step_free_m**  — quoted 0.108 vs committed 0.10823  ·  `10a_10_coastal_fixed1_sensitivity.csv`
 - **C2 (Dune) · Drainage_m_month**  — quoted 0.198 vs committed 0.204946 ⚠  ·  `16_water_bal_table.csv`
-- **scenario_clearfell_anchor_step_m · WMC3 · annual**  — quoted 0.108 vs committed 0.10823  ·  `19_report_numbers.csv`
-- **clearfell_anchor_step_m · WMC3 · annual**  — quoted 0.108 vs committed 0.10823  ·  `21_report_numbers.csv`
 - **β₃_drainage · C5_max**  — quoted 0.139 vs committed 0.127 ⚠  ·  `10c_forest_zone_cluster_summary.csv`
 - **CEH34 · db2**  — quoted 0.157 vs committed 0.1566  ·  `10e_01_coefficient_shifts.csv`
 - _(untracked)_ 95% — …treatment and control wells with 95% confidence intervals. Treatme…
@@ -6073,13 +6038,12 @@
 - **ANCOVA_Climate_Edge_R2** [R²] — quoted 0.203 vs committed 0.20321  ·  `10_consolidated_report_numbers.csv`  — _coefficient of determination_
 - **ANCOVA_Climate_Edge_coeff_scraping**  — quoted 0.273 vs committed 0.273005  ·  `10_consolidated_report_numbers.csv`
 - **ANCOVA_Climate_Edge_coeff_clearfell**  — quoted −0.106 vs committed -0.105923  ·  `10_consolidated_report_numbers.csv`
-- **ANCOVA_Climate_Edge_coeff_coastal_x_time**  — quoted 44.204 vs committed 44.2041  ·  `10_consolidated_report_numbers.csv`
 - **Sensitivity_lambda200_Climate_Edge_clearfell**  — quoted −0.106 vs committed -0.105923  ·  `10_consolidated_report_numbers.csv`
 - **Sensitivity_lambda500_Climate_Edge_clearfell**  — quoted −0.106 vs committed -0.105923  ·  `10_consolidated_report_numbers.csv`
-- **ANCOVA_B_WMC3+FE2_Climate_clearfell_p**  — quoted 0.203 vs committed 0.20277  ·  `10_consolidated_report_numbers.csv`
 - **FourZone_R2** [R²] — quoted 0.848 vs committed 0.847751  ·  `10_consolidated_report_numbers.csv`  — _coefficient of determination_
 - **FourZoneSummer_R2** [R²] — quoted 0.724 vs committed 0.724187  ·  `10_consolidated_report_numbers.csv`  — _coefficient of determination_
 - **C3/Warren · clearfell_p**  — quoted 0.526 vs committed 0.257214  ·  `10l_01_four_zone_summer_results.csv`
+- **ANCOVA_B_WMC3+FE2_Climate_clearfell_p**  — quoted 0.203 vs committed 0.20277  ·  `10_consolidated_report_numbers.csv`
 - **CEH4 / 2_Pure_Scraping · beta_3_drainage** [β₃] — quoted 0.162 vs committed 0.168111 ⚠  ·  `09_scrape_02_beta3_significance.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **CEH4 / 3_Felling_Pulse · Conf_High**  — quoted 0.162 vs committed 0.179309 ⚠  ·  `09_scrape_02_beta3_significance.csv`
 - **CEH21 / 3_After_Scraping · Conf_High**  — quoted 0.208 vs committed 0.219317 ⚠  ·  `09_scrape_02_beta3_significance.csv`
@@ -6101,7 +6065,6 @@
 - **C4 · p_value** [p] — quoted 0.232 vs committed 0.87 ⚠  ·  `14_spring_trend_stats.csv`  — _significance probability_
 - **Climate / Edge · Clearfell_step_m**  — quoted −0.106 vs committed -0.105923  ·  `10a_01_ancova_comparison_table.csv`
 - **C3/Warren / with_easting · clearfell_p**  — quoted 0.526 vs committed 0.526063  ·  `10k_03_easting_sensitivity.csv`
-- **Climate / Edge · s_coast** [δ(d)] — quoted 44.204 vs committed 44.2041  ·  `10a_09_coastal_scale_factor.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
 - **beta3_era · CEH4 · 2_Pure_Scraping**  — quoted 0.162 vs committed 0.168111 ⚠  ·  `09_scrape_report_numbers.csv`
 - **head_dem_headline_smoothing_m**  — quoted 300 vs committed 300  ·  `01b_report_numbers.csv`
 - **head_dem_slope_smoothed**  — quoted 1.01 vs committed 1.01418  ·  `01b_report_numbers.csv`
@@ -6126,8 +6089,7 @@
 - **felling_1998_2 / 2026-03-31 / aerial31-3-2026.png · ratio_to_conifer**  — quoted 1.01 vs committed 1.01411  ·  `41_01_canopy_index.csv`
 - **felling_1998_3 / 2026-03-31 / aerial31-3-2026.png · index**  — quoted 1.02 vs committed 1.01525  ·  `41_01_canopy_index.csv`
 - **felling_1998_3 / 2026-03-31 / aerial31-3-2026.png · ratio_to_conifer**  — quoted 1.02 vs committed 1.01781  ·  `41_01_canopy_index.csv`
-- **Climate / Impact · s_coast_se** [δ(d)] — quoted 3.521 vs committed 3.52099  ·  `10a_09_coastal_scale_factor.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
-- **Climate / Edge · s_coast_se** [δ(d)] — quoted 16.210 vs committed 16.2098  ·  `10a_09_coastal_scale_factor.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
+- **Climate / Impact · s_coast_se** [δ(d)] — quoted 3.521 vs committed 1.72639 ⚠  ·  `10a_09_coastal_scale_factor.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
 - **C2 (Dune) · ET_draw_m_month**  — quoted 0.100 vs committed 0.094836 ⚠  ·  `16_water_bal_table.csv`
 - **Climate Ctrl (CEH9, NW / Post-fell 2018+ · Mean_depth_m**  — quoted 1.183 vs committed 1.1828  ·  `21_forestry_04_baci_zone_means.csv`
 - **ceh6 · r_C4**  — quoted 0.455 vs committed 0.4511 ⚠  ·  `06_pear_membership_audit_sitewide.csv`
@@ -6228,7 +6190,6 @@
 - **CoeffShift_CEH32_db2**  — quoted 0.112 vs committed 0.112  ·  `10_consolidated_report_numbers.csv`
 - **CoeffShift_CEH34_b2_after**  — quoted 2.595 vs committed 2.5949  ·  `10_consolidated_report_numbers.csv`
 - **CoeffShift_CEH33_b1_before**  — quoted 2.464 vs committed 2.4639  ·  `10_consolidated_report_numbers.csv`
-- **CoeffShift_CEH33_db2**  — quoted 0.060 vs committed 0.0598  ·  `10_consolidated_report_numbers.csv`
 - **CoeffShift_NW10_b1_before**  — quoted 3.083 vs committed 3.0825  ·  `10_consolidated_report_numbers.csv`
 - **CoeffShift_NW10_b1_after**  — quoted 3.635 vs committed 3.6353  ·  `10_consolidated_report_numbers.csv`
 - **CoeffShift_CEH2_b2_after**  — quoted 2.922 vs committed 2.9225  ·  `10_consolidated_report_numbers.csv`
@@ -6242,13 +6203,11 @@
 - **CoeffShift_CEH9_b2_before**  — quoted 2.273 vs committed 2.2735  ·  `10_consolidated_report_numbers.csv`
 - **CoeffShift_NW7_b1_before**  — quoted 3.038 vs committed 3.0381  ·  `10_consolidated_report_numbers.csv`
 - **CoeffShift_NW7_b1_after**  — quoted 3.186 vs committed 3.1855  ·  `10_consolidated_report_numbers.csv`
-- **CoeffShift_NW7_b2_before**  — quoted 2.408 vs committed 2.4079  ·  `10_consolidated_report_numbers.csv`
 - **CoeffShift_NW6_b1_after**  — quoted 3.409 vs committed 3.4089  ·  `10_consolidated_report_numbers.csv`
 - **CoeffShift_NW6_b2_before**  — quoted 2.183 vs committed 2.1826  ·  `10_consolidated_report_numbers.csv`
 - **CoeffShift_NW5_b2_before**  — quoted 2.483 vs committed 2.4829  ·  `10_consolidated_report_numbers.csv`
 - **CoeffShift_NW5_b2_after**  — quoted 2.229 vs committed 2.2291  ·  `10_consolidated_report_numbers.csv`
 - **CoeffShift_WMC2_b1_before**  — quoted 3.122 vs committed 3.1215  ·  `10_consolidated_report_numbers.csv`
-- **CoeffShift_WMC3_b1_before**  — quoted 2.408 vs committed 2.408  ·  `10_consolidated_report_numbers.csv`
 - **CoeffShift_WMC3_b2_after**  — quoted 2.047 vs committed 2.0475  ·  `10_consolidated_report_numbers.csv`
 - **CoeffShift_CEH31_b2_before**  — quoted 1.711 vs committed 1.7108  ·  `10_consolidated_report_numbers.csv`
 - **CoeffShift_CEH20_b1_after**  — quoted 2.468 vs committed 2.4679  ·  `10_consolidated_report_numbers.csv`
@@ -6440,7 +6399,6 @@
 - **C4 (Main Forest) · R2_at_datum**  — quoted 0.733 vs committed 0.730254 ⚠  ·  `03_18_datum_invariance.csv`
 - **extended_relSE_beta3_vs_nobs_spearman_p_model_a** [β₃] — quoted 0.706 vs committed 0.573862 ⚠  ·  `26_report_numbers.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **all / Makkink / month_08_ratio · value**  — quoted 0.733 vs committed 0.732756  ·  `50_36_pet_comparison.csv`
-- **Forest / Impact · s_coast_se** [δ(d)] — quoted 0.447 vs committed 0.447092  ·  `10a_09_coastal_scale_factor.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
 - **open_dune_r2_p90**  — quoted 0.832 vs committed 0.83265 ⚠  ·  `03_report_numbers.csv`
 - **pastas_vs_ssmB_beta_3_drainage_median_ratio** [β₃] — quoted 0.832 vs committed 0.831551  ·  `48_report_numbers.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **nw4b · Model_R2** [R²] — quoted 0.706 vs committed 0.706054  ·  `07_coeff_maps_data.csv`  — _coefficient of determination_
@@ -6451,9 +6409,11 @@
 - **Coastal_Forest · p_value_P_winter** [p] — quoted 0.388 vs committed 0.388081  ·  `11_forecast_winter_transfer_functions.csv`  — _significance probability_
 - **Eastern_Block · p_value_P_winter** [p] — quoted 0.011 vs committed 0.0109233  ·  `11_forecast_winter_transfer_functions.csv`  — _significance probability_
 - **Forest · a_P_winter**  — quoted −0.00007 vs committed -7.20782e-05  ·  `11_forecast_winter_transfer_functions.csv`
+- **C3_median_dNSE**  — quoted 0.386 vs committed 0.346765 ⚠  ·  `08_report_numbers.csv`
 - **ANCOVA_Climate_Impact_scraping_step_p**  — quoted 0.914 vs committed 0.914114  ·  `10_consolidated_report_numbers.csv`
 - **well_record / 5 · p_value** [p] — quoted 0.388 vs committed 0.387967  ·  `00_06_pet_monthly_trends.csv`  — _significance probability_
 - **1945 · P_PET_ratio** [p] — quoted 0.903 vs committed 0.903028  ·  `00_01_annual_climate_summary.csv`  — _significance probability_
+- **C3 · median_dNSE**  — quoted 0.386 vs committed 0.346765 ⚠  ·  `08_cluster_nse_medians.csv`
 - **d38 · p_ar_2011_2025** [p] — quoted 0.863 vs committed 0.862512  ·  `32_differential_movement_per_well.csv`  — _significance probability_
 - **Western_Block · R2** [R²] — quoted 0.613 vs committed 0.954512 ⚠  ·  `11_forecast_spring_transfer_functions.csv`  — _coefficient of determination_
 - **Coastal_Forest · R2** [R²] — quoted 0.863 vs committed 0.976539  ·  `11_forecast_spring_transfer_functions.csv`  — _coefficient of determination_
@@ -6470,7 +6430,6 @@
 ### §4.7.3 Summer Drought Prediction Equations
 
 - **Forest · R2** [R²] — quoted 0.930 vs committed 0.981382  ·  `11_forecast_spring_transfer_functions.csv`  — _coefficient of determination_
-- **scenario_dh_mean_clearfell_interception_bound_annual_C5** [Δh] — quoted 0.427 vs committed 0.478531 ⚠  ·  `19_report_numbers.csv`  — _water-level change / amplitude_
 - **Lake_Edge · R2** [R²] — quoted 0.419 vs committed 0.770355 ⚠  ·  `11_forecast_spring_transfer_functions.csv`  — _coefficient of determination_
 - **Eastern_Block · R2** [R²] — quoted 0.537 vs committed 0.909862 ⚠  ·  `11_forecast_spring_transfer_functions.csv`  — _coefficient of determination_
 - **Western_Block · R2** [R²] — quoted 0.689 vs committed 0.954512 ⚠  ·  `11_forecast_spring_transfer_functions.csv`  — _coefficient of determination_
@@ -6482,12 +6441,9 @@
 
 ### §4.7.4 Spatial Distribution of P_flood and Flooding Status Across the Well Network
 
-- **C1 (Lake Edge) · m_P**  — quoted 1.03 vs committed 1.01826 ⚠  ·  `11b_06_pflood_cluster_summary.csv`
-- **C2 (Dune) · m_P**  — quoted 1.17 vs committed 1.18551 ⚠  ·  `11b_06_pflood_cluster_summary.csv`
 - **C4 (Main Forest) / 2020 · MSL5_m_bg_median**  — quoted -1.20 vs committed -1.19933  ·  `26_msl_5yr_per_cluster.csv`
 - **all clusters · flux_order_invariant_from_m**  — quoted 1.20 vs committed 1.2  ·  `03_18_datum_invariance.csv`
 - **wettest_oct_feb_over_climatology**  — quoted 1.52 vs committed 1.52134  ·  `11b_report_numbers.csv`
-- **window_full_beta3_ratio_median_C3** [β₃] — quoted 1.03 vs committed 0.992097 ⚠  ·  `50a_report_numbers.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - _(untracked)_ 461 mm — …(400 mm for C1/C2 over Oct--Jan; 461 mm for C3/C4/C5 over Oct--Feb).…
 - _(untracked)_ 0.61 m — …ts own ground: SD15b wet slack (\<0.61 m), SD15b-recoverable (0.61--0.…
 - _(untracked)_ 0.75 m — …<0.61 m), SD15b-recoverable (0.61--0.75 m), SD16 dry slack (0.75--0.98…
@@ -6542,8 +6498,8 @@
 ### §4.8.1 Summer and Winter Trajectories
 
 - **C1 · p_value** [p] — quoted 0.226 vs committed 0.2086 ⚠  ·  `14_spring_trend_stats.csv`  — _significance probability_
-- **ANCOVA_B_WMC3+FE2_Climate_clearfell_p**  — quoted 0.184 vs committed 0.20277 ⚠  ·  `10_consolidated_report_numbers.csv`
 - **C2 (Dune) / False · Sy_OLS_winter** [S_y] — quoted 0.362 vs committed 0.25168 ⚠  ·  `17_wtf_01_sy_estimates.csv`  — _specific yield — WTF storage coefficient_
+- **ANCOVA_B_WMC3+FE2_Climate_clearfell_p**  — quoted 0.184 vs committed 0.20277 ⚠  ·  `10_consolidated_report_numbers.csv`
 - **CEH6 iterative NSE · Delta_SSM_minus_TLM**  — quoted 1.06 vs committed 2.10973 ⚠  ·  `08_lcsc_04_table3_benchmark_summary.csv`
 - **CEH22 / 2_Coastal_Drawdown · Conf_High**  — quoted 0.217 vs committed 0.275988 ⚠  ·  `09_scrape_02_beta3_significance.csv`
 - **C1 · R2** [R²] — quoted 0.251 vs committed 0.091  ·  `14_spring_trend_stats.csv`  — _coefficient of determination_
@@ -6605,8 +6561,8 @@
 
 ### §4.8.3 Five-Year Mean Spring Water Level (MSL5)
 
-- **β₂_atm_draw · R2_elevation_only_LOO**  — quoted 0.885 vs committed 0.880106 ⚠  ·  `10c_forest_zone_correlations.csv`
-- **C1 (Lake Edge) / 2025 · MSL5_m_bg_mean**  — quoted −0.133 vs committed -0.118476 ⚠  ·  `26_msl_5yr_per_cluster.csv`
+- **broadleaf / summer / SITE · we_mean_mm** [Δh] — quoted 0.118 vs committed -0.946856 ⚠  ·  `19_scenario_summary.csv`  — _water-level change / amplitude_
+- **C4 · p_value** [p] — quoted 0.870 vs committed 0.87  ·  `14_spring_trend_stats.csv`  — _significance probability_
 - **4 / C2 (Dune) · MSL5_current_m_bg**  — quoted −0.198 vs committed -0.197859  ·  `26_curreli_min_cluster_threshold_summary.csv`
 - **4 / C2 (Dune) · MSL5_current_m_bg**  — quoted -0.189 vs committed -0.197859 ⚠  ·  `26_curreli_min_cluster_threshold_summary.csv`
 - **5 / C2 (Dune) · MSL5_current_m_bg**  — quoted −0.198 vs committed -0.197859  ·  `26_curreli_min_cluster_threshold_summary.csv`
@@ -6644,10 +6600,13 @@
 - **ceh9 / 2011 · MSL5_m_bg**  — quoted -0.383 vs committed -0.382667  ·  `26_msl_5yr_per_well.csv`
 - **d10 / 2019 · MSL5_m_bg**  — quoted -0.189 vs committed -0.189333  ·  `26_msl_5yr_per_well.csv`
 - **p2 / 2024 · MSL5_m_bg**  — quoted -0.189 vs committed -0.189333  ·  `26_msl_5yr_per_well.csv`
+- **depth_dependent_pet_L_E_m · C5**  — quoted 0.870 vs committed 0.952381 ⚠  ·  `15_report_numbers.csv`
 - **reclen_nse_fwd_M_median_L24_C5**  — quoted -1.65 vs committed -1.65419  ·  `50a_report_numbers.csv`
 - **wb_h0_m_C5**  — quoted 1.26 vs committed 1.269 ⚠  ·  `55_report_numbers.csv`
-- **wb_et_pet_year_C2**  — quoted 0.885 vs committed 0.885064  ·  `55_report_numbers.csv`
+- **wb_et_pet_summer_C3**  — quoted 0.870 vs committed 0.897633 ⚠  ·  `55_report_numbers.csv`
 - **wb_sy_winter_lo_C3**  — quoted 0.189 vs committed 0.222005 ⚠  ·  `55_report_numbers.csv`
+- **C3 · NSE_Iterative**  — quoted 0.870 vs committed 0.852569 ⚠  ·  `15_04_best_params.csv`
+- **ceh4 · r_C2**  — quoted 0.870 vs committed 0.9432 ⚠  ·  `06_pear_membership_audit_sitewide.csv`
 - **ukcp18_2050s / annual / C3 · dh_median_m** [Δh] — quoted -0.189 vs committed -0.2094 ⚠  ·  `19_scenario_summary.csv`  — _water-level change / amplitude_
 - _(untracked)_ −0.83 — …(Table 35): C1 Lake Edge between −0.83 and −0.91 m, C2 Dune between −…
 - _(untracked)_ −0.91 m — …): C1 Lake Edge between −0.83 and −0.91 m, C2 Dune between −0.96 and −1…
@@ -6811,7 +6770,6 @@
 - **d7 · p_ar_2011_2025** [p] — quoted 0.157 vs committed 0.156895  ·  `32_differential_movement_per_well.csv`  — _significance probability_
 - **C1 (Lake Edge) / 0 · R2** [R²] — quoted 0.818 vs committed 0.814224 ⚠  ·  `03_04_lag_diagnostic.csv`  — _coefficient of determination_
 - **β₂_atm_draw · R2_elevation_plus_dist**  — quoted 0.934 vs committed 0.934  ·  `10c_forest_zone_correlations.csv`
-- **D43 · R2** [R²] — quoted 0.844 vs committed 0.844454  ·  `22_model_b_fits.csv`  — _coefficient of determination_
 - **pastas_vs_ssmA_beta_1_recharge_r_identified_full** [β₁] — quoted 0.964 vs committed 0.963724  ·  `48_report_numbers.csv`  — _recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **β₁_recharge · p_vs_Elevation** [p] — quoted 0.627 vs committed 0.6271  ·  `10c_forest_zone_correlations.csv`  — _significance probability_
 - **β₁_recharge · r_vs_Easting**  — quoted 0.479 vs committed 0.479  ·  `10c_forest_zone_correlations.csv`
@@ -6819,9 +6777,9 @@
 - **β₃_drainage · R2_elevation_only**  — quoted 0.669 vs committed 0.669  ·  `10c_forest_zone_correlations.csv`
 - **β₃_drainage · R2_elevation_plus_dist**  — quoted 0.670 vs committed 0.67  ·  `10c_forest_zone_correlations.csv`
 - **wmc3 · R2** [R²] — quoted 0.670 vs committed 0.662943 ⚠  ·  `22_model_b_fits.csv`  — _coefficient of determination_
-- **summer_min_depth_m · strongest_unique_delta_R2** [R²] — quoted 0.880 vs committed 0.627197 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
-- **winter_max_depth_m · full_R2** [R²] — quoted 0.964 vs committed 0.974448 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
-- **forest_floor_residual_after_climate_and_retreat_modern_median_C4_m_model_a**  — quoted 0.605 vs committed 0.650833 ⚠  ·  `44_report_numbers.csv`
+- **summer_min_depth_m · strongest_unique_delta_R2** [R²] — quoted 0.880 vs committed 0.661415 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
+- **winter_max_depth_m · full_R2** [R²] — quoted 0.964 vs committed 0.97382 ⚠  ·  `29_headline_models.csv`  — _coefficient of determination_
+- **forest_floor_residual_after_climate_and_retreat_modern_median_C4_m_model_a**  — quoted 0.605 vs committed 0.698912 ⚠  ·  `44_report_numbers.csv`
 - **ceh14 · Model_R2** [R²] — quoted 0.605 vs committed 0.605478  ·  `07_coeff_maps_data.csv`  — _coefficient of determination_
 - _(untracked)_ 24% — …479, p = 0.083) but explains only 24% of variance. This elevation--…
 - _(untracked)_ 51 months — …C4 wells reach t½ values of up to 51 months compared with 7--12 months at…
@@ -6834,7 +6792,7 @@
 
 - **wells_wt_ground_slope**  — quoted 0.98 vs committed 0.976805  ·  `01b_report_numbers.csv`
 - **wells_wt_ground_r**  — quoted 0.99 vs committed 0.985813  ·  `01b_report_numbers.csv`
-- **c3_only / linear_capped_cfix · delta_ref_se**  — quoted 1.87 vs committed 1.55329 ⚠  ·  `25_01_panel_fit_parameters.csv`
+- **c3_only / linear_capped_cfix · delta_ref_se**  — quoted 1.87 vs committed 2.01529 ⚠  ·  `25_01_panel_fit_parameters.csv`
 - **mean / ceh15 · error_m**  — quoted 2.26 vs committed 2.26034  ·  `01b_02_loo_per_well.csv`
 - **ceh14 · range_m**  — quoted 1.42 vs committed 1.42155  ·  `01b_09_coastal_wells.csv`
 - _(untracked)_ 83 wells — …rift. Left out one at a time, the 83 wells are predicted with a median a…
@@ -6885,12 +6843,12 @@
 
 ### §4.10.2 Network-scale partition of the summer-minimum decline
 
-- **C1 (Lake Edge) · climate_plus_far_field_mm_yr**  — quoted 2.65 vs committed 2.64902  ·  `25_03_cluster_partition.csv`
-- **C2 (Dune) · climate_plus_far_field_mm_yr**  — quoted 2.65 vs committed 2.64902  ·  `25_03_cluster_partition.csv`
-- **C4 (Main Forest) · observed_balanced_annual_mean_mm_yr_summer**  — quoted −6.51 vs committed -6.51229  ·  `25_08_spring_vs_summer_comparison.csv`
+- **C1 (Lake Edge) · climate_plus_far_field_mm_yr**  — quoted 2.65 vs committed 10.61 ⚠  ·  `25_03_cluster_partition.csv`
+- **C2 (Dune) · climate_plus_far_field_mm_yr**  — quoted 2.65 vs committed 10.61 ⚠  ·  `25_03_cluster_partition.csv`
+- **C4 (Main Forest) · observed_balanced_annual_mean_mm_yr_summer**  — quoted −6.51 vs committed 21.9217 ⚠  ·  `25_08_spring_vs_summer_comparison.csv`
 - **e17_base_B_C5_m_aod**  — quoted 2.65 vs committed 2.95427 ⚠  ·  `50b_report_numbers.csv`
-- **C4 (Main Forest) · climate_plus_far_field_mm_yr**  — quoted 2.65 vs committed 2.64902  ·  `25_03_cluster_partition.csv`
-- **clearfell · pct_of_coast**  — quoted 4.82 vs committed 4.86398 ⚠  ·  `37b_driver_footing.csv`
+- **C4 (Main Forest) · climate_plus_far_field_mm_yr**  — quoted 2.65 vs committed 10.61 ⚠  ·  `25_03_cluster_partition.csv`
+- **clearfell · pct_of_coast**  — quoted 4.82 vs committed 9.31076 ⚠  ·  `37b_driver_footing.csv`
 - **C4_beta2_mean** [β₂] — quoted 2.65 vs committed 2.65446  ·  `07_report_numbers.csv`  — _atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **β₂_atm_draw · C4_mean**  — quoted 2.65 vs committed 2.654  ·  `10c_forest_zone_cluster_summary.csv`
 - _(untracked)_ 67 wells — …ecord (11,982 observations across 67 wells; FE wells, the scraped well C…
@@ -6953,9 +6911,10 @@
 - **trend_winter_balance**  — quoted 3.74 vs committed 3.73963  ·  `00_report_numbers.csv`
 - **trend_annual_pet_1931_2025_t**  — quoted 4.51 vs committed 4.5132  ·  `00_report_numbers.csv`
 - **trend_annual_pet_1960_2025_t**  — quoted 5.03 vs committed 5.03105  ·  `00_report_numbers.csv`
+- **RollingWindow_c_mean · forest_free · 18-year windows**  — quoted −0.39 vs committed -0.394597  ·  `25_report_numbers.csv`
 - **RollingWindow_c_sd · forest_free · 18-year windows**  — quoted 4.56 vs committed 4.56267  ·  `25_report_numbers.csv`
 - **RollingWindow_c_sd · forest_free · 10-year windows**  — quoted 13.14 vs committed 13.1412  ·  `25_report_numbers.csv`
-- **c_far_well_basis_se_mm_yr**  — quoted 1.46 vs committed 1.45707  ·  `25_report_numbers.csv`
+- **c_far_well_basis_se_mm_yr**  — quoted 1.46 vs committed 0.656829 ⚠  ·  `25_report_numbers.csv`
 - **all / Hargreaves / month_06_ratio · value**  — quoted 1.01 vs committed 1.01418  ·  `50_36_pet_comparison.csv`
 - _(untracked)_ −0.30 mm yr⁻¹ — …nland. On the committed fit it is −0.30 mm yr⁻¹ (SE 1.46, well basis) --- sma…
 - _(untracked)_ 61 wells — …of window. Holding the well set (61 wells, 60 from August 2011) and the…
@@ -6966,7 +6925,6 @@
 - _(untracked)_ 904 m — …starts after August 2007 (455 to 904 m across the sweep). The instab…
 - _(untracked)_ −0.59 — …s trend contribution correlate at −0.59 to −0.82 depending on window l…
 - _(untracked)_ −0.82 — …ontribution correlate at −0.59 to −0.82 depending on window length: wh…
-- _(untracked)_ −0.39 mm yr⁻¹ — …een years the constant settles to −0.39 mm yr⁻¹ with a standard deviation of…
 - _(untracked)_ 1.96 mm yr⁻¹ — …nspiration at RAF Valley rises by 1.96 mm yr⁻¹ (t = 2.67). That short-window…
 - _(untracked)_ 0.32 mm yr⁻¹ — …n as a secular rate: PET rises by 0.32 mm yr⁻¹ over 1931--2025 (t = 4.51) an…
 - _(untracked)_ 3% — …magnitude --- PET varies by about 3% about its mean where winter r…
@@ -6977,7 +6935,7 @@
 
 - **coastal_retreat_rate**  — quoted 2.32 vs committed 2.32071  ·  `20_report_numbers.csv`
 - **headline_retreat_rate_2006_2026_m_yr**  — quoted 2.32 vs committed 2.32071  ·  `40_report_numbers.csv`
-- **full_mam / exponential · c_se**  — quoted 2.32 vs committed 2.32  ·  `25_01_panel_fit_parameters.csv`
+- **full_mam / exponential · c_se**  — quoted 2.32 vs committed 1.09 ⚠  ·  `25_01_panel_fit_parameters.csv`
 - _(untracked)_ 6 m — …tion is a single-event retreat of 6 m against the measured 2006--20…
 
 ### §4.11 Management influence on the water table
@@ -7125,17 +7083,17 @@
 
 ### §4.12.1 Driver validation and comparative footing
 
-- **2006_2012 / primary · s_coast** [δ(d)] — quoted 2.62 vs committed 2.6155  ·  `37_scale_factors_by_window.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
-- **2006_2012 / primary · s_coast_ci_hi** [δ(d)] — quoted 5.10 vs committed 5.0982  ·  `37_scale_factors_by_window.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
-- **2018_2025 / primary · s_cf_ci_hi**  — quoted 3.55 vs committed 3.5574 ⚠  ·  `37_scale_factors_by_window.csv`
-- **2005_2025 / primary · s_cf_ci_lo**  — quoted -3.68 vs committed -3.662 ⚠  ·  `37_scale_factors_by_window.csv`
-- **2005_2025 / primary · s_cf_ci_hi**  — quoted 2.74 vs committed 2.7249 ⚠  ·  `37_scale_factors_by_window.csv`
-- **2018_2025 / primary · c**  — quoted 273 vs committed 273  ·  `37_scale_factors_by_window.csv`
-- **2018_2025 / primary · c_ci_lo**  — quoted 226 vs committed 226.4  ·  `37_scale_factors_by_window.csv`
-- **2018_2025 / primary · c_ci_hi**  — quoted 320 vs committed 319.7  ·  `37_scale_factors_by_window.csv`
-- **2018_2025 / with_broadleaf_covariate · s_bl**  — quoted -3.86 vs committed -3.8458 ⚠  ·  `37_scale_factors_by_window.csv`
-- **2018_2025 / with_broadleaf_covariate · s_cf**  — quoted 1.81 vs committed 1.8064  ·  `37_scale_factors_by_window.csv`
-- **2018_2025 / with_broadleaf_covariate · s_bl_ci_lo**  — quoted -6.84 vs committed -6.8259 ⚠  ·  `37_scale_factors_by_window.csv`
+- **2006_2012 / primary · s_coast** [δ(d)] — quoted 2.62 vs committed 3.809 ⚠  ·  `37_scale_factors_by_window.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
+- **2006_2012 / primary · s_coast_ci_hi** [δ(d)] — quoted 5.10 vs committed 9.0565 ⚠  ·  `37_scale_factors_by_window.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
+- **2018_2025 / primary · s_cf_ci_hi**  — quoted 3.55 vs committed 2.7833 ⚠  ·  `37_scale_factors_by_window.csv`
+- **2005_2025 / primary · s_cf_ci_lo**  — quoted -3.68 vs committed -4.8408 ⚠  ·  `37_scale_factors_by_window.csv`
+- **2005_2025 / primary · s_cf_ci_hi**  — quoted 2.74 vs committed 1.6932 ⚠  ·  `37_scale_factors_by_window.csv`
+- **2018_2025 / primary · c**  — quoted 273 vs committed 272.3 ⚠  ·  `37_scale_factors_by_window.csv`
+- **2018_2025 / primary · c_ci_lo**  — quoted 226 vs committed 226.7 ⚠  ·  `37_scale_factors_by_window.csv`
+- **2018_2025 / primary · c_ci_hi**  — quoted 320 vs committed 318 ⚠  ·  `37_scale_factors_by_window.csv`
+- **2018_2025 / with_broadleaf_covariate · s_bl**  — quoted -3.86 vs committed -3.8452 ⚠  ·  `37_scale_factors_by_window.csv`
+- **2018_2025 / with_broadleaf_covariate · s_cf**  — quoted 1.81 vs committed 1.6483 ⚠  ·  `37_scale_factors_by_window.csv`
+- **2018_2025 / with_broadleaf_covariate · s_bl_ci_lo**  — quoted -6.84 vs committed -6.8073 ⚠  ·  `37_scale_factors_by_window.csv`
 - _(untracked)_ 95% — …nity. The coastal factor is 2.62 (95% CI 0.15 to 5.10) over the pre…
 - _(untracked)_ 2025 record — …--2025 window. Over the full 2005--2025 record, by contrast, the coastal fac…
 - _(untracked)_ −0.47 — …g zero, and the clearfell factor, −0.47 (−3.68 to 2.74), is unresolved…
@@ -7197,11 +7155,11 @@
 - **scenario_end_state_open_dune_C5**  — quoted 0.498 vs committed 0.534323 ⚠  ·  `19_report_numbers.csv`
 - **scenario_dh_mean_broadleaf_interception_bound_annual_C5** [Δh] — quoted 0.125 vs committed 0.160562 ⚠  ·  `19_report_numbers.csv`  — _water-level change / amplitude_
 - **clearfell_local_gain_b1_ratio**  — quoted 1.32 vs committed 1.31579  ·  `20_report_numbers.csv`
-- **slack_floor_excess_min_median_C3_m**  — quoted 0.108 vs committed 0.1275 ⚠  ·  `44_report_numbers.csv`
+- **slack_floor_excess_min_median_C3_m**  — quoted 0.108 vs committed 0.125 ⚠  ·  `44_report_numbers.csv`
 - **end_state_open_dune / annual / C4 · dh_mean_m** [Δh] — quoted 0.898 vs committed 0.812425 ⚠  ·  `19_scenario_summary.csv`  — _water-level change / amplitude_
 - **end_state_open_dune / annual / C5 · dh_mean_m** [Δh] — quoted 0.498 vs committed 0.534323 ⚠  ·  `19_scenario_summary.csv`  — _water-level change / amplitude_
 - **broadleaf_interception_bound / annual / C5 · dh_mean_m** [Δh] — quoted 0.125 vs committed 0.160562 ⚠  ·  `19_scenario_summary.csv`  — _water-level change / amplitude_
-- **WMC3-Forest5 / fixed_s25 / 2021-01..2026-02 · p**  — quoted 0.108 vs committed 0.108171  ·  `10a_13_era_split.csv`
+- **WMC3-Forest5 / fixed_s25 / 2021-01..2026-02 · p**  — quoted 0.108 vs committed 0.123324 ⚠  ·  `10a_13_era_split.csv`
 - **felling_experiment / 2009-04-20 / aerial20-4-2009.png · ratio_to_conifer**  — quoted 1.32 vs committed 1.3215  ·  `41_01_canopy_index.csv`
 - **scenario_clearfell_anchor_step_m · WMC3 · winter**  — quoted 0.128 vs committed 0.127569  ·  `19_report_numbers.csv`
 - **clearfell_anchor_step_m_ci_hi · WMC3 · winter**  — quoted 0.254 vs committed 0.254062  ·  `21_report_numbers.csv`
@@ -7210,6 +7168,8 @@
 - **D25 · beta_3_drainage** [β₃] — quoted 0.125 vs committed 0.115793 ⚠  ·  `07_coeff_maps_data.csv`  — _head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **WMC3 · b1_after** [β₁] — quoted 2.21 vs committed 2.2123  ·  `10e_01_coefficient_shifts.csv`  — _recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **scenario_clearfell_full_return_wmc3**  — quoted 0.581 vs committed 0.764918 ⚠  ·  `19_report_numbers.csv`
+- **C1 · NSE_Iterative**  — quoted 0.898 vs committed 0.900101 ⚠  ·  `15_04_best_params.csv`
+- **C1 · SSM_NSE**  — quoted 0.898 vs committed 0.900101 ⚠  ·  `15_04_best_params.csv`
 - **nw7 · beta_2_atmospheric_draw** [β₂] — quoted 2.21 vs committed 2.2055  ·  `07_coeff_maps_data.csv`  — _atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **ceh1 · beta_2_atmospheric_draw** [β₂] — quoted 2.05 vs committed 2.04742  ·  `07_coeff_maps_data.csv`  — _atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **ceh16 · beta_1_recharge** [β₁] — quoted 2.41 vs committed 2.40549  ·  `07_coeff_maps_data.csv`  — _recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
@@ -7264,10 +7224,10 @@
 - **surplus_mean_window_m_yr**  — quoted +0.127 vs committed 0.127251  ·  `39_report_numbers.csv`
 - **surplus_mean_modern_m_yr**  — quoted +0.237 vs committed 0.23668  ·  `39_report_numbers.csv`
 - **residual_mean_open**  — quoted -0.124 vs committed -0.124258  ·  `39_report_numbers.csv`
-- **slack_floor_baseline_depth_spring_m**  — quoted 0.21 vs committed 0.194167 ⚠  ·  `44_report_numbers.csv`
-- **slack_floor_baseline_depth_mean_m**  — quoted 0.46 vs committed 0.405249 ⚠  ·  `44_report_numbers.csv`
-- **slack_floor_baseline_depth_min_m**  — quoted 0.93 vs committed 0.8875 ⚠  ·  `44_report_numbers.csv`
-- **slack_floor_baseline_depth_min_mad_m**  — quoted 0.11 vs committed 0.065 ⚠  ·  `44_report_numbers.csv`
+- **slack_floor_baseline_depth_spring_m**  — quoted 0.21 vs committed 0.201667 ⚠  ·  `44_report_numbers.csv`
+- **slack_floor_baseline_depth_mean_m**  — quoted 0.46 vs committed 0.414113 ⚠  ·  `44_report_numbers.csv`
+- **slack_floor_baseline_depth_min_m**  — quoted 0.93 vs committed 0.89 ⚠  ·  `44_report_numbers.csv`
+- **slack_floor_baseline_depth_min_mad_m**  — quoted 0.11 vs committed 0.07 ⚠  ·  `44_report_numbers.csv`
 - **ranwell_depth_mean_1951_53_site4_m**  — quoted 0.34 vs committed 0.342984  ·  `44_report_numbers.csv`
 - **ranwell_depth_mean_1951_53_site1_m**  — quoted 0.50 vs committed 0.501127  ·  `44_report_numbers.csv`
 - **ranwell_depth_max_1951_53_site8_m**  — quoted 0.78 vs committed 0.779  ·  `44_report_numbers.csv`
@@ -7275,20 +7235,20 @@
 - **slack_floor_depth_spring_median_C4_m**  — quoted 0.94 vs committed 0.943333  ·  `44_report_numbers.csv`
 - **slack_floor_depth_min_median_C4_m**  — quoted 1.59 vs committed 1.59  ·  `44_report_numbers.csv`
 - **slack_floor_depth_spring_median_C5_m**  — quoted 0.87 vs committed 0.866667  ·  `44_report_numbers.csv`
-- **slack_floor_excess_min_median_C4_m**  — quoted 0.66 vs committed 0.7025 ⚠  ·  `44_report_numbers.csv`
-- **ranwell_floor_lowering_inland_mad_m**  — quoted 0.12 vs committed 0.125  ·  `44_report_numbers.csv`
-- **forest_floor_residual_min_C4_m**  — quoted 0.41 vs committed 0.445813 ⚠  ·  `44_report_numbers.csv`
-- **forest_floor_residual_max_C4_m**  — quoted 1.29 vs committed 1.3325 ⚠  ·  `44_report_numbers.csv`
-- **forest_floor_residual_median_C4_m**  — quoted 0.61 vs committed 0.6525 ⚠  ·  `44_report_numbers.csv`
-- **forest_floor_residual_less_litter_median_C4_m**  — quoted 0.41 vs committed 0.4525 ⚠  ·  `44_report_numbers.csv`
+- **slack_floor_excess_min_median_C4_m**  — quoted 0.66 vs committed 0.7 ⚠  ·  `44_report_numbers.csv`
+- **ranwell_floor_lowering_inland_mad_m**  — quoted 0.12 vs committed 0.1475 ⚠  ·  `44_report_numbers.csv`
+- **forest_floor_residual_min_C4_m**  — quoted 0.41 vs committed 0.49 ⚠  ·  `44_report_numbers.csv`
+- **forest_floor_residual_max_C4_m**  — quoted 1.29 vs committed 1.34 ⚠  ·  `44_report_numbers.csv`
+- **forest_floor_residual_median_C4_m**  — quoted 0.61 vs committed 0.7 ⚠  ·  `44_report_numbers.csv`
+- **forest_floor_residual_less_litter_median_C4_m**  — quoted 0.41 vs committed 0.5 ⚠  ·  `44_report_numbers.csv`
 - **forest_floor_litter_allowance_m**  — quoted 0.20 vs committed 0.2  ·  `44_report_numbers.csv`
 - **forest_floor_modelled_drawdown_at_wells_m**  — quoted 0.15 vs committed 0.15  ·  `44_report_numbers.csv`
-- **forest_floor_residual_median_felled_1993_m**  — quoted 0.60 vs committed 0.638892 ⚠  ·  `44_report_numbers.csv`
-- **forest_floor_residual_median_C5_m**  — quoted −0.53 vs committed -0.492423 ⚠  ·  `44_report_numbers.csv`
+- **forest_floor_residual_median_felled_1993_m**  — quoted 0.60 vs committed 0.875 ⚠  ·  `44_report_numbers.csv`
+- **forest_floor_residual_median_C5_m**  — quoted −0.53 vs committed 0.299519 ⚠  ·  `44_report_numbers.csv`
 - **forest_floor_retreat_since_preplant_steady_m**  — quoted 79 vs committed 78.618  ·  `44_report_numbers.csv`
 - **forest_floor_retreat_since_preplant_modern_m**  — quoted 127 vs committed 126.923  ·  `44_report_numbers.csv`
 - **annual_extreme_summer_min · C4 · 2021**  — quoted -1.29 vs committed -1.29  ·  `14_report_numbers.csv`
-- **forest_floor_residual_max_replant_1998_m**  — quoted 1.29 vs committed 1.3325 ⚠  ·  `44_report_numbers.csv`
+- **forest_floor_residual_max_replant_1998_m**  — quoted 1.29 vs committed 1.33 ⚠  ·  `44_report_numbers.csv`
 - **reclen_nse_fwd_A_median_L24_C5**  — quoted -1.29 vs committed -1.29071  ·  `50a_report_numbers.csv`
 - **ranwell_epoch_swing_ratio_modern_nw5**  — quoted 1.08 vs committed 1.06186 ⚠  ·  `50e_report_numbers.csv`
 - **placement_L24_split_nse_median_B_rev**  — quoted 0.770 vs committed 0.781402 ⚠  ·  `50c_report_numbers.csv`
@@ -7321,20 +7281,15 @@
 - **CEH31 / Edge / Forest · Post_mean_gap_m**  — quoted -0.132 vs committed -0.1315  ·  `10d_02_summer_minima_shifts.csv`
 - **CEH30 / Edge / Forest · Pre_mean_gap_m**  — quoted -0.311 vs committed -0.3111  ·  `10d_02_summer_minima_shifts.csv`
 - **CEH30 / Edge / Forest · Post_mean_gap_m**  — quoted -0.320 vs committed -0.3203  ·  `10d_02_summer_minima_shifts.csv`
-- **C2 (Dune) · unexplained_mm_yr**  — quoted -17.21 vs committed -17.2101  ·  `25_03_cluster_partition.csv`
-- **C1 (Lake Edge) / 2025 · MSL5_m_bg_mean**  — quoted -0.133 vs committed -0.118476 ⚠  ·  `26_msl_5yr_per_cluster.csv`
+- **C2 (Dune) · unexplained_mm_yr**  — quoted -17.21 vs committed -8.50041 ⚠  ·  `25_03_cluster_partition.csv`
 - **fe2 · dry_m**  — quoted -1.77 vs committed -1.76667  ·  `33_envelope_per_well.csv`
 - **fe2 · wet_m**  — quoted -1.00 vs committed -1.00333  ·  `33_envelope_per_well.csv`
 - **Climate / Edge · Clearfell_step_m**  — quoted -0.106 vs committed -0.105923  ·  `10a_01_ancova_comparison_table.csv`
-- **4 / C1 (Lake Edge) · MINw_current_m_bg**  — quoted -0.885 vs committed -0.869643 ⚠  ·  `26_curreli_min_cluster_threshold_summary.csv`
-- **4 / C1 (Lake Edge) · MSL5_current_m_bg**  — quoted -0.133 vs committed -0.118476 ⚠  ·  `26_curreli_min_cluster_threshold_summary.csv`
-- **5 / C1 (Lake Edge) · MSL5_current_m_bg**  — quoted -0.133 vs committed -0.118476 ⚠  ·  `26_curreli_min_cluster_threshold_summary.csv`
-- **2005_2025 / primary · s_cf**  — quoted -0.47 vs committed -0.4686  ·  `37_scale_factors_by_window.csv`
-- **2006_2012 / primary · c_ci_lo**  — quoted -589 vs committed -588.9  ·  `37_scale_factors_by_window.csv`
-- **2006_2012 / primary · c_ci_hi**  — quoted -451 vs committed -451.2  ·  `37_scale_factors_by_window.csv`
-- **C1 (Lake Edge) · observed_balanced_annual_mean_mm_yr_summer**  — quoted -10.97 vs committed -12.3662 ⚠  ·  `25_08_spring_vs_summer_comparison.csv`
-- **C4 (Main Forest) · observed_balanced_annual_mean_mm_yr_summer**  — quoted -6.51 vs committed -6.51229  ·  `25_08_spring_vs_summer_comparison.csv`
-- **C1 (Lake Edge) · MSL5_m_bg_mean**  — quoted -0.133 vs committed -0.118476 ⚠  ·  `26_msl5_vs_min5_per_cluster.csv`
+- **2005_2025 / primary · s_cf**  — quoted -0.47 vs committed -1.5738 ⚠  ·  `37_scale_factors_by_window.csv`
+- **2006_2012 / primary · c_ci_lo**  — quoted -589 vs committed -597.5 ⚠  ·  `37_scale_factors_by_window.csv`
+- **2006_2012 / primary · c_ci_hi**  — quoted -451 vs committed -467.8 ⚠  ·  `37_scale_factors_by_window.csv`
+- **C1 (Lake Edge) · observed_balanced_annual_mean_mm_yr_summer**  — quoted -10.97 vs committed -7.27318 ⚠  ·  `25_08_spring_vs_summer_comparison.csv`
+- **C4 (Main Forest) · observed_balanced_annual_mean_mm_yr_summer**  — quoted -6.51 vs committed 21.9217 ⚠  ·  `25_08_spring_vs_summer_comparison.csv`
 - **open_epoch_shift_median**  — quoted -0.347 vs committed -0.346629  ·  `39_report_numbers.csv`
 - **Summer_min_era_mean · CEH36 · 2_Pure_Scraping**  — quoted -0.917 vs committed -0.916667  ·  `09c_report_numbers.csv`
 - **Summer_min_era_mean · CEH36 · 3_Felling_Pulse**  — quoted -0.986 vs committed -0.98625  ·  `09c_report_numbers.csv`
@@ -7342,20 +7297,19 @@
 - **Summer_min_era_mean · CEH4 · 3_Felling_Pulse**  — quoted -1.147 vs committed -1.1475  ·  `09c_report_numbers.csv`
 - **scrape_propagation_near_db3_t**  — quoted -3.94 vs committed -6.05463 ⚠  ·  `09b_report_numbers.csv`
 - **Summer_min_era_mean · CEH4 · 2_Pure_Scraping**  — quoted -1.053 vs committed -1.05333  ·  `09c_report_numbers.csv`
-- **ANCOVA_Climate_Impact_coeff_coastal_x_time**  — quoted -8.713 vs committed -8.71257  ·  `10_consolidated_report_numbers.csv`
 - **ANCOVA_Climate_Edge_clearfell_step_ci_lo_hac**  — quoted -0.208 vs committed -0.207813  ·  `10_consolidated_report_numbers.csv`
 - **annual_extreme_summer_min · C3 · 2018**  — quoted -1.34 vs committed -1.24416 ⚠  ·  `14_report_numbers.csv`
 - **annual_extreme_winter_max · C5 · 2023**  — quoted -1.19 vs committed -1.1938  ·  `14_report_numbers.csv`
-- **OpenDune_balanced_less_coastal · C2 (Dune)**  — quoted -14.56 vs committed -14.561  ·  `25_report_numbers.csv`
+- **OpenDune_balanced_less_coastal · C2 (Dune)**  — quoted -14.56 vs committed 2.10962 ⚠  ·  `25_report_numbers.csv`
 - **CEH21 / 2016 · Gap_climate_m**  — quoted -0.208 vs committed -0.208  ·  `09c_01_summer_minima.csv`
 - **CEH36 / 2013 · Gap_climate_m**  — quoted -0.106 vs committed 0.036  ·  `09c_01_summer_minima.csv`
-- **C1 (Lake Edge) · unexplained_mm_yr**  — quoted -13.03 vs committed -15.0152 ⚠  ·  `25_03_cluster_partition.csv`
-- **C4 (Main Forest) · coastal_gradient_mm_yr**  — quoted -4.82 vs committed -4.82091  ·  `25_03_cluster_partition.csv`
-- **C4 (Main Forest) · unexplained_mm_yr**  — quoted -4.34 vs committed -4.34041  ·  `25_03_cluster_partition.csv`
+- **C1 (Lake Edge) · unexplained_mm_yr**  — quoted -13.03 vs committed -17.8832 ⚠  ·  `25_03_cluster_partition.csv`
+- **C4 (Main Forest) · coastal_gradient_mm_yr**  — quoted -4.82 vs committed -0.0224776 ⚠  ·  `25_03_cluster_partition.csv`
+- **C4 (Main Forest) · unexplained_mm_yr**  — quoted -4.34 vs committed 11.3341 ⚠  ·  `25_03_cluster_partition.csv`
 - **C4 (Main Forest) / 2019 · MSL5_m_bg_median**  — quoted -1.19 vs committed -1.19133  ·  `26_msl_5yr_per_cluster.csv`
-- **C2 (Dune) · observed_balanced_annual_mean_mm_yr_summer**  — quoted -14.56 vs committed -14.561  ·  `25_08_spring_vs_summer_comparison.csv`
-- **C4 (Main Forest) · coastal_gradient_mm_yr_spring**  — quoted -4.82 vs committed -4.82091  ·  `25_08_spring_vs_summer_comparison.csv`
-- **Climate / Impact · s_coast** [δ(d)] — quoted -8.713 vs committed -8.71257  ·  `10a_09_coastal_scale_factor.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
+- **C2 (Dune) · observed_balanced_annual_mean_mm_yr_summer**  — quoted -14.56 vs committed 2.10962 ⚠  ·  `25_08_spring_vs_summer_comparison.csv`
+- **C4 (Main Forest) · coastal_gradient_mm_yr_spring**  — quoted -4.82 vs committed -0.0224776 ⚠  ·  `25_08_spring_vs_summer_comparison.csv`
+- **Climate / Impact · s_coast** [δ(d)] — quoted -8.713 vs committed 4.27191 ⚠  ·  `10a_09_coastal_scale_factor.csv`  — _coastal-gradient decline rate at distance d (def. report8 §3.6)_
 - **C3 / 2018 / Summer_Min · Value_m**  — quoted -1.34 vs committed -1.2442 ⚠  ·  `14_annual_extremes.csv`
 - **C5 / 2023 / Winter_Max · Value_m**  — quoted -1.19 vs committed -1.1938  ·  `14_annual_extremes.csv`
 - **SummerMin_well_mean · CEH9 · Full_record**  — quoted -1.19 vs committed -1.186  ·  `10_consolidated_report_numbers.csv`

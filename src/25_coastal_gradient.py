@@ -150,7 +150,7 @@ EPSG:27700. See data/COASTLINE_PROVENANCE.md.
 
 from __future__ import annotations
 
-__version__ = "1.47.0"  # 2026-11-30 (Martin: "Could we shorten the comparison window to only where all wells have water in them during the summer"): the fall window sensitivity, 25_29 (utils/fall_decomposition 1.4.0 window_sensitivity; keys fall_win_*, fall_dry_summer_wells_*, fall_smin_n_dry_*). Additive. Was "1.46.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall decomposition (25_23/25_24, utils/fall_decomposition 1.2.0) is on the mean spring level; distance_band_decomposition takes a metric, and the spring band table is written beside the summer one (25_17c; keys band_spring_*). The summer tables and keys are unchanged. Was "1.45.0"  # 2026-11-30 (Martin: "Add every number marked into the pipeline"; the replacement Paper C): the 2009 fall decomposed by each well's own Model B run forward from its first reading (utils/fall_decomposition.py): 25_23 per well, 25_24 by distance band, 25_25 the monthly residual and its near-minus-far series (Script 40 reads it), 25_26 the headline panel fit with a per-well memory covariate; report keys fall_* and memcov_*. Was "1.44.0"  # 2026-11-29 (Martin: Paper 2's coastal section, "we need to do option A and option B"): the cluster partition is also written on the D-347 window (25_03_cluster_partition_from_2010.csv and the spring twin): the forest-free headline refitted, and the per-well and balanced-mean trends recomputed, from RECORD_FIT_START; the 2005-2025 partition is unchanged. Additive. Was "1.43.0"  # 2026-11-27 (D-348; Martin: "report 'not estimable'"): a partition row needs PARTITION_MIN_WELLS = 3 panel wells; C3f has two (NW9, NW11: four of its six wells are in the BACI clearfell zone) and is written not estimable. Was "1.42.0"  # 2026-11-27 (D-348): cluster partition rows (25_03 and the record-length table) and the C3-only fit from cluster-level wells (boundary and set-aside reference wells out); per-well panels keep every well; C5 rows annotated as C3f. Was "1.41.1"  # Hollingham (2026) — 2026-11-26 (D-347 (5)): the before/after-step fits keep the
+__version__ = "1.48.0"  # 2026-11-30 (D-354, Martin: "yes move to the 2010 window"): the headline coastal fits (full, forest-free, C3-only, canopy-controlled) and everything built on them - delete-one-well errors, covariate range, seasonality, cluster partition, distance bands - start at COASTAL_FIT_START (= RECORD_FIT_START, D-347). The window sweep, rolling windows, before/after-2011 split and step tests keep the whole record (their subject is the window or the step). Was "1.47.0"  # 2026-11-30 (Martin: "Could we shorten the comparison window to only where all wells have water in them during the summer"): the fall window sensitivity, 25_29 (utils/fall_decomposition 1.4.0 window_sensitivity; keys fall_win_*, fall_dry_summer_wells_*, fall_smin_n_dry_*). Additive. Was "1.46.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall decomposition (25_23/25_24, utils/fall_decomposition 1.2.0) is on the mean spring level; distance_band_decomposition takes a metric, and the spring band table is written beside the summer one (25_17c; keys band_spring_*). The summer tables and keys are unchanged. Was "1.45.0"  # 2026-11-30 (Martin: "Add every number marked into the pipeline"; the replacement Paper C): the 2009 fall decomposed by each well's own Model B run forward from its first reading (utils/fall_decomposition.py): 25_23 per well, 25_24 by distance band, 25_25 the monthly residual and its near-minus-far series (Script 40 reads it), 25_26 the headline panel fit with a per-well memory covariate; report keys fall_* and memcov_*. Was "1.44.0"  # 2026-11-29 (Martin: Paper 2's coastal section, "we need to do option A and option B"): the cluster partition is also written on the D-347 window (25_03_cluster_partition_from_2010.csv and the spring twin): the forest-free headline refitted, and the per-well and balanced-mean trends recomputed, from RECORD_FIT_START; the 2005-2025 partition is unchanged. Additive. Was "1.43.0"  # 2026-11-27 (D-348; Martin: "report 'not estimable'"): a partition row needs PARTITION_MIN_WELLS = 3 panel wells; C3f has two (NW9, NW11: four of its six wells are in the BACI clearfell zone) and is written not estimable. Was "1.42.0"  # 2026-11-27 (D-348): cluster partition rows (25_03 and the record-length table) and the C3-only fit from cluster-level wells (boundary and set-aside reference wells out); per-well panels keep every well; C5 rows annotated as C3f. Was "1.41.1"  # Hollingham (2026) — 2026-11-26 (D-347 (5)): the before/after-step fits keep the
 #   whole record (start=None); their subject is the 2009 step. Nothing else changes.
 # 1.41.0  # Hollingham (2026) - 2026-11-25 (later; Martin, Paper C). (1) THE RIDGE BUFFER ("We do have a
 #   ridge outline - it's the 20 m contour. Use 200 m from the 20 m contour"): ridge_distances() takes the bedrock ridge as
@@ -720,7 +720,7 @@ from utils.config import (  # noqa: E402
     MSL_SPRING_MONTHS, MSL_MIN_MONTHS_PER_SPRING,
     COASTAL_REFERENCE_DISTANCE_M, COASTAL_GRADIENT_EXCLUDED_WELLS,
     ROLLING_WINDOW_YEARS, ROLLING_WINDOW_STEP_MONTHS,
-    COVARIATE_SWEEP_HALF_LIVES_MO, RECORD_FIT_START,
+    COVARIATE_SWEEP_HALF_LIVES_MO, RECORD_FIT_START, COASTAL_FIT_START,
 )
 from utils.clearfell_common import (  # noqa: E402
     IMPACT_WELLS, EDGE_WELLS, FOREST_CONTROL_WELLS,
@@ -5258,8 +5258,10 @@ def memory_covariate_fit(distances: pd.DataFrame, fdec) -> tuple[list[dict], pd.
     """1.45.0. The headline coastal fit (forest-free and full; linear-capped and exponential, the published p0 and
     bounds) with the common cumulative water balance replaced by a covariate whose memory differs by well
     (fdec.memory_covariates). Does delta_0 survive a climate term that carries each well's own memory?"""
-    specs = {"forest_free": load_panel(distances, exclude_forested=True),
-             "full": load_panel(distances, exclude_forested=False)}
+    _f0 = pd.Timestamp(COASTAL_FIT_START)   # 1.48.0 (D-354): the robustness test of the headline is on its window
+    specs = {k: v[v["date"] >= _f0] for k, v in
+             (("forest_free", load_panel(distances, exclude_forested=True)),
+              ("full", load_panel(distances, exclude_forested=False)))}
     shapes = (("linear_capped", model_linear_capped, [-30.0, 1000.0, -5.0], ([-200, 100, -30], [50, 10000, 30])),
               ("exponential", model_exp, [-40.0, 600.0, -5.0], ([-200, 50, -30], [50, 5000, 30])))
     rows, tab = [], []
@@ -5393,8 +5395,14 @@ def main() -> None:
     cwb = load_cwb()
 
     # ── Fits ──
-    print("\n  Fitting [1/4] Full network ...")
+    # 1.48.0 (D-354, Martin 2026-11-30: "yes move to the 2010 window"): every headline fit, and everything built on it,
+    # starts at COASTAL_FIT_START (= RECORD_FIT_START, D-347). On the whole record the fitted reach (~900 m) is the
+    # footprint of the 2009-10 fall. The whole-record panels (*_rec) are kept for the analyses whose subject is the
+    # window or the step: the window sweep, the rolling windows, the before/after-2011 split and the step tests.
+    _fit0 = pd.Timestamp(COASTAL_FIT_START)
+    print(f"\n  Fitting [1/4] Full network (from {_fit0:%Y-%m}) ...")
     long_full = load_panel(distances, exclude_forested=False)
+    long_full_rec, long_full = long_full, long_full[long_full["date"] >= _fit0]
     df_full = build_design(long_full, cwb)
     fit_full_l = fit_panel(df_full, model_linear_capped,
                             p0=[-30.0, 1000.0, -5.0],
@@ -5407,6 +5415,7 @@ def main() -> None:
 
     print("  Fitting [2/4] Forest-free network ...")
     long_ff = load_panel(distances, exclude_forested=True)
+    long_ff_rec, long_ff = long_ff, long_ff[long_ff["date"] >= _fit0]
     df_ff = build_design(long_ff, cwb)
     fit_ff_l = fit_panel(df_ff, model_linear_capped,
                           p0=[-30.0, 1000.0, -5.0],
@@ -5423,6 +5432,7 @@ def main() -> None:
 
     print("  Fitting [3/4] C3 only (c fixed to forest-free network) ...")
     long_c3 = load_panel(distances, restrict_cluster=3)
+    long_c3_rec, long_c3 = long_c3, long_c3[long_c3["date"] >= _fit0]
     df_c3 = build_design(long_c3, cwb)
     c_fix_l = float(fit_ff_l["popt"][2])
     c_fix_e = float(fit_ff_e["popt"][2])
@@ -5504,7 +5514,7 @@ def main() -> None:
     # observable instead of being asserted meaningless.
     step("Fit-window sensitivity sweep")
     sweep = window_sweep(
-        {"forest_free": long_ff, "c3_only": long_c3},
+        {"forest_free": long_ff_rec, "c3_only": long_c3_rec},   # 1.48.0: the sweep's subject is the window
         cwb, model_linear_capped,
         p0=[-30.0, 1000.0, -5.0],
         bounds=([-200, 100, -30], [50, 10000, 30]))
@@ -5530,7 +5540,7 @@ def main() -> None:
     # the CWB term is carried beside c because only their sum is identified.
     step("Fixed-length rolling-window sweep")
     rolling = rolling_window_sweep(
-        {"forest_free": long_ff},
+        {"forest_free": long_ff_rec},        # 1.48.0: whole record, the rolling windows' subject
         cwb, model_linear_capped,
         p0=[-30.0, 1000.0, -5.0],            # as the headline fit above
         bounds=([-200, 100, -30], [50, 10000, 30]))
@@ -5972,9 +5982,11 @@ def main() -> None:
     # change to in_forest that let them into the headline would stop the run
     # rather than move a published value unannounced.
     step("Paper C: decline by distance from the shore")
-    long_band = load_panel(distances, clearfell_zone=BAND_CLEARFELL_ZONE)
+    long_band_rec = load_panel(distances, clearfell_zone=BAND_CLEARFELL_ZONE)
+    long_band = long_band_rec[long_band_rec["date"] >= _fit0]   # 1.48.0 (D-354): bands on the headline window
     _ff_band = load_panel(distances, exclude_forested=True,
                           clearfell_zone=BAND_CLEARFELL_ZONE)
+    _ff_band = _ff_band[_ff_band["date"] >= _fit0]
     if set(_ff_band["well"]) != set(long_ff["well"]):
         raise RuntimeError(
             "restoring CEH17/CEH19 would change the forest-free headline panel "
@@ -5985,9 +5997,11 @@ def main() -> None:
          "forest-free headline panel unchanged")
     bands, band_series, band_wells = distance_band_decomposition(long_band, fit_ff_l)
     # Open-dune sensitivity (Martin 2026-11-25): same decomposition, open-dune wells only.
-    od_set, od_basis = open_dune_wells(long_band)
+    od_set, od_basis = open_dune_wells(long_band_rec)
     long_od_band = long_band[long_band["well"].isin(od_set)]
     long_od_ff = long_ff[long_ff["well"].isin(od_set)]
+    long_od_band_rec = long_band_rec[long_band_rec["well"].isin(od_set)]
+    long_od_ff_rec = long_ff_rec[long_ff_rec["well"].isin(od_set)]
     info(f"open-dune set: {len(od_set)} wells (open ground {od_basis['n_open_ground']}, "
          f"outside {od_basis['buffer_m']:.0f} m of the plantation edge and {RIDGE_BUFFER_M:.0f} m of "
          f"the {RIDGE_CONTOUR_M:.0f} m ridge contour; CEH12 out): {' '.join(sorted(od_set))}")
@@ -6042,11 +6056,11 @@ def main() -> None:
         warn(f"{paths.OUT_40_EPOCH_SERIES.name} not found (Script 40 has not run): "
              "the retreat columns of 25_20 are NaN")
         _epochs = None
-    split = split_2011_test(long_ff, long_band, cwb, _epochs,
+    split = split_2011_test(long_ff_rec, long_band_rec, cwb, _epochs,   # 1.48.0: before/after needs the whole record
                             p0=[-30.0, 1000.0, -5.0],      # as the headline fit
                             bounds=([-200, 100, -30], [50, 10000, 30]))
     split = pd.concat([split, split_2011_test(
-        long_od_ff, long_od_band, cwb, _epochs,
+        long_od_ff_rec, long_od_band_rec, cwb, _epochs,
         p0=[-30.0, 1000.0, -5.0], bounds=([-200, 100, -30], [50, 10000, 30]),
         spec="open_dune")], ignore_index=True)
     split.to_csv(paths.OUT_25_SPLIT_2011, index=False)
@@ -6059,8 +6073,8 @@ def main() -> None:
         result("split 2011", _line)
 
     step("Paper C: breach tests (step vs trend, propagation, drainage)")
-    steps = step_vs_trend(long_band, cwb)
-    _two = two_step_test(long_band, cwb, steps)
+    steps = step_vs_trend(long_band_rec, cwb)   # 1.48.0: the step is the subject; whole record
+    _two = two_step_test(long_band_rec, cwb, steps)
     steps = steps.merge(_two, on="well", how="left")
     steps.to_csv(paths.OUT_25_STEP_VS_TREND, index=False)
     _g9 = steps[steps["first_step_group"] != ""].sort_values(["first_step_group", "dist_coast_m"])
@@ -6071,7 +6085,7 @@ def main() -> None:
     saved(paths.OUT_25_STEP_VS_TREND.name, f"{len(steps)} wells")
     prop = step_propagation(steps)
     print(prop.round(4).to_string(index=False))
-    drain, t_split = drainage_change(long_band, steps)
+    drain, t_split = drainage_change(long_band_rec, steps)
     drain.to_csv(paths.OUT_25_DRAINAGE_CHANGE, index=False)
     saved(paths.OUT_25_DRAINAGE_CHANGE.name, f"{len(drain)} wells")
     for _line in breach_verdict(steps, prop, drain, t_split).splitlines():

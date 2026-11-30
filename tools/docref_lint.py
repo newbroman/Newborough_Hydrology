@@ -116,6 +116,10 @@ EXEMPT = {
     # Script 14b is on demand only since run_analysis 2.29.0 (D-296): its memo is
     # written by --step 14b and git-ignored. A path a tool CREATES is not dangling.
     "14b_year_of_crossing_results.md",
+    # 2026-11-30: tools/field_meaning_audit.py WRITES its summary as SUMMARY.md into its scratch output directory
+    # (scratch/field_meaning/, gitignored). Resolved only on a tree that has run the audit; a clean clone reported it
+    # dangling. A path a tool creates, not a cited document.
+    "SUMMARY.md",
     # scratch names constructed inside a tool at run time, never on disk
     "out.md", "probe.md", "a.md", "b.md",
     # placeholders with a stand-in for a number, written as prose in the

@@ -1,0 +1,8 @@
+kind,old,new,reason
+table,2,1,restore v1_149 / SI v1_50 after an in-place apply
+table,3,2,restore v1_149 / SI v1_50 after an in-place apply
+table,4,3,restore v1_149 / SI v1_50 after an in-place apply
+table,5,4,restore v1_149 / SI v1_50 after an in-place apply
+table,6,5,restore v1_149 / SI v1_50 after an in-place apply
+table,7,6,restore v1_149 / SI v1_50 after an in-place apply
+table,8,7,restore v1_149 / SI v1_50 after an in-place apply

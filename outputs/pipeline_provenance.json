@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T22:41:52",
+ "generated": "2026-11-30T23:11:45",
  "orchestrator": "2.34.0",
  "steps": {
   "00_climate_summary.py": {
@@ -1175,8 +1175,8 @@
     "outputs/06_pear_membership_audit_sitewide.csv": "8c1be099f2396c2c13304423e4b08c3f2d1a147808cb5c79cad19e25a6718602"
    },
    "inputs_unresolved": [],
-   "seconds": 52.8,
-   "started": "2026-11-30T22:40:48",
+   "seconds": 52.7,
+   "started": "2026-11-30T23:09:36",
    "version": "1.10.0"
   },
   "34_window_sensitivity.py": {
@@ -1793,7 +1793,9 @@
     "outputs/55_water_balance_drainage/55_14_winter_sy_by_cluster.csv": "fbf7d103babad73f380d02939c86c6cfd52494e5b3de5cc9af3177e268a82201",
     "outputs/55_water_balance_drainage/55_15_samebasis_per_well.csv": "076469e1554257438229ede24b24db244e5338fbe10bceeb69e164273fc34e42",
     "outputs/55_water_balance_drainage/55_16_lateral_inflow_tests.csv": "2e7318b00ccaf50d356dec571bbc0f1cc52d85280cda83bcc974ececf607fdfd",
-    "outputs/55_water_balance_drainage/55_report_numbers.csv": "3fe9f842eea60c25762efdd0066131803d36cd39a5da5aee253e18b65d9229dd"
+    "outputs/55_water_balance_drainage/55_17_fall_water_balance.csv": "85e0c66a635ed529b587bacef609676d511fe2cf397d791e45c91f99f1c2dc48",
+    "outputs/55_water_balance_drainage/55_18_fall_water_balance_map.png": "08d5ad2961a6f5eec82e7cb15f30e5da9a9e078c428e9583834a3dff3b9c6e78",
+    "outputs/55_water_balance_drainage/55_report_numbers.csv": "11c13035c692db5dc7d70b5572fe2e2143839619cbdc149871f2f62a2846c3e6"
    },
    "fallbacks": [],
    "inputs": {
@@ -1808,9 +1810,9 @@
     "outputs/48_pastas_crosscheck/48_04_model_a_b_diagnostics.csv": "d91735fe05a255b4e3ff3e769c47243eb623c7c23da65832ce1167b6badc4381"
    },
    "inputs_unresolved": [],
-   "seconds": 15.1,
-   "started": "2026-11-30T19:33:24",
-   "version": "1.8.1"
+   "seconds": 20.3,
+   "started": "2026-11-30T23:11:25",
+   "version": "1.9.0"
   },
   "run_09_scraping.py": {
    "emitted": {

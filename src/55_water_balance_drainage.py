@@ -70,7 +70,7 @@ Run directly:  python3 src/55_water_balance_drainage.py [--no-fig]
 """
 from __future__ import annotations
 
-__version__ = "1.8.1"  # 2026-11-28 (D-320 Note, Martin: "use apparent specific yield everywhere"): S_a is labelled the apparent specific yield (Healy and Cook, 2002) in figure titles, axis labels and the banner; no number changes. Was "1.8.0"  # 2026-11-28 (D-022 Note, Martin approved): Stage F also scores I + ET against the cap, Penman-Monteith PET plus the November-February interception (utils.pet_alternatives.evaporation_cap); atmos_loss_over_cap_median, interception_closing_cap and wb_interception_close_cap_C* beside the Thornthwaite columns and keys, which stand. Was "1.7.0"  # 2026-11-27 (D-349 (1) A5, A9, A13; rule 6): the reference wells are cut at RECORD_FIT_START (D-347), as Script 18 cuts the S_a it reads (the climate stays whole for the CCW hindcast); Stage J normalises the well names of 48_04 and 48_01 BEFORE the merge and keeps 48_01's full_record basis only, one row per well (asserted), so Stage K's recharge fractions follow; the per-well canopy correction (P_eff, the free runs, the CCW hindcast) is keyed on the well's Land_Cover, not its group, and a well inside the 2017 clearfell is not corrected from CLEARFELL_DATE_ISO on; Script 17's rows map to groups by its Cluster_ID column, not by label. Was "1.6.0"  # 2026-11-27 (D-348): every per-cluster summary (Stages A, B, E, F, J, K and their figures) over cluster-level wells; CLUSTERS from CLUSTER_LABELS; Script 17's rows mapped to groups by label (C3f no longer read as C3); plot labels C3o and C3f. Was "1.5.0"  # Hollingham (2026) - 2026-11-24 (T-215; Martin: "approve both tests"). Stage K tests the C3
+__version__ = "1.9.0"  # 2026-11-30 (Martin: "extend water balance back over the fall"): Stage L - each well's winter law (fitted after the fall) drains its record from FALL_WB_START; the excess loss (ET beyond the well's post-fall ET/PET) over the 2008-10 drop, in winter and in summer, against distance from the plantation edge and the shore, by rules fixed in config FALL_WB_* (55_17, 55_18; keys wb_fall_*). A diagnostic outside D-347's window: no law or headline moves. Was "1.8.1"  # 2026-11-28 (D-320 Note, Martin: "use apparent specific yield everywhere"): S_a is labelled the apparent specific yield (Healy and Cook, 2002) in figure titles, axis labels and the banner; no number changes. Was "1.8.0"  # 2026-11-28 (D-022 Note, Martin approved): Stage F also scores I + ET against the cap, Penman-Monteith PET plus the November-February interception (utils.pet_alternatives.evaporation_cap); atmos_loss_over_cap_median, interception_closing_cap and wb_interception_close_cap_C* beside the Thornthwaite columns and keys, which stand. Was "1.7.0"  # 2026-11-27 (D-349 (1) A5, A9, A13; rule 6): the reference wells are cut at RECORD_FIT_START (D-347), as Script 18 cuts the S_a it reads (the climate stays whole for the CCW hindcast); Stage J normalises the well names of 48_04 and 48_01 BEFORE the merge and keeps 48_01's full_record basis only, one row per well (asserted), so Stage K's recharge fractions follow; the per-well canopy correction (P_eff, the free runs, the CCW hindcast) is keyed on the well's Land_Cover, not its group, and a well inside the 2017 clearfell is not corrected from CLEARFELL_DATE_ISO on; Script 17's rows map to groups by its Cluster_ID column, not by label. Was "1.6.0"  # 2026-11-27 (D-348): every per-cluster summary (Stages A, B, E, F, J, K and their figures) over cluster-level wells; CLUSTERS from CLUSTER_LABELS; Script 17's rows mapped to groups by label (C3f no longer read as C3); plot labels C3o and C3f. Was "1.5.0"  # Hollingham (2026) - 2026-11-24 (T-215; Martin: "approve both tests"). Stage K tests the C3
 #   surplus (S_a * beta_1 > 1) for lateral inflow against an S_a overestimate. (a) Spatial: inflow per unit area is
 #   T * laplacian(h), so inflow predicts the surplus is largest where the kriged mean head (01b) is concave up; the
 #   Spearman of S_a*beta_1 on the curvature across C3 wells. (b) Dry summers: inflow keeps arriving when rain stops, so
@@ -131,6 +131,7 @@ from utils.config import (                                    # noqa: E402
     FOREST_INTERCEPTION, FOREST_CIDS, CLUSTER_LABELS, CLUSTER_SHORT, MODEL_AB_SPLIT_DATE,
     MODEL_AB_MIN_TEST_MONTHS, WB_INFLOW_LAPLACE_STEP_M,
     RECORD_FIT_START, CLEARFELL_DATE_ISO,                     # 1.7.0 (D-349 (1); D-349 rule 4)
+    FALL_WB_START, FALL_WB_DROP, FALL_WB_POST, FALL_WB_NEAR_FOREST_M, FALL_WB_ALPHA, FALL_NEAR_MAX_M,  # 1.9.0
 )
 from utils.data_utils import normalize_well_name              # noqa: E402
 from utils.model_utils import simulate_water_balance          # noqa: E402
@@ -1199,6 +1200,124 @@ def plot_winter_sy(iper: pd.DataFrame) -> None:
 
 
 # ── main ──────────────────────────────────────────────────────────────────────────────────────────
+
+# ── Stage L (1.9.0): the water balance over the 2009 fall (Martin, 2026-11-30: "extend water balance back over the
+#    fall") ────────────────────────────────────────────────────────────────────────────────────────────────────────
+def stage_l(cl: pd.DataFrame, sy: pd.DataFrame, frames: dict):
+    """Each well's winter law (fitted on the D-347 frames, after the fall) drains its WHOLE record from FALL_WB_START;
+    ET is backed out; the excess loss is that ET less the well's post-fall ET/PET for the calendar month times PET,
+    summed over FALL_WB_DROP in winter and in summer (config FALL_WB_*). Returns (per-well table, verdict dict)."""
+    from scipy.stats import spearmanr
+    from utils import fall_decomposition as fdec
+    full = pd.read_csv(INT_WELLS_REFERENCE, index_col=0, parse_dates=True)
+    full = full[full.index >= pd.Timestamp(FALL_WB_START)]
+    dist = pd.read_csv(paths.DATA_DIST_COAST).rename(columns={"Name": "well"})
+    dist["well"] = dist["well"].astype(str).str.strip().str.lower()
+    dist = dist.drop_duplicates("well").set_index("well")[["E", "N", "dist_coast_m"]]
+    fall = (pd.read_csv(paths.OUT_25_FALL_PER_WELL).set_index("well") if paths.OUT_25_FALL_PER_WELL.is_file() else None)
+    rows = []
+    for r in sy.itertuples():
+        key = (int(r.Cluster), r.Well)
+        w = normalize_well_name(str(r.Well)).lower()
+        if key not in frames or w not in dist.index:
+            continue
+        got = winter_law(frames[key])
+        if got is None:
+            continue
+        law, (wlo, whi), _ = got
+        df = well_frame(full, r.col, cl, int(r.Cluster), float(r.Sy_median))
+        if df is None:
+            continue
+        d = df.copy()
+        d["drainage_m"] = predict(law, d["h_prev"].values)
+        d["ET_m"] = d["P_eff"] - d["drainage_m"] - d["storage_m"]
+        post = d.loc[FALL_WB_POST[0]:FALL_WB_POST[1]]
+        ratio = post.groupby(post.index.month).apply(lambda g: g["ET_m"].sum() / g["PET"].sum() if g["PET"].sum() > 0 else np.nan)
+        d["excess_m"] = d["ET_m"] - d.index.month.map(ratio).values * d["PET"]
+        drop = d.loc[FALL_WB_DROP[0]:FALL_WB_DROP[1]]
+        if len(drop) < 12 or drop.index.min() > pd.Timestamp(FALL_WB_DROP[0]) + pd.DateOffset(months=6):
+            continue
+        win = drop[drop.index.month.isin(WB_WINTER_MONTHS)]
+        sm = drop[drop.index.month.isin(WB_SUMMER_MONTHS)]
+        rows.append({"well": w, "Cluster": int(r.Cluster), "Sy": float(r.Sy_median),
+                     "dist_coast_m": float(dist.at[w, "dist_coast_m"]), "law_form": law["form"],
+                     "n_drop_months": len(drop),
+                     "drop_months_above_winter_range": int((drop["h_prev"] > whi).sum()),
+                     "storage_loss_drop_mm": float(-drop["storage_m"].sum() * 1000),
+                     "drainage_drop_mm": float(drop["drainage_m"].sum() * 1000),
+                     "et_drop_mm": float(drop["ET_m"].sum() * 1000),
+                     "excess_winter_mm": float(win["excess_m"].sum() * 1000),
+                     "excess_summer_mm": float(sm["excess_m"].sum() * 1000),
+                     "excess_drop_mm": float(drop["excess_m"].sum() * 1000),
+                     "volume_fall_mm": (float(r.Sy_median * fall.at[w, "obs_fall_m"] * 1000)
+                                        if fall is not None and w in fall.index and np.isfinite(fall.at[w, "obs_fall_m"]) else np.nan)})
+    T = pd.DataFrame(rows).set_index("well")
+    G = fdec._geom_distances(dist, list(T.index))
+    G = G.astype({"dist_forest_edge_m": float, "dist_felling_1998_m": float, "in_forest": bool})
+    T = T.join(G)
+
+    def partial(y, x, z):
+        q = T[[y, x, z]].dropna().rank()
+        rx = q[x] - np.polyval(np.polyfit(q[z], q[x], 1), q[z])
+        ry = q[y] - np.polyval(np.polyfit(q[z], q[y], 1), q[z])
+        return float(np.corrcoef(rx, ry)[0, 1])
+    V = {"n_wells": len(T)}
+    for y in ("excess_summer_mm", "excess_winter_mm", "volume_fall_mm"):
+        for x, z, tag in (("dist_forest_edge_m", "dist_coast_m", "forest"), ("dist_coast_m", "dist_forest_edge_m", "shore")):
+            q = spearmanr(T[x], T[y], nan_policy="omit")
+            V[f"{y}_rho_{tag}"], V[f"{y}_p_{tag}"] = float(q[0]), float(q[1])
+            V[f"{y}_prho_{tag}"] = partial(y, x, z)
+    nf = T[T["dist_forest_edge_m"] <= FALL_WB_NEAR_FOREST_M]
+    ns = T[T["dist_coast_m"] <= FALL_NEAR_MAX_M]
+    V.update({"n_near_forest": len(nf), "n_near_shore": len(ns),
+              "near_forest_summer_median_mm": float(nf["excess_summer_mm"].median()),
+              "near_forest_winter_median_mm": float(nf["excess_winter_mm"].median()),
+              "near_shore_summer_median_mm": float(ns["excess_summer_mm"].median()),
+              "near_shore_winter_median_mm": float(ns["excess_winter_mm"].median())})
+    V["forest_supported"] = bool(V["near_forest_summer_median_mm"] > V["near_forest_winter_median_mm"]
+                                 and V["excess_summer_mm_p_forest"] < FALL_WB_ALPHA and V["excess_summer_mm_rho_forest"] < 0
+                                 and V["excess_summer_mm_prho_forest"] < 0)
+    V["boundary_supported"] = bool(V["near_shore_winter_median_mm"] > V["near_shore_summer_median_mm"]
+                                   and V["excess_winter_mm_p_shore"] < FALL_WB_ALPHA and V["excess_winter_mm_rho_shore"] < 0
+                                   and V["excess_winter_mm_prho_shore"] < 0)
+    return T.reset_index(), V
+
+
+def plot_fall_wb(T: pd.DataFrame) -> None:
+    """55_18: the volume that drained in the fall, and the excess loss in summer and in winter, at each well, with
+    the plantation boundary and the high-water mark."""
+    import json
+    from shapely.geometry import shape
+    plt = _plt()
+    dist = pd.read_csv(paths.DATA_DIST_COAST).rename(columns={"Name": "well"})
+    dist["well"] = dist["well"].astype(str).str.strip().str.lower()
+    xy = dist.drop_duplicates("well").set_index("well").loc[T["well"], ["E", "N"]].values
+    fig, ax = plt.subplots(1, 3, figsize=(16, 5.6), sharex=True, sharey=True)
+    panels = (("volume_fall_mm", "(a) Water that drained in the fall\n(S_a x fall in the mean spring level, mm)", "viridis"),
+              ("excess_summer_mm", "(b) Excess loss in summer, Jul 2008-Jun 2010\n(ET beyond the post-fall ET/PET, mm)", "RdBu_r"),
+              ("excess_winter_mm", "(c) Excess loss in winter, same months\n(drainage beyond the law, mm)", "RdBu_r"))
+    for a, (col, title, cmap) in zip(ax, panels):
+        v = T[col].values
+        lim = np.nanmax(np.abs(v)) if cmap == "RdBu_r" else None
+        sc = a.scatter(xy[:, 0], xy[:, 1], c=v, cmap=cmap, s=70, edgecolor="k", lw=0.5,
+                       vmin=-lim if lim else None, vmax=lim, zorder=3)
+        fig.colorbar(sc, ax=a, shrink=0.8, label="mm of water")
+        for path, kw in ((paths.DATA_FOREST_BOUNDARY, {"color": "darkgreen", "lw": 1.8}),
+                         (paths.DATA_COASTLINE_HWM, {"color": "navy", "lw": 1.4})):
+            for f_ in json.loads(path.read_text())["features"]:
+                g = shape(f_["geometry"])
+                for part in getattr(g, "geoms", [g]):
+                    c_ = np.asarray(part.exterior.coords if hasattr(part, "exterior") else part.coords)
+                    a.plot(c_[:, 0], c_[:, 1], **kw)
+        a.set_title(title, fontsize=9); a.set_aspect("equal")
+        a.set_xlim(xy[:, 0].min() - 600, xy[:, 0].max() + 600); a.set_ylim(xy[:, 1].min() - 600, xy[:, 1].max() + 600)
+    ax[0].set_ylabel("Northing (m, OSGB36)")
+    for a in ax:
+        a.set_xlabel("Easting (m, OSGB36)")
+    fig.suptitle("The water balance over the 2009 fall: green = plantation boundary, blue = high-water mark", fontsize=10)
+    fig.tight_layout(); fig.savefig(paths.OUT_55_FALL_FIG, dpi=200); plt.close(fig)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-fig", action="store_true")
@@ -1363,8 +1482,23 @@ def main() -> int:
         plot_share(dper, dby, share_med); saved(OUT_55_SHARE_FIG.name)
         plot_winter_sy(iper); saved(OUT_55_WINTER_SY_FIG.name)
 
-    phase(11, "Report numbers")
+    phase(11, "Stage L - the water balance over the 2009 fall (a diagnostic outside D-347's window)")
+    lper, lv = stage_l(cl, sy, frames)
+    lper.to_csv(paths.OUT_55_FALL_PER_WELL, index=False)
+    saved(f"{paths.OUT_55_FALL_PER_WELL.name} ({len(lper)} wells)")
+    if not args.no_fig:
+        plot_fall_wb(lper)
+        saved(paths.OUT_55_FALL_FIG.name)
+    for k_, v_ in lv.items():
+        result(k_, f"{v_:.3f}" if isinstance(v_, float) else str(v_))
+
+    phase(12, "Report numbers")
     rr = ReportNumbers()
+    for k_, v_ in lv.items():
+        unit = ("rho" if "_rho_" in k_ or "_prho_" in k_ else "p" if "_p_" in k_ else "count" if k_.startswith("n_")
+                else "flag" if k_.endswith("_supported") else "mm")
+        rr.add(f"wb_fall_{k_}", float(v_), unit=unit,
+               note=f"Stage L (1.9.0): the water balance over the 2009 fall, Jul 2008-Jun 2010; rules in config FALL_WB_*")
     SPEC = "spec NRG_spec_water_balance_diagnostic_2026-11-04"
     MED = ("per-well MEDIAN over the cluster's reference wells, the statistic of the "
            "modelab_drainage_share_*_median_* fields this step is quoted beside")

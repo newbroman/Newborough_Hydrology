@@ -1,31 +1,4 @@
 family,kind,number,title
-paperC,figure,1,"The three coastal-retreat quantities, defined on a long-sect"
-paperC,figure,2,"Shoreline retreat along the Caernarfon Bay frontage, measure"
-paperC,figure,3,The coastal gradient: per-well summer-minimum trend against 
-paperC,figure,4,The model-free check: the spring coast-to-inland head differ
-paperC,figure,5,The episodic view: water-table drawdown contoured inland fro
-paperC,table,1,How much of each cluster’s summer-minimum decline is coastal
-paper2,figure,1,Three-method robustness assessment of the scraping signal at
-paper2,figure,2,"Paired BACI summer-minimum analysis, CEH36 (scraped) versus "
-paper2,figure,3,Forest-control BACI time series and CUSUM for the Impact tie
-paper2,figure,4,Summer-minimum depth distributions by BACI tier across three
-paper2,figure,5,Before- and after-clearfell SSM coefficient estimates for th
-paper2,figure,6,"Forest-management and climate scenario responses by cluster,"
-paper2,figure,7,The reach of the existing plantation (illustrative). Forest-
-paper2,figure,8,Modelled steady-state drawdown field around the 2015 CEH36 s
-paper2,table,1,Three-counterfactual ANCOVA-BACI clearfell-step estimates (m
-paperM,figure,1,Per-well coefficients of Pastas’s exponential-response model
-paperM,figure,2,One month of the warren hindcast (December 2000). The open-d
-paperM,figure,3,The per-well hindcast of 1989–96. Each well free-runs from 1
-paperM,figure,4,Filling gaps from neighbouring wells (Section 4.5). (a) How 
-paperM,figure,5,What the model lets you predict (Section 4.6). Each path fro
-paperM,figure,6,The residual drainage law. Left: each reference well’s drain
-paperM,figure,7,"Evapotranspiration inferred from the winter drainage law, as"
-paperM,figure,8,"The drainage share of the mean annual loss, by cluster. The "
-paperM,table,1,Free-running skill of the traditional linear model (TLM) and
-paperM,table,2,"The drainage share of the mean loss per cluster, three ways "
-paperM,table,3,The fitted-floor and fixed-floor models on every test in thi
-paperM,table,4,"The procedure applied at Newborough, per cluster. Coefficien"
 paper1,figure,1,"Site topography, geology and monitoring network at Newboroug"
 paper1,figure,2,Climate forcing over the monitoring period (2005–2026) from 
 paper1,figure,3,Summer-temperature record showing the post-2013 warming rela
@@ -47,10 +20,38 @@ paper1,figure,18,"The spring level of each of the 21 wells of Figure 17, as it"
 paper1,figure,19,The fall winter by winter: each well's winter peak (its high
 paper1,figure,20,"The month of a single fitted break, July 2008 – June 2010, a"
 paper1,figure,21,"The fall well by well, each spring level (MSL) as its depart"
-paper1,table,1,"Cluster mechanistic characterization, January 2010 – Februar"
-paper1,table,2,"Mean monthly head-space water balance (m/month), SSM, Januar"
-paper1,table,3,Indicative annual volumetric water balance (mm/yr). P is the
-paper1,table,4,"Apparent specific yield Sₐ by cluster, water-table-fluctuati"
-paper1,table,5,"Per-well SSM coefficient ranges by cluster, cluster-level we"
-paper1,table,6,Within-forest spatial predictors of per-well SSM coefficient
-paper1,table,7,"Trend in the spring level, the summer minimum that follows i"
+paper1,table,1,"The eleven CCW wells that have a cluster today, grouped on t"
+paper1,table,2,"Cluster mechanistic characterization, January 2010 – Februar"
+paper1,table,3,"Mean monthly head-space water balance (m/month), SSM, Januar"
+paper1,table,4,Indicative annual volumetric water balance (mm/yr). P is the
+paper1,table,5,"Apparent specific yield Sₐ by cluster, water-table-fluctuati"
+paper1,table,6,"Per-well SSM coefficient ranges by cluster, cluster-level we"
+paper1,table,7,Within-forest spatial predictors of per-well SSM coefficient
+paper1,table,8,"Trend in the spring level, the summer minimum that follows i"
+paper2,figure,1,Three-method robustness assessment of the scraping signal at
+paper2,figure,2,"Paired BACI summer-minimum analysis, CEH36 (scraped) versus "
+paper2,figure,3,Forest-control BACI time series and CUSUM for the Impact tie
+paper2,figure,4,Summer-minimum depth distributions by BACI tier across three
+paper2,figure,5,Before- and after-clearfell SSM coefficient estimates for th
+paper2,figure,6,"Forest-management and climate scenario responses by cluster,"
+paper2,figure,7,The reach of the existing plantation (illustrative). Forest-
+paper2,figure,8,Modelled steady-state drawdown field around the 2015 CEH36 s
+paper2,table,1,Three-counterfactual ANCOVA-BACI clearfell-step estimates (m
+paperM,figure,1,Per-well coefficients of Pastas’s exponential-response model
+paperM,figure,2,One month of the warren hindcast (December 2000). The open-d
+paperM,figure,3,The per-well hindcast of 1989–96. Each well free-runs from 1
+paperM,figure,4,Filling gaps from neighbouring wells (Section 4.5). (a) How 
+paperM,figure,5,What the model lets you predict (Section 4.6). Each path fro
+paperM,figure,6,The residual drainage law. Left: each reference well’s drain
+paperM,figure,7,"Evapotranspiration inferred from the winter drainage law, as"
+paperM,figure,8,"The drainage share of the mean annual loss, by cluster. The "
+paperM,table,1,Free-running skill of the traditional linear model (TLM) and
+paperM,table,2,"The drainage share of the mean loss per cluster, three ways "
+paperM,table,3,The fitted-floor and fixed-floor models on every test in thi
+paperM,table,4,"The procedure applied at Newborough, per cluster. Coefficien"
+paperC,figure,1,"The three coastal-retreat quantities, defined on a long-sect"
+paperC,figure,2,"Shoreline retreat along the Caernarfon Bay frontage, measure"
+paperC,figure,3,The coastal gradient: per-well summer-minimum trend against 
+paperC,figure,4,The model-free check: the spring coast-to-inland head differ
+paperC,figure,5,The episodic view: water-table drawdown contoured inland fro
+paperC,table,1,How much of each cluster’s summer-minimum decline is coastal

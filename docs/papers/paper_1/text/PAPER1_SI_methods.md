@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_1/PAPER1_SI_methods_v1_50.odt — do not edit. source-sha256=277d10c2b0d0b7a2 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_1/PAPER1_SI_methods_v1_52.odt — do not edit. source-sha256=e5593d91d17866f3 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # Supporting Information
@@ -68,7 +68,7 @@ Water-table records are screened for sentinel values and obvious measurement err
 
 []{#s1.4-reference-network-selection}The reference network (66 wells, Section S3) is the subset of the 88-well network that meets all of the following criteria: - record start ≥ 2005, with the record continuing through REFERENCE_CUTOFF_DATE (2026-02-01); - not on the blacklist of wells with known tidal influence (notably the pdfs well at the south-eastern shore); - not one of the five wells of the clearfell monitoring footprint (FE1--FE4 and LIS1). The records of those five span a change of regime that a single set of SSM coefficients cannot describe. They form the treatment arm of the clearfell analysis in Paper 2 (Hollingham, 2026b).
 
-The extended network adds the remaining 22 wells (clearfell-zone wells, wells with shorter records, and scraped wells) for spatial visualization only. Coefficients fitted to extended-network wells are reported only where stated. The per-cluster coefficients in Table 1 are reference-network only.
+The extended network adds the remaining 22 wells (clearfell-zone wells, wells with shorter records, and scraped wells) for spatial visualization only. Coefficients fitted to extended-network wells are reported only where stated. The per-cluster coefficients in Table 2 are reference-network only.
 
 ### []{#anchor-1}S1.5 Output
 
@@ -191,13 +191,13 @@ The reference level z₀ = 3.7 m is not a parameter of the fitted-floor model. I
 
 With an intercept, a shift in z₀ changes only α_B: the fitted β₁, β₂ and β₃, the residuals and the fitted floor are the same at any z₀. The reference serves only to keep the displacement column on one side of zero, which makes α_B and β₃ easy to read; 3.7 m below ground places every observation above it.
 
-Δh does not change with the reference either, because it cancels in first differences. What the record does not always fix is β₃ itself: where the water table moves little about its floor, as at C4 Main Forest, drainage and the intercept trade against each other and β₃ is not identified (Table 1; main text Section 4.6). The mean-reversion time −1/ln(1 − β₃) is a property of the record about the fitted floor, not a recession towards a physical base.
+Δh does not change with the reference either, because it cancels in first differences. What the record does not always fix is β₃ itself: where the water table moves little about its floor, as at C4 Main Forest, drainage and the intercept trade against each other and β₃ is not identified (Table 2; main text Section 4.6). The mean-reversion time −1/ln(1 − β₃) is a property of the record about the fitted floor, not a recession towards a physical base.
 
 ### []{#anchor-5}S5.5 Implementation: two levels of fit
 
 The SSM is fitted at two distinct levels of aggregation, and Paper 1 uses both. The distinction matters because the two fits address different questions and feed different downstream products. Section S6 maps the fits to the products explicitly. The rest of this subsection covers the construction of the design matrix, which is common to both.
 
-**Cluster-mean fit --- the primary characterization tool.** A single OLS regression is run for each cluster on the cluster-mean hydrograph. The cluster centroid is constructed by averaging the water-table depths of cluster members month by month, which gives one mean-depth time series per cluster. The SSM design matrix is then built from that centroid series and the shared climate forcing, and fitted by OLS. The result is one set of coefficients (β₁, β₂, β₃) per cluster. Each set comes with the regression *R*² and per-coefficient *p*-values that anchor Table 1 of the main manuscript. Working on the centroid, rather than on per-well-stacked rows, is the standard behavioural-cluster characterization approach. The cluster centroid is the canonical "average member" of the cluster. Fitting the SSM to it gives the coefficients that describe the cluster's collective behaviour without per-well noise. The cluster-mean fit underwrites the substrate-gradient interpretation of Sections 5.1--5.2, the Lumped Catchment Storage Coefficient (Section S6.4), and the mean-reversion time −1/ln(1 − β₃) reported in Section 4.7.
+**Cluster-mean fit --- the primary characterization tool.** A single OLS regression is run for each cluster on the cluster-mean hydrograph. The cluster centroid is constructed by averaging the water-table depths of cluster members month by month, which gives one mean-depth time series per cluster. The SSM design matrix is then built from that centroid series and the shared climate forcing, and fitted by OLS. The result is one set of coefficients (β₁, β₂, β₃) per cluster. Each set comes with the regression *R*² and per-coefficient *p*-values that anchor Table 2 of the main manuscript. Working on the centroid, rather than on per-well-stacked rows, is the standard behavioural-cluster characterization approach. The cluster centroid is the canonical "average member" of the cluster. Fitting the SSM to it gives the coefficients that describe the cluster's collective behaviour without per-well noise. The cluster-mean fit underwrites the substrate-gradient interpretation of Sections 5.1--5.2, the Lumped Catchment Storage Coefficient (Section S6.4), and the mean-reversion time −1/ln(1 − β₃) reported in Section 4.7.
 
 **Per-well fit --- the spatial-products tool.** The SSM is also fitted independently at each well in the reference network. This gives a separate (β₁, β₂, β₃) at every well. The per-well fits feed the spatial products. These are the coefficient atlas (Figures 11--13, three interpolated surfaces built from the per-well values), the per-well residuals (Figure 16, the residuals from the per-well fit, shown at the wells alone), and the per-well water-balance decomposition (Section S9). Per-well fits are noisier than the cluster-mean fit, because each is conditioned on a single well's record. Per-well coefficient values are therefore best read in the spatial pattern they form across the network, not at any single point.
 
@@ -209,7 +209,7 @@ The SSM is a monthly time-series regression. The classical OLS standard errors b
 
 As a robustness check, the coefficient *p*-values are re-estimated with heteroskedasticity- and autocorrelation-consistent (Newey--West / HAC) standard errors. The truncation lag follows the *n*-adaptive rule of thumb L = floor(4·(n/100)\^(2/9)). There are 186 coefficient tests (62 wells × three coefficients). Across them, the HAC and OLS significance verdicts at α = 0.05 agree in all but one: β₃ at CEH20 (p = 0.151 to 0.089), toward significance. HAC overturns no coefficient that OLS reports as significant. The classical-OLS inference underlying the coefficient tables is therefore sound.
 
-These diagnostics are run at the per-well level, the noisier of the two fits. The same battery was also applied to the five cluster centroids, in the same fitted-floor form (22_06_ssm_cluster_mean_inference.csv). None of the fifteen cluster-level tests (five clusters × three coefficients) changes verdict between OLS and HAC. Fourteen coefficients are significant under both; C4 Main Forest's β₃ is significant under neither, as in Table 1, because the record does not identify the Main Forest's drainage. The centroid residuals are close to white (Durbin--Watson 2.05--2.42) at every cluster except C4 Main Forest, where a mild positive autocorrelation remains (Durbin--Watson 1.84, φ = +0.05). The cluster-mean fits, which pool every well in a cluster, are the better-conditioned of the two levels.
+These diagnostics are run at the per-well level, the noisier of the two fits. The same battery was also applied to the five cluster centroids, in the same fitted-floor form (22_06_ssm_cluster_mean_inference.csv). None of the fifteen cluster-level tests (five clusters × three coefficients) changes verdict between OLS and HAC. Fourteen coefficients are significant under both; C4 Main Forest's β₃ is significant under neither, as in Table 2, because the record does not identify the Main Forest's drainage. The centroid residuals are close to white (Durbin--Watson 2.05--2.42) at every cluster except C4 Main Forest, where a mild positive autocorrelation remains (Durbin--Watson 1.84, φ = +0.05). The cluster-mean fits, which pool every well in a cluster, are the better-conditioned of the two levels.
 
 ## **S5.7 Rainfall enters contemporaneously **
 
@@ -222,7 +222,7 @@ The recharge term uses the current month's rainfall, *P*(*t*), with no lag. This
 Section S5.5 introduced the two levels of fit. Both are implemented in 03_state_space_model.py. The mapping of each fit to the downstream products of Paper 1 is:
 
   ------------------------------------------------------------- -------------------------------------------------------- -----------------------------------------------
-  Table 1 cluster mechanistic coefficients                      Cluster-mean                                             S6.2
+  Table 2 cluster mechanistic coefficients                      Cluster-mean                                             S6.2
   Lumped Catchment Storage Coefficient (LCSC)                   Cluster-mean                                             S6.4
   Mean-reversion time −1/ln(1 − β₃) by cluster                  Cluster-mean                                             S6.2, main text §4.7
   Traditional-linear-model benchmarking                         Per-well, 98-month comparison window                     main text §3.5, Figure 11; Hollingham (2026c)
@@ -237,7 +237,7 @@ Section S5.5 introduced the two levels of fit. Both are implemented in 03_state_
   Mean water-table head surface (Figure 15)                     Independent of SSM --- operates on observed mean heads   S11
   ------------------------------------------------------------- -------------------------------------------------------- -----------------------------------------------
 
-The cluster-mean fit is the primary characterization tool. Table 1 of the manuscript, and the substrate-gradient discussion that runs through Sections 5.1, 5.2 and 5.5, are all carried by the cluster-mean coefficients. The per-well fit is the spatial-products tool. It lets the cluster characterization be projected as continuous surfaces across the site, for visual and diagnostic interpretation.
+The cluster-mean fit is the primary characterization tool. Table 2 of the manuscript, and the substrate-gradient discussion that runs through Sections 5.1, 5.2 and 5.5, are all carried by the cluster-mean coefficients. The per-well fit is the spatial-products tool. It lets the cluster characterization be projected as continuous surfaces across the site, for visual and diagnostic interpretation.
 
 Three of the Paper 1 outputs are entirely independent of the SSM regression.
 
@@ -249,11 +249,11 @@ The third, the mean water-table head surface, is independent of the cluster stru
 
 ### []{#anchor-7}S6.2 Cluster-mean coefficients
 
-Table 1 of the main manuscript reports the full per-cluster (β₁, β₂, β₃) values, their standard errors and *p*-values, regression *R*², sample sizes *n* and Lumped Catchment Storage Coefficients (LCSC %, defined in S6.4). These are read live from 03_03_cluster_mechanistic_coefficients.csv. Section 5.2 of the main manuscript develops the substantive interpretation: the physical meaning of each coefficient, the direction of the cluster-to-cluster contrasts, and the comparison of C4 with C5.
+Table 2 of the main manuscript reports the full per-cluster (β₁, β₂, β₃) values, their standard errors and *p*-values, regression *R*², sample sizes *n* and Lumped Catchment Storage Coefficients (LCSC %, defined in S6.4). These are read live from 03_03_cluster_mechanistic_coefficients.csv. Section 5.2 of the main manuscript develops the substantive interpretation: the physical meaning of each coefficient, the direction of the cluster-to-cluster contrasts, and the comparison of C4 with C5.
 
 ### []{#anchor-7}S6.3 Caveats on OLS coefficient values
 
-[]{#anchor-7}The cluster-mean coefficients are well determined within the OLS framework. Regression *R*² values lie between 0.68 and 0.81. The per-coefficient *p*-values are all very small (Section S6.2, Table 1 of the manuscript). Bootstrap resampling of the within-cluster wells gives tight confidence intervals on each (β₁, β₂, β₃). The interpretive caveat is not about coefficient accuracy in that statistical sense. It is about the *scope* of what the coefficients represent.
+[]{#anchor-7}The cluster-mean coefficients are well determined within the OLS framework. Regression *R*² values lie between 0.68 and 0.81. The per-coefficient *p*-values are all very small (Section S6.2, Table 2 of the manuscript). Bootstrap resampling of the within-cluster wells gives tight confidence intervals on each (β₁, β₂, β₃). The interpretive caveat is not about coefficient accuracy in that statistical sense. It is about the *scope* of what the coefficients represent.
 
 First, the coefficients are lumped cluster-mean responses, not point-flux measurements. β₁ is the system-aggregate sensitivity of monthly Δ*h* to rainfall, integrated over the cluster's heterogeneity. It is not a point recharge efficiency at any particular location. β₂ and β₃ are analogous lumped responses. Two wells from the same cluster need not share a common (β₁, β₂, β₃): the per-well fits show modest within-cluster variation around the cluster mean. A literal reading of the cluster coefficient as the value at any individual well over-extends the claim.
 
@@ -269,13 +269,13 @@ The Lumped Catchment Storage Coefficient (LCSC) is the reciprocal of the recharg
 
 > LCSC = 100 / β₁
 
-β₁ is the water-table rise per unit depth of rainfall, so it is dimensionless. Its reciprocal is therefore the depth of rainfall required to raise the water table by one unit depth. Equivalently, it is the millimetres of rainfall required for a rise of 100 mm, which is how Table 1 of the main manuscript renders it. Dimensionally, that is a storage coefficient: the proportion of a unit rise occupied by water rather than by matrix. No separate estimation step is involved. The coefficient is read directly off the cluster-mean fit described above, and the methods of the main manuscript give the same definition.
+β₁ is the water-table rise per unit depth of rainfall, so it is dimensionless. Its reciprocal is therefore the depth of rainfall required to raise the water table by one unit depth. Equivalently, it is the millimetres of rainfall required for a rise of 100 mm, which is how Table 2 of the main manuscript renders it. Dimensionally, that is a storage coefficient: the proportion of a unit rise occupied by water rather than by matrix. No separate estimation step is involved. The coefficient is read directly off the cluster-mean fit described above, and the methods of the main manuscript give the same definition.
 
 The coefficient is *lumped* in the sense that it does not isolate drainable porosity. β₁ carries both the aquifer's storage response and the efficiency with which a month's rainfall reaches the water table. LCSC therefore rises when either the porosity is greater or the recharge is poorer, and this quantity does not separate the two.
 
 The contrast across the canopy boundary illustrates the distinction. The two forested clusters carry the highest values in the network (C4 40.4%, C5 41.5%), against 21.8% to 26.6% in the open dune. This is consistent with canopy interception reducing the proportion of rainfall that reaches the water table, rather than with the plantation overlying a more porous body. The apparent storage coefficient Sₐ, estimated by the water-table-fluctuation method (Section S10.1 below; Section 3.8 of the main manuscript) is independent of β₁ and bears on this directly. Once corrected for interception, the C4 forest median of 0.256 falls within the open-dune range of 0.207 to 0.356. The C5 median of 0.326 sits just above its upper edge, although the C5 estimate is constrained by the physical-plausibility limit and is only weakly corroborative. The Lumped Catchment Storage Coefficient and Sₐ are therefore related but not interchangeable, and they are reported separately. Section 5.2 of the main manuscript develops the reconciliation.
 
-Per-cluster LCSC values are reported alongside the cluster-mean coefficients in Table 1 of the main manuscript, read live from 03_03_cluster_mechanistic_coefficients.csv. Section 5.2 interprets the relative ordering across clusters.
+Per-cluster LCSC values are reported alongside the cluster-mean coefficients in Table 2 of the main manuscript, read live from 03_03_cluster_mechanistic_coefficients.csv. Section 5.2 interprets the relative ordering across clusters.
 
 ## S7. Spatial interpolation of SSM coefficients
 
@@ -351,7 +351,7 @@ $${\text{atmospheric draw} = \beta_{2}}\cdot\overline{\mathit{PET}}$$
 
 $${\text{drainage} = \beta_{3}}\cdot\overline{h_{\text{disp}}} - \alpha$$
 
-where *P̄* and PET̄ are the long-term means of the RAF Valley monthly climate forcing. They are computed as the sum across the record divided by the number of months observed, and are identical across clusters. *h̄*\<sub\>disp\</sub\> is the long-term monthly mean of the cluster centroid displacement. α_B is the fitted intercept. Drainage is thus β₃ times the mean height above the cluster's implied base level, 3.7 m − α_B/β₃ below ground. The β values come from the cluster-mean SSM fit (Section S6.2, 03_03_cluster_mechanistic_coefficients.csv). Each contribution is then scaled to annual units by multiplying by 12 (months per year), for reporting in Table 3 of the main manuscript and Figure 9. This is equivalent to multiplying the β coefficient by the long-term *annual* mean of the corresponding driver (record sum ÷ years on record). The two normalizations give the same annual contribution.
+where *P̄* and PET̄ are the long-term means of the RAF Valley monthly climate forcing. They are computed as the sum across the record divided by the number of months observed, and are identical across clusters. *h̄*\<sub\>disp\</sub\> is the long-term monthly mean of the cluster centroid displacement. α_B is the fitted intercept. Drainage is thus β₃ times the mean height above the cluster's implied base level, 3.7 m − α_B/β₃ below ground. The β values come from the cluster-mean SSM fit (Section S6.2, 03_03_cluster_mechanistic_coefficients.csv). Each contribution is then scaled to annual units by multiplying by 12 (months per year), for reporting in Table 4 of the main manuscript and Figure 9. This is equivalent to multiplying the β coefficient by the long-term *annual* mean of the corresponding driver (record sum ÷ years on record). The two normalizations give the same annual contribution.
 
 The water-balance closure follows from the SSM equation evaluated at long-term means. Over the full record Δ*h̄* is approximately zero, because the cluster centroid hydrograph has no net trend. The four right-hand-side terms must therefore sum to approximately zero:
 
@@ -389,9 +389,9 @@ where R is the net recharge and Δh is the corresponding water-table rise. R is 
 
 ## **S10.2 Cluster-level estimates**
 
-Cluster-level event-median Sₐ estimates are reported as Table 4 of the main manuscript. All three approaches are read live from 17_wtf_01_sy_estimates.csv and compared in Section S10.3.
+Cluster-level event-median Sₐ estimates are reported as Table 5 of the main manuscript. All three approaches are read live from 17_wtf_01_sy_estimates.csv and compared in Section S10.3.
 
-For the forested clusters (C4, C5) an interception-corrected variant is also reported. The correction applies Reff = (1 − i) · P − PET, with i = 0.24 (Freeman, 2008). The corrected values are the ones used in the Table 1 interpretation. Approaches B (event median) and C (rapid-event) report the interception-corrected forest fits. Approach A is not used for the corrected variant. The winter-only filter combined with the interception correction reduces the C4 and C5 sample sizes so far that the no-intercept OLS becomes unstable. This sample-size limitation is specific to the corrected forest case. It is not a general property of Approach A, which is reliable across all five uncorrected fits.
+For the forested clusters (C4, C5) an interception-corrected variant is also reported. The correction applies Reff = (1 − i) · P − PET, with i = 0.24 (Freeman, 2008). The corrected values are the ones used in the Table 5 interpretation. Approaches B (event median) and C (rapid-event) report the interception-corrected forest fits. Approach A is not used for the corrected variant. The winter-only filter combined with the interception correction reduces the C4 and C5 sample sizes so far that the no-intercept OLS becomes unstable. This sample-size limitation is specific to the corrected forest case. It is not a general property of Approach A, which is reliable across all five uncorrected fits.
 
 ## **S10.3 Caveats**
 
@@ -468,7 +468,7 @@ The full analysis pipeline is open source and version-controlled on GitHub at gi
   Cluster *Sₐ*                                (see Section S10.2)                 17_wtf_01_sy_estimates.csv
   Coastal δ₀, *L_cg*, *c_far* (forest-free)   (Hollingham, 2026f, Section S1)     25_01_panel_fit_parameters.csv
   NW9 decline                                 (Hollingham, 2026f, Section S1.5)   25_02_per_well_summer_min_slopes.csv
-  Cluster summer-minimum trends               (main text Table 7)                 14_summer_trend_stats.csv
+  Cluster summer-minimum trends               (main text Table 8)                 14_summer_trend_stats.csv
   ------------------------------------------- ----------------------------------- --------------------------------------------
 
 **Data availability.** The dipwell water-level records and the well location/elevation data analysed here were collected by the author. They are deposited, in cleaned form, in the Zenodo archive alongside the code (Newborough_Cleaned_For_Model.csv, Well_locations_height.csv). The RAF Valley climate series are Met Office historic station observations: monthly rainfall, and the mean-temperature series used to derive Thornthwaite PET. They are © Crown Copyright, Met Office, and are available from the Met Office at https://www.metoffice.gov.uk/pub/data/weather/uk/climate/stationdata/valleydata.txt under the Open Government Licence v3.0. They are not re-archived here. This dataset contains public sector information licensed under the Open Government Licence v3.0.

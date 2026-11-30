@@ -1831,6 +1831,7 @@ cluster_period_kept_pre_C4_dp0,outputs/02_clustering/02_report_numbers.csv,clust
 cluster_period_n_months_post_dp0,outputs/02_clustering/02_report_numbers.csv,cluster_period_n_months_post,1,,0,,−,,bound by Paper1_apply_bind.csv (docs/papers/paper_1/text/Paper1.md),
 cluster_period_n_months_pre_dp0,outputs/02_clustering/02_report_numbers.csv,cluster_period_n_months_pre,1,,0,,−,,bound by Paper1_apply_bind.csv (docs/papers/paper_1/text/Paper1.md),
 cluster_period_n_moved_post_dp0,outputs/02_clustering/02_report_numbers.csv,cluster_period_n_moved_post,1,,0,,−,,bound by Paper1_apply_bind.csv (docs/papers/paper_1/text/Paper1.md),
+cluster_period_n_moved_pre_dp0,outputs/02_clustering/02_report_numbers.csv,cluster_period_n_moved_pre,1,,0,,−,,bound by Paper1_v153_period.csv (docs/papers/paper_1/text/Paper1.md),
 cluster_period_n_wells_both_dp0,outputs/02_clustering/02_report_numbers.csv,cluster_period_n_wells_both,1,,0,,−,,bound by bind_s43.csv (docs/papers/paper_1/text/Paper1.md),
 cluster_period_split_date_date_Y,outputs/02_clustering/02_report_numbers.csv,cluster_period_split_date,,,,,,,bound by bind_paperC.csv (docs/papers/paper_C/text/PaperC.md),%Y
 cluster_splithalf_ari_mean_dp2,outputs/02_clustering/02_report_numbers.csv,cluster_splithalf_ari_mean,1,,2,,−,,born a field in PaperM v1_20 (D-268),

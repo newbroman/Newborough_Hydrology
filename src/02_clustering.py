@@ -14,7 +14,7 @@ Outputs (final — outputs/02_clustering/):
     02_02_validation_plots.png
 """
 
-__version__ = "1.27.0"  # 2026-11-29 (Martin's Paper 1 notes on the v18 page): the period split places each half by bootstrap consensus, as the 2010-2025 partition is (raw Ward cut kept beside it; new keys cluster_period_ari_*_full_ward, cluster_period_n_moved_*[_boundary]); the dendrogram colours by Ward's cut and stars consensus-placed wells (D9); 02_03 panel (b) draws from the first reading with a line at the 2010 start; boundary wells in the spaghetti figure are drawn dark and dashed. Was "1.26.0"  # 2026-11-29 (D-352; Martin: "I approve D-352"): the boundary wells are those whose consensus margin lies below the largest gap in the sorted margins (boundary_gap(), searched at or below config.BOUNDARY_GAP_BELOW_QUANTILE); no cutoff is typed; boundary_gap_lo / _hi replace boundary_margin; the core/weak tiers leave the membership map (member or boundary). Was "1.25.0"  # 2026-11-28 (Martin: "Redraw figure 5 markers on the consensus margin, and add the spaghetti plot to paper 1"; BOUNDARY_MARGIN 0.40): new 02_17_membership_margin_map.png, every well marked core / weak / boundary by its consensus margin, edge wells ringed (Paper 1 Figure 5); the spaghetti figure states its own window and quantity, and draws boundary wells dashed (Paper 1 Figure 7, beside 02_03 as Figure 6); _water_balance_panel_series() is 02_03 panel (a)'s series, moved into a function, unchanged. Was "1.24.0"  # 2026-11-27 (D-349 A11): 02_13 and the cluster_mean_level rows carry the group labels (C3o, C3f) and count In_Cluster_Level members. Was "1.23.0"  # 2026-11-27 (D-349): the Edge flag (50 m from the clearfell or broadleaf restock) and its rule for mixed clusters; consensus-placed wells are boundary wells; silhouette key named for the chosen k. Was "1.22.0"  # 2026-11-27 (D-348): k = 4 (pipeline_params), anchors for four clusters, membership by bootstrap consensus, the Boundary flag, land cover and the cluster-level groups (C3o, C3f), the k = 7 sub-group. Was "1.21.0"  # 2026-11-27: Ward on sqrt(2(1 - r)), the Euclidean distance between standardized series, not 1 - r (Fable review; Martin: "decide after a full test"). Was "1.20.0"  # Hollingham (2026) — 2026-11-26 (D-347): the partition and every diagnostic is
+__version__ = "1.28.0"  # 2026-11-29 (Martin: "fix the CEH10 placement"): consensus placement is repeated until no well has a negative margin (was one pass: a well tested while mis-cut neighbours still shared its Ward group kept its place, CEH10 from 2018). Was "1.27.0"  # 2026-11-29 (Martin's Paper 1 notes on the v18 page): the period split places each half by bootstrap consensus, as the 2010-2025 partition is (raw Ward cut kept beside it; new keys cluster_period_ari_*_full_ward, cluster_period_n_moved_*[_boundary]); the dendrogram colours by Ward's cut and stars consensus-placed wells (D9); 02_03 panel (b) draws from the first reading with a line at the 2010 start; boundary wells in the spaghetti figure are drawn dark and dashed. Was "1.26.0"  # 2026-11-29 (D-352; Martin: "I approve D-352"): the boundary wells are those whose consensus margin lies below the largest gap in the sorted margins (boundary_gap(), searched at or below config.BOUNDARY_GAP_BELOW_QUANTILE); no cutoff is typed; boundary_gap_lo / _hi replace boundary_margin; the core/weak tiers leave the membership map (member or boundary). Was "1.25.0"  # 2026-11-28 (Martin: "Redraw figure 5 markers on the consensus margin, and add the spaghetti plot to paper 1"; BOUNDARY_MARGIN 0.40): new 02_17_membership_margin_map.png, every well marked core / weak / boundary by its consensus margin, edge wells ringed (Paper 1 Figure 5); the spaghetti figure states its own window and quantity, and draws boundary wells dashed (Paper 1 Figure 7, beside 02_03 as Figure 6); _water_balance_panel_series() is 02_03 panel (a)'s series, moved into a function, unchanged. Was "1.24.0"  # 2026-11-27 (D-349 A11): 02_13 and the cluster_mean_level rows carry the group labels (C3o, C3f) and count In_Cluster_Level members. Was "1.23.0"  # 2026-11-27 (D-349): the Edge flag (50 m from the clearfell or broadleaf restock) and its rule for mixed clusters; consensus-placed wells are boundary wells; silhouette key named for the chosen k. Was "1.22.0"  # 2026-11-27 (D-348): k = 4 (pipeline_params), anchors for four clusters, membership by bootstrap consensus, the Boundary flag, land cover and the cluster-level groups (C3o, C3f), the k = 7 sub-group. Was "1.21.0"  # 2026-11-27: Ward on sqrt(2(1 - r)), the Euclidean distance between standardized series, not 1 - r (Fable review; Martin: "decide after a full test"). Was "1.20.0"  # Hollingham (2026) — 2026-11-26 (D-347): the partition and every diagnostic is
 #   formed on config.RECORD_FIT_START onward (January 2010); the C3 anchor was ceh10 then (ceh18 and ceh4 since D-348; nw1 joins C2 on that record);
 #   C3 is named Western Dune (config). The period split now reads 2010-17 against 2018-26.
 # 1.19.0  # Hollingham (2026) — 2026-11-25 (D-343; Martin: "I want to see the pre 2018 cluster results and
@@ -159,7 +159,7 @@ from utils.config import (
     HYDRO_CLUSTER_LABELS as CLUSTER_LABELS,   # 1.22.0 (D-348): every label in this script is a hydrogeological cluster
     CLUSTER_LABELS as GROUP_LABELS,           #   ... and the cluster-level groups only where the membership is written
     CLUSTER_SHORT,                            # 1.24.0 (D-349 A11): the groups' short labels (C3o, C3f)
-    GROUP_HYDRO_CLUSTER, BOUNDARY_GAP_BELOW_QUANTILE, CONSENSUS_SEEDS, CONSENSUS_N_BOOT, CLUSTER_SUBGROUP_K,
+    GROUP_HYDRO_CLUSTER, BOUNDARY_GAP_BELOW_QUANTILE, CONSENSUS_SEEDS, CONSENSUS_N_BOOT, CONSENSUS_MAX_PLACEMENTS, CLUSTER_SUBGROUP_K,
     LANDCOVER_EDGE_M,
     REFERENCE_CUTOFF_DATE, BW_MODE, BW_LINESTYLES, MIN_RECORD_MONTHS,
     CLUSTER_K_SWEEP_MIN, CLUSTER_K_SWEEP_MAX, CLUSTER_BOOT_K_RANGE, CLUSTER_BOOT_N,
@@ -484,14 +484,31 @@ def consensus_membership(wells_ref: pd.DataFrame, labels: np.ndarray, k: int) ->
         return m.mean(axis=0), best
 
     ward = np.asarray(labels).copy()
-    marg, best = margins(ward)
-    placed = np.where(marg < 0, best, ward)
-    if (placed != ward).any():
-        marg, _ = margins(placed)
+    # 1.28.0: placement to a fixed point. One pass tested every well against the Ward cut, so a well whose Ward group
+    # held mis-cut neighbours (from 2018: CEH10 beside six Dune wells that the same pass sent back to C2) kept its place
+    # on a margin those neighbours supplied, and was never re-tested. Repeat until no margin is negative; a state seen
+    # before (a cycle) or CONSENSUS_MAX_PLACEMENTS passes stops it, and the attrs record how it ended.
+    placed = ward.copy()
+    seen = {placed.tobytes()}
+    n_pass, ended = 0, "fixed point"
+    while True:
+        marg, best = margins(placed)
+        if not (marg < 0).any():
+            break
+        n_pass += 1
+        nxt = np.where(marg < 0, best, placed)
+        if nxt.tobytes() in seen:
+            ended = "cycle"; placed = nxt; marg, _ = margins(placed); break
+        seen.add(nxt.tobytes()); placed = nxt
+        if n_pass >= CONSENSUS_MAX_PLACEMENTS:
+            ended = "pass cap"; marg, _ = margins(placed); break
     lo, hi = boundary_gap(marg)
     out = pd.DataFrame({"Ward_Cluster": ward, "Cluster": placed, "Consensus_Margin": marg,
                         "Boundary": marg <= lo}, index=wells_ref.columns)
     out.attrs["boundary_gap"] = (lo, hi)
+    out.attrs["placement"] = (n_pass, ended)
+    if ended != "fixed point":
+        print(f"  consensus placement ended by {ended} after {n_pass} pass(es); a negative margin may remain")
     return out
 
 

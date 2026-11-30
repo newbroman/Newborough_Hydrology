@@ -706,6 +706,7 @@ GROUP_HYDRO_CLUSTER = {1: 1, 2: 2, 3: 3, 4: 4, 5: 3}              # group id -> 
 BOUNDARY_GAP_BELOW_QUANTILE = 0.5
 CONSENSUS_SEEDS   = (11, 1, 2, 3, 4)
 CONSENSUS_N_BOOT  = 2000
+CONSENSUS_MAX_PLACEMENTS = 20     # Script 02 1.28.0: consensus placement repeats to a fixed point; this caps the passes (Martin 2026-11-29, CEH10)
 # D-348 (6): the Ward tree's k = 7 cut, reported as the sub-structure inside the four clusters; nothing is fitted to it.
 CLUSTER_SUBGROUP_K = 7
 # D-349 (8) (2026-11-27; replaces D-348's single set-aside well WMC3): a well inside a land-cover MANAGEMENT

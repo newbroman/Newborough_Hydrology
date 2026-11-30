@@ -11,7 +11,7 @@ Intermediate files (read by downstream scripts) live in OUT_DIR root.
 Final outputs (figures, tables, reports) live in per-script subfolders.
 """
 
-__version__ = "2.12.0"  # 2026-11-30: OUT_25_FALL_WINDOWS (25_29). Additive. Was "2.11.0"  # 2026-11-30: OUT_25_DISTANCE_BANDS_SPRING (25_17c). Additive. Was "2.10.0"  # 2026-11-30: OUT_25_FALL_* (Script 25, the 2009 fall decomposed), OUT_38_CEH21_22, OUT_40_SEA_LEVEL, OUT_40_STORM_EXCESS, OUT_09E_BASELINE, OUT_09C_BASELINE. Additive. Was "2.9.0"  # 2026-11-28: OUT_26D_TABLE (Paper 1 Table 7). Was "2.8.0"  # 2026-11-27 (D-347 (4) Note): DIR_26D and the OUT_26D_* outputs of Script 26d (spring level against summer minimum). Additive. Was "2.7.0"  # Hollingham (2026) - 2026-11-26. OUT_07_COEFF_CLUSTER_TEST (Script 07 1.10.0, D-347). Additive.
+__version__ = "2.13.0"  # 2026-11-30: OUT_25_REF_CHECK (25_30), OUT_25_SOURCE_MODELS/_GRID/_WELLS (25_31) and OUT_25_SOURCE_FIG (25_32). Additive. Was "2.12.0"  # 2026-11-30: OUT_25_FALL_WINDOWS (25_29). Additive. Was "2.11.0"  # 2026-11-30: OUT_25_DISTANCE_BANDS_SPRING (25_17c). Additive. Was "2.10.0"  # 2026-11-30: OUT_25_FALL_* (Script 25, the 2009 fall decomposed), OUT_38_CEH21_22, OUT_40_SEA_LEVEL, OUT_40_STORM_EXCESS, OUT_09E_BASELINE, OUT_09C_BASELINE. Additive. Was "2.9.0"  # 2026-11-28: OUT_26D_TABLE (Paper 1 Table 7). Was "2.8.0"  # 2026-11-27 (D-347 (4) Note): DIR_26D and the OUT_26D_* outputs of Script 26d (spring level against summer minimum). Additive. Was "2.7.0"  # Hollingham (2026) - 2026-11-26. OUT_07_COEFF_CLUSTER_TEST (Script 07 1.10.0, D-347). Additive.
 # 2.6.0  # Hollingham (2026) - 2026-11-26. OUT_10A_CTRL_STEP_2014 (Script 10a 1.28.0). Additive.
 # 2.5.0  # Hollingham (2026) - 2026-11-25 (latest). DATA_TIDES_BARMOUTH and DATA_WAVES_ERA5 (Script 40
 #   1.11.0). Additive.
@@ -1348,6 +1348,11 @@ OUT_25_FALL_MEMORY_COVARIATE            = DIR_25 / "25_26_memory_covariate_fit.c
 OUT_25_SCRAPE_FREE_SPLIT                = DIR_25 / "25_27_post2011_without_scrape_wells.csv"  # D-344's test in the pipeline
 OUT_25_FALL_FIG                         = DIR_25 / "25_28_fall_excess_and_timing.png"     # Paper C Figures 3-4
 OUT_25_FALL_WINDOWS                     = DIR_25 / "25_29_fall_window_sensitivity.csv"   # 2026-11-30: the fall on other windows, incl. all wells wet
+OUT_25_REF_CHECK                        = DIR_25 / "25_30_reference_check.csv"           # 2026-11-30: is an inland reference coast-affected?
+OUT_25_SOURCE_MODELS                    = DIR_25 / "25_31_drawdown_source_models.csv"     # 2026-11-30: where the 2009 drawdown came from
+OUT_25_SOURCE_GRID                      = DIR_25 / "25_31b_drawdown_source_grid.csv"      # 2026-11-30: the free-point source grid
+OUT_25_SOURCE_WELLS                     = DIR_25 / "25_31c_drawdown_source_wells.csv"     # 2026-11-30: per-well excess and arrival
+OUT_25_SOURCE_FIG                       = DIR_25 / "25_32_drawdown_source.png"            # 2026-11-30: the source test, mapped
 
 
 # --- Script 39: SSM hindcast against the 1989-96 CCW record (standalone) -------

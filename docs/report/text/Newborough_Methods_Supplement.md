@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_159.odt — do not edit. source-sha256=a0db385acf1ce549 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_160.odt — do not edit. source-sha256=49f42d4d33bfa07c pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -7,7 +7,7 @@ Hollingham (2026) --- Hydrogeological Dynamics, Behavioural Clustering and Manag
 
 This document accompanies report.pdf and Supplementary_Material.pdf. It is the per-script methodological record of the analytical pipeline.
 
-Document version: 2.0.159 (November 2026).
+Document version: 2.0.160 (November 2026).
 
 ## []{#anchor-2}[]{#anchor-3}[]{#anchor-4}Pipeline at a glance
 
@@ -783,7 +783,7 @@ The cluster-centroid coefficients under the live partition are:
 
   ---------------------------- ----- ------- ------- ------- ------- --------
   Cluster                      n     β₁      β₂      β₃      R²      LCSC
-  C1 (Lake Edge)               193   3.739   3.076   0.349   0.815   26.747
+  C1 (Lake Edge)               193   3.777   3.180   0.365   0.814   26.479
   C2 (Dune)                    193   3.531   2.601   0.176   0.819   28.322
   C3o (Western Dune, open)     193   3.114   1.945   0.087   0.832   32.111
   C4 (Main Forest)             193   2.465   2.489   0.013   0.730   40.576
@@ -2275,7 +2275,7 @@ The depth-coupled model improves iterative NSE over the canonical SSM at three o
 
   ---------------------------- --------- ------------------- ------- ------------------ ------------------
   Cluster                      SSM NSE   Depth-coupled NSE   Δ NSE   Best 1/L_E (m⁻¹)   Mean upstand (m)
-  C1 Lake Edge                 0.90      0.90                −0.00   0.00               0.06
+  C1 Lake Edge                 0.90      0.90                +0.00   0.00               0.06
   C2 Dune                      0.86      0.86                +0.00   0.75               0.06
   C3o (Western Dune, open)     0.82      0.85                +0.03   0.90               0.05
   C4 Main Forest               0.67      0.69                +0.03   0.20               0.14
@@ -3439,7 +3439,7 @@ The offset is approximately constant across clusters, varying only over the rang
 
   ---------------------------- ---- ---------- ------------------------------ -----------------
   Cluster                      n    MSL5 (m)   5-yr mean annual minimum (m)   MIN5 − MSL5 (m)
-  C1 Lake Edge                 8    −0.13      −0.87                          −0.74
+  C1 Lake Edge                 7    −0.12      −0.85                          −0.74
   C2 Dune                      18   −0.22      −0.96                          −0.74
   C3o (Western Dune, open)     12   −0.48      −1.13                          −0.65
   C4 Main Forest               9    −0.83      −1.61                          −0.77
@@ -3606,7 +3606,7 @@ The five-cluster table of fitted coefficients is reproduced below (full numerica
 
   ------------------- ------------------ -------------- ---------------- --------------- ------- ----
   Cluster             β(h_max, winter)   β(P_win→spr)   β(PET_win→spr)   Intercept (m)   R²      n
-  C1 Lake Edge        +0.386             +0.00105       −0.00123         −0.531          0.822   19
+  C1 Lake Edge        +0.336             +0.00101       −0.00090         −0.570          0.770   19
   C2 Dune             +0.717             +0.00076       −0.00142         −0.286          0.910   20
   C3 Western Dune     +0.827             +0.00067       −0.00129         −0.295          0.955   20
   C4 Main Forest      +0.886             +0.00075       −0.00051         −0.493          0.981   19
@@ -3671,7 +3671,7 @@ Per-cluster projected ΔMSL5 values are reproduced below (full numerical values 
 
   ---------------------------- ------ ------ ----------------- -----------------
   Cluster                      β₁     β₂     ΔMSL5 2050s (m)   ΔMSL5 2080s (m)
-  C1 Lake Edge                 3.74   3.08   +0.024            +0.052
+  C1 Lake Edge                 3.78   3.18   +0.025            +0.053
   C2 Dune                      3.53   2.60   −0.033            −0.048
   C3o (Western Dune, open)     3.11   1.95   −0.137            −0.239
   C4 Main Forest               2.46   2.49                     
@@ -3875,12 +3875,12 @@ Outputs.
 
   --------------------------- --------------------- ------------- ----------------------------------
   Behavioural metric          R² (all predictors)   Adjusted R²   Strongest unique predictor (ΔR²)
-  β₁ recharge                 0.770                 0.694         delta_coast_exp (Δ = +0.203)
-  β₃ drainage                 0.527                 0.370         dist_CEH36 (Δ = +0.237)
-  t_R recession time (1/β₃)   0.471                 0.294         dist_CEH36 (Δ = +0.246)
-  β₂ atmospheric draw         0.759                 0.678         dist_forest (Δ = +0.211)
-  slope_m_yr                  0.461                 0.281         depth_to_water (Δ = +0.093)
-  seasonal_amplitude          0.806                 0.741         delta_coast_exp (Δ = +0.127)
+  β₁ recharge                 0.778                 0.677         depth_to_water (Δ = +0.073)
+  β₃ drainage                 0.321                 0.012         delta_coast_exp (Δ = +0.244)
+  t_R recession time (1/β₃)   0.396                 0.121         delta_coast_exp (Δ = +0.287)
+  β₂ atmospheric draw         0.791                 0.697         dist_forest (Δ = +0.347)
+  slope_m_yr                  0.797                 0.704         dist_forest (Δ = +0.066)
+  seasonal_amplitude          0.816                 0.732         depth_to_water (Δ = +0.051)
   --------------------------- --------------------- ------------- ----------------------------------
 
 The summer/winter depth and mean-head metrics return near-perfect R² (≥ 0.97) because of their definitional dependence on depth_to_water --- these are sanity-check results rather than findings.

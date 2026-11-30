@@ -64,7 +64,8 @@ TESTS (column `failed`; the weights are WEIGHTS below, tuned on the evidence —
 
 OUTPUT
   scratch/field_meaning/field_meaning.csv   one row per field USE (flagged or not; column `flag`)
-  scratch/field_meaning/SUMMARY.md          counts per document, the most confident flags
+  a SUMMARY markdown file beside it         counts per document, the most confident flags (scratch, regenerated
+                                            on every run, so not a committed document)
   Exit 0 always: this is an advisory report, not a gate (see the summary for how it should gate).
 
 Usage:

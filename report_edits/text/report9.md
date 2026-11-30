@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of report_edits/odt/report9.odt — do not edit. source-sha256=046297aaddec3e67 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of report_edits/odt/report9.odt — do not edit. source-sha256=4b4caae446ede7d6 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Results
@@ -867,14 +867,14 @@ What follows from them:
 -   **Far-field tier:** Table 23 also carries the far-field control tier (NW4b, WMC1, CEH5, L7, CEH6), which Script 10a fits beside the three counterfactuals of Table 22. Table 23 has no Combined rows.
 -   The residual coastal-retreat decline it absorbs is discussed in Section 5.5.
 
-  ----------- -------- -------- --------- -------- --------- -------------
-  Forest      Impact   −10.68   +1.513    0.447    \<0.001   −16.1 ± 4.8
-  Forest      Edge     −9.48    +1.183    0.365    0.001     −11.2 ± 3.5
-  Climate     Impact   −0.93    −8.713    3.521    0.015     +8.1 ± 3.3
-  Climate     Edge     +0.26    +44.204   16.210   0.007     +11.4 ± 4.2
-  Far-field   Impact   −13.21   −1.519    0.614    0.014     +20.1 ± 8.1
-  Far-field   Edge     −12.02   −1.741    0.742    0.020     +20.9 ± 8.9
-  ----------- -------- -------- --------- -------- --------- -------------
+  ----------- -------- ---------- -------- ------- --------- -------------
+  Forest      Impact   −41.27     +0.000   0.000   \<0.001   −16.1 ± 4.8
+  Forest      Edge     −186.55    +0.000   0.000   0.001     −11.2 ± 3.5
+  Climate     Impact   −417.90    −0.000   0.000   0.015     +8.1 ± 3.3
+  Climate     Edge     −563.17    −0.000   0.000   0.007     +11.4 ± 4.2
+  Far-field   Impact   −1409.69   −0.000   0.000   0.014     +20.1 ± 8.1
+  Far-field   Edge     −1554.96   −0.000   0.000   0.020     +20.9 ± 8.9
+  ----------- -------- ---------- -------- ------- --------- -------------
 
 **Table : ** The coastal-drift term fitted in each ANCOVA contrast. ξ is the amplitude of the network-scale coastal gradient that each target-minus-control contrast feels, and is dimensionless: ξ = 1 is exactly the field fitted independently in Section 4.10.2. The absorbed differential is ξ × the tier\'s coastal differential (mm yr⁻¹), with ±1 SE propagated from the coefficient SE. Because the covariate is the fitted gradient field itself, the comparison with the model prediction is an internal consistency check rather than independent corroboration: it asks, in effect, whether ξ = 1. It is a drift control, not a measurement of a spatial gradient. (Source: 25_04_baci_corroboration.csv)
 
@@ -1159,12 +1159,12 @@ The per-era treatment, the direct test of an accelerating retreat, widens the ga
 
   ----------------------------------------------------------- ----------------------------- ---------------------------------- ----------------------------
   Contrast                                                    Drift treatment               Early, Dec 2017 -- Dec 2020 (mm)   Late, Jan 2021 onward (mm)
-  WMC3 − Forest control                                       Script 25 field (published)   +152                               +39
+  WMC3 − Forest control                                       Script 25 field (published)   +120                               −36
   WMC3 − Forest control                                       No drift                      +120                               −36
   WMC3 − Forest control                                       Free global slope             +73                                −153
   WMC3 − Forest control                                       Free per-era slope            +120                               −37
-  Edge − Forest control                                       Script 25 field (published)   +66                                −6
-  WMC3 − Edge                                                 Script 25 field (published)   +87                                +57
+  Edge − Forest control                                       Script 25 field (published)   +43                                −62
+  WMC3 − Edge                                                 Script 25 field (published)   +79                                +37
   In-block pair (CEH32, CEH33) − outside pair (CEH34, CEH2)   Script 25 field (published)   −21                                −9
   ----------------------------------------------------------- ----------------------------- ---------------------------------- ----------------------------
 
@@ -1694,11 +1694,11 @@ A complementary analysis (Section 3.8.1) places the drivers on a common footing 
 
   ----------------------- ------------------------------------- ----------------------------- -----------------
   Driver                  Equivalent depth (site-mean, 20 yr)   Relative to coastal retreat   Character
-  Unexplained (uniform)   −191 mm                               224%                          assumed uniform
-  Coastal retreat         −85 mm                                100%                          progressive
-  Dune scrape (net)       −15 mm                                17%                           redistributive
-  Clearfell (relief)      +4 mm                                 +5%                           step
-  Broadleaf restock       −3 mm                                 3%                            progressive
+  Unexplained (uniform)   −18 mm                                41%                           assumed uniform
+  Coastal retreat         −45 mm                                100%                          progressive
+  Dune scrape (net)       −15 mm                                33%                           redistributive
+  Clearfell (relief)      +4 mm                                 +9%                           step
+  Broadleaf restock       −3 mm                                 7%                            progressive
   ----------------------- ------------------------------------- ----------------------------- -----------------
 
 Table : Site-wide footing of each water-table driver. Equivalent depth averaged over the 949 ha site at a common twenty-year horizon, expressed as a percentage of the coastal-retreat term --- the reference because it is the largest term the record resolves, not because it is the largest. The unexplained residual row is the balanced observed decline less the modelled coastal gradient, averaged over the three open-dune clusters, at −8.5 mm yr⁻¹ over the horizon and applied uniformly to every well by assumption; it is a central estimate and not a resolved rate, and the percentage against it should be read as an order of magnitude rather than a ratio. Character is the mechanism type carried in the source: assumed uniform, progressive (accumulating), step (settling to an equilibrium) or redistributive (an on-site gain against an off-site loss). Of the terms ranked, the coastal drawdown and the off-site scrape drawdown are modelled, the clearfell step and the on-site scrape rise are observed, and the residual term is applied uniformly by assumption. (Source: 37b_driver_footing.csv)

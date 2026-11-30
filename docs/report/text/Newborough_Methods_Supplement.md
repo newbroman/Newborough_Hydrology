@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_160.odt — do not edit. source-sha256=49f42d4d33bfa07c pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_161.odt — do not edit. source-sha256=2db1791a96115470 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -7,7 +7,7 @@ Hollingham (2026) --- Hydrogeological Dynamics, Behavioural Clustering and Manag
 
 This document accompanies report.pdf and Supplementary_Material.pdf. It is the per-script methodological record of the analytical pipeline.
 
-Document version: 2.0.160 (November 2026).
+Document version: 2.0.161 (November 2026).
 
 ## []{#anchor-2}[]{#anchor-3}[]{#anchor-4}Pipeline at a glance
 
@@ -3875,12 +3875,12 @@ Outputs.
 
   --------------------------- --------------------- ------------- ----------------------------------
   Behavioural metric          R² (all predictors)   Adjusted R²   Strongest unique predictor (ΔR²)
-  β₁ recharge                 0.778                 0.677         depth_to_water (Δ = +0.073)
-  β₃ drainage                 0.321                 0.012         delta_coast_exp (Δ = +0.244)
-  t_R recession time (1/β₃)   0.396                 0.121         delta_coast_exp (Δ = +0.287)
-  β₂ atmospheric draw         0.791                 0.697         dist_forest (Δ = +0.347)
-  slope_m_yr                  0.797                 0.704         dist_forest (Δ = +0.066)
-  seasonal_amplitude          0.816                 0.732         depth_to_water (Δ = +0.051)
+  β₁ recharge                 0.777                 0.675         depth_to_water (Δ = +0.072)
+  β₃ drainage                 0.325                 0.018         delta_coast_exp (Δ = +0.248)
+  t_R recession time (1/β₃)   0.364                 0.076         delta_coast_exp (Δ = +0.256)
+  β₂ atmospheric draw         0.828                 0.750         dist_forest (Δ = +0.284)
+  slope_m_yr                  0.737                 0.617         delta_coast_exp (Δ = +0.094)
+  seasonal_amplitude          0.814                 0.729         depth_to_water (Δ = +0.049)
   --------------------------- --------------------- ------------- ----------------------------------
 
 The summer/winter depth and mean-head metrics return near-perfect R² (≥ 0.97) because of their definitional dependence on depth_to_water --- these are sanity-check results rather than findings.

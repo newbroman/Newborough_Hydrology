@@ -833,7 +833,7 @@ TABLES = [
         "sources": {"t": "outputs/26_van_willegen_msl/26_table_s7_2_vw_datum_offsets.csv"},
         # the file ends with its caption as a comment row, which csv reads as a record
         "rows": {"source": "t", "filter": {"Cluster": ["C1 (Lake Edge)", "C2 (Dune)",
-                 "C3 (Western Dune)", "C4 (Main Forest)", "C5 (Coastal Forest)", "Extended"]}},
+                 "C3o (Western Dune, open)", "C3f (Western Dune, forest)", "C4 (Main Forest)", "Extended"]}},
         "header": ["Quadrat", "Piezometer", "Cluster", "n", "Datum offset (mm)", "Residual MAD (mm)"],
         "columns": [{"col": c, "fmt": "text"} for c in
                     ["Quadrat", "Piezometer", "Cluster", "n", "Datum offset (mm)", "Residual MAD (mm)"]],
@@ -846,7 +846,7 @@ TABLES = [
         "caption": "Table S7.3 — community levels at the van Willegen quadrats, on quadrat ground (Script 26)",
         "sources": {"t": "outputs/26_van_willegen_msl/26_table_s7_3_quadrat_community_levels.csv"},
         # the file ends with its caption as a comment row; keep only quadrat rows
-        "rows": {"source": "t", "filter": {"Cluster": ["C1", "C2", "C3", "C4", "C5", "Extended"]}},
+        "rows": {"source": "t", "filter": {"Cluster": ["C1", "C2", "C3o", "C3f", "C4", "Extended"]}},
         "header": ["Quadrat", "Piezometer", "Cluster", "2007–10 (m)", "2022–25 (m)", "Band (2007–10 → 2022–25)"],
         "columns": [{"col": c, "fmt": "text"} for c in
                     ["Quadrat", "Piezometer", "Cluster", "2007–10 (m)", "2022–25 (m)", "Band (2007–10 → 2022–25)"]],
@@ -1101,7 +1101,9 @@ TABLES = [
                            "values": ["Scraping (observed)", "Clearfell (hypothetical)", "Thinning 50% (hypothetical)",
                                       "Broadleaf (hypothetical)", "Climate wet", "Climate dry",
                                       "Scraping (off-site 100 m)", "Scraping (off-site 250 m)"]}},
-        "header": ["Scenario", "Kind", "Annual-mean forcing", "Summer forcing"],
+        # 2026-12-01b: Script 09d no longer writes Delta_vol_mm_per_month (a monthly forcing); it writes the
+        # sustained storage change, Delta_storage_sustained_mm, and its summer twin. The header follows the quantity.
+        "header": ["Scenario", "Kind", "Sustained storage change (mm)", "Summer (mm)"],
         "columns": [
             {"col": "Scenario", "fmt": "map", "map": {
                 "Scraping (observed)": "Scraping", "Clearfell (hypothetical)": "Clearfell",
@@ -1113,8 +1115,8 @@ TABLES = [
                 "Thinning 50% (hypothetical)": "hypothetical", "Broadleaf (hypothetical)": "hypothetical",
                 "Climate wet": "climate projection", "Climate dry": "climate projection",
                 "Scraping (off-site 100 m)": "off-site drawdown", "Scraping (off-site 250 m)": "off-site drawdown"}},
-            {"col": "Delta_vol_mm_per_month", "fmt": "fixed", "dp": 1, "sign": True},
-            {"lookup": {"source": "s", "key": "Scenario", "col": "Delta_vol_summer_mm_per_month"}, "fmt": "fixed",
+            {"col": "Delta_storage_sustained_mm", "fmt": "fixed", "dp": 1, "sign": True},
+            {"lookup": {"source": "s", "key": "Scenario", "col": "Delta_storage_sustained_summer_mm"}, "fmt": "fixed",
              "dp": 1, "sign": True},
         ],
     },
@@ -1260,7 +1262,8 @@ TABLES = [
         "caption": "Table 1.39 - per-cluster decomposition of the summer-minimum decline "
                    "under the forest-free linear-capped panel regression (Script 25)",
         "sources": {"dec": "outputs/25_coastal_gradient/25_03_cluster_partition.csv"},
-        "rows": {"source": "dec"},
+        # 2026-12-01b: C3f (one well, nw9) is not estimable in 25_03 and carries no values
+        "rows": {"source": "dec", "exclude": [{"estimable": "False"}]},
         "header": ["Cluster", "n in fit", "Mean dist. to coast",
                    "Observed, balanced (mm/yr)", "Climate + far-field (mm/yr)",
                    "Coastal (mm/yr)", "Unexplained (mm/yr)"],
@@ -1311,15 +1314,15 @@ TABLES = [
         # empty in the CSV and are taken from the uncorrected row by a lookup
         # keyed on the cluster id (key_re) — no value is computed here
         "rows": {"source": "sy",
-                 "filter": {"Cluster": ["C1 (Lake Edge)", "C2 (Dune)", "C3 (Western Dune)",
+                 "filter": {"Cluster": ["C1 (Lake Edge)", "C2 (Dune)", "C3o (Western Dune, open)",
                                         "C4 (Main Forest) (corrected)",
-                                        "C5 (Coastal Forest) (corrected)"]}},
+                                        "C3f (Western Dune, forest) (corrected)"]}},
         "header": ["Cluster", "Sy assumed", "Approach A (OLS)", "Approach B (event median)"],
         "columns": [
             {"col": "Cluster", "fmt": "text",
-             "re": [[r" \(corrected\)$", ""], [r"^(C\d) \((.+)\)$", r"\1 \2"]]},   # "C4 (Main Forest) (corrected)" -> "C4 Main Forest"
+             "re": [[r" \(corrected\)$", ""], [r"^(C\d[of]?) \((.+)\)$", r"\1 \2"]]},   # "C4 (Main Forest) (corrected)" -> "C4 Main Forest"
             {"col": "Sy_assumed", "fmt": "fixed", "dp": 2},   # the assumed constants, as published
-            {"lookup": {"source": "sy", "key": "Cluster", "key_re": r"^(C\d)",
+            {"lookup": {"source": "sy", "key": "Cluster", "key_re": r"^(C\d[of]?)",
                         "col": "Sy_OLS_winter", "where": {"Corrected": "False"}},
              "fmt": "fixed", "dp": 3},
             {"col": "Corrected", "fmt": "map",
@@ -1337,22 +1340,22 @@ TABLES = [
         # as ms/Table5: forest clusters on their corrected rows; the four
         # Approach A cells come from the uncorrected row via key_re
         "rows": {"source": "sy",
-                 "filter": {"Cluster": ["C1 (Lake Edge)", "C2 (Dune)", "C3 (Western Dune)",
+                 "filter": {"Cluster": ["C1 (Lake Edge)", "C2 (Dune)", "C3o (Western Dune, open)",
                                         "C4 (Main Forest) (corrected)",
-                                        "C5 (Coastal Forest) (corrected)"]}},
+                                        "C3f (Western Dune, forest) (corrected)"]}},
         "header": ["Cluster", "Sy (A, OLS)", "SE", "R²", "n", "Sy (B, event)", "IQR", "n events"],
         "columns": [
             {"col": "Cluster", "fmt": "text", "re": [r" \(corrected\)$", ""]},   # "C4 (Main Forest) (corrected)" -> "C4 (Main Forest)"
-            {"lookup": {"source": "sy", "key": "Cluster", "key_re": r"^(C\d)",
+            {"lookup": {"source": "sy", "key": "Cluster", "key_re": r"^(C\d[of]?)",
                         "col": "Sy_OLS_winter", "where": {"Corrected": "False"}},
              "fmt": "fixed", "dp": 3},
-            {"lookup": {"source": "sy", "key": "Cluster", "key_re": r"^(C\d)",
+            {"lookup": {"source": "sy", "key": "Cluster", "key_re": r"^(C\d[of]?)",
                         "col": "Sy_OLS_SE", "where": {"Corrected": "False"}},
              "fmt": "fixed", "dp": 3},
-            {"lookup": {"source": "sy", "key": "Cluster", "key_re": r"^(C\d)",
+            {"lookup": {"source": "sy", "key": "Cluster", "key_re": r"^(C\d[of]?)",
                         "col": "Sy_OLS_R2", "where": {"Corrected": "False"}},
              "fmt": "fixed", "dp": 3},
-            {"lookup": {"source": "sy", "key": "Cluster", "key_re": r"^(C\d)",
+            {"lookup": {"source": "sy", "key": "Cluster", "key_re": r"^(C\d[of]?)",
                         "col": "Sy_OLS_n", "where": {"Corrected": "False"}},
              "fmt": "int"},
             {"col": "Corrected", "fmt": "map",
@@ -1375,16 +1378,20 @@ TABLES = [
         # no flag for that — its Corrected column is the A/B row identity — so
         # the map names the two clusters; a Sy_rapid_corrected column from
         # Script 17 would let this read from the file instead.
-        "rows": {"source": "sy", "filter": {"Corrected": "False"}},
+        # 2026-12-01b: Script 17 now writes Approach C for the forest clusters (C4, C3f) on their corrected rows
+        # and leaves their uncorrected rows empty, so the table reads those rows, as Tables 5 and 45 do, and the
+        # "(corr)" mark comes from the file's own Corrected column instead of a map naming the clusters.
+        "rows": {"source": "sy",
+                 "filter": {"Cluster": ["C1 (Lake Edge)", "C2 (Dune)", "C3o (Western Dune, open)",
+                                        "C4 (Main Forest) (corrected)",
+                                        "C3f (Western Dune, forest) (corrected)"]}},
         "header": ["Cluster", "Sy (per-well median)", "95% CI", "n"],
         "columns": [
-            {"col": "Cluster", "fmt": "text", "re": [r"^(C\d) \((.+)\)$", r"\1 \2"]},   # "C1 (Lake Edge)" -> "C1 Lake Edge"
-            {"col": "Cluster", "fmt": "map",
-             "map": {"C1 (Lake Edge)":        "{Sy_rapid_median:.3f}",
-                     "C2 (Dune)":             "{Sy_rapid_median:.3f}",
-                     "C3 (Western Dune)": "{Sy_rapid_median:.3f}",
-                     "C4 (Main Forest)":      "{Sy_rapid_median:.3f} (corr)",
-                     "C5 (Coastal Forest)":   "{Sy_rapid_median:.3f} (corr)"}},
+            {"col": "Cluster", "fmt": "text",
+             "re": [[r" \(corrected\)$", ""], [r"^(C\d[of]?) \((.+)\)$", r"\1 \2"]]},   # "C1 (Lake Edge)" -> "C1 Lake Edge"
+            {"col": "Corrected", "fmt": "map",
+             "map": {"False": "{Sy_rapid_median:.3f}",
+                     "True":  "{Sy_rapid_median:.3f} (corr)"}},
             {"fmt": "ci", "cols": ["Sy_rapid_CI_lo", "Sy_rapid_CI_hi"], "dp": 3},
             {"col": "Sy_rapid_n", "fmt": "int"},
         ],
@@ -1677,9 +1684,9 @@ TABLES = [
         "columns": [
             {"col": "Cluster_Label", "fmt": "map", "map": {
                 "C1 (Lake Edge)": "C1 Lake Edge", "C2 (Dune)": "C2 Dune",
-                "C3 (Western Dune)": "C3 W. Dune",
+                "C3o (Western Dune, open)": "C3o W. Dune, open",
                 "C4 (Main Forest)": "C4 Main Forest",
-                "C5 (Coastal Forest)": "C5 Coastal Forest"}},
+                "C3f (Western Dune, forest)": "C3f W. Dune, forest"}},
             {"lookup": {"source": "nw", "key": "Cluster", "skey": "Cluster_ID", "col": "n"}, "fmt": "int"},
             {"col": "beta_1_recharge",         "fmt": "fixed", "dp": 3},
             {"col": "beta_2_atmospheric_draw", "fmt": "fixed", "dp": 3},

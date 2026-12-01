@@ -639,14 +639,14 @@
    }
   },
   "25_coastal_gradient.py": {
-   "recorded": "2026-11-30T23:57:54Z",
-   "sig": "94df11fe6859c8bb",
+   "recorded": "2026-12-01T00:52:07Z",
+   "sig": "c98dbfd72d6cec88",
    "utils": {
     "utils/clearfell_common.py": "a1c2f40569207913",
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "ec419ac27da5500c",
     "utils/console_utils.py": "397ca4551f9b01c2",
-    "utils/fall_decomposition.py": "6971e5cf7816d6ea",
+    "utils/fall_decomposition.py": "03a9bc54fe8a6d75",
     "utils/kml_io.py": "847160926d675cb0",
     "utils/model_utils.py": "dae7076769b06f48",
     "utils/paths.py": "23251b66f0772edb",
@@ -783,10 +783,10 @@
    }
   },
   "33_envelope_amplification.py": {
-   "recorded": "2026-11-30T23:58:51Z",
+   "recorded": "2026-12-01T00:44:36Z",
    "sig": "8bfb2143360ef99f",
    "utils": {
-    "utils/config.py": "989f88b3f0a95374",
+    "utils/config.py": "64305344674597bf",
     "utils/console_utils.py": "94a7331582595003",
     "utils/envelope_metric.py": "c0d687083dbd3f98",
     "utils/map_utils.py": "efceb7b19a04752a",
@@ -864,13 +864,13 @@
    }
   },
   "38_coastal_transect.py": {
-   "recorded": "2026-11-30T23:59:01Z",
+   "recorded": "2026-12-01T00:44:46Z",
    "sig": "b12d552a512e3e07",
    "utils": {
     "utils/config.py": "bf22e0d268bd3899",
     "utils/console_utils.py": "d72037dc511ba6fa",
     "utils/data_utils.py": "abf6466eab534cf2",
-    "utils/fall_decomposition.py": "19d62b55760ec1d2",
+    "utils/fall_decomposition.py": "4446ca454bd57dcf",
     "utils/paths.py": "0921baa93ae8756a",
     "utils/render_utils.py": "a2081811a4b88dbc"
    }

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_162.odt — do not edit. source-sha256=81608d39d73dd5e6 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_165.odt — do not edit. source-sha256=fb264ff1c18a3968 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -7,7 +7,7 @@ Hollingham (2026) --- Hydrogeological Dynamics, Behavioural Clustering and Manag
 
 This document accompanies report.pdf and Supplementary_Material.pdf. It is the per-script methodological record of the analytical pipeline.
 
-Document version: 2.0.162 (December 2026).
+Document version: 2.0.165 (December 2026).
 
 ## []{#anchor-2}[]{#anchor-3}[]{#anchor-4}Pipeline at a glance
 
@@ -275,14 +275,14 @@ Several dicts in the codebase are physical-data-keyed-by-integer and need verifi
 
 Two per-cluster specific-yield references are cited in the report: literature values for unconfined dune sand (Fetter, 2001) and empirical estimates from the water-table-fluctuation (WTF) method (Scripts 17 and 18). The water-balance partition (Script 16) uses neither --- it is Sy-free (§S.11) --- so the two references serve as substrate-storage context and as a literature-versus-empirical comparison, not as inputs to the balance. For reference here:
 
-  --------------------- ------------ ------------------ ---------------------------
-  Cluster               Sy assumed   Approach A (OLS)   Approach B (event median)
-  C1 Lake Edge          0.08         0.236              0.210
-  C2 Dune               0.12         0.254              0.270
-  C3 Western Residual   0.12         0.230              0.312
-  C4 Main Forest        0.12         0.273              0.256 (corr)
-  C5 Coastal Forest     0.12         0.308              0.316 (corr)
-  --------------------- ------------ ------------------ ---------------------------
+  -------------------------- ------------ ------------------ ---------------------------
+  Cluster                    Sy assumed   Approach A (OLS)   Approach B (event median)
+  C1 Lake Edge               0.08         0.225              0.207
+  C2 Dune                    0.12         0.252              0.265
+  C3o Western Dune, open     0.12         0.258              0.356
+  C4 Main Forest             0.12         0.283              0.256 (corr)
+  C3f Western Dune, forest   0.12         0.335              0.326 (corr)
+  -------------------------- ------------ ------------------ ---------------------------
 
 The Fetter values are literature specific yields for unconfined dune sand, cited as a comparison benchmark; they do not enter Script 16\'s water-balance partition, which is Sy-free (§S.11). The WTF values are the empirical estimates from rising-limb event analysis (Script 17, Table 11). They are not in conflict; they are independent references --- one from the literature, one empirical --- and the report cites both. The Phase 6 chapter explains why the corrected and uncorrected C4 medians both appear in Table 11, and the Phase 8 chapter explains why the well-level cluster mean (0.246 for C4) is lower than the cluster-aggregate value (0.261).
 
@@ -2441,23 +2441,23 @@ Rearranging to estimate Sy gives R = Sy · (Δh + β₃·\|h_prev\|), so the OLS
 
 **Headline values.** Approach B is the pipeline-consumed canonical estimator: the per-well event-based values written by Script 18 to *18_wtf_01_well_sy_estimates.csv* are what the downstream scripts consume; the consumer list is enumerated in the script ledger, which is checked against the code rather than restated here. Approaches A and C are reported alongside as independent cross-checks that propagate to no downstream calculation. Two Approach B aggregations are in circulation and should not be conflated: the cluster-level event median in *17_wtf_01_sy_estimates.csv* (C3 = 0.3249), tabulated below and in Paper 1 Table 4; and the median of the per-well event estimates in *18_wtf_01_well_sy_estimates.csv* (C3 = 0.2982), which is the value the drawdown-reach figure and the other downstream consumers actually use. Approach A, Approach B, and Approach C produce the following cluster Sy estimates (Script 17 v1.4.0; verify against *17_wtf_01_sy_estimates.csv* before citing --- do not cache):
 
-  ----------------------- ------------- ------- ------- ---- --------------- ------------------ ----------
-  Cluster                 Sy (A, OLS)   SE      R²      n    Sy (B, event)   IQR                n events
-  C1 (Lake Edge)          0.236         0.012   0.878   58   0.210           \[0.131, 0.258\]   59
-  C2 (Dune)               0.254         0.011   0.888   64   0.270           \[0.202, 0.341\]   62
-  C3 (Western Residual)   0.230         0.007   0.944   64   0.312           \[0.261, 0.394\]   58
-  C4 (Main Forest)        0.273         0.015   0.864   53   0.256 (corr)    \[0.186, 0.337\]   64
-  C5 (Coastal Forest)     0.308         0.014   0.887   59   0.316 (corr)    \[0.248, 0.396\]   52
-  ----------------------- ------------- ------- ------- ---- --------------- ------------------ ----------
+  ---------------------------- ------------- ------- ------- ---- --------------- ------------------ ----------
+  Cluster                      Sy (A, OLS)   SE      R²      n    Sy (B, event)   IQR                n events
+  C1 (Lake Edge)               0.225         0.012   0.878   50   0.207           \[0.124, 0.261\]   50
+  C2 (Dune)                    0.252         0.011   0.911   50   0.265           \[0.202, 0.344\]   52
+  C3o (Western Dune, open)     0.258         0.010   0.935   49   0.356           \[0.308, 0.434\]   46
+  C4 (Main Forest)             0.283         0.018   0.843   45   0.256 (corr)    \[0.186, 0.342\]   52
+  C3f (Western Dune, forest)   0.335         0.016   0.905   49   0.326 (corr)    \[0.250, 0.396\]   40
+  ---------------------------- ------------- ------- ------- ---- --------------- ------------------ ----------
 
-  --------------------- ---------------------- ------------------ ----
-  Cluster               Sy (per-well median)   95% CI             n
-  C1 Lake Edge          0.180                  \[0.101, 0.220\]   19
-  C2 Dune               0.274                  \[0.213, 0.334\]   20
-  C3 Western Residual   0.314                  \[0.243, 0.389\]   17
-  C4 Main Forest        0.306 (corr)           \[0.236, 0.361\]   13
-  C5 Coastal Forest     0.311 (corr)           \[0.281, 0.337\]   14
-  --------------------- ---------------------- ------------------ ----
+  -------------------------- ---------------------- ------------------ ----
+  Cluster                    Sy (per-well median)   95% CI             n
+  C1 Lake Edge               0.174                  \[0.100, 0.228\]   16
+  C2 Dune                    0.269                  \[0.135, 0.336\]   15
+  C3o Western Dune, open     0.317                  \[0.209, 0.398\]   10
+  C4 Main Forest             0.306 (corr)           \[0.236, 0.359\]   11
+  C3f Western Dune, forest   0.315 (corr)           \[0.281, 0.376\]   12
+  -------------------------- ---------------------- ------------------ ----
 
 Three cross-approach observations: C3 has the tightest spread of the five clusters (0.319--0.352 across the three methods), which solidifies the Fig-17 λ anchor at that cluster. C1 has B and C both well below A (0.210 and 0.180 vs 0.342), consistent with β₃ over-correcting in the lake-buffered cluster --- a diagnostic reading, not grounds for rejecting A. The coarse Sy gradient across the five clusters is robust to estimator choice; the fine top-end ranking (C3 vs C5) remains method-dependent: A puts C5 highest, B and C put C3 highest. The pipeline-consumed canonical for forest clusters is the corrected Approach B value (Script 18 → *18_wtf_01_well_sy_estimates.csv*); Table 11 of the main report uses Approach B with interception correction.
 

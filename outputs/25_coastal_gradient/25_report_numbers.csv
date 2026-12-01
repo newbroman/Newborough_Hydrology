@@ -553,354 +553,370 @@ twostep_2009_inland_size_median_mm,,,-81.67269269134022,mm,25_21 two-step test (
 twostep_2009_inland_size_min_mm,,,-93.08399961742508,mm,25_21 two-step test (1.41.0): most negative second-step size in the window.
 twostep_2009_inland_size_max_mm,,,-68.29000130342705,mm,25_21 two-step test (1.41.0): least negative / largest second-step size in the window.
 twostep_2009_inland_n_best_in_window,,,0.0,wells,25_21 two-step test (1.41.0): unrestricted best second step falls in the window.
-fall_n_degenerate,,,2.0,wells,25_23 fall decomposition (1.5.0): wells whose free run fails on its own fit window (left out).
-fall_bias_early_mean_m,,,-0.18877263045373424,m,"25_23 fall decomposition (1.5.0): mean free run minus observed, 2005-2008."
-fall_bias_late_mean_m,,,0.04271962258129467,m,"25_23 fall decomposition (1.5.0): mean free run minus observed, 2010-2013."
-fall_r2_fit_window_median,,,0.7881096719707186,R2,25_23 fall decomposition (1.5.0): median R2 of the free run's level on its own fit window.
-fall_n_regression,,,25.0,wells,"25_23 fall decomposition (1.5.0): wells in the excess, timing and shore regressions."
-fall_n_wells,,,23.0,wells,25_23 fall decomposition (1.5.0): wells with the fall in the mean spring level 2005-08 to 2010-13 and a Model B fit.
-fall_n_nondeg,,,21.0,wells,"25_23 fall decomposition (1.5.0): the same, degenerate wells out."
-fall_obs_mean_m,,,0.3959814166598434,m,"25_23 fall decomposition (1.5.0): mean observed fall in the mean spring level, 2005-08 to 2010-13."
-fall_sim_mean_m,,,0.06489591181239412,m,"25_23 fall decomposition (1.5.0): mean fall of the free run in the mean spring level, all wells."
-fall_sim_share_all_pct,,,16.388625597584827,%,"25_23 fall decomposition (1.5.0): simulated as a share of observed, the mean spring level, all wells."
-fall_obs_mean_nondeg_m,,,0.3928738267121035,m,"25_23 fall decomposition (1.5.0): mean observed fall in the mean spring level, degenerate wells out."
-fall_sim_mean_nondeg_m,,,0.09269970435942848,m,"25_23 fall decomposition (1.5.0): mean simulated fall in the mean spring level, degenerate wells out."
-fall_sim_share_pct,,,23.595286337910846,%,"25_23 fall decomposition (1.5.0): simulated as a share of observed, the mean spring level, degenerate wells out."
-fall_sim_share_median_pct,,,24.35168477023109,%,"25_23 fall decomposition (1.5.0): median per-well share, the mean spring level, degenerate wells out."
-fall_rho_obs_sim_nondeg,,,0.5701298701298702,rho,"25_23 fall decomposition (1.5.0): Spearman, observed against simulated fall in the mean spring level, degenerate wells out."
-fall_rho_obs_sim_nondeg_p,,,0.00696616651488971,p,25_23 fall decomposition (1.5.0): its p-value.
-fall_resid_const_m,,,0.472698114017609,m,25_23 fall decomposition (1.5.0): unexplained fall in the mean spring level at the shoreline (OLS on distance).
-fall_resid_slope_m_per_km,,,-0.1604163748046762,m/km,25_23 fall decomposition (1.5.0): unexplained fall in the mean spring level per km from the shore.
-fall_resid_slope_p,,,0.0011448565849792051,p,25_23 fall decomposition (1.5.0): its p-value.
-fall_resid_beta3_p,,,0.12408588006096725,p,25_23 fall decomposition (1.5.0): beta_3 with distance in the model (unexplained fall in the mean spring level).
-fall_smin_n_wells,,,27.0,wells,25_23 fall decomposition (1.5.0): wells with the fall in the summer minimum 2005-08 to 2010-13 and a Model B fit.
-fall_smin_n_nondeg,,,25.0,wells,"25_23 fall decomposition (1.5.0): the same, degenerate wells out."
-fall_smin_obs_mean_m,,,0.38617359846184984,m,"25_23 fall decomposition (1.5.0): mean observed fall in the summer minimum, 2005-08 to 2010-13."
-fall_smin_sim_mean_m,,,0.1878576998552468,m,"25_23 fall decomposition (1.5.0): mean fall of the free run in the summer minimum, all wells."
-fall_smin_sim_share_all_pct,,,48.64592002236665,%,"25_23 fall decomposition (1.5.0): simulated as a share of observed, the summer minimum, all wells."
-fall_smin_obs_mean_nondeg_m,,,0.37960081967213116,m,"25_23 fall decomposition (1.5.0): mean observed fall in the summer minimum, degenerate wells out."
-fall_smin_sim_mean_nondeg_m,,,0.209099991412378,m,"25_23 fall decomposition (1.5.0): mean simulated fall in the summer minimum, degenerate wells out."
-fall_smin_sim_share_pct,,,55.08417805656528,%,"25_23 fall decomposition (1.5.0): simulated as a share of observed, the summer minimum, degenerate wells out."
-fall_smin_sim_share_median_pct,,,49.90228517796009,%,"25_23 fall decomposition (1.5.0): median per-well share, the summer minimum, degenerate wells out."
-fall_smin_rho_obs_sim_nondeg,,,0.6615384615384615,rho,"25_23 fall decomposition (1.5.0): Spearman, observed against simulated fall in the summer minimum, degenerate wells out."
-fall_smin_rho_obs_sim_nondeg_p,,,0.0003168690424471614,p,25_23 fall decomposition (1.5.0): its p-value.
-fall_smin_resid_const_m,,,0.29635085609488127,m,25_23 fall decomposition (1.5.0): unexplained fall in the summer minimum at the shoreline (OLS on distance).
-fall_smin_resid_slope_m_per_km,,,-0.1203606206485874,m/km,25_23 fall decomposition (1.5.0): unexplained fall in the summer minimum per km from the shore.
-fall_smin_resid_slope_p,,,0.005947088374880137,p,25_23 fall decomposition (1.5.0): its p-value.
-fall_smin_resid_beta3_p,,,0.40315812702979553,p,25_23 fall decomposition (1.5.0): beta_3 with distance in the model (unexplained fall in the summer minimum).
-fall_excess_mean_m,,,0.22834889002547562,m,25_23 fall decomposition (1.5.0): mean early excess (2006-2008 minus 2012-2023 residual).
-fall_excess_rho_dist,,,-0.7384615384615385,rho,"25_23 fall decomposition (1.5.0): Spearman, early excess against distance from the shore."
-fall_excess_rho_dist_p,,,2.5007668816979175e-05,p,25_23 fall decomposition (1.5.0): its p-value.
-fall_excess_const_m,,,0.4085838895030779,m,25_23 fall decomposition (1.5.0): early excess at the shoreline (OLS on distance and beta_3).
-fall_excess_slope_m_per_km,,,-0.17007528529765978,m/km,25_23 fall decomposition (1.5.0): early excess per km from the shore.
-fall_excess_slope_p,,,0.00024055032982509193,p,25_23 fall decomposition (1.5.0): its p-value.
-fall_excess_beta3_p,,,0.9449594536586124,p,25_23 fall decomposition (1.5.0): beta_3 in the same regression.
-fall_thalf_n,,,20.0,wells,25_23 fall decomposition (1.5.0): wells with a half-way date (drop > 0.1 m).
-fall_thalf_median_decimal,,,2010.0,year,25_23 fall decomposition (1.5.0): median half-way date.
-fall_thalf_min_decimal,,,2008.625,year,25_23 fall decomposition (1.5.0): earliest half-way date.
-fall_thalf_max_decimal,,,2011.2083333333333,year,25_23 fall decomposition (1.5.0): latest half-way date.
-fall_thalf_slope_yr_per_km,,,0.501567164483574,yr/km,25_23 fall decomposition (1.5.0): half-way date against distance.
-fall_thalf_slope_p,,,0.17150401352572808,p,25_23 fall decomposition (1.5.0): its p-value.
-fall_diffusion_delay_500m_yr,,,1.4,yr,25_23 fall decomposition (1.5.0): delay a propagating boundary would show at 500 m (Paper C's diffusion argument).
-fall_diffusion_delay_900m_yr,,,4.6,yr,25_23 fall decomposition (1.5.0): delay a propagating boundary would show at 900 m (Paper C's diffusion argument).
-fall_post_rho_dist,,,0.5292307692307692,rho,"25_23 fall decomposition (1.5.0): Spearman, residual slope 2011-2019 against distance."
-fall_post_rho_dist_p,,,0.006521241891785311,p,25_23 fall decomposition (1.5.0): its p-value.
-fall_post_near_min_mm_yr,,,-29.764832614938257,mm/yr,25_23 fall decomposition (1.5.0): steepest residual slope within 600 m.
-fall_post_near_max_mm_yr,,,-12.745702276506204,mm/yr,25_23 fall decomposition (1.5.0): shallowest falling residual slope within 600 m.
-fall_clay_coef_m_per_km,,,0.09371355016237734,m/km,25_23 fall decomposition (1.5.0): early excess per km from the clay exposure (distance from shore in).
-fall_clay_coef_p,,,0.014120010625886338,p,25_23 fall decomposition (1.5.0): its p-value.
-fall_ridge_fed_n,,,6.0,wells,25_23 fall decomposition (1.5.0): wells whose up-gradient trace passes within 300 m of the ridge.
-fall_ridge_fed_matched_diff_m,,,0.022184874764695384,m,"25_23 fall decomposition (1.5.0): ridge-fed minus distance-matched (±150 m) not-fed, early excess."
-fall_ridge_fed_p,,,0.9118858539049624,p,25_23 fall decomposition (1.5.0): ridge-fed term with distance in.
-fall_ridge_fed_thalf_median_decimal,,,2009.9583333333335,year,"25_23 fall decomposition (1.5.0): median half-way date, ridge-fed wells."
-fall_band_0_300_n_wells,,,2.0,wells,25_23 fall decomposition (1.5.0): band 0_300 m: n_wells.
-fall_band_0_300_n_wells_msl,,,2.0,wells,25_23 fall decomposition (1.5.0): band 0_300 m: n_wells_msl.
-fall_band_0_300_n_wells_smin,,,2.0,wells,25_23 fall decomposition (1.5.0): band 0_300 m: n_wells_smin.
-fall_band_0_300_obs_fall_m,,,0.5395833333333333,m,25_23 fall decomposition (1.5.0): band 0_300 m: obs_fall_m.
-fall_band_0_300_sim_fall_m,,,0.10345064901435885,m,25_23 fall decomposition (1.5.0): band 0_300 m: sim_fall_m.
-fall_band_0_300_resid_fall_m,,,0.4361326843189745,m,25_23 fall decomposition (1.5.0): band 0_300 m: resid_fall_m.
-fall_band_0_300_bias_early_m,,,-0.45713898181901524,m,25_23 fall decomposition (1.5.0): band 0_300 m: bias_early_m.
-fall_band_0_300_smin_obs_fall_m,,,0.5545833333333332,m,25_23 fall decomposition (1.5.0): band 0_300 m: smin_obs_fall_m.
-fall_band_0_300_smin_sim_fall_m,,,0.21122138123509465,m,25_23 fall decomposition (1.5.0): band 0_300 m: smin_sim_fall_m.
-fall_band_0_300_smin_resid_fall_m,,,0.3433619520982386,m,25_23 fall decomposition (1.5.0): band 0_300 m: smin_resid_fall_m.
-fall_band_300_600_n_wells,,,6.0,wells,25_23 fall decomposition (1.5.0): band 300_600 m: n_wells.
-fall_band_300_600_n_wells_msl,,,4.0,wells,25_23 fall decomposition (1.5.0): band 300_600 m: n_wells_msl.
-fall_band_300_600_n_wells_smin,,,6.0,wells,25_23 fall decomposition (1.5.0): band 300_600 m: n_wells_smin.
-fall_band_300_600_obs_fall_m,,,0.553978225047081,m,25_23 fall decomposition (1.5.0): band 300_600 m: obs_fall_m.
-fall_band_300_600_sim_fall_m,,,0.1701805501103444,m,25_23 fall decomposition (1.5.0): band 300_600 m: sim_fall_m.
-fall_band_300_600_resid_fall_m,,,0.38379767493673667,m,25_23 fall decomposition (1.5.0): band 300_600 m: resid_fall_m.
-fall_band_300_600_bias_early_m,,,-0.2871272766792551,m,25_23 fall decomposition (1.5.0): band 300_600 m: bias_early_m.
-fall_band_300_600_smin_obs_fall_m,,,0.5178506375227686,m,25_23 fall decomposition (1.5.0): band 300_600 m: smin_obs_fall_m.
-fall_band_300_600_smin_sim_fall_m,,,0.2967814990696948,m,25_23 fall decomposition (1.5.0): band 300_600 m: smin_sim_fall_m.
-fall_band_300_600_smin_resid_fall_m,,,0.22106913845307385,m,25_23 fall decomposition (1.5.0): band 300_600 m: smin_resid_fall_m.
-fall_band_600_900_n_wells,,,4.0,wells,25_23 fall decomposition (1.5.0): band 600_900 m: n_wells.
-fall_band_600_900_n_wells_msl,,,4.0,wells,25_23 fall decomposition (1.5.0): band 600_900 m: n_wells_msl.
-fall_band_600_900_n_wells_smin,,,4.0,wells,25_23 fall decomposition (1.5.0): band 600_900 m: n_wells_smin.
-fall_band_600_900_obs_fall_m,,,0.4020648148148148,m,25_23 fall decomposition (1.5.0): band 600_900 m: obs_fall_m.
-fall_band_600_900_sim_fall_m,,,0.01772481224459775,m,25_23 fall decomposition (1.5.0): band 600_900 m: sim_fall_m.
-fall_band_600_900_resid_fall_m,,,0.38434000257021705,m,25_23 fall decomposition (1.5.0): band 600_900 m: resid_fall_m.
-fall_band_600_900_bias_early_m,,,-0.12148809145917555,m,25_23 fall decomposition (1.5.0): band 600_900 m: bias_early_m.
-fall_band_600_900_smin_obs_fall_m,,,0.37979166666666664,m,25_23 fall decomposition (1.5.0): band 600_900 m: smin_obs_fall_m.
-fall_band_600_900_smin_sim_fall_m,,,0.12236069027319077,m,25_23 fall decomposition (1.5.0): band 600_900 m: smin_sim_fall_m.
-fall_band_600_900_smin_resid_fall_m,,,0.2574309763934759,m,25_23 fall decomposition (1.5.0): band 600_900 m: smin_resid_fall_m.
-fall_band_900_1300_n_wells,,,4.0,wells,25_23 fall decomposition (1.5.0): band 900_1300 m: n_wells.
-fall_band_900_1300_n_wells_msl,,,4.0,wells,25_23 fall decomposition (1.5.0): band 900_1300 m: n_wells_msl.
-fall_band_900_1300_n_wells_smin,,,4.0,wells,25_23 fall decomposition (1.5.0): band 900_1300 m: n_wells_smin.
-fall_band_900_1300_obs_fall_m,,,0.4911481481481483,m,25_23 fall decomposition (1.5.0): band 900_1300 m: obs_fall_m.
-fall_band_900_1300_sim_fall_m,,,0.1423519502745101,m,25_23 fall decomposition (1.5.0): band 900_1300 m: sim_fall_m.
-fall_band_900_1300_resid_fall_m,,,0.3487961978736382,m,25_23 fall decomposition (1.5.0): band 900_1300 m: resid_fall_m.
-fall_band_900_1300_bias_early_m,,,-0.11967339954087565,m,25_23 fall decomposition (1.5.0): band 900_1300 m: bias_early_m.
-fall_band_900_1300_smin_obs_fall_m,,,0.3977083333333333,m,25_23 fall decomposition (1.5.0): band 900_1300 m: smin_obs_fall_m.
-fall_band_900_1300_smin_sim_fall_m,,,0.2741995993724402,m,25_23 fall decomposition (1.5.0): band 900_1300 m: smin_sim_fall_m.
-fall_band_900_1300_smin_resid_fall_m,,,0.12350873396089307,m,25_23 fall decomposition (1.5.0): band 900_1300 m: smin_resid_fall_m.
-fall_band_1300_plus_n_wells,,,11.0,wells,25_23 fall decomposition (1.5.0): band 1300_plus m: n_wells.
-fall_band_1300_plus_n_wells_msl,,,9.0,wells,25_23 fall decomposition (1.5.0): band 1300_plus m: n_wells_msl.
-fall_band_1300_plus_n_wells_smin,,,11.0,wells,25_23 fall decomposition (1.5.0): band 1300_plus m: n_wells_smin.
-fall_band_1300_plus_obs_fall_m,,,0.2488490182743949,m,25_23 fall decomposition (1.5.0): band 1300_plus m: obs_fall_m.
-fall_band_1300_plus_sim_fall_m,,,-0.003924952984606909,m,25_23 fall decomposition (1.5.0): band 1300_plus m: sim_fall_m.
-fall_band_1300_plus_resid_fall_m,,,0.2527739712590018,m,25_23 fall decomposition (1.5.0): band 1300_plus m: resid_fall_m.
-fall_band_1300_plus_bias_early_m,,,-0.08036659304787909,m,25_23 fall decomposition (1.5.0): band 1300_plus m: bias_early_m.
-fall_band_1300_plus_smin_obs_fall_m,,,0.2818560606060606,m,25_23 fall decomposition (1.5.0): band 1300_plus m: smin_obs_fall_m.
-fall_band_1300_plus_smin_sim_fall_m,,,0.11661681642007107,m,25_23 fall decomposition (1.5.0): band 1300_plus m: smin_sim_fall_m.
-fall_band_1300_plus_smin_resid_fall_m,,,0.16523924418598954,m,25_23 fall decomposition (1.5.0): band 1300_plus m: smin_resid_fall_m.
-fall_shore_all_rho_r0609,,,-0.5115665188168734,rho,"25_23 (1.5.0): Spearman, early excess against shore_rate_2006_2009_m_yr, all wells (n 25)."
+fall_n_degenerate,,,2.0,wells,25_23 fall decomposition (1.6.0): wells whose free run fails on its own fit window (left out).
+fall_bias_early_mean_m,,,-0.18877263045373424,m,"25_23 fall decomposition (1.6.0): mean free run minus observed, 2005-2008."
+fall_bias_late_mean_m,,,0.04271962258129467,m,"25_23 fall decomposition (1.6.0): mean free run minus observed, 2010-2013."
+fall_r2_fit_window_median,,,0.7881096719707186,R2,25_23 fall decomposition (1.6.0): median R2 of the free run's level on its own fit window.
+fall_n_regression,,,25.0,wells,"25_23 fall decomposition (1.6.0): wells in the excess, timing and shore regressions."
+fall_n_wells,,,23.0,wells,25_23 fall decomposition (1.6.0): wells with the fall in the mean spring level 2005-08 to 2010-13 and a Model B fit.
+fall_n_nondeg,,,21.0,wells,"25_23 fall decomposition (1.6.0): the same, degenerate wells out."
+fall_obs_mean_m,,,0.3959814166598434,m,"25_23 fall decomposition (1.6.0): mean observed fall in the mean spring level, 2005-08 to 2010-13."
+fall_sim_mean_m,,,0.06489591181239412,m,"25_23 fall decomposition (1.6.0): mean fall of the free run in the mean spring level, all wells."
+fall_sim_share_all_pct,,,16.388625597584827,%,"25_23 fall decomposition (1.6.0): simulated as a share of observed, the mean spring level, all wells."
+fall_obs_mean_nondeg_m,,,0.3928738267121035,m,"25_23 fall decomposition (1.6.0): mean observed fall in the mean spring level, degenerate wells out."
+fall_sim_mean_nondeg_m,,,0.09269970435942848,m,"25_23 fall decomposition (1.6.0): mean simulated fall in the mean spring level, degenerate wells out."
+fall_sim_share_pct,,,23.595286337910846,%,"25_23 fall decomposition (1.6.0): simulated as a share of observed, the mean spring level, degenerate wells out."
+fall_sim_share_median_pct,,,24.35168477023109,%,"25_23 fall decomposition (1.6.0): median per-well share, the mean spring level, degenerate wells out."
+fall_rho_obs_sim_nondeg,,,0.5701298701298702,rho,"25_23 fall decomposition (1.6.0): Spearman, observed against simulated fall in the mean spring level, degenerate wells out."
+fall_rho_obs_sim_nondeg_p,,,0.00696616651488971,p,25_23 fall decomposition (1.6.0): its p-value.
+fall_resid_const_m,,,0.472698114017609,m,25_23 fall decomposition (1.6.0): unexplained fall in the mean spring level at the shoreline (OLS on distance).
+fall_resid_slope_m_per_km,,,-0.1604163748046762,m/km,25_23 fall decomposition (1.6.0): unexplained fall in the mean spring level per km from the shore.
+fall_resid_slope_p,,,0.0011448565849792051,p,25_23 fall decomposition (1.6.0): its p-value.
+fall_resid_beta3_p,,,0.12408588006096725,p,25_23 fall decomposition (1.6.0): beta_3 with distance in the model (unexplained fall in the mean spring level).
+fall_smin_n_wells,,,27.0,wells,25_23 fall decomposition (1.6.0): wells with the fall in the summer minimum 2005-08 to 2010-13 and a Model B fit.
+fall_smin_n_nondeg,,,25.0,wells,"25_23 fall decomposition (1.6.0): the same, degenerate wells out."
+fall_smin_obs_mean_m,,,0.38617359846184984,m,"25_23 fall decomposition (1.6.0): mean observed fall in the summer minimum, 2005-08 to 2010-13."
+fall_smin_sim_mean_m,,,0.1878576998552468,m,"25_23 fall decomposition (1.6.0): mean fall of the free run in the summer minimum, all wells."
+fall_smin_sim_share_all_pct,,,48.64592002236665,%,"25_23 fall decomposition (1.6.0): simulated as a share of observed, the summer minimum, all wells."
+fall_smin_obs_mean_nondeg_m,,,0.37960081967213116,m,"25_23 fall decomposition (1.6.0): mean observed fall in the summer minimum, degenerate wells out."
+fall_smin_sim_mean_nondeg_m,,,0.209099991412378,m,"25_23 fall decomposition (1.6.0): mean simulated fall in the summer minimum, degenerate wells out."
+fall_smin_sim_share_pct,,,55.08417805656528,%,"25_23 fall decomposition (1.6.0): simulated as a share of observed, the summer minimum, degenerate wells out."
+fall_smin_sim_share_median_pct,,,49.90228517796009,%,"25_23 fall decomposition (1.6.0): median per-well share, the summer minimum, degenerate wells out."
+fall_smin_rho_obs_sim_nondeg,,,0.6615384615384615,rho,"25_23 fall decomposition (1.6.0): Spearman, observed against simulated fall in the summer minimum, degenerate wells out."
+fall_smin_rho_obs_sim_nondeg_p,,,0.0003168690424471614,p,25_23 fall decomposition (1.6.0): its p-value.
+fall_smin_resid_const_m,,,0.29635085609488127,m,25_23 fall decomposition (1.6.0): unexplained fall in the summer minimum at the shoreline (OLS on distance).
+fall_smin_resid_slope_m_per_km,,,-0.1203606206485874,m/km,25_23 fall decomposition (1.6.0): unexplained fall in the summer minimum per km from the shore.
+fall_smin_resid_slope_p,,,0.005947088374880137,p,25_23 fall decomposition (1.6.0): its p-value.
+fall_smin_resid_beta3_p,,,0.40315812702979553,p,25_23 fall decomposition (1.6.0): beta_3 with distance in the model (unexplained fall in the summer minimum).
+fall_excess_mean_m,,,0.22834889002547562,m,25_23 fall decomposition (1.6.0): mean early excess (2006-2008 minus 2012-2023 residual).
+fall_excess_rho_dist,,,-0.7384615384615385,rho,"25_23 fall decomposition (1.6.0): Spearman, early excess against distance from the shore."
+fall_excess_rho_dist_p,,,2.5007668816979175e-05,p,25_23 fall decomposition (1.6.0): its p-value.
+fall_excess_const_m,,,0.4085838895030779,m,25_23 fall decomposition (1.6.0): early excess at the shoreline (OLS on distance and beta_3).
+fall_excess_slope_m_per_km,,,-0.17007528529765978,m/km,25_23 fall decomposition (1.6.0): early excess per km from the shore.
+fall_excess_slope_p,,,0.00024055032982509193,p,25_23 fall decomposition (1.6.0): its p-value.
+fall_excess_beta3_p,,,0.9449594536586124,p,25_23 fall decomposition (1.6.0): beta_3 in the same regression.
+fall_thalf_n,,,20.0,wells,25_23 fall decomposition (1.6.0): wells with a half-way date (drop > 0.1 m).
+fall_thalf_median_decimal,,,2010.0,year,25_23 fall decomposition (1.6.0): median half-way date.
+fall_thalf_min_decimal,,,2008.625,year,25_23 fall decomposition (1.6.0): earliest half-way date.
+fall_thalf_max_decimal,,,2011.2083333333333,year,25_23 fall decomposition (1.6.0): latest half-way date.
+fall_thalf_slope_yr_per_km,,,0.501567164483574,yr/km,25_23 fall decomposition (1.6.0): half-way date against distance.
+fall_thalf_slope_p,,,0.17150401352572808,p,25_23 fall decomposition (1.6.0): its p-value.
+fall_diffusion_delay_500m_yr,,,1.4,yr,25_23 fall decomposition (1.6.0): delay a propagating boundary would show at 500 m (Paper C's diffusion argument).
+fall_diffusion_delay_900m_yr,,,4.6,yr,25_23 fall decomposition (1.6.0): delay a propagating boundary would show at 900 m (Paper C's diffusion argument).
+fall_post_rho_dist,,,0.5292307692307692,rho,"25_23 fall decomposition (1.6.0): Spearman, residual slope 2011-2019 against distance."
+fall_post_rho_dist_p,,,0.006521241891785311,p,25_23 fall decomposition (1.6.0): its p-value.
+fall_post_near_min_mm_yr,,,-29.764832614938257,mm/yr,25_23 fall decomposition (1.6.0): steepest residual slope within 600 m.
+fall_post_near_max_mm_yr,,,-12.745702276506204,mm/yr,25_23 fall decomposition (1.6.0): shallowest falling residual slope within 600 m.
+fall_clay_coef_m_per_km,,,0.09371355016237734,m/km,25_23 fall decomposition (1.6.0): early excess per km from the clay exposure (distance from shore in).
+fall_clay_coef_p,,,0.014120010625886338,p,25_23 fall decomposition (1.6.0): its p-value.
+fall_ridge_fed_n,,,6.0,wells,25_23 fall decomposition (1.6.0): wells whose up-gradient trace passes within 300 m of the ridge.
+fall_ridge_fed_matched_diff_m,,,0.022184874764695384,m,"25_23 fall decomposition (1.6.0): ridge-fed minus distance-matched (±150 m) not-fed, early excess."
+fall_ridge_fed_p,,,0.9118858539049624,p,25_23 fall decomposition (1.6.0): ridge-fed term with distance in.
+fall_ridge_fed_thalf_median_decimal,,,2009.9583333333335,year,"25_23 fall decomposition (1.6.0): median half-way date, ridge-fed wells."
+fall_band_0_300_n_wells,,,2.0,wells,25_23 fall decomposition (1.6.0): band 0_300 m: n_wells.
+fall_band_0_300_n_wells_msl,,,2.0,wells,25_23 fall decomposition (1.6.0): band 0_300 m: n_wells_msl.
+fall_band_0_300_n_wells_smin,,,2.0,wells,25_23 fall decomposition (1.6.0): band 0_300 m: n_wells_smin.
+fall_band_0_300_obs_fall_m,,,0.5395833333333333,m,25_23 fall decomposition (1.6.0): band 0_300 m: obs_fall_m.
+fall_band_0_300_sim_fall_m,,,0.10345064901435885,m,25_23 fall decomposition (1.6.0): band 0_300 m: sim_fall_m.
+fall_band_0_300_resid_fall_m,,,0.4361326843189745,m,25_23 fall decomposition (1.6.0): band 0_300 m: resid_fall_m.
+fall_band_0_300_bias_early_m,,,-0.45713898181901524,m,25_23 fall decomposition (1.6.0): band 0_300 m: bias_early_m.
+fall_band_0_300_smin_obs_fall_m,,,0.5545833333333332,m,25_23 fall decomposition (1.6.0): band 0_300 m: smin_obs_fall_m.
+fall_band_0_300_smin_sim_fall_m,,,0.21122138123509465,m,25_23 fall decomposition (1.6.0): band 0_300 m: smin_sim_fall_m.
+fall_band_0_300_smin_resid_fall_m,,,0.3433619520982386,m,25_23 fall decomposition (1.6.0): band 0_300 m: smin_resid_fall_m.
+fall_band_300_600_n_wells,,,6.0,wells,25_23 fall decomposition (1.6.0): band 300_600 m: n_wells.
+fall_band_300_600_n_wells_msl,,,4.0,wells,25_23 fall decomposition (1.6.0): band 300_600 m: n_wells_msl.
+fall_band_300_600_n_wells_smin,,,6.0,wells,25_23 fall decomposition (1.6.0): band 300_600 m: n_wells_smin.
+fall_band_300_600_obs_fall_m,,,0.553978225047081,m,25_23 fall decomposition (1.6.0): band 300_600 m: obs_fall_m.
+fall_band_300_600_sim_fall_m,,,0.1701805501103444,m,25_23 fall decomposition (1.6.0): band 300_600 m: sim_fall_m.
+fall_band_300_600_resid_fall_m,,,0.38379767493673667,m,25_23 fall decomposition (1.6.0): band 300_600 m: resid_fall_m.
+fall_band_300_600_bias_early_m,,,-0.2871272766792551,m,25_23 fall decomposition (1.6.0): band 300_600 m: bias_early_m.
+fall_band_300_600_smin_obs_fall_m,,,0.5178506375227686,m,25_23 fall decomposition (1.6.0): band 300_600 m: smin_obs_fall_m.
+fall_band_300_600_smin_sim_fall_m,,,0.2967814990696948,m,25_23 fall decomposition (1.6.0): band 300_600 m: smin_sim_fall_m.
+fall_band_300_600_smin_resid_fall_m,,,0.22106913845307385,m,25_23 fall decomposition (1.6.0): band 300_600 m: smin_resid_fall_m.
+fall_band_600_900_n_wells,,,4.0,wells,25_23 fall decomposition (1.6.0): band 600_900 m: n_wells.
+fall_band_600_900_n_wells_msl,,,4.0,wells,25_23 fall decomposition (1.6.0): band 600_900 m: n_wells_msl.
+fall_band_600_900_n_wells_smin,,,4.0,wells,25_23 fall decomposition (1.6.0): band 600_900 m: n_wells_smin.
+fall_band_600_900_obs_fall_m,,,0.4020648148148148,m,25_23 fall decomposition (1.6.0): band 600_900 m: obs_fall_m.
+fall_band_600_900_sim_fall_m,,,0.01772481224459775,m,25_23 fall decomposition (1.6.0): band 600_900 m: sim_fall_m.
+fall_band_600_900_resid_fall_m,,,0.38434000257021705,m,25_23 fall decomposition (1.6.0): band 600_900 m: resid_fall_m.
+fall_band_600_900_bias_early_m,,,-0.12148809145917555,m,25_23 fall decomposition (1.6.0): band 600_900 m: bias_early_m.
+fall_band_600_900_smin_obs_fall_m,,,0.37979166666666664,m,25_23 fall decomposition (1.6.0): band 600_900 m: smin_obs_fall_m.
+fall_band_600_900_smin_sim_fall_m,,,0.12236069027319077,m,25_23 fall decomposition (1.6.0): band 600_900 m: smin_sim_fall_m.
+fall_band_600_900_smin_resid_fall_m,,,0.2574309763934759,m,25_23 fall decomposition (1.6.0): band 600_900 m: smin_resid_fall_m.
+fall_band_900_1300_n_wells,,,4.0,wells,25_23 fall decomposition (1.6.0): band 900_1300 m: n_wells.
+fall_band_900_1300_n_wells_msl,,,4.0,wells,25_23 fall decomposition (1.6.0): band 900_1300 m: n_wells_msl.
+fall_band_900_1300_n_wells_smin,,,4.0,wells,25_23 fall decomposition (1.6.0): band 900_1300 m: n_wells_smin.
+fall_band_900_1300_obs_fall_m,,,0.4911481481481483,m,25_23 fall decomposition (1.6.0): band 900_1300 m: obs_fall_m.
+fall_band_900_1300_sim_fall_m,,,0.1423519502745101,m,25_23 fall decomposition (1.6.0): band 900_1300 m: sim_fall_m.
+fall_band_900_1300_resid_fall_m,,,0.3487961978736382,m,25_23 fall decomposition (1.6.0): band 900_1300 m: resid_fall_m.
+fall_band_900_1300_bias_early_m,,,-0.11967339954087565,m,25_23 fall decomposition (1.6.0): band 900_1300 m: bias_early_m.
+fall_band_900_1300_smin_obs_fall_m,,,0.3977083333333333,m,25_23 fall decomposition (1.6.0): band 900_1300 m: smin_obs_fall_m.
+fall_band_900_1300_smin_sim_fall_m,,,0.2741995993724402,m,25_23 fall decomposition (1.6.0): band 900_1300 m: smin_sim_fall_m.
+fall_band_900_1300_smin_resid_fall_m,,,0.12350873396089307,m,25_23 fall decomposition (1.6.0): band 900_1300 m: smin_resid_fall_m.
+fall_band_1300_plus_n_wells,,,11.0,wells,25_23 fall decomposition (1.6.0): band 1300_plus m: n_wells.
+fall_band_1300_plus_n_wells_msl,,,9.0,wells,25_23 fall decomposition (1.6.0): band 1300_plus m: n_wells_msl.
+fall_band_1300_plus_n_wells_smin,,,11.0,wells,25_23 fall decomposition (1.6.0): band 1300_plus m: n_wells_smin.
+fall_band_1300_plus_obs_fall_m,,,0.2488490182743949,m,25_23 fall decomposition (1.6.0): band 1300_plus m: obs_fall_m.
+fall_band_1300_plus_sim_fall_m,,,-0.003924952984606909,m,25_23 fall decomposition (1.6.0): band 1300_plus m: sim_fall_m.
+fall_band_1300_plus_resid_fall_m,,,0.2527739712590018,m,25_23 fall decomposition (1.6.0): band 1300_plus m: resid_fall_m.
+fall_band_1300_plus_bias_early_m,,,-0.08036659304787909,m,25_23 fall decomposition (1.6.0): band 1300_plus m: bias_early_m.
+fall_band_1300_plus_smin_obs_fall_m,,,0.2818560606060606,m,25_23 fall decomposition (1.6.0): band 1300_plus m: smin_obs_fall_m.
+fall_band_1300_plus_smin_sim_fall_m,,,0.11661681642007107,m,25_23 fall decomposition (1.6.0): band 1300_plus m: smin_sim_fall_m.
+fall_band_1300_plus_smin_resid_fall_m,,,0.16523924418598954,m,25_23 fall decomposition (1.6.0): band 1300_plus m: smin_resid_fall_m.
+fall_shore_all_rho_r0609,,,-0.5115665188168734,rho,"25_23 (1.6.0): Spearman, early excess against shore_rate_2006_2009_m_yr, all wells (n 25)."
 fall_shore_all_rho_r0609_p,,,0.008953230350320099,p,its p-value.
-fall_shore_all_rho_turn,,,0.6256763074904187,rho,"25_23 (1.5.0): Spearman, early excess against shore_turn_m_yr, all wells (n 25)."
+fall_shore_all_rho_turn,,,0.6256763074904187,rho,"25_23 (1.6.0): Spearman, early excess against shore_turn_m_yr, all wells (n 25)."
 fall_shore_all_rho_turn_p,,,0.0008228462241375278,p,its p-value.
-fall_shore_all_r0609_coef_p,,,0.1775513303099127,p,"25_23 (1.5.0): the 2006-09 local shore rate with distance in, all wells."
+fall_shore_all_r0609_coef_p,,,0.1775513303099127,p,"25_23 (1.6.0): the 2006-09 local shore rate with distance in, all wells."
 fall_shore_all_n,,,25.0,wells,wells in it.
-fall_shore_near_rho_r0609,,,-0.4272727272727273,rho,"25_23 (1.5.0): Spearman, early excess against shore_rate_2006_2009_m_yr, near wells (n 11)."
+fall_shore_near_rho_r0609,,,-0.4272727272727273,rho,"25_23 (1.6.0): Spearman, early excess against shore_rate_2006_2009_m_yr, near wells (n 11)."
 fall_shore_near_rho_r0609_p,,,0.18994372496542714,p,its p-value.
-fall_shore_near_rho_turn,,,0.5545454545454546,rho,"25_23 (1.5.0): Spearman, early excess against shore_turn_m_yr, near wells (n 11)."
+fall_shore_near_rho_turn,,,0.5545454545454546,rho,"25_23 (1.6.0): Spearman, early excess against shore_turn_m_yr, near wells (n 11)."
 fall_shore_near_rho_turn_p,,,0.07665233333978243,p,its p-value.
-fall_shore_near_r0609_coef_p,,,0.5331216852933358,p,"25_23 (1.5.0): the 2006-09 local shore rate with distance in, near wells."
+fall_shore_near_r0609_coef_p,,,0.5331216852933358,p,"25_23 (1.6.0): the 2006-09 local shore rate with distance in, near wells."
 fall_shore_near_n,,,11.0,wells,wells in it.
-fall_shore_near_n_prograding_0609,,,7.0,wells,"25_23 (1.5.0): within 900 m, wells whose nearest shore built seaward 2006-09."
-fall_shore_nw5_0609_m_yr,NW5,,6.069093178825085,m/yr,"25_23 (1.5.0): mean retreat at the nearest normals, 06-09."
-fall_shore_nw5_0917_m_yr,NW5,,2.703573465937516,m/yr,"25_23 (1.5.0): mean retreat at the nearest normals, 09-17."
-fall_shore_nw6_0609_m_yr,NW6,,3.254411836069633,m/yr,"25_23 (1.5.0): mean retreat at the nearest normals, 06-09."
-fall_shore_nw6_0917_m_yr,NW6,,2.8865930861449733,m/yr,"25_23 (1.5.0): mean retreat at the nearest normals, 09-17."
-fall_shore_nw7_0609_m_yr,NW7,,-1.335836995314748,m/yr,"25_23 (1.5.0): mean retreat at the nearest normals, 06-09."
-fall_shore_nw7_0917_m_yr,NW7,,3.658317019562787,m/yr,"25_23 (1.5.0): mean retreat at the nearest normals, 09-17."
-fall_shore_nw8_0609_m_yr,NW8,,-1.622161119759058,m/yr,"25_23 (1.5.0): mean retreat at the nearest normals, 06-09."
-fall_shore_nw8_0917_m_yr,NW8,,3.268772001903188,m/yr,"25_23 (1.5.0): mean retreat at the nearest normals, 09-17."
-fall_shore_nw9_0609_m_yr,NW9,,-3.602161996799115,m/yr,"25_23 (1.5.0): mean retreat at the nearest normals, 06-09."
-fall_shore_nw9_0917_m_yr,NW9,,3.5416440340741184,m/yr,"25_23 (1.5.0): mean retreat at the nearest normals, 09-17."
-fall_shore_ceh3_0609_m_yr,CEH3,,-4.502148153286819,m/yr,"25_23 (1.5.0): mean retreat at the nearest normals, 06-09."
-fall_shore_ceh3_0917_m_yr,CEH3,,3.8861068680045414,m/yr,"25_23 (1.5.0): mean retreat at the nearest normals, 09-17."
-fall_shore_ceh4_0609_m_yr,CEH4,,-1.4267432977520182,m/yr,"25_23 (1.5.0): mean retreat at the nearest normals, 06-09."
-fall_shore_ceh4_0917_m_yr,CEH4,,3.4592306575327965,m/yr,"25_23 (1.5.0): mean retreat at the nearest normals, 09-17."
-fall_shore_ceh9_0609_m_yr,CEH9,,6.357435622428113,m/yr,"25_23 (1.5.0): mean retreat at the nearest normals, 06-09."
-fall_shore_ceh9_0917_m_yr,CEH9,,1.9586063166013292,m/yr,"25_23 (1.5.0): mean retreat at the nearest normals, 09-17."
-fall_shore_ceh11_0609_m_yr,CEH11,,4.893284378895493,m/yr,"25_23 (1.5.0): mean retreat at the nearest normals, 06-09."
-fall_shore_ceh11_0917_m_yr,CEH11,,-3.354527464510972,m/yr,"25_23 (1.5.0): mean retreat at the nearest normals, 09-17."
-fall_shore_ceh16_0609_m_yr,CEH16,,-3.2604035626196253,m/yr,"25_23 (1.5.0): mean retreat at the nearest normals, 06-09."
-fall_shore_ceh16_0917_m_yr,CEH16,,3.3829258344373465,m/yr,"25_23 (1.5.0): mean retreat at the nearest normals, 09-17."
-fall_shore_ceh17_0609_m_yr,CEH17,,-3.343406193399269,m/yr,"25_23 (1.5.0): mean retreat at the nearest normals, 06-09."
-fall_shore_ceh17_0917_m_yr,CEH17,,3.546108849454787,m/yr,"25_23 (1.5.0): mean retreat at the nearest normals, 09-17."
-fall_dry_summer_wells_2005,,,2.0,wells,25_29 fall window sensitivity (1.5.0): summer-minimum wells with a dry month in 4-9 of 2005.
-fall_dry_summer_wells_2006,,,0.0,wells,25_29 fall window sensitivity (1.5.0): summer-minimum wells with a dry month in 4-9 of 2006.
-fall_dry_summer_wells_2007,,,0.0,wells,25_29 fall window sensitivity (1.5.0): summer-minimum wells with a dry month in 4-9 of 2007.
-fall_dry_summer_wells_2008,,,0.0,wells,25_29 fall window sensitivity (1.5.0): summer-minimum wells with a dry month in 4-9 of 2008.
-fall_dry_summer_wells_2009,,,1.0,wells,25_29 fall window sensitivity (1.5.0): summer-minimum wells with a dry month in 4-9 of 2009.
-fall_dry_summer_wells_2010,,,0.0,wells,25_29 fall window sensitivity (1.5.0): summer-minimum wells with a dry month in 4-9 of 2010.
-fall_dry_summer_wells_2011,,,12.0,wells,25_29 fall window sensitivity (1.5.0): summer-minimum wells with a dry month in 4-9 of 2011.
-fall_dry_summer_wells_2012,,,8.0,wells,25_29 fall window sensitivity (1.5.0): summer-minimum wells with a dry month in 4-9 of 2012.
-fall_dry_summer_wells_2013,,,1.0,wells,25_29 fall window sensitivity (1.5.0): summer-minimum wells with a dry month in 4-9 of 2013.
-fall_dry_summer_wells_2014,,,0.0,wells,25_29 fall window sensitivity (1.5.0): summer-minimum wells with a dry month in 4-9 of 2014.
-fall_dry_summer_wells_2015,,,5.0,wells,25_29 fall window sensitivity (1.5.0): summer-minimum wells with a dry month in 4-9 of 2015.
-fall_smin_n_dry_any,,,14.0,wells,25_29 fall window sensitivity (1.5.0): summer-minimum wells with a dry summer month 2005-2013.
-fall_smin_n_dry_late,,,12.0,wells,"25_29 fall window sensitivity (1.5.0): of those, dry in a summer of 2010-2013 (after the fall)."
-fall_smin_n_dry_late_only,,,11.0,wells,"25_29 fall window sensitivity (1.5.0): of those, never dry before the fall."
-fall_win_headline_msl_n_nondeg,,,21.0,wells,"25_29 fall window sensitivity (1.5.0): wells, degenerate out, the mean spring level, 2005/2006/2007/2008 v 2010/2011/2012/2013."
-fall_win_headline_msl_obs_mean_m,,,0.3928738267121035,m,"25_29 fall window sensitivity (1.5.0): mean observed fall, the mean spring level, 2005/2006/2007/2008 v 2010/2011/2012/2013."
-fall_win_headline_msl_sim_mean_m,,,0.09269970435942848,m,"25_29 fall window sensitivity (1.5.0): mean fall of the free run, the mean spring level, 2005/2006/2007/2008 v 2010/2011/2012/2013."
-fall_win_headline_msl_sim_share_pct,,,23.595286337910846,%,"25_29 fall window sensitivity (1.5.0): simulated as a share of observed (blank where either is not positive), the mean spring level, 2005/2006/2007/2008 v 2010/2011/2012/2013."
-fall_win_headline_msl_resid_const_m,,,0.472698114017609,m,"25_29 fall window sensitivity (1.5.0): unexplained fall at the shoreline, the mean spring level, 2005/2006/2007/2008 v 2010/2011/2012/2013."
-fall_win_headline_msl_resid_slope_m_per_km,,,-0.1604163748046762,m/km,"25_29 fall window sensitivity (1.5.0): unexplained fall per km from the shore, the mean spring level, 2005/2006/2007/2008 v 2010/2011/2012/2013."
-fall_win_headline_msl_resid_slope_p,,,0.0011448565849792051,p,"25_29 fall window sensitivity (1.5.0): its p-value, the mean spring level, 2005/2006/2007/2008 v 2010/2011/2012/2013."
-fall_win_headline_smin_n_nondeg,,,25.0,wells,"25_29 fall window sensitivity (1.5.0): wells, degenerate out, the summer minimum, 2005/2006/2007/2008 v 2010/2011/2012/2013."
-fall_win_headline_smin_obs_mean_m,,,0.3555841530054645,m,"25_29 fall window sensitivity (1.5.0): mean observed fall, the summer minimum, 2005/2006/2007/2008 v 2010/2011/2012/2013."
-fall_win_headline_smin_sim_mean_m,,,0.1989386134869933,m,"25_29 fall window sensitivity (1.5.0): mean fall of the free run, the summer minimum, 2005/2006/2007/2008 v 2010/2011/2012/2013."
-fall_win_headline_smin_sim_share_pct,,,55.94698520885324,%,"25_29 fall window sensitivity (1.5.0): simulated as a share of observed (blank where either is not positive), the summer minimum, 2005/2006/2007/2008 v 2010/2011/2012/2013."
-fall_win_headline_smin_resid_const_m,,,0.29751139363728335,m,"25_29 fall window sensitivity (1.5.0): unexplained fall at the shoreline, the summer minimum, 2005/2006/2007/2008 v 2010/2011/2012/2013."
-fall_win_headline_smin_resid_slope_m_per_km,,,-0.1347214769959796,m/km,"25_29 fall window sensitivity (1.5.0): unexplained fall per km from the shore, the summer minimum, 2005/2006/2007/2008 v 2010/2011/2012/2013."
-fall_win_headline_smin_resid_slope_p,,,0.003603468822468634,p,"25_29 fall window sensitivity (1.5.0): its p-value, the summer minimum, 2005/2006/2007/2008 v 2010/2011/2012/2013."
-fall_win_all_wet_msl_n_nondeg,,,21.0,wells,"25_29 fall window sensitivity (1.5.0): wells, degenerate out, the mean spring level, 2006/2007/2008 v 2010."
-fall_win_all_wet_msl_obs_mean_m,,,0.2513018488625834,m,"25_29 fall window sensitivity (1.5.0): mean observed fall, the mean spring level, 2006/2007/2008 v 2010."
-fall_win_all_wet_msl_sim_mean_m,,,0.014868963754277664,m,"25_29 fall window sensitivity (1.5.0): mean fall of the free run, the mean spring level, 2006/2007/2008 v 2010."
-fall_win_all_wet_msl_sim_share_pct,,,5.916774517010536,%,"25_29 fall window sensitivity (1.5.0): simulated as a share of observed (blank where either is not positive), the mean spring level, 2006/2007/2008 v 2010."
-fall_win_all_wet_msl_resid_const_m,,,0.401590121606461,m,"25_29 fall window sensitivity (1.5.0): unexplained fall at the shoreline, the mean spring level, 2006/2007/2008 v 2010."
-fall_win_all_wet_msl_resid_slope_m_per_km,,,-0.15356661352496181,m/km,"25_29 fall window sensitivity (1.5.0): unexplained fall per km from the shore, the mean spring level, 2006/2007/2008 v 2010."
-fall_win_all_wet_msl_resid_slope_p,,,0.0053122282922362,p,"25_29 fall window sensitivity (1.5.0): its p-value, the mean spring level, 2006/2007/2008 v 2010."
-fall_win_all_wet_smin_n_nondeg,,,25.0,wells,"25_29 fall window sensitivity (1.5.0): wells, degenerate out, the summer minimum, 2006/2007/2008 v 2010."
-fall_win_all_wet_smin_obs_mean_m,,,0.26139999999999997,m,"25_29 fall window sensitivity (1.5.0): mean observed fall, the summer minimum, 2006/2007/2008 v 2010."
-fall_win_all_wet_smin_sim_mean_m,,,0.20240445540756313,m,"25_29 fall window sensitivity (1.5.0): mean fall of the free run, the summer minimum, 2006/2007/2008 v 2010."
-fall_win_all_wet_smin_sim_share_pct,,,77.43093167848629,%,"25_29 fall window sensitivity (1.5.0): simulated as a share of observed (blank where either is not positive), the summer minimum, 2006/2007/2008 v 2010."
-fall_win_all_wet_smin_resid_const_m,,,0.17881199459399666,m,"25_29 fall window sensitivity (1.5.0): unexplained fall at the shoreline, the summer minimum, 2006/2007/2008 v 2010."
-fall_win_all_wet_smin_resid_slope_m_per_km,,,-0.11459021928060982,m/km,"25_29 fall window sensitivity (1.5.0): unexplained fall per km from the shore, the summer minimum, 2006/2007/2008 v 2010."
-fall_win_all_wet_smin_resid_slope_p,,,0.009199667975022866,p,"25_29 fall window sensitivity (1.5.0): its p-value, the summer minimum, 2006/2007/2008 v 2010."
-fall_win_wet_but_one_msl_n_nondeg,,,21.0,wells,"25_29 fall window sensitivity (1.5.0): wells, degenerate out, the mean spring level, 2006/2007/2008 v 2010/2013."
-fall_win_wet_but_one_msl_obs_mean_m,,,0.1577963336621529,m,"25_29 fall window sensitivity (1.5.0): mean observed fall, the mean spring level, 2006/2007/2008 v 2010/2013."
-fall_win_wet_but_one_msl_sim_mean_m,,,-0.10358824963252855,m,"25_29 fall window sensitivity (1.5.0): mean fall of the free run, the mean spring level, 2006/2007/2008 v 2010/2013."
-fall_win_wet_but_one_msl_sim_share_pct,,,,%,"25_29 fall window sensitivity (1.5.0): simulated as a share of observed (blank where either is not positive), the mean spring level, 2006/2007/2008 v 2010/2013."
-fall_win_wet_but_one_msl_resid_const_m,,,0.40911193103801596,m,"25_29 fall window sensitivity (1.5.0): unexplained fall at the shoreline, the mean spring level, 2006/2007/2008 v 2010/2013."
-fall_win_wet_but_one_msl_resid_slope_m_per_km,,,-0.13735994255523684,m/km,"25_29 fall window sensitivity (1.5.0): unexplained fall per km from the shore, the mean spring level, 2006/2007/2008 v 2010/2013."
-fall_win_wet_but_one_msl_resid_slope_p,,,0.005346883264914988,p,"25_29 fall window sensitivity (1.5.0): its p-value, the mean spring level, 2006/2007/2008 v 2010/2013."
-fall_win_wet_but_one_smin_n_nondeg,,,25.0,wells,"25_29 fall window sensitivity (1.5.0): wells, degenerate out, the summer minimum, 2006/2007/2008 v 2010/2013."
-fall_win_wet_but_one_smin_obs_mean_m,,,0.25539999999999996,m,"25_29 fall window sensitivity (1.5.0): mean observed fall, the summer minimum, 2006/2007/2008 v 2010/2013."
-fall_win_wet_but_one_smin_sim_mean_m,,,0.20304918495955257,m,"25_29 fall window sensitivity (1.5.0): mean fall of the free run, the summer minimum, 2006/2007/2008 v 2010/2013."
-fall_win_wet_but_one_smin_sim_share_pct,,,79.50242167562749,%,"25_29 fall window sensitivity (1.5.0): simulated as a share of observed (blank where either is not positive), the summer minimum, 2006/2007/2008 v 2010/2013."
-fall_win_wet_but_one_smin_resid_const_m,,,0.2202620834262807,m,"25_29 fall window sensitivity (1.5.0): unexplained fall at the shoreline, the summer minimum, 2006/2007/2008 v 2010/2013."
-fall_win_wet_but_one_smin_resid_slope_m_per_km,,,-0.16058720704684107,m/km,"25_29 fall window sensitivity (1.5.0): unexplained fall per km from the shore, the summer minimum, 2006/2007/2008 v 2010/2013."
-fall_win_wet_but_one_smin_resid_slope_p,,,0.0001509117213329671,p,"25_29 fall window sensitivity (1.5.0): its p-value, the summer minimum, 2006/2007/2008 v 2010/2013."
-fall_win_late_2013_14_msl_n_nondeg,,,21.0,wells,"25_29 fall window sensitivity (1.5.0): wells, degenerate out, the mean spring level, 2006/2007/2008 v 2013/2014."
-fall_win_late_2013_14_msl_obs_mean_m,,,0.0022407781065973357,m,"25_29 fall window sensitivity (1.5.0): mean observed fall, the mean spring level, 2006/2007/2008 v 2013/2014."
-fall_win_late_2013_14_msl_sim_mean_m,,,-0.2394168218793984,m,"25_29 fall window sensitivity (1.5.0): mean fall of the free run, the mean spring level, 2006/2007/2008 v 2013/2014."
-fall_win_late_2013_14_msl_sim_share_pct,,,,%,"25_29 fall window sensitivity (1.5.0): simulated as a share of observed (blank where either is not positive), the mean spring level, 2006/2007/2008 v 2013/2014."
-fall_win_late_2013_14_msl_resid_const_m,,,0.3619760064264316,m,"25_29 fall window sensitivity (1.5.0): unexplained fall at the shoreline, the mean spring level, 2006/2007/2008 v 2013/2014."
-fall_win_late_2013_14_msl_resid_slope_m_per_km,,,-0.11187454218504106,m/km,"25_29 fall window sensitivity (1.5.0): unexplained fall per km from the shore, the mean spring level, 2006/2007/2008 v 2013/2014."
-fall_win_late_2013_14_msl_resid_slope_p,,,0.03182105844188865,p,"25_29 fall window sensitivity (1.5.0): its p-value, the mean spring level, 2006/2007/2008 v 2013/2014."
-fall_win_late_2013_14_smin_n_nondeg,,,25.0,wells,"25_29 fall window sensitivity (1.5.0): wells, degenerate out, the summer minimum, 2006/2007/2008 v 2013/2014."
-fall_win_late_2013_14_smin_obs_mean_m,,,0.288,m,"25_29 fall window sensitivity (1.5.0): mean observed fall, the summer minimum, 2006/2007/2008 v 2013/2014."
-fall_win_late_2013_14_smin_sim_mean_m,,,0.15269787531286205,m,"25_29 fall window sensitivity (1.5.0): mean fall of the free run, the summer minimum, 2006/2007/2008 v 2013/2014."
-fall_win_late_2013_14_smin_sim_share_pct,,,53.02009559474377,%,"25_29 fall window sensitivity (1.5.0): simulated as a share of observed (blank where either is not positive), the summer minimum, 2006/2007/2008 v 2013/2014."
-fall_win_late_2013_14_smin_resid_const_m,,,0.29772475577586194,m,"25_29 fall window sensitivity (1.5.0): unexplained fall at the shoreline, the summer minimum, 2006/2007/2008 v 2013/2014."
-fall_win_late_2013_14_smin_resid_slope_m_per_km,,,-0.15533797664968524,m/km,"25_29 fall window sensitivity (1.5.0): unexplained fall per km from the shore, the summer minimum, 2006/2007/2008 v 2013/2014."
-fall_win_late_2013_14_smin_resid_slope_p,,,0.0002481679896726597,p,"25_29 fall window sensitivity (1.5.0): its p-value, the summer minimum, 2006/2007/2008 v 2013/2014."
-fall_win_late_2010_13_14_msl_n_nondeg,,,21.0,wells,"25_29 fall window sensitivity (1.5.0): wells, degenerate out, the mean spring level, 2006/2007/2008 v 2010/2013/2014."
-fall_win_late_2010_13_14_msl_obs_mean_m,,,0.08729817206229636,m,"25_29 fall window sensitivity (1.5.0): mean observed fall, the mean spring level, 2006/2007/2008 v 2010/2013/2014."
-fall_win_late_2010_13_14_msl_sim_mean_m,,,-0.15326003435671745,m,"25_29 fall window sensitivity (1.5.0): mean fall of the free run, the mean spring level, 2006/2007/2008 v 2010/2013/2014."
-fall_win_late_2010_13_14_msl_sim_share_pct,,,,%,"25_29 fall window sensitivity (1.5.0): simulated as a share of observed (blank where either is not positive), the mean spring level, 2006/2007/2008 v 2010/2013/2014."
-fall_win_late_2010_13_14_msl_resid_const_m,,,0.37640068368913115,m,"25_29 fall window sensitivity (1.5.0): unexplained fall at the shoreline, the mean spring level, 2006/2007/2008 v 2010/2013/2014."
-fall_win_late_2010_13_14_msl_resid_slope_m_per_km,,,-0.12630914424053413,m/km,"25_29 fall window sensitivity (1.5.0): unexplained fall per km from the shore, the mean spring level, 2006/2007/2008 v 2010/2013/2014."
-fall_win_late_2010_13_14_msl_resid_slope_p,,,0.007305070691814964,p,"25_29 fall window sensitivity (1.5.0): its p-value, the mean spring level, 2006/2007/2008 v 2010/2013/2014."
-fall_win_late_2010_13_14_smin_n_nondeg,,,25.0,wells,"25_29 fall window sensitivity (1.5.0): wells, degenerate out, the summer minimum, 2006/2007/2008 v 2010/2013/2014."
-fall_win_late_2010_13_14_smin_obs_mean_m,,,0.2789333333333333,m,"25_29 fall window sensitivity (1.5.0): mean observed fall, the summer minimum, 2006/2007/2008 v 2010/2013/2014."
-fall_win_late_2010_13_14_smin_sim_mean_m,,,0.17011513823669944,m,"25_29 fall window sensitivity (1.5.0): mean fall of the free run, the summer minimum, 2006/2007/2008 v 2010/2013/2014."
-fall_win_late_2010_13_14_smin_sim_share_pct,,,60.98774076363508,%,"25_29 fall window sensitivity (1.5.0): simulated as a share of observed (blank where either is not positive), the summer minimum, 2006/2007/2008 v 2010/2013/2014."
-fall_win_late_2010_13_14_smin_resid_const_m,,,0.2561744077675457,m,"25_29 fall window sensitivity (1.5.0): unexplained fall at the shoreline, the summer minimum, 2006/2007/2008 v 2010/2013/2014."
-fall_win_late_2010_13_14_smin_resid_slope_m_per_km,,,-0.14092873492830188,m/km,"25_29 fall window sensitivity (1.5.0): unexplained fall per km from the shore, the summer minimum, 2006/2007/2008 v 2010/2013/2014."
-fall_win_late_2010_13_14_smin_resid_slope_p,,,0.0003201862632306469,p,"25_29 fall window sensitivity (1.5.0): its p-value, the summer minimum, 2006/2007/2008 v 2010/2013/2014."
-fall_win_resid_const_min_m,,,0.17881199459399666,m,25_29 fall window sensitivity (1.5.0): smallest unexplained fall at the shoreline over all windows and both measures.
-fall_win_resid_const_max_m,,,0.472698114017609,m,25_29 fall window sensitivity (1.5.0): largest unexplained fall at the shoreline over all windows and both measures.
-fall_win_resid_slope_max_m_per_km,,,-0.11187454218504106,m/km,"25_29 fall window sensitivity (1.5.0): least steep decline of the unexplained fall per km, over all windows."
-fall_win_resid_slope_p_max,,,0.03182105844188865,p,25_29 fall window sensitivity (1.5.0): largest p of the distance slope over all windows and both measures.
-fall_ref_nw1_slope_mm_yr,NW1,,11.99373607426908,mm/yr,25_30 (1.5.0): own-model residual slope 2010-2026.
-fall_ref_nw1_others_mean_mm_yr,NW1,,5.945421436226183,mm/yr,25_30 (1.5.0): the other references' mean residual slope.
-fall_ref_nw1_others_min_mm_yr,NW1,,-0.6923659585852863,mm/yr,25_30 (1.5.0): the other references' lowest residual slope.
-fall_ref_nw1_coast_affected,NW1,,0.0,flag,25_30 (1.5.0): 1 = coast-affected by the REF_CHECK rule (P1 and P2).
-fall_ref_nw1_p1_below_every_other,NW1,,0.0,flag,25_30 (1.5.0): P1: slope below every other reference's.
-fall_ref_nw1_p2_excess_follows_retreat,NW1,,0.0,flag,25_30 (1.5.0): P2: most negative excess in the epoch of fastest local retreat.
-fall_ref_nw1_excess_2009_2017_mm_yr,NW1,2009-2017,3.9506501925815662,mm/yr,25_30 (1.5.0): slope less the other references mean.
-fall_ref_nw1_retreat_2009_2017_m_yr,NW1,2009-2017,3.268772001903188,m/yr,"25_30 (1.5.0): retreat at the nearest normals, + = landward."
-fall_ref_nw1_excess_2017_2021_mm_yr,NW1,2017-2021,-15.19095020780161,mm/yr,25_30 (1.5.0): slope less the other references mean.
-fall_ref_nw1_retreat_2017_2021_m_yr,NW1,2017-2021,0.7718624125584472,m/yr,"25_30 (1.5.0): retreat at the nearest normals, + = landward."
-fall_ref_nw1_excess_2021_2026_mm_yr,NW1,2021-2026,-13.983498639176702,mm/yr,25_30 (1.5.0): slope less the other references mean.
-fall_ref_nw1_retreat_2021_2026_m_yr,NW1,2021-2026,1.1635358036166557,m/yr,"25_30 (1.5.0): retreat at the nearest normals, + = landward."
-fall_ref_nw2_slope_mm_yr,NW2,,11.0338886788824,mm/yr,25_30 (1.5.0): own-model residual slope 2010-2026.
-fall_ref_nw2_others_mean_mm_yr,NW2,,6.137390915303519,mm/yr,25_30 (1.5.0): the other references' mean residual slope.
-fall_ref_nw2_others_min_mm_yr,NW2,,-0.6923659585852863,mm/yr,25_30 (1.5.0): the other references' lowest residual slope.
-fall_ref_nw2_coast_affected,NW2,,0.0,flag,25_30 (1.5.0): 1 = coast-affected by the REF_CHECK rule (P1 and P2).
-fall_ref_nw2_p1_below_every_other,NW2,,0.0,flag,25_30 (1.5.0): P1: slope below every other reference's.
-fall_ref_nw2_p2_excess_follows_retreat,NW2,,0.0,flag,25_30 (1.5.0): P2: most negative excess in the epoch of fastest local retreat.
-fall_ref_nw2_excess_2009_2017_mm_yr,NW2,2009-2017,-8.066395132723438,mm/yr,25_30 (1.5.0): slope less the other references mean.
-fall_ref_nw2_retreat_2009_2017_m_yr,NW2,2009-2017,3.268772001903188,m/yr,"25_30 (1.5.0): retreat at the nearest normals, + = landward."
-fall_ref_nw2_excess_2017_2021_mm_yr,NW2,2017-2021,-14.580896481175298,mm/yr,25_30 (1.5.0): slope less the other references mean.
-fall_ref_nw2_retreat_2017_2021_m_yr,NW2,2017-2021,0.7718624125584472,m/yr,"25_30 (1.5.0): retreat at the nearest normals, + = landward."
-fall_ref_nw2_excess_2021_2026_mm_yr,NW2,2021-2026,-21.00913557118848,mm/yr,25_30 (1.5.0): slope less the other references mean.
-fall_ref_nw2_retreat_2021_2026_m_yr,NW2,2021-2026,1.1635358036166557,m/yr,"25_30 (1.5.0): retreat at the nearest normals, + = landward."
-fall_ref_nw3_slope_mm_yr,NW3,,5.153036352594472,mm/yr,25_30 (1.5.0): own-model residual slope 2010-2026.
-fall_ref_nw3_others_mean_mm_yr,NW3,,7.313561380561104,mm/yr,25_30 (1.5.0): the other references' mean residual slope.
-fall_ref_nw3_others_min_mm_yr,NW3,,-0.6923659585852863,mm/yr,25_30 (1.5.0): the other references' lowest residual slope.
-fall_ref_nw3_coast_affected,NW3,,0.0,flag,25_30 (1.5.0): 1 = coast-affected by the REF_CHECK rule (P1 and P2).
-fall_ref_nw3_p1_below_every_other,NW3,,0.0,flag,25_30 (1.5.0): P1: slope below every other reference's.
-fall_ref_nw3_p2_excess_follows_retreat,NW3,,0.0,flag,25_30 (1.5.0): P2: most negative excess in the epoch of fastest local retreat.
-fall_ref_nw3_excess_2009_2017_mm_yr,NW3,2009-2017,-17.36628760096327,mm/yr,25_30 (1.5.0): slope less the other references mean.
-fall_ref_nw3_retreat_2009_2017_m_yr,NW3,2009-2017,1.9586063166013292,m/yr,"25_30 (1.5.0): retreat at the nearest normals, + = landward."
-fall_ref_nw3_excess_2017_2021_mm_yr,NW3,2017-2021,12.319167534316485,mm/yr,25_30 (1.5.0): slope less the other references mean.
-fall_ref_nw3_retreat_2017_2021_m_yr,NW3,2017-2021,1.5010588446625162,m/yr,"25_30 (1.5.0): retreat at the nearest normals, + = landward."
-fall_ref_nw3_excess_2021_2026_mm_yr,NW3,2021-2026,5.875700855083558,mm/yr,25_30 (1.5.0): slope less the other references mean.
-fall_ref_nw3_retreat_2021_2026_m_yr,NW3,2021-2026,5.15345704446789,m/yr,"25_30 (1.5.0): retreat at the nearest normals, + = landward."
-fall_ref_nw4_slope_mm_yr,NW4,,6.535786661796724,mm/yr,25_30 (1.5.0): own-model residual slope 2010-2026.
-fall_ref_nw4_others_mean_mm_yr,NW4,,7.037011318720654,mm/yr,25_30 (1.5.0): the other references' mean residual slope.
-fall_ref_nw4_others_min_mm_yr,NW4,,-0.6923659585852863,mm/yr,25_30 (1.5.0): the other references' lowest residual slope.
-fall_ref_nw4_coast_affected,NW4,,0.0,flag,25_30 (1.5.0): 1 = coast-affected by the REF_CHECK rule (P1 and P2).
-fall_ref_nw4_p1_below_every_other,NW4,,0.0,flag,25_30 (1.5.0): P1: slope below every other reference's.
-fall_ref_nw4_p2_excess_follows_retreat,NW4,,0.0,flag,25_30 (1.5.0): P2: most negative excess in the epoch of fastest local retreat.
-fall_ref_nw4_excess_2009_2017_mm_yr,NW4,2009-2017,12.607916283730807,mm/yr,25_30 (1.5.0): slope less the other references mean.
-fall_ref_nw4_retreat_2009_2017_m_yr,NW4,2009-2017,2.464900826815218,m/yr,"25_30 (1.5.0): retreat at the nearest normals, + = landward."
-fall_ref_nw4_excess_2017_2021_mm_yr,NW4,2017-2021,-0.45255892903826833,mm/yr,25_30 (1.5.0): slope less the other references mean.
-fall_ref_nw4_retreat_2017_2021_m_yr,NW4,2017-2021,2.6724802616607732,m/yr,"25_30 (1.5.0): retreat at the nearest normals, + = landward."
-fall_ref_nw4_excess_2021_2026_mm_yr,NW4,2021-2026,17.94653044628864,mm/yr,25_30 (1.5.0): slope less the other references mean.
-fall_ref_nw4_retreat_2021_2026_m_yr,NW4,2021-2026,5.631708461075031,m/yr,"25_30 (1.5.0): retreat at the nearest normals, + = landward."
-fall_ref_nw4b_slope_mm_yr,NW4B,,7.696761446442605,mm/yr,25_30 (1.5.0): own-model residual slope 2010-2026.
-fall_ref_nw4b_others_mean_mm_yr,NW4B,,6.804816361791478,mm/yr,25_30 (1.5.0): the other references' mean residual slope.
-fall_ref_nw4b_others_min_mm_yr,NW4B,,-0.6923659585852863,mm/yr,25_30 (1.5.0): the other references' lowest residual slope.
-fall_ref_nw4b_coast_affected,NW4B,,0.0,flag,25_30 (1.5.0): 1 = coast-affected by the REF_CHECK rule (P1 and P2).
-fall_ref_nw4b_p1_below_every_other,NW4B,,0.0,flag,25_30 (1.5.0): P1: slope below every other reference's.
-fall_ref_nw4b_p2_excess_follows_retreat,NW4B,,0.0,flag,25_30 (1.5.0): P2: most negative excess in the epoch of fastest local retreat.
-fall_ref_nw4b_excess_2009_2017_mm_yr,NW4B,2009-2017,15.187139248296665,mm/yr,25_30 (1.5.0): slope less the other references mean.
-fall_ref_nw4b_retreat_2009_2017_m_yr,NW4B,2009-2017,2.367612045500977,m/yr,"25_30 (1.5.0): retreat at the nearest normals, + = landward."
-fall_ref_nw4b_excess_2017_2021_mm_yr,NW4B,2017-2021,4.012005933417363,mm/yr,25_30 (1.5.0): slope less the other references mean.
-fall_ref_nw4b_retreat_2017_2021_m_yr,NW4B,2017-2021,2.5476693530409666,m/yr,"25_30 (1.5.0): retreat at the nearest normals, + = landward."
-fall_ref_nw4b_excess_2021_2026_mm_yr,NW4B,2021-2026,22.461129648415955,mm/yr,25_30 (1.5.0): slope less the other references mean.
-fall_ref_nw4b_retreat_2021_2026_m_yr,NW4B,2021-2026,5.942358019266315,m/yr,"25_30 (1.5.0): retreat at the nearest normals, + = landward."
-fall_ref_ceh11_slope_mm_yr,CEH11,,-0.6923659585852863,mm/yr,25_30 (1.5.0): own-model residual slope 2010-2026.
-fall_ref_ceh11_others_mean_mm_yr,CEH11,,8.482641842797056,mm/yr,25_30 (1.5.0): the other references' mean residual slope.
-fall_ref_ceh11_others_min_mm_yr,CEH11,,5.153036352594472,mm/yr,25_30 (1.5.0): the other references' lowest residual slope.
-fall_ref_ceh11_coast_affected,CEH11,,1.0,flag,25_30 (1.5.0): 1 = coast-affected by the REF_CHECK rule (P1 and P2).
-fall_ref_ceh11_p1_below_every_other,CEH11,,1.0,flag,25_30 (1.5.0): P1: slope below every other reference's.
-fall_ref_ceh11_p2_excess_follows_retreat,CEH11,,1.0,flag,25_30 (1.5.0): P2: most negative excess in the epoch of fastest local retreat.
-fall_ref_ceh11_excess_2009_2017_mm_yr,CEH11,2009-2017,-6.313022990922326,mm/yr,25_30 (1.5.0): slope less the other references mean.
-fall_ref_ceh11_retreat_2009_2017_m_yr,CEH11,2009-2017,-3.354527464510972,m/yr,"25_30 (1.5.0): retreat at the nearest normals, + = landward."
-fall_ref_ceh11_excess_2017_2021_mm_yr,CEH11,2017-2021,13.893232150281321,mm/yr,25_30 (1.5.0): slope less the other references mean.
-fall_ref_ceh11_retreat_2017_2021_m_yr,CEH11,2017-2021,6.4574231288696335,m/yr,"25_30 (1.5.0): retreat at the nearest normals, + = landward."
-fall_ref_ceh11_excess_2021_2026_mm_yr,CEH11,2021-2026,-11.290726739422958,mm/yr,25_30 (1.5.0): slope less the other references mean.
-fall_ref_ceh11_retreat_2021_2026_m_yr,CEH11,2021-2026,7.059177240301664,m/yr,"25_30 (1.5.0): retreat at the nearest normals, + = landward."
-fall_ref_n_coast_affected,,,1.0,wells,"25_30 (1.5.0): references coast-affected by the REF_CHECK rule, of 6."
-fall_src_null_dbic,,,0.0,BIC,25_31 (1.5.0): null everywhere at once: BIC less the null's (negative = better).
-fall_src_null_t0,,,2009.7243572342688,yr,25_31 (1.5.0): null everywhere at once: arrival at the source (decimal year).
-fall_src_null_w_yr,,,1.0800742609835532,yr,25_31 (1.5.0): null everywhere at once: width of the drop.
-fall_src_shore_dbic,,,6.219039137093205,BIC,25_31 (1.5.0): line shore: BIC less the null's (negative = better).
-fall_src_shore_t0,,,2009.7242432013827,yr,25_31 (1.5.0): line shore: arrival at the source (decimal year).
-fall_src_shore_w_yr,,,1.0800191736686875,yr,25_31 (1.5.0): line shore: width of the drop.
-fall_src_shore_D_km2_yr,,,52731724931.764656,km2/yr,25_31 (1.5.0): line shore: diffusivity of the arrival.
-fall_src_shore_delay_1km_yr,,,4.7409789898491345e-12,yr,25_31 (1.5.0): line shore: arrival delay 1 km from the source.
-fall_src_forest_edge_dbic,,,5.963066791436631,BIC,25_31 (1.5.0): line forest_edge: BIC less the null's (negative = better).
-fall_src_forest_edge_t0,,,2009.7014704473095,yr,25_31 (1.5.0): line forest_edge: arrival at the source (decimal year).
-fall_src_forest_edge_w_yr,,,1.0690498624224003,yr,25_31 (1.5.0): line forest_edge: width of the drop.
-fall_src_forest_edge_D_km2_yr,,,1.409008284800994,km2/yr,25_31 (1.5.0): line forest_edge: diffusivity of the arrival.
-fall_src_forest_edge_delay_1km_yr,,,0.1774297587152297,yr,25_31 (1.5.0): line forest_edge: arrival delay 1 km from the source.
-fall_src_felling_1998_dbic,,,5.742365958135679,BIC,25_31 (1.5.0): line felling_1998: BIC less the null's (negative = better).
-fall_src_felling_1998_t0,,,2009.6868248333396,yr,25_31 (1.5.0): line felling_1998: arrival at the source (decimal year).
-fall_src_felling_1998_w_yr,,,1.0622984777709483,yr,25_31 (1.5.0): line felling_1998: width of the drop.
-fall_src_felling_1998_D_km2_yr,,,1.546880411192956,km2/yr,25_31 (1.5.0): line felling_1998: diffusivity of the arrival.
-fall_src_felling_1998_delay_1km_yr,,,0.16161559626138114,yr,25_31 (1.5.0): line felling_1998: arrival delay 1 km from the source.
-fall_src_point_dbic,,,15.663675977070852,BIC,25_31 (1.5.0): point E241743 N363688: BIC less the null's (negative = better).
-fall_src_point_t0,,,2009.4346866072624,yr,25_31 (1.5.0): point E241743 N363688: arrival at the source (decimal year).
-fall_src_point_w_yr,,,1.0673265446891984,yr,25_31 (1.5.0): point E241743 N363688: width of the drop.
-fall_src_point_D_km2_yr,,,0.3977529931915333,km2/yr,25_31 (1.5.0): point E241743 N363688: diffusivity of the arrival.
-fall_src_point_delay_1km_yr,,,0.6285307823682811,yr,25_31 (1.5.0): point E241743 N363688: arrival delay 1 km from the source.
-fall_src_point_E,,,241743.0,m,"25_31 (1.5.0): best free point source, easting (OSGB36)."
-fall_src_point_N,,,363688.287,m,"25_31 (1.5.0): best free point source, northing (OSGB36)."
-fall_src_point_dist_forest_edge_m,,,316.11008418668007,m,25_31 (1.5.0): best point's distance from the plantation boundary.
-fall_src_point_in_forest,,,0.0,flag,25_31 (1.5.0): best point inside the plantation.
-fall_src_n_wells,,,25.0,wells,"25_31 (1.5.0): wells fitted (non-degenerate, enough months in the window)."
-fall_src_n_eff,,,502.22091906417546,obs,25_31 (1.5.0): effective observations (lag-1 rho 0.64).
-fall_src_n_supported,,,0.0,models,25_31 (1.5.0): sources beating the null by 10 BIC.
-fall_src_null_rho_amp_shore,,,-0.6276923076923077,rho,"25_31 (1.5.0): Spearman, the drained excess (null model) against distance from the shore."
-fall_src_null_rho_amp_shore_p,,,0.0007822870463966491,p,25_31 (1.5.0): its p-value.
-fall_src_null_rho_amp_forest_edge,,,-0.7115384615384615,rho,"25_31 (1.5.0): Spearman, the drained excess against dist_forest_edge_m."
-fall_src_null_rho_amp_forest_edge_p,,,6.660068916295338e-05,p,25_31 (1.5.0): its p-value.
-fall_src_null_rho_amp_felling_1998,,,-0.6697441939624672,rho,"25_31 (1.5.0): Spearman, the drained excess against dist_felling_1998_m."
-fall_src_null_rho_amp_felling_1998_p,,,0.0002502362146380814,p,25_31 (1.5.0): its p-value.
-fall_src_null_prho_amp_shore_given_forest_edge,,,-0.4280065085456123,rho,"25_31 (1.5.0): partial Spearman, the drained excess against distance from the shore, the forest edge held fixed."
-fall_src_null_prho_amp_shore_given_felling_1998,,,-0.302732030519784,rho,"25_31 (1.5.0): partial Spearman, the drained excess against distance from the shore, the felling 1998 held fixed."
-fall_src_null_prho_amp_forest_edge_given_shore,,,-0.5783948903368935,rho,"25_31 (1.5.0): partial Spearman, the drained excess against distance from the forest edge, the shore held fixed."
-fall_src_null_prho_amp_forest_edge_given_felling_1998,,,-0.41882371344735353,rho,"25_31 (1.5.0): partial Spearman, the drained excess against distance from the forest edge, the felling 1998 held fixed."
-fall_src_null_prho_amp_felling_1998_given_shore,,,-0.4164464177133466,rho,"25_31 (1.5.0): partial Spearman, the drained excess against distance from the felling 1998, the shore held fixed."
-fall_src_null_prho_amp_felling_1998_given_forest_edge,,,-0.2810598835629827,rho,"25_31 (1.5.0): partial Spearman, the drained excess against distance from the felling 1998, the forest edge held fixed."
+fall_shore_near_n_prograding_0609,,,7.0,wells,"25_23 (1.6.0): within 900 m, wells whose nearest shore built seaward 2006-09."
+fall_shore_nw5_0609_m_yr,NW5,,6.069093178825085,m/yr,"25_23 (1.6.0): mean retreat at the nearest normals, 06-09."
+fall_shore_nw5_0917_m_yr,NW5,,2.703573465937516,m/yr,"25_23 (1.6.0): mean retreat at the nearest normals, 09-17."
+fall_shore_nw6_0609_m_yr,NW6,,3.254411836069633,m/yr,"25_23 (1.6.0): mean retreat at the nearest normals, 06-09."
+fall_shore_nw6_0917_m_yr,NW6,,2.8865930861449733,m/yr,"25_23 (1.6.0): mean retreat at the nearest normals, 09-17."
+fall_shore_nw7_0609_m_yr,NW7,,-1.335836995314748,m/yr,"25_23 (1.6.0): mean retreat at the nearest normals, 06-09."
+fall_shore_nw7_0917_m_yr,NW7,,3.658317019562787,m/yr,"25_23 (1.6.0): mean retreat at the nearest normals, 09-17."
+fall_shore_nw8_0609_m_yr,NW8,,-1.622161119759058,m/yr,"25_23 (1.6.0): mean retreat at the nearest normals, 06-09."
+fall_shore_nw8_0917_m_yr,NW8,,3.268772001903188,m/yr,"25_23 (1.6.0): mean retreat at the nearest normals, 09-17."
+fall_shore_nw9_0609_m_yr,NW9,,-3.602161996799115,m/yr,"25_23 (1.6.0): mean retreat at the nearest normals, 06-09."
+fall_shore_nw9_0917_m_yr,NW9,,3.5416440340741184,m/yr,"25_23 (1.6.0): mean retreat at the nearest normals, 09-17."
+fall_shore_ceh3_0609_m_yr,CEH3,,-4.502148153286819,m/yr,"25_23 (1.6.0): mean retreat at the nearest normals, 06-09."
+fall_shore_ceh3_0917_m_yr,CEH3,,3.8861068680045414,m/yr,"25_23 (1.6.0): mean retreat at the nearest normals, 09-17."
+fall_shore_ceh4_0609_m_yr,CEH4,,-1.4267432977520182,m/yr,"25_23 (1.6.0): mean retreat at the nearest normals, 06-09."
+fall_shore_ceh4_0917_m_yr,CEH4,,3.4592306575327965,m/yr,"25_23 (1.6.0): mean retreat at the nearest normals, 09-17."
+fall_shore_ceh9_0609_m_yr,CEH9,,6.357435622428113,m/yr,"25_23 (1.6.0): mean retreat at the nearest normals, 06-09."
+fall_shore_ceh9_0917_m_yr,CEH9,,1.9586063166013292,m/yr,"25_23 (1.6.0): mean retreat at the nearest normals, 09-17."
+fall_shore_ceh11_0609_m_yr,CEH11,,4.893284378895493,m/yr,"25_23 (1.6.0): mean retreat at the nearest normals, 06-09."
+fall_shore_ceh11_0917_m_yr,CEH11,,-3.354527464510972,m/yr,"25_23 (1.6.0): mean retreat at the nearest normals, 09-17."
+fall_shore_ceh16_0609_m_yr,CEH16,,-3.2604035626196253,m/yr,"25_23 (1.6.0): mean retreat at the nearest normals, 06-09."
+fall_shore_ceh16_0917_m_yr,CEH16,,3.3829258344373465,m/yr,"25_23 (1.6.0): mean retreat at the nearest normals, 09-17."
+fall_shore_ceh17_0609_m_yr,CEH17,,-3.343406193399269,m/yr,"25_23 (1.6.0): mean retreat at the nearest normals, 06-09."
+fall_shore_ceh17_0917_m_yr,CEH17,,3.546108849454787,m/yr,"25_23 (1.6.0): mean retreat at the nearest normals, 09-17."
+fall_dry_summer_wells_2005,,,2.0,wells,25_29 fall window sensitivity (1.6.0): summer-minimum wells with a dry month in 4-9 of 2005.
+fall_dry_summer_wells_2006,,,0.0,wells,25_29 fall window sensitivity (1.6.0): summer-minimum wells with a dry month in 4-9 of 2006.
+fall_dry_summer_wells_2007,,,0.0,wells,25_29 fall window sensitivity (1.6.0): summer-minimum wells with a dry month in 4-9 of 2007.
+fall_dry_summer_wells_2008,,,0.0,wells,25_29 fall window sensitivity (1.6.0): summer-minimum wells with a dry month in 4-9 of 2008.
+fall_dry_summer_wells_2009,,,1.0,wells,25_29 fall window sensitivity (1.6.0): summer-minimum wells with a dry month in 4-9 of 2009.
+fall_dry_summer_wells_2010,,,0.0,wells,25_29 fall window sensitivity (1.6.0): summer-minimum wells with a dry month in 4-9 of 2010.
+fall_dry_summer_wells_2011,,,12.0,wells,25_29 fall window sensitivity (1.6.0): summer-minimum wells with a dry month in 4-9 of 2011.
+fall_dry_summer_wells_2012,,,8.0,wells,25_29 fall window sensitivity (1.6.0): summer-minimum wells with a dry month in 4-9 of 2012.
+fall_dry_summer_wells_2013,,,1.0,wells,25_29 fall window sensitivity (1.6.0): summer-minimum wells with a dry month in 4-9 of 2013.
+fall_dry_summer_wells_2014,,,0.0,wells,25_29 fall window sensitivity (1.6.0): summer-minimum wells with a dry month in 4-9 of 2014.
+fall_dry_summer_wells_2015,,,5.0,wells,25_29 fall window sensitivity (1.6.0): summer-minimum wells with a dry month in 4-9 of 2015.
+fall_smin_n_dry_any,,,14.0,wells,25_29 fall window sensitivity (1.6.0): summer-minimum wells with a dry summer month 2005-2013.
+fall_smin_n_dry_late,,,12.0,wells,"25_29 fall window sensitivity (1.6.0): of those, dry in a summer of 2010-2013 (after the fall)."
+fall_smin_n_dry_late_only,,,11.0,wells,"25_29 fall window sensitivity (1.6.0): of those, never dry before the fall."
+fall_win_headline_msl_n_nondeg,,,21.0,wells,"25_29 fall window sensitivity (1.6.0): wells, degenerate out, the mean spring level, 2005/2006/2007/2008 v 2010/2011/2012/2013."
+fall_win_headline_msl_obs_mean_m,,,0.3928738267121035,m,"25_29 fall window sensitivity (1.6.0): mean observed fall, the mean spring level, 2005/2006/2007/2008 v 2010/2011/2012/2013."
+fall_win_headline_msl_sim_mean_m,,,0.09269970435942848,m,"25_29 fall window sensitivity (1.6.0): mean fall of the free run, the mean spring level, 2005/2006/2007/2008 v 2010/2011/2012/2013."
+fall_win_headline_msl_sim_share_pct,,,23.595286337910846,%,"25_29 fall window sensitivity (1.6.0): simulated as a share of observed (blank where either is not positive), the mean spring level, 2005/2006/2007/2008 v 2010/2011/2012/2013."
+fall_win_headline_msl_resid_const_m,,,0.472698114017609,m,"25_29 fall window sensitivity (1.6.0): unexplained fall at the shoreline, the mean spring level, 2005/2006/2007/2008 v 2010/2011/2012/2013."
+fall_win_headline_msl_resid_slope_m_per_km,,,-0.1604163748046762,m/km,"25_29 fall window sensitivity (1.6.0): unexplained fall per km from the shore, the mean spring level, 2005/2006/2007/2008 v 2010/2011/2012/2013."
+fall_win_headline_msl_resid_slope_p,,,0.0011448565849792051,p,"25_29 fall window sensitivity (1.6.0): its p-value, the mean spring level, 2005/2006/2007/2008 v 2010/2011/2012/2013."
+fall_win_headline_smin_n_nondeg,,,25.0,wells,"25_29 fall window sensitivity (1.6.0): wells, degenerate out, the summer minimum, 2005/2006/2007/2008 v 2010/2011/2012/2013."
+fall_win_headline_smin_obs_mean_m,,,0.3555841530054645,m,"25_29 fall window sensitivity (1.6.0): mean observed fall, the summer minimum, 2005/2006/2007/2008 v 2010/2011/2012/2013."
+fall_win_headline_smin_sim_mean_m,,,0.1989386134869933,m,"25_29 fall window sensitivity (1.6.0): mean fall of the free run, the summer minimum, 2005/2006/2007/2008 v 2010/2011/2012/2013."
+fall_win_headline_smin_sim_share_pct,,,55.94698520885324,%,"25_29 fall window sensitivity (1.6.0): simulated as a share of observed (blank where either is not positive), the summer minimum, 2005/2006/2007/2008 v 2010/2011/2012/2013."
+fall_win_headline_smin_resid_const_m,,,0.29751139363728335,m,"25_29 fall window sensitivity (1.6.0): unexplained fall at the shoreline, the summer minimum, 2005/2006/2007/2008 v 2010/2011/2012/2013."
+fall_win_headline_smin_resid_slope_m_per_km,,,-0.1347214769959796,m/km,"25_29 fall window sensitivity (1.6.0): unexplained fall per km from the shore, the summer minimum, 2005/2006/2007/2008 v 2010/2011/2012/2013."
+fall_win_headline_smin_resid_slope_p,,,0.003603468822468634,p,"25_29 fall window sensitivity (1.6.0): its p-value, the summer minimum, 2005/2006/2007/2008 v 2010/2011/2012/2013."
+fall_win_all_wet_msl_n_nondeg,,,21.0,wells,"25_29 fall window sensitivity (1.6.0): wells, degenerate out, the mean spring level, 2006/2007/2008 v 2010."
+fall_win_all_wet_msl_obs_mean_m,,,0.2513018488625834,m,"25_29 fall window sensitivity (1.6.0): mean observed fall, the mean spring level, 2006/2007/2008 v 2010."
+fall_win_all_wet_msl_sim_mean_m,,,0.014868963754277664,m,"25_29 fall window sensitivity (1.6.0): mean fall of the free run, the mean spring level, 2006/2007/2008 v 2010."
+fall_win_all_wet_msl_sim_share_pct,,,5.916774517010536,%,"25_29 fall window sensitivity (1.6.0): simulated as a share of observed (blank where either is not positive), the mean spring level, 2006/2007/2008 v 2010."
+fall_win_all_wet_msl_resid_const_m,,,0.401590121606461,m,"25_29 fall window sensitivity (1.6.0): unexplained fall at the shoreline, the mean spring level, 2006/2007/2008 v 2010."
+fall_win_all_wet_msl_resid_slope_m_per_km,,,-0.15356661352496181,m/km,"25_29 fall window sensitivity (1.6.0): unexplained fall per km from the shore, the mean spring level, 2006/2007/2008 v 2010."
+fall_win_all_wet_msl_resid_slope_p,,,0.0053122282922362,p,"25_29 fall window sensitivity (1.6.0): its p-value, the mean spring level, 2006/2007/2008 v 2010."
+fall_win_all_wet_smin_n_nondeg,,,25.0,wells,"25_29 fall window sensitivity (1.6.0): wells, degenerate out, the summer minimum, 2006/2007/2008 v 2010."
+fall_win_all_wet_smin_obs_mean_m,,,0.26139999999999997,m,"25_29 fall window sensitivity (1.6.0): mean observed fall, the summer minimum, 2006/2007/2008 v 2010."
+fall_win_all_wet_smin_sim_mean_m,,,0.20240445540756313,m,"25_29 fall window sensitivity (1.6.0): mean fall of the free run, the summer minimum, 2006/2007/2008 v 2010."
+fall_win_all_wet_smin_sim_share_pct,,,77.43093167848629,%,"25_29 fall window sensitivity (1.6.0): simulated as a share of observed (blank where either is not positive), the summer minimum, 2006/2007/2008 v 2010."
+fall_win_all_wet_smin_resid_const_m,,,0.17881199459399666,m,"25_29 fall window sensitivity (1.6.0): unexplained fall at the shoreline, the summer minimum, 2006/2007/2008 v 2010."
+fall_win_all_wet_smin_resid_slope_m_per_km,,,-0.11459021928060982,m/km,"25_29 fall window sensitivity (1.6.0): unexplained fall per km from the shore, the summer minimum, 2006/2007/2008 v 2010."
+fall_win_all_wet_smin_resid_slope_p,,,0.009199667975022866,p,"25_29 fall window sensitivity (1.6.0): its p-value, the summer minimum, 2006/2007/2008 v 2010."
+fall_win_wet_but_one_msl_n_nondeg,,,21.0,wells,"25_29 fall window sensitivity (1.6.0): wells, degenerate out, the mean spring level, 2006/2007/2008 v 2010/2013."
+fall_win_wet_but_one_msl_obs_mean_m,,,0.1577963336621529,m,"25_29 fall window sensitivity (1.6.0): mean observed fall, the mean spring level, 2006/2007/2008 v 2010/2013."
+fall_win_wet_but_one_msl_sim_mean_m,,,-0.10358824963252855,m,"25_29 fall window sensitivity (1.6.0): mean fall of the free run, the mean spring level, 2006/2007/2008 v 2010/2013."
+fall_win_wet_but_one_msl_sim_share_pct,,,,%,"25_29 fall window sensitivity (1.6.0): simulated as a share of observed (blank where either is not positive), the mean spring level, 2006/2007/2008 v 2010/2013."
+fall_win_wet_but_one_msl_resid_const_m,,,0.40911193103801596,m,"25_29 fall window sensitivity (1.6.0): unexplained fall at the shoreline, the mean spring level, 2006/2007/2008 v 2010/2013."
+fall_win_wet_but_one_msl_resid_slope_m_per_km,,,-0.13735994255523684,m/km,"25_29 fall window sensitivity (1.6.0): unexplained fall per km from the shore, the mean spring level, 2006/2007/2008 v 2010/2013."
+fall_win_wet_but_one_msl_resid_slope_p,,,0.005346883264914988,p,"25_29 fall window sensitivity (1.6.0): its p-value, the mean spring level, 2006/2007/2008 v 2010/2013."
+fall_win_wet_but_one_smin_n_nondeg,,,25.0,wells,"25_29 fall window sensitivity (1.6.0): wells, degenerate out, the summer minimum, 2006/2007/2008 v 2010/2013."
+fall_win_wet_but_one_smin_obs_mean_m,,,0.25539999999999996,m,"25_29 fall window sensitivity (1.6.0): mean observed fall, the summer minimum, 2006/2007/2008 v 2010/2013."
+fall_win_wet_but_one_smin_sim_mean_m,,,0.20304918495955257,m,"25_29 fall window sensitivity (1.6.0): mean fall of the free run, the summer minimum, 2006/2007/2008 v 2010/2013."
+fall_win_wet_but_one_smin_sim_share_pct,,,79.50242167562749,%,"25_29 fall window sensitivity (1.6.0): simulated as a share of observed (blank where either is not positive), the summer minimum, 2006/2007/2008 v 2010/2013."
+fall_win_wet_but_one_smin_resid_const_m,,,0.2202620834262807,m,"25_29 fall window sensitivity (1.6.0): unexplained fall at the shoreline, the summer minimum, 2006/2007/2008 v 2010/2013."
+fall_win_wet_but_one_smin_resid_slope_m_per_km,,,-0.16058720704684107,m/km,"25_29 fall window sensitivity (1.6.0): unexplained fall per km from the shore, the summer minimum, 2006/2007/2008 v 2010/2013."
+fall_win_wet_but_one_smin_resid_slope_p,,,0.0001509117213329671,p,"25_29 fall window sensitivity (1.6.0): its p-value, the summer minimum, 2006/2007/2008 v 2010/2013."
+fall_win_late_2013_14_msl_n_nondeg,,,21.0,wells,"25_29 fall window sensitivity (1.6.0): wells, degenerate out, the mean spring level, 2006/2007/2008 v 2013/2014."
+fall_win_late_2013_14_msl_obs_mean_m,,,0.0022407781065973357,m,"25_29 fall window sensitivity (1.6.0): mean observed fall, the mean spring level, 2006/2007/2008 v 2013/2014."
+fall_win_late_2013_14_msl_sim_mean_m,,,-0.2394168218793984,m,"25_29 fall window sensitivity (1.6.0): mean fall of the free run, the mean spring level, 2006/2007/2008 v 2013/2014."
+fall_win_late_2013_14_msl_sim_share_pct,,,,%,"25_29 fall window sensitivity (1.6.0): simulated as a share of observed (blank where either is not positive), the mean spring level, 2006/2007/2008 v 2013/2014."
+fall_win_late_2013_14_msl_resid_const_m,,,0.3619760064264316,m,"25_29 fall window sensitivity (1.6.0): unexplained fall at the shoreline, the mean spring level, 2006/2007/2008 v 2013/2014."
+fall_win_late_2013_14_msl_resid_slope_m_per_km,,,-0.11187454218504106,m/km,"25_29 fall window sensitivity (1.6.0): unexplained fall per km from the shore, the mean spring level, 2006/2007/2008 v 2013/2014."
+fall_win_late_2013_14_msl_resid_slope_p,,,0.03182105844188865,p,"25_29 fall window sensitivity (1.6.0): its p-value, the mean spring level, 2006/2007/2008 v 2013/2014."
+fall_win_late_2013_14_smin_n_nondeg,,,25.0,wells,"25_29 fall window sensitivity (1.6.0): wells, degenerate out, the summer minimum, 2006/2007/2008 v 2013/2014."
+fall_win_late_2013_14_smin_obs_mean_m,,,0.288,m,"25_29 fall window sensitivity (1.6.0): mean observed fall, the summer minimum, 2006/2007/2008 v 2013/2014."
+fall_win_late_2013_14_smin_sim_mean_m,,,0.15269787531286205,m,"25_29 fall window sensitivity (1.6.0): mean fall of the free run, the summer minimum, 2006/2007/2008 v 2013/2014."
+fall_win_late_2013_14_smin_sim_share_pct,,,53.02009559474377,%,"25_29 fall window sensitivity (1.6.0): simulated as a share of observed (blank where either is not positive), the summer minimum, 2006/2007/2008 v 2013/2014."
+fall_win_late_2013_14_smin_resid_const_m,,,0.29772475577586194,m,"25_29 fall window sensitivity (1.6.0): unexplained fall at the shoreline, the summer minimum, 2006/2007/2008 v 2013/2014."
+fall_win_late_2013_14_smin_resid_slope_m_per_km,,,-0.15533797664968524,m/km,"25_29 fall window sensitivity (1.6.0): unexplained fall per km from the shore, the summer minimum, 2006/2007/2008 v 2013/2014."
+fall_win_late_2013_14_smin_resid_slope_p,,,0.0002481679896726597,p,"25_29 fall window sensitivity (1.6.0): its p-value, the summer minimum, 2006/2007/2008 v 2013/2014."
+fall_win_late_2010_13_14_msl_n_nondeg,,,21.0,wells,"25_29 fall window sensitivity (1.6.0): wells, degenerate out, the mean spring level, 2006/2007/2008 v 2010/2013/2014."
+fall_win_late_2010_13_14_msl_obs_mean_m,,,0.08729817206229636,m,"25_29 fall window sensitivity (1.6.0): mean observed fall, the mean spring level, 2006/2007/2008 v 2010/2013/2014."
+fall_win_late_2010_13_14_msl_sim_mean_m,,,-0.15326003435671745,m,"25_29 fall window sensitivity (1.6.0): mean fall of the free run, the mean spring level, 2006/2007/2008 v 2010/2013/2014."
+fall_win_late_2010_13_14_msl_sim_share_pct,,,,%,"25_29 fall window sensitivity (1.6.0): simulated as a share of observed (blank where either is not positive), the mean spring level, 2006/2007/2008 v 2010/2013/2014."
+fall_win_late_2010_13_14_msl_resid_const_m,,,0.37640068368913115,m,"25_29 fall window sensitivity (1.6.0): unexplained fall at the shoreline, the mean spring level, 2006/2007/2008 v 2010/2013/2014."
+fall_win_late_2010_13_14_msl_resid_slope_m_per_km,,,-0.12630914424053413,m/km,"25_29 fall window sensitivity (1.6.0): unexplained fall per km from the shore, the mean spring level, 2006/2007/2008 v 2010/2013/2014."
+fall_win_late_2010_13_14_msl_resid_slope_p,,,0.007305070691814964,p,"25_29 fall window sensitivity (1.6.0): its p-value, the mean spring level, 2006/2007/2008 v 2010/2013/2014."
+fall_win_late_2010_13_14_smin_n_nondeg,,,25.0,wells,"25_29 fall window sensitivity (1.6.0): wells, degenerate out, the summer minimum, 2006/2007/2008 v 2010/2013/2014."
+fall_win_late_2010_13_14_smin_obs_mean_m,,,0.2789333333333333,m,"25_29 fall window sensitivity (1.6.0): mean observed fall, the summer minimum, 2006/2007/2008 v 2010/2013/2014."
+fall_win_late_2010_13_14_smin_sim_mean_m,,,0.17011513823669944,m,"25_29 fall window sensitivity (1.6.0): mean fall of the free run, the summer minimum, 2006/2007/2008 v 2010/2013/2014."
+fall_win_late_2010_13_14_smin_sim_share_pct,,,60.98774076363508,%,"25_29 fall window sensitivity (1.6.0): simulated as a share of observed (blank where either is not positive), the summer minimum, 2006/2007/2008 v 2010/2013/2014."
+fall_win_late_2010_13_14_smin_resid_const_m,,,0.2561744077675457,m,"25_29 fall window sensitivity (1.6.0): unexplained fall at the shoreline, the summer minimum, 2006/2007/2008 v 2010/2013/2014."
+fall_win_late_2010_13_14_smin_resid_slope_m_per_km,,,-0.14092873492830188,m/km,"25_29 fall window sensitivity (1.6.0): unexplained fall per km from the shore, the summer minimum, 2006/2007/2008 v 2010/2013/2014."
+fall_win_late_2010_13_14_smin_resid_slope_p,,,0.0003201862632306469,p,"25_29 fall window sensitivity (1.6.0): its p-value, the summer minimum, 2006/2007/2008 v 2010/2013/2014."
+fall_win_resid_const_min_m,,,0.17881199459399666,m,25_29 fall window sensitivity (1.6.0): smallest unexplained fall at the shoreline over all windows and both measures.
+fall_win_resid_const_max_m,,,0.472698114017609,m,25_29 fall window sensitivity (1.6.0): largest unexplained fall at the shoreline over all windows and both measures.
+fall_win_resid_slope_max_m_per_km,,,-0.11187454218504106,m/km,"25_29 fall window sensitivity (1.6.0): least steep decline of the unexplained fall per km, over all windows."
+fall_win_resid_slope_p_max,,,0.03182105844188865,p,25_29 fall window sensitivity (1.6.0): largest p of the distance slope over all windows and both measures.
+fall_ref_nw1_slope_mm_yr,NW1,,11.99373607426908,mm/yr,25_30 (1.6.0): own-model residual slope 2010-2026.
+fall_ref_nw1_others_mean_mm_yr,NW1,,5.945421436226183,mm/yr,25_30 (1.6.0): the other references' mean residual slope.
+fall_ref_nw1_others_min_mm_yr,NW1,,-0.6923659585852863,mm/yr,25_30 (1.6.0): the other references' lowest residual slope.
+fall_ref_nw1_coast_affected,NW1,,0.0,flag,25_30 (1.6.0): 1 = coast-affected by the REF_CHECK rule (P1 and P2).
+fall_ref_nw1_p1_below_every_other,NW1,,0.0,flag,25_30 (1.6.0): P1: slope below every other reference's.
+fall_ref_nw1_p2_excess_follows_retreat,NW1,,0.0,flag,25_30 (1.6.0): P2: most negative excess in the epoch of fastest local retreat.
+fall_ref_nw1_excess_2009_2017_mm_yr,NW1,2009-2017,3.9506501925815662,mm/yr,25_30 (1.6.0): slope less the other references mean.
+fall_ref_nw1_retreat_2009_2017_m_yr,NW1,2009-2017,3.268772001903188,m/yr,"25_30 (1.6.0): retreat at the nearest normals, + = landward."
+fall_ref_nw1_excess_2017_2021_mm_yr,NW1,2017-2021,-15.19095020780161,mm/yr,25_30 (1.6.0): slope less the other references mean.
+fall_ref_nw1_retreat_2017_2021_m_yr,NW1,2017-2021,0.7718624125584472,m/yr,"25_30 (1.6.0): retreat at the nearest normals, + = landward."
+fall_ref_nw1_excess_2021_2026_mm_yr,NW1,2021-2026,-13.983498639176702,mm/yr,25_30 (1.6.0): slope less the other references mean.
+fall_ref_nw1_retreat_2021_2026_m_yr,NW1,2021-2026,1.1635358036166557,m/yr,"25_30 (1.6.0): retreat at the nearest normals, + = landward."
+fall_ref_nw2_slope_mm_yr,NW2,,11.0338886788824,mm/yr,25_30 (1.6.0): own-model residual slope 2010-2026.
+fall_ref_nw2_others_mean_mm_yr,NW2,,6.137390915303519,mm/yr,25_30 (1.6.0): the other references' mean residual slope.
+fall_ref_nw2_others_min_mm_yr,NW2,,-0.6923659585852863,mm/yr,25_30 (1.6.0): the other references' lowest residual slope.
+fall_ref_nw2_coast_affected,NW2,,0.0,flag,25_30 (1.6.0): 1 = coast-affected by the REF_CHECK rule (P1 and P2).
+fall_ref_nw2_p1_below_every_other,NW2,,0.0,flag,25_30 (1.6.0): P1: slope below every other reference's.
+fall_ref_nw2_p2_excess_follows_retreat,NW2,,0.0,flag,25_30 (1.6.0): P2: most negative excess in the epoch of fastest local retreat.
+fall_ref_nw2_excess_2009_2017_mm_yr,NW2,2009-2017,-8.066395132723438,mm/yr,25_30 (1.6.0): slope less the other references mean.
+fall_ref_nw2_retreat_2009_2017_m_yr,NW2,2009-2017,3.268772001903188,m/yr,"25_30 (1.6.0): retreat at the nearest normals, + = landward."
+fall_ref_nw2_excess_2017_2021_mm_yr,NW2,2017-2021,-14.580896481175298,mm/yr,25_30 (1.6.0): slope less the other references mean.
+fall_ref_nw2_retreat_2017_2021_m_yr,NW2,2017-2021,0.7718624125584472,m/yr,"25_30 (1.6.0): retreat at the nearest normals, + = landward."
+fall_ref_nw2_excess_2021_2026_mm_yr,NW2,2021-2026,-21.00913557118848,mm/yr,25_30 (1.6.0): slope less the other references mean.
+fall_ref_nw2_retreat_2021_2026_m_yr,NW2,2021-2026,1.1635358036166557,m/yr,"25_30 (1.6.0): retreat at the nearest normals, + = landward."
+fall_ref_nw3_slope_mm_yr,NW3,,5.153036352594472,mm/yr,25_30 (1.6.0): own-model residual slope 2010-2026.
+fall_ref_nw3_others_mean_mm_yr,NW3,,7.313561380561104,mm/yr,25_30 (1.6.0): the other references' mean residual slope.
+fall_ref_nw3_others_min_mm_yr,NW3,,-0.6923659585852863,mm/yr,25_30 (1.6.0): the other references' lowest residual slope.
+fall_ref_nw3_coast_affected,NW3,,0.0,flag,25_30 (1.6.0): 1 = coast-affected by the REF_CHECK rule (P1 and P2).
+fall_ref_nw3_p1_below_every_other,NW3,,0.0,flag,25_30 (1.6.0): P1: slope below every other reference's.
+fall_ref_nw3_p2_excess_follows_retreat,NW3,,0.0,flag,25_30 (1.6.0): P2: most negative excess in the epoch of fastest local retreat.
+fall_ref_nw3_excess_2009_2017_mm_yr,NW3,2009-2017,-17.36628760096327,mm/yr,25_30 (1.6.0): slope less the other references mean.
+fall_ref_nw3_retreat_2009_2017_m_yr,NW3,2009-2017,1.9586063166013292,m/yr,"25_30 (1.6.0): retreat at the nearest normals, + = landward."
+fall_ref_nw3_excess_2017_2021_mm_yr,NW3,2017-2021,12.319167534316485,mm/yr,25_30 (1.6.0): slope less the other references mean.
+fall_ref_nw3_retreat_2017_2021_m_yr,NW3,2017-2021,1.5010588446625162,m/yr,"25_30 (1.6.0): retreat at the nearest normals, + = landward."
+fall_ref_nw3_excess_2021_2026_mm_yr,NW3,2021-2026,5.875700855083558,mm/yr,25_30 (1.6.0): slope less the other references mean.
+fall_ref_nw3_retreat_2021_2026_m_yr,NW3,2021-2026,5.15345704446789,m/yr,"25_30 (1.6.0): retreat at the nearest normals, + = landward."
+fall_ref_nw4_slope_mm_yr,NW4,,6.535786661796724,mm/yr,25_30 (1.6.0): own-model residual slope 2010-2026.
+fall_ref_nw4_others_mean_mm_yr,NW4,,7.037011318720654,mm/yr,25_30 (1.6.0): the other references' mean residual slope.
+fall_ref_nw4_others_min_mm_yr,NW4,,-0.6923659585852863,mm/yr,25_30 (1.6.0): the other references' lowest residual slope.
+fall_ref_nw4_coast_affected,NW4,,0.0,flag,25_30 (1.6.0): 1 = coast-affected by the REF_CHECK rule (P1 and P2).
+fall_ref_nw4_p1_below_every_other,NW4,,0.0,flag,25_30 (1.6.0): P1: slope below every other reference's.
+fall_ref_nw4_p2_excess_follows_retreat,NW4,,0.0,flag,25_30 (1.6.0): P2: most negative excess in the epoch of fastest local retreat.
+fall_ref_nw4_excess_2009_2017_mm_yr,NW4,2009-2017,12.607916283730807,mm/yr,25_30 (1.6.0): slope less the other references mean.
+fall_ref_nw4_retreat_2009_2017_m_yr,NW4,2009-2017,2.464900826815218,m/yr,"25_30 (1.6.0): retreat at the nearest normals, + = landward."
+fall_ref_nw4_excess_2017_2021_mm_yr,NW4,2017-2021,-0.45255892903826833,mm/yr,25_30 (1.6.0): slope less the other references mean.
+fall_ref_nw4_retreat_2017_2021_m_yr,NW4,2017-2021,2.6724802616607732,m/yr,"25_30 (1.6.0): retreat at the nearest normals, + = landward."
+fall_ref_nw4_excess_2021_2026_mm_yr,NW4,2021-2026,17.94653044628864,mm/yr,25_30 (1.6.0): slope less the other references mean.
+fall_ref_nw4_retreat_2021_2026_m_yr,NW4,2021-2026,5.631708461075031,m/yr,"25_30 (1.6.0): retreat at the nearest normals, + = landward."
+fall_ref_nw4b_slope_mm_yr,NW4B,,7.696761446442605,mm/yr,25_30 (1.6.0): own-model residual slope 2010-2026.
+fall_ref_nw4b_others_mean_mm_yr,NW4B,,6.804816361791478,mm/yr,25_30 (1.6.0): the other references' mean residual slope.
+fall_ref_nw4b_others_min_mm_yr,NW4B,,-0.6923659585852863,mm/yr,25_30 (1.6.0): the other references' lowest residual slope.
+fall_ref_nw4b_coast_affected,NW4B,,0.0,flag,25_30 (1.6.0): 1 = coast-affected by the REF_CHECK rule (P1 and P2).
+fall_ref_nw4b_p1_below_every_other,NW4B,,0.0,flag,25_30 (1.6.0): P1: slope below every other reference's.
+fall_ref_nw4b_p2_excess_follows_retreat,NW4B,,0.0,flag,25_30 (1.6.0): P2: most negative excess in the epoch of fastest local retreat.
+fall_ref_nw4b_excess_2009_2017_mm_yr,NW4B,2009-2017,15.187139248296665,mm/yr,25_30 (1.6.0): slope less the other references mean.
+fall_ref_nw4b_retreat_2009_2017_m_yr,NW4B,2009-2017,2.367612045500977,m/yr,"25_30 (1.6.0): retreat at the nearest normals, + = landward."
+fall_ref_nw4b_excess_2017_2021_mm_yr,NW4B,2017-2021,4.012005933417363,mm/yr,25_30 (1.6.0): slope less the other references mean.
+fall_ref_nw4b_retreat_2017_2021_m_yr,NW4B,2017-2021,2.5476693530409666,m/yr,"25_30 (1.6.0): retreat at the nearest normals, + = landward."
+fall_ref_nw4b_excess_2021_2026_mm_yr,NW4B,2021-2026,22.461129648415955,mm/yr,25_30 (1.6.0): slope less the other references mean.
+fall_ref_nw4b_retreat_2021_2026_m_yr,NW4B,2021-2026,5.942358019266315,m/yr,"25_30 (1.6.0): retreat at the nearest normals, + = landward."
+fall_ref_ceh11_slope_mm_yr,CEH11,,-0.6923659585852863,mm/yr,25_30 (1.6.0): own-model residual slope 2010-2026.
+fall_ref_ceh11_others_mean_mm_yr,CEH11,,8.482641842797056,mm/yr,25_30 (1.6.0): the other references' mean residual slope.
+fall_ref_ceh11_others_min_mm_yr,CEH11,,5.153036352594472,mm/yr,25_30 (1.6.0): the other references' lowest residual slope.
+fall_ref_ceh11_coast_affected,CEH11,,1.0,flag,25_30 (1.6.0): 1 = coast-affected by the REF_CHECK rule (P1 and P2).
+fall_ref_ceh11_p1_below_every_other,CEH11,,1.0,flag,25_30 (1.6.0): P1: slope below every other reference's.
+fall_ref_ceh11_p2_excess_follows_retreat,CEH11,,1.0,flag,25_30 (1.6.0): P2: most negative excess in the epoch of fastest local retreat.
+fall_ref_ceh11_excess_2009_2017_mm_yr,CEH11,2009-2017,-6.313022990922326,mm/yr,25_30 (1.6.0): slope less the other references mean.
+fall_ref_ceh11_retreat_2009_2017_m_yr,CEH11,2009-2017,-3.354527464510972,m/yr,"25_30 (1.6.0): retreat at the nearest normals, + = landward."
+fall_ref_ceh11_excess_2017_2021_mm_yr,CEH11,2017-2021,13.893232150281321,mm/yr,25_30 (1.6.0): slope less the other references mean.
+fall_ref_ceh11_retreat_2017_2021_m_yr,CEH11,2017-2021,6.4574231288696335,m/yr,"25_30 (1.6.0): retreat at the nearest normals, + = landward."
+fall_ref_ceh11_excess_2021_2026_mm_yr,CEH11,2021-2026,-11.290726739422958,mm/yr,25_30 (1.6.0): slope less the other references mean.
+fall_ref_ceh11_retreat_2021_2026_m_yr,CEH11,2021-2026,7.059177240301664,m/yr,"25_30 (1.6.0): retreat at the nearest normals, + = landward."
+fall_ref_n_coast_affected,,,1.0,wells,"25_30 (1.6.0): references coast-affected by the REF_CHECK rule, of 6."
+fall_src_null_dbic,,,0.0,BIC,25_31 (1.6.0): null everywhere at once: BIC less the null's (negative = better).
+fall_src_null_t0,,,2009.7243572342688,yr,25_31 (1.6.0): null everywhere at once: arrival at the source (decimal year).
+fall_src_null_w_yr,,,1.0800742609835532,yr,25_31 (1.6.0): null everywhere at once: width of the drop.
+fall_src_shore_dbic,,,6.219039137093205,BIC,25_31 (1.6.0): line shore: BIC less the null's (negative = better).
+fall_src_shore_t0,,,2009.7242432013827,yr,25_31 (1.6.0): line shore: arrival at the source (decimal year).
+fall_src_shore_w_yr,,,1.0800191736686875,yr,25_31 (1.6.0): line shore: width of the drop.
+fall_src_shore_D_km2_yr,,,52731724931.764656,km2/yr,25_31 (1.6.0): line shore: diffusivity of the arrival.
+fall_src_shore_delay_1km_yr,,,4.7409789898491345e-12,yr,25_31 (1.6.0): line shore: arrival delay 1 km from the source.
+fall_src_forest_edge_dbic,,,5.963066791436631,BIC,25_31 (1.6.0): line forest_edge: BIC less the null's (negative = better).
+fall_src_forest_edge_t0,,,2009.7014704473095,yr,25_31 (1.6.0): line forest_edge: arrival at the source (decimal year).
+fall_src_forest_edge_w_yr,,,1.0690498624224003,yr,25_31 (1.6.0): line forest_edge: width of the drop.
+fall_src_forest_edge_D_km2_yr,,,1.409008284800994,km2/yr,25_31 (1.6.0): line forest_edge: diffusivity of the arrival.
+fall_src_forest_edge_delay_1km_yr,,,0.1774297587152297,yr,25_31 (1.6.0): line forest_edge: arrival delay 1 km from the source.
+fall_src_felling_1998_dbic,,,5.742365958135679,BIC,25_31 (1.6.0): line felling_1998: BIC less the null's (negative = better).
+fall_src_felling_1998_t0,,,2009.6868248333396,yr,25_31 (1.6.0): line felling_1998: arrival at the source (decimal year).
+fall_src_felling_1998_w_yr,,,1.0622984777709483,yr,25_31 (1.6.0): line felling_1998: width of the drop.
+fall_src_felling_1998_D_km2_yr,,,1.546880411192956,km2/yr,25_31 (1.6.0): line felling_1998: diffusivity of the arrival.
+fall_src_felling_1998_delay_1km_yr,,,0.16161559626138114,yr,25_31 (1.6.0): line felling_1998: arrival delay 1 km from the source.
+fall_src_point_dbic,,,15.663675977070852,BIC,25_31 (1.6.0): point E241743 N363688: BIC less the null's (negative = better).
+fall_src_point_t0,,,2009.4346866072624,yr,25_31 (1.6.0): point E241743 N363688: arrival at the source (decimal year).
+fall_src_point_w_yr,,,1.0673265446891984,yr,25_31 (1.6.0): point E241743 N363688: width of the drop.
+fall_src_point_D_km2_yr,,,0.3977529931915333,km2/yr,25_31 (1.6.0): point E241743 N363688: diffusivity of the arrival.
+fall_src_point_delay_1km_yr,,,0.6285307823682811,yr,25_31 (1.6.0): point E241743 N363688: arrival delay 1 km from the source.
+fall_src_point_E,,,241743.0,m,"25_31 (1.6.0): best free point source, easting (OSGB36)."
+fall_src_point_N,,,363688.287,m,"25_31 (1.6.0): best free point source, northing (OSGB36)."
+fall_src_point_dist_forest_edge_m,,,316.11008418668007,m,25_31 (1.6.0): best point's distance from the plantation boundary.
+fall_src_point_in_forest,,,0.0,flag,25_31 (1.6.0): best point inside the plantation.
+fall_src_n_wells,,,25.0,wells,"25_31 (1.6.0): wells fitted (non-degenerate, enough months in the window)."
+fall_src_n_eff,,,502.22091906417546,obs,25_31 (1.6.0): effective observations (lag-1 rho 0.64).
+fall_src_n_supported,,,0.0,models,25_31 (1.6.0): sources beating the null by 10 BIC.
+fall_src_null_rho_amp_shore,,,-0.6276923076923077,rho,"25_31 (1.6.0): Spearman, the drained excess (null model) against distance from the shore."
+fall_src_null_rho_amp_shore_p,,,0.0007822870463966491,p,25_31 (1.6.0): its p-value.
+fall_src_null_rho_amp_forest_edge,,,-0.7115384615384615,rho,"25_31 (1.6.0): Spearman, the drained excess against dist_forest_edge_m."
+fall_src_null_rho_amp_forest_edge_p,,,6.660068916295338e-05,p,25_31 (1.6.0): its p-value.
+fall_src_null_rho_amp_felling_1998,,,-0.6697441939624672,rho,"25_31 (1.6.0): Spearman, the drained excess against dist_felling_1998_m."
+fall_src_null_rho_amp_felling_1998_p,,,0.0002502362146380814,p,25_31 (1.6.0): its p-value.
+fall_src_null_prho_amp_shore_given_forest_edge,,,-0.4280065085456123,rho,"25_31 (1.6.0): partial Spearman, the drained excess against distance from the shore, the forest edge held fixed."
+fall_src_null_prho_amp_shore_given_felling_1998,,,-0.302732030519784,rho,"25_31 (1.6.0): partial Spearman, the drained excess against distance from the shore, the felling 1998 held fixed."
+fall_src_null_prho_amp_forest_edge_given_shore,,,-0.5783948903368935,rho,"25_31 (1.6.0): partial Spearman, the drained excess against distance from the forest edge, the shore held fixed."
+fall_src_null_prho_amp_forest_edge_given_felling_1998,,,-0.41882371344735353,rho,"25_31 (1.6.0): partial Spearman, the drained excess against distance from the forest edge, the felling 1998 held fixed."
+fall_src_null_prho_amp_felling_1998_given_shore,,,-0.4164464177133466,rho,"25_31 (1.6.0): partial Spearman, the drained excess against distance from the felling 1998, the shore held fixed."
+fall_src_null_prho_amp_felling_1998_given_forest_edge,,,-0.2810598835629827,rho,"25_31 (1.6.0): partial Spearman, the drained excess against distance from the felling 1998, the forest edge held fixed."
+fall_recharge_post_n_forest,,,8.0,wells,"25_33 (1.6.0): forest wells, 2010-2014 against 2005-2009."
+fall_recharge_post_n_open,,,19.0,wells,"25_33 (1.6.0): open wells, 2010-2014 against 2005-2009."
+fall_recharge_post_med_forest,,,0.8678274973728484,ratio,"25_33 (1.6.0): median beta_1 ratio (after/before), forest, 2010-2014 against 2005-2009."
+fall_recharge_post_med_open,,,1.1506286428336898,ratio,"25_33 (1.6.0): median beta_1 ratio, open ground, 2010-2014 against 2005-2009."
+fall_recharge_post_share_forest_below_1,,,0.875,share,"25_33 (1.6.0): share of forest wells whose beta_1 fell, 2010-2014 against 2005-2009."
+fall_recharge_post_p,,,0.0022156909113430854,p,"25_33 (1.6.0): one-sided Mann-Whitney, forest log-ratios below the open, 2010-2014 against 2005-2009."
+fall_recharge_post_relative_loss,,,0.24588902170824267,share,"25_33 (1.6.0): recharge lost under the canopy relative to the open (1 - median ratio forest/open), 2010-2014 against 2005-2009."
+fall_recharge_late_n_forest,,,8.0,wells,"25_33 (1.6.0): forest wells, 2015-2017-11 against 2005-2009."
+fall_recharge_late_n_open,,,18.0,wells,"25_33 (1.6.0): open wells, 2015-2017-11 against 2005-2009."
+fall_recharge_late_med_forest,,,0.9228065875483802,ratio,"25_33 (1.6.0): median beta_1 ratio (after/before), forest, 2015-2017-11 against 2005-2009."
+fall_recharge_late_med_open,,,1.2215270046687703,ratio,"25_33 (1.6.0): median beta_1 ratio, open ground, 2015-2017-11 against 2005-2009."
+fall_recharge_late_share_forest_below_1,,,0.75,share,"25_33 (1.6.0): share of forest wells whose beta_1 fell, 2015-2017-11 against 2005-2009."
+fall_recharge_late_p,,,0.007906418524267494,p,"25_33 (1.6.0): one-sided Mann-Whitney, forest log-ratios below the open, 2015-2017-11 against 2005-2009."
+fall_recharge_late_relative_loss,,,0.2445483597620557,share,"25_33 (1.6.0): recharge lost under the canopy relative to the open (1 - median ratio forest/open), 2015-2017-11 against 2005-2009."
+fall_recharge_supported,,,1.0,flag,25_33 (1.6.0): 1 = the increased-interception reading holds by the RECHARGE rule (I1 and I2).
+fall_recharge_sustained,,,1.0,flag,25_33 (1.6.0): 1 = forest log-ratios still below the open's on the later window (I1 there).
 memcov_forest_free_common_cwb_delta_0_mm_yr,,,-33.23866509676923,mm/yr,"25_26 memory-covariate fit (1.45.0): forest_free, common_cwb, linear-capped: delta_0."
 memcov_forest_free_common_cwb_delta_0_se,,,3.55930944551982,mm/yr,"25_26 memory-covariate fit (1.45.0): forest_free, common_cwb, linear-capped: its standard error."
 memcov_forest_free_common_cwb_L_m,,,482.84691560801605,m,"25_26 memory-covariate fit (1.45.0): forest_free, common_cwb, linear-capped: reach L."

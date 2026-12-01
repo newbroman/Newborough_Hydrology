@@ -214,7 +214,7 @@
 | `fig_scraping_summer_minima.jpg` | Paper 2 | Figure 2 | CEH36 vs CEH4 paired summer minima |
 | `fig_summer_minima_violin.jpg` | Paper 2 | Figure 4 | Summer-minimum distributions by tier |
 
-## Outputs no exhibit renders (616)
+## Outputs no exhibit renders (618)
 
 *Not a fault on its own — most outputs are intermediates. Listed so that an output which SHOULD be on a page is visible when it is not.*
 
@@ -554,6 +554,8 @@
 - `25_31b_drawdown_source_grid.csv`
 - `25_31c_drawdown_source_wells.csv`
 - `25_32_drawdown_source.png`
+- `25_33_recharge_shift.csv`
+- `25_34_recharge_shift.png`
 - `25_report_numbers.csv`
 - `26_curreli_min_per_cluster.csv`
 - `26_curreli_min_per_well.csv`
@@ -616,5 +618,3 @@
 - `30_c4_report_numbers.csv`
 - `31_cluster_validation_panel.png`
 - `31_forest_borderline.csv`
-- `31_forest_confusion.csv`
-- `31_method_robustness_ari.csv`

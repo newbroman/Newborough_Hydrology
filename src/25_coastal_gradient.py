@@ -150,7 +150,7 @@ EPSG:27700. See data/COASTLINE_PROVENANCE.md.
 
 from __future__ import annotations
 
-__version__ = "1.50.0"  # 2026-11-30 (Martin: "Could it be increased interception"; "make it a pipeline test. The only things I can see is that the canopy started to close around those dates"): 25_33/25_34 the recharge shift (fdec.recharge_shift: beta_1 after the fall over before it, forest against open, rule RECHARGE_* fixed before the run). Was "1.49.0"  # 2026-11-30 (Martin: "start with CEH11 and the source fit"): 25_30 reference check (fdec.reference_check: is each inland reference coast-affected?); 25_31/25_31b/25_31c/25_32 the 2009 drawdown as a diffusive arrival from the shore, the plantation edge, the 1998 fellings or a free point, against one drop everywhere at once (fdec.source_fit). Was "1.48.0"  # 2026-11-30 (D-354, Martin: "yes move to the 2010 window"): the headline coastal fits (full, forest-free, C3-only, canopy-controlled) and everything built on them - delete-one-well errors, covariate range, seasonality, cluster partition, distance bands - start at COASTAL_FIT_START (= RECORD_FIT_START, D-347). The window sweep, rolling windows, before/after-2011 split and step tests keep the whole record (their subject is the window or the step). Was "1.47.0"  # 2026-11-30 (Martin: "Could we shorten the comparison window to only where all wells have water in them during the summer"): the fall window sensitivity, 25_29 (utils/fall_decomposition 1.4.0 window_sensitivity; keys fall_win_*, fall_dry_summer_wells_*, fall_smin_n_dry_*). Additive. Was "1.46.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall decomposition (25_23/25_24, utils/fall_decomposition 1.2.0) is on the mean spring level; distance_band_decomposition takes a metric, and the spring band table is written beside the summer one (25_17c; keys band_spring_*). The summer tables and keys are unchanged. Was "1.45.0"  # 2026-11-30 (Martin: "Add every number marked into the pipeline"; the replacement Paper C): the 2009 fall decomposed by each well's own Model B run forward from its first reading (utils/fall_decomposition.py): 25_23 per well, 25_24 by distance band, 25_25 the monthly residual and its near-minus-far series (Script 40 reads it), 25_26 the headline panel fit with a per-well memory covariate; report keys fall_* and memcov_*. Was "1.44.0"  # 2026-11-29 (Martin: Paper 2's coastal section, "we need to do option A and option B"): the cluster partition is also written on the D-347 window (25_03_cluster_partition_from_2010.csv and the spring twin): the forest-free headline refitted, and the per-well and balanced-mean trends recomputed, from RECORD_FIT_START; the 2005-2025 partition is unchanged. Additive. Was "1.43.0"  # 2026-11-27 (D-348; Martin: "report 'not estimable'"): a partition row needs PARTITION_MIN_WELLS = 3 panel wells; C3f has two (NW9, NW11: four of its six wells are in the BACI clearfell zone) and is written not estimable. Was "1.42.0"  # 2026-11-27 (D-348): cluster partition rows (25_03 and the record-length table) and the C3-only fit from cluster-level wells (boundary and set-aside reference wells out); per-well panels keep every well; C5 rows annotated as C3f. Was "1.41.1"  # Hollingham (2026) — 2026-11-26 (D-347 (5)): the before/after-step fits keep the
+__version__ = "1.51.0"  # 2026-12-01 (Martin: "the interception graphs don't look that much different between periods.... They need to be averaged"): 25_34 leads with the group averages (geometric mean ratio, 95% bootstrap over wells, forest over open), the wells behind them in panel (b). Was "1.50.0"  # 2026-11-30 (Martin: "Could it be increased interception"; "make it a pipeline test. The only things I can see is that the canopy started to close around those dates"): 25_33/25_34 the recharge shift (fdec.recharge_shift: beta_1 after the fall over before it, forest against open, rule RECHARGE_* fixed before the run). Was "1.49.0"  # 2026-11-30 (Martin: "start with CEH11 and the source fit"): 25_30 reference check (fdec.reference_check: is each inland reference coast-affected?); 25_31/25_31b/25_31c/25_32 the 2009 drawdown as a diffusive arrival from the shore, the plantation edge, the 1998 fellings or a free point, against one drop everywhere at once (fdec.source_fit). Was "1.48.0"  # 2026-11-30 (D-354, Martin: "yes move to the 2010 window"): the headline coastal fits (full, forest-free, C3-only, canopy-controlled) and everything built on them - delete-one-well errors, covariate range, seasonality, cluster partition, distance bands - start at COASTAL_FIT_START (= RECORD_FIT_START, D-347). The window sweep, rolling windows, before/after-2011 split and step tests keep the whole record (their subject is the window or the step). Was "1.47.0"  # 2026-11-30 (Martin: "Could we shorten the comparison window to only where all wells have water in them during the summer"): the fall window sensitivity, 25_29 (utils/fall_decomposition 1.4.0 window_sensitivity; keys fall_win_*, fall_dry_summer_wells_*, fall_smin_n_dry_*). Additive. Was "1.46.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall decomposition (25_23/25_24, utils/fall_decomposition 1.2.0) is on the mean spring level; distance_band_decomposition takes a metric, and the spring band table is written beside the summer one (25_17c; keys band_spring_*). The summer tables and keys are unchanged. Was "1.45.0"  # 2026-11-30 (Martin: "Add every number marked into the pipeline"; the replacement Paper C): the 2009 fall decomposed by each well's own Model B run forward from its first reading (utils/fall_decomposition.py): 25_23 per well, 25_24 by distance band, 25_25 the monthly residual and its near-minus-far series (Script 40 reads it), 25_26 the headline panel fit with a per-well memory covariate; report keys fall_* and memcov_*. Was "1.44.0"  # 2026-11-29 (Martin: Paper 2's coastal section, "we need to do option A and option B"): the cluster partition is also written on the D-347 window (25_03_cluster_partition_from_2010.csv and the spring twin): the forest-free headline refitted, and the per-well and balanced-mean trends recomputed, from RECORD_FIT_START; the 2005-2025 partition is unchanged. Additive. Was "1.43.0"  # 2026-11-27 (D-348; Martin: "report 'not estimable'"): a partition row needs PARTITION_MIN_WELLS = 3 panel wells; C3f has two (NW9, NW11: four of its six wells are in the BACI clearfell zone) and is written not estimable. Was "1.42.0"  # 2026-11-27 (D-348): cluster partition rows (25_03 and the record-length table) and the C3-only fit from cluster-level wells (boundary and set-aside reference wells out); per-well panels keep every well; C5 rows annotated as C3f. Was "1.41.1"  # Hollingham (2026) — 2026-11-26 (D-347 (5)): the before/after-step fits keep the
 #   whole record (start=None); their subject is the 2009 step. Nothing else changes.
 # 1.41.0  # Hollingham (2026) - 2026-11-25 (later; Martin, Paper C). (1) THE RIDGE BUFFER ("We do have a
 #   ridge outline - it's the 20 m contour. Use 200 m from the 20 m contour"): ridge_distances() takes the bedrock ridge as
@@ -5335,22 +5335,39 @@ def scrape_free_after_split(long_ff: pd.DataFrame, long_od_ff: pd.DataFrame, cwb
 
 
 def plot_recharge_shift(R: pd.DataFrame, fig_path) -> None:
-    """1.50.0 (Martin: "Could it be increased interception"). The recharge coefficient beta_1 after the fall over
-    before it, per well with its 95% interval, forest and open, against distance from the plantation edge."""
-    fig, ax = plt.subplots(1, 2, figsize=(12, 4.8))
-    for tag, a, title in (("post", ax[0], "2010-2014 against 2005-mid 2009"), ("late", ax[1], "2015-Nov 2017 against 2005-mid 2009")):
-        if f"ratio_{tag}" not in R:
+    """1.51.0 (Martin: "They need to be averaged"). (a) The group averages: each group's geometric mean of the beta_1
+    ratio (after the fall over before it) with its 95% bootstrap interval over wells, for both later windows, and the
+    forest over the open; (b) the wells behind them against distance from the plantation edge, 2010-2014."""
+    V = R.attrs.get("groups", {})
+    fig, ax = plt.subplots(1, 2, figsize=(12.5, 4.9), gridspec_kw={"width_ratios": [1, 1.3]})
+    labels = {"post": "2010-2014", "late": "2015-Nov 2017"}
+    for i, tag in enumerate(("post", "late")):
+        g = V.get(tag)
+        if not g:
             continue
-        U = R.dropna(subset=[f"ratio_{tag}"])
-        for forest, col, lab in ((True, "darkgreen", "inside the plantation"), (False, "goldenrod", "open ground")):
-            V = U[U["in_forest"] == forest]
-            x = V["dist_forest_edge_m"] * (-1 if forest else 1)
-            a.errorbar(x, V[f"ratio_{tag}"], yerr=[V[f"ratio_{tag}"] - V[f"ratio_{tag}_lo"], V[f"ratio_{tag}_hi"] - V[f"ratio_{tag}"]],
-                       fmt="o", color=col, ecolor=col, alpha=0.8, capsize=2, label=lab)
-        a.axhline(1, color="k", lw=0.8); a.axvline(0, color="grey", lw=0.8, ls="--")
-        a.set_yscale("log"); a.set_xlabel("Distance from the plantation edge (m; negative = inside)")
-        a.set_ylabel("beta_1 after / before (log scale)"); a.set_title(title, fontsize=9); a.legend(fontsize=8); a.grid(alpha=0.3)
-    fig.suptitle("Recharge per unit of rain after the 2009 fall, relative to before it", fontsize=10)
+        for k, (key, col, lab) in enumerate((("forest", "darkgreen", "inside the plantation"), ("open", "goldenrod", "open ground"))):
+            x = i + (k - 0.5) * 0.28
+            m, lo, hi = g[f"gmean_{key}"], g[f"gmean_{key}_lo"], g[f"gmean_{key}_hi"]
+            ax[0].errorbar(x, m, yerr=[[m - lo], [hi - m]], fmt="o", ms=9, color=col, capsize=5, lw=2,
+                           label=lab if i == 0 else None)
+            ax[0].annotate(f"{m:.2f}", (x, hi), textcoords="offset points", xytext=(0, 4), ha="center", fontsize=8)
+        ax[0].text(i, ax[0].get_ylim()[0] if False else 0.66, f"forest/open {g['forest_over_open']:.2f}\n"
+                   f"({g['forest_over_open_lo']:.2f}-{g['forest_over_open_hi']:.2f}); p {g['p']:.3f}",
+                   ha="center", fontsize=8)
+    ax[0].axhline(1, color="k", lw=0.8)
+    ax[0].set_xticks([0, 1]); ax[0].set_xticklabels([f"{labels['post']}\nagainst 2005-mid 2009", f"{labels['late']}\nagainst 2005-mid 2009"])
+    ax[0].set_ylim(0.6, 1.6); ax[0].set_ylabel("beta_1 after / before (geometric mean, 95% interval)")
+    ax[0].set_title("(a) Recharge per unit of rain after the fall, by group", fontsize=9)
+    ax[0].legend(fontsize=8, loc="upper left"); ax[0].grid(alpha=0.3, axis="y")
+    U = R.dropna(subset=["ratio_post"])
+    for forest, col in ((True, "darkgreen"), (False, "goldenrod")):
+        Vw = U[U["in_forest"] == forest]
+        x = Vw["dist_forest_edge_m"] * (-1 if forest else 1)
+        ax[1].errorbar(x, Vw["ratio_post"], yerr=[Vw["ratio_post"] - Vw["ratio_post_lo"], Vw["ratio_post_hi"] - Vw["ratio_post"]],
+                       fmt="o", color=col, ecolor=col, alpha=0.6, capsize=2)
+    ax[1].axhline(1, color="k", lw=0.8); ax[1].axvline(0, color="grey", lw=0.8, ls="--"); ax[1].set_yscale("log")
+    ax[1].set_xlabel("Distance from the plantation edge (m; negative = inside)"); ax[1].set_ylabel("beta_1 after / before, per well")
+    ax[1].set_title("(b) The wells behind (a), 2010-2014, each with its own 95% interval", fontsize=9); ax[1].grid(alpha=0.3)
     fig.tight_layout(); fig.savefig(fig_path, dpi=200); plt.close(fig)
 
 

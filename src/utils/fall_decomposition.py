@@ -27,7 +27,7 @@ Hollingham (2026) — 1.0.0 — 2026-11-30 (Paper C replacement; chat '2009 fall
 """
 from __future__ import annotations
 
-__version__ = "1.6.0"  # 2026-11-30 (Martin: "Could it be increased interception"; "make it a pipeline test"): recharge_shift() - beta_1 before and after the fall per well, forest against open, by the RECHARGE_* rule (25_33, 25_34; keys fall_recharge_*). Was "1.5.0"  # 2026-11-30 (Martin: "use ceh11. I think we can test if it's coast affected"; "we aren't fitting a theis curve to the coastal draw down ... if we find the source of this drawdown"): reference_check() - each inland reference against the others per coastline epoch (25_30, keys fall_ref_*); source_fit() - the 2009 drawdown as a diffusive arrival from the shore, the plantation edge, the 1998 fellings or a free point, against one drop everywhere at once (25_31/25_32, keys fall_src_*). Was "1.4.0"  # 2026-11-30 (Martin: "shorten the comparison window to only where all wells have water in them during the summer"): window_sensitivity() - the fall on FALL_SENSITIVITY_WINDOWS and on the derived all-wet windows, both measures (25_29; keys fall_win_*), and the dry-summer counts per year (fall_dry_summer_wells_*). Was "1.3.0"  # 2026-11-30 (Martin: "I think we need to present both, which is more honest"): the fall on the mean spring level (fall_*) AND on the summer minimum (fall_smin_*), each on its own complete wells; the excess, timing and shore tests are unchanged. Was "1.2.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall and its simulation are on the mean spring level, observed springs 3-of-3, the free run read on the same years. Was "1.1.0"  # 2026-11-30: local_shore() - the early excess against the behaviour of the nearest shore (Script 40 normals). Was "1.0.0"
+__version__ = "1.7.0"  # 2026-12-01 (Martin: "They need to be averaged"): recharge_shift() adds each group's geometric mean ratio and forest/open with 95% bootstrap intervals over wells (keys fall_recharge_*_gmean_*, *_forest_over_open*). Was "1.6.0"  # 2026-11-30 (Martin: "Could it be increased interception"; "make it a pipeline test"): recharge_shift() - beta_1 before and after the fall per well, forest against open, by the RECHARGE_* rule (25_33, 25_34; keys fall_recharge_*). Was "1.5.0"  # 2026-11-30 (Martin: "use ceh11. I think we can test if it's coast affected"; "we aren't fitting a theis curve to the coastal draw down ... if we find the source of this drawdown"): reference_check() - each inland reference against the others per coastline epoch (25_30, keys fall_ref_*); source_fit() - the 2009 drawdown as a diffusive arrival from the shore, the plantation edge, the 1998 fellings or a free point, against one drop everywhere at once (25_31/25_32, keys fall_src_*). Was "1.4.0"  # 2026-11-30 (Martin: "shorten the comparison window to only where all wells have water in them during the summer"): window_sensitivity() - the fall on FALL_SENSITIVITY_WINDOWS and on the derived all-wet windows, both measures (25_29; keys fall_win_*), and the dry-summer counts per year (fall_dry_summer_wells_*). Was "1.3.0"  # 2026-11-30 (Martin: "I think we need to present both, which is more honest"): the fall on the mean spring level (fall_*) AND on the summer minimum (fall_smin_*), each on its own complete wells; the excess, timing and shore tests are unchanged. Was "1.2.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall and its simulation are on the mean spring level, observed springs 3-of-3, the free run read on the same years. Was "1.1.0"  # 2026-11-30: local_shore() - the early excess against the behaviour of the nearest shore (Script 40 normals). Was "1.0.0"
 
 import numpy as np
 import pandas as pd
@@ -49,7 +49,7 @@ from utils.config import (DRAINAGE_DATUM, HEADLINE_LAG, LCSC_DATA_LIMIT, RECORD_
                           SOURCE_WINDOW, SOURCE_MIN_MONTHS, SOURCE_GRID_M, SOURCE_GRID_PAD_M, SOURCE_T0_START,
                           SOURCE_W_START_YR, SOURCE_D_START_KM2_YR, SOURCE_BIC_STRONG,
                           RECHARGE_PRE, RECHARGE_POST, RECHARGE_POST_LATE, RECHARGE_MIN_N, RECHARGE_ALPHA,
-                          RECHARGE_MIN_SHARE_BELOW)
+                          RECHARGE_MIN_SHARE_BELOW, RECHARGE_BOOT, RECHARGE_SEED)
 
 
 def _monthly(df: pd.DataFrame) -> pd.DataFrame:
@@ -801,7 +801,18 @@ def recharge_shift(T: pd.DataFrame, dist: pd.DataFrame) -> tuple[list[dict], pd.
         U = R.dropna(subset=[f"ratio_{tag}"])
         f_, o_ = U[U["in_forest"]][f"ratio_{tag}"], U[~U["in_forest"]][f"ratio_{tag}"]
         p = mannwhitneyu(np.log(f_), np.log(o_), alternative="less").pvalue if len(f_) and len(o_) else np.nan
-        V[tag] = {"n_forest": len(f_), "n_open": len(o_), "med_forest": float(f_.median()), "med_open": float(o_.median()),
+        rng = np.random.default_rng(RECHARGE_SEED)
+        lf, lo_ = np.log(f_.values), np.log(o_.values)
+        bf = np.array([rng.choice(lf, len(lf)).mean() for _ in range(RECHARGE_BOOT)])
+        bo = np.array([rng.choice(lo_, len(lo_)).mean() for _ in range(RECHARGE_BOOT)])
+        gm = {"gmean_forest": np.exp(lf.mean()), "gmean_forest_lo": np.exp(np.percentile(bf, 2.5)),
+              "gmean_forest_hi": np.exp(np.percentile(bf, 97.5)), "gmean_open": np.exp(lo_.mean()),
+              "gmean_open_lo": np.exp(np.percentile(bo, 2.5)), "gmean_open_hi": np.exp(np.percentile(bo, 97.5)),
+              "forest_over_open": np.exp(lf.mean() - lo_.mean()),
+              "forest_over_open_lo": np.exp(np.percentile(bf - bo, 2.5)),
+              "forest_over_open_hi": np.exp(np.percentile(bf - bo, 97.5))}
+        V[tag] = {**{k: float(v) for k, v in gm.items()},
+                  "n_forest": len(f_), "n_open": len(o_), "med_forest": float(f_.median()), "med_open": float(o_.median()),
                   "share_forest_below_1": float((f_ < 1).mean()) if len(f_) else np.nan, "p": float(p),
                   "relative_loss": float(1 - np.exp(np.log(f_).median() - np.log(o_).median()))}
         for k, unit, note in (("n_forest", "wells", "forest wells"), ("n_open", "wells", "open wells"),
@@ -809,11 +820,21 @@ def recharge_shift(T: pd.DataFrame, dist: pd.DataFrame) -> tuple[list[dict], pd.
                               ("med_open", "ratio", "median beta_1 ratio, open ground"),
                               ("share_forest_below_1", "share", "share of forest wells whose beta_1 fell"),
                               ("p", "p", "one-sided Mann-Whitney, forest log-ratios below the open"),
-                              ("relative_loss", "share", "recharge lost under the canopy relative to the open (1 - median ratio forest/open)")):
+                              ("relative_loss", "share", "recharge lost under the canopy relative to the open (1 - median ratio forest/open)"),
+                              ("gmean_forest", "ratio", "geometric mean beta_1 ratio, forest"),
+                              ("gmean_forest_lo", "ratio", "its 95% bootstrap interval over wells, lower"),
+                              ("gmean_forest_hi", "ratio", "its 95% bootstrap interval over wells, upper"),
+                              ("gmean_open", "ratio", "geometric mean beta_1 ratio, open ground"),
+                              ("gmean_open_lo", "ratio", "its 95% bootstrap interval over wells, lower"),
+                              ("gmean_open_hi", "ratio", "its 95% bootstrap interval over wells, upper"),
+                              ("forest_over_open", "ratio", "forest geometric mean over the open's"),
+                              ("forest_over_open_lo", "ratio", "its 95% bootstrap interval, lower"),
+                              ("forest_over_open_hi", "ratio", "its 95% bootstrap interval, upper")):
             add(f"{tag}_{k}", V[tag][k], unit, f"{note}, {lab} against 2005-{RECHARGE_PRE[1][:4]}")
     i1 = V.get("post", {}).get("p", 1) < RECHARGE_ALPHA
     i2 = V.get("post", {}).get("med_forest", 2) < 1 and V.get("post", {}).get("share_forest_below_1", 0) >= RECHARGE_MIN_SHARE_BELOW
     add("supported", float(i1 and i2), "flag", "1 = the increased-interception reading holds by the RECHARGE rule (I1 and I2)")
     add("sustained", float(V.get("late", {}).get("p", 1) < RECHARGE_ALPHA), "flag",
         "1 = forest log-ratios still below the open's on the later window (I1 there)")
+    R.attrs["groups"] = V
     return rows, R

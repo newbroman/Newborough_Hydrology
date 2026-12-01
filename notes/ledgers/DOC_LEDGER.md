@@ -33,4 +33,4 @@
 
 > `report.pdf` is deliberately **absent** from `PDF_MANIFEST.txt` and from this ledger: it is built from the `report.odm` master via `tools/export_master_pdf.py`, not `build_pdfs.sh`. See the project working rules.
 
-*Generated 2026-11-30 by `tools/build_doc_ledger.py` v1.2.0.*
+*Generated 2026-12-01 by `tools/build_doc_ledger.py` v1.2.0.*

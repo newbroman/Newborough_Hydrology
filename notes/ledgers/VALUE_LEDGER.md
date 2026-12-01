@@ -1452,7 +1452,6 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | c4_perwell_sig_fullrecord |  |  | `30_c4_report_numbers.csv` | 1 |  | Newborough_Methods_Supplement, Supplementary_Material | ok |
 | c4_perwell_sig_fullrecord_model_a |  |  | `30_c4_report_numbers.csv` | 7 |  | Supplementary_Material | ok |
 | c4_vif |  |  | `30_c4_report_numbers.csv` | 1.10577 |  | report9 | ok |
-| c_far_well_basis_ci_lo_mm_yr |  |  | `25_report_numbers.csv` | 5.52047 |  | Newborough_Methods_Supplement | ok |
 | c_far_well_basis_se_mm_yr |  |  | `25_report_numbers.csv` | 0.656829 |  | report9 | ok |
 | canonical / C4 (Main Forest) · amplification_mean |  |  | `33_cluster_summary.csv` | 1.66281 |  | Newborough_Methods_Supplement, academic_Summary, crynodeb_academaidd, report, report10, report12, report9 | ok |
 | canonical / C4 (Main Forest) · dry_m_mean |  |  | `33_cluster_summary.csv` | -1.6741 |  | report9 | ok |

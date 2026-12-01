@@ -27,7 +27,7 @@ Hollingham (2026) — 1.0.0 — 2026-11-30 (Paper C replacement; chat '2009 fall
 """
 from __future__ import annotations
 
-__version__ = "1.5.0"  # 2026-11-30 (Martin: "use ceh11. I think we can test if it's coast affected"; "we aren't fitting a theis curve to the coastal draw down ... if we find the source of this drawdown"): reference_check() - each inland reference against the others per coastline epoch (25_30, keys fall_ref_*); source_fit() - the 2009 drawdown as a diffusive arrival from the shore, the plantation edge, the 1998 fellings or a free point, against one drop everywhere at once (25_31/25_32, keys fall_src_*). Was "1.4.0"  # 2026-11-30 (Martin: "shorten the comparison window to only where all wells have water in them during the summer"): window_sensitivity() - the fall on FALL_SENSITIVITY_WINDOWS and on the derived all-wet windows, both measures (25_29; keys fall_win_*), and the dry-summer counts per year (fall_dry_summer_wells_*). Was "1.3.0"  # 2026-11-30 (Martin: "I think we need to present both, which is more honest"): the fall on the mean spring level (fall_*) AND on the summer minimum (fall_smin_*), each on its own complete wells; the excess, timing and shore tests are unchanged. Was "1.2.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall and its simulation are on the mean spring level, observed springs 3-of-3, the free run read on the same years. Was "1.1.0"  # 2026-11-30: local_shore() - the early excess against the behaviour of the nearest shore (Script 40 normals). Was "1.0.0"
+__version__ = "1.6.0"  # 2026-11-30 (Martin: "Could it be increased interception"; "make it a pipeline test"): recharge_shift() - beta_1 before and after the fall per well, forest against open, by the RECHARGE_* rule (25_33, 25_34; keys fall_recharge_*). Was "1.5.0"  # 2026-11-30 (Martin: "use ceh11. I think we can test if it's coast affected"; "we aren't fitting a theis curve to the coastal draw down ... if we find the source of this drawdown"): reference_check() - each inland reference against the others per coastline epoch (25_30, keys fall_ref_*); source_fit() - the 2009 drawdown as a diffusive arrival from the shore, the plantation edge, the 1998 fellings or a free point, against one drop everywhere at once (25_31/25_32, keys fall_src_*). Was "1.4.0"  # 2026-11-30 (Martin: "shorten the comparison window to only where all wells have water in them during the summer"): window_sensitivity() - the fall on FALL_SENSITIVITY_WINDOWS and on the derived all-wet windows, both measures (25_29; keys fall_win_*), and the dry-summer counts per year (fall_dry_summer_wells_*). Was "1.3.0"  # 2026-11-30 (Martin: "I think we need to present both, which is more honest"): the fall on the mean spring level (fall_*) AND on the summer minimum (fall_smin_*), each on its own complete wells; the excess, timing and shore tests are unchanged. Was "1.2.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall and its simulation are on the mean spring level, observed springs 3-of-3, the free run read on the same years. Was "1.1.0"  # 2026-11-30: local_shore() - the early excess against the behaviour of the nearest shore (Script 40 normals). Was "1.0.0"
 
 import numpy as np
 import pandas as pd
@@ -47,7 +47,9 @@ from utils.config import (DRAINAGE_DATUM, HEADLINE_LAG, LCSC_DATA_LIMIT, RECORD_
                           FALL_WET_SEARCH_LATE, FALL_DRY_COUNT_YEARS, FALL_WIN_MIN_EARLY, FALL_WIN_MIN_LATE,
                           FALL_NEAREST_NORMALS, REF_CHECK_SPAN, REF_CHECK_EPOCHS, REF_CHECK_MIN_MONTHS,
                           SOURCE_WINDOW, SOURCE_MIN_MONTHS, SOURCE_GRID_M, SOURCE_GRID_PAD_M, SOURCE_T0_START,
-                          SOURCE_W_START_YR, SOURCE_D_START_KM2_YR, SOURCE_BIC_STRONG)
+                          SOURCE_W_START_YR, SOURCE_D_START_KM2_YR, SOURCE_BIC_STRONG,
+                          RECHARGE_PRE, RECHARGE_POST, RECHARGE_POST_LATE, RECHARGE_MIN_N, RECHARGE_ALPHA,
+                          RECHARGE_MIN_SHARE_BELOW)
 
 
 def _monthly(df: pd.DataFrame) -> pd.DataFrame:
@@ -745,3 +747,73 @@ def source_fit(T: pd.DataFrame, R: pd.DataFrame, dist: pd.DataFrame) -> tuple[li
                 add(f"null_prho_amp_{a}_given_{b}", _partial(W["A_null_m"], cand[a], cand[b]), "rho",
                     f"partial Spearman, the drained excess against distance from the {a.replace('_', ' ')}, the {b.replace('_', ' ')} held fixed")
     return rows, M, Gd, W
+
+
+# ── 1.6.0: did the recharge under the canopy fall after 2009? (Martin, 2026-11-30: "Could it be increased
+#    interception"; "the canopy started to close around those dates") ─────────────────────────────────────────────
+def _fit_window(s: pd.Series, C: pd.DataFrame, w: str, a, b):
+    from utils.model_utils import fit_ssm
+    db = dry_bounds(w)
+    db = None if db is None or db.empty else db
+    x = s.loc[a:b] if a else s.loc[:b]
+    try:
+        r = fit_ssm(x, C, intercept=True, start=None, lag=HEADLINE_LAG, window=None, min_obs=RECHARGE_MIN_N, dry_bound=db)
+    except Exception:
+        return None
+    return r if r is not None and r.get("n", 0) >= RECHARGE_MIN_N and r["beta_1_recharge"] > 0 else None
+
+
+def recharge_shift(T: pd.DataFrame, dist: pd.DataFrame) -> tuple[list[dict], pd.DataFrame]:
+    """beta_1 post over pre per well, forest against open, by the rule in config (RECHARGE_*)."""
+    from scipy.stats import mannwhitneyu
+    W, C = wells_frame(), climate_frame()
+    wells = [w for w in T.index if w in W.columns and w in dist.index]
+    G = _geom_distances(dist, wells).astype({"dist_forest_edge_m": float, "dist_felling_1998_m": float, "in_forest": bool})
+    out = []
+    for w in wells:
+        pre = _fit_window(W[w], C, w, *RECHARGE_PRE)
+        if pre is None:
+            continue
+        rec = {"well": w, "in_forest": bool(G.at[w, "in_forest"]), "dist_forest_edge_m": float(G.at[w, "dist_forest_edge_m"]),
+               "dist_coast_m": float(dist.at[w, "dist_coast_m"]), "n_pre": pre["n"],
+               "beta_1_pre": pre["beta_1_recharge"], "beta_1_pre_se": pre["se_beta_1"],
+               "beta_2_pre": pre["beta_2_atmospheric_draw"]}
+        for tag, win in (("post", RECHARGE_POST), ("late", RECHARGE_POST_LATE)):
+            po = _fit_window(W[w], C, w, *win)
+            if po is None:
+                continue
+            lr = np.log(po["beta_1_recharge"] / pre["beta_1_recharge"])
+            se = np.sqrt((pre["se_beta_1"] / pre["beta_1_recharge"]) ** 2 + (po["se_beta_1"] / po["beta_1_recharge"]) ** 2)
+            rec.update({f"n_{tag}": po["n"], f"beta_1_{tag}": po["beta_1_recharge"], f"beta_1_{tag}_se": po["se_beta_1"],
+                        f"beta_2_{tag}": po["beta_2_atmospheric_draw"],
+                        f"ratio_{tag}": float(np.exp(lr)), f"ratio_{tag}_lo": float(np.exp(lr - 1.96 * se)),
+                        f"ratio_{tag}_hi": float(np.exp(lr + 1.96 * se))})
+        out.append(rec)
+    R = pd.DataFrame(out)
+    rows = []
+    def add(key, v, unit, note):
+        rows.append({"Parameter": f"fall_recharge_{key}", "Well": "", "Era": "", "Value": float(v), "Unit": unit,
+                     "Note": f"25_33 ({__version__}): {note}."})
+    V = {}
+    for tag, lab in (("post", f"{RECHARGE_POST[0][:4]}-{RECHARGE_POST[1][:4]}"), ("late", f"{RECHARGE_POST_LATE[0][:4]}-{RECHARGE_POST_LATE[1][:7]}")):
+        if f"ratio_{tag}" not in R:
+            continue
+        U = R.dropna(subset=[f"ratio_{tag}"])
+        f_, o_ = U[U["in_forest"]][f"ratio_{tag}"], U[~U["in_forest"]][f"ratio_{tag}"]
+        p = mannwhitneyu(np.log(f_), np.log(o_), alternative="less").pvalue if len(f_) and len(o_) else np.nan
+        V[tag] = {"n_forest": len(f_), "n_open": len(o_), "med_forest": float(f_.median()), "med_open": float(o_.median()),
+                  "share_forest_below_1": float((f_ < 1).mean()) if len(f_) else np.nan, "p": float(p),
+                  "relative_loss": float(1 - np.exp(np.log(f_).median() - np.log(o_).median()))}
+        for k, unit, note in (("n_forest", "wells", "forest wells"), ("n_open", "wells", "open wells"),
+                              ("med_forest", "ratio", "median beta_1 ratio (after/before), forest"),
+                              ("med_open", "ratio", "median beta_1 ratio, open ground"),
+                              ("share_forest_below_1", "share", "share of forest wells whose beta_1 fell"),
+                              ("p", "p", "one-sided Mann-Whitney, forest log-ratios below the open"),
+                              ("relative_loss", "share", "recharge lost under the canopy relative to the open (1 - median ratio forest/open)")):
+            add(f"{tag}_{k}", V[tag][k], unit, f"{note}, {lab} against 2005-{RECHARGE_PRE[1][:4]}")
+    i1 = V.get("post", {}).get("p", 1) < RECHARGE_ALPHA
+    i2 = V.get("post", {}).get("med_forest", 2) < 1 and V.get("post", {}).get("share_forest_below_1", 0) >= RECHARGE_MIN_SHARE_BELOW
+    add("supported", float(i1 and i2), "flag", "1 = the increased-interception reading holds by the RECHARGE rule (I1 and I2)")
+    add("sustained", float(V.get("late", {}).get("p", 1) < RECHARGE_ALPHA), "flag",
+        "1 = forest log-ratios still below the open's on the later window (I1 there)")
+    return rows, R

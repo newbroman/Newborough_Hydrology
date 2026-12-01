@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/academic_summaries/academic_Summary_v1_45.odt — do not edit. source-sha256=6d712f0853dad3b5 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/academic_summaries/academic_Summary_v1_46.odt — do not edit. source-sha256=919646d12b8e7fe0 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Newborough Warren Groundwater Study
@@ -23,14 +23,14 @@ Aquifer characterisation
 
 The k=5 partition yields five zones with distinct SSM coefficient profiles (Table 1). The two forest zones carry the lowest recharge sensitivity, consistent with pine interception. The Main Forest (C4) has an elevated atmospheric draw, third in the network after the two eastern open-dune zones, on the ridge flank over thin substrate and irregular bedrock. The Lake Edge (C1) has the highest recharge sensitivity and fastest drainage, buffered by the adjacent lake. Coastal Forest (C5) shows the steepest summer minimum decline of all zones. Ground elevation explains 93% of the variance in β₂ within the forested area, indicating topographic position, and the substrate inferred to underlie it, as the major control on summer drawdown intensity.
 
-  ------------------- ---- ------------- -------------- ------------- -------
-  Zone                n    β₁ recharge   β₂ atm. draw   β₃ drainage   LCSC
-  C1 Lake Edge        7    3.715         3.144          0.354         0.269
-  C2 Dune             19   3.500         2.619          0.167         0.286
-  C3 W. Residual      26   3.604         2.126          0.103         0.277
-  C4 Main Forest      9    2.578         2.499          0.010         0.388
-  C5 Coastal Forest   5    2.463         1.335          0.045         0.406
-  ------------------- ---- ------------- -------------- ------------- -------
+  --------------------- ---- ------------- -------------- ------------- -------
+  Zone                  n    β₁ recharge   β₂ atm. draw   β₃ drainage   LCSC
+  C1 Lake Edge          6    3.777         3.180          0.365         0.265
+  C2 Dune               19   3.531         2.601          0.176         0.283
+  C3o W. Dune, open     12   3.114         1.945          0.087         0.321
+  C4 Main Forest        9    2.465         2.489          0.013         0.406
+  C3f W. Dune, forest   5    2.336         1.318          0.081         0.428
+  --------------------- ---- ------------- -------------- ------------- -------
 
 Table 1. SSM mechanistic coefficients by cluster (cluster-centroid fits). β₁, β₂ dimensionless; β₃ month⁻¹. LCSC = Lumped Catchment Storage Coefficient (100/β₁), the reciprocal of recharge sensitivity.
 

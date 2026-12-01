@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Supplementary_Material_v1_74.odt — do not edit. source-sha256=9ab0c8fc945b5ec2 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Supplementary_Material_v1_78.odt — do not edit. source-sha256=5b6c70f9c697ac95 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Supplementary Material
@@ -347,92 +347,91 @@ Standard errors propagate uncertainty in the fitted coefficients through the equ
 
 **Table S7.**1. Equilibrium wetness index and MSL5 reconstruction, per well (n = 84). Levels are metres below ground surface, negative below the surface. The index is reconstructed from the open-dune calibration MSL5 = +0.392 + 0.955·EWI (r = 0.96, RMSE = 76 mm), fitted on the 61 in-scope wells carrying an observed five-year mean spring level. A further 2 open-dune well(s) carry an index but no valid five-year spring window and are reconstructed only; the 21 C4/C5 forest wells are reconstructed but held out of scope, their coefficients being the least constrained on the site. Status reads: \'Calibration\', an in-scope well that entered the fit; \'Reconstructed\', in scope but with no observed spring level; \'Out of scope\', a forest well outside the calibration\'s scope. Standard errors on the index propagate the drainage coefficient alone, the dominant term; the full three-coefficient variant is carried in 26_equilibrium_wetness_index_per_well.csv. Source: 26_equilibrium_wetness_index_per_well.csv, 26_ewi_msl5_comparison.csv.
 
-  ------- ----------- ----------------------- -------- -------- ------ -------- -------- ------ ---------------
-  CEH11   Reference   C1 (Lake Edge)          0.2495   -0.549   530    -0.233   -0.214   20     Calibration
-  CEH23   Reference   C1 (Lake Edge)          0.3613   -0.382   439    -0.159   -0.066   94     Calibration
-  CEH25   Reference   C1 (Lake Edge)          0.3874   -0.396   446    -0.107   -0.079   28     Calibration
-  CEH26   Reference   C1 (Lake Edge)          0.3472   -0.388   440    -0.149   -0.071   78     Calibration
-  CEH27   Reference   C1 (Lake Edge)          0.2652   -0.356   489    -0.045   -0.043   3      Calibration
-  CEH5    Reference   C1 (Lake Edge)          0.2689   -0.423   463    -0.114   -0.102   12     Calibration
-  CEH6    Reference   C1 (Lake Edge)          0.4145   -0.274   394    -0.049   0.030    79     Calibration
-  CEH12   Extended    C1 (Lake Edge)          0.1391   -1.207   1651            -0.797          Reconstructed
-  P2      Extended    C1 (Lake Edge)          0.5390   -0.336   408    -0.205   -0.025   181    Calibration
-  CEH24   Reference   C2 (Dune)               0.1907   -0.359   699    0.015    -0.045   -61    Calibration
-  CEH28   Reference   C2 (Dune)               0.2410   -0.439   612    -0.128   -0.117   11     Calibration
-  D10     Reference   C2 (Dune)               0.1524   -0.413   754    -0.050   -0.093   -43    Calibration
-  D17     Reference   C2 (Dune)               0.2040   -0.345   797    -0.035   -0.033   2      Calibration
-  D41     Reference   C2 (Dune)               0.2100   -0.413   561    -0.097   -0.093   3      Calibration
-  D43     Reference   C2 (Dune)               0.1594   -0.606   578    -0.207   -0.264   -57    Calibration
-  D44     Reference   C2 (Dune)               0.2124   -0.673   498    -0.305   -0.324   -18    Calibration
-  D5      Reference   C2 (Dune)               0.1633   -0.549   693    -0.168   -0.214   -46    Calibration
-  D6      Reference   C2 (Dune)               0.1730   -0.517   620    -0.138   -0.185   -47    Calibration
-  D7      Reference   C2 (Dune)               0.1492   -0.520   690    -0.108   -0.188   -80    Calibration
-  D8      Reference   C2 (Dune)               0.1583   -0.384   780    -0.058   -0.067   -9     Calibration
-  L7      Reference   C2 (Dune)               0.1402   -1.578   389    -1.137   -1.126   11     Calibration
-  NW3     Reference   C2 (Dune)               0.1706   -0.595   589    -0.178   -0.255   -77    Calibration
-  NW4     Reference   C2 (Dune)               0.2193   -0.369   697    -0.102   -0.055   47     Calibration
-  NW4B    Reference   C2 (Dune)               0.2391   -0.389   627    -0.118   -0.072   46     Calibration
-  T41B    Reference   C2 (Dune)               0.2008   -0.342   676    -0.053   -0.030   23     Calibration
-  T41C    Reference   C2 (Dune)               0.1914   -0.380   645    -0.073   -0.064   8      Calibration
-  T41D    Reference   C2 (Dune)               0.2246   -0.579   522    -0.269   -0.240   28     Calibration
-  WMC1    Reference   C2 (Dune)               0.1644   -0.545   745    -0.235   -0.210   24     Calibration
-  CEH37   Extended    C2 (Dune)               0.1699   -0.460   515    0.037    -0.135   -172   Calibration
-  CEH7    Extended    C2 (Dune)               0.2555   -0.476   460    -0.162   -0.149   13     Calibration
-  CEH8    Extended    C2 (Dune)               0.1342   -0.537   609    -0.299   -0.203   96     Calibration
-  PE      Extended    C2 (Dune)               0.2082   -0.759   659    -0.511   -0.400   111    Calibration
-  CEH1    Reference   C3 (Western Residual)   0.0572   -0.731   1466   -0.165   -0.375   -211   Calibration
-  CEH10   Reference   C3 (Western Residual)   0.1369   -1.325   684    -0.880   -0.901   -21    Calibration
-  CEH18   Reference   C3 (Western Residual)   0.1269   -0.919   823    -0.586   -0.541   45     Calibration
-  CEH21   Reference   C3 (Western Residual)   0.0911   -1.126   862    -0.848   -0.725   123    Calibration
-  CEH36   Reference   C3 (Western Residual)   0.1402   -0.670   755    -0.393   -0.321   72     Calibration
-  CEH39   Reference   C3 (Western Residual)   0.0679   -0.528   1276   -0.174   -0.195   -21    Calibration
-  CEH4    Reference   C3 (Western Residual)   0.1243   -0.810   736    -0.493   -0.445   47     Calibration
-  CEH40   Reference   C3 (Western Residual)   0.1467   -0.582   823    -0.309   -0.243   67     Calibration
-  CEH41   Reference   C3 (Western Residual)   0.1290   -0.472   840    -0.143   -0.145   -3     Calibration
-  CEH42   Reference   C3 (Western Residual)   0.1363   -0.445   823    -0.082   -0.122   -40    Calibration
-  CEH9    Reference   C3 (Western Residual)   0.0593   -0.747   1336   -0.371   -0.389   -18    Calibration
-  D15     Reference   C3 (Western Residual)   0.1371   -0.361   762    0.055    -0.047   -102   Calibration
-  D25     Reference   C3 (Western Residual)   0.1158   -0.580   817    -0.133   -0.241   -108   Calibration
-  D38     Reference   C3 (Western Residual)   0.1909   -0.673   613    -0.257   -0.323   -67    Calibration
-  D9      Reference   C3 (Western Residual)   0.1130   -0.534   914    -0.130   -0.201   -71    Calibration
-  NW1     Reference   C3 (Western Residual)   0.1261   -1.616   621    -1.165   -1.159   7      Calibration
-  NW11    Reference   C3 (Western Residual)   0.0925   -0.867   996    -0.382   -0.496   -114   Calibration
-  NW13    Reference   C3 (Western Residual)   0.1352   -0.770   761    -0.334   -0.409   -75    Calibration
-  NW2     Reference   C3 (Western Residual)   0.1102   -0.835   897    -0.348   -0.468   -120   Calibration
-  NW5     Reference   C3 (Western Residual)   0.0897   -0.710   1044   -0.290   -0.357   -67    Calibration
-  NW6     Reference   C3 (Western Residual)   0.0995   -0.594   939    -0.199   -0.254   -55    Calibration
-  NW7     Reference   C3 (Western Residual)   0.0569   -1.377   1009   -0.923   -0.947   -24    Calibration
-  T41A    Reference   C3 (Western Residual)   0.1795   -0.428   727    0.017    -0.107   -123   Calibration
-  WMC2    Reference   C3 (Western Residual)   0.0938   -0.627   932    -0.233   -0.283   -50    Calibration
-  WMC3    Reference   C3 (Western Residual)   0.0810   -1.235   935    -0.877   -0.821   56     Calibration
-  WMC4    Reference   C3 (Western Residual)   0.1248   -0.812   774    -0.369   -0.447   -78    Calibration
-  CEH22   Extended    C3 (Western Residual)   0.1720   -0.607   411    -0.473   -0.265   208    Calibration
-  CEH35   Extended    C3 (Western Residual)   0.1671   -0.692   762    -0.552   -0.340   211    Calibration
-  CEH38   Extended    C3 (Western Residual)   0.1309   -0.714   640    -0.499   -0.360   139    Calibration
-  P1      Extended    C3 (Western Residual)   0.1474   -0.347   1115            -0.035          Reconstructed
-  PW      Extended    C3 (Western Residual)   0.1431   -0.669   780    -0.402   -0.320   82     Calibration
-  CEH2    Reference   C4 (Main Forest)        0.0347   -1.234   1912   -0.733   -0.821   -88    Out of scope
-  CEH20   Reference   C4 (Main Forest)        0.0271   -1.253   2435   -0.857   -0.837   19     Out of scope
-  CEH30   Reference   C4 (Main Forest)        0.0363   -1.691   1527   -1.353   -1.226   127    Out of scope
-  CEH32   Reference   C4 (Main Forest)        0.0106   -1.504   5575   -1.281   -1.060   221    Out of scope
-  CEH33   Reference   C4 (Main Forest)        0.0233   -1.679   2361   -1.350   -1.215   135    Out of scope
-  CEH34   Reference   C4 (Main Forest)        0.0118   -0.683   5660   -0.411   -0.333   79     Out of scope
-  NW10    Reference   C4 (Main Forest)        0.0245   -1.119   2489   -0.560   -0.719   -159   Out of scope
-  CEH15   Extended    C4 (Main Forest)        0.0436   -1.295   1250   -0.698   -0.875   -177   Out of scope
-  FE1     Extended    C4 (Main Forest)        0.0236   -0.857   2656   -0.355   -0.487   -132   Out of scope
-  LIS1    Extended    C4 (Main Forest)        0.0441   -0.871   2008   -0.319   -0.499   -180   Out of scope
-  CEH16   Reference   C5 (Coastal Forest)     0.0554   -0.972   1439   -0.646   -0.589   57     Out of scope
-  CEH17   Reference   C5 (Coastal Forest)     0.1002   -2.162   520    -1.893   -1.643   251    Out of scope
-  CEH19   Reference   C5 (Coastal Forest)     0.1037   -1.008   879    -0.761   -0.620   141    Out of scope
-  CEH31   Reference   C5 (Coastal Forest)     0.1271   -1.577   664    -1.300   -1.124   176    Out of scope
-  NW9     Reference   C5 (Coastal Forest)     0.0887   -0.899   1097   -0.592   -0.524   68     Out of scope
-  CEH3    Extended    C5 (Coastal Forest)     0.0946   -1.091   582    -1.027   -0.694   333    Out of scope
-  FE2     Extended    C5 (Coastal Forest)     0.0502   -1.705   957    -1.269   -1.238   31     Out of scope
-  FE3     Extended    C5 (Coastal Forest)     0.1066   -1.984   539    -1.641   -1.485   156    Out of scope
-  FE4     Extended    C5 (Coastal Forest)     0.0385   -1.645   1645   -1.153   -1.185   -32    Out of scope
-  NW8     Extended    C5 (Coastal Forest)     0.0641   -1.413   903    -1.322   -0.979   343    Out of scope
-  NW8B    Extended    C5 (Coastal Forest)     0.0844   -1.544   670    -1.125   -1.095   29     Out of scope
-  ------- ----------- ----------------------- -------- -------- ------ -------- -------- ------ ---------------
+  ------- ----------- ---------------------------- -------- -------- ------ -------- -------- ------ ---------------
+  CEH11   Reference   C1 (Lake Edge)               0.2495   -0.549   530    -0.233   -0.219   15     Calibration
+  CEH23   Reference   C1 (Lake Edge)               0.3613   -0.382   439    -0.159   -0.058   101    Calibration
+  CEH25   Reference   C1 (Lake Edge)               0.3874   -0.396   446    -0.107   -0.072   35     Calibration
+  CEH26   Reference   C1 (Lake Edge)               0.3472   -0.388   440    -0.149   -0.064   85     Calibration
+  CEH27   Reference   C1 (Lake Edge)               0.2652   -0.356   489    -0.045   -0.033   12     Calibration
+  CEH5    Reference   C1 (Lake Edge)               0.2689   -0.423   463    -0.114   -0.098   16     Calibration
+  CEH6    Reference   C1 (Lake Edge)               0.4145   -0.274   394    -0.049   0.046    95     Calibration
+  P2      Extended    C1 (Lake Edge)               0.5390   -0.336   408    -0.205   -0.014   192    Calibration
+  CEH10   Reference   C2 (Dune)                    0.1369   -1.325   684    -0.880   -0.965   -85    Calibration
+  CEH24   Reference   C2 (Dune)                    0.1907   -0.359   699    0.015    -0.036   -51    Calibration
+  CEH28   Reference   C2 (Dune)                    0.2410   -0.439   612    -0.128   -0.113   15     Calibration
+  CEH40   Reference   C2 (Dune)                    0.1467   -0.582   823    -0.309   -0.250   59     Calibration
+  CEH41   Reference   C2 (Dune)                    0.1290   -0.472   840    -0.143   -0.144   -2     Calibration
+  D10     Reference   C2 (Dune)                    0.1524   -0.413   754    -0.050   -0.088   -38    Calibration
+  D15     Reference   C2 (Dune)                    0.1371   -0.361   762    0.055    -0.038   -92    Calibration
+  D17     Reference   C2 (Dune)                    0.2040   -0.345   797    -0.035   -0.023   13     Calibration
+  D38     Reference   C2 (Dune)                    0.1909   -0.673   613    -0.257   -0.338   -81    Calibration
+  D41     Reference   C2 (Dune)                    0.2100   -0.413   561    -0.097   -0.088   9      Calibration
+  D43     Reference   C2 (Dune)                    0.1594   -0.606   578    -0.207   -0.274   -66    Calibration
+  D44     Reference   C2 (Dune)                    0.2124   -0.673   498    -0.305   -0.338   -33    Calibration
+  D5      Reference   C2 (Dune)                    0.1633   -0.549   693    -0.168   -0.219   -51    Calibration
+  D6      Reference   C2 (Dune)                    0.1730   -0.517   620    -0.138   -0.188   -50    Calibration
+  D7      Reference   C2 (Dune)                    0.1492   -0.520   690    -0.108   -0.191   -83    Calibration
+  D8      Reference   C2 (Dune)                    0.1583   -0.384   780    -0.058   -0.060   -2     Calibration
+  D9      Reference   C2 (Dune)                    0.1130   -0.534   914    -0.130   -0.205   -75    Calibration
+  L7      Reference   C2 (Dune)                    0.1402   -1.578   389    -1.137   -1.209   -72    Calibration
+  NW3     Reference   C2 (Dune)                    0.1706   -0.595   589    -0.178   -0.263   -85    Calibration
+  NW4     Reference   C2 (Dune)                    0.2193   -0.369   697    -0.102   -0.046   56     Calibration
+  NW4B    Reference   C2 (Dune)                    0.2391   -0.389   627    -0.118   -0.064   54     Calibration
+  T41A    Reference   C2 (Dune)                    0.1795   -0.428   727    0.017    -0.103   -119   Calibration
+  T41B    Reference   C2 (Dune)                    0.2008   -0.342   676    -0.053   -0.019   33     Calibration
+  T41C    Reference   C2 (Dune)                    0.1914   -0.380   645    -0.073   -0.057   16     Calibration
+  T41D    Reference   C2 (Dune)                    0.2246   -0.579   522    -0.269   -0.248   21     Calibration
+  WMC1    Reference   C2 (Dune)                    0.1644   -0.545   745    -0.235   -0.215   19     Calibration
+  CEH37   Extended    C2 (Dune)                    0.1699   -0.460   515    0.037    -0.133   -170   Calibration
+  CEH7    Extended    C2 (Dune)                    0.2385   -0.528   522    -0.162   -0.199   -37    Calibration
+  CEH8    Extended    C2 (Dune)                    0.1445   -0.573   606    -0.299   -0.242   57     Calibration
+  PE      Extended    C2 (Dune)                    0.2082   -0.759   659    -0.511   -0.421   90     Calibration
+  PW      Extended    C2 (Dune)                    0.1431   -0.669   780    -0.402   -0.335   67     Calibration
+  CEH1    Reference   C3o (Western Dune, open)     0.0572   -0.731   1466   -0.165   -0.394   -230   Calibration
+  CEH18   Reference   C3o (Western Dune, open)     0.1269   -0.919   823    -0.586   -0.574   12     Calibration
+  CEH21   Reference   C3o (Western Dune, open)     0.0911   -1.126   862    -0.848   -0.774   74     Calibration
+  CEH36   Reference   C3o (Western Dune, open)     0.1402   -0.670   755    -0.393   -0.336   58     Calibration
+  CEH39   Reference   C3o (Western Dune, open)     0.0679   -0.528   1276   -0.174   -0.198   -24    Calibration
+  CEH4    Reference   C3o (Western Dune, open)     0.1243   -0.810   736    -0.493   -0.470   23     Calibration
+  CEH42   Reference   C3o (Western Dune, open)     0.1363   -0.445   823    -0.082   -0.119   -37    Calibration
+  CEH9    Reference   C3o (Western Dune, open)     0.0593   -0.747   1336   -0.371   -0.409   -38    Calibration
+  D25     Reference   C3o (Western Dune, open)     0.1158   -0.580   817    -0.133   -0.249   -115   Calibration
+  NW1     Reference   C3o (Western Dune, open)     0.1261   -1.616   621    -1.165   -1.245   -80    Out of scope
+  NW13    Reference   C3o (Western Dune, open)     0.1352   -0.770   761    -0.334   -0.431   -97    Calibration
+  NW2     Reference   C3o (Western Dune, open)     0.1102   -0.835   897    -0.348   -0.494   -146   Out of scope
+  NW5     Reference   C3o (Western Dune, open)     0.0897   -0.710   1044   -0.290   -0.374   -84    Calibration
+  NW6     Reference   C3o (Western Dune, open)     0.0995   -0.594   939    -0.199   -0.262   -64    Calibration
+  NW7     Reference   C3o (Western Dune, open)     0.0569   -1.377   1009   -0.923   -1.015   -92    Calibration
+  WMC2    Reference   C3o (Western Dune, open)     0.0938   -0.627   932    -0.233   -0.294   -61    Calibration
+  WMC4    Reference   C3o (Western Dune, open)     0.1248   -0.812   774    -0.369   -0.472   -103   Calibration
+  CEH22   Extended    C3o (Western Dune, open)     0.1720   -0.607   411    -0.473   -0.275   199    Calibration
+  CEH3    Extended    C3o (Western Dune, open)     0.2396   -1.132   395    -1.027   -0.780   247    Calibration
+  CEH35   Extended    C3o (Western Dune, open)     0.1671   -0.692   762    -0.552   -0.356   195    Calibration
+  CEH38   Extended    C3o (Western Dune, open)     0.1309   -0.714   640    -0.499   -0.377   121    Calibration
+  NW8     Extended    C3o (Western Dune, open)     0.1111   -1.489   826    -1.322   -1.123   199    Calibration
+  NW8B    Extended    C3o (Western Dune, open)     0.0844   -1.544   670    -1.125   -1.176   -52    Calibration
+  P1      Extended    C3o (Western Dune, open)     0.1474   -0.347   1115            -0.024          Reconstructed
+  CEH2    Reference   C4 (Main Forest)             0.0347   -1.234   1912   -0.733   -0.878   -146   Out of scope
+  CEH20   Reference   C4 (Main Forest)             0.0271   -1.253   2435   -0.857   -0.896   -39    Out of scope
+  CEH30   Reference   C4 (Main Forest)             0.0363   -1.691   1527   -1.353   -1.318   35     Out of scope
+  CEH32   Reference   C4 (Main Forest)             0.0106   -1.504   5575   -1.281   -1.138   144    Out of scope
+  CEH33   Reference   C4 (Main Forest)             0.0233   -1.679   2361   -1.350   -1.306   44     Out of scope
+  CEH34   Reference   C4 (Main Forest)             0.0118   -0.683   5660   -0.411   -0.348   63     Out of scope
+  NW10    Reference   C4 (Main Forest)             0.0245   -1.119   2489   -0.560   -0.767   -207   Out of scope
+  CEH15   Extended    C4 (Main Forest)             0.0457   -1.326   1324   -0.698   -0.967   -268   Out of scope
+  FE1     Extended    C4 (Main Forest)             0.0236   -0.857   2656   -0.355   -0.515   -161   Out of scope
+  FE4     Extended    C4 (Main Forest)             0.0385   -1.645   1645   -1.153   -1.273   -121   Out of scope
+  LIS1    Extended    C4 (Main Forest)             0.0441   -0.871   2008   -0.319   -0.529   -210   Out of scope
+  CEH16   Reference   C3f (Western Dune, forest)   0.0554   -0.972   1439   -0.646   -0.626   20     Out of scope
+  CEH17   Reference   C3f (Western Dune, forest)   0.1002   -2.162   520    -1.893   -1.771   123    Out of scope
+  CEH19   Reference   C3f (Western Dune, forest)   0.1037   -1.008   879    -0.761   -0.660   101    Out of scope
+  CEH31   Reference   C3f (Western Dune, forest)   0.1271   -1.577   664    -1.300   -1.208   92     Out of scope
+  NW11    Reference   C3f (Western Dune, forest)   0.0925   -0.867   996    -0.382   -0.525   -143   Out of scope
+  NW9     Reference   C3f (Western Dune, forest)   0.0887   -0.899   1097   -0.592   -0.556   36     Out of scope
+  WMC3    Reference   C3f (Western Dune, forest)   0.0810   -1.235   935    -0.877   -0.878   -1     Out of scope
+  FE2     Extended    C3f (Western Dune, forest)   0.0502   -1.705   957    -1.269   -1.331   -62    Out of scope
+  FE3     Extended    C3f (Western Dune, forest)   0.1066   -1.984   539    -1.641   -1.599   42     Out of scope
+  ------- ----------- ---------------------------- -------- -------- ------ -------- -------- ------ ---------------
 
 ## S7.2 Datum offsets against the van Willegen quadrats
 
@@ -440,105 +439,105 @@ Van Willegen et al. (2025) publish their spring levels per vegetation quadrat, r
 
 **Table S7.**2. Fixed datum offset between each van Willegen et al. (2025) vegetation quadrat\'s ground surface and its dipwell\'s, from the pipeline\'s five-year mean spring level (MSL5) against their published per-quadrat series at the same piezometer, paired on window-end year (n = window-ends). Their series are this network\'s readings re-referenced to quadrat ground, so the offset is the quadrat\'s height above (negative: below) the dipwell\'s ground datum; offset = mean of pipeline minus published. Residual MAD is after the offset. 96 quadrats at 21 piezometers, 614 pairs; offsets -403 to +413 mm, up to 497 mm of relief between one dipwell\'s quadrats; residual MAD 0.6 mm. A level quoted in this report cannot be compared with one referenced to quadrat ground without applying that quadrat\'s offset. Source: 26_table_s7_2_vw_datum_offsets.csv.
 
-  --------- ------------ ----------------------- --- ------------------- -------------------
-  Quadrat   Piezometer   Cluster                 n   Datum offset (mm)   Residual MAD (mm)
-  CEH1-1    CEH1         C3 (Western Residual)   9   -104                0.0
-  CEH1-2    CEH1         C3 (Western Residual)   9   240                 0.0
-  CEH1-3    CEH1         C3 (Western Residual)   9   75                  0.0
-  CEH1-4    CEH1         C3 (Western Residual)   9   93                  0.0
-  CEH1-5    CEH1         C3 (Western Residual)   9   -134                0.0
-  CEH1-6    CEH1         C3 (Western Residual)   9   -191                0.0
-  CEH22-1   CEH22        Extended                6   -47                 0.0
-  CEH22-2   CEH22        Extended                6   202                 0.0
-  CEH22-3   CEH22        Extended                6   69                  0.0
-  CEH22-4   CEH22        Extended                6   372                 0.0
-  CEH22-5   CEH22        Extended                6   124                 0.0
-  CEH22-6   CEH22        Extended                6   74                  0.0
-  CEH22-7   CEH22        Extended                6   -87                 0.0
-  CEH23-1   CEH23        C1 (Lake Edge)          2   -67                 0.0
-  CEH23-2   CEH23        C1 (Lake Edge)          2   -15                 0.0
-  CEH23-3   CEH23        C1 (Lake Edge)          2   52                  0.0
-  CEH23-4   CEH23        C1 (Lake Edge)          2   -22                 0.0
-  CEH23-5   CEH23        C1 (Lake Edge)          2   51                  0.0
-  CEH24-1   CEH24        C2 (Dune)               5   -34                 0.0
-  CEH24-2   CEH24        C2 (Dune)               5   -100                0.0
-  CEH24-4   CEH24        C2 (Dune)               5   -207                0.0
-  CEH24-5   CEH24        C2 (Dune)               5   -146                0.0
-  CEH26-1   CEH26        C1 (Lake Edge)          5   -32                 0.0
-  CEH26-2   CEH26        C1 (Lake Edge)          5   -42                 0.0
-  CEH26-3   CEH26        C1 (Lake Edge)          5   16                  0.0
-  CEH26-4   CEH26        C1 (Lake Edge)          5   66                  0.0
-  CEH26-5   CEH26        C1 (Lake Edge)          5   -71                 0.0
-  CEH4-1    CEH4         C3 (Western Residual)   9   -73                 0.0
-  CEH4-2    CEH4         C3 (Western Residual)   9   59                  0.0
-  CEH4-3    CEH4         C3 (Western Residual)   9   81                  0.0
-  CEH5-1    CEH5         C1 (Lake Edge)          9   -43                 3.2
-  CEH5-2    CEH5         C1 (Lake Edge)          9   -30                 3.2
-  CEH5-3    CEH5         C1 (Lake Edge)          9   -40                 3.2
-  CEH5-4    CEH5         C1 (Lake Edge)          9   -95                 3.2
-  CEH5-5    CEH5         C1 (Lake Edge)          9   -39                 3.2
-  CEH6-1    CEH6         C1 (Lake Edge)          9   64                  0.0
-  CEH6-2    CEH6         C1 (Lake Edge)          9   157                 0.0
-  CEH6-3    CEH6         C1 (Lake Edge)          9   77                  0.0
-  CEH8-1    CEH8         Extended                9   154                 2.6
-  CEH8-2    CEH8         Extended                9   -27                 2.6
-  CEH8-3    CEH8         Extended                9   375                 2.6
-  CEH9-1    CEH9         C3 (Western Residual)   4   -80                 0.0
-  CEH9-10   CEH9         C3 (Western Residual)   4   -88                 0.0
-  CEH9-2    CEH9         C3 (Western Residual)   4   -217                0.0
-  CEH9-3    CEH9         C3 (Western Residual)   4   -384                0.0
-  CEH9-4    CEH9         C3 (Western Residual)   4   -403                0.0
-  CEH9-5    CEH9         C3 (Western Residual)   4   -402                0.0
-  CEH9-6    CEH9         C3 (Western Residual)   4   5                   0.0
-  CEH9-7    CEH9         C3 (Western Residual)   4   94                  0.0
-  CEH9-8    CEH9         C3 (Western Residual)   4   -130                0.0
-  CEH9-9    CEH9         C3 (Western Residual)   4   -106                0.0
-  NW2-1     NW2          C3 (Western Residual)   9   169                 0.0
-  NW2-2     NW2          C3 (Western Residual)   9   383                 0.0
-  NW2-3     NW2          C3 (Western Residual)   9   288                 0.0
-  NW2-4     NW2          C3 (Western Residual)   9   44                  0.0
-  NW2-5     NW2          C3 (Western Residual)   9   -78                 0.0
-  NW3-1     NW3          C2 (Dune)               4   70                  0.0
-  NW3-2     NW3          C2 (Dune)               4   -19                 0.0
-  NW3-3     NW3          C2 (Dune)               4   33                  0.0
-  NW3-4     NW3          C2 (Dune)               4   34                  0.0
-  NW4-1     NW4          C2 (Dune)               9   20                  0.0
-  NW4-10    NW4          C2 (Dune)               9   203                 0.0
-  NW4-2     NW4          C2 (Dune)               9   -23                 0.0
-  NW4-3     NW4          C2 (Dune)               9   -88                 0.0
-  NW4-4     NW4          C2 (Dune)               9   -32                 0.0
-  NW4-5     NW4          C2 (Dune)               9   -50                 0.0
-  NW4-6     NW4          C2 (Dune)               9   43                  0.0
-  NW4-7     NW4          C2 (Dune)               9   84                  0.0
-  NW4-8     NW4          C2 (Dune)               9   147                 0.0
-  NW4-9     NW4          C2 (Dune)               9   234                 0.0
-  NW5-1     NW5          C3 (Western Residual)   9   7                   0.0
-  NW5-2     NW5          C3 (Western Residual)   9   -31                 0.0
-  NW5-3     NW5          C3 (Western Residual)   9   -54                 0.0
-  NW5-4     NW5          C3 (Western Residual)   9   29                  0.0
-  NW5-5     NW5          C3 (Western Residual)   9   65                  0.0
-  NW6-1     NW6          C3 (Western Residual)   4   87                  0.0
-  NW6-2     NW6          C3 (Western Residual)   4   207                 0.0
-  NW6-3     NW6          C3 (Western Residual)   4   5                   0.0
-  NW6-4     NW6          C3 (Western Residual)   4   68                  0.0
-  NW6-5     NW6          C3 (Western Residual)   4   -42                 0.0
-  NW7-1     NW7          C3 (Western Residual)   4   143                 0.0
-  NW7-2     NW7          C3 (Western Residual)   4   -11                 0.0
-  NW7-3     NW7          C3 (Western Residual)   4   -19                 0.0
-  NW7-4     NW7          C3 (Western Residual)   4   -19                 0.0
-  NW7-5     NW7          C3 (Western Residual)   4   -15                 0.0
-  T41A-4    T41A         C3 (Western Residual)   5   88                  0.0
-  T41B-2    T41B         C2 (Dune)               5   74                  4.8
-  T41B-5    T41B         C2 (Dune)               5   5                   4.8
-  T41B-7    T41B         C2 (Dune)               5   191                 4.8
-  T41B-8    T41B         C2 (Dune)               5   413                 4.8
-  T41C-3    T41C         C2 (Dune)               5   48                  0.0
-  T41D-1    T41D         C2 (Dune)               5   24                  0.0
-  T41D-6    T41D         C2 (Dune)               5   -173                0.0
-  WMC2-1    WMC2         C3 (Western Residual)   7   30                  3.8
-  WMC2-2    WMC2         C3 (Western Residual)   7   10                  3.8
-  WMC2-3    WMC2         C3 (Western Residual)   7   4                   3.8
-  --------- ------------ ----------------------- --- ------------------- -------------------
+  --------- ------------ -------------------------- --- ------------------- -------------------
+  Quadrat   Piezometer   Cluster                    n   Datum offset (mm)   Residual MAD (mm)
+  CEH1-1    CEH1         C3o (Western Dune, open)   9   -104                0.0
+  CEH1-2    CEH1         C3o (Western Dune, open)   9   240                 0.0
+  CEH1-3    CEH1         C3o (Western Dune, open)   9   75                  0.0
+  CEH1-4    CEH1         C3o (Western Dune, open)   9   93                  0.0
+  CEH1-5    CEH1         C3o (Western Dune, open)   9   -134                0.0
+  CEH1-6    CEH1         C3o (Western Dune, open)   9   -191                0.0
+  CEH22-1   CEH22        Extended                   6   -47                 0.0
+  CEH22-2   CEH22        Extended                   6   202                 0.0
+  CEH22-3   CEH22        Extended                   6   69                  0.0
+  CEH22-4   CEH22        Extended                   6   372                 0.0
+  CEH22-5   CEH22        Extended                   6   124                 0.0
+  CEH22-6   CEH22        Extended                   6   74                  0.0
+  CEH22-7   CEH22        Extended                   6   -87                 0.0
+  CEH23-1   CEH23        C1 (Lake Edge)             2   -67                 0.0
+  CEH23-2   CEH23        C1 (Lake Edge)             2   -15                 0.0
+  CEH23-3   CEH23        C1 (Lake Edge)             2   52                  0.0
+  CEH23-4   CEH23        C1 (Lake Edge)             2   -22                 0.0
+  CEH23-5   CEH23        C1 (Lake Edge)             2   51                  0.0
+  CEH24-1   CEH24        C2 (Dune)                  5   -34                 0.0
+  CEH24-2   CEH24        C2 (Dune)                  5   -100                0.0
+  CEH24-4   CEH24        C2 (Dune)                  5   -207                0.0
+  CEH24-5   CEH24        C2 (Dune)                  5   -146                0.0
+  CEH26-1   CEH26        C1 (Lake Edge)             5   -32                 0.0
+  CEH26-2   CEH26        C1 (Lake Edge)             5   -42                 0.0
+  CEH26-3   CEH26        C1 (Lake Edge)             5   16                  0.0
+  CEH26-4   CEH26        C1 (Lake Edge)             5   66                  0.0
+  CEH26-5   CEH26        C1 (Lake Edge)             5   -71                 0.0
+  CEH4-1    CEH4         C3o (Western Dune, open)   9   -73                 0.0
+  CEH4-2    CEH4         C3o (Western Dune, open)   9   59                  0.0
+  CEH4-3    CEH4         C3o (Western Dune, open)   9   81                  0.0
+  CEH5-1    CEH5         C1 (Lake Edge)             9   -43                 3.2
+  CEH5-2    CEH5         C1 (Lake Edge)             9   -30                 3.2
+  CEH5-3    CEH5         C1 (Lake Edge)             9   -40                 3.2
+  CEH5-4    CEH5         C1 (Lake Edge)             9   -95                 3.2
+  CEH5-5    CEH5         C1 (Lake Edge)             9   -39                 3.2
+  CEH6-1    CEH6         C1 (Lake Edge)             9   64                  0.0
+  CEH6-2    CEH6         C1 (Lake Edge)             9   157                 0.0
+  CEH6-3    CEH6         C1 (Lake Edge)             9   77                  0.0
+  CEH8-1    CEH8         Extended                   9   154                 2.6
+  CEH8-2    CEH8         Extended                   9   -27                 2.6
+  CEH8-3    CEH8         Extended                   9   375                 2.6
+  CEH9-1    CEH9         C3o (Western Dune, open)   4   -80                 0.0
+  CEH9-10   CEH9         C3o (Western Dune, open)   4   -88                 0.0
+  CEH9-2    CEH9         C3o (Western Dune, open)   4   -217                0.0
+  CEH9-3    CEH9         C3o (Western Dune, open)   4   -384                0.0
+  CEH9-4    CEH9         C3o (Western Dune, open)   4   -403                0.0
+  CEH9-5    CEH9         C3o (Western Dune, open)   4   -402                0.0
+  CEH9-6    CEH9         C3o (Western Dune, open)   4   5                   0.0
+  CEH9-7    CEH9         C3o (Western Dune, open)   4   94                  0.0
+  CEH9-8    CEH9         C3o (Western Dune, open)   4   -130                0.0
+  CEH9-9    CEH9         C3o (Western Dune, open)   4   -106                0.0
+  NW2-1     NW2          C3o (Western Dune, open)   9   169                 0.0
+  NW2-2     NW2          C3o (Western Dune, open)   9   383                 0.0
+  NW2-3     NW2          C3o (Western Dune, open)   9   288                 0.0
+  NW2-4     NW2          C3o (Western Dune, open)   9   44                  0.0
+  NW2-5     NW2          C3o (Western Dune, open)   9   -78                 0.0
+  NW3-1     NW3          C2 (Dune)                  4   70                  0.0
+  NW3-2     NW3          C2 (Dune)                  4   -19                 0.0
+  NW3-3     NW3          C2 (Dune)                  4   33                  0.0
+  NW3-4     NW3          C2 (Dune)                  4   34                  0.0
+  NW4-1     NW4          C2 (Dune)                  9   20                  0.0
+  NW4-10    NW4          C2 (Dune)                  9   203                 0.0
+  NW4-2     NW4          C2 (Dune)                  9   -23                 0.0
+  NW4-3     NW4          C2 (Dune)                  9   -88                 0.0
+  NW4-4     NW4          C2 (Dune)                  9   -32                 0.0
+  NW4-5     NW4          C2 (Dune)                  9   -50                 0.0
+  NW4-6     NW4          C2 (Dune)                  9   43                  0.0
+  NW4-7     NW4          C2 (Dune)                  9   84                  0.0
+  NW4-8     NW4          C2 (Dune)                  9   147                 0.0
+  NW4-9     NW4          C2 (Dune)                  9   234                 0.0
+  NW5-1     NW5          C3o (Western Dune, open)   9   7                   0.0
+  NW5-2     NW5          C3o (Western Dune, open)   9   -31                 0.0
+  NW5-3     NW5          C3o (Western Dune, open)   9   -54                 0.0
+  NW5-4     NW5          C3o (Western Dune, open)   9   29                  0.0
+  NW5-5     NW5          C3o (Western Dune, open)   9   65                  0.0
+  NW6-1     NW6          C3o (Western Dune, open)   4   87                  0.0
+  NW6-2     NW6          C3o (Western Dune, open)   4   207                 0.0
+  NW6-3     NW6          C3o (Western Dune, open)   4   5                   0.0
+  NW6-4     NW6          C3o (Western Dune, open)   4   68                  0.0
+  NW6-5     NW6          C3o (Western Dune, open)   4   -42                 0.0
+  NW7-1     NW7          C3o (Western Dune, open)   4   143                 0.0
+  NW7-2     NW7          C3o (Western Dune, open)   4   -11                 0.0
+  NW7-3     NW7          C3o (Western Dune, open)   4   -19                 0.0
+  NW7-4     NW7          C3o (Western Dune, open)   4   -19                 0.0
+  NW7-5     NW7          C3o (Western Dune, open)   4   -15                 0.0
+  T41A-4    T41A         C2 (Dune)                  5   88                  0.0
+  T41B-2    T41B         C2 (Dune)                  5   74                  4.8
+  T41B-5    T41B         C2 (Dune)                  5   5                   4.8
+  T41B-7    T41B         C2 (Dune)                  5   191                 4.8
+  T41B-8    T41B         C2 (Dune)                  5   413                 4.8
+  T41C-3    T41C         C2 (Dune)                  5   48                  0.0
+  T41D-1    T41D         C2 (Dune)                  5   24                  0.0
+  T41D-6    T41D         C2 (Dune)                  5   -173                0.0
+  WMC2-1    WMC2         C3o (Western Dune, open)   7   30                  3.8
+  WMC2-2    WMC2         C3o (Western Dune, open)   7   10                  3.8
+  WMC2-3    WMC2         C3o (Western Dune, open)   7   4                   3.8
+  --------- ------------ -------------------------- --- ------------------- -------------------
 
 ## S7.3 Community levels at the quadrats
 
@@ -548,12 +547,12 @@ Section 4.8.3 of the report reads the dune-slack community levels where the slac
 
   --------- ------------ --------- -------------- -------------- ----------------------------
   Quadrat   Piezometer   Cluster   2007--10 (m)   2022--25 (m)   Band (2007--10 → 2022--25)
-  CEH1-1    CEH1         C3        −0.73          −0.90          SD15b--SD16 → SD15b--SD16
-  CEH1-2    CEH1         C3        −1.08          −1.24          below SD16 → below SD16
-  CEH1-3    CEH1         C3        −0.91          −1.08          SD15b--SD16 → below SD16
-  CEH1-4    CEH1         C3        −0.93          −1.10          SD15b--SD16 → below SD16
-  CEH1-5    CEH1         C3        −0.70          −0.87          SD15b--SD16 → SD15b--SD16
-  CEH1-6    CEH1         C3        −0.65          −0.81          SD15b--SD16 → SD15b--SD16
+  CEH1-1    CEH1         C3o       −0.73          −0.90          SD15b--SD16 → SD15b--SD16
+  CEH1-2    CEH1         C3o       −1.08          −1.24          below SD16 → below SD16
+  CEH1-3    CEH1         C3o       −0.91          −1.08          SD15b--SD16 → below SD16
+  CEH1-4    CEH1         C3o       −0.93          −1.10          SD15b--SD16 → below SD16
+  CEH1-5    CEH1         C3o       −0.70          −0.87          SD15b--SD16 → SD15b--SD16
+  CEH1-6    CEH1         C3o       −0.65          −0.81          SD15b--SD16 → SD15b--SD16
   CEH23-1   CEH23        C1        ---            −0.81          --- → SD15b--SD16
   CEH23-2   CEH23        C1        ---            −0.87          --- → SD15b--SD16
   CEH23-3   CEH23        C1        ---            −0.93          --- → SD15b--SD16
@@ -568,9 +567,9 @@ Section 4.8.3 of the report reads the dune-slack community levels where the slac
   CEH26-3   CEH26        C1        ---            −0.89          --- → SD15b--SD16
   CEH26-4   CEH26        C1        ---            −0.94          --- → SD15b--SD16
   CEH26-5   CEH26        C1        ---            −0.80          --- → SD15b--SD16
-  CEH4-1    CEH4         C3        −0.52          −0.99          above SD15b → below SD16
-  CEH4-2    CEH4         C3        −0.65          −1.12          SD15b--SD16 → below SD16
-  CEH4-3    CEH4         C3        −0.67          −1.15          SD15b--SD16 → below SD16
+  CEH4-1    CEH4         C3o       −0.52          −0.99          above SD15b → below SD16
+  CEH4-2    CEH4         C3o       −0.65          −1.12          SD15b--SD16 → below SD16
+  CEH4-3    CEH4         C3o       −0.67          −1.15          SD15b--SD16 → below SD16
   CEH5-1    CEH5         C1        −0.70          −0.92          SD15b--SD16 → SD15b--SD16
   CEH5-2    CEH5         C1        −0.72          −0.94          SD15b--SD16 → SD15b--SD16
   CEH5-3    CEH5         C1        −0.71          −0.93          SD15b--SD16 → SD15b--SD16
@@ -582,21 +581,21 @@ Section 4.8.3 of the report reads the dune-slack community levels where the slac
   CEH8-1    CEH8         C2        −0.91          ---            SD15b--SD16 → ---
   CEH8-2    CEH8         C2        −0.73          ---            SD15b--SD16 → ---
   CEH8-3    CEH8         C2        −1.13          ---            below SD16 → ---
-  CEH9-1    CEH9         C3        −0.76          −1.00          SD15b--SD16 → below SD16
-  CEH9-2    CEH9         C3        −0.63          −0.86          SD15b--SD16 → SD15b--SD16
-  CEH9-3    CEH9         C3        −0.46          −0.70          above SD15b → SD15b--SD16
-  CEH9-4    CEH9         C3        −0.44          −0.68          above SD15b → SD15b--SD16
-  CEH9-5    CEH9         C3        −0.44          −0.68          above SD15b → SD15b--SD16
-  CEH9-6    CEH9         C3        −0.85          −1.09          SD15b--SD16 → below SD16
-  CEH9-7    CEH9         C3        −0.94          −1.17          SD15b--SD16 → below SD16
-  CEH9-8    CEH9         C3        −0.71          −0.95          SD15b--SD16 → SD15b--SD16
-  CEH9-9    CEH9         C3        −0.74          −0.97          SD15b--SD16 → SD15b--SD16
-  CEH9-10   CEH9         C3        −0.75          −0.99          SD15b--SD16 → below SD16
-  NW2-1     NW2          C3        −1.13          −1.31          below SD16 → below SD16
-  NW2-2     NW2          C3        −1.35          −1.52          below SD16 → below SD16
-  NW2-3     NW2          C3        −1.25          −1.43          below SD16 → below SD16
-  NW2-4     NW2          C3        −1.01          −1.18          below SD16 → below SD16
-  NW2-5     NW2          C3        −0.88          −1.06          SD15b--SD16 → below SD16
+  CEH9-1    CEH9         C3o       −0.76          −1.00          SD15b--SD16 → below SD16
+  CEH9-2    CEH9         C3o       −0.63          −0.86          SD15b--SD16 → SD15b--SD16
+  CEH9-3    CEH9         C3o       −0.46          −0.70          above SD15b → SD15b--SD16
+  CEH9-4    CEH9         C3o       −0.44          −0.68          above SD15b → SD15b--SD16
+  CEH9-5    CEH9         C3o       −0.44          −0.68          above SD15b → SD15b--SD16
+  CEH9-6    CEH9         C3o       −0.85          −1.09          SD15b--SD16 → below SD16
+  CEH9-7    CEH9         C3o       −0.94          −1.17          SD15b--SD16 → below SD16
+  CEH9-8    CEH9         C3o       −0.71          −0.95          SD15b--SD16 → SD15b--SD16
+  CEH9-9    CEH9         C3o       −0.74          −0.97          SD15b--SD16 → SD15b--SD16
+  CEH9-10   CEH9         C3o       −0.75          −0.99          SD15b--SD16 → below SD16
+  NW2-1     NW2          C3o       −1.13          −1.31          below SD16 → below SD16
+  NW2-2     NW2          C3o       −1.35          −1.52          below SD16 → below SD16
+  NW2-3     NW2          C3o       −1.25          −1.43          below SD16 → below SD16
+  NW2-4     NW2          C3o       −1.01          −1.18          below SD16 → below SD16
+  NW2-5     NW2          C3o       −0.88          −1.06          SD15b--SD16 → below SD16
   NW3-1     NW3          C2        −0.86          ---            SD15b--SD16 → ---
   NW3-2     NW3          C2        −0.77          ---            SD15b--SD16 → ---
   NW3-3     NW3          C2        −0.82          ---            SD15b--SD16 → ---
@@ -611,22 +610,22 @@ Section 4.8.3 of the report reads the dune-slack community levels where the slac
   NW4-8     NW4          C2        −0.71          −0.90          SD15b--SD16 → SD15b--SD16
   NW4-9     NW4          C2        −0.79          −0.99          SD15b--SD16 → below SD16
   NW4-10    NW4          C2        −0.76          −0.96          SD15b--SD16 → SD15b--SD16
-  NW5-1     NW5          C3        −0.83          −1.03          SD15b--SD16 → below SD16
-  NW5-2     NW5          C3        −0.79          −0.99          SD15b--SD16 → below SD16
-  NW5-3     NW5          C3        −0.77          −0.97          SD15b--SD16 → SD15b--SD16
-  NW5-4     NW5          C3        −0.85          −1.05          SD15b--SD16 → below SD16
-  NW5-5     NW5          C3        −0.89          −1.09          SD15b--SD16 → below SD16
-  NW6-1     NW6          C3        −0.72          ---            SD15b--SD16 → ---
-  NW6-2     NW6          C3        −0.84          ---            SD15b--SD16 → ---
-  NW6-3     NW6          C3        −0.64          ---            SD15b--SD16 → ---
-  NW6-4     NW6          C3        −0.70          ---            SD15b--SD16 → ---
-  NW6-5     NW6          C3        −0.59          ---            above SD15b → ---
-  NW7-1     NW7          C3        −1.52          ---            below SD16 → ---
-  NW7-2     NW7          C3        −1.37          ---            below SD16 → ---
-  NW7-3     NW7          C3        −1.36          ---            below SD16 → ---
-  NW7-4     NW7          C3        −1.36          ---            below SD16 → ---
-  NW7-5     NW7          C3        −1.36          ---            below SD16 → ---
-  T41A-4    T41A         C3        ---            −1.01          --- → below SD16
+  NW5-1     NW5          C3o       −0.83          −1.03          SD15b--SD16 → below SD16
+  NW5-2     NW5          C3o       −0.79          −0.99          SD15b--SD16 → below SD16
+  NW5-3     NW5          C3o       −0.77          −0.97          SD15b--SD16 → SD15b--SD16
+  NW5-4     NW5          C3o       −0.85          −1.05          SD15b--SD16 → below SD16
+  NW5-5     NW5          C3o       −0.89          −1.09          SD15b--SD16 → below SD16
+  NW6-1     NW6          C3o       −0.72          ---            SD15b--SD16 → ---
+  NW6-2     NW6          C3o       −0.84          ---            SD15b--SD16 → ---
+  NW6-3     NW6          C3o       −0.64          ---            SD15b--SD16 → ---
+  NW6-4     NW6          C3o       −0.70          ---            SD15b--SD16 → ---
+  NW6-5     NW6          C3o       −0.59          ---            above SD15b → ---
+  NW7-1     NW7          C3o       −1.52          ---            below SD16 → ---
+  NW7-2     NW7          C3o       −1.37          ---            below SD16 → ---
+  NW7-3     NW7          C3o       −1.36          ---            below SD16 → ---
+  NW7-4     NW7          C3o       −1.36          ---            below SD16 → ---
+  NW7-5     NW7          C3o       −1.36          ---            below SD16 → ---
+  T41A-4    T41A         C2        ---            −1.01          --- → below SD16
   T41B-2    T41B         C2        ---            −0.86          --- → SD15b--SD16
   T41B-5    T41B         C2        ---            −0.79          --- → SD15b--SD16
   T41B-7    T41B         C2        ---            −0.97          --- → SD15b--SD16
@@ -634,9 +633,9 @@ Section 4.8.3 of the report reads the dune-slack community levels where the slac
   T41C-3    T41C         C2        ---            −0.88          --- → SD15b--SD16
   T41D-1    T41D         C2        ---            −1.03          --- → below SD16
   T41D-6    T41D         C2        ---            −0.83          --- → SD15b--SD16
-  WMC2-1    WMC2         C3        ---            −1.00          --- → below SD16
-  WMC2-2    WMC2         C3        ---            −0.98          --- → SD15b--SD16
-  WMC2-3    WMC2         C3        ---            −0.97          --- → SD15b--SD16
+  WMC2-1    WMC2         C3o       ---            −1.00          --- → below SD16
+  WMC2-2    WMC2         C3o       ---            −0.98          --- → SD15b--SD16
+  WMC2-3    WMC2         C3o       ---            −0.97          --- → SD15b--SD16
   --------- ------------ --------- -------------- -------------- ----------------------------
 
 ## S7.4 Reproducibility
@@ -674,14 +673,13 @@ The full-panel season × δ(d)·t interaction test (Methods Supplement S.15) qua
 
 Table S8.2. Observed cluster slope on the declared balanced basis (observed_balanced_annual_mean_mm_yr, named in the file\'s own decomposition_basis column) --- the slope of the annual cross-well mean of the per-well seasonal metric --- summer minimum versus spring mean, with the spring-mean decomposition under the all-season forest-free linear-capped gradient (Scripts 25_08, 25_03_cluster_partition_spring). Slopes in mm yr⁻¹. The cluster-centroid slopes from Script 14 are retained as context columns (observed_centroid_mm_yr, beside observed_per_well_mean_mm_yr) in 25_03_cluster_partition_spring.csv and are quoted in the text above. Beyond the coastal gradient the modelled total carries two cluster-independent terms, both taken from the committed file: the contribution of the cumulative-water-balance covariate (climate_cwb_mm_yr) and the fitted far-field asymptote c_far (far_field_offset_mm_yr). The asymptote is a window statistic rather than a rate --- the fit recovers only their sum --- and that sum is a property of the fit window rather than a rate (S8.4), so neither is reported as a climate background. The unexplained column (unexplained_mm_yr) is the basis less the coastal gradient less that sum. The gradient applied here is the all-season fit, and the interaction test reported above finds the gradient significantly steeper in spring (γ = +0.309, p \< 0.001), so the spring coastal-gradient column is a lower bound on the spring coastal contribution rather than a point estimate of it.
 
-  ----------------------- -------------------- -------------------- ------------------------- --------------------
-  Cluster                 Summer obs (basis)   Spring obs (basis)   Spring coastal gradient   Spring unexplained
-  C1 (Lake Edge)          −11.0                +7.9                 −0.6                      +5.8
-  C2 (Dune)               −14.6                +0.6                 0.0                       −2.1
-  C3 (Western Residual)   −7.5                 +3.6                 −7.0                      +8.0
-  C4 (Main Forest)        −6.5                 +11.9                −4.8                      +14.1
-  C5 (Coastal Forest)     −32.0                −23.9                −17.1                     −9.5
-  ----------------------- -------------------- -------------------- ------------------------- --------------------
+  -------------------------- -------------------- -------------------- ------------------------- --------------------
+  Cluster                    Summer obs (basis)   Spring obs (basis)   Spring coastal gradient   Spring unexplained
+  C1 (Lake Edge)             −7.3                 +12.6                0.0                       +2.0
+  C2 (Dune)                  +2.1                 +18.9                0.0                       +8.3
+  C3o (Western Dune, open)   −4.9                 +8.3                 −7.3                      +5.0
+  C4 (Main Forest)           +21.9                +43.5                0.0                       +33.0
+  -------------------------- -------------------- -------------------- ------------------------- --------------------
 
 Figure S8.1 (25_08_spring_vs_summer_comparison.png) shows the observed centroid slope by cluster, summer minimum versus spring mean, with the all-season gradient marked. Figure S8.2 (14_climate_trajectory_spring.png) shows the observed spring-mean trajectories by cluster with per-cluster OLS trends.
 

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of report_edits/odt/report9.odt — do not edit. source-sha256=952cbc96b24a58ea pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of report_edits/odt/report9.odt — do not edit. source-sha256=fca91edbd0d0ce0c pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Results
@@ -725,17 +725,17 @@ The BACI-corrected Δβ₃ does not decay with distance from CEH36, its sign rev
 -   **50% thinning:** returns at most half of it.
 -   **Broadleaf**, **climate wet** and **climate dry**.
 
-  ---------------------- -------------------- --------------------- ----------------
-  Scenario               Kind                 Annual-mean forcing   Summer forcing
-  Scraping               observed             +46.9                 +46.9
-  Clearfell              hypothetical         +3.0                  +2.7
-  Thinning 50%           hypothetical         +1.5                  +1.4
-  Broadleaf              hypothetical         −2.0                  −3.4
-  Climate wet            climate projection   +7.7                  +8.0
-  Climate dry            climate projection   −13.9                 −15.2
-  Scraping, 100 m away   off-site drawdown    −27.8                 −27.8
-  Scraping, 250 m away   off-site drawdown    −11.6                 −11.6
-  ---------------------- -------------------- --------------------- ----------------
+  ---------------------- -------------------- ------------------------------- -------------
+  Scenario               Kind                 Sustained storage change (mm)   Summer (mm)
+  Scraping               observed             +46.9                           +46.9
+  Clearfell              hypothetical         +22.9                           +8.7
+  Thinning 50%           hypothetical         +11.5                           +4.3
+  Broadleaf              hypothetical         −14.1                           −10.0
+  Climate wet            climate projection   +54.6                           +23.8
+  Climate dry            climate projection   −99.4                           −45.1
+  Scraping, 100 m away   off-site drawdown    −27.9                           −27.9
+  Scraping, 250 m away   off-site drawdown    −11.7                           −11.7
+  ---------------------- -------------------- ------------------------------- -------------
 
 **Table : **Equilibrium volumetric water-table change at CEH36 by scenario, mm water-equivalent per month, under annual-mean forcing (Figure 28) and summer forcing (Figure 29), from CEH36\'s own SSM coefficients. The two off-site rows are the modelled drawdown the scrape imposes on its neighbours. (Source: 09d_01_scenario_comparison.csv; 09d_02_summer_scenario_comparison.csv).
 
@@ -1524,13 +1524,12 @@ The third candidate mechanism for the C5 anomaly --- progressive coastal boundar
 
 Applied to C5\'s four wells, each at its own distance from the shore, and averaged, the model predicts a gradient contribution of −17.1 mm yr⁻¹; all four lie within the fitted reach, so this equals the gradient at the cluster's mean distance. The decomposition is computed against a balanced observed basis --- the slope of the annual cross-well mean of the per-well summer minima, −32.0 mm yr⁻¹ --- rather than against the fixed-effects cluster slope of −29.1 mm yr⁻¹, because a mean taken over per-well fits reports the composition of record lengths as though it were a rate: within C5 the two wells with twenty years of record average −32.4 mm yr⁻¹ while the two ten- and eleven-year records average −25.3. On that basis the gradient accounts for about half of C5\'s decline (53 %), leaving −17.6 mm yr⁻¹ unexplained. The attribution is sensitive to which wells the cluster contains: before the current partition, when the extended well NW8B was assigned to C3 rather than C5, the same decomposition left −0.7 mm yr⁻¹ unexplained. The panel\'s climate term is +2.9 mm yr⁻¹, acting against the decline rather than adding to it, and the far-field offset is −0.3 mm yr⁻¹; the two are not separately identified and only their sum, +2.6 mm yr⁻¹, is recovered. ****This attribution should be read against the sampling base of the forest-free fit. The forest-free panel that anchors δ₀ and L_cg excludes most C4 and C5 wells; of the C5 wells, only three of the five reference wells and the extended well NW8B meet the per-well summer-minimum slope criterion that enters the cluster's coastal term. The observed decline it is set against is the balanced annual mean over the same four wells (Table 39), so the direction of the C5 result is clear --- C5 is the most coastal-affected cluster on this fit --- but the precise magnitude remains sensitive to which C5 wells enter the forest-free filter.**** The coastal term is evaluated at each well's own distance and averaged over the cluster, so a cluster that straddles the fitted inland reach L_cg carries the share of its wells inside it. C2 has no well inside the reach and carries no coastal term, and C1 has one (CEH11, 783 m) and carries −0.6 mm yr⁻¹. C3o\'s mean distance, 489 m, falls just beyond the 483 m reach, but 7 of its 13 wells lie inside it, and it carries −7.3 mm yr⁻¹: the coastal gradient accounts for all of C3o\'s decline since 2010 (150 % of its balanced decline; 140--161 % across delete-one-well refits of the headline gradient, which move δ₀ and L_cg together); C4 has three of its four wells inside the reach and carries −4.8 mm yr⁻¹, 74 % (58--91 %) of a decline the record does not resolve. The model leaves more than the whole of the observed decline unexplained at C1 and C2, about two-fifths of it at C3 (−3.2 mm yr⁻¹), two-thirds at C4 (−4.3 mm yr⁻¹) and about half at C5 --- and what is left is not the same at each. Taking the balanced observed decline less the modelled coastal gradient, the three open-dune clusters return −10.4 (C1), −14.6 (C2) and −0.5 mm yr⁻¹ (C3), across seven, twenty-two and twenty-two wells on different substrates and at different distances from the sea: a mean of −8.5 mm yr⁻¹ with a spread of 14.1 mm yr⁻¹. The independent site-mean trend of Section 5.7.5 gives −13.0 mm yr⁻¹ over the same record. At that spread, with the residual largest at C2 and close to zero at C3, the decomposition indicates that the residual decline is not spatially uniform, and it does not resolve its rate either, because the clusters share the same year-to-year weather and their errors are therefore common-mode rather than independent, leaving −8.5 inside the ±28.5 mm yr⁻¹ minimum detectable rate. The mean is carried forward as the unexplained residual decline, applied uniformly by assumption, a central estimate rather than a climate rate (Section 5.7.5). ****The per-cluster decomposition is tabulated in Table 39 (and visualized in Figure 60) and itemizes each cluster\'s observed decline on the balanced basis, partitioned into the climate and far-field term, the coastal-retreat gradient contribution averaged over the cluster's wells at their own distances (not at the cluster\'s mean coast-proximity), and the unattributed residual.**** The weighing of this result against the other candidate mechanisms for the C5 anomaly is in Section 5.7.2.
 
-  ----------------------- ---- -------- -------- ------- -------- --------
-  C1 (Lake Edge)          7    1819 m   −10.97   +2.65   −0.59    −13.03
-  C2 (Dune)               22   1565 m   −14.56   +2.65   0.00     −17.21
-  C3 (Western Residual)   22   906 m    −7.53    +2.65   −7.03    −3.15
-  C4 (Main Forest)        4    889 m    −6.51    +2.65   −4.82    −4.34
-  C5 (Coastal Forest)     4    410 m    −31.98   +2.65   −17.07   −17.56
-  ----------------------- ---- -------- -------- ------- -------- --------
+  -------------------------- ---- -------- ------- -------- ------- --------
+  C1 (Lake Edge)             6    1991 m   −7.27   +10.61   0.00    −17.88
+  C2 (Dune)                  21   1551 m   2.11    +10.61   0.00    −8.50
+  C3o (Western Dune, open)   13   489 m    −4.90   +10.61   −7.33   −8.17
+  C4 (Main Forest)           4    889 m    21.92   +10.61   −0.02   11.33
+  -------------------------- ---- -------- ------- -------- ------- --------
 
 **Table : **Per-cluster decomposition of the observed summer-minimum decline under the forest-free linear-capped panel regression. The observed column is the balanced basis --- the slope of the annual cross-well mean of the per-well summer minima --- and not the cluster-centroid slope, because a mean taken over per-well fits reports the composition of record lengths as though it were a rate. The climate + far-field column is the identified sum of the panel\'s cumulative-water-balance trend contribution and its fitted constant, which trade off against one another and are not separately identified. The coastal term is the mean over the cluster's wells of δ₀ · max(0, 1 − dᵢ/L_cg), each evaluated at the well's own perpendicular distance dᵢ to the eroding Caernarfon Bay shoreline, so a cluster that straddles the reach carries the share of its wells inside it; the distance column is the cluster\'s mean, given for orientation. Unexplained is the balanced basis minus the modelled total. All slopes in mm yr⁻¹. Negative = declining water table. The model under-explains the decline at every cluster, by 3 to 18 mm yr⁻¹: C2 has no well within the fitted reach and carries no coastal term, C1 has one (CEH11), C3 eleven of twenty-two and C4 three of four, and at C5, all four of whose wells lie within it and which lies deepest in the gradient zone, the coastal term accounts for about half of the observed decline. (Source: 25_03_cluster_partition.csv).
 

@@ -1617,7 +1617,7 @@ Each slack's floor is compared with **its own rim**, inside one tile, in three c
 
 ### D-196 — The k = 5 partition after D-195: C1 7 · C2 19 · C3 26 · C4 9 · C5 5
 
-*2026-09-25*
+*2026-09-25 · **superseded***
 
 (Martin, 2026-09-25: "Accept the new partition".) Membership follows the method on the corrected data. The counts are C1 Lake Edge 7, C2 Dune 19, C3 Western Residual 26, C4 Main Forest 9 and C5 Coastal Forest 5, which is still 66. IDs, labels and colours still come only from `config.py`.
 

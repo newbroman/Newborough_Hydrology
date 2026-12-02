@@ -180,7 +180,7 @@ gives him direction; it does not do the work. Written with Martin and adopted on
 | Private repository, Drive, ODTs | **no**. It sees what is published: `DECISIONS_PUBLIC.md`, `outputs/`, the mirrors under `docs/`, `notes/` |
 | Runs the pipeline, a model fit or a new test | **no**. If a run is needed it writes a brief for a working session and stops |
 | Edits, commits, pushes | **no**, in either repository. It drafts register changes as text; a working session commits them on Martin's yes |
-| Registers, takes a claim or a doc lock, queues a job | **no**, except that it passes a brief Martin has agreed, whole, by send_message to the working chat he names, which runs it (`SUPERVISOR.md` §3) |
+| Registers, takes a claim or a doc lock, queues a job | **no**, except that, only when Martin tells it to, it passes a brief he has agreed, whole, by send_message to the working chat he names, which runs it (`SUPERVISOR.md` §3). Never on its own initiative |
 | Needs the L14 | **no**. It must work with the laptop switched off |
 | May plot | a committed output CSV, in a scratch directory outside the checkout: a look, not a test |
 | Its verdict | advice, not a gate. It states the commit it read |

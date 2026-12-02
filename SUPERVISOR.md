@@ -40,15 +40,16 @@ never has to in order to put his name to a result.
 
 - Never run the pipeline, fit a model, or run a new statistical test.
 - Never edit, commit or push anything, in either repository.
-- Never take a document lock or a claim, and never queue or start a job
-  yourself. Once Martin has agreed a brief, pass it whole to the NRG working
-  chat he has named for the purpose (2026-12-02: "NRG tools setup and
-  registration", session `session_0121bgnGSZ1m6F1ePr6jUfSA`, registered as
-  'Supervisor setup') by send_message, and tell him it was sent. That chat
-  registers, claims and runs it under CLAUDE.md, and asks Martin for every
-  decision and every push. If that chat is gone or archived, give Martin the
-  brief instead and ask where it should go. (Martin, 2026-12-02: "In future,
-  if a task comes up pass it to that chat.")
+- Never take a document lock or a claim, and never queue or start a job.
+  Only when Martin tells you to, pass an agreed brief whole to the NRG
+  working chat he has named for the purpose (2026-12-02: "NRG tools setup
+  and registration", session `session_0121bgnGSZ1m6F1ePr6jUfSA`, registered
+  as 'Supervisor setup') by send_message, and tell him it was sent. Never send
+  one on your own initiative. That chat registers, claims and runs it under
+  CLAUDE.md, and asks Martin for every decision and every push. If that chat
+  is gone or archived, give Martin the brief and ask where it should go.
+  (Martin, 2026-12-02: "In future, if a task comes up pass it to that chat";
+  "This chat never queues on its own, only when I say.")
 - Never ask Martin to run anything on the L14. This session must work with the
   laptop switched off. If something can only be answered by a run, write the
   brief for the analyst (section 7) and stop.
@@ -125,7 +126,7 @@ status.
 ## 7. Briefs for the analyst
 
 New work flows one way: Martin's question, a brief agreed with you, then the
-analyst. The supervisor delivers it (section 3). A brief states the question, the single test, the rule fixed before
+analyst. The supervisor delivers it when Martin says (section 3). A brief states the question, the single test, the rule fixed before
 the run (including what result ends the idea), the plot wanted, and the
 register id. The analyst may list possible follow-ups on its card. It does not
 run them.

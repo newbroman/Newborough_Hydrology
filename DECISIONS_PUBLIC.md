@@ -1837,7 +1837,7 @@ Script 50 `50_record_length.py` (tier X, exec optin; numbered 50 because 49 is t
 
 ### D-223 — The report keeps Model A on a 100-month minimum; both forms are reported for what each does, and Script 50 tells short-record sites what is achievable
 
-*2026-10-01*
+*2026-10-01 · **superseded***
 
 The report's published specification stays Model A, with the 100-month record (`MIN_RECORD_MONTHS` admission; `LCSC_DATA_LIMIT` comparison window) as its minimum, now justified by measurement rather than assumed. Paper M reports both forms honestly: what each identifies, how much record each needs, and where each forecasts or hindcasts well, with the record-length results presented as guidance for sites with short records.
 

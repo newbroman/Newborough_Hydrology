@@ -5,8 +5,8 @@ commit `fab1406` (`DECISIONS_PUBLIC.md` to D-355, the Paper C and Paper 2
 mirrors) and from Martin's chat of the same day. Placed the same day by an NRG
 working session (chat 'Supervisor setup'), which checked every number against
 the committed outputs at `fab1406` and corrected three entries; what was checked,
-and against which file, is in the last section. The decisions this register
-names as pending are drafted and await Martin's approval.
+and against which file, is in the last section. The register and its rules are
+D-356; the clearfell decision in SQ-04 is D-357 (both Martin, 2026-12-02).
 
 The id prefix `SQ-` is kept (Martin, 2026-12-02). It does not clash: the only
 other question ids in the repository are Q1–Q4 inside Script 44.
@@ -101,7 +101,7 @@ coastal rate on its own.
 
 ### SQ-04 — Did the December 2017 clearfell change the water table?
 Status: **suggestive**, to be reported as an **inconclusive trial**
-(Martin, 2026-12-02, in chat; NOT YET LOGGED as a decision).
+(Martin, 2026-12-02; D-357).
 Stopping rule: agreed 2026-12-02: no further tests on the present record.
 Budget (spent / allowed): exhausted.
 What the record shows: against the Forest control the step is 0.108 m with the
@@ -124,7 +124,7 @@ Limits (design constraints, to be stated as such in Paper 2):
   four wells sit near its edge;
 - the block straddles the boundary between the two forest clusters;
 - the coastal controls (CEH17, CEH19) stepped in the 2009–10 fall (D-236).
-Decisions pending (draft wording agreed in chat 2026-12-02):
+Decisions: D-357 (Martin, 2026-12-02), in this wording:
 1. Paper 2 reports the clearfell as an inconclusive trial, the step as a range
    depending on the drift model, with no headline or abstract sentence
    presenting an effect as established; scenario tools carry the same caveat.
@@ -135,8 +135,8 @@ Decisions pending (draft wording agreed in chat 2026-12-02):
 Reopen only if: a larger felling with a clear baseline and unaffected
 controls; or several more years of record make the step stable across drift
 models.
-Next action / owner: an NRG working session logs the decision and edits
-Paper 2, on Martin's yes.
+Next action / owner: an NRG working session edits Paper 2 under D-357 (task
+T-232), holding `doc:Paper2`.
 
 ### SQ-05 — Did the April 2015 scraping raise the water table at CEH36?
 Status: **finding**, reported with its limits.
@@ -188,7 +188,7 @@ its result should be checked by a hydrogeologist before it is relied on
 
 ---
 
-## Process items agreed in chat 2026-12-02 (not yet logged)
+## Process items agreed in chat 2026-12-02 (logged as D-356)
 
 - Stopping rules and the two-follow-up budget apply to small follow-ups as
   well as to the registered tests.

@@ -24,8 +24,7 @@ the L14** — not the bridge, not a cloud session, and the only kind with a brow
 would make this table unreadable as a column, so it has its own section at the end
 (2026-11-07, T-183). The bridge column is the one people wrongly assume covers it.
 
-**And a read-only kind outside the table: the supervisor** (2026-12-02, decision drafted, awaiting
-Martin). It is not a working session, so none of the rows above apply. See its own section below.
+**And a read-only kind outside the table: the supervisor** (2026-12-02, D-356). It is not a working session, so none of the rows above apply. See its own section below.
 
 ## So, by task
 
@@ -172,8 +171,7 @@ that has committed and not pushed is waiting for Martin's yes, not finished.
 `SUPERVISOR.md` (repository root) defines it, and `notes/reference/QUESTION_REGISTER.md` is
 the register it reads. It stands in for a project supervisor: it reads what the working sessions
 produced and advises Martin on what to pursue, what to report as it stands and what to stop. It
-gives him direction; it does not do the work. Status: written with Martin on 2026-12-02. The decision
-that adopts it is drafted and awaits his approval.
+gives him direction; it does not do the work. Written with Martin and adopted on 2026-12-02 (D-356).
 
 | | supervisor |
 |---|---|

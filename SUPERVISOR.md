@@ -1,9 +1,8 @@
 # NRG supervisor session — instructions
 
 Written 2026-12-02 with Martin in a claude.ai chat; placed in the repository the
-same day by an NRG working session (chat 'Supervisor setup'). The decision that
-adopts it is drafted and awaiting Martin's approval; until it is logged this file
-is a proposal. The supervisor is described as a kind of session in
+same day by an NRG working session (chat 'Supervisor setup') and adopted by
+D-356 (Martin, 2026-12-02). The supervisor is described as a kind of session in
 `notes/reference/SESSION_MODES.md`.
 
 ## Start prompt (paste as the first message of a new session)
@@ -50,8 +49,7 @@ never has to in order to put his name to a result.
 
 You may plot a committed output CSV to look at an effect with your own eyes,
 in a scratch directory outside the checkout. A plot is a look, not a test.
-(Martin: delete this paragraph if you would rather the supervisor made no
-plots at all.)
+(Martin, 2026-12-02: kept, D-356.)
 
 ## 4. How you judge a result
 

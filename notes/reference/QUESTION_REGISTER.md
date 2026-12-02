@@ -1,0 +1,247 @@
+# NRG question register
+
+Draft 2026-12-02, pre-filled in a claude.ai chat from the public repository at
+commit `fab1406` (`DECISIONS_PUBLIC.md` to D-355, the Paper C and Paper 2
+mirrors) and from Martin's chat of the same day. Placed the same day by an NRG
+working session (chat 'Supervisor setup'), which checked every number against
+the committed outputs at `fab1406` and corrected three entries; what was checked,
+and against which file, is in the last section. The decisions this register
+names as pending are drafted and await Martin's approval.
+
+The id prefix `SQ-` is kept (Martin, 2026-12-02). It does not clash: the only
+other question ids in the repository are Q1–Q4 inside Script 44.
+
+## Rules
+
+- **Budget:** the first test plus two follow-ups per question, unless Martin
+  sets another figure in the entry.
+- **Stopping rule:** written before the first test. It says what result ends
+  the idea.
+- **When the budget is spent:** the question is written up as it stands. It
+  reopens only on its "Reopen only if" line: new data or a documented site
+  event, not a new method on the same record.
+- **Statuses:** `proposed` (no test run) · `open` (within budget) ·
+  `finding` (reported with limits) · `suggestive` · `not resolved` ·
+  `not supported` · `waiting on a person` (referred, see SUPERVISOR.md §9).
+- **Who edits:** the supervisor drafts changes; an NRG working session commits
+  them on Martin's yes.
+
+## Entry template
+
+    ### SQ-nn — (the question, in plain words)
+    Status:
+    Asked by / date:
+    Stopping rule:
+    Budget (spent / allowed):
+    What the record shows:
+    Limits:
+    Decisions:
+    Reopen only if:
+    Next action / owner:
+    Referred to a person: (who, what was taken to them, date, outcome)
+
+---
+
+## Entries
+
+### SQ-01 — What held the near-shore water table up in 2005–08?
+Status: **not resolved**. Closed to further tests on this record.
+Asked by / date: Martin; tested from October 2026.
+Stopping rule: none was set for the question as a whole. Individual tests had
+rules fixed before their runs.
+Budget (spent / allowed): exhausted. Tests logged in D-231 (second store),
+D-232 (step and surface flow), D-234 (rain-event length), D-235 (1998
+fellings), D-273 (evaporation estimates), D-277 (dry-year hysteresis), and
+Paper C §4.4–4.5 (storms and waves, sea level, clay, ridge, local shoreline).
+What the record shows: an excess of about 0.41 m at the shoreline, fading
+0.17 m per km inland. It follows distance from the shore and not each well's
+drainage rate (β₃ adds nothing: p = 0.94). It drained at about the same time
+everywhere (median half-way date 2010.0). The 1998 fellings fit in place but
+fail on timing.
+Limits: few wells within 300 m of the shore; the excess is measured against
+models fitted on 2018–26; distance is to mean high water, not necessarily the
+hydraulic boundary.
+Decisions: D-232, D-235, D-353 ("leave both readings of the boundary open").
+Two readings remain: a shore that built and then retreated, or a near-shore
+response to wet years. Distance and local shore behaviour are confounded.
+Reopen only if: SQ-06 or SQ-07 is approved and run; a well is installed on
+the frontage; a dated site event in 2005–09 is documented.
+Next action / owner: none. Written up in Paper C as open.
+
+### SQ-02 — How much of the 2009–10 fall was each well draining a wet period?
+Status: **not resolved** (the share has no fixed value on this record).
+Stopping rule: none set.
+Budget (spent / allowed): not counted; treat as exhausted.
+What the record shows: the models reproduce 77% of the summer-minimum fall
+and 6% of the spring fall when compared on the all-wet summers, and the share
+changes again with other windows (Paper C Table 2). In every comparison the
+order in which wells fell follows their drainage rates.
+Limits: the answer depends on the years compared and on the measure.
+Decisions: D-353; D-347 (2005–09 reported as the high stand that ended in the
+2009 drop).
+Reopen only if: a longer pre-2006 level record appears.
+Next action / owner: none. Paper C states the range and that the record does
+not fix it.
+
+### SQ-03 — Has the coast drawn the water table down since 2011?
+Status: **not resolved**.
+What the record shows: on the January 2010 window the coastal fit has a reach
+of 483 m (95% CI 423–543 m) and a rate at 150 m of −16.1 mm/yr (CI −22.9 to
+−9.3), against 902 m and −26.4 mm/yr on the whole record. After 2011 the
+gradient rests on wells near the April 2015 scrapes and disappears without
+them. CEH22 and CEH21 fall steadily against inland wells, but both lie within
+200 m of a scrape.
+Limits: not separable from the scrapes.
+Decisions: D-344 (its question: without the ten wells within 200 m of the
+scrapes the after-2011 fit is −4.0 ± 4.8 mm/yr at 150 m), D-353, D-354.
+Reopen only if: a near-shore well more than 200 m from any scrape, or several
+more years of record at the existing ones.
+Next action / owner: none. Reported with that caveat, never as an ongoing
+coastal rate on its own.
+
+### SQ-04 — Did the December 2017 clearfell change the water table?
+Status: **suggestive**, to be reported as an **inconclusive trial**
+(Martin, 2026-12-02, in chat; NOT YET LOGGED as a decision).
+Stopping rule: agreed 2026-12-02: no further tests on the present record.
+Budget (spent / allowed): exhausted.
+What the record shows: against the Forest control the step is 0.108 m with the
+drift left free. That is p = 0.003 with ordinary errors but p = 0.10 with
+autocorrelation-robust errors (95% CI −0.021 to +0.237 m), which is how Paper 2
+reports it. With no drift term the step is 0.016 m; on the 2010 coastal fit the
+coastal covariate removes no drift, so it gives the same 0.016 m (D-354). The
+range across drift models is therefore 0.016–0.108 m. (D-349 B3's drift-fixed
+anchor of 0.077 m no longer exists: D-354 put both tiers beyond the coastal
+reach, so the fixed-at-1 sensitivity has no meaning for Forest–Impact.) The
+data show a differential trend before the felling (Impact − Forest
+−13.3 mm/yr, p = 0.006, autocorrelation-robust). D-141 reads the step as a
+front-loaded recovery that is not sustained.
+Limits (design constraints, to be stated as such in Paper 2):
+- the April 2015 scrapes came less than three years earlier, so there is no
+  clean baseline;
+- about 4.2 ha was felled, inside a much larger plantation;
+- one block, no replication; WMC3 is the only Impact well with a full record
+  (FE2 is inside the footprint but enters only the backward extension), and
+  four wells sit near its edge;
+- the block straddles the boundary between the two forest clusters;
+- the coastal controls (CEH17, CEH19) stepped in the 2009–10 fall (D-236).
+Decisions pending (draft wording agreed in chat 2026-12-02):
+1. Paper 2 reports the clearfell as an inconclusive trial, the step as a range
+   depending on the drift model, with no headline or abstract sentence
+   presenting an effect as established; scenario tools carry the same caveat.
+2. Paper 2 gains a section, "What a designed trial would need": baseline,
+   scale, controls beyond the coastal reach and the scrapes, replication, one
+   change at a time, after-care fixed in advance, analysis fixed in advance,
+   duration. Baseline length and block size are left for Martin to quantify.
+Reopen only if: a larger felling with a clear baseline and unaffected
+controls; or several more years of record make the step stable across drift
+models.
+Next action / owner: an NRG working session logs the decision and edits
+Paper 2, on Martin's yes.
+
+### SQ-05 — Did the April 2015 scraping raise the water table at CEH36?
+Status: **finding**, reported with its limits.
+What the record shows: started after the mid-2012 step that CEH36 shares with
+its control CEH4, the benefit is 0.12 m on the raw comparison (0.13 m on the
+full baseline) and 0.16 m by synthetic control (0.14 m). On the summer minimum
+it is 0.14 m against the full baseline's 0.195 m (Paper C §5.5); the 0.14 m
+rests on two summers before the scrape (2013–14; p = 0.03).
+Limits: one treated well and one control; CEH4's own limitations as a control,
+including coastal erosion.
+Decisions: Paper 2 (Hollingham 2026b); D-200 (no off-site drawdown resolved at
+WMC3).
+Reopen only if: a second control is identified, or the benefit is seen to
+decay.
+Next action / owner: none.
+
+### SQ-06 — Do the 1989–96 CCW wells near the shore sit above what the 2010-fitted models predict?
+Status: **proposed**. Not approved, not run.
+Why it is here: it is the one test on existing data that could separate the
+two readings in SQ-01. If the models under-predict near the shore in 1989–96
+as well, the high stand was the normal state and something changed around
+2009. If they do not, 2005–08 was a one-off.
+Stopping rule (draft, for Martin to fix before any run): if fewer than about
+five CCW wells with a confirmed modern match lie within the coastal reach, do
+not run it. If run, a near-shore offset smaller than the hindcast's own error
+at inland wells ends the idea.
+Budget (spent / allowed): 0 / 3.
+Known so far: Script 53 tested 1989–96 residual slopes against distance to the
+forest edge (not supported). No test of the 1989–96 level offset against
+distance from the shore was found in the public log; D-344 mentions the fall's
+"part in the 1989–96 hindcast offset". Whether enough CCW wells lie near the
+shore has NOT been checked.
+Next action / owner: Martin decides whether to brief the feasibility count.
+
+### SQ-07 — Could the measured shoreline change physically produce the excess?
+Status: **proposed**. Not approved, not run.
+Why it is here: Paper C §5.2 names "a model that carries the shoreline
+position as a boundary condition" as one of two things that would decide
+SQ-01.
+Stopping rule (draft): one transect model, parameters taken from the existing
+fits and not tuned to the excess. If a boundary change of the measured size
+cannot give roughly 0.4 m at the shore with near-simultaneous drainage, the
+boundary reading is dropped. If it can, the result is "physically possible",
+which does not make it the cause.
+Budget (spent / allowed): 0 / 3.
+Next action / owner: Martin decides. This is a modelling job of some size and
+its result should be checked by a hydrogeologist before it is relied on
+(SUPERVISOR.md §9).
+
+---
+
+## Process items agreed in chat 2026-12-02 (not yet logged)
+
+- Stopping rules and the two-follow-up budget apply to small follow-ups as
+  well as to the registered tests.
+- A marginal result (roughly p between 0.01 and 0.10, or one that flips on a
+  change of window) is reported as suggestive or not resolved.
+- A read-only supervisor session reviews result cards at milestones and may
+  refer a question to a person.
+- For the headline statistical claims of each paper, a human statistician or
+  hydrogeologist is asked to check the method. Which claims, and who, is
+  Martin's to decide.
+
+---
+
+## Numbers checked against the pipeline outputs (2026-12-02, at `fab1406`)
+
+Each value was found in a committed output, not in a paper. "derived" means no
+output stores it and it was recomputed from stored fit parameters. RN means a
+`*_report_numbers.csv`.
+
+| entry | value in the register | output (parameter) | stored value | verdict |
+|---|---|---|---|---|
+| SQ-01 | 0.41 m at the shoreline | 25 RN `fall_excess_const_m` | 0.4086 | ✓ |
+| SQ-01 | 0.17 m per km | 25 RN `fall_excess_slope_m_per_km` | −0.1701 | ✓ |
+| SQ-01 | β₃ p = 0.94 | 25 RN `fall_excess_beta3_p` | 0.945 | ✓ |
+| SQ-01 | median half-way 2010.0 | 25 RN `fall_thalf_median_decimal` | 2010.0 | ✓ |
+| SQ-02 | 77% summer minimum | 25 RN `fall_win_all_wet_smin_sim_share_pct` | 77.43 | ✓ |
+| SQ-02 | 6% spring | 25 RN `fall_win_all_wet_msl_sim_share_pct` | 5.92 | ✓ |
+| SQ-03 | reach 483 m | 25 RN `Headline_fit_L` | 483.0 | ✓ |
+| SQ-03 | CI 423–543 m | 25 RN `L_well_basis_ci_lo_m` / `_hi_m` | 422.7 / 542.9 | ✓ leave-one-out CI (the model CI in `25_01` is 407–558) |
+| SQ-03 | −16.1 mm/yr at 150 m | 25 RN `Headline_coastal_rate_at_ref` | −16.10 | ✓ |
+| SQ-03 | CI −22.9 to −9.3 | 25 RN `delta_ref_well_basis_ci_lo/hi_mm_yr` | −22.89 / −9.32 | ✓ leave-one-out CI |
+| SQ-03 | 902 m whole record | `25_12_window_sweep.csv` forest_free 2005-03–2026-02, `L_m` | 902.4 | ✓ |
+| SQ-03 | −26.4 mm/yr whole record | derived: δ₀(1 − 150/L) + c from the same row | −26.38 | ✓ derived (the same formula gives −16.11 for the stored headline) |
+| SQ-04 | 0.108 m, p = 0.003 | 10 RN `ANCOVA_Forest_Impact_clearfell_step`, `_p`, `_p_hac` | 0.1082; p 0.0034 ordinary, 0.0996 robust | **corrected**: both p values now given |
+| SQ-04 | 0.077 m drift fixed | no Forest–Impact `_s_fixed1` row since D-354 | — | **corrected**: stale (D-349 B3, superseded by D-354) |
+| SQ-04 | 0.016 m | 10 RN `Drift_term_cost_impact_step` (no_trend step) | 0.01647 | ✓ (it is the no-drift step) |
+| SQ-04 | −13.3 mm/yr, p = 0.006 | 10 RN `SynthDiD_Impact_pretrend` | −0.01325 m/yr, HAC p 0.006 | ✓ |
+| SQ-04 | ~4.2 ha | Paper 2 §2 (a site fact, not an output) | — | ✓ as stated in Paper 2 |
+| SQ-05 | 0.12 m raw, after 2012 | 09e RN `CEH36_raw_BACI_step_after_2012` | 0.1219 | ✓ |
+| SQ-05 | 0.13 m full baseline | 09e RN `CEH36_raw_BACI_step` | 0.1281 | ✓ |
+| SQ-05 | 0.16 m synthetic, after 2012 | 09e RN `CEH36_synthetic_control_step_after_2012` | 0.1581 | ✓ |
+| SQ-05 | 0.14 m synthetic, full | 09e RN `CEH36_synthetic_control_step` | 0.1414 | ✓ |
+| SQ-05 | 0.14 m summer minimum | 09c RN `CEH36_summer_min_paired_shift_after_2012` | 0.1395 (n pre 2, p 0.031) | ✓; n added |
+| SQ-05 | 0.195 m full baseline | 09c RN `Summer_min_BACI_shift` CEH36 Paired | 0.1945 (n pre 4, p 0.0045) | ✓ |
+
+Text corrections made at the same time: SQ-03's "D-344 (finding 4)" (D-344 has no
+numbered findings; the point is in its question); SQ-04's "only WMC3 lies inside
+it" (FE2 is inside the footprint too, Paper 2 §4); SQ-04's "CEH4 is affected by
+coastal erosion" moved to SQ-05 (CEH4 is the scrape control and is in no
+clearfell control tier, `10a_09_control_well_spread.csv`).
+
+Not checked against an output, because they are not numbers a script writes: the
+section references into Paper C (§4.4–4.5, §5.2, §5.5, Table 2 — all present in the
+v1_7 mirror), the D-number titles (all present in `DECISIONS_PUBLIC.md` and
+consistent with the use made of them), and SQ-06's draft threshold of "about five"
+CCW wells.

@@ -4,10 +4,16 @@
      Copy button; `job_queue.py ready` prints the same text. So the wording is edited HERE and
      nowhere else.
 
-     Placeholders: {{id}} {{title}} {{brief}} {{claim}} {{kind}} {{note}}
+     Placeholders: {{id}} {{title}} {{brief}} {{claim}} {{kind}} {{note}} {{launched}}
+     {{launched}} is non-empty for `job_queue.py prompt --launched`: the prompt a LAUNCHER session
+     passes to create_session (J-35, 2026-12-02). A session a person opens gets the other Setup block.
+     The FIRST LINE says where the prompt must run, for both (J-35 brief step 2): pasted into an
+     ordinary claude.ai chat it starts a Cowork chat with no repositories.
      Blocks: <!--if claim--> ... <!--end-->   kept when the value is non-empty
              <!--if !claim--> ... <!--end-->  kept when it is empty
      Every HTML comment is stripped from the filled prompt, so this header never reaches a chat. -->
+Run in Claude Code (claude.ai/code) on the NRG environment with both repositories selected — not in a claude.ai chat. If you are a claude.ai chat (no repository in your working directory), stop here and say so.
+
 Run job {{id}}: read {{brief}} (PRIVATE repository) in full and follow it.
 
 The job: {{title}}
@@ -16,9 +22,21 @@ The job: {{title}}
 What Martin said when he queued it: {{note}}
 <!--end-->
 
+<!--if launched-->
+Setup: this session was started by the NRG launcher, and a launched session gets only the public
+repository from the environment (measured J-35, 2026-12-02). If working/HANDOVER_BOOTSTRAP.md is
+absent after your checkout, call add_repo for newbroman/Newborough_Hydrology_working with
+access=push — that repository and no other. Do not make the separate clone its result suggests:
+cloud_setup.sh clones it into .git-working itself. If add_repo is refused or stalls, STOP and say
+so; do not retry. Then run tools/cloud_setup.sh for the Drive copy of the ODTs and the pinned venv,
+in the background with its log tee'd, and read the log:
+<!--end-->
+<!--if !launched-->
 Setup: both repositories are attached by this environment — do NOT call add_repo; a session that
-asks for one stalls on the auto-mode check (J-17). Run tools/cloud_setup.sh for the Drive copy of
-the ODTs and the pinned venv, in the background with its log tee'd, and read the log:
+a person opened and that asks for one stalls on the auto-mode check (J-17). Run
+tools/cloud_setup.sh for the Drive copy of the ODTs and the pinned venv, in the background with its
+log tee'd, and read the log:
+<!--end-->
 
     mkdir -p scratch && nohup bash tools/cloud_setup.sh "$PWD" > scratch/cloud_setup.log 2>&1 &
 

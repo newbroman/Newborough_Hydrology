@@ -43,11 +43,20 @@ Usage:
   python3 tools/job_queue.py fire J-1 --by "control board" [--trigger-id ID]
   python3 tools/job_queue.py done J-1 | hold J-1 | unhold J-1
   python3 tools/job_queue.py prompt J-1                        # the job's start prompt, to hand to Martin
+  python3 tools/job_queue.py prompt J-1 --launched             # the variant a launcher passes to create_session
   python3 tools/job_queue.py --json | --check | --selftest
 """
 from __future__ import annotations
 
-__version__ = "1.1.0"  # Hollingham (2026) — 2026-11-18 (J-20, Martin: jobs are started by HIM from the
+__version__ = "1.2.0"  # Hollingham (2026) — 2026-12-02 (J-35, Martin: "when I work from the nrg hq prompt it
+#   opens chats not code sessions"). `prompt --launched` fills the template's launched Setup block: a session the
+#   launcher starts with create_session gets only the public repository (measured 2026-12-02 on the J-35 session
+#   itself: create_session on NRG with source_url public -> public only, although NRG lists both; add_repo for the
+#   private repository then worked in auto mode, no stall), so that variant permits add_repo for
+#   newbroman/Newborough_Hydrology_working and nothing else. The person-opened prompt keeps J-17's rule. Every
+#   prompt's first line now says it runs in Claude Code on NRG, not in a claude.ai chat, and `ready` says so too.
+#   `fire` already refused a job that is fired or done (1.0.0); selftest 3c pins it (J-35 brief step 4: nothing to add).
+# 1.1.0  # Hollingham (2026) — 2026-11-18 (J-20, Martin: jobs are started by HIM from the
 #   app, so the queue has to hand him the prompt). start_prompt() composes a job's START PROMPT from the one
 #   committed template tools/job_start_prompt.md, filled from the queue row; `ready` and the new `prompt <id>`
 #   print it, collect() carries it, and hq_snapshot writes it into the job's db row for the HQ page's Copy
@@ -173,16 +182,21 @@ def _fill(text: str, values: dict) -> str:
     return re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
 
 
-def start_prompt(row: dict) -> str:
+def start_prompt(row: dict, launched: bool = False) -> str:
     """The prompt Martin pastes into a new session for this job. Raises if the template is gone:
-    a silent fallback would put a prompt with no setup steps in front of a session."""
+    a silent fallback would put a prompt with no setup steps in front of a session.
+
+    `launched` (1.2.0, J-35): the prompt a LAUNCHER session hands to create_session. Such a session
+    gets only the public repository, so its Setup permits add_repo for the private one - and only
+    that one. The default stays the prompt a person pastes, which forbids add_repo (J-17)."""
     t = TEMPLATE.read_text(encoding="utf-8")
     return _fill(t, {"id": (row.get("id") or "").strip(),
                      "title": (row.get("title") or "").strip(),
                      "brief": (row.get("brief") or "").strip(),
                      "claim": (row.get("claim") or "").strip(),
                      "kind": kind_for(row),
-                     "note": (row.get("note") or "").strip()})
+                     "note": (row.get("note") or "").strip(),
+                     "launched": "yes" if launched else ""})
 
 
 def wants_prompt(row: dict, all_hold: bool) -> bool:
@@ -298,8 +312,8 @@ def ready(promote: bool = True, quiet: bool = False) -> list[dict]:
             # J-20: the same composed prompt the HQ page shows, so a chat can hand it to Martin
             # here rather than writing the setup out in its own words.
             if wants_prompt(r, True):
-                print("           --- start prompt: new session -> environment NRG -> select both "
-                      "repositories -> paste ---")
+                print("           --- start prompt: Claude Code (claude.ai/code), NOT a claude.ai chat -> "
+                      "new session -> environment NRG -> select both repositories -> paste ---")
                 for line in start_prompt(r).splitlines():
                     print(f"           {line}" if line else "")
                 print("           --- end of start prompt ---")
@@ -659,6 +673,19 @@ def _selftest() -> int:
                not wants_prompt(dict(row, status="queued"), False))
         check_("8k ${PIPESTATUS[0]} survives: the filler is replace(), not format()",
                "${PIPESTATUS[0]}" in txt, txt[:400])
+        # J-35: where it runs, and the two Setup variants.
+        first = txt.splitlines()[0]
+        check_("8l the first line says Claude Code on NRG, not a claude.ai chat",
+               "claude.ai/code" in first and "NRG" in first and "not in a claude.ai chat" in first, first)
+        check_("8m a person's prompt forbids add_repo and has no launched block",
+               "do NOT call add_repo" in txt and "started by the NRG launcher" not in txt, txt[:900])
+        lt = start_prompt(row, launched=True)
+        check_("8n the launched prompt permits add_repo for the private repository only",
+               "started by the NRG launcher" in lt and "newbroman/Newborough_Hydrology_working" in lt
+               and "do NOT call add_repo" not in lt and "that repository and no other" in lt, lt[:900])
+        check_("8o the launched prompt keeps the same first line and the same steps",
+               lt.splitlines()[0] == first and "job_queue.py fire J-99" in lt and "<!--" not in lt
+               and "{{" not in lt, lt[:400])
 
     print("job_queue selftest: " + ("OK" if ok else "FAIL"))
     return 0 if ok else 1
@@ -680,6 +707,8 @@ def main() -> int:
     ap.add_argument("--by", default=os.environ.get("NRG_CHAT", ""))
     ap.add_argument("--trigger-id", dest="trigger_id", default="")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--launched", action="store_true",
+                    help="prompt: the variant a launcher session passes to create_session (J-35)")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--selftest", action="store_true")
@@ -709,7 +738,7 @@ def main() -> int:
         if r is None:
             print(f"  REFUSED — {jid} is not in the queue", file=sys.stderr)
             return 1
-        print(start_prompt(r), end="")
+        print(start_prompt(r, launched=a.launched), end="")
         return 0
     if a.cmd in ("fire", "done", "hold", "unhold"):
         jid = a.job or a.jid

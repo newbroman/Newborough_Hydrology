@@ -36,6 +36,8 @@ HOW
   --write   set every declaration and use to the rendering (odt_edit's guarded write, in place, like
             table_gen: field values are generated content). Prints each field whose value MOVED with
             the sentence it sits in, so a change of conclusion is seen (D-191), not silently typeset.
+  --write --leave-novalue   (1.7.0) as --write, but a field whose key is not a committed value is LEFT as it
+            stands and listed, instead of refusing the document; --check still fails on it.
   --list    the register, with each field's current rendering and the documents using it.
   --selftest the renderings (number and date) against fixed cases; no document is read. Exit 1 on a miss.
 
@@ -46,7 +48,10 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.6.0"  # 2026-11-29 (numbers pass): dates() also reads the ISO date constants of cite_check.CONSTANT_SOURCES (NAME = "YYYY-MM-DD"), keyed (module, NAME). Was "1.5.0"  # 2026-11-29: a case-twin pair of declarations in one document is a fault (LibreOffice reads field names case-insensitively). Was "1.4.0"  # Hollingham (2026) — 2026-11-24 (T-204, D-327): declares its inputs (tools/gate_inputs.py);
+__version__ = "1.7.0"  # 2026-12-02 (J-38; Martin, relayed by the coordinator: "yes"): --write --leave-novalue writes every
+#   field that renders and leaves a no-value field exactly as it stands (still a fault under --check), so a document is no
+#   longer held back whole by a sentence whose analysis has gone (D-354, D-348) while its other numbers are stale (D-358:
+#   the drifts first, the four-cluster prose after). Unregistered, undeclared and case-twin still refuse. Was "1.6.0"  # 2026-11-29 (numbers pass): dates() also reads the ISO date constants of cite_check.CONSTANT_SOURCES (NAME = "YYYY-MM-DD"), keyed (module, NAME). Was "1.5.0"  # 2026-11-29: a case-twin pair of declarations in one document is a fault (LibreOffice reads field names case-insensitively). Was "1.4.0"  # Hollingham (2026) — 2026-11-24 (T-204, D-327): declares its inputs (tools/gate_inputs.py);
 #   SKIP when they are absent by design, FAIL on zero subjects.
 # "1.3.0"  # Hollingham (2026) — 2026-11-23 (J-31; Martin 2026-11-21: "all dates should be fields!"). A DATE
 #   field: a `date` column holds a format (%B %Y -> "January 2018", %y -> "96"), and its value is an ISO date a
@@ -373,7 +378,11 @@ def main() -> int:
     g.add_argument("--list", action="store_true")
     g.add_argument("--selftest", action="store_true")
     ap.add_argument("--doc", help="restrict to documents whose filename contains this")
+    ap.add_argument("--leave-novalue", action="store_true",
+                    help="with --write: leave no-value fields as they stand and write the rest (1.7.0, J-38)")
     a = ap.parse_args()
+    if a.leave_novalue and not a.write:
+        ap.error("--leave-novalue goes with --write")
     if a.selftest:
         return selftest()
     inp = declare_inputs("field_sync", documents=["docs/**/*.odt", "report_edits/odt/*.odt"],
@@ -403,7 +412,12 @@ def main() -> int:
         print(f"field_sync: {'OK' if not faults else 'FAIL'} — {len(reg)} registered field(s), "
               f"{n_fields} declaration(s) across the documents, {len(faults)} fault(s)")
         return 0 if not faults else 1
-    hard = [f for f in faults if f[1] in ("unregistered", "no-value", "undeclared", "case-twin")]
+    blocking = ("unregistered", "undeclared", "case-twin") + (() if a.leave_novalue else ("no-value",))
+    if a.leave_novalue:
+        for p, kind, name, det in faults:
+            if kind == "no-value":
+                print(f"  LEFT  {p.name}: {name}: {det}")
+    hard = [f for f in faults if f[1] in blocking]
     for p, kind, name, det in hard:
         print(f"  FAIL  {p.name}: {kind} {name}: {det}")
     if hard:

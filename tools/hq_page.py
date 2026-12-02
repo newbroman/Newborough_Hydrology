@@ -52,7 +52,13 @@ Usage
 """
 from __future__ import annotations
 
-__version__ = "1.7.0"  # Hollingham (2026) — 2026-11-24 (T-144). The page carries <meta name="nrg-hq-shell">; --live FILE
+__version__ = "1.8.0"  # Hollingham (2026) — 2026-12-02 (J-35, Martin: "when I work from the nrg hq prompt it
+#   opens chats not code sessions"). Every way the page starts work now says it runs in CLAUDE CODE on NRG, not in
+#   a claude.ai chat, and goes there: the start console's button opens claude.ai/code (it opened the claude.ai
+#   PROJECT, i.e. a chat, from meta/links.project) and its brief's first line says where it must run; each job's
+#   start block names Claude Code with a link beside the Copy button; the header gains a "Claude Code" link. The
+#   job prompts' own first line comes from tools/job_start_prompt.md (job_queue 1.2.0).
+# "1.7.0"  # Hollingham (2026) — 2026-11-24 (T-144). The page carries <meta name="nrg-hq-shell">; --live FILE
 #   records the version a LIVE copy carries (saved by a session with Artifact read), and --check believes it over
 #   the local record, so a page AHEAD of the repo reads as ahead, not as current.
 # "1.6.0"  # Hollingham (2026) — 2026-11-22 (J-28; Martin's ruling on the brief's open
@@ -274,6 +280,7 @@ BODY = """
     </div>
     <nav class="links" aria-label="Places">
       <a class="btn primary" id="lnk-hq" href="#" target="_blank" rel="noopener">Talk to HQ</a>
+      <a class="btn" id="lnk-code" href="__CODE_URL__" target="_blank" rel="noopener">Claude Code</a>
       <a class="btn" id="lnk-project" href="#" target="_blank" rel="noopener">Project</a>
       <a class="btn" id="lnk-public" href="https://github.com/newbroman/Newborough_Hydrology"
          target="_blank" rel="noopener">Public repo</a>
@@ -294,7 +301,7 @@ BODY = """
   <div class="two">
     <div class="col">
       <section aria-labelledby="startH">
-        <h2 id="startH">Start a new chat</h2>
+        <h2 id="startH">Start a new session</h2>
         <form id="startForm">
           <div>
             <div class="muted" style="margin-bottom:6px">What kind of work?</div>
@@ -304,8 +311,10 @@ BODY = """
             <textarea id="what" placeholder="For example: build Script 55 from the water-balance spec, or read Paper M v1_42 for the journal's house style"></textarea>
           </label>
           <div class="row" style="margin-top:11px">
-            <button class="primary" type="submit">Copy brief and open the project</button>
-            <span class="muted">Paste it into a new chat. The brief tells it to register first.</span>
+            <button class="primary" type="submit">Copy brief and open Claude Code</button>
+            <span class="muted">Paste it into a new <strong>Claude Code</strong> session on the
+              <strong>NRG</strong> environment with both repositories selected &mdash; not a claude.ai
+              chat, which has no repositories. The brief tells it to register first.</span>
           </div>
           <div id="startMsg" class="muted" hidden></div>
           <label class="f" for="brief" id="briefLab" hidden style="margin-top:9px">The brief (copying did not work &mdash; select it here)
@@ -507,6 +516,8 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 const KINDS = __KINDS__;
 const BRIEFS = __BRIEFS__;
 const RULES = __RULES__;
+const CODE_URL = __CODE_URL_JS__;
+const WHERE = __WHERE__;
 
 let kind = Object.keys(KINDS)[0], filter = 'active', db = null, user = null;
 let SNAP = {}, LINKS = {}, OWED = {}, BOARD = {}, TASKS = {}, JOBS = [], CHATS = [], FIND = [], GATES = [];
@@ -620,8 +631,9 @@ function startBlock(j) {
   const p = j.startPrompt || '';
   if (!p) return '';
   const id = 'pp-' + String(j.id).replace(/[^A-Za-z0-9_-]/g, '-');
-  return '<div class="muted" style="margin-top:5px">Ready to start: new session &rarr; environment '
-    + '<strong>NRG</strong> &rarr; select both repositories &rarr; paste.</div>'
+  return '<div class="muted" style="margin-top:5px">Ready to start: <a href="' + CODE_URL
+    + '" target="_blank" rel="noopener"><strong>Claude Code</strong></a> (not a claude.ai chat) &rarr; '
+    + 'new session &rarr; environment <strong>NRG</strong> &rarr; select both repositories &rarr; paste.</div>'
     + '<details class="startp"><summary>start prompt (' + p.split('\\n').length
     + ' lines)</summary>'
     + '<div class="row" style="margin-top:6px"><button type="button" data-copy="' + id + '">'
@@ -644,7 +656,7 @@ async function copyPrompt(id, said) {
     } catch (_) {}
   }
   if (said) {
-    said.textContent = done ? 'Copied. Paste it into the new chat.'
+    said.textContent = done ? 'Copied. Paste it into a new Claude Code session on NRG.'
                             : 'Selected — press copy on your keyboard or tap Copy.';
     said.className = done ? 'copied' : 'muted';
   }
@@ -847,7 +859,7 @@ function renderFilters() {
    that never becomes a chat leaves nothing behind. Before this, every press seeded a
    `starting-<id>` row and the brief asked for --adopt <id> (T-152); orphans were pruned by hand. */
 function makeBrief(what) {
-  return 'New NRG chat: ' + kind + '.\\n\\n' + what.trim() + '\\n\\n' + BRIEFS[kind] + '\\n\\n'
+  return WHERE + '\\n\\nNew NRG session: ' + kind + '.\\n\\n' + what.trim() + '\\n\\n' + BRIEFS[kind] + '\\n\\n'
     + RULES;
 }
 
@@ -873,17 +885,15 @@ $('#startForm').addEventListener('submit', async e => {
   try { await navigator.clipboard.writeText(brief); copied = true; } catch (_) {}
   $('#briefLab').hidden = copied;
   if (!copied) { $('#brief').focus(); $('#brief').select(); }
-  const href = $('#lnk-project').getAttribute('href');
-  if (href && href !== '#') {
-    const a = document.createElement('a');
-    a.href = href; a.target = '_blank'; a.rel = 'noopener';
-    document.body.appendChild(a); a.click(); a.remove();
-  }
+  /* 1.8.0 (J-35): open Claude Code, not the claude.ai project - the project starts a CHAT, which has no
+     repositories, and the brief then stops at its setup check. */
+  const a = document.createElement('a');
+  a.href = CODE_URL; a.target = '_blank'; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
   msg.hidden = false;
-  msg.textContent = (copied ? 'Brief copied. Start a new chat in the project and paste it.'
-    : 'Copy the brief below, then start a new chat in the project and paste it.')
-    + (href && href !== '#' ? '' : ' (No project link recorded yet — HQ adds it on its next pass.)')
-    + ' It appears under the chats once it registers itself.';
+  msg.textContent = (copied ? 'Brief copied. ' : 'Copy the brief below. ')
+    + 'In Claude Code: new session, environment NRG, both repositories selected, then paste. '
+    + 'It appears under the chats once it registers itself.';
 });
 
 /* ── boot ────────────────────────────────────────────────────────────────────────────────── */
@@ -949,16 +959,35 @@ RULES = """Then, whatever the work is:
   your recommendation, and wait for Martin. Do not decide it."""
 
 
+# 1.8.0 (J-35): where every session must run. The page links Claude Code itself, and the start console's brief
+# opens with the SAME first line the job prompts carry - read from tools/job_start_prompt.md, so the wording lives
+# in one place. A template without it is an error, not a page with no warning on it.
+CODE_URL = "https://claude.ai/code"
+
+
+def where_line() -> str:
+    tpl = pathlib.Path(__file__).resolve().parent / "job_start_prompt.md"
+    # The header comment quotes <!--if--> examples, so a comment strip cannot find the first prompt line;
+    # the line is found by what it says instead.
+    lines = tpl.read_text(encoding="utf-8").splitlines()
+    first = next((ln.strip() for ln in lines if ln.startswith("Run in Claude Code")), "")
+    if "claude.ai/code" not in first:
+        raise SystemExit(f"hq_page: {tpl.name}'s first line no longer says where to run (J-35): {first[:80]!r}")
+    return first
+
+
 def render() -> str:
     kinds = {k: v[0] for k, v in KIND_BRIEFS.items()}
     briefs = {k: v[2] for k, v in KIND_BRIEFS.items()}
     js = (TAIL.replace("__KINDS__", json.dumps(kinds))
               .replace("__BRIEFS__", json.dumps(briefs))
-              .replace("__RULES__", json.dumps(RULES)))
+              .replace("__RULES__", json.dumps(RULES))
+              .replace("__CODE_URL_JS__", json.dumps(CODE_URL))
+              .replace("__WHERE__", json.dumps(where_line())))
     return ("<title>NRG HQ</title>\n"
             '<meta name="claude:viewport-fit-sides" content="cover">\n'
             + f'<meta name="nrg-hq-shell" content="{__version__}">\n'      # 1.7.0 (T-144): read back by --live
-            + FONTS + "\n" + CSS + BODY + js)
+            + FONTS + "\n" + CSS + BODY.replace("__CODE_URL__", CODE_URL) + js)
 
 
 def published_shell_read(path: str) -> str | None:

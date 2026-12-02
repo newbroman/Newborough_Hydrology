@@ -102,9 +102,67 @@ SEEDED). That is not a reproach — seeding an existing chat's row is useful —
 evidence that chat read the rules, and the agent treats it accordingly.
 
 **Starting a new chat?** Do it from the NRG HQ page, which writes the brief for the kind of work and
-tells the new chat to register. A release also prints any queued job it made ready
+tells the new chat to register. **Paste it into Claude Code (claude.ai/code), on the NRG environment with
+both repositories selected — never into a claude.ai chat**, which has no repositories and stops at its
+setup check (J-35, 2026-12-02: the page's button now opens Claude Code, and every prompt's first line
+says so).
+
+One chat name per job: since `chat_register` 1.1.0 a second `register` of a name that is not `done` is
+refused unless it comes from the same session (the same `--link`) or adopts a row another chat seeded.
+J-19 ran in two sessions under one name on 2026-11-18 and both did the work. `job_queue.py fire`
+already refuses a job that is fired or done. A release also prints any queued job it made ready
 (`working/job_queue.csv`) and the line that fires it: a job fires when a session is already running,
 so firing it is the releasing session's last act, or HQ's next pass.
+
+## The launcher: one standing session starts the jobs (J-35, 2026-12-02)
+
+Martin talks to ONE standing NRG Claude Code session, the launcher; the job sessions talk to the
+launcher. It replaces Martin carrying prompts between sessions and keeps the number of open sessions
+to what he can follow.
+
+**What a launched session gets, measured 2026-12-02** on the J-35 session itself
+(`session_0121bgnDbAbx1pUG3ZgJ3yCZ`, launched by `session_0121bgnCukmkrd2qQkM61yh7`):
+
+- `create_session` with `environment_id` NRG and `source_url` = the public repository gives the child
+  **only the public repository**, although the NRG environment lists both. (On 2026-12-01 the audit
+  session, launched without the private repository either, started with none and stopped.)
+- `add_repo newbroman/Newborough_Hydrology_working access=push` in the launched child, in auto mode,
+  **worked at once**: no stall, no prompt (08:43:09-08:43:21 UTC). J-17's stall was a session a PERSON
+  opened, asked to call add_repo by a prompt that was not Martin's own.
+- The child must NOT make the separate clone add_repo's result suggests: `cloud_setup.sh` step 2 clones
+  the private repository into `.git-working` itself. A second clone would pull it twice through the
+  proxy's two-transfer cap.
+
+So the launcher passes the job's **launched** prompt, which permits add_repo for the private repository
+and nothing else; the prompt a person pastes keeps J-17's rule.
+
+**Starting a job**
+
+    python3 tools/job_queue.py prompt J-xx --launched     # the prompt, verbatim
+
+then `create_session` with:
+
+- `environment_id` — the NRG environment (`list_environments`; never invented);
+- `source_url` — `https://github.com/newbroman/Newborough_Hydrology`;
+- `prompt` — the output above, unedited. Anything the launcher must add (an override Martin gave) goes
+  ABOVE it, says who authorised it, and is recorded in the job's changelog;
+- `title` — `NRG <Kind> J-xx: <the job's title, short>`;
+- `tags` — `nrg`, `job:J-xx`, and the job's claim kind.
+
+The child fires the job itself (`job_queue.py fire`), registers, and takes the claim: the launcher does
+none of that for it, so the register stays self-reported (D-301) and a refused claim stops the child,
+not the launcher.
+
+**Watching.** `list_sessions` with `children: true`, and `get_session` on a child: `status_bucket`
+`failed` means its last turn errored, `blocked` means it waits on Martin. Read its result with
+`list_events` (`kinds: ["result"]`). The board (`work_board.py`) and `chat_register.py` say what the
+child claimed and whether it set itself done. A question a child asks is relayed to Martin; the
+launcher does not answer a design question for him.
+
+**Archiving.** `archive_session` on a child only when all of these hold: its `chat_register` row is
+`done`, its job is `done` in `job_queue.py`, its claims are released (`work_board.py`), and its commits
+are on origin's `main` in BOTH repositories — or Martin has said the child's work is abandoned. A child
+that has committed and not pushed is waiting for Martin's yes, not finished.
 
 ## Probe (run at the start of any session in doubt)
 

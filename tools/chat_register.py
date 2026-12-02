@@ -39,7 +39,15 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.0.1"  # Hollingham (2026) — 2026-11-05. `registered_by`: a row written for another
+__version__ = "1.1.0"  # Hollingham (2026) — 2026-12-02 (J-35 brief step 4). ONE CHAT NAME PER JOB, REFUSED:
+#   `register` refuses a name whose row is not `done`, unless the caller is provably that chat - its --link equals
+#   the row's non-empty link (the same session registering again) - or the row was SEEDED by another chat and this
+#   is its first self-registration (registered_by != chat; adopting it makes it self-reported, so a second adopter
+#   is refused). Before this a second register UPDATED the row in place, and on 2026-11-18 J-19 ran in two
+#   sessions under one name and both did the work. A same-named session with no link cannot prove it is the
+#   same chat; it does not need to: a chat that is registered stays registered, and `status` changes its state.
+#   A `done` name may be registered again (the row is reopened), as before.
+# 1.0.1  # Hollingham (2026) — 2026-11-05. `registered_by`: a row written for another
 #   chat is SEEDED, not self-reported, and says so. The build seeded the Paper M chat's row from its claim note, and
 #   "every chat registers itself" is a rule the HQ agent audits - a seeded row is not evidence of it.
 # 1.0.0  # Hollingham (2026) — 2026-11-05 (D-301, spec NRG_handover_HQ_page_2026-11-05 §6,
@@ -138,6 +146,20 @@ def register(chat: str, kind: str, claim: str, purpose: str, link: str, status: 
         return 1
     rs = rows()
     r = find(rs, chat)
+    me = (by or doc_lock.chat_id() or chat).strip()
+    if r is not None and (r.get("status") or "").strip() != "done":
+        old_link = (r.get("link") or "").strip()
+        same_session = bool(old_link) and old_link == (link or "").strip()
+        adopting_seed = ((r.get("registered_by") or "").strip() not in ("", chat.strip())
+                         and me == chat.strip())
+        if not (same_session or adopting_seed):
+            print(f"  REFUSED — {chat!r} is already registered and {r.get('status') or 'not done'}"
+                  f" (opened {r.get('opened') or '?'}"
+                  + (f", {old_link}" if old_link else ", no link recorded") + ").", file=sys.stderr)
+            print("    One chat name per job (J-35): if this session IS that chat, it is registered"
+                  " already - use `status` to change its state. Otherwise register under another"
+                  " name; never do the same job twice.", file=sys.stderr)
+            return 1
     if r is None:
         r = {"chat": chat, "opened": now()}
         rs.append(r)
@@ -146,7 +168,6 @@ def register(chat: str, kind: str, claim: str, purpose: str, link: str, status: 
         what = "updated"
     r.update({k: v for k, v in (("kind", kind), ("claim", claim), ("purpose", purpose),
                                 ("link", link), ("status", status), ("hq_row", hq_row)) if v})
-    me = (by or doc_lock.chat_id() or chat).strip()
     seeded = me != chat.strip()
     if not seeded or not r.get("mode"):
         r["mode"] = doc_lock.session_mode()
@@ -296,12 +317,24 @@ def _selftest() -> int:
         check_("2b one row, with opened and mode", len(rs) == 1 and rs[0]["opened"] and rs[0]["mode"], str(rs))
         rc, out = run(["register", "--chat", "Paper M", "--kind", "document",
                        "--purpose", "abstract too"], t2)
-        check_("2c a second register UPDATES, never duplicates",
-               len(register_io.read_rows(t2 / "working/chat_register.csv")) == 1, out)
+        check_("2c 1.1.0: a second register of a live name with no matching link is REFUSED",
+               rc == 1 and "already registered" in out
+               and len(register_io.read_rows(t2 / "working/chat_register.csv")) == 1, out)
+        L = "https://claude.ai/code/session_A"
+        run(["register", "--chat", "Linked", "--kind", "tools", "--link", L], t2)
+        rc, out = run(["register", "--chat", "Linked", "--kind", "tools", "--purpose", "more",
+                       "--link", L], t2)
+        check_("2c2 the same session (same link) may register again, and it UPDATES",
+               rc == 0 and "updated" in out, out)
+        rc, out = run(["register", "--chat", "Linked", "--kind", "tools",
+                       "--link", "https://claude.ai/code/session_B"], t2)
+        check_("2c3 another session under the same live name is refused (J-19, 2026-11-18)",
+               rc == 1 and "already registered" in out, out)
         rc, out = run(["status", "--chat", "Paper M", "--set", "done", "--outcome", "v1_42 shipped"], t2)
         check_("2d status done", rc == 0, out)
         rs = register_io.read_rows(t2 / "working/chat_register.csv")
-        check_("2e outcome kept", rs[0]["status"] == "done" and rs[0]["outcome"] == "v1_42 shipped", str(rs))
+        pm = [r for r in rs if r["chat"] == "Paper M"][0]   # 1.1.0: by name - more rows now, sorted by `touched`
+        check_("2e outcome kept", pm["status"] == "done" and pm["outcome"] == "v1_42 shipped", str(rs))
         rc, out = run(["status", "--chat", "Nobody", "--set", "done"], t2)
         check_("2f status refuses an unregistered chat", rc == 1, out)
         # 1.0.1: a row written on another chat's behalf is marked, because the rule the HQ agent
@@ -314,6 +347,15 @@ def _selftest() -> int:
         check_("2h and records who wrote it", other["registered_by"] == "control board", str(other))
         rc, out = run(["register", "--chat", "Self", "--kind", "tools", "--by", "Self"], t2)
         check_("2i a self-registration is not marked", "SEEDED" not in out, out)
+        rc, out = run(["register", "--chat", "Someone else", "--kind", "tools",
+                       "--by", "Someone else"], t2)
+        check_("2j a seeded row may be adopted by the chat itself", rc == 0 and "SEEDED" not in out, out)
+        rc, out = run(["register", "--chat", "Someone else", "--kind", "tools",
+                       "--by", "Someone else"], t2)
+        check_("2k but only once: a second self-registration is refused", rc == 1, out)
+        run(["status", "--chat", "Linked", "--set", "done"], t2)
+        rc, out = run(["register", "--chat", "Linked", "--kind", "tools"], t2)
+        check_("2l a done name may be registered again", rc == 0, out)
 
         # 3. A `done` chat that still holds its claim is TOLD, not released for it.
         t3 = doc_lock._mktree(T / "still_held", private=True, lock={

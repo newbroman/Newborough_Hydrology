@@ -11,7 +11,7 @@ Intermediate files (read by downstream scripts) live in OUT_DIR root.
 Final outputs (figures, tables, reports) live in per-script subfolders.
 """
 
-__version__ = "2.15.0"  # 2026-11-30: OUT_25_RECHARGE_SHIFT (25_33) and OUT_25_RECHARGE_FIG (25_34). Additive. Was "2.14.0"  # 2026-11-30: OUT_55_FALL_PER_WELL (55_17) and OUT_55_FALL_FIG (55_18), Script 55 Stage L. Additive. Was "2.13.0"  # 2026-11-30: OUT_25_REF_CHECK (25_30), OUT_25_SOURCE_MODELS/_GRID/_WELLS (25_31) and OUT_25_SOURCE_FIG (25_32). Additive. Was "2.12.0"  # 2026-11-30: OUT_25_FALL_WINDOWS (25_29). Additive. Was "2.11.0"  # 2026-11-30: OUT_25_DISTANCE_BANDS_SPRING (25_17c). Additive. Was "2.10.0"  # 2026-11-30: OUT_25_FALL_* (Script 25, the 2009 fall decomposed), OUT_38_CEH21_22, OUT_40_SEA_LEVEL, OUT_40_STORM_EXCESS, OUT_09E_BASELINE, OUT_09C_BASELINE. Additive. Was "2.9.0"  # 2026-11-28: OUT_26D_TABLE (Paper 1 Table 7). Was "2.8.0"  # 2026-11-27 (D-347 (4) Note): DIR_26D and the OUT_26D_* outputs of Script 26d (spring level against summer minimum). Additive. Was "2.7.0"  # Hollingham (2026) - 2026-11-26. OUT_07_COEFF_CLUSTER_TEST (Script 07 1.10.0, D-347). Additive.
+__version__ = "2.16.0"  # 2026-12-02 (J-36): DIR_56 and the Script 56 outputs. Additive. Was "2.15.0"  # 2026-11-30: OUT_25_RECHARGE_SHIFT (25_33) and OUT_25_RECHARGE_FIG (25_34). Additive. Was "2.14.0"  # 2026-11-30: OUT_55_FALL_PER_WELL (55_17) and OUT_55_FALL_FIG (55_18), Script 55 Stage L. Additive. Was "2.13.0"  # 2026-11-30: OUT_25_REF_CHECK (25_30), OUT_25_SOURCE_MODELS/_GRID/_WELLS (25_31) and OUT_25_SOURCE_FIG (25_32). Additive. Was "2.12.0"  # 2026-11-30: OUT_25_FALL_WINDOWS (25_29). Additive. Was "2.11.0"  # 2026-11-30: OUT_25_DISTANCE_BANDS_SPRING (25_17c). Additive. Was "2.10.0"  # 2026-11-30: OUT_25_FALL_* (Script 25, the 2009 fall decomposed), OUT_38_CEH21_22, OUT_40_SEA_LEVEL, OUT_40_STORM_EXCESS, OUT_09E_BASELINE, OUT_09C_BASELINE. Additive. Was "2.9.0"  # 2026-11-28: OUT_26D_TABLE (Paper 1 Table 7). Was "2.8.0"  # 2026-11-27 (D-347 (4) Note): DIR_26D and the OUT_26D_* outputs of Script 26d (spring level against summer minimum). Additive. Was "2.7.0"  # Hollingham (2026) - 2026-11-26. OUT_07_COEFF_CLUSTER_TEST (Script 07 1.10.0, D-347). Additive.
 # 2.6.0  # Hollingham (2026) - 2026-11-26. OUT_10A_CTRL_STEP_2014 (Script 10a 1.28.0). Additive.
 # 2.5.0  # Hollingham (2026) - 2026-11-25 (latest). DATA_TIDES_BARMOUTH and DATA_WAVES_ERA5 (Script 40
 #   1.11.0). Additive.
@@ -1889,3 +1889,12 @@ OUT_55_LATERAL_INFLOW     = DIR_55 / "55_16_lateral_inflow_tests.csv"     # K: t
 OUT_55_FALL_PER_WELL      = DIR_55 / "55_17_fall_water_balance.csv"      # L: the water balance over the 2009 fall (2026-11-30)
 OUT_55_FALL_FIG           = DIR_55 / "55_18_fall_water_balance_map.png"  # L: its map
 OUT_55_REPORT_NUMBERS     = DIR_55 / "55_report_numbers.csv"               # wb_*
+
+# Script 56 (J-36): forest against warren - when did one respond and the other not?
+DIR_56 = OUT_DIR / "56_forest_warren_divergence"
+OUT_56_MONTHLY        = DIR_56 / "56_01_group_series_monthly.csv"
+OUT_56_WATER_YEARS    = DIR_56 / "56_02_water_years.csv"
+OUT_56_WET_WINDOWS    = DIR_56 / "56_03_wet_windows.csv"
+OUT_56_WELLS          = DIR_56 / "56_04_wells_by_water_year.csv"
+OUT_56_FIG            = DIR_56 / "56_05_forest_warren_divergence.png"
+OUT_56_REPORT_NUMBERS = DIR_56 / "56_report_numbers.csv"

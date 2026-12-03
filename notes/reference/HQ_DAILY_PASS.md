@@ -8,6 +8,13 @@ in a routine's configuration where nobody will read it again.
 under another chat's claim, and push nothing but your own records — your handover entry and the
 snapshot. A wrong report costs a conversation; a wrong release costs another chat's work.
 
+**Since 2026-12-03 (J-45) the pass writes the COORDINATOR page's store, not HQ's.** HQ's panels are on the
+coordinator page (`tools/coordinator/nrg_coordinator.html`, D-367), and HQ's own URL shows one line pointing there
+(`tools/hq_page.py` 2.0.0). `hq_snapshot.py --db-ops` defaults to `--target coordinator`; its batch carries the
+jobs merged beside the coordinator's own fields, and an `items/` card for each job that waits on Martin
+(`tools/coordinator/README.md` says the rule and the shape). The coordinator page is LIVE and Martin answers on it:
+the pass deletes nothing there.
+
 ## Setup, in this order
 
 1. `curl -sSL https://raw.githubusercontent.com/newbroman/Newborough_Hydrology/main/tools/cloud_setup.sh | bash`
@@ -49,16 +56,22 @@ snapshot. A wrong report costs a conversation; a wrong release costs another cha
    `proof_copy.py --refresh`, moved here from `check_all`, with its tasks tab fed from the sweep
    above. It prints one `proof page:` line saying whether the published proof artifact is current.
    A cold container regenerates all 25 chapters (about 4½ minutes); later runs only what changed.
-7. **Write those documents to the HQ page's store** with the `ArtifactData` tool, `action: "batch"`,
-   `url: <the HQ page's URL>` (it is in `working/.hq_artifact.json`), passing each op from
-   `ops.json` as `{op, collection, doc_id, file_path}`. Two things to know:
+7. **Write those documents to the coordinator page's store** with the `ArtifactData` tool, `action: "batch"`,
+   `url: <the coordinator page's URL>` (`coordinator_url` in `working/.hq_artifact.json`; hq_snapshot prints it),
+   passing each op from `ops.json` as `{op, collection, doc_id, file_path}`. A batch holds at most 50 writes, so
+   split the ops into batches of 50 or fewer. Things to know:
+   - Ops marked `create_if_missing` are **updates** (since 1.5.0: `meta/links`, every `jobs/<J-n>` and every
+     `items/auto-…` card), because the coordinator writes fields of those documents by hand and a `set` would
+     erase them. For a document your `list` does not show, send it as a `set` instead.
    - An op marked `create_if_missing` (today only `meta/links`) is an **update**, and an update to a
      document that does not exist is refused — and a batch is atomic, so one such op writes nothing
      at all. If it fails that way, set that document instead and batch the rest. Measured on the
      first HQ write, 2026-11-05.
    - A write to a document that already exists needs `if_version`, the version you last read. Read
      the collection first (`action: "list"`) and pin each write, or set them one at a time.
-   - An op marked `only_if_exists` (hq_snapshot 1.4.0, J-28: today only `chats` deletes) retires a
+   - An op marked `only_if_exists` on `items` (1.5.0) CLOSES an auto card the pass no longer makes: an update
+     to `status: closed`. Drop it if the card is not there. Never delete an `items` or `answers` document.
+   - An op marked `only_if_exists` on `chats` (hq_snapshot 1.4.0, J-28) retires a
      chat's **slug twin**, the document a chat had before it adopted its seeded row. Drop it from the
      batch if your `list` of `chats` does not show that document, and pin it if it does. Afterwards
      the `chats` collection should hold exactly `meta/snapshot.chatsRegistered` documents. Report any
@@ -67,7 +80,9 @@ snapshot. A wrong report costs a conversation; a wrong release costs another cha
    If the `ArtifactData` tool is not available to you, say so plainly in your report rather than
    working around it: the payload is committed, so any session can write it, and the page will show
    the previous day's snapshot until one does. Do not try to publish the page itself — the shell
-   changes rarely, and `python3 tools/hq_page.py --check` says when it is owed.
+   changes rarely, and `python3 tools/hq_page.py --check` says when either page (the coordinator page or HQ's
+   pointer) is owed a republish. A coordinator republish keeps its `db` and `user` capabilities and is followed by
+   `python3 tools/hq_page.py --coordinator-published <URL>`.
 7b. **If the `proof page:` line says BEHIND, republish it and stamp it** (J-12; Martin 2026-11-09:
    *"q9 move to the hq daily pass"*). With the Artifact tool, publish
    `scratch/proof_bundle/NRG_proof_shell.html` as the page and

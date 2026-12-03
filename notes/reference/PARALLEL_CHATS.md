@@ -23,7 +23,7 @@ lock above is per MACHINE. Chats sharing the L14's tree each CLAIM what they wor
 (`tools/register_io.py`), never claimed.
 
     python3 tools/work_board.py                                      # who holds what; what is uncommitted
-    python3 tools/hq_page.py --check                                  # is Martin's HQ page behind? (D-301)
+    python3 tools/hq_page.py --check                                  # is the coordinator page (or HQ's pointer) behind?
     python3 tools/chat_register.py register --chat "Paper M" --kind document --claim doc:PaperM \
         --purpose "v1_9 read-through"                                 # COMPULSORY, before any claim (D-301)
     python3 tools/doc_lock.py take doc:PaperM --chat "Paper M" --note "v1_9 read-through"
@@ -48,7 +48,9 @@ themselves too — but without the rebase-on-origin the lock gets, because they 
 
 **EVERY CHAT REGISTERS ITSELF, AND THE QUEUE PASSES THE WORK ON (D-301, 2026-11-05).** NRG HQ is a
 private page that answers "who is working on this, what does the tree look like, and what is
-owed" — the landing page for every chat. Three things it adds that bind a session:
+owed" — the landing page for every chat. **Since 2026-12-03 (J-45) its panels are on the coordinator page**
+(D-367, `tools/coordinator/`), below "Needs you", from that page's one store, and HQ's URL points there; a job that
+waits on Martin (a push, `held_by_martin`) is a card on his "Needs you" list. Three things it adds that bind a session:
 
 - **Registration is compulsory** and happens BEFORE the first claim or commit, in
   `working/chat_register.csv` (private, merged row by row). `doc_lock take` warns a chat that is not
@@ -63,7 +65,7 @@ owed" — the landing page for every chat. Three things it adds that bind a sess
   another active job for the same claim, or with a brief nobody can read.
 - **`check_all` now says which section went red** — `scratch/check_all_summary.json` (1.34.0). Read
   that instead of grepping the log for "FAIL". `tools/hq_snapshot.py` gathers the board, the tasks,
-  that summary and the queue into one payload; a SESSION writes it to the page's store, because a
+  that summary and the queue into one payload; a SESSION writes it to the coordinator page's store, because a
   script cannot. A run without the private store writes **nothing** and says so (D-302).
 
 The agent that audits the chats (`rule_audit`, spec §8) is **not built yet** — T-137, which carries

@@ -80,7 +80,7 @@ References:
       for water table depths. WRR 36(1), 181–188.
 """
 
-__version__ = "1.24.0"  # 2026-11-29 (Martin: "have script 16 output the [forest] evaporation figures so they can be quoted"): per group water_balance_pet_pm_mm_yr, water_balance_winter_allowance_mm_yr, water_balance_et_total_bydiff_mm_yr and water_balance_drain_floor_mm_yr (the 669 / 84 / 710 / 132 mm/yr Paper 1 and Paper M quote). Additive. Was "1.23.0"  # 2026-11-28 (D-022 Note, Martin approved): site_cap_means(); report numbers water_balance_cap_mm_yr, water_balance_et_total_over_cap and water_balance_et_total_bydiff_over_cap per group, the cap being Penman-Monteith PET plus the November-February interception at the forest groups; the C4 comment no longer gives "its total evaporation exceeds PET" as a reason for the flag. No existing value moves. Was "1.22.0"  # 2026-11-27 (D-349 (3) B1, A14): the volumetric split at the forest groups is of THROUGHFALL, rain less FOREST_INTERCEPTION: drainage = P_net*df, evaporation after interception = P_net*(1-df), total evaporation = I + P_net*(1-df). Interception sits in recharge, not in evaporation (a fit on gross rain absorbs I = F*P as (1-F)*beta_1; C3f's beta_1 is 0.751 of C3o's), so the 1.15.0 rationale (beta_2*PET carries the canopy loss) is withdrawn. Open groups are unchanged (P_net = P). Partition_identified (Model B beta_3 p < 0.05) flags the row whose split is not an estimate (C4); report numbers carry it. The rainfall note and docstring state the window: complete calendar years from RECORD_FIT_START (2010-2025), Script 00's mean_annual_rain_record_fit_window, not mean_annual_rain_well_record (2006-2025). Was "1.21.0"  # 2026-11-27 (D-348): comments name the forest groups C4 and C3f; the balance reads Script 03's cluster-level centroids, no code change. Was "1.20.0"  # Hollingham (2026) — 2026-11-26 (D-347): the water balance is computed from
+__version__ = "1.25.0"  # 2026-12-03 (J-40, D-362; Martin: "we need to calculate a per-well value. And make the pipeline additions necessary"; "yes, 8 months is fine"): compute_recession_per_well() applies compute_recession_partition() to each reference well on 01_wells_clean.csv, the series the centroids average; 16_water_bal_rec_per_well.csv and rec_drain_frac_* report numbers (network and by land cover). The method was fixed before the first run (survey §7). Additive: no existing value moves. Was "1.24.0"  # 2026-11-29 (Martin: "have script 16 output the [forest] evaporation figures so they can be quoted"): per group water_balance_pet_pm_mm_yr, water_balance_winter_allowance_mm_yr, water_balance_et_total_bydiff_mm_yr and water_balance_drain_floor_mm_yr (the 669 / 84 / 710 / 132 mm/yr Paper 1 and Paper M quote). Additive. Was "1.23.0"  # 2026-11-28 (D-022 Note, Martin approved): site_cap_means(); report numbers water_balance_cap_mm_yr, water_balance_et_total_over_cap and water_balance_et_total_bydiff_over_cap per group, the cap being Penman-Monteith PET plus the November-February interception at the forest groups; the C4 comment no longer gives "its total evaporation exceeds PET" as a reason for the flag. No existing value moves. Was "1.22.0"  # 2026-11-27 (D-349 (3) B1, A14): the volumetric split at the forest groups is of THROUGHFALL, rain less FOREST_INTERCEPTION: drainage = P_net*df, evaporation after interception = P_net*(1-df), total evaporation = I + P_net*(1-df). Interception sits in recharge, not in evaporation (a fit on gross rain absorbs I = F*P as (1-F)*beta_1; C3f's beta_1 is 0.751 of C3o's), so the 1.15.0 rationale (beta_2*PET carries the canopy loss) is withdrawn. Open groups are unchanged (P_net = P). Partition_identified (Model B beta_3 p < 0.05) flags the row whose split is not an estimate (C4); report numbers carry it. The rainfall note and docstring state the window: complete calendar years from RECORD_FIT_START (2010-2025), Script 00's mean_annual_rain_record_fit_window, not mean_annual_rain_well_record (2006-2025). Was "1.21.0"  # 2026-11-27 (D-348): comments name the forest groups C4 and C3f; the balance reads Script 03's cluster-level centroids, no code change. Was "1.20.0"  # Hollingham (2026) — 2026-11-26 (D-347): the water balance is computed from
 #   config.RECORD_FIT_START (January 2010), the window of the coefficients it uses.
 # 1.19.1  # Hollingham (2026) — 2026-11-24. The site-wide P and PET are the mean over COMPLETE calendar
 #   years (site_annual_means, Script 00's definition: 891 mm), not mean monthly x 12 over every reporting month, which the
@@ -212,14 +212,14 @@ import matplotlib.patches as mpatches
 
 from utils.paths import (
     make_all_dirs, INT_REGIONAL_AVG, OUT_16_TABLE, OUT_16_VOL_TABLE,
-    OUT_16_REC_TABLE, OUT_16_REPORT_NUMBERS,
+    OUT_16_REC_TABLE, OUT_16_REC_PER_WELL, OUT_16_REPORT_NUMBERS,
     OUT_16_BAR_LAY, OUT_16_BAR_MS, OUT_03_MECHANISTIC_TABLE, OUT_03_REPORT_NUMBERS, OUT_15_REPORT_NUMBERS,
     OUT_03_MODEL_B_PERSISTENCE,
 )
 from utils.report_numbers_utils import ReportNumbers
 from utils.config import (
     SUMMER_MINIMUM_MONTHS,
-    WINTER_RECESSION_MONTHS,
+    WINTER_RECESSION_MONTHS, REC_PER_WELL_MIN_FALLS,
     BW_MODE, CLUSTER_LABELS as _CFG_LABELS, DRAINAGE_DATUM,
     FOREST_INTERCEPTION, FOREST_CIDS,
 )
@@ -460,6 +460,67 @@ def compute_recession_partition(df):
             recession[cid] = {"drain_frac": np.nan, "et_frac": np.nan}
 
     return recession
+
+
+def compute_recession_per_well():
+    """D-362 (J-40, 2026-12-03): compute_recession_partition()'s ratio at each reference well, nothing else changed.
+
+    Input: each of the 66 reference wells' monthly series in 01_wells_clean.csv (the series Script 03 averages into
+    the centroids), from RECORD_FIT_START as load_data() cuts the centroids. A step dh is used only when both months
+    are read (the calendar is complete, so a gap gives NaN and is never bridged). Falling months only; the ratio of
+    the mean winter fall to the mean summer fall. A well gets a ratio only with at least REC_PER_WELL_MIN_FALLS
+    falling months in EACH season (fixed before the first run); the rest are kept in the table with no ratio."""
+    from utils.config import RECORD_FIT_START
+    from utils.paths import INT_WELLS_CLEAN, INT_MASTER_DATA
+    wells = pd.read_csv(INT_WELLS_CLEAN, index_col=0, parse_dates=True).sort_index()
+    wells = wells.asfreq("MS")
+    master = pd.read_csv(INT_MASTER_DATA)
+    rows = []
+    for r in master.itertuples():
+        name = r.Name_Original
+        h = pd.to_numeric(wells[name], errors="coerce")
+        dh = h.diff()
+        dh = dh[dh.index >= pd.Timestamp(RECORD_FIT_START)]
+        fall = dh[dh < 0]
+        w = fall[fall.index.month.isin(WINTER_MONTHS)]
+        sm = fall[fall.index.month.isin(SUMMER_MONTHS)]
+        ok = len(w) >= REC_PER_WELL_MIN_FALLS and len(sm) >= REC_PER_WELL_MIN_FALLS and sm.mean() < 0
+        rows.append(dict(well=name, Land_Cover=r.Land_Cover,
+                         winter_rate=w.mean() if len(w) else np.nan, n_winter=len(w),
+                         summer_rate=sm.mean() if len(sm) else np.nan, n_summer=len(sm),
+                         rec_drain_frac=(w.mean() / sm.mean()) if ok else np.nan,
+                         meets_min=bool(ok)))
+    return pd.DataFrame(rows)
+
+
+def save_recession_per_well(per: pd.DataFrame, path) -> None:
+    per.to_csv(path, index=False, float_format="%.6g")
+    saved(f"{path.name} ({int(per['meets_min'].sum())} of {len(per)} wells with a ratio)")
+
+
+def add_recession_per_well_numbers(rr, per: pd.DataFrame) -> None:
+    """Report numbers for the per-well ratio: median, 10th and 90th percentile and n, for the network and by land
+    cover, with the median falling-month counts behind them (D-362)."""
+    ok = per[per["meets_min"]]
+    groups = [("all", ok)] + [(lc, ok[ok["Land_Cover"] == lc]) for lc in sorted(ok["Land_Cover"].unique())]
+    for name, g in groups:
+        f = g["rec_drain_frac"]
+        rr.add(f"rec_drain_frac_median_{name}", f.median(), unit="fraction",
+               note=f"median over wells of the per-well recession ratio (winter over summer mean fall); n = {len(g)} "
+                    f"wells with >= {REC_PER_WELL_MIN_FALLS} falling months in each season (D-362)")
+        rr.add(f"rec_drain_frac_p10_{name}", f.quantile(0.10), unit="fraction",
+               note=f"10th percentile over wells of the per-well recession ratio; n = {len(g)} (D-362)")
+        rr.add(f"rec_drain_frac_p90_{name}", f.quantile(0.90), unit="fraction",
+               note=f"90th percentile over wells of the per-well recession ratio; n = {len(g)} (D-362)")
+        rr.add(f"rec_drain_frac_n_{name}", len(g), unit="wells",
+               note=f"wells with >= {REC_PER_WELL_MIN_FALLS} falling winter and summer months (D-362)")
+        rr.add(f"rec_n_winter_median_{name}", g["n_winter"].median(), unit="months",
+               note="median over those wells of the falling winter (Nov-Feb) months behind the ratio (D-362)")
+        rr.add(f"rec_n_summer_median_{name}", g["n_summer"].median(), unit="months",
+               note="median over those wells of the falling summer (Jun-Sep) months behind the ratio (D-362)")
+    rr.add("rec_drain_frac_n_below_min", int((~per["meets_min"]).sum()), unit="wells",
+           note=f"reference wells without a per-well ratio: fewer than {REC_PER_WELL_MIN_FALLS} falling months in a "
+                "season; listed in 16_water_bal_rec_per_well.csv (D-362)")
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -1050,7 +1111,8 @@ def make_figure(summary, recession, site_P_m, site_PET_m, ms=True, datum_range=N
 # MAIN
 # ═══════════════════════════════════════════════════════════════════════════════
 
-def save_report_numbers(summary, path, recession=None, ddp=None, excluded_datum=None, site_annual=None, site_cap=None):
+def save_report_numbers(summary, path, recession=None, ddp=None, excluded_datum=None, site_annual=None, site_cap=None,
+                        rec_per_well=None):
     """The closure of the head-space balance: |residual| as a percentage of total
     losses, per cluster, and the largest of them — the "closes to within N%" the
     documents quote."""
@@ -1178,6 +1240,8 @@ def save_report_numbers(summary, path, recession=None, ddp=None, excluded_datum=
              "|Residual_B_m_month| / total Model B loss of 16_water_bal_table.csv"),
         ):
             rr.add(key, val, unit=unit, well=lab, note=note)
+    if rec_per_well is not None:                      # 1.25.0 (D-362)
+        add_recession_per_well_numbers(rr, rec_per_well)
     n = rr.save(path)
     saved(f"{path.name} ({n} rows)")
 
@@ -1230,9 +1294,11 @@ def main():
     save_volumetric_table(summary, recession, OUT_16_VOL_TABLE, site_P_m, site_PET_m, ddp=ddp, site_annual=_site_annual)
     datum_range = load_datum_range()
     save_recession_table(summary, recession, OUT_16_REC_TABLE, datum_range, ddp=ddp)
+    rec_per_well = compute_recession_per_well()       # 1.25.0 (D-362)
+    save_recession_per_well(rec_per_well, OUT_16_REC_PER_WELL)
     save_report_numbers(summary, OUT_16_REPORT_NUMBERS, recession=recession, ddp=ddp,
                         excluded_datum=mb.attrs.get("excluded_datum", {}), site_annual=_site_annual,
-                        site_cap=site_cap_means(df))
+                        site_cap=site_cap_means(df), rec_per_well=rec_per_well)
 
     # ── Figure 8 ──
     # Manuscript version

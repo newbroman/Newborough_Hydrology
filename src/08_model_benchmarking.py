@@ -36,7 +36,7 @@ Purpose:
 #     here they clutter the well markers, so they are suppressed. Figures only;
 #     model formulations and metrics unchanged.
 
-__version__ = "2.3.0"  # 2026-11-27 (D-349 A16): the one-step and free-run series (SSM forms and TLM) restart at every
+__version__ = "2.4.0"  # 2026-12-03 (J-40, D-362): 08_wellset_nse_medians.csv - the free-running TLM and Model B NSE medians and positive counts of 08_perwell_nse.csv over all wells, land cover and the two named forest sets (utils/well_sets.py), Paper M's Table 1 without clusters. Additive. Was "2.3.0"  # 2026-11-27 (D-349 A16): the one-step and free-run series (SSM forms and TLM) restart at every
 #   calendar break in the window's rows, so no run steps across a gap; Free_Run_Segments records the runs. The fits
 #   state start=None (the 98-month window is this script's own, inside D-347's).
 # "2.2.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
@@ -153,6 +153,7 @@ from utils.paths import (
     OUT_08_TABLE3_SUMMARY,
     OUT_08_PERWELL_NSE,
     OUT_08_CLUSTER_NSE_MEDIANS,
+    OUT_08_WELLSET_NSE,
     OUT_08_REPORT_NUMBERS,
     INT_WELL_ELEVATIONS,
     OUT_01B_REPORT_NUMBERS,
@@ -947,6 +948,21 @@ def export_nse_diagnostics(ok_df: pd.DataFrame, master_path: Path,
     saved(f"{report_path.name} ({n_saved} report numbers)")
 
 
+
+def export_wellset_nse(perwell_path: Path, output_path: Path) -> None:
+    """2.4.0 (D-362): Paper M's Table 1 without clusters - 08_perwell_nse.csv's free-running NSE over every well,
+    by land cover and for the two named forest sets (utils/well_sets.py)."""
+    from utils.well_sets import well_sets
+    pw = pd.read_csv(perwell_path)
+    rows = []
+    for name, g in well_sets(pw, "Well_Normalized"):
+        rows.append(dict(well_set=name, n=len(g),
+                         median_TLM_NSE=g["TLM_NSE"].median(), median_ModelB_NSE=g["ModelB_NSE"].median(),
+                         positive_TLM_NSE=int((g["TLM_NSE"] > 0).sum()),
+                         positive_ModelB_NSE=int((g["ModelB_NSE"] > 0).sum())))
+    pd.DataFrame(rows).to_csv(output_path, index=False, float_format="%.6g")
+    print(f" -> Exported {output_path.name} ({len(rows)} well sets, D-362)")
+
 def export_table3_summary(ok_df: pd.DataFrame, output_path: Path) -> None:
     """Export manuscript Table 3 (report Table 5) benchmark summary from per-well model metrics.
 
@@ -1101,6 +1117,7 @@ if __name__ == '__main__':
     export_nse_diagnostics(ok_df, INT_MASTER_DATA,
                            OUT_08_PERWELL_NSE, OUT_08_CLUSTER_NSE_MEDIANS,
                            OUT_08_REPORT_NUMBERS)
+    export_wellset_nse(OUT_08_PERWELL_NSE, OUT_08_WELLSET_NSE)      # 2.4.0 (D-362)
 
     # Generate detailed dual-panel plots for selected manuscript wells
 

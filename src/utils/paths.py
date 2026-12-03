@@ -11,7 +11,7 @@ Intermediate files (read by downstream scripts) live in OUT_DIR root.
 Final outputs (figures, tables, reports) live in per-script subfolders.
 """
 
-__version__ = "2.16.0"  # 2026-12-02 (J-36): DIR_56 and the Script 56 outputs. Additive. Was "2.15.0"  # 2026-11-30: OUT_25_RECHARGE_SHIFT (25_33) and OUT_25_RECHARGE_FIG (25_34). Additive. Was "2.14.0"  # 2026-11-30: OUT_55_FALL_PER_WELL (55_17) and OUT_55_FALL_FIG (55_18), Script 55 Stage L. Additive. Was "2.13.0"  # 2026-11-30: OUT_25_REF_CHECK (25_30), OUT_25_SOURCE_MODELS/_GRID/_WELLS (25_31) and OUT_25_SOURCE_FIG (25_32). Additive. Was "2.12.0"  # 2026-11-30: OUT_25_FALL_WINDOWS (25_29). Additive. Was "2.11.0"  # 2026-11-30: OUT_25_DISTANCE_BANDS_SPRING (25_17c). Additive. Was "2.10.0"  # 2026-11-30: OUT_25_FALL_* (Script 25, the 2009 fall decomposed), OUT_38_CEH21_22, OUT_40_SEA_LEVEL, OUT_40_STORM_EXCESS, OUT_09E_BASELINE, OUT_09C_BASELINE. Additive. Was "2.9.0"  # 2026-11-28: OUT_26D_TABLE (Paper 1 Table 7). Was "2.8.0"  # 2026-11-27 (D-347 (4) Note): DIR_26D and the OUT_26D_* outputs of Script 26d (spring level against summer minimum). Additive. Was "2.7.0"  # Hollingham (2026) - 2026-11-26. OUT_07_COEFF_CLUSTER_TEST (Script 07 1.10.0, D-347). Additive.
+__version__ = "2.17.0"  # 2026-12-03 (J-40, D-362): OUT_16_REC_PER_WELL (16_water_bal_rec_per_well.csv), OUT_51_FIG_NEAREST (51_10), OUT_48_WELLSETS (48_06), OUT_08_WELLSET_NSE. Additive. Was "2.16.0"  # 2026-12-02 (J-36): DIR_56 and the Script 56 outputs. Additive. Was "2.15.0"  # 2026-11-30: OUT_25_RECHARGE_SHIFT (25_33) and OUT_25_RECHARGE_FIG (25_34). Additive. Was "2.14.0"  # 2026-11-30: OUT_55_FALL_PER_WELL (55_17) and OUT_55_FALL_FIG (55_18), Script 55 Stage L. Additive. Was "2.13.0"  # 2026-11-30: OUT_25_REF_CHECK (25_30), OUT_25_SOURCE_MODELS/_GRID/_WELLS (25_31) and OUT_25_SOURCE_FIG (25_32). Additive. Was "2.12.0"  # 2026-11-30: OUT_25_FALL_WINDOWS (25_29). Additive. Was "2.11.0"  # 2026-11-30: OUT_25_DISTANCE_BANDS_SPRING (25_17c). Additive. Was "2.10.0"  # 2026-11-30: OUT_25_FALL_* (Script 25, the 2009 fall decomposed), OUT_38_CEH21_22, OUT_40_SEA_LEVEL, OUT_40_STORM_EXCESS, OUT_09E_BASELINE, OUT_09C_BASELINE. Additive. Was "2.9.0"  # 2026-11-28: OUT_26D_TABLE (Paper 1 Table 7). Was "2.8.0"  # 2026-11-27 (D-347 (4) Note): DIR_26D and the OUT_26D_* outputs of Script 26d (spring level against summer minimum). Additive. Was "2.7.0"  # Hollingham (2026) - 2026-11-26. OUT_07_COEFF_CLUSTER_TEST (Script 07 1.10.0, D-347). Additive.
 # 2.6.0  # Hollingham (2026) - 2026-11-26. OUT_10A_CTRL_STEP_2014 (Script 10a 1.28.0). Additive.
 # 2.5.0  # Hollingham (2026) - 2026-11-25 (latest). DATA_TIDES_BARMOUTH and DATA_WAVES_ERA5 (Script 40
 #   1.11.0). Additive.
@@ -691,6 +691,7 @@ OUT_08_NSE_MAP              = DIR_08 / "08_lcsc_03_nse_improvement_map.png"
 OUT_08_TABLE3_SUMMARY       = DIR_08 / "08_lcsc_04_table3_benchmark_summary.csv"
 OUT_08_PERWELL_NSE          = DIR_08 / "08_perwell_nse.csv"           # per-well TLM/SSM NSE + ΔNSE + β₂/β₃ join
 OUT_08_CLUSTER_NSE_MEDIANS  = DIR_08 / "08_cluster_nse_medians.csv"   # per-cluster median ΔNSE and median TLM NSE
+OUT_08_WELLSET_NSE          = DIR_08 / "08_wellset_nse_medians.csv"   # D-362: the same by land cover and named forest set (Paper M Table 1)
 OUT_08_REPORT_NUMBERS       = DIR_08 / "08_report_numbers.csv"        # §4.9.1 cited ΔNSE stats + correlations
 
 # Script 09 — Scraping intervention
@@ -998,6 +999,7 @@ DIR_01_CLIMATE              = DIR_00          # climate summary shares DIR_00
 OUT_16_TABLE                = DIR_16 / "16_water_bal_table.csv"
 OUT_16_VOL_TABLE            = DIR_16 / "16_water_bal_vol_table.csv"
 OUT_16_REC_TABLE            = DIR_16 / "16_water_bal_rec_table.csv"
+OUT_16_REC_PER_WELL         = DIR_16 / "16_water_bal_rec_per_well.csv"   # D-362: the recession ratio at each reference well
 OUT_16_REPORT_NUMBERS       = DIR_16 / "16_report_numbers.csv"        # closure: |residual| / total loss, per cluster and the max
 OUT_16_BAR_LAY              = DIR_16 / "16_water_bal_bar_lay.png"
 OUT_16_BAR_MS               = DIR_16 / "16_water_bal_bar_ms.png"
@@ -1536,6 +1538,7 @@ OUT_48_AGREEMENT      = DIR_48 / "48_02_pastas_agreement.csv"    # r, rho, media
 OUT_48_SYNTHETIC      = DIR_48 / "48_03_synthetic_recovery.csv"  # the unit conversion checked on SSM-generated wells
 OUT_48_FIG            = DIR_48 / "48_01_pastas_vs_ssm.png"
 OUT_48_REPORT_NUMBERS = DIR_48 / "48_report_numbers.csv"
+OUT_48_WELLSETS       = DIR_48 / "48_06_wellset_summary.csv"  # D-362: per-well medians by land cover and named forest set (Paper M)
 OUT_48_MODEL_AB       = DIR_48 / "48_04_model_a_b_diagnostics.csv"  # split-sample, model-free memory, identification, loss partition (D-217)
 
 # Script 50 — what the record length decides (D-222)
@@ -1620,6 +1623,7 @@ OUT_51_PAIRS          = DIR_51 / "51_06_gapfill_pairs.csv"
 OUT_51_RECON_PARTIAL  = DIR_51 / "51_08_gapfill_reconstructed_monthly_partial.csv"
 OUT_51_PAIRS_PARTIAL  = DIR_51 / "51_09_gapfill_pairs_partial.csv"
 OUT_51_FIG            = DIR_51 / "51_07_cluster_gap_fill.png"
+OUT_51_FIG_NEAREST    = DIR_51 / "51_10_gap_fill_nearest.png"   # D-362: Paper M Figure 4, no cluster rule
 OUT_51_REPORT_NUMBERS = DIR_51 / "51_report_numbers.csv"
 
 # Script 01b — the water table by kriging, and flow between the slacks (D-205; was Script 49, renamed

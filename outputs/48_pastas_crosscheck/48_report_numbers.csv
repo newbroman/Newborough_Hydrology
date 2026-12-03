@@ -417,3 +417,73 @@ pastas_synthetic_gain_ratio_median,,,0.9991189976335764,,median over the five sy
 pastas_synthetic_efold_months_ratio_median,,,0.994139546379547,,median over the five synthetic centroid wells of Pastas-recovered / generating efold_months: the unit conversion check
 pastas_synthetic_f_evap_ratio_median,,,0.9881465144742452,,median over the five synthetic centroid wells of Pastas-recovered / generating f_evap: the unit conversion check
 pastas_synthetic_base_level_diff_median,,,-0.009435466907415924,m,median Pastas-recovered minus generating base level on the synthetic wells
+wellset_n_all,,,66.0,count,"wells; set all (utils/well_sets.py), n = 66; D-362"
+wellset_nse_fwd_B_all,,,0.7626495468991876,,"split-sample NSE, fitted before 2018; set all (utils/well_sets.py), n = 66; D-362"
+wellset_nse_rev_B_all,,,0.7916685597168265,,"split-sample NSE, fitted from 2018; set all (utils/well_sets.py), n = 66; D-362"
+wellset_efold_B_months_all,,,6.408957456720152,months,"median over wells of Model B mean-reversion time; set all (utils/well_sets.py), n = 66; D-362"
+wellset_efold_obs_months_all,,,5.389138245420319,months,"median over wells of model-free mean-reversion time; set all (utils/well_sets.py), n = 66; D-362"
+wellset_drainage_share_B_all,,,0.457557003904138,,"median over wells of Model B drainage share of the loss; set all (utils/well_sets.py), n = 66; D-362"
+wellset_beta_1_B_all,,,3.349491432223906,,"median over wells of Model B beta_1; set all (utils/well_sets.py), n = 66; D-362"
+wellset_beta_2_B_all,,,2.3023226090819593,,"median over wells of Model B beta_2; set all (utils/well_sets.py), n = 66; D-362"
+wellset_beta_3_B_all,,,0.13576235491085276,,"median over wells of Model B beta_3; set all (utils/well_sets.py), n = 66; D-362"
+wellset_n_beta3_identified_all,,,56.0,count,"wells with Model B beta_3 p < 0.05; set all (utils/well_sets.py), n = 66; D-362"
+wellset_nse_fwd_B_min_all,,,-1.906572500875054,,min over the set's wells of the split-sample NSE; set all; D-362
+wellset_nse_fwd_B_max_all,,,0.8868987038655306,,max over the set's wells of the split-sample NSE; set all; D-362
+wellset_nse_rev_B_min_all,,,-0.4429077886056736,,min over the set's wells of the split-sample NSE; set all; D-362
+wellset_nse_rev_B_max_all,,,0.9104071330333232,,max over the set's wells of the split-sample NSE; set all; D-362
+wellset_n_open_dune,,,50.0,count,"wells; set open_dune (utils/well_sets.py), n = 50; D-362"
+wellset_nse_fwd_B_open_dune,,,0.7853414409063431,,"split-sample NSE, fitted before 2018; set open_dune (utils/well_sets.py), n = 50; D-362"
+wellset_nse_rev_B_open_dune,,,0.8038706834220182,,"split-sample NSE, fitted from 2018; set open_dune (utils/well_sets.py), n = 50; D-362"
+wellset_efold_B_months_open_dune,,,5.337710931842477,months,"median over wells of Model B mean-reversion time; set open_dune (utils/well_sets.py), n = 50; D-362"
+wellset_efold_obs_months_open_dune,,,4.558992016514312,months,"median over wells of model-free mean-reversion time; set open_dune (utils/well_sets.py), n = 50; D-362"
+wellset_drainage_share_B_open_dune,,,0.4740952220618131,,"median over wells of Model B drainage share of the loss; set open_dune (utils/well_sets.py), n = 50; D-362"
+wellset_beta_1_B_open_dune,,,3.594227345668675,,"median over wells of Model B beta_1; set open_dune (utils/well_sets.py), n = 50; D-362"
+wellset_beta_2_B_open_dune,,,2.3645185261984443,,"median over wells of Model B beta_2; set open_dune (utils/well_sets.py), n = 50; D-362"
+wellset_beta_3_B_open_dune,,,0.1553787382798419,,"median over wells of Model B beta_3; set open_dune (utils/well_sets.py), n = 50; D-362"
+wellset_n_beta3_identified_open_dune,,,50.0,count,"wells with Model B beta_3 p < 0.05; set open_dune (utils/well_sets.py), n = 50; D-362"
+wellset_nse_fwd_B_min_open_dune,,,0.6020955297350572,,min over the set's wells of the split-sample NSE; set open_dune; D-362
+wellset_nse_fwd_B_max_open_dune,,,0.8868987038655306,,max over the set's wells of the split-sample NSE; set open_dune; D-362
+wellset_nse_rev_B_min_open_dune,,,0.537899822972,,min over the set's wells of the split-sample NSE; set open_dune; D-362
+wellset_nse_rev_B_max_open_dune,,,0.9104071330333232,,max over the set's wells of the split-sample NSE; set open_dune; D-362
+wellset_n_forest,,,16.0,count,"wells; set forest (utils/well_sets.py), n = 16; D-362"
+wellset_nse_fwd_B_forest,,,0.5222082824539489,,"split-sample NSE, fitted before 2018; set forest (utils/well_sets.py), n = 16; D-362"
+wellset_nse_rev_B_forest,,,0.41630118532320237,,"split-sample NSE, fitted from 2018; set forest (utils/well_sets.py), n = 16; D-362"
+wellset_efold_B_months_forest,,,24.27179609476636,months,"median over wells of Model B mean-reversion time; set forest (utils/well_sets.py), n = 16; D-362"
+wellset_efold_obs_months_forest,,,11.243274278662424,months,"median over wells of model-free mean-reversion time; set forest (utils/well_sets.py), n = 16; D-362"
+wellset_drainage_share_B_forest,,,0.3881782658911581,,"median over wells of Model B drainage share of the loss; set forest (utils/well_sets.py), n = 16; D-362"
+wellset_beta_1_B_forest,,,2.3204548307874138,,"median over wells of Model B beta_1; set forest (utils/well_sets.py), n = 16; D-362"
+wellset_beta_2_B_forest,,,2.12377308434118,,"median over wells of Model B beta_2; set forest (utils/well_sets.py), n = 16; D-362"
+wellset_beta_3_B_forest,,,0.0355105093480886,,"median over wells of Model B beta_3; set forest (utils/well_sets.py), n = 16; D-362"
+wellset_n_beta3_identified_forest,,,6.0,count,"wells with Model B beta_3 p < 0.05; set forest (utils/well_sets.py), n = 16; D-362"
+wellset_nse_fwd_B_min_forest,,,-1.906572500875054,,min over the set's wells of the split-sample NSE; set forest; D-362
+wellset_nse_fwd_B_max_forest,,,0.8315274685815139,,max over the set's wells of the split-sample NSE; set forest; D-362
+wellset_nse_rev_B_min_forest,,,-0.4429077886056736,,min over the set's wells of the split-sample NSE; set forest; D-362
+wellset_nse_rev_B_max_forest,,,0.8597493185760219,,max over the set's wells of the split-sample NSE; set forest; D-362
+wellset_n_main_forest,,,9.0,count,"wells; set main_forest (utils/well_sets.py), n = 9; D-362"
+wellset_nse_fwd_B_main_forest,,,0.11724039404805053,,"split-sample NSE, fitted before 2018; set main_forest (utils/well_sets.py), n = 9; D-362"
+wellset_nse_rev_B_main_forest,,,0.20239343559725276,,"split-sample NSE, fitted from 2018; set main_forest (utils/well_sets.py), n = 9; D-362"
+wellset_efold_B_months_main_forest,,,39.662851108956936,months,"median over wells of Model B mean-reversion time; set main_forest (utils/well_sets.py), n = 9; D-362"
+wellset_efold_obs_months_main_forest,,,15.549093599277501,months,"median over wells of model-free mean-reversion time; set main_forest (utils/well_sets.py), n = 9; D-362"
+wellset_drainage_share_B_main_forest,,,0.28586798493614446,,"median over wells of Model B drainage share of the loss; set main_forest (utils/well_sets.py), n = 9; D-362"
+wellset_beta_1_B_main_forest,,,2.2918906168022355,,"median over wells of Model B beta_1; set main_forest (utils/well_sets.py), n = 9; D-362"
+wellset_beta_2_B_main_forest,,,2.5743377368407985,,"median over wells of Model B beta_2; set main_forest (utils/well_sets.py), n = 9; D-362"
+wellset_beta_3_B_main_forest,,,0.023280723358597,,"median over wells of Model B beta_3; set main_forest (utils/well_sets.py), n = 9; D-362"
+wellset_n_beta3_identified_main_forest,,,0.0,count,"wells with Model B beta_3 p < 0.05; set main_forest (utils/well_sets.py), n = 9; D-362"
+wellset_nse_fwd_B_min_main_forest,,,-1.906572500875054,,min over the set's wells of the split-sample NSE; set main_forest; D-362
+wellset_nse_fwd_B_max_main_forest,,,0.5278529730651842,,max over the set's wells of the split-sample NSE; set main_forest; D-362
+wellset_nse_rev_B_min_main_forest,,,-0.4429077886056736,,min over the set's wells of the split-sample NSE; set main_forest; D-362
+wellset_nse_rev_B_max_main_forest,,,0.4678438499523663,,max over the set's wells of the split-sample NSE; set main_forest; D-362
+wellset_n_coastal_forest,,,5.0,count,"wells; set coastal_forest (utils/well_sets.py), n = 5; D-362"
+wellset_nse_fwd_B_coastal_forest,,,0.7807765383550772,,"split-sample NSE, fitted before 2018; set coastal_forest (utils/well_sets.py), n = 5; D-362"
+wellset_nse_rev_B_coastal_forest,,,0.7950485834136597,,"split-sample NSE, fitted from 2018; set coastal_forest (utils/well_sets.py), n = 5; D-362"
+wellset_efold_B_months_coastal_forest,,,10.059768285833764,months,"median over wells of Model B mean-reversion time; set coastal_forest (utils/well_sets.py), n = 5; D-362"
+wellset_efold_obs_months_coastal_forest,,,7.930403345387904,months,"median over wells of model-free mean-reversion time; set coastal_forest (utils/well_sets.py), n = 5; D-362"
+wellset_drainage_share_B_coastal_forest,,,0.5841671068378916,,"median over wells of Model B drainage share of the loss; set coastal_forest (utils/well_sets.py), n = 5; D-362"
+wellset_beta_1_B_coastal_forest,,,2.031061807026956,,"median over wells of Model B beta_1; set coastal_forest (utils/well_sets.py), n = 5; D-362"
+wellset_beta_2_B_coastal_forest,,,1.3816243404459092,,"median over wells of Model B beta_2; set coastal_forest (utils/well_sets.py), n = 5; D-362"
+wellset_beta_3_B_coastal_forest,,,0.1001922309803451,,"median over wells of Model B beta_3; set coastal_forest (utils/well_sets.py), n = 5; D-362"
+wellset_n_beta3_identified_coastal_forest,,,4.0,count,"wells with Model B beta_3 p < 0.05; set coastal_forest (utils/well_sets.py), n = 5; D-362"
+wellset_nse_fwd_B_min_coastal_forest,,,0.6767717916409423,,min over the set's wells of the split-sample NSE; set coastal_forest; D-362
+wellset_nse_fwd_B_max_coastal_forest,,,0.8315274685815139,,max over the set's wells of the split-sample NSE; set coastal_forest; D-362
+wellset_nse_rev_B_min_coastal_forest,,,0.6412281703792241,,min over the set's wells of the split-sample NSE; set coastal_forest; D-362
+wellset_nse_rev_B_max_coastal_forest,,,0.8597493185760219,,max over the set's wells of the split-sample NSE; set coastal_forest; D-362

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_165.odt — do not edit. source-sha256=fb264ff1c18a3968 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_166.odt — do not edit. source-sha256=4f46cb7dfe1da431 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -7,11 +7,11 @@ Hollingham (2026) --- Hydrogeological Dynamics, Behavioural Clustering and Manag
 
 This document accompanies report.pdf and Supplementary_Material.pdf. It is the per-script methodological record of the analytical pipeline.
 
-Document version: 2.0.165 (December 2026).
+Document version: 2.0.166 (December 2026).
 
 ## []{#anchor-2}[]{#anchor-3}[]{#anchor-4}Pipeline at a glance
 
-*run_analysis.py*\*\* --- 69 registered steps across 22 phases\*\* (canonical count: committed *outputs/pipeline_manifest.json*, emitted on every run --- cite that, not this line, if the two ever disagree). Those 69 steps are classified two independent ways. By tier: 45 analytical, 8 display/utility (Scripts 26c, 09f, 09g, 27, 43, 45, 46, 47) and 12 diagnostic. By execution: 54 run in a default pass, 8 --- Scripts 24b, 31 and 31b (the Phase 16 remainder), 50, 51, 53, 54 and 55 --- run only with *\--with-supplementary*, and 3 --- Scripts 14b (the year-of-crossing bootstrap, withdrawn from the report; \--step 14b), 27 (greyscale conversion) and 47 (the century hindcast film) --- only on demand, behind their own flags. The two classifications each account for the same 69 steps and are not additive with one another.
+*run_analysis.py*\*\* --- 70 registered steps across 22 phases\*\* (canonical count: committed *outputs/pipeline_manifest.json*, emitted on every run --- cite that, not this line, if the two ever disagree). Those 70 steps are classified two independent ways. By tier: 45 analytical, 8 display/utility (Scripts 26c, 09f, 09g, 27, 43, 45, 46, 47) and 12 diagnostic. By execution: 54 run in a default pass, 8 --- Scripts 24b, 31 and 31b (the Phase 16 remainder), 50, 51, 53, 54 and 55 --- run only with *\--with-supplementary*, and 3 --- Scripts 14b (the year-of-crossing bootstrap, withdrawn from the report; \--step 14b), 27 (greyscale conversion) and 47 (the century hindcast film) --- only on demand, behind their own flags. The two classifications each account for the same 70 steps and are not additive with one another.
 
   ------- --------- --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ------------------------
   Group   Scripts   Coverage                                                                                                                                                                                            Supplement §
@@ -2933,7 +2933,7 @@ Since D-239 (Script 21 1.13.0) the forestry scenarios no longer take this multip
 
 # []{#anchor-408}[]{#anchor-409}[]{#anchor-410}Phase 5 --- Post-pipeline supplementary analyses
 
-The eleven Phase 4 chapters (S.8--S.14) cover the climate-and-spatial scripts that feed §4 of the report. Phase 5 collects six further chapters whose methodological purpose is supplementary: each consumes pipeline intermediates, none feeds downstream pipeline scripts, and the conclusions they produce inform the report's discussion rather than its core results chain. S.15 covers Script 25 (coastal-retreat gradient, step 27/69, Phase 11 in *run_analysis.py*). S.15c covers Script 09f (spatial-reach synthesis figure, step 52/69, Phase 17; display/utility). S.15d covers Script 09g (mechanism-diagram suite, step 53/69, Phase 17; display/utility). S.16 covers Scripts 22, 23, and 24 (residual diagnostics, steps 27--29/68, Phase 12 in *run_analysis.py*). S.18 covers Script 26 (van Willegen 5-year MSL aggregation, step 31/69, Phase 13). S.18b covers Script 11 Section 5 (Tool A --- spring MSL transfer function, embedded in Script 11 at step 12/69, Phase 3) together with Script 26b (Tool B --- UKCP18 RCP8.5 MSL5 projections, step 32/69, Phase 13). S.18c covers Script 26c (MSL5 report-format figures, step 33/69, Phase 13). S.19 covers Scripts 28, 29 and 30 (cluster framework diagnostics, steps 33--35/68, Phase 14). S.20 covers Scripts 32, 33, 35, 36, 37 and 37b (observed differential change, climate-response envelope, and driver validation; steps 36--41/68, Phase 15, all analytical-default as of 2026-07-13). S.21 covers Scripts 24b, 31, 31b, 34 and 38 (supplementary standalone diagnostics, steps 42--46/68, Phase 16 --- 34/38 analytical-default as of 2026-07-13; 24b/31/31b opt-in). Three further chapters were added after that group: S.22 covers Script 39 (SSM hindcast against the 1989--96 CCW record), S.22b covers Script 40 (shoreline retreat from the digitised coastline epochs), and S.23 covers Script 41 (canopy and forest cover from the dated aerial series). S.24 is appendices; there is no chapter S.17, which is the number the appendices carried when the supplement ended at S.16, renumbered on 2026-08-31 once they came to sit after S.23. All scripts in S.15, S.15c, S.15d, S.16, S.18, S.18b, S.18c, S.19, S.20, S.21, S.22, S.22b and S.23 are part of the pipeline orchestrated by *run_analysis.py*; the "post-pipeline supplementary" framing reflects their role in the report (discussion-feeding rather than results-feeding), not their orchestration status. Scripts 26c (MSL5 report-format figures, Phase 13), 09f (spatial-reach synthesis, Phase 17), 09g (mechanism diagrams, Phase 17), and 27 (greyscale figures, Phase 17) are display/utility steps rather than analytical; Script 26c is documented in S.18c, Script 09f in S.15c, Script 09g in S.15d, and Script 27 in Appendix A.
+The eleven Phase 4 chapters (S.8--S.14) cover the climate-and-spatial scripts that feed §4 of the report. Phase 5 collects six further chapters whose methodological purpose is supplementary: each consumes pipeline intermediates, none feeds downstream pipeline scripts, and the conclusions they produce inform the report's discussion rather than its core results chain. S.15 covers Script 25 (coastal-retreat gradient, step 27/70, Phase 11 in *run_analysis.py*). S.15c covers Script 09f (spatial-reach synthesis figure, step 52/70, Phase 17; display/utility). S.15d covers Script 09g (mechanism-diagram suite, step 53/70, Phase 17; display/utility). S.16 covers Scripts 22, 23, and 24 (residual diagnostics, steps 27--29/68, Phase 12 in *run_analysis.py*). S.18 covers Script 26 (van Willegen 5-year MSL aggregation, step 31/70, Phase 13). S.18b covers Script 11 Section 5 (Tool A --- spring MSL transfer function, embedded in Script 11 at step 12/70, Phase 3) together with Script 26b (Tool B --- UKCP18 RCP8.5 MSL5 projections, step 32/70, Phase 13). S.18c covers Script 26c (MSL5 report-format figures, step 33/70, Phase 13). S.19 covers Scripts 28, 29 and 30 (cluster framework diagnostics, steps 33--35/68, Phase 14). S.20 covers Scripts 32, 33, 35, 36, 37 and 37b (observed differential change, climate-response envelope, and driver validation; steps 36--41/68, Phase 15, all analytical-default as of 2026-07-13). S.21 covers Scripts 24b, 31, 31b, 34 and 38 (supplementary standalone diagnostics, steps 42--46/68, Phase 16 --- 34/38 analytical-default as of 2026-07-13; 24b/31/31b opt-in). Three further chapters were added after that group: S.22 covers Script 39 (SSM hindcast against the 1989--96 CCW record), S.22b covers Script 40 (shoreline retreat from the digitised coastline epochs), and S.23 covers Script 41 (canopy and forest cover from the dated aerial series). S.24 is appendices; there is no chapter S.17, which is the number the appendices carried when the supplement ended at S.16, renumbered on 2026-08-31 once they came to sit after S.23. All scripts in S.15, S.15c, S.15d, S.16, S.18, S.18b, S.18c, S.19, S.20, S.21, S.22, S.22b and S.23 are part of the pipeline orchestrated by *run_analysis.py*; the "post-pipeline supplementary" framing reflects their role in the report (discussion-feeding rather than results-feeding), not their orchestration status. Scripts 26c (MSL5 report-format figures, Phase 13), 09f (spatial-reach synthesis, Phase 17), 09g (mechanism diagrams, Phase 17), and 27 (greyscale figures, Phase 17) are display/utility steps rather than analytical; Script 26c is documented in S.18c, Script 09f in S.15c, Script 09g in S.15d, and Script 27 in Appendix A.
 
 ## []{#anchor-410}[]{#anchor-411}[]{#anchor-412}S.15 Script 25 --- Coastal-retreat gradient
 
@@ -3270,7 +3270,7 @@ The phase analysis uses a circular mean rather than an arithmetic mean to handle
 
 ### []{#anchor-481}[]{#anchor-482}[]{#anchor-483}Diagnostic --- cluster-stratified residual climatology (Script 24b, non-pipeline)
 
-Script 24b (*24b_residual_climatology.py*) is step 44/69 in the orchestrated pipeline, wired into Phase 16 alongside Scripts 31, 31b, 34, and 38 (§S.21). It runs after the canonical residual-diagnostics suite (Scripts 22--24) and reads their committed outputs. Its purpose is to ask whether the seasonal residual signature uncovered by Script 24 carries any cluster-level structure that would discriminate between candidate mechanisms --- in particular, whether the winter-spring residual is concentrated in the forested clusters (as a canopy-interception over-estimation would predict) or in the open-dune cluster (as a recharge-nonlinearity would predict). Full documentation is in §S.21.1.
+Script 24b (*24b_residual_climatology.py*) is step 44/70 in the orchestrated pipeline, wired into Phase 16 alongside Scripts 31, 31b, 34, and 38 (§S.21). It runs after the canonical residual-diagnostics suite (Scripts 22--24) and reads their committed outputs. Its purpose is to ask whether the seasonal residual signature uncovered by Script 24 carries any cluster-level structure that would discriminate between candidate mechanisms --- in particular, whether the winter-spring residual is concentrated in the forested clusters (as a canopy-interception over-estimation would predict) or in the open-dune cluster (as a recharge-nonlinearity would predict). Full documentation is in §S.21.1.
 
 The method reads Script 22's per-well residuals *e(t)* directly --- there is no SSM re-fit, so the diagnostic inherits whatever the canonical Model B has fitted at each well. For every well meeting Script 22's 140-month minimum, it computes a per-well *winter-minus-summer contrast* defined as the mean of e(t) across all calendar DJF months (December, January, February) minus the mean across all calendar JJA months (June, July, August). The five clusters are then aggregated by a well-level bootstrap with 1000 resamples within each cluster, producing a cluster-mean contrast, a 95 % confidence interval on the cluster mean, and a two-sided one-sample *t*-test of the cluster mean against zero. Per-well distance-to-ridge and a signed distance-to-forest-edge are attached as covariates --- the forest-edge geometry comes from the "Forest" polygon in *Features.kml*, reprojected to OSGB36 / EPSG:27700, with positive values denoting wells inside the forest and negative values denoting wells outside. The ridge reference point is defined locally in the diagnostic, mirroring Script 24's coordinates, so the script can run standalone against a clean *main* with no shared-file edits.
 
@@ -3576,7 +3576,7 @@ End of chapter S.18.
 
 ## []{#anchor-523}[]{#anchor-524}[]{#anchor-525}S.18b --- Spring MSL forecasting tools (Script 11 Section 5, Script 26b)
 
-**Step 32/69 for Script 26b (Phase 13 --- Van Willegen MSL Analyses in ***run_analysis.py***); Script 11 Section 5 lives in Phase 3 at step 12/69 inside ***11_forecasting_thresholds.py***. Companion to S.18; followed in the supplement by S.18c which documents Script 26c's display-only report-format figures.**
+**Step 32/70 for Script 26b (Phase 13 --- Van Willegen MSL Analyses in ***run_analysis.py***); Script 11 Section 5 lives in Phase 3 at step 12/70 inside ***11_forecasting_thresholds.py***. Companion to S.18; followed in the supplement by S.18c which documents Script 26c's display-only report-format figures.**
 
 ### []{#anchor-525}[]{#anchor-526}[]{#anchor-527}S.18b.1 Purpose and editorial weighting
 
@@ -4394,7 +4394,7 @@ End of chapter S.23.
 
 **Steps 60--64/68, Phase 19 in *****run_analysis.py*****. Opt-in diagnostic tier (*****tier=***"***X***"**, *****exec=***"***optin***"**). Added 2026-10-01 (D-222). Runs with ***\--with-supplementary***, or directly.**
 
-**The suite.** Since J-15 (T-208, 2026-11-24) the experiments of this chapter run as five pipeline steps, in this order, each a script of its own: step 61/69, *50a_record_length.py*, the record-length experiments (forecast, within-record hindcast, the CCW hindcast at each length and stability; D-222); step 62/69, *50b_datum_bases.py*, the datum sweep against the CCW and Ranwell hindcasts, the split test and the projection (D-225, D-229), one drainage base in elevation (E16) and a base per cluster (E17); step 63/69, *50c_transfer.py*, a neighbour's coefficients at a well and the transfer rule (T-173), per-well or per-cluster coefficients (E12), placing a new well from a short record (E12b), a modern-record calibration at CCW 1989--96 (E18) and Paper M's decision tree; step 64/69, *50d_two_stores.py*, two drainage stores (E8), a non-climatic change and surface flow (E8b, E8c), rain event structure (E8d), the 1998 felling north of NW9 (E8e), the 2014/15 shore clearance (E8f) and the pre-canopy store (E8g); and step 65/69, *50e_drier_epochs.py*, the forest's forcing (E10), what Ranwell's 1951--53 readings need (E11), other evaporation estimates (E13, E13b) and the film's correction (E19). Each writes its own folder under *outputs/*, named as the script, and its own report numbers, *50a_report_numbers.csv* to *50e_report_numbers.csv*; the helpers they share are in *utils/reclen_common.py*. 50a runs first, because E10 reads its per-well table (*50_01_record_length_per_well.csv*) and the decision tree reads the report numbers of 50a and 50b. The split changed no output: every file the single script wrote was reproduced byte for byte, and every report number is unchanged. The version numbers in this chapter are Script 50's, from before the split.
+**The suite.** Since J-15 (T-208, 2026-11-24) the experiments of this chapter run as five pipeline steps, in this order, each a script of its own: step 61/70, *50a_record_length.py*, the record-length experiments (forecast, within-record hindcast, the CCW hindcast at each length and stability; D-222); step 62/70, *50b_datum_bases.py*, the datum sweep against the CCW and Ranwell hindcasts, the split test and the projection (D-225, D-229), one drainage base in elevation (E16) and a base per cluster (E17); step 63/70, *50c_transfer.py*, a neighbour's coefficients at a well and the transfer rule (T-173), per-well or per-cluster coefficients (E12), placing a new well from a short record (E12b), a modern-record calibration at CCW 1989--96 (E18) and Paper M's decision tree; step 64/70, *50d_two_stores.py*, two drainage stores (E8), a non-climatic change and surface flow (E8b, E8c), rain event structure (E8d), the 1998 felling north of NW9 (E8e), the 2014/15 shore clearance (E8f) and the pre-canopy store (E8g); and step 65/70, *50e_drier_epochs.py*, the forest's forcing (E10), what Ranwell's 1951--53 readings need (E11), other evaporation estimates (E13, E13b) and the film's correction (E19). Each writes its own folder under *outputs/*, named as the script, and its own report numbers, *50a_report_numbers.csv* to *50e_report_numbers.csv*; the helpers they share are in *utils/reclen_common.py*. 50a runs first, because E10 reads its per-well table (*50_01_record_length_per_well.csv*) and the decision tree reads the report numbers of 50a and 50b. The split changed no output: every file the single script wrote was reproduced byte for byte, and every report number is unchanged. The version numbers in this chapter are Script 50's, from before the split.
 
 **Motivation.** Every coefficient in this study belongs to the record it was fitted on, and the network was installed progressively: the cluster centroids are fitted on the full record and the per-well coefficients on a common comparison window of *LCSC_DATA_LIMIT* months. The suite measures what that choice decides --- for the coefficients, for forecasting and for hindcasting --- and so how long a record a head-only drainage model needs, in months and as a multiple of the response time. It is the record-length axis of the methods paper (Paper M).
 
@@ -4484,13 +4484,31 @@ End of chapter S.23.
 
 **Where it appears.** D-303 to D-306; §5.3 and §7.1 of the methods paper. Every number is read from *55_report_numbers.csv*.
 
-## []{#anchor-642}[]{#anchor-643}[]{#anchor-644}S.24 Appendices
+## []{#anchor-642}S.23k Script 56 --- Forest against warren: when did one respond and the other not?
+
+**Step 69/70, Phase 21 in *****run_analysis.py*****. Opt-in diagnostic tier (*****tier=***"***X***"**, *****exec=***"***optin***"**). Added 2026-12-02 (D-359). Runs with ***\--with-supplementary***, or directly. It reads Script 22's Model B residuals.**
+
+**Motivation.** The forest and the open warren share one climate and one aquifer, and for most of the record their water tables rise and fall together. The question this chapter answers is narrower: in which years did one respond and the other not, and was that a response of the forest itself or the same weather felt more strongly by a deeper, slower store.
+
+**Inputs.** *02_cluster_stats.csv* (groups and land cover), *01_wells_reference.csv*, *22_residuals_wide.csv* (the Model B residual per well, written by Script 22) and *01_climate.csv*. Constants: *FW_K_PRIMARY*, *FW_K_SENSITIVITY*, *FW_MIN_MONTHS_PER_YEAR*, *FW_WET_WINDOW_MONTHS*, *FW_N_WET_WINDOWS* and *FW_PAIRS*, with *RECORD_FIT_START*, *REFERENCE_CUTOFF_DATE* and *FOREST_CIDS*, in *config.py*.
+
+**Methodology.** The groups are the cluster-level wells of the four hydrogeological clusters with land cover as a second level: the forest is the Main Forest and the Western Dune's forest wells, the warren every other group, and the Western Dune's forest wells against its open wells are the land-cover comparison within one hydrogeological cluster. Each well is deseasonalised against its own monthly climatology over the record window, and a group's anomaly is the mean over its wells present that month; a water year runs October to September and is labelled by the year it ends. Three readings are fixed before the run. The first asks whether one group's water-year anomaly passes the threshold in its own standard deviations while the other's does not. The second regresses one group's monthly anomaly on the other's over the window and takes the residual, the movement the second group did not share, as a water-year mean in standard deviations of the monthly residual. The third differences the two groups' Model B residuals, the one-step error on the monthly change, and sums them over the water year: the change the weather did not explain in one group and did in the other, expressed against the window's water years. Separately, the wettest non-overlapping windows of rainfall less potential evapotranspiration, of each length in the window list, are ranked and each group's rise across them is reported with its level the month before.
+
+**Site-specific choices and rationale.** The second and third readings are both required because they answer different questions: the forest swings further than the warren in the same weather, so a year in which it departs from the warren may be the weather alone, which the third reading tests. The Western Dune pair is the control for land cover, since its forest and open wells share a hydrogeological cluster. The edge wells, which the Main Forest keeps as a single-cover cluster, are dropped in a sensitivity pair.
+
+**Outputs.** *outputs/56_forest_warren_divergence/* carries *56_01_group_series_monthly.csv*, *56_02_water_years.csv*, *56_03_wet_windows.csv*, *56_04_wells_by_water_year.csv*, *56_05_forest_warren_divergence.png* and *56_report_numbers.csv* (*fw\_* keys, every water year of every pair, so that any sentence cites a field).
+
+**Limitations and known caveats.** It is descriptive: a flagged year is a year in which the groups parted, not a mechanism. Two cluster-level wells have no Model B residual series and enter the first two readings only. The first and last water years of the window are partial and are not judged. A wet window can only raise a group whose water table is below the level at which the slacks flood, so a small rise in a group that entered the window high is not evidence that it did not respond.
+
+**Where it appears.** D-359; job J-36. Every number is read from *56_report_numbers.csv*.
+
+## []{#anchor-643}[]{#anchor-644}[]{#anchor-645}S.24 Appendices
 
 Reference and post-pipeline material. Final chapter of the supplement.
 
 This chapter closes the Methods Supplement. It covers two pieces of material that belong with the document but sit outside the main script-by-script chapter sequence (S.1--S.18b). Appendix A documents the one remaining pipeline script not yet given a chapter --- the post-pipeline greyscale figure utility. Appendix B is the canonical-sources index: a reference table mapping each recurring concept across the supplement to the place where it is authoritatively defined.
 
-### []{#anchor-645}[]{#anchor-646}[]{#anchor-647}A. Greyscale figure post-processing --- Script 27
+### []{#anchor-646}[]{#anchor-647}[]{#anchor-648}A. Greyscale figure post-processing --- Script 27
 
 *27_greyscale_figures.py* is a post-pipeline rendering utility, not an analytical step. It exists to produce a journal-ready black-and-white bundle of the pipeline's colour figures without re-running any analytical script. Reviewers, journal proofs, and print compatibility occasionally require this; the conversion runs once and produces a parallel *outputs_bw/* tree alongside the canonical *outputs/* tree, preserving the directory structure so that any figure has the same relative path in both.
 
@@ -4504,17 +4522,17 @@ python src/27_greyscale_figures.py \[\--enhanced\] \[\--dpi DPI\] \[\--skip-maps
 
 \[\--exclude-problem\] \[\--dry-run\]
 
-with *\--dpi* overriding the source DPI, *\--skip-maps* excluding the spatial-map outputs that benefit from manual review, and *\--dry-run* listing the files that would be converted without writing anything. Script 27 is orchestrated by *run_analysis.py* as PHASE_17 (step 54/69) but is a post-analysis utility rather than an analytical step --- it is display/utility rather than analytical and lives here in Appendix A. The script is idempotent: deleting *outputs_bw/* and re-running rebuilds it cleanly.
+with *\--dpi* overriding the source DPI, *\--skip-maps* excluding the spatial-map outputs that benefit from manual review, and *\--dry-run* listing the files that would be converted without writing anything. Script 27 is orchestrated by *run_analysis.py* as PHASE_17 (step 54/70) but is a post-analysis utility rather than an analytical step --- it is display/utility rather than analytical and lives here in Appendix A. The script is idempotent: deleting *outputs_bw/* and re-running rebuilds it cleanly.
 
-Script 27's filename prefix (*27\_*) and orchestrator step number (52/68) deliberately do not match --- the same convention applied to Script 26 (*26_van_willegen_msl.py* at step 31/69), Script 26b (*26b_van_willegen_msl_projections.py* at step 32/69), Script 26c (*26c_msl5_report_figures.py* at step 33/69), Script 09f (*09f_management_effects.py* at step 52/69), and Script 09g (*09g_mechanism_diagrams.py* at step 53/69). The filename groups Script 27 alphabetically with the other *2x\_* scripts; the orchestrator number reflects its position in the run order at the end of Phase 17. Script 27 carries no analytical-step number of its own --- it is the post-analysis utility documented in this appendix. Script 26c, the MSL5 report-format figure-rendering companion, is similarly display/utility and is documented in §S.18c. Script 09f, the spatial-reach synthesis figure, is also excluded and is documented in §S.15c. Script 09g, the mechanism-diagram companion to 09f, is likewise excluded and is documented in §S.15d.
+Script 27's filename prefix (*27\_*) and orchestrator step number (52/68) deliberately do not match --- the same convention applied to Script 26 (*26_van_willegen_msl.py* at step 31/70), Script 26b (*26b_van_willegen_msl_projections.py* at step 32/70), Script 26c (*26c_msl5_report_figures.py* at step 33/70), Script 09f (*09f_management_effects.py* at step 52/70), and Script 09g (*09g_mechanism_diagrams.py* at step 53/70). The filename groups Script 27 alphabetically with the other *2x\_* scripts; the orchestrator number reflects its position in the run order at the end of Phase 17. Script 27 carries no analytical-step number of its own --- it is the post-analysis utility documented in this appendix. Script 26c, the MSL5 report-format figure-rendering companion, is similarly display/utility and is documented in §S.18c. Script 09f, the spatial-reach synthesis figure, is also excluded and is documented in §S.15c. Script 09g, the mechanism-diagram companion to 09f, is likewise excluded and is documented in §S.15d.
 
-### []{#anchor-647}[]{#anchor-648}[]{#anchor-649}B. Canonical sources of truth --- reference table
+### []{#anchor-648}[]{#anchor-649}[]{#anchor-650}B. Canonical sources of truth --- reference table
 
 The supplement is long enough that a reader who has read it once and needs to find where a particular concept, parameter, or function is defined will not always remember which chapter to open. This table is the navigational index. For each recurring concept, it points to the single canonical source --- a chapter, a front-matter section, or a specific file in the repository --- where the concept is defined and explained. Where a constant is read from *config.py*, the table names the constant; where a function is the canonical implementation, it names the module.
 
 The convention throughout the supplement is that there is one place to change a value and one place to look it up. The table reflects that. Entries are organized into thematic groups --- model formulation, partition and cluster constants, intervention machinery, scenario engine, ecological thresholds, spatial machinery, MSL aggregation, and provenance and orchestration.
 
-#### []{#anchor-649}[]{#anchor-650}Model formulation
+#### []{#anchor-650}[]{#anchor-651}Model formulation
 
   ------------------------------------- ----------------------------------- --------------------------------------------------------------------------------------------------------------------------------------------------------------
   Concept                               Reference                           Definition / value
@@ -4533,7 +4551,7 @@ The convention throughout the supplement is that there is one place to change a 
   Two regimes (A / B)                   F.3 / S.5                           Model B is the headline (D-332); Model A, the tested alternative, as \*\_model_a
   ------------------------------------- ----------------------------------- --------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-#### []{#anchor-650}[]{#anchor-651}Partition and cluster constants
+#### []{#anchor-651}[]{#anchor-652}Partition and cluster constants
 
   ------------------------------------------------------------ ---------------------------------------------------- -------------------------------------------------------------
   Constant / concept                                           Reference                                            Value / meaning
@@ -4549,7 +4567,7 @@ The convention throughout the supplement is that there is one place to change a 
   *BW_MODE* rendering                                          F.4 / *config.py*                                    Toggled by *NRG_BW_MODE* environment variable
   ------------------------------------------------------------ ---------------------------------------------------- -------------------------------------------------------------
 
-#### []{#anchor-651}[]{#anchor-652}Specific yield
+#### []{#anchor-652}[]{#anchor-653}Specific yield
 
   --------------------------------------- ----------------------------------------------- -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   Constant / concept                      Reference                                       Value / meaning
@@ -4560,7 +4578,7 @@ The convention throughout the supplement is that there is one place to change a 
   Interception correction for forest Sy   S.12                                            Cluster vs well-level reconciliation
   --------------------------------------- ----------------------------------------------- -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-#### []{#anchor-652}[]{#anchor-653}Forest and forest scenarios
+#### []{#anchor-653}[]{#anchor-654}Forest and forest scenarios
 
   ---------------------------------------------- ----------------------------- ---------------------------------------------------------------------------------------
   Constant / concept                             Reference                     Value / meaning
@@ -4573,7 +4591,7 @@ The convention throughout the supplement is that there is one place to change a 
   Thinning β₂ multiplier                         F.5 / *clearfell_common.py*   Derived as half-perturbation from clearfell multiplier
   ---------------------------------------------- ----------------------------- ---------------------------------------------------------------------------------------
 
-#### []{#anchor-653}[]{#anchor-654}Intervention machinery
+#### []{#anchor-654}[]{#anchor-655}Intervention machinery
 
   --------------------------------------------------------------- ---------------------------------- ----------------------------------------------------------------------------------------------------------------------------------------
   Constant / concept                                              Reference                          Value / meaning
@@ -4587,7 +4605,7 @@ The convention throughout the supplement is that there is one place to change a 
   *INTERVENTION_COLOUR_SCRAPE*, *INTERVENTION_COLOUR_CLEARFELL*   F.4 / *config.py* / S.18           Purple *#7b3294* for scraping (2015 CEH36, 2023 CEH18/21), orange *#e66101* for the 2017 clearfell; used by Script 26 trajectory plots
   --------------------------------------------------------------- ---------------------------------- ----------------------------------------------------------------------------------------------------------------------------------------
 
-#### []{#anchor-654}[]{#anchor-655}Scenario engine
+#### []{#anchor-655}[]{#anchor-656}Scenario engine
 
   -------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------ ---------------------------------------------------------------------------------------------------------------------------------------
   Constant / concept                                                                                                   Reference                                                                                        Value / meaning
@@ -4604,7 +4622,7 @@ The convention throughout the supplement is that there is one place to change a 
   Spring-window structural cancellation                                                                                S.18b §S.18b.3.5                                                                                 Why ΔMSL5 modest at 1--4 cm despite +20--35 % summer PET; the spring window straddles the UKCP18 seasonal partition
   -------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------ ---------------------------------------------------------------------------------------------------------------------------------------
 
-#### []{#anchor-655}[]{#anchor-656}Ecological thresholds
+#### []{#anchor-656}[]{#anchor-657}Ecological thresholds
 
   --------------------------------------- -------------------------------------------- -------------------------------------------------------
   Constant / concept                      Reference                                    Value / meaning
@@ -4614,7 +4632,7 @@ The convention throughout the supplement is that there is one place to change a 
   Ecological zone categorisation          S.9 / *11b_spatial_thresholds.py*            Native rendering of zone maps
   --------------------------------------- -------------------------------------------- -------------------------------------------------------
 
-#### []{#anchor-656}[]{#anchor-657}Coastal and spatial
+#### []{#anchor-657}[]{#anchor-658}Coastal and spatial
 
   -------------------------------------------- --------------------------------- --------------------------------------------------------
   Constant / concept                           Reference                         Value / meaning
@@ -4628,7 +4646,7 @@ The convention throughout the supplement is that there is one place to change a 
   plot_metric_map()                            F.5 / *map_utils.py*              High-level publication map wrapper
   -------------------------------------------- --------------------------------- --------------------------------------------------------
 
-#### []{#anchor-657}[]{#anchor-658}MSL aggregation
+#### []{#anchor-658}[]{#anchor-659}MSL aggregation
 
   ---------------------------------------------------------------------------- ------------------------------------------------------------------------------ ---------------------------------------------------------------------------------------------------------------------------------
   Constant / concept                                                           Reference                                                                      Value / meaning
@@ -4644,7 +4662,7 @@ The convention throughout the supplement is that there is one place to change a 
   Curreli SD15b/SD16 on MSL5 plots                                             S.18 §Site-specific choices                                                    Reference lines retained for visual familiarity; calibrated against summer minima, not MSL5 --- figure captions flag the offset
   ---------------------------------------------------------------------------- ------------------------------------------------------------------------------ ---------------------------------------------------------------------------------------------------------------------------------
 
-#### []{#anchor-658}[]{#anchor-659}Residuals and diagnostics
+#### []{#anchor-659}[]{#anchor-660}Residuals and diagnostics
 
   ---------------------------------- ------------------ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   Constant / concept                 Reference          Value / meaning
@@ -4654,7 +4672,7 @@ The convention throughout the supplement is that there is one place to change a 
   LCSC vs TLM benchmarking           S.5 / Script 08    SSM (Model B) against a traditional linear model with its own constant term, Model A beside it
   ---------------------------------- ------------------ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-#### []{#anchor-659}[]{#anchor-660}Climate and field data
+#### []{#anchor-660}[]{#anchor-661}Climate and field data
 
   ---------------------------- ------------------------------------ --------------------------------------------------------------------
   Constant / concept           Reference                            Value / meaning
@@ -4666,7 +4684,7 @@ The convention throughout the supplement is that there is one place to change a 
   normalize_well_name()        F.5 / *data_utils.py*                Used wherever well names join across sources
   ---------------------------- ------------------------------------ --------------------------------------------------------------------
 
-#### []{#anchor-660}[]{#anchor-661}Orchestration and rendering
+#### []{#anchor-661}[]{#anchor-662}Orchestration and rendering
 
   ------------------------------------------------------------------------- ------------------------------------------------------- --------------------------------------------------------------------------------------------------------------------------------------
   Constant / concept                                                        Reference                                               Value / meaning
@@ -4674,7 +4692,7 @@ The convention throughout the supplement is that there is one place to change a 
   make_all_dirs()                                                           F.5 / *paths.py*                                        Directory creation helper
   run_analysis.py                                                           S.1 (introduction)                                      Pipeline orchestrator; CLI flags for phases
   Two-pass workflow                                                         F.4 / *PIPELINE_README.md*                              First pass uses fallbacks; second uses canonical Sy / β₂ multipliers
-  Greyscale post-processor                                                  Appendix A (this chapter) / *27_greyscale_figures.py*   Phase 17 in *run_analysis.py* (step 54/69); display/utility rather than analytical
+  Greyscale post-processor                                                  Appendix A (this chapter) / *27_greyscale_figures.py*   Phase 17 in *run_analysis.py* (step 54/70); display/utility rather than analytical
   Spatial-reach synthesis figure                                            §S.15c / *09f_management_effects.py*                    Phase 17 in *run_analysis.py* (step 51/68); display/utility; display/utility rather than analytical
   Mechanism-diagram suite                                                   §S.15d / *09g_mechanism_diagrams.py*                    Phase 17 in *run_analysis.py* (step 52/68); display/utility; display/utility rather than analytical
   Script 11c / 14b / 25 / 26 / 26b / 26c / 27 / 28 / 29 naming convention   F.4                                                     Filename prefix, orchestrator step number, and chapter assignment aligned
@@ -4689,7 +4707,7 @@ The convention throughout the supplement is that there is one place to change a 
   paths.OUT_25_CLUSTER_DECOMP_FIG                                           F.5 / *utils/paths.py* / S.15                           Script 25 v1.1.0 fold-in: per-cluster decomposition stacked-bar figure (§4.10.2 of the main report)
   ------------------------------------------------------------------------- ------------------------------------------------------- --------------------------------------------------------------------------------------------------------------------------------------
 
-### []{#anchor-661}C. Notation and abbreviations
+### []{#anchor-662}C. Notation and abbreviations
 
 This appendix gives the complete set of mathematical symbols, abbreviations, identifier conventions and statistics used across the report and this supplement; the report's own Notation chapter carries the reader-facing subset. Symbol forms are as implemented in the pipeline symbol register after the W20 disambiguation (Decision Log D-136).
 
@@ -4850,7 +4868,7 @@ This appendix gives the complete set of mathematical symbols, abbreviations, ide
   **Cohen's κ**                                         Agreement between two categorical labellings, corrected for chance                                                                                                         ≤ 1                                                                    A value of 1 indicates perfect agreement; a value near 0 indicates chance agreement                                                                                                         Used once, for the cluster-against-forest-polygon crosstab, to ask whether the partition is simply recovering the mapped canopy
   ----------------------------------------------------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------------------------------------------------------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-### []{#anchor-661}D. The Sentinel wet-area model, its feed, and the century hindcast film --- Scripts 45, 46, 47
+### []{#anchor-662}D. The Sentinel wet-area model, its feed, and the century hindcast film --- Scripts 45, 46, 47
 
 The Sentinel wet-area line runs as three display-tier steps (T-40, D-178). 45_wet_area_model.py fits the two D-178 area curves --- open water and wet floor, each area_ha = a\*exp(b\*h) against the median well level --- from the committed 43-scene series in data/sentinel/, and passes phase 27\'s monthly recurrence level through them. 46_wet_area_feed.py assembles those curves, the per-cell switching levels and the level history into the public feed living/wet_area_model.json (schema nw-wet-area-1) that the scenario viewer and the film read, fitting nothing. 47_hindcast_film.py is a display-tier rendering utility, not an analytical step. It runs on demand only (run_analysis.py \--hindcast-film), never under \--full or \--with-supplementary, because it renders one frame per month of the climate record and requires an ffmpeg binary. It fits nothing: every coefficient it uses is read from a committed pipeline output, and the one estimated object it builds is an empirical quantile map, which is a monotone relabelling of the modelled level rather than a regression (record_basis RB-24, verified mechanically under the no_fit mode).
 
@@ -4874,7 +4892,7 @@ The Sentinel wet-area inputs under data/sentinel/ are regenerated by tools/senti
 
 On the slack-floor mask inside the warren --- 30,697 cells of 10 m (306.97 ha), the planted forest excluded --- each scene\'s Band 8 (near-infrared) is normalised by that scene\'s own clear-floor median and classified at two fixed fractions of it: at or below 0.50 (NIR_BLACK_RATIO), open water; above 0.50 and at or below 0.80 (NIR_DARK_RATIO), wet floor; the two together are the dark total. A per-cell switching level --- the level at which a cell first enters a class --- is fitted only where the cell is seen in at least ten scenes (CELL_MIN_SCENES); sparser cells are marked never-in-class. Each class\'s whole-mask area is regressed on the reference-network median water level as area = a·exp(b·h) (Script 45), and the coefficients, the per-cell switching levels and the level history are assembled into the public feed living/wet_area_model.json (Script 46). No manual classification enters at any stage; the two fractions and the mask are the only parameters.
 
-### []{#anchor-662}[]{#anchor-663}[]{#anchor-664}Closing remarks
+### []{#anchor-663}[]{#anchor-664}[]{#anchor-665}Closing remarks
 
 The Methods Supplement closes here. The chapters S.1--S.23 together document the Newborough Warren analytical pipeline as registered in the committed *pipeline_manifest.json*, the design choices behind each step, the rationale for site-specific parameters, and the verification chain by which pipeline outputs feed the main report. Script 26c (*26c_msl5_report_figures.py*, Phase 13 in *run_analysis.py*) is a display-only figure-rendering companion to Scripts 26 and 26b, display/utility rather than analytical, covered in §S.18c; Script 09f (*09f_management_effects.py*, Phase 17 in *run_analysis.py*) is the spatial-reach synthesis figure, display/utility rather than analytical, covered in §S.15c; Script 09g (*09g_mechanism_diagrams.py*, Phase 17 in *run_analysis.py*) is the mechanism-diagram companion to 09f, display/utility rather than analytical, covered in §S.15d; and Script 27 (*27_greyscale_figures.py*, Phase 17 in *run_analysis.py*) is a post-analysis figure-conversion utility, also display/utility rather than analytical, covered in Appendix A. Readers needing a specific topic should consult the canonical-sources table in Appendix B; readers needing the canonical implementation of any function or constant should consult the live *main* branch of <https://github.com/newbroman/Newborough_Hydrology>, which remains the source of truth. The supplement is a guide to what the repository contains and why each choice was made; the repository itself is the deliverable.
 

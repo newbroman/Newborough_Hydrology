@@ -1,0 +1,633 @@
+Parameter,Well,Era,Value,Unit,Note
+fw_n_wells_forest,,,14.0,count,D-348 In_Cluster_Level wells
+fw_n_wells_forest_noedge,,,11.0,count,D-348 In_Cluster_Level wells
+fw_n_wells_warren,,,37.0,count,D-348 In_Cluster_Level wells
+fw_n_wells_warren_dune,,,31.0,count,D-348 In_Cluster_Level wells
+fw_n_wells_c4,,,9.0,count,D-348 In_Cluster_Level wells
+fw_n_wells_c3f,,,5.0,count,D-348 In_Cluster_Level wells
+fw_n_wells_c3o,,,12.0,count,D-348 In_Cluster_Level wells
+fw_r_monthly_forest_warren,,,0.8407564190274179,r,monthly anomaly; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_r_monthly_c3f_c3o,,,0.9599337239023809,r,monthly anomaly; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_sd_wy_anomaly_forest,,,0.2835518652491775,m,SD of water-year mean anomaly; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_sd_wy_anomaly_warren,,,0.18510526778436723,m,SD of water-year mean anomaly; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_sd_wy_anomaly_c4,,,0.3501470796881474,m,SD of water-year mean anomaly; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_sd_wy_anomaly_c3f,,,0.19180947516018454,m,SD of water-year mean anomaly; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_sd_wy_anomaly_c3o,,,0.2280374180836895,m,SD of water-year mean anomaly; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_r1b_slope_forest_warren,,,1.0941717783827902,ratio,OLS of forest anomaly on warren; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_r1b_max_abs_excess_forest_warren,,,0.214965017435632,m,largest water-year |R1b excess| of forest over warren; the size behind the z-scores; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_r1b_sd_wy_excess_forest_warren,,,0.11528100171741808,m,SD of the water-year R1b excess; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_r3_max_abs_diff_forest_warren,,,0.3127427282775354,m/yr,largest water-year |R3 difference|; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_r1_n_years_one_only_forest_warren_k1,,,0.0,count,"water years one group beyond 1 SD of its own, the other not; D-347 window 2010-01 to 2026-02; water years 2011-2025"
+fw_r1b_years_forest_warren_k1,,,2012 2020 2022,text,R1b |z| >= 1
+fw_r3_years_forest_warren_k1,,,2011 2013 2017 2022 2023 2025,text,R3 |z| >= 1
+fw_r1_n_years_one_only_forest_warren_k2,,,0.0,count,"water years one group beyond 1.5 SD of its own, the other not; D-347 window 2010-01 to 2026-02; water years 2011-2025"
+fw_r1b_years_forest_warren_k2,,,none,text,R1b |z| >= 1.5
+fw_r3_years_forest_warren_k2,,,2013,text,R3 |z| >= 1.5
+fw_r1b_z_forest_warren_wy2011,,,-0.14392669636291827,SD,"forest level not shared with warren, WY 2010/11"
+fw_r1b_excess_forest_warren_wy2011,,,-0.023527535525300087,m,WY 2010/11
+fw_r3_z_forest_warren_wy2011,,,1.2766679816129034,SD,"Model B residual forest minus warren, WY 2010/11"
+fw_r3_diff_forest_warren_wy2011,,,0.2007946225919736,m/yr,WY 2010/11
+fw_r1b_z_forest_warren_wy2012,,,-1.130656838936358,SD,"forest level not shared with warren, WY 2011/12"
+fw_r1b_excess_forest_warren_wy2012,,,-0.18482720452306842,m,WY 2011/12
+fw_r3_z_forest_warren_wy2012,,,0.5476107017662459,SD,"Model B residual forest minus warren, WY 2011/12"
+fw_r3_diff_forest_warren_wy2012,,,0.09398872758217658,m/yr,WY 2011/12
+fw_r1b_z_forest_warren_wy2013,,,-0.035394847480813424,SD,"forest level not shared with warren, WY 2012/13"
+fw_r1b_excess_forest_warren_wy2013,,,-0.005785955993998409,m,WY 2012/13
+fw_r3_z_forest_warren_wy2013,,,2.040826003111767,SD,"Model B residual forest minus warren, WY 2012/13"
+fw_r3_diff_forest_warren_wy2013,,,0.3127427282775354,m/yr,WY 2012/13
+fw_r1b_z_forest_warren_wy2014,,,0.9717685388680836,SD,"forest level not shared with warren, WY 2013/14"
+fw_r1b_excess_forest_warren_wy2014,,,0.15885391243148392,m,WY 2013/14
+fw_r3_z_forest_warren_wy2014,,,0.3205342510813321,SD,"Model B residual forest minus warren, WY 2013/14"
+fw_r3_diff_forest_warren_wy2014,,,0.060722337928744395,m/yr,WY 2013/14
+fw_r1b_z_forest_warren_wy2015,,,0.24883982036534308,SD,"forest level not shared with warren, WY 2014/15"
+fw_r1b_excess_forest_warren_wy2015,,,0.0406775661618208,m,WY 2014/15
+fw_r3_z_forest_warren_wy2015,,,-0.8046093335194511,SD,"Model B residual forest minus warren, WY 2014/15"
+fw_r3_diff_forest_warren_wy2015,,,-0.10410965935011642,m/yr,WY 2014/15
+fw_r1b_z_forest_warren_wy2016,,,0.20428871231993662,SD,"forest level not shared with warren, WY 2015/16"
+fw_r1b_excess_forest_warren_wy2016,,,0.03339484652941326,m,WY 2015/16
+fw_r3_z_forest_warren_wy2016,,,0.3377252731560571,SD,"Model B residual forest minus warren, WY 2015/16"
+fw_r3_diff_forest_warren_wy2016,,,0.06324079916571383,m/yr,WY 2015/16
+fw_r1b_z_forest_warren_wy2017,,,0.06951952284504692,SD,"forest level not shared with warren, WY 2016/17"
+fw_r1b_excess_forest_warren_wy2017,,,0.01136427837761556,m,WY 2016/17
+fw_r3_z_forest_warren_wy2017,,,-1.0091593696741392,SD,"Model B residual forest minus warren, WY 2016/17"
+fw_r3_diff_forest_warren_wy2017,,,-0.13407596006435235,m/yr,WY 2016/17
+fw_r1b_z_forest_warren_wy2018,,,-0.3315348923452891,SD,"forest level not shared with warren, WY 2017/18"
+fw_r1b_excess_forest_warren_wy2018,,,-0.05419563676957986,m,WY 2017/18
+fw_r3_z_forest_warren_wy2018,,,0.6199355878428204,SD,"Model B residual forest minus warren, WY 2017/18"
+fw_r3_diff_forest_warren_wy2018,,,0.10458422453752539,m/yr,WY 2017/18
+fw_r1b_z_forest_warren_wy2019,,,-0.6573922246196462,SD,"forest level not shared with warren, WY 2018/19"
+fw_r1b_excess_forest_warren_wy2019,,,-0.1074631691662986,m,WY 2018/19
+fw_r3_z_forest_warren_wy2019,,,0.40655040364581907,SD,"Model B residual forest minus warren, WY 2018/19"
+fw_r3_diff_forest_warren_wy2019,,,0.07332358671111934,m/yr,WY 2018/19
+fw_r1b_z_forest_warren_wy2020,,,-1.3150210637164907,SD,"forest level not shared with warren, WY 2019/20"
+fw_r1b_excess_forest_warren_wy2020,,,-0.214965017435632,m,WY 2019/20
+fw_r3_z_forest_warren_wy2020,,,-0.7715825149715948,SD,"Model B residual forest minus warren, WY 2019/20"
+fw_r3_diff_forest_warren_wy2020,,,-0.09927127557446591,m/yr,WY 2019/20
+fw_r1b_z_forest_warren_wy2021,,,0.5382836556688482,SD,"forest level not shared with warren, WY 2020/21"
+fw_r1b_excess_forest_warren_wy2021,,,0.08799262507563636,m,WY 2020/21
+fw_r3_z_forest_warren_wy2021,,,-0.10366199689142953,SD,"Model B residual forest minus warren, WY 2020/21"
+fw_r3_diff_forest_warren_wy2021,,,-0.0014218326007069265,m/yr,WY 2020/21
+fw_r1b_z_forest_warren_wy2022,,,1.1007291877437633,SD,"forest level not shared with warren, WY 2021/22"
+fw_r1b_excess_forest_warren_wy2022,,,0.17993496497046255,m,WY 2021/22
+fw_r3_z_forest_warren_wy2022,,,-1.1277353230362315,SD,"Model B residual forest minus warren, WY 2021/22"
+fw_r3_diff_forest_warren_wy2022,,,-0.15144717516029374,m/yr,WY 2021/22
+fw_r1b_z_forest_warren_wy2023,,,-0.3376487968564628,SD,"forest level not shared with warren, WY 2022/23"
+fw_r1b_excess_forest_warren_wy2023,,,-0.055195069878377266,m,WY 2022/23
+fw_r3_z_forest_warren_wy2023,,,-1.376067806962272,SD,"Model B residual forest minus warren, WY 2022/23"
+fw_r3_diff_forest_warren_wy2023,,,-0.18782754463044765,m/yr,WY 2022/23
+fw_r1b_z_forest_warren_wy2024,,,0.6341288741723978,SD,"forest level not shared with warren, WY 2023/24"
+fw_r1b_excess_forest_warren_wy2024,,,0.10366033537717984,m,WY 2023/24
+fw_r3_z_forest_warren_wy2024,,,0.7264406182897987,SD,"Model B residual forest minus warren, WY 2023/24"
+fw_r3_diff_forest_warren_wy2024,,,0.12018706592514278,m/yr,WY 2023/24
+fw_r1b_z_forest_warren_wy2025,,,0.5751653435820762,SD,"forest level not shared with warren, WY 2024/25"
+fw_r1b_excess_forest_warren_wy2025,,,0.09402163320643835,m,WY 2024/25
+fw_r3_z_forest_warren_wy2025,,,-1.083474475451625,SD,"Model B residual forest minus warren, WY 2024/25"
+fw_r3_diff_forest_warren_wy2025,,,-0.14496302148561896,m/yr,WY 2024/25
+fw_r1b_slope_c4_dune,,,1.270236126834003,ratio,OLS of C4 anomaly on warren_dune; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_r1b_max_abs_excess_c4_dune,,,0.26020787050251937,m,largest water-year |R1b excess| of C4 over warren_dune; the size behind the z-scores; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_r1b_sd_wy_excess_c4_dune,,,0.14172572958470334,m,SD of the water-year R1b excess; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_r3_max_abs_diff_c4_dune,,,0.4614099492463043,m/yr,largest water-year |R3 difference|; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_r1_n_years_one_only_c4_dune_k1,,,0.0,count,"water years one group beyond 1 SD of its own, the other not; D-347 window 2010-01 to 2026-02; water years 2011-2025"
+fw_r1b_years_c4_dune_k1,,,2012 2020 2022,text,R1b |z| >= 1
+fw_r3_years_c4_dune_k1,,,2013 2015 2022 2023 2025,text,R3 |z| >= 1
+fw_r1_n_years_one_only_c4_dune_k2,,,0.0,count,"water years one group beyond 1.5 SD of its own, the other not; D-347 window 2010-01 to 2026-02; water years 2011-2025"
+fw_r1b_years_c4_dune_k2,,,none,text,R1b |z| >= 1.5
+fw_r3_years_c4_dune_k2,,,2013,text,R3 |z| >= 1.5
+fw_r1b_z_c4_dune_wy2011,,,-0.3313723954939571,SD,"C4 level not shared with warren_dune, WY 2010/11"
+fw_r1b_excess_c4_dune_wy2011,,,-0.06761712221215814,m,WY 2010/11
+fw_r3_z_c4_dune_wy2011,,,0.3517693195433919,SD,"Model B residual C4 minus warren_dune, WY 2010/11"
+fw_r3_diff_c4_dune_wy2011,,,0.08797076483396996,m/yr,WY 2010/11
+fw_r1b_z_c4_dune_wy2012,,,-1.197952864524725,SD,"C4 level not shared with warren_dune, WY 2011/12"
+fw_r1b_excess_c4_dune_wy2012,,,-0.2444443965352884,m,WY 2011/12
+fw_r3_z_c4_dune_wy2012,,,0.8444767721328708,SD,"Model B residual C4 minus warren_dune, WY 2011/12"
+fw_r3_diff_c4_dune_wy2012,,,0.18572035978662585,m/yr,WY 2011/12
+fw_r1b_z_c4_dune_wy2013,,,-0.17694683381688686,SD,"C4 level not shared with warren_dune, WY 2012/13"
+fw_r1b_excess_c4_dune_wy2013,,,-0.036106313772503305,m,WY 2012/13
+fw_r3_z_c4_dune_wy2013,,,2.234091894261075,SD,"Model B residual C4 minus warren_dune, WY 2012/13"
+fw_r3_diff_c4_dune_wy2013,,,0.4614099492463043,m/yr,WY 2012/13
+fw_r1b_z_c4_dune_wy2014,,,0.7781738922560779,SD,"C4 level not shared with warren_dune, WY 2013/14"
+fw_r1b_excess_c4_dune_wy2014,,,0.15878775628415173,m,WY 2013/14
+fw_r3_z_c4_dune_wy2014,,,-0.311682790983509,SD,"Model B residual C4 minus warren_dune, WY 2013/14"
+fw_r3_diff_c4_dune_wy2014,,,-0.04365333529614058,m/yr,WY 2013/14
+fw_r1b_z_c4_dune_wy2015,,,0.26116626300632256,SD,"C4 level not shared with warren_dune, WY 2014/15"
+fw_r1b_excess_c4_dune_wy2015,,,0.05329143695589811,m,WY 2014/15
+fw_r3_z_c4_dune_wy2015,,,-1.1671093839495852,SD,"Model B residual C4 minus warren_dune, WY 2014/15"
+fw_r3_diff_c4_dune_wy2015,,,-0.21336378423435487,m/yr,WY 2014/15
+fw_r1b_z_c4_dune_wy2016,,,0.06811716505533914,SD,"C4 level not shared with warren_dune, WY 2015/16"
+fw_r1b_excess_c4_dune_wy2016,,,0.013899427764424654,m,WY 2015/16
+fw_r3_z_c4_dune_wy2016,,,0.4746815521081559,SD,"Model B residual C4 minus warren_dune, WY 2015/16"
+fw_r3_diff_c4_dune_wy2016,,,0.11235566277855782,m/yr,WY 2015/16
+fw_r1b_z_c4_dune_wy2017,,,0.22960401227297875,SD,"C4 level not shared with warren_dune, WY 2016/17"
+fw_r1b_excess_c4_dune_wy2017,,,0.04685110398263991,m,WY 2016/17
+fw_r3_z_c4_dune_wy2017,,,-0.9865489028689535,SD,"Model B residual C4 minus warren_dune, WY 2016/17"
+fw_r3_diff_c4_dune_wy2017,,,-0.17754189074090676,m/yr,WY 2016/17
+fw_r1b_z_c4_dune_wy2018,,,-0.20353742513760487,SD,"C4 level not shared with warren_dune, WY 2017/18"
+fw_r1b_excess_c4_dune_wy2018,,,-0.04153217086704614,m,WY 2017/18
+fw_r3_z_c4_dune_wy2018,,,0.5617850273697418,SD,"Model B residual C4 minus warren_dune, WY 2017/18"
+fw_r3_diff_c4_dune_wy2018,,,0.12963636227080358,m/yr,WY 2017/18
+fw_r1b_z_c4_dune_wy2019,,,-0.41871827450776683,SD,"C4 level not shared with warren_dune, WY 2018/19"
+fw_r1b_excess_c4_dune_wy2019,,,-0.08544020300077156,m,WY 2018/19
+fw_r3_z_c4_dune_wy2019,,,0.3132317140495492,SD,"Model B residual C4 minus warren_dune, WY 2018/19"
+fw_r3_diff_c4_dune_wy2019,,,0.0803251826377391,m/yr,WY 2018/19
+fw_r1b_z_c4_dune_wy2020,,,-1.2027239888707464,SD,"C4 level not shared with warren_dune, WY 2019/20"
+fw_r1b_excess_c4_dune_wy2020,,,-0.24541795287969492,m,WY 2019/20
+fw_r3_z_c4_dune_wy2020,,,-0.21777380254289705,SD,"Model B residual C4 minus warren_dune, WY 2019/20"
+fw_r3_diff_c4_dune_wy2020,,,-0.02502247121190716,m/yr,WY 2019/20
+fw_r1b_z_c4_dune_wy2021,,,0.5684277991863751,SD,"C4 level not shared with warren_dune, WY 2020/21"
+fw_r1b_excess_c4_dune_wy2021,,,0.11598869576652505,m,WY 2020/21
+fw_r3_z_c4_dune_wy2021,,,0.46393375959253164,SD,"Model B residual C4 minus warren_dune, WY 2020/21"
+fw_r3_diff_c4_dune_wy2021,,,0.11022337847980013,m/yr,WY 2020/21
+fw_r1b_z_c4_dune_wy2022,,,1.2752051929133579,SD,"C4 level not shared with warren_dune, WY 2021/22"
+fw_r1b_excess_c4_dune_wy2022,,,0.26020787050251937,m,WY 2021/22
+fw_r3_z_c4_dune_wy2022,,,-1.1938776863558984,SD,"Model B residual C4 minus warren_dune, WY 2021/22"
+fw_r3_diff_c4_dune_wy2022,,,-0.21867442182271596,m/yr,WY 2021/22
+fw_r1b_z_c4_dune_wy2023,,,-0.21638409117291127,SD,"C4 level not shared with warren_dune, WY 2022/23"
+fw_r1b_excess_c4_dune_wy2023,,,-0.04415355574744103,m,WY 2022/23
+fw_r3_z_c4_dune_wy2023,,,-1.088524569568374,SD,"Model B residual C4 minus warren_dune, WY 2022/23"
+fw_r3_diff_c4_dune_wy2023,,,-0.19777312544723613,m/yr,WY 2022/23
+fw_r1b_z_c4_dune_wy2024,,,0.5905258770663124,SD,"C4 level not shared with warren_dune, WY 2023/24"
+fw_r1b_excess_c4_dune_wy2024,,,0.12049784756365707,m,WY 2023/24
+fw_r3_z_c4_dune_wy2024,,,0.9068817602876621,SD,"Model B residual C4 minus warren_dune, WY 2023/24"
+fw_r3_diff_c4_dune_wy2024,,,0.19810105807543105,m/yr,WY 2023/24
+fw_r1b_z_c4_dune_wy2025,,,0.687008572125979,SD,"C4 level not shared with warren_dune, WY 2024/25"
+fw_r1b_excess_c4_dune_wy2025,,,0.14018531179399255,m,WY 2024/25
+fw_r3_z_c4_dune_wy2025,,,-1.1853346630757609,SD,"Model B residual C4 minus warren_dune, WY 2024/25"
+fw_r3_diff_c4_dune_wy2025,,,-0.21697954779368367,m/yr,WY 2024/25
+fw_r1b_slope_c3f_c3o,,,0.7886686980467457,ratio,OLS of C3f anomaly on C3o; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_r1b_max_abs_excess_c3f_c3o,,,0.08331799413945562,m,largest water-year |R1b excess| of C3f over C3o; the size behind the z-scores; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_r1b_sd_wy_excess_c3f_c3o,,,0.048890775436748635,m,SD of the water-year R1b excess; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_r3_max_abs_diff_c3f_c3o,,,0.15916701218968793,m/yr,largest water-year |R3 difference|; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_r1_n_years_one_only_c3f_c3o_k1,,,0.0,count,"water years one group beyond 1 SD of its own, the other not; D-347 window 2010-01 to 2026-02; water years 2011-2025"
+fw_r1b_years_c3f_c3o_k1,,,2011 2014 2020 2021,text,R1b |z| >= 1
+fw_r3_years_c3f_c3o_k1,,,2011 2014 2015 2020 2021,text,R3 |z| >= 1
+fw_r1_n_years_one_only_c3f_c3o_k2,,,0.0,count,"water years one group beyond 1.5 SD of its own, the other not; D-347 window 2010-01 to 2026-02; water years 2011-2025"
+fw_r1b_years_c3f_c3o_k2,,,none,text,R1b |z| >= 1.5
+fw_r3_years_c3f_c3o_k2,,,2020 2021,text,R3 |z| >= 1.5
+fw_r1b_z_c3f_c3o_wy2011,,,1.0770829223250329,SD,"C3f level not shared with C3o, WY 2010/11"
+fw_r1b_excess_c3f_c3o_wy2011,,,0.06447073810917527,m,WY 2010/11
+fw_r3_z_c3f_c3o_wy2011,,,1.4446300731360213,SD,"Model B residual C3f minus C3o, WY 2010/11"
+fw_r3_diff_c3f_c3o_wy2011,,,0.1362911517412794,m/yr,WY 2010/11
+fw_r1b_z_c3f_c3o_wy2012,,,-0.8628771749262558,SD,"C3f level not shared with C3o, WY 2011/12"
+fw_r1b_excess_c3f_c3o_wy2012,,,-0.05164906732061991,m,WY 2011/12
+fw_r3_z_c3f_c3o_wy2012,,,-0.03014570054592472,SD,"Model B residual C3f minus C3o, WY 2011/12"
+fw_r3_diff_c3f_c3o_wy2012,,,0.0074022396788246455,m/yr,WY 2011/12
+fw_r1b_z_c3f_c3o_wy2013,,,0.1907960834315741,SD,"C3f level not shared with C3o, WY 2012/13"
+fw_r1b_excess_c3f_c3o_wy2013,,,0.011420443191709382,m,WY 2012/13
+fw_r3_z_c3f_c3o_wy2013,,,0.4891204318619243,SD,"Model B residual C3f minus C3o, WY 2012/13"
+fw_r3_diff_c3f_c3o_wy2013,,,0.05278381433666821,m/yr,WY 2012/13
+fw_r1b_z_c3f_c3o_wy2014,,,1.3280312076597525,SD,"C3f level not shared with C3o, WY 2013/14"
+fw_r1b_excess_c3f_c3o_wy2014,,,0.07949169967807385,m,WY 2013/14
+fw_r3_z_c3f_c3o_wy2014,,,1.2607171202607232,SD,"Model B residual C3f minus C3o, WY 2013/14"
+fw_r3_diff_c3f_c3o_wy2014,,,0.12021796906950952,m/yr,WY 2013/14
+fw_r1b_z_c3f_c3o_wy2015,,,0.8388051275264896,SD,"C3f level not shared with C3o, WY 2014/15"
+fw_r1b_excess_c3f_c3o_wy2015,,,0.05020819157048556,m,WY 2014/15
+fw_r3_z_c3f_c3o_wy2015,,,1.0270332257688604,SD,"Model B residual C3f minus C3o, WY 2014/15"
+fw_r3_diff_c3f_c3o_wy2015,,,0.09979502514470018,m/yr,WY 2014/15
+fw_r1b_z_c3f_c3o_wy2016,,,-0.20987358830033423,SD,"C3f level not shared with C3o, WY 2015/16"
+fw_r1b_excess_c3f_c3o_wy2016,,,-0.012562361603631979,m,WY 2015/16
+fw_r3_z_c3f_c3o_wy2016,,,-0.9617855102252684,SD,"Model B residual C3f minus C3o, WY 2015/16"
+fw_r3_diff_c3f_c3o_wy2016,,,-0.07401897949665345,m/yr,WY 2015/16
+fw_r1b_z_c3f_c3o_wy2017,,,-0.203855741314662,SD,"C3f level not shared with C3o, WY 2016/17"
+fw_r1b_excess_c3f_c3o_wy2017,,,-0.012202152534346146,m,WY 2016/17
+fw_r3_z_c3f_c3o_wy2017,,,-0.6288734568381488,SD,"Model B residual C3f minus C3o, WY 2016/17"
+fw_r3_diff_c3f_c3o_wy2017,,,-0.04492393119217982,m/yr,WY 2016/17
+fw_r1b_z_c3f_c3o_wy2018,,,-0.5262332228199131,SD,"C3f level not shared with C3o, WY 2017/18"
+fw_r1b_excess_c3f_c3o_wy2018,,,-0.031498637281830194,m,WY 2017/18
+fw_r3_z_c3f_c3o_wy2018,,,-0.19320842079145806,SD,"Model B residual C3f minus C3o, WY 2017/18"
+fw_r3_diff_c3f_c3o_wy2018,,,-0.006848724423955486,m/yr,WY 2017/18
+fw_r1b_z_c3f_c3o_wy2019,,,-0.9666380250461587,SD,"C3f level not shared with C3o, WY 2018/19"
+fw_r1b_excess_c3f_c3o_wy2019,,,-0.057859859874665194,m,WY 2018/19
+fw_r3_z_c3f_c3o_wy2019,,,-0.32407896913005096,SD,"Model B residual C3f minus C3o, WY 2018/19"
+fw_r3_diff_c3f_c3o_wy2019,,,-0.018286234381327406,m/yr,WY 2018/19
+fw_r1b_z_c3f_c3o_wy2020,,,-1.3919553465948804,SD,"C3f level not shared with C3o, WY 2019/20"
+fw_r1b_excess_c3f_c3o_wy2020,,,-0.08331799413945562,m,WY 2019/20
+fw_r3_z_c3f_c3o_wy2020,,,-1.6255136770383436,SD,"Model B residual C3f minus C3o, WY 2019/20"
+fw_r3_diff_c3f_c3o_wy2020,,,-0.13202590017732507,m/yr,WY 2019/20
+fw_r1b_z_c3f_c3o_wy2021,,,-1.1284846182885475,SD,"C3f level not shared with C3o, WY 2020/21"
+fw_r1b_excess_c3f_c3o_wy2021,,,-0.06754747919395422,m,WY 2020/21
+fw_r3_z_c3f_c3o_wy2021,,,-1.9360683541328727,SD,"Model B residual C3f minus C3o, WY 2020/21"
+fw_r3_diff_c3f_c3o_wy2021,,,-0.15916701218968793,m/yr,WY 2020/21
+fw_r1b_z_c3f_c3o_wy2022,,,0.14574021753232516,SD,"C3f level not shared with C3o, WY 2021/22"
+fw_r1b_excess_c3f_c3o_wy2022,,,0.008723543194072973,m,WY 2021/22
+fw_r3_z_c3f_c3o_wy2022,,,0.8599278277433968,SD,"Model B residual C3f minus C3o, WY 2021/22"
+fw_r3_diff_c3f_c3o_wy2022,,,0.08519074879596868,m/yr,WY 2021/22
+fw_r1b_z_c3f_c3o_wy2023,,,0.06778296560397302,SD,"C3f level not shared with C3o, WY 2022/23"
+fw_r1b_excess_c3f_c3o_wy2023,,,0.004057271481274339,m,WY 2022/23
+fw_r3_z_c3f_c3o_wy2023,,,-0.21519000680452072,SD,"Model B residual C3f minus C3o, WY 2022/23"
+fw_r3_diff_c3f_c3o_wy2023,,,-0.008769818299506175,m/yr,WY 2022/23
+fw_r1b_z_c3f_c3o_wy2024,,,0.18822738069179937,SD,"C3f level not shared with C3o, WY 2023/24"
+fw_r1b_excess_c3f_c3o_wy2024,,,0.011266688863065073,m,WY 2023/24
+fw_r3_z_c3f_c3o_wy2024,,,0.2716723154437642,SD,"Model B residual C3f minus C3o, WY 2023/24"
+fw_r3_diff_c3f_c3o_wy2024,,,0.03377980596107975,m/yr,WY 2023/24
+fw_r1b_z_c3f_c3o_wy2025,,,0.6379524526709534,SD,"C3f level not shared with C3o, WY 2024/25"
+fw_r1b_excess_c3f_c3o_wy2025,,,0.03818579298748126,m,WY 2024/25
+fw_r3_z_c3f_c3o_wy2025,,,0.5617631012918982,SD,"Model B residual C3f minus C3o, WY 2024/25"
+fw_r3_diff_c3f_c3o_wy2025,,,0.059132463941052815,m/yr,WY 2024/25
+fw_r1b_slope_forestnoedge_warren,,,1.0264968396783014,ratio,OLS of forest_noedge anomaly on warren; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_r1b_max_abs_excess_forestnoedge_warren,,,0.20447725703116273,m,largest water-year |R1b excess| of forest_noedge over warren; the size behind the z-scores; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_r1b_sd_wy_excess_forestnoedge_warren,,,0.10932466507111557,m,SD of the water-year R1b excess; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_r3_max_abs_diff_forestnoedge_warren,,,0.26784651296938944,m/yr,largest water-year |R3 difference|; D-347 window 2010-01 to 2026-02; water years 2011-2025
+fw_r1_n_years_one_only_forestnoedge_warren_k1,,,0.0,count,"water years one group beyond 1 SD of its own, the other not; D-347 window 2010-01 to 2026-02; water years 2011-2025"
+fw_r1b_years_forestnoedge_warren_k1,,,2012 2014 2020,text,R1b |z| >= 1
+fw_r3_years_forestnoedge_warren_k1,,,2011 2013 2020 2023,text,R3 |z| >= 1
+fw_r1_n_years_one_only_forestnoedge_warren_k2,,,0.0,count,"water years one group beyond 1.5 SD of its own, the other not; D-347 window 2010-01 to 2026-02; water years 2011-2025"
+fw_r1b_years_forestnoedge_warren_k2,,,none,text,R1b |z| >= 1.5
+fw_r3_years_forestnoedge_warren_k2,,,2011 2013,text,R3 |z| >= 1.5
+fw_r1b_z_forestnoedge_warren_wy2011,,,0.01450951838474433,SD,"forest_noedge level not shared with warren, WY 2010/11"
+fw_r1b_excess_forestnoedge_warren_wy2011,,,0.0021913992800972593,m,WY 2010/11
+fw_r3_z_forestnoedge_warren_wy2011,,,1.5249381514388913,SD,"Model B residual forest_noedge minus warren, WY 2010/11"
+fw_r3_diff_forestnoedge_warren_wy2011,,,0.2198227431013039,m/yr,WY 2010/11
+fw_r1b_z_forestnoedge_warren_wy2012,,,-1.2837537081735808,SD,"forest_noedge level not shared with warren, WY 2011/12"
+fw_r1b_excess_forestnoedge_warren_wy2012,,,-0.19388768650458163,m,WY 2011/12
+fw_r3_z_forestnoedge_warren_wy2012,,,0.582801697708242,SD,"Model B residual forest_noedge minus warren, WY 2011/12"
+fw_r3_diff_forestnoedge_warren_wy2012,,,0.09353679968852696,m/yr,WY 2011/12
+fw_r1b_z_forestnoedge_warren_wy2013,,,-0.14339106530415105,SD,"forest_noedge level not shared with warren, WY 2012/13"
+fw_r1b_excess_forestnoedge_warren_wy2013,,,-0.021656616639342208,m,WY 2012/13
+fw_r3_z_forestnoedge_warren_wy2013,,,1.883211946729059,SD,"Model B residual forest_noedge minus warren, WY 2012/13"
+fw_r3_diff_forestnoedge_warren_wy2013,,,0.26784651296938944,m/yr,WY 2012/13
+fw_r1b_z_forestnoedge_warren_wy2014,,,1.0516829111121018,SD,"forest_noedge level not shared with warren, WY 2013/14"
+fw_r1b_excess_forestnoedge_warren_wy2014,,,0.15883760667926952,m,WY 2013/14
+fw_r3_z_forestnoedge_warren_wy2014,,,0.6427608524502222,SD,"Model B residual forest_noedge minus warren, WY 2013/14"
+fw_r3_diff_forestnoedge_warren_wy2014,,,0.10157385036504016,m/yr,WY 2013/14
+fw_r1b_z_forestnoedge_warren_wy2015,,,0.33664765403355057,SD,"forest_noedge level not shared with warren, WY 2014/15"
+fw_r1b_excess_forestnoedge_warren_wy2015,,,0.050844515106112764,m,WY 2014/15
+fw_r3_z_forestnoedge_warren_wy2015,,,-0.6234814536465587,SD,"Model B residual forest_noedge minus warren, WY 2014/15"
+fw_r3_diff_forestnoedge_warren_wy2015,,,-0.06815592028697101,m/yr,WY 2014/15
+fw_r1b_z_forestnoedge_warren_wy2016,,,0.2297652019814241,SD,"forest_noedge level not shared with warren, WY 2015/16"
+fw_r1b_excess_forestnoedge_warren_wy2016,,,0.03470186155474977,m,WY 2015/16
+fw_r3_z_forestnoedge_warren_wy2016,,,0.22352432189583465,SD,"Model B residual forest_noedge minus warren, WY 2015/16"
+fw_r3_diff_forestnoedge_warren_wy2016,,,0.04537850778540087,m/yr,WY 2015/16
+fw_r1b_z_forestnoedge_warren_wy2017,,,0.08593716684273628,SD,"forest_noedge level not shared with warren, WY 2016/17"
+fw_r1b_excess_forestnoedge_warren_wy2017,,,0.01297924855664248,m,WY 2016/17
+fw_r3_z_forestnoedge_warren_wy2017,,,-0.8648058548311363,SD,"Model B residual forest_noedge minus warren, WY 2016/17"
+fw_r3_diff_forestnoedge_warren_wy2017,,,-0.10050354843726725,m/yr,WY 2016/17
+fw_r1b_z_forestnoedge_warren_wy2018,,,-0.394430104807001,SD,"forest_noedge level not shared with warren, WY 2017/18"
+fw_r1b_excess_forestnoedge_warren_wy2018,,,-0.05957150504950956,m,WY 2017/18
+fw_r3_z_forestnoedge_warren_wy2018,,,0.4632360171155039,SD,"Model B residual forest_noedge minus warren, WY 2017/18"
+fw_r3_diff_forestnoedge_warren_wy2018,,,0.07750996545060507,m/yr,WY 2017/18
+fw_r1b_z_forestnoedge_warren_wy2019,,,-0.6868688993791846,SD,"forest_noedge level not shared with warren, WY 2018/19"
+fw_r1b_excess_forestnoedge_warren_wy2019,,,-0.10373907470308256,m,WY 2018/19
+fw_r3_z_forestnoedge_warren_wy2019,,,0.5365096706145926,SD,"Model B residual forest_noedge minus warren, WY 2018/19"
+fw_r3_diff_forestnoedge_warren_wy2019,,,0.08733171942561775,m/yr,WY 2018/19
+fw_r1b_z_forestnoedge_warren_wy2020,,,-1.3538685291637365,SD,"forest_noedge level not shared with warren, WY 2019/20"
+fw_r1b_excess_forestnoedge_warren_wy2020,,,-0.20447725703116273,m,WY 2019/20
+fw_r3_z_forestnoedge_warren_wy2020,,,-1.177145972345632,SD,"Model B residual forest_noedge minus warren, WY 2019/20"
+fw_r3_diff_forestnoedge_warren_wy2020,,,-0.14237027193553084,m/yr,WY 2019/20
+fw_r1b_z_forestnoedge_warren_wy2021,,,0.4529396914367154,SD,"forest_noedge level not shared with warren, WY 2020/21"
+fw_r1b_excess_forestnoedge_warren_wy2021,,,0.06840831566025704,m,WY 2020/21
+fw_r3_z_forestnoedge_warren_wy2021,,,-0.39725735397405026,SD,"Model B residual forest_noedge minus warren, WY 2020/21"
+fw_r3_diff_forestnoedge_warren_wy2021,,,-0.03783236817652855,m/yr,WY 2020/21
+fw_r1b_z_forestnoedge_warren_wy2022,,,0.9930068132753967,SD,"forest_noedge level not shared with warren, WY 2021/22"
+fw_r1b_excess_forestnoedge_warren_wy2022,,,0.14997564757430937,m,WY 2021/22
+fw_r3_z_forestnoedge_warren_wy2022,,,-0.9868486000099914,SD,"Model B residual forest_noedge minus warren, WY 2021/22"
+fw_r3_diff_forestnoedge_warren_wy2022,,,-0.11686241360012947,m/yr,WY 2021/22
+fw_r1b_z_forestnoedge_warren_wy2023,,,-0.2920983942419302,SD,"forest_noedge level not shared with warren, WY 2022/23"
+fw_r1b_excess_forestnoedge_warren_wy2023,,,-0.04411615836486708,m,WY 2022/23
+fw_r3_z_forestnoedge_warren_wy2023,,,-1.4308889873062691,SD,"Model B residual forest_noedge minus warren, WY 2022/23"
+fw_r3_diff_forestnoedge_warren_wy2023,,,-0.1763825170851784,m/yr,WY 2022/23
+fw_r1b_z_forestnoedge_warren_wy2024,,,0.5589180922890059,SD,"forest_noedge level not shared with warren, WY 2023/24"
+fw_r1b_excess_forestnoedge_warren_wy2024,,,0.08441442869415017,m,WY 2023/24
+fw_r3_z_forestnoedge_warren_wy2024,,,0.5364880195870909,SD,"Model B residual forest_noedge minus warren, WY 2023/24"
+fw_r3_diff_forestnoedge_warren_wy2024,,,0.08732881727654679,m/yr,WY 2023/24
+fw_r1b_z_forestnoedge_warren_wy2025,,,0.5825789567204499,SD,"forest_noedge level not shared with warren, WY 2024/25"
+fw_r1b_excess_forestnoedge_warren_wy2025,,,0.08798797261936149,m,WY 2024/25
+fw_r3_z_forestnoedge_warren_wy2025,,,-0.9130424554257985,SD,"Model B residual forest_noedge minus warren, WY 2024/25"
+fw_r3_diff_forestnoedge_warren_wy2025,,,-0.10696928340485168,m/yr,WY 2024/25
+fw_anomaly_forest_wy2011,,,-0.26661495929359746,m,"group mean water-year anomaly, WY 2010/11"
+fw_anomaly_forest_wy2012,,,-0.5407405716701733,m,"group mean water-year anomaly, WY 2011/12"
+fw_anomaly_forest_wy2013,,,0.1984845699488987,m,"group mean water-year anomaly, WY 2012/13"
+fw_anomaly_forest_wy2014,,,0.29680097871956684,m,"group mean water-year anomaly, WY 2013/14"
+fw_anomaly_forest_wy2015,,,-0.05349664032805221,m,"group mean water-year anomaly, WY 2014/15"
+fw_anomaly_forest_wy2016,,,0.22496940182651456,m,"group mean water-year anomaly, WY 2015/16"
+fw_anomaly_forest_wy2017,,,-0.18376449747090937,m,"group mean water-year anomaly, WY 2016/17"
+fw_anomaly_forest_wy2018,,,-0.14635768638581956,m,"group mean water-year anomaly, WY 2017/18"
+fw_anomaly_forest_wy2019,,,-0.34344931565331244,m,"group mean water-year anomaly, WY 2018/19"
+fw_anomaly_forest_wy2020,,,-0.22794738867140155,m,"group mean water-year anomaly, WY 2019/20"
+fw_anomaly_forest_wy2021,,,0.3862057406243287,m,"group mean water-year anomaly, WY 2020/21"
+fw_anomaly_forest_wy2022,,,0.20233075480834972,m,"group mean water-year anomaly, WY 2021/22"
+fw_anomaly_forest_wy2023,,,-0.16007464282031564,m,"group mean water-year anomaly, WY 2022/23"
+fw_anomaly_forest_wy2024,,,0.3795631978704519,m,"group mean water-year anomaly, WY 2023/24"
+fw_anomaly_forest_wy2025,,,-0.0020335841522077978,m,"group mean water-year anomaly, WY 2024/25"
+fw_anomaly_warren_wy2011,,,-0.21771904834584746,m,"group mean water-year anomaly, WY 2010/11"
+fw_anomaly_warren_wy2012,,,-0.3208344326098857,m,"group mean water-year anomaly, WY 2011/12"
+fw_anomaly_warren_wy2013,,,0.19113626902707848,m,"group mean water-year anomaly, WY 2012/13"
+fw_anomaly_warren_wy2014,,,0.13052105214327098,m,"group mean water-year anomaly, WY 2013/14"
+fw_anomaly_warren_wy2015,,,-0.08162230355635806,m,"group mean water-year anomaly, WY 2014/15"
+fw_anomaly_warren_wy2016,,,0.17953299895867958,m,"group mean water-year anomaly, WY 2015/16"
+fw_anomaly_warren_wy2017,,,-0.17388804404901173,m,"group mean water-year anomaly, WY 2016/17"
+fw_anomaly_warren_wy2018,,,-0.07978332642919499,m,"group mean water-year anomaly, WY 2017/18"
+fw_anomaly_warren_wy2019,,,-0.21122895472290704,m,"group mean water-year anomaly, WY 2018/19"
+fw_anomaly_warren_wy2020,,,-0.007418383424085263,m,"group mean water-year anomaly, WY 2019/20"
+fw_anomaly_warren_wy2021,,,0.27699352787965503,m,"group mean water-year anomaly, WY 2020/21"
+fw_anomaly_warren_wy2022,,,0.024914895291937217,m,"group mean water-year anomaly, WY 2021/22"
+fw_anomaly_warren_wy2023,,,-0.09140629420898495,m,"group mean water-year anomaly, WY 2022/23"
+fw_anomaly_warren_wy2024,,,0.2566034451739986,m,"group mean water-year anomaly, WY 2023/24"
+fw_anomaly_warren_wy2025,,,-0.08334142198541616,m,"group mean water-year anomaly, WY 2024/25"
+fw_anomaly_c4_wy2011,,,-0.369448086856774,m,"group mean water-year anomaly, WY 2010/11"
+fw_anomaly_c4_wy2012,,,-0.7235172251687559,m,"group mean water-year anomaly, WY 2011/12"
+fw_anomaly_c4_wy2013,,,0.20865562655752132,m,"group mean water-year anomaly, WY 2012/13"
+fw_anomaly_c4_wy2014,,,0.33014299181210943,m,"group mean water-year anomaly, WY 2013/14"
+fw_anomaly_c4_wy2015,,,-0.06920886003974241,m,"group mean water-year anomaly, WY 2014/15"
+fw_anomaly_c4_wy2016,,,0.24247905738587994,m,"group mean water-year anomaly, WY 2015/16"
+fw_anomaly_c4_wy2017,,,-0.20115330448418686,m,"group mean water-year anomaly, WY 2016/17"
+fw_anomaly_c4_wy2018,,,-0.16375348663354933,m,"group mean water-year anomaly, WY 2017/18"
+fw_anomaly_c4_wy2019,,,-0.3898022479571204,m,"group mean water-year anomaly, WY 2018/19"
+fw_anomaly_c4_wy2020,,,-0.28056183263699436,m,"group mean water-year anomaly, WY 2019/20"
+fw_anomaly_c4_wy2021,,,0.4788466955158131,m,"group mean water-year anomaly, WY 2020/21"
+fw_anomaly_c4_wy2022,,,0.28893928810840575,m,"group mean water-year anomaly, WY 2021/22"
+fw_anomaly_c4_wy2023,,,-0.19427868396202533,m,"group mean water-year anomaly, WY 2022/23"
+fw_anomaly_c4_wy2024,,,0.44844758439052373,m,"group mean water-year anomaly, WY 2023/24"
+fw_anomaly_c4_wy2025,,,0.016809092641525667,m,"group mean water-year anomaly, WY 2024/25"
+fw_anomaly_c3f_wy2011,,,-0.09749927070896665,m,"group mean water-year anomaly, WY 2010/11"
+fw_anomaly_c3f_wy2012,,,-0.35894939187081937,m,"group mean water-year anomaly, WY 2011/12"
+fw_anomaly_c3f_wy2013,,,0.17661868848632348,m,"group mean water-year anomaly, WY 2012/13"
+fw_anomaly_c3f_wy2014,,,0.23678535515299015,m,"group mean water-year anomaly, WY 2013/14"
+fw_anomaly_c3f_wy2015,,,-0.025214644847009842,m,"group mean water-year anomaly, WY 2014/15"
+fw_anomaly_c3f_wy2016,,,0.19345202181965682,m,"group mean water-year anomaly, WY 2015/16"
+fw_anomaly_c3f_wy2017,,,-0.15246464484700983,m,"group mean water-year anomaly, WY 2016/17"
+fw_anomaly_c3f_wy2018,,,-0.11504524593990602,m,"group mean water-year anomaly, WY 2017/18"
+fw_anomaly_c3f_wy2019,,,-0.26155626800925286,m,"group mean water-year anomaly, WY 2018/19"
+fw_anomaly_c3f_wy2020,,,-0.13871464484700985,m,"group mean water-year anomaly, WY 2019/20"
+fw_anomaly_c3f_wy2021,,,0.2194520218196568,m,"group mean water-year anomaly, WY 2020/21"
+fw_anomaly_c3f_wy2022,,,0.04405717567081477,m,"group mean water-year anomaly, WY 2021/22"
+fw_anomaly_c3f_wy2023,,,-0.0983223426904915,m,"group mean water-year anomaly, WY 2022/23"
+fw_anomaly_c3f_wy2024,,,0.2604520218196568,m,"group mean water-year anomaly, WY 2023/24"
+fw_anomaly_c3f_wy2025,,,-0.03454797818034318,m,"group mean water-year anomaly, WY 2024/25"
+fw_anomaly_c3o_wy2011,,,-0.21436653632374866,m,"group mean water-year anomaly, WY 2010/11"
+fw_anomaly_c3o_wy2012,,,-0.3986394966833895,m,"group mean water-year anomaly, WY 2011/12"
+fw_anomaly_c3o_wy2013,,,0.2004695728346806,m,"group mean water-year anomaly, WY 2012/13"
+fw_anomaly_c3o_wy2014,,,0.19044687275887603,m,"group mean water-year anomaly, WY 2013/14"
+fw_anomaly_c3o_wy2015,,,-0.10462822337308463,m,"group mean water-year anomaly, WY 2014/15"
+fw_anomaly_c3o_wy2016,,,0.25222278458222663,m,"group mean water-year anomaly, WY 2015/16"
+fw_anomaly_c3o_wy2017,,,-0.1868422836695732,m,"group mean water-year anomaly, WY 2016/17"
+fw_anomaly_c3o_wy2018,,,-0.11492883789056219,m,"group mean water-year anomaly, WY 2017/18"
+fw_anomaly_c3o_wy2019,,,-0.2672739224286966,m,"group mean water-year anomaly, WY 2018/19"
+fw_anomaly_c3o_wy2020,,,-0.07923583014188502,m,"group mean water-year anomaly, WY 2019/20"
+fw_anomaly_c3o_wy2021,,,0.3549086370712297,m,"group mean water-year anomaly, WY 2020/21"
+fw_anomaly_c3o_wy2022,,,0.03580649803597082,m,"group mean water-year anomaly, WY 2021/22"
+fw_anomaly_c3o_wy2023,,,-0.13880832690836234,m,"group mean water-year anomaly, WY 2022/23"
+fw_anomaly_c3o_wy2024,,,0.30696180191640277,m,"group mean water-year anomaly, WY 2023/24"
+fw_anomaly_c3o_wy2025,,,-0.10121859743467622,m,"group mean water-year anomaly, WY 2024/25"
+fw_r1b_c4_same_sign_wy2012,,,5.0,count,"of 5 C4 wells, R1b forest excess with the sign of the group's"
+fw_r1b_c4_same_sign_wy2020,,,9.0,count,"of 9 C4 wells, R1b forest excess with the sign of the group's"
+fw_r1b_c4_same_sign_wy2022,,,9.0,count,"of 9 C4 wells, R1b forest excess with the sign of the group's"
+fw_wet3m1_window,,,2015-11 to 2016-01,text,rank 1 of the 3-month P - PET windows in the D-347 window
+fw_wet3m1_p_minus_pet,,,414.67831129364913,mm,2015-11 to 2016-01
+fw_wet3m1_rise_forest,,,0.5717569684872688,m,"anomaly change, 2015-11 to 2016-01"
+fw_wet3m1_before_forest,,,-0.26913091806710077,m,anomaly the month before the window
+fw_wet3m1_rise_warren,,,0.7048220456811947,m,"anomaly change, 2015-11 to 2016-01"
+fw_wet3m1_before_warren,,,-0.41571019485978494,m,anomaly the month before the window
+fw_wet3m1_rise_c4,,,0.5862047007467692,m,"anomaly change, 2015-11 to 2016-01"
+fw_wet3m1_before_c4,,,-0.3081818249297758,m,anomaly the month before the window
+fw_wet3m1_rise_c3f,,,0.5457510504201679,m,"anomaly change, 2015-11 to 2016-01"
+fw_wet3m1_before_c3f,,,-0.19883928571428564,m,anomaly the month before the window
+fw_wet3m1_rise_c3o,,,0.765657606792717,m,"anomaly change, 2015-11 to 2016-01"
+fw_wet3m1_before_c3o,,,-0.32576388888888885,m,anomaly the month before the window
+fw_wet3m_201511_start,,,2015-11,date,first month of the 3-month window; rank 1
+fw_wet3m_201511_end,,,2016-01,date,last month of the 3-month window
+fw_wet3m_201511_rank,,,1.0,rank,of the 5 wettest 3-month P - PET windows in the D-347 window
+fw_wet3m_201511_p_minus_pet,,,414.67831129364913,mm,2015-11 to 2016-01
+fw_wet3m_201511_rise_forest,,,0.5717569684872688,m,"anomaly change, 2015-11 to 2016-01"
+fw_wet3m_201511_before_forest,,,-0.26913091806710077,m,anomaly the month before the window
+fw_wet3m_201511_rise_warren,,,0.7048220456811947,m,"anomaly change, 2015-11 to 2016-01"
+fw_wet3m_201511_before_warren,,,-0.41571019485978494,m,anomaly the month before the window
+fw_wet3m_201511_rise_c4,,,0.5862047007467692,m,"anomaly change, 2015-11 to 2016-01"
+fw_wet3m_201511_before_c4,,,-0.3081818249297758,m,anomaly the month before the window
+fw_wet3m_201511_rise_c3f,,,0.5457510504201679,m,"anomaly change, 2015-11 to 2016-01"
+fw_wet3m_201511_before_c3f,,,-0.19883928571428564,m,anomaly the month before the window
+fw_wet3m_201511_rise_c3o,,,0.765657606792717,m,"anomaly change, 2015-11 to 2016-01"
+fw_wet3m_201511_before_c3o,,,-0.32576388888888885,m,anomaly the month before the window
+fw_wet3m2_window,,,2025-11 to 2026-01,text,rank 2 of the 3-month P - PET windows in the D-347 window
+fw_wet3m2_p_minus_pet,,,351.4031558272459,mm,2025-11 to 2026-01
+fw_wet3m2_rise_forest,,,0.31881785841701127,m,"anomaly change, 2025-11 to 2026-01"
+fw_wet3m2_before_forest,,,-0.2254775222825575,m,anomaly the month before the window
+fw_wet3m2_rise_warren,,,0.39580143659296263,m,"anomaly change, 2025-11 to 2026-01"
+fw_wet3m2_before_warren,,,-0.24317607225803947,m,anomaly the month before the window
+fw_wet3m2_rise_c4,,,0.35941052952636854,m,"anomaly change, 2025-11 to 2026-01"
+fw_wet3m2_before_c4,,,-0.24249876482048618,m,anomaly the month before the window
+fw_wet3m2_rise_c3f,,,0.24575105042016804,m,"anomaly change, 2025-11 to 2026-01"
+fw_wet3m2_before_c3f,,,-0.1948392857142857,m,anomaly the month before the window
+fw_wet3m2_rise_c3o,,,0.36437956271702954,m,"anomaly change, 2025-11 to 2026-01"
+fw_wet3m2_before_c3o,,,-0.23281917814653474,m,anomaly the month before the window
+fw_wet3m_202511_start,,,2025-11,date,first month of the 3-month window; rank 2
+fw_wet3m_202511_end,,,2026-01,date,last month of the 3-month window
+fw_wet3m_202511_rank,,,2.0,rank,of the 5 wettest 3-month P - PET windows in the D-347 window
+fw_wet3m_202511_p_minus_pet,,,351.4031558272459,mm,2025-11 to 2026-01
+fw_wet3m_202511_rise_forest,,,0.31881785841701127,m,"anomaly change, 2025-11 to 2026-01"
+fw_wet3m_202511_before_forest,,,-0.2254775222825575,m,anomaly the month before the window
+fw_wet3m_202511_rise_warren,,,0.39580143659296263,m,"anomaly change, 2025-11 to 2026-01"
+fw_wet3m_202511_before_warren,,,-0.24317607225803947,m,anomaly the month before the window
+fw_wet3m_202511_rise_c4,,,0.35941052952636854,m,"anomaly change, 2025-11 to 2026-01"
+fw_wet3m_202511_before_c4,,,-0.24249876482048618,m,anomaly the month before the window
+fw_wet3m_202511_rise_c3f,,,0.24575105042016804,m,"anomaly change, 2025-11 to 2026-01"
+fw_wet3m_202511_before_c3f,,,-0.1948392857142857,m,anomaly the month before the window
+fw_wet3m_202511_rise_c3o,,,0.36437956271702954,m,"anomaly change, 2025-11 to 2026-01"
+fw_wet3m_202511_before_c3o,,,-0.23281917814653474,m,anomaly the month before the window
+fw_wet3m3_window,,,2013-12 to 2014-02,text,rank 3 of the 3-month P - PET windows in the D-347 window
+fw_wet3m3_p_minus_pet,,,325.48082760672577,mm,2013-12 to 2014-02
+fw_wet3m3_rise_forest,,,0.342423581317773,m,"anomaly change, 2013-12 to 2014-02"
+fw_wet3m3_before_forest,,,0.11289942288390764,m,anomaly the month before the window
+fw_wet3m3_rise_warren,,,0.38507269350363094,m,"anomaly change, 2013-12 to 2014-02"
+fw_wet3m3_before_warren,,,-0.10577839578454333,m,anomaly the month before the window
+fw_wet3m3_rise_c4,,,0.2931858650564051,m,"anomaly change, 2013-12 to 2014-02"
+fw_wet3m3_before_c4,,,0.16589910226385637,m,anomaly the month before the window
+fw_wet3m3_rise_c3f,,,0.43105147058823534,m,"anomaly change, 2013-12 to 2014-02"
+fw_wet3m3_before_c3f,,,0.01749999999999994,m,anomaly the month before the window
+fw_wet3m3_rise_c3o,,,0.4675265950824774,m,"anomaly change, 2013-12 to 2014-02"
+fw_wet3m3_before_c3o,,,-0.06519907407407408,m,anomaly the month before the window
+fw_wet3m_201312_start,,,2013-12,date,first month of the 3-month window; rank 3
+fw_wet3m_201312_end,,,2014-02,date,last month of the 3-month window
+fw_wet3m_201312_rank,,,3.0,rank,of the 5 wettest 3-month P - PET windows in the D-347 window
+fw_wet3m_201312_p_minus_pet,,,325.48082760672577,mm,2013-12 to 2014-02
+fw_wet3m_201312_rise_forest,,,0.342423581317773,m,"anomaly change, 2013-12 to 2014-02"
+fw_wet3m_201312_before_forest,,,0.11289942288390764,m,anomaly the month before the window
+fw_wet3m_201312_rise_warren,,,0.38507269350363094,m,"anomaly change, 2013-12 to 2014-02"
+fw_wet3m_201312_before_warren,,,-0.10577839578454333,m,anomaly the month before the window
+fw_wet3m_201312_rise_c4,,,0.2931858650564051,m,"anomaly change, 2013-12 to 2014-02"
+fw_wet3m_201312_before_c4,,,0.16589910226385637,m,anomaly the month before the window
+fw_wet3m_201312_rise_c3f,,,0.43105147058823534,m,"anomaly change, 2013-12 to 2014-02"
+fw_wet3m_201312_before_c3f,,,0.01749999999999994,m,anomaly the month before the window
+fw_wet3m_201312_rise_c3o,,,0.4675265950824774,m,"anomaly change, 2013-12 to 2014-02"
+fw_wet3m_201312_before_c3o,,,-0.06519907407407408,m,anomaly the month before the window
+fw_wet3m4_window,,,2012-10 to 2012-12,text,rank 4 of the 3-month P - PET windows in the D-347 window
+fw_wet3m4_p_minus_pet,,,304.52612574304,mm,2012-10 to 2012-12
+fw_wet3m4_rise_forest,,,0.46258497267759563,m,"anomaly change, 2012-10 to 2012-12"
+fw_wet3m4_before_forest,,,-0.21052081381733018,m,anomaly the month before the window
+fw_wet3m4_rise_warren,,,0.14949396871863496,m,"anomaly change, 2012-10 to 2012-12"
+fw_wet3m4_before_warren,,,0.19655786494925842,m,anomaly the month before the window
+fw_wet3m4_rise_c4,,,0.5910232999392835,m,"anomaly change, 2012-10 to 2012-12"
+fw_wet3m4_before_c4,,,-0.3795997267759562,m,anomaly the month before the window
+fw_wet3m4_rise_c3f,,,0.3666591139734583,m,"anomaly change, 2012-10 to 2012-12"
+fw_wet3m4_before_c3f,,,-0.04144190085870414,m,anomaly the month before the window
+fw_wet3m4_rise_c3o,,,0.41408116033480785,m,"anomaly change, 2012-10 to 2012-12"
+fw_wet3m4_before_c3o,,,0.01536669485644895,m,anomaly the month before the window
+fw_wet3m_201210_start,,,2012-10,date,first month of the 3-month window; rank 4
+fw_wet3m_201210_end,,,2012-12,date,last month of the 3-month window
+fw_wet3m_201210_rank,,,4.0,rank,of the 5 wettest 3-month P - PET windows in the D-347 window
+fw_wet3m_201210_p_minus_pet,,,304.52612574304,mm,2012-10 to 2012-12
+fw_wet3m_201210_rise_forest,,,0.46258497267759563,m,"anomaly change, 2012-10 to 2012-12"
+fw_wet3m_201210_before_forest,,,-0.21052081381733018,m,anomaly the month before the window
+fw_wet3m_201210_rise_warren,,,0.14949396871863496,m,"anomaly change, 2012-10 to 2012-12"
+fw_wet3m_201210_before_warren,,,0.19655786494925842,m,anomaly the month before the window
+fw_wet3m_201210_rise_c4,,,0.5910232999392835,m,"anomaly change, 2012-10 to 2012-12"
+fw_wet3m_201210_before_c4,,,-0.3795997267759562,m,anomaly the month before the window
+fw_wet3m_201210_rise_c3f,,,0.3666591139734583,m,"anomaly change, 2012-10 to 2012-12"
+fw_wet3m_201210_before_c3f,,,-0.04144190085870414,m,anomaly the month before the window
+fw_wet3m_201210_rise_c3o,,,0.41408116033480785,m,"anomaly change, 2012-10 to 2012-12"
+fw_wet3m_201210_before_c3o,,,0.01536669485644895,m,anomaly the month before the window
+fw_wet3m5_window,,,2020-12 to 2021-02,text,rank 5 of the 3-month P - PET windows in the D-347 window
+fw_wet3m5_p_minus_pet,,,300.74124768093657,mm,2020-12 to 2021-02
+fw_wet3m5_rise_forest,,,0.5238521527463446,m,"anomaly change, 2020-12 to 2021-02"
+fw_wet3m5_before_forest,,,0.07504228002676475,m,anomaly the month before the window
+fw_wet3m5_rise_warren,,,0.07585355008197342,m,"anomaly change, 2020-12 to 2021-02"
+fw_wet3m5_before_warren,,,0.27900479460725364,m,anomaly the month before the window
+fw_wet3m5_rise_c4,,,0.6465191983897384,m,"anomaly change, 2020-12 to 2021-02"
+fw_wet3m5_before_c4,,,0.08812132448607857,m,anomaly the month before the window
+fw_wet3m5_rise_c3f,,,0.30305147058823534,m,"anomaly change, 2020-12 to 2021-02"
+fw_wet3m5_before_c3f,,,0.0514999999999999,m,anomaly the month before the window
+fw_wet3m5_rise_c3o,,,0.325406862745098,m,"anomaly change, 2020-12 to 2021-02"
+fw_wet3m5_before_c3o,,,0.20440426587301586,m,anomaly the month before the window
+fw_wet3m_202012_start,,,2020-12,date,first month of the 3-month window; rank 5
+fw_wet3m_202012_end,,,2021-02,date,last month of the 3-month window
+fw_wet3m_202012_rank,,,5.0,rank,of the 5 wettest 3-month P - PET windows in the D-347 window
+fw_wet3m_202012_p_minus_pet,,,300.74124768093657,mm,2020-12 to 2021-02
+fw_wet3m_202012_rise_forest,,,0.5238521527463446,m,"anomaly change, 2020-12 to 2021-02"
+fw_wet3m_202012_before_forest,,,0.07504228002676475,m,anomaly the month before the window
+fw_wet3m_202012_rise_warren,,,0.07585355008197342,m,"anomaly change, 2020-12 to 2021-02"
+fw_wet3m_202012_before_warren,,,0.27900479460725364,m,anomaly the month before the window
+fw_wet3m_202012_rise_c4,,,0.6465191983897384,m,"anomaly change, 2020-12 to 2021-02"
+fw_wet3m_202012_before_c4,,,0.08812132448607857,m,anomaly the month before the window
+fw_wet3m_202012_rise_c3f,,,0.30305147058823534,m,"anomaly change, 2020-12 to 2021-02"
+fw_wet3m_202012_before_c3f,,,0.0514999999999999,m,anomaly the month before the window
+fw_wet3m_202012_rise_c3o,,,0.325406862745098,m,"anomaly change, 2020-12 to 2021-02"
+fw_wet3m_202012_before_c3o,,,0.20440426587301586,m,anomaly the month before the window
+fw_wet6m1_window,,,2015-11 to 2016-04,text,rank 1 of the 6-month P - PET windows in the D-347 window
+fw_wet6m1_p_minus_pet,,,542.2967380009866,mm,2015-11 to 2016-04
+fw_wet6m1_rise_forest,,,0.6675446085432912,m,"anomaly change, 2015-11 to 2016-04"
+fw_wet6m1_before_forest,,,-0.26913091806710077,m,anomaly the month before the window
+fw_wet6m1_rise_warren,,,0.7722624028607634,m,"anomaly change, 2015-11 to 2016-04"
+fw_wet6m1_before_warren,,,-0.41571019485978494,m,anomaly the month before the window
+fw_wet6m1_rise_c4,,,0.7603716397445907,m,"anomaly change, 2015-11 to 2016-04"
+fw_wet6m1_before_c4,,,-0.3081818249297758,m,anomaly the month before the window
+fw_wet6m1_rise_c3f,,,0.5004559523809523,m,"anomaly change, 2015-11 to 2016-04"
+fw_wet6m1_before_c3f,,,-0.19883928571428564,m,anomaly the month before the window
+fw_wet6m1_rise_c3o,,,0.774586569907779,m,"anomaly change, 2015-11 to 2016-04"
+fw_wet6m1_before_c3o,,,-0.32576388888888885,m,anomaly the month before the window
+fw_wet6m_201511_start,,,2015-11,date,first month of the 6-month window; rank 1
+fw_wet6m_201511_end,,,2016-04,date,last month of the 6-month window
+fw_wet6m_201511_rank,,,1.0,rank,of the 5 wettest 6-month P - PET windows in the D-347 window
+fw_wet6m_201511_p_minus_pet,,,542.2967380009866,mm,2015-11 to 2016-04
+fw_wet6m_201511_rise_forest,,,0.6675446085432912,m,"anomaly change, 2015-11 to 2016-04"
+fw_wet6m_201511_before_forest,,,-0.26913091806710077,m,anomaly the month before the window
+fw_wet6m_201511_rise_warren,,,0.7722624028607634,m,"anomaly change, 2015-11 to 2016-04"
+fw_wet6m_201511_before_warren,,,-0.41571019485978494,m,anomaly the month before the window
+fw_wet6m_201511_rise_c4,,,0.7603716397445907,m,"anomaly change, 2015-11 to 2016-04"
+fw_wet6m_201511_before_c4,,,-0.3081818249297758,m,anomaly the month before the window
+fw_wet6m_201511_rise_c3f,,,0.5004559523809523,m,"anomaly change, 2015-11 to 2016-04"
+fw_wet6m_201511_before_c3f,,,-0.19883928571428564,m,anomaly the month before the window
+fw_wet6m_201511_rise_c3o,,,0.774586569907779,m,"anomaly change, 2015-11 to 2016-04"
+fw_wet6m_201511_before_c3o,,,-0.32576388888888885,m,anomaly the month before the window
+fw_wet6m2_window,,,2025-09 to 2026-02,text,rank 2 of the 6-month P - PET windows in the D-347 window
+fw_wet6m2_p_minus_pet,,,516.3624133674358,mm,2025-09 to 2026-02
+fw_wet6m2_rise_forest,,,0.3753915546988026,m,"anomaly change, 2025-09 to 2026-02"
+fw_wet6m2_before_forest,,,-0.1764971219256933,m,anomaly the month before the window
+fw_wet6m2_rise_warren,,,0.4431368179930909,m,"anomaly change, 2025-09 to 2026-02"
+fw_wet6m2_before_warren,,,-0.21854874357413417,m,anomaly the month before the window
+fw_wet6m2_rise_c4,,,0.405548082908377,m,"anomaly change, 2025-09 to 2026-02"
+fw_wet6m2_before_c4,,,-0.1975742266992267,m,anomaly the month before the window
+fw_wet6m2_rise_c3f,,,0.3211098039215686,m,"anomaly change, 2025-09 to 2026-02"
+fw_wet6m2_before_c3f,,,-0.13855833333333328,m,anomaly the month before the window
+fw_wet6m2_rise_c3o,,,0.48356509687208227,m,"anomaly change, 2025-09 to 2026-02"
+fw_wet6m2_before_c3o,,,-0.22542063492063497,m,anomaly the month before the window
+fw_wet6m_202509_start,,,2025-09,date,first month of the 6-month window; rank 2
+fw_wet6m_202509_end,,,2026-02,date,last month of the 6-month window
+fw_wet6m_202509_rank,,,2.0,rank,of the 5 wettest 6-month P - PET windows in the D-347 window
+fw_wet6m_202509_p_minus_pet,,,516.3624133674358,mm,2025-09 to 2026-02
+fw_wet6m_202509_rise_forest,,,0.3753915546988026,m,"anomaly change, 2025-09 to 2026-02"
+fw_wet6m_202509_before_forest,,,-0.1764971219256933,m,anomaly the month before the window
+fw_wet6m_202509_rise_warren,,,0.4431368179930909,m,"anomaly change, 2025-09 to 2026-02"
+fw_wet6m_202509_before_warren,,,-0.21854874357413417,m,anomaly the month before the window
+fw_wet6m_202509_rise_c4,,,0.405548082908377,m,"anomaly change, 2025-09 to 2026-02"
+fw_wet6m_202509_before_c4,,,-0.1975742266992267,m,anomaly the month before the window
+fw_wet6m_202509_rise_c3f,,,0.3211098039215686,m,"anomaly change, 2025-09 to 2026-02"
+fw_wet6m_202509_before_c3f,,,-0.13855833333333328,m,anomaly the month before the window
+fw_wet6m_202509_rise_c3o,,,0.48356509687208227,m,"anomaly change, 2025-09 to 2026-02"
+fw_wet6m_202509_before_c3o,,,-0.22542063492063497,m,anomaly the month before the window
+fw_wet6m3_window,,,2013-10 to 2014-03,text,rank 3 of the 6-month P - PET windows in the D-347 window
+fw_wet6m3_p_minus_pet,,,472.1822417730393,mm,2013-10 to 2014-03
+fw_wet6m3_rise_forest,,,0.26116733203369624,m,"anomaly change, 2013-10 to 2014-03"
+fw_wet6m3_before_forest,,,0.18366600129963712,m,anomaly the month before the window
+fw_wet6m3_rise_warren,,,0.286311719383823,m,"anomaly change, 2013-10 to 2014-03"
+fw_wet6m3_before_warren,,,-0.018677429168388653,m,anomaly the month before the window
+fw_wet6m3_rise_c4,,,0.23753794194572878,m,"anomaly change, 2013-10 to 2014-03"
+fw_wet6m3_before_c4,,,0.23761483583204898,m,anomaly the month before the window
+fw_wet6m3_rise_c3f,,,0.30370023419203745,m,"anomaly change, 2013-10 to 2014-03"
+fw_wet6m3_before_c3f,,,0.08655809914129582,m,anomaly the month before the window
+fw_wet6m3_rise_c3o,,,0.4072243307845767,m,"anomaly change, 2013-10 to 2014-03"
+fw_wet6m3_before_c3o,,,-0.006633305143551056,m,anomaly the month before the window
+fw_wet6m_201310_start,,,2013-10,date,first month of the 6-month window; rank 3
+fw_wet6m_201310_end,,,2014-03,date,last month of the 6-month window
+fw_wet6m_201310_rank,,,3.0,rank,of the 5 wettest 6-month P - PET windows in the D-347 window
+fw_wet6m_201310_p_minus_pet,,,472.1822417730393,mm,2013-10 to 2014-03
+fw_wet6m_201310_rise_forest,,,0.26116733203369624,m,"anomaly change, 2013-10 to 2014-03"
+fw_wet6m_201310_before_forest,,,0.18366600129963712,m,anomaly the month before the window
+fw_wet6m_201310_rise_warren,,,0.286311719383823,m,"anomaly change, 2013-10 to 2014-03"
+fw_wet6m_201310_before_warren,,,-0.018677429168388653,m,anomaly the month before the window
+fw_wet6m_201310_rise_c4,,,0.23753794194572878,m,"anomaly change, 2013-10 to 2014-03"
+fw_wet6m_201310_before_c4,,,0.23761483583204898,m,anomaly the month before the window
+fw_wet6m_201310_rise_c3f,,,0.30370023419203745,m,"anomaly change, 2013-10 to 2014-03"
+fw_wet6m_201310_before_c3f,,,0.08655809914129582,m,anomaly the month before the window
+fw_wet6m_201310_rise_c3o,,,0.4072243307845767,m,"anomaly change, 2013-10 to 2014-03"
+fw_wet6m_201310_before_c3o,,,-0.006633305143551056,m,anomaly the month before the window
+fw_wet6m4_window,,,2012-10 to 2013-03,text,rank 4 of the 6-month P - PET windows in the D-347 window
+fw_wet6m4_p_minus_pet,,,467.29770036383167,mm,2012-10 to 2013-03
+fw_wet6m4_rise_forest,,,0.48392557572209205,m,"anomaly change, 2012-10 to 2013-03"
+fw_wet6m4_before_forest,,,-0.21052081381733018,m,anomaly the month before the window
+fw_wet6m4_rise_warren,,,-0.036810679719234185,m,"anomaly change, 2012-10 to 2013-03"
+fw_wet6m4_before_warren,,,0.19655786494925842,m,anomaly the month before the window
+fw_wet6m4_rise_c4,,,0.7080858378870674,m,"anomaly change, 2012-10 to 2013-03"
+fw_wet6m4_before_c4,,,-0.3795997267759562,m,anomaly the month before the window
+fw_wet6m4_rise_c3f,,,0.21570023419203746,m,"anomaly change, 2012-10 to 2013-03"
+fw_wet6m4_before_c3f,,,-0.04144190085870414,m,anomaly the month before the window
+fw_wet6m4_rise_c3o,,,0.20844997181021768,m,"anomaly change, 2012-10 to 2013-03"
+fw_wet6m4_before_c3o,,,0.01536669485644895,m,anomaly the month before the window
+fw_wet6m_201210_start,,,2012-10,date,first month of the 6-month window; rank 4
+fw_wet6m_201210_end,,,2013-03,date,last month of the 6-month window
+fw_wet6m_201210_rank,,,4.0,rank,of the 5 wettest 6-month P - PET windows in the D-347 window
+fw_wet6m_201210_p_minus_pet,,,467.29770036383167,mm,2012-10 to 2013-03
+fw_wet6m_201210_rise_forest,,,0.48392557572209205,m,"anomaly change, 2012-10 to 2013-03"
+fw_wet6m_201210_before_forest,,,-0.21052081381733018,m,anomaly the month before the window
+fw_wet6m_201210_rise_warren,,,-0.036810679719234185,m,"anomaly change, 2012-10 to 2013-03"
+fw_wet6m_201210_before_warren,,,0.19655786494925842,m,anomaly the month before the window
+fw_wet6m_201210_rise_c4,,,0.7080858378870674,m,"anomaly change, 2012-10 to 2013-03"
+fw_wet6m_201210_before_c4,,,-0.3795997267759562,m,anomaly the month before the window
+fw_wet6m_201210_rise_c3f,,,0.21570023419203746,m,"anomaly change, 2012-10 to 2013-03"
+fw_wet6m_201210_before_c3f,,,-0.04144190085870414,m,anomaly the month before the window
+fw_wet6m_201210_rise_c3o,,,0.20844997181021768,m,"anomaly change, 2012-10 to 2013-03"
+fw_wet6m_201210_before_c3o,,,0.01536669485644895,m,anomaly the month before the window
+fw_wet6m5_window,,,2023-10 to 2024-03,text,rank 5 of the 6-month P - PET windows in the D-347 window
+fw_wet6m5_p_minus_pet,,,460.1149604587078,mm,2023-10 to 2024-03
+fw_wet6m5_rise_forest,,,0.4904530463194106,m,"anomaly change, 2023-10 to 2024-03"
+fw_wet6m5_before_forest,,,0.03795171558535142,m,anomaly the month before the window
+fw_wet6m5_rise_warren,,,0.0813080923224887,m,"anomaly change, 2023-10 to 2024-03"
+fw_wet6m5_before_warren,,,0.27524686689030947,m,anomaly the month before the window
+fw_wet6m5_rise_c4,,,0.6364268308346178,m,"anomaly change, 2023-10 to 2024-03"
+fw_wet6m5_before_c4,,,-0.01349627527906214,m,anomaly the month before the window
+fw_wet6m5_rise_c3f,,,0.22770023419203742,m,"anomaly change, 2023-10 to 2024-03"
+fw_wet6m5_before_c3f,,,0.13055809914129582,m,anomaly the month before the window
+fw_wet6m5_rise_c3o,,,0.2851480557807402,m,"anomaly change, 2023-10 to 2024-03"
+fw_wet6m5_before_c3o,,,0.16995557669789227,m,anomaly the month before the window
+fw_wet6m_202310_start,,,2023-10,date,first month of the 6-month window; rank 5
+fw_wet6m_202310_end,,,2024-03,date,last month of the 6-month window
+fw_wet6m_202310_rank,,,5.0,rank,of the 5 wettest 6-month P - PET windows in the D-347 window
+fw_wet6m_202310_p_minus_pet,,,460.1149604587078,mm,2023-10 to 2024-03
+fw_wet6m_202310_rise_forest,,,0.4904530463194106,m,"anomaly change, 2023-10 to 2024-03"
+fw_wet6m_202310_before_forest,,,0.03795171558535142,m,anomaly the month before the window
+fw_wet6m_202310_rise_warren,,,0.0813080923224887,m,"anomaly change, 2023-10 to 2024-03"
+fw_wet6m_202310_before_warren,,,0.27524686689030947,m,anomaly the month before the window
+fw_wet6m_202310_rise_c4,,,0.6364268308346178,m,"anomaly change, 2023-10 to 2024-03"
+fw_wet6m_202310_before_c4,,,-0.01349627527906214,m,anomaly the month before the window
+fw_wet6m_202310_rise_c3f,,,0.22770023419203742,m,"anomaly change, 2023-10 to 2024-03"
+fw_wet6m_202310_before_c3f,,,0.13055809914129582,m,anomaly the month before the window
+fw_wet6m_202310_rise_c3o,,,0.2851480557807402,m,"anomaly change, 2023-10 to 2024-03"
+fw_wet6m_202310_before_c3o,,,0.16995557669789227,m,anomaly the month before the window

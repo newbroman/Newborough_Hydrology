@@ -202,7 +202,7 @@ import uuid
 from collections import namedtuple
 from pathlib import Path
 
-__version__ = "2.34.0"  # 2026-11-27 (D-347 (4) Note; Martin "include the numbers, add a pipeline step"): Script 26d registered in Phase 13 after 26c (tier A, default): spring level against the summer minimum that follows it. _DOCUMENTED_COUNTS: total_registered 68 -> 69, by_tier.analytical_toplevel 44 -> 45, by_exec.default 53 -> 54; phases unchanged (22). Was "2.33.2"  # 2026-11-27 (D-348): step text and the default-k prompt say k = 4 (pipeline_params). Was "2.33.1"  # 2026-11-27 (D-347 run): a provenance record whose script no longer exists in src/ is dropped when the file is rewritten (50_record_length.py, split into 50a-e by J-15, was carried forward and went stale when its inputs moved). Was "2.33.0"  # Hollingham (2026) - 2026-11-24 (D-340 draft, Martin: "build it"). A --step run takes its
+__version__ = "2.35.0"  # 2026-12-02 (D-359, J-36; Martin: "c4 findings should be a pipeline step"): Script 56 registered in Phase 21 after 54 (tier X, opt-in): forest against warren. _DOCUMENTED_COUNTS: total_registered 69 -> 70, by_tier.optin_diagnostic 16 -> 17, by_exec.optin 12 -> 13; phases unchanged (22); the Phase 21 label names Script 56. Was "2.34.0"  # 2026-11-27 (D-347 (4) Note; Martin "include the numbers, add a pipeline step"): Script 26d registered in Phase 13 after 26c (tier A, default): spring level against the summer minimum that follows it. _DOCUMENTED_COUNTS: total_registered 68 -> 69, by_tier.analytical_toplevel 44 -> 45, by_exec.default 53 -> 54; phases unchanged (22). Was "2.33.2"  # 2026-11-27 (D-348): step text and the default-k prompt say k = 4 (pipeline_params). Was "2.33.1"  # 2026-11-27 (D-347 run): a provenance record whose script no longer exists in src/ is dropped when the file is rewritten (50_record_length.py, split into 50a-e by J-15, was carried forward and went stale when its inputs moved). Was "2.33.0"  # Hollingham (2026) - 2026-11-24 (D-340 draft, Martin: "build it"). A --step run takes its
 #   pass token from NRG_RUN_SCOPE_ID when tools/run_scope.py sets it, so a scoped run of several steps is one pass.
 # 2.32.0  # Hollingham (2026) - 2026-11-24 (Fable review). After each successful step, record the code
 #   that ran (tools/code_signature.py -> outputs/pipeline_code_signatures.json); output_lag 1.2.0 judges by it.
@@ -617,6 +617,7 @@ PHASE_20 = [
 PHASE_21 = [
     Step("53_ccw_forest_drift.py",  "Did the water table near the forest fall through the CCW epoch? (E14): the Script 39 hindcast rebuilt on both coefficient bases, each admitted well's 1989-96 residual slope against its distance to the forest edge, judged by a rule fixed before the run (rank correlation, near against far, leave one out, second basis). Opt-in diagnostic", "X", "optin"),
     Step("54_dry_year_hysteresis.py",  "Does a dry year prime the warren? (E15): the record's dry-to-wet sequences and ordinary wet years, chosen from the climate alone, and the E13 single store's response after each, judged by a rule fixed before the run (replication of the 2006-08 excess after 2022, and sequences against controls). Opt-in diagnostic", "X", "optin"),
+    Step("56_forest_warren_divergence.py",  "Forest against warren (J-36, D-359): in which water years one group responded and the other did not - the forest relative to the warren (R1b) and against its own Model B weather prediction (R3), with the Western Dune's forest and open wells as the land-cover control and the wettest windows of P - PET; every number a field (fw_*). Reads Script 22. Opt-in diagnostic", "X", "optin"),
 ]
 
 PHASE_22 = [
@@ -644,7 +645,7 @@ ALL_PHASES = [
     ("PHASE 18 \u2014 Sentinel Wet-Area Model (Scripts 45, 46; film 47 on demand)",  PHASE_18),
     ("PHASE 19 \u2014 Independent Checks of the Per-Well SSM (Scripts 48, 50)",  PHASE_19),
     ("PHASE 20 \u2014 Filling Gaps from Cluster-Mates (Script 51)",  PHASE_20),
-    ("PHASE 21 \u2014 Testing the Departures from the Climate Model (Scripts 53, 54)",  PHASE_21),
+    ("PHASE 21 \u2014 Testing the Departures from the Climate Model (Scripts 53, 54, 56)",  PHASE_21),
     ("PHASE 22 \u2014 The Water-Balance Residual Analysis (Script 55)",  PHASE_22),
 ]
 
@@ -674,13 +675,13 @@ _PHASE_NUM = {label: i for i, (label, _entries) in enumerate(ALL_PHASES, start=1
 # this pipeline and is cited in the report, which is what puts it in tier A
 # rather than among the opt-in diagnostics.
 _DOCUMENTED_COUNTS = {
-    "total_registered":            69,
+    "total_registered":            70,
     "total_phases":                22,
     "by_tier.analytical_toplevel": 45,
     "by_tier.display_utility":      8,
-    "by_tier.optin_diagnostic":    16,
+    "by_tier.optin_diagnostic":    17,
     "by_exec.default":             54,
-    "by_exec.optin":                12,
+    "by_exec.optin":                13,
     "by_exec.ondemand":             3,
     "analytical_phases":           17,   # phases carrying >=1 tier-A step; emitted
                                          # for completeness, NOT cited in any document

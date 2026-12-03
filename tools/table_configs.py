@@ -115,7 +115,9 @@ SCHEMA (one dict per table)
 """
 from __future__ import annotations
 
-__version__ = "1.29.0"  # Hollingham (2026) — 2026-12-03 (J-40, D-362: Paper M is cluster-free). paperM/Table1, Table2 and
+__version__ = "1.30.0"  # Hollingham (2026) — 2026-12-03 (J-43, D-365). report9/Table5 headers write interception as Pᵢ,
+#   not a bare I, as the ODT now does (symbol register I_interception). paper1/Table3 is its owner's (doc:Paper1).
+# 1.29.0    # Hollingham (2026) — 2026-12-03 (J-40, D-362: Paper M is cluster-free). paperM/Table1, Table2 and
 #   Table3 no longer read a cluster: Table1 from 08_wellset_nse_medians.csv and Table3 (Paper M's Table 4) from
 #   48_06_wellset_summary.csv, rows open dune / coastal forest / main forest / all wells (utils/well_sets.py);
 #   Table2 is the network median and 10th-90th percentile of each reading, transposed. The centroid residual column
@@ -302,8 +304,8 @@ TABLES = [
         "caption": "Table 1.10 — annual water-balance volumes per cluster, mm/yr",
         "sources": {"vol": "outputs/16_water_balance/16_water_bal_vol_table.csv"},
         "rows": {"source": "vol"},
-        "header": ["Cluster", "Label", "P (mm/yr)", "I (mm/yr)", "P_net (mm/yr)",
-                   "ET, Model B (mm/yr)", "I + ET, Model B (mm/yr)", "Drainage, Model B (mm/yr)"],   # D-283
+        "header": ["Cluster", "Label", "P (mm/yr)", "Pᵢ (mm/yr)", "P_net (mm/yr)",
+                   "ET, Model B (mm/yr)", "Pᵢ + ET, Model B (mm/yr)", "Drainage, Model B (mm/yr)"],   # D-283; Pᵢ D-365
         "columns": [
             {"fmt": "template", "template": "C{Cluster}"},
             {"col": "Label", "fmt": "text", "re": [r"^C\d \((.+)\)$", r"\1"]},

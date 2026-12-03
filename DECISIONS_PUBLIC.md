@@ -1617,7 +1617,7 @@ Each slack's floor is compared with **its own rim**, inside one tile, in three c
 
 ### D-196 — The k = 5 partition after D-195: C1 7 · C2 19 · C3 26 · C4 9 · C5 5
 
-*2026-09-25*
+*2026-09-25 · **superseded***
 
 (Martin, 2026-09-25: "Accept the new partition".) Membership follows the method on the corrected data. The counts are C1 Lake Edge 7, C2 Dune 19, C3 Western Residual 26, C4 Main Forest 9 and C5 Coastal Forest 5, which is still 66. IDs, labels and colours still come only from `config.py`.
 
@@ -1837,7 +1837,7 @@ Script 50 `50_record_length.py` (tier X, exec optin; numbered 50 because 49 is t
 
 ### D-223 — The report keeps Model A on a 100-month minimum; both forms are reported for what each does, and Script 50 tells short-record sites what is achievable
 
-*2026-10-01*
+*2026-10-01 · **superseded***
 
 The report's published specification stays Model A, with the 100-month record (`MIN_RECORD_MONTHS` admission; `LCSC_DATA_LIMIT` comparison window) as its minimum, now justified by measurement rather than assumed. Paper M reports both forms honestly: what each identifies, how much record each needs, and where each forecasts or hindcasts well, with the record-length results presented as guidance for sites with short records.
 
@@ -2923,6 +2923,54 @@ All eight become α_B (Martin, 2026-11-18, J-17). The register is corrected to p
 
 **Revisit if** the cluster or land-cover assignment of D-348/D-349 changes; Script 22's residual set changes form; or a document cites a quantity Script 56 does not emit (then the key is added, not typed).
 
+### D-360 — The supervisor passes a brief to a named working chat only when Martin says
+
+*2026-12-02*
+
+(Martin, 2026-12-02: "pass to NRG tools setup, let it run the task. In future, if a task comes up pass it to that chat"; "yes, draft the §3 line"; "This chat never queues on its own, only when I say."; "yes to all five, push both", answering D-360/D-361 among five calls.) The supervisor still never runs, claims, locks, edits, commits or pushes, and never sends work on its own initiative. When Martin tells it to, it sends an agreed brief whole to the working chat he names ("NRG tools setup and registration", `session_0121bgnGSZ1m6F1ePr6jUfSA`, registered as 'Supervisor setup', from 2026-12-02) and tells him it was sent; that chat runs it under CLAUDE.md with Martin's approvals as usual. If the chat is gone or archived, the supervisor gives Martin the brief and asks where it goes.
+
+**Revisit if** the named chat is archived; or a brief goes out that Martin did not ask to send.
+
+### D-361 — Paper 2's headlines follow the question register
+
+*2026-12-02*
+
+(Martin, 2026-12-02: "pass the Paper 2 headline fixes to that chat too. create the decision entry."; "yes to all five, push both", answering D-360/D-361 among five calls.) 1. **The clearfell winter step is not a headline.** The October–March step at the felled well (+0.128 m, autocorrelation-robust p = 0.048, 95% CI +0.001 to +0.254 m) is one seasonal slice of an annual step that is not significant under autocorrelation-robust errors, among more than a dozen tests of the clearfell. Under D-356(4) and D-357 it is reported in the body as suggestive, with its interval and the count of tests, and is left out of the Highlights and the abstract. 2. **The scrape at CEH36: the finding is the rise in mean level,** 0.12–0.16 m across the raw and synthetic-control comparisons started after the mid-2012 step. **The summer-minimum gain is suggestive:** 0.14 m after the 2012 step, on two summers before the scrape (p = 0.03). The full-baseline 0.195 m is given beside it, with the reason it differs. Paper 2 and Paper C quote the same pair. 3. **The coastal term is stated as Paper C states it:** before 2011 a near-shore excess with both readings of its cause open; after 2011 not separable from the scrapes (D-344, D-353). It is not called the largest local term unless an output shows that on the record as it now stands. 4. Register entries SQ-01, SQ-03, SQ-04 and SQ-05 are updated to match (budgets and stopping rules recorded; SQ-05's status split into finding / suggestive).
+
+**Revisit if** a statistician's check of Paper 2's headline claims (D-356(5)) says otherwise.
+
+### D-362 — Paper M is cluster-free; the clusters belong to Paper 1 alone
+
+*2026-12-02*
+
+(Martin, 2026-12-02: "Yes, please. Have paper M cluster free."; "yes to 1, 2, 3, 4 and 6", answering the coordinator's list, item 2 being this entry with the D-268 line added, items 3–4 J-40's design questions.) Clustering the water-level records and modelling the water table are separate processes, and Paper M's question is the model. 1. **Paper M carries no cluster.** Every result is reported per well (medians and ranges), by land cover where a grouping is needed, or for a named set of wells defined by location. Paper M cites Paper 1 once, for the grouping of the wells, and uses none of its clusters. 2. **What moves:** fitting to cluster centroids leaves Paper M. Lending a new well coefficients becomes lending a neighbouring well's (already tested in §4.5). Gap filling becomes filling from the nearest measured well (0.041 m for both: 51_04, nearest any 0.0411 m, nearest cluster-mate 0.0407 m). 3. **The main forest**, where the drainage coefficient is not identified, is named as a set of wells by location (the wells of the former C4, listed by name), not as cluster C4; if a number moves, stop. 4. **No clustering paper.** Paper 1 is the clustering paper. 5. This amends D-343(1) ("Paper M owns what the clusters are good for") and D-268 (E12's cluster-centroid basis leaves Paper M; its per-well tests stand), and removes the five-versus-four disagreement with Paper 1 v1_157. 6. Design calls (J-40's survey, `NRG_J40_paperM_cluster_survey_2026-12-02.md`): the drainage share (Table 2, §6.2) is given as the network median and range only; the two-store fit at centroids (§5) is cut; Tables 1 and 4 by land cover get a new emit and CSV, run under the `pipeline` claim once it is free.
+
+**Revisit if** a journal or reviewer asks for the model results by hydrogeological unit; then Paper M cites Paper 1's partition, never its own.
+
+### D-363 — Martin's push approval reaches a working chat through the HQ page
+
+*2026-12-02*
+
+(Martin, 2026-12-02: "you need to be able to pass on my push permissions for the interface and the coordinator role to work"; "yes to 1, 2, 3, 4 and 6", item 1 being this entry as drafted in `NRG_draft_D363_push_approval_relay_2026-12-02.md`.) The approval is still Martin's, every push; only the route changes. 1. A chat ready to push tells the coordinator: repository, branch (`main`), the commit sha(s) and a one-line summary. The coordinator puts a **push card** on the HQ page. 2. Martin answers the card (Push / Not yet / Ask me). The page writes his answer to its `approvals` collection: the card id, his answer and exact wording, the shas, the time, his user id. **Only the page writes `approvals`**; no session writes or edits it (`hq_snapshot` excludes it). 3. The coordinator relays the answer by `send_message`, naming the record. The receiving chat **reads the record itself** from the store and pushes only if it says Push, names the chat's exact HEAD sha(s) for that repository, and is unused; then it marks the record used. One answer, one push of those commits: a new commit is a new card. 4. Martin saying yes in the coordinator chat counts the same way: the coordinator writes it as a card answered with his quoted words, and the chat checks it as above. 5. Unchanged: never force-push, never push off `main`, gh-pages only through `nrg_git.sh` 13). The doc_lock / chat_register / job_queue record pushes stay exempt (D-314).
+
+**Revisit if** a push happens without a matching record; a working chat cannot read the store; a session's harness refuses a push on a relayed approval (then Martin's yes in that window remains the fallback).
+
+### D-364 — The coordinator archives finished jobs' sessions
+
+*2026-12-02*
+
+(Martin, 2026-12-02, in the coordinator chat: "You also need to be able to archive tasks and sessions when they have finished".) The coordinator ('Supervisor setup', D-360's named chat) archives a working session itself, without asking, when ALL of these hold, checked from the records, not from the chat's word: 1. its job is `done` in `working/job_queue.csv` (or, for a chat with no job, Martin has said its work is over); 2. its chat status in the register is `done`, and it holds no claim and no documents lock (`work_board.py`); 3. its commits are on GitHub in both repositories: nothing it reported as unpushed is still unpushed; 4. its handover entry and changelog delta exist (`session_handover --check` green on the pushed tree). If any one fails, the coordinator does not archive: it asks the chat to finish, or puts the item to Martin. After archiving it tells Martin in one line (and on the HQ page once that exists). A task in `tools/task_register.csv` closes on its own check, never by hand; "archiving" a task means the job row is marked `done` (`job_queue.py done`) and, if the task's check passes, nothing more. Archiving is reversible (`unarchive_session`); the coordinator never archives its own session, Martin's own chats, or a session that still holds work Martin has not seen.
+
+**Revisit if** a session is archived with work unpushed or a claim held; Martin wants to see sessions before they close.
+
+### D-365 — Interception loss is written Pᵢ, and it is a share of the PET budget
+
+*2026-12-03*
+
+(Martin, 2026-12-03, in J-40's chat: "Inter ception should be labelled P_I - P subscript I for inmterception to show it is interception. This should be in the decision log."; "IP_I is not on top of PET... pet is the total amount of energy that can evaporate water ET and P_I loss cant be greater than that."; "throughfall or stemflow was measured at Newborough - freeman 24%"; "yes, log D-365 with Pᵢ enter it to the symbol register and amend the rest of the corpus. Freeman should be in theref list".) 1. **Symbol.** The rain caught by the canopy and evaporated from it is **Pᵢ** (P subscript i, U+1D62, as Sₐ and β₃ are written): Pᵢ = F·P, with F = 0.24 the interception fraction Freeman (2008) MEASURED under the Corsican pine at Newborough (forest, clearing and Warren rain gauges and stemflow gauges, 2007; "The interception rate of the forest plot found within this study was 24%"), `config.FOREST_INTERCEPTION`. It is a site measurement, neither fitted nor a literature value; about 214 mm/yr at the site's rainfall. Writing it as a P marks it as rain that never reaches the ground. It replaces a bare *I* wherever a document uses one. Code names and report-number keys keep their names (`interception`, `water_balance_interception_mm_yr`), as D-320 kept `Sy`. 2. **Budget.** Pᵢ is drawn from the same evaporative energy as ET: **ET + Pᵢ ≤ PET**, with D-022's winter wet-canopy allowance (Note, 2026-11-28) the only exception. The water table receives the throughfall, P − Pᵢ. Pᵢ is never added on top of PET, and it is not "inside the evaporation term" of the model: a fit on gross rain takes it as a smaller rainfall response (D-349 (3)). 3. **The corpus follows.** Paper M §6.3's sentence is withdrawn and rewritten in J-40; the other documents that write a bare *I* or say interception is "part of the evaporation" (report9's Figure 11b and volumetric-table captions among them) are amended under their own claims. Freeman (2008) enters the reference list of every document that cites it.
+
+**Revisit if** a new Newborough measurement of throughfall or stemflow changes F; a winter wet-canopy measurement changes D-022's allowance.
+
 ---
 
-357 decisions. Generated by `tools/build_public_decisions.py`.
+363 decisions. Generated by `tools/build_public_decisions.py`.

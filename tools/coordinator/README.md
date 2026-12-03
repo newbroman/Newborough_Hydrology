@@ -19,3 +19,11 @@ once the push lands. No session writes an answer. **D-364:** finished sessions a
 
 Limits, stated: the page cannot wake the coordinator session, so answers wait until the coordinator next checks
 (Martin can say "answered" in its chat). Edit the HTML here and republish to the same URL.
+
+## A working chat's push (D-366)
+
+A working chat's own permission check refuses a push on a relayed approval. So the chat runs
+`bash tools/handoff_bundle.sh send --chat "<its name>"` and sends the coordinator the folder and both shas; the
+coordinator runs `receive <folder> --public SHA --private SHA`, shows Martin the change, and on his word in the
+coordinator chat runs `land <folder>`, `check_all`, and pushes. Tested 2026-12-03 in throwaway repositories
+(send, receive, a wrong sha refused, land) and a Drive round-trip of the bundles.

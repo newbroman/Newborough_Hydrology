@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_67.odt — do not edit. source-sha256=d7828c0d0461daae pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_68.odt — do not edit. source-sha256=133cc259499d73b9 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 One model for a dune water table: what a monthly linear-reservoir model fitted to dipwell levels can forecast, and how far to trust it
@@ -288,21 +288,21 @@ Figure 2. One month of the warren hindcast (December 2000). The open-dune rule, 
 
 Figure 3. The per-well hindcast of 1989--96. Each well free-runs from 1930 on fitted-floor coefficients fitted to its last 98 months of record, which do not overlap the decade, and is compared with the Countryside Council for Wales readings. The grey lines are the fixed-floor form of Section 7, with the floor at 3.7 m (dashed) and at each well's depth to mean high water (dash-dot). They illustrate the bound that a drier climate sets on the model (Section 5.4) and are not a second answer.
 
-![](Pictures/NRG_51_07_cluster_gap_fill.png){width="468.00pt" height="160.46pt"}
+![](Pictures/NRG_51_10_gap_fill_nearest.png){width="468.00pt" height="224.64pt"}
 
 Figure 4. Filling gaps from neighbouring wells (Section 4.5). (a) How far each method missed the hidden spring level, in the stretch from March 2006 (red) and the stretch ending with the record (blue), with donors within 50 m of their target left out; bars are medians, on a log scale. The model bar is the fitted-floor model run on the weather. (b) The same misses against the distance from donor to target, for the nearest-well and best-correlated methods; the dashed line is the 50 m cut-off.
 
-![](Pictures/NRG_50_54_decision_tree.png){width="468.00pt" height="424.13pt"}
+![](Pictures/NRG_50_55_decision_tree_wells.png){width="468.00pt" height="424.13pt"}
 
-Figure 5. What the model lets you predict (Section 4.6). Each path from a well's record ends in the fitted-floor model's skill on the coming years (the forecast beyond 2018), on another climate's seasons (Ranwell's 1951--53 readings) and over a lasting drier shift (the 1989--96 level). Ticks and crosses mark the cluster and placement tests against each well's own coefficients, on a rule fixed before the run; the main forest (C4) is not predicted. The values are drawn from the same outputs as the text of Section 4.6.
+Figure 5. What the model lets you predict (Section 4.6). Each path from a well's record ends in the fitted-floor model's skill on the coming years (the forecast beyond 2018), on another climate's seasons (Ranwell's 1951--53 readings) and over a lasting drier shift (the 1989--96 level). Ticks and crosses mark the neighbour test against each well's own coefficients, on a rule fixed before the run; the main forest is not predicted. The values are drawn from the same outputs as the text of Section 4.6.
 
-![](Pictures/2.png){width="468.00pt" height="176.80pt"}
+![](Pictures/NRG_55_19_drainage_law_landcover.png){width="468.00pt" height="176.80pt"}
 
-Figure 6. The residual drainage law. Left: each reference well's drainage rate k above its threshold against the threshold depth h₀, by cluster. Right: the fraction of each cluster's wells at which the threshold form beats the straight line by more than 2 in BIC.
+Figure 6. The residual drainage law. Left: each reference well's drainage rate k above its threshold against the threshold depth h₀, by land cover. Right: the fraction of the wells under each land cover at which the threshold form beats the straight line by more than 2 in BIC.
 
-![](Pictures/3.png){width="468.00pt" height="306.00pt"}
+![](Pictures/NRG_55_20_et_vs_pet_landcover.png){width="468.00pt" height="306.00pt"}
 
-Figure 7. Evapotranspiration inferred from the winter drainage law, as a fraction of potential evapotranspiration: each well's summer fraction against its annual, by cluster. Line: 1:1.
+Figure 7. Evapotranspiration inferred from the winter drainage law, as a fraction of potential evapotranspiration: each well's summer fraction against its annual, by land cover. Line: 1:1.
 
 # []{#anchor-7}References
 

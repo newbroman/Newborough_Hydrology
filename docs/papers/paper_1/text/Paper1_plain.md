@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_plain_v1_10.odt — do not edit. source-sha256=e3dbf9723359b55c pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_plain_v1_11.odt — do not edit. source-sha256=9de1cb39256de741 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Reading the water table: a plain-language guide to the dune-aquifer paper
@@ -135,7 +135,7 @@ The western shore, along Caernarfon Bay, is eroding. The sea edge is where the g
 
 ## []{#anchor-2}What the record shows
 
-A companion paper on the coast (Hollingham, 2026f) compares each well's long-term trend in its summer low with its distance from the shore. At 150 m from the shore the summer low has been falling by roughly 26 mm a year more than far inland, and the effect fades to nothing over about 900 m. The paper uses that result to divide each group's decline between the coast and everything else.
+A companion paper on the coast (Hollingham, 2026f) compares each well's long-term trend in its summer low with its distance from the shore. At 150 m from the shore the summer low has been falling by roughly 16 mm a year more than far inland, and the effect fades to nothing over about 900 m. The paper uses that result to divide each group's decline between the coast and everything else.
 
 ## []{#anchor-2}Which groups does it touch?
 

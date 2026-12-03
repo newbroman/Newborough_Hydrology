@@ -61,7 +61,7 @@ USAGE
   python3 src/48_pastas_crosscheck.py --no-fig
 """
 from __future__ import annotations
-__version__ = "1.12.0"  # 2026-11-27 (D-349 (1), A3; D-348): every fit states its window. The full_record basis is
+__version__ = "1.13.0"  # 2026-12-03 (J-40, D-362; Martin: "Have paper M cluster free"): wellset_summary() - per-well medians (Model B coefficients, drainage share, mean-reversion times, split-sample NSE, beta_3 identified count) over all wells, land cover and the two named forest sets of utils/well_sets.py; 48_06_wellset_summary.csv and wellset_* report numbers, Paper M's Tables 1/4 and its main- and coastal-forest numbers. Additive: no existing key moves. Was "1.12.0"  # 2026-11-27 (D-349 (1), A3; D-348): every fit states its window. The full_record basis is
 #   D-347's record: Pastas is solved from tmin = RECORD_FIT_START and Model B refitted with start=RECORD_FIT_START, so
 #   the two codes see the same 2010-26 months, and fit_start says so. The A/B/M diagnostics, the lag-1 memory statistic
 #   and the split tests run on the record cut at RECORD_FIT_START: forward trains 2010-17, the reverse test scores
@@ -157,7 +157,7 @@ from scipy import stats as scipy_stats                        # noqa: E402
 from utils.pastas_utils import spread_daily  # noqa: E402
 from utils.paths import (                                     # noqa: E402
     DIR_48, OUT_48_PER_WELL, OUT_48_AGREEMENT, OUT_48_SYNTHETIC, OUT_48_FIG, OUT_48_REPORT_NUMBERS,
-    OUT_48_MODEL_AB,
+    OUT_48_MODEL_AB, OUT_48_WELLSETS,
     INT_WELLS_ALL, INT_CLIMATE, INT_MASTER_DATA, OUT_03_MODEL_B_PERSISTENCE,
     OUT_03_PER_WELL_WINDOW_SENS, INT_WELL_ELEVATIONS, OUT_01B_REPORT_NUMBERS,
 )
@@ -701,6 +701,30 @@ def plot(df_all: pd.DataFrame, agree_all: pd.DataFrame) -> None:
 
 
 # ──────────────────────────────────────────────────────────────────────────────
+
+def wellset_summary(ab: pd.DataFrame, master: pd.DataFrame) -> pd.DataFrame:
+    """1.13.0 (D-362): Paper M's groupings, no cluster. Per-well medians over each set of utils/well_sets.py.
+    Coefficients are Model B's per-well headline columns of 03_master_data.csv (beta_*, pvalue_beta_3); the rest
+    are 48_04's per-well columns."""
+    from utils.well_sets import well_sets
+    m = master.assign(well=master["Name_Original"].astype(str).str.lower())[
+        ["well", "beta_1_recharge", "beta_2_atmospheric_draw", "beta_3_drainage", "pvalue_beta_3"]]
+    d = ab.assign(well=ab["well"].astype(str).str.lower()).merge(m, on="well", how="left")
+    rows = []
+    for name, g in well_sets(d, "well"):
+        rows.append(dict(
+            well_set=name, n=len(g),
+            beta_1_B=g["beta_1_recharge"].median(), beta_2_B=g["beta_2_atmospheric_draw"].median(),
+            beta_3_B=g["beta_3_drainage"].median(),
+            n_beta3_identified=int((g["pvalue_beta_3"] < 0.05).sum()),
+            drainage_share_B=g["drainage_share_B"].median(),
+            efold_B_months=g["efold_B_months"].median(), efold_obs_months=g["efold_obs_months"].median(),
+            nse_fwd_B=g["nse_fwd_B"].median(), nse_rev_B=g["nse_rev_B"].median(),
+            nse_fwd_B_min=g["nse_fwd_B"].min(), nse_fwd_B_max=g["nse_fwd_B"].max(),
+            nse_rev_B_min=g["nse_rev_B"].min(), nse_rev_B_max=g["nse_rev_B"].max(),
+            wells=" ".join(sorted(g["well"]))))
+    return pd.DataFrame(rows)
+
 def main(no_fig: bool = False) -> int:
     banner("48", "Pastas cross-check of the per-well SSM", version=__version__)
     try:
@@ -759,6 +783,9 @@ def main(no_fig: bool = False) -> int:
     ab = model_ab_diagnostics(lev, lev_cols, cl, master, mhw_datum)
     ab.to_csv(OUT_48_MODEL_AB, index=False)
     saved(f"{OUT_48_MODEL_AB.name} ({len(ab)} wells)")
+    ws_sum = wellset_summary(ab, master)                     # 1.13.0 (D-362)
+    ws_sum.to_csv(OUT_48_WELLSETS, index=False, float_format="%.6g")
+    saved(f"{OUT_48_WELLSETS.name} ({len(ws_sum)} sets)")
 
     phase(6, "Report numbers")
     rr = ReportNumbers()
@@ -918,6 +945,21 @@ def main(no_fig: bool = False) -> int:
                note=f"median over the five synthetic centroid wells of Pastas-recovered / generating {q}: the unit conversion check")
     rr.add("pastas_synthetic_base_level_diff_median", float(syn["diff_base_level_m"].median()), unit="m",
            note="median Pastas-recovered minus generating base level on the synthetic wells")
+    for r in ws_sum.itertuples():                           # 1.13.0 (D-362): Paper M's groupings, no cluster
+        for col, unit, what in (("n", "count", "wells"), ("nse_fwd_B", "", "split-sample NSE, fitted before 2018"),
+                                ("nse_rev_B", "", "split-sample NSE, fitted from 2018"),
+                                ("efold_B_months", "months", "Model B mean-reversion time"),
+                                ("efold_obs_months", "months", "model-free mean-reversion time"),
+                                ("drainage_share_B", "", "Model B drainage share of the loss"),
+                                ("beta_1_B", "", "Model B beta_1"), ("beta_2_B", "", "Model B beta_2"),
+                                ("beta_3_B", "", "Model B beta_3"),
+                                ("n_beta3_identified", "count", "wells with Model B beta_3 p < 0.05")):
+            rr.add(f"wellset_{col}_{r.well_set}", getattr(r, col), unit=unit,
+                   note=f"{'median over wells of ' if not col.startswith('n') else ''}{what}; set {r.well_set} "
+                        f"(utils/well_sets.py), n = {r.n}; D-362")
+        for col in ("nse_fwd_B_min", "nse_fwd_B_max", "nse_rev_B_min", "nse_rev_B_max"):
+            rr.add(f"wellset_{col}_{r.well_set}", getattr(r, col), unit="",
+                   note=f"{col.split('_')[-1]} over the set's wells of the split-sample NSE; set {r.well_set}; D-362")
     rr.save(OUT_48_REPORT_NUMBERS)
     saved(OUT_48_REPORT_NUMBERS.name)
 

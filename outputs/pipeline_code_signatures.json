@@ -128,17 +128,18 @@
    }
   },
   "08_model_benchmarking.py": {
-   "recorded": "2026-12-02T23:52:04Z",
-   "sig": "1a9ce788a2b007fd",
+   "recorded": "2026-12-03T06:42:23Z",
+   "sig": "892d311425aa3bc5",
    "utils": {
     "utils/config.py": "8233b02742114d0e",
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/map_utils.py": "193d6a34a43848c0",
     "utils/model_utils.py": "a06a87c04dbff139",
-    "utils/paths.py": "5971cebb1cbe8b35",
+    "utils/paths.py": "3ada25e37ecfb01b",
     "utils/render_utils.py": "d0922edf110ab2b2",
-    "utils/report_numbers_utils.py": "065755c28d02b79e"
+    "utils/report_numbers_utils.py": "065755c28d02b79e",
+    "utils/well_sets.py": "b81191745fce5e19"
    }
   },
   "09a_paired_baci.py": {
@@ -494,12 +495,12 @@
    }
   },
   "16_water_bal.py": {
-   "recorded": "2026-12-02T23:56:58Z",
-   "sig": "0a173384e3299501",
+   "recorded": "2026-12-03T06:42:39Z",
+   "sig": "77451253034e8519",
    "utils": {
-    "utils/config.py": "824a3721ffa244f0",
+    "utils/config.py": "7128181b08a26c04",
     "utils/console_utils.py": "2cc1cbf79808083c",
-    "utils/paths.py": "b86dff9ba0ce4eca",
+    "utils/paths.py": "9b2cecf525352ac5",
     "utils/pet_alternatives.py": "bb83609b03d6f807",
     "utils/render_utils.py": "d796bb11c2d6072c",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
@@ -783,10 +784,10 @@
    }
   },
   "33_envelope_amplification.py": {
-   "recorded": "2026-12-03T00:12:29Z",
+   "recorded": "2026-12-03T06:43:34Z",
    "sig": "8bfb2143360ef99f",
    "utils": {
-    "utils/config.py": "222512e41d03d54e",
+    "utils/config.py": "66981a0f5f8d5953",
     "utils/console_utils.py": "94a7331582595003",
     "utils/envelope_metric.py": "c0d687083dbd3f98",
     "utils/map_utils.py": "efceb7b19a04752a",
@@ -976,8 +977,8 @@
    }
   },
   "48_pastas_crosscheck.py": {
-   "recorded": "2026-12-03T00:16:35Z",
-   "sig": "274a5d05c935990a",
+   "recorded": "2026-12-03T06:44:38Z",
+   "sig": "3104c2c29ec3a90d",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "3bbf1882c8862c47",
@@ -985,9 +986,10 @@
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/model_utils.py": "97f07c81626b809e",
     "utils/pastas_utils.py": "c72e9b64f9313d72",
-    "utils/paths.py": "18636e6714240929",
+    "utils/paths.py": "08d6f1abcb5ab408",
     "utils/render_utils.py": "e4dcd94759c58330",
-    "utils/report_numbers_utils.py": "065755c28d02b79e"
+    "utils/report_numbers_utils.py": "065755c28d02b79e",
+    "utils/well_sets.py": "b81191745fce5e19"
    }
   },
   "50_record_length.py": {
@@ -1010,8 +1012,8 @@
    }
   },
   "50a_record_length.py": {
-   "recorded": "2026-12-03T00:18:01Z",
-   "sig": "6fee209ba587956b",
+   "recorded": "2026-12-03T06:46:12Z",
+   "sig": "b74f86dc8d7fc971",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -1026,7 +1028,8 @@
     "utils/pet_alternatives.py": "35bb9070197a8978",
     "utils/reclen_common.py": "0b01e3762ef6fadb",
     "utils/render_utils.py": "d0922edf110ab2b2",
-    "utils/report_numbers_utils.py": "065755c28d02b79e"
+    "utils/report_numbers_utils.py": "065755c28d02b79e",
+    "utils/well_sets.py": "b81191745fce5e19"
    }
   },
   "50b_datum_bases.py": {
@@ -1050,7 +1053,7 @@
    }
   },
   "50c_transfer.py": {
-   "recorded": "2026-12-03T00:34:32Z",
+   "recorded": "2026-12-03T06:46:51Z",
    "sig": "22a6c0d4df0252da",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",
@@ -1110,8 +1113,8 @@
    }
   },
   "51_cluster_gap_fill.py": {
-   "recorded": "2026-12-03T01:20:06Z",
-   "sig": "3a18d29000bf352a",
+   "recorded": "2026-12-03T06:47:59Z",
+   "sig": "581b066694fb4792",
    "utils": {
     "utils/cluster_series.py": "9b7ea41a7f4f8af7",
     "utils/config.py": "0eaef1d61d6471fc",
@@ -1152,8 +1155,8 @@
    }
   },
   "55_water_balance_drainage.py": {
-   "recorded": "2026-12-03T01:20:32Z",
-   "sig": "d4aa545001306d1c",
+   "recorded": "2026-12-03T06:48:25Z",
+   "sig": "906d6ff39f550f58",
    "utils": {
     "utils/cluster_series.py": "96c7d0458d95f4f7",
     "utils/config.py": "17686d6e03ecda68",

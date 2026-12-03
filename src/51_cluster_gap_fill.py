@@ -78,7 +78,7 @@ Run directly:  python3 src/51_cluster_gap_fill.py [--no-fig]
 """
 from __future__ import annotations
 
-__version__ = "1.6.0"  # 2026-11-27 (D-349 A10): the CCW test and its control scored against Hydro_Cluster; the control on the modern record from RECORD_FIT_START; extended wells matched to the cluster centroids and given the group of that cluster and their land cover; the SSM rule fits from RECORD_FIT_START. Was "1.5.0"  # 2026-11-27 (D-348): the reference centroids the extended wells are matched to, and the cluster-median donor series, from cluster-level members; every well keeps its membership and is still filled. Was "1.4.1"  # 2026-11-27: Ward on sqrt(2(1 - r)), as Script 02 1.21.0. Was "1.4.0"  # Hollingham (2026) - 2026-11-24 (Paper 1 review). Figure 51_07 panel (c) names the wells in its
+__version__ = "1.7.0"  # 2026-12-03 (J-40, D-362; Martin: "just to adopt the nearest well anyway"): the tested product is also built with the nearest-well rule (no cluster), keys gapfill_nearest_wells_filled / _months_filled / _gaps_unfilled; 51_10_gap_fill_nearest.png is panels (a) and (b) without the cluster rules, for Paper M. The adopted rule, its product and every existing key are unchanged. Was "1.6.0"  # 2026-11-27 (D-349 A10): the CCW test and its control scored against Hydro_Cluster; the control on the modern record from RECORD_FIT_START; extended wells matched to the cluster centroids and given the group of that cluster and their land cover; the SSM rule fits from RECORD_FIT_START. Was "1.5.0"  # 2026-11-27 (D-348): the reference centroids the extended wells are matched to, and the cluster-median donor series, from cluster-level members; every well keeps its membership and is still filled. Was "1.4.1"  # 2026-11-27: Ward on sqrt(2(1 - r)), as Script 02 1.21.0. Was "1.4.0"  # Hollingham (2026) - 2026-11-24 (Paper 1 review). Figure 51_07 panel (c) names the wells in its
 #   cells (Martin: "might be better to put the well names in the table cells"); the grey still carries the count.
 # "1.3.0"  # Hollingham (2026) - 2026-11-24 (T-220, D-334). Figure 51_07 panel (a) draws the Model B
 #   SSM run and no longer the Model A fixed-floor column; Model A stays in the CSV and report numbers as reference.
@@ -112,7 +112,7 @@ import pandas as pd                                           # noqa: E402
 from utils import paths                                       # noqa: E402
 from utils.paths import (                                     # noqa: E402
     DIR_51, OUT_51_CCW_CROSS, OUT_51_CCW_MARTIN, OUT_51_HOLDOUT, OUT_51_SCORES, OUT_51_RECON,
-    OUT_51_PAIRS, OUT_51_RECON_PARTIAL, OUT_51_PAIRS_PARTIAL, OUT_51_FIG, OUT_51_REPORT_NUMBERS, INT_WELLS_REFERENCE, INT_WELLS_EXTENDED,
+    OUT_51_PAIRS, OUT_51_RECON_PARTIAL, OUT_51_PAIRS_PARTIAL, OUT_51_FIG, OUT_51_FIG_NEAREST, OUT_51_REPORT_NUMBERS, INT_WELLS_REFERENCE, INT_WELLS_EXTENDED,
     INT_CLIMATE, INT_PEAR_AUDIT_SITEWIDE, DATA_WELL_METADATA, DATA_CCW_SIMILARITY_MARTIN,
 )
 from utils.config import (                                    # noqa: E402
@@ -632,24 +632,30 @@ def report_numbers(cd, sc, adopted, best_rule, dr, pairs, recon, pairs_p, recon_
     return rr
 
 
-def plot(ho, cdt, cd) -> None:
+def plot(ho, cdt, cd, rules=None, out=None, panel_c=True) -> None:
+    """1.7.0 (D-362): rules / out / panel_c let the same figure be drawn without the cluster rules or panel (c)."""
+    rules = FIG_RULES if rules is None else rules
+    out = OUT_51_FIG if out is None else out
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     plt.rcParams.update(MPL_DEFAULTS)
-    fig, ax = plt.subplots(1, 3, figsize=(14, 4.8), dpi=160, gridspec_kw={"width_ratios": [1.6, 1, 0.9]})
+    if panel_c:
+        fig, ax = plt.subplots(1, 3, figsize=(14, 4.8), dpi=160, gridspec_kw={"width_ratios": [1.6, 1, 0.9]})
+    else:
+        fig, ax = plt.subplots(1, 2, figsize=(10, 4.8), dpi=160, gridspec_kw={"width_ratios": [1.3, 1]})
     a = ax[0]
     h = ho[ho["twins"] == "excluded"]
     for j, (wname, col) in enumerate((("early", "#b2182b"), ("late", "#2166ac"))):
-        for i, rule in enumerate(FIG_RULES):
+        for i, rule in enumerate(rules):
             v = h[(h["window"] == wname) & (h["rule"] == rule)]["msl_abs_err"].dropna() * 1000
             x = i + (j - 0.5) * 0.3
             a.plot(np.full(len(v), x), v, "o", ms=2.5, color=col, alpha=0.4)
             if len(v):
                 a.plot([x - 0.12, x + 0.12], [v.median()] * 2, color=col, lw=2,
                        label=f"{wname} window" if i == 0 else None)
-    a.set_xticks(range(len(FIG_RULES)))
-    a.set_xticklabels([r.replace("_", " ") for r in FIG_RULES], rotation=20, ha="right", fontsize=7)
+    a.set_xticks(range(len(rules)))
+    a.set_xticklabels([r.replace("_", " ") for r in rules], rotation=20, ha="right", fontsize=7)
     a.set_ylabel("held-out spring level (MSL) error, |mm|")
     a.set_yscale("log")
     a.set_title("(a) each rule, both windows, twins excluded; bars are medians", loc="left", fontsize=8)
@@ -665,6 +671,12 @@ def plot(ho, cdt, cd) -> None:
     a.set_ylabel("|MSL error| (mm)")
     a.set_title("(b) error against donor distance", loc="left", fontsize=8)
     a.legend(fontsize=7)
+    if not panel_c:
+        fig.tight_layout()
+        fig.savefig(out, dpi=160)
+        plt.close(fig)
+        saved(out.name)
+        return
     a = ax[2]
     if cdt is not None:
         s = cdt[cdt["modern_cluster"].notna()]
@@ -687,9 +699,9 @@ def plot(ho, cdt, cd) -> None:
     else:
         a.axis("off")
     fig.tight_layout()
-    fig.savefig(OUT_51_FIG, dpi=160)
+    fig.savefig(out, dpi=160)
     plt.close(fig)
-    saved(OUT_51_FIG.name)
+    saved(out.name)
 
 
 def main(no_fig: bool = False) -> int:
@@ -748,11 +760,23 @@ def main(no_fig: bool = False) -> int:
     recon_p.to_csv(OUT_51_RECON_PARTIAL, index=False); saved(f"{OUT_51_RECON_PARTIAL.name} ({len(recon_p)} rows)")
     pairs_p.to_csv(OUT_51_PAIRS_PARTIAL, index=False); saved(f"{OUT_51_PAIRS_PARTIAL.name} ({len(pairs_p)} rows)")
 
+    # 1.7.0 (D-362): the tested product again with the nearest-well rule, which uses no cluster (Paper M)
+    recon_n, pairs_n = reconstruct(W, ref_cols, ext_cols, aud, xy, "nearest", GAPFILL_MIN_WINDOW_COVER, "tested")
+    step(f"nearest (D-362): {pairs_n[pairs_n['n_filled'] > 0]['well'].nunique()} wells, "
+         f"{int((recon_n['source'] == 'reconstructed').sum())} months filled, {int((pairs_n['n_filled'] == 0).sum())} gaps left empty")
+
     phase(5, "Outputs")
     rr = report_numbers(cd, sc, adopted, best_rule, dr, pairs, recon, pairs_p, recon_p)
+    rr.add("gapfill_nearest_wells_filled", int(pairs_n[pairs_n["n_filled"] > 0]["well"].nunique()) if len(pairs_n) else 0,
+           unit="wells", note="the tested product with the nearest-well rule (no cluster): wells with a month filled (D-362)")
+    rr.add("gapfill_nearest_months_filled", int((recon_n["source"] == "reconstructed").sum()) if len(recon_n) else 0,
+           unit="months", note="the tested product with the nearest-well rule (D-362)")
+    rr.add("gapfill_nearest_gaps_unfilled", int((pairs_n["n_filled"] == 0).sum()) if len(pairs_n) else 0,
+           unit="gaps", note="the tested product with the nearest-well rule: gaps with no qualifying donor (D-362)")
     rr.save(OUT_51_REPORT_NUMBERS); saved(f"{OUT_51_REPORT_NUMBERS.name} ({len(rr.rows)} rows)")
     if not no_fig:
         plot(ho, cdt, cd)
+        plot(ho, cdt, cd, rules=("nearest", "best_r", "ssm_model_b"), out=OUT_51_FIG_NEAREST, panel_c=False)   # 1.7.0
     done("51")
     return 0
 

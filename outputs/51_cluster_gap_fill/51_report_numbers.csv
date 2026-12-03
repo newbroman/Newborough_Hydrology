@@ -210,3 +210,6 @@ gapfill_partial_wells_filled,,,74.0,wells,partial product: donor read in at leas
 gapfill_partial_months_filled,,,4836.0,months,partial product (D-275)
 gapfill_partial_gaps_unfilled,,,24.0,gaps,partial product (D-275)
 gapfill_share_extrapolated_median,,,0.0,fraction,median over filled wells of the share of filled months outside the fitted range (D-275)
+gapfill_nearest_wells_filled,,,72.0,wells,the tested product with the nearest-well rule (no cluster): wells with a month filled (D-362)
+gapfill_nearest_months_filled,,,4721.0,months,the tested product with the nearest-well rule (D-362)
+gapfill_nearest_gaps_unfilled,,,28.0,gaps,the tested product with the nearest-well rule: gaps with no qualifying donor (D-362)

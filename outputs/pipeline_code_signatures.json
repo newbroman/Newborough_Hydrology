@@ -114,8 +114,8 @@
    }
   },
   "07_spatial_coefficients.py": {
-   "recorded": "2026-12-02T23:51:29Z",
-   "sig": "6b268f93a3025dfd",
+   "recorded": "2026-12-03T23:30:01Z",
+   "sig": "bd8f5748d45ca2c8",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "268b830b75464de0",
@@ -640,8 +640,8 @@
    }
   },
   "25_coastal_gradient.py": {
-   "recorded": "2026-12-03T09:48:57Z",
-   "sig": "2dc5bee5a1821c73",
+   "recorded": "2026-12-03T23:35:04Z",
+   "sig": "9c22adb4d373006d",
    "utils": {
     "utils/clearfell_common.py": "a1c2f40569207913",
     "utils/cluster_series.py": "8533e8b31421be65",

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_170.odt — do not edit. source-sha256=9319869a8bae919c pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_171.odt — do not edit. source-sha256=95a5f540f271affa pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -7,7 +7,7 @@ Hollingham (2026) --- Hydrogeological Dynamics, Behavioural Clustering and Manag
 
 This document accompanies report.pdf and Supplementary_Material.pdf. It is the per-script methodological record of the analytical pipeline.
 
-Document version: 2.0.170 (December 2026).
+Document version: 2.0.171 (December 2026).
 
 ## []{#anchor-2}[]{#anchor-3}[]{#anchor-4}Pipeline at a glance
 
@@ -3008,7 +3008,7 @@ Both forms are tried at each specification, and AIC is used to compare them.
 
 All fits (each specification by two functional forms) are written to *25_01_panel_fit_parameters.csv*, together with the trend each returns at the reference distance. The headline coast-edge rate is quoted at 150 m from the shoreline rather than at the shoreline itself. The decay amplitude δ₀ is the value at zero distance, where no well sits --- the nearest is at 147 m --- so it is an extrapolation beyond the network, and it is the one distance at which the two functional forms disagree materially: they differ by 46.1 mm yr⁻¹ at the shoreline and by 1.6 mm yr⁻¹ at 150 m, converging further inland. Quoting the headline where the network has observations removes a dependence on a functional-form choice the data cannot make, rather than adjudicating it. The reference distance is the nearest round distance inside the observed range, so the headline is interpolated by construction, and Script 25 checks it against the panel's own minimum distance on every run. The cluster attribution and the BACI corroboration already evaluate the fitted decay at a cluster's mean distance, so the convention makes the headline consistent with the quantities derived from it. On the forest-free panel the headline rate is −26.38 mm yr⁻¹ (fitted SE 1.45, propagated across the full parameter covariance by the delta method; on the well basis SE 3.49, 95 % CI \[−33.23, −19.53\], which is the uncertainty the documents quote, D-147).
 
-AIC favours the linear-capped form under every specification: ΔAIC (exp − lin-cap) is +6.3 forest-free, +7.6 on the full network and +8.4 on C3-only. The linear-capped form is retained as the headline form on two grounds. Its Dupuit--Forchheimer strip-aquifer interpretation supplies a finite inland reach, which the exponential does not. Its far-field asymptote also carries the right sign: the exponential returns +2.01 mm yr⁻¹, a rising far field, against an observed far-field trend of −6.35 mm yr⁻¹ across the 41 wells beyond 950 m over the same window, and it crosses zero near 1500 m, predicting the inland table to shallow. The exponential buys its advantage in the near field and pays for it in the far field, where the misfit is spread thinly enough over many wells that AIC barely penalises it. Because the headline is quoted at 150 m, where the forms agree to within 1.6 mm yr⁻¹, the choice of form does not carry the headline in any case.
+AIC favours the linear-capped form under every specification: ΔAIC (exp − lin-cap) is +6.3 forest-free, +7.6 on the full network and +8.4 on C3-only. The linear-capped form is retained as the headline form on that margin; its Dupuit--Forchheimer strip-aquifer interpretation also supplies a finite inland reach, which the exponential does not. Because the headline is quoted at 150 m, where the forms agree to within 1.6 mm yr⁻¹, the choice of form does not carry the headline in any case.
 
 The three all-season linear-capped fits --- full network, forest-free and C3-only --- return δ₀ values in the range −28.3 to −31.6 mm yr⁻¹, L_cg values in the range 902--1019 m, reference-distance rates of −24.4 to −27.5 mm yr⁻¹, and c_far values close to zero (−0.65 to −0.30 mm yr⁻¹). As the Cluster attribution note above sets out, c_far is not a far-field climate background: it is a window statistic rather than a rate.
 

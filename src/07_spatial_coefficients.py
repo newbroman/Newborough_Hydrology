@@ -44,7 +44,7 @@ Outputs:
 ====================================================================================
 """
 
-__version__ = "1.12.0"  # 2026-11-29 (D-352): 07_07_coeff_cluster_sweep.csv, the coefficient test and the group coefficient means at every boundary cutoff (every distinct margin from 0 to the network median); coeff_cluster_{loo,ari}_sweep_min/_max and the sweep's extent as keys. Additive. Was "1.11.0"  # 2026-11-27 (D-349 A7, B9): the cluster summary, ranges and means on In_Cluster_Level wells;
+__version__ = "1.13.0"  # 2026-12-03 (J-48, finding 6; Martin: "Add B to Script 7 and write the sentence as proposed"): 07_05 gains three rows, panel all_landuse_label - land use as a label beside the clusters, tested against the five continuous covariates; the six existing rows are unchanged. Was "1.12.0"  # 2026-11-29 (D-352): 07_07_coeff_cluster_sweep.csv, the coefficient test and the group coefficient means at every boundary cutoff (every distinct margin from 0 to the network median); coeff_cluster_{loo,ari}_sweep_min/_max and the sweep's extent as keys. Additive. Was "1.11.0"  # 2026-11-27 (D-349 A7, B9): the cluster summary, ranges and means on In_Cluster_Level wells;
 #   the coefficient test and the F-test against Hydro_Cluster (the four clusters); the test's headline on the
 #   cluster-level wells, the every-well value beside it (07_06 basis column; coeff_cluster_*_all_wells).
 # 1.10.0  # Hollingham (2026) — 2026-11-26 (D-347 (3)). coeff_cluster_test(): the wells grouped
@@ -552,25 +552,36 @@ def clusters_vs_covariates(df):
     effect is only the forest flag. Nothing is centred or scaled: a nested
     comparison is invariant to it.
 
-    Returns the six-row DataFrame written to 07_05_clusters_vs_covariates.csv.
+    1.13.0 (J-48): a third panel, "all_landuse_label", treats land use as a label beside the clusters:
+    Model 0 = the five continuous covariates, Model 1 = + C(Hydro_Cluster) + C(in_forest).
+
+    Returns the nine-row DataFrame written to 07_05_clusters_vs_covariates.csv.
     """
     panels = [
         ("all", df),
         ("forest_free", df[df["in_forest"] == 0]),
+        # 1.13.0 (J-48, Martin 2026-12-03 "Add B to Script 7"): land use as a LABEL beside the clusters rather
+        # than a covariate. Model 0 is the five continuous covariates; Model 1 adds C(Hydro_Cluster) and
+        # C(in_forest), which together are the cluster x land-cover groups (C3 is the only cluster with both).
+        ("all_landuse_label", df),
     ]
     rows = []
     for panel, sub in panels:
         sub = sub.copy()
+        labels = " + C(Hydro_Cluster)"
         if panel == "forest_free":
             # in_forest is identically zero here; keep the design full-rank.
             sub = sub.drop(columns=["in_forest"])
             terms = [(t, p) for t, p in _CVC_COVARIATES if t != "in_forest"]
+        elif panel == "all_landuse_label":
+            terms = [(t, p) for t, p in _CVC_COVARIATES if t != "in_forest"]
+            labels = " + C(Hydro_Cluster) + C(in_forest)"
         else:
             terms = list(_CVC_COVARIATES)
         rhs0 = " + ".join(t for t, _ in terms)
         for coef in _CVC_COEFFICIENTS:
             m0 = smf.ols(f"{coef} ~ {rhs0}", data=sub).fit()
-            m1 = smf.ols(f"{coef} ~ {rhs0} + C(Hydro_Cluster)", data=sub).fit()   # 1.11.0 (D-349 A7)
+            m1 = smf.ols(f"{coef} ~ {rhs0}{labels}", data=sub).fit()   # 1.11.0 (D-349 A7); 1.13.0 labels
             f_stat, f_p, df_num = m1.compare_f_test(m0)
             row = {
                 "panel": panel,

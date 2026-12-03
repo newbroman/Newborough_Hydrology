@@ -6,10 +6,10 @@ report8_same_total,report_edits/text/report8.md,each account for the same 69 ste
 report_abstract_total,report_edits/text/report.md,analytical pipeline of 69 steps,total_registered
 report12_total,report_edits/text/report12.md,analytical pipeline of 69 steps,total_registered
 report15_total,report_edits/text/report15.md,comprises 69 steps,total_registered
-summary_en_total,docs/academic_summaries/text/academic_Summary.md,a 69-step reproducible Python pipeline,total_registered
-summary_cy_total,docs/academic_summaries/text/crynodeb_academaidd.md,piblinell Python ailadroddadwy 69-cam,total_registered
-ms_total,docs/report/text/Newborough_Methods_Supplement.md,69 registered steps,total_registered
+summary_en_total,docs/academic_summaries/text/academic_Summary.md,a 70-step reproducible Python pipeline,total_registered
+summary_cy_total,docs/academic_summaries/text/crynodeb_academaidd.md,piblinell Python ailadroddadwy 70-cam,total_registered
+ms_total,docs/report/text/Newborough_Methods_Supplement.md,70 registered steps,total_registered
 ms_analytical,docs/report/text/Newborough_Methods_Supplement.md,45 analytical,by_tier.analytical_toplevel
 ms_default,docs/report/text/Newborough_Methods_Supplement.md,By execution: 54 run in,by_exec.default
-ms_those_steps,docs/report/text/Newborough_Methods_Supplement.md,Those 69 steps are classified,total_registered
-ms_same_total,docs/report/text/Newborough_Methods_Supplement.md,each account for the same 69 steps,total_registered
+ms_those_steps,docs/report/text/Newborough_Methods_Supplement.md,Those 70 steps are classified,total_registered
+ms_same_total,docs/report/text/Newborough_Methods_Supplement.md,each account for the same 70 steps,total_registered

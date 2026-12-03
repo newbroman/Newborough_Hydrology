@@ -365,6 +365,14 @@ trial_blocks_needed_mds05_base5_after3,,,22.0,blocks,"independent one-well block
 trial_baseline_years_mds05_after3_k1,,,,years,not reachable within 15 years with 1 one-well block(s),10a
 trial_baseline_years_mds05_after3_k2,,,,years,not reachable within 15 years with 2 one-well block(s),10a
 trial_baseline_years_mds05_after3_k3,,,,years,not reachable within 15 years with 3 one-well block(s),10a
+trial_gap_resid_sd_m_prescrape,,,0.0998812159650472,m,"median residual SD; pre-scrape 2011-01..2015-03 (37 months), same pairs; level + CWB + free linear drift",10a
+trial_gap_resid_ar1_prescrape,,,0.8292215502724611,,"median lag-1; pre-scrape 2011-01..2015-03 (37 months), same pairs; level + CWB + free linear drift",10a
+trial_wells_resid_corr_prescrape,,,0.8467985105585486,,"mean pairwise correlation (10 pairs); pre-scrape 2011-01..2015-03 (37 months), same pairs; level + CWB + free linear drift",10a
+trial_mds_m_wells1_base5_after3_prescrape,,,0.2800308737489176,m,"as trial_mds_m_wells1_base5_after3, noise from the pre-scrape months",10a
+trial_mds_m_wells10_base5_after3_prescrape,,,0.2600096328107669,m,"as trial_mds_m_wells10_base5_after3, noise from the pre-scrape months",10a
+trial_mds_floor_m_base5_after3_prescrape,,,0.2576890463095473,m,"as trial_mds_floor_m_base5_after3, noise from the pre-scrape months",10a
+trial_blocks_needed_mds10_base5_after3_prescrape,,,8.0,blocks,"as trial_blocks_needed_mds10_base5_after3, pre-scrape noise",10a
+trial_blocks_needed_mds05_base5_after3_prescrape,,,32.0,blocks,"as trial_blocks_needed_mds05_base5_after3, pre-scrape noise",10a
 paired_WMC3_Forest_step,WMC3,,0.015872509751166,m/month,"post-felling step in monthly change, WMC3 minus the Forest-control mean, HAC (6 lags) (10a_15_paired_attribution.csv)",10a
 paired_WMC3_Forest_step_p,WMC3,,0.124415941217341,,HAC p of paired_WMC3_Forest_step (10a_15_paired_attribution.csv),10a
 paired_placebo_step_n_as_large,placebos,,3.0,wells,"control wells (each against the rest of its tier, n=10) whose step is at least as large in magnitude as WMC3-Forest's (10a_15_paired_attribution.csv)",10a

@@ -214,7 +214,7 @@
 | `fig_scraping_summer_minima.jpg` | Paper 2 | Figure 2 | CEH36 vs CEH4 paired summer minima |
 | `fig_summer_minima_violin.jpg` | Paper 2 | Figure 4 | Summer-minimum distributions by tier |
 
-## Outputs no exhibit renders (618)
+## Outputs no exhibit renders (633)
 
 *Not a fault on its own — most outputs are intermediates. Listed so that an output which SHOULD be on a page is visible when it is not.*
 
@@ -316,6 +316,7 @@
 - `08_lcsc_05_nse_gain_atlas.png`
 - `08_perwell_nse.csv`
 - `08_report_numbers.csv`
+- `08_wellset_nse_medians.csv`
 - `09_scrape_01_full_parameters.csv`
 - `09_scrape_02_beta3_significance.csv`
 - `09_scrape_03_baci_shifts.csv`
@@ -357,6 +358,8 @@
 - `10a_12_control_subset_sensitivity.csv`
 - `10a_15_paired_attribution.csv`
 - `10a_16_control_step_2014_sensitivity.csv`
+- `10a_17_trial_detectable_step.csv`
+- `10a_18_trial_design_table.csv`
 - `10a_S1_baci_timeseries_impact_3panel.png`
 - `10a_S2_baci_timeseries_edge_3panel.png`
 - `10a_S3_climate_sensitivity_3panel.png`
@@ -446,6 +449,7 @@
 - `15_05_ddp_per_well.csv`
 - `16_report_numbers.csv`
 - `16_water_bal_bar_lay.png`
+- `16_water_bal_rec_per_well.csv`
 - `17_report_numbers.csv`
 - `17_wtf_02_regression.png`
 - `17_wtf_05_rapid_events.png`
@@ -614,7 +618,3 @@
 - `30_c4_constrained_perwell.csv`
 - `30_c4_constrained_report_numbers.csv`
 - `30_c4_drainage_identifiability.png`
-- `30_c4_perwell_beta3.csv`
-- `30_c4_report_numbers.csv`
-- `31_cluster_validation_panel.png`
-- `31_forest_borderline.csv`

@@ -27,7 +27,7 @@ Hollingham (2026) — 1.0.0 — 2026-11-30 (Paper C replacement; chat '2009 fall
 """
 from __future__ import annotations
 
-__version__ = "1.7.0"  # 2026-12-01 (Martin: "They need to be averaged"): recharge_shift() adds each group's geometric mean ratio and forest/open with 95% bootstrap intervals over wells (keys fall_recharge_*_gmean_*, *_forest_over_open*). Was "1.6.0"  # 2026-11-30 (Martin: "Could it be increased interception"; "make it a pipeline test"): recharge_shift() - beta_1 before and after the fall per well, forest against open, by the RECHARGE_* rule (25_33, 25_34; keys fall_recharge_*). Was "1.5.0"  # 2026-11-30 (Martin: "use ceh11. I think we can test if it's coast affected"; "we aren't fitting a theis curve to the coastal draw down ... if we find the source of this drawdown"): reference_check() - each inland reference against the others per coastline epoch (25_30, keys fall_ref_*); source_fit() - the 2009 drawdown as a diffusive arrival from the shore, the plantation edge, the 1998 fellings or a free point, against one drop everywhere at once (25_31/25_32, keys fall_src_*). Was "1.4.0"  # 2026-11-30 (Martin: "shorten the comparison window to only where all wells have water in them during the summer"): window_sensitivity() - the fall on FALL_SENSITIVITY_WINDOWS and on the derived all-wet windows, both measures (25_29; keys fall_win_*), and the dry-summer counts per year (fall_dry_summer_wells_*). Was "1.3.0"  # 2026-11-30 (Martin: "I think we need to present both, which is more honest"): the fall on the mean spring level (fall_*) AND on the summer minimum (fall_smin_*), each on its own complete wells; the excess, timing and shore tests are unchanged. Was "1.2.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall and its simulation are on the mean spring level, observed springs 3-of-3, the free run read on the same years. Was "1.1.0"  # 2026-11-30: local_shore() - the early excess against the behaviour of the nearest shore (Script 40 normals). Was "1.0.0"
+__version__ = "1.8.0"  # 2026-12-03 (Martin: "Approve the test"): recharge_within_cluster() - the recharge shift within the Western Dune cluster, C3f against C3o, by RECHARGE_WITHIN_* (keys fall_recharge_within_*). Was "1.7.0"  # 2026-12-01 (Martin: "They need to be averaged"): recharge_shift() adds each group's geometric mean ratio and forest/open with 95% bootstrap intervals over wells (keys fall_recharge_*_gmean_*, *_forest_over_open*). Was "1.6.0"  # 2026-11-30 (Martin: "Could it be increased interception"; "make it a pipeline test"): recharge_shift() - beta_1 before and after the fall per well, forest against open, by the RECHARGE_* rule (25_33, 25_34; keys fall_recharge_*). Was "1.5.0"  # 2026-11-30 (Martin: "use ceh11. I think we can test if it's coast affected"; "we aren't fitting a theis curve to the coastal draw down ... if we find the source of this drawdown"): reference_check() - each inland reference against the others per coastline epoch (25_30, keys fall_ref_*); source_fit() - the 2009 drawdown as a diffusive arrival from the shore, the plantation edge, the 1998 fellings or a free point, against one drop everywhere at once (25_31/25_32, keys fall_src_*). Was "1.4.0"  # 2026-11-30 (Martin: "shorten the comparison window to only where all wells have water in them during the summer"): window_sensitivity() - the fall on FALL_SENSITIVITY_WINDOWS and on the derived all-wet windows, both measures (25_29; keys fall_win_*), and the dry-summer counts per year (fall_dry_summer_wells_*). Was "1.3.0"  # 2026-11-30 (Martin: "I think we need to present both, which is more honest"): the fall on the mean spring level (fall_*) AND on the summer minimum (fall_smin_*), each on its own complete wells; the excess, timing and shore tests are unchanged. Was "1.2.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall and its simulation are on the mean spring level, observed springs 3-of-3, the free run read on the same years. Was "1.1.0"  # 2026-11-30: local_shore() - the early excess against the behaviour of the nearest shore (Script 40 normals). Was "1.0.0"
 
 import numpy as np
 import pandas as pd
@@ -49,7 +49,8 @@ from utils.config import (DRAINAGE_DATUM, HEADLINE_LAG, LCSC_DATA_LIMIT, RECORD_
                           SOURCE_WINDOW, SOURCE_MIN_MONTHS, SOURCE_GRID_M, SOURCE_GRID_PAD_M, SOURCE_T0_START,
                           SOURCE_W_START_YR, SOURCE_D_START_KM2_YR, SOURCE_BIC_STRONG,
                           RECHARGE_PRE, RECHARGE_POST, RECHARGE_POST_LATE, RECHARGE_MIN_N, RECHARGE_ALPHA,
-                          RECHARGE_MIN_SHARE_BELOW, RECHARGE_BOOT, RECHARGE_SEED)
+                          RECHARGE_MIN_SHARE_BELOW, RECHARGE_BOOT, RECHARGE_SEED,
+                          RECHARGE_WITHIN_FOREST_LABEL, RECHARGE_WITHIN_OPEN_LABEL)
 
 
 def _monthly(df: pd.DataFrame) -> pd.DataFrame:
@@ -838,3 +839,44 @@ def recharge_shift(T: pd.DataFrame, dist: pd.DataFrame) -> tuple[list[dict], pd.
         "1 = forest log-ratios still below the open's on the later window (I1 there)")
     R.attrs["groups"] = V
     return rows, R
+
+
+# ── 1.8.0: the recharge shift within one hydrogeological cluster (Martin, 2026-12-03: "Approve the test") ─────────
+def recharge_within_cluster(R: pd.DataFrame) -> list[dict]:
+    """The Western Dune's forest wells (C3f) against its open wells (C3o) on recharge_shift()'s ratios, by the rule in
+    config (RECHARGE_WITHIN_*): cover compared with the hydrogeology held fixed (D-359)."""
+    from scipy.stats import mannwhitneyu
+    from utils.data_utils import normalize_well_name
+    cs = pd.read_csv(paths.INT_CLUSTER_STATS)
+    lab = {normalize_well_name(str(m)).lower(): str(l) for m, l in zip(cs["Match_ID"], cs["Cluster_Label"])}
+    R = R.assign(cluster_label=R["well"].map(lambda w: lab.get(normalize_well_name(str(w)).lower(), "")))
+    rows = []
+    def add(key, v, unit, note):
+        rows.append({"Parameter": f"fall_recharge_within_{key}", "Well": "", "Era": "", "Value": float(v), "Unit": unit,
+                     "Note": f"25_33 ({__version__}): {note}."})
+    for tag in ("post", "late"):
+        col = f"ratio_{tag}"
+        if col not in R:
+            continue
+        U = R.dropna(subset=[col])
+        f_ = U.loc[U["cluster_label"] == RECHARGE_WITHIN_FOREST_LABEL, col]
+        o_ = U.loc[U["cluster_label"] == RECHARGE_WITHIN_OPEN_LABEL, col]
+        if len(f_) < 2 or len(o_) < 2:
+            continue
+        lf, lo_ = np.log(f_.values), np.log(o_.values)
+        rng = np.random.default_rng(RECHARGE_SEED)
+        bd = np.array([rng.choice(lf, len(lf)).mean() - rng.choice(lo_, len(lo_)).mean() for _ in range(RECHARGE_BOOT)])
+        p = mannwhitneyu(lf, lo_, alternative="less").pvalue
+        for k, v, unit, note in (("n_forest", len(f_), "wells", "C3f wells"), ("n_open", len(o_), "wells", "C3o wells"),
+                                 ("gmean_forest", np.exp(lf.mean()), "ratio", "geometric mean beta_1 ratio, C3f"),
+                                 ("gmean_open", np.exp(lo_.mean()), "ratio", "geometric mean beta_1 ratio, C3o"),
+                                 ("forest_over_open", np.exp(lf.mean() - lo_.mean()), "ratio", "C3f over C3o"),
+                                 ("forest_over_open_lo", np.exp(np.percentile(bd, 2.5)), "ratio", "its 95% bootstrap interval, lower"),
+                                 ("forest_over_open_hi", np.exp(np.percentile(bd, 97.5)), "ratio", "its 95% bootstrap interval, upper"),
+                                 ("median_forest", float(np.median(f_)), "ratio", "median beta_1 ratio, C3f"),
+                                 ("p", p, "p", "one-sided Mann-Whitney, C3f log-ratios below C3o's")):
+            add(f"{tag}_{k}", v, unit, f"{note}, window {tag}, within the Western Dune cluster")
+        if tag == "post":
+            add("supported", float(p < RECHARGE_ALPHA and float(np.median(f_)) < 1), "flag",
+                "1 = the canopy reading holds within the Western Dune cluster by the RECHARGE_WITHIN rule")
+    return rows

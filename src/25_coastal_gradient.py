@@ -150,7 +150,7 @@ EPSG:27700. See data/COASTLINE_PROVENANCE.md.
 
 from __future__ import annotations
 
-__version__ = "1.51.0"  # 2026-12-01 (Martin: "the interception graphs don't look that much different between periods.... They need to be averaged"): 25_34 leads with the group averages (geometric mean ratio, 95% bootstrap over wells, forest over open), the wells behind them in panel (b). Was "1.50.0"  # 2026-11-30 (Martin: "Could it be increased interception"; "make it a pipeline test. The only things I can see is that the canopy started to close around those dates"): 25_33/25_34 the recharge shift (fdec.recharge_shift: beta_1 after the fall over before it, forest against open, rule RECHARGE_* fixed before the run). Was "1.49.0"  # 2026-11-30 (Martin: "start with CEH11 and the source fit"): 25_30 reference check (fdec.reference_check: is each inland reference coast-affected?); 25_31/25_31b/25_31c/25_32 the 2009 drawdown as a diffusive arrival from the shore, the plantation edge, the 1998 fellings or a free point, against one drop everywhere at once (fdec.source_fit). Was "1.48.0"  # 2026-11-30 (D-354, Martin: "yes move to the 2010 window"): the headline coastal fits (full, forest-free, C3-only, canopy-controlled) and everything built on them - delete-one-well errors, covariate range, seasonality, cluster partition, distance bands - start at COASTAL_FIT_START (= RECORD_FIT_START, D-347). The window sweep, rolling windows, before/after-2011 split and step tests keep the whole record (their subject is the window or the step). Was "1.47.0"  # 2026-11-30 (Martin: "Could we shorten the comparison window to only where all wells have water in them during the summer"): the fall window sensitivity, 25_29 (utils/fall_decomposition 1.4.0 window_sensitivity; keys fall_win_*, fall_dry_summer_wells_*, fall_smin_n_dry_*). Additive. Was "1.46.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall decomposition (25_23/25_24, utils/fall_decomposition 1.2.0) is on the mean spring level; distance_band_decomposition takes a metric, and the spring band table is written beside the summer one (25_17c; keys band_spring_*). The summer tables and keys are unchanged. Was "1.45.0"  # 2026-11-30 (Martin: "Add every number marked into the pipeline"; the replacement Paper C): the 2009 fall decomposed by each well's own Model B run forward from its first reading (utils/fall_decomposition.py): 25_23 per well, 25_24 by distance band, 25_25 the monthly residual and its near-minus-far series (Script 40 reads it), 25_26 the headline panel fit with a per-well memory covariate; report keys fall_* and memcov_*. Was "1.44.0"  # 2026-11-29 (Martin: Paper 2's coastal section, "we need to do option A and option B"): the cluster partition is also written on the D-347 window (25_03_cluster_partition_from_2010.csv and the spring twin): the forest-free headline refitted, and the per-well and balanced-mean trends recomputed, from RECORD_FIT_START; the 2005-2025 partition is unchanged. Additive. Was "1.43.0"  # 2026-11-27 (D-348; Martin: "report 'not estimable'"): a partition row needs PARTITION_MIN_WELLS = 3 panel wells; C3f has two (NW9, NW11: four of its six wells are in the BACI clearfell zone) and is written not estimable. Was "1.42.0"  # 2026-11-27 (D-348): cluster partition rows (25_03 and the record-length table) and the C3-only fit from cluster-level wells (boundary and set-aside reference wells out); per-well panels keep every well; C5 rows annotated as C3f. Was "1.41.1"  # Hollingham (2026) — 2026-11-26 (D-347 (5)): the before/after-step fits keep the
+__version__ = "1.52.0"  # 2026-12-03 (Martin, coordinator page: "Approve the test"): the recharge shift within the Western Dune cluster, C3f against C3o (fdec.recharge_within_cluster; keys fall_recharge_within_*); 25_32 panel (a) on a sequential scale; 25_35 the distance bands as a graph (b0064). Was "1.51.0"  # 2026-12-01 (Martin: "the interception graphs don't look that much different between periods.... They need to be averaged"): 25_34 leads with the group averages (geometric mean ratio, 95% bootstrap over wells, forest over open), the wells behind them in panel (b). Was "1.50.0"  # 2026-11-30 (Martin: "Could it be increased interception"; "make it a pipeline test. The only things I can see is that the canopy started to close around those dates"): 25_33/25_34 the recharge shift (fdec.recharge_shift: beta_1 after the fall over before it, forest against open, rule RECHARGE_* fixed before the run). Was "1.49.0"  # 2026-11-30 (Martin: "start with CEH11 and the source fit"): 25_30 reference check (fdec.reference_check: is each inland reference coast-affected?); 25_31/25_31b/25_31c/25_32 the 2009 drawdown as a diffusive arrival from the shore, the plantation edge, the 1998 fellings or a free point, against one drop everywhere at once (fdec.source_fit). Was "1.48.0"  # 2026-11-30 (D-354, Martin: "yes move to the 2010 window"): the headline coastal fits (full, forest-free, C3-only, canopy-controlled) and everything built on them - delete-one-well errors, covariate range, seasonality, cluster partition, distance bands - start at COASTAL_FIT_START (= RECORD_FIT_START, D-347). The window sweep, rolling windows, before/after-2011 split and step tests keep the whole record (their subject is the window or the step). Was "1.47.0"  # 2026-11-30 (Martin: "Could we shorten the comparison window to only where all wells have water in them during the summer"): the fall window sensitivity, 25_29 (utils/fall_decomposition 1.4.0 window_sensitivity; keys fall_win_*, fall_dry_summer_wells_*, fall_smin_n_dry_*). Additive. Was "1.46.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall decomposition (25_23/25_24, utils/fall_decomposition 1.2.0) is on the mean spring level; distance_band_decomposition takes a metric, and the spring band table is written beside the summer one (25_17c; keys band_spring_*). The summer tables and keys are unchanged. Was "1.45.0"  # 2026-11-30 (Martin: "Add every number marked into the pipeline"; the replacement Paper C): the 2009 fall decomposed by each well's own Model B run forward from its first reading (utils/fall_decomposition.py): 25_23 per well, 25_24 by distance band, 25_25 the monthly residual and its near-minus-far series (Script 40 reads it), 25_26 the headline panel fit with a per-well memory covariate; report keys fall_* and memcov_*. Was "1.44.0"  # 2026-11-29 (Martin: Paper 2's coastal section, "we need to do option A and option B"): the cluster partition is also written on the D-347 window (25_03_cluster_partition_from_2010.csv and the spring twin): the forest-free headline refitted, and the per-well and balanced-mean trends recomputed, from RECORD_FIT_START; the 2005-2025 partition is unchanged. Additive. Was "1.43.0"  # 2026-11-27 (D-348; Martin: "report 'not estimable'"): a partition row needs PARTITION_MIN_WELLS = 3 panel wells; C3f has two (NW9, NW11: four of its six wells are in the BACI clearfell zone) and is written not estimable. Was "1.42.0"  # 2026-11-27 (D-348): cluster partition rows (25_03 and the record-length table) and the C3-only fit from cluster-level wells (boundary and set-aside reference wells out); per-well panels keep every well; C5 rows annotated as C3f. Was "1.41.1"  # Hollingham (2026) — 2026-11-26 (D-347 (5)): the before/after-step fits keep the
 #   whole record (start=None); their subject is the 2009 step. Nothing else changes.
 # 1.41.0  # Hollingham (2026) - 2026-11-25 (later; Martin, Paper C). (1) THE RIDGE BUFFER ("We do have a
 #   ridge outline - it's the 20 m contour. Use 200 m from the 20 m contour"): ridge_distances() takes the bedrock ridge as
@@ -5334,6 +5334,31 @@ def scrape_free_after_split(long_ff: pd.DataFrame, long_od_ff: pd.DataFrame, cwb
     return rows, pd.DataFrame(tab)
 
 
+def plot_band_decline(fig_path) -> None:
+    """1.52.0 (J-42; Martin's review note b0064: "I think this would be better as a graph"). The decline from 2010 by
+    distance band, in the summer minimum (25_17) and the mean spring level (25_17c), each band's slope with +/-1 SE,
+    beside the coastal term of the fit from 2010 read at the band's wells."""
+    sm = pd.read_csv(paths.OUT_25_DISTANCE_BANDS)
+    sp = pd.read_csv(paths.OUT_25_DISTANCE_BANDS_SPRING)
+    sm, sp = sm[sm["spec"] == "network"], sp[sp["spec"] == "network"]
+    x = (sm["d_lo_m"] + sm["d_hi_m"].clip(upper=sm["d_lo_m"].max() + 600)) / 2
+    fig, ax = plt.subplots(figsize=(8.6, 4.8))
+    ax.errorbar(x - 25, sm["observed_mm_yr"], yerr=sm["observed_se_mm_yr"], fmt="o-", color="tab:blue", capsize=3,
+                label="observed, summer minimum")
+    xs = (sp["d_lo_m"] + sp["d_hi_m"].clip(upper=sp["d_lo_m"].max() + 600)) / 2
+    ax.errorbar(xs + 25, sp["observed_mm_yr"], yerr=sp["observed_se_mm_yr"], fmt="s-", color="tab:green", capsize=3,
+                label="observed, mean spring level")
+    ax.plot(x, sm["coastal_mm_yr"], "k--", marker="^", label="coastal term of the fit from 2010")
+    ax.axhline(0, color="0.5", lw=0.8)
+    ax.set_xticks(x); ax.set_xticklabels(sm["band"], fontsize=9)
+    for xi, n in zip(x, sm["n_wells"]):
+        ax.annotate(f"n={int(n)}", (xi, ax.get_ylim()[0]), xytext=(0, 4), textcoords="offset points", ha="center", fontsize=8)
+    ax.set_xlabel("Distance from the shore"); ax.set_ylabel("Decline from 2010 (mm/yr; negative = falling)")
+    ax.set_title("The decline by distance from the shore since 2010, and the coastal term", fontsize=10)
+    ax.legend(fontsize=8.5); ax.grid(alpha=0.3)
+    fig.tight_layout(); fig.savefig(fig_path, dpi=200); plt.close(fig)
+
+
 def plot_recharge_shift(R: pd.DataFrame, fig_path) -> None:
     """1.51.0 (Martin: "They need to be averaged"). (a) The group averages: each group's geometric mean of the beta_1
     ratio (after the fall over before it) with its 95% bootstrap interval over wells, for both later windows, and the
@@ -5380,9 +5405,11 @@ def plot_drawdown_source(M: pd.DataFrame, G: pd.DataFrame, W: pd.DataFrame, dist
     from shapely.geometry import shape
     fig, ax = plt.subplots(1, 2, figsize=(12.5, 5.4), gridspec_kw={"width_ratios": [1.25, 1]})
     P = G.pivot(index="N", columns="E", values="dbic_vs_null")
-    vmax = max(abs(np.nanmin(P.values)), abs(np.nanmax(P.values)), 1.0)
-    cf = ax[0].contourf(P.columns, P.index, P.values, levels=21, cmap="RdBu", vmin=-vmax, vmax=vmax)
-    fig.colorbar(cf, ax=ax[0], label="BIC less the null's (negative = a source here explains the timing better)")
+    # 1.52.0 (J-42): a sequential scale over the grid's own range; a diverging one centred on zero read as one colour
+    # when every point is worse than the single drop.
+    lo_, hi_ = float(np.nanmin(P.values)), float(np.nanmax(P.values))
+    cf = ax[0].contourf(P.columns, P.index, P.values, levels=np.linspace(lo_, hi_, 16), cmap="viridis_r")
+    fig.colorbar(cf, ax=ax[0], format="%.1f", label="BIC less the single drop's (higher = worse; " + ("all points worse" if lo_ > 0 else "below 0 = better") + ")")
     for path, kw in ((paths.DATA_FOREST_BOUNDARY, {"color": "darkgreen", "lw": 2.0, "label": "plantation boundary"}),
                      (paths.DATA_COASTLINE_HWM, {"color": "navy", "lw": 1.6, "label": "high-water mark"})):
         for f in json.loads(path.read_text())["features"]:
@@ -6201,6 +6228,7 @@ def main() -> None:
     saved(paths.OUT_25_SOURCE_FIG.name)
     # 1.50.0 (Martin: "Could it be increased interception"; "make it a pipeline test"): the recharge shift.
     rch_rows, rch_tab = fdec.recharge_shift(fall_wells, _wm)
+    rch_rows = rch_rows + fdec.recharge_within_cluster(rch_tab)   # 1.52.0 (Martin: "Approve the test")
     rch_tab.to_csv(paths.OUT_25_RECHARGE_SHIFT, index=False)
     saved(paths.OUT_25_RECHARGE_SHIFT.name, f"{len(rch_tab)} wells")
     plot_recharge_shift(rch_tab, paths.OUT_25_RECHARGE_FIG)
@@ -6229,6 +6257,8 @@ def main() -> None:
     bands_sp, _bs_sp, _bw_sp = distance_band_decomposition(long_band, fit_ff_l, spec="network", metric="spring_mean")
     bands_sp.to_csv(paths.OUT_25_DISTANCE_BANDS_SPRING, index=False)
     saved(paths.OUT_25_DISTANCE_BANDS_SPRING.name)
+    plot_band_decline(paths.OUT_25_DISTANCE_BANDS_FIG)   # 1.52.0 (J-42, b0064)
+    saved(paths.OUT_25_DISTANCE_BANDS_FIG.name)
     print(bands_sp[["band", "n_wells", "observed_mm_yr", "coastal_mm_yr", "observed_less_coastal_mm_yr"]].round(1).to_string(index=False))
     for r in bands_sp.itertuples():
         for col, unit in (("n_wells", "wells"), ("observed_mm_yr", "mm/yr"), ("observed_se_mm_yr", "mm/yr"),

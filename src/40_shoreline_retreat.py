@@ -47,7 +47,7 @@ Reading order for anyone picking this up
 """
 from __future__ import annotations
 
-__version__ = "1.13.0"  # Hollingham (2026) - 2026-11-30 (the replacement Paper C; Martin: "Add every number marked into the pipeline"): phase 10 - Holyhead annual mean level and mean surge residual (40_12), and the winter-by-winter change in Script 25's near-minus-far fall residual against the storm table (40_13); report keys sealevel_* and stormexcess_*. Was "1.12.0"  # Hollingham (2026) - 2026-11-29 (Martin: "the storm of 2014 was quite severe and hasn't had a lasting impact"): storm_max_surge_m_<winter>, storm_record_surge_m and _spring_year, and storm_after_record_nearer_* (the nearer-shore springs after the record-surge winter, read from Script 26d's 26d_fall_2005_09_by_year.csv). Additive. Was "1.11.0"  # Hollingham (2026) - 2026-11-25. Storm table gains ERA5 WAVES (data/waves/,
+__version__ = "1.14.0"  # 2026-12-03 (J-42; Martin's review note b0088: "The individual coasts in the diff years we can't tell apart"): 40_08 gains panel (b), a zoom on the stretch of fastest retreat with the five coastlines in one sequential scale by year; display only, no number moves. Was "1.13.0"  # Hollingham (2026) - 2026-11-30 (the replacement Paper C; Martin: "Add every number marked into the pipeline"): phase 10 - Holyhead annual mean level and mean surge residual (40_12), and the winter-by-winter change in Script 25's near-minus-far fall residual against the storm table (40_13); report keys sealevel_* and stormexcess_*. Was "1.12.0"  # Hollingham (2026) - 2026-11-29 (Martin: "the storm of 2014 was quite severe and hasn't had a lasting impact"): storm_max_surge_m_<winter>, storm_record_surge_m and _spring_year, and storm_after_record_nearer_* (the nearer-shore springs after the record-surge winter, read from Script 26d's 26d_fall_2005_09_by_year.csv). Additive. Was "1.11.0"  # Hollingham (2026) - 2026-11-25. Storm table gains ERA5 WAVES (data/waves/,
 #   data/WAVES_PROVENANCE.md; hourly Hs, mean direction and peak period at 53.0 N 4.5 W, Caernarfon Bay): per event
 #   day hs_max_m and the period / direction at that hour; per winter max_hs_m, its date, the record's 95th-percentile
 #   daily Hs (hs_threshold_m, STORM_HS_PERCENTILE) and the days, and gale days, above it. BARMOUTH tides beside Holyhead
@@ -1522,6 +1522,7 @@ def _storm_report_rows(winters, events):
 # line). Display only: the measurement is the signed ray of 40_02.
 MAP_TRANSECT_LANDWARD_M = 200.0
 MAP_TRANSECT_SEAWARD_M = 100.0
+MAP_ZOOM_HALF_M = 250.0   # 1.14.0: half the side of 40_08's zoom panel (display only)
 
 
 def _local_to_osgb(xy, lat0, lon0):
@@ -1540,16 +1541,18 @@ def _transect_map(epoch_line, base, lat0, lon0, out_path):
     their 2006-2026 signed retreat, the clay exposure and Script 38's transect
     wells joined as a line, on the project's site layers and E/N axes."""
     from matplotlib.collections import LineCollection
-    fig, ax = plt.subplots(figsize=(8.0, 7.2), facecolor="white")
+    # 1.14.0 (Martin, review note b0088: "The individual coasts in the diff years we can't tell apart"): a second
+    # panel zooms on the stretch of fastest 2006-2026 retreat, the five coastlines in one sequential scale by year.
+    fig, (ax, axz) = plt.subplots(1, 2, figsize=(13.5, 6.6), facecolor="white", gridspec_kw={"width_ratios": [1.45, 1]})
     add_kml_features(ax, paths.DATA_DIR, include_scrapes=False)
     pts = []
-    styles = {"2006": ("0.55", "--"), "2009": ("#2ca02c", ":"), "2017": ("#1f77b4", "-"),
-              "2021": ("#9467bd", "-"), "2026": ("black", "-")}
-    for name in ("2006", "2009", "2017", "2021", "2026"):
+    # 1.14.0: panel (a) takes the same year scale as panel (b), so one colour means one year throughout (b0088).
+    _yr_names = ("2006", "2009", "2017", "2021", "2026")
+    for i_, name in enumerate(_yr_names):
         xy = _local_to_osgb(epoch_line[name], lat0, lon0)
         pts.append(xy)
-        col, ls = styles[name]
-        ax.plot(xy[:, 0], xy[:, 1], color=col, ls=ls, lw=1.4, zorder=4,
+        col = plt.get_cmap("viridis_r")(0.1 + 0.85 * i_ / (len(_yr_names) - 1))
+        ax.plot(xy[:, 0], xy[:, 1], color=col, ls="-", lw=1.6, zorder=4,
                 label=f"coastline {name}")
     S, N, ray = base["_S"], base["_N"], base["_ray"]
     ok = np.asarray(base["_ok"], dtype=bool) & np.isfinite(ray)
@@ -1598,7 +1601,30 @@ def _transect_map(epoch_line, base, lat0, lon0, out_path):
     ax.set_ylim(allp[:, 1].min() - pad, allp[:, 1].max() + pad)
     add_en_axes(ax, apply_extent=False, labelsize=9.5, label_fontsize=10.5)
     ax.legend(fontsize=9, loc="lower left", frameon=True, framealpha=0.9)
-    ax.set_title("Shore-normal transects, 2006–2026 retreat", fontsize=12)
+    ax.set_title("(a) Shore-normal transects, 2006–2026 retreat", fontsize=12)
+    # (b) the zoom: centred on the transect of largest landward retreat, MAP_ZOOM_HALF_M either side
+    k = int(np.nanargmax(np.where(ok, ray, -np.inf)))
+    cx, cy = _local_to_osgb(S[k], lat0, lon0)[0]
+    from matplotlib.patches import Rectangle
+    ax.add_patch(Rectangle((cx - MAP_ZOOM_HALF_M, cy - MAP_ZOOM_HALF_M), 2 * MAP_ZOOM_HALF_M, 2 * MAP_ZOOM_HALF_M,
+                           fill=False, ec="black", lw=1.2, ls="-", zorder=9))
+    ax.annotate("(b)", (cx - MAP_ZOOM_HALF_M, cy - MAP_ZOOM_HALF_M), xytext=(-4, -4), textcoords="offset points",
+                ha="right", va="top", fontsize=10, zorder=9)
+    lcz = LineCollection(segs, colors="0.75", linewidths=0.8, zorder=2)
+    axz.add_collection(lcz)
+    cmap = plt.get_cmap("viridis_r")
+    names = ("2006", "2009", "2017", "2021", "2026")
+    for i_, name in enumerate(names):
+        xy = _local_to_osgb(epoch_line[name], lat0, lon0)
+        axz.plot(xy[:, 0], xy[:, 1], color=cmap(0.1 + 0.85 * i_ / (len(names) - 1)), lw=2.2, zorder=4 + i_,
+                 label=f"coastline {name}")
+    axz.set_xlim(cx - MAP_ZOOM_HALF_M, cx + MAP_ZOOM_HALF_M)
+    axz.set_ylim(cy - MAP_ZOOM_HALF_M, cy + MAP_ZOOM_HALF_M)
+    axz.set_aspect("equal")
+    axz.set_xlabel("Easting (m, OSGB36)", fontsize=10.5); axz.set_ylabel("Northing (m, OSGB36)", fontsize=10.5)
+    axz.tick_params(labelsize=9)
+    axz.legend(fontsize=9, loc="best", frameon=True, framealpha=0.9)
+    axz.set_title(f"(b) The coastlines where retreat was fastest ({2 * MAP_ZOOM_HALF_M:.0f} m square)", fontsize=12)
     fig.tight_layout()
     render_figure(fig, out_path)
     plt.close(fig)

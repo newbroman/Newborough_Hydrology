@@ -131,6 +131,13 @@ wb_d_surface_median,,,0.05133014902557564,m/month,per-well median over the refer
 wb_drain_share_median,,,0.29144952308420213,,"per-well median of the annual drainage share over the reference network - the Paper M §7.1 basis, the same quantity as modelab_drainage_share_A/B_median_all; spec NRG_spec_water_balance_diagnostic_2026-11-04"
 wb_drain_share_median_sy_lo,,,0.5457793028908706,,the §7.1 share recomputed at the Stage I LOW-bound winter S_a; spec NRG_spec_water_balance_diagnostic_2026-11-04
 wb_drain_share_median_sy_hi,,,0.3419931825931451,,the §7.1 share recomputed at the Stage I HIGH-bound winter S_a; spec NRG_spec_water_balance_diagnostic_2026-11-04
+wb_et_pet_year_median_all,,,0.8791532178598808,,per-well median over the reference network of ET over PET over every month; D-362; spec NRG_spec_water_balance_diagnostic_2026-11-04
+wb_et_pet_year_p10_all,,,0.747603653110545,,10th percentile over the reference wells of the per-well ET over PET over every month; n = 66; D-362; spec NRG_spec_water_balance_diagnostic_2026-11-04
+wb_et_pet_year_p90_all,,,1.0315929047300374,,90th percentile over the reference wells of the per-well ET over PET over every month; n = 66; D-362; spec NRG_spec_water_balance_diagnostic_2026-11-04
+wb_et_pet_year_n_all,,,66.0,count,reference wells with a per-well ET over PET over every month; D-362
+wb_drain_share_p10_all,,,0.1796424833543445,,10th percentile over the reference wells of the per-well annual drainage share; n = 66; D-362; spec NRG_spec_water_balance_diagnostic_2026-11-04
+wb_drain_share_p90_all,,,0.4594484630381996,,90th percentile over the reference wells of the per-well annual drainage share; n = 66; D-362; spec NRG_spec_water_balance_diagnostic_2026-11-04
+wb_drain_share_n_all,,,66.0,count,reference wells with a per-well annual drainage share; D-362
 wb_interception_close_C4,,,0.14627681435316414,,"the interception fraction at which the booked ET + interception equals PET, by linear interpolation on the per-well median ratio; FOREST_INTERCEPTION stays at 0.24 (D4); spec NRG_spec_water_balance_diagnostic_2026-11-04"
 wb_interception_close_cap_C4,,,0.23729625255507822,,interception fraction at which the median I + ET meets the cap of the D-022 Note (2026-11-28): Penman-Monteith PET plus the November-February interception (winter wet-canopy allowance); NaN if it does not cross on the scan
 wb_atmos_loss_over_cap_at_F_C4,,,1.002525894178356,,median I + ET over the cap (Penman-Monteith PET plus the November-February interception; D-022 Note) at FOREST_INTERCEPTION = 0.24; below 1 means the forest's loss is inside the cap

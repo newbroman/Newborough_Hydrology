@@ -1,0 +1,6 @@
+well_set,n,median_TLM_NSE,median_ModelB_NSE,positive_TLM_NSE,positive_ModelB_NSE
+all,64,0.384557,0.827212,58,63
+open_dune,48,0.351242,0.838647,43,48
+forest,16,0.449186,0.725814,15,15
+main_forest,9,0.431855,0.642935,8,8
+coastal_forest,5,0.530378,0.809897,5,5

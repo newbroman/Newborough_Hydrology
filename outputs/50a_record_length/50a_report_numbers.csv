@@ -539,6 +539,42 @@ reclen_stable_n_wells_reached_B_C5,,,5.0,count,wells whose Model B beta_3 become
 reclen_stable_length_months_M_median_C5,,,80.0,months,"median stable length, Model M (tolerance 0.2); 5 of 5 wells reach it within the lengths tested (C5)"
 reclen_stable_length_in_efolds_M_median_C5,,,5.452609053359139,,"median stable length in full-record Model B mean-reversion times, Model M (tolerance 0.2); 5 of 5 wells reach it within the lengths tested (C5)"
 reclen_stable_n_wells_reached_M_C5,,,5.0,count,wells whose Model M beta_3 becomes stable within the lengths tested (C5)
+reclen_stable_length_months_A_median_open_dune,,,24.0,months,"median stable length, Model A (tolerance 0.2); 50 of 50 wells reach it within the lengths tested (open_dune)"
+reclen_stable_length_in_efolds_A_median_open_dune,,,5.747355198714279,,"median stable length in full-record Model B mean-reversion times, Model A (tolerance 0.2); 50 of 50 wells reach it within the lengths tested (open_dune)"
+reclen_stable_n_wells_reached_A_open_dune,,,50.0,count,wells whose Model A beta_3 becomes stable within the lengths tested (open_dune)
+reclen_stable_length_months_B_median_open_dune,,,60.0,months,"median stable length, Model B (tolerance 0.2); 50 of 50 wells reach it within the lengths tested (open_dune)"
+reclen_stable_length_in_efolds_B_median_open_dune,,,8.691145040753081,,"median stable length in full-record Model B mean-reversion times, Model B (tolerance 0.2); 50 of 50 wells reach it within the lengths tested (open_dune)"
+reclen_stable_n_wells_reached_B_open_dune,,,50.0,count,wells whose Model B beta_3 becomes stable within the lengths tested (open_dune)
+reclen_stable_length_months_M_median_open_dune,,,36.0,months,"median stable length, Model M (tolerance 0.2); 50 of 50 wells reach it within the lengths tested (open_dune)"
+reclen_stable_length_in_efolds_M_median_open_dune,,,6.204656647269662,,"median stable length in full-record Model B mean-reversion times, Model M (tolerance 0.2); 50 of 50 wells reach it within the lengths tested (open_dune)"
+reclen_stable_n_wells_reached_M_open_dune,,,50.0,count,wells whose Model M beta_3 becomes stable within the lengths tested (open_dune)
+reclen_stable_length_months_A_median_forest,,,100.0,months,"median stable length, Model A (tolerance 0.2); 14 of 16 wells reach it within the lengths tested (forest)"
+reclen_stable_length_in_efolds_A_median_forest,,,4.002080958031123,,"median stable length in full-record Model B mean-reversion times, Model A (tolerance 0.2); 14 of 16 wells reach it within the lengths tested (forest)"
+reclen_stable_n_wells_reached_A_forest,,,14.0,count,wells whose Model A beta_3 becomes stable within the lengths tested (forest)
+reclen_stable_length_months_B_median_forest,,,120.0,months,"median stable length, Model B (tolerance 0.2); 13 of 16 wells reach it within the lengths tested (forest)"
+reclen_stable_length_in_efolds_B_median_forest,,,5.146237394543099,,"median stable length in full-record Model B mean-reversion times, Model B (tolerance 0.2); 13 of 16 wells reach it within the lengths tested (forest)"
+reclen_stable_n_wells_reached_B_forest,,,13.0,count,wells whose Model B beta_3 becomes stable within the lengths tested (forest)
+reclen_stable_length_months_M_median_forest,,,90.0,months,"median stable length, Model M (tolerance 0.2); 14 of 16 wells reach it within the lengths tested (forest)"
+reclen_stable_length_in_efolds_M_median_forest,,,3.7303051543341716,,"median stable length in full-record Model B mean-reversion times, Model M (tolerance 0.2); 14 of 16 wells reach it within the lengths tested (forest)"
+reclen_stable_n_wells_reached_M_forest,,,14.0,count,wells whose Model M beta_3 becomes stable within the lengths tested (forest)
+reclen_stable_length_months_A_median_main_forest,,,120.0,months,"median stable length, Model A (tolerance 0.2); 7 of 9 wells reach it within the lengths tested (main_forest)"
+reclen_stable_length_in_efolds_A_median_main_forest,,,3.0148298570329564,,"median stable length in full-record Model B mean-reversion times, Model A (tolerance 0.2); 7 of 9 wells reach it within the lengths tested (main_forest)"
+reclen_stable_n_wells_reached_A_main_forest,,,7.0,count,wells whose Model A beta_3 becomes stable within the lengths tested (main_forest)
+reclen_stable_length_months_B_median_main_forest,,,144.0,months,"median stable length, Model B (tolerance 0.2); 7 of 9 wells reach it within the lengths tested (main_forest)"
+reclen_stable_length_in_efolds_B_median_main_forest,,,3.715630753942998,,"median stable length in full-record Model B mean-reversion times, Model B (tolerance 0.2); 7 of 9 wells reach it within the lengths tested (main_forest)"
+reclen_stable_n_wells_reached_B_main_forest,,,7.0,count,wells whose Model B beta_3 becomes stable within the lengths tested (main_forest)
+reclen_stable_length_months_M_median_main_forest,,,100.0,months,"median stable length, Model M (tolerance 0.2); 7 of 9 wells reach it within the lengths tested (main_forest)"
+reclen_stable_length_in_efolds_M_median_main_forest,,,2.5123582141941303,,"median stable length in full-record Model B mean-reversion times, Model M (tolerance 0.2); 7 of 9 wells reach it within the lengths tested (main_forest)"
+reclen_stable_n_wells_reached_M_main_forest,,,7.0,count,wells whose Model M beta_3 becomes stable within the lengths tested (main_forest)
+reclen_stable_length_months_A_median_coastal_forest,,,80.0,months,"median stable length, Model A (tolerance 0.2); 5 of 5 wells reach it within the lengths tested (coastal_forest)"
+reclen_stable_length_in_efolds_A_median_coastal_forest,,,5.452609053359139,,"median stable length in full-record Model B mean-reversion times, Model A (tolerance 0.2); 5 of 5 wells reach it within the lengths tested (coastal_forest)"
+reclen_stable_n_wells_reached_A_coastal_forest,,,5.0,count,wells whose Model A beta_3 becomes stable within the lengths tested (coastal_forest)
+reclen_stable_length_months_B_median_coastal_forest,,,60.0,months,"median stable length, Model B (tolerance 0.2); 5 of 5 wells reach it within the lengths tested (coastal_forest)"
+reclen_stable_length_in_efolds_B_median_coastal_forest,,,6.815761316698924,,"median stable length in full-record Model B mean-reversion times, Model B (tolerance 0.2); 5 of 5 wells reach it within the lengths tested (coastal_forest)"
+reclen_stable_n_wells_reached_B_coastal_forest,,,5.0,count,wells whose Model B beta_3 becomes stable within the lengths tested (coastal_forest)
+reclen_stable_length_months_M_median_coastal_forest,,,80.0,months,"median stable length, Model M (tolerance 0.2); 5 of 5 wells reach it within the lengths tested (coastal_forest)"
+reclen_stable_length_in_efolds_M_median_coastal_forest,,,5.452609053359139,,"median stable length in full-record Model B mean-reversion times, Model M (tolerance 0.2); 5 of 5 wells reach it within the lengths tested (coastal_forest)"
+reclen_stable_n_wells_reached_M_coastal_forest,,,5.0,count,wells whose Model M beta_3 becomes stable within the lengths tested (coastal_forest)
 reclen_ccw_nse_A_median_L24_end,,,-1.014653878225884,,"CCW 1989-96 hindcast, Model A fitted on 24 months from the end of the modern record; median over n = 6 wells"
 reclen_ccw_bias_m_A_median_L24_end,,,-0.18350988150188344,m,"CCW 1989-96 hindcast, Model A fitted on 24 months from the end of the modern record; median over n = 6 wells"
 reclen_ccw_pearson_r_A_median_L24_end,,,0.8460212652886878,,"CCW 1989-96 hindcast, Model A fitted on 24 months from the end of the modern record; median over n = 6 wells"

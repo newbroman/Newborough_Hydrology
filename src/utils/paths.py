@@ -11,7 +11,7 @@ Intermediate files (read by downstream scripts) live in OUT_DIR root.
 Final outputs (figures, tables, reports) live in per-script subfolders.
 """
 
-__version__ = "2.17.0"  # 2026-12-03 (J-40, D-362): OUT_16_REC_PER_WELL (16_water_bal_rec_per_well.csv), OUT_51_FIG_NEAREST (51_10), OUT_48_WELLSETS (48_06), OUT_08_WELLSET_NSE. Additive. Was "2.16.0"  # 2026-12-02 (J-36): DIR_56 and the Script 56 outputs. Additive. Was "2.15.0"  # 2026-11-30: OUT_25_RECHARGE_SHIFT (25_33) and OUT_25_RECHARGE_FIG (25_34). Additive. Was "2.14.0"  # 2026-11-30: OUT_55_FALL_PER_WELL (55_17) and OUT_55_FALL_FIG (55_18), Script 55 Stage L. Additive. Was "2.13.0"  # 2026-11-30: OUT_25_REF_CHECK (25_30), OUT_25_SOURCE_MODELS/_GRID/_WELLS (25_31) and OUT_25_SOURCE_FIG (25_32). Additive. Was "2.12.0"  # 2026-11-30: OUT_25_FALL_WINDOWS (25_29). Additive. Was "2.11.0"  # 2026-11-30: OUT_25_DISTANCE_BANDS_SPRING (25_17c). Additive. Was "2.10.0"  # 2026-11-30: OUT_25_FALL_* (Script 25, the 2009 fall decomposed), OUT_38_CEH21_22, OUT_40_SEA_LEVEL, OUT_40_STORM_EXCESS, OUT_09E_BASELINE, OUT_09C_BASELINE. Additive. Was "2.9.0"  # 2026-11-28: OUT_26D_TABLE (Paper 1 Table 7). Was "2.8.0"  # 2026-11-27 (D-347 (4) Note): DIR_26D and the OUT_26D_* outputs of Script 26d (spring level against summer minimum). Additive. Was "2.7.0"  # Hollingham (2026) - 2026-11-26. OUT_07_COEFF_CLUSTER_TEST (Script 07 1.10.0, D-347). Additive.
+__version__ = "2.17.0"  # 2026-12-03 (J-40, D-362): OUT_16_REC_PER_WELL (16_water_bal_rec_per_well.csv), OUT_51_FIG_NEAREST (51_10), OUT_48_WELLSETS (48_06), OUT_08_WELLSET_NSE, OUT_50_DECISION_FIG_WELLS (50_55), OUT_55_LAW_FIG_LC (55_19), OUT_55_ET_VS_PET_FIG_LC (55_20). Additive. Was "2.16.0"  # 2026-12-02 (J-36): DIR_56 and the Script 56 outputs. Additive. Was "2.15.0"  # 2026-11-30: OUT_25_RECHARGE_SHIFT (25_33) and OUT_25_RECHARGE_FIG (25_34). Additive. Was "2.14.0"  # 2026-11-30: OUT_55_FALL_PER_WELL (55_17) and OUT_55_FALL_FIG (55_18), Script 55 Stage L. Additive. Was "2.13.0"  # 2026-11-30: OUT_25_REF_CHECK (25_30), OUT_25_SOURCE_MODELS/_GRID/_WELLS (25_31) and OUT_25_SOURCE_FIG (25_32). Additive. Was "2.12.0"  # 2026-11-30: OUT_25_FALL_WINDOWS (25_29). Additive. Was "2.11.0"  # 2026-11-30: OUT_25_DISTANCE_BANDS_SPRING (25_17c). Additive. Was "2.10.0"  # 2026-11-30: OUT_25_FALL_* (Script 25, the 2009 fall decomposed), OUT_38_CEH21_22, OUT_40_SEA_LEVEL, OUT_40_STORM_EXCESS, OUT_09E_BASELINE, OUT_09C_BASELINE. Additive. Was "2.9.0"  # 2026-11-28: OUT_26D_TABLE (Paper 1 Table 7). Was "2.8.0"  # 2026-11-27 (D-347 (4) Note): DIR_26D and the OUT_26D_* outputs of Script 26d (spring level against summer minimum). Additive. Was "2.7.0"  # Hollingham (2026) - 2026-11-26. OUT_07_COEFF_CLUSTER_TEST (Script 07 1.10.0, D-347). Additive.
 # 2.6.0  # Hollingham (2026) - 2026-11-26. OUT_10A_CTRL_STEP_2014 (Script 10a 1.28.0). Additive.
 # 2.5.0  # Hollingham (2026) - 2026-11-25 (latest). DATA_TIDES_BARMOUTH and DATA_WAVES_ERA5 (Script 40
 #   1.11.0). Additive.
@@ -1571,6 +1571,7 @@ OUT_50_TRANSFER_RULE = DIR_50C / "50_52_transfer_rule.csv"          # T-173b, 20
 # pair: the candidate predictors (mean-depth difference, record correlation, distance, the
 # coefficient differences) against the measured change in NSE; plus banded summary rows.
 OUT_50_TRANSFER_FIG  = DIR_50C / "50_53_transfer_rule.png"          # T-173b: the same, drawn
+OUT_50_DECISION_FIG_WELLS = DIR_50C / "50_55_decision_tree_wells.png"   # D-362: Paper M Figure 5, no cluster
 OUT_50_DECISION_FIG  = DIR_50C / "50_54_decision_tree.png"          # J-25: what the model lets you predict (Paper M 4.6, Figure 7)
 OUT_50_DATUM_FIG      = DIR_50B / "50_09_datum_against_the_drier_past.png"
 OUT_50_RANWELL_DATUM  = DIR_50B / "50_10_ranwell_hindcast_by_datum.csv"   # E9, D-229
@@ -1874,6 +1875,8 @@ OUT_55_SURPLUS_FIG        = DIR_55 / "55_01_surplus_vs_dh.png"
 OUT_55_LAW_PER_WELL       = DIR_55 / "55_02_drainage_law_per_well.csv"     # B: line and threshold, per well
 OUT_55_LAW_BY_CLUSTER     = DIR_55 / "55_03_drainage_law_by_cluster.csv"
 OUT_55_LAW_FIG            = DIR_55 / "55_02_drainage_law.png"
+OUT_55_LAW_FIG_LC         = DIR_55 / "55_19_drainage_law_landcover.png"   # D-362: Paper M Figure 6
+OUT_55_ET_VS_PET_FIG_LC   = DIR_55 / "55_20_et_vs_pet_landcover.png"      # D-362: Paper M Figure 7
 OUT_55_WATER_BALANCE      = DIR_55 / "55_04_water_balance.csv"             # C: annual balance from the fitted law
 OUT_55_WINTER_LAW_ET      = DIR_55 / "55_05_winter_law_et.csv"             # D: winter law, ET backed out
 OUT_55_ET_MONTHLY         = DIR_55 / "55_06_et_monthly.csv"

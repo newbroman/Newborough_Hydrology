@@ -1053,8 +1053,8 @@
    }
   },
   "50c_transfer.py": {
-   "recorded": "2026-12-03T06:46:51Z",
-   "sig": "22a6c0d4df0252da",
+   "recorded": "2026-12-03T08:47:32Z",
+   "sig": "1ad820073ef419b7",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",
     "utils/cluster_series.py": "30124698716afc6d",
@@ -1155,8 +1155,8 @@
    }
   },
   "55_water_balance_drainage.py": {
-   "recorded": "2026-12-03T06:48:25Z",
-   "sig": "906d6ff39f550f58",
+   "recorded": "2026-12-03T08:46:17Z",
+   "sig": "2f4f7847982f3e72",
    "utils": {
     "utils/cluster_series.py": "96c7d0458d95f4f7",
     "utils/config.py": "17686d6e03ecda68",
@@ -1168,7 +1168,8 @@
     "utils/paths.py": "8d4a119bcd28e175",
     "utils/pet_alternatives.py": "76e73039bd75fd49",
     "utils/render_utils.py": "e4dcd94759c58330",
-    "utils/report_numbers_utils.py": "065755c28d02b79e"
+    "utils/report_numbers_utils.py": "065755c28d02b79e",
+    "utils/well_sets.py": "b81191745fce5e19"
    }
   },
   "56_forest_warren_divergence.py": {

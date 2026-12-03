@@ -8,7 +8,7 @@ utils/reclen_common.py.
 """
 from __future__ import annotations
 
-__version__ = "1.2.0"  # 2026-11-27 (D-349 (1), A3, D-348 leftovers): every fit states its window; the levels come cut at RECORD_FIT_START (reclen_common 1.1.0) and E12's centroid series is cut the same way, so the reverse split scores 2010-17 and E12's shift covers the months the fit saw (N7); T-173's centroids are medians over cluster-level wells (every well still a target), its per-cluster medians over cluster-level wells and its open-dune/forest medians without edge wells (D-349 (8)). Was "1.1.0"  # 2026-11-27 (D-348): E12b placement centroids from cluster-level members (every well still placed); diagram names C3o and C3f. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
+__version__ = "1.3.0"  # 2026-12-03 (J-40, D-362): plot_decision_tree_wells() - Paper M Figure 5 without clusters: own coefficients (full record, 24 months) against a nearest neighbour's (the open-dune transfer test, marked by the same tolerances, TRANSFER_R2_TOL and TRANSFER_BIAS_TOL_M); the main forest named as a set, not as C4. 50_55_decision_tree_wells.png; 50_54 is unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3, D-348 leftovers): every fit states its window; the levels come cut at RECORD_FIT_START (reclen_common 1.1.0) and E12's centroid series is cut the same way, so the reverse split scores 2010-17 and E12's shift covers the months the fit saw (N7); T-173's centroids are medians over cluster-level wells (every well still a target), its per-cluster medians over cluster-level wells and its open-dune/forest medians without edge wells (D-349 (8)). Was "1.1.0"  # 2026-11-27 (D-348): E12b placement centroids from cluster-level members (every well still placed); diagram names C3o and C3f. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
 
 import argparse
 import importlib.util
@@ -30,7 +30,7 @@ from utils.paths import (                                     # noqa: E402
     OUT_03_PER_WELL_WINDOW_SENS, OUT_48_MODEL_AB, OUT_39_PER_WELL,
     OUT_03_MODEL_B_PERSISTENCE, OUT_19_SCENARIO_PERWELL_MODEL_A, INT_LOCATIONS, OUT_15_DDP_PER_WELL,
     OUT_50_CCW_DATUM, OUT_50_SPLIT_DATUM, OUT_50_SPLIT_SERIES, OUT_50_SPLIT_FIG,
-    OUT_50_NEIGHBOUR, OUT_50_NEIGHBOUR_FIG, OUT_50_TRANSFER_RULE, OUT_50_TRANSFER_FIG, OUT_50_DECISION_FIG,
+    OUT_50_NEIGHBOUR, OUT_50_NEIGHBOUR_FIG, OUT_50_TRANSFER_RULE, OUT_50_TRANSFER_FIG, OUT_50_DECISION_FIG, OUT_50_DECISION_FIG_WELLS,
     OUT_50_PROJ_DATUM, OUT_50_DATUM_FIG,
     OUT_50_RANWELL_DATUM, OUT_44_METRICS, RANWELL_LEVELS,
     OUT_50_TWO_STORE, OUT_50_TWO_STORE_WELL, OUT_50_TWO_STORE_FIG, INT_REGIONAL_AVG,
@@ -1066,6 +1066,88 @@ def plot_decision_tree() -> None:
     plt.close(fig)
 
 
+def plot_decision_tree_wells() -> None:
+    """1.3.0 (D-362): Paper M Section 4.6 as a tree with no cluster. The choices are the well's own coefficients (full
+    record or RECLEN_MIN_FIT_MONTHS) or its nearest neighbour's (the transfer test of this step, open dune). Values are
+    read back from the report numbers as in plot_decision_tree(); the neighbour leaf is marked by the transfer test's
+    own tolerances (r2 within TRANSFER_R2_TOL, median absolute bias within TRANSFER_BIAS_TOL_M of the well's own)."""
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import FancyBboxPatch
+    def table(path):
+        t = pd.read_csv(path)
+        return dict(zip(t["Parameter"].astype(str), pd.to_numeric(t["Value"], errors="coerce")))
+    r50 = {**table(paths.OUT_50A_REPORT_NUMBERS), **table(paths.OUT_50B_REPORT_NUMBERS),
+           **table(OUT_50C_REPORT_NUMBERS)}
+    r48 = table(paths.OUT_48_REPORT_NUMBERS)
+    L = f"L{RECLEN_MIN_FIT_MONTHS}"
+    def v(key, src=r50):
+        x = src.get(key, np.nan)
+        return float(x) if np.isfinite(x) else np.nan
+    def nse(x):
+        return "—" if not np.isfinite(x) else f"NSE {x:.2f}"
+    def high(x, basis):
+        return "—" if not np.isfinite(x) else f"{abs(x):.2f} m too high\n{basis}"
+    def lvl(x):
+        return None if not np.isfinite(x) else bool(abs(x) <= BASIS_TOL_BIAS_M)
+    r2n, r2o = v("transfer_B_median_r2_neighbour_open_dune"), v("transfer_B_median_r2_own_open_dune")
+    bn, bo = v("transfer_B_median_abs_bias_m_neighbour_open_dune"), v("transfer_B_median_abs_bias_m_own_open_dune")
+    holds = None if not (np.isfinite(r2n) and np.isfinite(bn)) else bool(
+        (r2o - r2n) <= TRANSFER_R2_TOL and (bn - bo) <= TRANSFER_BIAS_TOL_M)
+    ROWS = ("the coming years", "another climate's seasons", "a lasting drier shift")
+    leaves = [
+        ("Own coefficients,\nfull record",
+         [(nse(v("modelab_nse_fwd_B_median_all", r48)), None),
+          (nse(v("ranwell_nse_median_model_b")), None),
+          (high(v("reclen_ccw_bias_m_B_median_L100_start"), "(100-month fits)"), lvl(v("reclen_ccw_bias_m_B_median_L100_start")))]),
+        (f"Own coefficients,\n{RECLEN_MIN_FIT_MONTHS} months",
+         [(nse(v(f"reclen_nse_fwd_B_median_{L}_all")), None),
+          ("not tested", None),
+          (high(v("reclen_ccw_bias_m_B_median_L36_start"), "(36-month fits)"), lvl(v("reclen_ccw_bias_m_B_median_L36_start")))]),
+        ("Neighbour's coefficients,\nopen dune",
+         [(f"r² {r2n:.2f} (own {r2o:.2f})\n|bias| {bn:.2f} m (own {bo:.2f})", holds),
+          ("not tested", None),
+          ("not tested", None)]),
+    ]
+    INK, OK, NO, MUTED = "#1b1b1b", "#1a7f37", "#b42318", "#6b7280"
+    fig, ax = plt.subplots(figsize=(7.5, 6.0), dpi=160)
+    ax.set_xlim(0, 100); ax.set_ylim(2, 98); ax.axis("off")
+    def box(x, y, w, h, text, fc="#f4f6f8", ec="#9aa4ae", fs=8, weight="normal", color=INK):
+        ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.6,rounding_size=1.2",
+                                    fc=fc, ec=ec, lw=0.8))
+        ax.text(x, y, text, ha="center", va="center", fontsize=fs, weight=weight, color=color)
+    def arrow(x0, y0, x1, y1, color=MUTED):
+        ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
+                    arrowprops=dict(arrowstyle="-|>", color=color, lw=0.8, shrinkA=0, shrinkB=0))
+    box(45, 93, 30, 6, "A well's record\n(open dune and coastal forest)", weight="bold")
+    box(85, 93, 20, 6, "Main forest:\nstop", fc="#fdecea", ec=NO, color=NO, weight="bold")
+    ax.text(85, 87.5, "drainage not identified;\nforecast fails (Section 5.2)", ha="center", va="top", fontsize=6.5, color=NO)
+    arrow(61, 93, 74.5, 93, NO)
+    box(28, 78, 30, 5.5, "Use the well's own coefficients")
+    box(72, 78, 30, 5.5, "Use a neighbour's coefficients")
+    arrow(38, 89.8, 30, 81); arrow(52, 89.8, 70, 81)
+    xs = [16, 40, 72]
+    for x, (head, rows) in zip(xs, leaves):
+        arrow(28 if x < 50 else 72, 75.2, x, 66.5)
+        box(x, 63, 21, 6.5, head, fc="#ffffff", weight="bold", fs=7.2)
+        for k, (txt, ok) in enumerate(rows):
+            y = 52 - 15 * k
+            fc, ec, col = ("#f4f6f8", "#c4cbd2", INK) if ok is None else (("#e7f5ec", OK, INK) if ok else ("#fdecea", NO, INK))
+            box(x, y, 21, 8.5, txt, fc=fc, ec=ec, color=col, fs=7.2)
+            if ok is not None:
+                ax.text(x + 9.6, y + 3.0, "✓" if ok else "✗", ha="right", va="center", fontsize=9,
+                        color=OK if ok else NO, weight="bold")
+    for k, name in enumerate(ROWS):
+        ax.text(0.5, 52 - 15 * k + 6.4, name, ha="left", va="center", fontsize=7, color=MUTED, style="italic")
+    ax.text(50, 9, f"✓ / ✗: the neighbour test against each well's own coefficients, on a rule fixed before the run\n"
+                   f"(r² within {TRANSFER_R2_TOL:g}; median absolute bias within {TRANSFER_BIAS_TOL_M:g} m). Own-coefficient "
+                   f"drier-shift rows are marked\nagainst a level tolerance of {BASIS_TOL_BIAS_M:g} m; unmarked rows are the reference. "
+                   "Model B throughout;\nmedians over the reference wells.",
+            ha="center", va="center", fontsize=6.3, color=MUTED)
+    fig.suptitle("What the model lets you predict", fontsize=10, weight="bold", y=0.985)
+    render_figure(fig, OUT_50_DECISION_FIG_WELLS)
+    plt.close(fig)
+
+
 # ──────────────────────────────────────────────────────────────────────────────
 # E18: does a calibration fitted on the modern record transfer? (1.21.0, T-130, D-290)
 # ──────────────────────────────────────────────────────────────────────────────
@@ -1287,6 +1369,7 @@ def main(no_fig: bool = False) -> int:
     rr.save(OUT_50C_REPORT_NUMBERS); saved(f"{OUT_50C_REPORT_NUMBERS.name} ({len(rr.rows)} rows)")
     if not no_fig:
         plot_decision_tree()                   # J-25: reads the report numbers saved by 50a, 50b and this step
+        plot_decision_tree_wells()             # 1.3.0 (D-362): Paper M Figure 5 without clusters
     done("50c")
     return 0
 

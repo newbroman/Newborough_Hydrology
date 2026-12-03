@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T07:23:09",
+ "generated": "2026-12-03T08:47:32",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -1634,6 +1634,7 @@
     "outputs/50c_transfer/50_52_transfer_rule.csv": "f72faeb1a5939d940f91a6864e683686c93044922aa18300c779813a0704d33a",
     "outputs/50c_transfer/50_53_transfer_rule.png": "a540dc93c8d2d3340e6b0d48af1bb5c13942667176dc319151c7d88b734592d4",
     "outputs/50c_transfer/50_54_decision_tree.png": "5283f7a75d6da2016ea1caf31b8b2da1641bf5ca4b27b240e16d8dddf8089240",
+    "outputs/50c_transfer/50_55_decision_tree_wells.png": "176ce9aed931c7a204f07c06fc1c338118de003016c995128a1143f5e974197d",
     "outputs/50c_transfer/50c_report_numbers.csv": "7685dc94e6bd18b5829cd470e1fa4c1f1468ffdb13b4c8e349d02b2815282c72"
    },
    "fallbacks": [],
@@ -1643,9 +1644,9 @@
     "outputs/50b_datum_bases/50b_report_numbers.csv": "45c5a8b3ca8c7e17ac2c1c95477a81248a99f2da471e294254b5be004b15ede9"
    },
    "inputs_unresolved": [],
-   "seconds": 35.3,
-   "started": "2026-12-03T06:46:16",
-   "version": "1.2.0"
+   "seconds": 34.3,
+   "started": "2026-12-03T08:46:58",
+   "version": "1.3.0"
   },
   "50d_two_stores.py": {
    "emitted": {
@@ -1801,6 +1802,8 @@
     "outputs/55_water_balance_drainage/55_16_lateral_inflow_tests.csv": "2e7318b00ccaf50d356dec571bbc0f1cc52d85280cda83bcc974ececf607fdfd",
     "outputs/55_water_balance_drainage/55_17_fall_water_balance.csv": "85e0c66a635ed529b587bacef609676d511fe2cf397d791e45c91f99f1c2dc48",
     "outputs/55_water_balance_drainage/55_18_fall_water_balance_map.png": "08d5ad2961a6f5eec82e7cb15f30e5da9a9e078c428e9583834a3dff3b9c6e78",
+    "outputs/55_water_balance_drainage/55_19_drainage_law_landcover.png": "188748a25b64ce6b40279bea0650b47b6c2b917ac39f88185237b591dc5a23ed",
+    "outputs/55_water_balance_drainage/55_20_et_vs_pet_landcover.png": "7eecf9694b8c8e1d35d4a7b5e74671c6c378fb44a4b910a49f744584967460cc",
     "outputs/55_water_balance_drainage/55_report_numbers.csv": "00dc43d1628e88a7abb33db09691a971b534baff219f8ed572c7f45eb3d8ad2c"
    },
    "fallbacks": [],
@@ -1816,9 +1819,9 @@
     "outputs/48_pastas_crosscheck/48_04_model_a_b_diagnostics.csv": "d91735fe05a255b4e3ff3e769c47243eb623c7c23da65832ce1167b6badc4381"
    },
    "inputs_unresolved": [],
-   "seconds": 22.2,
-   "started": "2026-12-03T06:48:03",
-   "version": "1.10.0"
+   "seconds": 22.7,
+   "started": "2026-12-03T08:45:54",
+   "version": "1.11.0"
   },
   "56_forest_warren_divergence.py": {
    "emitted": {

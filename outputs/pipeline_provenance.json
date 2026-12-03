@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T09:06:16",
+ "generated": "2026-12-03T09:49:13",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -873,10 +873,11 @@
     "outputs/25_coastal_gradient/25_31_drawdown_source_models.csv": "6d53f82cdb955e44d4c92ad361059cb57924603864dcfea5c94f778fb6eb68b7",
     "outputs/25_coastal_gradient/25_31b_drawdown_source_grid.csv": "c0e903ded4fc5b0a5bea788689846373f34f6b4cf96e361ef61ed1141178472c",
     "outputs/25_coastal_gradient/25_31c_drawdown_source_wells.csv": "48b5e24496555d6ab66034c70ec6aeea60886929ff237764127afcdf9e7a14a0",
-    "outputs/25_coastal_gradient/25_32_drawdown_source.png": "288e42c2c5b0e50478560e39b6e2fc3ed0d54bd5106cba91c5c4b7283d7f5e75",
+    "outputs/25_coastal_gradient/25_32_drawdown_source.png": "2503e22116e2a3319c3fe505d373acf310ec19a4c98fddbf30d5e540dba1d43d",
     "outputs/25_coastal_gradient/25_33_recharge_shift.csv": "57b8fe64062e72d571eb42a93d07b84ab538648080037e04b506678dda5beff1",
     "outputs/25_coastal_gradient/25_34_recharge_shift.png": "a04e8f987181096f191cb41c48369e2b96f7f479b7034c80134d766204b8ca7f",
-    "outputs/25_coastal_gradient/25_report_numbers.csv": "339baca311274a277b93ed96f26cbc917e957e72aeb7bf6a75a8909e59a285af"
+    "outputs/25_coastal_gradient/25_35_distance_bands.png": "bf3f2b80111386718d618b709bad14a07a1fc8fc1b838fdb82adadc32588b717",
+    "outputs/25_coastal_gradient/25_report_numbers.csv": "9693bd2752199efafff488d3547fab2776710351c43900f3b2b9e7db4b06478e"
    },
    "fallbacks": [],
    "inputs": {
@@ -899,9 +900,9 @@
    "inputs_unresolved": [
     "2015.kml"
    ],
-   "seconds": 377.9,
-   "started": "2026-12-02T23:59:49",
-   "version": "1.51.0"
+   "seconds": 406.6,
+   "started": "2026-12-03T09:42:11",
+   "version": "1.52.0"
   },
   "26_van_willegen_msl.py": {
    "emitted": {
@@ -1179,8 +1180,8 @@
     "outputs/06_pear_membership_audit_sitewide.csv": "8c1be099f2396c2c13304423e4b08c3f2d1a147808cb5c79cad19e25a6718602"
    },
    "inputs_unresolved": [],
-   "seconds": 50.8,
-   "started": "2026-12-03T06:42:43",
+   "seconds": 52.0,
+   "started": "2026-12-03T09:39:55",
    "version": "1.10.0"
   },
   "34_window_sensitivity.py": {
@@ -1306,8 +1307,8 @@
     "outputs/25_coastal_gradient/25_01_panel_fit_parameters.csv": "6ca78b38e10ca03b09a285eab798d24e20f9af47f71b4c16cbf26644e8bb0a14"
    },
    "inputs_unresolved": [],
-   "seconds": 6.5,
-   "started": "2026-12-03T00:14:23",
+   "seconds": 7.2,
+   "started": "2026-12-03T09:40:50",
    "version": "1.9.0"
   },
   "39_ccw_hindcast.py": {
@@ -1347,7 +1348,7 @@
     "outputs/40_shoreline_retreat/40_05_dtm_profile.csv": "9dda55cc6b820082697c55b7f179c0ae59c40e835daec72c24fea225aac1b95e",
     "outputs/40_shoreline_retreat/40_06_coastal_sensitivity.csv": "76bdb4490e65da922f74ae9db0f8e49862b09561b945607a9a0ab52ab68e5738",
     "outputs/40_shoreline_retreat/40_07_storm_pair.csv": "8993a91472500d395d176029d95ec0096c0d744f0143f657880375dd4ee23c37",
-    "outputs/40_shoreline_retreat/40_08_transect_map.png": "a4db39a9607ade39d35e89fa41f2acbfa011fe1196359eb5475748069441fc47",
+    "outputs/40_shoreline_retreat/40_08_transect_map.png": "211db92249cc4078b5337a51e3c187de0fc56be676718c51569016a69373a2f4",
     "outputs/40_shoreline_retreat/40_09_storm_winters.csv": "db900a955313809867ed8530c2e61a181ce05f31c5ac86a6285f458c7f6806e8",
     "outputs/40_shoreline_retreat/40_10_storm_events.csv": "ee147ed83ac6fda16d55f84ed45eeae3f99d7bdcf4d1ca5cfab49ea005a18c69",
     "outputs/40_shoreline_retreat/40_11_storm_winters.png": "ccf94ac8e1f231e4591b0cbb137ab1922881bd98ba8fd93768290a55a85290b5",
@@ -1382,9 +1383,9 @@
    "inputs_unresolved": [
     "era5_waves_frontage_hourly.csv"
    ],
-   "seconds": 10.5,
-   "started": "2026-12-03T00:14:52",
-   "version": "1.13.0"
+   "seconds": 11.4,
+   "started": "2026-12-03T09:49:02",
+   "version": "1.14.0"
   },
   "41_canopy_cover.py": {
    "emitted": {},

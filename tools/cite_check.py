@@ -45,7 +45,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.49.0"  # 2026-11-29 (numbers pass, Martin: "every number should be a field and traceable"). CONSTANT_SOURCES
+__version__ = "1.49.1"  # 2026-12-03 (J-48, D-350): 09b_02 also yields baci_db3, baci_db3_se and baci_db3_model_a, 25_10 composition_gap_mm_yr, and 03_05 beta_1_frac_positive, so the Methods Supplement quotes the uphill beta_3 shifts in units with their errors, never as percentages. Was "1.49.0"  # 2026-11-29 (numbers pass, Martin: "every number should be a field and traceable"). CONSTANT_SOURCES
 #   gains src/utils/document_register.py; a module-level dict, list or tuple of numbers in a constant source registers
 #   each member (NAME["k"][i], NAME[i]; dict(k=v) too) through ast, not a regex; and EXTRA_VALUE_TABLES gains the
 #   columns the wave-1 reading pass bound and nothing held (block "numbers pass 2026-11-29"). Was "1.48.0"  # 2026-11-27 (D-349 B2): 09d/09b columns Delta_storage_sustained_mm / _summer_mm (were Delta_vol_mm_per_month / _summer_). Was "1.47.0"  # Hollingham (2026) — 2026-11-25 (D-343, changelog 2026-11-25f). 14_summer_trend_stats robust_start and
@@ -1051,8 +1051,10 @@ EXTRA_VALUE_TABLES = [
     # Script 09b's uphill propagation shifts, per well and per centroid (T-84, 2026-09-26).
     ("outputs/09_scraping_intervention/09b_01_individual_well_baci.csv", "well",
      ["baci_db3_pct"]),
+    # 1.49.1 (J-48): the MS's "beta_1 frac positive" was bound to Script 32's n_sig_ar, which printed 1.000 by coincidence.
+    ("outputs/03_state_space_model/03_05_bootstrap_ci.csv", "Cluster_Label", ["beta_1_frac_positive"]),
     ("outputs/09_scraping_intervention/09b_02_centroid_summaries.csv", "group",
-     ["baci_db3_pct", "baci_db3_pct_model_a"]),
+     ["baci_db3_pct", "baci_db3_pct_model_a", "baci_db3", "baci_db3_se", "baci_db3_model_a"]),  # 1.49.1: units (D-350)
     # Script 26's vegetation-prediction summary: the Figure 48 caption quotes each
     # metric's Pearson r and the sample size (T-84, 2026-09-27).
     ("outputs/26_van_willegen_msl/26_ebf_prediction_summary.csv", "metric",
@@ -1067,7 +1069,8 @@ EXTRA_VALUE_TABLES = [
     ("outputs/25_coastal_gradient/25_15_covariate_specification_range.csv", ("spec", "covariate"),
      ["delta_0_mm_yr", "L_m", "c_mm_yr"]),
     ("outputs/25_coastal_gradient/25_10_record_length_composition.csv", "cluster_label",
-     ["n_years_min", "n_years_median", "n_years_max", "mean_slope_long_mm_yr", "mean_slope_short_mm_yr"]),
+     ["n_years_min", "n_years_median", "n_years_max", "mean_slope_long_mm_yr", "mean_slope_short_mm_yr",
+      "composition_gap_mm_yr"]),  # 1.49.1: the MS quotes C2's composition gap (J-48)
     ("outputs/26_van_willegen_msl/26_ewi_msl5_comparison.csv", "well",
      ["EWI_m_bg", "MSL5_obs_m_bg", "MSL5_pred_m_bg", "residual_mm"]),
     ("outputs/22_residual_lag_analysis/22_05_ssm_residual_autocorrelation.csv", "Well",

@@ -1,4 +1,5 @@
 <title>NRG Coordinator</title>
+<meta name="nrg-coordinator-shell" content="2.0.0">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
@@ -45,7 +46,7 @@ textarea{font:inherit;font-size:16px;width:100%;min-height:64px;margin-top:10px;
 .list{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid var(--line)}
 .list li{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
 .jid{font-weight:800;white-space:nowrap}
-.state{font-size:13px;color:var(--mute)}
+.state{display:block;font-size:13px;color:var(--mute)}
 a{color:var(--emk)}
 .empty{color:var(--mute);padding:10px 0}
 .locks{font-size:14px;color:var(--mute);margin-top:6px}
@@ -55,6 +56,33 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 .log li{padding:6px 0;border-bottom:1px solid var(--line)}
 .banner{background:var(--pink);padding:10px 14px;border-radius:4px;margin-top:12px}
 .note{font-size:13px;color:var(--mute);margin-top:22px}
+/* 2.0.0 (J-45): HQ's panels, folded in below "Needs you". Collapsed by default; the page is read on a phone. */
+.panels{margin-top:18px;display:grid;gap:8px}
+.panel{border:1px solid var(--line);border-radius:6px;background:var(--card);margin:0}
+.panel>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;min-height:44px;font-weight:600}
+.panel>summary::-webkit-details-marker{display:none}
+.panel>summary::before{content:"\25B8";color:var(--mute);margin-right:6px;transition:transform .15s}
+.panel[open]>summary::before{transform:rotate(90deg)}
+.panel>summary .pt{flex:1}
+.panel>summary .pc{font-weight:400;font-size:13px;color:var(--mute);text-align:right}
+.panel>summary .pc.red{color:#c0392b;font-weight:600}
+.pbody{padding:0 14px 14px;font-size:15px;overflow-wrap:anywhere}
+.pbody h3{font-size:15px;margin:12px 0 4px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{padding:7px 0;border-bottom:1px solid var(--line)}
+.rows li:last-child{border-bottom:0}
+.m{color:var(--mute);font-size:13px;display:block}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+.tag{display:inline-block;font-size:12px;padding:0 7px;border-radius:99px;border:1px solid var(--line);margin-left:4px;white-space:nowrap}
+.tag.red{background:#c0392b;border-color:#c0392b;color:#fff}
+.tag.amb{background:var(--pink)}
+.tag.ok{background:var(--em);border-color:var(--em);color:#fff}
+.cond{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;font-size:13px;margin-top:4px}
+.cond .y{color:var(--emk);font-weight:600}.cond .n{color:#c0392b;font-weight:600}
+pre.prompt{white-space:pre-wrap;font-size:12px;background:var(--bg);border:1px solid var(--line);padding:8px;border-radius:4px;max-height:260px;overflow:auto}
+.copy{font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border-radius:4px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.sub2{font-size:13px;color:var(--mute);margin:2px 0 8px}
+details.inner{margin-top:6px}details.inner>summary{font-weight:400;font-size:14px;color:var(--mute);min-height:32px}
 </style>
 
 <div class="band">
@@ -64,11 +92,23 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
   </header>
   <div class="banner" id="banner" hidden></div>
   <div class="grid">
+    <div class="leftcol">
     <section class="needs" aria-labelledby="needsH">
       <h2 id="needsH"><span>Needs you</span><span class="stamp" id="needsN"></span></h2>
       <div id="needs"><div class="empty">Nothing waiting on you.</div></div>
       <details id="answeredBox" hidden><summary id="answeredSum">Answered</summary><ul class="log" id="answered"></ul></details>
     </section>
+    <div class="panels" id="panels" aria-label="The state of the project">
+      <div class="stamp" id="hqStamp">HQ pass: waiting for its first write.</div>
+      <details class="panel" data-p="board"><summary><span class="pt">Who holds what</span><span class="pc" id="pc-board"></span></summary><div class="pbody" id="p-board"><div class="empty">Not loaded.</div></div></details>
+      <details class="panel" data-p="queue"><summary><span class="pt">Queue</span><span class="pc" id="pc-queue"></span></summary><div class="pbody" id="p-queue"><div class="empty">Not loaded.</div></div></details>
+      <details class="panel" data-p="gate"><summary><span class="pt">Gates</span><span class="pc" id="pc-gate"></span></summary><div class="pbody" id="p-gate"><div class="empty">Not loaded.</div></div></details>
+      <details class="panel" data-p="owed"><summary><span class="pt">Owed</span><span class="pc" id="pc-owed"></span></summary><div class="pbody" id="p-owed"><div class="empty">Not loaded.</div></div></details>
+      <details class="panel" data-p="tasks"><summary><span class="pt">Tasks</span><span class="pc" id="pc-tasks"></span></summary><div class="pbody" id="p-tasks"><div class="empty">Not loaded.</div></div></details>
+      <details class="panel" data-p="findings"><summary><span class="pt">Findings</span><span class="pc" id="pc-findings"></span></summary><div class="pbody" id="p-findings"><div class="empty">Not loaded.</div></div></details>
+      <details class="panel" data-p="dates"><summary><span class="pt">Dates</span><span class="pc" id="pc-dates"></span></summary><div class="pbody" id="p-dates"><div class="empty">Not loaded.</div></div></details>
+    </div>
+    </div>
     <section>
       <h2>Active</h2><ul class="list" id="active"></ul>
       <h2>Queued</h2><ul class="list" id="queued"></ul>
@@ -122,8 +162,11 @@ function renderNeeds() {
 }
 
 function jobRow(j) {
-  const link = safeUrl(j.link);
-  return `<li><span class="jid">${esc(j.id)}</span><span>${esc(j.title)}<span class="state">${esc(j.detail || '')}${link ? ` · <a href="${esc(link)}">open chat</a>` : ''}</span></span></li>`;
+  /* 2.0.0 (J-45): one jobs/<J-n> shape. The coordinator's title, detail and link win; the HQ pass's queueTitle,
+     waitsOn and chatLink fill in where it has written nothing. */
+  const link = safeUrl(j.link || j.chatLink);
+  const detail = j.detail || ((j.waitsOn || []).length ? 'Waits on ' + j.waitsOn.join('; ') : '');
+  return `<li><span class="jid">${esc(j.id)}</span><span>${esc(j.title || j.queueTitle || '')}<span class="state">${esc(detail)}${link ? ` · <a href="${esc(link)}">open chat</a>` : ''}</span></span></li>`;
 }
 function renderJobs() {
   const by = s => JOBS.filter(j => j.state === s);
@@ -141,6 +184,150 @@ function renderTally() {
   const n = ITEMS.filter(i => i.status !== 'closed' && !ANS[i.id]).length;
   $('#tally').innerHTML = `<span><b>${n}</b>need you</span><span><b>${JOBS.filter(j => j.state === 'active').length}</b>active</span><span><b>${JOBS.filter(j => j.state === 'queued' || j.state === 'held').length}</b>queued</span>`;
 }
+
+/* ── 2.0.0 (J-45): HQ's panels, from the same store. hq_snapshot writes them (HQ_DAILY_PASS.md step 7). ── */
+let SNAP = {}, OWED = {}, BOARD = {}, TASKS = {}, CHATS = [], FIND = [], GATES = [], DATES = [];
+const pc = (id, t, red) => { const e = $('#pc-' + id); e.textContent = t; e.className = 'pc' + (red ? ' red' : ''); };
+const fill = (id, h) => { $('#p-' + id).innerHTML = h; };
+const tag = (t, c) => `<span class="tag ${c || ''}">${esc(t)}</span>`;
+const jobTitle = j => j.title || j.queueTitle || '';
+
+function renderSnap() {
+  const s = SNAP || {};
+  let t = s.generated ? 'HQ pass ' + when(s.generated) + (s.mode ? ' (' + esc(s.mode) + ')' : '') : 'HQ pass: waiting for its first write.';
+  if (s.store === 'ABSENT') t += ' — it could not read the private repository, so claims and queue are UNKNOWN, not free.';
+  $('#hqStamp').innerHTML = t + (s.digest ? '<br>' + esc(s.digest) : '');
+}
+
+/* who holds what: the claims, the repositories, and the chats with their links */
+function renderBoard() {
+  const b = BOARD || {};
+  const cl = b.claims || {};
+  const held = Object.entries(cl).filter(([, v]) => v && v !== 'UNKNOWN');
+  const unk = Object.keys(cl).filter(k => cl[k] === 'UNKNOWN');
+  const free = Object.keys(cl).filter(k => !cl[k]);
+  const live = CHATS.filter(c => c.status !== 'done');
+  pc('board', b.claims ? held.length + ' held · ' + live.length + ' chat' + (live.length === 1 ? '' : 's') + ' open' : '', unk.length > 0);
+  if (!b.claims && !CHATS.length) { fill('board', '<div class="empty">No board snapshot yet.</div>'); return; }
+  let h = '<h3>Claims</h3><ul class="rows">' + (held.length ? held.map(([k, v]) => {
+    const st = (b.stale || {})[k] || {};
+    return `<li><span class="mono">${esc(k)}</span> ${esc(v.chat || '')}${st.flag ? tag(st.flag, st.flag === 'ABANDONED' ? 'red' : 'amb') : ''}<span class="m">${esc(v.note || '')}${v.touched || v.since ? ' · ' + when(v.touched || v.since) : ''}</span></li>`;
+  }).join('') : '<li class="empty">No claim is held.</li>') + '</ul>';
+  if (unk.length) h += `<p class="m">UNKNOWN (no private store): ${esc(unk.join(', '))}</p>`;
+  if (free.length) h += `<p class="m">Free: ${esc(free.join(', '))}</p>`;
+  const ml = b.machine_lock || {};
+  h += `<p class="m">Documents (machine lock): ${esc(ml.unknown ? 'UNKNOWN' : (ml.holder ? 'current copy on ' + ml.holder + (ml.note ? ' — ' + ml.note : '') : 'free'))}</p>`;
+  if ((b.repos || []).length) h += '<h3>Repositories</h3><ul class="rows">' + b.repos.map(r =>
+    `<li>${esc(r.name)} ${r.present ? tag(r.behind || r.ahead ? (r.ahead || 0) + ' ahead / ' + (r.behind || 0) + ' behind' : 'level', r.behind || r.ahead ? 'amb' : 'ok') : tag('absent', 'red')}<span class="m mono">${esc(r.head || '')} on ${esc(r.branch || '?')}</span></li>`).join('') + '</ul>';
+  const ch = b.changes || {}; const ck = Object.keys(ch);
+  if (ck.length) h += '<p class="m">Uncommitted in the tree: ' + ck.map(k => esc(k) + ' (' + ch[k].length + ')').join(', ') + '</p>';
+  const rows = [...CHATS].sort((a, c) => String(c.touched || '').localeCompare(String(a.touched || '')));
+  const chatLi = c => { const u = safeUrl(c.link);
+    return `<li>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(c.chat)}</a>` : esc(c.chat)} ${tag(c.status || '?', c.status === 'active' ? 'amb' : '')}<span class="m">${esc(c.kind || '')}${c.claim ? ' · ' + esc(c.claim) : ''}${c.touched ? ' · ' + when(c.touched) : ''}</span><span class="m">${esc(c.purpose || '')}${c.outcome ? ' → ' + esc(c.outcome) : ''}</span></li>`; };
+  const open_ = rows.filter(c => c.status !== 'done'), done = rows.filter(c => c.status === 'done');
+  h += '<h3>Chats</h3><ul class="rows">' + (open_.length ? open_.map(chatLi).join('') : '<li class="empty">No chat is open.</li>') + '</ul>';
+  if (done.length) h += `<details class="inner"><summary>${done.length} finished</summary><ul class="rows">${done.map(chatLi).join('')}</ul></details>`;
+  fill('board', h);
+}
+
+/* the queue: active / ready / waiting, each with what it waits on, and the start prompt */
+function promptBlock(j) {
+  const p = j.startPrompt || ''; if (!p) return '';
+  const id = 'pp-' + String(j.id).replace(/[^A-Za-z0-9_-]/g, '-');
+  return `<details class="inner"><summary>Start prompt (${p.split('\n').length} lines) — paste into a new Claude Code session on NRG, both repositories</summary><div class="row2"><button type="button" class="copy" data-copy="${id}">Copy start prompt</button><span class="m" data-said="${id}"></span></div><pre class="prompt" id="${id}">${esc(p)}</pre></details>`;
+}
+function queueLi(j) {
+  const u = safeUrl(j.link || j.chatLink);
+  const conds = j.status !== 'fired' && (j.conditions || []).length ? '<div class="cond">' + j.conditions.map(c => `<span class="${c.holds ? 'y' : 'n'}">${c.holds ? 'yes' : 'no'}</span><span>${esc(c.cond)} — ${esc(c.why)}</span>`).join('') + '</div>' : '';
+  return `<li><span class="jid">${esc(j.id)}</span> ${esc(jobTitle(j))}<span class="m">${esc(j.claim || 'no claim')}${j.firedAt ? ' · fired ' + when(j.firedAt) + ' by ' + esc(j.firedBy || '') : ''}${u ? ` · <a href="${esc(u)}" target="_blank" rel="noopener">open chat</a>` : ''}</span>${j.blockedBy ? `<span class="m">Blocked: ${esc(j.blockedBy)} is active for the same claim.</span>` : ''}${conds}${promptBlock(j)}</li>`;
+}
+function renderQueue() {
+  const q = JOBS.filter(j => j.status);                       /* rows the HQ pass has written */
+  const st = j => j.status === 'fired' ? 'active' : (j.status === 'ready' || (j.status === 'queued' && j.allHold && !j.blockedBy)) ? 'ready' : (j.status === 'queued' || j.status === 'held') ? 'waiting' : 'done';
+  const act = q.filter(j => st(j) === 'active'), rdy = q.filter(j => st(j) === 'ready'), wait = q.filter(j => st(j) === 'waiting');
+  pc('queue', q.length ? `${act.length} active · ${rdy.length} ready · ${wait.length} waiting` : '');
+  if (!q.length) { fill('queue', '<div class="empty">No queue snapshot yet.</div>'); return; }
+  const sec = (t, rows, none) => `<h3>${t} (${rows.length})</h3><ul class="rows">${rows.length ? rows.map(queueLi).join('') : `<li class="empty">${none}</li>`}</ul>`;
+  fill('queue', sec('Active', act, 'Nothing is running.') + sec('Ready', rdy, 'Nothing is ready.') + sec('Waiting', wait, 'Nothing is waiting.')
+    + '<p class="m">A job fires when every condition holds — on the release that frees its claim, or at the HQ pass. The wording of a start prompt is tools/job_start_prompt.md.</p>');
+}
+
+/* gates: the latest run's red sections, and which are newly red */
+function renderGate() {
+  const g = GATES[0];
+  if (!g) { pc('gate', ''); fill('gate', '<div class="empty">No gate run recorded yet.</div>'); return; }
+  const red = (g.sections || []).filter(s => s.verdict !== 'OK');
+  const newly = new Set(g.newlyRed || []);
+  const nn = red.filter(s => newly.has(s.key)).length;
+  pc('gate', (g.verdict === 'OK' ? 'OK' : red.length + ' red') + (nn ? ' · ' + nn + ' newly' : ''), nn > 0);
+  let h = `<p><b>check_all: ${esc(g.verdict || '?')}</b> — ${(g.sections || []).length} sections, ${red.length} red<span class="m">${when(g.at)}${g.host ? ' on ' + esc(g.host) : ''}</span></p>`;
+  if (red.length) h += '<ul class="rows">' + red.map(s => `<li><span class="mono">${esc(s.section)}</span> ${tag(s.verdict, 'red')}${newly.has(s.key) ? tag('newly red', 'red') : ''}</li>`).join('') + '</ul>';
+  const adv = g.advisory || [];
+  if (adv.length) h += `<details class="inner"><summary>${adv.length} advisory count(s): work outstanding that no gate fails on</summary><ul class="rows">${adv.map(a => `<li><span class="mono">${esc(a.section)}</span><span class="m">${esc(a.line)}</span></li>`).join('')}</ul></details>`;
+  h += `<details class="inner"><summary>Every section</summary><ul class="rows">${(g.sections || []).map(s => `<li><span class="mono">${esc(s.section)}</span> ${tag(s.verdict, s.verdict === 'OK' ? 'ok' : 'red')}</li>`).join('')}</ul></details>`;
+  fill('gate', h);
+}
+
+function renderOwed() {
+  const rows = OWED.items || [];
+  pc('owed', rows.length ? rows.length + ' owed' : (OWED.generated ? 'nothing' : ''));
+  fill('owed', rows.length ? '<ul class="rows">' + rows.map(o => `<li><b>${esc(o.what)}</b>${o.why ? `<span class="m">${esc(o.why)}</span>` : ''}${o.do ? `<span class="m mono">${esc(o.do)}</span>` : ''}</li>`).join('') + '</ul>'
+    : `<div class="empty">${OWED.generated ? 'Nothing owed.' : 'Not loaded.'}</div>`);
+}
+
+/* tasks: broken and open first, each with where it is going over the last seven runs */
+function renderTasks() {
+  const t = TASKS || {}, all = t.tasks || [], c = t.counts || {};
+  if (!all.length) { pc('tasks', ''); fill('tasks', '<div class="empty">No task snapshot yet.</div>'); return; }
+  const tr = all.reduce((m, x) => (x.status === 'OPEN' || x.status === 'BROKEN') ? (m[x.trend || 'new'] = (m[x.trend || 'new'] || 0) + 1, m) : m, {});
+  pc('tasks', (c.open || 0) + ' open' + (c.broken ? ' · ' + c.broken + ' BROKEN' : '') + ' · ' + (c.done || 0) + ' done', c.broken > 0);
+  let h = '<p class="sub2">Open tasks over the last seven HQ passes: ' + (['closer', 'further', 'changed', 'unchanged', 'new'].filter(k => tr[k]).map(k => tr[k] + ' ' + k).join(' · ') || 'no history') + '</p>';
+  for (const [label, s] of [['Broken', 'BROKEN'], ['Open', 'OPEN'], ['Skipped', 'SKIP']]) {
+    const rows = all.filter(x => x.status === s).sort((a, b) => String(a.id).localeCompare(String(b.id), undefined, {numeric: true}));
+    if (!rows.length) continue;
+    h += `<h3>${label} (${rows.length})</h3><ul class="rows">` + rows.map(x => `<li><span class="jid">${esc(x.id)}</span> ${esc(x.title || '')} ${x.trend ? tag(x.trend, x.trend === 'closer' ? 'ok' : x.trend === 'further' ? 'red' : '') : ''}<span class="m mono">now ${esc(x.got || '')}${x.want !== undefined && x.want !== '' ? ' · wants ' + esc(x.want) : ''}${x.claim ? ' · ' + esc(x.claim) : ''}</span></li>`).join('') + '</ul>';
+  }
+  const done = all.filter(x => x.status === 'DONE');
+  if (done.length) h += `<details class="inner"><summary>${done.length} done (kept as regression guards)</summary><ul class="rows">${done.map(x => `<li><span class="jid">${esc(x.id)}</span> ${esc(x.title || '')}</li>`).join('')}</ul></details>`;
+  fill('tasks', h);
+}
+
+/* findings: rule_audit's, from the latest pass only (T-153: a read-time filter, never a delete) */
+function renderFindings() {
+  const g = SNAP.generated;
+  const rows = g ? FIND.filter(f => f.generated === g) : FIND;
+  const older = FIND.length - rows.length;
+  const ser = rows.filter(f => f.serious !== false), note = rows.filter(f => f.serious === false);
+  pc('findings', rows.length ? ser.length + ' serious · ' + note.length + ' noted' : (FIND.length || g ? 'none' : ''), ser.length > 0);
+  const li = f => `<li><b>${esc(f.title || f.rule || 'finding')}</b>${f.chat ? tag(f.chat, 'amb') : ''}<span class="m">${esc(f.detail || '')}</span>${f.evidence ? `<span class="m mono">${esc(f.evidence)}</span>` : ''}</li>`;
+  let h = '';
+  if (ser.length) h += `<h3>Serious (${ser.length})</h3><ul class="rows">${ser.map(li).join('')}</ul>`;
+  if (note.length) h += `<details class="inner"><summary>Noted, no action (${note.length})</summary><ul class="rows">${note.map(li).join('')}</ul></details>`;
+  if (older > 0) h += `<p class="m">${older} finding(s) from earlier passes are not shown; they stay in the store and the private history.</p>`;
+  fill('findings', h || '<div class="empty">No findings from the latest pass.</div>');
+}
+
+function renderDates() {
+  const rows = [...DATES].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  pc('dates', rows.length ? rows.length + '' : 'none');
+  fill('dates', rows.length ? '<ul class="rows">' + rows.map(d => `<li><span class="mono">${esc(d.date)}</span> ${esc(d.what || '')}</li>`).join('') + '</ul>' : '<div class="empty">No dates set.</div>');
+}
+
+async function copyPrompt(id) {
+  const pre = document.getElementById(id), said = document.querySelector('[data-said="' + id + '"]');
+  if (!pre) return;
+  let done = false;
+  try { await navigator.clipboard.writeText(pre.textContent); done = true; } catch (_) {}
+  if (!done) { try { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (_) {} }
+  if (said) said.textContent = done ? 'Copied.' : 'Selected — copy it with your keyboard.';
+}
+const PANELS = ['board', 'queue', 'gate', 'owed', 'tasks', 'findings', 'dates'];
+let openP = new Set();
+try { (JSON.parse(localStorage.getItem('nrgc_panels') || '[]')).forEach(x => openP.add(x)); } catch (e) {}
+document.querySelectorAll('details.panel').forEach(d => {
+  if (openP.has(d.dataset.p)) d.open = true;
+  d.addEventListener('toggle', () => { d.open ? openP.add(d.dataset.p) : openP.delete(d.dataset.p); try { localStorage.setItem('nrgc_panels', JSON.stringify([...openP])); } catch (e) {} });
+});
 
 async function answer(itemId, optId) {
   const it = ITEMS.find(i => i.id === itemId); if (!it) return;
@@ -164,6 +351,8 @@ document.addEventListener('click', e => {
   if (o) { answer(o.dataset.item, o.dataset.opt); return; }
   const s = e.target.closest('[data-send]');
   if (s) answer(s.dataset.send, '');
+  const cp = e.target.closest('[data-copy]');
+  if (cp) copyPrompt(cp.dataset.copy);
 });
 
 renderNeeds(); renderJobs(); renderMeta();
@@ -175,8 +364,16 @@ renderNeeds(); renderJobs(); renderMeta();
   const sub = (ref, fn) => { try { ref.onSnapshot(s => { clearTimeout(timer); banner(''); fn(s); }, () => banner('The store stopped updating. Reload the page.')); } catch (e) {} };
   sub(db.collection('items'), s => { ITEMS = s.docs.map(d => ({ id: d.id, ...d.data() })); renderNeeds(); });
   sub(db.collection('answers'), s => { ANS = {}; s.docs.forEach(d => { ANS[d.id] = d.data(); }); renderNeeds(); });
-  sub(db.collection('jobs'), s => { JOBS = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.id).localeCompare(String(b.id), undefined, {numeric: true})); renderJobs(); });
+  sub(db.collection('jobs'), s => { JOBS = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.id).localeCompare(String(b.id), undefined, {numeric: true})); renderJobs(); renderQueue(); });
   sub(db.doc('meta/state'), s => { META = s.exists ? s.data() : {}; renderMeta(); });
+  sub(db.doc('meta/snapshot'), s => { SNAP = s.exists ? s.data() : {}; renderSnap(); renderFindings(); });
+  sub(db.doc('meta/owed'), s => { OWED = s.exists ? s.data() : {}; renderOwed(); });
+  sub(db.doc('board/current'), s => { BOARD = s.exists ? s.data() : {}; renderBoard(); });
+  sub(db.doc('tasks/current'), s => { TASKS = s.exists ? s.data() : {}; renderTasks(); });
+  sub(db.collection('chats'), s => { CHATS = s.docs.map(d => ({ id: d.id, ...d.data() })); renderBoard(); });
+  sub(db.collection('findings'), s => { FIND = s.docs.map(d => ({ id: d.id, ...d.data() })); renderFindings(); });
+  sub(db.collection('gate_runs'), s => { GATES = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.at || '').localeCompare(String(a.at || ''))); renderGate(); });
+  sub(db.collection('dates'), s => { DATES = s.docs.map(d => ({ id: d.id, ...d.data() })); renderDates(); });
 })();
 }
 </script>

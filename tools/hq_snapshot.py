@@ -45,11 +45,27 @@ Usage:
   python3 tools/hq_snapshot.py                       # gather, write the payload, append history
   python3 tools/hq_snapshot.py --no-tasks            # skip the slow part (board/queue/gate only)
   python3 tools/hq_snapshot.py --out PATH --no-history
+  python3 tools/hq_snapshot.py --db-ops [--target coordinator|hq]   # 1.5.0: coordinator is the default
   python3 tools/hq_snapshot.py --check | --selftest
 """
 from __future__ import annotations
 
-__version__ = "1.4.0"  # Hollingham (2026) — 2026-11-22 (J-28, option 4 of the brief, which Martin's
+__version__ = "1.5.0"  # Hollingham (2026) — 2026-12-03 (J-45, Martin in the coordinator chat: "the coordinator
+#   also need the NRG Hq incorporating"; of jobs waiting on a push: "so really these should be on the needs you list").
+#   ONE PAGE, ONE DB. The batch now addresses the COORDINATOR page's store by default (--target coordinator; the
+#   URL is `coordinator_url` in working/.hq_artifact.json), and HQ's own page becomes a pointer to it (hq_page
+#   2.0.0). Nothing here gathers anything new: collect() is unchanged, and the two targets differ only in db_ops.
+#   (1) jobs/<J-n> is ONE shape for both readers. The coordinator writes `title`, `detail`, `link` and `state` by
+#   hand; this pass MERGES (update, create_if_missing) the queue's fields beside them - `queueTitle`, `status`,
+#   `conditions`, `waitsOn`, `startPrompt`, `chatLink`, ... - and a `state` derived from the queue's status, so the
+#   card list and the queue panel read one document. It never writes `title`, `detail` or `link`.
+#   (2) A JOB THAT WAITS ON MARTIN IS A CARD (items/auto-...). A queued job whose conditions all hold in this tree
+#   but not on GitHub waits on a push; a job whose only unmet condition is held_by_martin, or that is held with
+#   every condition holding, waits on his word. martin_cards() makes each an `items/` card naming the job it
+#   frees ("Push: this starts J-43"); a card this pass made and no longer makes is CLOSED (status closed), never
+#   deleted - the card and any answer to it stay. The ids made are kept in the history for that reason.
+#   --target hq writes the old shape to the old store (kept for a rollback; the pointer page reads nothing).
+# 1.4.0  # Hollingham (2026) — 2026-11-22 (J-28, option 4 of the brief, which Martin's
 #   ruling of option 3 left standing: "worth doing whichever is chosen"). A CHAT HAS ONE DOCUMENT. A chat that
 #   registered BEFORE it was linked to its seed got a document under the slug of its name, and when it later
 #   adopted the seed (hq_row) this pass began writing it at the seed's id instead - leaving the slug document
@@ -90,9 +106,12 @@ __version__ = "1.4.0"  # Hollingham (2026) — 2026-11-22 (J-28, option 4 of the
 #   one place: a 150 kB payload must not pass through a conversation to reach the store.
 
 import argparse
+import csv
 import datetime
+import io
 import json
 import os
+import re
 import pathlib
 import subprocess
 import sys
@@ -114,6 +133,8 @@ PAYLOAD = REPO / "scratch/hq/payload.json"
 GATE_SUMMARY = REPO / (os.environ.get("NRG_GATE_SUMMARY") or "scratch/check_all_summary.json")
 PROOF_ARTIFACT = REPO / "working/.proof_artifact.json"   # private: the proof page's URL (J-12)
 PROOF_TIMEOUT = 1800              # a cold refresh regenerates all 25 chapters: 269 s measured 2026-11-11
+HQ_STATE = REPO / "working/.hq_artifact.json"          # private: both URLs (1.5.0: coordinator_url)
+TARGETS = ("coordinator", "hq")                       # 1.5.0 (J-45): which store the batch addresses
 STALE_BRANCH_DAYS = 7             # spec §4.8: unmerged branches older than a week are "owed"
 
 # An advisory count line is one a section prints that does NOT set rc: a backlog, a known-dangling
@@ -342,6 +363,137 @@ def proof_refresh(tasks_text: str | None) -> dict:
     return res
 
 
+# ── 1.5.0 (J-45): what waits on Martin ───────────────────────────────────────────────────────────
+#
+# Martin, 2026-12-03, of jobs waiting on a push: "so really these should be on the needs you list". The rule is
+# made mechanical here. A job is on his list when the ONLY thing between it and starting is something he does:
+#
+#   push     every condition holds in THIS tree, and at least one does not hold on GitHub (origin/main of the
+#            repository that answers it). The work that frees the job has landed here and not been pushed - the
+#            coordinator's tree after a `handoff_bundle land` is exactly this state.
+#   unhold   the job's only unmet conditions are held_by_martin; or it is `held` and every condition holds.
+#
+# "An answer" has no condition kind in the queue, so it cannot be detected; a job that waits on an answer says so
+# with held_by_martin. A job blocked by another active job for its claim is NOT his: that waits on a chat.
+
+JOB_STATE = {"fired": "active", "ready": "queued", "queued": "queued", "held": "held", "done": "done"}
+
+
+def _git_raw(args: list[str], private: bool) -> tuple[int, str]:
+    gd = REPO / (".git-working" if private else ".git")
+    try:
+        p = subprocess.run(["git", "--no-optional-locks", f"--git-dir={gd}", *args], cwd=str(REPO),
+                           capture_output=True, text=True, timeout=30)
+        return p.returncode, p.stdout
+    except (OSError, subprocess.SubprocessError):
+        return 1, ""
+
+
+def origin_view() -> dict:
+    """The queue and the lock as GitHub holds them (origin/main of the private repository). `ok` False when
+    either cannot be read: then no push card is made - a card that claimed a push frees a job, on evidence
+    this pass could not read, would be a guess on Martin's list."""
+    rc1, q = _git_raw(["show", "origin/main:working/job_queue.csv"], private=True)
+    rc2, lk = _git_raw(["show", "origin/main:working/DOCUMENT_LOCK.json"], private=True)
+    if rc1 or rc2:
+        return {"ok": False, "why": "origin/main's queue or lock is not readable here"}
+    try:
+        claims = {k: v.get("chat") for k, v in ((json.loads(lk) or {}).get("claims") or {}).items()
+                  if v and v.get("chat")}
+    except ValueError:
+        return {"ok": False, "why": "origin/main's lock is not valid json"}
+    rows = {(r.get("id") or "").strip(): r for r in csv.DictReader(io.StringIO(q))}
+    return {"ok": True, "rows": rows, "claims": claims}
+
+
+def holds_at_origin(cond: str, ov: dict) -> bool | None:
+    """The same condition, asked of GitHub. None = this pass cannot say (task_done runs a local check, and
+    a check's answer is not a property of a commit) - treated as 'no different from here'."""
+    kind, _, arg = cond.partition(":")
+    if kind == "held_by_martin":
+        return False
+    if kind == "claim_free":
+        return arg not in ov["claims"]
+    if kind == "job_done":
+        return (ov["rows"].get(arg) or {}).get("status") == "done"
+    if kind == "on_main":
+        private = arg.startswith("working/")
+        rc, _ = _git_raw(["cat-file", "-e", f"origin/main:{arg}"], private=private)
+        return rc == 0
+    return None
+
+
+def ahead_commits() -> dict:
+    """The commits on main that GitHub does not have, per repository: what a push would carry."""
+    out = {}
+    for name, private in (("public", False), ("private", True)):
+        rc, log = _git_raw(["log", "--format=%h %s", "origin/main..main"], private=private)
+        out[name] = [ln[:100] for ln in log.splitlines()] if rc == 0 else []
+    return out
+
+
+def martin_cards(jobs: list[dict], ov: dict, ahead: dict, at: str, at_origin=None) -> list[dict]:
+    """The items/ cards for the jobs that wait on Martin. Pure, given the origin view: `at_origin(cond, ov)`
+    is injectable so the selftest needs no repository. Ids are stable while the thing waited on is the same,
+    and change when it changes: a push card carries the private head it would push, so an answered card is
+    never re-opened for a later, different push of the same job."""
+    at_origin = at_origin or holds_at_origin
+    cards = []
+    pushes = []
+    for j in jobs:
+        st = (j.get("status") or "").strip()
+        if st not in ("queued", "ready", "held") or j.get("blocked_by"):
+            continue
+        conds = j.get("conditions") or []
+        unmet = [c for c in conds if not c.get("holds")]
+        jid = j.get("id") or "?"
+        title = (j.get("title") or "")[:90]
+        if st == "held" and not unmet:
+            cards.append({"id": f"auto-unhold-{_slug(jid)}", "job": jid, "kind": "question", "priority": 2,
+                          "title": f"Unhold {jid}? Everything else it waits for is in place",
+                          "explain": f"{jid}: {title}\n\nIt is HELD, and every condition it waits for now holds."
+                                     + (f"\n\nWhy it was held: {j.get('note')[:300]}" if j.get("note") else ""),
+                          "recommendation": f"Unhold {jid} if the reason it was held has passed.",
+                          "options": [{"id": "unhold", "label": f"Unhold {jid}", "recommended": False},
+                                      {"id": "keep", "label": "Keep it held"}]})
+            continue
+        if st == "held":
+            continue
+        if unmet and all(c.get("cond") == "held_by_martin" for c in unmet):
+            cards.append({"id": f"auto-unhold-{_slug(jid)}", "job": jid, "kind": "question", "priority": 2,
+                          "title": f"Release {jid}? It waits only for you",
+                          "explain": f"{jid}: {title}\n\nIts only unmet condition is held_by_martin; every other "
+                                     "condition holds.",
+                          "recommendation": f"Release {jid} when you are ready for it to start.",
+                          "options": [{"id": "unhold", "label": f"Release {jid}", "recommended": False},
+                                      {"id": "keep", "label": "Not yet"}]})
+            continue
+        if unmet or not ov.get("ok"):
+            continue
+        behind = [c["cond"] for c in conds if at_origin(c["cond"], ov) is False]
+        if behind:
+            pushes.append((jid, title, behind))
+    if pushes:
+        head = (ahead.get("private") or [""])[0].split(" ")[0] or (ahead.get("public") or [""])[0].split(" ")[0]
+        jids = [p[0] for p in pushes]
+        explain = "\n\n".join(f"{jid}: {t}\nHolds here, not yet on GitHub: {', '.join(b)}" for jid, t, b in pushes)
+        explain += ("\n\nA push carries:\n" + "\n".join(f"{n}: {len(ahead.get(n) or [])} commit(s)"
+                                                    + "".join(f"\n  {c}" for c in (ahead.get(n) or [])[:8])
+                                                    for n in ("public", "private")))
+        cards.append({"id": f"auto-push-{_slug('-'.join(jids))}-{head or 'x'}", "job": ", ".join(jids),
+                      "kind": "push", "priority": 1, "repo": "both",
+                      "shas": [f"{n}: {(ahead.get(n) or ['none'])[0].split(' ')[0]}" for n in ("public", "private")],
+                      "title": "Push: this starts " + ", ".join(jids),
+                      "explain": explain,
+                      "recommendation": "Push, if the commits listed are the ones you expect. If a chat's own push "
+                                        "card covers the same commits, one answer does for both.",
+                      "options": [{"id": "push", "label": "Push", "recommended": True},
+                                  {"id": "notyet", "label": "Not yet"}]})
+    for c in cards:
+        c.update(chat="HQ pass", status="open", created=at, auto=True, source="hq_snapshot")
+    return cards
+
+
 def collect(do_tasks: bool = True, do_probe: bool = False, do_proof: bool = True) -> dict:
     state, why = doc_lock.store_state()
     board = work_board.collect(do_probe=do_probe)
@@ -382,6 +534,11 @@ def collect(do_tasks: bool = True, do_probe: bool = False, do_proof: bool = True
     # collect() is only reached with the store present - but the field is carried either way, so
     # the page can say "UNKNOWN" rather than show an empty findings band as if it were clean.
     payload["audit"] = rule_audit.audit(board=board, newly_red=payload["gate_newly_red"])
+    # 1.5.0 (J-45): the jobs that wait on Martin, as cards for the coordinator page's "Needs you".
+    ov = origin_view()
+    payload["origin_view"] = {"ok": ov["ok"], "why": ov.get("why", "")}
+    payload["ahead"] = ahead_commits()
+    payload["martin"] = martin_cards(q.get("jobs") or [], ov, payload["ahead"], payload["generated"])
     if tasks:
         for t in tasks["tasks"]:
             t["trend"] = trend(t["id"], t.get("got", ""), runs)
@@ -400,6 +557,8 @@ def run_record(payload: dict) -> dict:
                   for t in ((payload.get("tasks") or {}).get("tasks") or [])},
         # The findings' KEYS, so the next run can say which are newly found - the same contract
         # gate_sections uses for newly_red(). Keys only: the titles would bloat 30 runs of history.
+        # 1.5.0 (J-45): the auto cards this run made, so the next run can CLOSE the ones it no longer makes.
+        "martin_cards": sorted(c["id"] for c in (payload.get("martin") or [])),
         "finding_keys": sorted(f["key"] for f in ((payload.get("audit") or {}).get("findings") or [])),
     }
 
@@ -441,16 +600,37 @@ def chat_twins(payload: dict) -> list[str]:
     return sorted(out)
 
 
-def db_ops(payload: dict) -> list[dict]:
-    """The batch a session writes with ArtifactData. Returns [{op, collection, doc_id, file_path}]."""
+def target_url(target: str) -> str:
+    """The store the batch is for. 1.5.0: `coordinator_url` in working/.hq_artifact.json, beside HQ's own `url`."""
+    try:
+        st = json.loads(HQ_STATE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    return st.get("coordinator_url" if target == "coordinator" else "url") or ""
+
+
+def db_ops(payload: dict, target: str = "coordinator", prev_cards: list[str] | None = None) -> list[dict]:
+    """The batch a session writes with ArtifactData. Returns [{op, collection, doc_id, file_path}].
+    1.5.0: `target` picks the store's shape - see the version note. `prev_cards` is the auto card ids the
+    previous run made; any it does not make again is closed."""
+    if target not in TARGETS:
+        raise SystemExit(f"hq_snapshot: --target must be one of {TARGETS}")
     DB_DIR.mkdir(parents=True, exist_ok=True)
+    for old in DB_DIR.glob("*.json"):            # a file left from an earlier run must not be mistaken for this one's
+        old.unlink()
     ops: list[dict] = []
+
+    def merge(collection: str, doc_id: str, data: dict, **extra) -> None:
+        f = DB_DIR / f"{collection.replace('/', '_')}_{doc_id}.json"
+        f.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        ops.append(dict({"op": "update", "collection": collection, "doc_id": doc_id,
+                         "file_path": str(f.relative_to(DB_DIR.parents[2])), "create_if_missing": True}, **extra))
 
     def put(collection: str, doc_id: str, data: dict) -> None:
         f = DB_DIR / f"{collection.replace('/', '_')}_{doc_id}.json"
         f.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
         ops.append({"op": "set", "collection": collection, "doc_id": doc_id,
-                    "file_path": str(f.relative_to(REPO))})
+                    "file_path": str(f.relative_to(DB_DIR.parents[2]))})
 
     g = payload.get("gate") or {}
     put("meta", "snapshot", {
@@ -476,13 +656,15 @@ def db_ops(payload: dict) -> list[dict]:
             u = None
         if u:
             links[key] = u
+    if target_url("coordinator"):
+        links["coordinator"] = target_url("coordinator")
     lf = DB_DIR / "meta_links.json"
     lf.write_text(json.dumps(links, indent=2) + "\n", encoding="utf-8")
     # An `update` to a document that does not exist is REFUSED ("no such ... document"), and the
     # batch is atomic, so the very first HQ write failed on this one op and wrote nothing (measured
     # 2026-11-05). So the op carries the fallback: try update, and set it if it is not there yet.
     ops.append({"op": "update", "collection": "meta", "doc_id": "links",
-                "file_path": str(lf.relative_to(REPO)), "create_if_missing": True})
+                "file_path": str(lf.relative_to(DB_DIR.parents[2])), "create_if_missing": True})
     put("board", "current", dict(payload.get("board") or {}, generated=payload["generated"]))
     t = payload.get("tasks")
     if t:
@@ -496,7 +678,49 @@ def db_ops(payload: dict) -> list[dict]:
             "counts": g.get("counts") or {}, "sections": g.get("sections") or [],
             "advisory": g.get("advisory") or [], "newlyRed": payload.get("gate_newly_red") or [],
         })
-    for j in (payload.get("queue") or {}).get("jobs") or []:
+    def job_chat_link(jid: str) -> str:
+        """The chat that works the job: the newest register row whose name or purpose names it (a chat
+        registers as "<name> J-45" with purpose "J-45: ..."). NOT fired_by, which names the chat that fired it."""
+        pat = re.compile(rf"(?<![\w-]){re.escape(jid)}(?!\d)")
+        hits = [c for c in (payload.get("chats") or {}).get("chats") or []
+                if c.get("link") and (pat.search(c.get("chat") or "") or pat.search(c.get("purpose") or ""))]
+        hits.sort(key=lambda c: c.get("touched") or "", reverse=True)
+        return hits[0]["link"] if hits else ""
+    for j in ((payload.get("queue") or {}).get("jobs") or []) if target == "coordinator" else []:
+        # 1.5.0 (J-45): ONE jobs/<J-n> shape for the card list and the queue panel. MERGED, never set: `title`,
+        # `detail` and `link` are the coordinator's, written by hand, and this pass does not know them. It writes
+        # the queue's own fields beside them, and `state` - the coordinator's list key - derived from `status`.
+        # `chatLink` is the registered link of the chat that fired the job, when the register has one.
+        # what it waits on means something only before it starts: a fired job "waits" on its own claim
+        unmet = [c for c in (j.get("conditions") or []) if not c.get("holds")] \
+            if j.get("status") in ("queued", "ready", "held") else []
+        merge("jobs", _slug(j.get("id", "")), {
+            "id": j.get("id"), "queueTitle": j.get("title"), "state": JOB_STATE.get(j.get("status") or "", "queued"),
+            "status": j.get("status"), "brief": j.get("brief"), "claim": j.get("claim"), "target": j.get("target"),
+            "waitsFor": j.get("waits_for"), "conditions": j.get("conditions") or [],
+            "waitsOn": [f"{c.get('cond')}: {c.get('why')}" for c in unmet], "allHold": j.get("all_hold"),
+            "blockedBy": j.get("blocked_by"), "firedAt": j.get("fired_at"), "firedBy": j.get("fired_by"),
+            "note": j.get("note"), "startPrompt": j.get("start_prompt") or "",
+            "chatLink": job_chat_link(j.get("id") or ""),
+            "generated": payload["generated"],
+        })
+    if target == "coordinator":
+        # 1.5.0 (J-45): the jobs that wait on Martin, as cards. MERGED, and without `status`: a card the
+        # coordinator has closed stays closed while this pass keeps making it (the page reads a missing status
+        # as open). A card this pass no longer makes is closed - never deleted: the card and its answer stay.
+        made = set()
+        for c in payload.get("martin") or []:
+            made.add(c["id"])
+            merge("items", c["id"], {k: v for k, v in c.items() if k not in ("id", "status", "created")}
+                  | {"updated": payload["generated"]})
+        for cid in sorted(set(prev_cards or []) - made):
+            f = DB_DIR / f"items_{cid}.json"
+            f.write_text(json.dumps({"status": "closed", "closedAt": payload["generated"],
+                                     "closedBy": "hq_snapshot: the job no longer waits on this"}, indent=2) + "\n",
+                         encoding="utf-8")
+            ops.append({"op": "update", "collection": "items", "doc_id": cid, "file_path": str(f.relative_to(DB_DIR.parents[2])),
+                        "only_if_exists": True, "why": "an auto card the job no longer needs (J-45)"})
+    for j in ((payload.get("queue") or {}).get("jobs") or []) if target == "hq" else []:
         put("jobs", _slug(j.get("id", "")), {
             "id": j.get("id"), "title": j.get("title"), "brief": j.get("brief"),
             "claim": j.get("claim"), "target": j.get("target"), "status": j.get("status"),
@@ -717,6 +941,65 @@ def _selftest() -> int:
                                                {"chat": "Z", "hq_row": "A"}]}}) == ["Z"],
                "A's slug is Z's live document, so only Z's own slug is retired")
 
+        # 8. (1.5.0, J-45) A job that waits on Martin is a card; one that waits on a chat is not.
+        def job(jid, status, conds, blocked=None):
+            return {"id": jid, "title": f"job {jid}", "status": status, "blocked_by": blocked,
+                    "conditions": [{"cond": c, "holds": h, "why": ""} for c, h in conds]}
+        ov = {"ok": True, "rows": {}, "claims": {}}
+        origin = {"claim_free:doc:report": False, "job_done:J-1": True}        # what GitHub would answer
+        at_o = lambda c, _ov: origin.get(c, True)
+        jobs8 = [job("J-2", "queued", [("claim_free:doc:report", True), ("job_done:J-1", True)]),   # push frees it
+                 job("J-3", "queued", [("held_by_martin", False), ("job_done:J-1", True)]),        # his word
+                 job("J-4", "held", [("job_done:J-1", True)]),                                    # held, all hold
+                 job("J-5", "queued", [("claim_free:pipeline", False)]),                          # waits on a chat
+                 job("J-6", "ready", [("job_done:J-1", True)], blocked="J-9"),                    # blocked: a chat's
+                 job("J-7", "queued", [("held_by_martin", False), ("claim_free:x", False)])]      # not only him
+        ahead8 = {"public": [], "private": ["abc1234 doc_lock: tools released"]}
+        cards = martin_cards(jobs8, ov, ahead8, "2026-12-03T12:00:00Z", at_origin=at_o)
+        ids = sorted(c["id"] for c in cards)
+        check_("8a push, held_by_martin and held-all-hold each make a card; a chat's wait does not",
+               ids == ["auto-push-J-2-abc1234", "auto-unhold-J-3", "auto-unhold-J-4"], str(ids))
+        push = next((c for c in cards if c["kind"] == "push"), {})
+        check_("8b the push card names the job it frees", push.get("title") == "Push: this starts J-2", str(push))
+        check_("8c with origin unreadable, no push card is guessed",
+               not [c for c in martin_cards(jobs8, {"ok": False}, ahead8, "t", at_origin=at_o) if c["kind"] == "push"])
+        pay8 = {"generated": "2026-12-03T12:00:00Z", "store": "PRESENT", "store_why": "", "can_report": True,
+                "digest": "", "queue": {"jobs": [dict(jobs8[0], waits_for="x", start_prompt="")]},
+                "chats": {"chats": [{"chat": "Other J-20", "link": "https://claude.ai/code/wrong", "touched": "2"},
+                                    {"chat": "Thing", "purpose": "J-2: the job", "link": "https://claude.ai/code/right",
+                                     "touched": "1"}]}, "martin": cards}
+        # db_ops writes under DB_DIR and clears it first: point it at the temp tree, never at a real batch.
+        real_db_dir = globals()["DB_DIR"]
+        globals()["DB_DIR"] = T / "db8" / "scratch/hq/db"
+        rel = lambda o: T / "db8" / o["file_path"]
+        try:
+            ops8 = db_ops(pay8, "coordinator", prev_cards=["auto-push-J-2-abc1234", "auto-unhold-J-old"])
+        finally:
+            globals()["DB_DIR"] = real_db_dir
+        jop = next((o for o in ops8 if o["collection"] == "jobs"), {})
+        jdoc = json.loads(rel(jop).read_text()) if jop else {}
+        check_("8d jobs are MERGED beside the coordinator's fields, never set",
+               jop.get("op") == "update" and jop.get("create_if_missing") and "title" not in jdoc
+               and "detail" not in jdoc and "link" not in jdoc and jdoc.get("state") == "queued", str(jop) + str(jdoc))
+        closes = [o["doc_id"] for o in ops8 if o["collection"] == "items" and o.get("only_if_exists")]
+        check_("8d2 chatLink is the chat that names the job (J-2), not J-20's",
+               jdoc.get("chatLink") == "https://claude.ai/code/right", str(jdoc.get("chatLink")))
+        check_("8e a card the pass no longer makes is closed (update), never deleted",
+               closes == ["auto-unhold-J-old"] and not any(o["op"] == "delete" and o["collection"] == "items"
+                                                          for o in ops8), str(closes))
+        made = [json.loads(rel(o).read_text()) for o in ops8
+                if o["collection"] == "items" and not o.get("only_if_exists")]
+        check_("8f a card is written without `status`, so a card the coordinator closed stays closed",
+               made and all("status" not in d for d in made), str(made)[:300])
+        globals()["DB_DIR"] = T / "db8h" / "scratch/hq/db"
+        try:
+            ops8h = db_ops(pay8, "hq")
+        finally:
+            globals()["DB_DIR"] = real_db_dir
+        check_("8g --target hq keeps the old shape: jobs set, no cards",
+               any(o["collection"] == "jobs" and o["op"] == "set" for o in ops8h)
+               and not any(o["collection"] == "items" for o in ops8h), str(ops8h)[:300])
+
     print("hq_snapshot selftest: " + ("OK" if ok else "FAIL"))
     return 0 if ok else 1
 
@@ -731,6 +1014,9 @@ def main() -> int:
     ap.add_argument("--probe", action="store_true", help="ask each origin whether it has moved")
     ap.add_argument("--db-ops", dest="db_ops", action="store_true",
                     help="also write the ArtifactData batch (scratch/hq/db/, index ops.json)")
+    ap.add_argument("--target", choices=TARGETS, default="coordinator",
+                    help="1.5.0 (J-45): whose store the batch is for - the coordinator page (default) or the "
+                         "old HQ store (its page is a pointer now; kept for a rollback)")
     ap.add_argument("--no-proof", action="store_true",
                     help="skip the proof page's refresh (1.2.0, J-12; --no-tasks skips it too)")
     ap.add_argument("--quiet", action="store_true")
@@ -753,7 +1039,8 @@ def main() -> int:
         out = REPO / out
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    ops = db_ops(payload) if a.db_ops else []
+    prev = next((r.get("martin_cards") for r in reversed(history()) if "martin_cards" in r), [])
+    ops = db_ops(payload, a.target, prev) if a.db_ops else []
     kept = append_history(run_record(payload)) if not a.no_history else len(history())
     # The audit's watermark moves with the history, and for the same reason: both say "this run
     # happened". --no-history holds both back, so a test or a dry run never advances the window and
@@ -786,8 +1073,14 @@ def main() -> int:
                       f" BEHIND - republish {pr['publish']['page']} + proof_chapters.json to"
                       f" {pr['artifact_url'] or 'the proof artifact (no working/.proof_artifact.json)'},"
                       f" then {pr['publish']['then']}  (HQ_DAILY_PASS.md step 7b)")
+        for c in payload.get("martin") or []:
+            print(f"    >>> NEEDS MARTIN: {c['title']}  (card items/{c['id']})")
+        if not (payload.get("origin_view") or {}).get("ok", True):
+            print(f"    push cards: not made - {(payload.get('origin_view') or {}).get('why')}")
         if ops:
-            print(f"    {len(ops)} document(s) for the page's store: scratch/hq/db/ops.json")
+            url = target_url(a.target)
+            print(f"    {len(ops)} document(s) for the {a.target} page's store: scratch/hq/db/ops.json")
+            print(f"      write them to {url or '(no URL recorded in working/.hq_artifact.json)'}")
             if any(o.get("create_if_missing") for o in ops):
                 print("      (meta/links is an update with create_if_missing: an update to a "
                       "document that\n       does not exist is refused, and a batch is atomic)")

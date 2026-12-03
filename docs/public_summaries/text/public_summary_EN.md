@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/public_summaries/public_summary_EN.odt — do not edit. source-sha256=c5c7d7115d961061 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/public_summaries/public_summary_EN.odt — do not edit. source-sha256=c7c9a4e4098354ac pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Newborough Warren: what is happening to the dune water table
@@ -31,7 +31,7 @@ A note on certainty: the *size* of the coastal effect is modelled, and the well 
 
 ## []{#anchor}Management helps --- but it is limited, and one tool can backfire
 
-**Clearing the forest.** Felling the conifer plantation raised the *average* water table where the trees came out --- by around **11 centimetres over the year** in our best estimate. Most of that came in the first three years after felling; since 2021 the gain has been much smaller (about 4 centimetres). But it did **not** lift the **summer low point** --- and the summer low is the moment that actually decides whether a slack stays wet. So felling helps, modestly, but it does not fix the season that matters most.
+**Clearing the forest.** Felling the conifer plantation raised the *average* water table where the trees came out --- by around **11 centimetres over the year** in our best estimate. Most of that came in the first three years after felling; since 2021 the gain has been much smaller (about −4 centimetres). But it did **not** lift the **summer low point** --- and the summer low is the moment that actually decides whether a slack stays wet. So felling helps, modestly, but it does not fix the season that matters most.
 
 **Scraping slacks.** Scraping --- stripping a slack back down to the water table --- reliably makes the *scraped hollow itself* wetter. But near the coast it works by the **same mechanism as erosion**: cutting back into the landward edge of a slack draws the water table down in the ground just around it. So a scrape can, in the model, **dry its neighbours even as it wets itself**. The wells cannot yet confirm that. Placement is everything.
 

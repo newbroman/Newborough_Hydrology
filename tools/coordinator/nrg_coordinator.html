@@ -1,0 +1,182 @@
+<title>NRG Coordinator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a desk for one person answering one coordinator
+   IDEA a pharmacy dispensing counter: what needs you is the prescription on top, everything else is shelved below
+   PICTURE the "Needs you" stack itself, priority ranked, each card opening to its question and answer buttons
+   COLOUR white, emerald #00a86b for act/recommended, pale pink #ffd6e0 for waiting-on-you, black ink; night #04140d
+   TYPE Schibsted Grotesk 800 + Schibsted Grotesk
+   LAYOUT laptop: needs-you stack left (wide), active/queued right; phone: title, stack, then lists */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#eef5f1);--mute:light-dark(#5b615e,#9fb2a8);--line:light-dark(#e3e6e4,#1d3a2d);--em:light-dark(#00a86b,#2fd394);--emk:light-dark(#00754b,#7ff0c2);--pink:light-dark(#ffd6e0,#4a1f2b);--card:light-dark(#f6f8f7,#0a2218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;border-bottom:3px solid var(--ink);padding-bottom:12px}
+h1{font-weight:800;font-size:clamp(30px,5vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.stamp{color:var(--mute);font-size:14px}
+.tally{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.tally b{font-size:22px;font-weight:800;margin-right:4px}
+.grid{display:grid;gap:28px;margin-top:22px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+h2{font-size:22px;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}
+.needs{background:var(--pink);padding:14px;border-radius:6px}
+.needs h2{display:flex;justify-content:space-between;align-items:baseline}
+.item{background:var(--bg);border-radius:4px;margin-top:8px;border:1px solid var(--line)}
+.item>button.head{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:12px 14px;cursor:pointer;min-height:44px}
+.item>button.head:focus-visible{outline:2px solid var(--em);outline-offset:2px}
+.pri{font-weight:800;font-size:20px;text-align:center}
+.ttl{font-weight:600}
+.sub{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.kind{font-size:13px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.kind.push{background:var(--em);color:#fff;border-color:var(--em)}
+.body{padding:0 14px 14px 52px}
+.body p{margin:.4em 0}
+.rec{border-left:3px solid var(--em);padding-left:10px;margin:10px 0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.opts button,.send{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:4px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button.recd{background:var(--em);border-color:var(--em);color:#fff;font-weight:600}
+.opts button:hover,.send:hover{filter:brightness(.95)}
+textarea{font:inherit;font-size:16px;width:100%;min-height:64px;margin-top:10px;padding:8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.done{color:var(--emk);font-weight:600}
+.list{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid var(--line)}
+.list li{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.jid{font-weight:800;white-space:nowrap}
+.state{font-size:13px;color:var(--mute)}
+a{color:var(--emk)}
+.empty{color:var(--mute);padding:10px 0}
+.locks{font-size:14px;color:var(--mute);margin-top:6px}
+details{margin-top:18px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.log{font-size:14px;list-style:none;padding:0;margin:8px 0}
+.log li{padding:6px 0;border-bottom:1px solid var(--line)}
+.banner{background:var(--pink);padding:10px 14px;border-radius:4px;margin-top:12px}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+</style>
+
+<div class="band">
+  <header>
+    <div><h1>NRG coordinator</h1><div class="stamp" id="stamp">Loading…</div></div>
+    <div class="tally" id="tally"></div>
+  </header>
+  <div class="banner" id="banner" hidden></div>
+  <div class="grid">
+    <section class="needs" aria-labelledby="needsH">
+      <h2 id="needsH"><span>Needs you</span><span class="stamp" id="needsN"></span></h2>
+      <div id="needs"><div class="empty">Nothing waiting on you.</div></div>
+      <details id="answeredBox" hidden><summary id="answeredSum">Answered</summary><ul class="log" id="answered"></ul></details>
+    </section>
+    <section>
+      <h2>Active</h2><ul class="list" id="active"></ul>
+      <h2>Queued</h2><ul class="list" id="queued"></ul>
+      <details><summary>Finished and archived</summary><ul class="list" id="finished"></ul></details>
+      <div class="locks" id="locks"></div>
+    </section>
+  </div>
+  <p class="note">Your answers are saved here with the time and your exact words, and the coordinator reads them. To have it act straight away, say "answered" in the coordinator chat. A push answer is the record a working chat checks before it pushes (D-363).</p>
+</div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => /^https:\/\//.test(String(u || '')) ? String(u) : '';
+let db = null, user = null, me = null;
+let ITEMS = [], ANS = {}, JOBS = [], META = {};
+const open = new Set();
+try { (JSON.parse(localStorage.getItem('nrgc_open') || '[]')).forEach(x => open.add(x)); } catch (e) {}
+const saveOpen = () => { try { localStorage.setItem('nrgc_open', JSON.stringify([...open])); } catch (e) {} };
+const banner = t => { const b = $('#banner'); b.textContent = t; b.hidden = !t; };
+const when = t => { if (!t) return ''; const d = new Date(t); return isNaN(d) ? esc(t) : d.toLocaleString([], {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}); };
+
+function renderNeeds() {
+  const openItems = ITEMS.filter(i => i.status !== 'closed' && !ANS[i.id]).sort((a, b) => (a.priority ?? 9) - (b.priority ?? 9) || String(a.created).localeCompare(String(b.created)));
+  const answered = ITEMS.filter(i => ANS[i.id] && i.status !== 'closed');
+  $('#needsN').textContent = openItems.length ? openItems.length + ' open' : '';
+  $('#needs').innerHTML = openItems.length ? openItems.map((it, n) => {
+    const isOpen = open.has(it.id);
+    const opts = (it.options || []).map(o => `<button data-item="${esc(it.id)}" data-opt="${esc(o.id)}" class="${o.recommended ? 'recd' : ''}">${esc(o.label)}${o.recommended ? ' (recommended)' : ''}</button>`).join('');
+    const link = safeUrl(it.link);
+    return `<div class="item">
+      <button class="head" aria-expanded="${isOpen}" data-toggle="${esc(it.id)}">
+        <span class="pri">${n + 1}</span>
+        <span class="ttl">${esc(it.title)}<span class="sub">${esc(it.chat || '')}${it.job ? ' · ' + esc(it.job) : ''}</span></span>
+        <span class="kind ${it.kind === 'push' ? 'push' : ''}">${esc(it.kind || 'question')}</span>
+      </button>
+      <div class="body" ${isOpen ? '' : 'hidden'}>
+        ${(it.explain || '').split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('')}
+        ${it.recommendation ? `<div class="rec"><b>Recommended:</b> ${esc(it.recommendation)}</div>` : ''}
+        ${link ? `<p><a href="${esc(link)}">Open ${esc(it.chat || 'the chat')}</a></p>` : ''}
+        ${opts ? `<div class="opts">${opts}</div>` : ''}
+        <textarea id="txt-${esc(it.id)}" placeholder="Or answer in your own words"></textarea>
+        <div class="row2"><button class="send" data-send="${esc(it.id)}">Send answer</button><span class="stamp" id="st-${esc(it.id)}"></span></div>
+      </div></div>`;
+  }).join('') : '<div class="empty">Nothing waiting on you.</div>';
+  $('#answeredBox').hidden = !answered.length;
+  $('#answeredSum').textContent = 'Answered, waiting for the coordinator (' + answered.length + ')';
+  $('#answered').innerHTML = answered.map(i => `<li><b>${esc(i.title)}</b> — “${esc(ANS[i.id].words)}” <span class="stamp">${when(ANS[i.id].at)}</span></li>`).join('');
+  renderTally();
+}
+
+function jobRow(j) {
+  const link = safeUrl(j.link);
+  return `<li><span class="jid">${esc(j.id)}</span><span>${esc(j.title)}<span class="state">${esc(j.detail || '')}${link ? ` · <a href="${esc(link)}">open chat</a>` : ''}</span></span></li>`;
+}
+function renderJobs() {
+  const by = s => JOBS.filter(j => j.state === s);
+  const fill = (id, rows, none) => { $(id).innerHTML = rows.length ? rows.map(jobRow).join('') : `<li class="empty">${none}</li>`; };
+  fill('#active', by('active'), 'No job is running.');
+  fill('#queued', JOBS.filter(j => j.state === 'queued' || j.state === 'held'), 'Nothing queued.');
+  fill('#finished', JOBS.filter(j => j.state === 'done' || j.state === 'archived'), 'None yet.');
+  renderTally();
+}
+function renderMeta() {
+  $('#stamp').textContent = META.updated ? 'Coordinator updated ' + when(META.updated) : 'Waiting for the coordinator’s first update.';
+  $('#locks').textContent = META.locks || '';
+}
+function renderTally() {
+  const n = ITEMS.filter(i => i.status !== 'closed' && !ANS[i.id]).length;
+  $('#tally').innerHTML = `<span><b>${n}</b>need you</span><span><b>${JOBS.filter(j => j.state === 'active').length}</b>active</span><span><b>${JOBS.filter(j => j.state === 'queued' || j.state === 'held').length}</b>queued</span>`;
+}
+
+async function answer(itemId, optId) {
+  const it = ITEMS.find(i => i.id === itemId); if (!it) return;
+  const st = $('#st-' + CSS.escape(itemId));
+  const txt = ($('#txt-' + CSS.escape(itemId)) || {}).value || '';
+  const opt = (it.options || []).find(o => o.id === optId);
+  const words = [opt ? opt.label : '', txt.trim()].filter(Boolean).join(' — ');
+  if (!words) { if (st) st.textContent = 'Pick an option or write an answer.'; return; }
+  if (!db) { if (st) st.textContent = 'Not saved: the store did not load. Answer in the coordinator chat.'; return; }
+  if (st) st.textContent = 'Saving…';
+  const rec = { item: itemId, kind: it.kind || 'question', option: opt ? opt.id : '', words, at: new Date().toISOString(), by: me || '', title: it.title || '' };
+  if (it.kind === 'push') { rec.repo = it.repo || ''; rec.shas = it.shas || []; rec.used = false; }
+  try { await db.doc('answers/' + itemId).set(rec); open.delete(itemId); saveOpen(); }
+  catch (e) { if (st) st.textContent = 'Not saved (' + (e && e.code || 'error') + '). Answer in the coordinator chat.'; }
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-toggle]');
+  if (t) { const id = t.dataset.toggle; open.has(id) ? open.delete(id) : open.add(id); saveOpen(); renderNeeds(); return; }
+  const o = e.target.closest('[data-opt]');
+  if (o) { answer(o.dataset.item, o.dataset.opt); return; }
+  const s = e.target.closest('[data-send]');
+  if (s) answer(s.dataset.send, '');
+});
+
+renderNeeds(); renderJobs(); renderMeta();
+(async () => {
+  const timer = setTimeout(() => { if (!META.updated) banner('The store did not answer. Open this page on claude.ai, signed in.'); }, 10000);
+  try { db = await window.claude?.use?.('db'); } catch (e) { db = null; }
+  try { user = await window.claude?.use?.('user'); me = user ? await user.id() : null; } catch (e) { me = null; }
+  if (!db) { clearTimeout(timer); banner('This page reads from its own store, which loads when it is opened on claude.ai while signed in.'); return; }
+  const sub = (ref, fn) => { try { ref.onSnapshot(s => { clearTimeout(timer); banner(''); fn(s); }, () => banner('The store stopped updating. Reload the page.')); } catch (e) {} };
+  sub(db.collection('items'), s => { ITEMS = s.docs.map(d => ({ id: d.id, ...d.data() })); renderNeeds(); });
+  sub(db.collection('answers'), s => { ANS = {}; s.docs.forEach(d => { ANS[d.id] = d.data(); }); renderNeeds(); });
+  sub(db.collection('jobs'), s => { JOBS = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.id).localeCompare(String(b.id), undefined, {numeric: true})); renderJobs(); });
+  sub(db.doc('meta/state'), s => { META = s.exists ? s.data() : {}; renderMeta(); });
+})();
+}
+</script>

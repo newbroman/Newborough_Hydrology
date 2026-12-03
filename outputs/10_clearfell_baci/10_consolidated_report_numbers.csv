@@ -342,6 +342,29 @@ Fell_centroid_distance_min,NW7,Climate control,214.83864659088215,m,"minimum acr
 Fell_centroid_distance_max,WMC2,Climate control,1009.9720198782557,m,"maximum across the Climate control tier (CEH9, NW7, NW6, NW5, WMC2)",10a
 Scraping_to_clearfell_months,,,32.0,months,SCRAPING_DATE (2015-04) to CLEARFELL_DATE (2017-12),10a
 Easting_vs_dist_coast_r,,primary design panel,0.0220595557926444,r,"Pearson r, well easting vs distance to coast, n=15 wells (Impact + Edge + Forest control + Climate control: WMC3, CEH31, CEH20, CEH30, CEH16, CEH32, CEH34, CEH33, NW10, CEH2, CEH9, NW7, NW6, NW5, WMC2)",10a
+trial_gap_resid_sd_m,,,0.0875187317382065,m,"median residual SD; pre-felling 2011-01..2017-11, each of WMC3, CEH31, CEH20, CEH30, CEH16 minus the mean of CEH32, CEH34, CEH33, NW10, CEH2; level + CWB + scrape covariate + free linear drift",10a
+trial_gap_resid_ar1,,,0.7909237002786856,,"median lag-1 autocorrelation of the residuals; pre-felling 2011-01..2017-11, each of WMC3, CEH31, CEH20, CEH30, CEH16 minus the mean of CEH32, CEH34, CEH33, NW10, CEH2; level + CWB + scrape covariate + free linear drift",10a
+trial_wells_resid_corr,,,0.8173062508014336,,"mean pairwise correlation of the residuals over common months; pre-felling 2011-01..2017-11, each of WMC3, CEH31, CEH20, CEH30, CEH16 minus the mean of CEH32, CEH34, CEH33, NW10, CEH2; level + CWB + scrape covariate + free linear drift",10a
+trial_wells_resid_pairs_n,,,10.0,pairs,well pairs behind trial_wells_resid_corr,10a
+trial_mds_m_wells1_base5_after3,,,0.2306464836722793,m,"minimum detectable step, mean of 1 well(s) in one block, 5-yr baseline, 3-yr after; a 0.05 two-sided, power 0.8, AR(1) + free linear drift",10a
+trial_full_gain_detectable_m_wells1,,,1.1541052351077146,m,full local gain detectable with 1 well(s) in a 4.2 ha block: MDS / clearfell_gain_retained_wmc3 (0.200),10a
+trial_mds_m_wells3_base5_after3,,,0.2161446969599085,m,"minimum detectable step, mean of 3 well(s) in one block, 5-yr baseline, 3-yr after; a 0.05 two-sided, power 0.8, AR(1) + free linear drift",10a
+trial_full_gain_detectable_m_wells3,,,1.0815414236127892,m,full local gain detectable with 3 well(s) in a 4.2 ha block: MDS / clearfell_gain_retained_wmc3 (0.200),10a
+trial_mds_m_wells5_base5_after3,,,0.2131259626197414,m,"minimum detectable step, mean of 5 well(s) in one block, 5-yr baseline, 3-yr after; a 0.05 two-sided, power 0.8, AR(1) + free linear drift",10a
+trial_full_gain_detectable_m_wells5,,,1.0664363283608862,m,full local gain detectable with 5 well(s) in a 4.2 ha block: MDS / clearfell_gain_retained_wmc3 (0.200),10a
+trial_mds_m_wells10_base5_after3,,,0.2108335489945017,m,"minimum detectable step, mean of 10 well(s) in one block, 5-yr baseline, 3-yr after; a 0.05 two-sided, power 0.8, AR(1) + free linear drift",10a
+trial_full_gain_detectable_m_wells10,,,1.0549655852400823,m,full local gain detectable with 10 well(s) in a 4.2 ha block: MDS / clearfell_gain_retained_wmc3 (0.200),10a
+trial_mds_floor_m_base5_after3,,,0.2085159342128138,m,"MDS as wells per block grows without limit (the part the wells share, incl. the common control mean's noise): MDS(1) x sqrt(rho)",10a
+trial_wells_needed_mds10,,,,wells,not reachable: the shared floor (0.209 m) is above 0.10 m,10a
+trial_blocks_needed_mds10_base5_after3,,,6.0,blocks,"independent one-well blocks for MDS <= 0.10 m at a 5-yr baseline, 3-yr after; a 0.05 two-sided, power 0.8, AR(1) + free linear drift",10a
+trial_baseline_years_mds10_after3_k1,,,,years,not reachable within 15 years with 1 one-well block(s),10a
+trial_baseline_years_mds10_after3_k2,,,,years,not reachable within 15 years with 2 one-well block(s),10a
+trial_baseline_years_mds10_after3_k3,,,12.0,years,shortest baseline (2-15 yr) for MDS <= 0.10 m with 3 one-well block(s),10a
+trial_wells_needed_mds05,,,,wells,not reachable: the shared floor (0.209 m) is above 0.05 m,10a
+trial_blocks_needed_mds05_base5_after3,,,22.0,blocks,"independent one-well blocks for MDS <= 0.05 m at a 5-yr baseline, 3-yr after; a 0.05 two-sided, power 0.8, AR(1) + free linear drift",10a
+trial_baseline_years_mds05_after3_k1,,,,years,not reachable within 15 years with 1 one-well block(s),10a
+trial_baseline_years_mds05_after3_k2,,,,years,not reachable within 15 years with 2 one-well block(s),10a
+trial_baseline_years_mds05_after3_k3,,,,years,not reachable within 15 years with 3 one-well block(s),10a
 paired_WMC3_Forest_step,WMC3,,0.015872509751166,m/month,"post-felling step in monthly change, WMC3 minus the Forest-control mean, HAC (6 lags) (10a_15_paired_attribution.csv)",10a
 paired_WMC3_Forest_step_p,WMC3,,0.124415941217341,,HAC p of paired_WMC3_Forest_step (10a_15_paired_attribution.csv),10a
 paired_placebo_step_n_as_large,placebos,,3.0,wells,"control wells (each against the rest of its tier, n=10) whose step is at least as large in magnitude as WMC3-Forest's (10a_15_paired_attribution.csv)",10a

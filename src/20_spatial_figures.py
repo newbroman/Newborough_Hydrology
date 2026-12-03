@@ -108,7 +108,7 @@ References
   Curreli et al. (2013) — eco-hydrological thresholds (config.SD15b / config.SD16)
 """
 
-__version__ = "1.71.0"  # 2026-11-29 (Martin: "every number should be a field"): residual_close_band_m. Additive. Was "1.70.0"  # 2026-11-28 (D-348, review stage 2): residual_cluster_median/_mean and the Script 16 gap over each group's cluster-level wells (In_Cluster_Level). Was "1.69.0"  # 2026-11-27 (D-349 A8): the C3o Sy behind lambda, D and the drain-cone maps from the group's cluster-level wells (_c3_sy(), one helper for the seven reads; was every well whose Sy-table Cluster was 3). Was "1.68.0"  # 2026-11-27 (D-348): comments and docstrings name C3f and C3o; no code change. Was "1.67.0"  # Hollingham (2026) - 2026-11-24 (J-16 §4.5, Martin: "0.35 would seem about right"). The
+__version__ = "1.72.0"  # 2026-12-03 (J-39, D-357(2); method approved by Martin 2026-12-02 "yes, approve the method at 80%"): trial_block_radius_m_keep{50,80,90}, trial_block_area_ha_keep{50,80,90} and trial_control_min_distance_m_spill10, at lambda and the K and b bounds -- the designed-trial block size from the clearfell disc model. Additive. Was "1.71.0"  # 2026-11-29 (Martin: "every number should be a field"): residual_close_band_m. Additive. Was "1.70.0"  # 2026-11-28 (D-348, review stage 2): residual_cluster_median/_mean and the Script 16 gap over each group's cluster-level wells (In_Cluster_Level). Was "1.69.0"  # 2026-11-27 (D-349 A8): the C3o Sy behind lambda, D and the drain-cone maps from the group's cluster-level wells (_c3_sy(), one helper for the seven reads; was every well whose Sy-table Cluster was 3). Was "1.68.0"  # 2026-11-27 (D-348): comments and docstrings name C3f and C3o; no code change. Was "1.67.0"  # Hollingham (2026) - 2026-11-24 (J-16 §4.5, Martin: "0.35 would seem about right"). The
 #   inferred CEH36 cut depth divides by CEH36's own Sy (0.366) instead of the C3 median (0.298): 0.43 -> 0.35 m. CEH36's
 #   own S_a x beta_1 is 0.89, so the C3 surplus (T-215) gives no reason to lower it. New key scrape_sy_ceh36; the C3
 #   median stays for lambda. Moves one published number (scrape_inferred_cut_depth_m).
@@ -1479,6 +1479,37 @@ def plot_slope_gradient(wt, features, dpi=300):
 # FIGURE 3 — FOREST DRAWDOWN PROPAGATION WITH HEAD SURFACE
 # ─────────────────────────────────────────────────────────────────────────────
 
+def _trial_block_rows(lam, K, b, lambda_at):
+    """Rows for the designed-trial block size (1.72.0, J-39, D-357(2); method approved by Martin 2026-12-02):
+    the same equal-area disc model as _clearfell_dispersal_rows, solved for the smallest felled disc that keeps a
+    share s of a full local recharge gain at its centre (1 - x*K1(x) = s, x = R/lambda), and the distance beyond
+    its edge at which a control receives less than a tenth of the gain (x*I1(x)*K0(d/lambda) = 0.10, d from the
+    centre). At lambda and at the K and b bounds. Returns (key, value, unit, note) tuples."""
+    from scipy.special import k1 as _k1, i1 as _i1, k0 as _k0
+    from scipy.optimize import brentq as _brentq
+    variants = [("", lam, "at drawdown_lambda")]
+    for _tag, _v in zip(("min", "max"), sorted(DRAWDOWN_K_RANGE_MDAY)):
+        variants.append((f"_at_K_{_tag}", float(lambda_at(_v, b)), f"lambda at K = {_v:g} m/day, b = {b:g} m"))
+    for _tag, _v in zip(("min", "max"), sorted(DRAWDOWN_B_RANGE_M)):
+        variants.append((f"_at_b_{_tag}", float(lambda_at(K, _v)), f"lambda at b = {_v:g} m, K = {K:g} m/day"))
+    rows = []
+    for suffix, lam_, how in variants:
+        for s in (0.5, 0.8, 0.9):
+            R = _brentq(lambda R_: 1.0 - (R_ / lam_) * _k1(R_ / lam_) - s, 1e-3 * lam_, 50.0 * lam_)
+            tag = f"keep{int(round(s * 100))}"
+            rows.append((f"trial_block_radius_m_{tag}{suffix}", float(R), "m",
+                         f"radius of the smallest felled disc keeping {s:.0%} of a full local recharge gain at "
+                         f"its centre, {how}"))
+            rows.append((f"trial_block_area_ha_{tag}{suffix}", float(np.pi * R * R / 1e4), "ha",
+                         f"area of that disc ({tag}), {how}"))
+            if s == 0.8:
+                x = R / lam_
+                d = _brentq(lambda d_: x * _i1(x) * _k0(d_ / lam_) - 0.10, R * (1 + 1e-9), 100.0 * lam_)
+                rows.append((f"trial_control_min_distance_m_spill10{suffix}", float(d - R), "m",
+                             f"distance beyond the edge of the keep80 block at which a control receives less "
+                             f"than 10% of the block's full local gain, {how}"))
+    return rows
+
 def _clearfell_dispersal_rows(wt, lam, b, lambda_at):
     """Rows for the clearfell dispersal check (1.61.0, T-97): the share of a full local recharge gain the
     felled well would retain, at λ and across the K range, and WMC3's own beta_1 change net of the Climate
@@ -1812,6 +1843,9 @@ def plot_drawdown_propagation(wt, features, dpi=300, show_head=True):
         rpt.add(_k, _v, unit=_u, well="WMC3", note=_n)
     # 1.62.0 (emit-first, report9): the beta_1 rise at WMC3 a partially retained local gain implies.
     _cfd = {_k: _v for _k, _v, _u, _n in _cf_rows}
+    # 1.72.0 (J-39, D-357(2)): block size a designed felling trial would need.
+    for _k, _v, _u, _n in _trial_block_rows(lam, K, b, _lambda_at):
+        rpt.add(_k, _v, unit=_u, note=_n)
     if "clearfell_local_gain_b1_ratio" in _cfd and "clearfell_gain_retained_wmc3" in _cfd:
         rpt.add("clearfell_wmc3_b1_rise_pct",
                 float((_cfd["clearfell_local_gain_b1_ratio"] - 1.0)

@@ -33,7 +33,7 @@ Hollingham (2026), §4.6.  Part of the Script 10 clearfell analysis suite.
 ====================================================================================
 """
 
-__version__ = "1.29.0"  # 2026-11-27 (D-349 B3): ANCOVA_Forest_Impact_clearfell_step_winter_s_fixed1, the Oct-Mar step with s_coast fixed at 1 (the drift-fixed member of the clearfell anchor range that clearfell_common carries through every forest scenario). Additive. Was "1.28.0"  # Hollingham (2026) — 2026-11-26 (Martin: "Add the 2014–15 term inside Script 10a as a
+__version__ = "1.30.0"  # 2026-12-03 (J-39, D-357(2); methods approved by Martin 2026-12-02): 10a_17_trial_detectable_step.csv and the trial_* rows -- the smallest step a designed felling trial could detect, by baseline, wells per block and blocks. Additive. Was "1.29.0"  # 2026-11-27 (D-349 B3): ANCOVA_Forest_Impact_clearfell_step_winter_s_fixed1, the Oct-Mar step with s_coast fixed at 1 (the drift-fixed member of the clearfell anchor range that clearfell_common carries through every forest scenario). Additive. Was "1.28.0"  # Hollingham (2026) — 2026-11-26 (Martin: "Add the 2014–15 term inside Script 10a as a
 #   sensitivity"). 10a_16_control_step_2014_sensitivity.csv: every control tier x zone refitted with one extra
 #   regressor, a step 1[t >= t*] at the best-AIC month of 2014-06..2015-06 (the winter 2014-15 drop at CEH17/CEH19 and
 #   across the site, inside the clearfell BEFORE period); Ctrl_step_2014_* report rows. run_ancova() gains
@@ -2808,6 +2808,117 @@ def main():
                 note=f"Pearson r, well easting vs distance to coast, n={len(_pw)} "
                      f"wells (Impact + Edge + Forest control + Climate control: "
                      f"{', '.join(w.upper() for w in _pw)})")
+    # 1.30.0 (J-39, D-357(2); method approved by Martin 2026-12-02, draft sections R, T, U): the smallest
+    # clearfell step a designed trial could detect. Each Impact and Edge well minus the mean of the five Forest
+    # controls, over the pre-felling months of this script's own frame (PRE_FELL_START to CLEARFELL_DATE), fitted
+    # with the terms that apply to one pair (level, CWB, the 2015 scrape covariate, a free linear drift); the
+    # residuals give the noise (SD, lag-1 autocorrelation) and how far the wells share it (mean pairwise
+    # correlation rho). The variance of the step under AR(1) noise and a free drift is the exact sandwich
+    # (X'X)^-1 X' S X (X'X)^-1, S_ij = sigma^2 phi^|i-j|; MDS = (z_{1-a/2} + z_power) * SE, a 0.05, power 0.8.
+    # The mean of n wells carries variance factor rho + (1 - rho)/n; k independent blocks divide the MDS by
+    # sqrt(k). Dilution: a 4.2 ha block keeps clearfell_gain_retained_wmc3 (Script 20) of a full local gain at
+    # WMC3, so the full gain detectable is MDS / that share.
+    from scipy.stats import norm as _norm
+    OUT_10A_17 = DIR_10 / "10a_17_trial_detectable_step.csv"
+    _z = float(_norm.ppf(0.975) + _norm.ppf(0.80))
+    _resid = {}
+    for _w in IMPACT_WELLS + EDGE_WELLS:
+        if _w not in wells.columns:
+            continue
+        _dft = build_ancova_frame(wells, climate, [_w], list(FOREST_CONTROL_WELLS), well_locations,
+                                  lambda_m=SCRAPING_DECAY_LAMBDA, control_label='Forest', zone_label='Impact')
+        if _dft is None:
+            continue
+        _pre = _dft[_dft.index < CLEARFELL_DATE]
+        if len(_pre) < 24:
+            continue
+        _X = np.column_stack([np.ones(len(_pre)), _pre['cwb_c'].values, _pre['D_scrape'].values,
+                              _pre['months_since'].values])
+        _f = ols_fit(_pre['baci_disp'].values, _X)
+        _resid[_w] = pd.Series(_f['resid'], index=_pre.index)
+    if _resid:
+        _sd = {w: float(r.std(ddof=4)) for w, r in _resid.items()}
+        _ar = {w: float(r.asfreq('MS').autocorr(1)) for w, r in _resid.items()}
+        _sig = float(np.median(list(_sd.values())))
+        _phi = float(np.median(list(_ar.values())))
+        _R = pd.DataFrame(_resid)
+        _pairs = []
+        for _i, _a in enumerate(_R.columns):
+            for _b in _R.columns[_i + 1:]:
+                _c = _R[[_a, _b]].dropna()
+                if len(_c) >= 24:
+                    _pairs.append(float(np.corrcoef(_c[_a], _c[_b])[0, 1]))
+        _rho = float(np.mean(_pairs)) if _pairs else np.nan
+
+        def _mds1(base_yr, after_yr):
+            nb, na = int(12 * base_yr), int(12 * after_yr)
+            i = np.arange(nb + na)
+            X = np.column_stack([np.ones(nb + na), i / 12.0, (i >= nb).astype(float)])
+            S = _sig ** 2 * _phi ** np.abs(i[:, None] - i[None, :])
+            A = np.linalg.inv(X.T @ X)
+            return float(np.sqrt((A @ X.T @ S @ X @ A)[2, 2]))
+
+        try:
+            _d20 = pd.read_csv(OUT_20_REPORT_NUMBERS)
+            _share = float(_d20.loc[_d20['Parameter'] == 'clearfell_gain_retained_wmc3', 'Value'].iloc[0])
+        except (FileNotFoundError, KeyError, ValueError, IndexError):
+            _share = np.nan
+            warn("20_report_numbers.csv has no clearfell_gain_retained_wmc3 -- full_gain_detectable_m left NaN")
+
+        _rows = []
+        for _after in (3, 5):
+            for _base in range(2, 16):
+                _se1 = _mds1(_base, _after)
+                for _k in (1, 2, 3):
+                    for _n in (1, 3, 5, 10):
+                        _se = _se1 * np.sqrt(_rho + (1.0 - _rho) / _n) / np.sqrt(_k)
+                        _rows.append(dict(baseline_years=_base, after_years=_after, blocks_k=_k, wells_n=_n,
+                                          se_m=_se, mds_m=_z * _se, full_gain_detectable_m=_z * _se / _share))
+        _T = pd.DataFrame(_rows)
+        _T.to_csv(OUT_10A_17, index=False)
+        saved(f"{OUT_10A_17.name} ({len(_T)} rows)")
+
+        _wl = ', '.join(w.upper() for w in _resid)
+        _cl = ', '.join(w.upper() for w in FOREST_CONTROL_WELLS)
+        _how = (f"pre-felling {PRE_FELL_START:%Y-%m}..{(CLEARFELL_DATE - pd.DateOffset(months=1)):%Y-%m}, "
+                f"each of {_wl} minus the mean of {_cl}; level + CWB + scrape covariate + free linear drift")
+        rpt.add("trial_gap_resid_sd_m", _sig, unit="m", note=f"median residual SD; {_how}")
+        rpt.add("trial_gap_resid_ar1", _phi, unit="", note=f"median lag-1 autocorrelation of the residuals; {_how}")
+        rpt.add("trial_wells_resid_corr", _rho, unit="",
+                note=f"mean pairwise correlation of the residuals over common months; {_how}")
+        rpt.add("trial_wells_resid_pairs_n", len(_pairs), unit="pairs", note="well pairs behind trial_wells_resid_corr")
+        _spec = "a 0.05 two-sided, power 0.8, AR(1) + free linear drift"
+        _m1 = _z * _mds1(5, 3)
+        for _n in (1, 3, 5, 10):
+            _m = _m1 * np.sqrt(_rho + (1.0 - _rho) / _n)
+            rpt.add(f"trial_mds_m_wells{_n}_base5_after3", _m, unit="m",
+                    note=f"minimum detectable step, mean of {_n} well(s) in one block, 5-yr baseline, 3-yr after; {_spec}")
+            rpt.add(f"trial_full_gain_detectable_m_wells{_n}", _m / _share, unit="m",
+                    note=f"full local gain detectable with {_n} well(s) in a 4.2 ha block: MDS / "
+                         f"clearfell_gain_retained_wmc3 ({_share:.3f})")
+        _floor = _m1 * np.sqrt(_rho)
+        rpt.add("trial_mds_floor_m_base5_after3", _floor, unit="m",
+                note="MDS as wells per block grows without limit (the part the wells share, incl. the common "
+                     "control mean's noise): MDS(1) x sqrt(rho)")
+        for _tgt, _tag in ((0.10, "10"), (0.05, "05")):
+            if np.isfinite(_floor) and _floor < _tgt:
+                _nn = int(np.ceil((1.0 - _rho) / ((_tgt / _m1) ** 2 - _rho)))
+                rpt.add(f"trial_wells_needed_mds{_tag}", max(_nn, 1), unit="wells",
+                        note=f"wells in one block for MDS <= {_tgt:.2f} m at a 5-yr baseline, 3-yr after; {_spec}")
+            else:
+                rpt.add(f"trial_wells_needed_mds{_tag}", np.nan, unit="wells",
+                        note=f"not reachable: the shared floor ({_floor:.3f} m) is above {_tgt:.2f} m")
+            rpt.add(f"trial_blocks_needed_mds{_tag}_base5_after3", int(np.ceil((_m1 / _tgt) ** 2)), unit="blocks",
+                    note=f"independent one-well blocks for MDS <= {_tgt:.2f} m at a 5-yr baseline, 3-yr after; {_spec}")
+            for _k in (1, 2, 3):
+                _ok = [b for b in range(2, 16) if _z * _mds1(b, 3) / np.sqrt(_k) <= _tgt]
+                rpt.add(f"trial_baseline_years_mds{_tag}_after3_k{_k}", float(_ok[0]) if _ok else np.nan,
+                        unit="years",
+                        note=(f"shortest baseline (2-15 yr) for MDS <= {_tgt:.2f} m with {_k} one-well block(s)"
+                              if _ok else f"not reachable within 15 years with {_k} one-well block(s)"))
+    else:
+        warn("trial detectable step skipped: no Impact/Edge well had a usable pre-felling frame")
+
     # 1.25.0 (T-209, D-333): the paired attribution test, read by the scenario rebuild and the documents
     paired_attribution(wells, climate, rpt, OUT_10A_PAIRED_ATTRIBUTION)
     n_saved = rpt.save(OUT_REPORT)

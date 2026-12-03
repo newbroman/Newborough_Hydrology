@@ -49,6 +49,7 @@ Status: **not resolved**. Closed to further tests on this record.
 Asked by / date: Martin; tested from October 2026.
 Stopping rule: none was set for the question as a whole. Individual tests had
 rules fixed before their runs.
+Budget: at least 7 logged tests / 3: over budget; stopping rule recorded retrospectively.
 Budget (spent / allowed): exhausted. Tests logged in D-231 (second store),
 D-232 (step and surface flow), D-234 (rain-event length), D-235 (1998
 fellings), D-273 (evaporation estimates), D-277 (dry-year hysteresis), and
@@ -85,6 +86,8 @@ not fix it.
 
 ### SQ-03 — Has the coast drawn the water table down since 2011?
 Status: **not resolved**.
+Stopping rule: none set before testing.
+Budget: not counted / 3.
 What the record shows: on the January 2010 window the coastal fit has a reach
 of 483 m (95% CI 423–543 m) and a rate at 150 m of −16.1 mm/yr (CI −22.9 to
 −9.3), against 902 m and −26.4 mm/yr on the whole record. After 2011 the
@@ -115,6 +118,9 @@ reach, so the fixed-at-1 sensitivity has no meaning for Forest–Impact.) The
 data show a differential trend before the felling (Impact − Forest
 −13.3 mm/yr, p = 0.006, autocorrelation-robust). D-141 reads the step as a
 front-loaded recovery that is not sustained.
+Paper 2 (before this edit) also led with a winter (Oct–Mar) step of +0.128 m, p ≈ 0.05; Jun–Sep −0.001 m. Tests
+of this question so far: annual step under several drift models, winter, summer, winter-minus-summer, summer minima
+at five tiers, four further methods: more than a dozen against a budget of 3.
 Limits (design constraints, to be stated as such in Paper 2):
 - the April 2015 scrapes came less than three years earlier, so there is no
   clean baseline;
@@ -139,7 +145,10 @@ Next action / owner: an NRG working session edits Paper 2 under D-357 (task
 T-232), holding `doc:Paper2`.
 
 ### SQ-05 — Did the April 2015 scraping raise the water table at CEH36?
-Status: **finding**, reported with its limits.
+Status: finding for the mean level (0.12–0.16 m, raw and synthetic, after the 2012 step); suggestive for the
+summer minimum (0.14 m, two summers before the scrape, p = 0.03; full baseline 0.195 m).
+Stopping rule: none set.
+Budget: not counted.
 What the record shows: started after the mid-2012 step that CEH36 shares with
 its control CEH4, the benefit is 0.12 m on the raw comparison (0.13 m on the
 full baseline) and 0.16 m by synthetic control (0.14 m). On the summer minimum

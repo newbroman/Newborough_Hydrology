@@ -1754,6 +1754,49 @@ TABLES = [
             {"col": "N",             "fmt": "int"},
         ],
     },
+    # 2026-12-03 (J-39, D-357(2); Martin 08:30Z / 08:53Z / 09:15Z): Paper 2 Table 2, the designed-trial table (§5.2.4).
+    # Upper part (Table2): one row per design, blocks x after-period x baseline, on the whole pre-felling noise, blocks
+    # keeping 80% of the gain; lower part (Table3): the share of the full effect by block size. Source: Script 10a 1.31.0.
+    {
+        "id": "paper2/Table2",
+        "doc": "docs/papers/paper_2/Hollingham_2026_Paper2_amended_v*.odt",
+        "table_name": "Table2",
+        "caption": "Paper 2 - smallest step a felling trial could detect, by blocks, after-period and baseline (Script 10a)",
+        "sources": {"td": "outputs/10_clearfell_baci/10a_18_trial_design_table.csv"},
+        "rows": {"source": "td",
+                 "filter": {"noise_basis": "pre_felling", "block": "keep80",
+                            "blocks_k": ["1", "2", "3", "6"], "baseline_years": ["2", "5", "10"],
+                            "after_years": ["3", "10"]},
+                 "order": {"col": "blocks_k", "values": ["1", "2", "3", "6"]}},
+        "header": ["Felled blocks", "After (years)", "Baseline (years)", "Step detectable at the wells (m)",
+                   "Full effect, 55 ha blocks (m)"],
+        "columns": [
+            {"col": "blocks_k", "fmt": "int"},
+            {"col": "after_years", "fmt": "int"},
+            {"col": "baseline_years", "fmt": "int"},
+            {"col": "mds_at_wells_m", "fmt": "fixed", "dp": 2},
+            {"col": "full_effect_detectable_m", "fmt": "fixed", "dp": 2},
+        ],
+    },
+    {
+        "id": "paper2/Table3",
+        "doc": "docs/papers/paper_2/Hollingham_2026_Paper2_amended_v*.odt",
+        "table_name": "Table3",
+        "caption": "Paper 2 - Table 2, lower part: the share of the full felling effect reaching the wells, by block size (Scripts 10a, 20)",
+        "sources": {"td": "outputs/10_clearfell_baci/10a_18_trial_design_table.csv"},
+        "rows": {"source": "td",
+                 "filter": {"noise_basis": "pre_felling", "blocks_k": "1", "baseline_years": "5", "after_years": "3"},
+                 "order": {"col": "block", "values": ["2017", "keep50", "keep80", "keep90"]}},
+        "header": ["Block", "Area (ha)", "Share of the full effect at the centre",
+                   "Full effect detectable, one block, 5 + 3 years (m)"],
+        "columns": [
+            {"col": "block", "fmt": "map", "map": {"2017": "2017 felling", "keep50": "keeps half",
+                                                    "keep80": "keeps 80%", "keep90": "keeps 90%"}},
+            {"col": "block_area_ha", "fmt": "fixed", "dp": 1},
+            {"col": "share_at_centre", "fmt": "fixed", "dp": 2},
+            {"col": "full_effect_detectable_m", "fmt": "fixed", "dp": 2},
+        ],
+    },
     # 2026-11-18 (J-19, T-110, D-334): paper1/Table7 (the per-cluster drainage decay half-life) removed.
     # A recession time at a fixed floor is not a finding under D-334, and Script 18's CSV had moved to
     # Model B's beta_3, so the published Model A values read as drift. Paper 1 now cites Hollingham (2026c)

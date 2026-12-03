@@ -2,8 +2,8 @@ Highlights — Hollingham (2026), Hydrological response of a coastal dune aquife
 to plantation clearfell and dune scraping: a BACI analysis of a 21-year manual
 record. Journal of Hydrology: Regional Studies.
 
-The 2017 clearfell raised the mean water table +0.113 m; summer minima unchanged.
-Dune scraping lifted the summer minimum +0.195 m — the larger ecological gain.
-Scraping drains its surroundings like coastal erosion: a chase-inland cascade risk.
-Forest-management effects propagate seaward, not into the eastern dune slacks.
-Both interventions are second-order against coastal-retreat drawdown.
+Scraping raised the mean water table 0.12–0.16 m at the scraped slack.
+Its summer-minimum gain, 0.14 m, is suggestive: two summers before the scrape.
+Scraping works like coastal erosion; its off-site drawdown is modelled, not seen.
+The 4.2 ha clearfell is an inconclusive trial: +0.016 to +0.108 m by drift model.
+Both interventions are second-order against site-wide and coastal decline.

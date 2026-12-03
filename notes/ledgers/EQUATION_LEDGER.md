@@ -15,7 +15,7 @@ the next time the formula is opened. Both, or neither.
 - **Objects:** 87 across 2 document(s)
 - **MathML/StarMath drift:** 0
 - **No StarMath annotation:** 0
-- **Carrying a displaced glyph:** 22
+- **Carrying a displaced glyph:** 27
 - **Spelling a glyph with a variant codepoint:** 8
 
 ## Carrying a glyph the register says must yield
@@ -26,17 +26,22 @@ asserts without changing anything a proof-reader would notice.
 
 | document | object | glyph(s) | formula |
 |---|---|---|---|
-| report_edits/odt/report8.odt | Object 2 | α | `{PET} rsub {unadj} = 16 × {left ({10 T} over {I} right )} ^ {α}` |
-| report_edits/odt/report8.odt | Object 3 | α | `α = 6.75 × {10} ^ {− 7} {I} ^ {3} − 7.71 × {10} ^ {− 5} {I} ^ {2} + 1.792 × {10} ^ {− 2} I + 0.49239` |
+| report_edits/odt/report8.odt | Object 1 | I | `I = sum from {m = 1} to {12} {{left ({{T} rsub {m}} over {5} right )} ^ {1.514}}` |
+| report_edits/odt/report8.odt | Object 2 | I α | `{PET} rsub {unadj} = 16 × {left ({10 T} over {I} right )} ^ {α}` |
+| report_edits/odt/report8.odt | Object 3 | I α | `α = 6.75 × {10} ^ {− 7} {I} ^ {3} − 7.71 × {10} ^ {− 5} {I} ^ {2} + 1.792 × {10} ^ {− 2} I + 0.49239` |
 | report_edits/odt/report8.odt | Object 5 | d | `PET = {PET} rsub {unadj} × K , "where" K = left ({N} over {12} right ) × left ({d} over {30} right )` |
 | report_edits/odt/report8.odt | Object 6 | d | `{d} rsub {i , j}` |
 | report_edits/odt/report8.odt | Object 7 | d | `{d} rsub {i , j} = 1 − {r} rsub {i , j}` |
 | report_edits/odt/report8.odt | Object 20 | c | `Δ {h} rsub {t} = {β} rsub {1} ⋅ {P} rsub {t} − {β} rsub {2} ⋅ {PET} rsub {t} + c` |
+| report_edits/odt/report8.odt | Object 28 | I | `{BACI} rsub {"effect"} = left ({μ} rsub {I , A} − {μ} rsub {C , A} right ) − left ({μ} rsub {I , B} − {μ} rsub…` |
+| report_edits/odt/report8.odt | Object 31 | I | `{"Net Benefit"} rsub {E 1 → E 2} = left ({μ} rsub {I , E 2} − {μ} rsub {{C} rsub {"local"} , E 2} right ) − le…` |
 | report_edits/odt/report8.odt | Object 32 | D | `{D} rsub {residual} = Δ {h} rsub {t} − {β} rsub {1} ⋅ {P} rsub {t} − {β} rsub {2} ⋅ left (− {PET} rsub {t} rig…` |
 | report_edits/odt/report8.odt | Object 33 | D c | `{D} rsub {residual} = − {β} rsub {3} ⋅ left (− {h} rsub {disp , t − 1} right ) + c + ϵ` |
 | report_edits/odt/report8.odt | Object 34 | D α δ | `{BACI} rsub {gap} = {α} rsub {B} + {%delta} rsub {cwb} ⋅ CWB + %sigma ⋅ {D} rsub {scrape} left (t right ) + %p…` |
 | report_edits/odt/report8.odt | Object 35 | α δ | `{h} rsub {"it"} = {α} rsub {B} + {%delta} rsub {F} ⋅ {CWB} rsub {t}` |
-| report_edits/odt/report8.odt | Object 36 | δ | `stack { + {δ} rsub {W} ⋅ {CWB} rsub {t} ⋅ {Warren} rsub {i} + {δ} rsub {E} ⋅ {CWB} rsub {t} ⋅ {Edge} rsub {i} …` |
+| report_edits/odt/report8.odt | Object 36 | I δ | `stack { + {δ} rsub {W} ⋅ {CWB} rsub {t} ⋅ {Warren} rsub {i} + {δ} rsub {E} ⋅ {CWB} rsub {t} ⋅ {Edge} rsub {i} …` |
+| report_edits/odt/report8.odt | Object 38 | I | `stack { + {σ} rsub {W} ⋅ {Scr} rsub {t} ⋅ {Warren} rsub {i} + {σ} rsub {E} ⋅ {Scr} rsub {t} ⋅ {Edge} rsub {i} …` |
+| report_edits/odt/report8.odt | Object 39 | I | `stack { + {ϕ} rsub {W} ⋅ {Post} rsub {t} ⋅ {Warren} rsub {i} + {ϕ} rsub {E} ⋅ {Post} rsub {t} ⋅ {Edge} rsub {i…` |
 | report_edits/odt/report8.odt | Object 42 | D α | `gap = {%alpha} rsub {B} + %phi ⋅ {D} rsub {fell} + %sigma ⋅ {D} rsub {scrape} + {u} rsub {well} + ϵ` |
 | report_edits/odt/report8.odt | Object 44 | c | `{h} rsub {peak} = a ⋅ {P} rsub {winter} + b ⋅ {h} rsub {min} + c` |
 | report_edits/odt/report8.odt | Object 45 | c | `{h} rsub {min} = a ⋅ {P} rsub {summer} + b ⋅ {h} rsub {max , winter} + c` |
@@ -86,9 +91,9 @@ equations sat outside the symbol register with neither side noticing.
 
 | object | glyphs | StarMath |
 |---|---|---|
-| Object 1 | — | `I = sum from {m = 1} to {12} {{left ({{T} rsub {m}} over {5} right )} ^ {1.514}}` |
-| Object 2 | α | `{PET} rsub {unadj} = 16 × {left ({10 T} over {I} right )} ^ {α}` |
-| Object 3 | α | `α = 6.75 × {10} ^ {− 7} {I} ^ {3} − 7.71 × {10} ^ {− 5} {I} ^ {2} + 1.792 × {10} ^ {− 2} I + 0.49239` |
+| Object 1 | I | `I = sum from {m = 1} to {12} {{left ({{T} rsub {m}} over {5} right )} ^ {1.514}}` |
+| Object 2 | I α | `{PET} rsub {unadj} = 16 × {left ({10 T} over {I} right )} ^ {α}` |
+| Object 3 | I α | `α = 6.75 × {10} ^ {− 7} {I} ^ {3} − 7.71 × {10} ^ {− 5} {I} ^ {2} + 1.792 × {10} ^ {− 2} I + 0.49239` |
 | Object 4 | — | `{PET} rsub {unadj} = − 415.85 + 32.24 T − 0.43 {T} ^ {2} ;` |
 | Object 5 | d | `PET = {PET} rsub {unadj} × K , "where" K = left ({N} over {12} right ) × left ({d} over {30} right )` |
 | Object 6 | d | `{d} rsub {i , j}` |
@@ -113,18 +118,18 @@ equations sat outside the symbol register with neither side noticing.
 | Object 25 | — | `ΔNSE = {NSE} rsub {SSM} − {NSE} rsub {TLM}` |
 | Object 26 | — | `{ t _ { frac { 1 } { 2 } } = { frac { { nitalic ln 2 } } { β _ 3 } } }` |
 | Object 27 | — | `Δ NSE = {NSE} rsub {SSM} − {NSE} rsub {TLM}` |
-| Object 28 | — | `{BACI} rsub {"effect"} = left ({μ} rsub {I , A} − {μ} rsub {C , A} right ) − left ({μ} rsub {I , B} − {μ} rsub {C , B} right )` |
+| Object 28 | I | `{BACI} rsub {"effect"} = left ({μ} rsub {I , A} − {μ} rsub {C , A} right ) − left ({μ} rsub {I , B} − {μ} rsub {C , B} right )` |
 | Object 29 | — | `{C} rsub {t} = sum from {i = 1} to {t} {left ({x} rsub {i} − {μ} rsub {"baseline"} right )}` |
 | Object 30 | — | `{Δ} rsub {"drift" , t} = {C} rsub {"local" , t} − {C} rsub {"region" , t}` |
-| Object 31 | — | `{"Net Benefit"} rsub {E 1 → E 2} = left ({μ} rsub {I , E 2} − {μ} rsub {{C} rsub {"local"} , E 2} right ) − left ({μ} rsub {I , E 1} − {μ} rsub {{C} r…` |
+| Object 31 | I | `{"Net Benefit"} rsub {E 1 → E 2} = left ({μ} rsub {I , E 2} − {μ} rsub {{C} rsub {"local"} , E 2} right ) − left ({μ} rsub {I , E 1} − {μ} rsub {{C} r…` |
 | Object 32 | D | `{D} rsub {residual} = Δ {h} rsub {t} − {β} rsub {1} ⋅ {P} rsub {t} − {β} rsub {2} ⋅ left (− {PET} rsub {t} right )` |
 | Object 33 | D c ε | `{D} rsub {residual} = − {β} rsub {3} ⋅ left (− {h} rsub {disp , t − 1} right ) + c + ϵ` |
 | Object 34 | D α δ ε η ξ σ φ | `{BACI} rsub {gap} = {α} rsub {B} + {%delta} rsub {cwb} ⋅ CWB + %sigma ⋅ {D} rsub {scrape} left (t right ) + %phi ⋅ {D} rsub {fell} left (t right ) + %…` |
 | Object 35 | α δ | `{h} rsub {"it"} = {α} rsub {B} + {%delta} rsub {F} ⋅ {CWB} rsub {t}` |
-| Object 36 | δ | `stack { + {δ} rsub {W} ⋅ {CWB} rsub {t} ⋅ {Warren} rsub {i} + {δ} rsub {E} ⋅ {CWB} rsub {t} ⋅ {Edge} rsub {i} + {δ} rsub {I} ⋅ {CWB} rsub {t} ⋅ {Impac…` |
+| Object 36 | I δ | `stack { + {δ} rsub {W} ⋅ {CWB} rsub {t} ⋅ {Warren} rsub {i} + {δ} rsub {E} ⋅ {CWB} rsub {t} ⋅ {Edge} rsub {i} + {δ} rsub {I} ⋅ {CWB} rsub {t} ⋅ {Impac…` |
 | Object 37 | σ | `stack { + {%sigma} rsub {F} ⋅ {Scr} rsub {t} }` |
-| Object 38 | σ | `stack { + {σ} rsub {W} ⋅ {Scr} rsub {t} ⋅ {Warren} rsub {i} + {σ} rsub {E} ⋅ {Scr} rsub {t} ⋅ {Edge} rsub {i} + {σ} rsub {I} ⋅ {Scr} rsub {t} ⋅ {Impac…` |
-| Object 39 | φ | `stack { + {ϕ} rsub {W} ⋅ {Post} rsub {t} ⋅ {Warren} rsub {i} + {ϕ} rsub {E} ⋅ {Post} rsub {t} ⋅ {Edge} rsub {i} + {ϕ} rsub {I} ⋅ {Post} rsub {t} ⋅ {Im…` |
+| Object 38 | I σ | `stack { + {σ} rsub {W} ⋅ {Scr} rsub {t} ⋅ {Warren} rsub {i} + {σ} rsub {E} ⋅ {Scr} rsub {t} ⋅ {Edge} rsub {i} + {σ} rsub {I} ⋅ {Scr} rsub {t} ⋅ {Impac…` |
+| Object 39 | I φ | `stack { + {ϕ} rsub {W} ⋅ {Post} rsub {t} ⋅ {Warren} rsub {i} + {ϕ} rsub {E} ⋅ {Post} rsub {t} ⋅ {Edge} rsub {i} + {ϕ} rsub {I} ⋅ {Post} rsub {t} ⋅ {Im…` |
 | Object 40 | φ | `stack { + {ϕ} rsub {F} ⋅ {Post} rsub {t} }` |
 | Object 41 | ε ψ | `+ ψ ⋅ left ({Easting} rsub {i} × {Time} rsub {t} right ) + {μ} rsub {i} + {ϵ} rsub {"it"}` |
 | Object 42 | D α ε σ φ | `gap = {%alpha} rsub {B} + %phi ⋅ {D} rsub {fell} + %sigma ⋅ {D} rsub {scrape} + {u} rsub {well} + ϵ` |

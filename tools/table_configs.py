@@ -115,7 +115,12 @@ SCHEMA (one dict per table)
 """
 from __future__ import annotations
 
-__version__ = "1.28.0"  # Hollingham (2026) — 2026-11-26 (D-347): C3 is "Western Dune" in every filter and
+__version__ = "1.29.0"  # Hollingham (2026) — 2026-12-03 (J-40, D-362: Paper M is cluster-free). paperM/Table1, Table2 and
+#   Table3 no longer read a cluster: Table1 from 08_wellset_nse_medians.csv and Table3 (Paper M's Table 4) from
+#   48_06_wellset_summary.csv, rows open dune / coastal forest / main forest / all wells (utils/well_sets.py);
+#   Table2 is the network median and 10th-90th percentile of each reading, transposed. The centroid residual column
+#   leaves Table3. Was "1.28.0"
+# 1.28.0  # Hollingham (2026) — 2026-11-26 (D-347): C3 is "Western Dune" in every filter and
 #   display label (the scripts' CLUSTER_LABELS, config 1.134.0). Tables regenerate with the new name.
 # 1.27.0  # Hollingham (2026) — 2026-11-25 (D-343). paper1/Table7 added: the trend in the annual summer
 #   minimum by cluster (Script 14's 14_summer_trend_stats.csv), Paper 1's new §4.11. paperM/Table1 and Table2 headers
@@ -1531,22 +1536,18 @@ TABLES = [
         "id": "paperM/Table1",
         "doc": "docs/papers/paper_M/PaperM_v*.odt",
         "table_name": "Table1",
-        "caption": "Paper M - free-running skill: TLM against Model A and Model B, per cluster (Script 08)",
-        # One row per cluster, in CSV order (C1..C5). Script 08 1.7.0 (D-244) emits the Model A and Model B
-        # medians and the three positive-NSE counts beside the TLM median.
-        "sources": {"nse": "outputs/08_model_benchmarking/08_cluster_nse_medians.csv"},
-        "rows": {"source": "nse"},
-        # 2026-11-18 (J-18, D-334): Paper M v1_48 restructured on one model; the Model A columns leave the table
-        # (they stay in the CSV as the robustness record).
-        "header": ["Cluster", "n", "Median NSE, TLM", "Median NSE, fitted floor",
+        "caption": "Paper M - free-running skill: TLM against the fitted floor, by well set (Script 08)",
+        # 2026-12-03 (J-40, D-362): rows are well sets, not clusters (utils/well_sets.py). The coastal forest is the
+        # named set of five; the two boundary forest wells (NW11, WMC3) are in All wells only, so the rows do not sum.
+        "sources": {"nse": "outputs/08_model_benchmarking/08_wellset_nse_medians.csv"},
+        "rows": {"source": "nse", "filter": {"well_set": ["open_dune", "coastal_forest", "main_forest", "all"]},
+                 "order": {"col": "well_set", "values": ["open_dune", "coastal_forest", "main_forest", "all"]}},
+        "header": ["Wells", "n", "Median NSE, TLM", "Median NSE, fitted floor",
                    "NSE > 0, TLM", "NSE > 0, fitted floor"],
         "columns": [
-            {"col": "Cluster", "fmt": "map", "map": {
-                "C1": "C1 Lake Edge",
-                "C2": "C2 Dune",
-                "C3": "C3 Western Dune",
-                "C4": "C4 Main Forest",
-                "C5": "C5 Coastal Forest"}},
+            {"col": "well_set", "fmt": "map", "map": {
+                "open_dune": "Open dune", "coastal_forest": "Coastal forest",
+                "main_forest": "Main forest", "all": "All wells"}},
             {"col": "n",                   "fmt": "int"},
             {"col": "median_TLM_NSE",      "fmt": "fixed", "dp": 3},
             {"col": "median_ModelB_NSE",   "fmt": "fixed", "dp": 3},
@@ -1558,62 +1559,60 @@ TABLES = [
         "id": "paperM/Table3",
         "doc": "docs/papers/paper_M/PaperM_v*.odt",
         "table_name": "Table3",
-        "caption": "Paper M - the procedure at Newborough, per cluster, on Model B",
-        # 2026-11-18 (J-18, D-332/D-334): Paper M v1_48 is on one model. Rows: 16_water_bal_table.csv (cluster
-        # centroids, C1..C5 in CSV order), Model B's columns (beta_*_B, Drainage_B_pct, Residual_B_m_month).
-        # C4's beta_3 is not identified (p = 0.45), so its drainage share and mean-reversion time read "n.i.".
-        # Mean-reversion times: Script 48 per-well medians (Model B and the model-free estimate). Stable record:
-        # Script 50 per-well medians over the wells that reach stability (Model B only).
-        "sources": {"wb": "outputs/16_water_balance/16_water_bal_table.csv",
-                    "r48": "outputs/48_pastas_crosscheck/48_report_numbers.csv",
-                    "r50": "outputs/50a_record_length/50a_report_numbers.csv"},   # J-15: stable record is 50a
-        "rows": {"source": "wb"},
-        "header": ["Cluster", "β₁", "β₂", "β₃", "Drainage share (%)", "Residual (mm month⁻¹)",
+        "caption": "Paper M - the procedure at Newborough, by well set, on Model B",
+        # 2026-12-03 (J-40, D-362): per-well medians over each well set (Script 48 48_06), no centroid fit; the
+        # centroid closure residual leaves. The main forest's beta_3 is not identified at any of its nine wells, so
+        # its drainage share and mean-reversion time read "n.i.". Stable record: Script 50a by well set.
+        "sources": {"ws": "outputs/48_pastas_crosscheck/48_06_wellset_summary.csv",
+                    "r50": "outputs/50a_record_length/50a_report_numbers.csv"},
+        "rows": {"source": "ws", "filter": {"well_set": ["open_dune", "coastal_forest", "main_forest", "all"]},
+                 "order": {"col": "well_set", "values": ["open_dune", "coastal_forest", "main_forest", "all"]}},
+        "header": ["Wells", "β₁", "β₂", "β₃", "Drainage share (%)",
                    "τ_B / τ_obs (months)", "L_B (months)"],   # symbols defined in the caption
         "columns": [
-            {"col": "Cluster", "fmt": "map", "map": {
-                "1": "C1 Lake Edge",
-                "2": "C2 Dune",
-                "3": "C3 Western Dune",
-                "4": "C4 Main Forest",
-                "5": "C5 Coastal Forest"}},
-            {"col": "beta_1_B",           "fmt": "fixed", "dp": 3},
-            {"col": "beta_2_B",           "fmt": "fixed", "dp": 3},
-            {"col": "beta_3_B",           "fmt": "fixed", "dp": 3},
-            {"col": "Drainage_B_pct",     "fmt": "fixed", "dp": 0, "unless": {"Cluster": "4"}, "else": "n.i."},
-            {"col": "Residual_B_m_month", "fmt": "fixed", "dp": 1, "scale": 1000},
-            {"fmt": "template", "template": "{b:.1f} / {o:.1f}",
-             "params": {"b": {"source": "r48", "param": "modelab_efold_B_months_median_C{Cluster}"},
-                        "o": {"source": "r48", "param": "modelab_efold_obs_months_median_C{Cluster}"}},
-             "unless": {"Cluster": "4"}, "else": "n.i."},
+            {"col": "well_set", "fmt": "map", "map": {
+                "open_dune": "Open dune", "coastal_forest": "Coastal forest",
+                "main_forest": "Main forest", "all": "All wells"}},
+            {"col": "beta_1_B", "fmt": "fixed", "dp": 3},
+            {"col": "beta_2_B", "fmt": "fixed", "dp": 3},
+            {"col": "beta_3_B", "fmt": "fixed", "dp": 3},
+            {"col": "drainage_share_B", "fmt": "fixed", "dp": 0, "scale": 100,
+             "unless": {"well_set": "main_forest"}, "else": "n.i."},
+            {"fmt": "template", "template": "{efold_B_months:.1f} / {efold_obs_months:.1f}",
+             "unless": {"well_set": "main_forest"}, "else": "n.i."},
             {"fmt": "template", "template": "{b:.0f}",
-             "params": {"b": {"source": "r50", "param": "reclen_stable_length_months_B_median_C{Cluster}"}}},
+             "params": {"b": {"source": "r50", "param": "reclen_stable_length_months_B_median_{well_set}"}}},
         ],
     },
     {
         "id": "paperM/Table2",
         "doc": "docs/papers/paper_M/PaperM_v*.odt",
         "table_name": "Table2",
-        "caption": "Paper M - the drainage share of the mean loss per cluster, three readings (Scripts 16 and 55)",
-        # 2026-11-18 (J-18): Paper M v1_48 section 6.2 (Table 2; the procedure table moved to Table 3). Rows: 16_water_bal_rec_table.csv (C1..C5). Model B: the
-        # centroid partition (B_drain_frac, = Table 2's share); recession ratio: winter over summer recession
-        # (Rec_drain_frac, no model); water balance: Script 55's drainage share with the fluctuation-method Sa
-        # (wb_drain_share_C{Cluster}). C4's Model B share is not identified (beta_3 p = 0.45).
-        "sources": {"rec": "outputs/16_water_balance/16_water_bal_rec_table.csv",
+        "caption": "Paper M - the drainage share of the mean loss, three readings, over the wells (Scripts 48, 16, 55)",
+        # 2026-12-03 (J-40, D-362; Martin Q1: "network median and range only"): one table column (all wells),
+        # one row per reading, transposed. Fitted floor: per-well Model B partition (48); recession ratio: per-well
+        # ratio, >= 8 falling months each season (16 1.25.0); water balance: per-well share with the
+        # fluctuation-method Sa (55). Each cell is the median (10th-90th percentile) in %.
+        "sources": {"ws": "outputs/48_pastas_crosscheck/48_06_wellset_summary.csv",
+                    "r48": "outputs/48_pastas_crosscheck/48_report_numbers.csv",
+                    "r16": "outputs/16_water_balance/16_report_numbers.csv",
                     "r55": "outputs/55_water_balance_drainage/55_report_numbers.csv"},
-        "rows": {"source": "rec"},
-        "header": ["Cluster", "Fitted floor", "Recession ratio", "Water balance"],
+        "rows": {"source": "ws", "filter": {"well_set": ["all"]}},
+        "transpose": True,
+        "header": ["Reading", "Median over wells (10th–90th percentile)"],
         "columns": [
-            {"col": "Cluster", "fmt": "map", "map": {
-                "1": "C1 Lake Edge",
-                "2": "C2 Dune",
-                "3": "C3 Western Dune",
-                "4": "C4 Main Forest",
-                "5": "C5 Coastal Forest"}},
-            {"col": "B_drain_frac",   "fmt": "fixed", "dp": 0, "scale": 100, "unless": {"Cluster": "4"}, "else": "—"},
-            {"col": "Rec_drain_frac", "fmt": "fixed", "dp": 0, "scale": 100},
-            {"fmt": "template", "template": "{w:.0f}",
-             "params": {"w": {"source": "r55", "param": "wb_drain_share_C{Cluster}", "scale": 100}}},
+            {"label": "Fitted floor", "fmt": "template", "template": "{m:.0f} ({lo:.0f}–{hi:.0f})",
+             "params": {"m": {"source": "r48", "param": "modelab_drainage_share_B_median_all", "scale": 100},
+                        "lo": {"source": "r48", "param": "modelab_drainage_share_B_p10_all", "scale": 100},
+                        "hi": {"source": "r48", "param": "modelab_drainage_share_B_p90_all", "scale": 100}}},
+            {"label": "Recession ratio", "fmt": "template", "template": "{m:.0f} ({lo:.0f}–{hi:.0f})",
+             "params": {"m": {"source": "r16", "param": "rec_drain_frac_median_all", "scale": 100},
+                        "lo": {"source": "r16", "param": "rec_drain_frac_p10_all", "scale": 100},
+                        "hi": {"source": "r16", "param": "rec_drain_frac_p90_all", "scale": 100}}},
+            {"label": "Water balance", "fmt": "template", "template": "{m:.0f} ({lo:.0f}–{hi:.0f})",
+             "params": {"m": {"source": "r55", "param": "wb_drain_share_median", "scale": 100},
+                        "lo": {"source": "r55", "param": "wb_drain_share_p10_all", "scale": 100},
+                        "hi": {"source": "r55", "param": "wb_drain_share_p90_all", "scale": 100}}},
         ],
     },
     # paperM/Table3 retired 2026-10-28: D-279 (Paper M v1_27) moved the table to the Methods Supplement; no Table3 exists in Paper M since.

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_14.odt — do not edit. source-sha256=f3cd34e6269a2322 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_15.odt — do not edit. source-sha256=36d81b2159511560 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 What monthly water levels can tell us: a plain-language guide to the methods paper
@@ -55,9 +55,9 @@ Newborough Warren is a coastal dune system of 865 hectares. The 88 dipwells are 
 
 The study uses a reference network of 66 wells: those with at least 100 months of record that are still being read at the end of it. Their records are longer than that minimum, with a median of 192 months (from 140 to 252).
 
-The wells fall into five groups that rise and fall together, found from the shape of their records before any model was fitted. Three groups are open dune (the Lake Edge, the Dune and the Western Residual) and two are under pine (the Main Forest and the Coastal Forest). The groups are stable when wells or months are left out at random, but groups built separately from two halves of the record agree only moderately (a score of 0.55 where 1 is identical). So they are a useful way of dividing one continuous aquifer, not sharply bounded units.
+The wells have been grouped by the shape of their records in a companion paper; this one uses none of those groups. Results are given for each well, or for open dune and pine forest, or for two named sets of forest wells: the main forest and the coastal forest.
 
-The numbers a study reports belong to the stretch of record they were fitted on, so the paper says which applies to every result. One basis is the average hydrograph of each group, fitted on every month available. The other is each well on its own, on its full record or on a common window, the same 98 months at every well, ending in February 2026, so that wells are compared under the same weather. A month when a well was dry still counts, as a level too low for the pipe to read. The tests that split the record fit each well on the years before January 2018 and test it on the years after.
+The numbers a study reports belong to the stretch of record they were fitted on, so the paper says which applies to every result. Every fit is of a well on its own, on its full record or on a common window, the same 98 months at every well, ending in February 2026, so that wells are compared under the same weather. A month when a well was dry still counts, as a level too low for the pipe to read. The tests that split the record fit each well on the years before January 2018 and test it on the years after.
 
 # []{#anchor}4. How the model does
 
@@ -67,7 +67,7 @@ At each well the traditional linear model and Model B were fitted on the common 
 
 ## []{#anchor}4.2 Within the recorded climate
 
-Fitted on the years before January 2018 and run freely over the years after, Model B's median skill is 0.76; run the other way round, 0.79. It does well in every group of wells but one: from 0.80 to 0.86 by group and direction. Under the main forest it fails, at 0.12 forward and 0.20 back. The felling of December 2017 beside the forest falls at the split, but it touches only a handful of wells and cannot explain the forest's failure, which is the same running back from numbers fitted after it.
+Fitted on the years before January 2018 and run freely over the years after, Model B's median skill is 0.76; run the other way round, 0.79. It does well everywhere except under the main forest, where it fails, at 0.12 forward and 0.20 back. The felling of December 2017 beside the forest falls at the split, but it touches only a handful of wells and cannot explain the forest's failure, which is the same running back from numbers fitted after it.
 
 ## []{#anchor}4.3 How much record it needs
 
@@ -83,17 +83,17 @@ The warren hindcast shows how wet the open dune as a whole would have been under
 
 ## []{#anchor}4.5 Neighbouring wells
 
-The wells fall into groups from the shape of their records alone, so a new well can be placed in a group by comparing its record with the group averages, without fitting it. Can it then borrow the group's numbers? Across the 2018 split the group's numbers score 0.74 forward against 0.76 for each well's own, and on Ranwell's seasons 0.86 against 0.83. Two years of readings put a new well in the right group at 70 % of wells, and three years at 89 %. Placed from two years and given its group's numbers, it forecasts at 0.72.
+Can a new well borrow a neighbour's numbers? Run at its nearest neighbour, one well's numbers forecast the neighbour on the open dune nearly as well as its own (a score of 0.82 against 0.83).
 
-Where a well's own record has a gap, it is better filled from a measured neighbour than from any model. With stretches of 54 months hidden in turn, each well's average spring level was put back from its nearest neighbour in the same group with a typical miss of 0.041 metres, against 0.143 metres from a model run on the weather. The direct test, one well's model run month by month at its neighbour, has still to be run with Model B.
+Where a well's own record has a gap, it is better filled from a measured neighbour than from any model. With stretches of 54 months hidden in turn, each well's average spring level was put back from its nearest measured neighbour with a typical miss of 0.041 metres, against 0.143 metres from a model run on the weather.
 
 ## []{#anchor}4.6 What the model lets you predict
 
-For the coming years, any of the ways of using it will do: a well's own numbers or its group's, from its whole record or from two years of it. For another climate's seasons, a well's own numbers or its group's will do. For a lasting drier spell, none of them will: every way of using the model puts the 1989--96 water table too high, because the error comes from the model, not from the wells or the record.
+For the coming years, any of the ways of using it will do: a well's own numbers or a neighbour's, from its whole record or from two years of it. For another climate's seasons, a well's own numbers will do. For a lasting drier spell, none of them will: every way of using the model puts the 1989--96 water table too high, because the error comes from the model, not from the wells or the record.
 
 ## []{#anchor}4.7 A check that uses no model
 
-The return time can be measured without the model. Take each month's level less the usual level for that calendar month, and ask how much of an unusual month is still there the month after. The model-free answer is a return time of 5.4 months at the median well, against Model B's 6.4, and group by group Model B sits with it: at the lake edge 2.0 months against 2.0 measured, and under the coastal forest 10.1 against 7.9. A short return time also means one spring's level says little about the next: the readings give a link of −0.11 between successive springs, on a scale where 0 means none. So the drainage number measures how quickly the water table recovers, not drainage to a real floor.
+The return time can be measured without the model. Take each month's level less the usual level for that calendar month, and ask how much of an unusual month is still there the month after. The model-free answer is a return time of 5.4 months at the median well, against Model B's 6.4, and Model B sits with it on the open dune, 5.3 months against 4.6 measured, and under the coastal forest, 10.1 against 7.9. A short return time also means one spring's level says little about the next: the readings give a link of −0.11 between successive springs, on a scale where 0 means none. So the drainage number measures how quickly the water table recovers, not drainage to a real floor.
 
 # []{#anchor}5. Where the model falls short
 
@@ -119,7 +119,7 @@ Water levels alone cannot say how much of the water lost each month drains away 
 
 The paper gives three readings. Model B itself puts drainage at 46 % of the loss at the median well. The seasons give a second, with no model at all: winter falls are nearly all drainage and summer falls are drainage and evaporation together, so their ratio is a drainage share. A water balance gives a third, using a storage figure measured from how far the water table rises after rain, the **apparent storage**, which is not a property of the sand alone: it puts drainage at 29 % at the median well, or 34--55 % with a second way of estimating the storage figure. The three agree on the dune and differ most in the west and in the coastal forest. Only a direct measurement of one of the flows would settle it.
 
-Under the pine forest the trees catch part of the rain, which evaporates before it reaches the ground. The model already carries that loss, so it is counted inside the evaporation, not added on top. So counted, the main forest's total evaporation is 713 millimetres a year, 1.09 times what the weather asks for: within what the weather allows.
+Under the pine forest the trees catch part of the rain, about a quarter of it as measured at Newborough, and it evaporates before it reaches the ground; the water table gets the rest. That catch and the evaporation from the ground draw on the same energy, so together they cannot be more than the weather allows, apart from a small allowance in winter, when a wet canopy dries in the passing air.
 
 # []{#anchor}7. A fixed floor: tried, and not adopted
 
@@ -131,14 +131,14 @@ It keeps two jobs. It is a check: a result counts as a finding only if it holds 
 
 For a site with a monthly water-level record and no direct measurement of where the water goes, the paper's procedure comes down to these steps.
 
-1.  Fit the model with its own resting level (Model B, or Pastas) at the scale at which the results will be used: each well, or each group of wells that rise and fall together. Keep the drainage number from going below zero.
+1.  Fit the model with its own resting level (Model B, or Pastas) for each well. Keep the drainage number from going below zero.
 2.  Test what the drainage term adds. Run the model freely from the first observed level and compare it with the same model without drainage.
 3.  Test forecasts within the record. Fit on one part and run freely over the other, in both directions.
 4.  Test against a different climate wherever an older record exists, even a few wells or a few years, and check the level, not only the swing. Where the model fails, quote its error beside every projection, with a bound.
 5.  Check the record is long enough. Refit on shorter stretches and see when the drainage number stops moving. The record should span several return times.
 6.  Check the return time without a model.
 7.  Treat the split of the loss between drainage and evaporation as something water levels cannot settle.
-8.  Say which stretch of record every result comes from, let a new well borrow its group's numbers once a short record has placed it, and fill gaps from measured neighbours rather than from the model.
+8.  Say which stretch of record every result comes from, let a new well borrow its nearest neighbour's numbers, and fill gaps from the nearest measured well rather than from the model.
 
 # []{#anchor}9. What the record cannot tell us
 
@@ -150,7 +150,7 @@ The weather comes from one station outside the site, at monthly resolution, and 
 
 # []{#anchor}10. In short
 
-A model fitted to a monthly water-level record, the standard Pastas model written one month at a time, forecasts that record's water table: within the recorded climate it does so from two years of readings, and a new well can borrow its group's numbers. Its drainage number measures how fast the water table returns to its usual level, which a check that uses no model confirms.
+A model fitted to a monthly water-level record, the standard Pastas model written one month at a time, forecasts that record's water table: within the recorded climate it does so from two years of readings, and a new well can borrow a neighbour's numbers. Its drainage number measures how fast the water table returns to its usual level, which a check that uses no model confirms.
 
 Its main weakness is a lastingly drier climate, where it puts the water table about a fifth of a metre too high. At Newborough, under a high-emissions climate, it puts the typical fall of the summer water level at 0.20 metres in the 2050s and 0.37 metres in the 2080s, perhaps as much as 0.48 metres. The main forest is left out, because its drainage number cannot be worked out from the record. And water levels alone cannot say how much water drains away and how much evaporates: that needs a measurement.
 

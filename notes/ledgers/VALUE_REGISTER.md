@@ -5,7 +5,7 @@
 
 *Derived live from `tools/citation_index.csv` and `tools/symbol_register.csv`. Companion to `PROVENANCE_LEDGER.md`, which keys EXHIBITS by output file; this keys VALUES and SYMBOLS by output file.*
 
-**201 output file(s)** supply **4508 cited quantity(ies)**; **45 symbol sense(s)** registered, 24 bound to an output column, 21 not.
+**201 output file(s)** supply **4508 cited quantity(ies)**; **46 symbol sense(s)** registered, 25 bound to an output column, 21 not.
 
 ## Cited quantities by output file
 
@@ -4526,6 +4526,7 @@
 |---|---|---|---|
 | D | `D_datum` | drainage datum, the reference depth displacement is measured | `03_02_cluster_summary_table.csv`, `03_03_cluster_mechanistic_coefficients.csv`, `03_09_well_optimal_datums.csv`, `03_12_partition_vs_datum.csv`, `03_14_centroid_window_sensitivity.csv`, `03_15_per_well_window_sensitivity.csv` … |
 | L | `L_reach` | fitted inland reach of the coastal gradient | `01b_01_drift_selection.csv`, `01b_05_sensitivity.csv`, `03_regional_averages.csv`, `09f_01_reach_profile.csv`, `10a_09_coastal_scale_factor.csv`, `25_03_cluster_partition.csv` … |
+| Pᵢ | `P_interception` | rain intercepted by the forest canopy and evaporated from it | `10e_04_shielding_seasonal_b2.csv`, `39_01_hindcast_per_well.csv`, `39_03_beta1_sensitivity.csv`, `41_07_canopy_vs_coefficients.csv`, `44_10_forest_floor_excess.csv`, `55_04_water_balance.csv` … |
 | Sy | `Sy_material` | specific yield of the sand: the volume fraction that drains  | `17_wtf_01_sy_estimates.csv` |
 | Sy | `Sy_wtf_apparent` | the water-table-fluctuation storage estimate (R/dh at event  | `29_within_c3_variance.csv`, `55_01_surplus_vs_dh.csv`, `55_04_water_balance.csv`, `55_08_interception_scan.csv`, `55_13_winter_sy_per_well.csv`, `55_14_winter_sy_by_cluster.csv` |
 | d | `d_coast` | perpendicular distance to the eroding shoreline | `01_dist_coast_validation.csv`, `01_locations.csv`, `01_well_elevations.csv`, `07_05_clusters_vs_covariates.csv`, `10a_09_control_well_spread.csv`, `25_02_per_well_spring_mean_slopes.csv` … |

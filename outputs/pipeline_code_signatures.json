@@ -640,17 +640,17 @@
    }
   },
   "25_coastal_gradient.py": {
-   "recorded": "2026-12-03T00:06:07Z",
-   "sig": "c98dbfd72d6cec88",
+   "recorded": "2026-12-03T09:48:57Z",
+   "sig": "2dc5bee5a1821c73",
    "utils": {
     "utils/clearfell_common.py": "a1c2f40569207913",
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "ec419ac27da5500c",
     "utils/console_utils.py": "397ca4551f9b01c2",
-    "utils/fall_decomposition.py": "03a9bc54fe8a6d75",
+    "utils/fall_decomposition.py": "efc8ab993df6e54a",
     "utils/kml_io.py": "847160926d675cb0",
     "utils/model_utils.py": "dae7076769b06f48",
-    "utils/paths.py": "23251b66f0772edb",
+    "utils/paths.py": "b14afd815ca043a6",
     "utils/render_utils.py": "a2081811a4b88dbc",
     "utils/scraping_common.py": "817a76154d3796e2"
    }
@@ -784,10 +784,10 @@
    }
   },
   "33_envelope_amplification.py": {
-   "recorded": "2026-12-03T06:43:34Z",
+   "recorded": "2026-12-03T09:40:47Z",
    "sig": "8bfb2143360ef99f",
    "utils": {
-    "utils/config.py": "66981a0f5f8d5953",
+    "utils/config.py": "d4ccfc906602f233",
     "utils/console_utils.py": "94a7331582595003",
     "utils/envelope_metric.py": "c0d687083dbd3f98",
     "utils/map_utils.py": "efceb7b19a04752a",
@@ -865,13 +865,13 @@
    }
   },
   "38_coastal_transect.py": {
-   "recorded": "2026-12-03T00:14:30Z",
+   "recorded": "2026-12-03T09:40:58Z",
    "sig": "b12d552a512e3e07",
    "utils": {
     "utils/config.py": "bf22e0d268bd3899",
     "utils/console_utils.py": "d72037dc511ba6fa",
     "utils/data_utils.py": "abf6466eab534cf2",
-    "utils/fall_decomposition.py": "4446ca454bd57dcf",
+    "utils/fall_decomposition.py": "e847028d73693a57",
     "utils/paths.py": "0921baa93ae8756a",
     "utils/render_utils.py": "a2081811a4b88dbc"
    }
@@ -891,8 +891,8 @@
    }
   },
   "40_shoreline_retreat.py": {
-   "recorded": "2026-12-03T00:15:02Z",
-   "sig": "86fdea41f19c61f7",
+   "recorded": "2026-12-03T09:49:13Z",
+   "sig": "b7c01cd8ec7a7433",
    "utils": {
     "utils/config.py": "d6ae2616583c325b",
     "utils/console_utils.py": "d72037dc511ba6fa",

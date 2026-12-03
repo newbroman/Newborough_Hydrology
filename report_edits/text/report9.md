@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of report_edits/odt/report9.odt — do not edit. source-sha256=2152ae4c5baa9f46 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of report_edits/odt/report9.odt — do not edit. source-sha256=0af30333ebb0f9dc pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Results
@@ -297,29 +297,29 @@ The storage coefficient Sₐ (the \'apparent specific yield\' of Healy and Cook,
 -   **Interception** at the forest clusters (C4, C5) is 213 mm/yr (24%; Freeman, 2008), leaving 673--673 mm/yr at the ground.
 -   **Interception is part of evaporation, not added to it.** The model is fitted on gross rainfall and above-canopy PET, so its evaporation term already includes the intercepted rain.
 -   **The split is Model B\'s**, and its range runs from Model B to the recession ratio (Table 9). At steady state total losses equal rainfall; the hatched band in Figure 11b spans that range.
--   **C4\'s evaporative loss** (Pᵢ + ET) under Model B is 713 mm/yr, 109% of its PET (654 mm/yr), against 480 mm/yr at C2. Soil evaporation and transpiration after interception make up 501 mm/yr of it.
+-   **C4\'s actual evaporative loss** (Pᵢ + AET) under Model B is 713 mm/yr, 109% of its PET (654 mm/yr), against 480 mm/yr at C2. Soil evaporation and transpiration after interception make up 501 mm/yr of it.
 -   **C5\'s evaporative loss** under Model B is 490 mm/yr, and drainage takes the larger share.
 -   **Drainage share, Model B to the recession ratio:** C1 38--63%, C2 46--49%, C3 54--72%, C4 26--47%, C5 59--65%.
 
-+---------+----------------------------+----------+--------+---------+---------------+-------------------+--------------------+
-| Cluster | Label                      | P        | Pᵢ (   | P_net   | ET, Model B ( | Pᵢ + ET, Model B  | Drainage, Model B  |
-|         |                            |          |        |         |               |                   |                    |
-|         |                            | (mm/yr)  | mm/yr) | (mm/yr) | mm/yr)        | (mm/yr)           | (mm/yr)            |
-+---------+----------------------------+----------+--------+---------+---------------+-------------------+--------------------+
-| C1      | Lake Edge                  | 886      | 0      | 886     | 545           | 545               | 341                |
-+---------+----------------------------+----------+--------+---------+---------------+-------------------+--------------------+
-| C2      | Dune                       | 886      | 0      | 886     | 480           | 480               | 406                |
-+---------+----------------------------+----------+--------+---------+---------------+-------------------+--------------------+
-| C3      | C3o (Western Dune, open)   | 886      | 0      | 886     | 407           | 407               | 480                |
-+---------+----------------------------+----------+--------+---------+---------------+-------------------+--------------------+
-| C4      | Main Forest                | 886      | 213    | 673     | 501           | 713               | 173                |
-+---------+----------------------------+----------+--------+---------+---------------+-------------------+--------------------+
-| C5      | C3f (Western Dune, forest) | 886      | 213    | 673     | 278           | 490               | 396                |
-+---------+----------------------------+----------+--------+---------+---------------+-------------------+--------------------+
++---------+----------------------------+----------+--------+---------+----------------+--------------------+--------------------+
+| Cluster | Label                      | P        | Pᵢ (   | P_net   | AET, Model B ( | Pᵢ + AET, Model B  | Drainage, Model B  |
+|         |                            |          |        |         |                |                    |                    |
+|         |                            | (mm/yr)  | mm/yr) | (mm/yr) | mm/yr)         | (mm/yr)            | (mm/yr)            |
++---------+----------------------------+----------+--------+---------+----------------+--------------------+--------------------+
+| C1      | Lake Edge                  | 886      | 0      | 886     | 545            | 545                | 341                |
++---------+----------------------------+----------+--------+---------+----------------+--------------------+--------------------+
+| C2      | Dune                       | 886      | 0      | 886     | 480            | 480                | 406                |
++---------+----------------------------+----------+--------+---------+----------------+--------------------+--------------------+
+| C3      | C3o (Western Dune, open)   | 886      | 0      | 886     | 407            | 407                | 480                |
++---------+----------------------------+----------+--------+---------+----------------+--------------------+--------------------+
+| C4      | Main Forest                | 886      | 213    | 673     | 501            | 713                | 173                |
++---------+----------------------------+----------+--------+---------+----------------+--------------------+--------------------+
+| C5      | C3f (Western Dune, forest) | 886      | 213    | 673     | 278            | 490                | 396                |
++---------+----------------------------+----------+--------+---------+----------------+--------------------+--------------------+
 
-***Table ****: **Indicative annual volumetric water balance by cluster, 2005--2026. At steady state, total losses (Pᵢ + ET + drainage) equal rainfall P at every cluster: the model is fitted on gross rainfall, so its split applies to P and interception is part of the evaporation. Pᵢ = canopy interception (24% of P; Freeman, 2008), applied to C4 and C5 only. ET is the evaporative loss after interception, from net rainfall and the water table; because interception is itself evaporation, the total evaporative loss is Pᵢ + ET, computed before rounding, so it can differ by one from the sum of the rounded columns. ET and drainage are split by Model B, the free-intercept form; the range across Model B, the depth-dependent model and the seasonal recession ratio is shown graphically in Figure 11b as a hatched band. In Figure 11b interception is drawn within the evaporation on the loss bar. (Source: 16_water_bal_vol_table.csv)*
+***Table ****: **Indicative annual volumetric water balance by cluster, 2005--2026. At steady state, total losses (Pᵢ + AET + drainage) equal rainfall P at every cluster. Pᵢ is canopy interception, the rain caught by the canopy and evaporated from it (24% of P, measured at Newborough; Freeman, 2008), applied to C4 and C5 only. The water table receives the throughfall, P_net = P − Pᵢ, and AET and drainage split P_net. AET is actual evapotranspiration from net rainfall and the water table. Pᵢ + AET is the total actual evaporative loss. It is bounded by potential evapotranspiration (PET), except that a wet canopy can evaporate winter interception above it. It is computed before rounding, so it can differ by one from the sum of the rounded columns. AET and drainage are split by Model B, the free-intercept form; the range across Model B, the depth-dependent model and the seasonal recession ratio is shown graphically in Figure 11b as a hatched band. In Figure 11b Pᵢ is drawn on the loss bar between AET and drainage. (Source: 16_water_bal_vol_table.csv)*
 
-![](Pictures/1000000100000CC600000DE531708043.png){width="6.2217in" height="5.6154in"}**Figure :** Water balance decomposition by hydrogeological cluster, Newborough Warren 2005--2026. (a) Model B\'s mean monthly head-space decomposition: for each cluster, the left bar shows recharge (β₁·P̄) and the right bar shows losses decomposed into drainage (β₃·h̄\_disp − α_B) and atmospheric draw (β₂·PET̄). Drainage and ET percentages are shown below each cluster label. All clusters receive near-identical climate forcing: P̄ = 73.9--73.9 mm/month, PET̄ = 54.1--54.1 mm/month. Drainage datum = 3.7 m b.g.s. (b) Indicative annual volumetric water balance. All clusters receive P = 886 mm/yr; for forested clusters (C4, C5) canopy interception (Pᵢ = 213 mm/yr, 24% of P; Freeman, 2008) is drawn on the input bar and, on the loss bar, within the evaporation, between ET and drainage. The bars split the losses by Model B; the hatched band spans the three estimators (Model B, the depth-dependent model and the seasonal recession ratio). (Source: 16_water_bal_bar_ms.png).
+![](Pictures/1000000100000CC600000DE531708043.png){width="6.2217in" height="5.6154in"}**Figure :** Water balance decomposition by hydrogeological cluster, Newborough Warren 2005--2026. (a) Model B\'s mean monthly head-space decomposition: for each cluster, the left bar shows recharge (β₁·P̄) and the right bar shows losses decomposed into drainage (β₃·h̄\_disp − α_B) and atmospheric draw (β₂·PET̄). Drainage and ET percentages are shown below each cluster label. All clusters receive near-identical climate forcing: P̄ = 73.9--73.9 mm/month, PET̄ = 54.1--54.1 mm/month. Drainage datum = 3.7 m b.g.s. (b) Indicative annual volumetric water balance. All clusters receive P = 886 mm/yr; for forested clusters (C4, C5) canopy interception (Pᵢ = 213 mm/yr, 24% of P; Freeman, 2008) is drawn on the input bar and, on the loss bar, between AET and drainage. The bars split the losses by Model B; the hatched band spans the three estimators (Model B, the depth-dependent model and the seasonal recession ratio). (Source: 16_water_bal_bar_ms.png).
 
 **
 

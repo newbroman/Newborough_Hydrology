@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T09:49:13",
+ "generated": "2026-12-03T23:35:04",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -276,7 +276,7 @@
   "07_spatial_coefficients.py": {
    "emitted": {
     "outputs/07_coefficient_summary.csv": "f643bccbdd0b8366926df376bcfb3c17f1ca163fe22ed5d837eff570bb673d2c",
-    "outputs/07_spatial_coefficients/07_05_clusters_vs_covariates.csv": "afb6cf2eef6131e119a3a99dc2736be7f1dbecff76241b2d2b61e69de5f41b21",
+    "outputs/07_spatial_coefficients/07_05_clusters_vs_covariates.csv": "9655520e39491ddbfd0df25f2dce473360d973fc37e4c23f2867c96915bbaf6d",
     "outputs/07_spatial_coefficients/07_06_coeff_cluster_test.csv": "8a4f5677074efb67148b4811a6f08b81e1ed3b84de4b516288bc2827498f377c",
     "outputs/07_spatial_coefficients/07_07_coeff_cluster_sweep.csv": "fe7d7c0dbb00fd3e6faeecf30d8fafa20f962c2220d0dbd81945e860c7d7e546",
     "outputs/07_spatial_coefficients/07_cluster_coeff_means.csv": "3741070557042cdbf96f5fdc3282c679771171b7eb5f2531bcc0834ae12a1f0b",
@@ -295,9 +295,9 @@
     "outputs/03_master_data.csv": "33908d267b309a458d3311e0a898c128ac8e7a631b63b87adfb2b6627437c531"
    },
    "inputs_unresolved": [],
-   "seconds": 92.1,
-   "started": "2026-12-02T23:49:57",
-   "version": "1.12.0"
+   "seconds": 78.3,
+   "started": "2026-12-03T23:28:43",
+   "version": "1.13.0"
   },
   "08_model_benchmarking.py": {
    "emitted": {
@@ -877,7 +877,7 @@
     "outputs/25_coastal_gradient/25_33_recharge_shift.csv": "57b8fe64062e72d571eb42a93d07b84ab538648080037e04b506678dda5beff1",
     "outputs/25_coastal_gradient/25_34_recharge_shift.png": "a04e8f987181096f191cb41c48369e2b96f7f479b7034c80134d766204b8ca7f",
     "outputs/25_coastal_gradient/25_35_distance_bands.png": "bf3f2b80111386718d618b709bad14a07a1fc8fc1b838fdb82adadc32588b717",
-    "outputs/25_coastal_gradient/25_report_numbers.csv": "9693bd2752199efafff488d3547fab2776710351c43900f3b2b9e7db4b06478e"
+    "outputs/25_coastal_gradient/25_report_numbers.csv": "db03c57a64b72caec01e1e7904b87891365a0f26342ca278a5ebbcbc5cd17bc7"
    },
    "fallbacks": [],
    "inputs": {
@@ -900,9 +900,9 @@
    "inputs_unresolved": [
     "2015.kml"
    ],
-   "seconds": 406.6,
-   "started": "2026-12-03T09:42:11",
-   "version": "1.52.0"
+   "seconds": 299.6,
+   "started": "2026-12-03T23:30:04",
+   "version": "1.52.1"
   },
   "26_van_willegen_msl.py": {
    "emitted": {

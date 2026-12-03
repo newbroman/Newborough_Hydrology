@@ -24,6 +24,8 @@ the L14** — not the bridge, not a cloud session, and the only kind with a brow
 would make this table unreadable as a column, so it has its own section at the end
 (2026-11-07, T-183). The bridge column is the one people wrongly assume covers it.
 
+**And a read-only kind outside the table: the supervisor** (2026-12-02, D-356). It is not a working session, so none of the rows above apply. See its own section below.
+
 ## So, by task
 
 - **Script change, new analysis, pipeline rerun, gates, tooling** → any cloud
@@ -163,6 +165,32 @@ launcher does not answer a design question for him.
 `done`, its job is `done` in `job_queue.py`, its claims are released (`work_board.py`), and its commits
 are on origin's `main` in BOTH repositories — or Martin has said the child's work is abandoned. A child
 that has committed and not pushed is waiting for Martin's yes, not finished.
+
+## The supervisor: a read-only, public-only session (2026-12-02)
+
+`SUPERVISOR.md` (repository root) defines it, and `notes/reference/QUESTION_REGISTER.md` is
+the register it reads. It stands in for a project supervisor: it reads what the working sessions
+produced and advises Martin on what to pursue, what to report as it stands and what to stop. It
+gives him direction; it does not do the work. Written with Martin and adopted on 2026-12-02 (D-356).
+
+| | supervisor |
+|---|---|
+| Started from | claude.ai/code with the **public** repository `newbroman/Newborough_Hydrology` only; the start prompt is in `SUPERVISOR.md` |
+| Runs `tools/cloud_setup.sh` | **no**. It also does not follow CLAUDE.md's "Start here, every session" steps, which are for working sessions |
+| Private repository, Drive, ODTs | **no**. It sees what is published: `DECISIONS_PUBLIC.md`, `outputs/`, the mirrors under `docs/`, `notes/` |
+| Runs the pipeline, a model fit or a new test | **no**. If a run is needed it writes a brief for a working session and stops |
+| Edits, commits, pushes | **no**, in either repository. It drafts register changes as text; a working session commits them on Martin's yes |
+| Registers, takes a claim or a doc lock, queues a job | **no**, except that, only when Martin tells it to, it passes a brief he has agreed, whole, by send_message to the working chat he names, which runs it (`SUPERVISOR.md` §3). Never on its own initiative |
+| Needs the L14 | **no**. It must work with the laptop switched off |
+| May plot | a committed output CSV, in a scratch directory outside the checkout: a look, not a test |
+| Its verdict | advice, not a gate. It states the commit it read |
+
+Because it registers nothing, it does not appear on the work board or the HQ page, and a working
+session must not wait on it. A brief it sends is a peer's message to the receiving chat: that chat
+still asks Martin for every decision and push. Its output reaches the record only through a working session:
+register changes on Martin's yes, and briefs that become jobs. It shares the working sessions' model and
+therefore their blind spots, so `SUPERVISOR.md` §9 tells it to send Martin to a person, not to
+another session, when a question needs independent judgement.
 
 ## Probe (run at the start of any session in doubt)
 

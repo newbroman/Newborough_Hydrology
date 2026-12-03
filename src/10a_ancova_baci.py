@@ -33,7 +33,7 @@ Hollingham (2026), §4.6.  Part of the Script 10 clearfell analysis suite.
 ====================================================================================
 """
 
-__version__ = "1.30.0"  # 2026-12-03 (J-39, D-357(2); methods approved by Martin 2026-12-02): 10a_17_trial_detectable_step.csv and the trial_* rows -- the smallest step a designed felling trial could detect, by baseline, wells per block and blocks. Additive. Was "1.29.0"  # 2026-11-27 (D-349 B3): ANCOVA_Forest_Impact_clearfell_step_winter_s_fixed1, the Oct-Mar step with s_coast fixed at 1 (the drift-fixed member of the clearfell anchor range that clearfell_common carries through every forest scenario). Additive. Was "1.28.0"  # Hollingham (2026) — 2026-11-26 (Martin: "Add the 2014–15 term inside Script 10a as a
+__version__ = "1.31.0"  # 2026-12-03 (J-39; Martin 08:30Z/08:31Z): the trial noise on the pre-scrape months too (trial_*_prescrape rows), and 10a_18_trial_design_table.csv -- blocks 1-8 x block size x baseline 2-15 yr x after 3/5/10 yr -> step detectable at the wells and full effect, both noise bases. Additive. Was "1.30.0"  # 2026-12-03 (J-39, D-357(2); methods approved by Martin 2026-12-02): 10a_17_trial_detectable_step.csv and the trial_* rows -- the smallest step a designed felling trial could detect, by baseline, wells per block and blocks. Additive. Was "1.29.0"  # 2026-11-27 (D-349 B3): ANCOVA_Forest_Impact_clearfell_step_winter_s_fixed1, the Oct-Mar step with s_coast fixed at 1 (the drift-fixed member of the clearfell anchor range that clearfell_common carries through every forest scenario). Additive. Was "1.28.0"  # Hollingham (2026) — 2026-11-26 (Martin: "Add the 2014–15 term inside Script 10a as a
 #   sensitivity"). 10a_16_control_step_2014_sensitivity.csv: every control tier x zone refitted with one extra
 #   regressor, a step 1[t >= t*] at the best-AIC month of 2014-06..2015-06 (the winter 2014-15 drop at CEH17/CEH19 and
 #   across the site, inside the clearfell BEFORE period); Ctrl_step_2014_* report rows. run_ancova() gains
@@ -2821,40 +2821,53 @@ def main():
     from scipy.stats import norm as _norm
     OUT_10A_17 = DIR_10 / "10a_17_trial_detectable_step.csv"
     _z = float(_norm.ppf(0.975) + _norm.ppf(0.80))
-    _resid = {}
-    for _w in IMPACT_WELLS + EDGE_WELLS:
-        if _w not in wells.columns:
-            continue
-        _dft = build_ancova_frame(wells, climate, [_w], list(FOREST_CONTROL_WELLS), well_locations,
-                                  lambda_m=SCRAPING_DECAY_LAMBDA, control_label='Forest', zone_label='Impact')
-        if _dft is None:
-            continue
-        _pre = _dft[_dft.index < CLEARFELL_DATE]
-        if len(_pre) < 24:
-            continue
-        _X = np.column_stack([np.ones(len(_pre)), _pre['cwb_c'].values, _pre['D_scrape'].values,
-                              _pre['months_since'].values])
-        _f = ols_fit(_pre['baci_disp'].values, _X)
-        _resid[_w] = pd.Series(_f['resid'], index=_pre.index)
-    if _resid:
-        _sd = {w: float(r.std(ddof=4)) for w, r in _resid.items()}
-        _ar = {w: float(r.asfreq('MS').autocorr(1)) for w, r in _resid.items()}
-        _sig = float(np.median(list(_sd.values())))
-        _phi = float(np.median(list(_ar.values())))
-        _R = pd.DataFrame(_resid)
-        _pairs = []
-        for _i, _a in enumerate(_R.columns):
-            for _b in _R.columns[_i + 1:]:
-                _c = _R[[_a, _b]].dropna()
+    def _trial_noise(end):
+        """Residual SD, lag-1 and between-well correlation of the single-pair fits over PRE_FELL_START..end.
+        Before the April 2015 scrape the scrape covariate is all zero and is left out of the fit."""
+        res = {}
+        for _w in IMPACT_WELLS + EDGE_WELLS:
+            if _w not in wells.columns:
+                continue
+            _dft = build_ancova_frame(wells, climate, [_w], list(FOREST_CONTROL_WELLS), well_locations,
+                                      lambda_m=SCRAPING_DECAY_LAMBDA, control_label='Forest', zone_label='Impact')
+            if _dft is None:
+                continue
+            _pre = _dft[_dft.index < end]
+            if len(_pre) < 24:
+                continue
+            cols = [np.ones(len(_pre)), _pre['cwb_c'].values]
+            if np.ptp(_pre['D_scrape'].values) > 0:
+                cols.append(_pre['D_scrape'].values)
+            cols.append(_pre['months_since'].values)
+            _f = ols_fit(_pre['baci_disp'].values, np.column_stack(cols))
+            res[_w] = pd.Series(_f['resid'], index=_pre.index)
+        if not res:
+            return None
+        sig = float(np.median([r.std(ddof=4) for r in res.values()]))
+        phi = float(np.median([r.asfreq('MS').autocorr(1) for r in res.values()]))
+        R = pd.DataFrame(res)
+        pairs = []
+        for _i, _a in enumerate(R.columns):
+            for _b in R.columns[_i + 1:]:
+                _c = R[[_a, _b]].dropna()
                 if len(_c) >= 24:
-                    _pairs.append(float(np.corrcoef(_c[_a], _c[_b])[0, 1]))
-        _rho = float(np.mean(_pairs)) if _pairs else np.nan
+                    pairs.append(float(np.corrcoef(_c[_a], _c[_b])[0, 1]))
+        return dict(sig=sig, phi=phi, rho=float(np.mean(pairs)) if pairs else np.nan, pairs=len(pairs),
+                    wells=list(res), n_months=int(max(len(r) for r in res.values())))
 
-        def _mds1(base_yr, after_yr):
+    _NB = {'pre_felling': _trial_noise(CLEARFELL_DATE), 'pre_scrape': _trial_noise(SCRAPING_DATE)}
+    _resid = _NB['pre_felling']
+    if _resid:
+        _sig, _phi, _rho = _resid['sig'], _resid['phi'], _resid['rho']
+        _pairs = [None] * _resid['pairs']
+
+        def _mds1(base_yr, after_yr, sig=None, phi=None):
+            sig = _sig if sig is None else sig
+            phi = _phi if phi is None else phi
             nb, na = int(12 * base_yr), int(12 * after_yr)
             i = np.arange(nb + na)
             X = np.column_stack([np.ones(nb + na), i / 12.0, (i >= nb).astype(float)])
-            S = _sig ** 2 * _phi ** np.abs(i[:, None] - i[None, :])
+            S = sig ** 2 * phi ** np.abs(i[:, None] - i[None, :])
             A = np.linalg.inv(X.T @ X)
             return float(np.sqrt((A @ X.T @ S @ X @ A)[2, 2]))
 
@@ -2878,7 +2891,7 @@ def main():
         _T.to_csv(OUT_10A_17, index=False)
         saved(f"{OUT_10A_17.name} ({len(_T)} rows)")
 
-        _wl = ', '.join(w.upper() for w in _resid)
+        _wl = ', '.join(w.upper() for w in _resid['wells'])
         _cl = ', '.join(w.upper() for w in FOREST_CONTROL_WELLS)
         _how = (f"pre-felling {PRE_FELL_START:%Y-%m}..{(CLEARFELL_DATE - pd.DateOffset(months=1)):%Y-%m}, "
                 f"each of {_wl} minus the mean of {_cl}; level + CWB + scrape covariate + free linear drift")
@@ -2916,6 +2929,57 @@ def main():
                         unit="years",
                         note=(f"shortest baseline (2-15 yr) for MDS <= {_tgt:.2f} m with {_k} one-well block(s)"
                               if _ok else f"not reachable within 15 years with {_k} one-well block(s)"))
+        # 1.31.0 (J-39; Martin 2026-12-03 08:31Z "Yes, run it both ways"): the same noise on the months before the
+        # April 2015 scrape only, where no scrape term is needed, and the headline figures on that basis.
+        _ps = _NB['pre_scrape']
+        if _ps:
+            _howps = (f"pre-scrape {PRE_FELL_START:%Y-%m}..{(SCRAPING_DATE - pd.DateOffset(months=1)):%Y-%m} "
+                      f"({_ps['n_months']} months), same pairs; level + CWB + free linear drift")
+            rpt.add("trial_gap_resid_sd_m_prescrape", _ps['sig'], unit="m", note=f"median residual SD; {_howps}")
+            rpt.add("trial_gap_resid_ar1_prescrape", _ps['phi'], unit="", note=f"median lag-1; {_howps}")
+            rpt.add("trial_wells_resid_corr_prescrape", _ps['rho'], unit="",
+                    note=f"mean pairwise correlation ({_ps['pairs']} pairs); {_howps}")
+            _m1p = _z * _mds1(5, 3, _ps['sig'], _ps['phi'])
+            for _n in (1, 10):
+                rpt.add(f"trial_mds_m_wells{_n}_base5_after3_prescrape",
+                        _m1p * np.sqrt(_ps['rho'] + (1.0 - _ps['rho']) / _n), unit="m",
+                        note=f"as trial_mds_m_wells{_n}_base5_after3, noise from the pre-scrape months")
+            rpt.add("trial_mds_floor_m_base5_after3_prescrape", _m1p * np.sqrt(_ps['rho']), unit="m",
+                    note="as trial_mds_floor_m_base5_after3, noise from the pre-scrape months")
+            for _tgt, _tag in ((0.10, "10"), (0.05, "05")):
+                rpt.add(f"trial_blocks_needed_mds{_tag}_base5_after3_prescrape", int(np.ceil((_m1p / _tgt) ** 2)),
+                        unit="blocks", note=f"as trial_blocks_needed_mds{_tag}_base5_after3, pre-scrape noise")
+
+        # 1.31.0 (J-39; Martin 2026-12-03 08:30Z: "give the researchers the options"): the design table for
+        # Paper 2 section 5.2.4 -- blocks x block size x baseline x after-period -> the step detectable at the wells
+        # (one well per block) and the full felling effect that implies, on both noise bases. Block sizes are
+        # Script 20's trial_block_area_ha_keep{50,80,90} (share 0.5/0.8/0.9 at the centre by construction) and
+        # the 2017 compartment (clearfell_compartment_area_ha, clearfell_gain_retained_centre).
+        OUT_10A_18 = DIR_10 / "10a_18_trial_design_table.csv"
+        try:
+            _p20 = pd.read_csv(OUT_20_REPORT_NUMBERS).set_index('Parameter')['Value']
+            _sizes = [('2017', float(_p20['clearfell_compartment_area_ha']),
+                       float(_p20['clearfell_gain_retained_centre']))]
+            _sizes += [(f'keep{int(s * 100)}', float(_p20[f'trial_block_area_ha_keep{int(s * 100)}']), s)
+                       for s in (0.5, 0.8, 0.9)]
+        except (FileNotFoundError, KeyError, ValueError):
+            _sizes = []
+            warn("20_report_numbers.csv lacks the block-size rows -- 10a_18 written without block sizes")
+        _drows = []
+        for _basis, _nb in _NB.items():
+            if not _nb:
+                continue
+            for _after in (3, 5, 10):
+                for _base in range(2, 16):
+                    _m = _z * _mds1(_base, _after, _nb['sig'], _nb['phi'])
+                    for _k in range(1, 9):
+                        _mk = _m / np.sqrt(_k)
+                        for _lab, _ha, _sh in (_sizes or [('none', np.nan, np.nan)]):
+                            _drows.append(dict(noise_basis=_basis, blocks_k=_k, block=_lab, block_area_ha=_ha,
+                                               share_at_centre=_sh, baseline_years=_base, after_years=_after,
+                                               mds_at_wells_m=_mk, full_effect_detectable_m=_mk / _sh))
+        pd.DataFrame(_drows).to_csv(OUT_10A_18, index=False)
+        saved(f"{OUT_10A_18.name} ({len(_drows)} rows)")
     else:
         warn("trial detectable step skipped: no Impact/Edge well had a usable pre-felling frame")
 

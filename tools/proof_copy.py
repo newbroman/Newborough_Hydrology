@@ -78,7 +78,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.38.1"  # Hollingham (2026) — 2026-11-23 (J-32 remainder). BUNDLE_ORDER/LABEL gain PaperC_SI (the 1.33.0 rule: every mirrored document).
+__version__ = "1.38.2"  # Hollingham (2026) — 2026-12-03. PaperC_SI out of BUNDLE_ORDER (D-354 retired it; no mirror). Was "1.38.1"  # Hollingham (2026) — 2026-11-23 (J-32 remainder). BUNDLE_ORDER/LABEL gain PaperC_SI (the 1.33.0 rule: every mirrored document).
 # 1.38.0  # Hollingham (2026) — 2026-11-11 (J-12, T-196; Martin 2026-11-09 on the J-10
 #   review's Q9: "move to the hq daily pass"). bundle_sha256 is now a function of WHAT THE BUNDLE IS
 #   BUILT FROM - the chapter input hashes of the chapters in it and the Bindings tabs' content - via
@@ -359,7 +359,10 @@ BUNDLE_ORDER = ["report", "report6", "report7", "report8", "report9", "report10"
                # 1.33.0 (Martin 2026-10-04: "please ensure that all docs have a proof reading doc tool too"):
                # every mirrored document, not the report alone. A stem resolves through resolve_doc().
                "Newborough_Methods_Supplement", "Supplementary_Material",
-               "Paper1", "PAPER1_SI_methods", "Hollingham_2026_Paper2_amended", "PaperM", "PaperC", "PaperC_SI",
+               "Paper1", "PAPER1_SI_methods", "Hollingham_2026_Paper2_amended", "PaperM", "PaperC",
+               # 1.38.2: PaperC_SI left the bundle - D-354 retired it and it has no mirror, so resolve_doc() exited
+               # "cannot resolve" and the whole refresh failed (daily HQ pass 2026-12-03). J-42's new SI is still markdown;
+               # it comes back here when it is an ODT with a mirror.
                "academic_Summary", "crynodeb_academaidd",
                "public_summary_EN", "public_summary_CY", "public_summary_PL",
                "NRG_Web_Tools_User_Manual", "NRG_Web_Tools_Technical_Note"]

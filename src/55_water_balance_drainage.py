@@ -70,7 +70,7 @@ Run directly:  python3 src/55_water_balance_drainage.py [--no-fig]
 """
 from __future__ import annotations
 
-__version__ = "1.10.0"  # 2026-12-03 (J-40, D-362; Martin: "accept 0.75-1.03"): network-wide spread of the per-well water balance with no cluster: wb_et_pet_year_{median,p10,p90,n}_all and wb_drain_share_{p10,p90,n}_all, over the reference wells of 55_05. Additive: no existing key moves. Was "1.9.0"  # 2026-11-30 (Martin: "extend water balance back over the fall"): Stage L - each well's winter law (fitted after the fall) drains its record from FALL_WB_START; the excess loss (ET beyond the well's post-fall ET/PET) over the 2008-10 drop, in winter and in summer, against distance from the plantation edge and the shore, by rules fixed in config FALL_WB_* (55_17, 55_18; keys wb_fall_*). A diagnostic outside D-347's window: no law or headline moves. Was "1.8.1"  # 2026-11-28 (D-320 Note, Martin: "use apparent specific yield everywhere"): S_a is labelled the apparent specific yield (Healy and Cook, 2002) in figure titles, axis labels and the banner; no number changes. Was "1.8.0"  # 2026-11-28 (D-022 Note, Martin approved): Stage F also scores I + ET against the cap, Penman-Monteith PET plus the November-February interception (utils.pet_alternatives.evaporation_cap); atmos_loss_over_cap_median, interception_closing_cap and wb_interception_close_cap_C* beside the Thornthwaite columns and keys, which stand. Was "1.7.0"  # 2026-11-27 (D-349 (1) A5, A9, A13; rule 6): the reference wells are cut at RECORD_FIT_START (D-347), as Script 18 cuts the S_a it reads (the climate stays whole for the CCW hindcast); Stage J normalises the well names of 48_04 and 48_01 BEFORE the merge and keeps 48_01's full_record basis only, one row per well (asserted), so Stage K's recharge fractions follow; the per-well canopy correction (P_eff, the free runs, the CCW hindcast) is keyed on the well's Land_Cover, not its group, and a well inside the 2017 clearfell is not corrected from CLEARFELL_DATE_ISO on; Script 17's rows map to groups by its Cluster_ID column, not by label. Was "1.6.0"  # 2026-11-27 (D-348): every per-cluster summary (Stages A, B, E, F, J, K and their figures) over cluster-level wells; CLUSTERS from CLUSTER_LABELS; Script 17's rows mapped to groups by label (C3f no longer read as C3); plot labels C3o and C3f. Was "1.5.0"  # Hollingham (2026) - 2026-11-24 (T-215; Martin: "approve both tests"). Stage K tests the C3
+__version__ = "1.11.0"  # 2026-12-03 (J-40, D-362): plot_law() and plot_et() take a grouping; 55_19 and 55_20 are the same two figures coloured by land cover (open dune / pine forest, utils/well_sets.py) for Paper M Figures 6 and 7. 55_02 and 55_05 are unchanged. Additive. Was "1.10.0"  # 2026-12-03 (J-40, D-362; Martin: "accept 0.75-1.03"): network-wide spread of the per-well water balance with no cluster: wb_et_pet_year_{median,p10,p90,n}_all and wb_drain_share_{p10,p90,n}_all, over the reference wells of 55_05. Additive: no existing key moves. Was "1.9.0"  # 2026-11-30 (Martin: "extend water balance back over the fall"): Stage L - each well's winter law (fitted after the fall) drains its record from FALL_WB_START; the excess loss (ET beyond the well's post-fall ET/PET) over the 2008-10 drop, in winter and in summer, against distance from the plantation edge and the shore, by rules fixed in config FALL_WB_* (55_17, 55_18; keys wb_fall_*). A diagnostic outside D-347's window: no law or headline moves. Was "1.8.1"  # 2026-11-28 (D-320 Note, Martin: "use apparent specific yield everywhere"): S_a is labelled the apparent specific yield (Healy and Cook, 2002) in figure titles, axis labels and the banner; no number changes. Was "1.8.0"  # 2026-11-28 (D-022 Note, Martin approved): Stage F also scores I + ET against the cap, Penman-Monteith PET plus the November-February interception (utils.pet_alternatives.evaporation_cap); atmos_loss_over_cap_median, interception_closing_cap and wb_interception_close_cap_C* beside the Thornthwaite columns and keys, which stand. Was "1.7.0"  # 2026-11-27 (D-349 (1) A5, A9, A13; rule 6): the reference wells are cut at RECORD_FIT_START (D-347), as Script 18 cuts the S_a it reads (the climate stays whole for the CCW hindcast); Stage J normalises the well names of 48_04 and 48_01 BEFORE the merge and keeps 48_01's full_record basis only, one row per well (asserted), so Stage K's recharge fractions follow; the per-well canopy correction (P_eff, the free runs, the CCW hindcast) is keyed on the well's Land_Cover, not its group, and a well inside the 2017 clearfell is not corrected from CLEARFELL_DATE_ISO on; Script 17's rows map to groups by its Cluster_ID column, not by label. Was "1.6.0"  # 2026-11-27 (D-348): every per-cluster summary (Stages A, B, E, F, J, K and their figures) over cluster-level wells; CLUSTERS from CLUSTER_LABELS; Script 17's rows mapped to groups by label (C3f no longer read as C3); plot labels C3o and C3f. Was "1.5.0"  # Hollingham (2026) - 2026-11-24 (T-215; Martin: "approve both tests"). Stage K tests the C3
 #   surplus (S_a * beta_1 > 1) for lateral inflow against an S_a overestimate. (a) Spatial: inflow per unit area is
 #   T * laplacian(h), so inflow predicts the surplus is largest where the kriged mean head (01b) is concave up; the
 #   Spearman of S_a*beta_1 on the curvature across C3 wells. (b) Dry summers: inflow keeps arriving when rain stops, so
@@ -116,7 +116,7 @@ import pandas as pd                                           # noqa: E402
 from utils import paths                                       # noqa: E402
 from utils.paths import (                                     # noqa: E402
     DIR_55, OUT_55_SURPLUS_VS_DH, OUT_55_SURPLUS_FIG, OUT_55_LAW_PER_WELL, OUT_55_LAW_BY_CLUSTER,
-    OUT_55_LAW_FIG, OUT_55_WATER_BALANCE, OUT_55_WINTER_LAW_ET, OUT_55_ET_MONTHLY,
+    OUT_55_LAW_FIG, OUT_55_LAW_FIG_LC, OUT_55_ET_VS_PET_FIG_LC, OUT_55_WATER_BALANCE, OUT_55_WINTER_LAW_ET, OUT_55_ET_MONTHLY,
     OUT_55_ET_VS_PET_FIG, OUT_55_SHARE_FIG, OUT_55_SENSITIVITY, OUT_55_INTERCEPTION_SCAN, OUT_55_SPLIT_SAMPLE,
     OUT_55_CCW_HINDCAST, OUT_55_DRY_LAW_PER_WELL, OUT_55_DRY_LAW_BY_CLUSTER,
     OUT_55_WINTER_SY_PER_WELL, OUT_55_WINTER_SY_CLUSTER, OUT_55_WINTER_SY_FIG,
@@ -1090,19 +1090,27 @@ def plot_surplus(wells, cl, sy, a: pd.DataFrame) -> None:
     plt.close(fig)
 
 
-def plot_law(per: pd.DataFrame) -> None:
+def _groups(df: pd.DataFrame, by: str):
+    """1.11.0 (D-362): [(label, rows, colour)] by cluster (as before) or by land cover (utils/well_sets.py)."""
+    if by == "land_cover":
+        from utils.well_sets import well_sets
+        sets = dict(well_sets(df, "Well"))
+        return [("open dune", sets["open_dune"], "#d08c2c"), ("pine forest", sets["forest"], "#2f6b3a")]
+    return [(_SHORT.get(k, f"C{k}"), df[df["Cluster"] == k], f"C{k - 1}" if k <= 10 else None) for k in CLUSTERS]
+
+
+def plot_law(per: pd.DataFrame, by: str = "cluster", out=None) -> None:
+    out = OUT_55_LAW_FIG if out is None else out
     plt = _plt()
     fig, axes = plt.subplots(1, 2, figsize=(9.0, 3.4), dpi=160)
     ax = axes[0]
     # 1.2.0 (D-311): the 37 wells whose hinge LOST to the straight line are drawn hollow. Every
     # well has a fitted h₀, but at those 37 it is a parameter the model rejected, so a filled
     # scatter of all 66 invited the eye to read a trend partly carried by rejected parameters.
-    for k in CLUSTERS:
-        g = per[per["Cluster"] == k]
+    for lab_, g, c in _groups(per, by):
         adopted, rejected = g[g["threshold_beats_line"]], g[~g["threshold_beats_line"]]
-        c = f"C{k - 1}" if k <= 10 else None
         ax.scatter(adopted["h0_depth_below_ground_m"], adopted["k_hinge"],
-                   s=20, lw=0, color=c, label=_SHORT.get(k, f"C{k}"))
+                   s=20, lw=0, color=c, label=lab_)
         ax.scatter(rejected["h0_depth_below_ground_m"], rejected["k_hinge"],
                    s=20, facecolors="none", edgecolors=c, linewidths=0.7)
     ax.set_xlabel("h₀ (m below ground)")
@@ -1111,8 +1119,9 @@ def plot_law(per: pd.DataFrame) -> None:
     ax.legend(h, lab, fontsize=7, frameon=False, title="filled: threshold adopted\nhollow: hinge rejected",
               title_fontsize=6)
     ax = axes[1]
-    w = per.groupby("Cluster")["threshold_beats_line"].agg(["sum", "size"])
-    ax.bar([_SHORT.get(int(k), f"C{k}") for k in w.index], w["sum"] / w["size"], color="#2166ac")
+    gs = _groups(per, by)
+    ax.bar([g_[0] for g_ in gs], [g_[1]["threshold_beats_line"].mean() if len(g_[1]) else np.nan for g_ in gs],
+           color="#2166ac")
     # 1.1.0: this was a two-line ROTATED label, and tight_layout does not rescue it - the final
     # letter ran off the top of the canvas (measured 2026-11-05: dark pixels in row 0). The
     # condition moves to the title, where it has the width to sit on one line.
@@ -1120,16 +1129,16 @@ def plot_law(per: pd.DataFrame) -> None:
     ax.set_title(f"threshold adopted (ΔBIC < −{WB_BIC_MARGIN})", fontsize=8)
     ax.set_ylim(0, 1)
     fig.tight_layout()
-    fig.savefig(OUT_55_LAW_FIG)
+    fig.savefig(out)
     plt.close(fig)
 
 
-def plot_et(dper: pd.DataFrame) -> None:
+def plot_et(dper: pd.DataFrame, by: str = "cluster", out=None) -> None:
+    out = OUT_55_ET_VS_PET_FIG if out is None else out
     plt = _plt()
     fig, ax = plt.subplots(figsize=(5.2, 3.4), dpi=160)
-    for k in CLUSTERS:
-        g = dper[dper["Cluster"] == k]
-        ax.scatter(g["et_pet_year"], g["et_pet_summer"], s=18, lw=0, label=_SHORT.get(k, f"C{k}"))
+    for lab_, g, c in _groups(dper, by):
+        ax.scatter(g["et_pet_year"], g["et_pet_summer"], s=18, lw=0, label=lab_, color=c if by == "land_cover" else None)
     lim = [0.3, 1.2]
     ax.plot(lim, lim, color="0.7", lw=0.6)
     ax.axhline(1, color="0.85", lw=0.5)
@@ -1139,7 +1148,7 @@ def plot_et(dper: pd.DataFrame) -> None:
     ax.set_ylabel("ET/PET, summer")
     ax.legend(fontsize=7, frameon=False)
     fig.tight_layout()
-    fig.savefig(OUT_55_ET_VS_PET_FIG)
+    fig.savefig(out)
     plt.close(fig)
 
 
@@ -1479,6 +1488,8 @@ def main() -> int:
         plot_surplus(wells, cl, sy, a); saved(OUT_55_SURPLUS_FIG.name)
         plot_law(bper); saved(OUT_55_LAW_FIG.name)
         plot_et(dper); saved(OUT_55_ET_VS_PET_FIG.name)
+        plot_law(bper, "land_cover", OUT_55_LAW_FIG_LC); saved(OUT_55_LAW_FIG_LC.name)          # 1.11.0 (D-362)
+        plot_et(dper, "land_cover", OUT_55_ET_VS_PET_FIG_LC); saved(OUT_55_ET_VS_PET_FIG_LC.name)
         plot_share(dper, dby, share_med); saved(OUT_55_SHARE_FIG.name)
         plot_winter_sy(iper); saved(OUT_55_WINTER_SY_FIG.name)
 

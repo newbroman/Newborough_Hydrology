@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T10:22:59",
+ "generated": "2026-12-04T10:39:05",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -369,13 +369,13 @@
   },
   "11_forecasting_thresholds.py": {
    "emitted": {
-    "outputs/11_forecasting_thresholds/11_forecast_01_results.txt": "bbe24bc9850c5c1587e67b6e51cdf235ade5f2e34f6ac8bf642a8946ed940fb3",
+    "outputs/11_forecasting_thresholds/11_forecast_01_results.txt": "a4f2178f5920a4f1d0fb7f4f62d45118629ba36123d76a06aae9d453ba69dfc4",
     "outputs/11_forecasting_thresholds/11_forecast_02_spring_calibration.png": "2cd880a71ef1e2178b67df34644de952815ac136648b73191164b1f4cb42e868",
     "outputs/11_forecasting_thresholds/11_forecast_pflood_summary.csv": "72115367d3c85f6d7b9aaedea65752f10f89e952ae5fbd9f593cd2ba868d9441",
     "outputs/11_forecasting_thresholds/11_forecast_pflood_threshold_equations.csv": "dc74980c42fa56a436089caf838f38731016377d1312d4a7bb7ff03695a3d03a",
     "outputs/11_forecasting_thresholds/11_forecast_spring_transfer_functions.csv": "7c32521665624d5ba151f933e063aaa398da2d6a295895d24edcd4879b139ca3",
-    "outputs/11_forecasting_thresholds/11_forecast_summer_transfer_functions.csv": "72ec348cfdd6130104c44a2124cbd5d9a0c132e5742e5d64ff71317800445552",
-    "outputs/11_forecasting_thresholds/11_forecast_winter_transfer_functions.csv": "cfcb6c4adf6933547c8106aa23e02b2c16aa52dbd1f707008b66d317cb035ba4"
+    "outputs/11_forecasting_thresholds/11_forecast_summer_transfer_functions.csv": "467a895ada5f20bbc2724a0da23d8a8afe2fa9c616e31d7bfeb51bebea29237e",
+    "outputs/11_forecasting_thresholds/11_forecast_winter_transfer_functions.csv": "236d7eeaaa1ef58bfff3b55dc9a5699a12849d5b091174d45a95d32785a33d4e"
    },
    "fallbacks": [],
    "inputs": {
@@ -383,9 +383,9 @@
     "outputs/03_state_space_model/03_03_cluster_mechanistic_coefficients.csv": "3636456b36840f80178cb356703cfb3dd2473020edb061ae1f7d868712397d78"
    },
    "inputs_unresolved": [],
-   "seconds": 9.8,
-   "started": "2026-12-04T10:21:20",
-   "version": "1.7.0"
+   "seconds": 19.4,
+   "started": "2026-12-04T10:37:26",
+   "version": "1.8.0"
   },
   "11b_spatial_thresholds.py": {
    "emitted": {
@@ -397,7 +397,8 @@
     "outputs/11b_spatial_thresholds/11b_04_flood_frequency_per_well.csv": "41075fcb91dadf2883ed4fde4c60168a8fd49c074ca8baef94a6d217e6913363",
     "outputs/11b_spatial_thresholds/11b_05_table10_pflood_spreadsheet.csv": "9fc72f9a1cd99b46435e5f185a8e65fb34a3428f3859507a7c0215101ef418d7",
     "outputs/11b_spatial_thresholds/11b_06_pflood_cluster_summary.csv": "73d7b9be78950040ee22b845d6dbf17170658796835c4fc35ebe195d4097d4f7",
-    "outputs/11b_spatial_thresholds/11b_report_numbers.csv": "ce25da2f722f21051f9425ae755755b9104331b20248b0925d46cf5a91aa2fe9",
+    "outputs/11b_spatial_thresholds/11b_07_summer_bands_by_group.csv": "b673c326ef81e3d7d57d544f7d398ea291b016ea7ba73a64353d130f938a2a15",
+    "outputs/11b_spatial_thresholds/11b_report_numbers.csv": "d7a67174e91b70aa45518cf13a5e50c63eeab52b27828e5f30388f9f799e61b8",
     "outputs/11b_spatial_thresholds/11b_threshold_source_sensitivity.csv": "4bf9ac3497285df3fc284b25d97f76b73945eb265d106f582495b735a18b6a86",
     "outputs/11b_spatial_thresholds/forecaster.html": "1ad963ffcf61f37945da71c418fffbfa8f320fde8d867ec29aca5fd4c8fd22c5"
    },
@@ -418,15 +419,15 @@
     "outputs/06_pear_membership_audit_sitewide.csv": "8c1be099f2396c2c13304423e4b08c3f2d1a147808cb5c79cad19e25a6718602",
     "outputs/11_forecasting_thresholds/11_forecast_pflood_summary.csv": "72115367d3c85f6d7b9aaedea65752f10f89e952ae5fbd9f593cd2ba868d9441",
     "outputs/11_forecasting_thresholds/11_forecast_pflood_threshold_equations.csv": "dc74980c42fa56a436089caf838f38731016377d1312d4a7bb7ff03695a3d03a",
-    "outputs/11_forecasting_thresholds/11_forecast_summer_transfer_functions.csv": "72ec348cfdd6130104c44a2124cbd5d9a0c132e5742e5d64ff71317800445552",
-    "outputs/11_forecasting_thresholds/11_forecast_winter_transfer_functions.csv": "cfcb6c4adf6933547c8106aa23e02b2c16aa52dbd1f707008b66d317cb035ba4"
+    "outputs/11_forecasting_thresholds/11_forecast_summer_transfer_functions.csv": "467a895ada5f20bbc2724a0da23d8a8afe2fa9c616e31d7bfeb51bebea29237e",
+    "outputs/11_forecasting_thresholds/11_forecast_winter_transfer_functions.csv": "236d7eeaaa1ef58bfff3b55dc9a5699a12849d5b091174d45a95d32785a33d4e"
    },
    "inputs_unresolved": [
     "wet_area_model.json"
    ],
-   "seconds": 84.1,
-   "started": "2026-12-04T10:21:34",
-   "version": "1.26.0"
+   "seconds": 75.0,
+   "started": "2026-12-04T10:37:50",
+   "version": "1.27.0"
   },
   "11c_pflood_achievability.py": {
    "emitted": {

@@ -1,0 +1,7 @@
+group,label,n,wet slack (< SD15b),SD15b recoverable (SD15b to SD15b_REC),SD16 dry slack (SD15b_REC to SD16),SD16 recoverable (SD16 to SD16_REC),beyond recovery (>= SD16_REC)
+1,C1 (Lake Edge),8,0,2,6,0,0
+2,C2 (Dune),31,0,1,20,8,2
+3,"C3o (Western Dune, open)",24,1,2,8,7,6
+4,C4 (Main Forest),13,0,0,0,2,11
+5,"C3f (Western Dune, forest)",9,0,0,0,3,6
+All,All mapped wells,85,1,5,34,20,25

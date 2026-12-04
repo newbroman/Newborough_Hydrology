@@ -76,7 +76,7 @@ Dependencies
     Skeletonisation: not required (map_utils handles DEM/IDW)
 """
 
-__version__ = "1.26.0"  # 2026-11-27 (D-348): the per-cluster P_flood summary (11b_06: medians, m_P) from cluster-level wells (boundary and set-aside out); Coastal_Forest block commented as C3f. Was "1.25.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Model B thresholds: 03_03 and
+__version__ = "1.27.0"  # 2026-12-04 (J-16; Martin: "Q4 a (Script 11b emits the counts)"): 11b_07_summer_bands_by_group.csv, the five summer-minimum bands by group over every mapped well, with a total row; report numbers summer_min_band_count (per group), summer_min_n_wells (the map's base, all and per group) and pflood_n_wells_mapped (the P_flood map's base). The pflood_example2_difference_mm note no longer says the gap sits in intercept_B (it sits in slope_A since D-332); it names neither. No value moves. Was "1.26.0"  # 2026-11-27 (D-348): the per-cluster P_flood summary (11b_06: medians, m_P) from cluster-level wells (boundary and set-aside out); Coastal_Forest block commented as C3f. Was "1.25.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Model B thresholds: 03_03 and
 #   03_master_data carry Model B (free intercept alpha), so every per-well and per-cluster P_flood runs pflood_lambda at
 #   the implied datum z = DRAINAGE_DATUM - alpha/beta_3 (implied_datum_m, per well from 03_master_data, per cluster from
 #   03_03), where Model B is exactly Model A. A well (or fallback cluster) whose z is not below ground is left out of the
@@ -252,7 +252,7 @@ from utils.paths import (
     OUT_03_MECHANISTIC_TABLE, OUT_11_TABLE8_THRESHOLDS, OUT_11_TABLE6_WINTER,
     OUT_11_TABLE7_SUMMER, OUT_11_PFLOOD_SUMMARY, DIR_11B, OUT_11B_SUMMER_MAP, OUT_11B_WINTER_MAP,
     OUT_11B_PFLOOD_MAP, OUT_11B_PFLOOD_PER_WELL, OUT_11B_FLOOD_FREQ, OUT_11B_FLOOD_FREQ_PER_WELL,
-    OUT_11B_PFLOOD_CLUSTER_SUMMARY,
+    OUT_11B_PFLOOD_CLUSTER_SUMMARY, OUT_11B_SUMMER_BANDS_BY_GROUP,
     OUT_11B_TABLE10, OUT_11B_FORECASTER_HTML, SRC_FORECASTER_TEMPLATE,
     LIVING_WET_AREA_MODEL, OUT_11B_REPORT_NUMBERS, OUT_11B_THRESHOLD_SOURCE_SENS,
 )
@@ -821,6 +821,37 @@ def plot_summer_minima_map(df: pd.DataFrame, dpi: int = 300) -> None:
                 note="mean Aug-Sep minimum, depth below the (DEM-corrected) ground surface; "
                      "Script 11b summer-minimum map"))
 
+    # 1.27.0 (J-16 Q4a): the same five bands by group, over every mapped well (the "All" set above),
+    # as a table (report9 §4.7.4) and as report numbers; the map's base is emitted, not typed.
+    _BANDS = (("wet slack (< SD15b)", lambda d: d < SD15b),
+              ("SD15b recoverable (SD15b to SD15b_REC)", lambda d: (d >= SD15b) & (d < SD15b_REC)),
+              ("SD16 dry slack (SD15b_REC to SD16)", lambda d: (d >= SD15b_REC) & (d < SD16)),
+              ("SD16 recoverable (SD16 to SD16_REC)", lambda d: (d >= SD16) & (d < SD16_REC)),
+              ("beyond recovery (>= SD16_REC)", lambda d: d >= SD16_REC))
+    _band_rows = []
+    _groups = [c for c in sorted(CLUSTER_LABELS) if (df["cluster"] == c).any()]
+    for _c in _groups + ["All"]:
+        _sub = df if _c == "All" else df[df["cluster"] == _c]
+        _d = _sub["depth_bg"]
+        _row = {"group": _c, "label": "All mapped wells" if _c == "All" else CLUSTER_LABELS[_c], "n": int(len(_sub))}
+        for _zone, _test in _BANDS:
+            _row[_zone] = int(_test(_d).sum())
+        _band_rows.append(_row)
+        _tag = "All" if _c == "All" else f"C{_c}"
+        _ZONE_REPORT.append(dict(
+            parameter="summer_min_n_wells", value=int(len(_sub)), unit="wells", well=_tag, era="",
+            note="wells on the summer-minimum map (mean Aug-Sep minimum, DEM-corrected depth below ground)"
+                 + ("" if _c == "All" else f", group {CLUSTER_LABELS[_c]}")))
+        if _c != "All":
+            for _zone, _test in _BANDS:
+                _ZONE_REPORT.append(dict(
+                    parameter="summer_min_band_count", value=int(_test(_d).sum()), unit="wells",
+                    well=_zone, era=_tag,
+                    note=f"mean Aug-Sep minimum by band, group {CLUSTER_LABELS[_c]}; Script 11b summer-minimum map"))
+    assert sum(r["n"] for r in _band_rows[:-1]) == _band_rows[-1]["n"], "every mapped well must have a group"
+    pd.DataFrame(_band_rows).to_csv(OUT_11B_SUMMER_BANDS_BY_GROUP, index=False)
+    saved(f"{OUT_11B_SUMMER_BANDS_BY_GROUP.name}")
+
     fig = plt.figure(figsize=(12, 13.5), facecolor="white")
     _gs = fig.add_gridspec(2, 1, height_ratios=[10, 2.9], hspace=0.06)
     ax = fig.add_subplot(_gs[0])
@@ -1331,6 +1362,8 @@ def plot_pflood_map(df: pd.DataFrame, dpi: int = 300) -> None:
             ("forest_wells_beyond_recoverable_n", int((_fd >= SD16_REC).sum()), "wells", _forest_lbl,
              "Forest-cluster wells whose mean summer minimum lies at or beyond SD16_REC below "
              "ground (beyond scraping recovery); per-well P_flood table"),
+            ("pflood_n_wells_mapped", int(len(pf)), "wells", "",
+             "Wells on the P_flood map (the per-well P_flood table); 1.27.0, the base of pflood_n_wells_mP_gt_1"),
             ("pflood_n_wells_mP_gt_1", int(pf["exceeds_mean"].sum()), "wells", f"All (n={len(pf)})",
              "Wells whose P_flood exceeds the recharge-horizon climatological total (m_P above 1, "
              "unreachable wells included); per-well P_flood table exceeds_mean"),
@@ -1847,7 +1880,8 @@ def export_table10_spreadsheet() -> None:
         _a, _b = PFLOOD_EXAMPLE2_CLUSTERS
         rn.add("pflood_example2_difference_mm", _ex2[_a] - _ex2[_b], unit="mm",
                era=f"h_0 = {PFLOOD_EXAMPLE2_H0_M:g} m",
-               note=f"P_flood of {_a} minus {_b} at the same depth (report9 SS4.7: the difference sits in intercept_B)")
+               note=f"P_flood of {_a} minus {_b} at the same depth (report9 SS4.7); its split between slope_A and "
+                    "intercept_B is in 11_forecast_pflood_summary.csv")
     # 1.21.0 (emit-first, on behalf of Script 11, which has no report-numbers writer): the wettest
     # complete recharge season on record over the longest cluster horizon (Oct to its peak month),
     # against that horizon's climatological total and against the MP_MARGINAL_MAX demand.

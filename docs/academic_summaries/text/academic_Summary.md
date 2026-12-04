@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/academic_summaries/academic_Summary_v1_47.odt — do not edit. source-sha256=4360abac7091cc10 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/academic_summaries/academic_Summary_v1_48.odt — do not edit. source-sha256=d1646ab1e23d9ef4 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Newborough Warren Groundwater Study
@@ -107,7 +107,7 @@ Key quantitative findings
   UKCP18 2080s MSL5 change, C1 / C2 / C3 / C5                                       +52 / −22 / −150 / −141 mm   Script 19
   --------------------------------------------------------------------------------- ---------------------------- ----------------
 
-Table 2. Headline quantitative results. All figures from committed pipeline CSVs on GitHub main branch.
+Table 3. Headline quantitative results. All figures from committed pipeline CSVs on GitHub main branch.
 
 Conclusions
 

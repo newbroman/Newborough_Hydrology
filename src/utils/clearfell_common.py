@@ -70,7 +70,7 @@ provenance with ``_ = wells_prov``. Script 10d uses it to require
 >=2 measured Jun-Sep months in ``annual_summer_minimum``.
 """
 
-__version__ = "1.18.0"  # 2026-11-27 (D-349 A15, B3): clearfell_return_fraction() calibrated on WMC3's own Model B per-well fit (was the centroid its Cluster id named: C3o) and names its basis; the anchor carried as a range (load_clearfell_anchor_range, CLEARFELL_ANCHORS: drift free / drift fixed (D-076) / drift-free DiD) and clearfell_return_fraction_range(). Was "1.17.0"  # 2026-11-27 (D-348): comments and docstring name group 5 C3f (was C5 Coastal Forest); no code change. Was "1.16.0"  # Hollingham (2026) - 2026-11-20 (T-209, D-333; changelog 2026-11-20b).
+__version__ = "1.19.0"  # 2026-12-04 (D-357, J-41; Martin 2026-12-04 "A: two members (drift_free +0.108; no_drift +0.016, f not estimated)"): the clearfell anchor is two members, drift_free (10a headline) and no_drift (the all-five-control no-trend fit, 10a_12, annual only: no Oct-Mar value, so its winter step and f are not estimated); drift_fixed (empty since D-354) and the 10m DiD are no longer members. Was "1.18.0"  # 2026-11-27 (D-349 A15, B3): clearfell_return_fraction() calibrated on WMC3's own Model B per-well fit (was the centroid its Cluster id named: C3o) and names its basis; the anchor carried as a range (load_clearfell_anchor_range, CLEARFELL_ANCHORS: drift free / drift fixed (D-076) / drift-free DiD) and clearfell_return_fraction_range(). Was "1.17.0"  # 2026-11-27 (D-348): comments and docstring name group 5 C3f (was C5 Coastal Forest); no code change. Was "1.16.0"  # Hollingham (2026) - 2026-11-20 (T-209, D-333; changelog 2026-11-20b).
 #   load_clearfell_observed_step() and clearfell_return_fraction(): the scenarios' anchor (the 10a step, its
 #   HAC interval, by season) and the flux sensitivity calibrated on it. Additive.
 # 1.15.0  # Hollingham (2026) - 2026-11-12 (D-333, J-9 phase 2b). Docstrings only, no code change:
@@ -1972,34 +1972,38 @@ def load_clearfell_observed_step(verbose=True):
     return out
 
 
-# 1.18.0 (D-349 B3): the anchor is carried as a RANGE through every forest scenario. The +0.108 m headline is
-# mostly 10a's free coastal-drift term (without it the step is near zero), so the central value depends on the
-# drift model and two other members travel beside it. Each member is (Parameter key, output) for the annual and
-# the Oct-Mar step; the Oct-Mar step is what f is calibrated on.
-CLEARFELL_ANCHORS = ("drift_free", "drift_fixed", "did")
+# 1.19.0 (D-357, J-41; Martin 2026-12-04 "A: two members (drift_free +0.108; no_drift +0.016, f not estimated)"):
+# the anchor is the D-357 range, two members. drift_free is 10a's headline (the pre-felling drift fitted, +0.108 m);
+# no_drift is the same ANCOVA with no drift term over all five Forest controls (10a_12, all5 / no_trend, +0.016 m),
+# which is what the coastal covariate reduces to on the 2010 coastal fit (D-354). The record cannot choose between
+# them (D-357: an inconclusive trial). no_drift exists for the annual step only: there is no Oct-Mar fit of it, and
+# none is added (D-356), so its Oct-Mar step, its f and every scenario level built on f are NOT ESTIMATED (NaN, and
+# said so in words wherever a reader sees them). The scenarios keep f from drift_free.
+# Was 1.18.0 (D-349 B3): three members, drift_free / drift_fixed (s_coast = 1, empty since D-354) / did (10m raw
+# consecutive-era DiD); D-357 supersedes that form. The 10m DiD keys are still written by Script 10m.
+CLEARFELL_ANCHORS = ("drift_free", "no_drift")
 CLEARFELL_ANCHOR_LABELS = {
-    "drift_free":  "coastal drift fitted (s_coast free; the 10a headline, D-076)",
-    "drift_fixed": "coastal drift fixed at its modelled amplitude (s_coast = 1; D-076's sensitivity)",
-    "did":         "no drift term: the raw consecutive-era difference-in-differences (10m, Apr 2015-Nov 2017 "
-                   "against Dec 2017-Sep 2023)",
+    "drift_free": "the pre-felling drift fitted (the 10a headline)",
+    "no_drift":   "no drift term (all five Forest controls; 10a_12 no-trend fit; annual only, its Oct-Mar step "
+                  "and return fraction not estimated)",
 }
+# Each member: (source, key) for the annual and the Oct-Mar step. ("10a12", (subset, drift_variant)) reads
+# step_mm from 10a_12_control_subset_sensitivity.csv; None = not estimated.
 _ANCHOR_KEYS = {
-    "drift_free":  (("10a", "ANCOVA_Forest_Impact_clearfell_step"),
-                    ("10a", "ANCOVA_Forest_Impact_clearfell_step_winter")),
-    "drift_fixed": (("10a", "ANCOVA_Forest_Impact_clearfell_step_s_fixed1"),
-                    ("10a", "ANCOVA_Forest_Impact_clearfell_step_winter_s_fixed1")),
-    "did":         (("10m", "WMC3_BACI_DiD_step_2017_clearfell"),
-                    ("10m", "WMC3_BACI_DiD_step_2017_clearfell_winter")),
+    "drift_free": (("10a", "ANCOVA_Forest_Impact_clearfell_step"),
+                   ("10a", "ANCOVA_Forest_Impact_clearfell_step_winter")),
+    "no_drift":   (("10a12", ("all5", "no_trend")), None),
 }
 
 
 def load_clearfell_anchor_range(verbose=True):
-    """D-349 (B3): the clearfell anchor's three members, {member: {"annual": m, "winter": m, "keys": (k_a, k_w)}}
+    """D-357 (1.19.0): the clearfell anchor's members, {member: {"annual": m, "winter": m, "keys": (k_a, k_w)}}
     for member in CLEARFELL_ANCHORS (labels in CLEARFELL_ANCHOR_LABELS). Read from 10a_report_numbers.csv and
-    10m_report_numbers.csv. A key not yet written (Scripts 09 run before 10, so the first pass after a new key
-    reads the previous run's file) is NaN with a printed warning; the run's settle pass fills it."""
-    from utils.paths import OUT_10A_REPORT, OUT_10M_REPORT
-    files = {"10a": OUT_10A_REPORT, "10m": OUT_10M_REPORT}
+    10a_12_control_subset_sensitivity.csv. A season a member does not estimate (no_drift's Oct-Mar) is NaN with
+    key "not estimated". A key not yet written (Scripts 09 run before 10, so the first pass after a new key reads
+    the previous run's file) is NaN with a printed warning; the run's settle pass fills it."""
+    from utils.paths import OUT_10A_REPORT, OUT_10A_CONTROL_SUBSET
+    files = {"10a": OUT_10A_REPORT, "10a12": OUT_10A_CONTROL_SUBSET}
     tables = {}
     for tag, path in files.items():
         try:
@@ -2007,23 +2011,37 @@ def load_clearfell_anchor_range(verbose=True):
         except FileNotFoundError:
             tables[tag] = None
 
-    def val(tag, key):
+    def val(spec):
+        if spec is None:
+            return float("nan"), "not estimated"
+        tag, key = spec
         t = tables.get(tag)
         if t is None:
-            print(f"  WARNING: {files[tag].name} not found - clearfell anchor {key} is NaN until Script {tag} runs")
-            return float("nan")
+            print(f"  WARNING: {files[tag].name} not found - clearfell anchor {key} is NaN until Script 10a runs")
+            return float("nan"), str(key)
+        if tag == "10a12":
+            subset, variant = key
+            hit = t.loc[(t["subset"] == subset) & (t["drift_variant"] == variant), "step_mm"]
+            label = f"{files[tag].name} {subset}/{variant} step_mm"
+            if hit.empty:
+                print(f"  WARNING: {subset}/{variant} not in {files[tag].name} - NaN until Script 10a runs")
+                return float("nan"), label
+            return float(hit.iloc[0]) / 1000.0, label
         hit = t.loc[t["Parameter"] == key, "Value"]
         if hit.empty:
-            print(f"  WARNING: {key} not in {files[tag].name} - NaN until Script {tag} runs (settle pass)")
-            return float("nan")
-        return float(hit.iloc[0])
+            print(f"  WARNING: {key} not in {files[tag].name} - NaN until Script 10a runs (settle pass)")
+            return float("nan"), key
+        return float(hit.iloc[0]), key
     out = {}
     for m in CLEARFELL_ANCHORS:
-        (ta, ka), (tw, kw) = _ANCHOR_KEYS[m]
-        out[m] = {"annual": val(ta, ka), "winter": val(tw, kw), "keys": (ka, kw)}
+        sa, sw = _ANCHOR_KEYS[m]
+        (va, ka), (vw, kw) = val(sa), val(sw)
+        out[m] = {"annual": va, "winter": vw, "keys": (ka, kw)}
     if verbose:
+        def _f(v):
+            return f"{v:+.3f}" if np.isfinite(v) else "not estimated"
         print("  Clearfell anchor range (annual / Oct-Mar, m): " + "; ".join(
-            f"{m} {v['annual']:+.3f} / {v['winter']:+.3f}" for m, v in out.items()))
+            f"{m} {_f(v['annual'])} / {_f(v['winter'])}" for m, v in out.items()))
     return out
 
 
@@ -2043,6 +2061,8 @@ def clearfell_return_fraction(verbose=True, anchor="drift_free"):
 
     1.18.0 (D-349 B3): `anchor` picks the member of the anchor range (CLEARFELL_ANCHORS) the Oct-Mar step is
     taken from; the HAC interval (f_lo, f_hi) exists for the drift-free headline only and is NaN otherwise.
+    1.19.0 (D-357): the members are drift_free and no_drift; no_drift has no Oct-Mar step, so its f is NaN
+    (not estimated) and the scenarios keep drift_free's.
     Every clearfell scenario quantity is linear in f, so clearfell_return_fraction_range() carries the range.
 
     Two limits travel with it: the return is spread over the year, so the form puts part of the gain in
@@ -2086,11 +2106,11 @@ def clearfell_return_fraction(verbose=True, anchor="drift_free"):
 
 
 def clearfell_return_fraction_range(verbose=True):
-    """D-349 (B3): {member: f} over CLEARFELL_ANCHORS, each calibrated on that member's Oct-Mar step through the
+    """D-349 (B3), D-357: {member: f} over CLEARFELL_ANCHORS (no_drift's f is NaN: not estimated), each calibrated on that member's Oct-Mar step through the
     same model (clearfell_return_fraction). Every clearfell and thinning scenario quantity is linear in f, so a
     consumer carries the range by recomputing with each f (or, equivalently, scaling by f_member / f)."""
     out = {m: clearfell_return_fraction(verbose=False, anchor=m)["f"] for m in CLEARFELL_ANCHORS}
     if verbose:
         print("  Clearfell return fraction over the anchor range: " + "; ".join(
-            f"{m} f = {v:.3f}" for m, v in out.items()))
+            f"{m} f = " + (f"{v:.3f}" if np.isfinite(v) else "not estimated") for m, v in out.items()))
     return out

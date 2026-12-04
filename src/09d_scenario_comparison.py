@@ -37,7 +37,7 @@ Hollingham (2026), §4.5.  Part of the Script 09 scraping analysis suite.
 ====================================================================================
 """
 
-__version__ = "4.0.0"  # 2026-11-27 (D-349 B2, B3, A15): every bar a sustained level change (D-239): the clearfell, thinning, broadleaf and climate bars go from a one-month flux change ("mm/month") to the sustained level on CEH36's beta_3 x Sy (mm w.e.), beside the scraping step, which was already a level; the match distance is level against level; the clearfell and thinning bars carry the anchor range (drift free / drift fixed / drift-free DiD) as columns, whiskers and report rows; f on WMC3's own fit. CSV columns renamed Delta_storage_sustained_mm / _summer_mm. Was "3.14.0"  # Hollingham (2026) - 2026-11-20 (T-209, D-333; changelog 2026-11-20b). The hypothetical Clearfell
+__version__ = "4.1.0"  # 2026-12-04 (D-357, J-41; Martin 2026-12-04 "A"): the clearfell anchor is two members, drift_free and no_drift (+0.016 m, annual only, f not estimated), so no whisker is drawn and the note says so; was the D-349 B3 three-member range. Was "4.0.0"  # 2026-11-27 (D-349 B2, B3, A15): every bar a sustained level change (D-239): the clearfell, thinning, broadleaf and climate bars go from a one-month flux change ("mm/month") to the sustained level on CEH36's beta_3 x Sy (mm w.e.), beside the scraping step, which was already a level; the match distance is level against level; the clearfell and thinning bars carry the anchor range (drift free / drift fixed / drift-free DiD) as columns, whiskers and report rows; f on WMC3's own fit. CSV columns renamed Delta_storage_sustained_mm / _summer_mm. Was "3.14.0"  # Hollingham (2026) - 2026-11-20 (T-209, D-333; changelog 2026-11-20b). The hypothetical Clearfell
 #   and Thinning 50% bars at CEH36 return a share f of the interception (clearfell_common.clearfell_return_fraction,
 #   calibrated on the observed BACI step at the felled well; thinning f/2) instead of a beta_2 multiplier. The D-333
 #   flags, status column and count key are gone; CLEARFELL_MATCH_HINT (282 m, set against the old bar) is now
@@ -342,6 +342,8 @@ def main():
     for m in CLEARFELL_ANCHORS:
         tag = "" if m == "drift_free" else f"_anchor_{m}"
         cf = scen_annual["_cf_range"][m]
+        if m != "drift_free" and not np.isfinite(cf):
+            continue   # 4.1.0 (D-357): a member whose f is not estimated (no_drift) writes no rows
         why = f"anchor {m}: {CLEARFELL_ANCHOR_LABELS[m]}"
         rr.add(f"scenario_ceh36_clearfell_storage_mm{tag}", cf, unit="mm", well="CEH36",
                note=f"annual forcing: the hypothetical clearfell at CEH36, sustained change in storage (mm w.e.); {why}")
@@ -374,7 +376,7 @@ def _compute_ceh36_scenarios(params, P_force, PET_force, summer=False):
     of every year and the bar is the periodic steady state's mean over those months.
 
     4.0.0 (D-349 B3): the clearfell (and thinning, f/2) bar is carried over the anchor range
-    (clearfell_common.CLEARFELL_ANCHORS: drift free / drift fixed / drift-free DiD), stashed under
+    (clearfell_common.CLEARFELL_ANCHORS; 4.1.0, D-357: drift free / no drift, the latter's f not estimated), stashed under
     "_cf_range" / "_thin_range"; the plotted bar is the drift-free headline.
 
     Called twice by main(): once with annual-mean climate (Figure 26) and once with summer-mean climate
@@ -603,9 +605,12 @@ def _plot_scenarios(scenarios, params, forcing):
         if np.isfinite(_m):
             caveat += (
                 f"\nOff-site drawdown decays with distance; at ~{_m:.0f} m it equals the clearfell bar in magnitude.")
+    from utils.clearfell_common import load_clearfell_anchor_range   # 4.1.0 (D-357)
+    _ar = load_clearfell_anchor_range(verbose=False)
     caveat += ("\nClearfell: the share of the interception returned that reproduces the observed step at the felled "
-               "well (its own fit); thinning at most half. Whisker: the anchor range \u2014 drift free / drift fixed / "
-               "drift-free DiD; the central value depends on the drift model.")   # 3.14.0 (T-209); 4.0.0 (D-349 B3)
+               "well (its own fit, pre-felling drift fitted); thinning at most half. With no drift term the step is "
+               f"{_ar['no_drift']['annual']:+.3f} m, not {_ar['drift_free']['annual']:+.3f} m: the record cannot decide the trial, and that member's share is not "
+               "estimated (D-357).")   # 3.14.0 (T-209); 4.0.0 (D-349 B3)
     ax.text(0.0, -0.16, caveat, transform=ax.transAxes, fontsize=8,
             ha="left", va="top", color="#555", style="italic")
 

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_172.odt — do not edit. source-sha256=27dceb2677e452d6 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_173.odt — do not edit. source-sha256=285f993f3ca496ab pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -7,7 +7,7 @@ Hollingham (2026) --- Hydrogeological Dynamics, Behavioural Clustering and Manag
 
 This document accompanies report.pdf and Supplementary_Material.pdf. It is the per-script methodological record of the analytical pipeline.
 
-Document version: 2.0.172 (December 2026).
+Document version: 2.0.173 (December 2026).
 
 ## []{#anchor-2}[]{#anchor-3}[]{#anchor-4}Pipeline at a glance
 
@@ -3262,7 +3262,7 @@ The diagnostic computes a monthly climatology per well --- the mean of e(t) acro
 
 The fitted offset (a₀), amplitude (√(a₁² + a₂²)), and phase (the calendar month at which the sinusoid peaks) summarize each well's seasonal residual structure. The winter-minus-summer contrast (mean of DJF months minus mean of JJA months) is reported alongside as a model-free check. The convention matches Paper 1 and the main report's residual-field discussion, and matches the cluster-stratified diagnostic introduced below.
 
-The chapter-defining methodological detail is the sunshine-hours correlation. A naïve correlation of e(t) against PET would be zero by construction --- OLS makes residuals orthogonal to every regressor, so any test that uses PET as the seasonality proxy is testing nothing. To test whether real ET departs from the Thornthwaite estimate in a way that the fitted β₂ has not absorbed, Script 24 correlates e(t) against monthly *sunshine hours* --- an independent radiation-based ET proxy that is not in the regression. A systematic negative correlation across the network would indicate that high-insolation months carry extra AET losses that the temperature-only Thornthwaite estimate has not captured and that β₂ has therefore not been able to fit. A network-wide null result (correlations scattered within Bartlett bands) is direct evidence that Thornthwaite's seasonal bias, whatever it is, has been absorbed by β₂ and is not what the residual is reflecting.
+The chapter-defining methodological detail is the sunshine-hours correlation. A naïve correlation of e(t) against PET would be zero by construction --- OLS makes residuals orthogonal to every regressor, so any test that uses PET as the seasonality proxy is testing nothing. To test whether real PET departs from the Thornthwaite estimate in a way that the fitted β₂ has not absorbed, Script 24 correlates e(t) against monthly *sunshine hours* --- an independent radiation-based PET proxy that is not in the regression. A systematic negative correlation across the network would indicate that high-insolation months carry extra AET losses that the temperature-only Thornthwaite estimate has not captured and that β₂ has therefore not been able to fit. A network-wide null result (correlations scattered within Bartlett bands) is direct evidence that Thornthwaite's seasonal bias, whatever it is, has been absorbed by β₂ and is not what the residual is reflecting.
 
 A C3 split diagnostic --- partitioning the Western Residual cluster by ridge distance at 1000 m --- is retained as a within-cluster check that the seasonal amplitude is not systematically different in the forest-adjacent subset versus the warren interior. The 1000 m threshold is a legacy parameter from the k=4 partition era, where the C3 cluster contained both forest-adjacent and interior wells; under the k=5 partition the forest-adjacent subset of the old C3 has been split out as C5 (Coastal Forest), and the diagnostic is now an *intra*-C3 robustness check rather than an across-cluster comparison.
 

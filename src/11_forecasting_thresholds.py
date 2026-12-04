@@ -102,7 +102,7 @@ Cluster scope (k=5 partition):
 ====================================================================================
 """
 
-__version__ = "1.6.0"  # 2026-11-27 (D-348): block text names group 3 C3o and the Coastal_Forest block (group 5) C3f; no code change. Was "1.5.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Model B thresholds: 03_03 now
+__version__ = "1.7.0"  # 2026-12-04 (J-16 Q1; Martin: "A: fix Script 11 (preceding summer) and rewrite from the new table"). Section 2 paired each winter peak (Oct-Mar of hydrological year Y) with the Apr-Sep minimum of the SAME hydrological year, i.e. the summer AFTER it, while this docstring and every document said "preceding". h_min is now the Apr-Sep minimum of hydrological year Y-1; the first year, which has none, drops out (n falls by one). Columns and keys unchanged; every value in 11_forecast_winter_transfer_functions.csv moves. Was "1.6.0"  # 2026-11-27 (D-348): block text names group 3 C3o and the Coastal_Forest block (group 5) C3f; no code change. Was "1.5.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Model B thresholds: 03_03 now
 #   carries Model B (free intercept alpha), so Section 3 runs pflood_lambda, the single-step P_flood_old and the
 #   printed/LaTeX equations at each cluster's implied datum z = DRAINAGE_DATUM - alpha/beta_3 (03_03 implied_datum_m),
 #   where Model B is exactly Model A; z replaces D in every formula. A cluster whose z is not below ground is left out
@@ -515,8 +515,9 @@ def run_peak_forecasting(df: pd.DataFrame) -> None:
     Fit empirical peak-flood transfer functions for available blocks
     (Western, Eastern, and Forest where provided).
 
-    For each Hydrological Year (Oct 1 - Sep 30):
-        h_min    = minimum water level over Apr-Sep  (summer drought memory)
+    For each Hydrological Year Y (Oct 1 - Sep 30):
+        h_min    = minimum water level over Apr-Sep of year Y-1, the summer that
+                   PRECEDES the winter (summer drought memory; 1.7.0)
         P_winter = cumulative precipitation over Oct-Mar
         h_peak   = maximum water level over Oct-Mar  (target variable)
 
@@ -539,14 +540,23 @@ def run_peak_forecasting(df: pd.DataFrame) -> None:
     for block in blocks:
         yearly_data = []
 
+        # The summer that PRECEDES a winter belongs to the previous hydrological year: within one
+        # Oct-Sep year the winter (Oct-Mar) comes first and the summer (Apr-Sep) after it. Before
+        # 1.7.0 this loop took the same year's summer, i.e. the one FOLLOWING the winter peak.
+        summer_min_by_year = {}
         for year, subset in df.groupby('Hydro_Year'):
             summer = subset[subset.index.month.isin(SUMMER_MONTHS)][[block]].dropna()
-            winter = subset[subset.index.month.isin(WINTER_MONTHS)][[block, 'P_mm']].dropna()
+            if len(summer) >= MIN_VALID_MONTHS:
+                summer_min_by_year[year] = summer[block].min()
 
-            if len(summer) >= MIN_VALID_MONTHS and len(winter) >= MIN_VALID_MONTHS:
+        for year, subset in df.groupby('Hydro_Year'):
+            winter = subset[subset.index.month.isin(WINTER_MONTHS)][[block, 'P_mm']].dropna()
+            preceding_summer_min = summer_min_by_year.get(year - 1)
+
+            if preceding_summer_min is not None and len(winter) >= MIN_VALID_MONTHS:
                 yearly_data.append({
                     'h_peak':   winter[block].max(),
-                    'h_min':    summer[block].min(),
+                    'h_min':    preceding_summer_min,
                     'P_winter': winter['P_mm'].sum(),
                 })
 

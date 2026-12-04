@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_162.odt — do not edit. source-sha256=f4489fba4570eb44 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_163.odt — do not edit. source-sha256=7e902d1a2b7e99b5 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Dune-aquifer architecture from manual dipwell records: clusters, coefficients and storage at Newborough Warren
@@ -219,7 +219,7 @@ The clusters did not hold in 1989--96 by the rule. Grouped on their 1989--96 rea
 
 Cut, like today\'s partition, into as many groups as the clusters these wells span today (three), the 1989--96 readings put the eleven wells into two; the third group held only NW12, which has no cluster today:
 
-**Table 1.** The eleven CCW wells that have a cluster today, grouped on their 1989--96 readings alone into three groups, as many as the clusters they span today, beside their cluster on the record from January 2010 (Section 3.2). The third 1989--96 group held only NW12, which has no cluster today. Groups from Script 51.
+**Table 1.** The eleven CCW wells that have a cluster today, grouped on their 1989--96 readings alone into three groups, as many as the clusters they span today, beside their cluster on the record from January 2010 (Section 3.2), the Western Dune shown as its open (C3o) and forest (C3f) wells. The third 1989--96 group held only NW12, which has no cluster today. Groups from Script 51.
 
   ---------------- ----------------- --------------------------
   1989--96 group   wells             cluster today
@@ -567,6 +567,7 @@ For review only --- every figure and table below traces to a committed file in t
 
   ----------------------------------------------------------------------- -----------------------------------------------------------------------------------------------------------------------------------
   Item                                                                    Committed source
+  Table 1 --- CCW wells, 1989--96 groups and cluster today                51_cluster_gap_fill/51_01_ccw_cross_decade.csv; 02_cluster_stats.csv; 01_locations.csv (land cover)
   Table 2 --- cluster mechanistic characterization                        03_state_space_model/03_03_cluster_mechanistic_coefficients.csv; 07_spatial_coefficients/07_coeff_05_cluster_ranges.csv (n wells)
   Table 3 --- mean monthly head-space water balance                       16_water_balance/16_water_bal_table.csv
   Table 4 --- annual volumetric water balance                             16_water_balance/16_water_bal_vol_table.csv

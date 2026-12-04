@@ -21,14 +21,14 @@ response as
 where P is **gross** rainfall (mm), PET is potential evapotranspiration
 (Thornthwaite, mm), and h is water table depth below pipe top (m).
 
-Corsican pine plantation covers clusters C4 (Main Forest) and C5 (Coastal
-Forest). Freeman (2008) measured canopy interception at 24 % of incident
+Corsican pine plantation covers C4 (Main Forest) and the Western Dune's forest
+wells, C3f (the cluster C5, Coastal Forest, until D-348). Freeman (2008) measured canopy interception at 24 % of incident
 rainfall at the Newborough site.
 
 | | | |
 |---|---|---|
-| `FOREST_INTERCEPTION` | 0.24 | Freeman (2008), throughfall gauge at C5, Corsican pine |
-| `FOREST_CIDS` | (4, 5) | the clusters carrying that canopy |
+| `FOREST_INTERCEPTION` | 0.24 | Freeman (2008), throughfall gauge in the coastal forest (C3f's wells; "C5" before D-348), Corsican pine |
+| `FOREST_CIDS` | (4, 5) | the groups carrying that canopy: 4 = C4, 5 = C3f (D-348; group 5 was the cluster C5 until then) |
 | `BROADLEAF_INTERCEPTION` | 0.15 | Komatsu et al. (2011), deciduous annual mean |
 
 0.24 is a site measurement under one canopy density in one stand, not a generic
@@ -91,7 +91,8 @@ to multiply already know about the canopy?* If Script 03 fitted it, it does.
 
 Any use of a fitted β on a **level** — a mean, an annual field, a map of the
 modelled state — must use gross P̄. The canopy is inside the coefficient: it is
-why C4 and C5 return β₁ of 2.48 and 2.41 against 3.76–4.58 in the open dune.
+why C4 and C3f return β₁ of 2.465 and 2.336 against 3.114–3.777 in the open
+dune (03_03_cluster_mechanistic_coefficients.csv; values updated 2026-12-04, D-348).
 Writing `β₁·P̄·(1 − I)` at a forest well subtracts the canopy a second time.
 
 ### (b) Scenario differences — reduce P on both sides; the level cancels
@@ -184,6 +185,10 @@ same mechanism. Which way it resolves depends on how many events sit near the
 0.50 clip, which is exactly why C5 — where a majority of rising limbs are
 clip-constrained — is reported as only weakly corroborative.
 
+> **Note, 2026-12-04 (D-348).** The Sy figures and event counts in this subsection were measured on the
+> k = 5 partition of August 2026, where C5 was the Coastal Forest cluster. Under D-348 those wells are
+> C3f, group 5. The values are not recomputed here; the current ones are in `17_wtf_01_sy_estimates.csv`.
+
 ### (d) The Script 16 figure — two panels, two different treatments
 
 This is where the April text has been overtaken, and the difference matters
@@ -242,7 +247,7 @@ a field, and only the physics distinguishes them.
 | 07 spatial coefficients | nothing — consumes fitted β | (a) |
 | 16 water balance | panel (a) gross; panel (b) `P_net = P − I`, split on `P_net` | (a), (d) |
 | 17 WTF Sy | `R_eff = (1−I)·P − PET`, Approaches B and C | (c) |
-| 18 WTF spatial | same correction, per well, C4/C5 | (c) |
+| 18 WTF spatial | same correction, per well, C4/C3f | (c) |
 | 19 spatial scenarios | `sI_c4`/`sI_c5` sliders; baseline `P(1−I)` | (b) |
 | 19b scraping simulator | passes I to the browser model | (b) |
 | 20 spatial figures | **gross P̄ in the residual field**; broadleaf drawdown scaling | (a), §7 |
@@ -303,11 +308,17 @@ standing candidates for the C4 semi-annual residual (D-022, Revisit-if).
    `P_net` by the drainage fraction and never evaluates `PET − I`; and as §4(c)
    shows, that identity is negative in two months of the year. A correct
    intuition written as an equation it cannot support. Registered as **T-12**.
+   **DONE** (marked 2026-12-04, Martin): Script 16's docstring now says the balance is NOT computed as
+   `PET − I` and why (0.24·P exceeds Thornthwaite PET in December and January). T-12's check reads 0;
+   the date it closed is not recorded.
 
 2. **`FOREST_INTERCEPTION`'s explanatory comment is orphaned in `config.py`.**
    The block ending "See INTERCEPTION_TREATMENT.md" sits at line 207; the whole
    UKCP18 scenario block intervenes; the constant is assigned at line 228.
    Registered as **T-13**.
+   **DONE** 2026-08-25 (marked 2026-12-04, Martin): the comment block now sits directly above
+   `FOREST_INTERCEPTION = 0.24` in `config.py` ("moved here 2026-08-25 so the value meets its reason").
+   T-13's check reads 0.
 
 3. **`wtf_interception_methodology.md` is recovered** (2026-08-25) and now lives
    at `docs/notes/wtf_interception_methodology.md` (moved there 2026-08-27 in the
@@ -364,6 +375,9 @@ Where it lives: `model_utils.climate_forcing_change_12` (1.9.0), Script 19's
 used the open-dune expression. The effect is confined to climate rows at forest
 wells. By the 2080s, C5's summer fall deepens by about 0.02 m under Model B and
 0.03 m under Model A, and the site mean moves by about 2 mm.
+
+> **Note, 2026-12-04 (D-348).** "C5" here is the k = 5 Coastal Forest cluster of October 2026; under D-348
+> its wells are C3f (group 5). The figures are as measured then.
 
 The other reading of a gross-rainfall β₁ is that it is a throughfall coefficient
 scaled by `(1 − I)`. On that reading a clearfell would gain `β₁·I/(1 − I)·P`

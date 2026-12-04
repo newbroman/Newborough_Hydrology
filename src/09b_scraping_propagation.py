@@ -30,7 +30,7 @@ Reads:
 ==========================================================================
 """
 
-__version__ = "1.19.0"  # 2026-11-28 (D-350): every centroid row carries the era SEs of beta_3 and an approximate BACI SE and z for both models (control SE from its per-well changes); Model A is the primary estimator for this short-era comparison, the percentages are kept only so bound fields still resolve. Was "1.18.0"  # 2026-11-28 (review stage 2, Martin: "do both and report"): three centroid groups beside the four - C3o (open uphill), C3+CEH31 without edge wells, C4 (forest uphill) without edge wells; the existing rows and keys unchanged. Was "1.17.0"  # 2026-11-27 (D-349 (1), B2, B3): the pre-scrape era is laid out on D-347's window (PRE_SCRAPE_START = RECORD_FIT_START, Jan 2010 to the Apr 2015 scrape; fits start=None) and its key's era says so (was "record start"); every 09b_04/09b_05 bar a sustained level change as stored water (scraping_common 1.16.0), columns renamed Delta_storage_sustained_mm; the scrape bar in the C3 (C3o) column with C3o's Sy (was C3f's column and Sy); Clearfell / Thinning carry the anchor range; the equilibration baseline from 2010. Was "1.16.0"  # 2026-11-27 (D-348): bar groups and axis labels from CLUSTER_LABELS (C3o, C3f); C5 Sy and bar text read C3f. Was "1.15.0"  # Hollingham (2026) - 2026-11-20 (T-209, D-333; changelog 2026-11-20b). The 'Scraping (nearby)'
+__version__ = "1.20.0"  # 2026-12-04 (D-357, J-41; Martin 2026-12-04 "A"): the clearfell anchor is two members, drift_free and no_drift (+0.016 m, annual only, f not estimated), so no whisker is drawn and the note says so; was the D-349 B3 three-member range. Was "1.19.0"  # 2026-11-28 (D-350): every centroid row carries the era SEs of beta_3 and an approximate BACI SE and z for both models (control SE from its per-well changes); Model A is the primary estimator for this short-era comparison, the percentages are kept only so bound fields still resolve. Was "1.18.0"  # 2026-11-28 (review stage 2, Martin: "do both and report"): three centroid groups beside the four - C3o (open uphill), C3+CEH31 without edge wells, C4 (forest uphill) without edge wells; the existing rows and keys unchanged. Was "1.17.0"  # 2026-11-27 (D-349 (1), B2, B3): the pre-scrape era is laid out on D-347's window (PRE_SCRAPE_START = RECORD_FIT_START, Jan 2010 to the Apr 2015 scrape; fits start=None) and its key's era says so (was "record start"); every 09b_04/09b_05 bar a sustained level change as stored water (scraping_common 1.16.0), columns renamed Delta_storage_sustained_mm; the scrape bar in the C3 (C3o) column with C3o's Sy (was C3f's column and Sy); Clearfell / Thinning carry the anchor range; the equilibration baseline from 2010. Was "1.16.0"  # 2026-11-27 (D-348): bar groups and axis labels from CLUSTER_LABELS (C3o, C3f); C5 Sy and bar text read C3f. Was "1.15.0"  # Hollingham (2026) - 2026-11-20 (T-209, D-333; changelog 2026-11-20b). The 'Scraping (nearby)'
 #   bars of 09b_04 (BACI delta-beta_3 of split-window refits through 1/beta_3) are dropped: the scrape is detected
 #   by the paired contrast at CEH36 (09a) and its propagation is not quantified. _compute_scraping_bars,
 #   scrape_bar_n_b3_held_at_bound, the D-333 status column, labels and count key (scenario_n_keys_withdrawn_d333_09b)
@@ -716,12 +716,16 @@ def _plot_scenario_comparison(centroids_df, dpi=200):
         fontsize=15, fontweight="bold")
 
     # 1.15.0 (T-209): one note, below the axes, clear of the bars
+    from utils.clearfell_common import load_clearfell_anchor_range   # 1.20.0 (D-357)
+    _ar = load_clearfell_anchor_range(verbose=False)
     ax.text(0.0, -0.20,
             "Every bar is a sustained level change (D-239) as stored water; C4 has none: its \u03b2\u2083 is not "
             "identified (D-333).\n"
             "Clearfell: the share of the canopy's interception returned that reproduces the observed BACI step at "
-            "the felled well (winter, its own fit); thinning at most half.\nWhisker: the anchor range, drift free / "
-            "drift fixed / drift-free DiD. Scraping is not shown: its spread to other wells is not quantified.",
+            "the felled well (winter, its own fit, pre-felling drift fitted); thinning at most half.\nWith no drift "
+            f"term the step is {_ar['no_drift']['annual']:+.3f} m, not {_ar['drift_free']['annual']:+.3f} m: the record "
+            "cannot decide the trial, and that member's share "
+            "is not estimated (D-357). Scraping is not shown: its spread to other wells is not quantified.",
             transform=ax.transAxes, fontsize=10, va="top", ha="left", color="#444444")
 
     ax.legend(fontsize=10, loc="upper left", bbox_to_anchor=(1.01, 1.0))   # 1.14.0: outside the axes, off the bars

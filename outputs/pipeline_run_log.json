@@ -61,8 +61,8 @@
    "step": "9/70  Model benchmarking (LCSC vs Traditional)"
   },
   "09f_management_effects.py": {
-   "last_run": "2026-12-03T09:04:03",
-   "seconds": 2.1,
+   "last_run": "2026-12-04T10:06:24",
+   "seconds": 2.5,
    "status": "ok",
    "step": "52/70  Figure: management-interventions + coastal-retreat spatial reach (\u00a75.8; two-pass, reads Scripts 20/25/09d/10a)"
   },
@@ -139,8 +139,8 @@
    "step": "23/70  WTF spatial analysis and Sy mapping"
   },
   "19_spatial_groundwater.py": {
-   "last_run": "2026-12-02T23:58:16",
-   "seconds": 4.9,
+   "last_run": "2026-12-04T10:07:35",
+   "seconds": 4.7,
    "status": "ok",
    "step": "24/70  Spatial groundwater analysis"
   },
@@ -151,8 +151,8 @@
    "step": "25/70  Spatial paper figures"
   },
   "21_forestry_scenarios.py": {
-   "last_run": "2026-12-03T09:03:30",
-   "seconds": 6.5,
+   "last_run": "2026-12-04T10:06:17",
+   "seconds": 6.8,
    "status": "ok",
    "step": "26/70  Forestry scenarios and management figures"
   },
@@ -415,8 +415,8 @@
    "step": "69/70  Forest against warren (J-36, D-359): in which water years one group responded and the other did not - the forest relative to the warren (R1b) and against its own Model B weather prediction (R3), with the Western Dune's forest and open wells as the land-cover control and the wettest windows of P - PET; every number a field (fw_*). Reads Script 22. Opt-in diagnostic"
   },
   "run_09_scraping.py": {
-   "last_run": "2026-12-03T09:04:24",
-   "seconds": 14.5,
+   "last_run": "2026-12-04T10:06:43",
+   "seconds": 16.0,
    "status": "ok",
    "step": "10/70  Scraping analysis suite (09a\u201309e)"
   },
@@ -427,5 +427,5 @@
    "step": "11/70  Clear-fell BACI analysis suite (10a\u201310m)"
   }
  },
- "updated": "2026-12-03T23:35:04"
+ "updated": "2026-12-04T10:07:35"
 }

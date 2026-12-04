@@ -87,7 +87,7 @@ References
                           Impact tier) at runtime; see _load_baci_params().
 """
 
-__version__ = "1.18.0"  # 2026-11-28 (Martin: the canopy return divides by (1 - F): a beta_1 fitted under canopy on gross rain is the open-ground beta_1 times (1 - F), so a change of interception from I0 to Is moves recharge by beta_1 P sP (I0 - Is)/(1 - I0)). Was "1.17.0"  # 2026-11-27 (D-349 A15, A17, B2, B3): the phase distributions start at RECORD_FIT_START on the fixed-effects group series (cluster_series.fixed_effect_series, D-202), phases named by date (no "post-felling" for groups with no felled well); the clearfell f calibrated on WMC3's own fit and named (Well = WMC3); the anchor range (drift free / drift fixed / drift-free DiD) carried through the C3f flux-sensitivity rows (era "anchor_<member>") and emitted (clearfell_anchor_step_m_anchor_*, clearfell_return_fraction_anchor_*); 21_forestry_05/06 bars a sustained storage change (scraping_common 1.16.0), column Delta_storage_sustained_mm; BETA3_UNIDENTIFIED_CLUSTERS from Script 48's rule; C4/C2 context DEMs from cluster-level wells, cycles from 2010. Was "1.16.0"  # 2026-11-27 (D-348): cluster member-mean summer-minimum series and the fallback cluster beta means from cluster-level wells; forest groups from FOREST_CIDS (levels stay at C3f, group 5, where beta_3 is identified); figure groups and text name C3o and C3f. Was "1.15.0"  # Hollingham (2026) - 2026-11-20 (T-209, D-333; changelog 2026-11-20b; Martin: "Both, flux as
+__version__ = "1.19.0"  # 2026-12-04 (D-357, J-41; Martin 2026-12-04 "A: two members (drift_free +0.108; no_drift +0.016, f not estimated)"): the clearfell anchor follows clearfell_common 1.19.0 - members drift_free and no_drift (annual only); rows and scenario bounds only for values that exist (was D-349 B3's three members, drift_fixed empty since D-354). Was "1.18.0"  # 2026-11-28 (Martin: the canopy return divides by (1 - F): a beta_1 fitted under canopy on gross rain is the open-ground beta_1 times (1 - F), so a change of interception from I0 to Is moves recharge by beta_1 P sP (I0 - Is)/(1 - I0)). Was "1.17.0"  # 2026-11-27 (D-349 A15, A17, B2, B3): the phase distributions start at RECORD_FIT_START on the fixed-effects group series (cluster_series.fixed_effect_series, D-202), phases named by date (no "post-felling" for groups with no felled well); the clearfell f calibrated on WMC3's own fit and named (Well = WMC3); the anchor range (drift free / drift fixed / drift-free DiD) carried through the C3f flux-sensitivity rows (era "anchor_<member>") and emitted (clearfell_anchor_step_m_anchor_*, clearfell_return_fraction_anchor_*); 21_forestry_05/06 bars a sustained storage change (scraping_common 1.16.0), column Delta_storage_sustained_mm; BETA3_UNIDENTIFIED_CLUSTERS from Script 48's rule; C4/C2 context DEMs from cluster-level wells, cycles from 2010. Was "1.16.0"  # 2026-11-27 (D-348): cluster member-mean summer-minimum series and the fallback cluster beta means from cluster-level wells; forest groups from FOREST_CIDS (levels stay at C3f, group 5, where beta_3 is identified); figure groups and text name C3o and C3f. Was "1.15.0"  # Hollingham (2026) - 2026-11-20 (T-209, D-333; changelog 2026-11-20b; Martin: "Both, flux as
 #   sensitivity", thinning "at most half"). The clearfell is rebuilt on the observed BACI step: its headline is the
 #   10a step at the felled well by season (clearfell_anchor_step_m*), drawn on the C4 hydrograph as a benchmark and
 #   not carried to C4 (beta_3 not identified); its flux sensitivity returns a share f of the interception
@@ -471,15 +471,22 @@ def emit_scenario_report_numbers(master, climate, hydro_separations=None):
                          + ("" if not tag else f", HAC 95% CI {'lower' if tag.endswith('lo') else 'upper'} bound")
                          + "; at the scale of the 4.2 ha compartment, not propagated (10a ANCOVA_Forest_Impact_clearfell_step*)")
     # 1.17.0 (D-349 B3): the anchor range - the central value depends on the drift model
+    # 1.19.0 (D-357, J-41; Martin 2026-12-04 "A"): two members, drift_free and no_drift (annual only; its Oct-Mar
+    # step and f are not estimated). A row is written only for a value that exists; no NaN rows.
     from utils.clearfell_common import CLEARFELL_ANCHORS, CLEARFELL_ANCHOR_LABELS
     for m in CLEARFELL_ANCHORS:
         if m == "drift_free":
             continue
+        _ne = "" if np.isfinite(CF_FRAC_RANGE[m]) else ("; its Oct-Mar step and return fraction are not estimated "
+                                                        "(D-357), so the scenarios keep f from the drift-free member")
         for season in ("annual", "winter"):
+            if not np.isfinite(CF_RANGE[m][season]):
+                continue
             rpt.add(f"clearfell_anchor_step_m_anchor_{m}", CF_RANGE[m][season], unit="m", well="WMC3", era=season,
-                    note=f"the clearfell anchor's {m} member (D-349 B3): {CLEARFELL_ANCHOR_LABELS[m]}; "
+                    note=f"the clearfell anchor's {m} member (D-357): {CLEARFELL_ANCHOR_LABELS[m]}; "
                          f"{'all months' if season == 'annual' else 'Oct-Mar'} ({CF_RANGE[m]['keys'][0 if season == 'annual' else 1]}); "
-                         "the headline clearfell_anchor_step_m is the drift-free member and depends on the drift model")
+                         "the headline clearfell_anchor_step_m is the drift-free member; the record cannot choose "
+                         f"between them (an inconclusive trial){_ne}")
     # 1.17.0 (D-349 A15): calibrated on WMC3's own fit, named in Well and the note (was the C3o centroid)
     for tag, k in (("", "f"), ("_lo", "f_lo"), ("_hi", "f_hi")):
         rpt.add(f"clearfell_return_fraction{tag}", CF_FRAC[k], unit="-", well=CF_FRAC["basis"],
@@ -487,10 +494,10 @@ def emit_scenario_report_numbers(master, climate, hydro_separations=None):
                      f"observed Oct-Mar step at WMC3 through {CF_FRAC['basis_note']}; anchor drift free"
                      + ("" if not tag else f" (from the step's HAC {'lower' if tag == '_lo' else 'upper'} bound, floored at 0)"))
     for m in CLEARFELL_ANCHORS:
-        if m != "drift_free":
+        if m != "drift_free" and np.isfinite(CF_FRAC_RANGE[m]):   # 1.19.0 (D-357): no row for an f not estimated
             rpt.add(f"clearfell_return_fraction_anchor_{m}", CF_FRAC_RANGE[m], unit="-", well=CF_FRAC["basis"],
                     note=f"as clearfell_return_fraction, calibrated on the anchor's {m} member: "
-                         f"{CLEARFELL_ANCHOR_LABELS[m]} (D-349 B3)")
+                         f"{CLEARFELL_ANCHOR_LABELS[m]} (D-357)")
     rpt.add("clearfell_full_return_winter_m", CF_FRAC["full_return_winter_m"], unit="m", well=CF_FRAC["basis"],
             note=f"sustained Oct-Mar level response to returning all the interception (f = 1) through "
                  f"{CF_FRAC['basis_note']}; f = observed winter step / this")
@@ -507,8 +514,9 @@ def emit_scenario_report_numbers(master, climate, hydro_separations=None):
         bounds = {"central": None}
         if cluster not in BETA3_UNIDENTIFIED_CLUSTERS:
             bounds.update(lo=CF_FRAC["f_lo"], hi=CF_FRAC["f_hi"])
-            # 1.17.0 (D-349 B3): the anchor range's other two members (NaN until 10a/10m write them)
-            bounds.update({f"anchor_{m}": CF_FRAC_RANGE[m] for m in CF_FRAC_RANGE if m != "drift_free"})
+            # 1.17.0 (D-349 B3): the anchor range's other members; 1.19.0 (D-357): only those whose f is estimated
+            bounds.update({f"anchor_{m}": CF_FRAC_RANGE[m] for m in CF_FRAC_RANGE
+                           if m != "drift_free" and np.isfinite(CF_FRAC_RANGE[m])})
         for bound, frac in bounds.items():
             shifts, _, _, _, _, _ = build_scenarios(master, climate, cluster=cluster, frac=frac)
             for scen, key in names.items():

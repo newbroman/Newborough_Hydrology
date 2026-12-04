@@ -26,7 +26,7 @@ Usage:
     python 19_spatial_groundwater.py --out /path/to/custom.html
 """
 
-__version__ = "2.41.0"  # 2026-11-28 (Martin: the canopy return divides by (1 - F): a beta_1 fitted under canopy on gross rain is the open-ground beta_1 times (1 - F), so a change of interception from I0 to Is moves recharge by beta_1 P sP (I0 - Is)/(1 - I0); the forecaster's forcing12 follows model_utils 1.17.0). Was "2.40.0"  # 2026-11-27 (D-349 A15, B3, B11): the return fraction calibrated on WMC3's own fit and named in its row; the clearfell anchor range (drift free / drift fixed / drift-free DiD) emitted with the C3f clearfell and thinning means under each member (_anchor_<member> keys); the open-dune end state of a cluster whose Model B beta_3 is not identified (C4) kept but labelled a bound on an unidentified beta_3 in its response, notes, viewer text and a _beta3_identified flag row. Was "2.39.0"  # 2026-11-27 (D-348): cluster means and medians of per-well responses (scenario rows, MSL5 rows, interception bounds, cluster heads, the C3f clearfell spread) from cluster-level wells, SITE rows over every well; loops over CLUSTER_LABELS; viewer and notes name C3o and C3f. Was "2.38.0"  # Hollingham (2026) - 2026-11-20 (T-209; changelog 2026-11-20b). scenario_clearfell_full_return_<well>:
+__version__ = "2.42.0"  # 2026-12-04 (D-357, J-41; Martin 2026-12-04 "A: two members (drift_free +0.108; no_drift +0.016, f not estimated)"): the viewer's clearfell text gives the D-357 range, +0.108 m with the pre-felling drift fitted and +0.016 m with no drift term, as a trial the record cannot decide (was "+0.08 m with it fixed" and a DiD); the _anchor_ rows follow clearfell_common 1.19.0 (members drift_free, no_drift; no_drift annual only, no NaN rows). Was "2.41.0"  # 2026-11-28 (Martin: the canopy return divides by (1 - F): a beta_1 fitted under canopy on gross rain is the open-ground beta_1 times (1 - F), so a change of interception from I0 to Is moves recharge by beta_1 P sP (I0 - Is)/(1 - I0); the forecaster's forcing12 follows model_utils 1.17.0). Was "2.40.0"  # 2026-11-27 (D-349 A15, B3, B11): the return fraction calibrated on WMC3's own fit and named in its row; the clearfell anchor range (drift free / drift fixed / drift-free DiD) emitted with the C3f clearfell and thinning means under each member (_anchor_<member> keys); the open-dune end state of a cluster whose Model B beta_3 is not identified (C4) kept but labelled a bound on an unidentified beta_3 in its response, notes, viewer text and a _beta3_identified flag row. Was "2.39.0"  # 2026-11-27 (D-348): cluster means and medians of per-well responses (scenario rows, MSL5 rows, interception bounds, cluster heads, the C3f clearfell spread) from cluster-level wells, SITE rows over every well; loops over CLUSTER_LABELS; viewer and notes name C3o and C3f. Was "2.38.0"  # Hollingham (2026) - 2026-11-20 (T-209; changelog 2026-11-20b). scenario_clearfell_full_return_<well>:
 #   all the interception returned at the felled well, Model B, draw unchanged (the f = 1 end of the flux sensitivity),
 #   replacing the interception-form diagnostic 2.37.0 removed, which carried the withdrawn Edge-tier multiplier.
 # 2.37.0  # Hollingham (2026) - 2026-11-20 (T-209, D-333; changelog 2026-11-20b). The clearfell and thinning
@@ -3155,16 +3155,26 @@ def compute_scenario_summary(wt, climate_stats, out_dir):
     # 2.40.0 (D-349 B3): the anchor range through the clearfell and thinning rows. Every clearfell/thinning level is
     # linear in f (Model B; the forcing change is beta_1 P I f), so each member's C3f mean is the central value
     # scaled by f_member / f.
+    # 2.42.0 (D-357, J-41; Martin 2026-12-04 "A"): the members are drift_free and no_drift. no_drift has an annual
+    # step only; its Oct-Mar step, f and scenario levels are not estimated, so a row is written only for a value
+    # that exists, and the annual row's note says what is not estimated (no NaN rows).
     _out = pd.DataFrame(rows)
     for m in CLEARFELL_ANCHORS:
         if m == "drift_free":
             continue
         _fm = CLEARFELL_FRAC_RANGE[m]
         _lab = CLEARFELL_ANCHOR_LABELS[m]
+        _ne = "" if np.isfinite(_fm) else ("; its Oct-Mar step, return fraction and scenario levels are not "
+                                           "estimated (D-357), so the scenarios keep f from the drift-free member")
         for _sea in ("annual", "winter"):
+            if not np.isfinite(CLEARFELL_RANGE[m][_sea]):
+                continue
             rpt.add(f"scenario_clearfell_anchor_step_m_anchor_{m}", CLEARFELL_RANGE[m][_sea], unit="m", well="WMC3",
                     era=_sea, note=f"the clearfell anchor's {m} member: {_lab}; the headline "
-                                   "scenario_clearfell_anchor_step_m is drift free and depends on the drift model")
+                                   "scenario_clearfell_anchor_step_m is drift free; the record cannot choose between "
+                                   f"them (D-357, an inconclusive trial){_ne}")
+        if not np.isfinite(_fm):
+            continue
         rpt.add(f"scenario_clearfell_return_fraction_anchor_{m}", _fm, unit="-", well=CLEARFELL_FRAC["basis"],
                 note=f"as scenario_clearfell_return_fraction, calibrated on the anchor's {m} member: {_lab}")
         for _scn, _share in (("clearfell", 1.0), ("thinning", 0.5)):
@@ -3264,11 +3274,11 @@ def main(out_path=None):
         clearfell_f_pct=f'{100 * CLEARFELL_FRAC["f"]:.0f}',
         thinning_f_pct=f'{50 * CLEARFELL_FRAC["f"]:.0f}',
         clearfell_f_range=f'{100 * CLEARFELL_FRAC["f_lo"]:.0f}\u2013{100 * CLEARFELL_FRAC["f_hi"]:.0f}%',
-        clearfell_step_text=(f'{CLEARFELL_STEP["annual"][0]:+.2f} m a year, {CLEARFELL_STEP["winter"][0]:+.2f} m in '
-                             f'October\u2013March and none in June\u2013September, with the coastal drift fitted; '
-                             f'{CLEARFELL_RANGE["drift_fixed"]["annual"]:+.2f} m a year with it fixed and '
-                             f'{CLEARFELL_RANGE["did"]["annual"]:+.2f} m as a raw difference-in-differences, so the '
-                             f'central value depends on the drift model').replace("-", "\u2212"),   # 2.40.0 (D-349 B3)
+        clearfell_step_text=(f'{CLEARFELL_STEP["annual"][0]:+.3f} m a year, {CLEARFELL_STEP["winter"][0]:+.3f} m in '
+                             f'October\u2013March and none in June\u2013September with the drift before felling fitted, '
+                             f'but {CLEARFELL_RANGE["no_drift"]["annual"]:+.3f} m a year with no drift term: a trial '
+                             f'the record cannot decide, since it cannot choose between the two drift models'
+                             ).replace("-", "\u2212"),   # 2.42.0 (D-357)
         end_state_text=_end_state_text(climate_stats),
         broadleaf_b2_winter=BROADLEAF_B2_WINTER,
         broadleaf_b2_summer=BROADLEAF_B2_SUMMER,

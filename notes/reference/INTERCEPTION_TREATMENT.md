@@ -283,14 +283,21 @@ standing candidates for the C4 semi-annual residual (D-022, Revisit-if).
 
 ## 8. What this means for interpretation
 
-*From the April text, and still current.*
+*From the April text, and still current, except item 1's middle sentence (amended 2026-12-04, below).*
 
 1. **Forest β₂ is not comparable to open-dune β₂ as a transpiration term.**
-   Forest β₂ reflects the *total* atmospheric demand including interception.
-   Comparing β₂ across clusters compares total atmospheric draw, not
+   Interception is not in β₂: the canopy's Pᵢ = 0.24·P never reaches the water
+   table (P − Pᵢ does), and a fit on gross rain takes it as the smaller β₁
+   (D-365 (2), D-349 (3)). Forest β₂ is the draw on the water table under that
+   canopy, which differs from the open dune's for reasons the fit does not
+   separate. Comparing β₂ across clusters compares total atmospheric draw, not
    transpiration.
 
-2. **The interception term is the canopy's hydrological cost.** At C4 it is
+   > **Amended 2026-12-04 (D-365; Martin, 22:14: "D-365 stands: keep sentences 1 and 3, and change the
+   > middle one…").** The middle sentence read: "Forest β₂ reflects the *total* atmospheric demand
+   > including interception." Interception shows in the smaller β₁, not in β₂.
+
+2. **Interception, Pᵢ, is the canopy's hydrological cost.** At C4 and C3f it is
    ~24 % of mean monthly rainfall lost to re-evaporation before it can recharge
    the aquifer — the rainfall "tax" imposed by the canopy.
 

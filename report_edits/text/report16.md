@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of report_edits/odt/report16.odt — do not edit. source-sha256=1c43ccec4fd58372 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of report_edits/odt/report16.odt — do not edit. source-sha256=8e74e58f0a43c37b pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Notation
@@ -64,7 +64,7 @@ This chapter lists the mathematical symbols, abbreviations and statistics used i
   ESS             Error Sum of Squares --- the within-cluster variance criterion Ward's linkage minimizes                                                                                                                                  m², as the clustered variable            Report §3.2.2
   SD15b, SD16     National Vegetation Classification dune-slack communities: wet slack (SD15b) and dry slack (SD16). Curreli et al. (2013) community means of the four-year mean annual minimum, used as the ecological reference levels   levels in m relative to ground surface   Report §3.6; `config.SD15b`, `config.SD16`
   PET             Potential evapotranspiration, computed by the Thornthwaite method                                                                                                                                                        m per month; reported in mm              Report §3.1.2
-  ET              Evapotranspiration, the realized flux as distinct from the potential demand                                                                                                                                              mm per month                             Report §3.1.2
+  AET             Evapotranspiration, the realized flux as distinct from the potential demand                                                                                                                                              mm per month                             Report §3.1.2
   P_flood         Critical rainfall threshold; see Section 12.1                                                                                                                                                                            mm                                       Report §3.6.3
   SLR             Sea-level rise                                                                                                                                                                                                           m                                        Report §3.8.2; `config.SLR_RISE_M`
   UKCP18          UK Climate Projections 2018 --- the source of the seasonal rainfall and PET change factors                                                                                                                               multipliers, dimensionless               `config.UKCP18_SCENARIOS`

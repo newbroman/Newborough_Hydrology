@@ -52,12 +52,24 @@ consuming part of the available PET energy. The remainder drives transpiration
 and direct evaporation from the water table.
 
 **Critically: interception is not additive to PET.** It is a partition of the
-same energy budget. The β₂ coefficient for forest clusters *implicitly includes*
-the interception effect, because the SSM was fitted on gross rainfall and
+same energy budget (D-365 (2): Pᵢ + AET ≤ PET). In the fitted SSM it reduces the
+**recharge**, and PET is unaffected. The SSM was fitted on gross rainfall and
 above-canopy Thornthwaite PET — Script 03 reads `"P": climate["P_m"]` and no
-interception term appears anywhere in it. The fitted β₂ at a forest cluster
-therefore reflects interception re-evaporation **plus** sub-canopy
-evapotranspiration.
+interception term appears anywhere in it — so the fit takes the interception loss
+as a smaller rainfall response: the fitted β₁ at a forest group is smaller
+(C3f's β₁ is 0.751 of C3o's, against 1 − F = 0.76), and that is where the loss
+sits (D-349 (3)). Rain that the canopy catches never reaches the water table.
+
+> **Amended 2026-12-04** (J-49; Martin, q-2026-12-04-interception-A: "Code is right:
+> use the proposed MS sentence, and fix the same reasoning in … INTERCEPTION_TREATMENT §2").
+> Until this date the paragraph above said that the β₂ coefficient at a forest cluster
+> "*implicitly includes* the interception effect", so that "the fitted β₂ at a forest
+> cluster therefore reflects interception re-evaporation **plus** sub-canopy
+> evapotranspiration". D-349 (3) (2026-11-27) and D-365 (2) (2026-12-03) withdrew that
+> reasoning: interception is not inside the evaporation term of a gross-rain fit. The
+> arithmetic that §3 and §5 draw from §2 is unchanged, because both reasonings agree that
+> the loss is already in the fitted coefficients and that subtracting it from rainfall
+> again counts it twice.
 
 That is D-022 in full. What the decision does not say — and what the rest of
 this document exists to supply — is *which* PET, in *which* equation. Two places

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_179.odt — do not edit. source-sha256=61dfebe14f6f9437 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_180.odt — do not edit. source-sha256=94f8abb13c66b4f5 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -7,7 +7,7 @@ Hollingham (2026) --- Hydrogeological Dynamics, Behavioural Clustering and Manag
 
 This document accompanies report.pdf and Supplementary_Material.pdf. It is the per-script methodological record of the analytical pipeline.
 
-Document version: 2.0.179 (December 2026).
+Document version: 2.0.180 (December 2026).
 
 ## []{#anchor-2}[]{#anchor-3}[]{#anchor-4}Pipeline at a glance
 
@@ -2736,7 +2736,7 @@ Script 20 v1.4.0 introduced a single shared drawdown colour scale across the for
 Site-specific choices.
 
 -   **Three zero-head sea boundaries.** Anchor points are placed every 200 m along the southern Menai Strait edge and the eastern and western Caernarfon Bay edges. Without them the linear interpolation would extrapolate the on-site head pattern off the warren. The anchors are at saltwater elevation (0 m AOD) and reflect the tide-controlled boundary on three sides.
--   *FOREST_INTERCEPTION*\*\* from ***config.py***.\*\* Script 20 imports the 24 % value and applies it to mean P only for clusters 4 and 5 in the residual computation. Other clusters use raw mean P. The choice matches the SSM design matrix construction in Script 03 (S.3) and the interception treatment documented in F.4.
+-   *FOREST_INTERCEPTION*\*\* from ***config.py***.\*\* Script 20 imports the 24 % value but does not apply it to rainfall in the residual computation. The SSM is fitted on gross rainfall, so interception already reduces recharge at the forest groups through their smaller fitted β₁; reducing P as well would count it twice. PET is unaffected.
 -   **CEH14 annotation.** The residual map carries a fixed annotation for CEH14 (a northern-edge well that consistently shows the largest positive residual). The annotation prints the well's actual α_B at runtime rather than hardcoding the value. The CEH14 signal --- large positive water-balance residual co-located with the bedrock ridge --- is the qualitative anchor for the ridge-recharge interpretation taken up in Script 23 (S.16).
 
 ### []{#anchor-380}[]{#anchor-381}[]{#anchor-382}Site-specific choices and rationale (suite-level)

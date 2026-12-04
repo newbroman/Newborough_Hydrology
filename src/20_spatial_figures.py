@@ -108,7 +108,7 @@ References
   Curreli et al. (2013) — eco-hydrological thresholds (config.SD15b / config.SD16)
 """
 
-__version__ = "1.72.0"  # 2026-12-03 (J-39, D-357(2); method approved by Martin 2026-12-02 "yes, approve the method at 80%"): trial_block_radius_m_keep{50,80,90}, trial_block_area_ha_keep{50,80,90} and trial_control_min_distance_m_spill10, at lambda and the K and b bounds -- the designed-trial block size from the clearfell disc model. Additive. Was "1.71.0"  # 2026-11-29 (Martin: "every number should be a field"): residual_close_band_m. Additive. Was "1.70.0"  # 2026-11-28 (D-348, review stage 2): residual_cluster_median/_mean and the Script 16 gap over each group's cluster-level wells (In_Cluster_Level). Was "1.69.0"  # 2026-11-27 (D-349 A8): the C3o Sy behind lambda, D and the drain-cone maps from the group's cluster-level wells (_c3_sy(), one helper for the seven reads; was every well whose Sy-table Cluster was 3). Was "1.68.0"  # 2026-11-27 (D-348): comments and docstrings name C3f and C3o; no code change. Was "1.67.0"  # Hollingham (2026) - 2026-11-24 (J-16 §4.5, Martin: "0.35 would seem about right"). The
+__version__ = "1.72.1"  # 2026-12-04 (J-49, Martin q-2026-12-04-interception-A "1. Code is right"): comment only, the DEFECT D1 note states the reason as D-349 (3) / D-365 (2) do (interception reduces recharge through the smaller fitted β₁ of a gross-rain fit; PET unaffected), no longer "carried inside β₂·PET̄". No code changes. Was "1.72.0"  # 2026-12-03 (J-39, D-357(2); method approved by Martin 2026-12-02 "yes, approve the method at 80%"): trial_block_radius_m_keep{50,80,90}, trial_block_area_ha_keep{50,80,90} and trial_control_min_distance_m_spill10, at lambda and the K and b bounds -- the designed-trial block size from the clearfell disc model. Additive. Was "1.71.0"  # 2026-11-29 (Martin: "every number should be a field"): residual_close_band_m. Additive. Was "1.70.0"  # 2026-11-28 (D-348, review stage 2): residual_cluster_median/_mean and the Script 16 gap over each group's cluster-level wells (In_Cluster_Level). Was "1.69.0"  # 2026-11-27 (D-349 A8): the C3o Sy behind lambda, D and the drain-cone maps from the group's cluster-level wells (_c3_sy(), one helper for the seven reads; was every well whose Sy-table Cluster was 3). Was "1.68.0"  # 2026-11-27 (D-348): comments and docstrings name C3f and C3o; no code change. Was "1.67.0"  # Hollingham (2026) - 2026-11-24 (J-16 §4.5, Martin: "0.35 would seem about right"). The
 #   inferred CEH36 cut depth divides by CEH36's own Sy (0.366) instead of the C3 median (0.298): 0.43 -> 0.35 m. CEH36's
 #   own S_a x beta_1 is 0.89, so the C3 surplus (T-215) gives no reason to lower it. New key scrape_sy_ceh36; the C3
 #   median stays for lambda. Moves one published number (scrape_inferred_cut_depth_m).
@@ -810,11 +810,13 @@ def build_well_table(data):
     # DO NOT reduce the recharge term by canopy interception (DEFECT D1 fix,
     # v1.35.0). It is tempting to write β₁·P̄·(1 − FOREST_INTERCEPTION) at
     # forest wells, and this function did so up to v1.34.0. That subtracts
-    # interception twice. Per INTERCEPTION_TREATMENT.md, interception is a
-    # PARTITION of the atmospheric energy budget, not a term additive to it:
-    # because Script 03 fits the SSM on gross rainfall and above-canopy
-    # Thornthwaite PET, the interception loss at C4/C3f is ALREADY carried
-    # inside the fitted β₂·PET̄. Applying (1 − FOREST_INTERCEPTION) to P̄ as
+    # interception twice. Interception reduces the recharge and PET is
+    # unaffected (D-349 (3), D-365 (2)): because Script 03 fits the SSM on
+    # GROSS rainfall, the fit already takes the interception loss at C4/C3f
+    # as a smaller rainfall response, a smaller fitted β₁ (C3f's β₁ is 0.751
+    # of C3o's, against 1 − F = 0.76). It is NOT carried inside β₂·PET̄, as
+    # this comment said until 1.72.1 (Martin, 2026-12-04: "Code is right").
+    # Applying (1 − FOREST_INTERCEPTION) to P̄ as
     # well inserted a spurious +β₁·FOREST_INTERCEPTION·P̄ at the forest
     # clusters — larger than the entire forest-versus-open contrast the
     # resulting figure displayed. Script 16 uses gross P̄ here and closes the

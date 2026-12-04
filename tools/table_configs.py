@@ -115,7 +115,7 @@ SCHEMA (one dict per table)
 """
 from __future__ import annotations
 
-__version__ = "1.33.0"  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). report9/Table3 "AET = summer − winter".
+__version__ = "1.34.0"  # 2026-12-04 (J-16; Martin Q2 "yes" and "Leave the names as they are (Western Dune); add the C3 row"): report9/Table14 and Table15 Block labels C1 Lake Edge … C3f (Western Dune, forest), plus the combined C3 row Western_Dune_all; report9/Table17 Cluster cell C3o/C3f for groups 3/5. Was "1.33.0"  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). report9/Table3 "AET = summer − winter".
 # 1.32.0  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). paper1/Table2 "Drain % / AET %", paper1/Table3 "AET", "I + AET".
 # 1.31.0  # Hollingham (2026) — 2026-12-03 (J-43, D-365 Note: actual ET is AET). report9/Table5 headers AET, Pᵢ + AET.
 # 1.30.0  # Hollingham (2026) — 2026-12-03 (J-43, D-365). report9/Table5 headers write interception as Pᵢ,
@@ -465,9 +465,10 @@ TABLES = [
         "header": ["Block", "Equation", "R²", "n", "p(P_winter)", "p(h_min)"],
         "columns": [
             {"col": "Block", "fmt": "map",
-             "map": {"Lake_Edge": "Lake Edge (C1)", "Eastern_Block": "Dune (C2)",
-                     "Western_Block": "Western Dune (C3)", "Forest": "Main Forest (C4)",
-                     "Coastal_Forest": "Coastal Forest (C5)"}},
+             "map": {"Lake_Edge": "C1 Lake Edge", "Eastern_Block": "C2 Dune",
+                     "Western_Block": "C3o (Western Dune, open)", "Forest": "C4 Main Forest",
+                     "Coastal_Forest": "C3f (Western Dune, forest)",
+                     "Western_Dune_all": "C3 Western Dune (all)"}},
             {"fmt": "template",
              "template": "h_peak = {a_P_winter:.5f}·P_winter {a_h_min:+.3f}·h_min {intercept:+.3f}",
              "re": [r" ([+−])(\d)", r" \1 \2"]},          # "x −0.134·h" -> "x − 0.134·h"
@@ -487,9 +488,10 @@ TABLES = [
         "header": ["Block", "Equation", "R²", "p(P_summer)", "p(h_max)"],
         "columns": [
             {"col": "Block", "fmt": "map",
-             "map": {"Lake_Edge": "Lake Edge (C1)", "Eastern_Block": "Dune (C2)",
-                     "Western_Block": "Western Dune (C3)", "Forest": "Forest (C4)",
-                     "Coastal_Forest": "Coastal Forest (C5)"}},
+             "map": {"Lake_Edge": "C1 Lake Edge", "Eastern_Block": "C2 Dune",
+                     "Western_Block": "C3o (Western Dune, open)", "Forest": "C4 Main Forest",
+                     "Coastal_Forest": "C3f (Western Dune, forest)",
+                     "Western_Dune_all": "C3 Western Dune (all)"}},
             {"fmt": "template",
              "template": "h_min = {a_P_summer:.5f}·P_summer {a_h_max_winter:+.3f}·h_max_winter {intercept:+.3f}",
              "re": [r" ([+−])(\d)", r" \1 \2"]},
@@ -718,7 +720,8 @@ TABLES = [
         "rows": {"source": "pf"},
         "header": ["Cluster", "Label", "Horizon", "P_flood equation (mm)", "Σ P_clim (mm)"],
         "columns": [
-            {"col": "Cluster", "fmt": "text"},
+            # 2026-12-04 (J-16, Q2): the Cluster cell shows the group's short name (C3o, C3f), not the group id
+            {"col": "Cluster", "fmt": "map", "map": {"C1": "C1", "C2": "C2", "C3": "C3o", "C4": "C4", "C5": "C3f"}},
             {"col": "Label", "fmt": "text", "re": [r"^C\d \((.+)\)$", r"\1"]},
             # the horizon label is built from peak_month and horizon_n_months,
             # not the CSV's `horizon` string, which renders January as "M1"
@@ -1059,6 +1062,71 @@ TABLES = [
     },
     # 2026-11-24 (J-16): report9 §4.5's three tables (Martin: "approve 4.5 and 4.6"; Q2: CEH18 and CEH21 are tested
     # against the nearby April 2015 scrape AND their own October 2023 scrape, 09c 1.10.0).
+    # ── 2026-12-04 (J-16; Martin: "Yes to Table A; Q4 a"; §4.1 "yes to Table B (Q5)") ──
+    {
+        "id": "report9/TableFloodFreqByGroup",
+        "doc": 9,
+        "table_name": "TableFloodFreqByGroup",
+        "caption": "Table A (§4.7.4) — winter flooding frequency by group (Script 11b)",
+        "sources": {"r": "outputs/11b_spatial_thresholds/11b_report_numbers.csv"},
+        "rows": {"source": "r", "filter": {"Parameter": "flood_freq_n_wells", "Well": ["C1", "C2", "C3", "C4", "C5"]},
+                 "order": {"col": "Well", "values": ["C1", "C2", "C3", "C4", "C5"]}},
+        "header": ["Group", "Wells", "Flooded in any winter", "In ≥ 25% of winters", "In ≥ 50% of winters"],
+        "columns": [
+            {"col": "Well", "fmt": "map", "map": {"C1": "C1 Lake Edge", "C2": "C2 Dune", "C3": "C3o (Western Dune, open)", "C4": "C4 Main Forest", "C5": "C3f (Western Dune, forest)"}},
+            {"col": "Value", "fmt": "int"},
+            {"fmt": "template", "template": "{a:.0f}",
+             "params": {"a": {"source": "r", "param": "flood_freq_n_ever", "where": {"Well": "{Well}"}}}},
+            {"fmt": "template", "template": "{b:.0f}",
+             "params": {"b": {"source": "r", "param": "flood_freq_n_ge25pct", "where": {"Well": "{Well}"}}}},
+            {"fmt": "template", "template": "{c:.0f}",
+             "params": {"c": {"source": "r", "param": "flood_freq_n_ge50pct", "where": {"Well": "{Well}"}}}},
+        ],
+    },
+    {
+        "id": "report9/TableSummerBandsByGroup",
+        "doc": 9,
+        "table_name": "TableSummerBandsByGroup",
+        "caption": "Table (§4.7.4) — mean summer minimum by band and group, every mapped well (Script 11b)",
+        "sources": {"t": "outputs/11b_spatial_thresholds/11b_07_summer_bands_by_group.csv"},
+        "rows": {"source": "t"},
+        "header": ["Group", "Wells", "SD15b wet slack", "SD15b-recoverable", "SD16 dry slack", "SD16-recoverable",
+                   "Beyond recoverable"],
+        "columns": [
+            {"col": "label", "fmt": "text", "re": [r"^(C\d) \(([^,)]+)\)$", r"\1 \2"]},
+            {"col": "n", "fmt": "int"},
+            {"col": "wet slack (< SD15b)", "fmt": "int"},
+            {"col": "SD15b recoverable (SD15b to SD15b_REC)", "fmt": "int"},
+            {"col": "SD16 dry slack (SD15b_REC to SD16)", "fmt": "int"},
+            {"col": "SD16 recoverable (SD16 to SD16_REC)", "fmt": "int"},
+            {"col": "beyond recovery (>= SD16_REC)", "fmt": "int"},
+        ],
+    },
+    {
+        "id": "report9/TableCommunityLevelsBySource",
+        "doc": 9,
+        "table_name": "TableCommunityLevelsBySource",
+        "caption": "Table B (§4.1.2) — reference wells by community level, Curreli et al. (2013) against the handbook (Script 00)",
+        "sources": {"r": "outputs/00_climate_summary/00_report_numbers.csv"},
+        "rows": {"source": "r",
+                 "filter": {"Parameter": ["reference_summer_min_zone_count_by_source", "reference_winter_max_reaching_n"],
+                            "Era": "curreli"},
+                 "order": {"col": "Well", "values": ["shallower than SD15b", "SD15b to SD16 (dry slack zone)",
+                                                     "at or deeper than SD16", "SD15b winter level",
+                                                     "SD16 winter level"]}},
+        "header": ["Reference wells (n = 66)", "Curreli et al. (2013)", "Handbook v2 (Denning et al., 2024)"],
+        "columns": [
+            {"col": "Well", "fmt": "map",
+             "map": {"shallower than SD15b": "Summer minimum shallower than SD15b",
+                     "SD15b to SD16 (dry slack zone)": "Summer minimum between SD15b and SD16",
+                     "at or deeper than SD16": "Summer minimum at or deeper than SD16",
+                     "SD15b winter level": "Winter maximum reaching SD15b",
+                     "SD16 winter level": "Winter maximum reaching SD16"}},
+            {"col": "Value", "fmt": "int"},
+            {"fmt": "template", "template": "{h:.0f}",
+             "params": {"h": {"source": "r", "param": "{Parameter}", "where": {"Well": "{Well}", "Era": "handbook"}}}},
+        ],
+    },
     {
         "id": "report9/TableScrapeSummerMinEras",
         "doc": 9,

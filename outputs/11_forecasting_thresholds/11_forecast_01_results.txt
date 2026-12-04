@@ -23,6 +23,7 @@ SECTION 1: MECHANISTIC STATE-SPACE EQUATIONS  (Model B: dh = alpha + b1*P - b2*P
   C3f (Western Dune, forest):  dh = +0.0914 + (0.002336*P) - (0.001318*PET) - (0.0805*(3.7 + h_prev))   |  R2 = 0.776   n = 193
         = (0.002336*P) - (0.001318*PET) - (0.0805*(z + h_prev)),  z = 3.7 - alpha/b3 = 2.565 m below ground
         p-values:  P = 9.5843e-46   PET = 1.0889e-14   h_prev = 1.7473e-05   alpha = 7.8516e-02
+  [OK] combined C3 centroid (Western_Dune_all): 17 wells from groups [3, 5]; Script 03's C3o and C3f centroids reproduced exactly
 
 ======================================================================
 SECTION 2: PEAK FLOOD TRANSFER FUNCTIONS  (h_peak = a_P·P_winter + a_h·h_min + c)
@@ -55,6 +56,11 @@ SECTION 2: PEAK FLOOD TRANSFER FUNCTIONS  (h_peak = a_P·P_winter + a_h·h_min +
     R² = 0.870   |   n = 20 hydrological years
     p-values:  P_winter = 0.0000   h_min = 0.0000   intercept = 0.0308
 
+  Western_Dune_all:
+    h_peak = (0.00298·P_winter) + (0.964·h_min) - 0.894
+    R² = 0.820   |   n = 21 hydrological years
+    p-values:  P_winter = 0.0000   h_min = 0.0000   intercept = 0.0011
+
 
 ======================================================================
 SECTION 4: SUMMER DROUGHT TRANSFER FUNCTIONS  (h_min = a_P·P_summer + a_h·h_max_winter + c)
@@ -86,6 +92,11 @@ SECTION 4: SUMMER DROUGHT TRANSFER FUNCTIONS  (h_min = a_P·P_summer + a_h·h_ma
     h_min_summer = (0.00082·P_summer) + (0.534·h_max_winter) - 1.337
     R² = 0.900   |   n = 19 hydrological years
     p-values:  P_summer = 0.0183   h_max_winter = 0.0000   intercept = 0.0000
+
+  Western_Dune_all:
+    h_min_summer = (0.00126·P_summer) + (0.652·h_max_winter) - 1.344
+    R² = 0.858   |   n = 20 hydrological years
+    p-values:  P_summer = 0.0025   h_max_winter = 0.0000   intercept = 0.0000
 
 
 ======================================================================

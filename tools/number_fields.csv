@@ -3815,3 +3815,7 @@ Coastal_Forest_std_P_winter_dp2,outputs/11_forecasting_thresholds/11_forecast_wi
 Coastal_Forest_std_h_min_dp2,outputs/11_forecasting_thresholds/11_forecast_winter_transfer_functions.csv,Coastal_Forest · std_h_min,1,,2,,−,,bound by J-16 build_s48/build_s47b (report_edits/text/report9.md),
 Western_Dune_all_std_P_winter_dp2,outputs/11_forecasting_thresholds/11_forecast_winter_transfer_functions.csv,Western_Dune_all · std_P_winter,1,,2,,−,,bound by J-16 build_s48/build_s47b (report_edits/text/report9.md),
 Western_Dune_all_std_h_min_dp2,outputs/11_forecasting_thresholds/11_forecast_winter_transfer_functions.csv,Western_Dune_all · std_h_min,1,,2,,−,,bound by J-16 build_s48/build_s47b (report_edits/text/report9.md),
+03_master_data__ceh14_beta_3_drainage_dp3,outputs/03_master_data.csv,ceh14 · beta_3_drainage,1,,3,,−,,bound by J-16 build_s49 (report_edits/text/report9.md),
+03_master_data__ceh14_beta_3_drainage_x100_dp1,outputs/03_master_data.csv,ceh14 · beta_3_drainage,100,,1,,−,,bound by J-16 build_s49 (report_edits/text/report9.md),
+07_coeff_maps_data__ceh14_pvalue_beta_3_dp2,outputs/07_spatial_coefficients/07_coeff_maps_data.csv,ceh14 · pvalue_beta_3,1,,2,,−,,bound by J-16 build_s49 (report_edits/text/report9.md),
+C1_Lake_Edge_unexplained_mm_yr_x-1_dp0,outputs/25_coastal_gradient/25_03_cluster_partition.csv,C1 (Lake Edge) · unexplained_mm_yr,-1,,0,,−,,J-16: report9 Table 42 caption (C3f attribution withdrawn),

@@ -115,7 +115,7 @@ SCHEMA (one dict per table)
 """
 from __future__ import annotations
 
-__version__ = "1.35.0"  # 2026-12-04 (J-16, §4.8 Q10/Q11): report9/TableTrendsByGroup (Script 14 summer + winter trends), report9/TableIndexPrecision (26_index_precision_by_cluster, reference scope). Was "1.34.0"  # 2026-12-04 (J-16; Martin Q2 "yes" and "Leave the names as they are (Western Dune); add the C3 row"): report9/Table14 and Table15 Block labels C1 Lake Edge … C3f (Western Dune, forest), plus the combined C3 row Western_Dune_all; report9/Table17 Cluster cell C3o/C3f for groups 3/5. Was "1.33.0"  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). report9/Table3 "AET = summer − winter".
+__version__ = "1.37.0"  # 2026-12-04 (J-16 window 2): report9 caption numbers after the renumber (38-43 -> 39, 40, 41, 44, 45, 46; Tables C, D, E -> 1.38, 1.42, 1.43). Was "1.36.0"  # 2026-12-04 (J-16, §4.9 Q13): report9/TableHalfLifeByGroup (18_wtf_08). Was "1.35.0"  # 2026-12-04 (J-16, §4.8 Q10/Q11): report9/TableTrendsByGroup (Script 14 summer + winter trends), report9/TableIndexPrecision (26_index_precision_by_cluster, reference scope). Was "1.34.0"  # 2026-12-04 (J-16; Martin Q2 "yes" and "Leave the names as they are (Western Dune); add the C3 row"): report9/Table14 and Table15 Block labels C1 Lake Edge … C3f (Western Dune, forest), plus the combined C3 row Western_Dune_all; report9/Table17 Cluster cell C3o/C3f for groups 3/5. Was "1.33.0"  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). report9/Table3 "AET = summer − winter".
 # 1.32.0  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). paper1/Table2 "Drain % / AET %", paper1/Table3 "AET", "I + AET".
 # 1.31.0  # Hollingham (2026) — 2026-12-03 (J-43, D-365 Note: actual ET is AET). report9/Table5 headers AET, Pᵢ + AET.
 # 1.30.0  # Hollingham (2026) — 2026-12-03 (J-43, D-365). report9/Table5 headers write interception as Pᵢ,
@@ -890,7 +890,7 @@ TABLES = [
         "id": "report9/Table19",
         "doc": 9,
         "table_name": "Table19",
-        "caption": "Table 1.38 — cluster MSL5 and four-year mean annual minimum at the latest "
+        "caption": "Table 1.39 — cluster MSL5 and four-year mean annual minimum at the latest "
                    "window-end (Script 26; D-296: no community-level counts)",
         "sources": {"th": "outputs/26_van_willegen_msl/26_curreli_min_cluster_threshold_summary.csv"},
         # the headline window only; the five-year sensitivity rows stay in the CSV
@@ -1135,7 +1135,7 @@ TABLES = [
         "id": "report9/TableTrendsByGroup",
         "doc": 9,
         "table_name": "TableTrendsByGroup",
-        "caption": "Table C (§4.8.1) — summer-minimum and winter-maximum trends by group, full record and from 2011 (Script 14)",
+        "caption": "Table 1.38 — summer-minimum and winter-maximum trends by group, full record and from 2011 (Script 14)",
         "sources": {"s": "outputs/14_climate_projections/14_summer_trend_stats.csv",
                     "w": "outputs/14_climate_projections/14_winter_trend_stats.csv"},
         "rows": {"source": "s"},
@@ -1158,7 +1158,7 @@ TABLES = [
         "id": "report9/TableIndexPrecision",
         "doc": 9,
         "table_name": "TableIndexPrecision",
-        "caption": "Table D (§4.8.4) — precision of MSL5 and the equilibrium wetness index by group, reference network (Script 26)",
+        "caption": "Table 1.42 — precision of MSL5 and the equilibrium wetness index by group, reference network (Script 26)",
         "sources": {"t": "outputs/26_van_willegen_msl/26_index_precision_by_cluster.csv"},
         "rows": {"source": "t", "filter": {"network_scope": "reference"}},
         "header": ["Group", "Wells", "Interannual SD of spring level (mm)", "SE of a 5-year MSL5 (mm)",
@@ -1170,6 +1170,23 @@ TABLES = [
             {"col": "msl5_window_se_mm_median", "fmt": "fixed", "dp": 0},
             {"fmt": "template", "template": "{ewi_se_mm_beta3_median:,.0f}"},
             {"col": "ewi_over_msl5_ratio_beta3", "fmt": "fixed", "dp": 1},
+        ],
+    },
+    # 2026-12-04 (J-16; Martin, card review-2026-12-04-j16-s49: "Yes to all ... add Table E")
+    {
+        "id": "report9/TableHalfLifeByGroup",
+        "doc": 9,
+        "table_name": "TableHalfLifeByGroup",
+        "caption": "Table 1.43 — drainage half-life by group, full record (Script 18)",
+        "sources": {"t": "outputs/18_wtf_spatial/18_wtf_08_cluster_half_life_summary.csv"},
+        "rows": {"source": "t"},
+        "header": ["Group", "Wells", "Shortest (months)", "Median (months)", "Longest (months)"],
+        "columns": [
+            {"col": "Cluster_Label", "fmt": "text", "re": [r"^(C\d) \(([^,)]+)\)$", r"\1 \2"]},
+            {"col": "n_wells", "fmt": "int"},
+            {"col": "t_half_min", "fmt": "fixed", "dp": 1},
+            {"col": "t_half_median", "fmt": "fixed", "dp": 1},
+            {"col": "t_half_max", "fmt": "fixed", "dp": 1},
         ],
     },
     {
@@ -1341,7 +1358,7 @@ TABLES = [
         "id": "report9/T140087",
         "doc": 9,
         "table_name": "T140087",
-        "caption": "Table 1.39 — between-well prediction of mean Ellenberg-F by observed MSL5 "
+        "caption": "Table 1.40 — between-well prediction of mean Ellenberg-F by observed MSL5 "
                    "and by the equilibrium wetness index (Script 26)",
         "sources": {"ebf": "outputs/26_van_willegen_msl/26_ebf_prediction_summary.csv"},
         # the CSV is one row per METRIC and the table shows metrics ACROSS with
@@ -1363,7 +1380,7 @@ TABLES = [
         "id": "report9/T140087_1",
         "doc": 9,
         "table_name": "T140087_1",
-        "caption": "Table 1.40 — Ellenberg-F prediction accuracy by match band, MSL5 versus "
+        "caption": "Table 1.41 — Ellenberg-F prediction accuracy by match band, MSL5 versus "
                    "the equilibrium wetness index (Script 26)",
         "sources": {"bd": "outputs/26_van_willegen_msl/26_ebf_band_summary.csv"},
         "rows": {"source": "bd"},
@@ -1382,7 +1399,7 @@ TABLES = [
         "id": "report9/Table18",
         "doc": 9,
         "table_name": "Table18",
-        "caption": "Table 1.42 - per-cluster decomposition of the summer-minimum decline "
+        "caption": "Table 1.45 - per-cluster decomposition of the summer-minimum decline "
                    "under the forest-free linear-capped panel regression (Script 25)",
         "sources": {"dec": "outputs/25_coastal_gradient/25_03_cluster_partition.csv"},
         # 2026-12-01b: C3f (one well, nw9) is not estimable in 25_03 and carries no values
@@ -1406,7 +1423,7 @@ TABLES = [
         "id": "report9/Table20",
         "doc": 9,
         "table_name": "Table20",
-        "caption": "Table 1.41 - per-well spatial predictors of SSM coefficient "
+        "caption": "Table 1.44 - per-well spatial predictors of SSM coefficient "
                    "variation in the forest zone (Script 10c)",
         "sources": {"fz": "outputs/10c_forest_zone_analysis/10c_forest_zone_correlations.csv"},
         # the CSV packs the correlation block and an R2 block (blank separator);

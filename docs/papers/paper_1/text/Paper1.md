@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_161.odt — do not edit. source-sha256=754cd44901722aee pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_162.odt — do not edit. source-sha256=f4489fba4570eb44 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Dune-aquifer architecture from manual dipwell records: clusters, coefficients and storage at Newborough Warren
@@ -221,13 +221,14 @@ Cut, like today\'s partition, into as many groups as the clusters these wells sp
 
 **Table 1.** The eleven CCW wells that have a cluster today, grouped on their 1989--96 readings alone into three groups, as many as the clusters they span today, beside their cluster on the record from January 2010 (Section 3.2). The third 1989--96 group held only NW12, which has no cluster today. Groups from Script 51.
 
-  ---------------- ---------------------------- -----------------
-  1989--96 group   wells                        cluster today
-  1                NW3, NW4                     C2 Dune
-  1                NW5, NW6, WMC2               C3 Western Dune
-  2                NW8, NW9, NW11, NW13, WMC3   C3 Western Dune
-  2                NW10                         C4 Main Forest
-  ---------------- ---------------------------- -----------------
+  ---------------- ----------------- --------------------------
+  1989--96 group   wells             cluster today
+  1                NW3, NW4          C2 Dune
+  1                NW5, NW6, WMC2    C3o Western Dune, open
+  2                NW8, NW13         C3o Western Dune, open
+  2                NW9, NW11, WMC3   C3f Western Dune, forest
+  2                NW10              C4 Main Forest
+  ---------------- ----------------- --------------------------
 
 The difference lies with the three warren wells nearest the sea, NW5, NW6 and WMC2. In 1989--96 they moved with NW3 and NW4, which are in the Dune today. Today they move with the rest of the Western Dune. NW10, the one Main Forest well, did not stand apart from the western group in 1989--96.
 

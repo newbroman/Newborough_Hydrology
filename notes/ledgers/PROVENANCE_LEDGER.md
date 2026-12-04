@@ -5,7 +5,7 @@
 
 *Derived live from the ODT captions, `tools/table_configs.py`, `tools/figure_map.csv` and the papers' own exhibit manifests. Keyed by OUTPUT FILE, so the question it answers is: this script's output changed — which exhibits, in which documents, have to be re-checked?*
 
-**162 exhibit(s)** across the corpus, drawing on **175 output file(s)**.
+**165 exhibit(s)** across the corpus, drawing on **178 output file(s)**.
 
 | Output file | Document | Exhibit | Caption |
 |---|---|---|---|
@@ -16,6 +16,7 @@
 | `00_03_summer_warming_stats.csv` | Paper 1 | Figure 3 | Post-2013 summer warming |
 | `00_03_summer_warming_trend.png` | Paper 1 | Figure 3 | Post-2013 summer warming |
 |  | report9.odt | Figure 5 | Figure 1.2: Summer maximum temperature anomaly at RAF Valley, 1931–2025, express |
+| `00_report_numbers.csv` | report9.odt | Table 1.2 | Reference-network wells (66) by mean summer minimum and mean winter maximum, aga |
 | `01_climate.csv` | Paper 1 | Figure 2 | Climate forcing — P, PET, cumulative surplus |
 | `01_coverage_states_reference.png` | report8.odt | Figure 3 | Figure 1.1a: Data coverage and monthly observation state of the reference networ |
 | `01_locations.csv` | Paper 1 | Figure 1 | Site topography, geology & monitoring network |
@@ -38,38 +39,38 @@
 | `02_06_k_sweep_validation.csv` | Paper 1 | Figure 4 | Ward's dendrogram (links coloured by Ward's cut, consensus placements starred) + |
 | `02_07_cluster_membership_k4.csv` | Paper 1 | Figure 4 | Ward's dendrogram (links coloured by Ward's cut, consensus placements starred) + |
 | `02_09_cluster_amplitude_summary.csv` | Paper 1 | Figure 6 | (a) levelled cumulative water balance; (b) cluster-mean hydrographs from the fir |
-|  | report9.odt | Table 1.3 | Negative values indicate amplitude reduction (damping); positive values indicate |
-| `02_13_cluster_mean_levels.csv` | report9.odt | Table 1.2 | Cluster-mean water level and water-table elevation. Mean level is the mean of th |
+|  | report9.odt | Table 1.4 | Negative values indicate amplitude reduction (damping); positive values indicate |
+| `02_13_cluster_mean_levels.csv` | report9.odt | Table 1.3 | Cluster-mean water level and water-table elevation. Mean level is the mean of th |
 | `02_14_period_split.csv` | Paper 1 | Figure 8 | The clusters on each half of the record (consensus placement, Script 02 1.27.0) |
 | `02_15_period_split_by_cluster.csv` | Paper 1 | Figure 8 | The clusters on each half of the record (consensus placement, Script 02 1.27.0) |
 | `02_16_period_split_map.png` | Paper 1 | Figure 8 | The clusters on each half of the record (consensus placement, Script 02 1.27.0) |
 | `02_17_membership_margin_map.png` | Paper 1 | Figure 5 | Cluster membership by consensus margin (D-348, D-352 boundary wells) |
 | `02_cluster_stats.csv` | Paper 1 | Figure 5 | Cluster membership by consensus margin (D-348, D-352 boundary wells) |
 |  | Paper 1 | Figure 7 | Every reference well by group, boundary wells dashed |
-| `03_02_cluster_summary_table.csv` | report9.odt | Table 1.4 | Cluster mechanistic characterization derived from the displacement-formulation S |
+| `03_02_cluster_summary_table.csv` | report9.odt | Table 1.5 | Cluster mechanistic characterization derived from the displacement-formulation S |
 | `03_03_cluster_mechanistic_coefficients.csv` | Paper 1 | Table 1 | Cluster mechanistic characterisation — β₁, β₂, −β₃, LCSC, R² |
-|  | report9.odt | Table 1.4 | Cluster mechanistic characterization derived from the displacement-formulation S |
+|  | report9.odt | Table 1.5 | Cluster mechanistic characterization derived from the displacement-formulation S |
 | `03_10_well_datum_r2max_map.png` | report9.odt | Figure 53 | Figure 1.49a: Per-well optimal SSM drainage datum across the 66-well reference n |
-| `03_14_centroid_window_sensitivity.csv` | report9.odt | Table 1.4 | Cluster mechanistic characterization derived from the displacement-formulation S |
-| `03_report_numbers.csv` | report9.odt | Table 1.2 | Cluster-mean water level and water-table elevation. Mean level is the mean of th |
+| `03_14_centroid_window_sensitivity.csv` | report9.odt | Table 1.5 | Cluster mechanistic characterization derived from the displacement-formulation S |
+| `03_report_numbers.csv` | report9.odt | Table 1.3 | Cluster-mean water level and water-table elevation. Mean level is the mean of th |
 | `05_pear_01_spatial_confidence_map.png` | report9.odt | Figure 15 | Figure 1.12a: Spatial distribution of the five primary hydrogeological clusters |
 | `06_pear_01_affinity_chart_extended.png` | report9.odt | Figure 14 | Figure 1.11: Pearson affinity analysis of selected reference and extended networ |
-| `06_pear_membership_audit_sitewide.csv` | report9.odt | Table 1.12 | Pearson affinity of the clearfell wells to the five cluster centroids (Script 06 |
+| `06_pear_membership_audit_sitewide.csv` | report9.odt | Table 1.13 | Pearson affinity of the clearfell wells to the five cluster centroids (Script 06 |
 | `07_coeff_01_beta1_recharge.png` | Paper 1 | Figure 11 | β₁ recharge-sensitivity surface |
 | `07_coeff_02_beta2_atm_draw.png` | Paper 1 | Figure 12 | β₂ atmospheric-draw surface |
 | `07_coeff_03_beta3_drainage.png` | Paper 1 | Figure 13 | β₃ drainage-rate surface |
 | `07_coeff_04_r2_quality.png` | report9.odt | Figure 54 | Figure 1.50: Spatial SSM coefficient atlas for the 66-well reference network, Ne |
 | `07_coeff_05_cluster_ranges.csv` | Paper 1 | Table 5 | Per-well SSM coefficient ranges by cluster |
-|  | report9.odt | Table 1.7 | Within-cluster range of the per-well SSM coefficients, reference network (Script |
+|  | report9.odt | Table 1.8 | Within-cluster range of the per-well SSM coefficients, reference network (Script |
 | `07_coeff_maps_data.csv` | Paper 1 | Figure 11 | β₁ recharge-sensitivity surface |
 |  | Paper 1 | Figure 12 | β₂ atmospheric-draw surface |
 |  | Paper 1 | Figure 13 | β₃ drainage-rate surface |
-| `08_cluster_nse_medians.csv` | report9.odt | Table 1.16 | Iterative NSE by cluster, traditional linear model (TLM) against the state-space |
+| `08_cluster_nse_medians.csv` | report9.odt | Table 1.17 | Iterative NSE by cluster, traditional linear model (TLM) against the state-space |
 | `08_lcsc_01_ceh6_showdown.png` | report9.odt | Figure 17 | Figure 1.13: Dual-model performance comparison at Lake Edge well CEH6. Upper pan |
 | `08_lcsc_02_r2_improvement_map.png` | report9.odt | Figure 18 | Figure 1.14a: SSM gain over TLM across the 64 benchmark wells. Iterative R² impr |
-| `08_lcsc_04_table3_benchmark_summary.csv` | report9.odt | Table 1.15 | Model benchmarking summary comparing the Traditional Linear Model (TLM) and Stat |
-| `08_lcsc_model_stats.csv` | report9.odt | Table 1.15 | Model benchmarking summary comparing the Traditional Linear Model (TLM) and Stat |
-| `09_scrape_04b_beta3_era_summary.csv` | report9.odt | Table 1.18 | Era-specific β₃ storage decay coefficients at scraping treatment and control wel |
+| `08_lcsc_04_table3_benchmark_summary.csv` | report9.odt | Table 1.16 | Model benchmarking summary comparing the Traditional Linear Model (TLM) and Stat |
+| `08_lcsc_model_stats.csv` | report9.odt | Table 1.16 | Model benchmarking summary comparing the Traditional Linear Model (TLM) and Stat |
+| `09_scrape_04b_beta3_era_summary.csv` | report9.odt | Table 1.19 | Era-specific β₃ storage decay coefficients at scraping treatment and control wel |
 | `09_scrape_05_tier1_background_drift.png` | report9.odt | Figure 19 | Figure 1.15: Tier 1 background environmental drift analysis. CUSUM time series f |
 | `09_scrape_06_tier2_scraping_signal.png` | report9.odt | Figure 20 | Figure 1.16: Tier 2 paired CUSUM analysis at treatment wells CEH36 (top), CEH18 |
 | `09_scrape_07_beta3_confidence.png` | report9.odt | Figure 22 | Figure 1.18: Era-specific β₃ storage decay coefficients with 95% confidence inte |
@@ -79,65 +80,67 @@
 | `09c_03_summer_minima_climate_ctrl.png` | report9.odt | Figure 24 | Figure 1.20: Summer minima analysis for the scraping intervention against the cl |
 | `09c_04_summer_minima_paired.png` | Paper 2 | Figure 2 | CEH36 vs CEH4 paired summer minima |
 |  | report9.odt | Figure 25 | Figure 1.21: Paired BACI summer minimum analysis: CEH36 (scraped) vs CEH4 (contr |
-| `09c_09_summer_minima_baci_table.csv` | report9.odt | Table 1.20 | BACI shift in the annual summer minimum (positive = shallower), against the pair |
-| `09c_report_numbers.csv` | report9.odt | Table 1.19 | Era mean of the annual summer minimum (June–September) at the scraping treatment |
-| `09d_01_scenario_comparison.csv` | report9.odt | Table 1.21 | Equilibrium volumetric water-table change at CEH36 by scenario, mm water-equival |
+| `09c_09_summer_minima_baci_table.csv` | report9.odt | Table 1.21 | BACI shift in the annual summer minimum (positive = shallower), against the pair |
+| `09c_report_numbers.csv` | report9.odt | Table 1.20 | Era mean of the annual summer minimum (June–September) at the scraping treatment |
+| `09d_01_scenario_comparison.csv` | report9.odt | Table 1.22 | Equilibrium volumetric water-table change at CEH36 by scenario, mm water-equival |
 | `09d_01_scenario_comparison.jpg` | report9.odt | Figure 28 | Figure 1.24: Scenario comparison at CEH36 (scraped site) — annual-mean forcing. |
-| `09d_02_summer_scenario_comparison.csv` | report9.odt | Table 1.21 | Equilibrium volumetric water-table change at CEH36 by scenario, mm water-equival |
+| `09d_02_summer_scenario_comparison.csv` | report9.odt | Table 1.22 | Equilibrium volumetric water-table change at CEH36 by scenario, mm water-equival |
 | `09d_02_summer_scenario_comparison.png` | report9.odt | Figure 29 | Figure 1.25: Scenario comparison at CEH36 (scraped site) — summer (July–Septembe |
 | `09f_management_effects.png` | report10.odt | Figure 83 | Figure 1.2: Spatial reach and development timescale of the management interventi |
 | `09g_mechanism_grid.png` | report10.odt | Figure 84 | Figure 1.3: Three drivers of water-table change and the undisturbed state — sche |
-| `10_16_seasonal_step_table.csv` | report9.odt | Table 1.27 | The clearfell step by season, Impact tier (WMC3) against the Forest control (Scr |
-| `10_17_robustness_table.csv` | report9.odt | Table 1.29 | The clearfell step under each robustness method, against the Forest control. The |
-| `10a_01_ancova_comparison_table.csv` | report9.odt | Table 1.22 | Three-counterfactual ANCOVA-BACI results for the December 2017 clearfell. Each r |
+| `10_16_seasonal_step_table.csv` | report9.odt | Table 1.28 | The clearfell step by season, Impact tier (WMC3) against the Forest control (Scr |
+| `10_17_robustness_table.csv` | report9.odt | Table 1.30 | The clearfell step under each robustness method, against the Forest control. The |
+| `10a_01_ancova_comparison_table.csv` | report9.odt | Table 1.23 | Three-counterfactual ANCOVA-BACI results for the December 2017 clearfell. Each r |
 | `10a_06_climate_sensitivity.png` | report9.odt | Figure 30 | Figure 1.26: Climate sensitivity: cumulative water balance (CWB) vs BACI displac |
 | `10a_07_cusum_impact.png` | Paper 2 | Figure 3 | Forest-control BACI + CUSUM (Impact) |
 |  | report9.odt | Figure 32 | Figure 1.28: Forest control BACI timeseries and CUSUM for the Impact tier (WMC3) |
 | `10a_08_cusum_edge.png` | report9.odt | Figure 33 | Figure 1.29: Forest control BACI timeseries and CUSUM for the Edge tier (CEH31, |
-| `10a_13_era_split.csv` | report9.odt | Table 1.30 | The clearfell step before and after January 2021, mm, by contrast and coastal-dr |
+| `10a_13_era_split.csv` | report9.odt | Table 1.31 | The clearfell step before and after January 2021, mm, by contrast and coastal-dr |
 | `10a_14_era_split_decay.png` | report9.odt | Figure 40 | Figure 1.36: Early versus late clearfell BACI step against the Forest control, s |
 | `10a_report_numbers.csv` | Paper 2 | Table 1 | Three-counterfactual ANCOVA-BACI clearfell-step estimates (Forest/Climate/Combin |
 | `10b_spatial_fell_corrected.png` | report9.odt | Figure 36 | Figure 1.32: Climate-corrected spatial step-change map for the clearfell era (De |
 | `10b_spatial_scrape_corrected.png` | report9.odt | Figure 27 | Figure 1.23: Climate-corrected spatial step-change map for the scraping era (Apr |
 | `10c_forest_zone_correlations.csv` | Paper 1 | Table 6 | Within-forest spatial predictors of per-well coefficients (n = 14) — Pearson r ( |
-|  | report9.odt | Table 1.38 | Per-well spatial predictors of SSM coefficient variation within the forest zone |
-| `10d_02_summer_minima_shifts.csv` | report9.odt | Table 1.25 | Per-well pre- vs post-felling shifts in annual summer minimum depth gap (well mi |
-| `10d_03_mixed_model_results.csv` | report9.odt | Table 1.26 | Mixed-effects model results: pooled clearfell step by tier against Forest contro |
+|  | report9.odt | Table 1.41 | Per-well spatial predictors of SSM coefficient variation within the forest zone |
+| `10d_02_summer_minima_shifts.csv` | report9.odt | Table 1.26 | Per-well pre- vs post-felling shifts in annual summer minimum depth gap (well mi |
+| `10d_03_mixed_model_results.csv` | report9.odt | Table 1.27 | Mixed-effects model results: pooled clearfell step by tier against Forest contro |
 | `10d_04_summer_minima_forest_ctrl.png` | report9.odt | Figure 34 | Figure 1.30: Summer minima analysis against the Forest control. (a) Raw annual s |
-| `10e_01_coefficient_shifts.csv` | report9.odt | Table 1.28 | Before- and after-clearfell SSM coefficient estimates for all 17 wells in the BA |
+| `10e_01_coefficient_shifts.csv` | report9.odt | Table 1.29 | Before- and after-clearfell SSM coefficient estimates for all 17 wells in the BA |
 | `10e_03_coefficient_shifts.png` | Paper 2 | Figure 5 | Before/after SSM coefficient dumbbells by tier; β₁/β₂ %-shift summary |
 |  | report9.odt | Figure 37 | Figure 1.33: Before- and after-clearfell SSM coefficient estimates with 95% CI f |
 | `10g_02_clearfell_transect.png` | report9.odt | Figure 38 | Figure 1.34: Clearfell transect. (a) Monthly depth anomaly against each well&apo |
-| `10k_01_four_zone_results.csv` | report9.odt | Table 1.24 | Four-zone pooled-panel clearfell contrasts against the Forest control: one joint |
-| `10l_01_four_zone_summer_results.csv` | report9.odt | Table 1.24 | Four-zone pooled-panel clearfell contrasts against the Forest control: one joint |
+| `10k_01_four_zone_results.csv` | report9.odt | Table 1.25 | Four-zone pooled-panel clearfell contrasts against the Forest control: one joint |
+| `10l_01_four_zone_summer_results.csv` | report9.odt | Table 1.25 | Four-zone pooled-panel clearfell contrasts against the Forest control: one joint |
 | `10m_02_wmc3_baci_dual.png` | report9.odt | Figure 31 | Figure 1.27: WMC3 (Impact well) and the forest-control mean across the three int |
-| `11_forecast_pflood_summary.csv` | report9.odt | Table 1.34 | Cluster-specific linear forms derived from the iterated closed-form P_flood solu |
-| `11_forecast_summer_transfer_functions.csv` | report9.odt | Table 1.32 | Summer drought prediction equations (Section 3.6.2). P_summer = total April–Sept |
-| `11_forecast_winter_transfer_functions.csv` | report9.odt | Table 1.31 | Winter peak prediction equations fitted at hydrological-year resolution (Section |
+| `11_forecast_pflood_summary.csv` | report9.odt | Table 1.37 | Cluster-specific linear forms derived from the iterated closed-form P_flood solu |
+| `11_forecast_summer_transfer_functions.csv` | report9.odt | Table 1.33 | Summer drought prediction equations (Section 3.6.2). P_summer = total April–Sept |
+| `11_forecast_winter_transfer_functions.csv` | report9.odt | Table 1.32 | Winter peak prediction equations, one per group and one for the whole C3 (C3o an |
 | `11b_01_summer_minima_depth.png` | report9.odt | Figure 41 | Figure 1.37: Spatial distribution of mean annual summer minimum (August–Septembe |
 | `11b_02_winter_maxima_depth.png` | report9.odt | Figure 43 | Figure 1.39: Spatial distribution of mean annual winter maximum water table dept |
 | `11b_03_pflood.png` | report9.odt | Figure 42 | Figure 1.38: Spatial distribution of P_flood — the minimum cumulative winter rai |
-| `11b_03_pflood_per_well.csv` | report9.odt | Table 1.33 | Per-cluster P_flood summary across the 88-well classified network. m_P = P_flood |
+| `11b_03_pflood_per_well.csv` | report9.odt | Table 1.35 | Per-cluster P_flood summary across the 88-well classified network. m_P = P_flood |
 | `11b_04_flood_frequency.png` | report9.odt | Figure 44 | Figure 1.40: Winter flooding frequency across the full dipwell network (66 refer |
-| `11b_06_pflood_cluster_summary.csv` | report9.odt | Table 1.33 | Per-cluster P_flood summary across the 88-well classified network. m_P = P_flood |
+| `11b_06_pflood_cluster_summary.csv` | report9.odt | Table 1.35 | Per-cluster P_flood summary across the 88-well classified network. m_P = P_flood |
+| `11b_07_summer_bands_by_group.csv` | report9.odt | Table 1.34 | Wells by the band of their mean summer minimum (August–September), by group, ove |
+| `11b_report_numbers.csv` | report9.odt | Table 1.36 | Winter flooding frequency by group: wells whose winter maximum reached or exceed |
 | `11c_pflood_achievability.png` | report10.odt | Figure 85 | Figure 1.4: Per-well achievability categorization against the P_flood rainfall m |
 | `12_01_dem_site_overview.png` | Paper 1 | Figure 1 | Site topography, geology & monitoring network |
 |  | report7.odt | Figure 1 | Figure 1.1: Site topography and hydrogeological features. Digital elevation mode |
 | `13_01_experimental_setup_map.png` | report7.odt | Figure 2 | Figure 1.2: Hierarchical experimental design. Spatial layout of the monitoring n |
 | `14_climate_trajectory_stacked.png` | report9.odt | Figure 47 | Figure 1.43: Climate trajectory by cluster for Newborough Warren. Panel (a): obs |
 | `14_summer_trend_stats.csv` | Paper 1 | Table 7 | Trend in the annual summer minimum by cluster (mm/yr), full record and from 2011 |
-| `15_03_benchmark_table.csv` | report9.odt | Table 1.17 | Depth-dependent PET grid search by cluster (Script 15, Model B): iterative NSE o |
-| `15_report_numbers.csv` | report9.odt | Table 1.17 | Depth-dependent PET grid search by cluster (Script 15, Model B): iterative NSE o |
+| `15_03_benchmark_table.csv` | report9.odt | Table 1.18 | Depth-dependent PET grid search by cluster (Script 15, Model B): iterative NSE o |
+| `15_report_numbers.csv` | report9.odt | Table 1.18 | Depth-dependent PET grid search by cluster (Script 15, Model B): iterative NSE o |
 | `16_water_bal_bar_ms.png` | Paper 1 | Figure 9 | Water-balance decomposition by cluster |
 |  | report9.odt | Figure 11 | Figure 1.8: Water balance decomposition by hydrogeological cluster, Newborough W |
-| `16_water_bal_rec_table.csv` | report9.odt | Table 1.9 | Seasonal-recession partition of water-table losses by cluster (Section 3.7.2). W |
+| `16_water_bal_rec_table.csv` | report9.odt | Table 1.10 | Seasonal-recession partition of water-table losses by cluster (Section 3.7.2). W |
 | `16_water_bal_table.csv` | Paper 1 | Figure 9 | Water-balance decomposition by cluster |
 |  | Paper 1 | Table 2 | Mean monthly head-space water balance (m/month) |
-|  | report9.odt | Table 1.8 | Mean monthly head-space water balance decomposition by hydrogeological cluster, |
+|  | report9.odt | Table 1.9 | Mean monthly head-space water balance decomposition by hydrogeological cluster, |
 | `16_water_bal_vol_table.csv` | Paper 1 | Table 3 | Indicative annual volumetric water balance (mm/yr) |
-|  | report9.odt | Table 1.10 | Indicative annual volumetric water balance by cluster, 2005–2026. At steady stat |
+|  | report9.odt | Table 1.11 | Indicative annual volumetric water balance by cluster, 2005–2026. At steady stat |
 | `17_wtf_01_sy_estimates.csv` | Paper 1 | Table 4 | Specific yield by cluster, WTF method — event-median (Approach B) |
-|  | report9.odt | Table 1.11 | Apparent storage coefficient (Sₐ) estimates by hydrogeological cluster derived f |
+|  | report9.odt | Table 1.12 | Apparent storage coefficient (Sₐ) estimates by hydrogeological cluster derived f |
 | `17_wtf_03_event_boxplot.png` | report9.odt | Figure 12 | Figure 1.9: Distribution of event-level apparent storage coefficient (Sₐ) from m |
 | `18_wtf_01_well_sy_estimates.csv` | Paper 1 | Figure 10 | Interpolated Sₐ surface |
 | `18_wtf_03_sy_contour.png` | Paper 1 | Figure 10 | Interpolated Sₐ surface |
@@ -165,14 +168,14 @@
 | `21_forestry_04_baci_zone_violin.png` | Paper 2 | Figure 4 | Summer-minimum distributions by tier |
 |  | report9.odt | Figure 35 | Figure 1.31: Summer minimum depth distributions by BACI tier, Newborough Warren |
 | `21_forestry_05_scenario_comparison.jpg` | Paper 2 | Figure 6 | Forest-management & climate scenarios |
-| `25_03_cluster_partition.csv` | report9.odt | Table 1.39 | Per-cluster decomposition of the observed summer-minimum decline under the fores |
-| `25_04_baci_corroboration.csv` | report9.odt | Table 1.23 | The coastal-drift term fitted in each ANCOVA contrast. ξ is the amplitude of the |
+| `25_03_cluster_partition.csv` | report9.odt | Table 1.42 | Per-cluster decomposition of the observed summer-minimum decline under the fores |
+| `25_04_baci_corroboration.csv` | report9.odt | Table 1.24 | The coastal-drift term fitted in each ANCOVA contrast. ξ is the amplitude of the |
 | `25_05_fit_diagnostic.jpg` | report9.odt | Figure 60 | Figure 1.56: Network-scale coastal-retreat gradient. (a) Per-well summer-minimum |
 | `25_13_rolling_window.png` | report9.odt | Figure 61 | Figure 1.57: Fixed-length rolling-window sensitivity of the cross-shore decay fi |
-| `26_curreli_min_cluster_threshold_summary.csv` | report9.odt | Table 1.35 | Cluster five-year mean spring water level (MSL5) and four-year mean annual minim |
-| `26_ebf_band_summary.csv` | report9.odt | Table 1.37 | Ellenberg-F prediction accuracy by match band, MSL5 versus the equilibrium wetne |
+| `26_curreli_min_cluster_threshold_summary.csv` | report9.odt | Table 1.38 | Cluster five-year mean spring water level (MSL5) and four-year mean annual minim |
+| `26_ebf_band_summary.csv` | report9.odt | Table 1.40 | Ellenberg-F prediction accuracy by match band, MSL5 versus the equilibrium wetne |
 | `26_ebf_prediction_scatter.png` | report9.odt | Figure 48 | Figure 1.45: Between-well prediction of mean Ellenberg-F moisture by three water |
-| `26_ebf_prediction_summary.csv` | report9.odt | Table 1.36 | Between-well prediction of mean Ellenberg-F moisture by observed MSL5 and by the |
+| `26_ebf_prediction_summary.csv` | report9.odt | Table 1.39 | Between-well prediction of mean Ellenberg-F moisture by observed MSL5 and by the |
 | `26_msl_5yr_map.png` | report9.odt | Figure 46 | Figure 1.42: Spatial pattern of the latest available 5-year mean spring water le |
 | `26d_fall_2005_09_by_year.csv` | Paper 1 | Figure 18 | The fall year by year, each well against its 2006–2009 mean |
 | `26d_fall_2005_09_climate.csv` | Paper 1 | Figure 21 | The drop (spring 2012, dry wells by their bound), what remains, the excess over  |
@@ -184,15 +187,15 @@
 | `26d_fall_2009_step_window.csv` | Paper 1 | Figure 20 | The month of a single fitted break, 2008–2010 |
 | `26d_fall_winter_peaks.csv` | Paper 1 | Figure 19 | The fall winter by winter (dry wells by their bound, hatched) |
 | `26d_fall_winter_shortfall_map.png` | Paper 1 | Figure 19 | The fall winter by winter (dry wells by their bound, hatched) |
-| `30_c4_centroid_sensitivity.csv` | report9.odt | Table 1.6 | C4 Main Forest centroid refitted without the ridge-flank wells (Script 30). The |
-| `30_c4_identifiability_by_cluster.csv` | report9.odt | Table 1.5 | Collinearity of the drainage predictor at each cluster centroid (Script 30). VIF |
-| `31b_separation_vs_recoverability.csv` | report9.odt | Table 1.13 | Separation against recoverability for single descriptors (Script 31b). η² (separ |
+| `30_c4_centroid_sensitivity.csv` | report9.odt | Table 1.7 | C4 Main Forest centroid refitted without the ridge-flank wells (Script 30). The |
+| `30_c4_identifiability_by_cluster.csv` | report9.odt | Table 1.6 | Collinearity of the drainage predictor at each cluster centroid (Script 30). VIF |
+| `31b_separation_vs_recoverability.csv` | report9.odt | Table 1.14 | Separation against recoverability for single descriptors (Script 31b). η² (separ |
 | `32_differential_movement_2011_2025.png` | report9.odt | Figure 73 | Figure 1.69: Secular differential movement of the spring (March, April, May) wat |
 | `33_amplification_field.png` | report9.odt | Figure 75 | Figure 1.71: The climate-response envelope of the spring water table. Relative a |
 | `33_dry_spring_depth.png` | report9.odt | Figure 76 | Figure 1.72: The climate-response envelope of the spring water table: Dry-year s |
 | `36_absolute_climate_trend_2005_2025.png` | report9.odt | Figure 74 | Figure 1.70: Absolute climate-removed secular trend of the spring (March, April, |
 | `37_implied_delta0_trajectory.png` | report9.odt | Figure 77 | Figure 1.73: Independent test of the chronic coastal-drying assumption: implied |
-| `37b_driver_footing.csv` | report9.odt | Table 1.40 | Site-wide footing of each water-table driver. Equivalent depth averaged over the |
+| `37b_driver_footing.csv` | report9.odt | Table 1.43 | Site-wide footing of each water-table driver. Equivalent depth averaged over the |
 | `37b_driver_footing.png` | report9.odt | Figure 78 | Figure 1.74: Comparative footing of the drivers over the 2005–2025 horizon, on t |
 | `38_coast_inland_difference.jpg` | report9.odt | Figure 62 | Figure 1.58: Independent, model-free estimate of the coastal drawdown rate. The |
 | `41_05_canopy_trajectory.png` | report9.odt | Figure 39 | Figure 1.35: Canopy-texture trajectories from the dated aerial series, 2006 to 2 |
@@ -201,7 +204,7 @@
 | `45_01_wet_area_model.png` | report9.odt | Figure 49 | Figure 1.46: Slack-floor wet area against the modelled water table. Near-infrare |
 | `45_02_ssm_through_nir_curves.png` | report9.odt | Figure 50 | Figure 1.47: Modelled versus satellite-observed slack-floor wet area — an out-of |
 | `45_03_switching_levels_map.png` | report9.odt | Figure 51 | Figure 1.48: Per-cell switching levels of the Newborough Warren slack floor from |
-| `51_04_gapfill_scores.csv` | report9.odt | Table 1.14 | Median error (m) in the held-out spring level by donor rule (Script 51), twin we |
+| `51_04_gapfill_scores.csv` | report9.odt | Table 1.15 | Median error (m) in the held-out spring level by donor rule (Script 51), twin we |
 | `51_07_cluster_gap_fill.png` | report9.odt | Figure 16 | Figure 0: Filling gaps from cluster-mates. (a) The error in the held-out spring |
 | `fig_clearfell_baci_cusum.jpg` | Paper 2 | Figure 3 | Forest-control BACI + CUSUM (Impact) |
 | `fig_coeff_decomposition.jpg` | Paper 2 | Figure 5 | Before/after SSM coefficient dumbbells by tier; β₁/β₂ %-shift summary |
@@ -214,7 +217,7 @@
 | `fig_scraping_summer_minima.jpg` | Paper 2 | Figure 2 | CEH36 vs CEH4 paired summer minima |
 | `fig_summer_minima_violin.jpg` | Paper 2 | Figure 4 | Summer-minimum distributions by tier |
 
-## Outputs no exhibit renders (633)
+## Outputs no exhibit renders (632)
 
 *Not a fault on its own — most outputs are intermediates. Listed so that an output which SHOULD be on a page is visible when it is not.*
 
@@ -227,7 +230,6 @@
 - `00_04_climatology.csv`
 - `00_05_pet_warming_response.csv`
 - `00_06_pet_monthly_trends.csv`
-- `00_report_numbers.csv`
 - `01_coverage_states.png`
 - `01_coverage_states_extended.png`
 - `01_dist_coast_validation.csv`
@@ -428,7 +430,6 @@
 - `11_forecast_spring_transfer_functions.csv`
 - `11b_04_flood_frequency_per_well.csv`
 - `11b_05_table10_pflood_spreadsheet.csv`
-- `11b_report_numbers.csv`
 - `11b_threshold_source_sensitivity.csv`
 - `11c_pflood_achievability_per_well.csv`
 - `11c_report_numbers.csv`
@@ -560,6 +561,7 @@
 - `25_32_drawdown_source.png`
 - `25_33_recharge_shift.csv`
 - `25_34_recharge_shift.png`
+- `25_35_distance_bands.png`
 - `25_report_numbers.csv`
 - `26_curreli_min_per_cluster.csv`
 - `26_curreli_min_per_well.csv`
@@ -618,3 +620,4 @@
 - `30_c4_constrained_perwell.csv`
 - `30_c4_constrained_report_numbers.csv`
 - `30_c4_drainage_identifiability.png`
+- `30_c4_perwell_beta3.csv`

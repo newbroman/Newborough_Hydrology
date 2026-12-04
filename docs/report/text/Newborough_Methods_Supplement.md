@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_175.odt — do not edit. source-sha256=17f54752912178af pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_176.odt — do not edit. source-sha256=4f103757031b8c0a pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -7,7 +7,7 @@ Hollingham (2026) --- Hydrogeological Dynamics, Behavioural Clustering and Manag
 
 This document accompanies report.pdf and Supplementary_Material.pdf. It is the per-script methodological record of the analytical pipeline.
 
-Document version: 2.0.175 (December 2026).
+Document version: 2.0.176 (December 2026).
 
 ## []{#anchor-2}[]{#anchor-3}[]{#anchor-4}Pipeline at a glance
 
@@ -2011,7 +2011,7 @@ Script 11 takes Script 03's cluster-centroid SSM coefficients and answers five m
 
 **Section 1 --- Mechanistic state-space equations.** Reads *03_03_cluster_mechanistic_coefficients.csv*, extracts cluster centroid β₁, β₂, β₃, R² and p-values, and converts β₁ and β₂ from m/m to m/mm (divide by 1000) for dimensional consistency with the climatological P and PET in millimetres used by Section 3. β₃ is dimensionless and used as-is, with an *abs()* guard. The section is the bridge from S.3's analytical output to the §3.6 forecast equations; under the live partition all five clusters report.
 
-**Section 2 --- Peak flood transfer functions.** For each block column in the regional-averages frame, the script computes a per-hydrological-year triple --- summer minimum (*h_min*, Apr--Sep minimum of the centroid hydrograph), cumulative winter rainfall (*P_winter*, Oct--Mar sum of *P_mm*), and winter maximum (*h_peak*, Oct--Mar maximum) --- and fits an OLS regression with intercept
+**Section 2 --- Peak flood transfer functions.** For each block column in the regional-averages frame, the script computes a per-hydrological-year triple --- summer minimum (*h_min*, Apr--Sep minimum of the centroid hydrograph in the preceding hydrological year), cumulative winter rainfall (*P_winter*, Oct--Mar sum of *P_mm*), and winter maximum (*h_peak*, Oct--Mar maximum) --- and fits an OLS regression with intercept
 
 > h_peak = a_P · P_winter + a_h · h_min + c
 

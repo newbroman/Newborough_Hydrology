@@ -1886,6 +1886,7 @@ clearfell_share_of_plantation_pct_dp1,outputs/41_canopy_cover/41_report_numbers.
 clearfell_wmc3_b1_ratio_net_climate_dp2,outputs/20_spatial_figures/20_report_numbers.csv,clearfell_wmc3_b1_ratio_net_climate,1,,2,,−,,bound by r9_bulk.csv (report_edits/text/report9.md),
 clearfell_wmc3_b1_ratio_se_dp2,outputs/20_spatial_figures/20_report_numbers.csv,clearfell_wmc3_b1_ratio_se,1,,2,,−,,bound by r9_bulk.csv (report_edits/text/report9.md),
 clearfell_wmc3_b1_rise_pct_dp0,outputs/20_spatial_figures/20_report_numbers.csv,clearfell_wmc3_b1_rise_pct,1,,0,,−,,bound by r9_emits.csv (report_edits/text/report9.md),
+climate_pct_of_coast_dp0,outputs/37b_driver_footing/37b_driver_footing.csv,climate · pct_of_coast,1,,0,,−,,bound by bind_41.csv (docs/papers/paper_2/text/Hollingham_2026_Paper2_amended.md),
 cluster_hydro_window_end_date_B_Y,outputs/02_clustering/02_report_numbers.csv,cluster_hydro_window_end,,,,,,,bound by report9.csv (report_edits/text/report9.md),%B %Y
 cluster_hydro_window_start_date_B_Y,outputs/02_clustering/02_report_numbers.csv,cluster_hydro_window_start,,,,,,,bound by report9.csv (report_edits/text/report9.md),%B %Y
 cluster_hydro_window_start_date_Y,outputs/02_clustering/02_report_numbers.csv,cluster_hydro_window_start,,,,,,,bound by Paper1_apply_bind.csv (docs/papers/paper_1/text/Paper1.md),%Y

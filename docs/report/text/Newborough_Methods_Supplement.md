@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_177.odt — do not edit. source-sha256=5a24a901669bb380 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_178.odt — do not edit. source-sha256=57f07afd49b8e91a pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -7,7 +7,7 @@ Hollingham (2026) --- Hydrogeological Dynamics, Behavioural Clustering and Manag
 
 This document accompanies report.pdf and Supplementary_Material.pdf. It is the per-script methodological record of the analytical pipeline.
 
-Document version: 2.0.177 (December 2026).
+Document version: 2.0.178 (December 2026).
 
 ## []{#anchor-2}[]{#anchor-3}[]{#anchor-4}Pipeline at a glance
 
@@ -2007,9 +2007,9 @@ Script 11 takes Script 03's cluster-centroid SSM coefficients and answers five m
 
 #### []{#anchor-281}[]{#anchor-282}Methodology
 
-**Shared infrastructure.** All four sections operate on *03_regional_averages.csv*, which carries monthly cluster-centroid hydrographs (*C1*--*C5* and block aliases *Lake_Edge*, *Eastern_Block*, *Western_Block*, *Forest*, *Coastal_Forest* --- one alias per cluster under k=5) alongside monthly *P_mm* and *PET_mm*. Hydrological year indexing --- *Hydro_Year = year + (month \>= 10)* --- keeps each recharge cycle (winter rainfall → spring peak → summer drawdown → autumn minimum) in one year. *MIN_VALID_MONTHS = 3* requires three observed months in both Apr--Sep and Oct--Mar for a hydrological year to enter a regression. A *\_Tee* context manager mirrors *print()* output to *11_forecast_01_results.txt* so regression summaries are recoverable without re-running.
+**Shared infrastructure.** All four sections operate on *03_regional_averages.csv*, which carries monthly cluster-centroid hydrographs (columns *C1*--*C5*, holding the five fitted groups C1, C2, C3o, C4 and C3f in that order, and block aliases *Lake_Edge*, *Eastern_Block*, *Western_Block*, *Forest*, *Coastal_Forest* --- one alias per group) alongside monthly *P_mm* and *PET_mm*. Hydrological year indexing --- *Hydro_Year = year + (month \>= 10)* --- keeps each recharge cycle (winter rainfall → spring peak → summer drawdown → autumn minimum) in one year. *MIN_VALID_MONTHS = 3* requires three observed months in both Apr--Sep and Oct--Mar for a hydrological year to enter a regression. A *\_Tee* context manager mirrors *print()* output to *11_forecast_01_results.txt* so regression summaries are recoverable without re-running.
 
-**Section 1 --- Mechanistic state-space equations.** Reads *03_03_cluster_mechanistic_coefficients.csv*, extracts cluster centroid β₁, β₂, β₃, R² and p-values, and converts β₁ and β₂ from m/m to m/mm (divide by 1000) for dimensional consistency with the climatological P and PET in millimetres used by Section 3. β₃ is dimensionless and used as-is, with an *abs()* guard. The section is the bridge from S.3's analytical output to the §3.6 forecast equations; under the live partition all five clusters report.
+**Section 1 --- Mechanistic state-space equations.** Reads *03_03_cluster_mechanistic_coefficients.csv*, extracts cluster centroid β₁, β₂, β₃, R² and p-values, and converts β₁ and β₂ from m/m to m/mm (divide by 1000) for dimensional consistency with the climatological P and PET in millimetres used by Section 3. β₃ is dimensionless and used as-is, with an *abs()* guard. The section is the bridge from S.3's analytical output to the §3.6 forecast equations; under the live partition all five groups (C1, C2, C3o, C4 and C3f) report.
 
 **Section 2 --- Peak flood transfer functions.** For each block column in the regional-averages frame, the script computes a per-hydrological-year triple --- summer minimum (*h_min*, Apr--Sep minimum of the centroid hydrograph in the preceding hydrological year), cumulative winter rainfall (*P_winter*, Oct--Mar sum of *P_mm*), and winter maximum (*h_peak*, Oct--Mar maximum) --- and fits an OLS regression with intercept
 

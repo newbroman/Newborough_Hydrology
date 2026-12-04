@@ -36,9 +36,12 @@ number,document,title
 35,report9.odt,Per-cluster P_flood summary across the 88-well classified network. m_P = P_flood / Σ P_cli
 36,report9.odt,Winter flooding frequency by group: wells whose winter maximum reached or exceeded the gro
 37,report9.odt,Cluster-specific linear forms derived from the iterated closed-form P_flood solution of Se
-38,report9.odt,Cluster five-year mean spring water level (MSL5) and four-year mean annual minimum water l
-39,report9.odt,Between-well prediction of mean Ellenberg-F moisture by observed MSL5 and by the equilibri
-40,report9.odt,"Ellenberg-F prediction accuracy by match band, MSL5 versus the equilibrium wetness index ("
-41,report9.odt,Per-well spatial predictors of SSM coefficient variation within the forest zone (C4 Main F
-42,report9.odt,Per-cluster decomposition of the observed summer-minimum decline under the forest-free lin
-43,report9.odt,Site-wide footing of each water-table driver. Equivalent depth averaged over the 949 ha si
+38,report9.odt,Linear trend in each group's annual summer minimum and winter maximum: the slope (m yr⁻¹) 
+39,report9.odt,Cluster five-year mean spring water level (MSL5) and four-year mean annual minimum water l
+40,report9.odt,Between-well prediction of mean Ellenberg-F moisture by observed MSL5 and by the equilibri
+41,report9.odt,"Ellenberg-F prediction accuracy by match band, MSL5 versus the equilibrium wetness index ("
+42,report9.odt,"Precision of the two wetness indices by group, reference network: the median interannual s"
+43,report9.odt,"Drainage decay half-life t½ = ln(2)/β₃ by group, per-well values on each well's full recor"
+44,report9.odt,Per-well spatial predictors of SSM coefficient variation within the forest zone (C4 Main F
+45,report9.odt,Per-cluster decomposition of the observed summer-minimum decline under the forest-free lin
+46,report9.odt,Site-wide footing of each water-table driver. Equivalent depth averaged over the 949 ha si

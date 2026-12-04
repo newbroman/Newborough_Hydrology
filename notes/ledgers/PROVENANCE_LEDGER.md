@@ -5,7 +5,7 @@
 
 *Derived live from the ODT captions, `tools/table_configs.py`, `tools/figure_map.csv` and the papers' own exhibit manifests. Keyed by OUTPUT FILE, so the question it answers is: this script's output changed — which exhibits, in which documents, have to be re-checked?*
 
-**165 exhibit(s)** across the corpus, drawing on **178 output file(s)**.
+**168 exhibit(s)** across the corpus, drawing on **181 output file(s)**.
 
 | Output file | Document | Exhibit | Caption |
 |---|---|---|---|
@@ -101,7 +101,7 @@
 | `10b_spatial_fell_corrected.png` | report9.odt | Figure 36 | Figure 1.32: Climate-corrected spatial step-change map for the clearfell era (De |
 | `10b_spatial_scrape_corrected.png` | report9.odt | Figure 27 | Figure 1.23: Climate-corrected spatial step-change map for the scraping era (Apr |
 | `10c_forest_zone_correlations.csv` | Paper 1 | Table 6 | Within-forest spatial predictors of per-well coefficients (n = 14) — Pearson r ( |
-|  | report9.odt | Table 1.41 | Per-well spatial predictors of SSM coefficient variation within the forest zone |
+|  | report9.odt | Table 1.44 | Per-well spatial predictors of SSM coefficient variation within the forest zone |
 | `10d_02_summer_minima_shifts.csv` | report9.odt | Table 1.26 | Per-well pre- vs post-felling shifts in annual summer minimum depth gap (well mi |
 | `10d_03_mixed_model_results.csv` | report9.odt | Table 1.27 | Mixed-effects model results: pooled clearfell step by tier against Forest contro |
 | `10d_04_summer_minima_forest_ctrl.png` | report9.odt | Figure 34 | Figure 1.30: Summer minima analysis against the Forest control. (a) Raw annual s |
@@ -129,6 +129,8 @@
 | `13_01_experimental_setup_map.png` | report7.odt | Figure 2 | Figure 1.2: Hierarchical experimental design. Spatial layout of the monitoring n |
 | `14_climate_trajectory_stacked.png` | report9.odt | Figure 47 | Figure 1.43: Climate trajectory by cluster for Newborough Warren. Panel (a): obs |
 | `14_summer_trend_stats.csv` | Paper 1 | Table 7 | Trend in the annual summer minimum by cluster (mm/yr), full record and from 2011 |
+|  | report9.odt | Table 1.38 | Linear trend in each group&apos;s annual summer minimum and winter maximum: the |
+| `14_winter_trend_stats.csv` | report9.odt | Table 1.38 | Linear trend in each group&apos;s annual summer minimum and winter maximum: the |
 | `15_03_benchmark_table.csv` | report9.odt | Table 1.18 | Depth-dependent PET grid search by cluster (Script 15, Model B): iterative NSE o |
 | `15_report_numbers.csv` | report9.odt | Table 1.18 | Depth-dependent PET grid search by cluster (Script 15, Model B): iterative NSE o |
 | `16_water_bal_bar_ms.png` | Paper 1 | Figure 9 | Water-balance decomposition by cluster |
@@ -148,6 +150,7 @@
 | `18_wtf_05_halflife_map.png` | report9.odt | Figure 55 | Figure 1.51: Model B drainage decay half-life (t½ = ln(2)/β₃, months) across the |
 | `18_wtf_05_storage_drainage_index.csv` | Paper 1 | Figure 14 | Mean-reversion time 1/β₃ under Model B, atlas style, C4 marked (2026-11-22) |
 | `18_wtf_06_mean_reversion_atlas.png` | Paper 1 | Figure 14 | Mean-reversion time 1/β₃ under Model B, atlas style, C4 marked (2026-11-22) |
+| `18_wtf_08_cluster_half_life_summary.csv` | report9.odt | Table 1.43 | Drainage decay half-life t½ = ln(2)/β₃ by group, per-well values on each well&ap |
 | `20_clearfell_baseline_drawdown.png` | report9.odt | Figure 68 | Figure 1.64: Combined drawdown imposed on the clearfell pre-fell baseline (Oct 2 |
 | `20_clearfell_gain.png` | report9.odt | Figure 69 | Figure 1.65: Clearfell step-change map — climate-corrected mean water-table shif |
 | `20_coastal_erosion.png` | report9.odt | Figure 63 | Figure 1.59: Coastal-erosion drawdown at the western dune margin, Newborough War |
@@ -168,14 +171,15 @@
 | `21_forestry_04_baci_zone_violin.png` | Paper 2 | Figure 4 | Summer-minimum distributions by tier |
 |  | report9.odt | Figure 35 | Figure 1.31: Summer minimum depth distributions by BACI tier, Newborough Warren |
 | `21_forestry_05_scenario_comparison.jpg` | Paper 2 | Figure 6 | Forest-management & climate scenarios |
-| `25_03_cluster_partition.csv` | report9.odt | Table 1.42 | Per-cluster decomposition of the observed summer-minimum decline under the fores |
+| `25_03_cluster_partition.csv` | report9.odt | Table 1.45 | Per-cluster decomposition of the observed summer-minimum decline under the fores |
 | `25_04_baci_corroboration.csv` | report9.odt | Table 1.24 | The coastal-drift term fitted in each ANCOVA contrast. ξ is the amplitude of the |
 | `25_05_fit_diagnostic.jpg` | report9.odt | Figure 60 | Figure 1.56: Network-scale coastal-retreat gradient. (a) Per-well summer-minimum |
 | `25_13_rolling_window.png` | report9.odt | Figure 61 | Figure 1.57: Fixed-length rolling-window sensitivity of the cross-shore decay fi |
-| `26_curreli_min_cluster_threshold_summary.csv` | report9.odt | Table 1.38 | Cluster five-year mean spring water level (MSL5) and four-year mean annual minim |
-| `26_ebf_band_summary.csv` | report9.odt | Table 1.40 | Ellenberg-F prediction accuracy by match band, MSL5 versus the equilibrium wetne |
+| `26_curreli_min_cluster_threshold_summary.csv` | report9.odt | Table 1.39 | Cluster five-year mean spring water level (MSL5) and four-year mean annual minim |
+| `26_ebf_band_summary.csv` | report9.odt | Table 1.41 | Ellenberg-F prediction accuracy by match band, MSL5 versus the equilibrium wetne |
 | `26_ebf_prediction_scatter.png` | report9.odt | Figure 48 | Figure 1.45: Between-well prediction of mean Ellenberg-F moisture by three water |
-| `26_ebf_prediction_summary.csv` | report9.odt | Table 1.39 | Between-well prediction of mean Ellenberg-F moisture by observed MSL5 and by the |
+| `26_ebf_prediction_summary.csv` | report9.odt | Table 1.40 | Between-well prediction of mean Ellenberg-F moisture by observed MSL5 and by the |
+| `26_index_precision_by_cluster.csv` | report9.odt | Table 1.42 | Precision of the two wetness indices by group, reference network: the median int |
 | `26_msl_5yr_map.png` | report9.odt | Figure 46 | Figure 1.42: Spatial pattern of the latest available 5-year mean spring water le |
 | `26d_fall_2005_09_by_year.csv` | Paper 1 | Figure 18 | The fall year by year, each well against its 2006–2009 mean |
 | `26d_fall_2005_09_climate.csv` | Paper 1 | Figure 21 | The drop (spring 2012, dry wells by their bound), what remains, the excess over  |
@@ -195,7 +199,7 @@
 | `33_dry_spring_depth.png` | report9.odt | Figure 76 | Figure 1.72: The climate-response envelope of the spring water table: Dry-year s |
 | `36_absolute_climate_trend_2005_2025.png` | report9.odt | Figure 74 | Figure 1.70: Absolute climate-removed secular trend of the spring (March, April, |
 | `37_implied_delta0_trajectory.png` | report9.odt | Figure 77 | Figure 1.73: Independent test of the chronic coastal-drying assumption: implied |
-| `37b_driver_footing.csv` | report9.odt | Table 1.43 | Site-wide footing of each water-table driver. Equivalent depth averaged over the |
+| `37b_driver_footing.csv` | report9.odt | Table 1.46 | Site-wide footing of each water-table driver. Equivalent depth averaged over the |
 | `37b_driver_footing.png` | report9.odt | Figure 78 | Figure 1.74: Comparative footing of the drivers over the 2005–2025 horizon, on t |
 | `38_coast_inland_difference.jpg` | report9.odt | Figure 62 | Figure 1.58: Independent, model-free estimate of the coastal drawdown rate. The |
 | `41_05_canopy_trajectory.png` | report9.odt | Figure 39 | Figure 1.35: Canopy-texture trajectories from the dated aerial series, 2006 to 2 |
@@ -217,7 +221,7 @@
 | `fig_scraping_summer_minima.jpg` | Paper 2 | Figure 2 | CEH36 vs CEH4 paired summer minima |
 | `fig_summer_minima_violin.jpg` | Paper 2 | Figure 4 | Summer-minimum distributions by tier |
 
-## Outputs no exhibit renders (632)
+## Outputs no exhibit renders (629)
 
 *Not a fault on its own — most outputs are intermediates. Listed so that an output which SHOULD be on a page is visible when it is not.*
 
@@ -442,7 +446,6 @@
 - `14_climate_trajectory_winter_flooding.png`
 - `14_report_numbers.csv`
 - `14_spring_trend_stats.csv`
-- `14_winter_trend_stats.csv`
 - `15_00_lambda_profiles_raw.csv`
 - `15_01_lambda_profile.png`
 - `15_02_fit_comparison.png`
@@ -461,7 +464,6 @@
 - `18_wtf_06_aquifer_diagnostic_synthesis.png`
 - `18_wtf_06_well_sy_by_window.csv`
 - `18_wtf_07_sy_spatial_trends.csv`
-- `18_wtf_08_cluster_half_life_summary.csv`
 - `19_report_numbers.csv`
 - `19_scenario_perwell.csv`
 - `19_scenario_perwell_ddp.csv`
@@ -569,7 +571,6 @@
 - `26_ebf_comparison.csv`
 - `26_equilibrium_wetness_index_per_well.csv`
 - `26_ewi_msl5_comparison.csv`
-- `26_index_precision_by_cluster.csv`
 - `26_metric_diagnostics.png`
 - `26_metric_diagnostics_per_well.csv`
 - `26_msl5_vs_min5_per_cluster.csv`
@@ -621,3 +622,6 @@
 - `30_c4_constrained_report_numbers.csv`
 - `30_c4_drainage_identifiability.png`
 - `30_c4_perwell_beta3.csv`
+- `30_c4_report_numbers.csv`
+- `31_cluster_validation_panel.png`
+- `31_forest_borderline.csv`

@@ -1,5 +1,5 @@
 document,type,number,source
-report9.odt,Table,1.43,37b_driver_footing.csv
+report9.odt,Table,1.46,37b_driver_footing.csv
 report9.odt,Table,1.1,00_01_annual_climate_summary_short.csv
 report9.odt,Table,1.3,02_13_cluster_mean_levels.csv
 report9.odt,Table,1.4,02_09_cluster_amplitude_summary.csv
@@ -29,11 +29,11 @@ report9.odt,Table,1.32,11_forecast_winter_transfer_functions.csv
 report9.odt,Table,1.33,11_forecast_summer_transfer_functions.csv
 report9.odt,Table,1.35,11b_03_pflood_per_well.csv
 report9.odt,Table,1.37,11_forecast_pflood_summary.csv
-report9.odt,Table,1.38,26_curreli_min_cluster_threshold_summary.csv
-report9.odt,Table,1.39,26_ebf_prediction_summary.csv
-report9.odt,Table,1.40,26_ebf_band_summary.csv
-report9.odt,Table,1.41,10c_forest_zone_correlations.csv
-report9.odt,Table,1.42,25_03_cluster_partition.csv
+report9.odt,Table,1.39,26_curreli_min_cluster_threshold_summary.csv
+report9.odt,Table,1.40,26_ebf_prediction_summary.csv
+report9.odt,Table,1.41,26_ebf_band_summary.csv
+report9.odt,Table,1.44,10c_forest_zone_correlations.csv
+report9.odt,Table,1.45,25_03_cluster_partition.csv
 Newborough_Methods_Supplement_v1_9_6.odt,Table,2,
 Newborough_Methods_Supplement_v1_9_6.odt,Table,3,
 Newborough_Methods_Supplement_v1_9_6.odt,Table,6,d from 09_scrape_04b_beta3_era_summary.csv
@@ -104,3 +104,7 @@ report9.odt,Table,1.31,10a_13_era_split.csv
 report9.odt,Table,1.2,00_report_numbers.csv
 report9.odt,Table,1.34,11b_07_summer_bands_by_group.csv
 report9.odt,Table,1.36,11b_report_numbers.csv
+report9.odt,Table,1.38,14_summer_trend_stats.csv
+report9.odt,Table,1.38,14_winter_trend_stats.csv
+report9.odt,Table,1.42,26_index_precision_by_cluster.csv
+report9.odt,Table,1.43,18_wtf_08_cluster_half_life_summary.csv

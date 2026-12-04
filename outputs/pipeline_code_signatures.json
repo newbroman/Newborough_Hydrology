@@ -396,8 +396,8 @@
    }
   },
   "11_forecasting_thresholds.py": {
-   "recorded": "2026-12-04T10:37:46Z",
-   "sig": "a1a7a7c87763217d",
+   "recorded": "2026-12-04T11:30:48Z",
+   "sig": "42eee903f82c2ea4",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "eaabeb11a0322998",
@@ -409,7 +409,7 @@
    }
   },
   "11b_spatial_thresholds.py": {
-   "recorded": "2026-12-04T10:39:05Z",
+   "recorded": "2026-12-04T11:31:57Z",
    "sig": "a02bf18a9aa3b86c",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",

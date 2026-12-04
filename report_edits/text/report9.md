@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of report_edits/odt/report9.odt — do not edit. source-sha256=b6e2371e45bb99c7 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of report_edits/odt/report9.odt — do not edit. source-sha256=ed8289cc67cad70c pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Results
@@ -7,15 +7,36 @@
 
 ### []{#anchor-2}**Climate Record**
 
-The RAF Valley climate station provides a continuous monthly record from December 1930 to February 2026 (Section 3.1.2). Over the well-record period (April 2005 to February 2026), mean annual precipitation was 891 mm and mean annual Thornthwaite PET was 653 mm, giving a mean P/PET ratio of 1.37 (Table 1). The wettest year on record within this period was 2008 (1,040 mm), followed by 2012 (1,022 mm); the driest complete year was 2010 (736 mm). Two years recorded a P/PET ratio below 1.2 --- indicating near-balance between precipitation and evaporative demand --- namely 2011 and 2022, with 2022 recording the lowest ratio of the monitoring period at 1.11; 2010 (1.20) and 2007 (1.22) sat close to that line. There is no meaningful difference in mean annual precipitation between the pre-felling (2006--2017: 887 mm) and post-felling (2018--2025: 896 mm) periods.
+**Over the well record, rainfall comfortably exceeds evaporative demand, and it shows no trend.** RAF Valley gives a continuous monthly record from December 1930 to February 2026 (Section 3.1.2).
 
-PET shows strong seasonality and a small positive inter-annual trend across the record, with the 12-month rolling mean remaining stable at approximately 49--58 mm/month throughout (Figure 4b).
+-   **Well-record period** (April 2005 to February 2026; Table 1): mean annual precipitation 891 mm; mean annual Thornthwaite PET 653 mm; mean P/PET ratio 1.37.
+-   **Wettest years:** 2008 (1,040 mm), then 2012 (1,022 mm).
+-   **Driest complete year:** 2010 (736 mm).
+-   **Closest to balance:** two years had P/PET below 1.2: 2011, and 2022, the lowest of the period at 1.11. 2010 (1.20) and 2007 (1.22) sat close to that line.
+-   **Before and after the felling:** mean annual rainfall barely differs: 887 mm in 2006--2017 against 896 mm in 2018--2025.
+-   **Over the whole record:** annual rainfall shows no significant trend (1931--2025, p = 0.57).
 
-The levelled cumulative water balance series (Figure 4c), expressed relative to the study-period mean of 19.51 mm/month, oscillates with a clear seasonal signal --- rising sharply each winter as precipitation exceeds PET and falling each summer --- while tracking the multi-year rhythm of wetter and drier phases. No sustained multi-year drift away from the baseline is evident. The water table tracks this movement (Figure 4d). Linear regression of the cumulative balance against the unsmoothed network mean water level at zero lag yielded R² = 0.528. This close correspondence between cumulative climate forcing and water table behaviour provided the empirical motivation for the state-space modelling framework described in Section 3.4.
+**The seasons are strongly out of phase** (Figure 4b).
 
-Mean monthly rainfall peaks in October--December (around 101--109 mm/month) and falls to its minimum in April (around 46 mm/month), whilst Thornthwaite (1957) PET peaks in July (around 107 mm/month) and is negligible from November to February (Figure 4b). Over the monitoring period, mean annual winter rainfall (October--March) was 518 mm and mean annual summer rainfall (April--September) was 373 mm, together summing to the 891 mm annual mean.
+-   Rainfall peaks in October--December (about 101--109 mm/month) and is lowest in April (about 46 mm/month).
+-   Thornthwaite (1957) PET peaks in July (about 107 mm/month) and is negligible from November to February.
+-   Over the monitoring period, winter rainfall (October--March) is 518 mm a year and summer rainfall (April--September) 373 mm; together they make the 891 mm annual mean.
+-   PET has a small positive trend between years. Its 12-month rolling mean stays between about 49 and 58 mm/month.
 
-Thornthwaite PET was compared with an FAO-56 Penman--Monteith grass-reference series built from RAF Valley\'s hourly records (Script 50, E13b). Over 1957--2023 the annual totals agree within about 1% (Thornthwaite 640 mm, Penman--Monteith 633 mm), and they agree as closely over 2002--2023, when the station measured radiation. Month by month they do not. Penman--Monteith rises earlier in spring and peaks lower: it is about 30% above Thornthwaite from January to April and about 16% below it from July to October. Over 2002--2023 Penman--Monteith rose by about 25 mm per decade, against about 7 mm for Thornthwaite. The comparison cannot be carried further back, because the wind and dew-point records before 2002 contain instrument changes. Refitting the model with Penman--Monteith in place of Thornthwaite did not improve it: forward forecasts were poorer at the clusters that carry the 2006--08 excess, and the month-by-month pattern in the residual (Section 5.2.1) grew larger, not smaller.
+**The water table follows the cumulative water balance. This is why the state-space model was built.**
+
+-   The levelled cumulative balance (Figure 4c) is P − PET measured against its study-period mean of 19.51 mm/month.
+-   It rises each winter and falls each summer, and it follows the wetter and drier phases that last several years. It does not drift away from its baseline.
+-   The network mean water level follows it (Figure 4d). Regressed on the unsmoothed network mean at zero lag, it gives R² = 0.528.
+-   That close match is the motivation for the state-space framework (Section 3.4).
+
+**Thornthwaite and Penman--Monteith agree over a year, but not month by month. Using Penman--Monteith did not improve the model.** The comparison uses an FAO-56 Penman--Monteith grass-reference series built from RAF Valley\'s hourly records (Script 50, E13b).
+
+-   **Annual totals, 1957--2023:** they agree within about 1% (Thornthwaite 640 mm, Penman--Monteith 633 mm), and as closely over 2002--2023, when the station measured radiation.
+-   **By season:** Penman--Monteith rises earlier in spring and peaks lower. It is about 30% above Thornthwaite from January to April and about 16% below it from July to October.
+-   **Trend, 2002--2023:** Penman--Monteith rose by about 25 mm per decade; Thornthwaite by about 7 mm.
+-   **Why not further back:** the wind and dew-point records before 2002 contain instrument changes.
+-   **In the model:** refitting with Penman--Monteith in place of Thornthwaite made it worse. Forward forecasts were poorer at the clusters that carry the 2006--08 excess, and the month-by-month pattern in the residual (Section 5.2.1) grew larger.
 
 ![**Figure : **Climate record summary for the well-monitoring period (April 2005 -- February 2026), derived from RAF Valley Met Office station. Panel (a): monthly precipitation (mm) with long-term monthly mean indicated by dashed line and 12-month rolling mean as solid line. Panel (b): monthly Thornthwaite PET (mm) as filled area with 12-month rolling mean overlaid. Panel (c): levelled cumulative water balance (P − PET, mm), corrected by subtracting the long-term mean monthly net balance to centre the series on zero; the dashed orange line shows the 12-month rolling mean of the corrected net balance. The detrending mean is shown inset. Panel (d): network mean monthly water level (m below ground) across the 66-well reference network, with inter-well standard deviation as shaded envelope; the R² inset gives the coefficient of determination from linear regression of the cumulative balance against the unsmoothed network mean at zero lag. The vertical dashed line in all four panels marks the December 2017 clearfell. (Source: 00_01_climate_timeseries_short.png)](Pictures/1000000100000755000007DCD70FC7C0.png "fig:"){width="5.3508in" height="5.7362in"}
 
@@ -48,24 +69,50 @@ Thornthwaite PET was compared with an FAO-56 Penman--Monteith grass-reference se
 
 **Table :** Annual climate summary for RAF Valley station over the well-monitoring period. Annual precipitation (P) and Thornthwaite PET are in mm. P/PET ratio below 1.0 indicates evaporative demand exceeds precipitation. Months_complete gives the number of months with valid data in that year. Partial years (2005: March--December only, ten months; 2026: January--February only) are included for completeness but no annual P/PET ratio is calculated for these years (shown as ---). Long-term mean row is calculated from complete years 2006--2025 only. (Source: 00_01_annual_climate_summary_short.csv).
 
-The RAF Valley record also shows a statistically significant warming trend in mean summer maximum temperature over the full 95-year record (slope +0.014°C yr⁻¹, R² = 0.142, p \< 0.001; Figure 5). The post-2013 period has run 0.94°C above the pre-2013 baseline mean of 17.89°C, with six of the thirteen summers between 2013 and 2025 exceeding this baseline by more than 1°C (2013, 2018, 2021, 2022, 2023 and 2025). The largest post-2013 anomalies occurred in 2018 (+2.04°C), 2025 (+1.84°C) and 2022 (+1.77°C). The year 2022 combined a +1.77°C temperature anomaly with only 747 mm annual rainfall --- the most severe dual-stress year in the monitoring period. Annual rainfall shows no significant trend over the full record (1931--2025, p = 0.57).
+**Summers at RAF Valley are warming. 2022 was the hardest year of the monitoring period** (Figure 5).
+
+-   **Trend:** mean summer maximum temperature rises over the full 95-year record: +0.014°C yr⁻¹, R² = 0.142, p \< 0.001.
+-   **Since 2013:** summers have run 0.94°C above the pre-2013 mean of 17.89°C; six of the thirteen summers from 2013 to 2025 were more than 1°C above it (2013, 2018, 2021, 2022, 2023 and 2025).
+-   **Largest anomalies:** 2018 (+2.04°C), 2025 (+1.84°C), 2022 (+1.77°C).
+-   **2022** combined the +1.77°C anomaly with only 747 mm of rain: the most severe double stress of the monitoring period.
 
 ![**Figure : ** Summer maximum temperature anomaly at RAF Valley, 1931--2025, expressed as departure from the pre-2013 mean (17.89°C). Bars coloured by sign: orange = above baseline, blue = below. Solid black line: OLS linear trend (+0.014°C yr⁻¹, p \< 0.001). Dashed orange line: post-2013 mean anomaly (+0.94°C above baseline). (Source: 00_03_summer_warming_trend.png)](Pictures/100000010000074C0000036934F41B39.png "fig:"){width="6.2217in" height="2.9077in"}
 
 ### []{#anchor-3}**Well Network**
 
-The 66-well reference network (Section 3.1.1) spans a median record length of 192 months (16.0 years), with individual cleaned series ranging from 140 to 252 months (Figure 6, upper left); all wells satisfy the 100-month minimum-observation threshold for admission to the reference network. The network mean water level across all wells and months was 0.77 m below ground --- water levels throughout are reported as depth below the ground surface (negative below ground, positive when ponded above ground) --- with individual well means ranging from 0.26 m to 2.07 m below, reflecting the considerable topographic and hydrogeological diversity of the site (Figure 6, upper right). The median seasonal amplitude --- defined as the difference between mean August and mean February water levels --- was 0.68 m, with the water table deepest in late summer and shallowest in late winter, consistent with the expected seasonal recharge cycle for a maritime dune system (Figure 6, lower right). The network mean time series (Figure 6, lower left) shows a clear seasonal cycle throughout the record, with the inter-well standard deviation envelope widest around 2011--2013 and not visibly wider after the December 2017 clearfell; the clearfell response of the impact zone wells is explored in Section 4.6.
+**The 66-well reference network is long-recorded and spans a wide range of depths** (Section 3.1.1; Figure 6).
+
+-   **Record length:** median 192 months (16.0 years); range 140 to 252 months. Every well clears the 100-month minimum for admission (Figure 6, upper left).
+-   **Sign convention:** water levels are given as depth below the ground surface: negative below ground, positive when water stands above it.
+-   **Depth** (Figure 6, upper right): the network mean water level, over all wells and months, is 0.77 m below ground; well means range from 0.26 m to 2.07 m below, reflecting the site\'s topographic and hydrogeological diversity.
+-   **Seasonal amplitude** (mean August minus mean February): median 0.68 m. The water table is deepest in late summer and shallowest in late winter, the expected cycle for a maritime dune system (Figure 6, lower right).
+-   **Spread between wells** (Figure 6, lower left): the network mean shows a clear seasonal cycle throughout. The between-well spread is widest around 2011--2013 and is not visibly wider after the December 2017 clearfell, whose effect on the impact-zone wells is in Section 4.6.
 
 ![**Figure :** Well network characterization for the 66-well reference network. Upper left: reference-network selection --- record length (months) against record end for every monitored well, with the 100-month record-length gate (orange dashed) and the record-extends-to-cutoff recency gate (dotted); the 66 reference wells (blue) clear both gates and are reference rather than treatment or extended wells, while the 17 wells failing the length gate (grey) and the 13 excluded on recency or as treatment/extended wells (orange) are shown for context. Upper right: frequency distribution of mean water level across the 66 reference wells (m below ground; positive values indicate water ponded above ground). Lower left: mean monthly water level across the 66 reference wells (m below ground) with inter-well standard deviation as shaded envelope; vertical dashed line marks the December 2017 clearfell intervention. Lower right: seasonal cycle across the 66 reference wells shown as monthly box plots pooling all reference well-month observations; boxes show interquartile range, horizontal line shows median, whiskers extend to 1.5 × IQR, outliers suppressed. (Source: 00_02_well_network_summary_short.png)](Pictures/100000010000075200000539B2385C1C.png "fig:"){width="6.1736in" height="4.4035in"}
 
-Set against the SD15b / SD16 community-mean depths of Curreli et al. (2013), the network-wide seasonal extremes lie largely on the dry side of both; a well\'s depth indicates a community only where it stands on the slack floor (Section 4.8.3). The mean annual summer minimum across the 66-well reference network was −1.18 m, ranging from −0.71 m to −2.32 m across individual wells. No well maintains a mean summer minimum shallower than the SD15b community mean of −0.61 m; 27 wells lie between the SD15b and SD16 community means (−0.61 to −0.98 m); and 39 wells record mean summer minima at or deeper than the SD16 community mean of −0.98 m, of which 21 lie at or below −1.20 m, beyond the reach of a single scraping event under average conditions on the planning assumption of about 0.22 m of benefit from a deeper scrape. For winter maxima, no well reaches the SD15b community-mean winter maximum of +0.21 m (standing water above the ground surface; the highest mean winter maximum is +0.20 m, at CEH6), 11 record mean winter maxima above ground, and 39 reach the SD16 community-mean winter maximum of −0.25 m. Against the nine-year guideline levels of the Dune Managers Handbook v2 (Denning et al., 2024), the summer picture barely moves (25 wells between the two levels and 41 at or deeper than its SD16 level of −0.96 m), but the winter one does: five wells reach its SD15b winter level of +0.09 m (CEH6, CEH24, CEH25, D15 and T41a) and 43 its SD16 winter level of −0.34 m. The winter comparison is therefore sensitive to the guideline source; the two sets of values are averaged over different periods (four years and nine) and are not interchangeable. These network-level baselines provide the reference against which cluster-specific dynamics, intervention effects, and climate trajectory are assessed in subsequent sections.
+**Most wells sit on the dry side of both slack communities. In winter, the answer depends on which guideline is used.** The comparison is against the SD15b / SD16 community-mean depths of Curreli et al. (2013) and the nine-year guideline levels of the Dune Managers Handbook v2 (Denning et al., 2024). A well\'s depth indicates a community only where the well stands on the slack floor (Section 4.8.3).
+
+-   **Summer minima:** the mean annual summer minimum across the 66 wells is −1.18 m, and well values range from −0.71 m to −2.32 m. No well\'s mean summer minimum is shallower than SD15b (−0.61 m). 21 wells lie at or below −1.20 m: beyond the reach of one scraping event in average conditions, on the planning assumption of about 0.22 m of benefit from a deeper scrape.
+-   **Winter maxima:** no well reaches the Curreli SD15b winter level of +0.21 m; the highest mean winter maximum is +0.20 m, at CEH6. 11 wells have mean winter maxima above ground.
+-   **The two guideline sources** (Table 2): the summer counts barely move; the winter counts do. 5 wells reach the handbook\'s SD15b winter level of +0.09 m (CEH6, CEH24, CEH25, D15 and T41a) against none at Curreli\'s. The two sets of levels are averages over different periods (four years and nine), so they are not interchangeable.
+-   These network-wide figures are the baseline for the cluster, intervention and climate sections that follow.
+
+  ---------------- ------------------------ ---- ----
+  Summer minimum   shallower than SD15b     0    0
+  Summer minimum   between SD15b and SD16   27   25
+  Summer minimum   at or deeper than SD16   39   41
+  Winter maximum   reaching SD15b           0    5
+  Winter maximum   reaching SD16            39   43
+  ---------------- ------------------------ ---- ----
+
+**Table : **Reference-network wells (66) by mean summer minimum and mean winter maximum, against the community-mean levels of Curreli et al. (2013) (summer SD15b −0.61 m, SD16 −0.98 m; winter SD15b +0.21 m, SD16 −0.25 m) and the nine-year guideline levels of the Dune Managers Handbook v2 (Denning et al., 2024) (summer SD16 −0.96 m; winter SD15b +0.09 m, SD16 −0.34 m). Depths below ground are negative. The two sources average over four and nine years. (Source: 00_report_numbers.csv).
 
 ## []{#anchor-4}Network Clustering and Spatial Architecture
 
 The clustering (Section 3.2) chooses five clusters.
 
 -   **Choice of k = 5.** The silhouette coefficient is 0.23. Bootstrap stability confirms four of the five clusters (median per-well co-assignment ≥ 0.97).
--   **The clusters are spatially coherent** (Table 4; Figures 7--9). Their coefficients, including LCSC, are in Section 4.2.2.
+-   **The clusters are spatially coherent** (Table 5; Figures 7--9). Their coefficients, including LCSC, are in Section 4.2.2.
 
 The dendrogram (Figure 8) splits the network in this order:
 
@@ -80,7 +127,7 @@ The dendrogram (Figure 8) splits the network in this order:
 
 ### []{#anchor-5}  Cluster Hydrographs and Seasonal Amplitudes
 
-The cluster-mean hydrographs (Figure 9b) are stacked in depth (Table 2):
+The cluster-mean hydrographs (Figure 9b) are stacked in depth (Table 3):
 
 -   **C1 Lake Edge** is the shallowest (mean −0.37 m).
 -   **C2 Dune** tracks C1 but sits deeper (mean −0.54 m).
@@ -104,7 +151,7 @@ The cluster-mean hydrographs (Figure 9b) are stacked in depth (Table 2):
 **Elevations.** The network mean water table is 7.45 m AOD (water level above each well\'s NRW 2 m LiDAR ground surface; Section 3.1.1).
 
 -   **Range:** 3.02 m AOD at CEH11 (C1) to 13.33 m AOD at CEH14 (C4, ridge flank).
--   **Cluster means** (Table 2): C4 is highest and C5 lowest.
+-   **Cluster means** (Table 3): C4 is highest and C5 lowest.
 -   **CEH11 again.** It sits near the Menai Strait tidal boundary, not Llyn Rhos-Ddu (Section 3.2.3). Without it the C1 mean rises from 9.36 to 9.36 m AOD and the network minimum moves to CEH21 (C3, 3.10 m AOD).
 
 ![**Figure : **Cluster-mean relative water level hydrographs for the five hydrogeological clusters, January 2010 to February 2026. (a) Levelled cumulative water balance (P − PET), detrended at the study-period mean of +19.51 mm/month (December 2004 to December 2025); the 12-month rolling mean of the corrected net balance (orange dashed) shows no long-run directional trend in climate forcing over the monitoring period. (b) Monthly cluster-mean water level relative to pipe-top datum (m), where zero approximates ground surface, computed from all wells assigned to each cluster in the 66-well reference network. Cluster labels and colours follow those used in Figure 8. (Source: 02_03_cluster_hydrographs_wb.png)](Pictures/1000000100000637000003E543FE292B.png "fig:"){width="6.1583in" height="3.8591in"}
@@ -117,7 +164,7 @@ The cluster-mean hydrographs (Figure 9b) are stacked in depth (Table 2):
 
 ![**Figure : **Per-well relative water level for the 66 reference wells, shown as one stacked panel per hydrogeological cluster, January 2010 to December 2025. Within each panel the thin lines are individual wells and the bold line is the cluster mean. All panels share a common vertical axis: monthly water level relative to pipe-top datum (m), where zero approximates ground surface, as in Figure 9b. Cluster labels and colours follow Figure 9; well counts per cluster (n) are given in each panel title. (Source: 02_03b_cluster_spaghetti.png)](Pictures/100000010000074900000762A9BC50F3.png "fig:"){width="6.2217in" height="6.3161in"}
 
-**Per-well seasonal amplitude (Table 3).** The inter-decile amplitude (p90 − p10) of each well, over the full record, pre-2018 and post-2018. Table 3 gives the cluster medians.
+**Per-well seasonal amplitude (Table 4).** The inter-decile amplitude (p90 − p10) of each well, over the full record, pre-2018 and post-2018. Table 4 gives the cluster medians.
 
   ---------------------------- ---- ------ ------ ------ ------
   C1 Lake Edge                 6    0.84   1.00   +19%   +14%
@@ -142,7 +189,7 @@ Within most clusters individual amplitudes differ by less than a factor of two. 
 
 ### []{#anchor-6}Cluster Mechanistic Characterization
 
-Each cluster\'s average hydrograph was fitted with the state-space model (Section 3.4.1). Table 4 gives the fitted coefficients on two bases: the full record, which every cluster coefficient elsewhere in this report uses, and the 98-month comparison window used by the per-well analyses. Table 7 gives the spread of the per-well fits on that window, so each cluster value can be read against its own wells.
+Each cluster\'s average hydrograph was fitted with the state-space model (Section 3.4.1). Table 5 gives the fitted coefficients on two bases: the full record, which every cluster coefficient elsewhere in this report uses, and the 98-month comparison window used by the per-well analyses. Table 8 gives the spread of the per-well fits on that window, so each cluster value can be read against its own wells.
 
 The coefficients are:
 
@@ -157,7 +204,7 @@ The coefficients are:
 -   Refitting each cluster from a common 2015 start, when every cluster has its full membership (Section 3.4.1), changes the open-dune coefficients by a few per cent. The ordering between clusters does not change.
 -   The exception is drainage at the two forest clusters: β₃ changes by about 77% at C4 and 93% at C5. These are the two smallest drainage coefficients in the network, so a small change is a large percentage.
 
-**What the coefficients show (Table 4; Script 03)**
+**What the coefficients show (Table 5; Script 03)**
 
 -   **Recharge.** β₁ is highest at C1 Lake Edge (3.78), similar at C2 Dune (3.53) and C3 Western Residual (3.11), and lowest under the two forests (C4 2.46, C5 2.34).
 -   **Atmospheric draw.** β₂ is highest at C1 (3.18), then C2 (2.60), C4 (2.49) and C3 (1.95). It is lowest at C5 (1.32), although C5 carries Corsican pine.
@@ -172,7 +219,7 @@ The β coefficients combine vegetation, storage and soil-moisture effects. Separ
 
 -   CEH11 joins C1 on hydrograph similarity but sits apart from it: 3.5 m AOD on the south-eastern coast, about 1.7 km from the nearest lake-edge well (Section 3.2.3), with a damped hydrograph (Section 5.1.1).
 -   Its β₁ (3.70) and β₃ (0.249) are close to the C1 mean, so it does not materially change the C1 coefficients.
--   Its β₂ (2.08) is the lowest in C1 (Table 7).
+-   Its β₂ (2.08) is the lowest in C1 (Table 8).
 -   It stretches the C1 ground-elevation range from 8.5--10.9 m down to 3.5 m. Without CEH11 and CEH6 the other five wells lie in a 9.1--10.9 m band.
 -   No C1 well has a negative β₂ (CEH6: +2.50, significant).
 -   Per-well spatial analyses within C1 should allow for CEH11 responding to a different boundary condition.
@@ -197,21 +244,21 @@ The β coefficients combine vegetation, storage and soil-moisture effects. Separ
   98-month window (98 mo)      5                      2.186   1.299   0.076   0.012     45.741    0.771      
   ---------------------------- ---------------------- ------- ------- ------- --------- --------- ---------- -------
 
-Table 1.4: Cluster mechanistic characterization derived from the displacement-formulation SSM (Section 3.4). β₁ = recharge sensitivity (mm water table rise per mm rainfall); β₂ = atmospheric draw (mm water table decline per mm PET); β₃ = proportional drainage decay rate (fraction of displacement above the cluster\'s implied drainage base dissipated per month; Model B). LCSC = 100/β₁; values express the millimetres of rainfall required to raise the cluster average water table by 10 cm. R² is one-step diagnostic fit. Each cluster is shown on both fitting bases: its full record, which is the basis for every cluster coefficient used elsewhere in this report, and the 98-month comparison window used by the per-well analyses (Section 3.4.3). On the full record every coefficient is significant at p \< 0.01 except C4\'s drainage term (p = 0.370). On the comparison window C4\'s drainage term is not significant either (p = 0.673) --- its standard error is unremarkable, but the coefficient is 7.7 to 33.5 times smaller than any other cluster\'s, so the shorter record cannot resolve it from zero. Every other coefficient is significant on the window. (Source: 03_03_cluster_mechanistic_coefficients.csv; window basis from 03_14_centroid_window_sensitivity.csv).
+Table 1.5: Cluster mechanistic characterization derived from the displacement-formulation SSM (Section 3.4). β₁ = recharge sensitivity (mm water table rise per mm rainfall); β₂ = atmospheric draw (mm water table decline per mm PET); β₃ = proportional drainage decay rate (fraction of displacement above the cluster\'s implied drainage base dissipated per month; Model B). LCSC = 100/β₁; values express the millimetres of rainfall required to raise the cluster average water table by 10 cm. R² is one-step diagnostic fit. Each cluster is shown on both fitting bases: its full record, which is the basis for every cluster coefficient used elsewhere in this report, and the 98-month comparison window used by the per-well analyses (Section 3.4.3). On the full record every coefficient is significant at p \< 0.01 except C4\'s drainage term (p = 0.370). On the comparison window C4\'s drainage term is not significant either (p = 0.673) --- its standard error is unremarkable, but the coefficient is 7.7 to 33.5 times smaller than any other cluster\'s, so the shorter record cannot resolve it from zero. Every other coefficient is significant on the window. (Source: 03_03_cluster_mechanistic_coefficients.csv; window basis from 03_14_centroid_window_sensitivity.csv).
 
 **C4 drainage: the coefficient cannot be told from zero**
 
--   C4 has the lowest drainage coefficient in the network, β₃ = 0.013 month⁻¹, and it is not significant (p = 0.363; Script 30, which refits the Table 4 centroid).
+-   C4 has the lowest drainage coefficient in the network, β₃ = 0.013 month⁻¹, and it is not significant (p = 0.363; Script 30, which refits the Table 5 centroid).
 -   Under Model B, drainage at the cluster centroid takes 26% of C4\'s losses; atmospheric draw takes the rest. That split depends on the drainage datum and the substrate assumption, and is flagged as modelled and unconfirmed wherever it is used later.
 
-The small coefficient is not caused by the predictors overlapping. Script 30 tested this directly (Table 5):
+The small coefficient is not caused by the predictors overlapping. Script 30 tested this directly (Table 6):
 
 -   At C4 the drainage predictor is almost independent of PET (variance inflation factor 1.11, correlation −0.05), and C4 has the largest displacement variation in the network (standard deviation 0.45 m). The predictor is well identified; the coefficient is small.
 -   Per well, the median variance inflation factor at C4 on the 98-month window is 1.21, the lowest in the network.
 -   Across the C4 wells, β₂ and β₃ correlate at −0.38 (all nine wells), −0.23 (without CEH14) and −0.04 (without CEH13 and CEH14).
 -   No C4 well has a significant β₃ on the 98-month window; two of the nine do on the full record.
 -   **Water-balance closure does not locate β₃.** At β₃ = 0.013 the steady-state balance closes to 0.61% of the C4 loss budget (Section 4.2.3). The residual is the same at every trial β₃, because α_B is refitted with it.
--   **Without the ridge-flank wells (Table 6).** Excluding CEH13 and CEH14 raises Model B\'s β₃ from 0.013 to 0.022 month⁻¹ (neither significant) and shortens the recession time 1/β₃ from 75 to 45 months. This is a sensitivity, not the adopted cluster value.
+-   **Without the ridge-flank wells (Table 7).** Excluding CEH13 and CEH14 raises Model B\'s β₃ from 0.013 to 0.022 month⁻¹ (neither significant) and shortens the recession time 1/β₃ from 75 to 45 months. This is a sensitivity, not the adopted cluster value.
 
   ---------------------------- ------ ------- ------
   C1 Lake Edge                 1.81   −0.63   0.35
@@ -230,7 +277,7 @@ The small coefficient is not caused by the predictors overlapping. Script 30 tes
   Without CEH13 and CEH14   7       0.022   0.133   45
   ------------------------- ------- ------- ------- ---------------
 
-**Table : **C4 Main Forest centroid refitted without the ridge-flank wells (Script 30). The first row is the Table 4 centroid. β₃ is the drainage coefficient (month⁻¹) and 1/β₃ the recession time. The exclusions are a sensitivity and are not adopted as the cluster value. (Source: 30_c4_centroid_sensitivity.csv).
+**Table : **C4 Main Forest centroid refitted without the ridge-flank wells (Script 30). The first row is the Table 5 centroid. β₃ is the drainage coefficient (month⁻¹) and 1/β₃ the recession time. The exclusions are a sensitivity and are not adopted as the cluster value. (Source: 30_c4_centroid_sensitivity.csv).
 
 What these diagnostics mean is discussed in Section 5.2.3.
 
@@ -244,17 +291,17 @@ What these diagnostics mean is discussed in Section 5.2.3.
   C3f (Western Dune, forest)   5    1.743--2.565   1.025--1.820   0.055--0.127
   ---------------------------- ---- -------------- -------------- --------------
 
-**Table : **Within-cluster range of the per-well SSM coefficients, reference network (Script 07). Each range is the minimum and maximum across that cluster\'s member wells, from the per-well fits on the 98-month comparison window (Section 3.4.3), not the cluster-average hydrographs to which the centroid coefficients of Table 4 are fitted; n wells is the number of reference wells the range spans, so the narrow C5 range rests on five wells and the wide C3 range on twenty-six. No range crosses zero; the narrow C4 β₃ range is discussed in Section 4.2.2 (drainage identifiability). The β₃ ranges at C1 and C4 do not overlap. (Source: 07_coeff_05_cluster_ranges.csv)
+**Table : **Within-cluster range of the per-well SSM coefficients, reference network (Script 07). Each range is the minimum and maximum across that cluster\'s member wells, from the per-well fits on the 98-month comparison window (Section 3.4.3), not the cluster-average hydrographs to which the centroid coefficients of Table 5 are fitted; n wells is the number of reference wells the range spans, so the narrow C5 range rests on five wells and the wide C3 range on twenty-six. No range crosses zero; the narrow C4 β₃ range is discussed in Section 4.2.2 (drainage identifiability). The β₃ ranges at C1 and C4 do not overlap. (Source: 07_coeff_05_cluster_ranges.csv)
 
 The water-balance decomposition of Section 3.7.2 is applied to every cluster. All five receive almost the same climate. Three exhibits show it:
 
--   **Table 8 and Figure 11a:** the head-space balance, in metres of water-table change per month.
--   **Table 9:** the seasonal-recession partition, a second estimate that does not use the model.
--   **Table 10 and Figure 11b:** an indicative balance in mm/yr.
+-   **Table 9 and Figure 11a:** the head-space balance, in metres of water-table change per month.
+-   **Table 10:** the seasonal-recession partition, a second estimate that does not use the model.
+-   **Table 11 and Figure 11b:** an indicative balance in mm/yr.
 
 The storage coefficient Sₐ (the \'apparent specific yield\' of Healy and Cook, 2002) is estimated in Section 4.2.4.
 
-**Head-space balance (Table 8)**
+**Head-space balance (Table 9)**
 
 -   **Recharge** (β₁·P̄) is highest at C1 (0.279 m/month), similar on the open dune (C2 0.261, C3 0.230) and lowest under the forest (C4 0.182, C5 0.173).
 -   **Losses track recharge** in every cluster. Residuals are below 0.6% of losses.
@@ -269,16 +316,16 @@ The storage coefficient Sₐ (the \'apparent specific yield\' of Healy and Cook,
   C5        C3f (Western Dune, forest)   42.8       0.173                0.071                 0.102                0.173                  −0.000
   --------- ---------------------------- ---------- -------------------- --------------------- -------------------- ---------------------- --------------------
 
-**Table : **Mean monthly head-space water balance decomposition by hydrogeological cluster, Newborough Warren 2005--2026. Recharge (β₁·Pc), atmospheric draw (β₂·PETc) and gravity drainage (β₃·hc_disp − α_B) are expressed as metres of water table change per month (m/month), where hc_disp is the mean displacement above the 3.7 m drainage datum and α_B places each cluster\'s drainage base at its implied depth (Section 3.4). Coefficients are Model B\'s cluster-centroid fits (Table 4), as in Figure 11a. Residuals are less than 0.6% of total losses in all clusters, consistent with the three-term formulation closing the water balance without requiring an unmeasured boundary contribution. All clusters receive nearly identical climate forcing: Pc = 73.9 mm/month, PETc = 54.1 mm/month. Drainage and AET percentages shown below. (Source: 16_water_bal_table.csv).
+**Table : **Mean monthly head-space water balance decomposition by hydrogeological cluster, Newborough Warren 2005--2026. Recharge (β₁·Pc), atmospheric draw (β₂·PETc) and gravity drainage (β₃·hc_disp − α_B) are expressed as metres of water table change per month (m/month), where hc_disp is the mean displacement above the 3.7 m drainage datum and α_B places each cluster\'s drainage base at its implied depth (Section 3.4). Coefficients are Model B\'s cluster-centroid fits (Table 5), as in Figure 11a. Residuals are less than 0.6% of total losses in all clusters, consistent with the three-term formulation closing the water balance without requiring an unmeasured boundary contribution. All clusters receive nearly identical climate forcing: Pc = 73.9 mm/month, PETc = 54.1 mm/month. Drainage and AET percentages shown below. (Source: 16_water_bal_table.csv).
 
-**A second estimate: the seasonal recession (Table 9)**
+**A second estimate: the seasonal recession (Table 10)**
 
 -   **Method.** Winter decline (November--February, when PET is small) divided by summer decline (June--September) estimates the drainage fraction of summer losses (Section 3.7.2). Both are head declines, so Sₐ cancels: the estimate does not depend on Section 4.2.4.
--   **Agreement.** Between Model B and the recession ratio the spread is 18 percentage points at C2 and C3 and 7 at C5. It widens to 24 at C1 and C4, where the recession ratio puts more of the loss into drainage than Model B. The depth-dependent model lies inside this range at every cluster and is kept as a record (Table 9).
+-   **Agreement.** Between Model B and the recession ratio the spread is 18 percentage points at C2 and C3 and 7 at C5. It widens to 24 at C1 and C4, where the recession ratio puts more of the loss into drainage than Model B. The depth-dependent model lies inside this range at every cluster and is kept as a record (Table 10).
 -   **C4 matters most.** Model B makes it the most evapotranspiration-dominated cluster (drainage fraction 0.26); the recession ratio places it second-lowest of five (0.47).
 -   **The recession ratio leans high.** Winter PET is small but not zero, and drainage is faster at the high heads of winter. Both inflate its drainage fraction.
 -   **Model B\'s fractions** (the split is quoted from these): C1 0.38, C2 0.46, C3 0.54, C4 0.26, C5 0.59.
--   **What is carried forward.** The range between Model B and the recession ratio is the partition uncertainty in Table 10 and the hatched band of Figure 11b.
+-   **What is carried forward.** The range between Model B and the recession ratio is the partition uncertainty in Table 11 and the hatched band of Figure 11b.
 
   ---------------------------- --------------------------- --------------------------- ---------------------------------- -------------------------- ------------------------------- ---------------------------------------------------
   Cluster                      Winter decline (mm/month)   Summer decline (mm/month)   AET = summer − winter (mm/month)   n months (winter/summer)   Drainage fraction (recession)   Drainage fraction: Model B; depth-dependent model
@@ -289,14 +336,14 @@ The storage coefficient Sₐ (the \'apparent specific yield\' of Healy and Cook,
   C3f (Western Dune, forest)   54.7                        83.7                        29.0                               16 / 55                    0.65                            0.59; 0.63
   ---------------------------- --------------------------- --------------------------- ---------------------------------- -------------------------- ------------------------------- ---------------------------------------------------
 
-**Table : **Seasonal-recession partition of water-table losses by cluster (Section 3.7.2). Winter and summer figures are the mean month-on-month decline of the cluster-mean water table over months in which it fell (Δh \< 0), in the windows November--February and June--September; March is excluded as transitional. n months is the number of falling months behind each mean --- note the asymmetry, 12 to 22 winter months against 42 to 58 summer months. The recession drainage fraction is the winter mean divided by the summer mean; the evapotranspiration fraction is its complement. Both terms are head declines, so specific yield cancels in the ratio and the partition is Sₐ-free. The last column gives Model B\'s fraction, the one the split is quoted from, then the depth-dependent model\'s; the range of the three estimators (Model B, the depth-dependent model and the recession ratio) is the partition uncertainty in Table 10 and the hatched band of Figure 11b. (Source: 16_water_bal_rec_table.csv).
+**Table : **Seasonal-recession partition of water-table losses by cluster (Section 3.7.2). Winter and summer figures are the mean month-on-month decline of the cluster-mean water table over months in which it fell (Δh \< 0), in the windows November--February and June--September; March is excluded as transitional. n months is the number of falling months behind each mean --- note the asymmetry, 12 to 22 winter months against 42 to 58 summer months. The recession drainage fraction is the winter mean divided by the summer mean; the evapotranspiration fraction is its complement. Both terms are head declines, so specific yield cancels in the ratio and the partition is Sₐ-free. The last column gives Model B\'s fraction, the one the split is quoted from, then the depth-dependent model\'s; the range of the three estimators (Model B, the depth-dependent model and the recession ratio) is the partition uncertainty in Table 11 and the hatched band of Figure 11b. (Source: 16_water_bal_rec_table.csv).
 
-**Indicative volumes (Table 10; Figure 11b)**
+**Indicative volumes (Table 11; Figure 11b)**
 
 -   **Rainfall** is 886 mm/yr at every cluster, the mean over the complete years of the record.
 -   **Interception** at the forest clusters (C4, C5) is 213 mm/yr (24%; Freeman, 2008), leaving 673--673 mm/yr at the ground.
 -   **Interception is part of evaporation, not added to it.** The model is fitted on gross rainfall and above-canopy PET, so its evaporation term already includes the intercepted rain.
--   **The split is Model B\'s**, and its range runs from Model B to the recession ratio (Table 9). At steady state total losses equal rainfall; the hatched band in Figure 11b spans that range.
+-   **The split is Model B\'s**, and its range runs from Model B to the recession ratio (Table 10). At steady state total losses equal rainfall; the hatched band in Figure 11b spans that range.
 -   **C4\'s actual evaporative loss** (Pᵢ + AET) under Model B exceeds the 480 mm/yr at C2. Soil evaporation and transpiration after interception make up 501 mm/yr of it.
 -   **C5\'s evaporative loss** under Model B is 490 mm/yr, and drainage takes the larger share.
 -   **Drainage share, Model B to the recession ratio:** C1 38--63%, C2 46--49%, C3 54--72%, C4 26--47%, C5 59--65%.
@@ -329,13 +376,13 @@ The storage coefficient Sₐ (the \'apparent specific yield\' of Healy and Cook,
 
 ### []{#anchor-8}**Apparent Storage Coefficient Estimation**
 
-WTF event-based median Sₐ estimates for all five clusters, derived from 27--52 qualifying monthly rising-limb events per cluster, are presented in Table 11, and the full event-level distribution behind each cluster median in Figure 12. A month qualifies when net recharge exceeds 10 mm, the cluster-mean water table rises by more than 5 mm, and the resulting event-level Sₐ falls within a plausibility window of 0.01--0.50. The spread in event counts is not a sampling imbalance: the net-recharge criterion is met in 117--117 months at every cluster, as it must be when all clusters share one climate record, and the rise criterion in 75--89, fewer beneath the canopy where recharge is suppressed. What separates the clusters is the plausibility ceiling, which discards 37--64% of the months clearing both criteria --- 64% at C5, which is why its event count is the lowest in the network; the 0.01 floor removes no events at any cluster. Because the ceiling censors only the upper tail, every event-median is biased low by an amount that scales with the censored fraction: removing the clip raises the medians by +0.06 (C1) to +0.29 (C5), into a range of 0.26--0.65 that exceeds the drainable porosity of dune sand. The ceiling is therefore doing real work rather than trimming noise, but the correction it applies is not uniform across clusters, and at C5 the unclipped median (0.653) sits above the ceiling itself, so that cluster\'s estimate is set by the limit rather than by its own distribution. Uncorrected median values range from 0.207 (C1 Lake Edge) to 0.365 (C5 Coastal Forest), with broad interquartile ranges reflecting the inherent noise in monthly cluster-mean data. The two forested clusters return uncorrected medians (C4: 0.329, C5: 0.365) that sit at or above the open dune range (0.207--0.356): the WTF method attributes the full rainfall to recharge when 24% is intercepted, inflating Sₐ. After applying the interception correction of 24% of P (Freeman, 2008), the forested cluster medians fall to 0.256 (C4) and 0.326 (C5): C4 falls cleanly within the open dune range (0.207--0.356), while C5 sits just above its upper edge. The C5 estimate is the least reliable in the network --- a majority of its uncorrected rising-limb events (64%, against 37% after the interception correction) return event-level Sₐ at or above the 0.50 plausibility ceiling (Section 3.7.3), so its median is constrained by that limit rather than freely estimated, and its modest apparent response to the interception correction is partly an artefact of the clip; it is therefore reported as a weak corroborator. Within this corrected dataset, a secondary pattern is visible: the two clusters with the lowest corrected Sₐ --- C1 (Lake Edge; 0.207) and C2 (Dune; 0.265) --- return lower values than C3 (Western Residual; 0.356) and C5 (Coastal Forest; 0.326), with C4 (Main Forest; 0.256) intermediate (Section 5.1). The pattern recurs in the per-well β₂ regression (Section 4.9.4) where elevation --- reflecting both vadose zone thickness and proximity to buried bedrock --- explains 93% of within-forest β₂ variance (88% leave-one-out).
+WTF event-based median Sₐ estimates for all five clusters, derived from 27--52 qualifying monthly rising-limb events per cluster, are presented in Table 12, and the full event-level distribution behind each cluster median in Figure 12. A month qualifies when net recharge exceeds 10 mm, the cluster-mean water table rises by more than 5 mm, and the resulting event-level Sₐ falls within a plausibility window of 0.01--0.50. The spread in event counts is not a sampling imbalance: the net-recharge criterion is met in 117--117 months at every cluster, as it must be when all clusters share one climate record, and the rise criterion in 75--89, fewer beneath the canopy where recharge is suppressed. What separates the clusters is the plausibility ceiling, which discards 37--64% of the months clearing both criteria --- 64% at C5, which is why its event count is the lowest in the network; the 0.01 floor removes no events at any cluster. Because the ceiling censors only the upper tail, every event-median is biased low by an amount that scales with the censored fraction: removing the clip raises the medians by +0.06 (C1) to +0.29 (C5), into a range of 0.26--0.65 that exceeds the drainable porosity of dune sand. The ceiling is therefore doing real work rather than trimming noise, but the correction it applies is not uniform across clusters, and at C5 the unclipped median (0.653) sits above the ceiling itself, so that cluster\'s estimate is set by the limit rather than by its own distribution. Uncorrected median values range from 0.207 (C1 Lake Edge) to 0.365 (C5 Coastal Forest), with broad interquartile ranges reflecting the inherent noise in monthly cluster-mean data. The two forested clusters return uncorrected medians (C4: 0.329, C5: 0.365) that sit at or above the open dune range (0.207--0.356): the WTF method attributes the full rainfall to recharge when 24% is intercepted, inflating Sₐ. After applying the interception correction of 24% of P (Freeman, 2008), the forested cluster medians fall to 0.256 (C4) and 0.326 (C5): C4 falls cleanly within the open dune range (0.207--0.356), while C5 sits just above its upper edge. The C5 estimate is the least reliable in the network --- a majority of its uncorrected rising-limb events (64%, against 37% after the interception correction) return event-level Sₐ at or above the 0.50 plausibility ceiling (Section 3.7.3), so its median is constrained by that limit rather than freely estimated, and its modest apparent response to the interception correction is partly an artefact of the clip; it is therefore reported as a weak corroborator. Within this corrected dataset, a secondary pattern is visible: the two clusters with the lowest corrected Sₐ --- C1 (Lake Edge; 0.207) and C2 (Dune; 0.265) --- return lower values than C3 (Western Residual; 0.356) and C5 (Coastal Forest; 0.326), with C4 (Main Forest; 0.256) intermediate (Section 5.1). The pattern recurs in the per-well β₂ regression (Section 4.9.4) where elevation --- reflecting both vadose zone thickness and proximity to buried bedrock --- explains 93% of within-forest β₂ variance (88% leave-one-out).
 
 ![](Pictures/1000000100000752000003DDE5BB6087.png){width="6.2217in" height="3.2835in"}
 
 **Figure : **Distribution of event-level apparent storage coefficient (Sₐ) from monthly rising-limb events, by cluster, with the interception-corrected forest variants hatched. Qualifying events satisfy Δh \> 5 mm, net recharge \> 10 mm and the plausibility window 0.01 \< Sₐ \< 0.50; the number of qualifying events (n) and the fraction removed by the 0.50 ceiling are given beneath each cluster. The ceiling censors the upper tail only, so each median is biased low by an amount that scales with the censored fraction --- from 37% at C1 to 64% at C5, whose distribution is truncated hard against the limit. (Source: 17_wtf_03_event_boxplot.png).
 
-An independent cross-check on these estimates is available from a second WTF method: an ordinary-least-squares regression of winter water-table rise on net recharge, which returns a per-cluster Sₐ from the regression slope (Table 11, OLS-winter column). The OLS estimates run lower than the event-medians at four of the five clusters under Model B (mean ratio 0.91; higher only at C1); because the winter-OLS takes the model\'s drainage flux, it moves with the model. The two methods agree that C5 sits at the high-storage end. They diverge at C3, which the event-median places next to C5 and the OLS lowest in the network (0.230). The OLS fit is weakest at C4 (R² = 0.86) and next at C1 (0.88). At C4 (Main Forest) the interception-corrected event-median is the estimate carried forward. Across both methods, the event-based median is retained as the primary Sₐ estimate for each cluster; the OLS regression serves as a corroborating check on the spatial pattern.
+An independent cross-check on these estimates is available from a second WTF method: an ordinary-least-squares regression of winter water-table rise on net recharge, which returns a per-cluster Sₐ from the regression slope (Table 12, OLS-winter column). The OLS estimates run lower than the event-medians at four of the five clusters under Model B (mean ratio 0.91; higher only at C1); because the winter-OLS takes the model\'s drainage flux, it moves with the model. The two methods agree that C5 sits at the high-storage end. They diverge at C3, which the event-median places next to C5 and the OLS lowest in the network (0.230). The OLS fit is weakest at C4 (R² = 0.86) and next at C1 (0.88). At C4 (Main Forest) the interception-corrected event-median is the estimate carried forward. Across both methods, the event-based median is retained as the primary Sₐ estimate for each cluster; the OLS regression serves as a corroborating check on the spatial pattern.
 
 A third, independent WTF estimator --- the rapid-recharge-event method of Crosbie et al. (2005; Section 3.7.3) --- provides a further check that shares the assumptions of neither the event-median nor the winter-OLS estimate. Selecting only short, sharply-rising episodes in which drainage during the rise is negligible, it returns cluster median Sₐ values of 0.174 (C1, 95% CI \[0.100, 0.228\], n = 16), 0.269 (C2, \[0.135, 0.336\], n = 15), 0.317 (C3, \[0.209, 0.398\], n = 10), 0.306 (C4, interception-corrected, \[0.236, 0.359\], n = 11) and 0.315 (C5, interception-corrected, \[0.281, 0.376\], n = 12). At C3 (Western Residual) the two drainage-insensitive estimators agree (0.312 and 0.314), while the winter-OLS, which takes Model B\'s drainage flux, falls below them (0.230); the high-storage placement of the deep-sand cluster therefore rests on the two drainage-insensitive estimators. At C1 (Lake Edge) all three lie low and close together (0.180, 0.210 and 0.236), so the low-storage placement of C1 is now supported by all three. The coarse Sₐ gradient across the network is therefore consistent across three methodologically distinct estimators, while the fine ordering at the high-storage end (C3 versus C5) remains method-dependent --- the winter-OLS and the event-median placing C5 highest, the rapid-event method placing C3 highest --- and all three, as noted, are upper bounds on effective storage rather than point estimates.
 
@@ -353,9 +400,9 @@ Individual well Sₐ values underlying the spatial mapping of Figure 13 are cons
 
 ***Table ****:** Apparent storage coefficient (Sₐ) estimates by hydrogeological cluster derived from the water table fluctuation (WTF) method (Healy and Cook, 2002). Event-based median Sₐ computed from monthly rising-limb events satisfying Δh \> 5 mm, net recharge P − PET \> 10 mm, and an event-level Sₐ within the plausibility window 0.01--0.50, over the monitoring period April 2005 to February 2026. For the forested clusters (C4, C5), two estimates are reported: uncorrected (using gross rainfall) and corrected (net recharge adjusted for 24% canopy interception following Freeman, 2008). The corrected C4 median (0.256) falls within the range of the open dune clusters (0.207--0.356) and the C5 median (0.326) sits just above its upper edge; the C5 estimate is constrained by the 0.50 plausibility clip and is treated as weakly corroborative. The C4 result, together with the continuous interpolated Sₐ surface (Figure 13), is consistent with broadly uniform aquifer storage across the site. Monthly WTF estimates are known to overestimate Sₐ through conflation of gravity drainage with capillary fringe release (Healy and Cook, 2002; Scanlon et al., 2002) and should be interpreted as upper bounds rather than point estimates of long-term effective storage. Two further, independent WTF estimators are shown alongside: the drainage-corrected winter OLS regression (Sₐ OLS-winter, Approach A) and the rapid-recharge-event median of Crosbie et al. (2005) (Approach C). Neither is fitted to the separately tabulated interception-corrected forest series, shown as \'---\'; the rapid-event estimate is itself interception-corrected at C4 and C5. Each estimate is followed by the number of observations it rests on --- qualifying rising-limb events (n events), winter months in the regression (n months) and rapid-recharge episodes (n episodes). Sy assumed is the literature specific yield for unconfined dune sand and, at C1, glacial till (Fetter, 2001), shown as a comparison benchmark; it is not an input to the Sₐ-free water balance of Section 4.2.3. The event-median remains the primary estimate (see text). (Source: 17_wtf_01_sy_estimates.csv).*
 
-**Individual well WTF Sₐ estimates were derived from 27--62 qualifying rising-limb events per well (mean 48 across the 66-well reference network). Per-well cluster-mean values --- C1: 0.206, C2: 0.263, C3: 0.305, C4: 0.246, C5: 0.310 --- are consistent with the cluster-aggregate estimates of Table 11. These per-well means are by-products of the spatial interpolation: they describe the inputs to Figure 13 and preserve within-cluster variability, but each per-well Sₐ is noisier than the cluster-aggregate estimate of Table 11, which fits a single median to the smoothed cluster-mean hydrograph and is therefore more robust as an estimate of cluster storage. The well-level analysis is presented here for its spatial content rather than as a competing storage estimate. The spatial distribution of Sₐ, shown in Figure **13, is broadly uniform across the site, with no abrupt discontinuities coinciding with the cluster margins.**
+**Individual well WTF Sₐ estimates were derived from 27--62 qualifying rising-limb events per well (mean 48 across the 66-well reference network). Per-well cluster-mean values --- C1: 0.206, C2: 0.263, C3: 0.305, C4: 0.246, C5: 0.310 --- are consistent with the cluster-aggregate estimates of Table 12. These per-well means are by-products of the spatial interpolation: they describe the inputs to Figure 13 and preserve within-cluster variability, but each per-well Sₐ is noisier than the cluster-aggregate estimate of Table 12, which fits a single median to the smoothed cluster-mean hydrograph and is therefore more robust as an estimate of cluster storage. The well-level analysis is presented here for its spatial content rather than as a competing storage estimate. The spatial distribution of Sₐ, shown in Figure **13, is broadly uniform across the site, with no abrupt discontinuities coinciding with the cluster margins.**
 
-![**Figure :** Interpolated WTF Sₐ surface for the combined reference and extended networks, Newborough Warren 2005--2026. Per-well event-median Sₐ interpolated by piecewise-linear (Delaunay) interpolation over 2 m LiDAR DEM hillshade. Filled markers denote reference-network wells; open markers denote extended-network wells classified by Pearson affinity (Section 4.3, best-match cluster). Forest cluster (C4, C5) wells are interception-corrected following Freeman (2008). Two wells are excluded from interpolation: CEH12 (ridge/bedrock setting) and CEH15 (forest slack floor), both of which produce anomalous Sₐ values inconsistent with the surrounding aquifer. Per-well cluster-mean Sₐ values --- C1: 0.210, C2: 0.264, C3: 0.305, C4: 0.246, C5: 0.310 --- are consistent with the cluster-aggregate estimates of Table 11. The spatial distribution is broadly uniform across the open dune (Sₐ 0.22--0.31), with no abrupt discontinuities coinciding with cluster margins. (Source: 18_wtf_04_sy_contour_extended.png) LiDAR data: © NRW & OS](Pictures/100000010000076400000615EC999E60.png "fig:"){width="6.1016in" height="5.0217in"}
+![**Figure :** Interpolated WTF Sₐ surface for the combined reference and extended networks, Newborough Warren 2005--2026. Per-well event-median Sₐ interpolated by piecewise-linear (Delaunay) interpolation over 2 m LiDAR DEM hillshade. Filled markers denote reference-network wells; open markers denote extended-network wells classified by Pearson affinity (Section 4.3, best-match cluster). Forest cluster (C4, C5) wells are interception-corrected following Freeman (2008). Two wells are excluded from interpolation: CEH12 (ridge/bedrock setting) and CEH15 (forest slack floor), both of which produce anomalous Sₐ values inconsistent with the surrounding aquifer. Per-well cluster-mean Sₐ values --- C1: 0.210, C2: 0.264, C3: 0.305, C4: 0.246, C5: 0.310 --- are consistent with the cluster-aggregate estimates of Table 12. The spatial distribution is broadly uniform across the open dune (Sₐ 0.22--0.31), with no abrupt discontinuities coinciding with cluster margins. (Source: 18_wtf_04_sy_contour_extended.png) LiDAR data: © NRW & OS](Pictures/100000010000076400000615EC999E60.png "fig:"){width="6.1016in" height="5.0217in"}
 
 ## []{#anchor-9}Checking the Clusters: Pearson Affinity Analysis
 
@@ -376,11 +423,11 @@ The count measures how much of each hydrograph the clusters share (the rainfall 
 
 **Extended network** (Section 3.3.3; Figure 15b). All 22 extended wells were classified against the reference centroids: 6 Ext_Core and 13 Ext_Fuzzy. Their records overlap the centroids less, so the margins are compressed and Fuzzy predominates.
 
-**The clearfell wells** sit on the C3/C4/C5 boundary and all carry MCA flags (Table 12; Figure 14 plots the extended-network wells, not WMC3):
+**The clearfell wells** sit on the C3/C4/C5 boundary and all carry MCA flags (Table 13; Figure 14 plots the extended-network wells, not WMC3):
 
 -   FE1 and LIS1 match C4 Main Forest best; FE2, FE3 and FE4 match C5 Coastal Forest best, FE2 and FE4 with C4 a close second.
 -   WMC3, a reference well assigned to C3, matches C5 best, with C3 a close second.
--   The gaps between best and next are small (Table 12): the clearfell zone sits on the boundary between C3, C4 and C5. Forest-range affinities (C4 or C5) persist despite the December 2017 clearfell (Section 5.1.1).
+-   The gaps between best and next are small (Table 13): the clearfell zone sits on the boundary between C3, C4 and C5. Forest-range affinities (C4 or C5) persist despite the December 2017 clearfell (Section 5.1.1).
 
   ------ ------------ ------- ------ -------
   Well   Best match   r       Next   Δr
@@ -425,10 +472,10 @@ The count measures how much of each hydrograph the clusters share (the rainfall 
 **3. Is the partition recoverable from evidence the clustering never used? In part** (Scripts 31, 31b).
 
 -   **Spatially compact:** mean within-cluster separation 644 m; same-cluster join-count z = 17.1; Moran\'s I 0.45--0.60 for the five cluster indicators (each p ≤ 0.0001).
--   **Separated by what the clustering did not see:** distance to coast, ground elevation and the hydrograph descriptors that do not depend on the correlation metric (Table 13); the canopy polygon recovers the two forest clusters with κ = 0.66 (0.96 without edge wells).
+-   **Separated by what the clustering did not see:** distance to coast, ground elevation and the hydrograph descriptors that do not depend on the correlation metric (Table 14); the canopy polygon recovers the two forest clusters with κ = 0.66 (0.96 without edge wells).
 -   **The SSM coefficients**, fitted after the clustering, separate them too (η² = 0.42 to 0.86, strongest for β₃; LCSC 0.53; WTF Sₐ 0.50).
 -   **Other linkages and distances** reproduce the partition in part: adjusted Rand index (ARI) 0.76 (average), 0.72 (complete), 0.81 (Spearman), 0.50 (dynamic time warping), against Ward\'s.
--   **No single descriptor reproduces it** (Table 13). Easting and the forest flag separate the clusters most strongly yet recover only about a quarter of the partition alone; separation and recoverability rise together, and none reaches ARI 0.3.
+-   **No single descriptor reproduces it** (Table 14). Easting and the forest flag separate the clusters most strongly yet recover only about a quarter of the partition alone; separation and recoverability rise together, and none reaches ARI 0.3.
 
   ------------------------------------ ------ ------- ------------
   Ground elevation                     0.17   0.06    continuous
@@ -443,9 +490,9 @@ The count measures how much of each hydrograph the clusters share (the rainfall 
 
 **Table : **Separation against recoverability for single descriptors (Script 31b). η² (separation) is the share of the descriptor's variance that lies between the five clusters; ARI (recovered alone) is the adjusted Rand index between the five clusters and a five-group clustering of the wells on that descriptor alone (1 = the partition recovered, 0 = chance). Kind: a continuous descriptor or a binary flag. (Source: 31b_separation_vs_recoverability.csv).
 
-**Filling gaps from cluster-mates** (Section 3.3.4; Figure 16; Table 14). The nearest cluster-mate is the adopted donor rule.
+**Filling gaps from cluster-mates** (Section 3.3.4; Figure 16; Table 15). The nearest cluster-mate is the adopted donor rule.
 
--   **It beats the climate model (Model B) in both windows**, by most in the early window, which holds the 2006--08 excess the model cannot reproduce (Table 14).
+-   **It beats the climate model (Model B) in both windows**, by most in the early window, which holds the 2006--08 excess the model cannot reproduce (Table 15).
 -   **The other donor rules are close behind**; the cluster median is the poorest of them.
 -   **Distance matters as well as the cluster:** the error rises with the distance between donor and target (Figure 16b; Spearman ρ = +0.61).
 
@@ -473,19 +520,19 @@ The count measures how much of each hydrograph the clusters share (the rainfall 
 
 ## []{#anchor-10}Model Benchmarking: State-Space Model Comparison with Traditional Linear Models
 
-**The two models fit equally well one step ahead; only the SSM stays on track when left to run.** Both were compared as set out in Section 3.4.2 (Table 15):
+**The two models fit equally well one step ahead; only the SSM stays on track when left to run.** Both were compared as set out in Section 3.4.2 (Table 16):
 
 -   **One step ahead**, with each month corrected by the previous month\'s observed level, the two are almost identical: median R² 0.92 for the traditional linear model (TLM) and 0.93 for the state-space model (SSM).
 -   **Run freely for 98 months**, with no correction, the TLM drifts away where head-dependent drainage is strong; the SSM holds, because its drainage term pulls the level back. At CEH6 (C1 Lake Edge) the TLM\'s NSE is −1.22 and the SSM\'s +0.89 (Figure 17).
 -   **Across the 64 benchmark wells** the median NSE is 0.83 for the SSM and 0.38 for the TLM, a median gain of +0.43. The SSM\'s NSE is positive at 63 of 64 wells, the TLM\'s at 58. The SSM scores below the TLM at one well, CEH31 (C5), and only just.
 
-**The gain is largest in the open dune and smallest in the forest** (Table 16; Figures 18a, 18b).
+**The gain is largest in the open dune and smallest in the forest** (Table 17; Figures 18a, 18b).
 
 -   C1 Lake Edge gains most, then C2 and C3.
 -   The two forest clusters gain least. C4 is where β₃ is lowest (0.013; Section 5.2.3), so the drainage term the TLM lacks matters least there.
 -   On the maps the largest gains lie in the C1 lake-buffer sector and the eastern dune, and the smallest at the C4 wells on the forest boundary.
 
-**Letting atmospheric draw fade with depth changes little** (Table 17). The depth-dependent PET grid search (Section 3.7.1) tests whether the fixed β₂ term misses part of the atmospheric draw. It lets the PET signal fall off with water table depth over an attenuation length L_E, the depth over which the signal falls by a factor of e.
+**Letting atmospheric draw fade with depth changes little** (Table 18). The depth-dependent PET grid search (Section 3.7.1) tests whether the fixed β₂ term misses part of the atmospheric draw. It lets the PET signal fall off with water table depth over an attenuation length L_E, the depth over which the signal falls by a factor of e.
 
 -   It gains a little at C3 and C5, and less at C4.
 -   It adds nothing at C1 and C2; at C1 the best fit has no attenuation at all.
@@ -577,7 +624,7 @@ The two control-differenced methods (the first two) agree closely.
 -   **CEH21:** its paired control (CEH22) is itself on a coastal erosion trajectory, so a net benefit cannot be reliably estimated.
 -   For both CEH18 and CEH21 the monitoring window is short (two post-scraping summers). The analysis is likely underpowered to detect a benefit the size of CEH36\'s.
 
-**The control CEH4 also deepens in summer.** Figure 23 shows the annual summer minima of all three treatment wells by management era, against the SD15b / SD16 community-mean levels of Curreli et al. (2013). CEH4\'s era mean summer minima are −1.075 m at baseline, −1.053 m in the Pure Scraping era and −1.147 m in the Felling Pulse (Table 19). As at Tier 1, this is consistent with coastal retreat at an eroding-margin well together with the warren-wide decline documented in Section 4.8.1; the record cannot separate the two, and no felling pulse is resolved at CEH4. Management benefit must therefore be assessed against this background trajectory, not in absolute terms.
+**The control CEH4 also deepens in summer.** Figure 23 shows the annual summer minima of all three treatment wells by management era, against the SD15b / SD16 community-mean levels of Curreli et al. (2013). CEH4\'s era mean summer minima are −1.075 m at baseline, −1.053 m in the Pure Scraping era and −1.147 m in the Felling Pulse (Table 20). As at Tier 1, this is consistent with coastal retreat at an eroding-margin well together with the warren-wide decline documented in Section 4.8.1; the record cannot separate the two, and no felling pulse is resolved at CEH4. Management benefit must therefore be assessed against this background trajectory, not in absolute terms.
 
 ![**Figure :** Tier 2 paired CUSUM analysis at treatment wells CEH36 (top), CEH18 (centre) and CEH21 (bottom), differenced against matched controls (CEH36 and CEH18 vs CEH4; CEH21 vs CEH22). Left panels: monthly Δ water level relative to control with era means as dashed lines. Right panels: cumulative BACI CUSUM --- rising indicates the treatment well becoming shallower relative to control, falling indicates deepening. CEH36 shows a rising CUSUM from April 2015, steepening from 2018, though this partly reflects the progressive deterioration of CEH4 rather than genuine improvement at CEH36. Neither CEH18 nor CEH21 shows a scraping response that survives Tier 1 correction; CEH21\'s apparent post-2022 rise reflects deterioration of its control (CEH22) through coastal erosion rather than a scraping benefit. (Source: 09_scrape_06_tier2_scraping_signal.png).](Pictures/1000000100000757000009FE336AFF1F.png "fig:"){width="5.5826in" height="7.6000in"}
 
@@ -585,7 +632,7 @@ The two control-differenced methods (the first two) agree closely.
 
 ### []{#anchor-14}Drainage Coefficient Response
 
-**β₃ rises at the treated well CEH36, but it rises as much at its unscraped control CEH4, so the change is not read as a scraping effect (Table 18; Figure 22).** Era by era:
+**β₃ rises at the treated well CEH36, but it rises as much at its unscraped control CEH4, so the change is not read as a scraping effect (Table 19; Figure 22).** Era by era:
 
 -   **CEH36** (treatment): 0.105 at baseline → 0.151 in the Pure Scraping era.
 -   **CEH4** (its control): 0.081 → 0.168 over the same period, a comparable increase.
@@ -593,7 +640,7 @@ The two control-differenced methods (the first two) agree closely.
 -   **CEH21** (treatment): 0.114 → 0.074 → 0.108, recovering (not significant).
 -   **CEH22** (CEH21\'s control): flat, at 0.168, 0.198 and 0.192.
 
-The β₃ increase is shared by the unmanipulated CEH4 but not by CEH22. The per-well era estimates, with confidence intervals and p-values, are in Table 18; their reading is in Section 5.4.3.
+The β₃ increase is shared by the unmanipulated CEH4 but not by CEH22. The per-well era estimates, with confidence intervals and p-values, are in Table 19; their reading is in Section 5.4.3.
 
   ------- ----------- ------------------ ------- ------------------- --------- --------
   Well    Role        Era                β₃      95% CI              p-value   Sig
@@ -618,11 +665,11 @@ The β₃ increase is shared by the unmanipulated CEH4 but not by CEH22. The per
 
 ******
 
-![**Figure : ** Era-specific β₃ storage decay coefficients with 95% confidence intervals at scraping treatment wells (CEH36, CEH18, CEH21) and their unscraped controls (CEH4, CEH22). Each symbol represents a management era: Baseline (hollow circle), Pure Scraping (filled square), Felling Pulse (triangle), After Scraping (diamond) and Coastal Drawdown (inverted triangle). Where confidence intervals overlap between eras, β₃ changes are not statistically distinguishable. CEH36 rises from Baseline (0.105) to Pure Scraping (0.151) and eases to 0.139 in the Felling Pulse, though the confidence intervals overlap across all three eras. CEH18 rises from Baseline (0.089) through Felling Pulse (0.122) to 0.157 after the October 2023 scraping; that estimate differs from zero (p = 0.021), but its wide confidence interval \[0.026, 0.289\] overlaps both earlier eras. CEH21\'s Coastal Drawdown estimate (0.074, ns) and After Scraping estimate (0.108, ns) are not significant. Control wells (CEH4, CEH22) are drawn faded, to the right of the dashed separator; CEH4\'s β₃ rises in the Pure Scraping era and falls in the Felling Pulse as CEH36\'s does, while CEH22\'s is flat, which is why the cross-era changes are not read as a scraping effect (full control values in Table 18). (Source: 09_scrape_07_beta3_confidence.png).](Pictures/1000000100000755000003F79797EDE3.png "fig:"){width="6.2217in" height="3.3646in"}
+![**Figure : ** Era-specific β₃ storage decay coefficients with 95% confidence intervals at scraping treatment wells (CEH36, CEH18, CEH21) and their unscraped controls (CEH4, CEH22). Each symbol represents a management era: Baseline (hollow circle), Pure Scraping (filled square), Felling Pulse (triangle), After Scraping (diamond) and Coastal Drawdown (inverted triangle). Where confidence intervals overlap between eras, β₃ changes are not statistically distinguishable. CEH36 rises from Baseline (0.105) to Pure Scraping (0.151) and eases to 0.139 in the Felling Pulse, though the confidence intervals overlap across all three eras. CEH18 rises from Baseline (0.089) through Felling Pulse (0.122) to 0.157 after the October 2023 scraping; that estimate differs from zero (p = 0.021), but its wide confidence interval \[0.026, 0.289\] overlaps both earlier eras. CEH21\'s Coastal Drawdown estimate (0.074, ns) and After Scraping estimate (0.108, ns) are not significant. Control wells (CEH4, CEH22) are drawn faded, to the right of the dashed separator; CEH4\'s β₃ rises in the Pure Scraping era and falls in the Felling Pulse as CEH36\'s does, while CEH22\'s is flat, which is why the cross-era changes are not read as a scraping effect (full control values in Table 19). (Source: 09_scrape_07_beta3_confidence.png).](Pictures/1000000100000755000003F79797EDE3.png "fig:"){width="6.2217in" height="3.3646in"}
 
 ### []{#anchor-15}**Summer Minima**
 
-**At CEH36 the summer minimum shallowed by 198 mm in the Pure Scraping era; neither 2023 scrape shows a clear summer response yet (Figure 23; Table 19).**
+**At CEH36 the summer minimum shallowed by 198 mm in the Pure Scraping era; neither 2023 scrape shows a clear summer response yet (Figure 23; Table 20).**
 
 -   **CEH36:** the era mean summer minimum shallows from −1.115 m (pre-scraping, n = 4 summers) to −0.917 m (2015--17, n = 3 summers), a raw improvement of 198 mm. In the post-felling era it is −0.986 m.
 -   **CEH18 and CEH21:** no clearly established response to the October 2023 scraping. The post-scraping record is only two summers, with high inter-annual variability, and CEH21\'s apparent improvement does not survive background correction against CEH22.
@@ -644,11 +691,11 @@ The β₃ increase is shared by the unmanipulated CEH4 but not by CEH22. The per
   CEH21   After Scraping     2024--2025   −1.360                    2
   ------- ------------------ ------------ ------------------------- ---------
 
-**Table : **Era mean of the annual summer minimum (June--September) at the scraping treatment wells and the control CEH4, m below ground (negative = below ground). The eras follow each well\'s own management history, as in Table 18; Summers is the number of annual minima in the era. The same era means are plotted in Figure 23. (Source: 09c_report_numbers.csv, Summer_min_era_mean and Summer_min_era_n).
+**Table : **Era mean of the annual summer minimum (June--September) at the scraping treatment wells and the control CEH4, m below ground (negative = below ground). The eras follow each well\'s own management history, as in Table 19; Summers is the number of annual minima in the era. The same era means are plotted in Figure 23. (Source: 09c_report_numbers.csv, Summer_min_era_mean and Summer_min_era_n).
 
 ![**Figure :** Annual summer minimum depth below ground surface at scraping treatment wells (CEH36, CEH18, CEH21) and control well (CEH4), partitioned by management era. Each point represents the mean annual summer minimum depth for one year (June--September). Open symbols show era means; vertical bars = ±1 SD. CEH36 was scraped in April 2015 (blue band, 2015--17 Pure Scraping era) and re-scraped in October 2023, to a depth not recorded; CEH18 and CEH21 were scraped in October 2023 (green and purple bands, post-scraping era). Post-scraping era means for CEH18 and CEH21 are based on two summers (2024 and 2025) only. CEH18 and CEH21 were not scraped in 2015 --- their 2015--17 records represent unscraped monitoring. CEH4 (grey) is the unscraped control, plotted uncorrected; it sits on the eroding coastal margin, and its deepening in the Felling Pulse era is consistent with coastal retreat together with the warren-wide decline; the record cannot separate the two, and no felling pulse is resolved at CEH4. Zone colouring is bounded by the SD15b / SD16 community-mean levels of Curreli et al. (2013), 0.61 m and 0.98 m below ground, with a further band to 1.20 m marking the planning depth reachable by a deeper scrape: SD15b wet slack (0--0.61 m), SD16 dry slack (0.61--0.98 m), SD16 recovery (0.98--1.20 m). (Source: 21_forestry_03_scraping_eras.png).](Pictures/10000001000006CB0000046F8FF26229.png "fig:"){width="6.1390in" height="4.0068in"}
 
-**Against its paired control, CEH36\'s summer-minimum gain is statistically significant; no other well\'s is (Table 20; Figures 24 and 25).** The paired BACI summer-minima analysis (Script 09c) tests CEH18 and CEH21 twice: against the nearby April 2015 scrape, using the summers before their own scrape, and against their own October 2023 scrape. The nearby 2015 scrape is CEH36\'s for CEH18 (56 m away) and Scrapes A and B for CEH21 (130 and 188 m); all three were cut in the one 2015 campaign.
+**Against its paired control, CEH36\'s summer-minimum gain is statistically significant; no other well\'s is (Table 21; Figures 24 and 25).** The paired BACI summer-minima analysis (Script 09c) tests CEH18 and CEH21 twice: against the nearby April 2015 scrape, using the summers before their own scrape, and against their own October 2023 scrape. The nearby 2015 scrape is CEH36\'s for CEH18 (56 m away) and Scrapes A and B for CEH21 (130 and 188 m); all three were cut in the one 2015 campaign.
 
 -   **CEH36:** +194 mm against the paired control CEH4 (p = 0.004), and +161 mm against the climate control centroid (p = 0.006).
 -   **CEH18:** no detectable response to the nearby 2015 scrape (+19 mm, p = 0.55), nor yet to its own (+204 mm, p = 0.35, from two post-scrape summers).
@@ -719,7 +766,7 @@ The BACI-corrected Δβ₃ does not decay with distance from CEH36, its sign rev
 
 ### []{#anchor-17}**Scenario Contextualization**
 
-**The observed scrape raises the water table at CEH36 more than any of the alternatives modelled, under either forcing (Table 21; Figures 28 and 29).** Five alternative interventions were compared at CEH36 under two climate forcings (Script 09d):
+**The observed scrape raises the water table at CEH36 more than any of the alternatives modelled, under either forcing (Table 22; Figures 28 and 29).** Five alternative interventions were compared at CEH36 under two climate forcings (Script 09d):
 
 -   **Clearfell:** returns as recharge the share of the canopy\'s interception that reproduces the step observed at the felled well (Section 4.13).
 -   **50% thinning:** returns at most half of it.
@@ -794,7 +841,7 @@ Reading the table:
 
 ### []{#anchor-21}**ANCOVA-BACI Results**
 
-**Against the unfelled forest, the felled well rose by +108 mm and the Edge tier by +31 mm, but neither step is significant on its own once autocorrelation is allowed for (Table 22; Figures 32 and 33).** The ANCOVA-BACI model (Section 3.5.4) was run three times, each with a different control centroid.
+**Against the unfelled forest, the felled well rose by +108 mm and the Edge tier by +31 mm, but neither step is significant on its own once autocorrelation is allowed for (Table 23; Figures 32 and 33).** The ANCOVA-BACI model (Section 3.5.4) was run three times, each with a different control centroid.
 
 **Forest control** (the headline comparison):
 
@@ -857,14 +904,14 @@ What follows from them:
 
 ![**Figure :** WMC3 (Impact well) and the forest-control mean across the three interventions, in water-table displacement (h_disp = datum + depth). (a) Six-month rolling means (bold) over faint monthly values, with the WMC3-minus-forest-control gap shaded and per-era mean bars; vertical lines mark April 2015 scraping (grey dashed), December 2017 clearfell (black solid) and October 2023 re-scraping (grey dotted). The boxed note reconciles the raw and climate-corrected clearfell steps. (b) The BACI gap (WMC3 minus forest control) as a six-month rolling mean over faint monthly values, with per-era mean bars; annotations give the consecutive-era difference-in-differences steps with their autocorrelation-robust standard errors (−46 ± 63 mm at the 2015 scraping, +40 ± 57 mm at the clearfell, −53 ± 68 mm at the 2023 re-scraping). None is distinguishable from the gap\'s month-to-month variability, so the scraping steps are not evidence of an off-site drawdown (Section 4.6.3). These raw difference-in-differences steps are uncorrected for climate and are not a substitute for the climate-corrected ANCOVA step of Section 4.6.3. (Source: 10m_02_wmc3_baci_dual.png)](Pictures/100000010000063B000003FFAFFEE89D.png "fig:"){width="6.2217in" height="3.9902in"}
 
-![**Figure :** Forest control BACI timeseries and CUSUM for the Impact tier (WMC3). Upper panel: monthly BACI gap (WMC3 minus Forest control centroid) with climate-corrected series and era means. Lower panel: cumulative sum of the climate-corrected series demeaned on the pre-felling baseline; sustained positive accumulation after December 2017 is consistent with the clearfell step. Vertical lines: April 2015 scraping (grey dashed), December 2017 clearfell (black solid), October 2023 re-scraping (grey dotted). (Source: 10a_07_cusum_impact.png).](Pictures/100000010000063A000003E6B8A3B563.png "fig:"){width="6.0102in" height="3.7634in"}![**Figure : **Forest control BACI timeseries and CUSUM for the Edge tier (CEH31, CEH20, CEH30, CEH16). Upper panel: monthly BACI gap (Edge centroid minus Forest control centroid) with climate-corrected series and era means. Lower panel: cumulative sum of the climate-corrected series demeaned on the pre-felling baseline; the positive accumulation after December 2017 is consistent with the Edge-tier clearfell step of +31 mm \[−59, +121\] (p = 0.50, not significant; Table 22). Vertical lines: April 2015 scraping (grey dashed), December 2017 clearfell (black solid), October 2023 re-scraping (grey dotted). (Source: 10a_08_cusum_edge.png)](Pictures/100000010000063E000003E63FD81EC9.png "fig:fig:"){width="6.0972in" height="3.8075in"}
+![**Figure :** Forest control BACI timeseries and CUSUM for the Impact tier (WMC3). Upper panel: monthly BACI gap (WMC3 minus Forest control centroid) with climate-corrected series and era means. Lower panel: cumulative sum of the climate-corrected series demeaned on the pre-felling baseline; sustained positive accumulation after December 2017 is consistent with the clearfell step. Vertical lines: April 2015 scraping (grey dashed), December 2017 clearfell (black solid), October 2023 re-scraping (grey dotted). (Source: 10a_07_cusum_impact.png).](Pictures/100000010000063A000003E6B8A3B563.png "fig:"){width="6.0102in" height="3.7634in"}![**Figure : **Forest control BACI timeseries and CUSUM for the Edge tier (CEH31, CEH20, CEH30, CEH16). Upper panel: monthly BACI gap (Edge centroid minus Forest control centroid) with climate-corrected series and era means. Lower panel: cumulative sum of the climate-corrected series demeaned on the pre-felling baseline; the positive accumulation after December 2017 is consistent with the Edge-tier clearfell step of +31 mm \[−59, +121\] (p = 0.50, not significant; Table 23). Vertical lines: April 2015 scraping (grey dashed), December 2017 clearfell (black solid), October 2023 re-scraping (grey dotted). (Source: 10a_08_cusum_edge.png)](Pictures/100000010000063E000003E63FD81EC9.png "fig:fig:"){width="6.0972in" height="3.8075in"}
 
-**The coastal-drift covariate stops coastal decline being counted as part of the felling step (Table 23).**
+**The coastal-drift covariate stops coastal decline being counted as part of the felling step (Table 24).**
 
--   It absorbs progressive divergence between impact and control wells across the post-felling era. Table 23 reports the differential each contrast absorbs.
+-   It absorbs progressive divergence between impact and control wells across the post-felling era. Table 24 reports the differential each contrast absorbs.
 -   **What it is:** the fitted coastal profile of Section 4.10.2, averaged over each tier\'s wells at their own distances from the shore (not evaluated at the tier\'s mean distance), and differenced between target and control.
 -   **Its coefficient ξ** is the fraction of that field the contrast feels; ξ = 1 is exactly the amplitude fitted network-wide.
--   **Far-field tier:** Table 23 also carries the far-field control tier (NW4b, WMC1, CEH5, L7, CEH6), which Script 10a fits beside the three counterfactuals of Table 22. Table 23 has no Combined rows.
+-   **Far-field tier:** Table 24 also carries the far-field control tier (NW4b, WMC1, CEH5, L7, CEH6), which Script 10a fits beside the three counterfactuals of Table 23. Table 24 has no Combined rows.
 -   The residual coastal-retreat decline it absorbs is discussed in Section 5.5.
 
   ----------- -------- ---------- -------- ------- --------- -------------
@@ -880,7 +927,7 @@ What follows from them:
 
 ******
 
-**Four-zone pooled-panel cross-check: the felled well still rises against the forest, by less (Table 24).**
+**Four-zone pooled-panel cross-check: the felled well still rises against the forest, by less (Table 25).**
 
 Why a cross-check is needed:
 
@@ -897,7 +944,7 @@ What was done (Script 10k): four zones were stacked into one long-form panel, an
 
 This supplements, and does not replace, the three-counterfactual ANCOVA, which remains the principal clearfell analysis.
 
-The three primary zone-versus-Forest monthly contrasts (joint model R² = 0.848, N = 2492 well-months; Table 24):
+The three primary zone-versus-Forest monthly contrasts (joint model R² = 0.848, N = 2492 well-months; Table 25):
 
 -   **Impact−Forest:** +0.027 m (95% CI \[+0.003, +0.051\], p = 0.025).
 -   **Edge−Forest:** −0.040 m (p = 0.055, ns).
@@ -928,17 +975,17 @@ How it compares with the principal analysis:
 
 **No analysis finds a clearfell effect on the summer minimum.** The quantity is the annual summer minimum depth (June--September), whose four-year mean defines the SD15b and SD16 community-mean levels (Curreli et al. 2013). It was analysed for each of the 22 wells --- the 17-well BACI network and the five far-field control wells --- in four ways:
 
--   **per-well Welch t-tests** on the annual summer-minimum gap (Table 25);
--   **a mixed-effects model** pooling within tier (Table 26);
--   **a directly fitted Jun--Sep ANCOVA** on monthly observations, using the same three-counterfactual specification as the annual analysis (Section 3.5.4), restricted to the June--September window (Table 27);
--   **a four-zone pooled-panel cross-check** fitted on the annual summer-minimum series (Section 3.5.4; Table 24).
+-   **per-well Welch t-tests** on the annual summer-minimum gap (Table 26);
+-   **a mixed-effects model** pooling within tier (Table 27);
+-   **a directly fitted Jun--Sep ANCOVA** on monthly observations, using the same three-counterfactual specification as the annual analysis (Section 3.5.4), restricted to the June--September window (Table 28);
+-   **a four-zone pooled-panel cross-check** fitted on the annual summer-minimum series (Section 3.5.4; Table 25).
 
 The two ANCOVA-based analyses differ in estimator and in unit of observation:
 
 -   the Jun--Sep ANCOVA estimates the felling step from monthly observations, as a differenced centroid;
 -   the four-zone model estimates every zone contrast from a single joint fit on annual summer-minimum well-years --- the annual deepest point rather than the summer-window mean.
 
-**Per-well shifts: none significant (Table 25).** Pre- vs post-felling Welch t-tests on the annual summer-minimum gap (well minus Forest control centroid):
+**Per-well shifts: none significant (Table 26).** Pre- vs post-felling Welch t-tests on the annual summer-minimum gap (well minus Forest control centroid):
 
 -   **WMC3** (Impact): −7 mm (p = 0.91).
 -   **Edge wells:** from −9 mm at CEH30 to −97 mm at CEH16, all non-significant.
@@ -955,7 +1002,7 @@ The two ANCOVA-based analyses differ in estimator and in unit of observation:
 
 **
 
-**Pooled mixed-effects model: no tier significant (Table 26).** The model has a random intercept per well and fixed effects for post-felling and post-scraping indicators, and is fitted to the same Forest-control centroid gap series. Its clearfell-step estimates are non-significant across all five tiers:
+**Pooled mixed-effects model: no tier significant (Table 27).** The model has a random intercept per well and fixed effects for post-felling and post-scraping indicators, and is fitted to the same Forest-control centroid gap series. Its clearfell-step estimates are non-significant across all five tiers:
 
 -   **Forest × Edge:** −64 mm (p = 0.12).
 -   **Forest × Coastal Control:** −176 mm (p = 0.06), just outside conventional significance.
@@ -972,7 +1019,7 @@ The two ANCOVA-based analyses differ in estimator and in unit of observation:
 
 **
 
-**Directly fitted Jun--Sep ANCOVA: no summer step at the Impact tier; the rise is in winter (Table 27).** The same three-counterfactual specification as the annual analysis (Section 3.5.4) was fitted to June--September observations only (n = 50 months), and, for contrast, to October--March (n = 84 months).
+**Directly fitted Jun--Sep ANCOVA: no summer step at the Impact tier; the rise is in winter (Table 28).** The same three-counterfactual specification as the annual analysis (Section 3.5.4) was fitted to June--September observations only (n = 50 months), and, for contrast, to October--March (n = 84 months).
 
 -   **Jun--Sep, full specification:** −1 mm (95% CI \[−118, +116\], p = 0.99), R² = 0.34.
 -   **Jun--Sep, CWB covariate and CWB × clearfell interaction dropped** (a sensitivity variant): +91 mm (95% CI \[−35, +218\], p = 0.16, ordinary errors), R² = 0.07. The contrast between this and the full specification is discussed in Section 5.
@@ -988,7 +1035,7 @@ The two ANCOVA-based analyses differ in estimator and in unit of observation:
   Oct--Mar minus Jun--Sep   ---                 +129        ---              0.059   robust     ---    ---
   ------------------------- ------------------- ----------- ---------------- ------- ---------- ------ --------
 
-**Table : **The clearfell step by season, Impact tier (WMC3) against the Forest control (Script 10a). The all-months row is the headline step of Table 22. p-values use autocorrelation-robust (Newey--West) errors, with 6 monthly lags in the seasonal windows, except where the Errors column says ordinary. (Source: 10_16_seasonal_step_table.csv, from 10a_report_numbers.csv).
+**Table : **The clearfell step by season, Impact tier (WMC3) against the Forest control (Script 10a). The all-months row is the headline step of Table 23. p-values use autocorrelation-robust (Newey--West) errors, with 6 monthly lags in the seasonal windows, except where the Errors column says ordinary. (Source: 10_16_seasonal_step_table.csv, from 10a_report_numbers.csv).
 
 **Distributional view: the felled tiers track the forest (Figure 35).** Figure 35 shows the distribution of summer minima for the five BACI tiers across three phases: the pre-scraping baseline (2011 to April 2015), the 2015--17 era, and post-felling 2018 onwards.
 
@@ -996,7 +1043,7 @@ The two ANCOVA-based analyses differ in estimator and in unit of observation:
 -   **Impact and Edge tiers:** track the Forest Control trajectory across the three phases.
 -   **Coastal Control tier** (CEH19, CEH17): progressive deepening across all three phases. The two coastal controls stand 120--180 m from a strip of foreshore pine cleared between October 2014 and March 2015, inside the before period, and the comparison carries that clearance as a confound.
 
-**Four-zone cross-check on the summer minimum: no zone contrast significant (Table 24).** The four-zone pooled-panel model (Section 3.5.4; Script 10l) was refitted on the annual summer-minimum series. The three primary zone-versus-Forest contrasts (joint model R² = 0.724, N = 181 well-years):
+**Four-zone cross-check on the summer minimum: no zone contrast significant (Table 25).** The four-zone pooled-panel model (Section 3.5.4; Script 10l) was refitted on the annual summer-minimum series. The three primary zone-versus-Forest contrasts (joint model R² = 0.724, N = 181 well-years):
 
 -   **Impact−Forest:** −7 mm (95% CI \[−23, +8\], p = 0.36).
 -   **Edge−Forest:** −29 mm (p = 0.16).
@@ -1035,13 +1082,13 @@ The two ANCOVA-based analyses differ in estimator and in unit of observation:
 
 ### **Coefficient Decomposition**
 
-**The model coefficients shifted between the before and after windows, but not in a pattern that singles out the clearfell (Table 28; Figure 37).** The SSM was fitted separately to a Before window (record-length-balanced, pre-felling) and an After window (felling to end of record) at each well in the 17-well network, giving per-well shifts Δβ₁, Δβ₂ and Δβ₃ (Script 10e).
+**The model coefficients shifted between the before and after windows, but not in a pattern that singles out the clearfell (Table 29; Figure 37).** The SSM was fitted separately to a Before window (record-length-balanced, pre-felling) and an After window (felling to end of record) at each well in the 17-well network, giving per-well shifts Δβ₁, Δβ₂ and Δβ₃ (Script 10e).
 
 -   **What it is for:** a mechanistic diagnostic. It shows which SSM pathway --- recharge, atmospheric draw or drainage --- shifted between eras, and in what direction.
 -   **What it is not:** an estimate of the clearfell magnitude. That is the BACI step of Section 4.6.3.
 -   The per-era fits use the canonical no-intercept SSM (Section 3.5), consistent with Script 03 and the master coefficient table.
 
-**β₁ (recharge) fell at most wells, but not at the unfelled inland controls.** Mean Δβ₁ by tier (Table 28):
+**β₁ (recharge) fell at most wells, but not at the unfelled inland controls.** Mean Δβ₁ by tier (Table 29):
 
 -   Impact −0.20;
 -   Edge −0.33 (p = 0.060);
@@ -1093,7 +1140,7 @@ Across the seventeen-well BACI network the mean shift is Δβ₁ = −0.13, a 4.
 
 ### []{#anchor-24}**Robustness**
 
-**None of the four alternative methods finds a clearfell-specific step distinguishable from zero (Table 29).** Each was applied to see whether a clearfell-specific signal could be detected once the ANCOVA assumptions were relaxed.
+**None of the four alternative methods finds a clearfell-specific step distinguishable from zero (Table 30).** Each was applied to see whether a clearfell-specific signal could be detected once the ANCOVA assumptions were relaxed.
 
   ---------------------------------------------- ------------------- --------------- ------- ---------- -------
   Method                                         Impact (WMC3), mm   95% CI (mm)     p       Edge, mm   p
@@ -1138,7 +1185,7 @@ Across the seventeen-well BACI network the mean shift is Δβ₁ = −0.13, a 4.
 
 ### **Temporal decay of the clearfell step and the canopy setting**
 
-**The step against the forest is largest in the first three years and then fades (Table 30; Figure 40).** Split at January 2021:
+**The step against the forest is largest in the first three years and then fades (Table 31; Figure 40).** Split at January 2021:
 
 -   **Impact against the Forest control:** +120 mm in the early era (December 2017 to December 2020), −36 mm in the late era (January 2021 onward), no longer distinguishable from zero.
 -   **Edge tier against the Forest control:** falls similarly, from +43 mm to −62 mm.
@@ -1188,51 +1235,99 @@ The per-era treatment, the direct test of an accelerating retreat, widens the ga
 
 ### []{#anchor-26}**Mechanistic State-Space Equations**
 
-The cluster-level state-space equations (Section 3.6.1), fitted with a free intercept (Model B), produced statistically significant coefficients at all five clusters (all p \< 0.001) except the C4 drainage coefficient β₃ (p = 0.447). Model fit ranged from R² = 0.832 at Western Residual (C3) to R² = 0.776 at Coastal Forest (C5), with C5 the least well fitted and C4 Main Forest second-lowest (R² = 0.730; Section 5.2.4). The full coefficient values are reported in Section 4.2.2; note that the β coefficients used in the forecasting tool are expressed in m/mm rainfall, one thousand times smaller than the m/m values in Table 4.
+**The forecasting runs on five groups: the four clusters, with C3 split by land cover.** They are C1 Lake Edge, C2 Dune, C3o (Western Dune, open), C4 Main Forest and C3f (Western Dune, forest). Every table in this section lists them in that order.
+
+**The Model B equations fit every group well. Only C4\'s drainage term is not significant.**
+
+-   The equations are fitted with a free intercept (Model B; Section 3.6.1). The coefficients are in Table 5 (Section 4.2.2).
+-   β₁, β₂ and β₃ are significant at p \< 0.001 in every group, except C4\'s β₃ (p = 0.370).
+-   R² runs from 0.730 at C4 Main Forest, the lowest, to 0.832 at C3o. C3f is 0.776.
+-   **Units.** The forecasting tool uses β in m per mm of rainfall. That is one thousand times smaller than the m/m values in Table 5.
 
 ### []{#anchor-27}**Seasonal Prediction Equations**
 
-The prediction equations were fitted at hydrological-year resolution, one equation per cluster under the k = 5 partition (Table 31). The two predictor terms --- winter rainfall total (P_winter) and antecedent summer minimum (h_min) --- show a clear spatial partitioning of dominance across the site.
+**Winter rainfall and the preceding summer both predict the winter peak, in every group.** One equation per group predicts the winter peak (Table 32) from winter rainfall (P_winter, October--March) and the preceding summer\'s minimum (h_min, April--September of the year before). Table 32 also fits the whole Western Dune cluster, C3o and C3f together.
 
-In the Eastern Block, winter rainfall is the dominant predictor. P_winter is significant at Lake Edge (p = 0.006) and Dune (p = 0.011), while h_min is non-significant in both (p = 0.819 and 0.398 respectively).
+-   **Winter rainfall** is significant in every group (p \< 0.001).
+-   **The preceding summer minimum** is significant in every group too: p = 0.034 at C1 Lake Edge, 0.002 at C2 Dune and 0.002 at C4 Main Forest; p \< 0.001 at C3o, C3f and the whole C3.
+-   **Fit:** R² runs from 0.553 at C1 Lake Edge to 0.870 at C3f; the whole C3 gives 0.820.
+-   What this means for management is discussed in Section 5.2.5.
 
-In the forest clusters the pattern reverses: the antecedent summer minimum is the dominant predictor at Main Forest (p \< 0.001, R² = 0.872) and Coastal Forest (p \< 0.001, R² = 0.863), where winter rainfall is non-significant (p = 0.902 and 0.388). At Western Dune (open) (R² = 0.716) antecedent summer depth dominates (p = 0.001), with winter rainfall secondary but significant (p = 0.044). The intercepts are significant at Forest (p = 0.028) and Coastal Forest (p = 0.007). The reading of both patterns is in Section 5.2.5.
+  ---------------------------- ------------------------------------------------- ------ ---- ------------- ----------
+  Block                        Equation                                          R²     n    p(P_winter)   p(h_min)
+  C1 Lake Edge                 h_peak = 0.00113·P_winter + 0.420·h_min − 0.144   0.55   20   \<0.001       0.034
+  C2 Dune                      h_peak = 0.00182·P_winter + 0.490·h_min − 0.557   0.68   21   \<0.001       0.002
+  C3o (Western Dune, open)     h_peak = 0.00312·P_winter + 0.896·h_min − 0.984   0.79   21   \<0.001       \<0.001
+  C4 Main Forest               h_peak = 0.00343·P_winter + 0.693·h_min − 1.572   0.62   20   \<0.001       0.002
+  C3f (Western Dune, forest)   h_peak = 0.00260·P_winter + 1.125·h_min − 0.590   0.87   20   \<0.001       \<0.001
+  C3 Western Dune (all)        h_peak = 0.00298·P_winter + 0.964·h_min − 0.894   0.82   21   \<0.001       \<0.001
+  ---------------------------- ------------------------------------------------- ------ ---- ------------- ----------
 
-Two individual coefficients require comment. The h_min coefficient at Lake Edge (+0.051, p = 0.819) is not distinguishable from zero. The near-zero P_winter coefficient in the Forest cluster (−0.00007, p = 0.902) reflects multicollinearity with h_min and should not be interpreted mechanistically.
-
-  --------------------- --------------------------------------------------- ------ ---- ------------- ----------
-  Block                 Equation                                            R²     n    p(P_winter)   p(h_min)
-  Lake Edge (C1)        h_peak = 0.00100·P_winter + 0.051·h_min − 0.386     0.41   19   0.006         0.819
-  Dune (C2)             h_peak = 0.00134·P_winter + 0.172·h_min − 0.621     0.46   20   0.011         0.398
-  Western Dune (C3)     h_peak = 0.00122·P_winter + 0.914·h_min + 0.023     0.72   20   0.044         0.001
-  Main Forest (C4)      h_peak = − 0.00007·P_winter + 1.253·h_min + 1.203   0.87   19   0.902         \<0.001
-  Coastal Forest (C5)   h_peak = 0.00042·P_winter + 1.565·h_min + 1.253     0.86   19   0.388         \<0.001
-  --------------------- --------------------------------------------------- ------ ---- ------------- ----------
-
-**Table :** Winter peak prediction equations fitted at hydrological-year resolution (Section 3.6.2), one equation per cluster under the k = 5 partition. P_winter = total winter rainfall (mm) accumulated over the cluster-specific recharge horizon (October--January for C1 and C2; October--February for C3, C4 and C5). h_min = preceding summer water table minimum (m relative to ground surface, negative below). (Source: 11_forecast_winter_transfer_functions.csv)
+**Table :** Winter peak prediction equations, one per group and one for the whole C3 (C3o and C3f together), fitted by hydrological year (October to September; Section 3.6.2). P_winter = total October--March rainfall (mm), the same window for every group. h_min = the preceding summer\'s (April--September) water-table minimum (m relative to ground, negative below). (Source: 11_forecast_winter_transfer_functions.csv)
 
 ### []{#anchor-28}Summer Drought Prediction Equations              
 
-The summer drought prediction equations performed better than the winter peak functions at four of the five blocks (Lake Edge is the exception) (Section 3.6.2). Both predictors --- antecedent winter peak (h_max_winter) and cumulative summer precipitation (P_summer) --- were significant in all five blocks (p \< 0.05), except summer precipitation at Coastal Forest, which is marginal (p = 0.018). Model fit was highest for the Forest (R² = 0.930) and Coastal Forest (R² = 0.900) blocks, high for the Western Residual (R² = 0.791), moderate-to-high for the Dune (R² = 0.538), and moderate for the Lake Edge cluster (R² = 0.435). The equations are given in Table 32.
+**The summer equations fit better than the winter ones at every group.** One equation per group predicts the summer minimum (Table 33) from two things: the preceding winter peak (h_max_winter) and April--September rainfall (P_summer).
 
-  --------------------- ------------------------------------------------------- ------- ------------- ----------
-  Block                 Equation                                                R²      p(P_summer)   p(h_max)
-  Lake Edge (C1)        h_min = 0.00144·P_summer + 0.438·h_max_winter − 1.413   0.435   0.004         0.033
-  Dune (C2)             h_min = 0.00215·P_summer + 0.696·h_max_winter − 1.693   0.538   0.003         0.001
-  Western Dune (C3)     h_min = 0.00141·P_summer + 0.603·h_max_winter − 1.410   0.791   0.003         \<0.001
-  Forest (C4)           h_min = 0.00140·P_summer + 0.764·h_max_winter − 1.486   0.930   0.002         \<0.001
-  Coastal Forest (C5)   h_min = 0.00082·P_summer + 0.534·h_max_winter − 1.337   0.900   0.018         \<0.001
-  --------------------- ------------------------------------------------------- ------- ------------- ----------
+-   **Both predictors are significant in every group** (p \< 0.05). The weakest is C3f\'s P_summer, at p = 0.018.
+-   **Fit, best to worst:** C4 Main Forest, R² 0.930; C3f, 0.900; C3o, 0.791; C2 Dune, 0.538; C1 Lake Edge, 0.435. The whole C3 gives 0.858.
 
-**Table :** Summer drought prediction equations (Section 3.6.2). P_summer = total April--September rainfall (mm); h_max_winter = preceding winter water table peak (m relative to ground surface, negative below). All coefficients significant at p \< 0.05 except the Coastal Forest P_summer term (p = 0.018). (Source: 11_forecast_summer_transfer_functions.csv).
+  ---------------------------- ------------------------------------------------------- ------- ------------- ----------
+  Block                        Equation                                                R²      p(P_summer)   p(h_max)
+  C1 Lake Edge                 h_min = 0.00144·P_summer + 0.438·h_max_winter − 1.413   0.435   0.004         0.033
+  C2 Dune                      h_min = 0.00215·P_summer + 0.696·h_max_winter − 1.693   0.538   0.003         0.001
+  C3o (Western Dune, open)     h_min = 0.00141·P_summer + 0.603·h_max_winter − 1.410   0.791   0.003         \<0.001
+  C4 Main Forest               h_min = 0.00140·P_summer + 0.764·h_max_winter − 1.486   0.930   0.002         \<0.001
+  C3f (Western Dune, forest)   h_min = 0.00082·P_summer + 0.534·h_max_winter − 1.337   0.900   0.018         \<0.001
+  C3 Western Dune (all)        h_min = 0.00126·P_summer + 0.652·h_max_winter − 1.344   0.858   0.002         \<0.001
+  ---------------------------- ------------------------------------------------------- ------- ------------- ----------
+
+**Table :** Summer drought prediction equations (Section 3.6.2). P_summer = total April--September rainfall (mm); h_max_winter = preceding winter water table peak (m relative to ground surface, negative below). Every coefficient is significant at p \< 0.05; the weakest is the C3f P_summer term (p = 0.018). (Source: 11_forecast_summer_transfer_functions.csv).
 
 ### []{#anchor-29}**Spatial Distribution of P_flood and Flooding Status Across the Well Network**
 
-Application of the cluster-level P_flood equations derived in Section 3.6.3 to each well in the 88-well classified network (66 reference wells with per-well SSM coefficients; 22 extended wells assigned cluster-level coefficients via the Pearson affinity audit of Section 3.3), using that well\'s observed mean summer minimum as h₀, produces a per-well critical rainfall threshold expressed as either millimetres of cumulative winter rainfall or as a dimensionless multiplier m_P = P_flood / Σ P_clim, where Σ P_clim is the long-term mean rainfall over the cluster-specific recharge horizon (400 mm for C1/C2 over Oct--Jan; 461 mm for C3/C4/C5 over Oct--Feb). A well with m_P = 1.0 would flood under an average winter; m_P \> 1.0 indicates that above-average rainfall is required. The network-wide picture is summarized in Figures 41--44.
+**P_flood is the winter rainfall a well needs to bring its water table up to the slack floor** (the ground surface, 0 m), starting from its own mean summer minimum.
 
-The summer minimum depth map (Figure 41; Section 3.6.5) classifies each well\'s depth into the five bands set at the Curreli et al. (2013) community-mean depths and the two scrape-recovery limits (Section 2); a well\'s band is its depth below its own ground: SD15b wet slack (\<0.61 m), SD15b-recoverable (0.61--0.75 m), SD16 dry slack (0.75--0.98 m), SD16-recoverable (0.98--1.20 m), and beyond-recoverable (\>1.20 m). The two forest clusters (C4 and C5) show the deepest mean summer minima across the network, consistently below 0.98 m. All 22 C4 and C5 wells fall in the SD16-recoverable (5 wells) or beyond-recoverable (17 wells) bands. By contrast, none of the nine C1 Lake Edge wells is within the SD15b wet slack band: two lie in the SD15b-recoverable band, six in the SD16 dry slack band and one is beyond recoverable. Of the 88 wells in the classified network, 45 have mean summer minima (August--September, below the DEM ground surface) at or deeper than 0.98 m --- the SD16 community-mean level --- of which 25 are at or deeper than the SD16 recovery limit of 1.20 m.
+-   It comes from the group equations of Section 3.6.3. Each of the 66 reference wells uses its own SSM coefficients. The 22 extended wells use their cluster\'s, assigned by Pearson affinity (Section 3.3).
+-   It is given in mm, or as a multiplier, m_P = P_flood / Σ P_clim. Σ P_clim is the long-term mean rainfall over the group\'s recharge horizon: **400 mm for C1 (October--January), 461 mm for every other group (October--February).**
+-   m_P = 1.0 means an average winter is enough. Above 1.0, the well needs a wetter-than-average winter.
+-   The maps are Figures 41--44.
 
-The P_flood map (Figure 51) quantifies the rainfall demand implied by these summer minima and reveals a progressive, cluster-ordered closure of the operational window (Table 33). Under Model B, 84 of the 87 wells in the classified network require winter rainfall above their climatological mean to reach the slack floor (CEH14 is left out: its implied drainage base lies above ground). The three that do not are lake-edge wells, CEH6 (m_P = 0.92), CEH25 (0.96) and CEH27 (0.98), which flood in an average winter. Under mildly wet winters ****(1.0 ≤ m_P \< 1.5), 57 wells (68%)**** become reachable; ****a further 24 (28%) require wet winters of varying rarity (1.5 ≤ m_P \< 2.5). The remaining 6 wells (7%) have m_P ≥ 2.5 --- they require at least 2.5 times the climatological mean winter rainfall, a total well beyond the wettest winter in the \~95-year RAF Valley record. For these wells the slack floor is not reachable under any winter rainfall yet observed: the wettest October--February on record (701 mm, in 1959/60, 1.52× the climatological mean over the same months) delivers only 61% of the m_P = 2.5 demand.****
+**Summer minima (Figure 41): the forested groups sit deepest.** Each well is placed in a band by its mean summer minimum below its own ground (Section 3.6.5). The bands are the Curreli et al. (2013) community-mean depths and the two scrape-recovery limits (Section 2):
+
+-   SD15b wet slack: shallower than 0.61 m;
+-   SD15b-recoverable: 0.61--0.75 m;
+-   SD16 dry slack: 0.75--0.98 m;
+-   SD16-recoverable: 0.98--1.20 m;
+-   beyond recoverable: deeper than 1.20 m.
+
+**What the map shows:**
+
+-   **The forested groups (C4 and C3f)** are the deepest, all below 0.98 m. Of their 22 wells, 5 are SD16-recoverable and 17 are beyond recoverable.
+-   **C1 Lake Edge:** no well is in the SD15b wet-slack band; most are SD16 dry slack (Table 34).
+-   **Across the map:** of its 85 wells, 45 have a mean summer minimum (August--September) at or deeper than the SD16 level of 0.98 m; 25 of them are at or deeper than the SD16 recovery limit of 1.20 m.
+-   Table 34 gives every group, band by band.
+
+  ---------------------------- ------- ----------------- ------------------- ---------------- ------------------ --------------------
+  Group                        Wells   SD15b wet slack   SD15b-recoverable   SD16 dry slack   SD16-recoverable   Beyond recoverable
+  C1 Lake Edge                 8       0                 2                   6                0                  0
+  C2 Dune                      31      0                 1                   20               8                  2
+  C3o (Western Dune, open)     24      1                 2                   8                7                  6
+  C4 Main Forest               13      0                 0                   0                2                  11
+  C3f (Western Dune, forest)   9       0                 0                   0                3                  6
+  All mapped wells             85      1                 5                   34               20                 25
+  ---------------------------- ------- ----------------- ------------------- ---------------- ------------------ --------------------
+
+**Table : **Wells by the band of their mean summer minimum (August--September), by group, over every well on the summer-minimum map (Figure 41). Bands are depths below the DEM-corrected ground surface: SD15b wet slack shallower than 0.61 m; SD15b-recoverable 0.61--0.75 m; SD16 dry slack 0.75--0.98 m; SD16-recoverable 0.98--1.20 m; beyond recoverable deeper than 1.20 m. (Source: 11b_07_summer_bands_by_group.csv).
+
+**P_flood (Figure 42): almost every well needs a wetter-than-average winter.** Table 35 gives the group summary.
+
+-   **82 of the 84 mapped wells** need more than their climatological mean winter rainfall. CEH14 is left out of the map: its implied drainage base lies above ground.
+-   **The two that do not** are both at the lake edge: CEH6 (m_P = 0.94) and CEH25 (0.98). An average winter floods them.
+-   **Achievable, m_P \< 1.5:** 57 wells (68%), the two above among them.
+-   **Marginal, 1.5 ≤ m_P \< 2.5:** 21 wells (25%). They need a wet winter, of varying rarity.
+-   **Unreachable, m_P ≥ 2.5:** 6 wells (7%). No winter on record comes close. The wettest October--February in the \~95-year RAF Valley record (701 mm, in 1959/60, 1.52× the mean for those months) delivers only 61% of the m_P = 2.5 demand.
+-   The window closes group by group: the median m_P rises from C1 to C3f (Table 35).
 
   ---------------------------- ---- ------------ ------- ------
   C1 Lake Edge                 7    375--448     407     1.02
@@ -1244,40 +1339,75 @@ The P_flood map (Figure 51) quantifies the rainfall demand implied by these summ
 
 **Table :** Per-cluster P_flood summary across the 88-well classified network. m_P = P_flood / Σ P_clim; values above 1.0 indicate rainfall above the climatological mean is required. (Source: 11b_06_pflood_cluster_summary.csv; m_P is the cluster median).
 
-The winter maximum depth map (Figure 43) shows that Eastern Block wells achieve the shallowest winter maxima. Western Residual and Forest wells rarely approach the ground surface (0 m), let alone the SD15b community-mean winter level of +0.21 m. Against the handbook\'s SD15b winter level (+0.09 m; Denning et al., 2024) six wells meet it on this basis (CEH6, CEH24, CEH25, CEH27, D15 and T41a), against none at +0.21 m, and four more (NW2, NW11, CEH4 and CEH40) meet its SD16 winter level of −0.34 m. The flooding frequency map (Figure 44) summarizes the record as a frequency: C1 wells show the highest flooding frequency across the monitoring period; C3 wells flood less often than C1 and C2; C4 and C5 Forest wells show essentially zero, with the water table failing to reach the ground surface in any monitored year.
+**Winter maxima (Figure 43): only the lake edge comes near the surface.**
+
+-   C1 and C2 wells reach the shallowest winter maxima. C3o and the forested groups rarely approach the ground surface, let alone the SD15b community-mean winter level of +0.21 m.
+-   Against the handbook\'s SD15b winter level (+0.09 m; Denning et al., 2024), on the DEM-corrected depths of the full map, six wells meet it: CEH6, CEH24, CEH25, CEH27, D15 and T41a. None meets +0.21 m.
+-   Four more (NW2, NW11, CEH4 and CEH40) meet the handbook\'s SD16 winter level of −0.34 m.
+
+**Flooding frequency (Figure 44; Table 36): the lake edge floods most years; the forested groups almost never.** Counted over wells with at least five winters, a well floods when its winter maximum reaches the ground surface.
+
+-   **C1:** all 8 wells have flooded, and 7 flood in at least half their winters.
+-   **C2:** 19 of 31 flood in at least half their winters.
+-   **C3o** floods less often than C1 and C2: 3 of 23 in at least half their winters.
+-   **C4 and C3f:** no well floods in even a quarter of its winters. A few have reached the surface at least once (6 of 13 at C4, 2 of 9 at C3f).
+
+  ---------------------------- ---- ---- ---- ----
+  C1 Lake Edge                 8    8    7    7
+  C2 Dune                      31   24   22   19
+  C3o (Western Dune, open)     23   17   12   3
+  C4 Main Forest               13   6    0    0
+  C3f (Western Dune, forest)   9    2    0    0
+  ---------------------------- ---- ---- ---- ----
+
+**Table : **Winter flooding frequency by group: wells whose winter maximum reached or exceeded the ground surface in any monitored winter, and in at least 25% and 50% of them. Wells with at least five winters of record (Figure 44). (Source: 11b_report_numbers.csv, flood_freq rows).
 
 ![](Pictures/10000001000007C3000006212DCF2EB3.png){width="6.2217in" height="5.5344in"}**Figure : **Spatial distribution of mean annual summer minimum (August--September) water table depth below ground across the full dipwell network (66 reference wells and 22 extended wells), Newborough Warren 2005--2026. Depth is expressed as metres below the LiDAR ground surface (DEM_Ground_Elev − mean maOD), with positive values indicating the water table lies below the surface. The continuous piecewise-linear (Delaunay) surface is masked across dune ridges (cells where the DEM raster exceeds the interpolated well surface by more than 1 m). Zone boundaries are the SD15b and SD16 community-mean levels of Curreli et al. (2013) and the recovery limits set from them: SD15b wet slack (0.61 m); SD15b recovery limit (0.75 m); SD16 dry slack (0.98 m); SD16 recovery limit (1.20 m). Recovery limits are indicative, a planning assumption of about 0.14 m (one scrape) and 0.22 m (a deeper scrape) of water-table benefit; the measured benefit at CEH36 is +0.128 m (Section 4.5); deeper scraping or repeat interventions may achieve greater uplift. Wells CEH18 and CEH21 use their full record, with DEM corrections of −0.50 m and −0.70 m respectively to account for material removed during scraping. Well symbols are coloured by cluster; circles indicate reference wells, diamonds indicate extended network wells. (LiDAR data: © NRW & OS; see Section 11 for full attribution.) A well\'s class is its depth below its own ground; it indicates a community only where the well stands on the slack floor. A ridge-masked variant of this surface is available in the Newborough Warren Hydrogeological Modelling Suite scenario viewer (Hollingham, 2026). (Source: 11b_01_summer_minima_depth.png).
 
-On these bands the Eastern Block (C1 and C2) lies within the reach of current scraping practice, C3 Western Residual at its margin, and the two forest clusters (C4 and C5) beyond it (Section 5.8.1).
+On these bands, C1 and C2 lie within reach of current scraping practice, C3o at its margin, and the forested groups (C4 and C3f) beyond it (Section 5.8.1).
 
 **
 
-![**Figure :** Spatial distribution of P_flood --- the minimum cumulative winter rainfall (mm) required to raise the water table from its observed mean summer minimum to the local slack floor (h_target = 0 m) --- across the 88-well classified network, Newborough Warren. P_flood is computed at each well using per-well SSM coefficients where available (66 reference wells) or cluster-level centroid coefficients assigned via Pearson affinity (22 extended wells), applying the iterated closed-form threshold equation of Section 3.6.3 to that well\'s observed mean summer minimum. The piecewise-linear (Delaunay) surface is masked across dune ridges. Dashed reference lines on the colourbar indicate the cluster-specific climatological rainfall totals: 400 mm for C1/C2 (Oct--Jan, blue) and 461 mm for C3--C5 (Oct--Feb, red). Wells whose P_flood falls below their cluster\'s reference line are reachable under average winter rainfall. (LiDAR data: © NRW & OS; see Section 11 for full attribution.) (Source: 11b_03_pflood.png).](Pictures/100000010000072A0000062462D5BA7B.png "fig:"){width="6.2217in" height="5.3327in"}****
+![**Figure :** Spatial distribution of P_flood --- the minimum cumulative winter rainfall (mm) required to raise the water table from its observed mean summer minimum to the local slack floor (h_target = 0 m) --- across the 88-well classified network, Newborough Warren. P_flood is computed at each well using per-well SSM coefficients where available (66 reference wells) or cluster-level centroid coefficients assigned via Pearson affinity (22 extended wells), applying the iterated closed-form threshold equation of Section 3.6.3 to that well\'s observed mean summer minimum. The piecewise-linear (Delaunay) surface is masked across dune ridges. Dashed reference lines on the colourbar indicate the cluster-specific climatological rainfall totals: 400 mm for C1 (October--January, blue) and 461 mm for the other groups (October--February, red). Wells whose P_flood falls below their cluster\'s reference line are reachable under average winter rainfall. (LiDAR data: © NRW & OS; see Section 11 for full attribution.) (Source: 11b_03_pflood.png).](Pictures/100000010000072A0000062462D5BA7B.png "fig:"){width="6.2217in" height="5.3327in"}****
 
 **** ****
 
-![](Pictures/10000001000006EC000006239493EF06.png){width="6.2217in" height="5.0331in"}**Figure :** Spatial distribution of mean annual winter maximum water table depth below ground across the full dipwell network (66 reference wells and 22 extended wells), Newborough Warren 2005--2026. Winter maximum is defined as the highest monthly maOD value in October--March of each hydrological year (October start); the mean is taken across all years with at least three October--March readings. Depth is expressed using the same DEM-referenced convention as Figure 41. The piecewise-linear (Delaunay) surface is masked across dune ridges. Contours mark the Curreli et al. (2013) community-mean winter levels: 0.21 m above ground (the SD15b wet slack winter level, the community-mean winter maximum); 0 m (the ground surface); 0.25 m below ground (the SD16 dry slack winter level). No well reaches the SD15b level. A well\'s class is its depth below its own ground; it indicates a community only where the well stands on the slack floor. The spatial contrast between the C1 Lake Edge --- where winter maxima frequently reach or approach the surface --- and the C3 Western Residual, C4 Main Forest and C5 Coastal Forest, where winter maxima rarely approach 0 m, reflects the contrasting aquifer storage architectures identified in Section 4.2. (LiDAR data: © NRW & OS; see Section 11 for full attribution.) (Source: 11b_02_winter_maxima_depth.png).
+![](Pictures/10000001000006EC000006239493EF06.png){width="6.2217in" height="5.0331in"}**Figure :** Spatial distribution of mean annual winter maximum water table depth below ground across the full dipwell network (66 reference wells and 22 extended wells), Newborough Warren 2005--2026. Winter maximum is defined as the highest monthly maOD value in October--March of each hydrological year (October start); the mean is taken across all years with at least three October--March readings. Depth is expressed using the same DEM-referenced convention as Figure 41. The piecewise-linear (Delaunay) surface is masked across dune ridges. Contours mark the Curreli et al. (2013) community-mean winter levels: 0.21 m above ground (the SD15b wet slack winter level, the community-mean winter maximum); 0 m (the ground surface); 0.25 m below ground (the SD16 dry slack winter level). No well reaches the SD15b level. A well\'s class is its depth below its own ground; it indicates a community only where the well stands on the slack floor. The spatial contrast between the C1 Lake Edge --- where winter maxima frequently reach or approach the surface --- and C3o, C4 Main Forest and C3f, where winter maxima rarely approach 0 m, reflects the contrasting aquifer storage architectures identified in Section 4.2. (LiDAR data: © NRW & OS; see Section 11 for full attribution.) (Source: 11b_02_winter_maxima_depth.png).
 
-![**Figure :** Winter flooding frequency across the full dipwell network (66 reference wells and 22 extended wells), Newborough Warren 2005--2026, expressed as the percentage of monitored hydrological years in which the winter maximum water table reached or exceeded the local ground surface (DEM ground elevation used as ground surface proxy at each dipwell location). Only wells with at least five years of winter data are included. The piecewise-linear (Delaunay) surface is masked across dune ridges. Contours mark the 25% and 50% frequency thresholds. The C1 Lake Edge shows the highest flooding frequency, consistent with the flashy, fill-and-spill dynamics of the shallow till substrate. C3 Western Residual wells flood less often than C1 and C2, and C4 and C5 Forest wells record essentially zero --- the water table fails to reach the ground surface in any monitored year. (LiDAR data: © NRW & OS; see Section 11 for full attribution.) (Source: 11b_04_flood_frequency.png).](Pictures/1000000100000762000006238807383A.png "fig:"){width="6.2217in" height="5.5504in"}
+![**Figure :** Winter flooding frequency across the full dipwell network (66 reference wells and 22 extended wells), Newborough Warren 2005--2026, expressed as the percentage of monitored hydrological years in which the winter maximum water table reached or exceeded the local ground surface (DEM ground elevation used as ground surface proxy at each dipwell location). Only wells with at least five years of winter data are included. The piecewise-linear (Delaunay) surface is masked across dune ridges. Contours mark the 25% and 50% frequency thresholds. The C1 Lake Edge shows the highest flooding frequency, consistent with the flashy, fill-and-spill dynamics of the shallow till substrate. C3o wells flood less often than C1 and C2, and no C4 or C3f well floods in as many as a quarter of its winters. (LiDAR data: © NRW & OS; see Section 11 for full attribution.) (Source: 11b_04_flood_frequency.png).](Pictures/1000000100000762000006238807383A.png "fig:"){width="6.2217in" height="5.5504in"}
 
 ### []{#anchor-30}Critical Rainfall Threshold Equations (P_flood)
 
-The structural difference between clusters is immediately apparent from the threshold equations (Table 34; Section 3.6.3). The coefficients from Table 4, together with the cluster-specific recharge horizons from October to each cluster\'s historical peak month (four months for C1 and C2, five months for C3, C4 and C5) and the long-term monthly RAF Valley rainfall and PET climatology, propagate through the iterated closed form of Section 3.6.3 to produce a linear relationship between observed summer-minimum depth and required winter rainfall. The C4 recharge horizon endpoint is marginal --- the cluster\'s historical mean peak falls between February and March depending on the treatment of partial monitoring years --- and the shorter February horizon is adopted as the conservative choice; the C1, C2, C3 and C5 horizons are unambiguous.
+**Each group\'s P_flood is a straight line in summer depth: P_flood = A · d_w + B** (Table 37; Section 3.6.3).
 
-The iterated derivation reduces to the form P_flood = A · d_w + B for each cluster, where d_w is the observed summer-minimum depth below ground (m, positive) and P_flood is the cumulative winter rainfall required over the cluster\'s recharge horizon (mm). The slope A represents the marginal rainfall demand per additional metre of summer drawdown, and the intercept B represents the rainfall demand required even for a well already at the surface --- non-zero because accumulated winter PET continues to draw down the water table through the recharge season. Both terms express the cluster gradient directly: A rises from 79 mm per metre at C1 through 161 (C2) and 249 (C3) to 338 (C5) and 391 (C4), and B ranges from 266 mm (C4) to 526 mm (C5).
+-   d_w is the well\'s mean summer minimum, in metres below ground (entered as a positive number).
+-   **A** is the extra rainfall needed per extra metre of summer drawdown.
+-   **B** is the rainfall needed even by a well already at the surface. It is not zero, because winter PET keeps drawing the water table down through the recharge season.
 
-As a worked example, at a typical C3 well with a mean summer minimum of 1.0 m below ground, P_flood = 248.59 × 1.0 + 396.62 = 645.2 mm of cumulative winter rainfall over the October--February recharge horizon, corresponding to a rainfall multiplier m_P = 606/461 = 1.40 times the long-term climatological total. The same depth at a C2 well produces P_flood = 161.02 × 1.0 + 412.33 = 573.3 mm (m_P = 573/461 = 1.24), a 72 mm difference that comes mostly from the slope A (204 mm per metre at C3 against 168 at C2); the intercepts B are close (403 and 393 mm). Both wells lie within the mildly wet band (1.0 ≤ m_P \< 1.5); the C3 well needs more rainfall, accumulated over a longer recharge horizon.
+**How the line is built.** The Table 5 coefficients are carried through the iterated closed form of Section 3.6.3, with the group\'s recharge horizon (October to its historical peak month: four months for C1, five for every other group) and the long-term monthly RAF Valley rainfall and PET. C4\'s horizon end is marginal: its historical mean peak falls between February and March, depending on how partial monitoring years are treated. The shorter, February, horizon is used, as the conservative choice. The other groups\' horizons are unambiguous.
+
+**The gradient across groups is in both terms.**
+
+-   A rises from 79 mm per metre at C1, through 161 (C2) and 249 (C3o), to 338 (C3f) and 391 (C4).
+-   B runs from 266 mm (C4) to 526 mm (C3f).
+
+**Worked example: a well 1.0 m below ground in summer.**
+
+-   **C3o:** P_flood = 248.59 × 1.0 + 396.62 = 645.2 mm over October--February; m_P = 645/461 = 1.40.
+-   **C2:** P_flood = 161.02 × 1.0 + 412.33 = 573.3 mm; m_P = 573/461 = 1.24.
+-   The C3o well needs 72 mm more. **All of the difference is in the slope A** (249 against 161 mm per metre); C2\'s intercept is in fact the higher (412 against 397 mm).
+-   Both wells are achievable (m_P \< 1.5), over the same five-month horizon.
 
   --------- ---------------------------- ----------------- ----------------------- ---------------
   Cluster   Label                        Horizon           P_flood equation (mm)   Σ P_clim (mm)
   C1        Lake Edge                    Oct--Jan (4 mo)   78.76·d_w + 351.30      400
   C2        Dune                         Oct--Feb (5 mo)   161.02·d_w + 412.33     461
-  C3        C3o (Western Dune, open)     Oct--Feb (5 mo)   248.59·d_w + 396.62     461
+  C3o       C3o (Western Dune, open)     Oct--Feb (5 mo)   248.59·d_w + 396.62     461
   C4        Main Forest                  Oct--Feb (5 mo)   391.14·d_w + 266.21     461
-  C5        C3f (Western Dune, forest)   Oct--Feb (5 mo)   337.92·d_w + 525.53     461
+  C3f       C3f (Western Dune, forest)   Oct--Feb (5 mo)   337.92·d_w + 525.53     461
   --------- ---------------------------- ----------------- ----------------------- ---------------
 
-**Table : **Cluster-specific linear forms derived from the iterated closed-form P_flood solution of Section 3.6.3, reduced by substituting fitted SSM coefficients (β₁, β₂, β₃), cluster recharge horizons (n = 4 for C1/C2, 5 for C3/C4/C5), and RAF Valley long-term monthly rainfall and PET climatology (2005--2026). Input variable d_w is the observed mean summer minimum water table depth below ground in metres, entered as a positive number (e.g. d_w = 1.26 for a water table 1.26 m below the surface). Output P_flood is the cumulative rainfall (mm) required over the cluster\'s recharge horizon (October to the historical mean peak month) to raise the water table to the slack floor (h_target = 0 m), assuming monthly rainfall scales uniformly by a multiplier m_P and monthly PET follows climatological means. The rainfall multiplier is m_P = P_flood / Σ P̄ᵢ; values above 1.0 indicate rainfall above the climatological mean is required. (Source: 11_forecast_pflood_summary.csv).
+**Table : **Cluster-specific linear forms derived from the iterated closed-form P_flood solution of Section 3.6.3, reduced by substituting fitted SSM coefficients (β₁, β₂, β₃), cluster recharge horizons (n = 4 for C1, 5 for the other groups), and RAF Valley long-term monthly rainfall and PET climatology (2005--2026). Input variable d_w is the observed mean summer minimum water table depth below ground in metres, entered as a positive number (e.g. d_w = 1.26 for a water table 1.26 m below the surface). Output P_flood is the cumulative rainfall (mm) required over the cluster\'s recharge horizon (October to the historical mean peak month) to raise the water table to the slack floor (h_target = 0 m), assuming monthly rainfall scales uniformly by a multiplier m_P and monthly PET follows climatological means. The rainfall multiplier is m_P = P_flood / Σ P̄ᵢ; values above 1.0 indicate rainfall above the climatological mean is required. (Source: 11_forecast_pflood_summary.csv).
 
 ## []{#anchor-31}**Climate Trajectory**
 
@@ -1303,9 +1433,9 @@ The observed winter flooding record shows a strong spatial contrast between stru
 
 The cluster-level summer-minimum trajectories examined in Sections 4.8.1--4.8.2 describe stress events --- single annual values capturing the deepest water-table excursion of each year. A vegetation community\'s response is not driven by stress events alone; it integrates the long-term baseline water level over which it grows. The 5-year mean spring water level (MSL5), as defined in Section 3.7.5 and implemented per van Willegen et al. (2025), is the metric that captures this baseline. It is the rolling 5-year mean of the cluster-mean March--May water table, taken at the end of each hydrological year. Where the summer-minimum metric is sensitive to single dry years, MSL5 is sensitive to sustained hydrological state --- the regime within which dune-slack vegetation establishes and persists.
 
-The cluster MSL5 trajectories for window-ends 2014--2025 are shown in Figure 45(a). Figure 45(b) shows, over the same window-ends, the cluster four-year mean annual minimum water level, the summer-trough counterpart of MSL5 and the quantity on which Curreli et al. (2013) reported their slack communities (Section 5.8.2), and Table 35 gives both at window-end 2025.
+The cluster MSL5 trajectories for window-ends 2014--2025 are shown in Figure 45(a). Figure 45(b) shows, over the same window-ends, the cluster four-year mean annual minimum water level, the summer-trough counterpart of MSL5 and the quantity on which Curreli et al. (2013) reported their slack communities (Section 5.8.2), and Table 38 gives both at window-end 2025.
 
-On the four-year mean annual minimum the open-dune clusters stand above the forest clusters at every window-end from 2014 to 2025, as on the annual summer minimum (Table 35): C1 Lake Edge between −0.81 and −0.90 m, C2 Dune between −0.97 and −1.07 m, C3 Western Residual (−1.14 to −1.30 m), C4 Main Forest (−1.51 to −1.88 m) and C5 Coastal Forest (−1.64 to −1.89 m). Both metrics describe the trough of the year.
+On the four-year mean annual minimum the open-dune clusters stand above the forest clusters at every window-end from 2014 to 2025, as on the annual summer minimum (Table 38): C1 Lake Edge between −0.81 and −0.90 m, C2 Dune between −0.97 and −1.07 m, C3 Western Residual (−1.14 to −1.30 m), C4 Main Forest (−1.51 to −1.88 m) and C5 Coastal Forest (−1.64 to −1.89 m). Both metrics describe the trough of the year.
 
 Where the slack floor is surveyed the record can be read against the communities directly. Van Willegen et al.\'s quadrats lie on the slack floor beside their piezometers, and each quadrat\'s ground is known from its datum offset (Supplementary Table S7.2), so each quadrat\'s four-year mean annual minimum can be placed on its own ground. Over Curreli et al.\'s own window (window-end 2010), 11 of the 64 quadrats at 12 piezometers lay above the SD15b community mean, 42 between SD15b and SD16 and 11 below SD16. At window-end 2025 none of the 72 quadrats at 16 piezometers lies above SD15b, 48 lie between the two and 24 below SD16.
 
@@ -1347,7 +1477,7 @@ The headline reading of Figure 45 is therefore twofold. MSL5 orders the clusters
 
 MSL5 (Section 4.8.3; defined Section 3.7.5) follows van Willegen et al. (2025), who identified it as the strongest single hydrological correlate of dune-slack vegetation moisture at Newborough. Van Willegen et al.\'s published per-quadrat spring levels are this network\'s own readings re-referenced to each quadrat\'s ground surface, so recomputing them from the pipeline checks that the processing matches theirs; it is not an independent validation. After one constant offset per quadrat the two agree to within millimetres (Supplementary Table S7.2). The offsets span several decimetres, so a level in this report cannot be compared with one referenced to quadrat ground without applying that quadrat\'s offset. Between wells, MSL5 predicts mean Ellenberg-F --- the moisture indicator value (wetness scale 1--12; Hill et al., 1999) --- strongly (r = +0.83, n = 18). These wells lie in the lake-edge, open-dune and western-residual clusters, van Willegen having placed no quadrats in the forest interior.
 
-The state-space coefficients afford a structurally derived estimate of the same wetness. Setting the mean monthly change to zero in the fitted model (Section 3.4) and inverting the head-dependent drainage term yields an equilibrium water-table level, h_eq = (β₁P̄ − β₂PET̄ + α_B)/β₃ − z₀ (z₀ = 3.7 m), from each well\'s coefficients and the long-term annual-mean climate. Tested directly against Ellenberg-F this equilibrium index performs as well as observed MSL5: the two are statistically indistinguishable as vegetation predictors (Figure 48; Table 36), their correlation confidence intervals overlapping almost entirely and a Williams test for the difference between the two dependent correlations returning p = 0.70. The equivalence holds not only in aggregate but well by well: binned by prediction accuracy, the two metrics are broadly comparable across match bands, the equilibrium index placing marginally more wells in the closest band but also more in the poorest (Table 37). That coefficients calibrated purely on month-to-month dynamics predict vegetation moisture as well as the direct spring-level metric is the result; eighteen wells give limited statistical power, so this is equivalence within the data rather than proven identity. Because the equilibrium index is computed from the coefficients and climate alone, this comparison is independent of MSL5 --- each metric is regressed on Ellenberg-F separately, so the equivalence tests two independent predictors rather than restating the spring-level metric. No single state-space coefficient predicts Ellenberg-F nearly as well (best \|r\| = 0.53, versus 0.81 for the equilibrium index), the vegetation signal residing in the equilibrium level rather than any individual rate or storage term.
+The state-space coefficients afford a structurally derived estimate of the same wetness. Setting the mean monthly change to zero in the fitted model (Section 3.4) and inverting the head-dependent drainage term yields an equilibrium water-table level, h_eq = (β₁P̄ − β₂PET̄ + α_B)/β₃ − z₀ (z₀ = 3.7 m), from each well\'s coefficients and the long-term annual-mean climate. Tested directly against Ellenberg-F this equilibrium index performs as well as observed MSL5: the two are statistically indistinguishable as vegetation predictors (Figure 48; Table 39), their correlation confidence intervals overlapping almost entirely and a Williams test for the difference between the two dependent correlations returning p = 0.70. The equivalence holds not only in aggregate but well by well: binned by prediction accuracy, the two metrics are broadly comparable across match bands, the equilibrium index placing marginally more wells in the closest band but also more in the poorest (Table 40). That coefficients calibrated purely on month-to-month dynamics predict vegetation moisture as well as the direct spring-level metric is the result; eighteen wells give limited statistical power, so this is equivalence within the data rather than proven identity. Because the equilibrium index is computed from the coefficients and climate alone, this comparison is independent of MSL5 --- each metric is regressed on Ellenberg-F separately, so the equivalence tests two independent predictors rather than restating the spring-level metric. No single state-space coefficient predicts Ellenberg-F nearly as well (best \|r\| = 0.53, versus 0.81 for the equilibrium index), the vegetation signal residing in the equilibrium level rather than any individual rate or storage term.
 
 ![**Figure :** Between-well prediction of mean Ellenberg-F moisture by three water-table metrics, across the eighteen van Willegen et al. (2025) piezometers carrying a valid state-space fit. (a) Observed five-year mean spring water level (MSL5); (b) equilibrium wetness index on the annual-climate basis; (c) equilibrium wetness index on the spring-climate basis. Points are coloured by hydrogeological cluster (C1 lake-edge, C2 open-dune, C3 western-residual); the dashed line is the ordinary-least-squares fit, with Pearson r and sample size annotated on each panel. The annual-basis index (b, r = +0.81) predicts vegetation moisture almost as well as observed MSL5 (a, r = +0.83). Under Model B the spring basis does as well (c, r = +0.81). Ellenberg-F from van Willegen et al. (2024); per-well β from Script 03. Source: 26_ebf_prediction_scatter.png.](Pictures/10000001000007530000028329BE07AD.png "fig:"){width="6.2217in" height="2.1311in"}
 
@@ -1367,7 +1497,7 @@ The state-space coefficients afford a structurally derived estimate of the same 
   D --- poor        \> 0.50                              2              4
   ----------------- ------------------------------------ -------------- -------------
 
-**Table :** Ellenberg-F prediction accuracy by match band, MSL5 versus the equilibrium wetness index (n = 18 wells). Each band counts wells by the absolute prediction error \|predicted − observed\| in Ellenberg-F units. The two metrics distribute similarly across bands, corroborating the aggregate equivalence of Table 36. Source: 26_ebf_band_summary.csv.
+**Table :** Ellenberg-F prediction accuracy by match band, MSL5 versus the equilibrium wetness index (n = 18 wells). Each band counts wells by the absolute prediction error \|predicted − observed\| in Ellenberg-F units. The two metrics distribute similarly across bands, corroborating the aggregate equivalence of Table 39. Source: 26_ebf_band_summary.csv.
 
 Beyond predicting vegetation, the equilibrium index can be calibrated onto the MSL5 scale itself by ordinary least squares. Consistent with MSL5\'s own open-dune character (Section 4.8.3) and with the forest coefficients being the least constrained on the site (Section 4.9.2), this calibration is scoped to the open-dune network (clusters C1--C3, reference and extended wells): MSL5 = 0.309 + 0.962·EWI (n = 60, r = 0.95, RMSE = 93 mm). Every open-dune well is reconstructed within 247 mm, and the relationship carries beyond the vegetation-calibrated subset without loss of accuracy: a root-mean-square error of 92 mm across the 41 open-dune wells outside van Willegen\'s set, against 84 mm at the 19 wells of their seventeen stations (their T41 station is the four-well T41a--d transect, each of its quadrats read from its own well). The C4/C5 forest wells are predicted but held out of scope (n = 22, RMSE 124 mm): there the coefficients are least constrained and the estimate is too coarse to place a well against the SD15b / SD16 community-mean levels. Calibrated instead on the nine-year mean spring level of the Dune Managers Handbook (MSL9; Supplementary Material Note S11), the index gives MSL9 = 0.262 + 0.996·EWI (n = 56, r = 0.98, RMSE = 52 mm), a closer fit than MSL5 on the same 56 wells (r = 0.97, RMSE = 72 mm), while MSL9 predicts Ellenberg-F no better than MSL5 (r = +0.80 against +0.83, n = 18). MSL5 remains the calibration target, as van Willegen et al.'s metric. The full per-well reconstruction, with the out-of-scope forest wells flagged, is given in Table S7.1 of the Supplementary Material.
 
@@ -1455,7 +1585,7 @@ The model benchmarking diagnostic (Section 4.4; Figure 18) complements the half-
 
 The spatial coefficient atlas (Figure 54b--d) shows that the C4 and C5 forest wells span nearly the full site-wide range of β₂ values despite sharing the same Corsican pine canopy. To test whether this within-forest variation tracks topographic position (a proxy for the uncored substrate) or canopy differences, per-well SSM coefficients for the 14 forest-zone wells (9 in C4, 5 in C5) were regressed against elevation, distance from the ridge and easting (Section 3.4.4).
 
-Elevation is overwhelmingly the dominant spatial predictor (Table 38). The atmospheric draw coefficient β₂ shows the strongest relationship (r = 0.964, p \< 0.001; R² = 0.929; leave-one-out predicted R² = 0.880, the out-of-sample check for n = 14), with higher-elevation wells on the ridge returning systematically higher β₂ values. Adding distance from the ridge contributes virtually no additional explanatory power (R² = 0.934). The drainage coefficient β₃ shows a significant but weaker elevation dependence (r = −0.818, p \< 0.001; R² = 0.669), but under Model B distance from the ridge adds almost nothing (combined R² = 0.670): wells further from the ridge and at lower elevation drain faster. The recharge coefficient β₁ shows no significant relationship with elevation (r = 0.142, p = 0.627); Easting is the best single predictor (r = 0.479, p = 0.083) but explains only 24% of variance. This elevation--drainage relationship is visible directly in the drainage decay half-life map (Figure 55), where under Model B C4 wells reach t½ values of up to 51 months compared with 7--12 months at C5.
+Elevation is overwhelmingly the dominant spatial predictor (Table 41). The atmospheric draw coefficient β₂ shows the strongest relationship (r = 0.964, p \< 0.001; R² = 0.929; leave-one-out predicted R² = 0.880, the out-of-sample check for n = 14), with higher-elevation wells on the ridge returning systematically higher β₂ values. Adding distance from the ridge contributes virtually no additional explanatory power (R² = 0.934). The drainage coefficient β₃ shows a significant but weaker elevation dependence (r = −0.818, p \< 0.001; R² = 0.669), but under Model B distance from the ridge adds almost nothing (combined R² = 0.670): wells further from the ridge and at lower elevation drain faster. The recharge coefficient β₁ shows no significant relationship with elevation (r = 0.142, p = 0.627); Easting is the best single predictor (r = 0.479, p = 0.083) but explains only 24% of variance. This elevation--drainage relationship is visible directly in the drainage decay half-life map (Figure 55), where under Model B C4 wells reach t½ values of up to 51 months compared with 7--12 months at C5.
 
 C4 and C5 form two clearly distinct groups rather than a continuum. They separate almost entirely on the β₂ axis: C4 wells cluster at β₂ = 2.2--4.2 while C5 wells sit at β₂ = 1.1--1.9, with zero overlap. Mean elevations differ significantly (C4: 10.6 m, C5: 5.6 m; p \< 0.001), with a clean gap between 6.3 m and 8.6 m containing no wells (Source: 10c_forest_zone_cluster_summary.csv). This corresponds to the transition from the elevated ridge and plateau terrain to the low-lying coastal fringe. Both zones carry Corsican pine canopy; C4 sits on the flank of the bedrock ridge (which outcrops within the forest), C5 on the lower coastal sand (Section 5.6.1).
 
@@ -1522,7 +1652,7 @@ The coordinate replaces easting as the spatial variable for questions about coas
 
 The third candidate mechanism for the C5 anomaly --- progressive coastal boundary retreat --- can be tested quantitatively at network scale. A non-linear panel regression was fitted to the full 21-year monthly record (10,750 observations across 67 wells; FE wells, the scraped well CEH36, the BACI clearfell-zone wells and the bedrock-ridge well CEH12 excluded) to test whether the C5 anomaly is quantitatively consistent with coastal boundary retreat operating site-wide, against the cross-shore distance d of Section 4.10.1. The headline fit is the forest-free panel (the wells under canopy on the land-cover flag dropped; 61 wells, 9,905 observations), giving a Dupuit--Forchheimer steady-state strip-aquifer form. The headline coast-edge trend is quoted at the 150 m reference distance, which sits inside the observed range of well positions: −16.1 ± 3.5 mm yr⁻¹ (95 % CI −22.9 to −9.3, well basis). The fitted decay amplitude at the shoreline, δ₀ = −33.2 ± 5.4 mm yr⁻¹, is reported as a model parameter and not as the headline: no well sits at the shoreline, so d = 0 lies beyond the network and is the one distance at which the linear-capped and exponential forms disagree materially --- a spread of 46.1 mm yr⁻¹ there against 2.8 mm yr⁻¹ at 150 m. The two forms also imply inland reaches of 483 ± 31 m for the linear-capped strip and a decay length of 133 ± 26 m for the exponential, which the record does not separate firmly. No single well dominates: withholding CEH22, the nearest well to the shore at 147 m, moves δ₀ by 3.4 mm yr⁻¹, 1.1 times the next-largest shift (CEH3, 176 m); the largest shift in the 150 m rate is 2.0 mm yr⁻¹ (CEH3) (each well withheld in turn over the 61-well panel; 25_16_delta0_leave_one_out.csv). Uncertainties on the coastal gradient are quoted on the well basis: the standard error is estimated from those refits, because consecutive monthly readings within a well are not independent observations, and the fitted standard errors from the monthly rows remain in 25_01_panel_fit_parameters.csv as the nominal precision of the model and are not quoted as uncertainties. On that basis δ₀ is more than six standard errors from zero, and the leverage of CEH22 and CEH3 lies inside the error --- a property of a network with few wells inside 300 m rather than an instability of the fit. The fit gives an inland reach L_cg of about 500 m (± 31 m, well basis) beyond which the gradient effect vanishes, and a far-field asymptote c_far of 6.8 ± 0.7 mm yr⁻¹ (well basis), which is not a climate rate and is not quoted as one (Section 4.10.3). Model selection by AIC also favours the linear-with-cutoff form (ΔAIC = +6.3, exponential minus linear-capped), which is retained as the Dupuit--Forchheimer steady-state solution for a strip aquifer with a fixed inland reach. The fit is robust to forest-cover exclusion: it is itself the forest-free panel, and the full-network and C3-only fits shift no parameter beyond sampling uncertainty (Script 25; Figure 60).
 
-Applied to C5\'s four wells, each at its own distance from the shore, and averaged, the model predicts a gradient contribution of −17.1 mm yr⁻¹; all four lie within the fitted reach, so this equals the gradient at the cluster's mean distance. The decomposition is computed against a balanced observed basis --- the slope of the annual cross-well mean of the per-well summer minima, −32.0 mm yr⁻¹ --- rather than against the fixed-effects cluster slope of −29.1 mm yr⁻¹, because a mean taken over per-well fits reports the composition of record lengths as though it were a rate: within C5 the two wells with twenty years of record average −5.7 mm yr⁻¹ while the two ten- and eleven-year records average −25.3. On that basis the gradient accounts for about half of C5\'s decline (53 %), leaving −17.6 mm yr⁻¹ unexplained. The attribution is sensitive to which wells the cluster contains: before the current partition, when the extended well NW8B was assigned to C3 rather than C5, the same decomposition left −0.7 mm yr⁻¹ unexplained. The panel\'s climate term is +3.8 mm yr⁻¹, acting against the decline rather than adding to it, and the far-field offset is 6.8 mm yr⁻¹; the two are not separately identified and only their sum, +10.6 mm yr⁻¹, is recovered. ****This attribution should be read against the sampling base of the forest-free fit. The forest-free panel that anchors δ₀ and L_cg excludes most C4 and C5 wells; of the C5 wells, only three of the five reference wells and the extended well NW8B meet the per-well summer-minimum slope criterion that enters the cluster's coastal term. The observed decline it is set against is the balanced annual mean over the same four wells (Table 39), so the direction of the C5 result is clear --- C5 is the most coastal-affected cluster on this fit --- but the precise magnitude remains sensitive to which C5 wells enter the forest-free filter.**** The coastal term is evaluated at each well's own distance and averaged over the cluster, so a cluster that straddles the fitted inland reach L_cg carries the share of its wells inside it. C2 has no well inside the reach and carries no coastal term, and C1 has one (CEH11, 783 m) and carries 0.0 mm yr⁻¹. C3o\'s mean distance, 489 m, falls just beyond the 483 m reach, but 7 of its 13 wells lie inside it, and it carries −7.3 mm yr⁻¹: since 2010 the coastal term at C3o\'s wells is as large as the cluster\'s whole observed decline (150 % of its balanced decline; 140--161 % across delete-one-well refits of the headline gradient, which move δ₀ and L_cg together), but other terms of similar size offset it; C4\'s wells lie beyond the 483 m reach and it carries no coastal term (0 %); its balanced trend since 2010 is a rise of 21.9 mm yr⁻¹, resting on four wells of unequal record length, which the record does not resolve. The model leaves more than the whole of the observed decline unexplained at C1 and C2, about two-fifths of it at C3 (−8.2 mm yr⁻¹) and about half at C5 --- and what is left is not the same at each. Measured from 2010, the balanced observed trend less the modelled coastal gradient is −7.3 mm yr⁻¹ at C1 and +2.1 and +2.4 mm yr⁻¹ at C2 and C3o, across six, twenty-one and thirteen wells on different substrates and at different distances from the sea: a mean of −0.9 mm yr⁻¹. Outside the reach of the coastal gradient, only the lake-edge cluster still declines once the 2009--10 fall is excluded. The independent site-mean trend of Section 5.7.5 gives −13.0 mm yr⁻¹ over 2005--2025, a window that includes that fall. The decomposition does not resolve the residual\'s rate, because the clusters share the same year-to-year weather and their errors are therefore common-mode rather than independent, leaving −0.9 inside the ±28.5 mm yr⁻¹ minimum detectable rate. The mean is carried forward as the unexplained residual decline, applied uniformly by assumption, a central estimate rather than a climate rate (Section 5.7.5). ****The per-cluster decomposition is tabulated in Table 39 (and visualized in Figure 60) and itemizes each cluster\'s observed decline on the balanced basis, partitioned into the climate and far-field term, the coastal-retreat gradient contribution averaged over the cluster's wells at their own distances (not at the cluster\'s mean coast-proximity), and the unattributed residual.**** The weighing of this result against the other candidate mechanisms for the C5 anomaly is in Section 5.7.2.
+Applied to C5\'s four wells, each at its own distance from the shore, and averaged, the model predicts a gradient contribution of −17.1 mm yr⁻¹; all four lie within the fitted reach, so this equals the gradient at the cluster's mean distance. The decomposition is computed against a balanced observed basis --- the slope of the annual cross-well mean of the per-well summer minima, −32.0 mm yr⁻¹ --- rather than against the fixed-effects cluster slope of −29.1 mm yr⁻¹, because a mean taken over per-well fits reports the composition of record lengths as though it were a rate: within C5 the two wells with twenty years of record average −5.7 mm yr⁻¹ while the two ten- and eleven-year records average −25.3. On that basis the gradient accounts for about half of C5\'s decline (53 %), leaving −17.6 mm yr⁻¹ unexplained. The attribution is sensitive to which wells the cluster contains: before the current partition, when the extended well NW8B was assigned to C3 rather than C5, the same decomposition left −0.7 mm yr⁻¹ unexplained. The panel\'s climate term is +3.8 mm yr⁻¹, acting against the decline rather than adding to it, and the far-field offset is 6.8 mm yr⁻¹; the two are not separately identified and only their sum, +10.6 mm yr⁻¹, is recovered. ****This attribution should be read against the sampling base of the forest-free fit. The forest-free panel that anchors δ₀ and L_cg excludes most C4 and C5 wells; of the C5 wells, only three of the five reference wells and the extended well NW8B meet the per-well summer-minimum slope criterion that enters the cluster's coastal term. The observed decline it is set against is the balanced annual mean over the same four wells (Table 42), so the direction of the C5 result is clear --- C5 is the most coastal-affected cluster on this fit --- but the precise magnitude remains sensitive to which C5 wells enter the forest-free filter.**** The coastal term is evaluated at each well's own distance and averaged over the cluster, so a cluster that straddles the fitted inland reach L_cg carries the share of its wells inside it. C2 has no well inside the reach and carries no coastal term, and C1 has one (CEH11, 783 m) and carries 0.0 mm yr⁻¹. C3o\'s mean distance, 489 m, falls just beyond the 483 m reach, but 7 of its 13 wells lie inside it, and it carries −7.3 mm yr⁻¹: since 2010 the coastal term at C3o\'s wells is as large as the cluster\'s whole observed decline (150 % of its balanced decline; 140--161 % across delete-one-well refits of the headline gradient, which move δ₀ and L_cg together), but other terms of similar size offset it; C4\'s wells lie beyond the 483 m reach and it carries no coastal term (0 %); its balanced trend since 2010 is a rise of 21.9 mm yr⁻¹, resting on four wells of unequal record length, which the record does not resolve. The model leaves more than the whole of the observed decline unexplained at C1 and C2, about two-fifths of it at C3 (−8.2 mm yr⁻¹) and about half at C5 --- and what is left is not the same at each. Measured from 2010, the balanced observed trend less the modelled coastal gradient is −7.3 mm yr⁻¹ at C1 and +2.1 and +2.4 mm yr⁻¹ at C2 and C3o, across six, twenty-one and thirteen wells on different substrates and at different distances from the sea: a mean of −0.9 mm yr⁻¹. Outside the reach of the coastal gradient, only the lake-edge cluster still declines once the 2009--10 fall is excluded. The independent site-mean trend of Section 5.7.5 gives −13.0 mm yr⁻¹ over 2005--2025, a window that includes that fall. The decomposition does not resolve the residual\'s rate, because the clusters share the same year-to-year weather and their errors are therefore common-mode rather than independent, leaving −0.9 inside the ±28.5 mm yr⁻¹ minimum detectable rate. The mean is carried forward as the unexplained residual decline, applied uniformly by assumption, a central estimate rather than a climate rate (Section 5.7.5). ****The per-cluster decomposition is tabulated in Table 42 (and visualized in Figure 60) and itemizes each cluster\'s observed decline on the balanced basis, partitioned into the climate and far-field term, the coastal-retreat gradient contribution averaged over the cluster's wells at their own distances (not at the cluster\'s mean coast-proximity), and the unattributed residual.**** The weighing of this result against the other candidate mechanisms for the C5 anomaly is in Section 5.7.2.
 
   -------------------------- ---- -------- ------- -------- ------- --------
   C1 (Lake Edge)             6    1991 m   −7.27   +10.61   0.00    −17.88

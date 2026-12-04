@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Supplementary_Material_v1_81.odt — do not edit. source-sha256=d3636f8c84e116b0 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Supplementary_Material_v1_82.odt — do not edit. source-sha256=0aeb6a7da9218e98 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Supplementary Material
@@ -90,9 +90,9 @@ The scenario framework adopted in this study is a well-level equilibrium calcula
 
 The scenario head change for each well is computed directly from the fitted SSM equation as
 
-Δh = (β₁·P_eff,sc − β₂,sc·PET_sc − β₃·h̄\_disp) − (β₁·P_eff,0 − β₂·PET₀ − β₃·h̄\_disp)
+Δh = (β₁·P_eff,sc − β₂,sc·PET_sc − β₃ × mean h_disp) − (β₁·P_eff,0 − β₂·PET₀ − β₃ × mean h_disp)
 
-where the β₃·h̄\_disp term cancels algebraically between scenario and baseline expressions, so β₃ does not materially affect the computed Δh. Specific yield does not appear in the equation because the fitted β coefficients already embed the aquifer storage response through the SSM fit to observed head data; the per-well WTF-derived Sₐ values (Section 3.7.3) are retained as supplementary display information in the interactive viewer, not as a divisor on Δh. The framework is honest about what it is: a geometric aggregator of SSM responses across the cluster structure, not a physical model of groundwater flow.
+where the β₃ × mean h_disp term cancels algebraically between scenario and baseline expressions, so β₃ does not materially affect the computed Δh. Specific yield does not appear in the equation because the fitted β coefficients already embed the aquifer storage response through the SSM fit to observed head data; the per-well WTF-derived Sₐ values (Section 3.7.3) are retained as supplementary display information in the interactive viewer, not as a divisor on Δh. The framework is honest about what it is: a geometric aggregator of SSM responses across the cluster structure, not a physical model of groundwater flow.
 
 The per-well framework has two important structural features that shape the interpretation of its outputs. First, scenario parameter changes for canopy interception and β₂ apply only to the C4 and C5 Forest cluster wells, because that is where the relevant physical changes occur under forest management. The framework therefore necessarily produces a response confined to the C4/C5 zone and its immediate interpolated surroundings, with effectively no propagation into C1, C2, or wider C3 clusters. Second, climate scenario parameter changes (ΔP, ΔPET) apply to all reference wells simultaneously, so the resulting Δh field is spatially continuous and reflects the site-wide β coefficient structure. The contrast between forest management and climate scenarios in the spatial outputs is therefore a direct consequence of which wells are affected by which perturbations, not an artefact of the numerical method.
 
@@ -699,17 +699,17 @@ The SSM drainage term is β₃·(z₀ + h), where z₀ is the drainage datum (re
 
 ## S9.2 Construction
 
-From the committed cluster-centroid datum sweep (03_08_datum_sensitivity.csv; 0.5--8.0 m in 0.1 m steps), Script 03 computes, at each swept datum z₀ and cluster, the fitted drainage flux β₃(D)·(z₀ + h̄) and its share of modelled losses against the atmospheric draw β₂(D)·PET̄. Here h̄ is the mean end-of-previous-month water level over the aligned SSM frame --- the drainage term's own regressor --- and PET̄ the mean monthly PET over the same rows; both are datum-independent, so the datum dependence of the fluxes comes entirely from the fitted coefficients. The shallow-regime boundary is computed live from the sweep's own β₃ positivity and significance flags (1.5 m under the current record), not hardcoded. Every plotted value is traced in 03_12_partition_vs_datum.csv.
+From the committed cluster-centroid datum sweep (03_08_datum_sensitivity.csv; 0.5--8.0 m in 0.1 m steps), Script 03 computes, at each swept datum z₀ and cluster, the fitted drainage flux β₃(D) × (z₀ + mean h) and its share of modelled losses against the atmospheric draw β₂(D) × mean PET. Here mean h is the end-of-previous-month water level averaged over the aligned SSM frame --- the drainage term's own regressor --- and mean PET the monthly PET averaged over the same rows; both are datum-independent, so the datum dependence of the fluxes comes entirely from the fitted coefficients. The shallow-regime boundary is computed live from the sweep's own β₃ positivity and significance flags (1.5 m under the current record), not hardcoded. Every plotted value is traced in 03_12_partition_vs_datum.csv.
 
 ## S9.3 Reading
 
 In the shaded shallow regime the datum sits within the water-table fluctuation range: the drainage term reduces to mean-reversion of anomalies, β₃ estimates are unstable or negative, and almost no steady flux is attributed to drainage. Beyond the boundary --- the Darcy regime --- the term represents outflow above a fixed base: the fitted drainage flux plateaus and the drainage/AET partition stabilises, so the exact choice of datum is second-order. The canonical 3.7 m datum sits on this plateau. Two features corroborate the physical reading. C5 Coastal Forest converges with the open-dune C3 in the Darcy regime despite diverging strongly under shallow datums, consistent with the elevation-dominated coefficient structure of report Section 4.9.4: C5's drainage behaviour is set by its low-lying coastal position rather than its canopy. The unconstrained C4 remains the lone low outlier.
 
-Figure S9.1 (03_12_datum_regime.png). Datum-regime diagnostic: fitted drainage flux β₃·(z₀ + h̄) (top) and drainage share of modelled losses (bottom) against the reference datum, one line per cluster, with the shallow mean-reversion regime shaded and the canonical 3.7 m datum marked.
+Figure S9.1 (03_12_datum_regime.png). Datum-regime diagnostic: fitted drainage flux β₃ × (z₀ + mean h) (top) and drainage share of modelled losses (bottom) against the reference datum, one line per cluster, with the shallow mean-reversion regime shaded and the canonical 3.7 m datum marked.
 
 ## S9.4 Reproducibility
 
-Script 03 (v1.5.0); outputs 03_12_partition_vs_datum.csv and 03_12_datum_regime.png. The diagnostic is additive: all pre-existing Script 03 outputs reproduce byte-identically under the v1.5.0 edit. Shares evaluated at the 3.7 m datum reproduce the Table 9 partition of the main report to within about 0.1% (the h̄ window convention).
+Script 03 (v1.5.0); outputs 03_12_partition_vs_datum.csv and 03_12_datum_regime.png. The diagnostic is additive: all pre-existing Script 03 outputs reproduce byte-identically under the v1.5.0 edit. Shares evaluated at the 3.7 m datum reproduce the Table 9 partition of the main report to within about 0.1% (the window convention for mean h).
 
 # Supplementary Note S10: Reading the Network-Change Maps (Figures 73--76)
 

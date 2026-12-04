@@ -3828,3 +3828,4 @@ ceh30_DEM_Ground_Elev_dp1,outputs/01_locations.csv,ceh30 · DEM_Ground_Elev,1,,1
 ceh14_DEM_Ground_Elev_dp1,outputs/01_locations.csv,ceh14 · DEM_Ground_Elev,1,,1,,−,,J-16: report10 C5 removal (Martin 21:24),
 wmc3_DEM_Ground_Elev_dp1,outputs/01_locations.csv,wmc3 · DEM_Ground_Elev,1,,1,,−,,J-16: report10 C5 removal (Martin 21:24),
 nw11_DEM_Ground_Elev_dp1,outputs/01_locations.csv,nw11 · DEM_Ground_Elev,1,,1,,−,,J-16: report10 C5 removal (Martin 21:24),
+C5_Coastal_Forest_flux_fraction_of_deepest_dp2,outputs/03_state_space_model/03_18_datum_invariance.csv,"C3f (Western Dune, forest) · flux_fraction_of_deepest",1,,2,,−,,"J-16: four-cluster pass, report8 datum paragraph (was typed 0.89)",

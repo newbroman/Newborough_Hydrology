@@ -115,7 +115,7 @@ SCHEMA (one dict per table)
 """
 from __future__ import annotations
 
-__version__ = "1.34.0"  # 2026-12-04 (J-16; Martin Q2 "yes" and "Leave the names as they are (Western Dune); add the C3 row"): report9/Table14 and Table15 Block labels C1 Lake Edge … C3f (Western Dune, forest), plus the combined C3 row Western_Dune_all; report9/Table17 Cluster cell C3o/C3f for groups 3/5. Was "1.33.0"  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). report9/Table3 "AET = summer − winter".
+__version__ = "1.35.0"  # 2026-12-04 (J-16, §4.8 Q10/Q11): report9/TableTrendsByGroup (Script 14 summer + winter trends), report9/TableIndexPrecision (26_index_precision_by_cluster, reference scope). Was "1.34.0"  # 2026-12-04 (J-16; Martin Q2 "yes" and "Leave the names as they are (Western Dune); add the C3 row"): report9/Table14 and Table15 Block labels C1 Lake Edge … C3f (Western Dune, forest), plus the combined C3 row Western_Dune_all; report9/Table17 Cluster cell C3o/C3f for groups 3/5. Was "1.33.0"  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). report9/Table3 "AET = summer − winter".
 # 1.32.0  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). paper1/Table2 "Drain % / AET %", paper1/Table3 "AET", "I + AET".
 # 1.31.0  # Hollingham (2026) — 2026-12-03 (J-43, D-365 Note: actual ET is AET). report9/Table5 headers AET, Pᵢ + AET.
 # 1.30.0  # Hollingham (2026) — 2026-12-03 (J-43, D-365). report9/Table5 headers write interception as Pᵢ,
@@ -1128,6 +1128,48 @@ TABLES = [
             {"col": "Value", "fmt": "int"},
             {"fmt": "template", "template": "{h:.0f}",
              "params": {"h": {"source": "r", "param": "{Parameter}", "where": {"Well": "{Well}", "Era": "handbook"}}}},
+        ],
+    },
+    # ── 2026-12-04 (J-16; Martin, card review-2026-12-04-j16-s48: "Yes to Q10, Q11 and Q12") ──
+    {
+        "id": "report9/TableTrendsByGroup",
+        "doc": 9,
+        "table_name": "TableTrendsByGroup",
+        "caption": "Table C (§4.8.1) — summer-minimum and winter-maximum trends by group, full record and from 2011 (Script 14)",
+        "sources": {"s": "outputs/14_climate_projections/14_summer_trend_stats.csv",
+                    "w": "outputs/14_climate_projections/14_winter_trend_stats.csv"},
+        "rows": {"source": "s"},
+        "header": ["Group", "Summer (m yr⁻¹)", "p", "Summer from 2011", "p", "Winter (m yr⁻¹)", "p",
+                   "Winter from 2011", "p"],
+        "columns": [
+            {"col": "Cluster", "fmt": "map", "map": {"C1": "C1 Lake Edge", "C2": "C2 Dune", "C3": "C3o (Western Dune, open)", "C4": "C4 Main Forest", "C5": "C3f (Western Dune, forest)"}},
+            {"col": "Slope_m_per_yr", "fmt": "fixed", "dp": 4, "sign": True},
+            {"col": "p_value", "fmt": "pvalue", "dp": 3},
+            {"col": "Slope_m_per_yr_robust", "fmt": "fixed", "dp": 4, "sign": True},
+            {"col": "p_value_robust", "fmt": "pvalue", "dp": 2},
+            {"lookup": {"source": "w", "key": "Cluster", "col": "Slope_m_per_yr"}, "fmt": "fixed", "dp": 4, "sign": True},
+            {"lookup": {"source": "w", "key": "Cluster", "col": "p_value"}, "fmt": "pvalue", "dp": 3},
+            {"lookup": {"source": "w", "key": "Cluster", "col": "Slope_m_per_yr_robust"}, "fmt": "fixed", "dp": 4,
+             "sign": True},
+            {"lookup": {"source": "w", "key": "Cluster", "col": "p_value_robust"}, "fmt": "pvalue", "dp": 3},
+        ],
+    },
+    {
+        "id": "report9/TableIndexPrecision",
+        "doc": 9,
+        "table_name": "TableIndexPrecision",
+        "caption": "Table D (§4.8.4) — precision of MSL5 and the equilibrium wetness index by group, reference network (Script 26)",
+        "sources": {"t": "outputs/26_van_willegen_msl/26_index_precision_by_cluster.csv"},
+        "rows": {"source": "t", "filter": {"network_scope": "reference"}},
+        "header": ["Group", "Wells", "Interannual SD of spring level (mm)", "SE of a 5-year MSL5 (mm)",
+                   "SE of EWI from β₃ (mm)", "EWI SE / MSL5 SE"],
+        "columns": [
+            {"col": "cluster_label", "fmt": "text", "re": [r"^(C\d) \(([^,)]+)\)$", r"\1 \2"]},
+            {"col": "n_wells_with_springs", "fmt": "int"},
+            {"col": "spring_sd_mm_median", "fmt": "fixed", "dp": 0},
+            {"col": "msl5_window_se_mm_median", "fmt": "fixed", "dp": 0},
+            {"fmt": "template", "template": "{ewi_se_mm_beta3_median:,.0f}"},
+            {"col": "ewi_over_msl5_ratio_beta3", "fmt": "fixed", "dp": 1},
         ],
     },
     {

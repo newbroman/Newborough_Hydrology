@@ -45,7 +45,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.49.1"  # 2026-12-03 (J-48, D-350): 09b_02 also yields baci_db3, baci_db3_se and baci_db3_model_a, 25_10 composition_gap_mm_yr, and 03_05 beta_1_frac_positive, so the Methods Supplement quotes the uphill beta_3 shifts in units with their errors, never as percentages. Was "1.49.0"  # 2026-11-29 (numbers pass, Martin: "every number should be a field and traceable"). CONSTANT_SOURCES
+__version__ = "1.50.0"  # 2026-12-04 (J-16): value columns std_P_winter, std_h_min (11 winter transfer functions) and Slope_m_per_yr_robust (14 winter trends). Was "1.49.1"  # 2026-12-03 (J-48, D-350): 09b_02 also yields baci_db3, baci_db3_se and baci_db3_model_a, 25_10 composition_gap_mm_yr, and 03_05 beta_1_frac_positive, so the Methods Supplement quotes the uphill beta_3 shifts in units with their errors, never as percentages. Was "1.49.0"  # 2026-11-29 (numbers pass, Martin: "every number should be a field and traceable"). CONSTANT_SOURCES
 #   gains src/utils/document_register.py; a module-level dict, list or tuple of numbers in a constant source registers
 #   each member (NAME["k"][i], NAME[i]; dict(k=v) too) through ast, not a regex; and EXTRA_VALUE_TABLES gains the
 #   columns the wave-1 reading pass bound and nothing held (block "numbers pass 2026-11-29"). Was "1.48.0"  # 2026-11-27 (D-349 B2): 09d/09b columns Delta_storage_sustained_mm / _summer_mm (were Delta_vol_mm_per_month / _summer_). Was "1.47.0"  # Hollingham (2026) — 2026-11-25 (D-343, changelog 2026-11-25f). 14_summer_trend_stats robust_start and
@@ -829,7 +829,8 @@ EXTRA_VALUE_TABLES = [
     ("outputs/11_forecasting_thresholds/11_forecast_winter_transfer_functions.csv",
      "Block",
      ["a_P_winter", "a_h_min", "intercept", "R2", "n_hydrological_years",
-      "p_value_P_winter", "p_value_h_min", "p_value_intercept"]),
+      "p_value_P_winter", "p_value_h_min", "p_value_intercept",
+      "std_P_winter", "std_h_min"]),                  # 1.50.0: Script 11 1.9.0's weights (report9 SS4.7.2, J-16 Q6)
     ("outputs/11_forecasting_thresholds/11_forecast_pflood_summary.csv", "Cluster",
      ["alpha", "horizon_n_months", "h_0_m", "P_flood_mm", "lambda_multiplier",
       "slope_A", "intercept_B", "P_clim_mm"]),
@@ -1133,7 +1134,7 @@ EXTRA_VALUE_TABLES = [
     ('outputs/14_climate_projections/14_summer_trend_stats.csv', 'Cluster',
      ['Slope_m_per_yr_robust', 'p_value_robust', 'robust_start']),   # 1.47.0: Paper C §4.1/§5.5 quote the refit year (2011)
     ('outputs/14_climate_projections/14_winter_trend_stats.csv', 'Cluster',
-     ['p_value_robust']),
+     ['p_value_robust', 'Slope_m_per_yr_robust']),   # 1.50.0: report9 SS4.8.1 quotes C3f's from-2011 winter slope (J-16 D3)
     ('outputs/26_van_willegen_msl/26_curreli_min_cluster_threshold_summary.csv', ('window_years', 'cluster_label'),
      ['n_wells_current', 'n_windows']),
     ('outputs/26_van_willegen_msl/26_msl_5yr_per_cluster.csv', ('cluster_label', 'window_end_year'),

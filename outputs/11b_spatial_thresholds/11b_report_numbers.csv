@@ -15,7 +15,7 @@ pflood_example2_mm,C3,h_0 = 1 m,645.2144662462894,mm,P_flood for a C3 well with 
 pflood_example2_mP,C3,h_0 = 1 m,1.4006681887996277,,m_P = pflood_example2_mm / P_clim_total_mm for the same cluster (report9 SS4.7)
 pflood_example2_mm,C2,h_0 = 1 m,573.3457290704056,mm,P_flood for a C2 well with a mean summer minimum 1 m below ground: slope_A * h_0 + intercept_B (report9 SS4.7 worked example); source outputs/11_forecast_pflood_threshold_equations.csv
 pflood_example2_mP,C2,h_0 = 1 m,1.2446514545234988,,m_P = pflood_example2_mm / P_clim_total_mm for the same cluster (report9 SS4.7)
-pflood_example2_difference_mm,,h_0 = 1 m,71.86873717588378,mm,P_flood of C3 minus C2 at the same depth (report9 SS4.7: the difference sits in intercept_B)
+pflood_example2_difference_mm,,h_0 = 1 m,71.86873717588378,mm,P_flood of C3 minus C2 at the same depth (report9 SS4.7); its split between slope_A and intercept_B is in 11_forecast_pflood_summary.csv
 wettest_oct_feb_mm,,Oct-Feb (5 mo); hydrological year 1960,700.7999999999997,mm,"Wettest complete Oct-Feb (5 mo) rainfall total on record (RAF Valley, 01_climate.csv P_m), the longest cluster recharge horizon; seasons labelled by their closing year"
 wettest_oct_feb_over_climatology,,Oct-Feb (5 mo); hydrological year 1960,1.521336420774065,,"Wettest Oct-Feb (5 mo) total divided by that horizon's climatological total (P_clim_total_mm, cluster C2): the record season's m_P"
 wettest_oct_feb_pct_of_mP25_demand,,Oct-Feb (5 mo); hydrological year 1960,60.8534568309626,%,"Wettest Oct-Feb (5 mo) total as a percentage of the rainfall demand at m_P = MP_MARGINAL_MAX (MP_MARGINAL_MAX x P_clim_total_mm), the threshold of the unreachable class"
@@ -31,6 +31,37 @@ summer_min_zone_count,SD16 dry slack (SD15b_REC to SD16),Reference (n=66),27.0,w
 summer_min_zone_count,SD16 recoverable (SD16 to SD16_REC),Reference (n=66),15.0,wells,"mean Aug-Sep minimum, depth below the (DEM-corrected) ground surface; Script 11b summer-minimum map"
 summer_min_zone_count,beyond recovery (>= SD16_REC),Reference (n=66),19.0,wells,"mean Aug-Sep minimum, depth below the (DEM-corrected) ground surface; Script 11b summer-minimum map"
 summer_min_zone_count,deeper than SD16 (>= SD16),Reference (n=66),34.0,wells,"mean Aug-Sep minimum, depth below the (DEM-corrected) ground surface; Script 11b summer-minimum map"
+summer_min_n_wells,C1,,8.0,wells,"wells on the summer-minimum map (mean Aug-Sep minimum, DEM-corrected depth below ground), group C1 (Lake Edge)"
+summer_min_band_count,wet slack (< SD15b),C1,0.0,wells,"mean Aug-Sep minimum by band, group C1 (Lake Edge); Script 11b summer-minimum map"
+summer_min_band_count,SD15b recoverable (SD15b to SD15b_REC),C1,2.0,wells,"mean Aug-Sep minimum by band, group C1 (Lake Edge); Script 11b summer-minimum map"
+summer_min_band_count,SD16 dry slack (SD15b_REC to SD16),C1,6.0,wells,"mean Aug-Sep minimum by band, group C1 (Lake Edge); Script 11b summer-minimum map"
+summer_min_band_count,SD16 recoverable (SD16 to SD16_REC),C1,0.0,wells,"mean Aug-Sep minimum by band, group C1 (Lake Edge); Script 11b summer-minimum map"
+summer_min_band_count,beyond recovery (>= SD16_REC),C1,0.0,wells,"mean Aug-Sep minimum by band, group C1 (Lake Edge); Script 11b summer-minimum map"
+summer_min_n_wells,C2,,31.0,wells,"wells on the summer-minimum map (mean Aug-Sep minimum, DEM-corrected depth below ground), group C2 (Dune)"
+summer_min_band_count,wet slack (< SD15b),C2,0.0,wells,"mean Aug-Sep minimum by band, group C2 (Dune); Script 11b summer-minimum map"
+summer_min_band_count,SD15b recoverable (SD15b to SD15b_REC),C2,1.0,wells,"mean Aug-Sep minimum by band, group C2 (Dune); Script 11b summer-minimum map"
+summer_min_band_count,SD16 dry slack (SD15b_REC to SD16),C2,20.0,wells,"mean Aug-Sep minimum by band, group C2 (Dune); Script 11b summer-minimum map"
+summer_min_band_count,SD16 recoverable (SD16 to SD16_REC),C2,8.0,wells,"mean Aug-Sep minimum by band, group C2 (Dune); Script 11b summer-minimum map"
+summer_min_band_count,beyond recovery (>= SD16_REC),C2,2.0,wells,"mean Aug-Sep minimum by band, group C2 (Dune); Script 11b summer-minimum map"
+summer_min_n_wells,C3,,24.0,wells,"wells on the summer-minimum map (mean Aug-Sep minimum, DEM-corrected depth below ground), group C3o (Western Dune, open)"
+summer_min_band_count,wet slack (< SD15b),C3,1.0,wells,"mean Aug-Sep minimum by band, group C3o (Western Dune, open); Script 11b summer-minimum map"
+summer_min_band_count,SD15b recoverable (SD15b to SD15b_REC),C3,2.0,wells,"mean Aug-Sep minimum by band, group C3o (Western Dune, open); Script 11b summer-minimum map"
+summer_min_band_count,SD16 dry slack (SD15b_REC to SD16),C3,8.0,wells,"mean Aug-Sep minimum by band, group C3o (Western Dune, open); Script 11b summer-minimum map"
+summer_min_band_count,SD16 recoverable (SD16 to SD16_REC),C3,7.0,wells,"mean Aug-Sep minimum by band, group C3o (Western Dune, open); Script 11b summer-minimum map"
+summer_min_band_count,beyond recovery (>= SD16_REC),C3,6.0,wells,"mean Aug-Sep minimum by band, group C3o (Western Dune, open); Script 11b summer-minimum map"
+summer_min_n_wells,C4,,13.0,wells,"wells on the summer-minimum map (mean Aug-Sep minimum, DEM-corrected depth below ground), group C4 (Main Forest)"
+summer_min_band_count,wet slack (< SD15b),C4,0.0,wells,"mean Aug-Sep minimum by band, group C4 (Main Forest); Script 11b summer-minimum map"
+summer_min_band_count,SD15b recoverable (SD15b to SD15b_REC),C4,0.0,wells,"mean Aug-Sep minimum by band, group C4 (Main Forest); Script 11b summer-minimum map"
+summer_min_band_count,SD16 dry slack (SD15b_REC to SD16),C4,0.0,wells,"mean Aug-Sep minimum by band, group C4 (Main Forest); Script 11b summer-minimum map"
+summer_min_band_count,SD16 recoverable (SD16 to SD16_REC),C4,2.0,wells,"mean Aug-Sep minimum by band, group C4 (Main Forest); Script 11b summer-minimum map"
+summer_min_band_count,beyond recovery (>= SD16_REC),C4,11.0,wells,"mean Aug-Sep minimum by band, group C4 (Main Forest); Script 11b summer-minimum map"
+summer_min_n_wells,C5,,9.0,wells,"wells on the summer-minimum map (mean Aug-Sep minimum, DEM-corrected depth below ground), group C3f (Western Dune, forest)"
+summer_min_band_count,wet slack (< SD15b),C5,0.0,wells,"mean Aug-Sep minimum by band, group C3f (Western Dune, forest); Script 11b summer-minimum map"
+summer_min_band_count,SD15b recoverable (SD15b to SD15b_REC),C5,0.0,wells,"mean Aug-Sep minimum by band, group C3f (Western Dune, forest); Script 11b summer-minimum map"
+summer_min_band_count,SD16 dry slack (SD15b_REC to SD16),C5,0.0,wells,"mean Aug-Sep minimum by band, group C3f (Western Dune, forest); Script 11b summer-minimum map"
+summer_min_band_count,SD16 recoverable (SD16 to SD16_REC),C5,3.0,wells,"mean Aug-Sep minimum by band, group C3f (Western Dune, forest); Script 11b summer-minimum map"
+summer_min_band_count,beyond recovery (>= SD16_REC),C5,6.0,wells,"mean Aug-Sep minimum by band, group C3f (Western Dune, forest); Script 11b summer-minimum map"
+summer_min_n_wells,All,,85.0,wells,"wells on the summer-minimum map (mean Aug-Sep minimum, DEM-corrected depth below ground)"
 threshold_source_zone_count,above SD15b,summer; All (n=85); Curreli et al. (2013),1.0,wells,"mean summer minimum (Aug-Sep), depth below ground; levels SD15b 0.61 m, SD16 0.98 m (positive = below ground); Script 11b threshold-source sensitivity (D-242)"
 threshold_source_zone_count,above SD15b,summer; All (n=85); handbook v2,1.0,wells,"mean summer minimum (Aug-Sep), depth below ground; levels SD15b 0.64 m, SD16 0.96 m (positive = below ground); Script 11b threshold-source sensitivity (D-242)"
 threshold_source_zone_count,between SD15b and SD16,summer; All (n=85); Curreli et al. (2013),39.0,wells,"mean summer minimum (Aug-Sep), depth below ground; levels SD15b 0.61 m, SD16 0.98 m (positive = below ground); Script 11b threshold-source sensitivity (D-242)"
@@ -68,6 +99,7 @@ scrape_benefit_deeper_m,,,0.21999999999999997,m,"Assumed water-table benefit of 
 pflood_n_forest_wells_c4_c5,,C4+C5,22.0,wells,"Number of forest-cluster wells (config FOREST_CIDS) in the per-well P_flood table (11b_03_pflood_per_well.csv), with any well left out of it for its Model B datum"
 forest_wells_sd16_recoverable_n,,C4+C5,5.0,wells,Forest-cluster wells whose mean summer minimum lies in the SD16-recoverable band (SD16 to SD16_REC below ground); per-well P_flood table
 forest_wells_beyond_recoverable_n,,C4+C5,17.0,wells,Forest-cluster wells whose mean summer minimum lies at or beyond SD16_REC below ground (beyond scraping recovery); per-well P_flood table
+pflood_n_wells_mapped,,,84.0,wells,"Wells on the P_flood map (the per-well P_flood table); 1.27.0, the base of pflood_n_wells_mP_gt_1"
 pflood_n_wells_mP_gt_1,,All (n=84),82.0,wells,"Wells whose P_flood exceeds the recharge-horizon climatological total (m_P above 1, unreachable wells included); per-well P_flood table exceeds_mean"
 pflood_n_wells_model_b_excluded_datum,,,1.0,wells,Wells left out of the P_flood map: their Model B implied datum DRAINAGE_DATUM - alpha/beta_3 is not below ground (ceh14 -8.25 m)
 pflood_n_wells_model_b_bound_binds,,All (n=84),0.0,wells,Wells in the P_flood map whose Model B beta_3 sits at the lower bound MODEL_B_BETA3_MIN (kept)

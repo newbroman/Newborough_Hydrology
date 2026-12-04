@@ -134,9 +134,9 @@ report Fig 50 = Paper 1 Fig 19 (**Script 20**, not 09f).
 ## H. Water balance — `16_water_bal_table.csv` (**Sy-free**, D-021)
 
 **N-38 … N-42** — one row per cluster in `16_water_bal_table.csv`
-(**Sy-free**, D-021): drainage %, ET % and the residual in m/month.
+(**Sy-free**, D-021): drainage %, AET % and the residual in m/month.
 
-Volatility **stable**. C4 Main Forest is the row worth watching — its ET share is
+Volatility **stable**. C4 Main Forest is the row worth watching — its AET share is
 the outlier that the forest-interception argument rests on.
 
 Values are not reproduced here; `cite_check` holds them and checks them against

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_2/Paper2_plain_v1_10.odt — do not edit. source-sha256=26fb372bac634a52 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_2/Paper2_plain_v1_11.odt — do not edit. source-sha256=9a24b3e14bcc89e5 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 What felling and scraping did to the water table: a plain-language guide to the dune-restoration paper
@@ -169,11 +169,11 @@ At the Lake Edge and Dune clusters, where the stakes are highest, the summer low
 
 Both interventions have to be weighed against two background forces. The first is the coast. Before 2011 the wells nearest the shore stood higher than their models expect, and the record cannot say whether that was a shore that built and then retreated or a near-shore response to wet years. After 2011 the coastal effect cannot be separated from the 2015 scrapes.
 
-The second is a decline across the whole warren that the coast does not explain. Spread over the whole site, it is the largest term when the site is taken as a whole. It is a central estimate that the record does not resolve, applied evenly by assumption although it varies across the site. Climate is the leading candidate for it, but the analysis isolates what the coast leaves behind, not a cause it has identified.
+The second is a decline across the whole warren that the coast does not explain. Spread over the whole site, it comes to about 41% of the coastal term, which is the larger of the two. It is a central estimate that the record does not resolve, applied evenly by assumption although it varies across the site. Climate is the leading candidate for it, but the analysis isolates what the coast leaves behind, not a cause it has identified.
 
 ## []{#anchor-1}The ordering
 
-Set against the coastal term, the modelled net loss from scraping is about 17% and the clearfell gain about 5%. Both interventions are small beside a background they cannot stop. The summer drought trajectory is approaching the wet-slack and dry-slack levels within the next one to two decades. The paper therefore frames the task at Newborough as adapting to an increasingly seasonal climate, keeping slacks able to flood, rather than restoring them to a former state.
+Set against the coastal term, the modelled net loss from scraping is about 33% and the clearfell gain at most about 9%. Both interventions are small beside a background they cannot stop. The summer drought trajectory is approaching the wet-slack and dry-slack levels within the next one to two decades. The paper therefore frames the task at Newborough as adapting to an increasingly seasonal climate, keeping slacks able to flood, rather than restoring them to a former state.
 
 # []{#anchor-1}9. What the study cannot tell
 

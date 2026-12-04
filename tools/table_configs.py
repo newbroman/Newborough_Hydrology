@@ -115,7 +115,8 @@ SCHEMA (one dict per table)
 """
 from __future__ import annotations
 
-__version__ = "1.32.0"  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). paper1/Table2 "Drain % / AET %", paper1/Table3 "AET", "I + AET".
+__version__ = "1.33.0"  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). report9/Table3 "AET = summer − winter".
+# 1.32.0  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). paper1/Table2 "Drain % / AET %", paper1/Table3 "AET", "I + AET".
 # 1.31.0  # Hollingham (2026) — 2026-12-03 (J-43, D-365 Note: actual ET is AET). report9/Table5 headers AET, Pᵢ + AET.
 # 1.30.0  # Hollingham (2026) — 2026-12-03 (J-43, D-365). report9/Table5 headers write interception as Pᵢ,
 #   not a bare I, as the ODT now does (symbol register I_interception). paper1/Table3 is its owner's (doc:Paper1).
@@ -631,7 +632,7 @@ TABLES = [
         # reads left to right as the estimator works: winter loss is drainage,
         # summer less winter is ET, and their ratio is the fraction.
         "header": ["Cluster", "Winter decline (mm/month)", "Summer decline (mm/month)",
-                   "ET = summer \u2212 winter (mm/month)", "n months (winter/summer)",
+                   "AET = summer \u2212 winter (mm/month)", "n months (winter/summer)",   # J-46 AET (D-365 Note)
                    "Drainage fraction (recession)", "Drainage fraction: Model B; depth-dependent model"],   # D-334
         "columns": [
             {"col": "Label", "fmt": "text", "re": [r"^(C\d) \(([^)]+)\)$", r"\1 \2"]},

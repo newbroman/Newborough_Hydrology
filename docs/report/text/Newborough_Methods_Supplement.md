@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_173.odt — do not edit. source-sha256=285f993f3ca496ab pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_174.odt — do not edit. source-sha256=9df5fd88c2bdafbf pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -7,7 +7,7 @@ Hollingham (2026) --- Hydrogeological Dynamics, Behavioural Clustering and Manag
 
 This document accompanies report.pdf and Supplementary_Material.pdf. It is the per-script methodological record of the analytical pipeline.
 
-Document version: 2.0.173 (December 2026).
+Document version: 2.0.174 (December 2026).
 
 ## []{#anchor-2}[]{#anchor-3}[]{#anchor-4}Pipeline at a glance
 
@@ -2346,7 +2346,7 @@ with the three terms in head-equivalent units (m head per month). Each term has 
 
 The function *compute_headspace()* does exactly this: it joins the per-cluster water-level series to P and PET on the date index, takes column means after *dropna()*, and computes *recharge = β₁·P̄*, *et_draw = β₂·PET̄*, *drainage = β₃·h̄\_disp* for each cluster. The residual *recharge − (et_draw + drainage)* is the closure check; in the current pipeline it sits between 0.02 % and 0.61 % of total losses, well inside the 2.5 % the script's docstring quotes as the design tolerance.
 
-Each cluster receives the same forcing --- P̄ ≈ 73.9 mm/month, PET̄ ≈ 54.1 mm/month from the RAF Valley series --- but maps it into different head fluxes through its own β triplet. Under Model B, C1 Lake Edge converts that forcing into roughly 0.28 m/month of recharge, and drainage takes 38 % of its losses. Under Model B, C4 Main Forest, at the other extreme, converts the same P̄ into only 0.18 m/month of recharge --- the β₁ ratio of 2.46 to C1's 3.78 reflects the canopy interception and the deeper unsaturated zone --- and the ET draw takes 74 % of its losses.
+Each cluster receives the same forcing --- P̄ ≈ 73.9 mm/month, PET̄ ≈ 54.1 mm/month from the RAF Valley series --- but maps it into different head fluxes through its own β triplet. Under Model B, C1 Lake Edge converts that forcing into roughly 0.28 m/month of recharge, and drainage takes 38 % of its losses. Under Model B, C4 Main Forest, at the other extreme, converts the same P̄ into only 0.18 m/month of recharge --- the β₁ ratio of 2.46 to C1's 3.78 reflects the canopy interception and the deeper unsaturated zone --- and the atmospheric draw takes 74 % of its losses.
 
 #### []{#anchor-332}[]{#anchor-333}From head-space to volume
 
@@ -2366,7 +2366,7 @@ Two independent constraints on the same partition then exist: the SSM head-space
 
 Forest interception (F.4: *FOREST_INTERCEPTION = 0.24*, *FOREST_CIDS = (4, 5)*, per Freeman (2008) for Newborough's Corsican pine canopy) appears on both bars of Figure 11b's volumetric panel. On the rainfall-input bar it sits above the net-rainfall section, reducing the rainfall that actually reaches the soil (P_net = 0.76·P at forest clusters). On the loss bar it sits above the AET and drainage losses, accounting for the canopy water that returns to the atmosphere without ever reaching the water table. The two appearances are identical and cancel in the net surplus --- by design.
 
-The cancellation matters because interception is a partition of the rainfall energy budget at the canopy, not an additive loss on top of soil AET. The Penman-monteith demand at the canopy is taken by intercepted water first; the soil-surface ET draw measured by β₂ implicitly operates on the 0.76·P that actually reaches the soil. Showing interception as an additive loss term would double-count it, so the script subtracts it from both sides and lets the cancellation be visible. This is the project's standing convention (see F.4) and applies to C4 and C5 only.
+The cancellation matters because interception is a partition of the rainfall energy budget at the canopy, not an additive loss on top of soil AET. The Penman-monteith demand at the canopy is taken by intercepted water first; the soil-surface atmospheric draw measured by β₂ implicitly operates on the 0.76·P that actually reaches the soil. Showing interception as an additive loss term would double-count it, so the script subtracts it from both sides and lets the cancellation be visible. This is the project's standing convention (see F.4) and applies to C4 and C5 only.
 
 ### []{#anchor-335}[]{#anchor-336}[]{#anchor-337}Site-specific choices and rationale
 
@@ -2379,18 +2379,18 @@ The cancellation matters because interception is a partition of the rainfall ene
 
 ### []{#anchor-337}[]{#anchor-338}[]{#anchor-339}Outputs
 
-  ---------------------------- --------------------------------------------------------------------------------------------------------------------------------------------------- --------------------------------
-  Output                       Description                                                                                                                                         Report reference
-  16_water_bal_table.csv       Table 8: head-space decomposition per cluster --- β triplet, P̄, PET̄, h̄\_disp, recharge, ET draw, drainage, residual, drainage and AET percentages   Report §4.2.3, Table 8
-  16_water_bal_vol_table.csv   Table 10: volumetric partition per cluster --- P, PET, Pᵢ, P_net, both partition methods (SSM, recession), midpoint and bracketing range in mm/yr   Report §4.2.3, Table 10
-  16_water_bal_bar_ms.png      Water-balance manuscript version (300 dpi, white background, two-panel)                                                                             Report Figure 11
-  16_water_bal_bar_lay.png     Figure 11 lay version (coloured background, 150 dpi)                                                                                                Report companion / web version
-  ---------------------------- --------------------------------------------------------------------------------------------------------------------------------------------------- --------------------------------
+  ---------------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------ --------------------------------
+  Output                       Description                                                                                                                                                  Report reference
+  16_water_bal_table.csv       Table 8: head-space decomposition per cluster --- β triplet, P̄, PET̄, h̄\_disp, recharge, atmospheric draw, drainage, residual, drainage and AET percentages   Report §4.2.3, Table 8
+  16_water_bal_vol_table.csv   Table 10: volumetric partition per cluster --- P, PET, Pᵢ, P_net, both partition methods (SSM, recession), midpoint and bracketing range in mm/yr            Report §4.2.3, Table 10
+  16_water_bal_bar_ms.png      Water-balance manuscript version (300 dpi, white background, two-panel)                                                                                      Report Figure 11
+  16_water_bal_bar_lay.png     Figure 11 lay version (coloured background, 150 dpi)                                                                                                         Report companion / web version
+  ---------------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------ --------------------------------
 
 ### []{#anchor-339}[]{#anchor-340}[]{#anchor-341}Limitations and known caveats
 
 -   **The closure is steady-state.** Year-to-year variation, drought-recovery dynamics, and the response to single wet or dry years are deliberately absent from this analysis. They are the SSM's domain (S.3) and the residual-seasonality diagnostic's domain (S.16, Script 24). The water balance describes the average behaviour, not the operational range.
--   **Thornthwaite PET inherits its own caveat.** The PET̄ used in the head-space balance is the Thornthwaite estimate (F.4), known to underestimate atmospheric demand under forest canopies and at southern aspects on hot dry days. At the station itself the annual total agrees with Penman--Monteith within about 1%, and the bias is seasonal (Script 50, E13b). The depth-dependent PET correction in S.10 (Script 15) quantifies how much of the β₂ inter-cluster spread is attributable to substrate properties rather than canopy demand; the water balance presented here uses the canonical fixed-β₂ SSM and therefore inherits whatever direction the Thornthwaite bias pushes the cluster-mean AET share. The volumetric partition's central tendency is robust to the bias direction, but the *magnitude* of the ET draw at the forest clusters in particular is more uncertain than the numbers in Table 10 might suggest in isolation.
+-   **Thornthwaite PET inherits its own caveat.** The PET̄ used in the head-space balance is the Thornthwaite estimate (F.4), known to underestimate atmospheric demand under forest canopies and at southern aspects on hot dry days. At the station itself the annual total agrees with Penman--Monteith within about 1%, and the bias is seasonal (Script 50, E13b). The depth-dependent PET correction in S.10 (Script 15) quantifies how much of the β₂ inter-cluster spread is attributable to substrate properties rather than canopy demand; the water balance presented here uses the canonical fixed-β₂ SSM and therefore inherits whatever direction the Thornthwaite bias pushes the cluster-mean AET share. The volumetric partition's central tendency is robust to the bias direction, but the *magnitude* of the atmospheric draw at the forest clusters in particular is more uncertain than the numbers in Table 10 might suggest in isolation.
 -   **The SSM/recession bracketing is the partition's honest uncertainty band, and at some clusters it is wide.** C1 Lake Edge differs by 25 percentage points between the two methods (SSM 85 % drainage, recession 60 %); C4 Main Forest by 25 (SSM 24 %, recession 49 %); C2 Dune by 21 (SSM 68 %, recession 47 %). The 30-point figures quoted before v2.0.6 were read off the 1-dp fractions in 16_water_bal_vol_table.csv; 16_water_bal_rec_table.csv carries them at full precision. The midpoint reported as the central estimate masks that spread. A reader looking at the volumetric breakdown should treat the hatched range on Figure 11b as the substantive uncertainty, not a decorative band.
 -   **Specific yield uncertainty is not propagated here, but it does exist.** The choice to use the head-space partition fraction rather than a Sy-weighted volumetric conversion keeps this script's output Sy-invariant, but the upstream β coefficients themselves were fitted on water-level data --- Sy enters implicitly through the relationship between water-level change and recharge in the unsaturated zone. The decomposition presented here treats the fitted β values as fixed inputs; the full uncertainty around them is given proper accounting in the WTF chapters (S.12).
 
@@ -2852,7 +2852,7 @@ The BACI-observed clearfell displacement is overlaid as a benchmark band: a hori
   May     0.98     Approaching full leaf
   Jun     1.08     Full leaf, high AET
   Jul     1.12     Peak AET
-  Aug     1.15     Peak ET draw
+  Aug     1.15     Peak atmospheric draw
   Sep     1.10     Late season, leaves turning
   Oct     1.02     Early leaf fall
   Nov     0.92     Mostly bare

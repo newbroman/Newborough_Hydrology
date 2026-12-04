@@ -102,7 +102,7 @@ Cluster scope (k=5 partition):
 ====================================================================================
 """
 
-__version__ = "1.7.0"  # 2026-12-04 (J-16 Q1; Martin: "A: fix Script 11 (preceding summer) and rewrite from the new table"). Section 2 paired each winter peak (Oct-Mar of hydrological year Y) with the Apr-Sep minimum of the SAME hydrological year, i.e. the summer AFTER it, while this docstring and every document said "preceding". h_min is now the Apr-Sep minimum of hydrological year Y-1; the first year, which has none, drops out (n falls by one). Columns and keys unchanged; every value in 11_forecast_winter_transfer_functions.csv moves. Was "1.6.0"  # 2026-11-27 (D-348): block text names group 3 C3o and the Coastal_Forest block (group 5) C3f; no code change. Was "1.5.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Model B thresholds: 03_03 now
+__version__ = "1.8.0"  # 2026-12-04 (J-16; Martin, naming card: "Leave the names as they are (Western Dune); add the C3 row"). Sections 2 and 4 gain a combined C3 block, Western_Dune_all: the centroid of every cluster-level C3 well (C3o and C3f together), built with Script 03's own dry-filled frame and centroid rule (as Script 30 does), and checked against Script 03's C3o and C3f columns before use. Sections 1, 3 and 5 are unchanged. Was "1.7.0"  # 2026-12-04 (J-16 Q1; Martin: "A: fix Script 11 (preceding summer) and rewrite from the new table"). Section 2 paired each winter peak (Oct-Mar of hydrological year Y) with the Apr-Sep minimum of the SAME hydrological year, i.e. the summer AFTER it, while this docstring and every document said "preceding". h_min is now the Apr-Sep minimum of hydrological year Y-1; the first year, which has none, drops out (n falls by one). Columns and keys unchanged; every value in 11_forecast_winter_transfer_functions.csv moves. Was "1.6.0"  # 2026-11-27 (D-348): block text names group 3 C3o and the Coastal_Forest block (group 5) C3f; no code change. Was "1.5.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Model B thresholds: 03_03 now
 #   carries Model B (free intercept alpha), so Section 3 runs pflood_lambda, the single-step P_flood_old and the
 #   printed/LaTeX equations at each cluster's implied datum z = DRAINAGE_DATUM - alpha/beta_3 (03_03 implied_datum_m),
 #   where Model B is exactly Model A; z replaces D in every formula. A cluster whose z is not below ground is left out
@@ -289,6 +289,12 @@ BLOCK_COLUMNS = [
     "Forest",
     "Coastal_Forest",
 ]
+
+# 1.8.0 (Martin 2026-12-04, "add the C3 row"): the two seasonal transfer functions (Sections 2 and 4) also fit
+# the whole Western Dune cluster, C3o and C3f together. Script 03 writes no such column, so this script builds it
+# (add_combined_c3). Section 5 (the spring calculator) stays on the five groups.
+C3_ALL_BLOCK = "Western_Dune_all"
+SEASONAL_BLOCK_COLUMNS = BLOCK_COLUMNS + [C3_ALL_BLOCK]
 
 SUMMER_MONTHS  = list(SUMMER_DROUGHT_MONTHS)   # Apr-Sep drought/recession
                                                # season, from config (D-100);
@@ -535,7 +541,7 @@ def run_peak_forecasting(df: pd.DataFrame) -> None:
 
     df['Hydro_Year'] = df.index.year + (df.index.month >= 10).astype(int)
 
-    blocks = [block for block in BLOCK_COLUMNS if block in df.columns]
+    blocks = [block for block in SEASONAL_BLOCK_COLUMNS if block in df.columns]
     table6_rows = []
     for block in blocks:
         yearly_data = []
@@ -865,7 +871,7 @@ def run_summer_drought_forecasting(df: pd.DataFrame) -> None:
     df = df.sort_index()
     df['Hydro_Year'] = df.index.year + (df.index.month >= 10).astype(int)
 
-    blocks = [block for block in BLOCK_COLUMNS if block in df.columns]
+    blocks = [block for block in SEASONAL_BLOCK_COLUMNS if block in df.columns]
     table7_rows = []
     for block in blocks:
         yearly_data = []
@@ -1162,6 +1168,59 @@ def run_spring_msl_forecasting(df: pd.DataFrame) -> None:
 # ====================================================================================
 # ENTRY POINT
 # ====================================================================================
+def add_combined_c3(df: pd.DataFrame) -> pd.DataFrame:
+    """1.8.0: add the Western_Dune_all column, the centroid of every cluster-level C3 well (groups 3 and 5).
+
+    Built exactly as Script 03 builds a group centroid: its dry-filled level frame (fill_dry_members, D-281) and its
+    centroid rule (the monthly mean of the members read that month), over the cluster-level wells (D-348). The same
+    machinery must first reproduce Script 03's own C3o and C3f columns; if it does not, the script stops rather than
+    fit a series Script 03 would not have built."""
+    import importlib.util
+    import numpy as np
+    from utils.paths import INT_CLUSTER_STATS, INT_CLIMATE, INT_WELLS_CLEAN, INT_LOCATIONS
+    from utils.model_utils import dry_bounds
+    from utils.data_utils import normalize_well_name
+    from utils.cluster_series import in_cluster_level
+    from utils.config import GROUP_HYDRO_CLUSTER
+
+    path = Path(__file__).resolve().parent / "03_state_space_model.py"
+    spec = importlib.util.spec_from_file_location("_s03_for_11", path)
+    s03 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(s03)
+
+    cluster_df = pd.read_csv(INT_CLUSTER_STATS)
+    climate = pd.read_csv(INT_CLIMATE, index_col=0, parse_dates=True)
+    wells_clean = pd.read_csv(INT_WELLS_CLEAN, index_col=0, parse_dates=True)
+    cluster_df["Match_ID"] = cluster_df["Match_ID"].apply(normalize_well_name)
+    lookup = {normalize_well_name(c): c for c in wells_clean.columns}
+    locs = pd.read_csv(INT_LOCATIONS)
+    locs["Match_ID"] = locs["Match_ID"].apply(normalize_well_name)
+    s03._DRY.clear()
+    s03._DRY.update({c: dry_bounds(c) for c in wells_clean.columns})
+    filled, _ = s03.fill_dry_members(cluster_df, wells_clean, climate, lookup, locs)
+    level = cluster_df[in_cluster_level(cluster_df)]
+    centroids = s03.build_cluster_centroids(level, filled, lookup)
+
+    # the check: this machinery reproduces Script 03's own group centroids
+    for cid, col in ((3, "Western_Block"), (5, "Coastal_Forest")):
+        mine = centroids[cid].reindex(df.index)
+        diff = (mine - df[col]).abs().max()
+        if not (diff < 1e-9):
+            raise SystemExit(f"[ERROR] rebuilt group {cid} centroid differs from Script 03's {col} by {diff}; "
+                             "the combined C3 series would not be Script 03's")
+
+    groups = [g for g, h in GROUP_HYDRO_CLUSTER.items() if h == 3]
+    clus = pd.to_numeric(level["Cluster"], errors="coerce")
+    cols = [lookup.get(normalize_well_name(w)) for w, c in zip(level["Match_ID"], clus) if c in groups]
+    cols = [c for c in cols if c is not None]
+    c3_all = filled[cols].mean(axis=1)
+    out = df.copy()
+    out[C3_ALL_BLOCK] = c3_all.reindex(out.index)
+    print(f"  [OK] combined C3 centroid ({C3_ALL_BLOCK}): {len(cols)} wells from groups {groups}; "
+          f"Script 03's C3o and C3f centroids reproduced exactly")
+    return out
+
+
 def run_models() -> None:
     print("\nLoading input data...")
     df = load_data(MASTER_FILE)
@@ -1169,8 +1228,9 @@ def run_models() -> None:
           f"Columns: {', '.join(df.columns.tolist())}")
 
     results_dict = run_state_space(df)
-    run_peak_forecasting(df)
-    run_summer_drought_forecasting(df)
+    df_seasonal = add_combined_c3(df)   # 1.8.0: Sections 2 and 4 only
+    run_peak_forecasting(df_seasonal)
+    run_summer_drought_forecasting(df_seasonal)
     run_critical_flood_thresholds(results_dict, df)
     run_spring_msl_forecasting(df)
 

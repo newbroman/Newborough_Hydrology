@@ -396,19 +396,21 @@
    }
   },
   "11_forecasting_thresholds.py": {
-   "recorded": "2026-12-04T10:21:30Z",
-   "sig": "a04fea96d52112da",
+   "recorded": "2026-12-04T10:37:46Z",
+   "sig": "a1a7a7c87763217d",
    "utils": {
-    "utils/config.py": "8a117bc7fc4b620d",
+    "utils/cluster_series.py": "8533e8b31421be65",
+    "utils/config.py": "eaabeb11a0322998",
     "utils/console_utils.py": "2cc1cbf79808083c",
-    "utils/model_utils.py": "60e2a94e12c4463c",
-    "utils/paths.py": "77a21197dfd0930c",
+    "utils/data_utils.py": "abf6466eab534cf2",
+    "utils/model_utils.py": "e4995c5e72946715",
+    "utils/paths.py": "ea6d02227d2067c3",
     "utils/render_utils.py": "a2081811a4b88dbc"
    }
   },
   "11b_spatial_thresholds.py": {
-   "recorded": "2026-12-04T10:22:59Z",
-   "sig": "7e2c1dcf15dae88e",
+   "recorded": "2026-12-04T10:39:05Z",
+   "sig": "a02bf18a9aa3b86c",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "76c428caa1bca053",
@@ -416,7 +418,7 @@
     "utils/forecaster_engine.py": "6aac53965b0152a9",
     "utils/map_utils.py": "5df57e8776a449fd",
     "utils/model_utils.py": "60e2a94e12c4463c",
-    "utils/paths.py": "ba1f0970d508852f",
+    "utils/paths.py": "c8297511f8a9c0bb",
     "utils/render_utils.py": "ef1704b1dbd9339c",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }

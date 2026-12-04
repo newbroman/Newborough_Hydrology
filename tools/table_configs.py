@@ -115,7 +115,8 @@ SCHEMA (one dict per table)
 """
 from __future__ import annotations
 
-__version__ = "1.31.0"  # Hollingham (2026) — 2026-12-03 (J-43, D-365 Note: actual ET is AET). report9/Table5 headers AET, Pᵢ + AET.
+__version__ = "1.32.0"  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). paper1/Table2 "Drain % / AET %", paper1/Table3 "AET", "I + AET".
+# 1.31.0  # Hollingham (2026) — 2026-12-03 (J-43, D-365 Note: actual ET is AET). report9/Table5 headers AET, Pᵢ + AET.
 # 1.30.0  # Hollingham (2026) — 2026-12-03 (J-43, D-365). report9/Table5 headers write interception as Pᵢ,
 #   not a bare I, as the ODT now does (symbol register I_interception). paper1/Table3 is its owner's (doc:Paper1).
 # 1.29.0    # Hollingham (2026) — 2026-12-03 (J-40, D-362: Paper M is cluster-free). paperM/Table1, Table2 and
@@ -1464,7 +1465,7 @@ TABLES = [
         "sources": {"wb": "outputs/16_water_balance/16_water_bal_table.csv"},
         "rows": {"source": "wb"},
         "header": ["Cluster", "Recharge", "Atm. draw", "Drainage", "Total loss",
-                   "Residual", "Drain % / ET %"],
+                   "Residual", "Drain % / AET %"],   # J-46: actual ET is AET (D-365 Note)
         "columns": [
             {"col": "Label", "fmt": "text", "re": [r"^(C\d) \(([^)]+)\)$", r"\1 \2"]},
             # 2026-11-17 (T-213, D-334): Model B's columns (Script 16 1.14.0); Martin (review Q2): the C4 drainage
@@ -1490,7 +1491,7 @@ TABLES = [
         "caption": "Paper 1 - annual volumetric water balance (Script 16)",
         "sources": {"vb": "outputs/16_water_balance/16_water_bal_vol_table.csv"},
         "rows": {"source": "vb"},
-        "header": ["Cluster", "P", "I", "P_net", "ET", "I + ET", "Drainage"],   # T-213 P1-T3: "(mid)" dropped
+        "header": ["Cluster", "P", "I", "P_net", "AET", "I + AET", "Drainage"],   # T-213 P1-T3: "(mid)" dropped; J-46 AET (D-365 Note)
         "columns": [
             {"col": "Label", "fmt": "text", "re": [r"^(C\d) \(([^)]+)\)$", r"\1 \2"]},
             # annual mm/yr are whole-mm quantities: integer, as report9 renders them

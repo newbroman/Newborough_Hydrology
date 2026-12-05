@@ -3829,3 +3829,7 @@ ceh14_DEM_Ground_Elev_dp1,outputs/01_locations.csv,ceh14 · DEM_Ground_Elev,1,,1
 wmc3_DEM_Ground_Elev_dp1,outputs/01_locations.csv,wmc3 · DEM_Ground_Elev,1,,1,,−,,J-16: report10 C5 removal (Martin 21:24),
 nw11_DEM_Ground_Elev_dp1,outputs/01_locations.csv,nw11 · DEM_Ground_Elev,1,,1,,−,,J-16: report10 C5 removal (Martin 21:24),
 C5_Coastal_Forest_flux_fraction_of_deepest_dp2,outputs/03_state_space_model/03_18_datum_invariance.csv,"C3f (Western Dune, forest) · flux_fraction_of_deepest",1,,2,,−,,"J-16: four-cluster pass, report8 datum paragraph (was typed 0.89)",
+group_n_wells_C2_Dune_dp0,outputs/02_clustering/02_report_numbers.csv,group_n_wells · C2 (Dune),1,,0,,−,,bound by Newborough_Methods_Supplement (J-49 P1; D-348),
+group_n_wells_cluster_level_C1_Lake_Edge_dp0,outputs/02_clustering/02_report_numbers.csv,group_n_wells_cluster_level · C1 (Lake Edge),1,,0,,−,,bound by Newborough_Methods_Supplement (J-49 P1; D-348),
+group_n_wells_cluster_level_C3o_Western_Dune_open_dp0,outputs/02_clustering/02_report_numbers.csv,"group_n_wells_cluster_level · C3o (Western Dune, open)",1,,0,,−,,bound by Newborough_Methods_Supplement (J-49 P1; D-348),
+group_n_wells_cluster_level_C4_Main_Forest_dp0,outputs/02_clustering/02_report_numbers.csv,group_n_wells_cluster_level · C4 (Main Forest),1,,0,,−,,bound by Newborough_Methods_Supplement (J-49 P1; D-348),

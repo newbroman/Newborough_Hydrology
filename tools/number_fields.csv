@@ -3851,3 +3851,4 @@ beta_2_ratio_forest_to_open_dp2,outputs/17_wtf_specific_yield/17_report_numbers.
 07_C3o_n_dp0,outputs/07_spatial_coefficients/07_coeff_05_cluster_ranges.csv,3 · n,1,,0,,−,,"bound by report9 (J-16 relabel 9.3, D-348; 2026-12-05)",
 07_C3f_n_dp0,outputs/07_spatial_coefficients/07_coeff_05_cluster_ranges.csv,5 · n,1,,0,,−,,"bound by report9 (J-16 relabel 9.3, D-348; 2026-12-05)",
 c3_only_linear_capped_cfix_n_wells_dp0,outputs/25_coastal_gradient/25_01_panel_fit_parameters.csv,c3_only / linear_capped_cfix · n_wells,1,,0,,−,,"bound by report8 (J-16 relabel 8.8, D-348; 2026-12-05)",
+cluster_stability_median_C1_Lake_Edge_k_4_dp2,outputs/02_clustering/02_report_numbers.csv,cluster_stability_median · C1 (Lake Edge) · k=4,1,,2,,−,,"bound by report8 (J-16 relabel part 3, D-348; 2026-12-05)",

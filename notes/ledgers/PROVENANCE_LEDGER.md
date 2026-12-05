@@ -221,7 +221,7 @@
 | `fig_scraping_summer_minima.jpg` | Paper 2 | Figure 2 | CEH36 vs CEH4 paired summer minima |
 | `fig_summer_minima_violin.jpg` | Paper 2 | Figure 4 | Summer-minimum distributions by tier |
 
-## Outputs no exhibit renders (629)
+## Outputs no exhibit renders (630)
 
 *Not a fault on its own — most outputs are intermediates. Listed so that an output which SHOULD be on a page is visible when it is not.*
 
@@ -597,6 +597,7 @@
 - `26b_report_numbers.csv`
 - `26d_by_year.csv`
 - `26d_fall_2009_step_order.csv`
+- `26d_fall_by_band_beta3.png`
 - `26d_fall_prefall_beta3.csv`
 - `26d_fall_prefall_beta3_map.png`
 - `26d_fall_ridge_catchment_map.png`
@@ -624,4 +625,3 @@
 - `30_c4_perwell_beta3.csv`
 - `30_c4_report_numbers.csv`
 - `31_cluster_validation_panel.png`
-- `31_forest_borderline.csv`

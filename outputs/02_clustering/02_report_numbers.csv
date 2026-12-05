@@ -14,6 +14,18 @@ silhouette_k7,,k=7,0.22959078733683422,,per-k silhouette (Fig 6 series)
 silhouette_k8,,k=8,0.22424699700242534,,per-k silhouette (Fig 6 series)
 silhouette_k9,,k=9,0.2250560718136017,,per-k silhouette (Fig 6 series)
 silhouette_k10,,k=10,0.19715000554044793,,per-k silhouette (Fig 6 series)
+height_ratio_k2,,k=2,1.4613920240346667,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
+height_ratio_k3,,k=3,1.463402260411921,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
+height_ratio_k4,,k=4,1.5467972227078255,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
+height_ratio_k5,,k=5,1.0768019609540787,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
+height_ratio_k6,,k=6,1.0089698415169894,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
+height_ratio_k7,,k=7,1.28268029804082,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
+height_ratio_k8,,k=8,1.008959454700796,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
+height_ratio_k9,,k=9,1.124332476032822,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
+height_ratio_k10,,k=10,1.0080991560845383,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
+mojena_k_c1p25,,c=1.25,4.0,,"Mojena's upper-tail rule on the reference tree (clustering window, sample sd of all merge heights): k at c = 1.25"
+mojena_k_c2p75,,c=2.75,3.0,,"Mojena's upper-tail rule on the reference tree (clustering window, sample sd of all merge heights): k at c = 2.75"
+cluster_min_size,,k=4,7.0,wells,smallest Ward cluster at the chosen k (02_06 min_cluster_size)
 cluster_stability_wells_median,,k=4,0.8704494060383061,,"median per-well co-assignment, bootstrap over wells"
 cluster_stability_months_median,,k=4,0.89,,"median per-well co-assignment, 12-month moving-block bootstrap over months"
 cluster_splithalf_ari_mean,,k=4,0.5466663465201271,,ARI between partitions from two disjoint block samples of the record
@@ -22,9 +34,14 @@ cluster_splithalf_ari_p95,,k=4,0.7689225540204092,,95th percentile of the split-
 cluster_month_merge_rate,,k=4,0.997,,fraction of month-bootstrap replicates in which two or more reference clusters collapsed into one; median co-assignment is blind to this
 cluster_month_clusters_surviving_mean,,k=4,1.601,,mean count of reference clusters surviving a month-bootstrap replicate both intact and unmerged
 C1_k5_n_subgroups,,k=5,1.0,count,number of k=5 raw clusters that C1 (Lake Edge)'s 7 k=4 members fall into (1 = stays intact); split sizes 7
+C1_k5_subgroup_size_1,,k=5,7.0,wells,size of the 1. largest k=5 raw cluster among C1 (Lake Edge)'s k=4 members
 C2_k5_n_subgroups,,k=5,1.0,count,number of k=5 raw clusters that C2 (Dune)'s 25 k=4 members fall into (1 = stays intact); split sizes 25
+C2_k5_subgroup_size_1,,k=5,25.0,wells,size of the 1. largest k=5 raw cluster among C2 (Dune)'s k=4 members
 C3_k5_n_subgroups,,k=5,2.0,count,number of k=5 raw clusters that C3 (Western Dune)'s 25 k=4 members fall into (1 = stays intact); split sizes 15+10
+C3_k5_subgroup_size_1,,k=5,15.0,wells,size of the 1. largest k=5 raw cluster among C3 (Western Dune)'s k=4 members
+C3_k5_subgroup_size_2,,k=5,10.0,wells,size of the 2. largest k=5 raw cluster among C3 (Western Dune)'s k=4 members
 C4_k5_n_subgroups,,k=5,1.0,count,number of k=5 raw clusters that C4 (Main Forest)'s 9 k=4 members fall into (1 = stays intact); split sizes 9
+C4_k5_subgroup_size_1,,k=5,9.0,wells,size of the 1. largest k=5 raw cluster among C4 (Main Forest)'s k=4 members
 cluster_stability_median,C1 (Lake Edge),k=4,0.9686234106187703,,median per-well co-assignment over 1000 well resamples; n = 7
 cluster_stability_median,C2 (Dune),k=4,0.9886965524642841,,median per-well co-assignment over 1000 well resamples; n = 25
 cluster_stability_median,C4 (Main Forest),k=4,1.0,,median per-well co-assignment over 1000 well resamples; n = 9

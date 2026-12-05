@@ -14,7 +14,7 @@ Outputs (final — outputs/02_clustering/):
     02_02_validation_plots.png
 """
 
-__version__ = "1.28.0"  # 2026-11-29 (Martin: "fix the CEH10 placement"): consensus placement is repeated until no well has a negative margin (was one pass: a well tested while mis-cut neighbours still shared its Ward group kept its place, CEH10 from 2018). Was "1.27.0"  # 2026-11-29 (Martin's Paper 1 notes on the v18 page): the period split places each half by bootstrap consensus, as the 2010-2025 partition is (raw Ward cut kept beside it; new keys cluster_period_ari_*_full_ward, cluster_period_n_moved_*[_boundary]); the dendrogram colours by Ward's cut and stars consensus-placed wells (D9); 02_03 panel (b) draws from the first reading with a line at the 2010 start; boundary wells in the spaghetti figure are drawn dark and dashed. Was "1.26.0"  # 2026-11-29 (D-352; Martin: "I approve D-352"): the boundary wells are those whose consensus margin lies below the largest gap in the sorted margins (boundary_gap(), searched at or below config.BOUNDARY_GAP_BELOW_QUANTILE); no cutoff is typed; boundary_gap_lo / _hi replace boundary_margin; the core/weak tiers leave the membership map (member or boundary). Was "1.25.0"  # 2026-11-28 (Martin: "Redraw figure 5 markers on the consensus margin, and add the spaghetti plot to paper 1"; BOUNDARY_MARGIN 0.40): new 02_17_membership_margin_map.png, every well marked core / weak / boundary by its consensus margin, edge wells ringed (Paper 1 Figure 5); the spaghetti figure states its own window and quantity, and draws boundary wells dashed (Paper 1 Figure 7, beside 02_03 as Figure 6); _water_balance_panel_series() is 02_03 panel (a)'s series, moved into a function, unchanged. Was "1.24.0"  # 2026-11-27 (D-349 A11): 02_13 and the cluster_mean_level rows carry the group labels (C3o, C3f) and count In_Cluster_Level members. Was "1.23.0"  # 2026-11-27 (D-349): the Edge flag (50 m from the clearfell or broadleaf restock) and its rule for mixed clusters; consensus-placed wells are boundary wells; silhouette key named for the chosen k. Was "1.22.0"  # 2026-11-27 (D-348): k = 4 (pipeline_params), anchors for four clusters, membership by bootstrap consensus, the Boundary flag, land cover and the cluster-level groups (C3o, C3f), the k = 7 sub-group. Was "1.21.0"  # 2026-11-27: Ward on sqrt(2(1 - r)), the Euclidean distance between standardized series, not 1 - r (Fable review; Martin: "decide after a full test"). Was "1.20.0"  # Hollingham (2026) — 2026-11-26 (D-347): the partition and every diagnostic is
+__version__ = "1.29.0"  # 2026-12-05 (J-49; Martin 2026-12-05 on the push card: "Let's turn them into fields"): report keys for the values the Methods Supplement quoted as text - height_ratio_k{k} (merge height that ends the k-partition over the one that starts it, 02_06 column height_ratio), mojena_k_c1p25 / mojena_k_c2p75 (Mojena's upper-tail rule on the 2010 tree, sample sd), cluster_min_size at the chosen k, and <C>_k{k}_subgroup_size_{j} for the next-cut split sizes. Additive: no existing value moves. Was "1.28.0"  # 2026-11-29 (Martin: "fix the CEH10 placement"): consensus placement is repeated until no well has a negative margin (was one pass: a well tested while mis-cut neighbours still shared its Ward group kept its place, CEH10 from 2018). Was "1.27.0"  # 2026-11-29 (Martin's Paper 1 notes on the v18 page): the period split places each half by bootstrap consensus, as the 2010-2025 partition is (raw Ward cut kept beside it; new keys cluster_period_ari_*_full_ward, cluster_period_n_moved_*[_boundary]); the dendrogram colours by Ward's cut and stars consensus-placed wells (D9); 02_03 panel (b) draws from the first reading with a line at the 2010 start; boundary wells in the spaghetti figure are drawn dark and dashed. Was "1.26.0"  # 2026-11-29 (D-352; Martin: "I approve D-352"): the boundary wells are those whose consensus margin lies below the largest gap in the sorted margins (boundary_gap(), searched at or below config.BOUNDARY_GAP_BELOW_QUANTILE); no cutoff is typed; boundary_gap_lo / _hi replace boundary_margin; the core/weak tiers leave the membership map (member or boundary). Was "1.25.0"  # 2026-11-28 (Martin: "Redraw figure 5 markers on the consensus margin, and add the spaghetti plot to paper 1"; BOUNDARY_MARGIN 0.40): new 02_17_membership_margin_map.png, every well marked core / weak / boundary by its consensus margin, edge wells ringed (Paper 1 Figure 5); the spaghetti figure states its own window and quantity, and draws boundary wells dashed (Paper 1 Figure 7, beside 02_03 as Figure 6); _water_balance_panel_series() is 02_03 panel (a)'s series, moved into a function, unchanged. Was "1.24.0"  # 2026-11-27 (D-349 A11): 02_13 and the cluster_mean_level rows carry the group labels (C3o, C3f) and count In_Cluster_Level members. Was "1.23.0"  # 2026-11-27 (D-349): the Edge flag (50 m from the clearfell or broadleaf restock) and its rule for mixed clusters; consensus-placed wells are boundary wells; silhouette key named for the chosen k. Was "1.22.0"  # 2026-11-27 (D-348): k = 4 (pipeline_params), anchors for four clusters, membership by bootstrap consensus, the Boundary flag, land cover and the cluster-level groups (C3o, C3f), the k = 7 sub-group. Was "1.21.0"  # 2026-11-27: Ward on sqrt(2(1 - r)), the Euclidean distance between standardized series, not 1 - r (Fable review; Martin: "decide after a full test"). Was "1.20.0"  # Hollingham (2026) — 2026-11-26 (D-347): the partition and every diagnostic is
 #   formed on config.RECORD_FIT_START onward (January 2010); the C3 anchor was ceh10 then (ceh18 and ceh4 since D-348; nw1 joins C2 on that record);
 #   C3 is named Western Dune (config). The period split now reads 2010-17 against 2018-26.
 # 1.19.0  # Hollingham (2026) — 2026-11-25 (D-343; Martin: "I want to see the pre 2018 cluster results and
@@ -554,17 +554,30 @@ def k_sweep_validation(wells_ref: pd.DataFrame, k_values: range) -> pd.DataFrame
         except ValueError:
             ch = np.nan
         merge_dist = Z[-k, 2] if k <= len(Z) else np.nan
+        # 1.29.0: the height ratio - the merge that ends the k-partition (k -> k-1) over the one that starts it
+        merge_above = Z[-(k - 1), 2] if 2 <= k <= len(Z) + 1 else np.nan
         n_per_cluster = pd.Series(labels).value_counts().sort_index().to_list()
         rows.append({
             "k": k,
             "silhouette": sil,
             "calinski_harabasz": ch,
             "merge_distance": merge_dist,
+            "height_ratio": merge_above / merge_dist if merge_dist else np.nan,
             "min_cluster_size": min(n_per_cluster),
             "max_cluster_size": max(n_per_cluster),
             "n_singletons": sum(1 for n in n_per_cluster if n == 1),
         })
-    return pd.DataFrame(rows).set_index("k")
+    out = pd.DataFrame(rows).set_index("k")
+    out.attrs["merge_heights"] = Z[:, 2].copy()   # 1.29.0: every merge height of the tree, for Mojena's rule
+    return out
+
+
+def mojena_k(heights, c: float) -> int:
+    """Mojena's (1977) upper-tail rule: cut at the first merge whose height exceeds mean + c * sd of all merge
+    heights (sample sd); k = 1 + the number of merges above that threshold."""
+    h = np.asarray(heights, dtype=float)
+    thr = h.mean() + c * h.std(ddof=1)
+    return int((h > thr).sum() + 1)
 
 
 def bootstrap_cluster_stability(
@@ -1164,6 +1177,21 @@ def run_stability_diagnostics(wells_ref: pd.DataFrame) -> ReportNumbers:
             continue                                   # the chosen k's key is the row above; one key, one row
         rr.add(f"silhouette_k{_k}", float(sweep.loc[_k, "silhouette"]), unit="",
                era=f"k={_k}", note="per-k silhouette (Fig 6 series)")
+    # 1.29.0 (J-49): the height ratio for every k of the sweep, Mojena's rule, and the smallest cluster at the chosen k
+    for _k in sweep.index:
+        _hr = sweep.loc[_k, "height_ratio"]
+        if np.isfinite(_hr):
+            rr.add(f"height_ratio_k{_k}", float(_hr), unit="", era=f"k={_k}",
+                   note="Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it "
+                        "(k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest")
+    _mh = sweep.attrs.get("merge_heights")
+    if _mh is not None and len(_mh) > 2:
+        for _c, _tag in ((1.25, "c1p25"), (2.75, "c2p75")):
+            rr.add(f"mojena_k_{_tag}", mojena_k(_mh, _c), unit="", era=f"c={_c}",
+                   note=f"Mojena's upper-tail rule on the reference tree (clustering window, sample sd of all merge "
+                        f"heights): k at c = {_c}")
+    rr.add("cluster_min_size", int(sweep.loc[NUM_CLUSTERS, "min_cluster_size"]), unit="wells",
+           era=f"k={NUM_CLUSTERS}", note="smallest Ward cluster at the chosen k (02_06 min_cluster_size)")
     # --- month-wise stability (D-030) ---------------------------------------
     # Runs at the chosen k only: it is the partition the report uses, and the
     # k-sweep below already covers the shape of the alternatives.
@@ -1387,6 +1415,11 @@ def run_stability_diagnostics(wells_ref: pd.DataFrame) -> ReportNumbers:
                        note=f"number of k={k} raw clusters that {_canon_label}'s "
                             f"{len(_members)} k={NUM_CLUSTERS} members fall into "
                             f"(1 = stays intact); split sizes {_sizes}")
+                # 1.29.0 (J-49): the split sizes as numbers, largest first
+                for _j, _n in enumerate(sorted(_fine_groups.values, reverse=True), start=1):
+                    rr.add(f"{_canon_label.split()[0]}_k{k}_subgroup_size_{_j}", int(_n), unit="wells",
+                           era=f"k={k}", note=f"size of the {_j}. largest k={k} raw cluster among "
+                                              f"{_canon_label}'s k={NUM_CLUSTERS} members")
             n_saved_split = rr.save(OUT_02_REPORT_NUMBERS)
             step(f"Saved report numbers: {OUT_02_REPORT_NUMBERS.name} "
                  f"({n_saved_split} rows, with the k={k} split check)")

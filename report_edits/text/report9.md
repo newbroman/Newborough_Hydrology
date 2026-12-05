@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of report_edits/odt/report9.odt — do not edit. source-sha256=d6fbcf8b9898f93c pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of report_edits/odt/report9.odt — do not edit. source-sha256=2f638aecaf29b8c1 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Results
@@ -131,9 +131,9 @@ The cluster-mean hydrographs (Figure 9b) are stacked in depth (Table 3):
 
 -   **C1 Lake Edge** is the shallowest (mean −0.37 m).
 -   **C2 Dune** tracks C1 but sits deeper (mean −0.54 m).
--   **C3 Western Residual** runs about 0.2 m below C2 (mean −0.78 m) at a similar topographic position. This offset is the Eastern/Western Block contrast.
--   **C4 Main Forest** sits about 0.6 m below C3 throughout the record (mean −1.43 m).
--   **C5 Coastal Forest** is as deep as C4 (mean −1.30 m), with a damped seasonal signal.
+-   **C3o (Western Dune, open)** runs about 0.2 m below C2 (mean −0.78 m) at a similar topographic position. This offset is the Eastern/Western Block contrast.
+-   **C4 Main Forest** sits about 0.6 m below C3o throughout the record (mean −1.43 m).
+-   **C3f (Western Dune, forest)** is nearly as deep as C4 (mean −1.30 m, against −1.43 m), with a damped seasonal signal.
 -   **CEH11.** It joins C1 on hydrograph similarity but sits on the south-eastern coast, so its coefficients are not read alongside the lake-edge wells (Section 3.2.3).
 -   **C4 before 2010.** Only three of its nine wells (CEH2, CEH13, NW10) were read before 2010. They sit high on the ridge margin, so the high C4 heads of 2006--2008 are a sampling effect. All nine were read from mid-2010.
 -   **Climate.** Every cluster follows the levelled cumulative water balance (Figure 9a) throughout the record.
@@ -461,13 +461,13 @@ The count measures how much of each hydrograph the clusters share (the rainfall 
 -   Of twenty-one testable C3 wells, fifteen matched C3 before de-trending and all fifteen still do. After de-trending eighteen match C3, two C2 and one C4 --- and those three (D38, T41a, NW7) already matched C2, C2 and C4 before it.
 -   The fifteen stay in C3 under all five sensitivity variants, and all 19 C2 wells keep their assignment.
 
-**2. What varies within C3?** (Script 29).
+**2. What varies within the Western Dune?** (Script 29).
 
 -   A panel regression of nine per-well metrics on five predictors (the exponential coastal predictor of Section 4.10.2, distance to CEH36, distance to the forest edge, ground elevation, depth to water) explains R² = 0.78 of β₁, 0.33 of β₃ and 0.36 of the recession time 1/β₃.
 -   The coastal predictor\'s coefficient against per-well slopes is +1.48 on its own and +1.05 in the five-predictor model, where it remains the strongest unique predictor (ΔR² 0.09).
--   Strongest unique predictor: distance to CEH36 for β₃ and the recession time; the coastal predictor for β₁; distance to the forest edge for β₂.
--   Along the south-west to north-east axis β₁ rises inland (r = +0.84, p \< 0.001); under Model B β₃ rises only weakly (r = +0.35, p = 0.12, not significant); WTF Sₐ falls inland from 0.40 to 0.18 (r = −0.84, p \< 0.001; the 17 C3 wells with a coastal distance).
--   At k = 6 C3 splits into two groups of thirteen and C2 stays intact; C3 is the least stable cluster under bootstrap (median co-assignment 0.76).
+-   Strongest unique predictor: the coastal predictor for β₃, the recession time and the per-well slopes; distance to the forest edge for β₂; depth to water for β₁.
+-   Along the south-west to north-east axis β₁ rises inland (r = +0.84, p \< 0.001); under Model B β₃ rises only weakly (r = +0.17, p = 0.505, not significant); WTF Sₐ falls inland from 0.40 to 0.18 (r = −0.84, p \< 0.001; the 17 Western Dune wells with a coastal distance).
+-   At k = 5 the Western Dune is the first cluster to split (into 15 and 10 wells), C2 staying intact; it is the least stable cluster under bootstrap (median co-assignment 0.76).
 
 **3. Is the partition recoverable from evidence the clustering never used? In part** (Scripts 31, 31b).
 
@@ -1651,7 +1651,7 @@ Read the other way, the switching levels test the kriged water table cell by cel
 -   **Drainage (β₃, log scale)** has the strongest contrast of any coefficient: 52 wells drain faster than 8% of displacement a month, none of them in C4; the forest interior drains slowest (C4 mean 2.1%); C3f lies between (mean 9.5%).
 -   **C4\'s drainage is not resolved under Model B:** no C4 well has a significant β₃ on the 98-month window these maps are built from, and two of nine do on the full record; CEH14\'s β₃ is positive but not significant (1.2%), and its implied drainage base lies above ground.
 
-**Inside C3o, the coefficients change along the line inland from the eroding south-west coast.** Against distance from the coast, across the 17 C3o wells that carry one (Script 29): β₁ rises inland (r = +0.84, p \< 0.001); β₃ rises only weakly, not significantly under Model B (r = +0.17, p = 0.505); WTF Sₐ falls inland, from 0.40 at the south-west margin (CEH21) to 0.18 in the north-east (D38) (r = −0.84, p \< 0.001). The reading of this gradient is in Section 5.1.1.
+**Inside the Western Dune, the coefficients change along the line inland from the eroding south-west coast.** Against distance from the coast, across the 17 Western Dune wells that carry one (Script 29): β₁ rises inland (r = +0.84, p \< 0.001); β₃ rises only weakly, not significantly under Model B (r = +0.17, p = 0.505); WTF Sₐ falls inland, from 0.40 at the south-west margin (CEH21) to 0.18 in the north-east (D38) (r = −0.84, p \< 0.001). The reading of this gradient is in Section 5.1.1.
 
 **In short:** the eastern margin fills quickly, loses water quickly and resets each season; the west and the forest fill slowly, hold water against evaporative demand and drain sluggishly: the cluster-level "shallow pan" and "deep sponge" of Section 4.2.
 

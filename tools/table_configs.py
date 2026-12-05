@@ -115,7 +115,7 @@ SCHEMA (one dict per table)
 """
 from __future__ import annotations
 
-__version__ = "1.38.0"  # 2026-12-04 (J-49, D-348): ms/Table71 Block labels C3o Western Dune, open and C3f Western Dune, forest (group ids 3 and 5), as MS v2_0_187 prints them. Was "1.37.0"  # 2026-12-04 (J-16 window 2): report9 caption numbers after the renumber (38-43 -> 39, 40, 41, 44, 45, 46; Tables C, D, E -> 1.38, 1.42, 1.43). Was "1.36.0"  # 2026-12-04 (J-16, §4.9 Q13): report9/TableHalfLifeByGroup (18_wtf_08). Was "1.35.0"  # 2026-12-04 (J-16, §4.8 Q10/Q11): report9/TableTrendsByGroup (Script 14 summer + winter trends), report9/TableIndexPrecision (26_index_precision_by_cluster, reference scope). Was "1.34.0"  # 2026-12-04 (J-16; Martin Q2 "yes" and "Leave the names as they are (Western Dune); add the C3 row"): report9/Table14 and Table15 Block labels C1 Lake Edge … C3f (Western Dune, forest), plus the combined C3 row Western_Dune_all; report9/Table17 Cluster cell C3o/C3f for groups 3/5. Was "1.33.0"  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). report9/Table3 "AET = summer − winter".
+__version__ = "1.39.0"  # 2026-12-05 (J-16, D-348; Martin 13:58 card review-2026-12-05-report-relabel "1. All as recommended"): report9 Table4/Table5 Cluster cell C3o/C3f for groups 3/5 and the Label regex takes C3o/C3f (was printing "C3 | C3o (Western Dune, open)"); TableClearfellAffinity best/next C3o/C3f; TableBenchmarkCluster/TableDepthPET C3o/C3f row labels. Was "1.38.0"  # 2026-12-04 (J-49, D-348): ms/Table71 Block labels C3o Western Dune, open and C3f Western Dune, forest (group ids 3 and 5), as MS v2_0_187 prints them. Was "1.37.0"  # 2026-12-04 (J-16 window 2): report9 caption numbers after the renumber (38-43 -> 39, 40, 41, 44, 45, 46; Tables C, D, E -> 1.38, 1.42, 1.43). Was "1.36.0"  # 2026-12-04 (J-16, §4.9 Q13): report9/TableHalfLifeByGroup (18_wtf_08). Was "1.35.0"  # 2026-12-04 (J-16, §4.8 Q10/Q11): report9/TableTrendsByGroup (Script 14 summer + winter trends), report9/TableIndexPrecision (26_index_precision_by_cluster, reference scope). Was "1.34.0"  # 2026-12-04 (J-16; Martin Q2 "yes" and "Leave the names as they are (Western Dune); add the C3 row"): report9/Table14 and Table15 Block labels C1 Lake Edge … C3f (Western Dune, forest), plus the combined C3 row Western_Dune_all; report9/Table17 Cluster cell C3o/C3f for groups 3/5. Was "1.33.0"  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). report9/Table3 "AET = summer − winter".
 # 1.32.0  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). paper1/Table2 "Drain % / AET %", paper1/Table3 "AET", "I + AET".
 # 1.31.0  # Hollingham (2026) — 2026-12-03 (J-43, D-365 Note: actual ET is AET). report9/Table5 headers AET, Pᵢ + AET.
 # 1.30.0  # Hollingham (2026) — 2026-12-03 (J-43, D-365). report9/Table5 headers write interception as Pᵢ,
@@ -288,8 +288,8 @@ TABLES = [
                    "Atm. Draw (m/month)", "Drainage (m/month)",
                    "Total Loss (m/month)", "Residual (m/month)"],
         "columns": [
-            {"fmt": "template", "template": "C{Cluster}"},
-            {"col": "Label", "fmt": "text", "re": [r"^C\d \((.+)\)$", r"\1"]},
+            {"col": "Cluster", "fmt": "map", "map": {"1": "C1", "2": "C2", "3": "C3o", "4": "C4", "5": "C3f", "1.0": "C1", "2.0": "C2", "3.0": "C3o", "4.0": "C4", "5.0": "C3f"}},  # J-16 2026-12-05: C3o/C3f for groups 3/5 (D-348)
+            {"col": "Label", "fmt": "text", "re": [r"^C\d[of]? \((.+)\)$", r"\1"]},
             # 2026-11-17 (D-334, T-213): Model B's decomposition at each centroid's implied base (Script 16 1.14.0);
             # Model A's columns stay in the CSV as the robustness record
             {"col": "LCSC_B_pct",         "fmt": "fixed", "dp": 1},   # PRECISION: 1 dp as published
@@ -310,8 +310,8 @@ TABLES = [
         "header": ["Cluster", "Label", "P (mm/yr)", "Pᵢ (mm/yr)", "P_net (mm/yr)",
                    "AET, Model B (mm/yr)", "Pᵢ + AET, Model B (mm/yr)", "Drainage, Model B (mm/yr)"],   # D-283; Pᵢ D-365; AET D-365 Note
         "columns": [
-            {"fmt": "template", "template": "C{Cluster}"},
-            {"col": "Label", "fmt": "text", "re": [r"^C\d \((.+)\)$", r"\1"]},
+            {"col": "Cluster", "fmt": "map", "map": {"1": "C1", "2": "C2", "3": "C3o", "4": "C4", "5": "C3f", "1.0": "C1", "2.0": "C2", "3.0": "C3o", "4.0": "C4", "5.0": "C3f"}},  # J-16 2026-12-05: C3o/C3f for groups 3/5 (D-348)
+            {"col": "Label", "fmt": "text", "re": [r"^C\d[of]? \((.+)\)$", r"\1"]},
             {"col": "P_mm_yr",       "fmt": "fixed", "dp": 0},   # PRECISION: 0 dp as published
             {"col": "I_mm_yr",       "fmt": "fixed", "dp": 0},
             {"col": "P_net_mm_yr",   "fmt": "fixed", "dp": 0},
@@ -974,9 +974,9 @@ TABLES = [
         "columns": [
             {"col": "Well_Normalised", "fmt": "map", "map": {"fe1": "FE1", "lis1": "LIS1", "fe2": "FE2", "fe4": "FE4",
                                                              "fe3": "FE3", "wmc3": "WMC3"}},
-            {"fmt": "template", "template": "C{Best_Match_Cluster:.0f}"},
+            {"col": "Best_Match_Cluster", "fmt": "map", "map": {"1": "C1", "2": "C2", "3": "C3o", "4": "C4", "5": "C3f", "1.0": "C1", "2.0": "C2", "3.0": "C3o", "4.0": "C4", "5.0": "C3f"}},
             {"col": "Best_r", "fmt": "fixed", "dp": 3},
-            {"fmt": "template", "template": "C{Secondary_Cluster:.0f}"},
+            {"col": "Secondary_Cluster", "fmt": "map", "map": {"1": "C1", "2": "C2", "3": "C3o", "4": "C4", "5": "C3f", "1.0": "C1", "2.0": "C2", "3.0": "C3o", "4.0": "C4", "5.0": "C3f"}},
             {"col": "Delta", "fmt": "fixed", "dp": 3},
         ],
     },
@@ -1029,8 +1029,8 @@ TABLES = [
         "header": ["Cluster", "n", "TLM NSE", "SSM NSE", "ΔNSE", "NSE > 0, TLM"],
         "columns": [
             {"col": "Cluster", "fmt": "map", "map": {"C1": "C1 Lake Edge", "C2": "C2 Dune",
-                                                     "C3": "C3 Western Dune", "C4": "C4 Main Forest",
-                                                     "C5": "C5 Coastal Forest"}},
+                                                     "C3": "C3o Western Dune, open", "C4": "C4 Main Forest",
+                                                     "C5": "C3f Western Dune, forest"}},
             {"col": "n", "fmt": "int"},
             {"col": "median_TLM_NSE", "fmt": "fixed", "dp": 2},
             {"col": "median_SSM_NSE", "fmt": "fixed", "dp": 2},
@@ -1049,8 +1049,8 @@ TABLES = [
         "header": ["Cluster", "SSM NSE", "Depth-dependent PET", "ΔNSE", "L_E (m)"],
         "columns": [
             {"col": "Cluster", "fmt": "map", "map": {"C1": "C1 Lake Edge", "C2": "C2 Dune",
-                                                     "C3": "C3 Western Dune", "C4": "C4 Main Forest",
-                                                     "C5": "C5 Coastal Forest"}},
+                                                     "C3": "C3o Western Dune, open", "C4": "C4 Main Forest",
+                                                     "C5": "C3f Western Dune, forest"}},
             {"col": "SSM_Iterative_NSE", "fmt": "fixed", "dp": 3},
             {"col": "DDP_Iterative_NSE", "fmt": "fixed", "dp": 3},
             {"col": "Delta_NSE", "fmt": "fixed", "dp": 3, "sign": True, "zero_text": "0.000"},

@@ -15,11 +15,18 @@ pipeline reruns; regenerating this feed monthly is harmless (same inputs).
 EbF projection
 --------------
 EbF is measured for only 18 vegetation-surveyed wells. For the rest it is
-projected from EWI_annual, the strongest structural predictor (leave-one-out
-Q2 ~= 0.58; per-well EWI_m_bg and MSL5 give ~0 skill and are NOT used).
+projected from EWI_annual, the strongest structural predictor (per-well EWI_m_bg
+and MSL5 give ~0 skill and are NOT used). Its leave-one-out Q2 is printed on each
+run and written to the feed (ebf_calibration.loo_q2): 0.114 in October 2026's feed
+(Model A), 0.362 on the Model B outputs (2026-12-05). The "~0.58" this note once
+gave was not reproduced by either.
 
-EWI_annual = (b1*P_ann - b2*PET_ann)/b3 - DRAINAGE_DATUM. The betas are per-well
-(from the EWI CSV); the two climate constants P_ann, PET_ann are recovered by
+EWI_annual = (b1*P_ann - b2*PET_ann)/b3 - datum. Since D-332 (Model B, Script 26
+1.34.0) the datum is each well's own implied_datum_m from the EWI CSV, and a well
+whose implied datum is not below ground has no index; before that it was the fixed
+DRAINAGE_DATUM (Model A), still used if the CSV has no implied_datum_m column.
+The betas are per-well (from the EWI CSV); the two climate constants P_ann,
+PET_ann are recovered by
 least squares from the 18 wells whose EWI_annual the pipeline already reports,
 which reproduces the pipeline's EWI_annual exactly (self-checked below). Nothing
 is hardcoded.
@@ -30,6 +37,10 @@ Each well's EbF carries a tier so the forecaster never presents them as equal:
     extrapolated  - modelled, beyond the calibration EWI range (lower confidence)
 """
 
+__version__ = "1.1.0"  # 2026-12-05: Model B datum (D-332) - per-well implied_datum_m, not the fixed 3.7 m.
+# Before this, the self-check failed from e60c95c (2026-11-13) on: max diff 6.32, then 6.99 from 210b75e.
+# 1.0.0 (no version line): the fixed DRAINAGE_DATUM (Model A).
+
 import argparse
 import json
 import sys
@@ -38,7 +49,7 @@ from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 
-DRAINAGE_DATUM = 3.7  # config.py; datum for equilibrium displacement
+DRAINAGE_DATUM = 3.7  # config.py; Model A's datum, used only if the EWI CSV has no implied_datum_m
 
 
 def _norm(s):
@@ -53,6 +64,11 @@ def load_ewi(path):
     if missing:
         raise ValueError(f"{path} missing column(s): {sorted(missing)}")
     d["k"] = d["well"].map(_norm)
+    if "implied_datum_m" in d.columns:     # Model B (D-332), as Script 26 1.34.0 computes it
+        imp = pd.to_numeric(d["implied_datum_m"], errors="coerce")
+        d["datum"] = imp.where(imp > 0)
+    else:                                  # Model A
+        d["datum"] = DRAINAGE_DATUM
     return d
 
 
@@ -70,9 +86,9 @@ def recover_climate_constants(ewi, ebf):
     """Back out (P_ann, PET_ann) from the wells whose EWI_annual is known, so
     EWI_annual can be reproduced for every well from its betas."""
     j = ebf[["k", "EWI_annual"]].merge(
-        ewi[["k", "beta_1_recharge", "beta_2_atmospheric_draw", "beta_3_drainage"]],
+        ewi[["k", "beta_1_recharge", "beta_2_atmospheric_draw", "beta_3_drainage", "datum"]],
         on="k").dropna()
-    lhs = (j["EWI_annual"] + DRAINAGE_DATUM) * j["beta_3_drainage"]
+    lhs = (j["EWI_annual"] + j["datum"]) * j["beta_3_drainage"]
     A = np.column_stack([j["beta_1_recharge"].to_numpy(),
                          -j["beta_2_atmospheric_draw"].to_numpy()])
     (p_ann, pet_ann), *_ = np.linalg.lstsq(A, lhs.to_numpy(), rcond=None)
@@ -82,7 +98,12 @@ def recover_climate_constants(ewi, ebf):
 def ewi_annual(ewi, p_ann, pet_ann):
     return ((ewi["beta_1_recharge"] * p_ann
              - ewi["beta_2_atmospheric_draw"] * pet_ann)
-            / ewi["beta_3_drainage"] - DRAINAGE_DATUM)
+            / ewi["beta_3_drainage"] - ewi["datum"])
+
+
+def _r(x, n):
+    """Round for JSON; NaN/None become null (json.dump would write a bare NaN)."""
+    return None if x is None or pd.isna(x) else round(float(x), n)
 
 
 def loo_q2_rmse(x, y):
@@ -124,32 +145,37 @@ def build(ewi_path, ebf_path):
         ewa = float(r["EWI_annual"])
         if k in measured and pd.notna(measured[k]):
             ebf_val, tier = float(measured[k]), "measured"
+        elif np.isnan(ewa):                # Model B: implied datum not below ground - no index
+            ebf_val, tier = None, "no_index"
         else:
             ebf_val = float(intercept + slope * ewa)
             tier = "extrapolated" if (ewa < ewi_lo or ewa > ewi_hi) else "projected"
         wells[k] = {
-            "EWI_m_bg": round(float(r["EWI_m_bg"]), 3),
-            "EWI_annual": round(ewa, 3),
-            "EbF": round(ebf_val, 2),
+            "EWI_m_bg": _r(r["EWI_m_bg"], 3),
+            "EWI_annual": _r(ewa, 3),
+            "EbF": _r(ebf_val, 2),
             "EbF_tier": tier,
         }
         cid = r.get("cluster_id")
         if pd.notna(cid):
             ck = f"C{int(cid)}"
-            cl_ewi.setdefault(ck, []).append(float(r["EWI_m_bg"]))
-            cl_ebf.setdefault(ck, []).append(ebf_val)
+            if pd.notna(r["EWI_m_bg"]):
+                cl_ewi.setdefault(ck, []).append(float(r["EWI_m_bg"]))
+            if ebf_val is not None:
+                cl_ebf.setdefault(ck, []).append(ebf_val)
 
-    clusters = {ck: {"mean_EWI_m_bg": round(float(np.mean(cl_ewi[ck])), 3),
-                     "mean_EbF": round(float(np.mean(cl_ebf[ck])), 2),
-                     "n": len(cl_ewi[ck])}
-                for ck in sorted(cl_ewi)}
+    clusters = {ck: {"mean_EWI_m_bg": _r(np.mean(cl_ewi[ck]), 3) if cl_ewi.get(ck) else None,
+                     "mean_EbF": _r(np.mean(cl_ebf[ck]), 2) if cl_ebf.get(ck) else None,
+                     "n": len(cl_ewi.get(ck, []))}
+                for ck in sorted(set(cl_ewi) | set(cl_ebf))}
 
     return {
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "method": ("EWI: equilibrium wetness index (m below ground) from SSM "
                    "coefficients. EbF: measured for surveyed wells, else projected "
                    "from EWI_annual (EbF = a + b*EWI_annual). Tiers: measured / "
-                   "projected / extrapolated."),
+                   "projected / extrapolated / no_index (Model B, D-332: the well's "
+                   "implied datum is not below ground, so it has no EWI)."),
         "ebf_calibration": {
             "n": int(len(cal)),
             "slope": round(float(slope), 4),

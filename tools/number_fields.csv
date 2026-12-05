@@ -3833,3 +3833,7 @@ group_n_wells_C2_Dune_dp0,outputs/02_clustering/02_report_numbers.csv,group_n_we
 group_n_wells_cluster_level_C1_Lake_Edge_dp0,outputs/02_clustering/02_report_numbers.csv,group_n_wells_cluster_level · C1 (Lake Edge),1,,0,,−,,bound by Newborough_Methods_Supplement (J-49 P1; D-348),
 group_n_wells_cluster_level_C3o_Western_Dune_open_dp0,outputs/02_clustering/02_report_numbers.csv,"group_n_wells_cluster_level · C3o (Western Dune, open)",1,,0,,−,,bound by Newborough_Methods_Supplement (J-49 P1; D-348),
 group_n_wells_cluster_level_C4_Main_Forest_dp0,outputs/02_clustering/02_report_numbers.csv,group_n_wells_cluster_level · C4 (Main Forest),1,,0,,−,,bound by Newborough_Methods_Supplement (J-49 P1; D-348),
+cluster_month_merge_rate_x100_dp1,outputs/02_clustering/02_report_numbers.csv,cluster_month_merge_rate,100,,1,,−,,bound by Newborough_Methods_Supplement (J-49 P9; D-348),
+cluster_month_clusters_surviving_mean_dp1,outputs/02_clustering/02_report_numbers.csv,cluster_month_clusters_surviving_mean,1,,1,,−,,bound by Newborough_Methods_Supplement (J-49 P9; D-348),
+residual_seasonality_n_wells_analysed_dp0,outputs/24_residual_seasonality/24_report_numbers.csv,residual_seasonality_n_wells_analysed,1,,0,,−,,bound by Newborough_Methods_Supplement (J-49 P9; D-348),
+ridge_lag_n_significant_peak_wells_dp0,outputs/23_ridge_recharge_lag_test/23_report_numbers.csv,ridge_lag_n_significant_peak_wells,1,,0,,−,,bound by Newborough_Methods_Supplement (J-49 P9; D-348),

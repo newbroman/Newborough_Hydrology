@@ -45,7 +45,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.50.0"  # 2026-12-04 (J-16): value columns std_P_winter, std_h_min (11 winter transfer functions) and Slope_m_per_yr_robust (14 winter trends). Was "1.49.1"  # 2026-12-03 (J-48, D-350): 09b_02 also yields baci_db3, baci_db3_se and baci_db3_model_a, 25_10 composition_gap_mm_yr, and 03_05 beta_1_frac_positive, so the Methods Supplement quotes the uphill beta_3 shifts in units with their errors, never as percentages. Was "1.49.0"  # 2026-11-29 (numbers pass, Martin: "every number should be a field and traceable"). CONSTANT_SOURCES
+__version__ = "1.51.0"  # 2026-12-05 (J-49, card review-2026-12-04-ms-c1): value columns 03_03 pvalue_alpha and 03_16 ratio_t_half_A_over_B, so the Methods Supplement's Model B persistence sentence quotes them as fields. Additive. Was "1.50.0"  # 2026-12-04 (J-16): value columns std_P_winter, std_h_min (11 winter transfer functions) and Slope_m_per_yr_robust (14 winter trends). Was "1.49.1"  # 2026-12-03 (J-48, D-350): 09b_02 also yields baci_db3, baci_db3_se and baci_db3_model_a, 25_10 composition_gap_mm_yr, and 03_05 beta_1_frac_positive, so the Methods Supplement quotes the uphill beta_3 shifts in units with their errors, never as percentages. Was "1.49.0"  # 2026-11-29 (numbers pass, Martin: "every number should be a field and traceable"). CONSTANT_SOURCES
 #   gains src/utils/document_register.py; a module-level dict, list or tuple of numbers in a constant source registers
 #   each member (NAME["k"][i], NAME[i]; dict(k=v) too) through ast, not a regex; and EXTRA_VALUE_TABLES gains the
 #   columns the wave-1 reading pass bound and nothing held (block "numbers pass 2026-11-29"). Was "1.48.0"  # 2026-11-27 (D-349 B2): 09d/09b columns Delta_storage_sustained_mm / _summer_mm (were Delta_vol_mm_per_month / _summer_). Was "1.47.0"  # Hollingham (2026) — 2026-11-25 (D-343, changelog 2026-11-25f). 14_summer_trend_stats robust_start and
@@ -630,7 +630,8 @@ EXTRA_VALUE_TABLES = [
     ("outputs/07_spatial_coefficients/07_05_clusters_vs_covariates.csv", ("panel", "coefficient"),   # report8 §3.2 (T-73)
      ["R2_adj_covariates", "R2_adj_with_clusters", "delta_AIC", "F_pvalue", "n"]),
     ("outputs/03_state_space_model/03_16_model_b_persistence.csv", ("level", "Cluster_Label", "well"),   # report12 §7
-     ["t_half_A_months", "t_efold_B_months", "t_half_B_months", "alpha_B"]),
+     ["t_half_A_months", "t_efold_B_months", "t_half_B_months", "alpha_B",
+      "ratio_t_half_A_over_B"]),   # 1.51.0: the MS S.3 A/B half-life ratios (J-49, card ms-c1)
     ("outputs/03_state_space_model/03_17_upstand_frame_sensitivity.csv", ("block", "key"),   # report8 §3.1.1 (RB-03c)
      ["value", "upstand_m", "d_beta_1", "d_beta_2", "d_beta_3", "beta_3_ground_frame"]),
     ("outputs/02_clustering/02_04_bootstrap_stability_summary.csv", ("k", "cluster_label"),   # report8 §3.2.3
@@ -1096,7 +1097,7 @@ EXTRA_VALUE_TABLES = [
     ('outputs/03_state_space_model/03_15_per_well_window_sensitivity.csv', ('Name_Original', 'basis'),
      ['pvalue_beta_2']),
     ('outputs/03_state_space_model/03_03_cluster_mechanistic_coefficients.csv', 'Cluster_Label',
-     ['n', 'pvalue_beta_3']),
+     ['n', 'pvalue_beta_3', 'pvalue_alpha']),   # 1.51.0: Model B intercept p, MS S.3 (J-49, card ms-c1)
     ('outputs/03_state_space_model/03_14_centroid_window_sensitivity.csv', ('Cluster_Label', 'basis'),
      ['beta_1_recharge', 'beta_2_atmospheric_draw', 'beta_3_drainage', 'n', 'pvalue_beta_2', 'pvalue_beta_3', 'window_months']),
     ('outputs/07_spatial_coefficients/07_coeff_05_cluster_ranges.csv', 'Cluster_ID',

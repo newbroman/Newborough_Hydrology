@@ -2,6 +2,8 @@
 #
 # Newborough Warren Monthly Water Level Report
 # ============================================
+# v2.2.0  (2026-12-05) — if living/inbox/wu_stations_<YYYY-MM>.txt exists (written by wu_stations.py), its
+#                        two stations are the month's gauges, unless WU_STATION / WU_STATION_2 are set
 # v2.1.0  (2026-12-05) — WU_STATION / WU_STATION_2 pick the month's two local gauges (default: the
 #                        report's own, IANGLESE8 + IGAERW3), e.g. WU_STATION=ILLANG15 ./run_report.sh
 # v2.0.1  (2026-10-10) — MASTER_ODS follows Drive: ~/Drive (rclone mount) / 01 Projects/Newborough research
@@ -269,6 +271,12 @@ KML_N=$(find "${KML_DIR}" -maxdepth 1 -name "*.kml" 2>/dev/null | wc -l)
 [ "$OK" = false ] && pause_and_exit 1
 
 # ── Step 5: Generate report ──────────────────────────────────────────────────
+WU_PICK="${INBOX}/wu_stations_${TARGET}.txt"            # the pair wu_stations.py chose this month
+if [ -f "${WU_PICK}" ]; then
+    [ -z "${WU_STATION:-}" ]   && WU_STATION=$(awk 'NR==1{print $1}' "${WU_PICK}")
+    [ -z "${WU_STATION_2:-}" ] && WU_STATION_2=$(awk 'NR==2{print $1}' "${WU_PICK}")
+fi
+info "Local gauges: ${WU_STATION:-report default} + ${WU_STATION_2:-report default}"
 MONTH_OUTPUT="${OUTPUT_DIR}/${TARGET%%-*}/${MONTH_NAMES[$MM_NUM]}"
 mkdir -p "${MONTH_OUTPUT}"
 step "Step 5: Generating ${MONTH_NAMES[$MM_NUM]} ${TARGET%%-*} report"

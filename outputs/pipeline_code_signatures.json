@@ -510,8 +510,8 @@
    }
   },
   "17_wtf_specific_yield.py": {
-   "recorded": "2026-12-05T10:53:13Z",
-   "sig": "d2aea8578c1ade9c",
+   "recorded": "2026-12-05T13:06:01Z",
+   "sig": "360a4c4f18767ae2",
    "utils": {
     "utils/config.py": "05a635226544ae6e",
     "utils/console_utils.py": "2cc1cbf79808083c",

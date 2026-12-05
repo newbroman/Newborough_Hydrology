@@ -102,7 +102,8 @@ Full options:
 #     (_cluster_region_colours), not restated here. The KML is generated from
 #     config.py CLUSTER_COLOURS and carries them with it, so this script
 #     mirrors no constant and the two cannot drift.
-__version__ = "1.7.8"  # Hollingham (2026) - 2026-11-07. The flood outlook says BY WHAT DATE, and the
+__version__ = "1.7.9"  # Hollingham (2026) - 2026-12-05. Local gauges IANGLESE8 + IGAERW3 (see DEFAULT_WU_STATION).
+# __version__ = "1.7.8"  # Hollingham (2026) - 2026-11-07. The flood outlook says BY WHAT DATE, and the
 #   rain-so-far window was anchored to the wrong year outside Oct-Dec. Martin: "Flood Outlook for the
 #   Coming Winter.. it doesnt say what the window is c1 495mm by what date?" - and it never did,
 #   though the window was computed all along and simply not printed. There is no single date to give:
@@ -287,8 +288,16 @@ DEFAULT_KML_DIR = 'kml'
 # the PUBLISHED figure and ILLANF24 pattern-only because ILLANF24 over-reads on
 # intense-rain days. Rhianfa now does both jobs and its behaviour is unmeasured,
 # so sanity-check its monthly total against RAF Valley before publishing it.
-DEFAULT_WU_STATION = 'IBODOR4'     # Rhianfa, 6.6 km from the warren - live (2026-11-07)
-DEFAULT_WU_STATION_2 = 'IHOLYH29'  # Capel Gwyn, 14.2 km - live; the two-gauge cross-check
+# 2026-12-05 (Martin, November round): "Llangristiolus - IANGLESE8 .. this gauge is better. I think we need
+# to do more searching every month, to find the nearest 2 stations with a complete monthly record".
+# November 2026 across 11 nearby stations: IBODOR4 21/30 days and 10 mm (faulty); ILLANF34 Niwbwrch 2
+# (1.3 km) 30/30 but 298 mm on 30 Nov alone; IANGLESE8 Llangristiolus (8.9 km) 30/30, 92.2 mm;
+# IGAERW3 Gaerwen (9.7 km) 30/30, 103.4 mm; Valley 86.2 mm. The defaults follow; run_report.sh takes
+# WU_STATION / WU_STATION_2 for a month whose nearest complete pair differs.
+DEFAULT_WU_STATION = 'IANGLESE8'   # Llangristiolus, 8.9 km - complete Nov 2026 (2026-12-05)
+DEFAULT_WU_STATION_2 = 'IGAERW3'   # Gaerwen (Accur8), 9.7 km - complete Nov 2026; the two-gauge cross-check
+# IBODOR4 Rhianfa (6.6 km) and IHOLYH29 Capel Gwyn (14.2 km) were the pair 2026-11-07 .. 2026-12-05;
+# IBODOR4 lost 9 days of November and read 10 mm against Valley's 86.
 # IBODOR6 Trefdraeth (7.2 km) and ILLANF24 were the pair until 2026-11-07 and are both DEAD:
 # ILLANF24's dashboard says OFFLINE outright, IBODOR6 renders no readings at all.
 DEFAULT_OUTPUT_DIR = 'output'

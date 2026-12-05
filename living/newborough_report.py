@@ -102,7 +102,12 @@ Full options:
 #     (_cluster_region_colours), not restated here. The KML is generated from
 #     config.py CLUSTER_COLOURS and carries them with it, so this script
 #     mirrors no constant and the two cannot drift.
-__version__ = "1.8.0"  # Hollingham (2026) - 2026-12-05. Martin's review of the November 2026 issue:
+__version__ = "1.8.1"  # Hollingham (2026) - 2026-12-05. Polish from the first real-data run (Water Watch Nov
+#   session): area names without nested brackets; "All N wells rose/fell"; the gradient sentence no
+#   longer says "from X to Y", which read backwards for a fall; the count of wells that went the other
+#   way is given; the "This year's lowest round" sentence is no longer orphaned between sections; the
+#   dry-wells note points to the tables BELOW it.
+# __version__ = "1.8.0"  # Hollingham (2026) - 2026-12-05. Martin's review of the November 2026 issue:
 #   the "Against the last N years" paragraph sits under "Annual Minima of Previous Years"; "Every
 #   <month> So Far" follows the minima straight away; every difference map is described spatially
 #   (spatial_pattern_prose: rose/fell counts, a fitted compass gradient reported only when it
@@ -1694,10 +1699,14 @@ def spatial_pattern_prose(results, coords, ref=None, ref_name=None, labels=None)
     name_at = {(e, n): nm for nm, (e, n) in coords.items()}
     labels = _well_cluster_labels() if labels is None else labels
     up, down = int((Z > 0.01).sum()), int((Z < -0.01).sum())
-    if down == 0:
-        s1 = f"Every one of the {len(Z)} wells rose or held level ({up} rose by more than 0.01 m)."
+    if up == len(Z):
+        s1 = f"All {len(Z)} wells rose."
+    elif down == len(Z):
+        s1 = f"All {len(Z)} wells fell."
+    elif down == 0:
+        s1 = f"None of the {len(Z)} wells fell: {up} rose and the rest held within 0.01 m."
     elif up == 0:
-        s1 = f"Every one of the {len(Z)} wells fell or held level ({down} fell by more than 0.01 m)."
+        s1 = f"None of the {len(Z)} wells rose: {down} fell and the rest held within 0.01 m."
     else:
         s1 = f"Of {len(Z)} wells, {up} rose and {down} fell; the rest held within 0.01 m."
     A = np.column_stack([np.ones_like(E), (E - E.mean()) / 1000.0, (N - N.mean()) / 1000.0])
@@ -1710,21 +1719,21 @@ def spatial_pattern_prose(results, coords, ref=None, ref_name=None, labels=None)
         hi_dir = _COMPASS[int(((ang + 22.5) % 360) // 45)]
         lo_dir = _COMPASS[(_COMPASS.index(hi_dir) + 4) % 8]
         span = float(fitted.max() - fitted.min())
+        # 1.8.1: no "runs from X to Y" - for a fall, low-to-high of the change reads backwards.
         if Z.min() >= -0.01:
-            how = f"the rise was largest towards the {hi_dir} and smallest towards the {lo_dir}"
+            how = f"The rise was largest in the {hi_dir} and smallest in the {lo_dir}"
         elif Z.max() <= 0.01:
-            how = f"the fall was smallest towards the {hi_dir} and largest towards the {lo_dir}"
+            how = f"The fall was largest in the {lo_dir} and smallest in the {hi_dir}"
         elif down <= up / 3:
-            how = (f"the rise was largest towards the {hi_dir} and smallest towards the {lo_dir}, "
-                   f"where the few wells that fell are")
+            how = (f"The rise was largest in the {hi_dir} and smallest in the {lo_dir}, "
+                   f"where the {down} well{'s' if down != 1 else ''} that fell lie{'s' if down == 1 else ''}")
         elif up <= down / 3:
-            how = (f"the fall was largest towards the {lo_dir} and smallest towards the {hi_dir}, "
-                   f"where the few wells that rose are")
+            how = (f"The fall was largest in the {lo_dir} and smallest in the {hi_dir}, "
+                   f"where the {up} well{'s' if up != 1 else ''} that rose lie{'s' if up == 1 else ''}")
         else:
-            how = f"levels rose towards the {hi_dir} and fell towards the {lo_dir}"
-        s2 = (f"The change runs across the warren from {lo_dir} to {hi_dir}: {how}, about "
-              f"{span:.2f} m apart from one side of the network to the other (a gradient that "
-              f"accounts for {r2:.0%} of the differences between wells).")
+            how = f"Levels rose in the {hi_dir} and fell in the {lo_dir}"
+        s2 = (f"{how}, about {span:.2f} m apart from one side of the network to the other "
+              f"(a gradient across the warren that accounts for {r2:.0%} of the differences between wells).")
     else:
         s2 = (f"There is no clear direction across the warren - an east-west or north-south "
               f"gradient accounts for only {max(r2, 0):.0%} of the differences between wells - so the "
@@ -1732,6 +1741,9 @@ def spatial_pattern_prose(results, coords, ref=None, ref_name=None, labels=None)
     def _nm(i):
         nm = name_at.get((pts[i][0], pts[i][1]), '?')
         lab = labels.get(str(nm).strip().lower())
+        if lab:   # "C1 (Lake Edge)" -> "Lake Edge": no brackets inside brackets (1.8.1)
+            m = re.match(r'^C\w+\s*\((.+)\)\s*$', lab)
+            lab = m.group(1) if m else lab
         return f"{nm} {Z[i]:+.2f} m" + (f" ({lab})" if lab else "")
     order = np.argsort(Z)
     top = ', '.join(_nm(i) for i in order[::-1][:3])
@@ -2556,7 +2568,7 @@ def generate_pdf_report(output_dir, year, month, met_text,
             f"<b>Dry this round ({len(dry)}):</b> {_bits}. These wells were visited and "
             f"found dry, the figure being the depth below ground at which the dipper "
             f"reached the bottom; they have no water level to compare, which is why they "
-            f"do not appear in the tables above.", style_body))
+            f"do not appear in the tables below.", style_body))
 
     # ── Month-on-month map ──
     if mom_results and mom_d1 and mom_d2:
@@ -2645,12 +2657,25 @@ def generate_pdf_report(output_dir, year, month, met_text,
                 _m = float(np.mean(_lr))
                 _s += (f"; since it the water table has {'risen' if _m > 0 else 'fallen'} "
                        f"{abs(_m):.2f} m across {len(_lr)} wells")
-            story.append(Paragraph(_s + ".", style_body))
+        else:
+            _s = None
+        # 1.8.1: the sentence sat between "Every <month>" and the next heading, belonging to
+        # neither (Water Watch Nov session, 2026-12-05). When the Recovery section follows it
+        # says the same thing with the largest rise, so the sentence is dropped; otherwise it
+        # goes under the Difference heading.
+        _rec_map = (os.path.join(output_dir, f"map_cumulative_{low_d1.strftime('%b%y')}-{low_d2.strftime('%b%y')}.png")
+                    if (low_results and low_d1 and low_d2 and low_d1 != mom_d1) else None)
+        if _rec_map and os.path.exists(_rec_map):
+            _s = None
         _mp = annual_min.get('map_path')
+        if _s and not (_mp and os.path.exists(_mp)):
+            story.append(Paragraph(_s + ".", style_body))
         if _mp and os.path.exists(_mp):
             _lt = annual_min['lowest_ts'].strftime('%b %Y')
             story.append(Paragraph(
                 f"Difference from the Lowest Minimum: {_lt} to {MONTH_NAMES[month][:3]} {year}", style_h3))
+            if _s:
+                story.append(Paragraph(_s + ".", style_body))
             story.append(Image(_flat_jpeg(_mp), width=160*mm, height=130*mm))
             # No apposition in the August case: "from Aug 2026, the August baseline"
             # says it twice, and the note below already says what the baseline is.

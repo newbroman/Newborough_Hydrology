@@ -283,15 +283,23 @@ standing candidates for the C4 semi-annual residual (D-022, Revisit-if).
 
 ## 8. What this means for interpretation
 
-*From the April text, and still current, except item 1's middle sentence (amended 2026-12-04, below).*
+*From the April text, and still current, except item 1's middle sentences (amended 2026-12-04 and 2026-12-05, below).*
 
 1. **Forest β₂ is not comparable to open-dune β₂ as a transpiration term.**
-   Interception is not in β₂: the canopy's Pᵢ = 0.24·P never reaches the water
-   table (P − Pᵢ does), and a fit on gross rain takes it as the smaller β₁
-   (D-365 (2), D-349 (3)). Forest β₂ is the draw on the water table under that
-   canopy, which differs from the open dune's for reasons the fit does not
-   separate. Comparing β₂ across clusters compares total atmospheric draw, not
-   transpiration.
+   Interception's water loss sits in β₁: the canopy's Pᵢ = 0.24·P never reaches
+   the water table (P − Pᵢ does), and a fit on gross rain takes it as the smaller
+   β₁; C3f's β₁ is 0.75 of C3o's (D-365 (2), D-349 (3)). Its energy use may also
+   sit in β₂: the canopy evaporates intercepted rain with energy that would
+   otherwise draw on the water table, and C3f's β₂ is 0.68 of C3o's. The fit does
+   not separate that from other causes of a smaller forest β₂ (D-370). Comparing
+   β₂ across clusters compares total atmospheric draw, not transpiration.
+
+   > **Amended 2026-12-05 (D-370; Martin: "Adopt the wording above (β₁ carries the water loss, β₂ may carry the
+   > energy use)"; card review-2026-12-05-d370, 12:27: "1. Approve D-370 and the §8.1 text as drafted").** The
+   > middle sentences of 2026-12-04 read: "Interception is not in β₂: the canopy's Pᵢ = 0.24·P never reaches the
+   > water table (P − Pᵢ does), and a fit on gross rain takes it as the smaller β₁ (D-365 (2), D-349 (3)). Forest
+   > β₂ is the draw on the water table under that canopy, which differs from the open dune's for reasons the fit
+   > does not separate."
 
    > **Amended 2026-12-04 (D-365; Martin, 22:14: "D-365 stands: keep sentences 1 and 3, and change the
    > middle one…").** The middle sentence read: "Forest β₂ reflects the *total* atmospheric demand

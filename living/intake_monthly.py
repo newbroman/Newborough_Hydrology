@@ -59,9 +59,20 @@ Usage:
 #     a traceback. QA and the hub append are written first, so they always land.
 #     The master normally auto-populates from its recordsheet link, so the ODS
 #     copy is incidental for the forecaster/hub workflow.
-__version__ = "1.4.0"  # Hollingham (2026) — 2026-11-24 (T-160): uno_write takes `sheets`, and never writes a second column
+__version__ = "1.5.0"  # Hollingham (2026) — 2026-12-05: Llyn Rhos Ddu is a GAUGE, not a dipwell (see GAUGES)
+# "1.4.0" — 2026-11-24 (T-160): uno_write takes `sheets`, and never writes a second column
 #   with a date a sheet's last column already carries (the measured sheet arrives through its live link).
 # "1.3.0"
+# v1.5.0 (2026-12-05)
+#   * Llyn Rhos Ddu is read off a staff gauge, not dipped. Its recordsheet entry (9.5, 9.7, 10.4 ...)
+#     is a gauge reading, and the master converts it as depth below datum = 0.52 - reading/10 (m),
+#     against a datum of 7.34 m AOD (well_metadata pipe top, upstand 0). Intake read it as cm like
+#     every dipwell, so 9.7 became 0.097 m and the lake "fell" 0.53 m in October and November
+#     (hub 7.243 / 7.236) when it had risen to 7.79 / 7.86. Found by the November Water Watch
+#     session against the master's own Absolute Level row (01 Jul 9.3 -> 7.75 ... 03 Nov 9.7 -> 7.79,
+#     every month exact). GAUGES now converts the reading on both routes, after alias resolution.
+#     The logger route takes the app's gauge_reading column when present (Well Logger with the lake
+#     gauge input) and otherwise treats depth_bpt_cm as the raw reading, as older app exports carry.
 
 import argparse, os, re, sys, math, subprocess, time, datetime as dt
 import pandas as pd
@@ -77,6 +88,32 @@ def bucket_month(d):
         if m == 0:
             m, y = 12, y - 1
     return f"{y:04d}-{m:02d}"
+
+# 1.5.0: wells read off a staff gauge rather than dipped. reading -> depth below datum (m) =
+# zero - reading / per_m. Keyed by normalised name (canonical and the master's long form).
+# Source: the master workbook's own conversion for Llyn Rhos Ddu (0.52 - reading/10), checked
+# against its Absolute Level row for every 2026 round.
+GAUGES = {'llynrhos': dict(zero=0.52, per_m=10.0), 'llynrhosddu': dict(zero=0.52, per_m=10.0)}
+# The recordsheet labels the lake "ll" (the master's import is VLOOKUP("ll"; ...)), a label
+# no alias in well_metadata carries. It is renamed to whichever lake key the geometry knows.
+GAUGE_LABELS = {'ll': ('llynrhos', 'llynrhosddu')}
+
+def apply_gauges(readings, known=()):
+    """Replace a gauge well's cm-read depth with depth = zero - reading/per_m (1.5.0)."""
+    for lab, targets in GAUGE_LABELS.items():
+        if lab in readings:
+            to = next((t for t in targets if t in known), targets[0])
+            readings.setdefault(to, readings.pop(lab))
+    for w, r in readings.items():
+        g = GAUGES.get(w)
+        if g is None:
+            continue
+        reading = r.get('gauge_reading')
+        if reading is None:
+            reading = r['depth'] * 100.0     # read as cm upstream: undo that to get the raw reading
+        r['depth'] = round(g['zero'] - reading / g['per_m'], 4)
+        r['gauge_reading'] = reading
+    return readings
 
 def _num(v):
     try:
@@ -150,6 +187,7 @@ def read_logger(path):
     c_d = col('depth_m', 'depth', 'depth_bpt_m')
     c_bgl = col('depth_bgl_m')
     c_w = col('wte_maod', 'wte'); c_dt = col('date', 'datedisplay')
+    c_g = col('gauge_reading')   # 1.5.0: the app's raw lake-gauge reading, when it records one
     if c_d is None:
         raise ValueError(
             f"no depth-below-pipe-top column in {path}; looked for "
@@ -160,6 +198,7 @@ def read_logger(path):
         if not w or depth is None: continue
         out[w] = dict(depth=depth, wte_logger=_num(r[c_w]) if c_w else None,
                       dfs_logger=_num(r[c_bgl]) if c_bgl else None,
+                      gauge_reading=_num(r[c_g]) if c_g else None,
                       date=r[c_dt] if c_dt else None, raw=str(r[c_id]).strip())
     dates = [pd.to_datetime(v['date']) for v in out.values() if v['date']]
     coldate = max(dates) if dates else None
@@ -407,6 +446,7 @@ def main():
         print(f"  metadata: {len(meta_geom)} wells from {args.metadata} "
               f"({len(alias_map) - len(meta_geom)} aliases)")
 
+    readings = apply_gauges(readings, master['geom'])   # 1.5.0: Llyn Rhos Ddu is a gauge, not a dipwell
     vals, qa = compute(master, readings, args.tolerance, args.outlier)
 
     # Upsert into the living hub first, so it updates even if the ODS write fails.

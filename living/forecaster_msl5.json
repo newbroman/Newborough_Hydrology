@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-06T21:30:15Z",
+  "generated": "2026-12-05T17:55:05Z",
   "method": "van Willegen 2025 MSL5 (5-yr mean spring level, m below ground)",
   "n_wells": 78,
   "wells": {
@@ -400,20 +400,20 @@
       "n": 7
     },
     "C2": {
-      "mean_MSL5_m_bg": -0.198,
-      "n": 19
+      "mean_MSL5_m_bg": -0.214,
+      "n": 26
     },
     "C3": {
-      "mean_MSL5_m_bg": -0.43,
-      "n": 26
+      "mean_MSL5_m_bg": -0.471,
+      "n": 17
     },
     "C4": {
       "mean_MSL5_m_bg": -0.954,
       "n": 9
     },
     "C5": {
-      "mean_MSL5_m_bg": -1.075,
-      "n": 5
+      "mean_MSL5_m_bg": -0.963,
+      "n": 7
     }
   }
 }

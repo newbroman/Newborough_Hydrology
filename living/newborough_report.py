@@ -102,7 +102,13 @@ Full options:
 #     (_cluster_region_colours), not restated here. The KML is generated from
 #     config.py CLUSTER_COLOURS and carries them with it, so this script
 #     mirrors no constant and the two cannot drift.
-__version__ = "1.8.1"  # Hollingham (2026) - 2026-12-05. Polish from the first real-data run (Water Watch Nov
+__version__ = "1.8.2"  # Hollingham (2026) - 2026-12-05. The flood outlook starts on a fresh page and its table
+#   is kept whole with its caption (Martin: "flood outlook for coming winter needs to start on a fresh
+#   page. The table shouldnt be split"); it says how much rain is still to fall and in how many years of
+#   the RAF Valley record the remaining months brought that much (Martin: "how does it compare to the
+#   previous rainfall record, will it flood in jan?") - a count, not a probability; the year-on-year
+#   description sits above its map so the section stays on one page.
+# __version__ = "1.8.1"  # Hollingham (2026) - 2026-12-05. Polish from the first real-data run (Water Watch Nov
 #   session): area names without nested brackets; "All N wells rose/fell"; the gradient sentence no
 #   longer says "from X to Y", which read backwards for a fall; the count of wells that went the other
 #   way is given; the "This year's lowest round" sentence is no longer orphaned between sections; the
@@ -1862,6 +1868,35 @@ def month_history(wells, coords, dates, year, month, latest_idx, back=10):
     return out
 
 
+def _flood_record_prose(near, flood):
+    """One or two sentences on how often the record has delivered the rain still needed
+    (1.8.2, Martin: "will it flood in jan?"). Empty if there is no count."""
+    if not near.get('hist_n') or not near.get('todo_months'):
+        return ""
+    if near.get('rest_mm', 0) <= 0:   # the rain so far already meets the need: nothing left to count
+        return ""
+    mn = [calendar.month_name[m] for m in near['todo_months']]
+    span = mn[0] if len(mn) == 1 else (" and ".join(mn) if len(mn) == 2 else ", ".join(mn[:-1]) + " and " + mn[-1])
+    h, n = near['hist_hits'], near['hist_n']
+    last = [y for y in near['hist_years']][-2:]
+    _last = ""
+    if last:
+        _yrs = [f"{y}–{str(y + 1)[-2:]}" if near['todo_months'][-1] < 10 else str(y) for y in last]
+        _last = f" (most recently {' and '.join(_yrs)})"
+    verdict = ("so flooding there this winter looks unlikely" if h <= 0.2 * n else
+               "so it would take a wetter than usual winter" if h <= 0.5 * n else
+               "so an ordinary winter would be enough")
+    out = (f" That leaves {near['rest_mm']:.0f} mm to fall in {span}. In the RAF Valley record, "
+           f"{span} brought that much in {h} of {n} years{_last}, {verdict}.")
+    others = [f for f in flood if f is not near and f.get('hist_n')]
+    if others and all(f['hist_hits'] <= f['hist_n'] * 0.05 for f in others):
+        _mx = max(f['hist_hits'] for f in others)
+        out += (" Elsewhere on the warren it is less likely still: no other area's remaining need has "
+                + ("ever been met in the record." if _mx == 0 else
+                   f"been met in more than {_mx} of {others[0]['hist_n']} years."))
+    return out
+
+
 def flood_outlook(wells_path, valley_df, year, month,
                   eq_csv=FLOOD_EQ_CSV, wells_csv=FLOOD_WELLS_CSV):
     """How much rain this winter would bring the water table to the surface.
@@ -1933,6 +1968,23 @@ def flood_outlook(wells_path, valley_df, year, month,
         elapsed = [ym_of(m) for m in months if ym_of(m) <= (year, month)]
         so_far = sum(rain.get(ym, 0.0) for ym in elapsed)
         _end_y, _end_m = ym_of(months[-1])
+        # 1.8.2 (Martin, 2026-12-05: "flooding looks unlikely this year, how does it compare to
+        # the previous rainfall record, will it flood in jan?"). The RAINFALL still needed over
+        # the window's remaining months, and in how many complete years of the RAF Valley record
+        # those same months brought at least that much. A count from the record, stated as such:
+        # it is not a flood probability (the 2026-11-06 ruling stands - the equations give a
+        # threshold, and the record says how often rain has met it).
+        rest = max(need - so_far, 0.0)
+        todo = [m for m in months if ym_of(m) > (year, month)]
+        hits, n_yr, hit_years = 0, 0, []
+        if todo:
+            for y0 in sorted({y for (y, _m) in rain}):
+                yms = [(y0 if m >= 10 else y0 + 1, m) for m in todo]
+                if all(ym in rain for ym in yms) and y0 != wsy:
+                    n_yr += 1
+                    if sum(rain[ym] for ym in yms) >= rest:
+                        hits += 1
+                        hit_years.append(y0)
         out.append({
             'cluster': cname, 'label': str(e['Label']), 'n_wells': len(ds),
             'd_m': d, 'need_mm': need, 'clim_mm': float(e['P_clim_total_mm']),
@@ -1946,6 +1998,8 @@ def flood_outlook(wells_path, valley_df, year, month,
             'window_from': pd.Timestamp(wsy, 10, 1),
             'window_to': pd.Timestamp(_end_y, _end_m, 1),
             'n_months': len(months), 'n_elapsed': len(elapsed),
+            'rest_mm': rest, 'todo_months': todo,
+            'hist_hits': hits, 'hist_n': n_yr, 'hist_years': hit_years,
             'ratio': need / float(e['P_clim_total_mm']) if float(e['P_clim_total_mm']) else None,
         })
     return out
@@ -2721,6 +2775,11 @@ def generate_pdf_report(output_dir, year, month, met_text,
 
     # ── Flood outlook from the published cluster equations ──
     if flood:
+        # 1.8.2 (Martin, 2026-12-05): "flood outlook for coming winter needs to start on a fresh
+        # page. The table shouldnt be split" - a page break before the heading, and the table kept
+        # with its caption (the grouping pass below only keeps a heading with a FIGURE, and this
+        # section has none, so reportlab was free to split the table across two pages).
+        story.append(PageBreak())
         story.append(Paragraph("Flood Outlook for the Coming Winter", style_h3))
         _near = min(flood, key=lambda f: f['ratio'])
         # Every threshold is "by" a date, and until 1.7.8 the page named none of them
@@ -2744,13 +2803,19 @@ def generate_pdf_report(output_dir, year, month, met_text,
             f"of {_wt} against a typical {_near['clim_mm']:.0f} mm — about "
             f"{_near['ratio']:.0%} of an average season. "
             f"So far {_el['so_far_mm']:.0f} mm has fallen, with "
-            f"{_el['n_elapsed']} of those {_el['n_months']} months elapsed.", style_body))
-        _rows = [["Area", "Summer low (m)", "Rain needed", "By", "Typical", "Needed / typical"]]
+            f"{_el['n_elapsed']} of those {_el['n_months']} months elapsed."
+            + _flood_record_prose(_near, flood), style_body))
+        _rows = [["Area", "Summer\nlow (m)", "Rain\nneeded", "By", "Typical", "Needed /\ntypical",
+                  "Still to\nfall", "Years wet\nenough"]]
         for f in flood:
             _rows.append([f['label'], f"{f['d_m']:.2f}", f"{f['need_mm']:.0f} mm",
                           f"end {f['window_to'].strftime('%b %Y')}",
-                          f"{f['clim_mm']:.0f} mm", f"{f['ratio']:.2f}"])
-        _t = Table(_rows, hAlign='LEFT')
+                          f"{f['clim_mm']:.0f} mm", f"{f['ratio']:.2f}",
+                          f"{f['rest_mm']:.0f} mm",
+                          (f"{f['hist_hits']} of {f['hist_n']}" if f.get('hist_n') else "—")])
+        # 1.8.2: eight columns now - fixed widths (170 mm, the text width) so it cannot run off the page.
+        _t = Table(_rows, hAlign='LEFT',
+                   colWidths=[42*mm, 16*mm, 17*mm, 22*mm, 16*mm, 18*mm, 17*mm, 22*mm])
         _t.setStyle(TableStyle([
             ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
             ('FONTSIZE', (0, 0), (-1, -1), 8),
@@ -2758,13 +2823,14 @@ def generate_pdf_report(output_dir, year, month, met_text,
             ('GRID', (0, 0), (-1, -1), 0.4, HexColor('#cccccc')),
             ('ALIGN', (1, 1), (-1, -1), 'RIGHT'),
         ]))
-        story.append(_t)
-        story.append(Paragraph(
+        story.append(KeepTogether([_t, Paragraph(
             "A ratio above 1 means a wetter-than-average season would be needed for the "
             "water table to reach the surface there; below 1, an average season would do "
             "it. The \u2018typical\u2019 figure is the climatological total for that same "
-            "window, so the two are like for like. These are rainfall thresholds, not "
-            "probabilities.", style_caption))
+            "window, so the two are like for like. \u2018Still to fall\u2019 is what the rest of the "
+            "window must bring; \u2018years wet enough\u2019 counts the years in the RAF Valley record "
+            "whose same remaining months brought at least that much. These are rainfall thresholds "
+            "and a count from the record, not probabilities.", style_caption)]))
 
     # ── Year-on-year comparison ──
     if yoy_results and yoy_d1 and yoy_d2:
@@ -2783,6 +2849,13 @@ def generate_pdf_report(output_dir, year, month, met_text,
                 style_body
             ))
 
+            # 1.8.2: the map's description goes ABOVE it, so heading .. text .. map .. caption are
+            # kept together; below the map it fell onto a page of its own once the flood outlook
+            # started on a fresh page (test run, 2026-12-05).
+            _sp = spatial_pattern_prose(yoy_results, coords)
+            if _sp:
+                story.append(Paragraph(_sp, style_body))
+
         yoy_label = f"{yoy_d1.strftime('%b%y')}-{yoy_d2.strftime('%b%y')}"
         yoy_map_path = os.path.join(output_dir, f"map_yoy_{yoy_label}.png")
         if os.path.exists(yoy_map_path):
@@ -2793,9 +2866,6 @@ def generate_pdf_report(output_dir, year, month, met_text,
                 f"{yoy_d2.strftime('%b %Y')}.",
                 style_caption
             ))
-            _sp = spatial_pattern_prose(yoy_results, coords)
-            if _sp:
-                story.append(Paragraph(_sp, style_body))
             _cc = cluster_changes(yoy_results, coords)
             if _cc:
                 story.append(Paragraph(cluster_pattern_prose(_cc), style_caption))

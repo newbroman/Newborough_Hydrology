@@ -30,10 +30,27 @@ explicitly, e.g. `2026-06`.
 
 ## Step 0 — update the master (once per month, in LibreOffice)
 
-Add the month's readings to `recordsheet.ods` in `~/Downloads`. The master
-workbook on Google Drive
-(`…/spreadsheets/Newborough_well_records.ods`) picks them up through its live
-link — no manual copying. That master is the single source both tools read.
+Add the month's readings to `recordsheet.ods` in `~/Downloads`, newest round in column B
+with its date in B1, and save it. Then add the round to the master workbook on Google Drive
+(`…/spreadsheets/Newborough_well_records.ods`) with `living/master_add_round.py`. The master
+is the single source both tools read. Close it in LibreOffice first; the script refuses while
+its `.~lock` file exists:
+
+```bash
+M="$HOME/Drive/01 Projects/Newborough research/spreadsheets/Newborough_well_records.ods"
+/usr/bin/python3 living/master_add_round.py "$M"            # dry run: what it would do, and what to check
+/usr/bin/python3 living/master_add_round.py "$M" --write    # dated backup beside it, then saves in place
+```
+
+It adds the round's column to `measured`, with each row through its own `m values` formula,
+so the lake gauge converts as 0.52 − reading/10. It then extends `Absolute Level`, `depth
+from surface` and `Relative leve` to match. Run it with `/usr/bin/python3`, because that is
+where LibreOffice's `uno` lives. It lists the wells to check: one dry last round, an import
+key with no recordsheet label, or a text entry. It does not extend chart ranges.
+
+(Until 2026-12-05 this step relied on the master's live link to the recordsheet. A headless
+LibreOffice does not refresh that link, and a hand-made column had picked up `#VALUE!` and
+stale import keys.)
 
 ---
 

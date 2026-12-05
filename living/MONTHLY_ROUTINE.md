@@ -67,8 +67,22 @@ stale import keys.)
 
 ```bash
 cd ~/projects/NRG
+./living/run_report.sh update                                   # RAF Valley first: the gauge check uses it
+source ~/.newborough_venv/bin/activate
+mkdir -p ~/logs/$(date +%Y-%m)
+python living/wu_stations.py 2026-06 2>&1 | tee ~/logs/$(date +%Y-%m)/wu_stations.log
 ./living/run_report.sh 2026-06        # or: ./living/run_report.sh  (it prompts)
 ```
+
+`wu_stations.py` (since 2026-12-05) finds the **two nearest Weather Underground stations with a
+complete month**. A complete month has every day present, no day above 150 mm, and a total between
+0.5× and 2× RAF Valley's. The script writes their CSVs and a screenshot of each page to
+`living/inbox/`, and lists every candidate in `living/output/wu_stations_<YYYY-MM>.md`.
+`run_report.sh` 2.2.0 picks the pair up from `living/inbox/wu_stations_<YYYY-MM>.txt` by itself;
+`WU_STATION=… WU_STATION_2=…` still overrides it. It reads WU's public pages, which WU's terms
+restrict; Martin accepted that risk (2026-12-05). If WU objects or the page changes, stop using it:
+RAF Valley is the reference, and the local gauges are for the *pattern* of rain, not the totals.
+One-time setup in the venv: `pip install playwright && python -m playwright install chromium`.
 
 Produces, in `living/output/2026/June/`:
 
@@ -203,8 +217,11 @@ Flags: `--no_wu`, `--wu_station IBODOR4`, `--wu_station_2 IHOLYH29`,
     differs.
   - **WU's Export CSV is now paid (Premium).** It sits behind "Download Data". Below this list is
     the old route, kept for the record.
-  - **November 2026's CSVs were made by the Water Watch session from the public table pages.** The
-    route for later months is an open question for Martin: the coordinator page, card on WU gauges.
+  - **November 2026's CSVs were made by the Water Watch session from the public table pages.**
+  - **From December 2026, `living/wu_stations.py` chooses the pair each month** (Job 1 above).
+    Martin chose it on 2026-12-05 (option 2 on the WU-gauges card). For November it would have chosen
+    ICAERN50 and ICAERNAR11 (both 6.5 km, complete), which are nearer than IANGLESE8 and IGAERW3. The
+    IANGLESE8 / IGAERW3 defaults remain for a month the script is not run.
 - *(The route until 2026-12-05.)* **Local rain gauges — download two CSVs into `living/inbox/`.** Corrected
   2026-11-07; the note here until then named **ILLANF24** and **IBODOR6**, and
   **both of those stations are dead** — ILLANF24's dashboard says OFFLINE and

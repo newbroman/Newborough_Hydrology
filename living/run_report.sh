@@ -2,6 +2,7 @@
 #
 # Newborough Warren Monthly Water Level Report
 # ============================================
+# v2.2.1  (2026-12-05) — the gauges line names the report's defaults instead of "report default"
 # v2.2.0  (2026-12-05) — if living/inbox/wu_stations_<YYYY-MM>.txt exists (written by wu_stations.py), its
 #                        two stations are the month's gauges, unless WU_STATION / WU_STATION_2 are set
 # v2.1.0  (2026-12-05) — WU_STATION / WU_STATION_2 pick the month's two local gauges (default: the
@@ -276,7 +277,9 @@ if [ -f "${WU_PICK}" ]; then
     [ -z "${WU_STATION:-}" ]   && WU_STATION=$(awk 'NR==1{print $1}' "${WU_PICK}")
     [ -z "${WU_STATION_2:-}" ] && WU_STATION_2=$(awk 'NR==2{print $1}' "${WU_PICK}")
 fi
-info "Local gauges: ${WU_STATION:-report default} + ${WU_STATION_2:-report default}"
+WU_DEF=$(sed -n "s/^DEFAULT_WU_STATION = '\([A-Z0-9]*\)'.*/\1/p" "${REPORT_SCRIPT}")
+WU_DEF_2=$(sed -n "s/^DEFAULT_WU_STATION_2 = '\([A-Z0-9]*\)'.*/\1/p" "${REPORT_SCRIPT}")
+info "Local gauges: ${WU_STATION:-${WU_DEF:-?} (default)} + ${WU_STATION_2:-${WU_DEF_2:-?} (default)}"
 MONTH_OUTPUT="${OUTPUT_DIR}/${TARGET%%-*}/${MONTH_NAMES[$MM_NUM]}"
 mkdir -p "${MONTH_OUTPUT}"
 step "Step 5: Generating ${MONTH_NAMES[$MM_NUM]} ${TARGET%%-*} report"

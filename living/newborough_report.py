@@ -102,7 +102,15 @@ Full options:
 #     (_cluster_region_colours), not restated here. The KML is generated from
 #     config.py CLUSTER_COLOURS and carries them with it, so this script
 #     mirrors no constant and the two cannot drift.
-__version__ = "1.7.10"  # Hollingham (2026) - 2026-12-05. A well's coordinates are found whatever the case of
+__version__ = "1.8.0"  # Hollingham (2026) - 2026-12-05. Martin's review of the November 2026 issue:
+#   the "Against the last N years" paragraph sits under "Annual Minima of Previous Years"; "Every
+#   <month> So Far" follows the minima straight away; every difference map is described spatially
+#   (spatial_pattern_prose: rose/fell counts, a fitted compass gradient reported only when it
+#   explains >= 25% of the well-to-well variation, the three largest and smallest by well and area),
+#   and the August and recovery maps say how closely they follow the month-on-month one (Pearson r).
+#   "Every <month>" says plainly when this month is the lowest (or highest) of the period, and its
+#   chart darkens a bar only when that earlier year was lower than now.
+# __version__ = "1.7.10"  # Hollingham (2026) - 2026-12-05. A well's coordinates are found whatever the case of
 #                         its name (align_coords_to_names). The master writes PE, PW, P1, P2, PDFS and D29b
 #                         one way and data/well_metadata.csv the other, so those six wells were dropped from
 #                         every table and map (found by the Water Watch Nov session; November lost PE, PW, P2).
@@ -1630,6 +1638,126 @@ def cluster_pattern_prose(rows, what="changed"):
             f"membership rather than a surveyed boundary).")
 
 
+_COMPASS = ['east', 'north-east', 'north', 'north-west', 'west', 'south-west', 'south', 'south-east']
+
+
+def _well_cluster_labels(eq_csv=None, wells_csv=None):
+    """well name (lower case) -> the project's cluster label, from the same tables cluster_changes reads."""
+    try:
+        lab = {str(r['Cluster']).strip(): str(r['Label']).strip()
+               for _, r in pd.read_csv(eq_csv or FLOOD_EQ_CSV).iterrows()}
+        mem = pd.read_csv(wells_csv or FLOOD_WELLS_CSV)
+    except Exception:
+        return {}
+    out = {}
+    for _, r in mem.iterrows():
+        try:
+            c = f"C{int(r['cluster'])}"
+        except (TypeError, ValueError):
+            continue
+        out[str(r['well']).strip().lower()] = lab.get(c, c)
+    return out
+
+
+def pattern_similarity(results, ref_results):
+    """Pearson r between two difference sets, well by well (matched on position). None if < 8 pairs."""
+    a = {(e, n): z for e, n, z in results if not np.isnan(z)}
+    b = {(e, n): z for e, n, z in ref_results if not np.isnan(z)}
+    k = sorted(set(a) & set(b))
+    if len(k) < 8:
+        return None, len(k)
+    x, y = np.array([a[i] for i in k]), np.array([b[i] for i in k])
+    if x.std() == 0 or y.std() == 0:
+        return None, len(k)
+    return float(np.corrcoef(x, y)[0, 1]), len(k)
+
+
+def spatial_pattern_prose(results, coords, ref=None, ref_name=None, labels=None):
+    """Describe WHERE on a difference map the water table rose or fell (Martin, 2026-12-05:
+    "the spatial pattern in the month on month change needs describing", "we need to describe
+    the map").
+
+    Three things, each measured rather than asserted:
+      * how many wells rose and fell (a change within +/-0.01 m counts as neither);
+      * the compass direction of any gradient across the warren - a plane fitted to the change
+        against easting and northing, reported only when it explains at least a quarter of the
+        well-to-well variation, and otherwise called patchy;
+      * the three largest and three smallest changes, by well and by the project's own area name.
+    With `ref` (another difference set) it adds how closely this map follows that one (Pearson r
+    across the wells in both), so a reader is told when two maps say the same thing.
+    """
+    pts = [(e, n, z) for e, n, z in results if not np.isnan(z)]
+    if len(pts) < 6:
+        return ""
+    E = np.array([p[0] for p in pts], float); N = np.array([p[1] for p in pts], float)
+    Z = np.array([p[2] for p in pts], float)
+    name_at = {(e, n): nm for nm, (e, n) in coords.items()}
+    labels = _well_cluster_labels() if labels is None else labels
+    up, down = int((Z > 0.01).sum()), int((Z < -0.01).sum())
+    if down == 0:
+        s1 = f"Every one of the {len(Z)} wells rose or held level ({up} rose by more than 0.01 m)."
+    elif up == 0:
+        s1 = f"Every one of the {len(Z)} wells fell or held level ({down} fell by more than 0.01 m)."
+    else:
+        s1 = f"Of {len(Z)} wells, {up} rose and {down} fell; the rest held within 0.01 m."
+    A = np.column_stack([np.ones_like(E), (E - E.mean()) / 1000.0, (N - N.mean()) / 1000.0])
+    coef, *_ = np.linalg.lstsq(A, Z, rcond=None)
+    fitted = A @ coef
+    ss_tot = float(((Z - Z.mean()) ** 2).sum())
+    r2 = 1 - float(((Z - fitted) ** 2).sum()) / ss_tot if ss_tot > 0 else 0.0
+    if r2 >= 0.25:
+        ang = np.degrees(np.arctan2(coef[2], coef[1])) % 360
+        hi_dir = _COMPASS[int(((ang + 22.5) % 360) // 45)]
+        lo_dir = _COMPASS[(_COMPASS.index(hi_dir) + 4) % 8]
+        span = float(fitted.max() - fitted.min())
+        if Z.min() >= -0.01:
+            how = f"the rise was largest towards the {hi_dir} and smallest towards the {lo_dir}"
+        elif Z.max() <= 0.01:
+            how = f"the fall was smallest towards the {hi_dir} and largest towards the {lo_dir}"
+        elif down <= up / 3:
+            how = (f"the rise was largest towards the {hi_dir} and smallest towards the {lo_dir}, "
+                   f"where the few wells that fell are")
+        elif up <= down / 3:
+            how = (f"the fall was largest towards the {lo_dir} and smallest towards the {hi_dir}, "
+                   f"where the few wells that rose are")
+        else:
+            how = f"levels rose towards the {hi_dir} and fell towards the {lo_dir}"
+        s2 = (f"The change runs across the warren from {lo_dir} to {hi_dir}: {how}, about "
+              f"{span:.2f} m apart from one side of the network to the other (a gradient that "
+              f"accounts for {r2:.0%} of the differences between wells).")
+    else:
+        s2 = (f"There is no clear direction across the warren - an east-west or north-south "
+              f"gradient accounts for only {max(r2, 0):.0%} of the differences between wells - so the "
+              f"pattern is patchy rather than graded.")
+    def _nm(i):
+        nm = name_at.get((pts[i][0], pts[i][1]), '?')
+        lab = labels.get(str(nm).strip().lower())
+        return f"{nm} {Z[i]:+.2f} m" + (f" ({lab})" if lab else "")
+    order = np.argsort(Z)
+    top = ', '.join(_nm(i) for i in order[::-1][:3])
+    bot = ', '.join(_nm(i) for i in order[:3])
+    if Z.min() >= -0.01:
+        s3 = f"Rose most: {top}. Rose least: {bot}."
+    elif Z.max() <= 0.01:
+        s3 = f"Fell most: {bot}. Fell least: {top}."
+    else:
+        bot = ', '.join(_nm(i) for i in order[:3] if Z[i] < -0.01)
+        s3 = f"Rose most: {top}. Fell: {bot}." if down <= 3 else f"Rose most: {top}. Fell most: {bot}."
+    out = f"{s1} {s2} {s3}"
+    if ref is not None:
+        r, n = pattern_similarity(results, ref)
+        if r is not None:
+            if r >= 0.7:
+                out += (f" This map closely follows the {ref_name} map (r = {r:.2f} across {n} wells): "
+                        f"the same wells moved most in both.")
+            elif r >= 0.4:
+                out += f" It partly resembles the {ref_name} map (r = {r:.2f} across {n} wells)."
+            else:
+                out += (f" Its pattern differs from the {ref_name} map (r = {r:.2f} across {n} wells), "
+                        f"so the wells that moved most this month are not the ones that moved most here.")
+    return out
+
+
 def create_month_history_chart(rows, year, month, filepath):
     """Bar per earlier year's SAME month: that month's level relative to this one,
     paired well by well. Beside the annual-minima chart (Martin, 2026-11-06), it
@@ -1646,11 +1774,18 @@ def create_month_history_chart(rows, year, month, filepath):
     lo = int(np.argmin(vals))
     labels = [str(d['year']) for d in rows]
     fig, ax = plt.subplots(figsize=(8, 4.2), dpi=200)
-    colours = ['#1a5276' if i == lo else '#a2c8b0' for i in range(len(rows))]
+    # 1.8.0: the darker bar marked the lowest EARLIER year even when every earlier year was
+    # above the line, so the closest year (2018 for November 2026) read as the extreme
+    # (Martin: "Every Nov so far is wrong"). It is dark now only when that year was lower
+    # than this one; when none was, the line itself carries the label.
+    dark = lo if vals[lo] < 0 else None
+    colours = ['#1a5276' if i == dark else '#a2c8b0' for i in range(len(rows))]
     bars = ax.bar(range(len(rows)), vals, width=0.62, color=colours, zorder=3)
     ax.axhline(0, color='#333333', lw=1.2, zorder=4)
-    ax.text(len(rows) - 0.5, 0, f"  {MONTH_NAMES[month]} {year}", va='center', ha='left',
-            fontsize=9, color='#333333')
+    _lbl = f"  {MONTH_NAMES[month]} {year}" + ("\n  (lowest)" if min(vals) > 0 else
+                                                ("\n  (highest)" if max(vals) < 0 else ""))
+    ax.text(len(rows) - 0.5, 0, _lbl, va='center', ha='left', fontsize=9, color='#333333',
+            fontweight='bold' if (min(vals) > 0 or max(vals) < 0) else 'normal')
     for b, v in zip(bars, vals):
         ax.text(b.get_x() + b.get_width() / 2, v + (0.012 if v >= 0 else -0.012), f"{v:+.2f}",
                 ha='center', va='bottom' if v >= 0 else 'top', fontsize=8, color='#333333')
@@ -1670,6 +1805,34 @@ def create_month_history_chart(rows, year, month, filepath):
     fig.savefig(filepath)
     plt.close(fig)
     return filepath
+
+
+def month_series_prose(month_series, year, month):
+    """Say plainly where this month stands among the same month of earlier years (Martin,
+    2026-12-05: "Every Nov so far is wrong . Nov 26 is lowest than the others in the last 10
+    years"). Until 1.8.0 this was "higher than 0 of the 10 compared and lower than 10", which is
+    right but hides the headline. diff = this month minus that year's (compute_differences_by_index),
+    so diff < 0 means that earlier year was HIGHER than now."""
+    mn = MONTH_NAMES[month]
+    n = len(month_series)
+    higher = [h for h in month_series if h['diff'] < 0]     # earlier year higher than now
+    lower = [h for h in month_series if h['diff'] > 0]
+    span = f"the last {n} years" if n == len({h['year'] for h in month_series}) else f"the {n} compared"
+    y0, y1 = min(h['year'] for h in month_series), max(h['year'] for h in month_series)
+    if not lower:
+        m = sorted(-h['diff'] for h in month_series)
+        return (f"<b>{mn} {year} is the lowest {mn} of {span}</b> ({y0}–{y1}): every earlier "
+                f"{mn} was higher, by between {m[0]:.2f} and {m[-1]:.2f} m, compared well by well. "
+                f"The closest was {mn} {min(month_series, key=lambda h: -h['diff'])['year']}.")
+    if not higher:
+        m = sorted(h['diff'] for h in month_series)
+        return (f"<b>{mn} {year} is the highest {mn} of {span}</b> ({y0}–{y1}): every earlier "
+                f"{mn} was lower, by between {m[0]:.2f} and {m[-1]:.2f} m, compared well by well.")
+    rank = len(lower) + 1   # 1 = lowest
+    lo_y = max(month_series, key=lambda h: h['diff'])   # the lowest earlier one
+    return (f"{mn} {year} is higher than {len(lower)} of the {n} earlier {mn}s ({y0}–{y1}) and "
+            f"lower than {len(higher)}. The lowest was {mn} {lo_y['year']}, "
+            f"{lo_y['diff']:.2f} m below now.")
 
 
 def month_history(wells, coords, dates, year, month, latest_idx, back=10):
@@ -2412,6 +2575,9 @@ def generate_pdf_report(output_dir, year, month, met_text,
                 f"Blue = rising, red = falling.",
                 style_caption
             ))
+            _sp = spatial_pattern_prose(mom_results, coords)
+            if _sp:
+                story.append(Paragraph(_sp, style_body))
             _cc = cluster_changes(mom_results, coords)
             if _cc:
                 story.append(Paragraph(cluster_pattern_prose(_cc), style_caption))
@@ -2430,12 +2596,16 @@ def generate_pdf_report(output_dir, year, month, met_text,
             _txt += (f" Last year's minimum came in {_pm}; across {_v[1]} wells this "
                      f"month's level is {abs(_v[0]):.2f} m {_dir} than it.")
         story.append(Paragraph(_txt, style_body))
+    # 1.8.0 (Martin, 2026-12-05): the comparison with past minima sits UNDER its heading, and
+    # "Every <month> So Far" follows the minima straight away - both answer "how does now compare
+    # with earlier years"; the maps of this year's recovery come after them.
     if annual_min is not None and annual_min.get('decade'):
         _d = annual_min['decade']
         _lo = max(_d, key=lambda d: d['diff'])
         _below = sum(d['diff'] < 0 for d in _d)
         _lom = pd.Timestamp(*_lo['ym'], 1).strftime('%B %Y')
         _rel = "below" if _lo['diff'] < 0 else "above"
+        story.append(Paragraph("Annual Minima of Previous Years", style_h3))
         story.append(Paragraph(
             f"Against the last {len(_d)} years: the deepest annual minimum of those years was {_lom}. "
             f"{MONTH_NAMES[month]}'s level is {abs(_lo['diff']):.2f} m {_rel} it (across {_lo['n']} wells "
@@ -2443,12 +2613,23 @@ def generate_pdf_report(output_dir, year, month, met_text,
             style_body))
         _cp = annual_min.get('chart_path')
         if _cp and os.path.exists(_cp):
-            story.append(Paragraph("Annual Minima of Previous Years", style_h3))
             story.append(Image(_flat_jpeg(_cp), width=150*mm, height=150*mm*4.2/8))
             story.append(Paragraph(
                 f"Each summer's annual minimum relative to {MONTH_NAMES[month]} {year}, compared well "
                 f"by well. Below the line, that year's low was lower than this month; the darker bar is "
                 f"the lowest of the period.", style_caption))
+
+    # ── Each same month, against this one (straight after the minima) ──
+    if month_series and month_series_path and os.path.exists(month_series_path):
+        story.append(Paragraph(f"Every {MONTH_NAMES[month]} So Far", style_h3))
+        story.append(Paragraph(month_series_prose(month_series, year, month), style_body))
+        story.append(Image(_flat_jpeg(month_series_path), width=150*mm, height=150*mm*4.2/8))
+        story.append(Paragraph(
+            f"Each earlier {MONTH_NAMES[month]} relative to {MONTH_NAMES[month]} {year}, "
+            f"compared well by well. Above the line, that year was higher than now; below it, lower.",
+            style_caption))
+
+    if annual_min is not None and annual_min.get('decade'):
         # Where this year's low was, and how far it has come back - unconditionally.
         # Until 1.7.5 this was an `elif` on the block above and a section guarded by
         # `low_d1 != mom_d1`, so it printed in neither of the two cases that matter:
@@ -2480,6 +2661,11 @@ def generate_pdf_report(output_dir, year, month, met_text,
             if annual_min.get('baseline_note'):
                 _cap += " " + annual_min['baseline_note']
             story.append(Paragraph(_cap, style_caption))
+            if annual_min.get('baseline_res'):
+                _sp = spatial_pattern_prose(annual_min['baseline_res'], coords,
+                                            ref=mom_results, ref_name="month-on-month")
+                if _sp:
+                    story.append(Paragraph(_sp, style_body))
     if low_results and low_d1 and low_d2 and low_d1 != mom_d1:
         low_label = f"{low_d1.strftime('%b%y')}-{low_d2.strftime('%b%y')}"
         map_path = os.path.join(output_dir, f"map_cumulative_{low_label}.png")
@@ -2504,17 +2690,9 @@ def generate_pdf_report(output_dir, year, month, met_text,
                 f"Cumulative water level change since {low_d1.strftime('%b %Y')}.",
                 style_caption
             ))
-
-    # ── Each same month, against this one (beside the minima) ──
-    if month_series and month_series_path and os.path.exists(month_series_path):
-        story.append(Paragraph(f"Every {MONTH_NAMES[month]} So Far", style_h3))
-        story.append(Image(_flat_jpeg(month_series_path), width=150*mm, height=150*mm*4.2/8))
-        _above = sum(h['diff'] > 0 for h in month_series)
-        story.append(Paragraph(
-            f"Each earlier {MONTH_NAMES[month]} relative to {MONTH_NAMES[month]} {year}, "
-            f"compared well by well. Below the line, that year was lower than now. "
-            f"This {MONTH_NAMES[month]} is higher than {_above} of the {len(month_series)} "
-            f"compared and lower than {len(month_series) - _above}.", style_body))
+            _sp = spatial_pattern_prose(low_results, coords, ref=mom_results, ref_name="month-on-month")
+            if _sp:
+                story.append(Paragraph(_sp, style_body))
 
     # ── Flood outlook from the published cluster equations ──
     if flood:
@@ -2590,6 +2768,9 @@ def generate_pdf_report(output_dir, year, month, met_text,
                 f"{yoy_d2.strftime('%b %Y')}.",
                 style_caption
             ))
+            _sp = spatial_pattern_prose(yoy_results, coords)
+            if _sp:
+                story.append(Paragraph(_sp, style_body))
             _cc = cluster_changes(yoy_results, coords)
             if _cc:
                 story.append(Paragraph(cluster_pattern_prose(_cc), style_caption))
@@ -3409,6 +3590,10 @@ def generate_monthly_report(wells_path, valley_path, diff_creator_path,
         label = f"{mom_d1.strftime('%b %Y')} → {mom_d2.strftime('%b %Y')}"
         report.append(generate_difference_table(
             mom_results, coords, f"Month-on-month ({label})", dry=dry_now))
+        _sp = spatial_pattern_prose(mom_results, coords)
+        if _sp:
+            report.append("")
+            report.append(_sp)
         _cc = cluster_changes(mom_results, coords)
         if _cc:
             report.append("")
@@ -3418,6 +3603,10 @@ def generate_monthly_report(wells_path, valley_path, diff_creator_path,
         label = f"{yoy_d1.strftime('%b %Y')} → {yoy_d2.strftime('%b %Y')}"
         report.append(generate_difference_table(
             yoy_results, coords, f"Year-on-year ({label})"))
+        _sp = spatial_pattern_prose(yoy_results, coords)
+        if _sp:
+            report.append("")
+            report.append(_sp)
         _cc = cluster_changes(yoy_results, coords)
         if _cc:
             report.append("")
@@ -3446,11 +3635,8 @@ def generate_monthly_report(wells_path, valley_path, diff_creator_path,
                           f"{_h['diff']:+.2f} m ({_h['n']} wells)")
         # compute_differences_by_index: diff = level_at_idx2 - level_at_idx1,
         # idx2 being this month - so diff > 0 means THIS month is the higher one.
-        _above = sum(h['diff'] > 0 for h in month_series)
         report.append("")
-        report.append(f"This {MONTH_NAMES[month]} is higher than {_above} of the "
-                      f"{len(month_series)} previous {MONTH_NAMES[month]}s compared, "
-                      f"and lower than {len(month_series) - _above}.")
+        report.append(month_series_prose(month_series, year, month).replace("<b>", "**").replace("</b>", "**"))
 
     if flood:
         report.append("\n## Flood outlook for the coming winter")

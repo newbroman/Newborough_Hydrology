@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of report_edits/odt/report9.odt — do not edit. source-sha256=2f638aecaf29b8c1 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of report_edits/odt/report9.odt — do not edit. source-sha256=cc28feed12e7db28 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Results
@@ -342,7 +342,7 @@ The storage coefficient Sₐ (the \'apparent specific yield\' of Healy and Cook,
 
 -   **Rainfall** is 886 mm/yr at every cluster, the mean over the complete years of the record.
 -   **Interception** at the forest clusters (C4, C5) is 213 mm/yr (24%; Freeman, 2008), leaving 673--673 mm/yr at the ground.
--   **Interception is part of evaporation, not added to it.** The model is fitted on gross rainfall and above-canopy PET, so its evaporation term already includes the intercepted rain.
+-   **Interception is part of evaporation, not added to it.** The canopy evaporates the intercepted rain with energy from the same PET budget. The model is fitted on gross rainfall, so the water the canopy holds back shows as a smaller recharge coefficient: C3f\'s β₁ is 0.75 of C3o\'s, close to the share of rain that passes the canopy (all but 24%). The energy may also lower β₂ (C3f 1.32 against C3o 1.95), but the fit does not separate that from rooting and water-table depth.
 -   **The split is Model B\'s**, and its range runs from Model B to the recession ratio (Table 10). At steady state total losses equal rainfall; the hatched band in Figure 11b spans that range.
 -   **C4\'s actual evaporative loss** (Pᵢ + AET) under Model B exceeds the 480 mm/yr at C2. Soil evaporation and transpiration after interception make up 501 mm/yr of it.
 -   **C5\'s evaporative loss** under Model B is 490 mm/yr, and drainage takes the larger share.
@@ -1740,7 +1740,7 @@ How closely the water table follows the ground, and at what scale, is measured d
 
 **The three-term SSM closes the long-term water balance at almost every well, with no extra input needed** (Figure 59; Section 3.8.1). At each reference well the residual is α_B = (β₂ × mean PET + β₃ × mean h_disp) − β₁ × mean P, the means being long-term monthly means, h_disp the displacement above the 3.7 m drainage datum and P gross rainfall. The window is the mean-head record itself (March 2005 to February 2026, 252 months; mean P 74.11 mm/month, mean PET 54.39 mm/month), so the climate and the heads describe the same period.
 
-Gross rainfall is used at the forest wells too: Script 03 fits on gross rainfall and above-canopy PET, so canopy interception is already inside the fitted β₂ × mean PET term, and reducing P as well would subtract it twice. Interception is a share of the atmospheric energy budget, not an extra term (Section 3.8).
+Gross rainfall is used at the forest wells too: Script 03 fits on gross rainfall and above-canopy PET, so the water the canopy intercepts is already inside the fitted β₁ × mean P term, as a smaller β₁, and reducing P as well would subtract it twice. The energy the canopy spends evaporating it may also sit in β₂ × mean PET; it is a share of the atmospheric energy budget, not an extra term (Section 3.8).
 
 **The result.** A positive residual means modelled losses exceed modelled recharge (an unmodelled input); a negative one the reverse.
 

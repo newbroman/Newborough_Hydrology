@@ -59,7 +59,17 @@ Usage:
 #     a traceback. QA and the hub append are written first, so they always land.
 #     The master normally auto-populates from its recordsheet link, so the ODS
 #     copy is incidental for the forecaster/hub workflow.
-__version__ = "1.5.0"  # Hollingham (2026) — 2026-12-05: Llyn Rhos Ddu is a GAUGE, not a dipwell (see GAUGES)
+__version__ = "1.6.0"  # Hollingham (2026) — 2026-12-05: the recordsheet's colours mark dry wells and checks (see MARKS)
+# "1.5.0" — 2026-12-05: Llyn Rhos Ddu is a GAUGE, not a dipwell (see GAUGES)
+# v1.6.0 (2026-12-05)
+#   * Dry wells. On the recordsheet a dry well carries its dry depth as an ordinary number (02 Dec: D7 106,
+#     NW3 110, NW6 85, CEH22 81, CEH14 194, CEH2 265), and intake wrote those as water levels. Martin's
+#     ruling (review-2026-12-05-dry-wells, 16:24): from the next round, a GOLD-filled cell (#FFC000) is dry
+#     and RED text (#FF0000) is a reading to check. The recordsheet route now reads each cell's colours
+#     from the file's own styles (content.xml + styles.xml; no LibreOffice): a dry cell writes NO hub
+#     row and is listed; a red one is written and listed; any other fill or text colour in the round's
+#     column is listed as unrecognised, so a slip shows instead of passing. Earlier rounds used four
+#     fills without one meaning; only the column being taken in is read.
 # "1.4.0" — 2026-11-24 (T-160): uno_write takes `sheets`, and never writes a second column
 #   with a date a sheet's last column already carries (the measured sheet arrives through its live link).
 # "1.3.0"
@@ -204,6 +214,75 @@ def read_logger(path):
     coldate = max(dates) if dates else None
     return out, coldate
 
+# 1.6.0: the recordsheet's colour code (Martin, 2026-12-05). Hex, lower case.
+MARK_DRY_FILL = '#ffc000'     # gold fill: the well was dry; the number is its dry depth
+MARK_CHECK_TEXT = '#ff0000'   # red text: a reading Martin flags to check
+_PLAIN_FILL = {None, 'transparent', '#ffffff'}
+_PLAIN_TEXT = {None, '#000000'}
+
+def recordsheet_colours(path, sheet_name='Sheet1', max_row=400, max_col=400):
+    """{(row, col): (fill, text)} for every cell of `sheet_name` that is not plain, read from the ODS
+    styles without LibreOffice. Rows and columns count from 0, as pandas' header=None grid does."""
+    import zipfile, xml.etree.ElementTree as ET
+    NS = dict(office='urn:oasis:names:tc:opendocument:xmlns:office:1.0',
+              style='urn:oasis:names:tc:opendocument:xmlns:style:1.0',
+              table='urn:oasis:names:tc:opendocument:xmlns:table:1.0',
+              fo='urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0')
+    q = lambda p, n: '{%s}%s' % (NS[p], n)
+    with zipfile.ZipFile(path) as z:
+        roots = [ET.fromstring(z.read(n)) for n in ('styles.xml', 'content.xml') if n in z.namelist()]
+    styles = {}
+    for root in roots:
+        for st in root.iter(q('style', 'style')):
+            if st.get(q('style', 'family')) != 'table-cell':
+                continue
+            tc = st.find(q('style', 'table-cell-properties')); tx = st.find(q('style', 'text-properties'))
+            styles[st.get(q('style', 'name'))] = dict(
+                parent=st.get(q('style', 'parent-style-name')),
+                fill=(tc.get(q('fo', 'background-color')) if tc is not None else None),
+                text=(tx.get(q('fo', 'color')) if tx is not None else None))
+    def resolve(name):
+        fill = text = None; seen = set()
+        while name and name in styles and name not in seen:
+            seen.add(name); s_ = styles[name]
+            fill = fill or s_['fill']; text = text or s_['text']; name = s_['parent']
+        return (fill.lower() if fill else None), (text.lower() if text else None)
+    content = roots[-1]
+    tbl = next((t for t in content.iter(q('table', 'table')) if t.get(q('table', 'name')) == sheet_name), None)
+    if tbl is None:
+        return {}
+    col_default = []
+    for c in tbl.iter(q('table', 'table-column')):
+        n = int(c.get(q('table', 'number-columns-repeated'), '1'))
+        col_default.extend([c.get(q('table', 'default-cell-style-name'))] * min(n, max_col))
+    out, r = {}, 0
+    for row in tbl.iter(q('table', 'table-row')):
+        nr = int(row.get(q('table', 'number-rows-repeated'), '1'))
+        cells, c = [], 0
+        for cell in row:
+            if cell.tag not in (q('table', 'table-cell'), q('table', 'covered-table-cell')):
+                continue
+            nc = int(cell.get(q('table', 'number-columns-repeated'), '1'))
+            sname = cell.get(q('table', 'style-name'))
+            for k in range(min(nc, max_col - c)):
+                cc = c + k
+                name = sname or (col_default[cc] if cc < len(col_default) else None)
+                if name:
+                    fill, text = resolve(name)
+                    if fill not in _PLAIN_FILL or text not in _PLAIN_TEXT:
+                        cells.append((cc, fill if fill not in _PLAIN_FILL else None,
+                                      text if text not in _PLAIN_TEXT else None))
+            c += nc
+            if c >= max_col:
+                break
+        for k in range(min(nr, max_row - r)):
+            for cc, fill, text in cells:
+                out[(r + k, cc)] = (fill, text)
+        r += nr
+        if r >= max_row:
+            break
+    return out
+
 def read_recordsheet(path, target_month):
     d = pd.read_excel(path, engine='odf', sheet_name='Sheet1', header=None)
     col, coldate = None, None
@@ -218,13 +297,28 @@ def read_recordsheet(path, target_month):
     if col is None:
         return {}, None
     out = {}
+    marks = dict(dry=[], flagged=[], unrecognised=[])
+    try:
+        colours = recordsheet_colours(path)
+    except Exception as e:                       # a colour read must never stop the intake
+        colours = {}
+        marks['unrecognised'].append(('(colours not read)', None, f"{type(e).__name__}: {e}"))
     for ri in range(1, len(d)):
         w = NORM(d.iat[ri, 0])
         if not w or w == 'nan': continue
         cm = _num(d.iat[ri, col])
+        raw = str(d.iat[ri, 0]).strip()
+        fill, text = colours.get((ri, col), (None, None))
+        if fill == MARK_DRY_FILL:
+            marks['dry'].append((raw, cm)); continue          # dry: no reading, no hub row
+        if text == MARK_CHECK_TEXT:
+            marks['flagged'].append((raw, cm))
+        elif fill or text:
+            marks['unrecognised'].append((raw, cm, f"fill {fill or '-'}, text {text or '-'}"))
         if cm is None: continue
         out[w] = dict(depth=cm / 100.0, wte_logger=None, dfs_logger=None,
-                      date=coldate, raw=str(d.iat[ri, 0]).strip())
+                      date=coldate, raw=raw)
+    read_recordsheet.marks = marks
     return out, coldate
 
 def load_metadata(path):
@@ -309,6 +403,12 @@ def write_qa(qa, path, month, coldate, n_written):
         lambda x: f"- {x[0]}: computed {x[1]}  logger {x[2]}  diff {x[3]} m")
     sec("Outliers (month-over-month change beyond threshold)", qa['outliers'],
         lambda x: f"- {x[0]}: {x[1]} -> {x[2]} m (change {x[3]} m)")
+    sec("Dry (gold-filled on the recordsheet) — no hub row written; the number is the dry depth",
+        qa.get('dry', []), lambda x: f"- {x[0]}: dry at {x[1]} cm")
+    sec("Flagged to check (red text on the recordsheet) — written; please confirm",
+        qa.get('flagged', []), lambda x: f"- {x[0]}: {x[1]} cm")
+    sec("Unrecognised colour in this round's column (neither gold fill nor red text) — written as a reading",
+        qa.get('unrecognised', []), lambda x: f"- {x[0]}: {x[1]} cm ({x[2]})")
     sec("Master wells with no reading this month", qa['missing'], lambda x: f"- {x}")
     open(path, 'w').write("\n".join(L))
 
@@ -375,7 +475,7 @@ def uno_write(master_path, out_path, master, vals, coldate, port=2002, sheets=No
         except Exception: pass
 
 # ───────────────────────── living hub upsert ─────────────────────────
-def append_to_hub(hub_path, month, vals):
+def append_to_hub(hub_path, month, vals, dry=()):
     """
     Upsert this month's computed levels into the living hub (readings_living.csv).
 
@@ -384,6 +484,9 @@ def append_to_hub(hub_path, month, vals):
     already normalised in `vals` (matching the seed convention). `dfs` is written
     as depth_below_ground (algebraically identical to water_mAOD - ground_elev).
 
+    1.6.0: `dry` names wells marked dry this round; any hub row they have for this month (an
+    earlier run's dry depth taken as a level) is removed, so a re-run leaves no false level.
+
     Returns (n_written, n_updated).
     """
     new = pd.DataFrame([
@@ -391,11 +494,18 @@ def append_to_hub(hub_path, month, vals):
          "water_mAOD": v["wte"], "depth_below_ground": v["dfs"]}
         for w, v in vals.items()
     ])
-    if new.empty:
+    if new.empty and not dry:
         return 0, 0
     if os.path.exists(hub_path):
         hub = pd.read_csv(hub_path)
         hub["date"] = hub["date"].astype(str).str.slice(0, 7)   # normalise to YYYY-MM
+        n_dry = int(((hub["date"] == month) & (hub["well"].isin(set(dry)))).sum())
+        hub = hub[~((hub["date"] == month) & (hub["well"].isin(set(dry))))]
+        if n_dry:
+            print(f"  hub: removed {n_dry} {month} row(s) for wells marked dry: {sorted(set(dry))}")
+        if new.empty:
+            hub.sort_values(["well", "date"]).reset_index(drop=True).to_csv(hub_path, index=False)
+            return 0, 0
         wells = set(new["well"])
         mask = (hub["date"] == month) & (hub["well"].isin(wells))
         n_upd = int(mask.sum())
@@ -448,10 +558,15 @@ def main():
 
     readings = apply_gauges(readings, master['geom'])   # 1.5.0: Llyn Rhos Ddu is a gauge, not a dipwell
     vals, qa = compute(master, readings, args.tolerance, args.outlier)
+    qa.update(getattr(read_recordsheet, 'marks', {}) if not args.logger else {})   # 1.6.0
+    dry_keys = [NORM(x[0]) for x in qa.get('dry', [])]
+    if args.metadata:
+        dry_keys = [alias_map.get(k, k) for k in dry_keys]
+    dry_keys += [t for k in list(dry_keys) for t in GAUGE_LABELS.get(k, ())]
 
     # Upsert into the living hub first, so it updates even if the ODS write fails.
     if args.hub and month:
-        n_new, n_upd = append_to_hub(args.hub, month, vals)
+        n_new, n_upd = append_to_hub(args.hub, month, vals, dry=dry_keys)
         print(f"  hub: {n_new} wells written for {month} ({n_upd} updated, {n_new - n_upd} new) -> {args.hub}")
         if qa['outliers'] or qa['crosscheck']:
             print("  ! flagged wells were still written; review the QA and re-run to overwrite after any fix.")

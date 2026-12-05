@@ -1,12 +1,12 @@
 {
- "source_sha256": "e48f688584d74e9f84300b058e1ad785b301f21a75b14b6d8f0ad614b074e9e9",
+ "source_sha256": "cb2b7042b7abdfb3141f6fd33613f6d5afc840e076d34707e1602f0b8c413f46",
  "page_sha256": "fc04711a322b47576f2323c4db64fba335ff8d4bc0de683884522bc055a33504",
  "builder": "tools/build_chat_corpus.py 1.1.2",
  "counts": {
-  "sources": 112,
-  "chunks": 1452,
-  "numbers": 8746,
-  "references": 18
+  "sources": 114,
+  "chunks": 1474,
+  "numbers": 10964,
+  "references": 19
  },
  "sources": [
   "report_edits/text/report.md",
@@ -88,6 +88,7 @@
   "outputs/25_coastal_gradient/25_report_numbers.csv",
   "outputs/26_van_willegen_msl/26_report_numbers.csv",
   "outputs/26b_van_willegen_msl_projections/26b_report_numbers.csv",
+  "outputs/26d_spring_summer_gap/26d_report_numbers.csv",
   "outputs/28_c3_detrend/28_report_numbers.csv",
   "outputs/29_within_c3_variance/29_report_numbers.csv",
   "outputs/30_c4_constrained_fit/30_c4_constrained_report_numbers.csv",
@@ -116,6 +117,7 @@
   "outputs/53_ccw_forest_drift/53_report_numbers.csv",
   "outputs/54_dry_year_hysteresis/54_report_numbers.csv",
   "outputs/55_water_balance_drainage/55_report_numbers.csv",
+  "outputs/56_forest_warren_divergence/56_report_numbers.csv",
   "tools/figure_map.csv",
   "outputs/02_cluster_stats.csv",
   "outputs/pipeline_manifest.json",

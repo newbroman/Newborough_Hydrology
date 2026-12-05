@@ -13,10 +13,14 @@ What it does, in order:
      result is passed through the row's own `m values` formula (/100 for a dipwell, 0.52 - g/10 for
      the lake gauge). The link cells themselves are left as they are.
   2. `measured`: if the round's date is not yet a column, inserts one after the last date column and
-     fills it. A well that was dry last round (an empty cell with a "Dry …" comment) is left empty
-     with the same comment and listed with its recordsheet value, to confirm. A key that matches no
-     recordsheet label is left blank and listed. If the column is already there (made by hand), only
-     its error and blank cells are filled - never a dry one - and each is listed.
+     fills it. The recordsheet's colours (Martin, 2026-12-05: "gold fill = dry, red text = check"):
+     a reading with a GOLD fill (#FFC000) is dry - the cell is left empty with the comment
+     "Dry at N", N the recordsheet number as written (cm). RED text (#FF0000) is written and listed
+     to check. Any other fill or text colour is written and listed as unrecognised. A well that
+     was dry last round but is not gold now is written and listed (a fallback, not an automatic
+     dry). A key that matches no recordsheet label is left blank and listed. If the column is already there (made by hand), only
+     its error and blank cells are filled - a gold one as dry, never over an existing "Dry" - and
+     each is listed.
      It refuses to save if the new column has fewer than 60% of last round's cells.
   3. `Absolute Level`, `depth from surface`, `Relative leve`: copies each sheet's last formula column
      right until it reaches `measured`'s last date, exactly as dragging the fill handle would, and
@@ -29,13 +33,18 @@ ranges end at a fixed column do not grow; it says so.
 """
 import argparse, datetime as dt, os, re, shutil, subprocess, sys, time, zipfile
 
-__version__ = "0.1.1"  # 2026-12-05: keeps the workbook's view settings (freeze panes) across a headless save
+__version__ = "0.1.2"  # 2026-12-05: the recordsheet's colours decide dry (gold fill) and check (red text)
+# 0.1.1  2026-12-05: keeps the workbook's view settings (freeze panes) across a headless save
 
 MEAS = 'measured'
 DERIVED = ('Absolute Level', 'depth from surface', 'Relative leve')
 MEAS_NAME_COL = 10          # K: the well label in `measured`
 MEAS_FIRST_DATE_COL = 11    # L
 DATE_RE = re.compile(r'^\d{4}-\d{2}-\d{2}')
+GOLD = 0xFFC000          # recordsheet fill: dry
+RED = 0xFF0000           # recordsheet text: check
+PLAIN_FILL = (-1, 0xFFFFFF)
+PLAIN_TEXT = (-1, 0x000000)
 
 
 def col_letters(i):
@@ -177,13 +186,14 @@ def main():
         try:
             rsh = rs.Sheets.getByName('Sheet1') if rs.Sheets.hasByName('Sheet1') else rs.Sheets.getByIndex(0)
             rs_date = a.date or cell_date(rsh.getCellByPosition(1, 0))
-            table = {}
+            table, colours = {}, {}
             for r in range(1, 130):                       # $A$2:$B$130, as the master's VLOOKUP reads it
                 k = rsh.getCellByPosition(0, r).getString().strip().lower()
                 if k and k not in table:
                     c = rsh.getCellByPosition(1, r)
                     table[k] = None if c.getType().value == 'EMPTY' else (
                         c.getValue() if c.getType().value == 'VALUE' else c.getString().strip())
+                    colours[k] = (c.CellBackColor, c.CharColor, c.getString().strip())
         finally:
             rs.close(False)
 
@@ -207,24 +217,25 @@ def main():
             f_imp = m.getCellByPosition(imp, r).getFormula()
             k = re.search(r'VLOOKUP\(\s*(?:"([^"]*)"|\$?([A-Z]{1,3})\$?(\d+))', f_imp)
             if not k:
-                return None, None
+                return None, None, None
             key = k.group(1) if k.group(1) is not None else \
                 m.getCellByPosition(letters_to_col(k.group(2)), int(k.group(3)) - 1).getString()
-            if key.strip().lower() not in table:
-                return None, f"its import key '{key}' ({col_letters(imp)}{r+1}) is not a label in the recordsheet"
-            v = table[key.strip().lower()]
+            key = key.strip().lower()
+            if key not in table:
+                return None, f"its import key '{key}' ({col_letters(imp)}{r+1}) is not a label in the recordsheet", None
+            v = table[key]
             if v is None or v == '':
-                return None, None
+                return None, None, key
             if isinstance(v, str):
-                return v, f"the recordsheet has text '{v}'"
+                return v, f"the recordsheet has text '{v}'", key
             f_m = m.getCellByPosition(mval, r).getFormula()
             ref = re.compile(r'\$?' + col_letters(imp) + r'\$?' + str(r + 1) + r'(?!\d)')
             if not f_m.startswith('=') or not ref.search(f_m):
-                return None, f"its m-values cell ({col_letters(mval)}{r+1}) is not a formula on the import"
+                return None, f"its m-values cell ({col_letters(mval)}{r+1}) is not a formula on the import", key
             scratch.setFormula(ref.sub(f"({v!r})", f_m))
             out = None if scratch.getError() else round(scratch.getValue(), 4)
             scratch.setString('')
-            return out, None
+            return out, None, key
 
         def dry_note(cell):
             """A dry well is recorded as an empty cell carrying a comment 'Dry …' (or, older, the text itself)."""
@@ -240,16 +251,26 @@ def main():
             return n if n.lower().startswith('dry') else None
 
         def put(col, r, name, prev):
-            v, note = reading(r)
+            v, note, key = reading(r)
             cell = m.getCellByPosition(col, r)
-            dry = dry_note(prev)
-            if dry:
-                m.getAnnotations().insertNew(cell.getCellAddress(), dry)
-                report.append(f"  ? {name} (row {r+1}): dry last round ('{dry}') - left empty with the same comment; "
-                              f"the recordsheet gives {v}. Type the reading in if it was not dry.")
+            fill, text, raw = colours.get(key, (-1, -1, '')) if key else (-1, -1, '')
+            if fill == GOLD:
+                cell.clearContents(1 | 2 | 4 | 16)
+                m.getAnnotations().insertNew(cell.getCellAddress(), f"Dry at {raw}")
+                report.append(f"  d {name} (row {r+1}): gold on the recordsheet ({raw}) - left empty, comment 'Dry at {raw}'")
                 return 1
             if note:
                 report.append(f"  ! {name} (row {r+1}): {note} - left blank")
+            if text == RED:
+                report.append(f"  ? {name} (row {r+1}): red on the recordsheet ({raw}) - written as {v}; check it")
+            elif fill not in PLAIN_FILL or text not in PLAIN_TEXT:
+                report.append(f"  ? {name} (row {r+1}): unrecognised colour on the recordsheet (fill "
+                              f"{'none' if fill in PLAIN_FILL else '#%06X' % fill}, text "
+                              f"{'plain' if text in PLAIN_TEXT else '#%06X' % text}) - written as {v}")
+            dry = dry_note(prev)
+            if dry:
+                report.append(f"  ? {name} (row {r+1}): dry last round ('{dry}') but not gold now - "
+                              + (f"written as {v}" if v is not None else "nothing to write, left blank"))
             if isinstance(v, float):
                 cell.setValue(v); return 1
             if isinstance(v, str):
@@ -262,11 +283,19 @@ def main():
             fixed = 0
             for r, name in names.items():
                 c = m.getCellByPosition(ld, r)
-                if name and not dry_note(c) and (is_error(c) or c.getType().value == 'EMPTY'):
+                if not name or dry_note(c):
+                    continue
+                if is_error(c) or c.getType().value == 'EMPTY':
                     before = c.getString()
                     if put(ld, r, name, None):
                         fixed += 1
-                        report.append(f"  + {name} (row {r+1}): {col_letters(ld)}{r+1} was '{before}', now {c.getString()}")
+                        report.append(f"  + {name} (row {r+1}): {col_letters(ld)}{r+1} was '{before}', now "
+                                      f"{c.getString() or repr(dry_note(c) or '')}")
+                else:
+                    _, _, key = reading(r)
+                    if key and colours.get(key, (-1,))[0] == GOLD:
+                        report.append(f"  ? {name} (row {r+1}): gold (dry) on the recordsheet, but "
+                                      f"{col_letters(ld)}{r+1} holds {c.getString()} - not changed; blank it if dry")
             print(f"measured: {fixed} cells repaired in {col_letters(ld)}")
             changed = fixed > 0
         else:

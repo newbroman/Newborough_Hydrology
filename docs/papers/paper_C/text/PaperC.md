@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_C/PaperC_v1_8.odt — do not edit. source-sha256=860f5d3cfc5598a5 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_C/PaperC_v1_9.odt — do not edit. source-sha256=732773e9c621037e pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 A wet period drained and a canopy closed: what lowered a coastal dune water table in 2009--10
@@ -85,7 +85,7 @@ The coastal panel regression fits monthly levels with a fixed effect per well an
 
 The fall followed how fast each well drained before it. The winter 2009/10 shortfall, each well's winter peak against its own peaks of the three winters before, follows its drainage coefficient β₃ fitted on 2005 to June 2009 (Spearman ρ 0.82, 25 wells; Figure 2a). The slowest-draining wells fell most.
 
--   **It holds with the plantation edge held fixed.** It keeps its strength with distance from the plantation edge held fixed (partial ρ 0.68, p = 0.001 allowing for spatial autocorrelation). The edge adds little once β₃ is known (0.36, p = 0.10).
+-   **It holds with the plantation edge held fixed** (partial ρ 0.68, p = 0.001 allowing for spatial autocorrelation). The edge adds little once β₃ is known (0.36, p = 0.10).
 -   **It is not a broad east-west trend.** It survives the removal of one (0.72).
 
 Between 2005--08 and 2010--13 the mean spring level fell 0.40 m on average and the summer minimum 0.39 m (Figure 2b). Run forward on the weather, the wells' own models reproduce 55% of the summer-minimum fall but only 24% of the spring fall. How large a share they reproduce depends on the years compared: on the summers in which every well held water, 77% of the summer-minimum fall. What does not depend on the window is the order. On both measures the models reproduce the order in which wells fell (Spearman ρ 0.66 for the summer minimum, 0.57 for the spring level): the slow-draining wells of the western sand and the forest ridge fell most, and wells held near a fixed outlet at the lake edge fell least, and in every band from the shore the observed fall exceeds what the models reproduce, most of all in the spring level (Figure 3).

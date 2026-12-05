@@ -102,7 +102,11 @@ Full options:
 #     (_cluster_region_colours), not restated here. The KML is generated from
 #     config.py CLUSTER_COLOURS and carries them with it, so this script
 #     mirrors no constant and the two cannot drift.
-__version__ = "1.7.9"  # Hollingham (2026) - 2026-12-05. Local gauges IANGLESE8 + IGAERW3 (see DEFAULT_WU_STATION).
+__version__ = "1.7.10"  # Hollingham (2026) - 2026-12-05. A well's coordinates are found whatever the case of
+#                         its name (align_coords_to_names). The master writes PE, PW, P1, P2, PDFS and D29b
+#                         one way and data/well_metadata.csv the other, so those six wells were dropped from
+#                         every table and map (found by the Water Watch Nov session; November lost PE, PW, P2).
+# __version__ = "1.7.9"  # Hollingham (2026) - 2026-12-05. Local gauges IANGLESE8 + IGAERW3 (see DEFAULT_WU_STATION).
 # __version__ = "1.7.8"  # Hollingham (2026) - 2026-11-07. The flood outlook says BY WHAT DATE, and the
 #   rain-so-far window was anchored to the wrong year outside Oct-Dec. Martin: "Flood Outlook for the
 #   Coming Winter.. it doesnt say what the window is c1 495mm by what date?" - and it never did,
@@ -1331,6 +1335,29 @@ def find_annual_minimum(wells, dates, summer_year, end_year, end_month):
     k = int(np.argmin(means))
     return dict(idx=cols[k][1], ym=cols[k][0], mean=float(means[k]), n_wells=len(common),
                 means={f"{ym[0]}-{ym[1]:02d}": round(float(mu), 3) for (ym, _), mu in zip(cols, means)})
+
+
+def align_coords_to_names(coords, names):
+    """Re-key `coords` to the master's spelling of each well name, matching without regard to case.
+
+    data/well_metadata.csv and the master workbook write some names differently in case only
+    (PE/pe, PW/pw, P1/p1, P2/p2, PDFS/pdfs, D29b/d29b). Every later lookup is `name in coords`
+    with the master's name, so an unmatched case silently dropped the well. Returns the names
+    re-keyed, for the log.
+    """
+    lower = {}
+    for k in coords:
+        lower.setdefault(k.lower(), k)
+    moved = []
+    for name in names:
+        if not name or name in coords:
+            continue
+        k = lower.get(str(name).lower())
+        if k is not None and k in coords:
+            coords[name] = coords.pop(k)
+            lower[str(name).lower()] = name
+            moved.append(f"{k}->{name}")
+    return moved
 
 
 def compute_differences_by_index(wells, coords, idx1, idx2):
@@ -2916,6 +2943,9 @@ def generate_monthly_report(wells_path, valley_path, diff_creator_path,
 
     coords = load_well_coordinates(diff_creator_path, coords_csv_path)
     print(f"   Coordinates: {len(coords)} wells")
+    moved = align_coords_to_names(coords, [w['well_name'] for w in wells])
+    if moved:
+        print(f"   Coordinates matched by name without case: {', '.join(moved)}")
 
     # ── 2. Load DEM + KML layers ──
     print("\n2. Loading spatial data...")
@@ -3255,6 +3285,9 @@ def generate_monthly_report(wells_path, valley_path, diff_creator_path,
         try:
             depth_data = load_depth_from_surface(wells_path)
             print(f"   Loaded depth-from-surface sheet: {len(depth_data)} wells")
+            by_lower = {k.lower(): k for k in coords}
+            for k in [k for k in depth_data if k not in coords and k.lower() in by_lower]:
+                depth_data[by_lower[k.lower()]] = depth_data.pop(k)    # same names, case aside
         except Exception as e:
             print(f"   Could not load depth-from-surface sheet: {e}")
 

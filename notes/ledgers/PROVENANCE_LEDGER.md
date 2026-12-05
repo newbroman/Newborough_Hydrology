@@ -55,7 +55,7 @@
 | `03_report_numbers.csv` | report9.odt | Table 1.3 | Cluster-mean water level and water-table elevation. Mean level is the mean of th |
 | `05_pear_01_spatial_confidence_map.png` | report9.odt | Figure 15 | Figure 1.12a: Spatial distribution of the five primary hydrogeological clusters |
 | `06_pear_01_affinity_chart_extended.png` | report9.odt | Figure 14 | Figure 1.11: Pearson affinity analysis of selected reference and extended networ |
-| `06_pear_membership_audit_sitewide.csv` | report9.odt | Table 1.13 | Pearson affinity of the clearfell wells to the five cluster centroids (Script 06 |
+| `06_pear_membership_audit_sitewide.csv` | report9.odt | Table 1.13 | Pearson affinity of the clearfell wells to the five group centroids (Script 06). |
 | `07_coeff_01_beta1_recharge.png` | Paper 1 | Figure 11 | β₁ recharge-sensitivity surface |
 | `07_coeff_02_beta2_atm_draw.png` | Paper 1 | Figure 12 | β₂ atmospheric-draw surface |
 | `07_coeff_03_beta3_drainage.png` | Paper 1 | Figure 13 | β₃ drainage-rate surface |

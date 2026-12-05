@@ -5,7 +5,7 @@
 
 *Generated from `docs/PDF_MANIFEST.txt` with the live lag state from `tools/export_lag.py`. Living current-state; regenerate, do not hand-edit. `tools/export_lag.py` is the live authority.*
 
-**13 published PDFs** — 1 version-current, 10 lagging, 2 unversioned (mtime-only, not version-tracked).
+**13 published PDFs** — 0 version-current, 8 lagging, 5 unversioned (mtime-only, not version-tracked).
 
 | Published PDF | Source ODT (recorded) | Built (UTC) | State |
 |---|---|---|---|
@@ -13,10 +13,10 @@
 | `docs/academic_summaries/crynodeb_academaidd.pdf` | `crynodeb_academaidd_v1_36.odt` | 2026-11-29T22:25:16Z | **STALE** |
 | `docs/papers/paper_1/PAPER1_SI_methods.pdf` | `PAPER1_SI_methods_v1_52.odt` | 2026-11-30T00:21:44Z | **STALE** |
 | `docs/papers/paper_1/Paper1.pdf` | `Paper1_v1_156.odt` | 2026-11-30T08:32:32Z | **STALE** |
-| `docs/papers/paper_2/Hollingham_2026_Paper2_amended.pdf` | `Hollingham_2026_Paper2_amended_v59.odt` | 2026-11-30T08:32:34Z | current |
-| `docs/public_summaries/Newborough_Warren_Podsumowanie.pdf` | `public_summary_PL.odt` | 2026-11-29T22:25:17Z | **STALE?** |
-| `docs/public_summaries/Newborough_Warren_Public_Summary.pdf` | `public_summary_EN.odt` | 2026-11-29T22:25:16Z | **STALE?** |
-| `docs/public_summaries/Niwbwrch_Crynodeb_Cyhoeddus.pdf` | `public_summary_CY.odt` | 2026-11-29T22:25:16Z | **STALE?** |
+| `docs/papers/paper_2/Hollingham_2026_Paper2_amended.pdf` | `Hollingham_2026_Paper2_amended_v59.odt` | 2026-11-30T08:32:34Z | **STALE** |
+| `docs/public_summaries/Newborough_Warren_Podsumowanie.pdf` | `public_summary_PL.odt` | 2026-11-29T22:25:17Z | unversioned |
+| `docs/public_summaries/Newborough_Warren_Public_Summary.pdf` | `public_summary_EN.odt` | 2026-11-29T22:25:16Z | unversioned |
+| `docs/public_summaries/Niwbwrch_Crynodeb_Cyhoeddus.pdf` | `public_summary_CY.odt` | 2026-11-29T22:25:16Z | unversioned |
 | `docs/report/Newborough_Methods_Supplement.pdf` | `Newborough_Methods_Supplement_v2_0_161.odt` | 2026-11-30T22:23:27Z | **STALE** |
 | `docs/report/Supplementary_Material.pdf` | `Supplementary_Material_v1_74.odt` | 2026-11-30T13:43:31Z | **STALE** |
 | `docs/report/report.pdf` | `report.odm+chapters sha256:a7d27daf7e1104ae` | 2026-11-30T22:24:26Z | **STALE** |
@@ -33,4 +33,4 @@
 
 > `report.pdf` is deliberately **absent** from `PDF_MANIFEST.txt` and from this ledger: it is built from the `report.odm` master via `tools/export_master_pdf.py`, not `build_pdfs.sh`. See the project working rules.
 
-*Generated 2026-12-03 by `tools/build_doc_ledger.py` v1.2.0.*
+*Generated 2026-12-05 by `tools/build_doc_ledger.py` v1.2.0.*

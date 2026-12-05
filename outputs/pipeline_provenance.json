@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T12:10:00",
+ "generated": "2026-12-05T13:06:01",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -558,7 +558,7 @@
   },
   "17_wtf_specific_yield.py": {
    "emitted": {
-    "outputs/17_wtf_specific_yield/17_report_numbers.csv": "05dab3add86bd0080b9951e4a05f29add051ebdfedad6b719174bd627ec0dd92",
+    "outputs/17_wtf_specific_yield/17_report_numbers.csv": "0df3e06d9cd5a8a78c864fe5c098ef971ed061f9ea34c3cf0037304a8e999939",
     "outputs/17_wtf_specific_yield/17_wtf_01_sy_estimates.csv": "eeb2089e645b3cb8488da9cce8168bee581e2accd001232639fbdf0ed22f16b7",
     "outputs/17_wtf_specific_yield/17_wtf_02_regression.png": "68ce5f75cb547d153d8e5e7fbfc2e755065bb92e0807fb32862ca6160fb10c47",
     "outputs/17_wtf_specific_yield/17_wtf_03_event_boxplot.png": "2e9d7216c3b1986b24d56cd45fa3c513f7ac52609113923a666b7133b1e45b5a",
@@ -573,9 +573,9 @@
     "outputs/03_regional_averages.csv": "b536ca93da8c1639ea9ffcc2ce4bb17ee8248df5cd4ab9e871729849edd7f258"
    },
    "inputs_unresolved": [],
-   "seconds": 2.6,
-   "started": "2026-12-05T10:53:11",
-   "version": "1.13.1"
+   "seconds": 2.4,
+   "started": "2026-12-05T13:05:59",
+   "version": "1.14.0"
   },
   "18_wtf_spatial.py": {
    "emitted": {

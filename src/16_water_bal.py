@@ -40,14 +40,16 @@ Head-space components (m/month):
 Volumetric water balance (mm/yr):
     P            =  measured rainfall (RAF Valley, identical for all clusters)
     PET          =  Thornthwaite PET (identical for all clusters)
-    I            =  0.24 × P (forest only; Freeman 2008)
-    Net recharge =  P − I  (throughfall)
+    Pᵢ           =  0.24 × P (forest only; measured by Freeman 2008; D-365)
+    Net recharge =  P − Pᵢ  (throughfall)
     ET + drainage=  P_net, split by the cluster's drainage fraction (1.22.0, D-349 (3):
-                    interception sits in recharge, so the split is of throughfall)
+                    interception's water loss is carried by beta_1, so the split
+                    is of throughfall; D-370)
 
-    Interception is subtracted ONCE, from the input, and drawn a second time on
-    the loss bar, where the two appearances cancel in the net surplus. It is NOT
-    computed as PET − I. That identity states the energy partition correctly as
+    Pᵢ is subtracted ONCE, from the input, and appears on the loss bar as part of
+    total evaporation, Pᵢ + P_net·(1 − df): it is counted once as a loss and is
+    not added on top of the split (1.22.0; the two appearances no longer cancel in
+    a net surplus). It is NOT computed as PET − Pᵢ. That identity states the energy partition correctly as
     an ANNUAL MEAN, but it is not what this script evaluates and it cannot be
     evaluated monthly: 0.24·P exceeds Thornthwaite PET in December and January
     (23.0 vs 18.8 mm, 20.4 vs 16.9 mm), so the residual demand would go negative.
@@ -80,7 +82,7 @@ References:
       for water table depths. WRR 36(1), 181–188.
 """
 
-__version__ = "1.25.0"  # 2026-12-03 (J-40, D-362; Martin: "we need to calculate a per-well value. And make the pipeline additions necessary"; "yes, 8 months is fine"): compute_recession_per_well() applies compute_recession_partition() to each reference well on 01_wells_clean.csv, the series the centroids average; 16_water_bal_rec_per_well.csv and rec_drain_frac_* report numbers (network and by land cover). The method was fixed before the first run (survey §7). Additive: no existing value moves. Was "1.24.0"  # 2026-11-29 (Martin: "have script 16 output the [forest] evaporation figures so they can be quoted"): per group water_balance_pet_pm_mm_yr, water_balance_winter_allowance_mm_yr, water_balance_et_total_bydiff_mm_yr and water_balance_drain_floor_mm_yr (the 669 / 84 / 710 / 132 mm/yr Paper 1 and Paper M quote). Additive. Was "1.23.0"  # 2026-11-28 (D-022 Note, Martin approved): site_cap_means(); report numbers water_balance_cap_mm_yr, water_balance_et_total_over_cap and water_balance_et_total_bydiff_over_cap per group, the cap being Penman-Monteith PET plus the November-February interception at the forest groups; the C4 comment no longer gives "its total evaporation exceeds PET" as a reason for the flag. No existing value moves. Was "1.22.0"  # 2026-11-27 (D-349 (3) B1, A14): the volumetric split at the forest groups is of THROUGHFALL, rain less FOREST_INTERCEPTION: drainage = P_net*df, evaporation after interception = P_net*(1-df), total evaporation = I + P_net*(1-df). Interception sits in recharge, not in evaporation (a fit on gross rain absorbs I = F*P as (1-F)*beta_1; C3f's beta_1 is 0.751 of C3o's), so the 1.15.0 rationale (beta_2*PET carries the canopy loss) is withdrawn. Open groups are unchanged (P_net = P). Partition_identified (Model B beta_3 p < 0.05) flags the row whose split is not an estimate (C4); report numbers carry it. The rainfall note and docstring state the window: complete calendar years from RECORD_FIT_START (2010-2025), Script 00's mean_annual_rain_record_fit_window, not mean_annual_rain_well_record (2006-2025). Was "1.21.0"  # 2026-11-27 (D-348): comments name the forest groups C4 and C3f; the balance reads Script 03's cluster-level centroids, no code change. Was "1.20.0"  # Hollingham (2026) — 2026-11-26 (D-347): the water balance is computed from
+__version__ = "1.25.1"  # 2026-12-05 (D-370; Martin 12:51 card review-2026-12-05-d370-followons, E): docstring and the 1.22.0 split comment to D-370 and Pᵢ (D-365) - interception's water loss is carried by beta_1, beta_2 may carry its energy use; the loss bar no longer "cancels" (1.22.0 arithmetic). Comments only: no output moves. Was "1.25.0"  # 2026-12-03 (J-40, D-362; Martin: "we need to calculate a per-well value. And make the pipeline additions necessary"; "yes, 8 months is fine"): compute_recession_per_well() applies compute_recession_partition() to each reference well on 01_wells_clean.csv, the series the centroids average; 16_water_bal_rec_per_well.csv and rec_drain_frac_* report numbers (network and by land cover). The method was fixed before the first run (survey §7). Additive: no existing value moves. Was "1.24.0"  # 2026-11-29 (Martin: "have script 16 output the [forest] evaporation figures so they can be quoted"): per group water_balance_pet_pm_mm_yr, water_balance_winter_allowance_mm_yr, water_balance_et_total_bydiff_mm_yr and water_balance_drain_floor_mm_yr (the 669 / 84 / 710 / 132 mm/yr Paper 1 and Paper M quote). Additive. Was "1.23.0"  # 2026-11-28 (D-022 Note, Martin approved): site_cap_means(); report numbers water_balance_cap_mm_yr, water_balance_et_total_over_cap and water_balance_et_total_bydiff_over_cap per group, the cap being Penman-Monteith PET plus the November-February interception at the forest groups; the C4 comment no longer gives "its total evaporation exceeds PET" as a reason for the flag. No existing value moves. Was "1.22.0"  # 2026-11-27 (D-349 (3) B1, A14): the volumetric split at the forest groups is of THROUGHFALL, rain less FOREST_INTERCEPTION: drainage = P_net*df, evaporation after interception = P_net*(1-df), total evaporation = I + P_net*(1-df). Interception sits in recharge, not in evaporation (a fit on gross rain absorbs I = F*P as (1-F)*beta_1; C3f's beta_1 is 0.751 of C3o's), so the 1.15.0 rationale (beta_2*PET carries the canopy loss) is withdrawn. Open groups are unchanged (P_net = P). Partition_identified (Model B beta_3 p < 0.05) flags the row whose split is not an estimate (C4); report numbers carry it. The rainfall note and docstring state the window: complete calendar years from RECORD_FIT_START (2010-2025), Script 00's mean_annual_rain_record_fit_window, not mean_annual_rain_well_record (2006-2025). Was "1.21.0"  # 2026-11-27 (D-348): comments name the forest groups C4 and C3f; the balance reads Script 03's cluster-level centroids, no code change. Was "1.20.0"  # Hollingham (2026) — 2026-11-26 (D-347): the water balance is computed from
 #   config.RECORD_FIT_START (January 2010), the window of the coefficients it uses.
 # 1.19.1  # Hollingham (2026) — 2026-11-24. The site-wide P and PET are the mean over COMPLETE calendar
 #   years (site_annual_means, Script 00's definition: 891 mm), not mean monthly x 12 over every reporting month, which the
@@ -685,9 +687,11 @@ def save_volumetric_table(summary, recession, path, site_P_m, site_PET_m, ddp=No
         pe = partition_estimates(s, r, (ddp or {}).get(cid, np.nan))
         df_mid, df_lo, df_hi = pe["mid"], pe["lo"], pe["hi"]
         # 1.22.0 (D-349 (3), B1; Martin 2026-11-27): the split is of THROUGHFALL at the forest groups. The SSM is
-        # fitted on gross rainfall, so an interception loss I = F*P sits in RECHARGE: the regression absorbs it as
-        # (1 - F)*beta_1 (C3f's beta_1 is 0.751 of C3o's, the same hydrogeology in the open), and beta_2*PET does not
-        # carry it. The 1.15.0 rationale (beta_2*PET carries the canopy loss; split gross rain) is withdrawn: on gross
+        # fitted on gross rainfall, so an interception loss P_i = F*P sits in RECHARGE: the regression absorbs it as
+        # (1 - F)*beta_1 (C3f's beta_1 is 0.75 of C3o's, the same hydrogeology in the open). beta_2*PET may carry part
+        # of its energy use (C3f's beta_2 is 0.68 of C3o's), not separable from rooting and water-table depth (D-370,
+        # 2026-12-05, which withdrew this comment's earlier "beta_2*PET does not carry it"; Script 03
+        # c3f_over_c3o_beta_1_recharge / _beta_2_atmospheric_draw). The 1.15.0 rationale (beta_2*PET carries the canopy loss; split gross rain) is withdrawn: on gross
         # rain C3f drained more than any open group. Drainage = P_net*df, evaporation after interception =
         # P_net*(1-df), total evaporation = I + P_net*(1-df). Open groups: P_net = P, nothing moves. C4's row is
         # flagged: its beta_3 is not identified, so its split is not an estimate. (1.23.0: its total evaporation,

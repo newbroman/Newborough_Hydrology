@@ -30,7 +30,7 @@ S.12 §"Forest interception correction"; see also `wtf_interception_methodology.
 in the project store.
 """
 
-__version__ = "1.13.1"  # 2026-11-28 (D-320 Note, Martin: "use apparent specific yield everywhere"): S_a is labelled the apparent specific yield (Healy and Cook, 2002) in figure titles, axis labels and the banner; no number changes. Was "1.13.0"  # 2026-11-27 (D-349 (1) A5, (7) B5): the frame is cut at RECORD_FIT_START (D-347); Approach C's interception-corrected forest value is written on the Corrected=True row, not the uncorrected one; the interception sweep is reported as a robustness check that does not discriminate (C4 inside the open-dune range uncorrected), with the unclipped event median beside it; the interception evidence is C3f against C3o (same cluster, other cover): unclipped event medians and the beta_1 ratio from 03_03 (report numbers and summary); a Cluster_ID column so no consumer reads a group id from a label. Was "1.12.0"  # 2026-11-27 (D-348): text and notes name the forest groups C4 and C3f; the cluster series are Script 03's cluster-level centroids, no code change. Was "1.11.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
+__version__ = "1.14.0"  # 2026-12-05 (D-370; Martin 12:51 card review-2026-12-05-d370-followons, C): beta_2_ratio_forest_to_open beside beta_1_ratio_forest_to_open - the forest group's centroid beta_2 (03_03, Model B) over the open group's, same pair and definition. Additive: no existing value moves. Was "1.13.1"  # 2026-11-28 (D-320 Note, Martin: "use apparent specific yield everywhere"): S_a is labelled the apparent specific yield (Healy and Cook, 2002) in figure titles, axis labels and the banner; no number changes. Was "1.13.0"  # 2026-11-27 (D-349 (1) A5, (7) B5): the frame is cut at RECORD_FIT_START (D-347); Approach C's interception-corrected forest value is written on the Corrected=True row, not the uncorrected one; the interception sweep is reported as a robustness check that does not discriminate (C4 inside the open-dune range uncorrected), with the unclipped event median beside it; the interception evidence is C3f against C3o (same cluster, other cover): unclipped event medians and the beta_1 ratio from 03_03 (report numbers and summary); a Cluster_ID column so no consumer reads a group id from a label. Was "1.12.0"  # 2026-11-27 (D-348): text and notes name the forest groups C4 and C3f; the cluster series are Script 03's cluster-level centroids, no code change. Was "1.11.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
 #   replaces this script's inline rcParams dict, so MPL_DEFAULTS (fonts, T-176's hinting pins) reaches its figures;
 #   only the keys where it departs from the house are set after it. Figures move on the next run.
 # "1.10.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b; Martin 2026-11-12: the drainage correction
@@ -532,12 +532,15 @@ def interception_evidence(b_results, sweep):
                 if np.isfinite(d[i]) and np.isfinite(d[i + 1]) and d[i] * d[i + 1] <= 0 and d[i] != d[i + 1]:
                     F_match = float(Fg[i] - d[i] * (Fg[i + 1] - Fg[i]) / (d[i + 1] - d[i]))
                     break
-        b1_ratio = np.nan
+        b1_ratio = b2_ratio = np.nan
         if mech is not None and g in mech.index and h in mech.index:
             b1_ratio = float(mech.loc[g, "beta_1_recharge"]) / float(mech.loc[h, "beta_1_recharge"])
+            # 1.14.0 (D-370): beta_2's ratio, same definition - "may carry" interception's energy use, not a share
+            b2_ratio = float(mech.loc[g, "beta_2_atmospheric_draw"]) / float(mech.loc[h, "beta_2_atmospheric_draw"])
         out.append(dict(forest=g, open=h, forest_key=fk, open_key=ok,
                         sy_unclipped_forest_uncorrected=float(u_f), sy_unclipped_forest_corrected=float(c_f),
-                        sy_unclipped_open=float(u_o), F_match_unclipped=F_match, beta_1_ratio=b1_ratio))
+                        sy_unclipped_open=float(u_o), F_match_unclipped=F_match, beta_1_ratio=b1_ratio,
+                        beta_2_ratio=b2_ratio))
         print(f"  {CLUSTER_LABELS[fk]} against {CLUSTER_LABELS[ok]}: unclipped event-median S_a "
               f"{u_f:.3f} uncorrected, {c_f:.3f} corrected (F = {FOREST_INTERCEPTION:g}), against {u_o:.3f}; "
               f"equal at F = {F_match:.3f}; beta_1 ratio {b1_ratio:.3f} (1 - F = {1 - FOREST_INTERCEPTION:.3f})")
@@ -1061,6 +1064,10 @@ def write_report_numbers(table, out_path, excluded_datum=None, sweep=None, evide
                 note="centroid beta_1 (03_03, Model B) of the forest group over the open group's: if interception "
                      "sits in recharge, a fit on gross rain absorbs it as (1 - F) beta_1; beta_1 also scales with "
                      f"1/S_a, so suggestive, not diagnostic; {_src}")
+        rpt.add("beta_2_ratio_forest_to_open", ev["beta_2_ratio"], unit="", well=pair,
+                note="centroid beta_2 (03_03, Model B) of the forest group over the open group's: beta_2 may carry "
+                     "part of interception's energy use (D-370), not separable from rooting and water-table depth, "
+                     f"so no share is estimated; {_src}")
     n_saved = rpt.save(out_path)
     saved(f"{out_path.name} ({n_saved} rows)")
 

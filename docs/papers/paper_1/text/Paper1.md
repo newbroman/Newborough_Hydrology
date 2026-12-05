@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_163.odt — do not edit. source-sha256=7e902d1a2b7e99b5 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_164.odt — do not edit. source-sha256=725415766444dd0f pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Dune-aquifer architecture from manual dipwell records: clusters, coefficients and storage at Newborough Warren
@@ -113,7 +113,7 @@ and the model gives the same rise as Δh = β₁·P − L, where L is the month\
 
 > Sₐ = (1/β₁) · (P − PET) / (P − L/β₁).
 
-The two agree, Sₐ = 1/β₁ = LCSC/100, when the water the model removes during the rise, L/β₁, equals the PET that the fluctuation method removes from the rain. 1/β₁ is the rain needed per unit of rise with the other terms held fixed; Sₐ is the net rain per unit of rise actually observed. Neither is the specific yield of the sand. Beneath the forest the model is fitted on gross rainfall, so β₁ also carries the canopy\'s interception, and (1 − Pᵢ)/β₁ is the quantity to set beside Sₐ, where Pᵢ is the fraction of the precipitation intercepted by the canopy. In an open-boundary system like this one the recharge term can also absorb unmeasured boundary fluxes into β₁ (Young, 2011; Knotters and van Walsum, 1997). The residual analysis (Section 3.8) and the Sₐ estimation (Section 3.9) address this.
+The two agree, Sₐ = 1/β₁ = LCSC/100, when the water the model removes during the rise, L/β₁, equals the PET that the fluctuation method removes from the rain. 1/β₁ is the rain needed per unit of rise with the other terms held fixed; Sₐ is the net rain per unit of rise actually observed. Neither is the specific yield of the sand. Beneath the forest the model is fitted on gross rainfall, so β₁ also carries the canopy\'s interception, and (1 − F)/β₁ is the quantity to set beside Sₐ, where F is the fraction of the precipitation intercepted by the canopy. In an open-boundary system like this one the recharge term can also absorb unmeasured boundary fluxes into β₁ (Young, 2011; Knotters and van Walsum, 1997). The residual analysis (Section 3.8) and the Sₐ estimation (Section 3.9) address this.
 
 A form in which atmospheric draw weakens as the water table deepens was not adopted. It raises the free-running Nash--Sutcliffe efficiency by no more than 0.03, and only by taking the place of drainage: both depend on the previous month\'s level, which the monthly record does not hold apart. β₂ is a depth-averaged coefficient.
 

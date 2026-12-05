@@ -5,7 +5,7 @@
 
 *Derived live from `tools/citation_index.csv` and `tools/symbol_register.csv`. Companion to `PROVENANCE_LEDGER.md`, which keys EXHIBITS by output file; this keys VALUES and SYMBOLS by output file.*
 
-**201 output file(s)** supply **4508 cited quantity(ies)**; **46 symbol sense(s)** registered, 25 bound to an output column, 21 not.
+**201 output file(s)** supply **4509 cited quantity(ies)**; **52 symbol sense(s)** registered, 29 bound to an output column, 23 not.
 
 ## Cited quantities by output file
 
@@ -218,7 +218,8 @@
 |  | C5 (Coastal Forest) / 0 · R2 | Newborough_Methods_Supplement.md, Paper1.md, report10.md, report9.md |
 |  | C5 (Coastal Forest) / 1 · R2 | Newborough_Methods_Supplement.md |
 |  | C5 (Coastal Forest) / 2 · R2 | Newborough_Methods_Supplement.md, report9.md |
-| `03_05_bootstrap_ci.csv` | C1 (Lake Edge) · beta_2_hi | report10.md |
+| `03_05_bootstrap_ci.csv` | C1 (Lake Edge) · beta_1_frac_positive | Newborough_Methods_Supplement.md |
+|  | C1 (Lake Edge) · beta_2_hi | report10.md |
 |  | C1 (Lake Edge) · beta_2_lo | report10.md |
 | `03_09_well_optimal_datums.csv` | ceh1 · beta_3_at_secondary | Supplementary_Material.md |
 |  | ceh1 · beta_3_at_uniform | Supplementary_Material.md |
@@ -3498,7 +3499,7 @@
 |  | 2005_2025 / C4 (Main Forest) · n_wells | Supplementary_Material.md |
 |  | 2005_2025 / C5 (Coastal Forest) · n_sig_ar | Newborough_Methods_Supplement.md |
 |  | 2005_2025 / C5 (Coastal Forest) · n_wells | report9.md |
-|  | 2011_2025 / C1 (Lake Edge) · n_sig_ar | Newborough_Methods_Supplement.md, PAPER1_SI_methods.md, report9.md |
+|  | 2011_2025 / C1 (Lake Edge) · n_sig_ar | PAPER1_SI_methods.md, report9.md |
 |  | 2011_2025 / C1 (Lake Edge) · n_wells | report9.md |
 |  | 2011_2025 / C4 (Main Forest) · n_wells | Supplementary_Material.md |
 |  | 2011_2025 / C5 (Coastal Forest) · n_sig_ar | Newborough_Methods_Supplement.md |
@@ -4524,7 +4525,10 @@
 
 | Glyph | Sense | Meaning | Output file(s) carrying it |
 |---|---|---|---|
+| AET | `AET_actual` | actual evapotranspiration: transpiration and evaporation fro | `00_01_annual_climate_summary.csv`, `00_01_annual_climate_summary_short.csv`, `00_04_climatology.csv`, `00_05_pet_warming_response.csv`, `01_climate.csv`, `03_02_cluster_summary_table.csv` … |
 | D | `D_datum` | drainage datum, the reference depth displacement is measured | `03_02_cluster_summary_table.csv`, `03_03_cluster_mechanistic_coefficients.csv`, `03_09_well_optimal_datums.csv`, `03_12_partition_vs_datum.csv`, `03_14_centroid_window_sensitivity.csv`, `03_15_per_well_window_sensitivity.csv` … |
+| ET | `ET_bare` | bare ET is NOT a symbol in this corpus: every evapotranspira | `00_01_annual_climate_summary.csv`, `00_01_annual_climate_summary_short.csv`, `00_04_climatology.csv`, `00_05_pet_warming_response.csv`, `01_climate.csv`, `03_02_cluster_summary_table.csv` … |
+| I | `I_interception` | canopy interception written as a bare I: the rain caught by  | `00_06_pet_monthly_trends.csv`, `01b_14_head_vs_dem.csv`, `10e_04_shielding_seasonal_b2.csv`, `10h_01_synthetic_calibration.csv`, `11_forecast_pflood_summary.csv`, `11_forecast_pflood_threshold_equations.csv` … |
 | L | `L_reach` | fitted inland reach of the coastal gradient | `01b_01_drift_selection.csv`, `01b_05_sensitivity.csv`, `03_regional_averages.csv`, `09f_01_reach_profile.csv`, `10a_09_coastal_scale_factor.csv`, `25_03_cluster_partition.csv` … |
 | Pᵢ | `P_interception` | rain intercepted by the forest canopy and evaporated from it | `10e_04_shielding_seasonal_b2.csv`, `39_01_hindcast_per_well.csv`, `39_03_beta1_sensitivity.csv`, `41_07_canopy_vs_coefficients.csv`, `44_10_forest_floor_excess.csv`, `55_04_water_balance.csv` … |
 | Sy | `Sy_material` | specific yield of the sand: the volume fraction that drains  | `17_wtf_01_sy_estimates.csv` |
@@ -4533,6 +4537,7 @@
 | d | `d_days` | number of days in the month, Thornthwaite PET K-correction K | `50_19_event_stress_by_cluster.csv`, `50_31_pet_alternatives_monthly.csv`, `50_39_midas_annual_inputs.csv` |
 | d | `d_depth` | depth of the water table below ground (all uses: P_flood inp | `11_forecast_pflood_summary.csv`, `11_forecast_pflood_threshold_equations.csv`, `11b_05_table10_pflood_spreadsheet.csv`, `21_forestry_02_distributions_means.csv`, `21_forestry_03_scraping_era_means.csv`, `21_forestry_04_baci_zone_means.csv` |
 | z | `z_datum` | drainage datum, 3.7 m below ground — the replacement D_datum | `03_03_cluster_mechanistic_coefficients.csv`, `03_16_model_b_persistence.csv`, `03_18_datum_invariance.csv`, `03_22_warren_open_dune_coefficients.csv` |
+| ̄ | `mean_bar_prose` | an inline bar (combining macron U+0304, or a precomposed bar | `00_01_annual_climate_summary.csv`, `00_01_annual_climate_summary_short.csv`, `00_02_well_network_summary.csv`, `00_02_well_network_summary_short.csv`, `00_03_summer_warming_stats.csv`, `00_04_climatology.csv` … |
 | α | `alpha_intercept` | SSM water-balance intercept (Model B) | `11_forecast_pflood_threshold_equations.csv` |
 | α | `alpha_ols_generic` | generic OLS intercept of a regression that is NOT the SSM: s | `01_observation_states.csv`, `01_wells_all.csv`, `01_wells_clean.csv`, `01_wells_clean_maod.csv`, `01_wells_provenance.csv`, `01_wells_reference.csv` … |
 | β | `beta_msl` | OLS slope on winter-to-spring rainfall in the Tool A spring- | `11_forecast_spring_transfer_functions.csv` |
@@ -4545,12 +4550,12 @@
 | λ | `lambda_pflood` | rainfall multiplier in the P_flood calculation | `11_forecast_pflood_summary.csv`, `11_forecast_pflood_threshold_equations.csv`, `11b_03_pflood_per_well.csv`, `11b_05_table10_pflood_spreadsheet.csv` |
 | λ | `lambda_reach` | drawdown e-folding reach sqrt(Kb/(S_a·b3)); the forest field | `44_10_forest_floor_excess.csv` |
 | ξ | `xi_drift` | coefficient on Drift(t) in the BACI ANCOVA — the fraction of | `01_locations.csv`, `01b_01_drift_selection.csv`, `01b_05_sensitivity.csv`, `01b_08_coastal_head_fit.csv`, `09b_01_individual_well_baci.csv`, `09b_02_centroid_summaries.csv` … |
-| τ | `tau_storage` | storage-drainage index S_a/beta_3, a per-well aquifer-archit | `00_01_annual_climate_summary.csv`, `00_01_annual_climate_summary_short.csv`, `01_dist_coast_validation.csv`, `02_11_month_stability.csv`, `05_pear_membership_audit.csv`, `06_pear_membership_audit_sitewide.csv` … |
+| τ | `tau_storage` | storage-drainage index S_a/beta_3, a per-well aquifer-archit | `00_01_annual_climate_summary.csv`, `00_01_annual_climate_summary_short.csv`, `01_dist_coast_validation.csv`, `02_06_k_sweep_validation.csv`, `02_11_month_stability.csv`, `05_pear_membership_audit.csv` … |
 | φ | `phi_ar1` | lag-1 autocorrelation coefficient | `22_05_ssm_residual_autocorrelation.csv`, `22_06_ssm_cluster_mean_inference.csv`, `22_model_b_fits.csv` |
 | ψ | `psi_easting` | coefficient on the per-well Easting x Time interaction in th | `10a_01_ancova_comparison_table.csv`, `10a_02_ancova_full_coefficients.csv`, `10a_02b_drift_design_equivalence.csv`, `10a_03_baci_timeseries.csv`, `10a_09_coastal_scale_factor.csv`, `10a_09_control_well_spread.csv` … |
 | ψ | `psi_paired_easting` | coefficient on Easting(t) in the PAIRED BACI ANCOVA (Script  | `09c_01_summer_minima.csv`, `09c_05_spring_means.csv`, `09c_09_summer_minima_baci_table.csv`, `44_09_slack_floor_datum.csv` |
 
-## Symbols with no output column (21)
+## Symbols with no output column (23)
 
 *Notation rather than data for most of these. Worth a look when a glyph here is one the pipeline is supposed to compute.*
 
@@ -4562,6 +4567,8 @@
 | D | `D_residual` | drainage residual, dh less the rainfall and PET contribution |
 | D | `D_scrape` | step-function indicator for the April 2015 scraping |
 | E | `E_coast_retreat` | measured shoreline retreat rate at the Caernarfon Bay fronta |
+| I | `I_moran` | Moran's I, the spatial-autocorrelation statistic (standard u |
+| I | `I_roman` | the Roman numeral I numbering a part of a multi-part work, a |
 | L | `L_boussinesq` | flow-path geometry length in the Boussinesq reading of b3 |
 | c | `c_cluster` | cluster index, paired with w for well index in the per-well  |
 | c | `c_farfield` | far-field asymptote of the coastal decay model |

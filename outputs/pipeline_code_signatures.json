@@ -642,14 +642,14 @@
    }
   },
   "25_coastal_gradient.py": {
-   "recorded": "2026-12-05T11:00:53Z",
+   "recorded": "2026-12-05T23:14:00Z",
    "sig": "9c22adb4d373006d",
    "utils": {
     "utils/clearfell_common.py": "a1c2f40569207913",
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "ec419ac27da5500c",
     "utils/console_utils.py": "397ca4551f9b01c2",
-    "utils/fall_decomposition.py": "efc8ab993df6e54a",
+    "utils/fall_decomposition.py": "e72be3c5ba74d696",
     "utils/kml_io.py": "847160926d675cb0",
     "utils/model_utils.py": "dae7076769b06f48",
     "utils/paths.py": "b14afd815ca043a6",
@@ -697,15 +697,15 @@
    }
   },
   "26d_spring_summer_gap.py": {
-   "recorded": "2026-12-05T11:04:26Z",
-   "sig": "27e9bb41652471e4",
+   "recorded": "2026-12-05T23:17:50Z",
+   "sig": "ac1d19f959ebcdce",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "ac03525cda876a54",
     "utils/console_utils.py": "f617b22f1fb8139e",
     "utils/map_utils.py": "efceb7b19a04752a",
     "utils/model_utils.py": "dae7076769b06f48",
-    "utils/paths.py": "5e285501d2fed27d",
+    "utils/paths.py": "8dc7ff45a9e757f3",
     "utils/render_utils.py": "a2081811a4b88dbc",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
@@ -786,10 +786,10 @@
    }
   },
   "33_envelope_amplification.py": {
-   "recorded": "2026-12-05T11:06:24Z",
+   "recorded": "2026-12-05T23:18:44Z",
    "sig": "8bfb2143360ef99f",
    "utils": {
-    "utils/config.py": "d4ccfc906602f233",
+    "utils/config.py": "e9a03227c4ed564a",
     "utils/console_utils.py": "94a7331582595003",
     "utils/envelope_metric.py": "c0d687083dbd3f98",
     "utils/map_utils.py": "efceb7b19a04752a",
@@ -867,13 +867,13 @@
    }
   },
   "38_coastal_transect.py": {
-   "recorded": "2026-12-05T11:08:06Z",
+   "recorded": "2026-12-05T23:18:54Z",
    "sig": "b12d552a512e3e07",
    "utils": {
     "utils/config.py": "bf22e0d268bd3899",
     "utils/console_utils.py": "d72037dc511ba6fa",
     "utils/data_utils.py": "abf6466eab534cf2",
-    "utils/fall_decomposition.py": "e847028d73693a57",
+    "utils/fall_decomposition.py": "128d911e27f5e217",
     "utils/paths.py": "0921baa93ae8756a",
     "utils/render_utils.py": "a2081811a4b88dbc"
    }

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T13:06:01",
+ "generated": "2026-12-05T23:18:54",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -878,7 +878,7 @@
     "outputs/25_coastal_gradient/25_33_recharge_shift.csv": "57b8fe64062e72d571eb42a93d07b84ab538648080037e04b506678dda5beff1",
     "outputs/25_coastal_gradient/25_34_recharge_shift.png": "a04e8f987181096f191cb41c48369e2b96f7f479b7034c80134d766204b8ca7f",
     "outputs/25_coastal_gradient/25_35_distance_bands.png": "bf3f2b80111386718d618b709bad14a07a1fc8fc1b838fdb82adadc32588b717",
-    "outputs/25_coastal_gradient/25_report_numbers.csv": "db03c57a64b72caec01e1e7904b87891365a0f26342ca278a5ebbcbc5cd17bc7"
+    "outputs/25_coastal_gradient/25_report_numbers.csv": "7306fb0a51c2b54041530985004e70163def1315cf219fdb6e179c5a546197d5"
    },
    "fallbacks": [],
    "inputs": {
@@ -901,8 +901,8 @@
    "inputs_unresolved": [
     "2015.kml"
    ],
-   "seconds": 297.3,
-   "started": "2026-12-05T10:55:56",
+   "seconds": 425.4,
+   "started": "2026-12-05T23:06:55",
    "version": "1.52.1"
   },
   "26_van_willegen_msl.py": {
@@ -1015,6 +1015,7 @@
     "outputs/26d_spring_summer_gap/26d_fall_2009_step_map.png": "3ac86d968b0ac88983e84ad561889e2e11e27b2c62257c4638cdbbdfabd1ed3d",
     "outputs/26d_spring_summer_gap/26d_fall_2009_step_order.csv": "33cd72f864aef6d424fae45c1fab81492734b614cbfcb49b3f730aa6f3bcc838",
     "outputs/26d_spring_summer_gap/26d_fall_2009_step_window.csv": "2b60da8414154a3773d44173c08c542ff7c833b5b71286a6305cb886c51c9a3b",
+    "outputs/26d_spring_summer_gap/26d_fall_by_band_beta3.png": "01a484f74ea756d32d873f611571ee0880182dc3eefffe96d2d837f38712db89",
     "outputs/26d_spring_summer_gap/26d_fall_prefall_beta3.csv": "6b943725df5a51cc5ca7781dfa404ce459f4aa9dc1040d7a8edbd9b712c5af10",
     "outputs/26d_spring_summer_gap/26d_fall_prefall_beta3_map.png": "b06555d702950761fb69d96212e471ba70747ff1ac4f0d37738624a16c716f2d",
     "outputs/26d_spring_summer_gap/26d_fall_ridge_catchment_map.png": "73f6e06fcca87013dd500b5a84d9207e755dbd80521226518c40ef6fa6a2d014",
@@ -1025,7 +1026,7 @@
     "outputs/26d_spring_summer_gap/26d_long_record.csv": "9abbff6ca53a5042ecee1f535968f4e520c1da5393960f831f91104a3c344ac8",
     "outputs/26d_spring_summer_gap/26d_per_well.csv": "70d2d9d6a78ad5753154be23996d329a234ae26394bfd26627f4e33965ca59cf",
     "outputs/26d_spring_summer_gap/26d_report_numbers.csv": "9196c1433f5bcbfb75115fde4fbf19c0098ea206ba15c1a8bf14f8d328ac21e2",
-    "outputs/26d_spring_summer_gap/26d_results.txt": "0669adb104dcc2c2e7c1c98ee0b046075c65e3e2731c94b8a267e9dc4f7a622c",
+    "outputs/26d_spring_summer_gap/26d_results.txt": "00d6817959040038813df4e63c568d63fa92ae78749521a8ea36451bde5e30ac",
     "outputs/26d_spring_summer_gap/26d_robustness.csv": "5eebf30840e1bb5c952a791495d0ac29384ce1b4f9e88f23136dc8d565946815",
     "outputs/26d_spring_summer_gap/26d_spring_summer_gap.png": "2631f3db924e34219f239e9b3bed204b100e7c03bdc07fafbede16a2c8b882e5",
     "outputs/26d_spring_summer_gap/26d_table.csv": "e11507914634dced512e7fda7e86c1d4214776e240ca26dd24c2c815ea392959"
@@ -1038,9 +1039,9 @@
     "outputs/26_van_willegen_msl/26_msl_annual_per_well.csv": "b66e8c4d4d210c68c49c0aff0ebe1090a33f4ae719034d815a1e2c7f138c59dc"
    },
    "inputs_unresolved": [],
-   "seconds": 165.1,
-   "started": "2026-12-05T11:01:41",
-   "version": "1.10.3"
+   "seconds": 226.1,
+   "started": "2026-12-05T23:14:04",
+   "version": "1.11.0"
   },
   "28_c3_detrend_check.py": {
    "emitted": {
@@ -1181,8 +1182,8 @@
     "outputs/06_pear_membership_audit_sitewide.csv": "8c1be099f2396c2c13304423e4b08c3f2d1a147808cb5c79cad19e25a6718602"
    },
    "inputs_unresolved": [],
-   "seconds": 36.9,
-   "started": "2026-12-05T11:05:47",
+   "seconds": 49.5,
+   "started": "2026-12-05T23:17:54",
    "version": "1.10.0"
   },
   "34_window_sensitivity.py": {
@@ -1308,8 +1309,8 @@
     "outputs/25_coastal_gradient/25_01_panel_fit_parameters.csv": "6ca78b38e10ca03b09a285eab798d24e20f9af47f71b4c16cbf26644e8bb0a14"
    },
    "inputs_unresolved": [],
-   "seconds": 5.9,
-   "started": "2026-12-05T11:08:01",
+   "seconds": 6.7,
+   "started": "2026-12-05T23:18:47",
    "version": "1.9.0"
   },
   "39_ccw_hindcast.py": {

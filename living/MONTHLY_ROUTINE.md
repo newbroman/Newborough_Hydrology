@@ -31,7 +31,16 @@ explicitly, e.g. `2026-06`.
 ## Step 0 — update the master (once per month, in LibreOffice)
 
 Add the month's readings to `recordsheet.ods` in `~/Downloads`, newest round in column B
-with its date in B1, and save it. Then add the round to the master workbook on Google Drive
+with its date in B1, and save it.
+
+**Mark the round with two colours, and only these two (from the December 2026 round):**
+- **Gold fill (#FFC000) means dry.** Type the dry depth as usual. The intake writes no level for
+  that well and lists it as dry.
+- **Red text (#FF0000) means "check this reading".** The reading is still written, and it is
+  listed for you to confirm.
+
+The intake lists any other fill or text colour in the round's column as unrecognised, so a
+slip shows up rather than passing silently. Then add the round to the master workbook on Google Drive
 (`…/spreadsheets/Newborough_well_records.ods`) with `living/master_add_round.py`. The master
 is the single source both tools read. Close it in LibreOffice first; the script refuses while
 its `.~lock` file exists:

@@ -9,7 +9,11 @@ are the month's inputs, read in place, not part of either repository.
 
 ## The Weather Underground exports
 
-Two stations are configured — **IBODOR4** (Rhianfa, 6.6 km) and **IHOLYH29**
+**2026-12-05:** the stations are now **IANGLESE8** (Llangristiolus, 8.9 km) and **IGAERW3** (Gaerwen,
+9.7 km), and WU's Export CSV is now Premium-only. See MONTHLY_ROUTINE, "Local rain gauges". What follows
+is the route until then.
+
+Two stations were configured — **IBODOR4** (Rhianfa, 6.6 km) and **IHOLYH29**
 (Capel Gwyn, 14.2 km). Open each station's table view for the month, click
 **Export CSV**, and **add the station to the filename**:
 

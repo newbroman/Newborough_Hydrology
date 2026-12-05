@@ -196,7 +196,16 @@ Flags: `--no_wu`, `--wu_station IBODOR4`, `--wu_station_2 IHOLYH29`,
 - **Valley climate lag.** The Met Office publishes RAF Valley data a few working
   days after month‑end. If the current month isn't out yet, the report says so;
   run `./living/run_report.sh update` once it's published, then re‑run.
-- **Local rain gauges — download two CSVs into `living/inbox/`.** Corrected
+- **Local rain gauges — CHANGED 2026-12-05; read this first.**
+  - **The pair is now IANGLESE8 (Llangristiolus, 8.9 km) and IGAERW3 (Gaerwen, 9.7 km).** Both were
+    complete for November 2026. IBODOR4 lost 9 days that month and read 10 mm against Valley's 86.
+    `run_report.sh` takes `WU_STATION=… WU_STATION_2=…` for a month whose nearest complete pair
+    differs.
+  - **WU's Export CSV is now paid (Premium).** It sits behind "Download Data". Below this list is
+    the old route, kept for the record.
+  - **November 2026's CSVs were made by the Water Watch session from the public table pages.** The
+    route for later months is an open question for Martin: the coordinator page, card on WU gauges.
+- *(The route until 2026-12-05.)* **Local rain gauges — download two CSVs into `living/inbox/`.** Corrected
   2026-11-07; the note here until then named **ILLANF24** and **IBODOR6**, and
   **both of those stations are dead** — ILLANF24's dashboard says OFFLINE and
   IBODOR6 renders no readings. The gauges are now **IBODOR4 (Rhianfa**, 6.6 km)

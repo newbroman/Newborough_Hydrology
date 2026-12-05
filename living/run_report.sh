@@ -2,6 +2,8 @@
 #
 # Newborough Warren Monthly Water Level Report
 # ============================================
+# v2.1.0  (2026-12-05) — WU_STATION / WU_STATION_2 pick the month's two local gauges (default: the
+#                        report's own, IANGLESE8 + IGAERW3), e.g. WU_STATION=ILLANG15 ./run_report.sh
 # v2.0.1  (2026-10-10) — MASTER_ODS follows Drive: ~/Drive (rclone mount) / 01 Projects/Newborough research
 # v2.0.0  (2026-07-04) — wired to the git clone layout (~/projects/NRG)
 #   * Reads coords/DEM/KML from the repo: data/well_metadata.csv, data/geo/.
@@ -278,6 +280,8 @@ python "${REPORT_SCRIPT}" "${TARGET}" \
     --dem "${DEM_FILE}" \
     --kml_dir "${KML_DIR}" \
     --output_dir "${MONTH_OUTPUT}" \
+    ${WU_STATION:+--wu_station "${WU_STATION}"} \
+    ${WU_STATION_2:+--wu_station_2 "${WU_STATION_2}"} \
     --no_valley_update
 
 echo ""

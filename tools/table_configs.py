@@ -115,7 +115,7 @@ SCHEMA (one dict per table)
 """
 from __future__ import annotations
 
-__version__ = "1.37.0"  # 2026-12-04 (J-16 window 2): report9 caption numbers after the renumber (38-43 -> 39, 40, 41, 44, 45, 46; Tables C, D, E -> 1.38, 1.42, 1.43). Was "1.36.0"  # 2026-12-04 (J-16, §4.9 Q13): report9/TableHalfLifeByGroup (18_wtf_08). Was "1.35.0"  # 2026-12-04 (J-16, §4.8 Q10/Q11): report9/TableTrendsByGroup (Script 14 summer + winter trends), report9/TableIndexPrecision (26_index_precision_by_cluster, reference scope). Was "1.34.0"  # 2026-12-04 (J-16; Martin Q2 "yes" and "Leave the names as they are (Western Dune); add the C3 row"): report9/Table14 and Table15 Block labels C1 Lake Edge … C3f (Western Dune, forest), plus the combined C3 row Western_Dune_all; report9/Table17 Cluster cell C3o/C3f for groups 3/5. Was "1.33.0"  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). report9/Table3 "AET = summer − winter".
+__version__ = "1.38.0"  # 2026-12-04 (J-49, D-348): ms/Table71 Block labels C3o Western Dune, open and C3f Western Dune, forest (group ids 3 and 5), as MS v2_0_187 prints them. Was "1.37.0"  # 2026-12-04 (J-16 window 2): report9 caption numbers after the renumber (38-43 -> 39, 40, 41, 44, 45, 46; Tables C, D, E -> 1.38, 1.42, 1.43). Was "1.36.0"  # 2026-12-04 (J-16, §4.9 Q13): report9/TableHalfLifeByGroup (18_wtf_08). Was "1.35.0"  # 2026-12-04 (J-16, §4.8 Q10/Q11): report9/TableTrendsByGroup (Script 14 summer + winter trends), report9/TableIndexPrecision (26_index_precision_by_cluster, reference scope). Was "1.34.0"  # 2026-12-04 (J-16; Martin Q2 "yes" and "Leave the names as they are (Western Dune); add the C3 row"): report9/Table14 and Table15 Block labels C1 Lake Edge … C3f (Western Dune, forest), plus the combined C3 row Western_Dune_all; report9/Table17 Cluster cell C3o/C3f for groups 3/5. Was "1.33.0"  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). report9/Table3 "AET = summer − winter".
 # 1.32.0  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). paper1/Table2 "Drain % / AET %", paper1/Table3 "AET", "I + AET".
 # 1.31.0  # Hollingham (2026) — 2026-12-03 (J-43, D-365 Note: actual ET is AET). report9/Table5 headers AET, Pᵢ + AET.
 # 1.30.0  # Hollingham (2026) — 2026-12-03 (J-43, D-365). report9/Table5 headers write interception as Pᵢ,
@@ -550,8 +550,8 @@ TABLES = [
         "columns": [
             {"col": "Block", "fmt": "map",
              "map": {"Lake_Edge": "C1 Lake Edge", "Eastern_Block": "C2 Dune",
-                     "Western_Block": "C3 Western Dune", "Forest": "C4 Main Forest",
-                     "Coastal_Forest": "C5 Coastal Forest"}},
+                     "Western_Block": "C3o Western Dune, open", "Forest": "C4 Main Forest",
+                     "Coastal_Forest": "C3f Western Dune, forest"}},   # 1.38.0 (D-348, J-49)
             {"col": "alpha_W_h_max_winter", "fmt": "fixed", "dp": 3, "sign": True},
             {"col": "a_P_win_to_spr",       "fmt": "fixed", "dp": 5, "sign": True},
             {"col": "a_PET_win_to_spr",     "fmt": "fixed", "dp": 5, "sign": True},

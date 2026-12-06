@@ -27,7 +27,7 @@ Hollingham (2026) — 1.0.0 — 2026-11-30 (Paper C replacement; chat '2009 fall
 """
 from __future__ import annotations
 
-__version__ = "1.8.0"  # 2026-12-03 (Martin: "Approve the test"): recharge_within_cluster() - the recharge shift within the Western Dune cluster, C3f against C3o, by RECHARGE_WITHIN_* (keys fall_recharge_within_*). Was "1.7.0"  # 2026-12-01 (Martin: "They need to be averaged"): recharge_shift() adds each group's geometric mean ratio and forest/open with 95% bootstrap intervals over wells (keys fall_recharge_*_gmean_*, *_forest_over_open*). Was "1.6.0"  # 2026-11-30 (Martin: "Could it be increased interception"; "make it a pipeline test"): recharge_shift() - beta_1 before and after the fall per well, forest against open, by the RECHARGE_* rule (25_33, 25_34; keys fall_recharge_*). Was "1.5.0"  # 2026-11-30 (Martin: "use ceh11. I think we can test if it's coast affected"; "we aren't fitting a theis curve to the coastal draw down ... if we find the source of this drawdown"): reference_check() - each inland reference against the others per coastline epoch (25_30, keys fall_ref_*); source_fit() - the 2009 drawdown as a diffusive arrival from the shore, the plantation edge, the 1998 fellings or a free point, against one drop everywhere at once (25_31/25_32, keys fall_src_*). Was "1.4.0"  # 2026-11-30 (Martin: "shorten the comparison window to only where all wells have water in them during the summer"): window_sensitivity() - the fall on FALL_SENSITIVITY_WINDOWS and on the derived all-wet windows, both measures (25_29; keys fall_win_*), and the dry-summer counts per year (fall_dry_summer_wells_*). Was "1.3.0"  # 2026-11-30 (Martin: "I think we need to present both, which is more honest"): the fall on the mean spring level (fall_*) AND on the summer minimum (fall_smin_*), each on its own complete wells; the excess, timing and shore tests are unchanged. Was "1.2.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall and its simulation are on the mean spring level, observed springs 3-of-3, the free run read on the same years. Was "1.1.0"  # 2026-11-30: local_shore() - the early excess against the behaviour of the nearest shore (Script 40 normals). Was "1.0.0"
+__version__ = "1.9.0"  # 2026-12-05 (J-42, card review-2026-12-05-paperC-four-edits: "Key Edit 2's numbers"): source_fit adds fall_src_edge_band_* (the drained excess by signed distance from the plantation edge) and fall_src_well_* for the wells Paper C names. Additive. Was "1.8.0"  # 2026-12-03 (Martin: "Approve the test"): recharge_within_cluster() - the recharge shift within the Western Dune cluster, C3f against C3o, by RECHARGE_WITHIN_* (keys fall_recharge_within_*). Was "1.7.0"  # 2026-12-01 (Martin: "They need to be averaged"): recharge_shift() adds each group's geometric mean ratio and forest/open with 95% bootstrap intervals over wells (keys fall_recharge_*_gmean_*, *_forest_over_open*). Was "1.6.0"  # 2026-11-30 (Martin: "Could it be increased interception"; "make it a pipeline test"): recharge_shift() - beta_1 before and after the fall per well, forest against open, by the RECHARGE_* rule (25_33, 25_34; keys fall_recharge_*). Was "1.5.0"  # 2026-11-30 (Martin: "use ceh11. I think we can test if it's coast affected"; "we aren't fitting a theis curve to the coastal draw down ... if we find the source of this drawdown"): reference_check() - each inland reference against the others per coastline epoch (25_30, keys fall_ref_*); source_fit() - the 2009 drawdown as a diffusive arrival from the shore, the plantation edge, the 1998 fellings or a free point, against one drop everywhere at once (25_31/25_32, keys fall_src_*). Was "1.4.0"  # 2026-11-30 (Martin: "shorten the comparison window to only where all wells have water in them during the summer"): window_sensitivity() - the fall on FALL_SENSITIVITY_WINDOWS and on the derived all-wet windows, both measures (25_29; keys fall_win_*), and the dry-summer counts per year (fall_dry_summer_wells_*). Was "1.3.0"  # 2026-11-30 (Martin: "I think we need to present both, which is more honest"): the fall on the mean spring level (fall_*) AND on the summer minimum (fall_smin_*), each on its own complete wells; the excess, timing and shore tests are unchanged. Was "1.2.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall and its simulation are on the mean spring level, observed springs 3-of-3, the free run read on the same years. Was "1.1.0"  # 2026-11-30: local_shore() - the early excess against the behaviour of the nearest shore (Script 40 normals). Was "1.0.0"
 
 import numpy as np
 import pandas as pd
@@ -47,7 +47,7 @@ from utils.config import (DRAINAGE_DATUM, HEADLINE_LAG, LCSC_DATA_LIMIT, RECORD_
                           FALL_WET_SEARCH_LATE, FALL_DRY_COUNT_YEARS, FALL_WIN_MIN_EARLY, FALL_WIN_MIN_LATE,
                           FALL_NEAREST_NORMALS, REF_CHECK_SPAN, REF_CHECK_EPOCHS, REF_CHECK_MIN_MONTHS,
                           SOURCE_WINDOW, SOURCE_MIN_MONTHS, SOURCE_GRID_M, SOURCE_GRID_PAD_M, SOURCE_T0_START,
-                          SOURCE_W_START_YR, SOURCE_D_START_KM2_YR, SOURCE_BIC_STRONG,
+                          SOURCE_W_START_YR, SOURCE_D_START_KM2_YR, SOURCE_BIC_STRONG, SOURCE_EDGE_BANDS_OPEN_M, SOURCE_EDGE_QUOTE_WELLS,
                           RECHARGE_PRE, RECHARGE_POST, RECHARGE_POST_LATE, RECHARGE_MIN_N, RECHARGE_ALPHA,
                           RECHARGE_MIN_SHARE_BELOW, RECHARGE_BOOT, RECHARGE_SEED,
                           RECHARGE_WITHIN_FOREST_LABEL, RECHARGE_WITHIN_OPEN_LABEL)
@@ -747,6 +747,31 @@ def source_fit(T: pd.DataFrame, R: pd.DataFrame, dist: pd.DataFrame) -> tuple[li
             if a != b:
                 add(f"null_prho_amp_{a}_given_{b}", _partial(W["A_null_m"], cand[a], cand[b]), "rho",
                     f"partial Spearman, the drained excess against distance from the {a.replace('_', ' ')}, the {b.replace('_', ' ')} held fixed")
+    # 1.9.0 (J-42; Martin, card review-2026-12-05-paperC-four-edits: "Key Edit 2's numbers"): the drained excess by
+    # SIGNED distance from the plantation edge. Method (config, fixed before the run): every well inside the
+    # plantation as one group; open-dune wells in SOURCE_EDGE_BANDS_OPEN_M bands; median and count per group. A
+    # description of the committed amplitudes, not a test.
+    inside = W["in_forest"].astype(bool)
+    ed = SOURCE_EDGE_BANDS_OPEN_M
+    groups = [("inside", inside, "inside the plantation")]
+    for i, lo in enumerate(ed):
+        hi = ed[i + 1] if i + 1 < len(ed) else np.inf
+        tag = f"open_{int(lo)}_{int(hi)}" if np.isfinite(hi) else f"open_{int(lo)}_plus"
+        groups.append((tag, (~inside) & (W["dist_forest_edge_m"] >= lo) & (W["dist_forest_edge_m"] < hi),
+                       f"open dune {lo:g}-{hi:g} m outside the plantation edge" if np.isfinite(hi)
+                       else f"open dune beyond {lo:g} m from the plantation edge"))
+    for tag, m_, label in groups:
+        a_ = W.loc[m_, "A_null_m"].dropna()
+        add(f"edge_band_{tag}_median_m", float(a_.median()) if len(a_) else np.nan, "m", f"median drained excess, {label}")
+        add(f"edge_band_{tag}_n", float(len(a_)), "wells", f"wells, {label}")
+    for w_ in SOURCE_EDGE_QUOTE_WELLS:
+        r_ = W[W["well"].astype(str).str.lower() == w_]
+        if r_.empty:
+            continue
+        r_ = r_.iloc[0]
+        add(f"well_{w_}_A_null_m", r_["A_null_m"], "m", f"{w_.upper()}: drained excess (null model)")
+        add(f"well_{w_}_dist_forest_edge_m", r_["dist_forest_edge_m"], "m", f"{w_.upper()}: distance from the plantation edge")
+        add(f"well_{w_}_dist_coast_m", r_["dist_coast_m"], "m", f"{w_.upper()}: distance from the shore")
     return rows, M, Gd, W
 
 

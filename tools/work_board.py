@@ -42,7 +42,9 @@ Usage:  python3 tools/work_board.py [--json] [--gate] [--probe|--no-probe]
 """
 from __future__ import annotations
 
-__version__ = "1.3.0"  # Hollingham (2026) — 2026-11-05. A hold a person closed with
+__version__ = "1.3.1"  # Hollingham (2026) — 2026-12-06 (T-237, J-54). The machine-lock line names the holding chat
+#   (doc_lock 1.12.0 "holder_chat"), so two cloud chats on ?@vm can be told apart.
+# 1.3.0  # Hollingham (2026) — 2026-11-05. A hold a person closed with
 #   `ship_scope resolve` (1.1.0) no longer reads as outstanding: HELD BACK counts the unresolved ones, and a resolved
 #   hold gets one quiet line with its reason. Before this the only ways to clear the line were to delete the parked
 #   evidence or to edit the manifest by hand (T-149).
@@ -219,7 +221,7 @@ def collect(do_probe: bool = False) -> dict:
         "abandoned_hours": doc_lock.abandoned_hours(),
         # R1 (1.2.1): the machine lock lives in the SAME private file as the claims, so with no store
         # its holder reads None - which is "free", the very answer D-300 is about. Carry the state.
-        "machine_lock": {k: lock.get(k) for k in ("holder", "since", "note")} | {"unknown": absent},
+        "machine_lock": {k: lock.get(k) for k in ("holder", "holder_chat", "since", "note")} | {"unknown": absent},
         # R1: UNKNOWN, not free. None would be indistinguishable from "nobody holds it".
         "claims": ({n: "UNKNOWN" for n in doc_lock.claim_names()} if absent
                    else {n: held.get(n) for n in doc_lock.claim_names()}),
@@ -279,6 +281,7 @@ def render(B: dict) -> str:
         L.append("  documents (machine lock): UNKNOWN - the lock cannot be read from this session")
     else:
         L.append(f"  documents (machine lock): {ml.get('holder') or 'free'}"
+                 + (f" chat {ml['holder_chat']!r}" if ml.get("holder") and ml.get("holder_chat") else "")
                  + (f" since {ml.get('since')}" if ml.get("holder") else ""))
     if ml.get("holder") and re.match(r"^rcw-[0-9a-z]+@claude$", ml["holder"]):   # 1.1.0, D-299
         L.append("    >>> a BRIDGE lock under the wrong name: archive on the L14, then take --force and release there")

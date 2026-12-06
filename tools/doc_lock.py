@@ -91,7 +91,12 @@ STALENESS IS MEASURED FROM ACTIVITY, NOT FROM WHEN THE CLAIM WAS TAKEN (1.4.0)
 """
 from __future__ import annotations
 
-__version__ = "1.11.0"  # Hollingham (2026) - 2026-11-26 (Martin: fix the untrailered tool commits). The lock record's own
+__version__ = "1.12.0"  # Hollingham (2026) - 2026-12-06 (T-237, J-54). The documents lock records the taking
+#   chat as "holder_chat" beside holder (USER@host). holds() compares chat as well as host in take, status/check and
+#   release: every cloud container is '?@vm', so two chats were each told "you hold it" (J-41/J-49, 2026-12-05). A
+#   record with no holder_chat is read by host as before; a cloud shell naming no chat is not the holder; a release
+#   by another chat on the same host is refused without --force. --selftest 12a-m.
+# 1.11.0  # Hollingham (2026) - 2026-11-26 (Martin: fix the untrailered tool commits). The lock record's own
 #   commit carries the trailer "Claude-Session: tool:doc_lock", so rule_audit (1.2.0) reads it as a tool commit.
 # 1.10.0  # Hollingham (2026) - 2026-11-24 (T-138). REGISTRATION_REQUIRED = True: an unregistered chat's
 #   take is refused (Martin: "chats now register themselves out of habit"); selftest 10a-d swapped round.
@@ -456,7 +461,41 @@ def print_store_line() -> str:
     return state
 
 
-def status(quiet: bool = False) -> int:
+def holds(st: dict | None, me: str, chat: str | None) -> tuple[bool, str]:
+    """1.12.0 (T-237): does this process hold the documents lock? (mine, why-not).
+
+    Before 1.12.0 the lock recorded only the machine (holder = USER@host) and was compared by host
+    alone. Every cloud container is '?@vm', so on 2026-12-05 J-41 took the lock and J-49, a minute
+    later, was told 'you hold it'. The lock now records the taking chat as "holder_chat" beside the
+    holder, and both have to match:
+      - a different holder is never mine (unchanged);
+      - a record with no holder_chat (written before 1.12.0, or taken from a shell that named no chat)
+        is compared by host alone, as before - old records stay readable;
+      - a record WITH a holder_chat and a caller naming a different chat is not mine;
+      - a record with a holder_chat and a caller naming NO chat is mine by host on the L14 or the
+        bridge (Martin's own shell, nrg_git.sh 11/12), but NOT in a cloud session, where the host
+        proves nothing: there it must say which chat it is (NRG_CHAT or --chat).
+    """
+    if not st or not st.get("holder"):
+        return True, ""
+    if st.get("holder") != me:
+        return False, "machine"
+    hc = (st.get("holder_chat") or "").strip() or None
+    if hc is None:
+        return True, ""
+    if chat is None:
+        if session_mode() == "cloud":
+            return False, "nochat"
+        return True, ""
+    return (True, "") if chat == hc else (False, "chat")
+
+
+def _holder_label(st: dict) -> str:
+    hc = st.get("holder_chat")
+    return f"{st.get('holder')}" + (f" (chat {hc!r})" if hc else "")
+
+
+def status(quiet: bool = False, chat: str | None = None) -> int:
     """0 = free or held by me, 1 = held by someone else or the store is absent."""
     if not quiet:
         if print_store_line() == "ABSENT":
@@ -474,18 +513,24 @@ def status(quiet: bool = False) -> int:
         if not quiet:
             print("  documents UNLOCKED — take it before editing any ODT")
         return 0
-    mine = st.get("holder") == me
+    chat = chat_id(chat)
+    mine, why = holds(st, me, chat)
     if not quiet:
-        word = "you hold it" if mine else "HELD BY ANOTHER MACHINE"
+        word = ("you hold it" if mine else
+                {"machine": "HELD BY ANOTHER MACHINE",
+                 "chat": "HELD BY ANOTHER CHAT",
+                 "nochat": "HELD BY A CHAT - this shell names none (export NRG_CHAT)"}[why])
         print(f"  documents locked: {word}")
         print(f"    holder {st.get('holder')}   since {st.get('since')}")
+        if st.get("holder_chat"):
+            print(f"    chat   {st['holder_chat']}")
         if st.get("note"):
             print(f"    note   {st['note']}")
         _wrong_name_note(st.get("holder"))
     return 0 if mine else 1
 
 
-def acquire(note: str, force: bool) -> int:
+def acquire(note: str, force: bool, chat: str | None = None) -> int:
     if not store_ok():
         refuse_absent_store("taking the machine lock")
         return 1
@@ -501,14 +546,24 @@ def acquire(note: str, force: bool) -> int:
     # Without that clause `None != me` is true, so every correctly released lock
     # refused the next taker and the only way past it was --force. Which is what
     # was done on 2026-08-27, on a lock nobody held.
-    if st and st.get("holder") and st.get("holder") != me and not force:
-        print(f"  REFUSED — {st.get('holder')} has held the documents since {st.get('since')}.")
-        print("  Ask that machine to release, or --force if you know it is idle.")
-        print("  Forcing while the other machine has unarchived edits loses them.")
+    chat = chat_id(chat)
+    mine, why = holds(st, me, chat)
+    if not mine and not force:
+        print(f"  REFUSED — {_holder_label(st)} has held the documents since {st.get('since')}.")
+        if why == "machine":
+            print("  Ask that machine to release, or --force if you know it is idle.")
+            print("  Forcing while the other machine has unarchived edits loses them.")
+        else:
+            # 1.12.0 (T-237): the same host name, another chat. In a cloud session every container is
+            # '?@vm', so the host says nothing; the chat is the holder.
+            print(f"  Same host name ({me}), another chat. Ask chat {st.get('holder_chat')!r} to release.")
+            if why == "nochat":
+                print("  This shell names no chat: export NRG_CHAT=\"<this chat>\" or pass --chat.")
         return 1
-    _update(lambda d: d.update({"holder": me, "since": _now(), "note": note}),
-            publish=f"documents locked to {me}")
-    print(f"  documents locked to {me}")
+    who = me + (f" (chat {chat!r})" if chat else "")
+    _update(lambda d: d.update({"holder": me, "holder_chat": chat, "since": _now(), "note": note}),
+            publish=f"documents locked to {who}")
+    print(f"  documents locked to {who}")
     return 0
 
 
@@ -533,12 +588,22 @@ def unarchived() -> list[str] | None:
     return sorted(out)
 
 
-def release(note: str = "", force: bool = False) -> int:
+def release(note: str = "", force: bool = False, chat: str | None = None) -> int:
     st = read()
     if st is None:
         print("  already unlocked")
         return 0
+    chat = chat_id(chat)
     me = _who() or "the bridge (L14 name not recorded)"
+    # 1.12.0 (T-237): on one host name, a release by a chat other than the one that took the lock is
+    # refused; --force releases anyway. A release across machines keeps its old behaviour (a note, then
+    # release), which is the L14<->cloud handover this lock was written for.
+    mine, why = holds(st, me, chat)
+    if not mine and why in ("chat", "nochat") and not force:
+        print(f"  REFUSED — the documents are held by {_holder_label(st)}, not by "
+              + (f"chat {chat!r}" if chat else "a shell that names no chat") + ".")
+        print("  Ask that chat to release, or --force if you know it is finished.")
+        return 1
     # 1.1.0: releasing is the handover that says "Drive is current"; a cloud ship trusts it.
     # Releasing with unarchived edits would hand over a Drive that is behind this machine.
     pend = unarchived()
@@ -548,13 +613,14 @@ def release(note: str = "", force: bool = False) -> int:
             print(f"    {r}")
         print("  Archive first (nrg_git.sh option 11, or ship), then release. --force releases anyway.")
         return 1
-    if st.get("holder") != me:
-        print(f"  note: the lock is held by {st.get('holder')}, not by you — releasing anyway")
+    if st.get("holder") and not mine:
+        print(f"  note: the lock is held by {_holder_label(st)}, not by you — releasing anyway")
+    by = me + (f" (chat {chat!r})" if chat else "")
     # The bridge mount refuses unlink, so emptying beats deleting: a zero-holder
     # file reads as unlocked and never leaves a half-removed lock behind.
-    _update(lambda d: d.update({"holder": None, "since": _now(),
-                                "note": f"released by {me}" + (f": {note}" if note else "")}),
-            publish=f"documents released by {me}")
+    _update(lambda d: d.update({"holder": None, "holder_chat": None, "since": _now(),
+                                "note": f"released by {by}" + (f": {note}" if note else "")}),
+            publish=f"documents released by {by}")
     print("  documents released")
     mark_publish_owed("machine lock released")
     return 0
@@ -1269,6 +1335,48 @@ def _selftest() -> int:
         check("10e the release names the job it made ready", "J-7" in out and "made" in out, out)
         check("10f and gives the line that fires it", "job_queue.py fire J-7" in out, out)
 
+        # 12 (1.12.0, T-237). Two chats on ONE host name: the documents lock is the chat's, not the
+        # machine's. Every cloud container is '?@vm'; on 2026-12-05 J-49 was told "you hold it" a minute
+        # after J-41 took the lock. NRG_DOC_LOCK_HOLDER fixes the host name for both chats.
+        vm = dict(NRG_DOC_LOCK_HOLDER="?@vm", NRG_SESSION_MODE="cloud")
+        t12 = _mktree(T / "two_chats", private=True, lock={"holder": None, "since": _ago(1), "note": ""})
+        lk = t12 / "working/DOCUMENT_LOCK.json"
+        rc, out = _run(["doc_lock.py", "take", "--chat", "Chat A", "--note", "a"], t12, **vm)
+        rec = json.loads(lk.read_text())
+        check("12a chat A takes the documents lock", rc == 0, out)
+        check("12b the record names the chat as holder_chat",
+              rec.get("holder") == "?@vm" and rec.get("holder_chat") == "Chat A", str(rec))
+        rc, out = _run(["doc_lock.py", "take", "--chat", "Chat B"], t12, **vm)
+        check("12c chat B on the same host is REFUSED, and told who holds it",
+              rc == 1 and "REFUSED" in out and "Chat A" in out, out)
+        check("12d the refused take leaves A's record alone",
+              json.loads(lk.read_text()).get("holder_chat") == "Chat A")
+        rc, out = _run(["doc_lock.py", "check"], t12, NRG_CHAT="Chat B", **vm)
+        check("12e check for chat B (NRG_CHAT) says not mine", rc == 1, out)
+        rc, out = _run(["doc_lock.py", "status", "--chat", "Chat B"], t12, **vm)
+        check("12f status for chat B says HELD BY ANOTHER CHAT, never 'you hold it'",
+              "HELD BY ANOTHER CHAT" in out and "you hold it" not in out, out)
+        rc, out = _run(["doc_lock.py", "check"], t12, NRG_CHAT="Chat A", **vm)
+        check("12g check for chat A says mine", rc == 0, out)
+        rc, out = _run(["doc_lock.py", "check"], t12, **vm)
+        check("12h a cloud shell naming no chat is not the holder", rc == 1, out)
+        rc, out = _run(["doc_lock.py", "release", "--chat", "Chat B"], t12, **vm)
+        check("12i chat B's release is REFUSED",
+              rc == 1 and "REFUSED" in out and json.loads(lk.read_text()).get("holder_chat") == "Chat A", out)
+        rc, out = _run(["doc_lock.py", "release", "--chat", "Chat A"], t12, **vm)
+        rec = json.loads(lk.read_text())
+        check("12j chat A's release frees it", rc == 0 and not rec.get("holder") and not rec.get("holder_chat"),
+              out + str(rec))
+        rc, out = _run(["doc_lock.py", "take", "--chat", "Chat B"], t12, **vm)
+        check("12k then chat B may take it", rc == 0 and json.loads(lk.read_text()).get("holder_chat") == "Chat B", out)
+        # an old record (before 1.12.0: no holder_chat) stays readable and is compared by host alone
+        lk.write_text(json.dumps({"holder": "?@vm", "since": _ago(1), "note": "old"}))
+        rc, out = _run(["doc_lock.py", "check"], t12, NRG_CHAT="Chat C", **vm)
+        check("12l a record with no holder_chat is still read by host (old records readable)", rc == 0, out)
+        lk.write_text(json.dumps({"holder": "?@vm", "holder_chat": "Chat A", "since": _ago(1), "note": ""}))
+        rc, out = _run(["doc_lock.py", "check"], t12, NRG_DOC_LOCK_HOLDER="?@vm", NRG_SESSION_MODE="laptop")
+        check("12m off the cloud, a shell naming no chat keeps the host rule (Martin's own shell)", rc == 0, out)
+
     print("doc_lock selftest (control board, spec section 6):", "OK" if ok else "FAIL")
     return 0 if ok else 1
 
@@ -1319,15 +1427,15 @@ def main() -> int:
         print(f"{a.name}: {cl or 'no claim covers it (shared)'}" + (hold if h else (", unclaimed" if cl else "")))
         return 0
     if a.action == "check":
-        return status(quiet=a.quiet)
+        return status(quiet=a.quiet, chat=a.chat)
     if a.action == "status":
-        status()
+        status(chat=a.chat)
         print_claims()
         return 0
     if a.action == "take":
         return (take_claim(a.name, a.chat, a.note, a.force, a.link, a.by) if a.name
-                else acquire(a.note, a.force))
-    return release_claim(a.name, a.chat, a.force, a.by) if a.name else release(a.note, a.force)
+                else acquire(a.note, a.force, a.chat))
+    return release_claim(a.name, a.chat, a.force, a.by) if a.name else release(a.note, a.force, a.chat)
 
 
 if __name__ == "__main__":

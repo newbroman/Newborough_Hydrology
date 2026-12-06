@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of report_edits/odt/report8.odt — do not edit. source-sha256=5a45fd072e9429a0 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of report_edits/odt/report8.odt — do not edit. source-sha256=121db7ecef06072e pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Methods
@@ -147,7 +147,7 @@ While hierarchical clustering imposes discrete boundaries, the physical reality 
 
 ### []{#anchor-9}Cluster Membership and Affinity Scoring
 
-First, a cluster average hydrograph time series, $$\overline{X_{k}}{{(t)} = \frac{1}{n_{k}}}{\sum\limits_{i \in C_{k}}x_{i}}{(t)}$$, was generated for each of the five identified clusters (k=1,...,5; shown in Figure 9) by calculating the mean standardized response of all wells definitively assigned to that cluster by the Ward's algorithm.
+First, a cluster average hydrograph time series, $$\overline{X_{k}}{{(t)} = \frac{1}{n_{k}}}{\sum\limits_{i \in C_{k}}x_{i}}{(t)}$$, was generated for each of the four clusters, with C3 as its open and forest types (k = 1,...,5 series; Figure 9) by calculating the mean standardized response of all wells definitively assigned to that cluster by the Ward's algorithm.
 
 The temporal affinity of every individual well i to each cluster centroid k was then quantified using the Pearson correlation coefficient (ri,k) over contemporaneous overlapping records of length N:
 

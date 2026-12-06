@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/academic_summaries/crynodeb_academaidd_v1_37.odt — do not edit. source-sha256=3e69dc08fb821cb8 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/academic_summaries/crynodeb_academaidd_v1_38.odt — do not edit. source-sha256=d6b4e43877f0fb05 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Astudiaeth Dŵr Daear Cwningar Niwbwrch
@@ -60,7 +60,7 @@ CEH18/CEH21 (Hydref 2023): Dangosodd y ddau safle ymatebion cyfyngedig na wnaeth
 
 BACI clirdorri --- Rhagfyr 2017 (4.2 ha)
 
-Cynllun ANCOVA-BACI pum haen: 17 ffynnon, tri diffiniad rheoli annibynnol (Coedwig, Hinsawdd, Cyfunol). Prif ganlyniad (rheolydd Coedwig, ffynnon effaith WMC3): ar ôl y cwympo cododd y ffynnon +0.128 m dros Hydref--Mawrth (p = 0.048, CI \[0.001, 0.254\]) a dim o gwbl dros Mehefin--Medi; nid yw\'r cam clirdorri cymedrig blynyddol, +0.108 m, yn arwyddocaol ar ei ben ei hun pan ganiateir ar gyfer awtocydberthynas (p = 0.10, CI \[−0.021, 0.237\]; gwallau sy\'n gadarn i awtocydberthynas (Newey--West) drwyddi draw). Ymyl y Goedwig: +0.031 m (p = 0.50), heb fod yn arwyddocaol. Estyniad synthetig (10h, centroid WMC3 + FE2): +0.094 m (p = 0.12). ANCOVA haf yn unig (is-set Meh--Medi): −0.001 m (p = 0.99) --- heb fod yn arwyddocaol. Nid yw\'r cam yn sefydlog: +152 mm hyd at Ragfyr 2020 a +39 mm wedi hynny, gyda\'r adran yn cael ei chadw\'n glir gan bori (Sgript 10a). Mae\'r di-ganlyniad haf yn gadarn ar draws pob diffiniad rheoli.
+Cynllun ANCOVA-BACI pum haen: 17 ffynnon, tri diffiniad rheoli annibynnol (Coedwig, Hinsawdd, Cyfunol). Prif ganlyniad (rheolydd Coedwig, ffynnon effaith WMC3): ar ôl y cwympo cododd y ffynnon +0.128 m dros Hydref--Mawrth (p = 0.048, CI \[0.001, 0.254\]) a dim o gwbl dros Mehefin--Medi; nid yw\'r cam clirdorri cymedrig blynyddol, +0.108 m, yn arwyddocaol ar ei ben ei hun pan ganiateir ar gyfer awtocydberthynas (p = 0.10, CI \[−0.021, 0.237\]; gwallau sy\'n gadarn i awtocydberthynas (Newey--West) drwyddi draw). Ymyl y Goedwig: +0.031 m (p = 0.50), heb fod yn arwyddocaol. Estyniad synthetig (10h, centroid WMC3 + FE2): +0.094 m (p = 0.12). ANCOVA haf yn unig (is-set Meh--Medi): −0.001 m (p = 0.99) --- heb fod yn arwyddocaol. Nid yw\'r cam yn sefydlog: +120 mm hyd at Ragfyr 2020 (p \< 0.001) a dim cam canfyddadwy wedi hynny (−36 mm, p = 0.12), gyda\'r adran yn cael ei chadw\'n glir gan bori (Sgript 10a). Mae\'r di-ganlyniad haf yn gadarn ar draws pob diffiniad rheoli.
 
 Nid yw\'r ffynnon a gwympwyd ei hun yn dangos cynnydd yn y sensitifrwydd ailwefru ar ôl y cwympo (β₁ 0.98 o\'i werth cyn y cwympo, net o\'r rheolyddion hinsawdd), ac mae\'r dynfa atmosfferig wedi gostwng 4.8% y tu hwnt i\'r rheolyddion hinsawdd, heb golli cysgodi haf y canopi (tynfa misoedd y canopi −1.7% net). Mae\'r cam yn y lefel fisol gymedrig, nid yn lefel yr haf. Mae gostyngiad cymedrig rhwydwaith yn y sensitifrwydd ailwefru (β₁ −4.6% ar draws y 17 ffynnon BACI) yn fecanwaith posibl ar gyfer dirywiad yr isafswm haf, ond prin y mae haen y Rheolydd Hinsawdd heb ei chwympo yn ei ddangos (−0.3%), felly nid yw ei annibyniaeth ar reolaeth wedi\'i sefydlu.
 
@@ -115,7 +115,7 @@ Casgliadau
 
 > • Crafu twyni mewn safleoedd mewndirol a ddewiswyd yn dda yw\'r ymyrraeth uniongyrchol fwyaf effeithiol sydd ar gael, ond nid yw\'n mynd i\'r afael â\'r gyrwyr sylfaenol. Mae\'r buddion yn erydu yn erbyn tuedd hinsawdd y cefndir.
 
-> • Ar ôl clirdorri cododd y ffynnon a gwympwyd yn y gaeaf (+128 mm dros Hydref--Mawrth, p = 0.048) ond nid yn yr haf, nid yw\'r cam cymedrig blynyddol (+108 mm) yn arwyddocaol ar ei ben ei hun pan ganiateir ar gyfer awtocydberthynas, ac nid oes gwelliant isafswm haf canfyddadwy, mae\'r cam ar ei fwyaf yn gynnar (+152 mm hyd at Ragfyr 2020, +39 mm wedi hynny) ac mae\'r ffynnon a gwympwyd yn dangos gostyngiad yn y dynfa heb gynnydd mewn ailwefru (D-239).
+> • Ar ôl clirdorri cododd y ffynnon a gwympwyd yn y gaeaf (+128 mm dros Hydref--Mawrth, p = 0.048) ond nid yn yr haf, nid yw\'r cam cymedrig blynyddol (+108 mm) yn arwyddocaol ar ei ben ei hun pan ganiateir ar gyfer awtocydberthynas, ac nid oes gwelliant isafswm haf canfyddadwy, mae\'r cam wedi\'i gyfyngu i\'r blynyddoedd hyd at Ragfyr 2020 (+120 mm; −36 mm wedi hynny, p = 0.12, nid yw\'n ganfyddadwy) ac mae\'r ffynnon a gwympwyd yn dangos gostyngiad yn y dynfa heb gynnydd mewn ailwefru (D-239).
 
 > • Mae gostyngiad ar draws y rhwydwaith yn y sensitifrwydd ailwefru yn fecanwaith posibl ar gyfer dirywiad yr isafswm haf; nid yw ei annibyniaeth ar reolaeth wedi\'i sefydlu.
 

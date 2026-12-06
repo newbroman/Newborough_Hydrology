@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T23:18:54",
+ "generated": "2026-12-05T23:37:56",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -335,14 +335,14 @@
     "outputs/03_state_space_model/03_03_cluster_mechanistic_coefficients.csv": "3636456b36840f80178cb356703cfb3dd2473020edb061ae1f7d868712397d78",
     "outputs/09_scraping_intervention/09b_01_individual_well_baci.csv": "f7992e3d827a5eeddfcac6848918b0730cffb3a3ec853bcc69f590bd1bc74733",
     "outputs/09_scraping_intervention/09d_01_scenario_comparison.csv": "132c5dba3ec51226072f5800a317e9ecea2959c518e741be72e32a4c7885883a",
-    "outputs/10_clearfell_baci/10a_report_numbers.csv": "687746a001ac569fb4530a46f492cd5ed64bc4ad70de04d1ceb1ce43c6458886",
+    "outputs/10_clearfell_baci/10a_report_numbers.csv": "1785be7ceceaeb4f38916f619b785436ce8759e05e2a5acea0bb842b0aaa52dd",
     "outputs/10_clearfell_baci/10m_report_numbers.csv": "669ddd1952ff74297e3c2aece83c871b99e1c2279d41962028212178fd65c44d",
     "outputs/20_spatial_figures/20_report_numbers.csv": "f554887af1523187b91423118e808c28ff160007151bff1adaf05b65b4d827a6",
     "outputs/25_coastal_gradient/25_01_panel_fit_parameters.csv": "6ca78b38e10ca03b09a285eab798d24e20f9af47f71b4c16cbf26644e8bb0a14"
    },
    "inputs_unresolved": [],
-   "seconds": 2.1,
-   "started": "2026-12-05T11:08:37",
+   "seconds": 2.4,
+   "started": "2026-12-05T23:35:18",
    "version": "1.14.0"
   },
   "09g_mechanism_diagrams.py": {
@@ -360,11 +360,11 @@
    "inputs": {
     "outputs/09_scraping_intervention/09b_01_individual_well_baci.csv": "f7992e3d827a5eeddfcac6848918b0730cffb3a3ec853bcc69f590bd1bc74733",
     "outputs/09_scraping_intervention/09f_01_reach_profile.csv": "8c2001912e7346e76678a5738ddb56ef24e77e5f773df54d7b60e567513e6753",
-    "outputs/10_clearfell_baci/10a_report_numbers.csv": "687746a001ac569fb4530a46f492cd5ed64bc4ad70de04d1ceb1ce43c6458886"
+    "outputs/10_clearfell_baci/10a_report_numbers.csv": "1785be7ceceaeb4f38916f619b785436ce8759e05e2a5acea0bb842b0aaa52dd"
    },
    "inputs_unresolved": [],
-   "seconds": 1.1,
-   "started": "2026-12-05T11:08:39",
+   "seconds": 1.4,
+   "started": "2026-12-05T23:35:24",
    "version": "1.8.0"
   },
   "11_forecasting_thresholds.py": {
@@ -685,7 +685,7 @@
     "outputs/03_master_data.csv": "33908d267b309a458d3311e0a898c128ac8e7a631b63b87adfb2b6627437c531",
     "outputs/03_state_space_model/03_03_cluster_mechanistic_coefficients.csv": "3636456b36840f80178cb356703cfb3dd2473020edb061ae1f7d868712397d78",
     "outputs/03_state_space_model/03_16_model_b_persistence.csv": "bd417516d4b005c39d739faca2d10215897e08ca6d5654d0ba96bdd878b73724",
-    "outputs/10_clearfell_baci/10a_report_numbers.csv": "687746a001ac569fb4530a46f492cd5ed64bc4ad70de04d1ceb1ce43c6458886",
+    "outputs/10_clearfell_baci/10a_report_numbers.csv": "1785be7ceceaeb4f38916f619b785436ce8759e05e2a5acea0bb842b0aaa52dd",
     "outputs/10_clearfell_baci/10b_spatial_step_data.csv": "174f1d7d73afbef8481dfe8352e0d14f7f2a17359a358b7d489c8e93d263f4c9",
     "outputs/10_clearfell_baci/10e_01_coefficient_shifts.csv": "e9c22aea462267feb017c2122d3e9cb2649800a9a7810e44696020debe687cfd",
     "outputs/18_wtf_spatial/18_wtf_01_well_sy_estimates.csv": "2f1f57da15d297e40036548153d4b281bfb405be140ea02d38bd5f7e28a8bade",
@@ -696,8 +696,8 @@
    "inputs_unresolved": [
     "17_wtf_well_sy.csv"
    ],
-   "seconds": 76.2,
-   "started": "2026-12-05T10:54:34",
+   "seconds": 98.8,
+   "started": "2026-12-05T23:32:54",
    "version": "1.72.1"
   },
   "21_forestry_scenarios.py": {
@@ -727,13 +727,13 @@
     "outputs/03_regional_averages_maod.csv": "c5189cbd821bdc11af846a9a4d550b044dfade9e4831da4a55f99fcea7059df0",
     "outputs/03_state_space_model/03_03_cluster_mechanistic_coefficients.csv": "3636456b36840f80178cb356703cfb3dd2473020edb061ae1f7d868712397d78",
     "outputs/09_scraping_intervention/09c_01_summer_minima.csv": "ce0f952ea6b5b5e0ab40db44721a136386db7411ce0fc06ce5e662bcc3d91cf4",
-    "outputs/10_clearfell_baci/10a_report_numbers.csv": "687746a001ac569fb4530a46f492cd5ed64bc4ad70de04d1ceb1ce43c6458886",
+    "outputs/10_clearfell_baci/10a_report_numbers.csv": "1785be7ceceaeb4f38916f619b785436ce8759e05e2a5acea0bb842b0aaa52dd",
     "outputs/10_clearfell_baci/10e_01_coefficient_shifts.csv": "e9c22aea462267feb017c2122d3e9cb2649800a9a7810e44696020debe687cfd",
     "outputs/18_wtf_spatial/18_wtf_01_well_sy_estimates.csv": "2f1f57da15d297e40036548153d4b281bfb405be140ea02d38bd5f7e28a8bade"
    },
    "inputs_unresolved": [],
-   "seconds": 5.3,
-   "started": "2026-12-05T10:55:50",
+   "seconds": 6.4,
+   "started": "2026-12-05T23:34:36",
    "version": "1.19.0"
   },
   "22_residual_lag_analysis.py": {
@@ -878,7 +878,7 @@
     "outputs/25_coastal_gradient/25_33_recharge_shift.csv": "57b8fe64062e72d571eb42a93d07b84ab538648080037e04b506678dda5beff1",
     "outputs/25_coastal_gradient/25_34_recharge_shift.png": "a04e8f987181096f191cb41c48369e2b96f7f479b7034c80134d766204b8ca7f",
     "outputs/25_coastal_gradient/25_35_distance_bands.png": "bf3f2b80111386718d618b709bad14a07a1fc8fc1b838fdb82adadc32588b717",
-    "outputs/25_coastal_gradient/25_report_numbers.csv": "7306fb0a51c2b54041530985004e70163def1315cf219fdb6e179c5a546197d5"
+    "outputs/25_coastal_gradient/25_report_numbers.csv": "db03c57a64b72caec01e1e7904b87891365a0f26342ca278a5ebbcbc5cd17bc7"
    },
    "fallbacks": [],
    "inputs": {
@@ -901,8 +901,8 @@
    "inputs_unresolved": [
     "2015.kml"
    ],
-   "seconds": 425.4,
-   "started": "2026-12-05T23:06:55",
+   "seconds": 297.3,
+   "started": "2026-12-05T10:55:56",
    "version": "1.52.1"
   },
   "26_van_willegen_msl.py": {
@@ -1015,7 +1015,6 @@
     "outputs/26d_spring_summer_gap/26d_fall_2009_step_map.png": "3ac86d968b0ac88983e84ad561889e2e11e27b2c62257c4638cdbbdfabd1ed3d",
     "outputs/26d_spring_summer_gap/26d_fall_2009_step_order.csv": "33cd72f864aef6d424fae45c1fab81492734b614cbfcb49b3f730aa6f3bcc838",
     "outputs/26d_spring_summer_gap/26d_fall_2009_step_window.csv": "2b60da8414154a3773d44173c08c542ff7c833b5b71286a6305cb886c51c9a3b",
-    "outputs/26d_spring_summer_gap/26d_fall_by_band_beta3.png": "01a484f74ea756d32d873f611571ee0880182dc3eefffe96d2d837f38712db89",
     "outputs/26d_spring_summer_gap/26d_fall_prefall_beta3.csv": "6b943725df5a51cc5ca7781dfa404ce459f4aa9dc1040d7a8edbd9b712c5af10",
     "outputs/26d_spring_summer_gap/26d_fall_prefall_beta3_map.png": "b06555d702950761fb69d96212e471ba70747ff1ac4f0d37738624a16c716f2d",
     "outputs/26d_spring_summer_gap/26d_fall_ridge_catchment_map.png": "73f6e06fcca87013dd500b5a84d9207e755dbd80521226518c40ef6fa6a2d014",
@@ -1026,7 +1025,7 @@
     "outputs/26d_spring_summer_gap/26d_long_record.csv": "9abbff6ca53a5042ecee1f535968f4e520c1da5393960f831f91104a3c344ac8",
     "outputs/26d_spring_summer_gap/26d_per_well.csv": "70d2d9d6a78ad5753154be23996d329a234ae26394bfd26627f4e33965ca59cf",
     "outputs/26d_spring_summer_gap/26d_report_numbers.csv": "9196c1433f5bcbfb75115fde4fbf19c0098ea206ba15c1a8bf14f8d328ac21e2",
-    "outputs/26d_spring_summer_gap/26d_results.txt": "00d6817959040038813df4e63c568d63fa92ae78749521a8ea36451bde5e30ac",
+    "outputs/26d_spring_summer_gap/26d_results.txt": "0669adb104dcc2c2e7c1c98ee0b046075c65e3e2731c94b8a267e9dc4f7a622c",
     "outputs/26d_spring_summer_gap/26d_robustness.csv": "5eebf30840e1bb5c952a791495d0ac29384ce1b4f9e88f23136dc8d565946815",
     "outputs/26d_spring_summer_gap/26d_spring_summer_gap.png": "2631f3db924e34219f239e9b3bed204b100e7c03bdc07fafbede16a2c8b882e5",
     "outputs/26d_spring_summer_gap/26d_table.csv": "e11507914634dced512e7fda7e86c1d4214776e240ca26dd24c2c815ea392959"
@@ -1039,9 +1038,9 @@
     "outputs/26_van_willegen_msl/26_msl_annual_per_well.csv": "b66e8c4d4d210c68c49c0aff0ebe1090a33f4ae719034d815a1e2c7f138c59dc"
    },
    "inputs_unresolved": [],
-   "seconds": 226.1,
-   "started": "2026-12-05T23:14:04",
-   "version": "1.11.0"
+   "seconds": 165.1,
+   "started": "2026-12-05T11:01:41",
+   "version": "1.10.3"
   },
   "28_c3_detrend_check.py": {
    "emitted": {
@@ -1182,8 +1181,8 @@
     "outputs/06_pear_membership_audit_sitewide.csv": "8c1be099f2396c2c13304423e4b08c3f2d1a147808cb5c79cad19e25a6718602"
    },
    "inputs_unresolved": [],
-   "seconds": 49.5,
-   "started": "2026-12-05T23:17:54",
+   "seconds": 36.9,
+   "started": "2026-12-05T11:05:47",
    "version": "1.10.0"
   },
   "34_window_sensitivity.py": {
@@ -1261,13 +1260,13 @@
     "outputs/01_locations.csv": "a6821d5d3257087db2a5c4dffc57daccb687c9982ea2fd9670c2541d9f33bbff",
     "outputs/01_wells_clean.csv": "b1872d552ef17b68d8c8958c9f4566d5ece75523802bd21c141d3667f8605371",
     "outputs/03_master_data.csv": "33908d267b309a458d3311e0a898c128ac8e7a631b63b87adfb2b6627437c531",
-    "outputs/10_clearfell_baci/10a_report_numbers.csv": "687746a001ac569fb4530a46f492cd5ed64bc4ad70de04d1ceb1ce43c6458886",
+    "outputs/10_clearfell_baci/10a_report_numbers.csv": "1785be7ceceaeb4f38916f619b785436ce8759e05e2a5acea0bb842b0aaa52dd",
     "outputs/25_coastal_gradient/25_01_panel_fit_parameters.csv": "6ca78b38e10ca03b09a285eab798d24e20f9af47f71b4c16cbf26644e8bb0a14",
     "outputs/36_absolute_climate_trend/36_absolute_climate_trend_per_well.csv": "0716b67af193f14155efc722a100778d32d70817382bbd8d8392ceb514437510"
    },
    "inputs_unresolved": [],
-   "seconds": 13.2,
-   "started": "2026-12-05T11:07:22",
+   "seconds": 16.4,
+   "started": "2026-12-05T23:34:46",
    "version": "3.11.0"
   },
   "37b_driver_footing.py": {
@@ -1284,13 +1283,13 @@
     "outputs/09_scraping_intervention/09_scrape_03_baci_shifts.csv": "564a3ec7c5605468b05c045c7dad88e788b81893f6c0ba00f0092d076e738552",
     "outputs/09_scraping_intervention/09b_01_individual_well_baci.csv": "f7992e3d827a5eeddfcac6848918b0730cffb3a3ec853bcc69f590bd1bc74733",
     "outputs/09_scraping_intervention/09f_01_reach_profile.csv": "8c2001912e7346e76678a5738ddb56ef24e77e5f773df54d7b60e567513e6753",
-    "outputs/10_clearfell_baci/10a_report_numbers.csv": "687746a001ac569fb4530a46f492cd5ed64bc4ad70de04d1ceb1ce43c6458886",
+    "outputs/10_clearfell_baci/10a_report_numbers.csv": "1785be7ceceaeb4f38916f619b785436ce8759e05e2a5acea0bb842b0aaa52dd",
     "outputs/20_spatial_figures/20_report_numbers.csv": "f554887af1523187b91423118e808c28ff160007151bff1adaf05b65b4d827a6",
     "outputs/25_coastal_gradient/25_01_panel_fit_parameters.csv": "6ca78b38e10ca03b09a285eab798d24e20f9af47f71b4c16cbf26644e8bb0a14"
    },
    "inputs_unresolved": [],
-   "seconds": 6.9,
-   "started": "2026-12-05T11:07:36",
+   "seconds": 8.7,
+   "started": "2026-12-05T23:35:06",
    "version": "1.12.0"
   },
   "38_coastal_transect.py": {
@@ -1309,8 +1308,8 @@
     "outputs/25_coastal_gradient/25_01_panel_fit_parameters.csv": "6ca78b38e10ca03b09a285eab798d24e20f9af47f71b4c16cbf26644e8bb0a14"
    },
    "inputs_unresolved": [],
-   "seconds": 6.7,
-   "started": "2026-12-05T23:18:47",
+   "seconds": 5.9,
+   "started": "2026-12-05T11:08:01",
    "version": "1.9.0"
   },
   "39_ccw_hindcast.py": {
@@ -1849,7 +1848,7 @@
   },
   "run_09_scraping.py": {
    "emitted": {
-    "outputs/01_data_prep/pipeline_site_observations.csv": "caadfb08dbe3026f34f5fe7d8d61b931f0f6c06e886bcb0bc09f43148e6abd91",
+    "outputs/01_data_prep/pipeline_site_observations.csv": "1403c7382cf00231590a7a7fa64b5841143d94810d310773be1bed31cc10e9cb",
     "outputs/09_scraping_intervention/09_scrape_01_full_parameters.csv": "8933de0b947eb7096878b6d0758539f487749b8184bd0e4e3a1f10143e29264a",
     "outputs/09_scraping_intervention/09_scrape_02_beta3_significance.csv": "0c5d9f445c6bb7d1671a7878de0ca11c81b902522bcc155c7bcb10d5d187490f",
     "outputs/09_scraping_intervention/09_scrape_03_baci_shifts.csv": "564a3ec7c5605468b05c045c7dad88e788b81893f6c0ba00f0092d076e738552",
@@ -1892,7 +1891,7 @@
    "inputs": {
     "outputs/01_climate.csv": "af3384628d1c66eb29c5b7b118408a3ad385d5b33610d35e614f7af00125bab3",
     "outputs/01_data_prep/pipeline_scenario_params.csv": "9fdd6a6ac897701a4244d06bb41497455c1aa7ad1606b7eb43bfc2fdc2d0f80a",
-    "outputs/01_data_prep/pipeline_site_observations.csv": "9c9a40b17a9d4b99d25e6c6281c1448e7c1421d81d97941e69c0e71fec75f017",
+    "outputs/01_data_prep/pipeline_site_observations.csv": "aa54bf26b8126f261cb4238ba41cb1b5009bddad4ecbd7dc02ce290e733a3569",
     "outputs/01_locations.csv": "a6821d5d3257087db2a5c4dffc57daccb687c9982ea2fd9670c2541d9f33bbff",
     "outputs/01_wells_clean.csv": "b1872d552ef17b68d8c8958c9f4566d5ece75523802bd21c141d3667f8605371",
     "outputs/01_wells_extended.csv": "a9da4d6aa241e516f273928dc0316c86dac39c60de0cb46ad204ee0c110e1e5c",
@@ -1902,7 +1901,7 @@
     "outputs/09_scraping_intervention/09b_01_individual_well_baci.csv": "f7992e3d827a5eeddfcac6848918b0730cffb3a3ec853bcc69f590bd1bc74733",
     "outputs/09_scraping_intervention/09d_01_scenario_comparison.csv": "132c5dba3ec51226072f5800a317e9ecea2959c518e741be72e32a4c7885883a",
     "outputs/09_scraping_intervention/09f_01_reach_profile.csv": "8c2001912e7346e76678a5738ddb56ef24e77e5f773df54d7b60e567513e6753",
-    "outputs/10_clearfell_baci/10a_report_numbers.csv": "687746a001ac569fb4530a46f492cd5ed64bc4ad70de04d1ceb1ce43c6458886",
+    "outputs/10_clearfell_baci/10a_report_numbers.csv": "1785be7ceceaeb4f38916f619b785436ce8759e05e2a5acea0bb842b0aaa52dd",
     "outputs/10_clearfell_baci/10e_01_coefficient_shifts.csv": "e9c22aea462267feb017c2122d3e9cb2649800a9a7810e44696020debe687cfd",
     "outputs/10_clearfell_baci/10m_report_numbers.csv": "669ddd1952ff74297e3c2aece83c871b99e1c2279d41962028212178fd65c44d",
     "outputs/17_wtf_specific_yield/17_wtf_01_sy_estimates.csv": "eeb2089e645b3cb8488da9cce8168bee581e2accd001232639fbdf0ed22f16b7",
@@ -1911,17 +1910,17 @@
     "outputs/25_coastal_gradient/25_01_panel_fit_parameters.csv": "6ca78b38e10ca03b09a285eab798d24e20f9af47f71b4c16cbf26644e8bb0a14"
    },
    "inputs_unresolved": [],
-   "seconds": 13.3,
-   "started": "2026-12-05T10:49:07",
+   "seconds": 17.4,
+   "started": "2026-12-05T23:35:29",
    "version": "1.0.0"
   },
   "run_10_clearfell.py": {
    "emitted": {
     "outputs/01_data_prep/pipeline_scenario_params.csv": "9fdd6a6ac897701a4244d06bb41497455c1aa7ad1606b7eb43bfc2fdc2d0f80a",
-    "outputs/01_data_prep/pipeline_site_observations.csv": "b0a9458753ff10d10756d5076b01d1595c9309c913b1b5bbc81180e2b7da2661",
+    "outputs/01_data_prep/pipeline_site_observations.csv": "1403c7382cf00231590a7a7fa64b5841143d94810d310773be1bed31cc10e9cb",
     "outputs/10_clearfell_baci/10_16_seasonal_step_table.csv": "58431c70ed156945b64140cd9ec0412e976a7285a9c1b8de75476bc81d492980",
     "outputs/10_clearfell_baci/10_17_robustness_table.csv": "3cef36014a05facbc1a26f94c717f3f8c080070534ed7ae1896f52fdf1469224",
-    "outputs/10_clearfell_baci/10_consolidated_report_numbers.csv": "c48d4de71f77934b9e60b8aacce5427da28b1eaca344c5352f9d3ba9589e1aef",
+    "outputs/10_clearfell_baci/10_consolidated_report_numbers.csv": "c7c8db50e77321534735f340a38f8a72ca36e4057fd37edd25c8832b5d03bdda",
     "outputs/10_clearfell_baci/10a_01_ancova_comparison_table.csv": "67d7d7cee31d28bbe6a1505ff434f3c3861816e3c263f29024e70432d2049b47",
     "outputs/10_clearfell_baci/10a_02_ancova_full_coefficients.csv": "ca098d7a511af740ebda1c88c19fb82c592275eeac2f1950cbcb638afaac63bc",
     "outputs/10_clearfell_baci/10a_03_baci_timeseries.csv": "62a5ac4714e296c4835dce2c96e7bd5fe3bf9b95bc3799f520c0e034a1a38ad4",
@@ -1944,7 +1943,7 @@
     "outputs/10_clearfell_baci/10a_S1_baci_timeseries_impact_3panel.png": "5454ead8c2c4d2a842ec7e69714cb563b3bc0f3d75aeeac6e31244f6b041a958",
     "outputs/10_clearfell_baci/10a_S2_baci_timeseries_edge_3panel.png": "83d3a404150029cf9bc719ea1dd5501d55df180831793c710bfa813d986fb3c7",
     "outputs/10_clearfell_baci/10a_S3_climate_sensitivity_3panel.png": "b3b6926f7e98bdecc563a7f2c87b43d75438596e60c0ecc9e8aa08532aa580d0",
-    "outputs/10_clearfell_baci/10a_report_numbers.csv": "687746a001ac569fb4530a46f492cd5ed64bc4ad70de04d1ceb1ce43c6458886",
+    "outputs/10_clearfell_baci/10a_report_numbers.csv": "1785be7ceceaeb4f38916f619b785436ce8759e05e2a5acea0bb842b0aaa52dd",
     "outputs/10_clearfell_baci/10b_spatial_fell_corrected.png": "607a29d09aba9e35a10cbd083f66d72638e048272ab6c5dd7e865131498f141c",
     "outputs/10_clearfell_baci/10b_spatial_fell_raw.png": "bb2a7650150c7c6903707e025fb462477899217723c6a18c5669a112fee32f9d",
     "outputs/10_clearfell_baci/10b_spatial_scrape_corrected.png": "2de9e6968f0a85d49168f3edc90978a87137c825988773f388b2d9bf371c3b18",
@@ -2041,7 +2040,7 @@
     "outputs/03_regional_averages.csv": "b536ca93da8c1639ea9ffcc2ce4bb17ee8248df5cd4ab9e871729849edd7f258",
     "outputs/06_pear_membership_audit_sitewide.csv": "8c1be099f2396c2c13304423e4b08c3f2d1a147808cb5c79cad19e25a6718602",
     "outputs/07_spatial_coefficients/07_coeff_maps_data.csv": "775b08ef225dd88ce96da187353e255eb53117d7ab4196c490a927e41594ef73",
-    "outputs/10_clearfell_baci/10a_report_numbers.csv": "687746a001ac569fb4530a46f492cd5ed64bc4ad70de04d1ceb1ce43c6458886",
+    "outputs/10_clearfell_baci/10a_report_numbers.csv": "1785be7ceceaeb4f38916f619b785436ce8759e05e2a5acea0bb842b0aaa52dd",
     "outputs/10_clearfell_baci/10d_01_summer_minima.csv": "74f4ef99ad475fcca0c763b0ef6ce8ff0d74d87f7394793ebdb10b969015ad43",
     "outputs/10_clearfell_baci/10d_06_spring_means.csv": "faf64bd97b991815076c5ca7cac1c933aa5af75a8f61281ed39156070db6bc31",
     "outputs/10_clearfell_baci/10i_01_ceh34_hindcast.csv": "c44058e0a9b9e7c46016079684ed1a4f87a7fe26a5e786d05a1396503e01ad32",
@@ -2053,8 +2052,8 @@
    "inputs_unresolved": [
     "3.geojson"
    ],
-   "seconds": 89.2,
-   "started": "2026-12-05T10:49:21",
+   "seconds": 125.2,
+   "started": "2026-12-05T23:35:51",
    "version": "1.3.0"
   }
  }

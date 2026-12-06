@@ -29,7 +29,7 @@
 | 6 | 4.1.2 | Well network characterization for the 66-well reference network. Upper | `outputs/00_climate_summary/00_02_well_network_summary_short.png` | yes |
 | 7 | 4.2 | Cluster validation plots for k = 2–10: Ward&apos;s merge distance (elb | `outputs/02_clustering/02_02_validation_plots.png` | yes |
 | 8 | 4.2 | Clustering results: Ward&apos;s hierarchical clustering dendrogram for | `outputs/02_clustering/02_01_dendrogram.png` | yes |
-| 9 | 4.2.1 | Cluster-mean relative water level hydrographs for the five hydrogeolog | `outputs/02_clustering/02_03_cluster_hydrographs_wb.png` | yes |
+| 9 | 4.2.1 | Cluster-mean water level hydrographs for the four hydrogeological clus | `outputs/02_clustering/02_03_cluster_hydrographs_wb.png` | yes |
 | 10 | 4.2.1 | Per-well relative water level for the 66 reference wells, shown as one | `outputs/02_clustering/02_03b_cluster_spaghetti.png` | yes |
 | 11 | 4.2.3 | Water balance decomposition by hydrogeological cluster, Newborough War | `outputs/16_water_balance/16_water_bal_bar_ms.png` | yes |
 | 12 | 4.2.4 | Distribution of event-level apparent storage coefficient (Sₐ) from mon | `outputs/17_wtf_specific_yield/17_wtf_03_event_boxplot.png` | yes |
@@ -112,4 +112,4 @@
 | 84 | 5.8.2 | Three drivers of water-table change and the undisturbed state — schema | `outputs/09_scraping_intervention/09g_mechanism_grid.png` | yes |
 | 85 | 5.9 | Per-well achievability categorization against the P_flood rainfall mul | `outputs/11b_spatial_thresholds/11c_pflood_achievability.png` | yes |
 
-*Generated 2026-12-01 by `tools/build_figure_ledger.py` v2.4.0.*
+*Generated 2026-12-06 by `tools/build_figure_ledger.py` v2.4.0.*

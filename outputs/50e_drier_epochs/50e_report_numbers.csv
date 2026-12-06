@@ -95,13 +95,13 @@ ranwell_epoch_swing_ratio_modern_nw5,,,1.0618627117956672,,"SD observed / SD mod
 ranwell_epoch_swing_ratio_epoch_nw5,,,0.8670913382833974,,"SD observed / SD modelled, 1951-53"
 ranwell_epoch_swing_smaller_pct_min,,,-0.8458590203046512,%,"1951-53 swing relative to the model, smaller than today's by at least"
 ranwell_epoch_swing_smaller_pct_max,,,18.34242518817719,%,and by at most
-ranwell_epoch_forest_k_beta1,,,1.2535261911122484,x,"open-ground wells beyond the forest's drawdown reach over those within it, median coefficient"
-ranwell_epoch_forest_k_beta2,,,0.9217622293034825,x,"open-ground wells beyond the forest's drawdown reach over those within it, median coefficient"
-ranwell_epoch_forest_k_beta3,,,1.2146471930944986,x,"open-ground wells beyond the forest's drawdown reach over those within it, median coefficient"
-ranwell_epoch_forest_shift_pct_max,,,25.35261911122484,%,largest of those differences
+ranwell_epoch_forest_k_beta1,,,1.234949098387615,x,"open-ground wells beyond the forest's drawdown reach over those within it, median coefficient"
+ranwell_epoch_forest_k_beta2,,,0.9859666101819042,x,"open-ground wells beyond the forest's drawdown reach over those within it, median coefficient"
+ranwell_epoch_forest_k_beta3,,,1.1590654018140987,x,"open-ground wells beyond the forest's drawdown reach over those within it, median coefficient"
+ranwell_epoch_forest_shift_pct_max,,,23.4949098387615,%,largest of those differences
 ranwell_epoch_forest_n_pairs_within,,,5.0,pairs,pairs within the drawdown reach of today's forest
 ranwell_epoch_forest_n_sites_within,,,1.0,sites,Ranwell sites with a pair within it ([4])
-ranwell_epoch_forest_nse_median,,,0.46601575014128904,,median NSE with the forest's difference removed at the pairs within its reach
+ranwell_epoch_forest_nse_median,,,0.4849423266418629,,median NSE with the forest's difference removed at the pairs within its reach
 ranwell_epoch_cand_open_dune_cover_recharge_nse_at_k_low,,,0.5733449018828471,,open_dune_cover_recharge: median NSE at the low end of its range
 ranwell_epoch_cand_open_dune_cover_recharge_k_low,,,1.0,x,"open_dune_cover_recharge: beta_1 scale, low end"
 ranwell_epoch_cand_open_dune_cover_recharge_nse_at_k_high,,,-0.01618101770057767,,open_dune_cover_recharge: median NSE at the high end of its range
@@ -118,9 +118,9 @@ ranwell_epoch_cand_sea_level_nse_at_k_low,,,0.5751034140553093,,sea_level: media
 ranwell_epoch_cand_sea_level_k_low,,,0.9821191954401302,x,"sea_level: beta_3 scale, low end"
 ranwell_epoch_cand_sea_level_nse_at_k_high,,,0.5763653840662838,,sea_level: median NSE at the high end of its range
 ranwell_epoch_cand_sea_level_k_high,,,0.9705497221749,x,"sea_level: beta_3 scale, high end"
-ranwell_epoch_cand_modern_forest_nse_at_k_low,,,0.46601575014128904,,modern_forest: median NSE at the low end of its range
-ranwell_epoch_cand_modern_forest_k_low,,,0.9217622293034825,x,"modern_forest: beta_1, beta_2, beta_3 scale, low end"
-ranwell_epoch_cand_modern_forest_k_high,,,1.2535261911122484,x,"modern_forest: beta_1, beta_2, beta_3 scale, high end"
+ranwell_epoch_cand_modern_forest_nse_at_k_low,,,0.4849423266418629,,modern_forest: median NSE at the low end of its range
+ranwell_epoch_cand_modern_forest_k_low,,,0.9859666101819042,x,"modern_forest: beta_1, beta_2, beta_3 scale, low end"
+ranwell_epoch_cand_modern_forest_k_high,,,1.234949098387615,x,"modern_forest: beta_1, beta_2, beta_3 scale, high end"
 ranwell_epoch_cand_on_site_rain_nse_at_k_low,,,-0.33555100310488695,,on_site_rain: median NSE at the low end of its range
 ranwell_epoch_cand_pipe_foot_nse_at_k_low,,,0.5739419093160203,,pipe_foot: median NSE at the low end of its range
 e13_verdict_hargreaves,,,not supported,text,"E13 Hargreaves: the rule at C3, C4, C5, Model A (D-273)"

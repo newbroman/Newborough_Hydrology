@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_1/PAPER1_SI_methods_v1_57.odt — do not edit. source-sha256=42aecbc7b9c6067f pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_1/PAPER1_SI_methods_v1_58.odt — do not edit. source-sha256=d1300e261e076f7b pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # Supporting Information
@@ -363,7 +363,7 @@ The mean residual ε is what the lumped SSM does not explain, and the closure re
 
 For C4 Main Forest and C5 Coastal Forest, Freeman (2008) measured canopy interception at 24 % of incident rainfall. The intercepted depth is
 
-> *I*(*t*) = *i* · *P*(*t*)
+> *Pᵢ*(*t*) = *i* · *P*(*t*)
 
 > where *i* = 0.24 is the canopy interception fraction (Freeman, 2008). This depth is not subtracted from rainfall anywhere in the fitted model. The cluster SSM (Section S6) is fitted on gross rainfall and on Thornthwaite PET computed above the canopy. The interception loss therefore already reduces recharge through the smaller fitted β₁ at the forest groups; PET is unaffected. Interception is a partition of the available atmospheric energy budget, not an additional demand on top of it. Re-evaporation from intercepted rainfall on leaf surfaces, transpiration and direct evaporation from the water table all draw on the same PET. Subtracting the intercepted depth from rainfall as well would count the same loss twice. That defect was present in the per-well residual computation of Script 20 until its correction on 2026-08-06 (Section S8); it is not present in the cluster analysis reported here.
 

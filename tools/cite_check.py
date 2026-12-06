@@ -45,7 +45,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.51.0"  # 2026-12-05 (J-49, card review-2026-12-04-ms-c1): value columns 03_03 pvalue_alpha and 03_16 ratio_t_half_A_over_B, so the Methods Supplement's Model B persistence sentence quotes them as fields. Additive. Was "1.50.0"  # 2026-12-04 (J-16): value columns std_P_winter, std_h_min (11 winter transfer functions) and Slope_m_per_yr_robust (14 winter trends). Was "1.49.1"  # 2026-12-03 (J-48, D-350): 09b_02 also yields baci_db3, baci_db3_se and baci_db3_model_a, 25_10 composition_gap_mm_yr, and 03_05 beta_1_frac_positive, so the Methods Supplement quotes the uphill beta_3 shifts in units with their errors, never as percentages. Was "1.49.0"  # 2026-11-29 (numbers pass, Martin: "every number should be a field and traceable"). CONSTANT_SOURCES
+__version__ = "1.52.0"  # 2026-12-06 (T-19, J-54): the drift net covers every output the citation index names. 10f_02 (synthetic control) and 03_19 (t_half_months) join EXTRA_VALUE_TABLES; LONG_VALUE_TABLES (key, metric, value) takes 03_11; the columns section FAULTs on an index source that exists and is not loaded, and notes one that no longer exists. Was "1.51.0"  # 2026-12-05 (J-49, card review-2026-12-04-ms-c1): value columns 03_03 pvalue_alpha and 03_16 ratio_t_half_A_over_B, so the Methods Supplement's Model B persistence sentence quotes them as fields. Additive. Was "1.50.0"  # 2026-12-04 (J-16): value columns std_P_winter, std_h_min (11 winter transfer functions) and Slope_m_per_yr_robust (14 winter trends). Was "1.49.1"  # 2026-12-03 (J-48, D-350): 09b_02 also yields baci_db3, baci_db3_se and baci_db3_model_a, 25_10 composition_gap_mm_yr, and 03_05 beta_1_frac_positive, so the Methods Supplement quotes the uphill beta_3 shifts in units with their errors, never as percentages. Was "1.49.0"  # 2026-11-29 (numbers pass, Martin: "every number should be a field and traceable"). CONSTANT_SOURCES
 #   gains src/utils/document_register.py; a module-level dict, list or tuple of numbers in a constant source registers
 #   each member (NAME["k"][i], NAME[i]; dict(k=v) too) through ast, not a regex; and EXTRA_VALUE_TABLES gains the
 #   columns the wave-1 reading pass bound and nothing held (block "numbers pass 2026-11-29"). Was "1.48.0"  # 2026-11-27 (D-349 B2): 09d/09b columns Delta_storage_sustained_mm / _summer_mm (were Delta_vol_mm_per_month / _summer_). Was "1.47.0"  # Hollingham (2026) — 2026-11-25 (D-343, changelog 2026-11-25f). 14_summer_trend_stats robust_start and
@@ -567,6 +567,16 @@ HEADLINE_TABLES = [
       "R2", "LCSC_percent"]),
 ]
 
+# LONG tables (T-19, 2026-12-06): one row per (key, metric) with the number in a value column. A
+# report line names such a cell "<key> · <metric>", which is how the citation index already keys
+# them, so the metric cell takes the place of the column name in the label. (csv path, key
+# column, metric column, value column).
+LONG_VALUE_TABLES = [
+    # report8 §3.1 (datum vs elevation) and report9 (datum vs mean depth); four confirmed index rows
+    # that had never been checked.
+    ("outputs/03_state_space_model/03_11_datum_confound_diagnostics.csv", "block", "metric", "value"),
+]
+
 # Value tables that are NOT report-numbers files but whose numbers reach the
 # documents. collect_values() reads outputs/**/*report_numbers*.csv, so a script
 # that publishes into the prose without one is invisible to the whole check —
@@ -929,6 +939,17 @@ EXTRA_VALUE_TABLES = [
      ("distance", "linkage", "k"), ["n_wells", "ARI_vs_canonical"]),
     ("outputs/31_cluster_validation/31b_separation_vs_recoverability.csv",
      ("descriptor", "column"), ["eta2_separation", "ari_recoverability"]),
+
+    # ── 2026-12-06 (T-19, J-54). Two files the citation index names as sources and this check
+    # never loaded, so their rows read "key(s) no longer published" and were never compared:
+    # 10f's synthetic-control table (report9's CEH36 robustness passage) and 03_19's per-well
+    # full-record recession (report8 quotes CEH13's half-life). 03_19 is a per-well series, so
+    # only the quoted column is registered (66 values), under the rule above. The third,
+    # 03_11, is a long table and is in LONG_VALUE_TABLES below.
+    ("outputs/10_clearfell_baci/10f_02_synthetic_control_results.csv", "Zone",
+     ["Gap_scrape_m", "Gap_fell_m", "Step_m", "P_value", "P_value_hac"]),
+    ("outputs/03_state_space_model/03_19_per_well_recession_full_record.csv", "Name_Original",
+     ["t_half_months"]),
     ("outputs/31_cluster_validation/31_forest_borderline.csv",
      "well", ["signed_dist_m"]),
 
@@ -1833,6 +1854,17 @@ def collect_values() -> list[tuple[str, str, float]]:
                 if not math.isfinite(_v):
                     continue
                 vals.append((rel, f"{_key_label(r, kcol)} · {c}", _v))
+    for rel, kcol, mcol, vcol in LONG_VALUE_TABLES:
+        p = REPO / rel
+        if not p.exists():
+            continue
+        for _, r in pd.read_csv(p).iterrows():
+            try:
+                _v = float(r[vcol])
+            except (TypeError, ValueError, KeyError):
+                continue
+            if math.isfinite(_v):
+                vals.append((rel, f"{_key_label(r, kcol)} · {r[mcol]}", _v))
     return vals
 
 
@@ -2725,6 +2757,13 @@ def check_value_columns() -> int:
         for c in _key_columns(kcol) + list(vcols):
             if c not in have:
                 missing.append((rel, c))
+    for rel, kcol, mcol, vcol in LONG_VALUE_TABLES:
+        f = REPO / rel
+        if not f.exists():
+            continue
+        have = set(pd.read_csv(f, nrows=0).columns)
+        missing += [(rel, c) for c in _key_columns(kcol) + [mcol, vcol] if c not in have]
+    rc = check_index_sources()
     if missing:
         print("  cite_check: FAULT — value column(s) named here and absent from "
               "the CSV")
@@ -2732,6 +2771,47 @@ def check_value_columns() -> int:
             print(f"    {rel}   no column {c!r}")
         print("  These numbers are NOT being checked against the corpus. Rerun the")
         print("  script, or update the column name here — do not leave it.")
+        return 1
+    return rc
+
+
+def check_index_sources() -> int:
+    """T-19 (2026-12-06): every output the citation index names is in the drift net.
+
+    A citation-index row whose source_csv is an output this check never loads is not "uncited"; it
+    is never compared, and check_index counts it among the "key(s) no longer published" with no
+    word said (W101: Script 37's retired fit, three days, every gate green). On 2026-12-06 three
+    such files existed (03_11, 03_19, 10f_02) and were registered. A source that is ABSENT from
+    outputs/ is a retired output whose rows need re-pointing or dropping, and is listed, not failed:
+    that is the index's state, not a hole in the net.
+    """
+    idx = REPO / CITATION_INDEX
+    if not idx.exists():
+        return 0
+    loaded = {rel for rel, _k, _v in list(HEADLINE_TABLES) + list(EXTRA_VALUE_TABLES)}
+    loaded |= {t[0] for t in LONG_VALUE_TABLES}
+    loaded |= {str(p.relative_to(REPO)) for p in REPO.glob("outputs/**/*report_numbers*.csv")
+               if not any(d in p.parts for d in EXCLUDE_OUTPUT_DIRS)}
+    outside: dict[str, int] = {}
+    retired: dict[str, int] = {}
+    for row in csv.DictReader(open(idx, encoding="utf8")):
+        src = (row.get("source_csv") or "").strip()
+        if row.get("status") == "rejected" or not src.startswith("outputs/") or src in loaded:
+            continue
+        if any(d in Path(src).parts for d in EXCLUDE_OUTPUT_DIRS):
+            continue
+        (outside if (REPO / src).exists() else retired).setdefault(src, 0)
+        (outside if (REPO / src).exists() else retired)[src] += 1
+    for src, n in sorted(retired.items()):
+        print(f"  cite_check: note — {n} index row(s) name {src}, which no longer exists (retired output;"
+              " re-point or drop the rows)")
+    if outside:
+        print("  cite_check: FAULT — output(s) the citation index names as a source and this check never"
+              " loads (T-19)")
+        for src, n in sorted(outside.items()):
+            print(f"    {src}   {n} index row(s)")
+        print("  Their citations are never compared. Register each in EXTRA_VALUE_TABLES (or")
+        print("  LONG_VALUE_TABLES); do not reject the index rows to quieten this.")
         return 1
     return 0
 

@@ -33,7 +33,7 @@ Hollingham (2026), §4.6.  Part of the Script 10 clearfell analysis suite.
 ====================================================================================
 """
 
-__version__ = "1.31.0"  # 2026-12-03 (J-39; Martin 08:30Z/08:31Z): the trial noise on the pre-scrape months too (trial_*_prescrape rows), and 10a_18_trial_design_table.csv -- blocks 1-8 x block size x baseline 2-15 yr x after 3/5/10 yr -> step detectable at the wells and full effect, both noise bases. Additive. Was "1.30.0"  # 2026-12-03 (J-39, D-357(2); methods approved by Martin 2026-12-02): 10a_17_trial_detectable_step.csv and the trial_* rows -- the smallest step a designed felling trial could detect, by baseline, wells per block and blocks. Additive. Was "1.29.0"  # 2026-11-27 (D-349 B3): ANCOVA_Forest_Impact_clearfell_step_winter_s_fixed1, the Oct-Mar step with s_coast fixed at 1 (the drift-fixed member of the clearfell anchor range that clearfell_common carries through every forest scenario). Additive. Was "1.28.0"  # Hollingham (2026) — 2026-11-26 (Martin: "Add the 2014–15 term inside Script 10a as a
+__version__ = "1.32.0"  # 2026-12-05 (J-51; Martin 23:11, review-2026-12-05-forest5-wording): Canopy_era_{Impact,Edge}_{early,late}_step_p, the OLS p of the fixed_s25 era steps already in 10a_13_era_split.csv. Additive, no new fit. Was "1.31.0"  # 2026-12-03 (J-39; Martin 08:30Z/08:31Z): the trial noise on the pre-scrape months too (trial_*_prescrape rows), and 10a_18_trial_design_table.csv -- blocks 1-8 x block size x baseline 2-15 yr x after 3/5/10 yr -> step detectable at the wells and full effect, both noise bases. Additive. Was "1.30.0"  # 2026-12-03 (J-39, D-357(2); methods approved by Martin 2026-12-02): 10a_17_trial_detectable_step.csv and the trial_* rows -- the smallest step a designed felling trial could detect, by baseline, wells per block and blocks. Additive. Was "1.29.0"  # 2026-11-27 (D-349 B3): ANCOVA_Forest_Impact_clearfell_step_winter_s_fixed1, the Oct-Mar step with s_coast fixed at 1 (the drift-fixed member of the clearfell anchor range that clearfell_common carries through every forest scenario). Additive. Was "1.28.0"  # Hollingham (2026) — 2026-11-26 (Martin: "Add the 2014–15 term inside Script 10a as a
 #   sensitivity"). 10a_16_control_step_2014_sensitivity.csv: every control tier x zone refitted with one extra
 #   regressor, a step 1[t >= t*] at the best-AIC month of 2014-06..2015-06 (the winter 2014-15 drop at CEH17/CEH19 and
 #   across the site, inside the clearfell BEFORE period); Ctrl_step_2014_* report rows. run_ancova() gains
@@ -2119,6 +2119,8 @@ def main():
                 era_lookup[_c_name] = {
                     'early': float(fe['b'][3]) * 1000.0,
                     'late': float(fe['b'][4]) * 1000.0,
+                    'p_early': float(fe['p'][3]),
+                    'p_late': float(fe['p'][4]),
                     'lbl_early': _lbl_early, 'lbl_late': _lbl_late,
                 }
         print(f"   {_c_name:<28} early -> late by drift mode:")
@@ -2697,6 +2699,21 @@ def main():
         rpt.add(f"{_pfx}_late_step", _e['late'] / 1000.0,
                 well=_cn, era=_e['lbl_late'],
                 note=f"{_e['late']:+.1f} mm (late era)")
+        # 1.32.0 (J-51; Martin 2026-12-05 23:11, review-2026-12-05-forest5-wording):
+        # the two-sided OLS p of each era step, from the SAME fit as the step keys
+        # above -- drift mode fixed_s25 (the coastal drift fixed at the Script 25
+        # field, subtracted from the response, so no drift slope is estimated),
+        # columns 3 and 4 of the design [1, cwb_c, D_scrape, D_early, D_late,
+        # cwb_x_fell]. Plain OLS standard errors, not HAC: the same p written to
+        # 10a_13_era_split.csv's fixed_s25 rows, so this is no new fit. The other
+        # three drift modes stay in 10a_13 only; under free_global the late step
+        # is significant, which is why the summaries name the fixed_s25 reading.
+        rpt.add(f"{_pfx}_early_step_p", _e['p_early'], unit="",
+                well=_cn, era=_e['lbl_early'],
+                note=f"p={format_p(_e['p_early'])} (early era step, fixed_s25, OLS; 10a_13)")
+        rpt.add(f"{_pfx}_late_step_p", _e['p_late'], unit="",
+                well=_cn, era=_e['lbl_late'],
+                note=f"p={format_p(_e['p_late'])} (late era step, fixed_s25, OLS; 10a_13)")
 
     # Pre-felling baseline record length (T-91), for report8 Section 3.5.4.
     # "Pre-felling record" is defined the way the felling indicator itself

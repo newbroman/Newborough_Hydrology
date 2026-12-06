@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of report_edits/odt/report16.odt — do not edit. source-sha256=01f11ae1c40d0b89 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of report_edits/odt/report16.odt — do not edit. source-sha256=3bb32d741c8aa8f5 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Notation
@@ -34,7 +34,7 @@ This chapter lists the mathematical symbols, abbreviations and statistics used i
   t_R                        Recession e-folding time, `1/β₃` (Sy-free)                                                                                                                                       months                     Report §3.4.5
   H₀                         Drawdown deficit at the source edge (forest / clearfell / scrape lip)                                                                                                            mm                         `config.DRAWDOWN_H0_MM` = 150.0
   K                          Saturated hydraulic conductivity of the dune sand                                                                                                                                m/day                      `config.DRAWDOWN_K_MDAY` = 6.0 (Betson et al., 2002)
-  b                          Saturated aquifer thickness in the reach calculation                                                                                                                             m                          `config.DRAWDOWN_B_M` = 5.0
+  b                          Saturated aquifer thickness in the reach calculation                                                                                                                             m                          `config.DRAWDOWN_B_M` = 6.5
   D                          Hydraulic diffusivity, `K·b/Sₐ,` governing how fast a boundary perturbation spreads inland                                                                                       m²/day                     Report §3.8.2, sea-level-rise model
   P_flood                    Cumulative winter rainfall needed to lift a well's summer minimum above its ecological target                                                                                    mm                         Report §3.6.3; `11b_03_pflood_per_well.csv`
   α                          Two-sided significance level for a hypothesis test                                                                                                                               dimensionless              `config.DETECTABILITY_ALPHA` = 0.05

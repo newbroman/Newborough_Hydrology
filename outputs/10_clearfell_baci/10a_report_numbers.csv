@@ -351,13 +351,13 @@ trial_gap_resid_ar1,,,0.7909237002786856,,"median lag-1 autocorrelation of the r
 trial_wells_resid_corr,,,0.8173062508014336,,"mean pairwise correlation of the residuals over common months; pre-felling 2011-01..2017-11, each of WMC3, CEH31, CEH20, CEH30, CEH16 minus the mean of CEH32, CEH34, CEH33, NW10, CEH2; level + CWB + scrape covariate + free linear drift"
 trial_wells_resid_pairs_n,,,10.0,pairs,well pairs behind trial_wells_resid_corr
 trial_mds_m_wells1_base5_after3,,,0.23064648367227938,m,"minimum detectable step, mean of 1 well(s) in one block, 5-yr baseline, 3-yr after; a 0.05 two-sided, power 0.8, AR(1) + free linear drift"
-trial_full_gain_detectable_m_wells1,,,1.1541052351077146,m,full local gain detectable with 1 well(s) in a 4.2 ha block: MDS / clearfell_gain_retained_wmc3 (0.200)
+trial_full_gain_detectable_m_wells1,,,1.3468574254496828,m,full local gain detectable with 1 well(s) in a 4.2 ha block: MDS / clearfell_gain_retained_wmc3 (0.171)
 trial_mds_m_wells3_base5_after3,,,0.21614469695990854,m,"minimum detectable step, mean of 3 well(s) in one block, 5-yr baseline, 3-yr after; a 0.05 two-sided, power 0.8, AR(1) + free linear drift"
-trial_full_gain_detectable_m_wells3,,,1.0815414236127892,m,full local gain detectable with 3 well(s) in a 4.2 ha block: MDS / clearfell_gain_retained_wmc3 (0.200)
+trial_full_gain_detectable_m_wells3,,,1.262174412707132,m,full local gain detectable with 3 well(s) in a 4.2 ha block: MDS / clearfell_gain_retained_wmc3 (0.171)
 trial_mds_m_wells5_base5_after3,,,0.21312596261974145,m,"minimum detectable step, mean of 5 well(s) in one block, 5-yr baseline, 3-yr after; a 0.05 two-sided, power 0.8, AR(1) + free linear drift"
-trial_full_gain_detectable_m_wells5,,,1.0664363283608862,m,full local gain detectable with 5 well(s) in a 4.2 ha block: MDS / clearfell_gain_retained_wmc3 (0.200)
+trial_full_gain_detectable_m_wells5,,,1.2445465490745304,m,full local gain detectable with 5 well(s) in a 4.2 ha block: MDS / clearfell_gain_retained_wmc3 (0.171)
 trial_mds_m_wells10_base5_after3,,,0.21083354899450177,m,"minimum detectable step, mean of 10 well(s) in one block, 5-yr baseline, 3-yr after; a 0.05 two-sided, power 0.8, AR(1) + free linear drift"
-trial_full_gain_detectable_m_wells10,,,1.0549655852400825,m,full local gain detectable with 10 well(s) in a 4.2 ha block: MDS / clearfell_gain_retained_wmc3 (0.200)
+trial_full_gain_detectable_m_wells10,,,1.2311600267040306,m,full local gain detectable with 10 well(s) in a 4.2 ha block: MDS / clearfell_gain_retained_wmc3 (0.171)
 trial_mds_floor_m_base5_after3,,,0.20851593421281386,m,"MDS as wells per block grows without limit (the part the wells share, incl. the common control mean's noise): MDS(1) x sqrt(rho)"
 trial_wells_needed_mds10,,,,wells,not reachable: the shared floor (0.209 m) is above 0.10 m
 trial_blocks_needed_mds10_base5_after3,,,6.0,blocks,"independent one-well blocks for MDS <= 0.10 m at a 5-yr baseline, 3-yr after; a 0.05 two-sided, power 0.8, AR(1) + free linear drift"

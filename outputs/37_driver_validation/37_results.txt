@@ -14,37 +14,37 @@ SCALE-FACTOR TABLE (HC3 robust SEs, 95% CI)
     R²      = 0.052
 
   window=2018_2025    variant=primary                n=40
-    s_coast =   1.139  95%CI [-0.085, 2.363]
-    s_cf    =   1.583  95%CI [0.383, 2.783]
-    c       =   272.3 mm  95%CI [226.7, 318.0]
-    R²      = 0.089
+    s_coast =   1.247  95%CI [0.072, 2.421]
+    s_cf    =   1.630  95%CI [0.446, 2.815]
+    c       =   270.4 mm  95%CI [224.6, 316.3]
+    R²      = 0.098
 
   window=2005_2025    variant=primary                n=20
-    s_coast =   0.480  95%CI [-0.491, 1.451]
-    s_cf    =  -1.574  95%CI [-4.841, 1.693]
-    c       =   -14.6 mm  95%CI [-75.2, 46.0]
-    R²      = 0.230
+    s_coast =   0.462  95%CI [-0.518, 1.442]
+    s_cf    =  -1.498  95%CI [-4.414, 1.419]
+    c       =   -12.6 mm  95%CI [-75.0, 49.8]
+    R²      = 0.233
 
   window=2018_2025    variant=with_broadleaf_covariate n=40
-    s_coast =   0.735  95%CI [-0.716, 2.185]
-    s_cf    =   1.648  95%CI [0.772, 2.525]
-    s_bl    =  -3.845  95%CI [-6.807, -0.883]  (robustness only — NOT headline)
-    c       =   247.1 mm  95%CI [199.2, 295.0]
+    s_coast =   0.825  95%CI [-0.566, 2.217]
+    s_cf    =   1.611  95%CI [0.827, 2.396]
+    s_bl    =  -3.651  95%CI [-6.480, -0.823]  (robustness only — NOT headline)
+    c       =   245.1 mm  95%CI [196.3, 293.9]
     R²      = 0.245
 
 NEGATIVE CONTROL — C2 (Dune) (included in fit, ADDENDUM 1 2026-07-06)
 ----------------------------------------------------------------------
   2006_2012    n=24  mean coast_i=+0.0  mean clearfell_i=n/a (no clearfell regressor this window)  mean dh_corr=-473.1  mean residual=-59.5
-  2018_2025    n=24  mean coast_i=+0.0  mean clearfell_i=+0.3  mean dh_corr=+233.1  mean residual=+39.6
-  2005_2025    n=6  mean coast_i=+0.0  mean clearfell_i=+0.3  mean dh_corr=-5.1  mean residual=-10.0
+  2018_2025    n=24  mean coast_i=+0.0  mean clearfell_i=+0.5  mean dh_corr=+233.1  mean residual=+38.1
+  2005_2025    n=6  mean coast_i=+0.0  mean clearfell_i=+0.5  mean dh_corr=-5.1  mean residual=-8.3
   C2 (Dune) wells feel no coastal or clearfell field (all covered wells carry a modelled amplitude below 5 mm) — a near-zero mean residual here is CONSISTENT WITH an unbiased climate correction on driver-free wells (not 'confirms'; see ADDENDUM 1 for the n=6 caveat).
 
 EXCLUDED FROM FIT — sluice (C1, Lake Edge; ADDENDUM 1)
 ----------------------------------------------------------------------
   reason: management-controlled lake level (sluice)
   2006_2012    n=7  mean coast_i=+0.0  mean clearfell_i=n/a (no clearfell regressor this window)  mean dh_corr=-236.8  mean residual=-295.9
-  2018_2025    n=7  mean coast_i=+0.0  mean clearfell_i=+0.1  mean dh_corr=+139.6  mean residual=+132.9
-  2005_2025    n=3  mean coast_i=+0.0  mean clearfell_i=+0.0  mean dh_corr=+20.9  mean residual=-35.5
+  2018_2025    n=7  mean coast_i=+0.0  mean clearfell_i=+0.2  mean dh_corr=+139.6  mean residual=+131.2
+  2005_2025    n=3  mean coast_i=+0.0  mean clearfell_i=+0.0  mean dh_corr=+20.9  mean residual=-33.6
   C1's level is management-set (sluice on Llyn Rhos-Ddu), not a read on natural hydrology — shown here for transparency (e.g. 2006–2012: held near a −269 mm mean against a uniform background well below it), not because C1 is anomalous. Excluding it from the fit moves every coefficient by ≲0.15 of its SE (see ADDENDUM 1).
 
 INDEPENDENT TEST — implied δ₀(t) expanding-window trajectory

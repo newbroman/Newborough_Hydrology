@@ -108,7 +108,7 @@ References
   Curreli et al. (2013) — eco-hydrological thresholds (config.SD15b / config.SD16)
 """
 
-__version__ = "1.72.1"  # 2026-12-04 (J-49, Martin q-2026-12-04-interception-A "1. Code is right"): comment only, the DEFECT D1 note states the reason as D-349 (3) / D-365 (2) do (interception reduces recharge through the smaller fitted β₁ of a gross-rain fit; PET unaffected), no longer "carried inside β₂·PET̄". No code changes. Was "1.72.0"  # 2026-12-03 (J-39, D-357(2); method approved by Martin 2026-12-02 "yes, approve the method at 80%"): trial_block_radius_m_keep{50,80,90}, trial_block_area_ha_keep{50,80,90} and trial_control_min_distance_m_spill10, at lambda and the K and b bounds -- the designed-trial block size from the clearfell disc model. Additive. Was "1.71.0"  # 2026-11-29 (Martin: "every number should be a field"): residual_close_band_m. Additive. Was "1.70.0"  # 2026-11-28 (D-348, review stage 2): residual_cluster_median/_mean and the Script 16 gap over each group's cluster-level wells (In_Cluster_Level). Was "1.69.0"  # 2026-11-27 (D-349 A8): the C3o Sy behind lambda, D and the drain-cone maps from the group's cluster-level wells (_c3_sy(), one helper for the seven reads; was every well whose Sy-table Cluster was 3). Was "1.68.0"  # 2026-11-27 (D-348): comments and docstrings name C3f and C3o; no code change. Was "1.67.0"  # Hollingham (2026) - 2026-11-24 (J-16 §4.5, Martin: "0.35 would seem about right"). The
+__version__ = "1.73.0"  # 2026-12-06 (J-55, T-185/T-180; Martin q-2026-12-06-j55-borehole-b "1. B: C3 = 6.5 m (NH1/NH2), the per-cluster set above; T-180 wedge along the borehole plane"): b is C3's DRAWDOWN_B_BY_CLUSTER value (B_C3_M, 6.5 m; was the site-wide DRAWDOWN_B_M = 5.0) in lambda, D, the SLR field, the drain cones, the forest and broadleaf fields and the scrape maps; new _b_profile_rows() emits the T-180 wedge and the borehole plane (b at each group centroid, lambda and D at C3o) as labelled sensitivity rows. Was "1.72.1"  # 2026-12-04 (J-49, Martin q-2026-12-04-interception-A "1. Code is right"): comment only, the DEFECT D1 note states the reason as D-349 (3) / D-365 (2) do (interception reduces recharge through the smaller fitted β₁ of a gross-rain fit; PET unaffected), no longer "carried inside β₂·PET̄". No code changes. Was "1.72.0"  # 2026-12-03 (J-39, D-357(2); method approved by Martin 2026-12-02 "yes, approve the method at 80%"): trial_block_radius_m_keep{50,80,90}, trial_block_area_ha_keep{50,80,90} and trial_control_min_distance_m_spill10, at lambda and the K and b bounds -- the designed-trial block size from the clearfell disc model. Additive. Was "1.71.0"  # 2026-11-29 (Martin: "every number should be a field"): residual_close_band_m. Additive. Was "1.70.0"  # 2026-11-28 (D-348, review stage 2): residual_cluster_median/_mean and the Script 16 gap over each group's cluster-level wells (In_Cluster_Level). Was "1.69.0"  # 2026-11-27 (D-349 A8): the C3o Sy behind lambda, D and the drain-cone maps from the group's cluster-level wells (_c3_sy(), one helper for the seven reads; was every well whose Sy-table Cluster was 3). Was "1.68.0"  # 2026-11-27 (D-348): comments and docstrings name C3f and C3o; no code change. Was "1.67.0"  # Hollingham (2026) - 2026-11-24 (J-16 §4.5, Martin: "0.35 would seem about right"). The
 #   inferred CEH36 cut depth divides by CEH36's own Sy (0.366) instead of the C3 median (0.298): 0.43 -> 0.35 m. CEH36's
 #   own S_a x beta_1 is 0.89, so the C3 surplus (T-215) gives no reason to lower it. New key scrape_sy_ceh36; the C3
 #   median stays for lambda. Moves one published number (scrape_inferred_cut_depth_m).
@@ -411,7 +411,8 @@ from utils.map_utils import (load_dem_hillshade, load_scrape_kml, add_en_axes,
                              load_site_outline)
 from utils.config import (CLUSTER_COLOURS, CLUSTER_LABELS, DRAINAGE_DATUM, FOREST_INTERCEPTION,
                           SCRAPE_KML_FILES,
-                          DRAWDOWN_H0_MM, DRAWDOWN_K_MDAY, DRAWDOWN_B_M, DRAWDOWN_QUOTE_LEVELS_MM,
+                          DRAWDOWN_H0_MM, DRAWDOWN_K_MDAY, DRAWDOWN_B_BY_CLUSTER, DRAWDOWN_QUOTE_LEVELS_MM,
+                          DRAWDOWN_BOREHOLES, DRAWDOWN_B_PROFILE,
                           DRAWDOWN_K_RANGE_MDAY, DRAWDOWN_B_RANGE_M,
                           DAYS_PER_MONTH,
                           REACH_QUOTE_NEAREST_M,
@@ -454,6 +455,10 @@ from utils.coastal_utils import coastal_edge_h0, load_measured_retreat_rate, loa
 # winter median displacement), no longer config.COAST_RETREAT_M = 6 m. Bound once here under the old
 # name so every construction and label below uses it.
 COAST_RETREAT_M, _EVENT_PROV = load_measured_event_retreat(quiet=True)
+# 1.73.0 (J-55, T-185; Martin q-2026-12-06-j55-borehole-b "B"): the saturated thickness of the propagation medium.
+# lambda, D and every construction below use C3o's Sy and beta_3, so they take C3's per-cluster b (NH1/NH2, 6.5 m),
+# no longer the site-wide DRAWDOWN_B_M = 5.0. One binding, read everywhere b was.
+B_C3_M = float(DRAWDOWN_B_BY_CLUSTER[3])
 from utils.kml_io import read_kml
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -538,7 +543,7 @@ COAST_EAST_CUT_E      = 242300   # m, keep SW shore west of this
 # All three are imported from config.py and must not be redeclared here.
 # SLR_WINDOW_YEARS is a DISTINCT quantity from COAST_CHRONIC_YEARS even while
 # the two hold the same value — see the note beside them in config.py.
-# K and b come from DRAWDOWN_K_MDAY / DRAWDOWN_B_M; Sy is read live from the C3
+# K and b come from DRAWDOWN_K_MDAY / DRAWDOWN_B_BY_CLUSTER[3] (B_C3_M); Sy is read live from the C3
 # WTF estimates (same source as the drawdown map), not hardcoded.
 
 # ── Scrape-drain drawdown figure parameters ──────────────────────────────────
@@ -1566,6 +1571,62 @@ def _clearfell_dispersal_rows(wt, lam, b, lambda_at):
               "beta_1 ratio a full local return of FOREST_INTERCEPTION would give (fitted on gross rainfall)")]
     return rows
 
+def _b_profile_rows(lambda_of_b, Sy):
+    """1.73.0 (J-55, T-180; Martin q-2026-12-06-j55-borehole-b: "T-180 wedge along the borehole plane").
+    The spatial sensitivity of the saturated thickness, as report rows (key, value, unit, note).
+
+    A plane b = c0 + cE*dE_km + cN*dN_km is least-squares fitted through config.DRAWDOWN_BOREHOLES (the Water
+    borehole's 12.8 m entered as given, though it is a minimum). Its gradient direction is the wedge's axis.
+    config.DRAWDOWN_B_PROFILE's b_max sits at the thick end of the monitoring network along that axis and b_min at
+    the thin end, linear between (the extent is every well in 03_master_data.csv, projected on the axis). Both
+    surfaces are read at each D-348 group's cluster-level centroid; lambda is read with C3's Sy and beta_3 at the
+    C3o centroid only, because lambda's other inputs are C3o's. AN ASSUMED PATTERN, labelled as such in every note."""
+    from utils.cluster_series import in_cluster_level, group_of
+    E0, N0 = 242000.0, 363700.0
+    bh = np.array([(e, n, b) for (e, n, b, _lb) in DRAWDOWN_BOREHOLES.values()], dtype=float)
+    A = np.c_[np.ones(len(bh)), (bh[:, 0] - E0) / 1e3, (bh[:, 1] - N0) / 1e3]
+    coef = np.linalg.lstsq(A, bh[:, 2], rcond=None)[0]
+    g = coef[1:] / np.hypot(*coef[1:])                       # unit vector toward thicker sand (E, N)
+    bearing = float(np.degrees(np.arctan2(g[0], g[1])) % 360.0)
+    md = pd.read_csv(INT_MASTER_DATA).drop_duplicates("Name_Original")
+    s_all = (md["Easting"] - E0) / 1e3 * g[0] + (md["Northing"] - N0) / 1e3 * g[1]
+    s_lo, s_hi = float(s_all.min()), float(s_all.max())
+    bmax, bmin = float(DRAWDOWN_B_PROFILE["b_max_m"]), float(DRAWDOWN_B_PROFILE["b_min_m"])
+    def wedge(e, n):
+        s_ = ((e - E0) / 1e3 * g[0] + (n - N0) / 1e3 * g[1] - s_lo) / (s_hi - s_lo)
+        return bmin + (bmax - bmin) * float(np.clip(s_, 0.0, 1.0))
+    def plane(e, n):
+        return float(coef @ [1.0, (e - E0) / 1e3, (n - N0) / 1e3])
+    lab = "ASSUMED pattern (T-180 sensitivity, not a measurement)"
+    rows = [("b_plane_intercept_m", float(coef[0]), "m", f"plane fitted through the 4 Table S2.1 boreholes, b at "
+             f"E {E0:.0f} N {N0:.0f}; residuals {', '.join(f'{r:+.2f}' for r in bh[:, 2] - A @ coef)} m"),
+            ("b_plane_dE_m_per_km", float(coef[1]), "m/km", "borehole plane, eastward gradient of b"),
+            ("b_plane_dN_m_per_km", float(coef[2]), "m/km", "borehole plane, northward gradient of b"),
+            ("b_profile_axis_bearing_deg", bearing, "deg", f"bearing toward thicker sand along the borehole plane's "
+             f"gradient; the axis of the {bmax:g} -> {bmin:g} m wedge, {lab}")]
+    md["_grp"] = [group_of(int(h), str(lc)) for h, lc in zip(md["Hydro_Cluster"], md["Land_Cover"])]
+    cl = md[in_cluster_level(md)]
+    gname = {1: "c1", 2: "c2", 3: "c3o", 4: "c4", 5: "c3f"}
+    for gid, d in cl.groupby("_grp"):
+        e, n = float(d["Easting"].median()), float(d["Northing"].median())
+        tag = gname.get(int(gid), f"g{int(gid)}")
+        rows.append((f"b_profile_{tag}_m", wedge(e, n), "m", f"wedge b at the {tag.upper()} cluster-level centroid "
+                     f"(E {e:.0f}, N {n:.0f}, n = {len(d)}), {lab}"))
+        rows.append((f"b_plane_{tag}_m", plane(e, n), "m", f"borehole-plane b at the {tag.upper()} cluster-level "
+                     f"centroid (extrapolated outside the boreholes' hull), {lab}"))
+        if int(gid) == 3:
+            for kind, bv in (("profile", wedge(e, n)), ("plane", plane(e, n))):
+                rows.append((f"drawdown_lambda_b_{kind}_c3o", float(lambda_of_b(bv)), "m",
+                             f"λ at the {kind} b of the C3o centroid ({bv:.2f} m), K and C3 Sy, β₃ as "
+                             f"drawdown_lambda, {lab}"))
+                rows.append((f"drawdown_diffusivity_b_{kind}_c3o", float(DRAWDOWN_K_MDAY * bv / Sy), "m2/day",
+                             f"D = K·b/Sy at the {kind} b of the C3o centroid, {lab}"))
+    for tag, bv in (("max", bmax), ("min", bmin)):
+        rows.append((f"drawdown_lambda_at_b_profile_{tag}", float(lambda_of_b(bv)), "m",
+                     f"λ at the wedge's b_{tag} = {bv:g} m, K and C3 Sy, β₃ as drawdown_lambda, {lab}"))
+    return rows
+
+
 def plot_drawdown_propagation(wt, features, dpi=300, show_head=True):
     """
     Figure 3: Estimated forest drawdown propagation, optionally overlaid on the
@@ -1614,7 +1675,7 @@ def plot_drawdown_propagation(wt, features, dpi=300, show_head=True):
     # the show_head pass; cite that file, never a literal. K and b remain fixed
     # literature/estimate values (Betson 2002; aquifer thickness estimate).
     K       = DRAWDOWN_K_MDAY   # m/day (Betson 2002), from config.py
-    b       = DRAWDOWN_B_M      # m saturated thickness, from config.py
+    b       = B_C3_M            # m saturated thickness, C3's DRAWDOWN_B_BY_CLUSTER value (1.73.0)
     H0      = DRAWDOWN_H0_MM    # mm forest interception deficit, from config.py
 
     # Load C3 (propagation medium) Sy and β₃ from upstream pipeline outputs
@@ -1827,6 +1888,9 @@ def plot_drawdown_propagation(wt, features, dpi=300, show_head=True):
         rpt.add(f"drawdown_lambda_at_b_{_tag}", float(_lambda_at(K, _v)), unit="m",
                 note=f"λ at b = {_v:g} m (DRAWDOWN_B_RANGE_M {_tag}), K = {K:g} m/day, "
                      f"C3 Sy and β₃ as drawdown_lambda")
+    # 1.73.0 (J-55, T-180): the spatial SENSITIVITY of b — an assumed wedge, not a measurement (config note).
+    for _k, _v, _u, _n in _b_profile_rows(lambda b_: _lambda_at(K, b_), Sy):
+        rpt.add(_k, _v, unit=_u, note=_n)
     # T-91: beta_3 and Sy as their own citable rows (previously only quoted inside
     # drawdown_lambda's note text) — the Methods Supplement cites each on its own.
     rpt.add("beta_3_c3", float(BETA3_M), unit="1/month", well="C3",
@@ -2688,7 +2752,7 @@ def _slr_diffusion(Sy):
     """Hydraulic diffusivity D = K·b/Sy (m²/day) and the SLR diffusion length
     √(D·t) (m) over SLR_WINDOW_YEARS. One construction for the SLR map, the
     shared SLR field and the report numbers (1.58.0, T-96)."""
-    D = (DRAWDOWN_K_MDAY * DRAWDOWN_B_M) / Sy
+    D = (DRAWDOWN_K_MDAY * B_C3_M) / Sy
     return D, float(np.sqrt(D * SLR_WINDOW_YEARS * 365.0))
 
 
@@ -2950,7 +3014,7 @@ def _scrape_field(gx, gy, epochs=None):
         beta3_m = float(_mech[_mech["Cluster"] == 3]["beta_3_drainage"].iloc[0])
     except Exception:
         return None, None, None, None
-    lam = np.sqrt((DRAWDOWN_K_MDAY * DRAWDOWN_B_M) / (Sy * (beta3_m / DAYS_PER_MONTH)))
+    lam = np.sqrt((DRAWDOWN_K_MDAY * B_C3_M) / (Sy * (beta3_m / DAYS_PER_MONTH)))
     reg = _scrape_registry()
     if epochs is not None:
         reg = [s for s in reg if s["epoch"] in epochs]
@@ -3034,7 +3098,7 @@ def _forest_field(gx, gy):
         b3 = float(_m[_m["Cluster"] == 3]["beta_3_drainage"].iloc[0])
     except Exception:
         return None, None, None, None
-    lam = np.sqrt((DRAWDOWN_K_MDAY * DRAWDOWN_B_M) / (Sy * (b3 / DAYS_PER_MONTH)))
+    lam = np.sqrt((DRAWDOWN_K_MDAY * B_C3_M) / (Sy * (b3 / DAYS_PER_MONTH)))
     H0 = 150.0                                          # mm interception deficit
     d = np.array([forest_geom.distance(Point(x, y))
                   for x, y in zip(gx.ravel(), gy.ravel())]).reshape(gx.shape)
@@ -3088,7 +3152,7 @@ def _broadleaf_field(gx, gy):
         b3 = float(_m[_m["Cluster"] == 3]["beta_3_drainage"].iloc[0])
     except Exception:
         return None, None, None, None
-    lam = np.sqrt((DRAWDOWN_K_MDAY * DRAWDOWN_B_M) / (Sy * (b3 / DAYS_PER_MONTH)))
+    lam = np.sqrt((DRAWDOWN_K_MDAY * B_C3_M) / (Sy * (b3 / DAYS_PER_MONTH)))
 
     _H0_full, H0_incr = _broadleaf_source_mm()
 
@@ -4945,7 +5009,7 @@ def plot_scrape_drawdown(wt, features, dpi=300, show_head=True):
 
     # ── Parameters (λ identical basis to Fig 3; C3 propagation medium) ─────
     K = DRAWDOWN_K_MDAY            # m/day (Betson 2002), shared with drawdown/SLR maps
-    b = DRAWDOWN_B_M            # m saturated thickness
+    b = B_C3_M                  # m saturated thickness, C3's per-cluster value (1.73.0)
 
     _sy_df   = pd.read_csv(OUT_18_WELL_SY_TABLE)   # CEH36's own Sy is read from it below
     Sy       = _c3_sy()   # D-349 A8: C3o's cluster-level wells

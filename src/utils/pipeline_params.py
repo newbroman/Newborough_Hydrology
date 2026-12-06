@@ -40,7 +40,7 @@ File location: outputs/01_data_prep/pipeline_scenario_params.csv
 """
 from __future__ import annotations
 
-__version__ = "1.27.0"  # 2026-11-30 (D-354 full run, defaults_lint): the six baci_coastal_trend_* tier trends from 25_14 under the 2010 fit (Impact -13.2172 -> 6.9602, Edge -12.0265 -> 5.3597, Forest -2.5418 -> 6.9602, Coastal -19.8152 -> -3.1861, Climate -12.2846 -> 5.0652, FarField -0.0092 -> 6.9602); mech_coastal_storm_mm -120.61 -> -128.17. Was "1.26.0"  # 2026-11-30 (D-354, defaults_lint): climate_c_mm_yr -0.30 -> 6.81, mech_coastal_5yr_mm -156.40 -> -166.20, coast_delta0_mm_yr -31.28 -> -33.24, coast_reach_L_m 902 -> 483 (the headline coastal fit from 2010). Was "1.25.0"  # 2026-11-27 (D-349 full run, defaults_lint): drawdown_lambda_m 177.3 -> 173.2 (C3o Sy from cluster-level wells, A8) and scrape_offsite_100m_vol -28.2 -> -27.9 (a sustained level, B2). Was "1.24.0"  # 2026-11-27 (D-349 A8): cluster Sy and h_disp from cluster-level wells (In_Cluster_Level; new cluster_level_sy_median(), which Script 20 reads); h_disp's mean depth over RECORD_FIT_START onward. _DEFAULTS["drawdown_lambda_m"] (177.3; about 173.2 expected) is refreshed by defaults_lint after the full run. Was "1.23.0"  # 2026-11-27 (D-348 full run, defaults_lint): drawdown_lambda_m 154.1 -> 177.3 (Script 20 takes the C3o group's Model B beta_3, 0.087) and scrape_offsite_100m_vol -26.1 -> -28.2. Was "1.22.0"  # 2026-11-27 (D-348): REQUESTED_N_CLUSTERS 5 -> 4. Was "1.21.0"  # Hollingham (2026) - 2026-11-27 (D-347 full rerun, defaults_lint): _DEFAULTS["drawdown_lambda_m"] 172.1 -> 154.1
+__version__ = "1.28.0"  # 2026-12-06 (J-55 full run, defaults_lint): drawdown_lambda_m 173.2 -> 197.5 (DRAWDOWN_B_M 5.0 -> 6.5, config 1.155.0: C3 b from NH1/NH2, T-185) and scrape_offsite_100m_vol -27.9 -> -29.7 (09d with that lambda). Was "1.27.0"  # 2026-11-30 (D-354 full run, defaults_lint): the six baci_coastal_trend_* tier trends from 25_14 under the 2010 fit (Impact -13.2172 -> 6.9602, Edge -12.0265 -> 5.3597, Forest -2.5418 -> 6.9602, Coastal -19.8152 -> -3.1861, Climate -12.2846 -> 5.0652, FarField -0.0092 -> 6.9602); mech_coastal_storm_mm -120.61 -> -128.17. Was "1.26.0"  # 2026-11-30 (D-354, defaults_lint): climate_c_mm_yr -0.30 -> 6.81, mech_coastal_5yr_mm -156.40 -> -166.20, coast_delta0_mm_yr -31.28 -> -33.24, coast_reach_L_m 902 -> 483 (the headline coastal fit from 2010). Was "1.25.0"  # 2026-11-27 (D-349 full run, defaults_lint): drawdown_lambda_m 177.3 -> 173.2 (C3o Sy from cluster-level wells, A8) and scrape_offsite_100m_vol -28.2 -> -27.9 (a sustained level, B2). Was "1.24.0"  # 2026-11-27 (D-349 A8): cluster Sy and h_disp from cluster-level wells (In_Cluster_Level; new cluster_level_sy_median(), which Script 20 reads); h_disp's mean depth over RECORD_FIT_START onward. _DEFAULTS["drawdown_lambda_m"] (177.3; about 173.2 expected) is refreshed by defaults_lint after the full run. Was "1.23.0"  # 2026-11-27 (D-348 full run, defaults_lint): drawdown_lambda_m 154.1 -> 177.3 (Script 20 takes the C3o group's Model B beta_3, 0.087) and scrape_offsite_100m_vol -26.1 -> -28.2. Was "1.22.0"  # 2026-11-27 (D-348): REQUESTED_N_CLUSTERS 5 -> 4. Was "1.21.0"  # Hollingham (2026) - 2026-11-27 (D-347 full rerun, defaults_lint): _DEFAULTS["drawdown_lambda_m"] 172.1 -> 154.1
 #   (Script 20 takes C3 Western Dune's Model B beta_3, and C3 is re-formed on 2010 onward with 13 wells) and
 #   _DEFAULTS["scrape_offsite_100m_vol"] -27.8 -> -26.1 (09d with that lambda).
 # 1.20.0  # Hollingham (2026) - 2026-11-23 (J-33, Martin: "option 2"). Adds coast_event_retreat_m
@@ -364,14 +364,14 @@ _DEFAULTS = {
     # -29.0 / 894, which is the PRE-D-046 parameter block T-18c spent a morning
     # clearing out of the Methods Supplement. Leaving the same pair here as the
     # pipeline's own fallback is how it would have come back.
-    "drawdown_lambda_m":        173.2,   # 20_report_numbers.csv (drawdown_lambda);
+    "drawdown_lambda_m":        197.5,   # 20_report_numbers.csv (drawdown_lambda);
                                          # 221.3 until Script 20 1.45.0 took β₃ per
                                          # day from config.DAYS_PER_MONTH (2026-09-26)
     "coast_delta0_mm_yr":       -33.24,  # 25_01 forest_free/linear_capped δ₀, from 2010 (D-354);
                                          # -31.28 on the whole record; -29.0 pre-D-046
     "coast_reach_L_m":          483.0,   # 25_01 forest_free/linear_capped L, from 2010 (D-354);
                                          # 902.0 on the whole record; 894.0 pre-D-046
-    "scrape_offsite_100m_vol":  -27.9,   # 09d_01 Scraping (off-site 100 m)
+    "scrape_offsite_100m_vol":  -29.7,   # 09d_01 Scraping (off-site 100 m)
                                          # mm w.e./month; was -30.3
     "clearfell_recovery_mm":    108.2,   # 10a ANCOVA_Forest_Impact_clearfell_step
                                          # ×1000 = 113.09; was 119.6 — see M31

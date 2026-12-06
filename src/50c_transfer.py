@@ -8,7 +8,7 @@ utils/reclen_common.py.
 """
 from __future__ import annotations
 
-__version__ = "1.4.0"  # 2026-12-06 (J-56, T-212; Martin 2026-11-12 "surely each cluster has a median ground level which could be applied"): E12 gains the MHW form (Model A at mean high water, FORM_MHW) on both bases - each well at its own depth to MHW (as Script 48 fits form M), each centroid at its CLUSTER floor, the median ground level of the cluster-level wells the centroid is built from less tide_mhw_m (cluster_mhw_floors()). Model A and B rows are unchanged; 50_30 gains the M rows and a datum_m column (last); basis_*_M keys, basis_mhw_floor_m_C* and basis_vs48_max_abs_nse_diff_M (the M arm against 48_04). E12b (placement) stays on A and B. Was "1.3.0"  # 2026-12-03 (J-40, D-362): plot_decision_tree_wells() - Paper M Figure 5 without clusters: own coefficients (full record, 24 months) against a nearest neighbour's (the open-dune transfer test, marked by the same tolerances, TRANSFER_R2_TOL and TRANSFER_BIAS_TOL_M); the main forest named as a set, not as C4. 50_55_decision_tree_wells.png; 50_54 is unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3, D-348 leftovers): every fit states its window; the levels come cut at RECORD_FIT_START (reclen_common 1.1.0) and E12's centroid series is cut the same way, so the reverse split scores 2010-17 and E12's shift covers the months the fit saw (N7); T-173's centroids are medians over cluster-level wells (every well still a target), its per-cluster medians over cluster-level wells and its open-dune/forest medians without edge wells (D-349 (8)). Was "1.1.0"  # 2026-11-27 (D-348): E12b placement centroids from cluster-level members (every well still placed); diagram names C3o and C3f. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
+__version__ = "1.3.0"  # 2026-12-03 (J-40, D-362): plot_decision_tree_wells() - Paper M Figure 5 without clusters: own coefficients (full record, 24 months) against a nearest neighbour's (the open-dune transfer test, marked by the same tolerances, TRANSFER_R2_TOL and TRANSFER_BIAS_TOL_M); the main forest named as a set, not as C4. 50_55_decision_tree_wells.png; 50_54 is unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3, D-348 leftovers): every fit states its window; the levels come cut at RECORD_FIT_START (reclen_common 1.1.0) and E12's centroid series is cut the same way, so the reverse split scores 2010-17 and E12's shift covers the months the fit saw (N7); T-173's centroids are medians over cluster-level wells (every well still a target), its per-cluster medians over cluster-level wells and its open-dune/forest medians without edge wells (D-349 (8)). Was "1.1.0"  # 2026-11-27 (D-348): E12b placement centroids from cluster-level members (every well still placed); diagram names C3o and C3f. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
 
 import argparse
 import importlib.util
@@ -619,11 +619,9 @@ def neighbour_transfer(lev, lev_cols, cl, master, datum_of: dict | None = None,
 BASIS_TESTS = ("ccw", "ranwell", "split")
 
 
-def _centroid_fit(ra: pd.DataFrame, c: int, cl, intercept: bool, span: str, split=None,
-                  datum: float = DRAINAGE_DATUM):
+def _centroid_fit(ra: pd.DataFrame, c: int, cl, intercept: bool, span: str, split=None):
     """The cluster centroid fitted on the same span as the per-well fit it stands in for: 'full' (the
     full record), 'window' (the last LCSC_DATA_LIMIT months), 'pre' or 'post' (either side of the split).
-    `datum` is the drainage datum the frame is built at (1.4.0, T-212: the cluster's MHW floor for form M).
     Returns (fit, centroid series)."""
     h = ra[f"C{c}"].dropna()
     h = h[h.index >= pd.Timestamp(RECORD_FIT_START)]   # 1.2.0 (D-349 (1), A3, N7): D-347's window, as the wells are cut
@@ -632,29 +630,10 @@ def _centroid_fit(ra: pd.DataFrame, c: int, cl, intercept: bool, span: str, spli
     elif span == "post":
         h = h[h.index >= split]
     if span == "window":   # 1.24.0 (D-322): the last LCSC_DATA_LIMIT calendar months, not rows
-        f = _censored_well_fit(h, cl, None, LCSC_DATA_LIMIT, intercept, datum=datum, start=RECORD_FIT_START)
+        f = _censored_well_fit(h, cl, None, LCSC_DATA_LIMIT, intercept, start=RECORD_FIT_START)
     else:
-        f = fit_frame(build_ssm_frame(h, cl, lag=HEADLINE_LAG, drainage_datum=datum), intercept)
+        f = fit_frame(build_ssm_frame(h, cl, lag=HEADLINE_LAG, drainage_datum=DRAINAGE_DATUM), intercept)
     return (f if f is not None and f["beta_3_drainage"] > 0 else None), h
-
-
-def cluster_mhw_floors(master) -> dict:
-    """1.4.0 (T-212): each cluster's mean-high-water floor for E12's form M, as a depth below ground (m): the
-    MEDIAN ground level (01_locations ground_elev_m, E16's grounds) of the cluster-level wells (D-348), the wells
-    Script 03 builds the centroid from, less 01b's tide_mhw_m. Martin, 2026-11-12: "surely each cluster has a
-    median ground level which could be applied". Empty if MHW is absent."""
-    from utils.cluster_series import in_cluster_level
-    mhw = _e16_mhw()
-    if not np.isfinite(mhw):
-        return {}
-    g = _e16_grounds()
-    m = master[in_cluster_level(master).values]
-    out = {}
-    for c, d in m.groupby(pd.to_numeric(m["Cluster"], errors="coerce")):
-        v = d["_n"].map(g).dropna()
-        if pd.notna(c) and len(v):
-            out[int(c)] = float(v.median() - mhw)
-    return out
 
 
 def basis_experiment(lev, lev_cols, cl, master, placement=None):
@@ -669,24 +648,8 @@ def basis_experiment(lev, lev_cols, cl, master, placement=None):
     all a new well would have. The hindcasts are fitted on the full modern record, so side 'all' places them
     from the first L months of record; the split-sample test places and shifts from the first L months of its
     training side ('pre' forward, 'post' in reverse), so no tested month informs the placement. Wells the
-    placement leaves out (records shorter than L) are skipped.
-
-    1.4.0 (T-212): without `placement` the MHW form (FORM_MHW) runs as a third form: Model A with each well at its
-    own depth to mean high water (mhw_depths(), as Script 48 fits form M) and each centroid at its cluster's floor
-    (cluster_mhw_floors()). A well without a ground level has no M row on either basis. E12b keeps A and B."""
+    placement leaves out (records shorter than L) are skipped."""
     ra = pd.read_csv(INT_REGIONAL_AVG, index_col=0, parse_dates=True)
-    if placement is None:
-        w_mhw, c_mhw = mhw_depths(), cluster_mhw_floors(master)
-        forms = [(f, i, None) for f, i in FORMS] + ([(FORM_MHW, False, "mhw")] if (w_mhw and c_mhw) else [])
-    else:
-        w_mhw, c_mhw = {}, {}
-        forms = [(f, i, None) for f, i in FORMS]
-
-    def datum_of(kind, k, c):
-        """The datum a form's fit is built and run at: the network datum, or (form M) the well's or cluster's floor."""
-        if kind is None:
-            return DRAINAGE_DATUM
-        return w_mhw.get(k, np.nan) if k is not None else c_mhw.get(c, np.nan)
     bases = ("well", "cluster") if placement is None else ("placed",)
     p_len, p_map = (None, {}) if placement is None else placement
 
@@ -703,11 +666,10 @@ def basis_experiment(lev, lev_cols, cl, master, placement=None):
     split = pd.Timestamp(MODEL_AB_SPLIT_DATE)
     cache = {}
 
-    def cfit(c, icpt, span, datum=DRAINAGE_DATUM):
-        k = (c, icpt, span, datum)
+    def cfit(c, icpt, span):
+        k = (c, icpt, span)
         if k not in cache:
-            cache[k] = ((None, ra[f"C{c}"].dropna()) if not np.isfinite(datum) else
-                        _centroid_fit(ra, c, cl, icpt, span, split, datum=datum))
+            cache[k] = _centroid_fit(ra, c, cl, icpt, span, split)
         return cache[k]
 
     def shift_of(h_well, h_cent):
@@ -735,24 +697,20 @@ def basis_experiment(lev, lev_cols, cl, master, placement=None):
             if c is None:
                 continue
             hw = lev[col].dropna()
-            for form, icpt, kind in forms:
-                d_well = datum_of(kind, k, None)
+            for form, icpt in FORMS:
                 for basis in bases:
-                    base = d_well if basis == "well" else datum_of(kind, None, c)
-                    if not np.isfinite(d_well):   # form M without a ground level: no row on either basis
-                        f, sh = None, np.nan
-                    elif basis == "well":
-                        f = _censored_well_fit(hw, cl, dry_bounds(col), None, icpt, datum=base, start=RECORD_FIT_START)      # 1.24.0 (D-322)
+                    if basis == "well":
+                        f = _censored_well_fit(hw, cl, dry_bounds(col), None, icpt, start=RECORD_FIT_START)      # 1.24.0 (D-322)
                         f = f if f is not None and f["beta_3_drainage"] > 0 else None
                         sh = 0.0
                     else:
-                        f, hc = cfit(c, icpt, "full", base)
+                        f, hc = cfit(c, icpt, "full")
                         sh = shift_of(shift_well(hw), hc)
                     row = {"test": "ccw", "well": k, "site_no": np.nan, "headline": np.nan, "cluster": c,
-                           "form": form, "basis": basis, "direction": "", "shift_m": sh, "datum_m": base}
+                           "form": form, "basis": basis, "direction": "", "shift_m": sh}
                     if f is not None:
                         betas = (f["beta_1_recharge"], f["beta_2_atmospheric_draw"], f["beta_3_drainage"])
-                        datum = run_datum(f, icpt, base)
+                        datum = run_datum(f, icpt)
                         h0 = equilibrium_depth(betas, p_mean, pet_mean, drainage_datum=datum)
                         pred, _s = hindcast_well(clh, betas, h0, first_month, last_month, 1.0, drainage_datum=datum)
                         pred = pred + sh
@@ -779,22 +737,18 @@ def basis_experiment(lev, lev_cols, cl, master, placement=None):
             if c is None:
                 continue
             hw = lev[col].dropna()
-            for form, icpt, kind in forms:
-                d_well = datum_of(kind, k, None)
+            for form, icpt in FORMS:
                 for basis in bases:
-                    base = d_well if basis == "well" else datum_of(kind, None, c)
-                    if not np.isfinite(d_well):   # form M without a ground level
-                        f = None
-                    elif basis == "well":
-                        f = _censored_well_fit(hw, cl, dry_bounds(col), LCSC_DATA_LIMIT, icpt, datum=base, start=RECORD_FIT_START)   # 1.24.0 (D-322)
+                    if basis == "well":
+                        f = _censored_well_fit(hw, cl, dry_bounds(col), LCSC_DATA_LIMIT, icpt, start=RECORD_FIT_START)   # 1.24.0 (D-322)
                         f = f if f is not None and f["beta_3_drainage"] > 0 else None
                     else:
-                        f, _hc = cfit(c, icpt, "window", base)
+                        f, _hc = cfit(c, icpt, "window")
                     row = {"test": "ranwell", "well": k, "site_no": int(pr.site_no), "headline": bool(pr.headline),
-                           "cluster": c, "form": form, "basis": basis, "direction": "", "shift_m": np.nan, "datum_m": base}
+                           "cluster": c, "form": form, "basis": basis, "direction": "", "shift_m": np.nan}
                     if f is not None:
                         betas = (f["beta_1_recharge"], f["beta_2_atmospheric_draw"], f["beta_3_drainage"])
-                        run_d = run_datum(f, icpt, base)
+                        run_d = run_datum(f, icpt)
                         h0 = equilibrium_depth(betas, p_mean, pet_mean, drainage_datum=run_d)
                         sim, _spin = hindcast_well(clh, betas, h0, first, last, 1.0, drainage_datum=run_d)
                         mid = (sim + sim.shift(1)) / 2
@@ -812,38 +766,31 @@ def basis_experiment(lev, lev_cols, cl, master, placement=None):
             continue
         hw = lev[col].dropna()
         pre_h, post_h = hw[hw.index < split], hw[hw.index >= split]   # D-349 (A3): hw is cut at RECORD_FIT_START (load_inputs), so the reverse test scores 2010-17
-        for form, icpt, kind in forms:
-            d_well = datum_of(kind, k, None)
+        for form, icpt in FORMS:
             for direction, tr, te, span in (("fwd", pre_h, post_h, "pre"), ("rev", post_h, pre_h, "post")):
                 c = cluster_of(k, span)
                 if c is None:
                     continue
                 for basis in bases:
-                    base = d_well if basis == "well" else datum_of(kind, None, c)
-                    if not np.isfinite(d_well):   # form M without a ground level
-                        f, sh = None, np.nan
-                    elif basis == "well":
+                    if basis == "well":
                         # The split is a forecast test, D-281 tier 2, fitted as Script 48 fits it
                         # (dry months dropped): D-322 does not reach it (1.24.0 reverted this arm).
-                        f = fit_frame(build_ssm_frame(tr, cl, lag=HEADLINE_LAG, drainage_datum=base), icpt)
+                        f = fit_frame(build_ssm_frame(tr, cl, lag=HEADLINE_LAG, drainage_datum=DRAINAGE_DATUM), icpt)
                         sh = 0.0
                     elif basis == "cluster":
-                        f, hc = cfit(c, icpt, span, base)
+                        f, hc = cfit(c, icpt, span)
                         sh = shift_of(tr, hc)
                     else:   # placed: placement and shift from the first L months of the training side alone
-                        f, hc = cfit(c, icpt, span, base)
+                        f, hc = cfit(c, icpt, span)
                         sh = shift_of(shift_well(tr), hc)
-                    res = free_run(te - sh, cl, f, icpt, base) if (f is not None and np.isfinite(sh)) else \
+                    res = free_run(te - sh, cl, f, icpt) if (f is not None and np.isfinite(sh)) else \
                         {"n_test": 0, "nse": np.nan, "rmse_m": np.nan, "bias_m": np.nan}
                     rows.append({"test": "split", "well": k, "site_no": np.nan, "headline": np.nan, "cluster": c,
                                  "form": form, "basis": basis, "direction": direction, "shift_m": sh,
                                  "n_test": res["n_test"], "nse": res["nse"], "bias_m": res["bias_m"],
-                                 "rmse_m": res["rmse_m"], "datum_m": base})
+                                 "rmse_m": res["rmse_m"]})
     tab = pd.DataFrame(rows)
-    if "datum_m" in tab.columns:   # 1.4.0: the datum column last, so the A/B columns keep their order
-        tab = tab[[c_ for c_ in tab.columns if c_ != "datum_m"] + ["datum_m"]]
     if placement is not None:
-        tab = tab.drop(columns="datum_m", errors="ignore")   # 1.4.0: E12b runs at the network datum only; 50_40 unchanged
         if len(tab):
             tab["placement_months"] = p_len
             tab["true_cluster"] = tab["well"].map(lambda w: int(md.loc[w, "Cluster"]) if w in md.index else np.nan)
@@ -853,13 +800,10 @@ def basis_experiment(lev, lev_cols, cl, master, placement=None):
         ab = pd.read_csv(OUT_48_MODEL_AB)
         ab["well"] = ab["well"].astype(str).apply(normalize_well_name)
         ab = ab.set_index("well")
-        for _fs, _key in (({"A", "B"}, "basis_vs48_max_abs_nse_diff"), ({FORM_MHW}, "basis_vs48_max_abs_nse_diff_M")):
-            s = tab[(tab.test == "split") & (tab.basis == "well") & tab.form.isin(_fs)]
-            d = [abs(x.nse - ab.loc[x.well, f"nse_{x.direction}_{x.form}"]) for x in s.itertuples()
-                 if x.well in ab.index and f"nse_{x.direction}_{x.form}" in ab.columns and np.isfinite(x.nse)
-                 and np.isfinite(ab.loc[x.well, f"nse_{x.direction}_{x.form}"])]
-            if _fs == {"A", "B"} or len(s):
-                chk[_key] = float(max(d)) if d else np.nan
+        s = tab[(tab.test == "split") & (tab.basis == "well")]
+        d = [abs(x.nse - ab.loc[x.well, f"nse_{x.direction}_{x.form}"]) for x in s.itertuples()
+             if x.well in ab.index and np.isfinite(x.nse) and np.isfinite(ab.loc[x.well, f"nse_{x.direction}_{x.form}"])]
+        chk["basis_vs48_max_abs_nse_diff"] = float(max(d)) if d else np.nan
     if len(tab) and OUT_44_METRICS.exists():
         p44 = pd.read_csv(OUT_44_METRICS)
         p44["k"] = p44["well"].astype(str).apply(normalize_well_name)
@@ -877,7 +821,7 @@ def basis_verdict(tab: pd.DataFrame) -> dict:
     'cluster better for transfer' (holds on all three and better by more than BASIS_TOL_NSE on CCW or Ranwell),
     1 'basis-robust' (holds on all three), 0 'basis matters'."""
     out = {}
-    for form in [f for f, _ in REPORT_FORMS if (tab.form == f).any()]:   # 1.4.0 (T-212): M where E12 ran it
+    for form in ("A", "B"):
         t = tab[tab.form == form]
         med = {}
         for test in BASIS_TESTS:
@@ -955,7 +899,7 @@ def placement_experiment(lev, lev_cols, cl, master, bs_tab):
     """E12b: for each length, place every well, run E12's three tests on the placed cluster, and apply E12's
     rule against the per-well rows E12 already ran (bs_tab). Returns (placements, test rows, verdicts)."""
     plc, tabs, ver = [], [], {}
-    well_rows = bs_tab[(bs_tab["basis"] == "well") & bs_tab["form"].isin([f for f, _ in FORMS])]   # 1.4.0: E12b is A and B
+    well_rows = bs_tab[bs_tab["basis"] == "well"]
     for L in PLACEMENT_LENGTHS_MONTHS:
         pmap = {}
         for side in ("all", "pre", "post"):
@@ -1020,7 +964,7 @@ def basis_report(rr, tab: pd.DataFrame, ver: dict, chk: dict) -> None:
                 rr.add(f"basis_{test}_nse_median_{basis}_{form}{sfx}", val,
                        note=f"Model {form}, {what}: median NSE on the {basis} basis, E12, D-268")
     rw = tab[(tab.test == "ranwell")]
-    for form in [f for f, _ in REPORT_FORMS if (rw.form == f).any()]:
+    for form in ("A", "B"):
         for basis in ("well", "cluster"):
             s = rw[(rw.form == form) & (rw.basis == basis)]
             rr.add(f"basis_ranwell_nse_median_all_{basis}_{form}", float(s["nse"].median()),
@@ -1029,13 +973,6 @@ def basis_report(rr, tab: pd.DataFrame, ver: dict, chk: dict) -> None:
                    note=f"Model {form}, Ranwell 1951-53, all pairings: median model/observed seasonal range on the {basis} basis, E12, D-268")
     for k, v in chk.items():
         rr.add(k, v, note="E12 identity: the per-well arm against the published script (D-268)")
-    if "datum_m" in tab.columns:   # 1.4.0 (T-212): the cluster floors form M's centroids ran at
-        _fl = tab[(tab.form == FORM_MHW) & (tab.basis == "cluster")].groupby("cluster")["datum_m"].first()
-        for c, v in _fl.items():
-            if pd.notna(c) and np.isfinite(v):
-                rr.add(f"basis_mhw_floor_m_C{int(c)}", float(v), unit="m",
-                       note="E12 form M, cluster basis: depth below ground to mean high water at the cluster's median "
-                            "ground level (cluster-level wells, less tide_mhw_m), T-212")
 
 
 def plot_decision_tree() -> None:

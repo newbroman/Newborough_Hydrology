@@ -37,13 +37,6 @@ paper2,figure,6,"Forest-management and climate scenario responses by cluster,"
 paper2,figure,7,The reach of the existing plantation (illustrative). Forest-
 paper2,figure,8,Modelled steady-state drawdown field around the 2015 CEH36 s
 paper2,table,1,Three-counterfactual ANCOVA-BACI clearfell-step estimates (m
-paperC,figure,1,The shore-normal transects and the digitized coastlines of 2
-paperC,figure,2,(a) The early excess of each well (its 2006–08 residual agai
-paperC,figure,3,"Onshore gale days, surges and wave heights per winter at Val"
-paperC,figure,4,The spring coast-to-inland head difference (CEH22 minus NW4)
-paperC,table,1,"The fall, 2005–08 to 2010–13, by distance from the shore, in"
-paperC,table,2,The fall measured on other comparison windows (m; positive =
-paperC,table,3,The decline by distance from the shore from 2010 (balanced a
 paperM,figure,1,Per-well coefficients of Pastas’s exponential-response model
 paperM,figure,2,One month of the warren hindcast (December 2000). The open-d
 paperM,figure,3,The per-well hindcast of 1989–96. Each well free-runs from 1
@@ -55,3 +48,9 @@ paperM,table,1,Free-running skill of the traditional linear model (TLM) and
 paperM,table,2,"The drainage share of the mean loss, three ways (%): the med"
 paperM,table,3,The fitted-floor and fixed-floor models on every test in thi
 paperM,table,4,"The procedure applied at Newborough, by well set (Section 3)"
+paperC,figure,1,"The wells, the pine plantation, the 1998 and 2017 fellings, "
+paperC,figure,2,(a) Each well’s drainage coefficient β₃ before the fall (200
+paperC,figure,3,The 2009–10 fall by distance from the shore: (a) the mean sp
+paperC,figure,4,(a) Where a source would explain the timing of the drop: the
+paperC,figure,5,(a) Recharge per unit of rain after the fall over before it 
+paperC,figure,6,The trend in the water table from 2010 by distance from the 

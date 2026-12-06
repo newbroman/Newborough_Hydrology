@@ -17,13 +17,19 @@ HOW
   (tested 2026-10-01); pandoc drops the use's text, so refresh_mirrors unwraps fields before converting.
 
   tools/number_fields.csv is the ONE register shared by every document:
-      field, source_csv, key, scale, abs, dp, plus, minus, thousands, note, date
+      field, source_csv, key, scale, abs, dp, plus, minus, thousands, note, date, below
   `key` is the label cite_check.collect_values() gives the row (Parameter, qualified by its Well/Era
   cells where the Parameter repeats). A value is rendered as
       x = value * scale (then |x| if abs); fixed to dp places; thousands separator if set;
       a NEGATIVE dp rounds to tens, hundreds, ... and prints no decimals ("about 900 m": dp = -2);
       a leading `minus` character when negative after rounding, `+` when positive and plus=1.
   Rounding is a rendering decision (CLAUDE.md); the register says how, once, for every document.
+
+  A THRESHOLD (1.8.0, J-51): `below` holds a number written as the text quotes it ("0.001"). When it is set and
+  |x| (after scale and abs) is below it, the field renders "< " followed by that threshold at dp places
+  ("< 0.001"), so a sentence reading "p < 0.001" carries the p as a field and stays true, or is caught by
+  --check, if the value ever rises past the threshold. At or above it the field renders as any other number.
+  An empty `below` changes nothing, which is every row registered before 1.8.0.
 
   A DATE field (1.3.0, J-31) has a format in `date` and leaves the number columns empty. Its source is a
   report-numbers row whose Value is an ISO date — YYYY, YYYY-MM or YYYY-MM-DD — keyed exactly as
@@ -48,7 +54,9 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.7.0"  # 2026-12-02 (J-38; Martin, relayed by the coordinator: "yes"): --write --leave-novalue writes every
+__version__ = "1.8.0"  # 2026-12-06 (J-51; Martin 2026-12-05 23:38, review-2026-12-05-j51-p-threshold: "1. Add the 'below'
+#   threshold to the field tooling; keep the wording as approved"): a `below` column; render() writes "< 0.001" when
+#   |x| < below. Rows with `below` empty render exactly as 1.7.0 (selftest pins it). Was "1.7.0"  # 2026-12-02 (J-38; Martin, relayed by the coordinator: "yes"): --write --leave-novalue writes every
 #   field that renders and leaves a no-value field exactly as it stands (still a fault under --check), so a document is no
 #   longer held back whole by a sentence whose analysis has gone (D-354, D-348) while its other numbers are stale (D-358:
 #   the drifts first, the four-cluster prose after). Unregistered, undeclared and case-twin still refuse. Was "1.6.0"  # 2026-11-29 (numbers pass): dates() also reads the ISO date constants of cite_check.CONSTANT_SOURCES (NAME = "YYYY-MM-DD"), keyed (module, NAME). Was "1.5.0"  # 2026-11-29: a case-twin pair of declarations in one document is a fault (LibreOffice reads field names case-insensitively). Was "1.4.0"  # Hollingham (2026) — 2026-11-24 (T-204, D-327): declares its inputs (tools/gate_inputs.py);
@@ -79,7 +87,7 @@ sys.path.insert(0, str(REPO / "tools"))
 from gate_inputs import declare_inputs  # noqa: E402  (T-204, D-327)
 
 REGISTER = REPO / "tools" / "number_fields.csv"
-COLUMNS = ["field", "source_csv", "key", "scale", "abs", "dp", "plus", "minus", "thousands", "note", "date"]
+COLUMNS = ["field", "source_csv", "key", "scale", "abs", "dp", "plus", "minus", "thousands", "note", "date", "below"]
 
 DECL_RE = re.compile(r'<text:user-field-decl\b[^>]*?text:name="([^"]+)"[^>]*?/>')
 DECL_VAL_RE = re.compile(r'office:string-value="([^"]*)"')
@@ -125,6 +133,9 @@ def render(v: float, row: dict) -> str:
     if str(row.get("abs") or "") in ("1", "True", "true"):
         x = abs(x)
     dp = int(row.get("dp") or 0)
+    below = str(row.get("below") or "").strip()
+    if below and abs(x) < float(below):          # 1.8.0 (J-51): a threshold rendering, "< 0.001"
+        return "< " + f"{float(below):.{max(dp, 0)}f}"
     if dp < 0:                                   # 1.1.0: round to 10**-dp, print as a whole number
         x = float(round(x, dp))
     fdp = max(dp, 0)
@@ -236,7 +247,11 @@ def selftest() -> int:
            (902.0, dict(dp="-2"), "900"), (0.4512, dict(scale="100", dp="0"), "45"), (-0.25, dict(dp="2", abs="1"), "0.25"),
            (0.18, dict(dp="2", plus="1"), "+0.18"), (-0.18, dict(dp="2", minus="-"), "-0.18"),
            (12345.6, dict(dp="0", thousands=","), "12,346"), (0.0, dict(dp="2", plus="1"), "0.00"),
-           (0.004, dict(dp="2"), "0.00"), (-0.004, dict(dp="2"), "0.00")]
+           (0.004, dict(dp="2"), "0.00"), (-0.004, dict(dp="2"), "0.00"),
+           # 1.8.0: the threshold - below it, at it, above it, empty, and after a scale
+           (1.6454e-05, dict(dp="3", below="0.001"), "< 0.001"), (0.001, dict(dp="3", below="0.001"), "0.001"),
+           (0.1233, dict(dp="2", below="0.001"), "0.12"), (1.6454e-05, dict(dp="3", below=""), "0.000"),
+           (0.00004, dict(dp="1", scale="100", below="0.1"), "< 0.1")]
     dat = [("2018-01-01", "%B %Y", "January 2018"), ("2026-02-01", "%B %Y", "February 2026"),
            ("2026-02", "%b %Y", "Feb 2026"), ("1989-03-01", "%Y", "1989"), ("1996-12-01", "%y", "96"),
            ("1951", "%Y", "1951"), ("2017-12-31", "%d/%m/%Y", "31/12/2017"), ("2005-03", "%Y-%m", "2005-03"),

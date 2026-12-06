@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/academic_summaries/academic_Summary_v1_48.odt — do not edit. source-sha256=d1646ab1e23d9ef4 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/academic_summaries/academic_Summary_v1_49.odt — do not edit. source-sha256=5a909b7fcfe6515d pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Newborough Warren Groundwater Study
@@ -60,7 +60,7 @@ CEH18/CEH21 (October 2023): Both showed limited responses that did not survive c
 
 Clearfell BACI --- December 2017 (4.2 ha)
 
-Five-tier ANCOVA-BACI design: 17 wells, three independent control definitions (Forest, Climate, Combined). Headline result (Forest control, WMC3 impact well): after felling the well rose +0.128 m over October--March (p = 0.048, CI \[0.001, 0.254\]) and not at all over June--September; the annual-mean clearfell step, +0.108 m, is not significant on its own once autocorrelation is allowed for (p = 0.10, CI \[−0.021, 0.237\]; autocorrelation-robust (Newey--West) errors throughout). Forest Edge: +0.031 m (p = 0.50), not significant. Synthetic extension (10h, WMC3 + FE2 centroid): +0.094 m (p = 0.12). Summer-only ANCOVA (Jun--Sep subset): −0.001 m (p = 0.99) --- not significant. The step is not stationary: +152 mm to December 2020 and +39 mm thereafter, with the compartment held clear by grazing (Script 10a). The summer non-result is robust across all control definitions.
+Five-tier ANCOVA-BACI design: 17 wells, three independent control definitions (Forest, Climate, Combined). Headline result (Forest control, WMC3 impact well): after felling the well rose +0.128 m over October--March (p = 0.048, CI \[0.001, 0.254\]) and not at all over June--September; the annual-mean clearfell step, +0.108 m, is not significant on its own once autocorrelation is allowed for (p = 0.10, CI \[−0.021, 0.237\]; autocorrelation-robust (Newey--West) errors throughout). Forest Edge: +0.031 m (p = 0.50), not significant. Synthetic extension (10h, WMC3 + FE2 centroid): +0.094 m (p = 0.12). Summer-only ANCOVA (Jun--Sep subset): −0.001 m (p = 0.99) --- not significant. The step is not stationary: +120 mm to December 2020 (p \< 0.001) and none detectable thereafter (−36 mm, p = 0.12), with the compartment held clear by grazing (Script 10a). The summer non-result is robust across all control definitions.
 
 The felled well itself shows no rise in recharge sensitivity after felling (β₁ 0.98 of its pre-felling value, net of the climate controls) and a fall in atmospheric draw 4.8% beyond the climate controls, with no loss of the canopy\'s summer shielding (draw in the canopy-on months −1.7% net). The step sits in the mean monthly level, not the summer level. A network-mean decline in recharge sensitivity (β₁ −4.6% across the 17 BACI wells) is a candidate mechanism for summer minimum deterioration, but the unfelled Climate Control tier shows almost none of it (−0.3%), so its independence of management is not established.
 
@@ -115,7 +115,7 @@ Conclusions
 
 > • Dune scraping at well-chosen inland sites is the most effective available direct intervention but does not address the underlying drivers. Benefits erode against the background climate trend.
 
-> • After clearfell the felled well rose in winter (+128 mm over October--March, p = 0.048) but not in summer, the annual-mean step (+108 mm) is not significant on its own once autocorrelation is allowed for, and there is no detectable summer minimum improvement, the step is front-loaded (+152 mm to December 2020, +39 mm thereafter) and the felled well shows a fall in draw with no rise in recharge (D-239).
+> • After clearfell the felled well rose in winter (+128 mm over October--March, p = 0.048) but not in summer, the annual-mean step (+108 mm) is not significant on its own once autocorrelation is allowed for, and there is no detectable summer minimum improvement, the step is confined to the years to December 2020 (+120 mm; −36 mm thereafter, p = 0.12, not detectable) and the felled well shows a fall in draw with no rise in recharge (D-239).
 
 > • A network-wide decline in recharge sensitivity is a candidate mechanism for summer minimum deterioration; its independence of management is not established.
 

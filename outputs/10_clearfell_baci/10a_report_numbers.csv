@@ -283,8 +283,12 @@ Drift_term_cost_impact_step,Impact,Post_felling,0.09176365049970422,m,"all5 free
 Canopy_n_controls_in_block,Forest,,2.0,wells,"forest controls inside a 1998 replant block (CEH32, CEH33)"
 Canopy_era_Impact_early_step,WMC3-Forest5,2017-12..2020-12,0.12034387223287554,m,+120.3 mm (early era)
 Canopy_era_Impact_late_step,WMC3-Forest5,2021-01..2026-02,-0.03647942203435845,m,-36.5 mm (late era)
+Canopy_era_Impact_early_step_p,WMC3-Forest5,2017-12..2020-12,1.6454350450973795e-05,,"p=<0.001 (early era step, fixed_s25, OLS; 10a_13)"
+Canopy_era_Impact_late_step_p,WMC3-Forest5,2021-01..2026-02,0.12332424111227107,,"p=0.1233 (late era step, fixed_s25, OLS; 10a_13)"
 Canopy_era_Edge_early_step,Edge-Forest5,2017-12..2020-12,0.04310661065279146,m,+43.1 mm (early era)
 Canopy_era_Edge_late_step,Edge-Forest5,2021-01..2026-02,-0.061991046017140124,m,-62.0 mm (late era)
+Canopy_era_Edge_early_step_p,Edge-Forest5,2017-12..2020-12,0.02566621790856443,,"p=0.0257 (early era step, fixed_s25, OLS; 10a_13)"
+Canopy_era_Edge_late_step_p,Edge-Forest5,2021-01..2026-02,0.0004425721538734338,,"p=<0.001 (late era step, fixed_s25, OLS; 10a_13)"
 Pre_felling_baseline_years,WMC3,Impact,8.41889117043121,years,first valid monitoring month (2009-06) to last valid month before CLEARFELL_DATE (2017-11)
 Pre_felling_baseline_years_min,WMC3,Impact,8.41889117043121,years,minimum across the Impact tier (WMC3)
 Pre_felling_baseline_years_max,WMC3,Impact,8.41889117043121,years,maximum across the Impact tier (WMC3)

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_2/Paper2_plain_v1_11.odt — do not edit. source-sha256=9a24b3e14bcc89e5 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_2/Paper2_plain_v1_11.odt — do not edit. source-sha256=0e6d0127047ee4d9 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 What felling and scraping did to the water table: a plain-language guide to the dune-restoration paper
@@ -97,7 +97,7 @@ Recharge sensitivity declined at almost all wells, felled and unfelled forest al
 
 ## []{#anchor-1}What a proper trial would need
 
-The paper does not stop at saying the felling could not be judged. It sets out what a felling trial at a site like this would need, with a table that lets a researcher choose the size of change they want to detect and read off the design. Three things matter. The number of felled blocks and the length of the record decide how small a change can be detected; putting more wells inside one block hardly helps, because those wells and their shared comparison wells rise and fall together. More comparison wells, independent of one another, would help. The size of each block decides how much of the felling's effect stays in it: a block of about 55 ha keeps most of it, where the 2017 block kept about a quarter. On this record, detecting a change of 0.10 m would take about six such blocks and a five-year baseline. The 2017 felling, one 4.2 ha block with no clean baseline, could only have detected a change of about a quarter of a metre at its well.
+The paper does not stop at saying the felling could not be judged. It sets out what a felling trial at a site like this would need, with a table that lets a researcher choose the size of change they want to detect and read off the design. Three things matter. The number of felled blocks and the length of the record decide how small a change can be detected; putting more wells inside one block hardly helps, because those wells and their shared comparison wells rise and fall together. More comparison wells, independent of one another, would help. The size of each block decides how much of the felling's effect stays in it: a block of about 71 ha keeps most of it, where the 2017 block kept about a quarter. On this record, detecting a change of 0.10 m would take about six such blocks and a five-year baseline. The 2017 felling, one 4.2 ha block with no clean baseline, could only have detected a change of about a quarter of a metre at its well.
 
 # []{#anchor-1}5. What scraping did
 
@@ -149,7 +149,7 @@ The paper describes the forest as both a **sink** and a **shield**. As a sink, i
 
 Neither role showed at the felled well as expected. Had the canopy been mainly a sink, recharge sensitivity should have risen after felling; it did not. Had it been mainly a shield, the bare ground should have dried faster; allowing for the controls the draw rose over the year, but not in the summer months when a shield would matter most.
 
-One reading fits the record: felling did return rain to the ground, but the gain spread out into the surrounding forest, because a block of about 115 m radius is narrower than the forest's reach of about 170 m. The felled well's winter rise is about a fifth of what returning all the caught rain would give, which is about the share a block that size should keep. The record rules out a full local gain, but is consistent with one that has dispersed.
+One reading fits the record: felling did return rain to the ground, but the gain spread out into the surrounding forest, because a block of about 115 m radius is narrower than the forest's reach of about 200 m. The felled well's winter rise is about a fifth of what returning all the caught rain would give, which is about the share a block that size should keep. The record rules out a full local gain, but is consistent with one that has dispersed.
 
 At the unfelled pine wells the draw rose over the same years, consistent either with the canopy maturing or with a by-product of fitting; the paper does not read it as a measured change in forest water use.
 
@@ -159,7 +159,7 @@ One well, NW10, sits in broadleaf woodland planted after a 1993 clearance. It re
 
 ## []{#anchor-1}How far does the forest's effect reach?
 
-Not to the eastern slacks. The drainage carries any change in the forest zone south-west towards Caernarfon Bay, not east. The modelled drawdown of the existing plantation fades over about 170 m; it reaches the lake-edge wells nearest the forest at 3--58 mm and the eastern wells furthest from it at 2 mm or less. This is a modelled illustration, not a measured drawdown; the felling record agrees, finding no response outside the forest zone.
+Not to the eastern slacks. The drainage carries any change in the forest zone south-west towards Caernarfon Bay, not east. The modelled drawdown of the existing plantation fades over about 200 m; it reaches the lake-edge wells nearest the forest at 5--66 mm and the eastern wells furthest from it at 2 mm or less. This is a modelled illustration, not a measured drawdown; the felling record agrees, finding no response outside the forest zone.
 
 At the Lake Edge and Dune clusters, where the stakes are highest, the summer lows follow the site-wide climate signal, with no detectable influence from the forest.
 
@@ -173,7 +173,7 @@ The second is a decline across the whole warren that the coast does not explain.
 
 ## []{#anchor-1}The ordering
 
-Set against the coastal term, the modelled net loss from scraping is about 33% and the clearfell gain at most about 9%. Both interventions are small beside a background they cannot stop. The summer drought trajectory is approaching the wet-slack and dry-slack levels within the next one to two decades. The paper therefore frames the task at Newborough as adapting to an increasingly seasonal climate, keeping slacks able to flood, rather than restoring them to a former state.
+Set against the coastal term, the modelled net loss from scraping is about 40% and the clearfell gain at most about 11%. Both interventions are small beside a background they cannot stop. The summer drought trajectory is approaching the wet-slack and dry-slack levels within the next one to two decades. The paper therefore frames the task at Newborough as adapting to an increasingly seasonal climate, keeping slacks able to flood, rather than restoring them to a former state.
 
 # []{#anchor-1}9. What the study cannot tell
 

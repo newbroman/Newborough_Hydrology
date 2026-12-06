@@ -18,7 +18,8 @@ Everything else is listed with its reason and left as it is.
 
 --bindings FILE (1.1.0) takes the numbers from FILE instead of the citation index: one row per number
 with quoted, before, after (plain text either side; after may be empty), source_csv, key, and
-optionally the rendering (scale, abs, dp, plus, minus, thousands; dp may be negative, field_sync 1.1.0)
+optionally the rendering (scale, abs, dp, plus, minus, thousands, below; dp may be negative, field_sync 1.1.0; below is
+field_sync 1.8.0's threshold, rendering "< 0.001" under it)
 and a field name. The emit-first pass (spec NRG_spec_emit_first_report9_2026-10-09) binds each number
 to the key a script emits for it; the same guards apply, and a given rendering must reproduce the
 quoted text exactly.
@@ -35,7 +36,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.6.0"  # 2026-11-30 (Martin: "add the audit to field_convert, so a wrong key is refused at binding time"). Before a
+__version__ = "1.7.0"  # 2026-12-06 (J-51; Martin 2026-12-05 23:38: "Add the 'below' threshold to the field tooling"): a binding row may carry `below` (field_sync 1.8.0), read with the other rendering columns, compared on re-registration and tagged in the field name (_below0p001). Was "1.6.0"  # 2026-11-30 (Martin: "add the audit to field_convert, so a wrong key is refused at binding time"). Before a
 #   conversion replaces the document, the candidate result is read by tools/field_meaning_audit.py and every field THIS
 #   run creates is judged in its sentence (section scope, subject/quantity anchors, the paragraph's other fields, scale
 #   and p-value form). A flagged field refuses the whole run - nothing written, nothing registered - and the refusal
@@ -156,6 +157,8 @@ def field_name(key: str, spec: dict) -> str:
         tag += "_hy"
     if spec["thousands"]:
         tag += "_th"
+    if (spec.get("below") or "").strip():         # 1.7.0 (J-51): field_sync 1.8.0's threshold, "< 0.001"
+        tag += "_below" + spec["below"].strip().replace(".", "p")
     return base + tag
 
 
@@ -302,7 +305,7 @@ def main() -> int:
             v = vals.get((r["source_csv"], r["key"]))
         if v is None:
             skipped.append((r, "value no longer committed")); continue
-        given = {k: (r.get(k) or "") for k in ("scale", "abs", "dp", "plus", "minus", "thousands")}
+        given = {k: (r.get(k) or "") for k in ("scale", "abs", "dp", "plus", "minus", "thousands", "below")}
         if fmt:
             pass
         elif given["dp"] != "":
@@ -366,7 +369,7 @@ def main() -> int:
         if (r.get("meaning_ok") or "").strip():          # 1.6.0: a flag the binder has read and overruled, with why
             ok_why[name] = r["meaning_ok"].strip()
             row["note"] = f"{origin}; meaning_ok: {ok_why[name]}"
-        if name in reg and any((reg[name].get(k) or "") != (row.get(k) or "") for k in ("source_csv", "key", "scale", "abs", "dp", "plus", "minus", "thousands", "date")):
+        if name in reg and any((reg[name].get(k) or "") != (row.get(k) or "") for k in ("source_csv", "key", "scale", "abs", "dp", "plus", "minus", "thousands", "date", "below")):
             skipped.append((r, f"field {name} already registered with a different spec")); continue
         if name in reg and reg[name].get("note"):    # 1.4.0: a registered field keeps its provenance note
             row["note"] = reg[name]["note"]

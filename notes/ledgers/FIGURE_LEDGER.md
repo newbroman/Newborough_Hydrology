@@ -35,7 +35,7 @@
 | 12 | 4.2.4 | Distribution of event-level apparent storage coefficient (Sₐ) from mon | `outputs/17_wtf_specific_yield/17_wtf_03_event_boxplot.png` | yes |
 | 13 | 4.2.4 | Interpolated WTF Sₐ surface for the combined reference and extended ne | `outputs/18_wtf_spatial/18_wtf_04_sy_contour_extended.png` | yes |
 | 14 | 4.3 | Pearson affinity analysis of selected reference and extended network w | `outputs/06_pearson_extended/06_pear_01_affinity_chart_extended.png` | yes |
-| 15 | 4.3 | Spatial distribution of the five primary hydrogeological clusters chec | `outputs/05_pearson_affinity/05_pear_01_spatial_confidence_map.png` | yes |
+| 15 | 4.3 | Spatial distribution of the four hydrogeological clusters checked by P | `outputs/05_pearson_affinity/05_pear_01_spatial_confidence_map.png` | yes |
 | 16 | 4.3 | Filling gaps from cluster-mates. (a) The error in the held-out spring  | `outputs/51_cluster_gap_fill/51_07_cluster_gap_fill.png` | yes |
 | 17 | 4.4 | Dual-model performance comparison at Lake Edge well CEH6. Upper panel: | `outputs/08_model_benchmarking/08_lcsc_01_ceh6_showdown.png` | yes |
 | 18 | 4.4 | SSM gain over TLM across the 64 benchmark wells. Iterative R² improvem | `outputs/08_model_benchmarking/08_lcsc_02_r2_improvement_map.png` | yes |
@@ -48,8 +48,8 @@
 | 25 | 4.5.4 | Paired BACI summer minimum analysis: CEH36 (scraped) vs CEH4 (control) | `outputs/09_scraping_intervention/09c_04_summer_minima_paired.png` | yes |
 | 26 | 4.5.4 | Climate-corrected anomaly trajectory at CEH36 (scraped) vs CEH4 (contr | `outputs/09_scraping_intervention/09b_03_ceh36_equilibration.jpg` | yes |
 | 27 | 4.5.5 | Climate-corrected spatial step-change map for the scraping era (April  | `outputs/10_clearfell_baci/10b_spatial_scrape_corrected.png` | yes |
-| 28 | 4.5.6 | Scenario comparison at CEH36 (scraped site) — annual-mean forcing. Equ | `outputs/09_scraping_intervention/09d_01_scenario_comparison.jpg` | yes |
-| 29 | 4.5.6 | Scenario comparison at CEH36 (scraped site) — summer (July–September)  | `outputs/09_scraping_intervention/09d_02_summer_scenario_comparison.png` | yes |
+| 28 | 4.5.6 | Scenario comparison at CEH36 (scraped site) — annual-mean forcing. Sus | `outputs/09_scraping_intervention/09d_01_scenario_comparison.jpg` | yes |
+| 29 | 4.5.6 | Scenario comparison at CEH36 (scraped site) — summer (June–September)  | `outputs/09_scraping_intervention/09d_02_summer_scenario_comparison.png` | yes |
 | 30 | 4.6.2 | Climate sensitivity: cumulative water balance (CWB) vs BACI displaceme | `outputs/10_clearfell_baci/10a_06_climate_sensitivity.png` | yes |
 | 31 | 4.6.3 | WMC3 (Impact well) and the forest-control mean across the three interv | `outputs/10_clearfell_baci/10m_02_wmc3_baci_dual.png` | yes |
 | 32 | 4.6.3 | Forest control BACI timeseries and CUSUM for the Impact tier (WMC3). U | `outputs/10_clearfell_baci/10a_07_cusum_impact.png` | yes |
@@ -112,4 +112,4 @@
 | 84 | 5.8.2 | Three drivers of water-table change and the undisturbed state — schema | `outputs/09_scraping_intervention/09g_mechanism_grid.png` | yes |
 | 85 | 5.9 | Per-well achievability categorization against the P_flood rainfall mul | `outputs/11b_spatial_thresholds/11c_pflood_achievability.png` | yes |
 
-*Generated 2026-12-06 by `tools/build_figure_ledger.py` v2.4.0.*
+*Generated 2026-12-07 by `tools/build_figure_ledger.py` v2.4.0.*

@@ -13,7 +13,7 @@ number,document,title
 12,report9.odt,Distribution of event-level apparent storage coefficient (Sₐ) from monthly rising-limb eve
 13,report9.odt,"Interpolated WTF Sₐ surface for the combined reference and extended networks, Newborough W"
 14,report9.odt,"Pearson affinity analysis of selected reference and extended network wells, showing the co"
-15,report9.odt,a: Spatial distribution of the five primary hydrogeological clusters checked by Pearson af
+15,report9.odt,a: Spatial distribution of the four hydrogeological clusters checked by Pearson affinity a
 16,report9.odt,Filling gaps from cluster-mates. (a) The error in the held-out spring level (MSL) for each
 17,report9.odt,Dual-model performance comparison at Lake Edge well CEH6. Upper panel: one-step diagnostic
 18,report9.odt,a: SSM gain over TLM across the 64 benchmark wells. Iterative R² improvement — largest gai
@@ -26,8 +26,8 @@ number,document,title
 25,report9.odt,Paired BACI summer minimum analysis: CEH36 (scraped) vs CEH4 (control). (a) Annual summer 
 26,report9.odt,"Climate-corrected anomaly trajectory at CEH36 (scraped) vs CEH4 (control), showing the div"
 27,report9.odt,Climate-corrected spatial step-change map for the scraping era (April 2015 – November 2017
-28,report9.odt,Scenario comparison at CEH36 (scraped site) — annual-mean forcing. Equilibrium volumetric 
-29,report9.odt,Scenario comparison at CEH36 (scraped site) — summer (July–September) forcing. As Figure 2
+28,report9.odt,Scenario comparison at CEH36 (scraped site) — annual-mean forcing. Sustained change in sto
+29,report9.odt,Scenario comparison at CEH36 (scraped site) — summer (June–September) forcing. As Figure 2
 30,report9.odt,Climate sensitivity: cumulative water balance (CWB) vs BACI displacement against the Fores
 31,report9.odt,"WMC3 (Impact well) and the forest-control mean across the three interventions, in water-ta"
 32,report9.odt,Forest control BACI timeseries and CUSUM for the Impact tier (WMC3). Upper panel: monthly 
@@ -42,7 +42,7 @@ number,document,title
 41,report9.odt,Spatial distribution of mean annual summer minimum (August–September) water table depth be
 42,report9.odt,Spatial distribution of P_flood — the minimum cumulative winter rainfall (mm) required to 
 43,report9.odt,Spatial distribution of mean annual winter maximum water table depth below ground across t
-44,report9.odt,Winter flooding frequency across the full dipwell network (66 reference wells and 22 exten
+44,report9.odt,Winter flooding frequency across the full dipwell network (66 reference wells and 18 exten
 45,report9.odt,"Cluster five-year mean spring water level (MSL5), window-ends 2014–2025, for the five grou"
 46,report9.odt,"Spatial pattern of the latest available 5-year mean spring water level (MSL5) per well, in"
 47,report9.odt,Climate trajectory by cluster for Newborough Warren. Panel (a): observed annual summer min

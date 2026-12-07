@@ -11,7 +11,7 @@ Intermediate files (read by downstream scripts) live in OUT_DIR root.
 Final outputs (figures, tables, reports) live in per-script subfolders.
 """
 
-__version__ = "2.19.0"  # 2026-12-04 (J-16 Q4a): OUT_11B_SUMMER_BANDS_BY_GROUP. Additive. Was "2.18.0"  # 2026-12-03 (J-42): OUT_25_DISTANCE_BANDS_FIG (25_35). Additive. Was "2.17.0"  # 2026-12-03 (J-40, D-362): OUT_16_REC_PER_WELL (16_water_bal_rec_per_well.csv), OUT_51_FIG_NEAREST (51_10), OUT_48_WELLSETS (48_06), OUT_08_WELLSET_NSE, OUT_50_DECISION_FIG_WELLS (50_55), OUT_55_LAW_FIG_LC (55_19), OUT_55_ET_VS_PET_FIG_LC (55_20). Additive. Was "2.16.0"  # 2026-12-02 (J-36): DIR_56 and the Script 56 outputs. Additive. Was "2.15.0"  # 2026-11-30: OUT_25_RECHARGE_SHIFT (25_33) and OUT_25_RECHARGE_FIG (25_34). Additive. Was "2.14.0"  # 2026-11-30: OUT_55_FALL_PER_WELL (55_17) and OUT_55_FALL_FIG (55_18), Script 55 Stage L. Additive. Was "2.13.0"  # 2026-11-30: OUT_25_REF_CHECK (25_30), OUT_25_SOURCE_MODELS/_GRID/_WELLS (25_31) and OUT_25_SOURCE_FIG (25_32). Additive. Was "2.12.0"  # 2026-11-30: OUT_25_FALL_WINDOWS (25_29). Additive. Was "2.11.0"  # 2026-11-30: OUT_25_DISTANCE_BANDS_SPRING (25_17c). Additive. Was "2.10.0"  # 2026-11-30: OUT_25_FALL_* (Script 25, the 2009 fall decomposed), OUT_38_CEH21_22, OUT_40_SEA_LEVEL, OUT_40_STORM_EXCESS, OUT_09E_BASELINE, OUT_09C_BASELINE. Additive. Was "2.9.0"  # 2026-11-28: OUT_26D_TABLE (Paper 1 Table 7). Was "2.8.0"  # 2026-11-27 (D-347 (4) Note): DIR_26D and the OUT_26D_* outputs of Script 26d (spring level against summer minimum). Additive. Was "2.7.0"  # Hollingham (2026) - 2026-11-26. OUT_07_COEFF_CLUSTER_TEST (Script 07 1.10.0, D-347). Additive.
+__version__ = "2.20.0"  # 2026-12-07 (J-58, T-181): DATA_DEM_WIDE_10M_TILES, OUT_01B_LIDAR_VS_DGPS. Additive. Was "2.19.0"  # 2026-12-04 (J-16 Q4a): OUT_11B_SUMMER_BANDS_BY_GROUP. Additive. Was "2.18.0"  # 2026-12-03 (J-42): OUT_25_DISTANCE_BANDS_FIG (25_35). Additive. Was "2.17.0"  # 2026-12-03 (J-40, D-362): OUT_16_REC_PER_WELL (16_water_bal_rec_per_well.csv), OUT_51_FIG_NEAREST (51_10), OUT_48_WELLSETS (48_06), OUT_08_WELLSET_NSE, OUT_50_DECISION_FIG_WELLS (50_55), OUT_55_LAW_FIG_LC (55_19), OUT_55_ET_VS_PET_FIG_LC (55_20). Additive. Was "2.16.0"  # 2026-12-02 (J-36): DIR_56 and the Script 56 outputs. Additive. Was "2.15.0"  # 2026-11-30: OUT_25_RECHARGE_SHIFT (25_33) and OUT_25_RECHARGE_FIG (25_34). Additive. Was "2.14.0"  # 2026-11-30: OUT_55_FALL_PER_WELL (55_17) and OUT_55_FALL_FIG (55_18), Script 55 Stage L. Additive. Was "2.13.0"  # 2026-11-30: OUT_25_REF_CHECK (25_30), OUT_25_SOURCE_MODELS/_GRID/_WELLS (25_31) and OUT_25_SOURCE_FIG (25_32). Additive. Was "2.12.0"  # 2026-11-30: OUT_25_FALL_WINDOWS (25_29). Additive. Was "2.11.0"  # 2026-11-30: OUT_25_DISTANCE_BANDS_SPRING (25_17c). Additive. Was "2.10.0"  # 2026-11-30: OUT_25_FALL_* (Script 25, the 2009 fall decomposed), OUT_38_CEH21_22, OUT_40_SEA_LEVEL, OUT_40_STORM_EXCESS, OUT_09E_BASELINE, OUT_09C_BASELINE. Additive. Was "2.9.0"  # 2026-11-28: OUT_26D_TABLE (Paper 1 Table 7). Was "2.8.0"  # 2026-11-27 (D-347 (4) Note): DIR_26D and the OUT_26D_* outputs of Script 26d (spring level against summer minimum). Additive. Was "2.7.0"  # Hollingham (2026) - 2026-11-26. OUT_07_COEFF_CLUSTER_TEST (Script 07 1.10.0, D-347). Additive.
 # 2.6.0  # Hollingham (2026) - 2026-11-26. OUT_10A_CTRL_STEP_2014 (Script 10a 1.28.0). Additive.
 # 2.5.0  # Hollingham (2026) - 2026-11-25 (latest). DATA_TIDES_BARMOUTH and DATA_WAVES_ERA5 (Script 40
 #   1.11.0). Additive.
@@ -417,6 +417,7 @@ DATA_ELLENBERG_EXT  = DATA_DIR / "Ecohydrology_dataset.xlsx"
 # Geographic inputs — all resolved via data_geo() (files live in data/geo/).
 DATA_DEM               = data_geo("newborough_dem.tif")
 DATA_DEM_WIDE_10M      = data_geo("lidar_wg_2020_22_10m.tif")   # 2026-11-29: Welsh LiDAR 2020-22 at 10 m, wider than DATA_DEM (tools/build_wide_dem.py; private)
+DATA_DEM_WIDE_10M_TILES = data_geo("lidar_wg_2020_22_tiles.csv")  # 2026-12-07: each 1 km tile's survey date (tools/build_wide_dem.py; Script 01b 1.8.0 reads it)
 DATA_KML_FEATURES      = data_geo("Features.kml")
 DATA_KML_STUDY_AREA    = data_geo("hydrological study area.kml")   # Martin, 2026-09-20: the study-area polygon (E27)
 DATA_STUDY_AREA_GEOJSON = data_geo("study_area.geojson")          # D-203: the DEM-derived study area (tools/make_study_area.py)
@@ -1654,6 +1655,7 @@ OUT_01B_BOUNDARY_ANCHORS  = DIR_01B / "01b_12_boundary_anchors.csv"   # ridge an
 OUT_01B_BOUNDARY_TEST     = DIR_01B / "01b_13_boundary_test.csv"      # LOO near the boundary with and without the anchors; the ridge-well check
 OUT_01B_HEAD_VS_DEM       = DIR_01B / "01b_14_head_vs_dem.csv"       # T-66 on the kriged mean surface (was 20_head_vs_dem.csv)
 OUT_01B_FIG_HEAD_VS_DEM   = DIR_01B / "01b_06_head_vs_dem.png"
+OUT_01B_LIDAR_VS_DGPS     = DIR_01B / "01b_15_lidar_vs_dgps.csv"     # T-181 (J-58): per well and DEM, the LiDAR samples against the DGPS ground
 
 
 def out_01b_surface(state: str):

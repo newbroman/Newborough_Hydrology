@@ -67,8 +67,9 @@ WHAT THIS IS
   kriging, the states and the boundary parts live in utils/water_table.py, which
   Script 19 also uses for the viewer's weights.
 
-INPUTS — all committed
-  outputs/01_wells_all.csv, 01_well_elevations.csv; data/geo/newborough_dem.tif,
+INPUTS — all committed (lidar_wg_2020_22_10m.tif and its tile list in the private repository)
+  outputs/01_wells_all.csv, 01_well_elevations.csv, 01_locations.csv (in_forest, phase 6b); data/geo/newborough_dem.tif,
+  lidar_wg_2020_22_10m.tif and lidar_wg_2020_22_tiles.csv (phase 6b),
   coastline_hwm.geojson, study_area.geojson (D-203), tidal_levels_caernarfon_bar.csv
   (NP201B-26); data/sentinel/cell_thresholds.npz and sentinel_scene_manifest.csv (D-178).
 
@@ -87,6 +88,7 @@ OUTPUTS — outputs/01b_water_table/ (paths.OUT_01B_*)
   01b_11_coastal_excess.csv .... Sentinel minus kriged head by distance from HWM and support
   01b_12_boundary_anchors.csv, 01b_13_boundary_test.csv
   01b_14_head_vs_dem.csv ....... T-66 on the kriged mean surface: r and slope per DEM smoothing width
+  01b_15_lidar_vs_dgps.csv ..... T-181: per DGPS-ground well, each DEM x sampling, DEM - DGPS, outlier flags
   01b_flow_<state>.kml, 01b_unexplained_wetness.kml
   01b_01..06 figures; 01b_report_numbers.csv
 
@@ -95,7 +97,15 @@ USAGE
 """
 from __future__ import annotations
 
-__version__ = "1.7.1"  # Hollingham (2026) - 2026-10-15. Display only: Figure 1 panel (d) dot-size legend runs
+__version__ = "1.8.0"  # Hollingham (2026) - 2026-12-07. J-58 (T-181): phase 6b, the LiDAR DTM against the DGPS ground at
+#   the wells whose pipeline ground is the DGPS survey, as keyed numbers (lidar_dgps_*) and a per-well file
+#   01b_15_lidar_vs_dgps.csv. Design fixed by Martin (q-2026-12-06-t181-lidar; q-2026-12-07-01b-lidar-design "the 2020-22
+#   WG DTM is the headline (its date is known) and newborough_dem.tif the second row"): bilinear headline, nearest and
+#   3x3 median as sensitivity rows; all, open and forest; wells over 1 m listed and the statistics given with and without
+#   them; the 2010 survey against the WG flight dates stated, not corrected. Replaces nothing that was measured: the
+#   T-172 numbers were DEM_Ground_Elev - DGPS, i.e. the upstand (D-182). New input: lidar_wg_2020_22_10m.tif and its
+#   tile list (private repository). Additive: no existing output moves.
+# 1.7.1  # Hollingham (2026) - 2026-10-15. Display only: Figure 1 panel (d) dot-size legend runs
 #   in one row across the foot of the panel instead of standing in the lower-right corner, where it covered
 #   the largest direction changes (Martin: "dot size legend in panel d is too high"). No value moves.
 # 1.7.0  # Hollingham (2026) - 2026-10-10. Emit-first (spec NRG_spec_emit_first_report9_2026-10-09):
@@ -157,6 +167,7 @@ from utils.paths import (                                      # noqa: E402
     OUT_01B_FIG_DRIFT, OUT_01B_FIG_WETNESS, OUT_01B_KML_UNEXPLAINED,
     OUT_01B_COASTAL_WELLS, OUT_01B_COASTAL_TESTS, OUT_01B_COASTAL_EXCESS, OUT_01B_FIG_COASTAL,
     OUT_01B_BOUNDARY_ANCHORS, OUT_01B_BOUNDARY_TEST, OUT_01B_HEAD_VS_DEM, OUT_01B_FIG_HEAD_VS_DEM,
+    OUT_01B_LIDAR_VS_DGPS, DATA_DEM_WIDE_10M, DATA_DEM_WIDE_10M_TILES, INT_WELL_ELEVATIONS, INT_LOCATIONS,
     out_01b_surface, out_01b_se, out_01b_kml,
 )
 from utils.report_numbers_utils import ReportNumbers           # noqa: E402
@@ -644,6 +655,9 @@ def main(no_fig: bool = False) -> int:
     ref_ids = set(pd.read_csv(INT_WELLS_REFERENCE, index_col=0, nrows=1).columns.str.lower())
     _head_vs_dem(src, Z, dres, grids["mean"], GX, GY, node, heads["mean"], ref_ids, rn, no_fig)
 
+    phase("6b", "LiDAR against the DGPS ground at the surveyed wells (T-181)")
+    _lidar_vs_dgps(rn)
+
     phase(7, "The Sentinel check")
     s_range = (float(np.nanmin(s_cell[ever])), float(np.nanmax(s_cell[ever])))
     in_rng = M[(M >= s_range[0]) & (M <= s_range[1])]
@@ -909,6 +923,153 @@ def main(no_fig: bool = False) -> int:
     rn.save(OUT_01B_REPORT_NUMBERS); saved(OUT_01B_REPORT_NUMBERS)
     done(SCRIPT_ID)
     return 0
+
+
+def _dem_samples(path, x, y) -> dict:
+    """Each LIDAR_DGPS_SAMPLERS value of the DEM at path at the points: bilinear between pixel centres, the
+    nearest pixel, and the median of a LIDAR_DGPS_WINDOW_CELLS-square window about the nearest pixel (NaN-aware;
+    NaN where the window holds no value). Points off the raster are NaN."""
+    with rasterio.open(path) as d:
+        A = d.read(1).astype(float)
+        if d.nodata is not None and np.isfinite(d.nodata):
+            A[A == d.nodata] = np.nan
+        left, top, res = d.bounds.left, d.bounds.top, float(d.res[0])
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    out = {"bilinear": bilinear(A, left + res / 2, top - res / 2, res, x, y)}
+    r = np.floor((top - y) / res).astype(int); c = np.floor((x - left) / res).astype(int)
+    ok = (r >= 0) & (r < A.shape[0]) & (c >= 0) & (c < A.shape[1])
+    out["nearest"] = np.where(ok, A[np.clip(r, 0, A.shape[0] - 1), np.clip(c, 0, A.shape[1] - 1)], np.nan)
+    h = C.LIDAR_DGPS_WINDOW_CELLS // 2
+    med = np.full(len(x), np.nan)
+    for i in np.flatnonzero(ok):
+        win = A[max(0, r[i] - h):r[i] + h + 1, max(0, c[i] - h):c[i] + h + 1]
+        if np.isfinite(win).any():
+            med[i] = float(np.nanmedian(win))
+    out["median3"] = med
+    return out
+
+
+def _diff_stats(d: pd.Series, wells: pd.Series) -> dict:
+    """n, bias (mean), median, SD (ddof 1), RMSE, the shares within LIDAR_DGPS_WITHIN_M and the worst well."""
+    ok = d.notna()
+    d, wells = d[ok], wells[ok]
+    if not len(d):
+        return {"n": 0}
+    k = int(np.argmax(np.abs(d.values)))
+    st = {"n": int(len(d)), "bias_m": float(d.mean()), "median_m": float(d.median()),
+          "sd_m": float(d.std(ddof=1)) if len(d) > 1 else np.nan, "rmse_m": float(np.sqrt((d ** 2).mean())),
+          "worst_m": float(d.values[k]), "worst_well": str(wells.values[k])}
+    for t in C.LIDAR_DGPS_WITHIN_M:
+        st[f"within_{int(round(t * 100)):03d}"] = float((d.abs() <= t).mean())
+    return st
+
+
+def _lidar_vs_dgps(rn) -> None:
+    """T-181 (J-58): the LiDAR DTM sampled at the wells whose ground is the DGPS survey, against that ground.
+
+    The design is Martin's (q-2026-12-06-t181-lidar, q-2026-12-07-01b-lidar-design; config LIDAR_DGPS_*): the
+    Welsh Government 2020-22 DTM at 10 m is the headline, newborough_dem.tif (2 m) the second row; bilinear the
+    headline sampling, nearest and the 3x3 median the sensitivity rows; all wells, open and forest (01_locations
+    in_forest); every well over LIDAR_DGPS_OUTLIER_M listed by name and the statistics given with and without
+    them. Difference = DEM - DGPS_Ground_Elev. DEM_Ground_Elev is never read: it is DGPS + upstand at most
+    surveyed wells (D-182), the withdrawn T-172 artefact. The 2010 survey against the flight dates is stated as
+    keyed numbers and not corrected for.
+
+    Keys: the headline (WG, bilinear, outliers in) as lidar_dgps_<stat>[_open|_forest]; every other
+    DEM x sampling x group x (in/out) cell as lidar_dgps_<dem>_<sampler>_<group>_<in|out>_<stat>, each cell once.
+    """
+    el = pd.read_csv(INT_WELL_ELEVATIONS)
+    loc = pd.read_csv(INT_LOCATIONS, usecols=["Name", "in_forest"])
+    src_ = el["ground_source"].astype(str).str.strip().str.lower()
+    w = el[src_.eq(C.LIDAR_DGPS_GROUND_SOURCE) & el["DGPS_Ground_Elev"].notna()].copy()
+    w = w.merge(loc, on="Name", how="left", validate="one_to_one")
+    if w["in_forest"].isna().any():
+        raise ValueError(f"wells with no in_forest flag in 01_locations.csv: {sorted(w.loc[w.in_forest.isna(), 'Name'])}")
+    w["in_forest"] = w["in_forest"].astype(bool)
+    left_out = el[el["DGPS_Ground_Elev"].notna() & ~src_.eq(C.LIDAR_DGPS_GROUND_SOURCE)]["Name"].tolist()
+    info(f"{len(w)} wells with ground_source {C.LIDAR_DGPS_GROUND_SOURCE!r} ({int(w.in_forest.sum())} forest); "
+         f"{len(left_out)} with a DGPS value but a LiDAR ground by design, not admitted (D-165): {', '.join(left_out)}")
+    tiles = pd.read_csv(DATA_DEM_WIDE_10M_TILES, dtype={"survey_date": str})
+    tiles["survey_date"] = pd.to_datetime(tiles["survey_date"], format="%Y%m%d")
+    w["wg_tile"] = (w.E // 1000).astype(int).astype(str) + "_" + (w.N // 1000).astype(int).astype(str)
+    tdate = dict(zip(tiles.tile_e_km.astype(str) + "_" + tiles.tile_n_km.astype(str), tiles.survey_date))
+    w["wg_flight_date"] = w["wg_tile"].map(tdate)
+    if w["wg_flight_date"].isna().any():
+        raise ValueError(f"wells under no listed WG tile: {sorted(w.loc[w.wg_flight_date.isna(), 'Name'])}")
+    paths_ = {"wg": DATA_DEM_WIDE_10M, "nrw": DATA_DEM}
+    for dem in C.LIDAR_DGPS_DEMS:
+        if not paths_[dem].exists():
+            raise FileNotFoundError(f"{paths_[dem]} missing (the WG DTM is in the private repository; "
+                                    "tools/build_wide_dem.py rebuilds it)")
+        smp = _dem_samples(paths_[dem], w.E.values, w.N.values)
+        for sm in C.LIDAR_DGPS_SAMPLERS:
+            w[f"{dem}_{sm}_m"] = smp[sm]
+            w[f"{dem}_{sm}_diff_m"] = w[f"{dem}_{sm}_m"] - w["DGPS_Ground_Elev"]
+    hd = f"{C.LIDAR_DGPS_DEMS[0]}_{C.LIDAR_DGPS_SAMPLERS[0]}_diff_m"
+    diff_cols = [f"{d}_{s}_diff_m" for d in C.LIDAR_DGPS_DEMS for s in C.LIDAR_DGPS_SAMPLERS]
+    # a well is an outlier on a cell's own differences; the per-well flag names the headline and any other row
+    w["outlier_headline"] = w[hd].abs() > C.LIDAR_DGPS_OUTLIER_M
+    w["outlier_in_rows"] = [";".join(c[:-len("_diff_m")] for c in diff_cols if abs(r[c]) > C.LIDAR_DGPS_OUTLIER_M)
+                            for _, r in w.iterrows()]
+    out = w[["Name", "E", "N", "in_forest", "DGPS_Ground_Elev", "wg_tile", "wg_flight_date"]
+            + [c for d in C.LIDAR_DGPS_DEMS for s in C.LIDAR_DGPS_SAMPLERS for c in (f"{d}_{s}_m", f"{d}_{s}_diff_m")]
+            + ["outlier_headline", "outlier_in_rows"]].rename(columns={"DGPS_Ground_Elev": "dgps_ground_m"})
+    out["wg_flight_date"] = out["wg_flight_date"].dt.strftime("%Y-%m-%d")
+    out = out.sort_values(hd, key=lambda s: -s.abs()).reset_index(drop=True)
+    out.to_csv(OUT_01B_LIDAR_VS_DGPS, index=False, float_format="%.4f"); saved(OUT_01B_LIDAR_VS_DGPS)
+
+    groups = {"all": np.ones(len(w), bool), "open": ~w.in_forest.values, "forest": w.in_forest.values}
+    stat_unit = {"n": "wells", "bias_m": "m", "median_m": "m", "sd_m": "m", "rmse_m": "m", "worst_m": "m"}
+    stat_unit.update({f"within_{int(round(t * 100)):03d}": "share" for t in C.LIDAR_DGPS_WITHIN_M})
+    dem_name = {"wg": "WG LiDAR DTM 2020-22, 10 m (lidar_wg_2020_22_10m.tif)", "nrw": "NRW LiDAR DTM, 2 m (newborough_dem.tif)"}
+    for dem in C.LIDAR_DGPS_DEMS:
+        for sm in C.LIDAR_DGPS_SAMPLERS:
+            col = f"{dem}_{sm}_diff_m"
+            far = w[col].abs() > C.LIDAR_DGPS_OUTLIER_M
+            for g, gm in groups.items():
+                for io in ("in", "out"):
+                    m = gm & (np.ones(len(w), bool) if io == "in" else ~far.values)
+                    st = _diff_stats(w.loc[m, col], w.loc[m, "Name"])
+                    head = (dem, sm, io) == (C.LIDAR_DGPS_DEMS[0], C.LIDAR_DGPS_SAMPLERS[0], "in")
+                    note = (f"{dem_name[dem]}, {sm} sample, minus the DGPS ground ({C.LIDAR_DGPS_SURVEY_YEAR}); "
+                            f"{g} wells, |difference| > {C.LIDAR_DGPS_OUTLIER_M:g} m {'included' if io == 'in' else 'excluded'}"
+                            + ("; the headline" if head else ""))
+                    for k, u in stat_unit.items():
+                        key = (f"lidar_dgps_{k}" + ("" if g == "all" else f"_{g}") if head
+                               else f"lidar_dgps_{dem}_{sm}_{g}_{io}_{k}")
+                        rn.add(key, st.get(k, np.nan), unit=u, era=g,
+                               well=st.get("worst_well", "") if k == "worst_m" else "", note=note)
+                    if (sm, g, io) == ("bilinear", "all", "in") or head:
+                        result(f"{dem} {sm} {g} {io}",
+                               f"n {st['n']}, bias {st['bias_m']:+.3f}, median {st['median_m']:+.3f}, SD {st['sd_m']:.3f}, "
+                               f"RMSE {st['rmse_m']:.3f} m; within 0.15 {st['within_015']:.0%}, 0.30 {st['within_030']:.0%}; "
+                               f"worst {st['worst_well']} {st['worst_m']:+.2f} m")
+    # the outliers, by name, on the headline row
+    far = w[w["outlier_headline"]].sort_values(hd, key=lambda s: -s.abs())
+    rn.add("lidar_dgps_n_outliers", len(far), unit="wells",
+           note=f"wells with |WG bilinear - DGPS| > {C.LIDAR_DGPS_OUTLIER_M:g} m (listed in 01b_15_lidar_vs_dgps.csv)")
+    rn.add("lidar_dgps_n_outliers_forest", int(far.in_forest.sum()), unit="wells", note="of lidar_dgps_n_outliers, in the forest")
+    rn.add("lidar_dgps_n_not_admitted", len(left_out), unit="wells",
+           note="wells with a DGPS value whose pipeline ground is the LiDAR by design (D-165, GEOMETRY_ARCHITECTURE_SPEC): "
+                + ", ".join(left_out))
+    # time: stated, not corrected
+    fd = w["wg_flight_date"]
+    rn.add("lidar_dgps_survey_year", C.LIDAR_DGPS_SURVEY_YEAR, unit="year", note="the DGPS survey (D-182, Martin)")
+    rn.add("lidar_dgps_wg_flight_first", fd.min().strftime("%Y-%m-%d"), unit="date",
+           note="earliest WG tile survey date under the admitted wells (lidar_wg_2020_22_tiles.csv)")
+    rn.add("lidar_dgps_wg_flight_last", fd.max().strftime("%Y-%m-%d"), unit="date",
+           note="latest WG tile survey date under the admitted wells")
+    rn.add("lidar_dgps_wg_n_tiles", int(w["wg_tile"].nunique()), unit="tiles", note="1 km WG tiles under the admitted wells")
+    rn.add("lidar_dgps_gap_years_min", int(fd.min().year - C.LIDAR_DGPS_SURVEY_YEAR), unit="years",
+           note="earliest WG flight year minus the DGPS survey year; stated, not corrected for")
+    rn.add("lidar_dgps_gap_years_max", int(fd.max().year - C.LIDAR_DGPS_SURVEY_YEAR), unit="years",
+           note="latest WG flight year minus the DGPS survey year; stated, not corrected for")
+    rn.add("lidar_dgps_outlier_threshold_m", C.LIDAR_DGPS_OUTLIER_M, note="config.LIDAR_DGPS_OUTLIER_M")
+    for t in C.LIDAR_DGPS_WITHIN_M:
+        rn.add(f"lidar_dgps_within_{int(round(t * 100)):03d}_threshold_m", t, note="config.LIDAR_DGPS_WITHIN_M")
+    if len(far):
+        warn(f"{len(far)} wells beyond {C.LIDAR_DGPS_OUTLIER_M:g} m on the headline row: "
+             + ", ".join(f"{r['Name']} {r[hd]:+.2f}" for _, r in far.iterrows()))
 
 
 def _fit_line(x, y):

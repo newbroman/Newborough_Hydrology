@@ -29,14 +29,14 @@
    }
   },
   "01b_water_table.py": {
-   "recorded": "2026-12-06T03:02:24Z",
-   "sig": "aa94fdb85a09713b",
+   "recorded": "2026-12-07T00:41:58Z",
+   "sig": "2e74c90e67113421",
    "utils": {
-    "utils/config.py": "d42673dbdf282f40",
+    "utils/config.py": "21542bba9aee84dd",
     "utils/console_utils.py": "42b44ca0ed3d3875",
     "utils/kml_io.py": "847160926d675cb0",
     "utils/map_utils.py": "2d790fa4bad38dbe",
-    "utils/paths.py": "c504a665fb34f647",
+    "utils/paths.py": "18f54d66178d24f9",
     "utils/render_utils.py": "d0922edf110ab2b2",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
     "utils/water_table.py": "4db649b62cdf3d5d"
@@ -535,7 +535,7 @@
    }
   },
   "19_spatial_groundwater.py": {
-   "recorded": "2026-12-06T03:21:26Z",
+   "recorded": "2026-12-07T00:42:08Z",
    "sig": "874f7ef43175f05d",
    "utils": {
     "utils/clearfell_common.py": "695b4f938ccfda52",
@@ -786,10 +786,10 @@
    }
   },
   "33_envelope_amplification.py": {
-   "recorded": "2026-12-06T03:33:18Z",
+   "recorded": "2026-12-07T00:42:58Z",
    "sig": "8bfb2143360ef99f",
    "utils": {
-    "utils/config.py": "14b121c99338a93b",
+    "utils/config.py": "4f9c96612851f6e7",
     "utils/console_utils.py": "94a7331582595003",
     "utils/envelope_metric.py": "c0d687083dbd3f98",
     "utils/map_utils.py": "efceb7b19a04752a",
@@ -979,7 +979,7 @@
    }
   },
   "48_pastas_crosscheck.py": {
-   "recorded": "2026-12-06T03:36:40Z",
+   "recorded": "2026-12-07T00:43:54Z",
    "sig": "3104c2c29ec3a90d",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -1035,7 +1035,7 @@
    }
   },
   "50b_datum_bases.py": {
-   "recorded": "2026-12-06T03:51:31Z",
+   "recorded": "2026-12-07T01:00:27Z",
    "sig": "bd4fe6f3b30d4feb",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",

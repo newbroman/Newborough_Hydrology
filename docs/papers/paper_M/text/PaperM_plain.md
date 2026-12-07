@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_15.odt — do not edit. source-sha256=36d81b2159511560 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_16.odt — do not edit. source-sha256=9bc61105a2481708 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 What monthly water levels can tell us: a plain-language guide to the methods paper
@@ -83,7 +83,7 @@ The warren hindcast shows how wet the open dune as a whole would have been under
 
 ## []{#anchor}4.5 Neighbouring wells
 
-Can a new well borrow a neighbour's numbers? Run at its nearest neighbour, one well's numbers forecast the neighbour on the open dune nearly as well as its own (a score of 0.82 against 0.83).
+Can a new well borrow a neighbour's numbers? Each well's numbers, fitted on the years before 2018, were run at its nearest neighbour (typically 123 metres away) and scored month by month on the neighbour's readings since 2018. Two things were scored, with limits set before the test: how closely the rises and falls follow the readings (r², allowed to fall by 0.05 from the well's own) and how far off the level is on average (the typical miss, allowed to grow by 0.05 metres). On the open dune both hold: r² 0.82 against 0.83 with the well's own numbers, and a typical miss of 0.10 metres against 0.07. In the forest the rises and falls carry over (r² 0.68 against 0.70) and the level misses by 0.22 metres against 0.18; the level holds, narrowly, the neighbour's typical miss being larger than the well's own by 0.048 metres against the 0.05-metre limit.
 
 Where a well's own record has a gap, it is better filled from a measured neighbour than from any model. With stretches of 54 months hidden in turn, each well's average spring level was put back from its nearest measured neighbour with a typical miss of 0.041 metres, against 0.143 metres from a model run on the weather.
 
@@ -144,7 +144,7 @@ For a site with a monthly water-level record and no direct measurement of where 
 
 Within the recorded climate the tests agree: the model forecasts the water table, from a short record and on borrowed numbers. Beyond it only an old record can say, and here it says the level of a lastingly drier climate is overestimated. Someone forecasting next year's spring level can use the model as it is; someone projecting the 2080s should quote it with its error and its bound.
 
-Four questions remain open. How does the loss split between drainage and evaporation? A measured flow would settle it. Where is the bottom of the aquifer that the water drains to? A mapped clay surface or an outlet level would fix it. Does one well's model work at its neighbour? That test is still to be run with Model B. And what matters for the plants: the level each month, or how long the water stays above some depth, or when the spring peak comes? The model should be scored on whatever that is.
+Three questions remain open. How does the loss split between drainage and evaporation? A measured flow would settle it. Where is the bottom of the aquifer that the water drains to? A mapped clay surface or an outlet level would fix it. And what matters for the plants: the level each month, or how long the water stays above some depth, or when the spring peak comes? The model should be scored on whatever that is.
 
 The weather comes from one station outside the site, at monthly resolution, and the evaporation figure is an index of demand rather than a measured flow. The model is straight-line and unchanging in time, and the projections assume its numbers hold under a climate the record has not seen, which the look-back tests reach only as far as the 2050s. Under the main forest, Model B's drainage number cannot be worked out. A slow response is one reading of that, and a forcing that misrepresents the forest's evaporation is another, and the record does not tell them apart. The independent tests of the lasting response rest on 9 wells in one decade and three approximately placed sites in another.
 

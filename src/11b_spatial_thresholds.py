@@ -76,7 +76,7 @@ Dependencies
     Skeletonisation: not required (map_utils handles DEM/IDW)
 """
 
-__version__ = "1.27.0"  # 2026-12-04 (J-16; Martin: "Q4 a (Script 11b emits the counts)"): 11b_07_summer_bands_by_group.csv, the five summer-minimum bands by group over every mapped well, with a total row; report numbers summer_min_band_count (per group), summer_min_n_wells (the map's base, all and per group) and pflood_n_wells_mapped (the P_flood map's base). The pflood_example2_difference_mm note no longer says the gap sits in intercept_B (it sits in slope_A since D-332); it names neither. No value moves. Was "1.26.0"  # 2026-11-27 (D-348): the per-cluster P_flood summary (11b_06: medians, m_P) from cluster-level wells (boundary and set-aside out); Coastal_Forest block commented as C3f. Was "1.25.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Model B thresholds: 03_03 and
+__version__ = "1.28.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the cluster keys of the four maps (11b_01..04) and the P_flood colour-bar bands name the groups by config.CLUSTER_SHORT (C1, C2, C3o, C4, C3f; D-348), not C1-C5. No number moves. Was "1.27.0"  # 2026-12-04 (J-16; Martin: "Q4 a (Script 11b emits the counts)"): 11b_07_summer_bands_by_group.csv, the five summer-minimum bands by group over every mapped well, with a total row; report numbers summer_min_band_count (per group), summer_min_n_wells (the map's base, all and per group) and pflood_n_wells_mapped (the P_flood map's base). The pflood_example2_difference_mm note no longer says the gap sits in intercept_B (it sits in slope_A since D-332); it names neither. No value moves. Was "1.26.0"  # 2026-11-27 (D-348): the per-cluster P_flood summary (11b_06: medians, m_P) from cluster-level wells (boundary and set-aside out); Coastal_Forest block commented as C3f. Was "1.25.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Model B thresholds: 03_03 and
 #   03_master_data carry Model B (free intercept alpha), so every per-well and per-cluster P_flood runs pflood_lambda at
 #   the implied datum z = DRAINAGE_DATUM - alpha/beta_3 (implied_datum_m, per well from 03_master_data, per cluster from
 #   03_03), where Model B is exactly Model A. A well (or fallback cluster) whose z is not below ground is left out of the
@@ -260,7 +260,7 @@ from utils.report_numbers_utils import ReportNumbers
 from utils.map_utils import (load_dem_hillshade, add_idw_surface, add_kml_features, _safe_read_kml,
                              load_site_outline)
 from utils.config import (
-    CLUSTER_LABELS, CLUSTER_COLOURS, SD15b, SD15b_REC, SD16, SD16_REC,
+    CLUSTER_LABELS, CLUSTER_SHORT, CLUSTER_COLOURS, SD15b, SD15b_REC, SD16, SD16_REC,
     SD15b_WINTER, SD16_WINTER, FLOOD_FREQ_CONTOUR_PCT,
     HB_SD15b_MIN, HB_SD16_MIN, HB_SD15b_WINTER, HB_SD16_WINTER, HB_SOURCE,
     SCRAPE_DEM_CORRECTION_M, DRAINAGE_DATUM,
@@ -1004,7 +1004,7 @@ def plot_summer_minima_map(df: pd.DataFrame, dpi: int = 300) -> None:
     ] + kml_handles
 
     cluster_patches = [
-        mpatches.Patch(color=CLUSTER_COLS[k], label=f"C{k}")
+        mpatches.Patch(color=CLUSTER_COLS[k], label=CLUSTER_SHORT[k])
         for k in sorted(CLUSTER_LABELS)
     ]
 
@@ -1166,7 +1166,7 @@ def plot_winter_maxima_map(df: pd.DataFrame, dpi: int = 300) -> None:
         Line2D([0],[0], marker="D", color="w", markerfacecolor="#999",
                markeredgecolor="grey", ms=6, label="Extended well"),
     ] + [Line2D([0],[0], marker="o", color="w",
-                markerfacecolor=CLUSTER_COLS[c], ms=7, label=f"C{c}")
+                markerfacecolor=CLUSTER_COLS[c], ms=7, label=CLUSTER_SHORT[c])
          for c in sorted(CLUSTER_LABELS)]
     ax.legend(handles=legend_patches + kml_handles, fontsize=9,
               loc="upper left", framealpha=0.95, ncol=2)
@@ -1476,7 +1476,7 @@ def plot_pflood_map(df: pd.DataFrame, dpi: int = 300) -> None:
         for _i, (_, _b) in enumerate(_bands.iterrows()):
             _col, _cname = _band_style[_i % len(_band_style)]
             cbar.ax.axhline(_b["P_clim_mm"], color=_col, lw=1.5, ls="--")
-            _cl = "/".join(_b["clusters"])
+            _cl = "/".join(CLUSTER_SHORT[int(str(_c_)[1:])] for _c_ in _b["clusters"])   # 1.28.0: "C5" -> C3f, "C3" -> C3o (D-348)
             _hz = f"Oct–{calendar.month_abbr[int(_b['peak_month'])]}"
             _label_lines.append(
                 f"{_cname} dashed: {_cl} mean "
@@ -1493,7 +1493,7 @@ def plot_pflood_map(df: pd.DataFrame, dpi: int = 300) -> None:
         Line2D([0], [0], marker="D", color="w", markerfacecolor="#999",
                markeredgecolor="grey", ms=6, label="Extended well"),
     ] + [Line2D([0], [0], marker="o", color="w",
-                markerfacecolor=CLUSTER_COLS[c], ms=7, label=f"C{c}")
+                markerfacecolor=CLUSTER_COLS[c], ms=7, label=CLUSTER_SHORT[c])
          for c in sorted(CLUSTER_LABELS)]
     ax.legend(handles=legend_patches + kml_handles, fontsize=9,
               loc="upper left", framealpha=0.95, ncol=2)
@@ -1635,7 +1635,7 @@ def plot_flood_frequency_map(df: pd.DataFrame, dpi: int = 300) -> None:
         Line2D([0],[0], marker="D", color="w", markerfacecolor="#999",
                markeredgecolor="grey", ms=6, label="Extended well"),
     ] + [Line2D([0],[0], marker="o", color="w",
-                markerfacecolor=CLUSTER_COLS[c], ms=7, label=f"C{c}")
+                markerfacecolor=CLUSTER_COLS[c], ms=7, label=CLUSTER_SHORT[c])
          for c in sorted(CLUSTER_LABELS)]
     ax.legend(handles=legend_patches + kml_handles, fontsize=9,
               loc="upper left", framealpha=0.95, ncol=2)

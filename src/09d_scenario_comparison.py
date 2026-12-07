@@ -37,7 +37,7 @@ Hollingham (2026), §4.5.  Part of the Script 09 scraping analysis suite.
 ====================================================================================
 """
 
-__version__ = "4.1.0"  # 2026-12-04 (D-357, J-41; Martin 2026-12-04 "A"): the clearfell anchor is two members, drift_free and no_drift (+0.016 m, annual only, f not estimated), so no whisker is drawn and the note says so; was the D-349 B3 three-member range. Was "4.0.0"  # 2026-11-27 (D-349 B2, B3, A15): every bar a sustained level change (D-239): the clearfell, thinning, broadleaf and climate bars go from a one-month flux change ("mm/month") to the sustained level on CEH36's beta_3 x Sy (mm w.e.), beside the scraping step, which was already a level; the match distance is level against level; the clearfell and thinning bars carry the anchor range (drift free / drift fixed / drift-free DiD) as columns, whiskers and report rows; f on WMC3's own fit. CSV columns renamed Delta_storage_sustained_mm / _summer_mm. Was "3.14.0"  # Hollingham (2026) - 2026-11-20 (T-209, D-333; changelog 2026-11-20b). The hypothetical Clearfell
+__version__ = "4.2.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the caveat under the axis is wrapped to the figure width, so the canvas is no longer widened to ~2950 px by one unwrapped line and the x tick labels no longer overlap (09d_01, 09d_02). No number moves. Was "4.1.0"  # 2026-12-04 (D-357, J-41; Martin 2026-12-04 "A"): the clearfell anchor is two members, drift_free and no_drift (+0.016 m, annual only, f not estimated), so no whisker is drawn and the note says so; was the D-349 B3 three-member range. Was "4.0.0"  # 2026-11-27 (D-349 B2, B3, A15): every bar a sustained level change (D-239): the clearfell, thinning, broadleaf and climate bars go from a one-month flux change ("mm/month") to the sustained level on CEH36's beta_3 x Sy (mm w.e.), beside the scraping step, which was already a level; the match distance is level against level; the clearfell and thinning bars carry the anchor range (drift free / drift fixed / drift-free DiD) as columns, whiskers and report rows; f on WMC3's own fit. CSV columns renamed Delta_storage_sustained_mm / _summer_mm. Was "3.14.0"  # Hollingham (2026) - 2026-11-20 (T-209, D-333; changelog 2026-11-20b). The hypothetical Clearfell
 #   and Thinning 50% bars at CEH36 return a share f of the interception (clearfell_common.clearfell_return_fraction,
 #   calibrated on the observed BACI step at the felled well; thinning f/2) instead of a beta_2 multiplier. The D-333
 #   flags, status column and count key are gone; CLEARFELL_MATCH_HINT (282 m, set against the old bar) is now
@@ -611,6 +611,11 @@ def _plot_scenarios(scenarios, params, forcing):
                "well (its own fit, pre-felling drift fitted); thinning at most half. With no drift term the step is "
                f"{_ar['no_drift']['annual']:+.3f} m, not {_ar['drift_free']['annual']:+.3f} m: the record cannot decide the trial, and that member's share is not "
                "estimated (D-357).")   # 3.14.0 (T-209); 4.0.0 (D-349 B3)
+    # 4.2.0 (J-61, T-229 Figs 28/29): each caveat paragraph is wrapped to the figure's width. Unwrapped, its longest
+    # line (~400 characters) set the tight bounding box, so the canvas grew to ~2950 px and the axes filled a third
+    # of it, with the x tick labels crushed together.
+    import textwrap
+    caveat = "\n".join(textwrap.fill(_para, width=170) for _para in caveat.split("\n"))
     ax.text(0.0, -0.16, caveat, transform=ax.transAxes, fontsize=8,
             ha="left", va="top", color="#555", style="italic")
 

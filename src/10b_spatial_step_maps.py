@@ -59,6 +59,8 @@ from utils.paths import (
     OUT_10B_SCRAPE_CORRECTED, OUT_10B_FELL_CORRECTED,
     OUT_10B_STEP_DATA,
 )
+# 1.10.0 (J-61): beside the step data, kept here so a new output does not touch utils/paths.py (every step's signature)
+OUT_10B_REPORT_NUMBERS = OUT_10B_STEP_DATA.parent / "10b_report_numbers.csv"
 from utils.data_utils import clean_well_series, normalize_well_name
 from utils.map_utils import (
     load_dem_hillshade, add_idw_surface, add_kml_features, add_en_axes,
@@ -73,7 +75,7 @@ from utils.clearfell_common import (
 )
 from utils.render_utils import render_figure
 
-__version__ = "1.9.0"  # 2026-11-27 (D-348): comments and docstring name group 5 C3f (was C5 Coastal Forest); no code change. Was "1.8.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
+__version__ = "1.10.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): new 10b_report_numbers.csv: scrape_control_median_step_m, fell_control_median_step_m, control_n_wells (the C3W control medians the corrected maps subtract, until now only in their titles). Additive. Was "1.9.0"  # 2026-11-27 (D-348): comments and docstring name group 5 C3f (was C5 Coastal Forest); no code change. Was "1.8.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
 #   replaces this script's inline rcParams dict, so MPL_DEFAULTS (fonts, T-176's hinting pins) reaches its figures;
 #   only the keys where it departs from the house are set after it. Figures move on the next run.
 # "1.7.0"  # Hollingham (2026) — 2026-08-29. CLEARFELL_DATE rename (T-17).
@@ -203,6 +205,20 @@ def main():
           f"{', '.join(w.upper() for w in CLIMATE_REF_WELLS)}):")
     print(f"     Scraping baseline: {climate_scrape:+.4f} m")
     print(f"     Clearfell baseline: {climate_fell:+.4f} m")
+
+    # 1.10.0 (J-61, T-229 Fig 27): the control medians were printed only in the map titles; emit them so a caption can
+    # bind them as fields. Keys are new; nothing already emitted moves.
+    from utils.report_numbers_utils import ReportNumbers
+    _rpt = ReportNumbers()
+    _ctrl = ", ".join(w.upper() for w in CLIMATE_REF_WELLS)
+    _rpt.add("scrape_control_median_step_m", float(climate_scrape), unit="m",
+             note=f"median scrape step of the western-dune control wells (n={n_ref}: {_ctrl}); subtracted in the "
+                  "climate-corrected scrape map (10b_spatial_scrape_corrected.png)")
+    _rpt.add("fell_control_median_step_m", float(climate_fell), unit="m",
+             note=f"median clearfell step of the western-dune control wells (n={n_ref}: {_ctrl}); subtracted in the "
+                  "climate-corrected clearfell map (10b_spatial_fell_corrected.png)")
+    _rpt.add("control_n_wells", n_ref, unit="wells", note=f"western-dune control wells: {_ctrl}")
+    _rpt.save(OUT_10B_REPORT_NUMBERS)
 
     df["scrape_step_cc"] = df["scrape_step"] - climate_scrape
     df["fell_step_cc"]   = df["fell_step"]   - climate_fell

@@ -11,7 +11,7 @@ Intermediate files (read by downstream scripts) live in OUT_DIR root.
 Final outputs (figures, tables, reports) live in per-script subfolders.
 """
 
-__version__ = "2.20.0"  # 2026-12-07 (J-58, T-181): DATA_DEM_WIDE_10M_TILES, OUT_01B_LIDAR_VS_DGPS. Additive. Was "2.19.0"  # 2026-12-04 (J-16 Q4a): OUT_11B_SUMMER_BANDS_BY_GROUP. Additive. Was "2.18.0"  # 2026-12-03 (J-42): OUT_25_DISTANCE_BANDS_FIG (25_35). Additive. Was "2.17.0"  # 2026-12-03 (J-40, D-362): OUT_16_REC_PER_WELL (16_water_bal_rec_per_well.csv), OUT_51_FIG_NEAREST (51_10), OUT_48_WELLSETS (48_06), OUT_08_WELLSET_NSE, OUT_50_DECISION_FIG_WELLS (50_55), OUT_55_LAW_FIG_LC (55_19), OUT_55_ET_VS_PET_FIG_LC (55_20). Additive. Was "2.16.0"  # 2026-12-02 (J-36): DIR_56 and the Script 56 outputs. Additive. Was "2.15.0"  # 2026-11-30: OUT_25_RECHARGE_SHIFT (25_33) and OUT_25_RECHARGE_FIG (25_34). Additive. Was "2.14.0"  # 2026-11-30: OUT_55_FALL_PER_WELL (55_17) and OUT_55_FALL_FIG (55_18), Script 55 Stage L. Additive. Was "2.13.0"  # 2026-11-30: OUT_25_REF_CHECK (25_30), OUT_25_SOURCE_MODELS/_GRID/_WELLS (25_31) and OUT_25_SOURCE_FIG (25_32). Additive. Was "2.12.0"  # 2026-11-30: OUT_25_FALL_WINDOWS (25_29). Additive. Was "2.11.0"  # 2026-11-30: OUT_25_DISTANCE_BANDS_SPRING (25_17c). Additive. Was "2.10.0"  # 2026-11-30: OUT_25_FALL_* (Script 25, the 2009 fall decomposed), OUT_38_CEH21_22, OUT_40_SEA_LEVEL, OUT_40_STORM_EXCESS, OUT_09E_BASELINE, OUT_09C_BASELINE. Additive. Was "2.9.0"  # 2026-11-28: OUT_26D_TABLE (Paper 1 Table 7). Was "2.8.0"  # 2026-11-27 (D-347 (4) Note): DIR_26D and the OUT_26D_* outputs of Script 26d (spring level against summer minimum). Additive. Was "2.7.0"  # Hollingham (2026) - 2026-11-26. OUT_07_COEFF_CLUSTER_TEST (Script 07 1.10.0, D-347). Additive.
+__version__ = "2.21.0"  # 2026-12-07 (coordinator, Martin "Option 1" and "1. Restyle 44_07; add a paper-style copy of 47_06"): OUT_50_SPLIT_FIG_B (50_56), OUT_50_SPLIT_EVERY_WELL (50_57 stem), OUT_44_HINDCAST_PAPER_FIG (44_07c), OUT_47_FREE_RUN_PAPER_FIG (47_06b). Additive. Was "2.20.0"  # 2026-12-07 (J-58, T-181): DATA_DEM_WIDE_10M_TILES, OUT_01B_LIDAR_VS_DGPS. Additive. Was "2.19.0"  # 2026-12-04 (J-16 Q4a): OUT_11B_SUMMER_BANDS_BY_GROUP. Additive. Was "2.18.0"  # 2026-12-03 (J-42): OUT_25_DISTANCE_BANDS_FIG (25_35). Additive. Was "2.17.0"  # 2026-12-03 (J-40, D-362): OUT_16_REC_PER_WELL (16_water_bal_rec_per_well.csv), OUT_51_FIG_NEAREST (51_10), OUT_48_WELLSETS (48_06), OUT_08_WELLSET_NSE, OUT_50_DECISION_FIG_WELLS (50_55), OUT_55_LAW_FIG_LC (55_19), OUT_55_ET_VS_PET_FIG_LC (55_20). Additive. Was "2.16.0"  # 2026-12-02 (J-36): DIR_56 and the Script 56 outputs. Additive. Was "2.15.0"  # 2026-11-30: OUT_25_RECHARGE_SHIFT (25_33) and OUT_25_RECHARGE_FIG (25_34). Additive. Was "2.14.0"  # 2026-11-30: OUT_55_FALL_PER_WELL (55_17) and OUT_55_FALL_FIG (55_18), Script 55 Stage L. Additive. Was "2.13.0"  # 2026-11-30: OUT_25_REF_CHECK (25_30), OUT_25_SOURCE_MODELS/_GRID/_WELLS (25_31) and OUT_25_SOURCE_FIG (25_32). Additive. Was "2.12.0"  # 2026-11-30: OUT_25_FALL_WINDOWS (25_29). Additive. Was "2.11.0"  # 2026-11-30: OUT_25_DISTANCE_BANDS_SPRING (25_17c). Additive. Was "2.10.0"  # 2026-11-30: OUT_25_FALL_* (Script 25, the 2009 fall decomposed), OUT_38_CEH21_22, OUT_40_SEA_LEVEL, OUT_40_STORM_EXCESS, OUT_09E_BASELINE, OUT_09C_BASELINE. Additive. Was "2.9.0"  # 2026-11-28: OUT_26D_TABLE (Paper 1 Table 7). Was "2.8.0"  # 2026-11-27 (D-347 (4) Note): DIR_26D and the OUT_26D_* outputs of Script 26d (spring level against summer minimum). Additive. Was "2.7.0"  # Hollingham (2026) - 2026-11-26. OUT_07_COEFF_CLUSTER_TEST (Script 07 1.10.0, D-347). Additive.
 # 2.6.0  # Hollingham (2026) - 2026-11-26. OUT_10A_CTRL_STEP_2014 (Script 10a 1.28.0). Additive.
 # 2.5.0  # Hollingham (2026) - 2026-11-25 (latest). DATA_TIDES_BARMOUTH and DATA_WAVES_ERA5 (Script 40
 #   1.11.0). Additive.
@@ -1468,6 +1468,7 @@ OUT_44_LEVEL_CHANGE   = DIR_44 / "44_05_level_change.csv"
 OUT_44_CLIMATE_CHECK  = DIR_44 / "44_06_climate_check.csv"
 OUT_44_HINDCAST_FIG   = DIR_44 / "44_07_hindcast.png"
 OUT_44_HINDCAST_REPORT_FIG = DIR_44 / "44_07b_hindcast_report.png"   # caption-free render for report10
+OUT_44_HINDCAST_PAPER_FIG  = DIR_44 / "44_07c_hindcast_paper.png"    # 2026-12-07: Paper M render, the 50_56 style (observed black, fitted-floor model green)
 OUT_44_CHANGE_FIG     = DIR_44 / "44_08_level_change.png"
 OUT_44_SLACK_FLOOR_DATUM = DIR_44 / "44_09_slack_floor_datum.csv"   # Q4 (T-71): floors against the water table
 OUT_44_SLACK_FLOOR_FIG   = DIR_44 / "44_09_slack_floor_datum.png"
@@ -1531,6 +1532,7 @@ OUT_47_FILM            = DIR_47 / "47_03_hindcast_film.mp4"           # gitignor
 OUT_47_CAVEATS         = DIR_47 / "47_05_frame_caveats.txt"
 OUT_47_BACKGROUND      = DIR_47 / "47_00_background_2021-04-04.png"
 OUT_47_FREE_RUN_FIG    = DIR_47 / "47_06_free_run_vs_wells.png"   # the weather-only run against the wells (slide 1)
+OUT_47_FREE_RUN_PAPER_FIG = DIR_47 / "47_06b_free_run_vs_wells_paper.png"   # 2026-12-07: the same, paper style (white ground, 50_56 colours), English only
 OUT_47_REPORT_NUMBERS  = DIR_47 / "47_report_numbers.csv"   # T-129: the film's bound numbers (the wet-decade ratio)
 
 # ── Script 48 — the Pastas cross-check of the per-well SSM (2026-09-24) ──────
@@ -1567,6 +1569,8 @@ OUT_50_SPLIT_DATUM    = DIR_50B / "50_07_split_by_datum.csv"          # D-225: s
 OUT_50_PROJ_DATUM     = DIR_50B / "50_08_projection_by_datum.csv"     # D-225: UKCP18 response and room left at every datum
 OUT_50_SPLIT_SERIES   = DIR_50B / "50_48_split_series.csv"            # J-6: the Jan-2018 split-sample free run, MONTHLY, Model A and Model B
 OUT_50_SPLIT_FIG      = DIR_50B / "50_49_split_both_models.png"      # J-6: scenario 1 drawn, Model A against Model B
+OUT_50_SPLIT_FIG_B    = DIR_50B / "50_56_split_model_b.png"          # 2026-12-07: scenario 1 for Paper M, Model B in front, Model A grey
+OUT_50_SPLIT_EVERY_WELL = DIR_50B / "50_57_split_every_well"          # 2026-12-07: STEM; every well either side of Jan 2018, one PNG per group (_<group>[_partN].png)
 OUT_50_NEIGHBOUR      = DIR_50C / "50_50_neighbour_transfer.csv"     # T-173: fit on a neighbour, run here, scored r2 and bias
 OUT_50_NEIGHBOUR_FIG  = DIR_50C / "50_51_neighbour_transfer.png"     # T-173: the same, drawn
 OUT_50_TRANSFER_RULE = DIR_50C / "50_52_transfer_rule.csv"          # T-173b, 2026-11-08: WHY

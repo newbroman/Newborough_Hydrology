@@ -60,7 +60,7 @@ USAGE
 """
 from __future__ import annotations
 
-__version__ = "1.11.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2a). The one rule is now Model B on the
+__version__ = "1.12.0"  # 2026-12-07 (coordinator; Martin: "1. Restyle 44_07; add a paper-style copy of 47_06"): plot_free_run_paper() writes 47_06b_free_run_vs_wells_paper.png (English only, white ground, 50_56 colours) for Paper M; 47_06 and the film unchanged. Was "1.11.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2a). The one rule is now Model B on the
 #   warren's MEDIAN hydrograph (Script 03 1.30.0, 03_22; Martin 2026-11-12): load_warren() reads alpha and the run passes it
 #   to simulate_ssm (Model B is Model A at the datum DRAINAGE_DATUM - alpha/beta_3). Every film number moves with it.
 #   Slide 1 (47_06): the legend below the axes, off the data.
@@ -252,7 +252,7 @@ from utils.paths import (                                     # noqa: E402
     out_47_still, out_47_lang, FIGURE_MAP,
     OUT_45_MODEL_FIG, OUT_45_SSM_CURVES_FIG, OUT_45_SWITCHING_LEVELS_MAP,
     OUT_45_MODEL_AXES, OUT_45_SSM_CURVES_AXES, OUT_45_SSM_CURVES,
-    OUT_00_CLIMATE_TIMESERIES_SHORT, OUT_47_FREE_RUN_FIG,
+    OUT_00_CLIMATE_TIMESERIES_SHORT, OUT_47_FREE_RUN_FIG, OUT_47_FREE_RUN_PAPER_FIG,
     OUT_45_MODEL_FIG_FILM, OUT_45_SSM_CURVES_FIG_FILM, OUT_45_SWITCHING_LEVELS_MAP_FILM,
     OUT_00_CLIMATE_TIMESERIES_SHORT_FILM,
     SENTINEL_THUMBS_DIR, SENTINEL_THUMBS_MANIFEST, SENTINEL_TWO_CLASS_SERIES,
@@ -744,6 +744,46 @@ def plot_free_run(level: pd.DataFrame, stats: dict | None) -> None:
     fig.savefig(target, dpi=160, facecolor=FILM_SLIDE_BG)   # 1.6.0: the slide's ground
     plt.close(fig)
     saved(target.name)
+
+
+def plot_free_run_paper(level: pd.DataFrame, stats: dict | None) -> None:
+    """2026-12-07 (Martin: "1. Restyle 44_07; add a paper-style copy of 47_06"): 47_06 for Paper M.
+
+    The same two series as slide 1 -- the open-dune rule's weather-only run from 1930 against the median of
+    the reference wells, BEFORE the quantile map -- on a white ground, 7.2 in wide, in the colours of Script
+    50b's 50_56 (wells black, model green) and with the paper's wording. English only: the film's three
+    languages keep 47_06. The rule's coefficients are fitted on the wells it is drawn against, so this shows
+    the fit, not out-of-sample skill; the caption in the document says so.
+    """
+    import matplotlib                                         # noqa: PLC0415
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt                           # noqa: PLC0415
+    from utils.render_utils import apply_house_style, render_figure   # noqa: PLC0415
+    ok = (level["median_level_observed_m"].notna()
+          & (level["n_wells_observed"] >= QMAP_MIN_WELLS)).to_numpy()
+    if not ok.any():
+        return
+    apply_house_style()
+    t = pd.PeriodIndex(level["month"], freq="M").to_timestamp()
+    span = (t >= t[ok].min()) & (t <= t[ok].max())
+    fig, ax = plt.subplots(figsize=(7.2, 3.3))
+    obs = level["median_level_observed_m"].where(ok)
+    ax.plot(t[span], obs[span], color="black", lw=1.4, zorder=3,
+            label=f"observed: median of the reference wells (months with {QMAP_MIN_WELLS}+ wells)")
+    _lab = "fitted-floor model, open-dune rule, free run from 1930"
+    if stats:
+        _b = _minus(f"{stats['bias_raw'] * 100:+.0f}")
+        _lab += f" (R\u00b2 {stats['r2_raw']:.2f}, mean bias {_b} cm)"
+    ax.plot(t[span], level.loc[span, "median_level_modelled_m"], color="#1f7a4d", lw=1.3, zorder=2, label=_lab)
+    ax.axhline(0, color="#888888", lw=0.7, ls=":", zorder=0)
+    ax.set_ylabel("water table (m; 0 = ground)", fontsize=8)
+    ax.tick_params(labelsize=7)
+    ax.legend(fontsize=7.5, loc="upper left", bbox_to_anchor=(0.0, -0.1), frameon=False, ncol=1)
+    fig.tight_layout()
+    DIR_47.mkdir(parents=True, exist_ok=True)
+    render_figure(fig, OUT_47_FREE_RUN_PAPER_FIG)
+    plt.close(fig)
+    saved(OUT_47_FREE_RUN_PAPER_FIG.name)
 
 
 def _minus(s: str) -> str:
@@ -2076,6 +2116,8 @@ def main(no_film: bool = False, check_phase27: str | None = None, lang: str = "e
     floor_ha = float(floor.sum()) * 0.01
     level = areas(level, feed, floor_ha)
     plot_free_run(level, stats)
+    if T.lang == "en":
+        plot_free_run_paper(level, stats)
     DIR_47.mkdir(parents=True, exist_ok=True)
     keep = ["month", "median_level_modelled_m", "median_level_calibrated_m", "n_wells_run",
             "median_level_observed_m", "n_wells_observed", "above_fitted_range", "spin_up",

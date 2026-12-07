@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_198.odt — do not edit. source-sha256=f8c4bf474ce004d3 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_199.odt — do not edit. source-sha256=3b373ca5d2848386 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -7,7 +7,7 @@ Hollingham (2026) --- Hydrogeological Dynamics, Behavioural Clustering and Manag
 
 This document accompanies report.pdf and Supplementary_Material.pdf. It is the per-script methodological record of the analytical pipeline.
 
-Document version: 2.0.198 (December 2026).
+Document version: 2.0.199 (December 2026).
 
 ## []{#anchor-2}[]{#anchor-3}[]{#anchor-4}Pipeline at a glance
 
@@ -2124,10 +2124,17 @@ The data bundle that backs the forecaster is built by *\_build_forecaster_data_b
 #### []{#anchor-292}[]{#anchor-293}Limitations (Script 11b)
 
 -   **Per-well DEM elevations carry sampling uncertainty.** The DEM is a LiDAR raster whose vertical accuracy is measured here rather than taken from a specification, per-well point elevations being sampled from it: over the 81 wells carrying both a DEM elevation and a DGPS ground survey, the DEM reads high by a mean of 0.077 m with an RMSE of 0.163 m (SD 0.145 m); 84 % of wells agree within 0.15 m and 95 % within 0.30 m, the worst single discrepancy being 0.710 m at CEH2. Forested wells carry a larger error than open ones (RMSE 0.211 m against 0.137 m, bias +0.127 m against +0.081 m), the direction canopy penetration would predict, but on fourteen forested wells the difference is not significant (Mann--Whitney p = 0.11) and is reported as suggestive only. The error is small relative to the Curreli threshold spacing but is not zero, particularly on inter-dune slopes where the raster gradient is steepest. Two consequences are worth stating: the per-well datum sweep steps at 0.1 m, which is finer than the DEM\'s own vertical error, so a single well\'s R²-maximising datum is not resolved to better than about ±0.16 m; and the depth-dependent attenuation length L_E is 0.43 m at C1, so the DEM error is roughly a third of that length scale.
+
+    **Correction (7 December 2026): the comparison above is withdrawn.** It reproduced an artefact already withdrawn from Script 01 on 21 September 2026 (version 1.19.0): in *well_metadata.csv* the recorded DEM elevation equals the DGPS elevation plus the pipe upstand at 75 of the 81 wells, so "DEM minus DGPS" was the upstand, its RMSE the RMS upstand, and the worst discrepancy, 0.710 m at CEH2, is CEH2\'s upstand; the forest-against-open contrast is a contrast in upstands. The metadata holds no LiDAR sample at a surveyed well that is independent of the survey, so the vertical accuracy stated above is withdrawn, and with it its two consequences: the resolution of the per-well datum sweep to about ±0.16 m, and the DEM error as roughly a third of L_E at C1. A measurement that samples the LiDAR raster itself at the DGPS-surveyed wells is to follow, as keyed pipeline output. The 21 wells whose ground level is taken from the LiDAR are unaffected: for them the metadata value is a ground level, not the pipe top.
+
 -   **The recovery limits assume scraping at the per-well location is operationally feasible.** Many wells flagged as "recoverable" sit inside the SSSI core, on protected vegetation, or in locations where mechanical scraping is impractical. The map is a hydrological recovery surface, not a management feasibility surface.
+
 -   **The measured scraping benefit is a single-site mean.** The +0.128 m at CEH36 from Script 09a is the only measurement of the order of benefit the recovery margins assume. Transferability to other locations within the warren is plausible but not directly demonstrated.
+
 -   **The 0.22 m SD16 recovery increment is an operational extrapolation, not a direct empirical observation.** The 0.14 m SD15b recovery margin is of the order of the +0.128 m measured benefit at CEH36. The 0.22 m SD16 recovery margin instead represents the assumption that a *deeper* scraping than the CEH36 intervention would achieve a proportionately larger benefit --- closer to the maximum observed within-record gain rather than the mean. Both anchors should be read as planning targets rather than as point predictions: shallow excavation is taken to achieve \~0.14 m of recovery on the SD15b side, and a deeper excavation to achieve \~0.22 m on the SD16 side, with neither value carrying a quantified uncertainty band.
+
 -   **The IDW surface is a piecewise-linear triangulation, not a true inverse-distance weighting.** *map_utils.add_idw_surface* is named "IDW" but calls *scipy.interpolate.griddata* with *method=\'linear\'* --- Delaunay triangulation with linear barycentric interpolation. For zone-status reading, the per-well markers are authoritative; the surface is a visual aid.
+
 -   **Per-well β for the P_flood map can be noisy at network edges.** Wells with short records produce per-well β values with wide CIs in *03_master_data.csv*; the P_flood map does not propagate this uncertainty.
 
 ### []{#anchor-293}[]{#anchor-294}[]{#anchor-295}Site-specific choices and limitations (suite-level)

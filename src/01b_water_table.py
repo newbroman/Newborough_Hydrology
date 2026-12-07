@@ -97,7 +97,11 @@ USAGE
 """
 from __future__ import annotations
 
-__version__ = "1.8.0"  # Hollingham (2026) - 2026-12-07. J-58 (T-181): phase 6b, the LiDAR DTM against the DGPS ground at
+__version__ = "1.8.1"  # Hollingham (2026) - 2026-12-07. J-60 (T-181): phase 6b keys the upstand check Martin asked
+#   for (q-2026-12-07-t181-upstand): per group, the upstand's spread, and per DEM (bilinear) the Pearson r between a
+#   well's Upstand_m and its DEM - DGPS difference and the SD of (difference - upstand); keys lidar_dgps_upstand_*.
+#   Additive: no existing key or output moves.
+# 1.8.0  # Hollingham (2026) - 2026-12-07. J-58 (T-181): phase 6b, the LiDAR DTM against the DGPS ground at
 #   the wells whose pipeline ground is the DGPS survey, as keyed numbers (lidar_dgps_*) and a per-well file
 #   01b_15_lidar_vs_dgps.csv. Design fixed by Martin (q-2026-12-06-t181-lidar; q-2026-12-07-01b-lidar-design "the 2020-22
 #   WG DTM is the headline (its date is known) and newborough_dem.tif the second row"): bilinear headline, nearest and
@@ -1052,6 +1056,7 @@ def _lidar_vs_dgps(rn) -> None:
     rn.add("lidar_dgps_n_not_admitted", len(left_out), unit="wells",
            note="wells with a DGPS value whose pipeline ground is the LiDAR by design (D-165, GEOMETRY_ARCHITECTURE_SPEC): "
                 + ", ".join(left_out))
+    _upstand_check(w, groups, rn)
     # time: stated, not corrected
     fd = w["wg_flight_date"]
     rn.add("lidar_dgps_survey_year", C.LIDAR_DGPS_SURVEY_YEAR, unit="year", note="the DGPS survey (D-182, Martin)")
@@ -1070,6 +1075,44 @@ def _lidar_vs_dgps(rn) -> None:
     if len(far):
         warn(f"{len(far)} wells beyond {C.LIDAR_DGPS_OUTLIER_M:g} m on the headline row: "
              + ", ".join(f"{r['Name']} {r[hd]:+.2f}" for _, r in far.iterrows()))
+
+
+def _upstand_check(w: pd.DataFrame, groups: dict, rn) -> None:
+    """J-60 (T-181): is the DEM - DGPS offset the pipe upstand? Martin (q-2026-12-07-t181-upstand) asked for the
+    check keyed. For each group (all, open, forest; outliers in) the upstand's spread, and for each DEM on the
+    headline sampler (bilinear) the Pearson r between a well's Upstand_m (01_well_elevations.csv) and its
+    DEM - DGPS difference, and the SD of (difference - upstand) beside the SD of the difference already keyed.
+    If the offset were the upstand, r would be strongly positive and subtracting the upstand would narrow the
+    scatter.
+
+    Keys: lidar_dgps_upstand_<group>_{n,mean_m,median_m,min_m,max_m,n_estimated};
+    lidar_dgps_upstand_<dem>_<group>_{r,resid_sd_m}."""
+    el = pd.read_csv(INT_WELL_ELEVATIONS, usecols=["Name", "Upstand_m", "Upstand_Estimated"])
+    u = w[["Name"]].merge(el, on="Name", how="left", validate="one_to_one")
+    up = u["Upstand_m"].to_numpy(float)
+    est = u["Upstand_Estimated"].astype(str).str.strip().str.lower().isin(["true", "1", "yes"]).to_numpy()
+    sm = C.LIDAR_DGPS_SAMPLERS[0]
+    for g, gm in groups.items():
+        m = gm & np.isfinite(up)
+        x = up[m]
+        note = f"pipe upstand (01_well_elevations.csv Upstand_m) at the {g} DGPS-ground wells of phase 6b"
+        rn.add(f"lidar_dgps_upstand_{g}_n", int(m.sum()), unit="wells", era=g, note=note)
+        rn.add(f"lidar_dgps_upstand_{g}_n_estimated", int(est[m].sum()), unit="wells", era=g,
+               note=note + "; of these, Upstand_Estimated true")
+        for k, f in (("mean_m", np.mean), ("median_m", np.median), ("min_m", np.min), ("max_m", np.max)):
+            rn.add(f"lidar_dgps_upstand_{g}_{k}", float(f(x)) if len(x) else np.nan, unit="m", era=g, note=note)
+        for dem in C.LIDAR_DGPS_DEMS:
+            d = w[f"{dem}_{sm}_diff_m"].to_numpy(float)
+            ok = m & np.isfinite(d)
+            r = float(np.corrcoef(up[ok], d[ok])[0, 1]) if ok.sum() > 2 else np.nan
+            res_sd = float(np.std(d[ok] - up[ok], ddof=1)) if ok.sum() > 1 else np.nan
+            dn = f"{dem.upper()} {sm} DEM - DGPS, {g} wells, outliers included"
+            rn.add(f"lidar_dgps_upstand_{dem}_{g}_r", r, unit="", era=g,
+                   note=f"Pearson r, upstand against {dn} (n {int(ok.sum())})")
+            rn.add(f"lidar_dgps_upstand_{dem}_{g}_resid_sd_m", res_sd, unit="m", era=g,
+                   note=f"SD (ddof 1) of ({dn}) minus the upstand; beside the SD of the difference itself")
+            result(f"upstand {dem} {g}", f"n {int(ok.sum())}, upstand mean {np.mean(up[ok]):.3f} m, r {r:+.3f}, "
+                                         f"SD {np.std(d[ok], ddof=1):.3f} -> {res_sd:.3f} m less the upstand")
 
 
 def _fit_line(x, y):

@@ -29,8 +29,8 @@
    }
   },
   "01b_water_table.py": {
-   "recorded": "2026-12-07T00:41:58Z",
-   "sig": "2e74c90e67113421",
+   "recorded": "2026-12-07T08:05:42Z",
+   "sig": "8e6d2b6dfe8695b6",
    "utils": {
     "utils/config.py": "21542bba9aee84dd",
     "utils/console_utils.py": "42b44ca0ed3d3875",
@@ -535,7 +535,7 @@
    }
   },
   "19_spatial_groundwater.py": {
-   "recorded": "2026-12-07T00:42:08Z",
+   "recorded": "2026-12-07T08:05:54Z",
    "sig": "874f7ef43175f05d",
    "utils": {
     "utils/clearfell_common.py": "695b4f938ccfda52",
@@ -979,7 +979,7 @@
    }
   },
   "48_pastas_crosscheck.py": {
-   "recorded": "2026-12-07T00:43:54Z",
+   "recorded": "2026-12-07T08:07:00Z",
    "sig": "3104c2c29ec3a90d",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -1035,7 +1035,7 @@
    }
   },
   "50b_datum_bases.py": {
-   "recorded": "2026-12-07T01:00:27Z",
+   "recorded": "2026-12-07T08:27:43Z",
    "sig": "bd4fe6f3b30d4feb",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",

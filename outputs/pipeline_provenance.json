@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T01:00:27",
+ "generated": "2026-12-07T08:27:43",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -103,7 +103,7 @@
     "outputs/01b_water_table/01b_kriging_se_dry.tif": "7a6fa83f8a2588a1674f19d4decec7a18e122979b9613e8f369bf8509b6e3184",
     "outputs/01b_water_table/01b_kriging_se_mean.tif": "bdbd1b0b9838e778ae1104762f6e9f569bb338619e8ac7572bcd5d0170e74b71",
     "outputs/01b_water_table/01b_kriging_se_wet.tif": "6d301c5a9cb262d0425575dfd3eff3b7a9ded0e3b351b45e4898a173b704a2ed",
-    "outputs/01b_water_table/01b_report_numbers.csv": "f0f1ddeb333f330249300d06d3c48b918ce3945bb735a56f472ace752068af06",
+    "outputs/01b_water_table/01b_report_numbers.csv": "4e8483604eb64ef01ac65e9773871d6625bfa6556a5c4aa236c5a94f181dc269",
     "outputs/01b_water_table/01b_unexplained_wetness.kml": "cc36d4d40cd8686c54a7a19494859aef641dcbd0bd67c8a4a87ecf956b9afab1",
     "outputs/01b_water_table/01b_water_table_dry.tif": "e4bfa26e839860884224c39b3a8c4c4ed317febf9b534022176d7eefcd1c761a",
     "outputs/01b_water_table/01b_water_table_mean.tif": "a15702266c0bcd0da7e2f6c0af0d9de4a0b99617598d683500dbf152f5481847",
@@ -126,9 +126,9 @@
     "outputs/01_wells_clean.csv": "b1872d552ef17b68d8c8958c9f4566d5ece75523802bd21c141d3667f8605371"
    },
    "inputs_unresolved": [],
-   "seconds": 66.9,
-   "started": "2026-12-07T00:40:51",
-   "version": "1.8.0"
+   "seconds": 72.5,
+   "started": "2026-12-07T08:04:30",
+   "version": "1.8.1"
   },
   "02_clustering.py": {
    "emitted": {
@@ -632,7 +632,7 @@
     "outputs/01b_water_table/01b_01_drift_selection.csv": "c7343948541e462c014afd066eff0671f43e4033b7a417114e3bbac7de6a943e",
     "outputs/01b_water_table/01b_02_loo_per_well.csv": "bb5c0374bb2663e4e7c07a94a4f3321a0c5a8b03b4c726cb6f545e0d154a3070",
     "outputs/01b_water_table/01b_12_boundary_anchors.csv": "777e324de2b1850dd31fc58f53fc8198f125a0c9e1c1a66e8a9d6b826c3cdc55",
-    "outputs/01b_water_table/01b_report_numbers.csv": "f0f1ddeb333f330249300d06d3c48b918ce3945bb735a56f472ace752068af06",
+    "outputs/01b_water_table/01b_report_numbers.csv": "4e8483604eb64ef01ac65e9773871d6625bfa6556a5c4aa236c5a94f181dc269",
     "outputs/01b_water_table/01b_water_table_mean.tif": "a15702266c0bcd0da7e2f6c0af0d9de4a0b99617598d683500dbf152f5481847",
     "outputs/02_cluster_stats.csv": "f95461ab448af12b63cb01750dc78c90492e20bf5147af59d4917d179c0c3acc",
     "outputs/03_master_data.csv": "33908d267b309a458d3311e0a898c128ac8e7a631b63b87adfb2b6627437c531",
@@ -649,8 +649,8 @@
    "inputs_unresolved": [
     "wet_area_model.json"
    ],
-   "seconds": 5.8,
-   "started": "2026-12-07T00:42:02",
+   "seconds": 7.8,
+   "started": "2026-12-07T08:05:46",
    "version": "2.42.0"
   },
   "20_spatial_figures.py": {
@@ -1580,14 +1580,14 @@
     "outputs/01_well_elevations.csv": "11672043adfecb51a9ea5dbce357c4023beaa80d142cf506a9a3f6caa0dc0825",
     "outputs/01_wells_all.csv": "cebb74150989ea0f96fb4ffec2c0665e7eec88a7f28e4efd13a1affdbbe08a0f",
     "outputs/01_wells_clean.csv": "b1872d552ef17b68d8c8958c9f4566d5ece75523802bd21c141d3667f8605371",
-    "outputs/01b_water_table/01b_report_numbers.csv": "f0f1ddeb333f330249300d06d3c48b918ce3945bb735a56f472ace752068af06",
+    "outputs/01b_water_table/01b_report_numbers.csv": "4e8483604eb64ef01ac65e9773871d6625bfa6556a5c4aa236c5a94f181dc269",
     "outputs/03_master_data.csv": "33908d267b309a458d3311e0a898c128ac8e7a631b63b87adfb2b6627437c531",
     "outputs/03_state_space_model/03_15_per_well_window_sensitivity.csv": "4da5cffe2580f6727e46a43bc8a6b6dced592ef7fe07e4c6ff364719cd187c90",
     "outputs/03_state_space_model/03_16_model_b_persistence.csv": "bd417516d4b005c39d739faca2d10215897e08ca6d5654d0ba96bdd878b73724"
    },
    "inputs_unresolved": [],
-   "seconds": 52.3,
-   "started": "2026-12-07T00:43:01",
+   "seconds": 61.0,
+   "started": "2026-12-07T08:05:59",
    "version": "1.13.0"
   },
   "50a_record_length.py": {
@@ -1631,12 +1631,12 @@
    "fallbacks": [],
    "inputs": {
     "outputs/01_locations.csv": "a6821d5d3257087db2a5c4dffc57daccb687c9982ea2fd9670c2541d9f33bbff",
-    "outputs/01b_water_table/01b_report_numbers.csv": "f0f1ddeb333f330249300d06d3c48b918ce3945bb735a56f472ace752068af06",
+    "outputs/01b_water_table/01b_report_numbers.csv": "4e8483604eb64ef01ac65e9773871d6625bfa6556a5c4aa236c5a94f181dc269",
     "outputs/03_state_space_model/03_09_well_optimal_datums.csv": "e56523f0a08cc88f7e93cd9a882a501948245a368b76c87e9471cf9ad363b95d"
    },
    "inputs_unresolved": [],
-   "seconds": 989.8,
-   "started": "2026-12-07T00:43:57",
+   "seconds": 1239.1,
+   "started": "2026-12-07T08:07:04",
    "version": "1.2.0"
   },
   "50c_transfer.py": {

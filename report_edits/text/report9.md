@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of report_edits/odt/report9.odt — do not edit. source-sha256=80b8c81aeaf896e5 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of report_edits/odt/report9.odt — do not edit. source-sha256=ae2512d37c72a551 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Results
@@ -109,9 +109,9 @@
 
 ## []{#anchor-4}Network Clustering and Spatial Architecture
 
-The clustering (Section 3.2) chooses five groups.
+The clustering (Section 3.2) chooses four hydrogeological clusters. The Western Dune cluster (C3) is shown as two groups by land cover, C3o (open) and C3f (forest), so the maps and tables carry five groups.
 
--   **Choice of k = 5.** The silhouette coefficient is 0.23. Bootstrap stability confirms four of the five groups (median per-well co-assignment ≥ 0.97).
+-   **Choice of k = 4.** The silhouette coefficient is 0.28. Bootstrap stability confirms three of the four clusters (median per-well co-assignment ≥ 0.97). The fourth, the Western Dune, is the least stable (0.76).
 -   **The clusters are spatially coherent** (Table 5; Figures 7--9). Their coefficients, including LCSC, are in Section 4.2.2.
 
 The dendrogram (Figure 8) splits the network in this order:

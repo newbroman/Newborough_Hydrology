@@ -19,7 +19,13 @@
 #
 # Pushing is Martin's call every time (CLAUDE.md section 7): this script never pushes.
 #
-# Version 1.4.0 — Hollingham (2026) — 2026-11-11. J-14 follow-ups: step 1 finishes a half-done PUBLIC checkout too
+# Version 1.5.0 — Hollingham (2026) — 2026-12-07 (coordinator; Martin "go ahead with the first group"). Step 4 pulls
+#   by drive_manifest_list PLAN, as drive_pull.sh has since 1.2.0 (T-205, D-328), not by LIST. LIST names every
+#   manifest path and rclone then compared size and mtime, so a file committed in git but newer than the last archive
+#   was overwritten by Drive's older copy on every fresh clone: J-55's full run (2026-12-06b) found water_watch/
+#   index.html without the November issue, because the manifest still recorded the October-era index. PLAN fetches
+#   only what is missing or a copy some archive recorded, keeps an unarchived edit and names it.
+# 1.4.0 — Hollingham (2026) — 2026-11-11. J-14 follow-ups: step 1 finishes a half-done PUBLIC checkout too
 #   (a clone killed in its checkout leaves HEAD, no index, no files); both halves share finish_checkout(), which
 #   fetches the missing blobs in one request (1,724 files in 19 s, against ~200 a minute one by one).
 # 1.3.0 — Hollingham (2026) — 2026-11-11. T-198 (J-14): step 2 finishes a half-done private checkout.
@@ -205,8 +211,11 @@ fi
 if command -v rclone >/dev/null 2>&1 && rclone lsf "$DRIVE_REMOTE" --max-depth 1 >/dev/null 2>&1; then
   _list="$(mktemp)"
   if python3 tools/drive_manifest_list.py list "$DRIVE_REMOTE" > "$_list" 2>/dev/null; then
-    rclone copy "$DRIVE_REMOTE" . --files-from "$_list" --no-traverse --stats 10s --stats-one-line
-    echo "      $(wc -l < "$_list") current documents copied from $DRIVE_REMOTE (by working/DRIVE_MANIFEST.json)"
+    # 1.5.0: by content (plan), as drive_pull.sh - a committed file newer than the archive is kept, not overwritten
+    python3 tools/drive_manifest_list.py plan "$DRIVE_REMOTE" > "$_list.fetch" 2> >(sed 's/^  /      /' >&2)
+    [ -s "$_list.fetch" ] && rclone copy "$DRIVE_REMOTE" . --files-from "$_list.fetch" --no-traverse --ignore-times --stats 10s --stats-one-line
+    echo "      $(wc -l < "$_list.fetch") of $(wc -l < "$_list") manifest documents fetched from $DRIVE_REMOTE (by content)"
+    rm -f "$_list.fetch"
     python3 tools/drive_manifest_list.py verify | sed 's/^  /      /'
   else
     rclone copy "$DRIVE_REMOTE" . --filter-from tools/rclone-odt-filter.txt --stats 10s --stats-one-line

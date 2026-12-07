@@ -221,7 +221,7 @@
 | `fig_scraping_summer_minima.jpg` | Paper 2 | Figure 2 | CEH36 vs CEH4 paired summer minima |
 | `fig_summer_minima_violin.jpg` | Paper 2 | Figure 4 | Summer-minimum distributions by tier |
 
-## Outputs no exhibit renders (630)
+## Outputs no exhibit renders (631)
 
 *Not a fault on its own — most outputs are intermediates. Listed so that an output which SHOULD be on a page is visible when it is not.*
 
@@ -263,6 +263,7 @@
 - `01b_12_boundary_anchors.csv`
 - `01b_13_boundary_test.csv`
 - `01b_14_head_vs_dem.csv`
+- `01b_15_lidar_vs_dgps.csv`
 - `02_02b_validation_k_sweep.png`
 - `02_04_bootstrap_stability_summary.csv`
 - `02_05_bootstrap_stability_per_well.csv`
@@ -624,4 +625,3 @@
 - `30_c4_drainage_identifiability.png`
 - `30_c4_perwell_beta3.csv`
 - `30_c4_report_numbers.csv`
-- `31_cluster_validation_panel.png`

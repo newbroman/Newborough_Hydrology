@@ -76,7 +76,7 @@ Dependencies
     Skeletonisation: not required (map_utils handles DEM/IDW)
 """
 
-__version__ = "1.28.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the cluster keys of the four maps (11b_01..04) and the P_flood colour-bar bands name the groups by config.CLUSTER_SHORT (C1, C2, C3o, C4, C3f; D-348), not C1-C5. No number moves. Was "1.27.0"  # 2026-12-04 (J-16; Martin: "Q4 a (Script 11b emits the counts)"): 11b_07_summer_bands_by_group.csv, the five summer-minimum bands by group over every mapped well, with a total row; report numbers summer_min_band_count (per group), summer_min_n_wells (the map's base, all and per group) and pflood_n_wells_mapped (the P_flood map's base). The pflood_example2_difference_mm note no longer says the gap sits in intercept_B (it sits in slope_A since D-332); it names neither. No value moves. Was "1.26.0"  # 2026-11-27 (D-348): the per-cluster P_flood summary (11b_06: medians, m_P) from cluster-level wells (boundary and set-aside out); Coastal_Forest block commented as C3f. Was "1.25.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Model B thresholds: 03_03 and
+__version__ = "1.29.0"  # 2026-12-07 (J-61, T-229 Figs 41-44; Martin 19:27Z card "write them"): emits the wells each map draws by network, <map>_map_n_reference / _extended for summer_min, winter_max, pflood, flood_freq, so the drafted captions bind their counts. Additive; no number moves. Was "1.28.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the cluster keys of the four maps (11b_01..04) and the P_flood colour-bar bands name the groups by config.CLUSTER_SHORT (C1, C2, C3o, C4, C3f; D-348), not C1-C5. No number moves. Was "1.27.0"  # 2026-12-04 (J-16; Martin: "Q4 a (Script 11b emits the counts)"): 11b_07_summer_bands_by_group.csv, the five summer-minimum bands by group over every mapped well, with a total row; report numbers summer_min_band_count (per group), summer_min_n_wells (the map's base, all and per group) and pflood_n_wells_mapped (the P_flood map's base). The pflood_example2_difference_mm note no longer says the gap sits in intercept_B (it sits in slope_A since D-332); it names neither. No value moves. Was "1.26.0"  # 2026-11-27 (D-348): the per-cluster P_flood summary (11b_06: medians, m_P) from cluster-level wells (boundary and set-aside out); Coastal_Forest block commented as C3f. Was "1.25.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Model B thresholds: 03_03 and
 #   03_master_data carry Model B (free intercept alpha), so every per-well and per-cluster P_flood runs pflood_lambda at
 #   the implied datum z = DRAINAGE_DATUM - alpha/beta_3 (implied_datum_m, per well from 03_master_data, per cluster from
 #   03_03), where Model B is exactly Model A. A well (or fallback cluster) whose z is not below ground is left out of the
@@ -784,6 +784,16 @@ def load_well_data() -> pd.DataFrame:
 _ZONE_REPORT: list = []
 _FLOOD_REPORT: list = []    # 1.23.0 (D-296), filled by plot_flood_frequency_map()
 _WINTER_DEPTHS: list = []     # per-well mean winter maximum depth_bg, filled by the winter map
+_MAP_COUNTS: list = []        # 1.29.0 (J-61): wells on each map by network, so a caption binds the count it draws
+
+
+def _count_map(tag: str, frame: pd.DataFrame, what: str) -> None:
+    """1.29.0 (J-61, T-229 Figs 41-44): the wells a map draws, by network (Reference, Extended), as report keys
+    <tag>_map_n_reference / <tag>_map_n_extended. The captions said 66 + 22, the extended RECORD; a map draws only
+    the extended wells Script 06 could place (24 months from RECORD_FIT_START) and that pass the map's own rule."""
+    for _net in ("Reference", "Extended"):
+        _MAP_COUNTS.append(dict(parameter=f"{tag}_map_n_{_net.lower()}", value=int((frame["network"] == _net).sum()),
+                                unit="wells", well="", era="", note=f"{_net} wells drawn on the {what} map"))
 _SOURCE_REPORT: list = []     # threshold-source sensitivity report numbers (1.20.0, D-242)
 _PFLOOD_REPORT: list = []     # per-well P_flood counts and scrape benefits (1.21.0, emit-first)
 
@@ -806,6 +816,7 @@ def plot_summer_minima_map(df: pd.DataFrame, dpi: int = 300) -> None:
     # Zone counts behind report9 (all wells, and the reference network alone),
     # written by export_table10_spreadsheet() into 11b_report_numbers.csv.
     _ZONE_REPORT.clear()
+    _count_map("summer_min", df, "summer-minimum (11b_01)")
     for _net, _sub in (("All", df), ("Reference", df[df["network"] == "Reference"])):
         _d = _sub["depth_bg"]
         for _zone, _cnt in (
@@ -1089,6 +1100,7 @@ def plot_winter_maxima_map(df: pd.DataFrame, dpi: int = 300) -> None:
     wdf = pd.DataFrame(winter_rows)
     _WINTER_DEPTHS.clear()
     _WINTER_DEPTHS.extend(winter_rows)   # read by export_threshold_source_sensitivity() (1.20.0)
+    _count_map("winter_max", wdf, "winter-maximum (11b_02)")
 
     # Zone summary counts
     n_sd15b = (wdf["depth_bg"] <= W_SD15b).sum()
@@ -1319,6 +1331,7 @@ def plot_pflood_map(df: pd.DataFrame, dpi: int = 300) -> None:
         return
 
     pf = pd.DataFrame(pf_rows)
+    _count_map("pflood", pf, "P_flood (11b_03)")
     n_reachable = (~pf["unreachable"]).sum()
     n_per_well = sum(1 for r in pf_rows if r["coeff_source"] == "per-well")
     n_cluster  = sum(1 for r in pf_rows if r["coeff_source"] == "cluster")
@@ -1566,6 +1579,7 @@ def plot_flood_frequency_map(df: pd.DataFrame, dpi: int = 300) -> None:
         .to_csv(OUT_11B_FLOOD_FREQ_PER_WELL, index=False)
     saved(f"{OUT_11B_FLOOD_FREQ_PER_WELL.name}")
     _FLOOD_REPORT.clear()
+    _count_map("flood_freq", ff, "winter flooding-frequency (11b_04)")
     for _c, _g in ff.groupby("cluster"):
         _lbl = f"C{int(_c)}"
         _FLOOD_REPORT.append(dict(parameter="flood_freq_n_wells", value=int(len(_g)), unit="wells", well=_lbl,
@@ -1907,7 +1921,7 @@ def export_table10_spreadsheet() -> None:
            era=_hy_era,
            note=f"Wettest {_hz} total as a percentage of the rainfall demand at m_P = MP_MARGINAL_MAX "
                 "(MP_MARGINAL_MAX x P_clim_total_mm), the threshold of the unreachable class")
-    for _r in _ZONE_REPORT + _SOURCE_REPORT + _PFLOOD_REPORT + _FLOOD_REPORT:
+    for _r in _ZONE_REPORT + _SOURCE_REPORT + _PFLOOD_REPORT + _FLOOD_REPORT + _MAP_COUNTS:
         rn.add(_r["parameter"], _r["value"], unit=_r["unit"], well=_r["well"],
                era=_r["era"], note=_r["note"])
     rn.save(OUT_11B_REPORT_NUMBERS)

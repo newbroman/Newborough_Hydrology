@@ -48,7 +48,13 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.2.0"  # Hollingham (2026) — 2026-12-02 (J-35, Martin: "when I work from the nrg hq prompt it
+__version__ = "1.3.0"  # Hollingham (2026) — 2026-12-07 (coordinator; Martin "go ahead with the first group"): the
+#   self-claim catch-22 (HANDOVER 2026-12-06). A launched job's own session registers, takes the job's claim and then
+#   fires its row; `fire` refused because the claim was held - by the very chat firing it - so every launched job had
+#   to release, fire and retake (a release and a take each push). The claim held BY THE FIRING CHAT now counts as
+#   free, both in the guard and in a claim_free:<the job's own claim> condition. Any other holder still refuses, and
+#   so does a claim_free on a DIFFERENT claim. Selftest 2b/2c pin both halves.
+# 1.2.0  # Hollingham (2026) — 2026-12-02 (J-35, Martin: "when I work from the nrg hq prompt it
 #   opens chats not code sessions"). `prompt --launched` fills the template's launched Setup block: a session the
 #   launcher starts with create_session gets only the public repository (measured 2026-12-02 on the J-35 session
 #   itself: create_session on NRG with source_url public -> public only, although NRG lists both; add_repo for the
@@ -240,7 +246,8 @@ def _task_done(tid: str) -> tuple[bool, str]:
     return out == row["expect"].strip(), f"{tid} answers {out!r}, wants {row['expect'].strip()!r}"
 
 
-def cond_holds(c: str, rs: list[dict]) -> tuple[bool, str]:
+def cond_holds(c: str, rs: list[dict], own: tuple[str, str] | None = None) -> tuple[bool, str]:
+    """`own` = (claim, chat): that claim held by that chat reads as free (1.3.0, the firing chat's own claim)."""
     kind, _, arg = c.partition(":")
     if kind == "held_by_martin":
         return False, "held by Martin until he clears it"
@@ -248,6 +255,8 @@ def cond_holds(c: str, rs: list[dict]) -> tuple[bool, str]:
         if not doc_lock.store_ok():
             return False, f"{arg} is UNKNOWN - no private store (D-300)"
         h = doc_lock.holder_of(arg)
+        if h is not None and own is not None and own == (arg, h):
+            return True, f"held by {h!r}, the chat firing it"
         return (h is None), ("free" if h is None else f"held by {h!r}")
     if kind == "job_done":
         o = find(rs, arg)
@@ -262,8 +271,9 @@ def cond_holds(c: str, rs: list[dict]) -> tuple[bool, str]:
     return False, f"unknown condition kind {kind!r}"
 
 
-def evaluate(r: dict, rs: list[dict]) -> tuple[bool, list[tuple[str, bool, str]]]:
-    out = [(c, *cond_holds(c, rs)) for c in conds(r)]
+def evaluate(r: dict, rs: list[dict], firer: str | None = None) -> tuple[bool, list[tuple[str, bool, str]]]:
+    own = (r["claim"], firer) if (firer and r.get("claim")) else None
+    out = [(c, *cond_holds(c, rs, own)) for c in conds(r)]
     return all(h for _, h, _ in out), out
 
 
@@ -336,13 +346,14 @@ def fire(jid: str, by: str, trigger_id: str, dry: bool = False) -> int:
     if r.get("status") == "held":
         print(f"  REFUSED — {jid} is held; `unhold` it first", file=sys.stderr)
         return 1
-    ok, detail = evaluate(r, rs)
+    firer = by or doc_lock.chat_id() or None
+    ok, detail = evaluate(r, rs, firer)
     if not ok:
         print(f"  REFUSED — {jid} is not ready:", file=sys.stderr)
         for c, h, why in detail:
             print(f"      {'ok ' if h else 'NO '} {c:<28} {why}", file=sys.stderr)
         return 1
-    if r.get("claim") and doc_lock.holder_of(r["claim"]) is not None:
+    if r.get("claim") and doc_lock.holder_of(r["claim"]) not in (None, firer):
         print(f"  REFUSED — {r['claim']} is held by {doc_lock.holder_of(r['claim'])!r}; a job never "
               f"fires into a claim someone holds", file=sys.stderr)
         return 1
@@ -586,6 +597,19 @@ def _selftest() -> int:
         check_("2a a job never fires into a held claim", rc == 1 and "held by 'Other'" in out, out)
         rc, out = run(["ready"], t2)
         check_("2b and it is not ready", "no job is ready" in out, out)
+        # 2c/2d (1.3.0): the job's own session holds its claim and fires its row - that fires; a claim_free on
+        # a DIFFERENT claim held by the same chat still refuses.
+        t2c = doc_lock._mktree(T / "own", private=True, lock={
+            "holder": None, "claims": {"pipeline": {"chat": "Writer J-1", "since": doc_lock._ago(1)},
+                                       "tools": {"chat": "Writer J-1", "since": doc_lock._ago(1)}}})
+        mk(t2c, [{"id": "J-1", "title": "t", "brief": brief, "claim": "pipeline",
+                  "waits_for": "claim_free:pipeline", "target": "new_session", "status": "queued"},
+                 {"id": "J-2", "title": "t", "brief": brief, "claim": "doc:PaperM",
+                  "waits_for": "claim_free:tools", "target": "new_session", "status": "queued"}])
+        rc, out = run(["fire", "J-1", "--by", "Writer J-1"], t2c)
+        check_("2c the chat holding the job's own claim fires it", rc == 0 and "FIRED  J-1" in out, out)
+        rc, out = run(["fire", "J-2", "--by", "Writer J-1"], t2c)
+        check_("2d a claim_free on another claim it holds still refuses", rc == 1 and "held by" in out, out)
 
         # 3. The claim frees: it becomes ready, fires once, and refuses the second time.
         t3 = doc_lock._mktree(T / "free", private=True, lock={"holder": None, "claims": {}})

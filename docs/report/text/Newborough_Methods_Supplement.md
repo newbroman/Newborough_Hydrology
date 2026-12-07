@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_199.odt — do not edit. source-sha256=3b373ca5d2848386 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_200.odt — do not edit. source-sha256=2b2920be143807e9 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -7,7 +7,7 @@ Hollingham (2026) --- Hydrogeological Dynamics, Behavioural Clustering and Manag
 
 This document accompanies report.pdf and Supplementary_Material.pdf. It is the per-script methodological record of the analytical pipeline.
 
-Document version: 2.0.199 (December 2026).
+Document version: 2.0.200 (December 2026).
 
 ## []{#anchor-2}[]{#anchor-3}[]{#anchor-4}Pipeline at a glance
 
@@ -2371,7 +2371,7 @@ Two independent estimates of the same partition then exist: Model B's head-space
 
 #### []{#anchor-335}[]{#anchor-336}Interception and the energy budget
 
-Forest interception, Pᵢ = F·P with F = *FOREST_INTERCEPTION = 0.24* (*FOREST_CIDS = (4, 5)*; measured by Freeman (2008) under Newborough's Corsican pine), applies at C4 and C3f only. Pᵢ is rain that never reaches the ground. The model is fitted on gross rainfall, so the water interception removes is carried by a smaller fitted β₁: C3f's β₁ is 0.75 of C3o's, the same hydrogeology in the open, against a throughfall fraction 1 − F = 0.76 (D-370). Evaporating Pᵢ draws on the same energy as ET (ET + Pᵢ ≤ PET, D-365), so β₂ may also carry part of interception's energy use --- C3f's β₂ is 0.68 of C3o's --- but that cannot be separated from differences in rooting and in water-table depth, and no share is estimated. At the forest groups the volumetric split is therefore of throughfall, P_net = P − Pᵢ: drainage = P_net·df, evaporation after interception = P_net·(1 − df), and total evaporation = Pᵢ + P_net·(1 − df); in the open P_net = P. Figure 11b's volumetric panel shows Pᵢ on the input bar, where it reduces the rain reaching the ground, and on the loss bar as part of total evaporation; it is counted once as a loss and is not added on top of the split (Script 16 1.22.0, D-349 (3)).
+Forest interception, Pᵢ = F·P with F = *FOREST_INTERCEPTION = 0.24* (*FOREST_CIDS = (4, 5)*; measured by Freeman (2008) under Newborough's Corsican pine), applies at C4 and C3f only. Pᵢ is rain that never reaches the ground. The model is fitted on gross rainfall, so the water interception removes is carried by a smaller fitted β₁: C3f's β₁ is 0.75 of C3o's, the same hydrogeology in the open, against a throughfall fraction 1 − F = 0.76 (D-370). Evaporating Pᵢ draws on the same energy as AET (AET + Pᵢ ≤ PET, D-365), so β₂ may also carry part of interception's energy use --- C3f's β₂ is 0.68 of C3o's --- but that cannot be separated from differences in rooting and in water-table depth, and no share is estimated. At the forest groups the volumetric split is therefore of throughfall, P_net = P − Pᵢ: drainage = P_net·df, evaporation after interception = P_net·(1 − df), and total evaporation = Pᵢ + P_net·(1 − df); in the open P_net = P. Figure 11b's volumetric panel shows Pᵢ on the input bar, where it reduces the rain reaching the ground, and on the loss bar as part of total evaporation; it is counted once as a loss and is not added on top of the split (Script 16 1.22.0, D-349 (3)).
 
 ### []{#anchor-336}[]{#anchor-337}[]{#anchor-338}Site-specific choices and rationale
 

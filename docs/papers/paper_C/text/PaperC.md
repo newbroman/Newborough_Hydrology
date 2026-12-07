@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_C/PaperC_v1_9.odt — do not edit. source-sha256=732773e9c621037e pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_C/PaperC_v1_10.odt — do not edit. source-sha256=7d43fefe46fe0058 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 A wet period drained and a canopy closed: what lowered a coastal dune water table in 2009--10
@@ -69,7 +69,7 @@ The model is fitted to each well over 2018--2026, eight years after the fall, an
 
 **When.** A disturbance spreading by diffusion reaches a well later the further it is from its source; the arrival time grows with the square of the distance over the aquifer's diffusivity, as in the Theis and erfc solutions (Townley, 1995; Rousseau-Gueutin et al., 2013). Every well's monthly residual over 2005--13 is fitted as a level plus an excess that drains as a smooth step, arriving at time t₀ + d²/4D from a candidate source: the shoreline, the plantation boundary, the 1998 fellings, or a free point on a 500 m grid. These are compared with a single drop arriving at every well at once, by BIC on an effective sample size that allows for autocorrelation. A source counts as supported only if it beats the single drop by 10.
 
-**Recharge.** Each well's model is fitted again on the years before the fall (to June 2009) and after it (2010--14; and 2015 to November 2017, before the clearfell). The ratio of β₁ after to before is compared between the wells under the canopy and those in the open. Interception is written Pᵢ, the rain caught by the canopy and evaporated from it; at Newborough Pᵢ = 0.24 P, measured under the pine in 2007 (Freeman, 2008), and it is drawn from the same evaporative energy as evapotranspiration, so that ET + Pᵢ ≤ PET.
+**Recharge.** Each well's model is fitted again on the years before the fall (to June 2009) and after it (2010--14; and 2015 to November 2017, before the clearfell). The ratio of β₁ after to before is compared between the wells under the canopy and those in the open. Interception is written Pᵢ, the rain caught by the canopy and evaporated from it; at Newborough Pᵢ = 0.24 P, measured under the pine in 2007 (Freeman, 2008), and it is drawn from the same evaporative energy as evapotranspiration, so that AET + Pᵢ ≤ PET.
 
 **The water balance.** Each well's drainage law, fitted after the fall, drains its record from 2005, and evapotranspiration is backed out as what closes the balance. The loss beyond what the post-fall aquifer would lose at the same head is summed over the drop, July 2008 to June 2010, separately in winter, when evapotranspiration is small, and in summer.
 

@@ -1,0 +1,4 @@
+Parameter,Well,Era,Value,Unit,Note
+scrape_control_median_step_m,,,0.02033597407419724,m,"median scrape step of the western-dune control wells (n=4: NW5, NW6, NW7, CEH1); subtracted in the climate-corrected scrape map (10b_spatial_scrape_corrected.png)"
+fell_control_median_step_m,,,0.06793312824400008,m,"median clearfell step of the western-dune control wells (n=4: NW5, NW6, NW7, CEH1); subtracted in the climate-corrected clearfell map (10b_spatial_fell_corrected.png)"
+control_n_wells,,,4.0,wells,"western-dune control wells: NW5, NW6, NW7, CEH1"

@@ -51,7 +51,7 @@ Curreli, A. et al. (2013). SD15b/SD16 dune-slack hydrological
 thresholds.
 """
 
-__version__ = "1.9.0"  # 2026-11-27 (D-348): cluster markers keyed by group id through CLUSTER_LABELS, so the C3o and C3f labels keep their markers. Was "1.8.2"  # Hollingham (2026) — 2026-11-26 (D-347): the C3 marker is keyed by its new label, "C3 (Western Dune)".
+__version__ = "1.10.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): Script 19's per-cluster rows are looked up by group id (C3, C5), not by the display label's first word (C3o, C3f), which found no row and drew both "n.i." in fig_msl5_vs_summer_min_projection.png. The bars return; no CSV it reads moves. Was "1.9.0"  # 2026-11-27 (D-348): cluster markers keyed by group id through CLUSTER_LABELS, so the C3o and C3f labels keep their markers. Was "1.8.2"  # Hollingham (2026) — 2026-11-26 (D-347): the C3 marker is keyed by its new label, "C3 (Western Dune)".
 # 1.8.1  # Hollingham (2026) - 2026-11-11. Docstring only: its first line now says what the script does, for pipeline_index.html (T-197 follow-up). No code change.
 # 1.8.0  # Hollingham (2026) — 2026-11-02 (D-296; Martin 2026-11-02 "I approve proceed"). Without
 #   surveyed slack floors the community levels are not set against the record. Panel (b) returns to the cluster
@@ -119,7 +119,9 @@ from utils import config
 # by label as the per-cluster CSVs carry them.
 CLUSTERS = [config.CLUSTER_LABELS[k] for k in sorted(config.CLUSTER_LABELS)
             if k in config.CLUSTER_COLOURS and k <= 5]
-SHORT = [lbl.split(" ")[0] for lbl in CLUSTERS]
+# Script 19 keys its per-cluster rows by GROUP ID ("C3" is C3o, "C5" is C3f, D-348), not by the display label: until
+# 1.10.0 this read the label's first word, so C3o and C3f found no row and were drawn "n.i." (J-61, T-229 Fig 79).
+SHORT = [f"C{k}" for k in sorted(config.CLUSTER_LABELS) if k in config.CLUSTER_COLOURS and k <= 5]
 CC = {config.CLUSTER_LABELS[k]: config.CLUSTER_COLOURS[k] for k in config.CLUSTER_LABELS
       if k in config.CLUSTER_COLOURS}
 # D-348: keyed by group id, then by the live label (C3o, C3f), so a relabel cannot drop a marker

@@ -112,7 +112,7 @@ Outputs (outputs/44_ranwell_hindcast/):
 
 from __future__ import annotations
 
-__version__ = "1.17.0"  # 2026-11-27 (D-349 (1), (8)): every fit states its window - the fixed-floor fits and the "pre2018" / "whole" refits take start=config.RECORD_FIT_START (D-347 (6); no number moves); the open-dune count within the coastal reach is by land cover (01_locations.in_forest, not the group id) with the edge wells out (cluster_series.is_edge: WMC3 left it); the per-cluster slack-floor medians are over cluster-level wells. Was "1.16.0"  # 2026-11-27 (D-348): the inland slack-floor baseline and the per-forest-group summaries (residuals, pre-planting changes) from cluster-level wells; forest groups from FOREST_CIDS; notes name C3o and C3f, C5 keys kept. Was "1.15.0"  # Hollingham (2026) - 2026-11-23 (J-31). Emit-only: 44_report_numbers.csv gains
+__version__ = "1.18.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the 44_09 and 44_10 legends name the groups by config.CLUSTER_SHORT (C3o, C3f; D-348). No number moves; report keys unchanged. Was "1.17.0"  # 2026-11-27 (D-349 (1), (8)): every fit states its window - the fixed-floor fits and the "pre2018" / "whole" refits take start=config.RECORD_FIT_START (D-347 (6); no number moves); the open-dune count within the coastal reach is by land cover (01_locations.in_forest, not the group id) with the edge wells out (cluster_series.is_edge: WMC3 left it); the per-cluster slack-floor medians are over cluster-level wells. Was "1.16.0"  # 2026-11-27 (D-348): the inland slack-floor baseline and the per-forest-group summaries (residuals, pre-planting changes) from cluster-level wells; forest groups from FOREST_CIDS; notes name C3o and C3f, C5 keys kept. Was "1.15.0"  # Hollingham (2026) - 2026-11-23 (J-31). Emit-only: 44_report_numbers.csv gains
 #   ranwell_span_first_month and ranwell_span_last_month, ISO dates (config.RANWELL_HINDCAST_SPAN), so the
 #   documents' "1951–53" are date fields (field_sync 1.3.0). No other output moves.
 # 1.14.0  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Script 03 1.31.0 puts Model B in
@@ -732,7 +732,7 @@ def plot_slack_floor_datum(df: pd.DataFrame, base: dict, cg_L: float, k_per_m: f
     for c in sorted(wells["cluster"].unique()):
         g = wells[wells["cluster"] == c]
         ax.scatter(g["dist_eroding_hwm_m"], g["depth_min_m"], s=28, color=config.CLUSTER_COLOURS[int(c)],
-                   edgecolor="white", linewidth=0.6, label=f"C{int(c)} wells", zorder=3)
+                   edgecolor="white", linewidth=0.6, label=f"{config.CLUSTER_SHORT.get(int(c), f'C{int(c)}')} wells", zorder=3)
     if len(sites_):
         ax.scatter(sites_["dist_eroding_hwm_m"], sites_["ranwell_depth_max_m"], marker="*", s=90, color="k",
                    zorder=4, label="Ranwell sites, deepest 1951–53 reading")
@@ -945,7 +945,7 @@ def plot_forest_floor_excess(df: pd.DataFrame, fig_path):
         ax.axhline(float(dd.median()), color="k", lw=1.0, ls="--", label="modelled canopy drawdown at the wells (config)")
     ax.axhline(0, color="0.5", lw=0.8)
     for c in sorted(df["cluster"].dropna().unique()):
-        ax.scatter([], [], s=44, color=config.CLUSTER_COLOURS.get(int(c), "0.4"), label=f"C{int(c)}")
+        ax.scatter([], [], s=44, color=config.CLUSTER_COLOURS.get(int(c), "0.4"), label=config.CLUSTER_SHORT.get(int(c), f"C{int(c)}"))
     ax.scatter([], [], s=44, color="white", edgecolor="k", linewidth=1.4, label="ploughed before planting (open marker)")
     ax.set_xticks(range(len(order)))
     ax.set_xticklabels([label[g] for g in order])

@@ -108,7 +108,7 @@ References
   Curreli et al. (2013) — eco-hydrological thresholds (config.SD15b / config.SD16)
 """
 
-__version__ = "1.73.0"  # 2026-12-06 (J-55, T-185/T-180; Martin q-2026-12-06-j55-borehole-b "1. B: C3 = 6.5 m (NH1/NH2), the per-cluster set above; T-180 wedge along the borehole plane"): b is C3's DRAWDOWN_B_BY_CLUSTER value (B_C3_M, 6.5 m; was the site-wide DRAWDOWN_B_M = 5.0) in lambda, D, the SLR field, the drain cones, the forest and broadleaf fields and the scrape maps; new _b_profile_rows() emits the T-180 wedge and the borehole plane (b at each group centroid, lambda and D at C3o) as labelled sensitivity rows. Was "1.72.1"  # 2026-12-04 (J-49, Martin q-2026-12-04-interception-A "1. Code is right"): comment only, the DEFECT D1 note states the reason as D-349 (3) / D-365 (2) do (interception reduces recharge through the smaller fitted β₁ of a gross-rain fit; PET unaffected), no longer "carried inside β₂·PET̄". No code changes. Was "1.72.0"  # 2026-12-03 (J-39, D-357(2); method approved by Martin 2026-12-02 "yes, approve the method at 80%"): trial_block_radius_m_keep{50,80,90}, trial_block_area_ha_keep{50,80,90} and trial_control_min_distance_m_spill10, at lambda and the K and b bounds -- the designed-trial block size from the clearfell disc model. Additive. Was "1.71.0"  # 2026-11-29 (Martin: "every number should be a field"): residual_close_band_m. Additive. Was "1.70.0"  # 2026-11-28 (D-348, review stage 2): residual_cluster_median/_mean and the Script 16 gap over each group's cluster-level wells (In_Cluster_Level). Was "1.69.0"  # 2026-11-27 (D-349 A8): the C3o Sy behind lambda, D and the drain-cone maps from the group's cluster-level wells (_c3_sy(), one helper for the seven reads; was every well whose Sy-table Cluster was 3). Was "1.68.0"  # 2026-11-27 (D-348): comments and docstrings name C3f and C3o; no code change. Was "1.67.0"  # Hollingham (2026) - 2026-11-24 (J-16 §4.5, Martin: "0.35 would seem about right"). The
+__version__ = "1.74.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): every cluster legend names the groups by config.CLUSTER_SHORT (C3o, C3f; D-348), not C1-C5. No number moves. Was "1.73.0"  # 2026-12-06 (J-55, T-185/T-180; Martin q-2026-12-06-j55-borehole-b "1. B: C3 = 6.5 m (NH1/NH2), the per-cluster set above; T-180 wedge along the borehole plane"): b is C3's DRAWDOWN_B_BY_CLUSTER value (B_C3_M, 6.5 m; was the site-wide DRAWDOWN_B_M = 5.0) in lambda, D, the SLR field, the drain cones, the forest and broadleaf fields and the scrape maps; new _b_profile_rows() emits the T-180 wedge and the borehole plane (b at each group centroid, lambda and D at C3o) as labelled sensitivity rows. Was "1.72.1"  # 2026-12-04 (J-49, Martin q-2026-12-04-interception-A "1. Code is right"): comment only, the DEFECT D1 note states the reason as D-349 (3) / D-365 (2) do (interception reduces recharge through the smaller fitted β₁ of a gross-rain fit; PET unaffected), no longer "carried inside β₂·PET̄". No code changes. Was "1.72.0"  # 2026-12-03 (J-39, D-357(2); method approved by Martin 2026-12-02 "yes, approve the method at 80%"): trial_block_radius_m_keep{50,80,90}, trial_block_area_ha_keep{50,80,90} and trial_control_min_distance_m_spill10, at lambda and the K and b bounds -- the designed-trial block size from the clearfell disc model. Additive. Was "1.71.0"  # 2026-11-29 (Martin: "every number should be a field"): residual_close_band_m. Additive. Was "1.70.0"  # 2026-11-28 (D-348, review stage 2): residual_cluster_median/_mean and the Script 16 gap over each group's cluster-level wells (In_Cluster_Level). Was "1.69.0"  # 2026-11-27 (D-349 A8): the C3o Sy behind lambda, D and the drain-cone maps from the group's cluster-level wells (_c3_sy(), one helper for the seven reads; was every well whose Sy-table Cluster was 3). Was "1.68.0"  # 2026-11-27 (D-348): comments and docstrings name C3f and C3o; no code change. Was "1.67.0"  # Hollingham (2026) - 2026-11-24 (J-16 §4.5, Martin: "0.35 would seem about right"). The
 #   inferred CEH36 cut depth divides by CEH36's own Sy (0.366) instead of the C3 median (0.298): 0.43 -> 0.35 m. CEH36's
 #   own S_a x beta_1 is 0.89, so the C3 surplus (T-215) gives no reason to lower it. New key scrape_sy_ceh36; the C3
 #   median stays for lambda. Moves one published number (scrape_inferred_cut_depth_m).
@@ -409,7 +409,7 @@ from utils.paths import (
 )
 from utils.map_utils import (load_dem_hillshade, load_scrape_kml, add_en_axes,
                              load_site_outline)
-from utils.config import (CLUSTER_COLOURS, CLUSTER_LABELS, DRAINAGE_DATUM, FOREST_INTERCEPTION,
+from utils.config import (CLUSTER_COLOURS, CLUSTER_LABELS, CLUSTER_SHORT, DRAINAGE_DATUM, FOREST_INTERCEPTION,
                           SCRAPE_KML_FILES,
                           DRAWDOWN_H0_MM, DRAWDOWN_K_MDAY, DRAWDOWN_B_BY_CLUSTER, DRAWDOWN_QUOTE_LEVELS_MM,
                           DRAWDOWN_BOREHOLES, DRAWDOWN_B_PROFILE,
@@ -1458,7 +1458,7 @@ def plot_slope_gradient(wt, features, dpi=300):
         fontsize=10, fontweight="bold")
 
     cl_handles = [
-        mpatches.Patch(color=CLUSTER_COLOURS.get(cl, "grey"), label=f"C{cl}")
+        mpatches.Patch(color=CLUSTER_COLOURS.get(cl, "grey"), label=CLUSTER_SHORT.get(cl, f"C{cl}"))
         for cl in sorted(CLUSTER_LABELS.keys())
     ] + [
         Line2D([0],[0], marker="o", color="w", markerfacecolor="grey",
@@ -2103,7 +2103,7 @@ def plot_drawdown_propagation(wt, features, dpi=300, show_head=True):
         ax.scatter(row["E"], row["N"], c=col, s=30,
                    edgecolors="black", lw=0.6, zorder=9)
         if cl_ not in cluster_handles:
-            cluster_handles[cl_] = mpatches.Patch(color=col, label=f"C{cl_}")
+            cluster_handles[cl_] = mpatches.Patch(color=col, label=CLUSTER_SHORT.get(cl_, f"C{cl_}"))
 
     # Layer 7 — key well annotations
     key_wells = ["ceh27", "ceh26", "ceh23", "d15", "d5",
@@ -2468,7 +2468,7 @@ def plot_coastal_erosion(wt, features, dpi=300):
         ax.scatter(row["E"], row["N"], c=col, s=30,
                    edgecolors="black", lw=0.6, zorder=9)
         if cl_ not in cluster_handles:
-            cluster_handles[cl_] = mpatches.Patch(color=col, label=f"C{cl_}")
+            cluster_handles[cl_] = mpatches.Patch(color=col, label=CLUSTER_SHORT.get(cl_, f"C{cl_}"))
 
     # L (reach) annotation, mirroring the λ annotation on Figure 3
     ref_e, ref_n = 240500, 363100
@@ -2655,7 +2655,7 @@ def plot_slr_response(wt, features, dpi=300):
         ax.scatter(row["E"], row["N"], c=col, s=30,
                    edgecolors="black", lw=0.6, zorder=9)
         if cl_ not in cluster_handles:
-            cluster_handles[cl_] = mpatches.Patch(color=col, label=f"C{cl_}")
+            cluster_handles[cl_] = mpatches.Patch(color=col, label=CLUSTER_SHORT.get(cl_, f"C{cl_}"))
 
     # Diffusion-length annotation (mirrors λ / L on Figures 3 & 4)
     ref_e, ref_n = 240500, 363100
@@ -3264,7 +3264,7 @@ def plot_coastal_net_effect(wt, features, dpi=300):
         ax.scatter(row["E"], row["N"], c=col, s=28,
                    edgecolors="black", lw=0.6, zorder=9)
         if cl_ not in cluster_handles:
-            cluster_handles[cl_] = mpatches.Patch(color=col, label=f"C{cl_}")
+            cluster_handles[cl_] = mpatches.Patch(color=col, label=CLUSTER_SHORT.get(cl_, f"C{cl_}"))
 
     cb = fig.colorbar(cf, ax=ax, fraction=0.03, pad=0.04, shrink=0.85)
     cb.set_label("Net 5-yr head change: SLR gain − erosion drawdown (mm)",
@@ -3377,7 +3377,7 @@ def plot_scrape_coastal_net(wt, features, dpi=300):
         ax.scatter(row["E"], row["N"], c=col, s=28,
                    edgecolors="black", lw=0.6, zorder=9)
         if cl_ not in cluster_handles:
-            cluster_handles[cl_] = mpatches.Patch(color=col, label=f"C{cl_}")
+            cluster_handles[cl_] = mpatches.Patch(color=col, label=CLUSTER_SHORT.get(cl_, f"C{cl_}"))
 
     cb = fig.colorbar(cf, ax=ax, fraction=0.03, pad=0.04, shrink=0.85)
     cb.set_label("Combined drawdown on the pre-fell baseline (mm)", fontsize=9)
@@ -5336,7 +5336,7 @@ def plot_scrape_drawdown(wt, features, dpi=300, show_head=True):
         ax.scatter(row["E"], row["N"], c=col, s=30,
                    edgecolors="black", lw=0.6, zorder=9)
         if cl_ not in cluster_handles:
-            cluster_handles[cl_] = mpatches.Patch(color=col, label=f"C{cl_}")
+            cluster_handles[cl_] = mpatches.Patch(color=col, label=CLUSTER_SHORT.get(cl_, f"C{cl_}"))
 
     # (Per-well drawdown labels removed for clarity — the scraped area and the
     # filled contours carry the read; wells remain as cluster-coloured markers.)

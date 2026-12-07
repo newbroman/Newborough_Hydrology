@@ -33,7 +33,7 @@
 | `02_02_validation_plots.png` | Paper 1 | Figure 4 | Ward's dendrogram (links coloured by Ward's cut, consensus placements starred) + |
 |  | report9.odt | Figure 7 | Figure 1.4: Cluster validation plots for k = 2–10: Ward&apos;s merge distance (e |
 | `02_03_cluster_hydrographs_wb.png` | Paper 1 | Figure 6 | (a) levelled cumulative water balance; (b) cluster-mean hydrographs from the fir |
-|  | report9.odt | Figure 9 | Figure 1.6: Cluster-mean relative water level hydrographs for the five hydrogeol |
+|  | report9.odt | Figure 9 | Figure 1.6: Cluster-mean water level hydrographs for the four hydrogeological cl |
 | `02_03b_cluster_spaghetti.png` | Paper 1 | Figure 7 | Every reference well by group, boundary wells dashed |
 |  | report9.odt | Figure 10 | Figure 1.7: Per-well relative water level for the 66 reference wells, shown as o |
 | `02_06_k_sweep_validation.csv` | Paper 1 | Figure 4 | Ward's dendrogram (links coloured by Ward's cut, consensus placements starred) + |

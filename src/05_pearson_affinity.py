@@ -8,7 +8,7 @@ Full per-script methodology: see chapter S.4 of the Methods Supplement
 (docs/report/Supplementary_Material_Methods.pdf).
 """
 
-__version__ = "1.10.0"  # 2026-11-27 (D-349 A5): the well matrix is cut at RECORD_FIT_START (2010-01), the window the partition was formed on. Was "1.9.0"  # 2026-11-27 (D-348): tested against the four cluster centroids from cluster-level wells; ids reported as groups by land cover. Was "1.8.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
+__version__ = "1.11.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the map's cluster key lists the GROUPS the markers are coloured by (config.CLUSTER_LABELS, five with C3o and C3f), so C3f's brown has an entry. No number moves. Was "1.10.0"  # 2026-11-27 (D-349 A5): the well matrix is cut at RECORD_FIT_START (2010-01), the window the partition was formed on. Was "1.9.0"  # 2026-11-27 (D-348): tested against the four cluster centroids from cluster-level wells; ids reported as groups by land cover. Was "1.8.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
 #   replaces this script's inline rcParams dict, so MPL_DEFAULTS (fonts, T-176's hinting pins) reaches its figures;
 #   only the keys where it departs from the house are set after it. Figures move on the next run.
 # "1.7.2"  # Hollingham (2026) - 2026-11-11. Docstring only: its first line now says what the script does, for pipeline_index.html (T-197 follow-up). No code change.
@@ -331,7 +331,10 @@ def main():
             Line2D([0],[0],marker="*",color="w",markerfacecolor="grey",markeredgecolor="black",markersize=11,linestyle="None",label="Spy (marker coloured by assigned cluster; number = Pearson best match)"),
         ]
         cl1 = ax.legend(handles=status_handles,title="Status / Confidence",loc="upper left",frameon=True); ax.add_artist(cl1)
-        cluster_handles = [Line2D([0],[0],marker="o",color="w",markerfacecolor=CLUSTER_COLOURS[c],markeredgecolor="black",markersize=8,label=_HYDRO_LABELS.get(c,f"C{c}")) for c in EXPECTED_CLUSTERS]
+        # 1.11.0 (J-61, T-229 Fig 15): the markers are coloured by GROUP id (cluster x land cover, D-348), so the key lists
+        # the groups as config.CLUSTER_LABELS names them; it used the four hydrogeological labels and left C3f's brown unkeyed.
+        _groups_drawn = sorted({int(c) for c in map_df["Assigned_Cluster"].dropna()})
+        cluster_handles = [Line2D([0],[0],marker="o",color="w",markerfacecolor=CLUSTER_COLOURS[c],markeredgecolor="black",markersize=8,label=CLUSTER_LABELS.get(c,f"C{c}")) for c in _groups_drawn]
         cl2 = ax.legend(handles=cluster_handles,title="Assigned cluster",loc="lower right",frameon=True); ax.add_artist(cl2)
 
         if mca_handles:

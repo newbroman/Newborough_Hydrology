@@ -51,7 +51,7 @@ import subprocess
 import sys
 import datetime
 
-__version__ = "1.2.0"  # Hollingham (2026) — 2026-11-26 (the Fable gate review; D-327): declares the ODTs as an input - SKIP without them
+__version__ = "1.3.0"  # 2026-12-07 (Martin, coordinator page 21:00Z: "So fix the tool"): an unversioned source's mtime-only "STALE?" from export_lag is classified "unversioned", so the ledger no longer flips with the regenerating machine's disk times. Was "1.2.0"  # Hollingham (2026) — 2026-11-26 (the Fable gate review; D-327): declares the ODTs as an input - SKIP without them
 #   (a session without the Drive secret) instead of a crash or a false "STALE, regenerate"; a WRITE without them is
 #   refused, because it rebuilt the committed file from nothing (87 provenance-ledger lines deleted in the review).
 # 1.1.0  # Hollingham (2026) — 2026-09-21. See CHANGELOG above.
@@ -111,6 +111,12 @@ def _live_states() -> tuple[dict[str, str], list[str]]:
 
 def _classify(pdf: str, odt: str, states: dict[str, str]) -> str:
     st = states.get(pdf)
+    # 1.3.0: export_lag's "STALE?" is a modification-time guess, and for an unversioned source that guess is all it
+    # has. Disk times differ between machines (a git checkout, a Drive pull), so taking it made the ledger flip between
+    # "unversioned" and "STALE?" with whichever machine regenerated it, and check_all 43 went red after every landing
+    # (730efe4, 8e1fd76) with no content change. An unversioned source is now always "unversioned", as documented above.
+    if st == "STALE?" and "_v" not in odt:
+        return "unversioned"
     if st is not None:
         return st
     # export_lag version-checks only versioned-source PDFs; an unversioned source

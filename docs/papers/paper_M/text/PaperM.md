@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_68.odt — do not edit. source-sha256=133cc259499d73b9 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_69.odt — do not edit. source-sha256=9fad10b1a9e23f40 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 One model for a dune water table: what a monthly linear-reservoir model fitted to dipwell levels can forecast, and how far to trust it
@@ -125,7 +125,7 @@ A gap in a well's record can be filled from its neighbours. Where two wells were
 
 Copying from the nearest well did best, and was adopted (Figure 4a). Over both stretches it missed the hidden spring levels by a median 0.041 m, against 0.091 m for the fitted-floor model run on the weather and 0.143 m for the fixed-floor model. The early stretch, which holds the high water of 2006--08 that the model does not reproduce (Hollingham, 2026d), was harder for both: 0.075 against 0.207 m; the late stretch gave 0.037 against 0.082 m. The best-correlated well did almost as well (0.043 m). The further the donor, the larger the miss (Figure 4b; Spearman ρ = +0.61). With the adopted method, 72 wells gain 4,721 filled months, and 28 gaps have no suitable donor and stay empty. Filled months are marked as such. This tests the repair of a record, not prediction.
 
-The direct test of transfer runs one well's coefficients, fitted before 2018 with the intercept borrowed with them, at its nearest neighbour (median distance 123 m), scored on the neighbour's record after 2018 against tolerances fixed in advance: 0.05 in r² and 0.05 m in median absolute bias. It holds across the open dune: median r² 0.82 against 0.83 on the wells' own coefficients, and median absolute bias 0.10 m against 0.07 m. In the forest the shape transfers (0.68 against 0.70) but the level does not (0.22 m against 0.18 m).
+The direct test of transfer runs one well's coefficients, fitted before 2018 with the intercept borrowed with them, at its nearest neighbour (median distance 123 m), scored on the neighbour's record after 2018 against tolerances fixed in advance: 0.05 in r² and 0.05 m in median absolute bias. It holds across the open dune: median r² 0.82 against 0.83 on the wells' own coefficients, and median absolute bias 0.10 m against 0.07 m. In the forest the shape transfers (0.68 against 0.70) and the level holds, narrowly: median absolute bias 0.22 m against 0.18 m, a difference of 0.048 m inside the 0.05 m tolerance.
 
 ## []{#anchor-3}4.6 What the model lets you predict
 

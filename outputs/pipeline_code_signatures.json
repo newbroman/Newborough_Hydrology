@@ -410,8 +410,8 @@
    }
   },
   "11b_spatial_thresholds.py": {
-   "recorded": "2026-12-07T17:07:18Z",
-   "sig": "7aaf056d2dd001f9",
+   "recorded": "2026-12-07T19:44:10Z",
+   "sig": "f7e317f347280886",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "b2071b40ffc1884e",

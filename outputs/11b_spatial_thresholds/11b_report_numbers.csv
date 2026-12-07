@@ -123,3 +123,11 @@ flood_freq_n_wells,C5,,9.0,wells,wells with >= 5 winters in the flooding-frequen
 flood_freq_n_ever,C5,,2.0,wells,wells whose winter maximum reached the ground in any winter
 flood_freq_n_ge25pct,C5,,0.0,wells,wells flooding in at least 25% of their winters
 flood_freq_n_ge50pct,C5,,0.0,wells,wells flooding in at least 50% of their winters
+summer_min_map_n_reference,,,66.0,wells,Reference wells drawn on the summer-minimum (11b_01) map
+summer_min_map_n_extended,,,19.0,wells,Extended wells drawn on the summer-minimum (11b_01) map
+winter_max_map_n_reference,,,66.0,wells,Reference wells drawn on the winter-maximum (11b_02) map
+winter_max_map_n_extended,,,19.0,wells,Extended wells drawn on the winter-maximum (11b_02) map
+pflood_map_n_reference,,,65.0,wells,Reference wells drawn on the P_flood (11b_03) map
+pflood_map_n_extended,,,19.0,wells,Extended wells drawn on the P_flood (11b_03) map
+flood_freq_map_n_reference,,,66.0,wells,Reference wells drawn on the winter flooding-frequency (11b_04) map
+flood_freq_map_n_extended,,,18.0,wells,Extended wells drawn on the winter flooding-frequency (11b_04) map

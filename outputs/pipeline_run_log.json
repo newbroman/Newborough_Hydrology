@@ -37,8 +37,8 @@
    "step": "5/70  Core cluster visualisation"
   },
   "05_pearson_affinity.py": {
-   "last_run": "2026-12-06T03:13:46",
-   "seconds": 15.5,
+   "last_run": "2026-12-07T17:03:25",
+   "seconds": 22.7,
    "status": "ok",
    "step": "6/70  Pearson membership audit"
   },
@@ -79,8 +79,8 @@
    "step": "12/70  Forecasting and critical thresholds"
   },
   "11b_spatial_thresholds.py": {
-   "last_run": "2026-12-06T03:18:46",
-   "seconds": 46.8,
+   "last_run": "2026-12-07T17:07:18",
+   "seconds": 66.3,
    "status": "ok",
    "step": "13/70  Spatial eco-hydrological threshold maps"
   },
@@ -133,8 +133,8 @@
    "step": "21/70  WTF cluster Sy estimation"
   },
   "18_wtf_spatial.py": {
-   "last_run": "2026-12-06T03:21:22",
-   "seconds": 63.2,
+   "last_run": "2026-12-07T17:08:54",
+   "seconds": 92.4,
    "status": "ok",
    "step": "23/70  WTF spatial analysis and Sy mapping"
   },
@@ -145,8 +145,8 @@
    "step": "24/70  Spatial groundwater analysis"
   },
   "20_spatial_figures.py": {
-   "last_run": "2026-12-06T03:22:40",
-   "seconds": 73.7,
+   "last_run": "2026-12-07T17:10:47",
+   "seconds": 109.0,
    "status": "ok",
    "step": "25/70  Spatial paper figures"
   },
@@ -199,8 +199,8 @@
    "step": "32/70  UKCP18 MSL5 climate projections (Tool B)"
   },
   "26c_msl5_report_figures.py": {
-   "last_run": "2026-12-06T03:28:40",
-   "seconds": 1.7,
+   "last_run": "2026-12-07T17:10:53",
+   "seconds": 2.3,
    "status": "ok",
    "step": "33/70  MSL5 report-format figures (Figures for \u00a74.8.4 / \u00a74.10.1)"
   },
@@ -313,8 +313,8 @@
    "step": "55/70  Ranwell (1959) Fig 3 water-table sites: hand placement over a georeferenced sketch, height-checked against the DEM, basin-tested; slack floors as a diagnostic layer (W95, D-140 revisited). Skips when Route M's input is absent"
   },
   "44_ranwell_hindcast.py": {
-   "last_run": "2026-12-06T03:35:53",
-   "seconds": 13.9,
+   "last_run": "2026-12-07T17:11:17",
+   "seconds": 20.3,
    "status": "ok",
    "step": "56/70  Ranwell's 1951\u201353 readings (recovered from his figures) against the SSM hindcast and the modern water-table surface \u2014 out-of-sample validation fifty-four years before calibration and the climate-corrected level change since 1951 (D-145). Skips when the digitised inputs are absent"
   },
@@ -415,17 +415,17 @@
    "step": "69/70  Forest against warren (J-36, D-359): in which water years one group responded and the other did not - the forest relative to the warren (R1b) and against its own Model B weather prediction (R3), with the Western Dune's forest and open wells as the land-cover control and the wettest windows of P - PET; every number a field (fw_*). Reads Script 22. Opt-in diagnostic"
   },
   "run_09_scraping.py": {
-   "last_run": "2026-12-06T03:16:12",
-   "seconds": 14.1,
+   "last_run": "2026-12-07T17:03:50",
+   "seconds": 21.4,
    "status": "ok",
    "step": "10/70  Scraping analysis suite (09a\u201309e)"
   },
   "run_10_clearfell.py": {
-   "last_run": "2026-12-06T03:17:44",
-   "seconds": 91.3,
+   "last_run": "2026-12-07T17:06:05",
+   "seconds": 130.8,
    "status": "ok",
    "step": "11/70  Clear-fell BACI analysis suite (10a\u201310m)"
   }
  },
- "updated": "2026-12-07T08:27:43"
+ "updated": "2026-12-07T17:11:17"
 }

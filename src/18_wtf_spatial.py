@@ -58,7 +58,7 @@ References:
     Freeman, S. (2008) Hydrological impact of Corsican pine at Newborough Warren.
 """
 
-__version__ = "1.25.2"  # 2026-11-28: the five map titles name the fit window from RECORD_FIT_START (D-347), not "2005"; no number changes. Was "1.25.1"  # 2026-11-28 (D-320 Note, Martin: "use apparent specific yield everywhere"): S_a is labelled the apparent specific yield (Healy and Cook, 2002) in figure titles, axis labels and the banner; no number changes. Was "1.25.0"  # 2026-11-27 (D-349 rule 4, A13; D-349 (1)): the per-well canopy correction (reference, windowed and extended wells) is keyed on the well's Land_Cover (the polygon; 01_locations.in_forest for an extended well), not its group, and a well inside the 2017 clearfell is not corrected from CLEARFELL_DATE_ISO on; the open-dune plane is the open wells less the land-cover edge wells (Edge), and the within-forest correlations select forest by Land_Cover; the extended wells are cut at RECORD_FIT_START as the reference wells are (D-347). Was "1.24.0"  # 2026-11-27 (D-348): cluster summaries of per-well values (t½ ranges and Table 6 summary, cluster-mean Sy, synthesis-figure cluster means) from cluster-level wells; per-well maps and tables keep every well; text names C3f. Was "1.23.0"  # Hollingham (2026) — 2026-11-26 (D-347): WTF S_a events are read from config.RECORD_FIT_START (January 2010).
+__version__ = "1.26.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): group 5's per-cluster recession keys are renamed C5_* -> C3f_* (C3f_halflife_min, _max, _mean, C3f_recip_b3_mean; D-348). Values unchanged; report9's bound fields follow. Was "1.25.2"  # 2026-11-28: the five map titles name the fit window from RECORD_FIT_START (D-347), not "2005"; no number changes. Was "1.25.1"  # 2026-11-28 (D-320 Note, Martin: "use apparent specific yield everywhere"): S_a is labelled the apparent specific yield (Healy and Cook, 2002) in figure titles, axis labels and the banner; no number changes. Was "1.25.0"  # 2026-11-27 (D-349 rule 4, A13; D-349 (1)): the per-well canopy correction (reference, windowed and extended wells) is keyed on the well's Land_Cover (the polygon; 01_locations.in_forest for an extended well), not its group, and a well inside the 2017 clearfell is not corrected from CLEARFELL_DATE_ISO on; the open-dune plane is the open wells less the land-cover edge wells (Edge), and the within-forest correlations select forest by Land_Cover; the extended wells are cut at RECORD_FIT_START as the reference wells are (D-347). Was "1.24.0"  # 2026-11-27 (D-348): cluster summaries of per-well values (t½ ranges and Table 6 summary, cluster-mean Sy, synthesis-figure cluster means) from cluster-level wells; per-well maps and tables keep every well; text names C3f. Was "1.23.0"  # Hollingham (2026) — 2026-11-26 (D-347): WTF S_a events are read from config.RECORD_FIT_START (January 2010).
 # 1.22.0  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
 #   replaces this script's inline rcParams dict, so MPL_DEFAULTS (fonts, T-176's hinting pins) reaches its figures;
 #   only the keys where it departs from the house are set after it. Figures move on the next run.
@@ -1679,15 +1679,18 @@ def main(supplementary=True):
             hl  = pd.to_numeric(grp["half_life_months"],   errors="coerce").dropna()
             rb3 = pd.to_numeric(grp["recip_beta3_months"], errors="coerce").dropna()
             n   = len(hl)
+            # 1.26.0 (J-61, T-229 Fig 55; D-348): group 5's keys are named C3f, not the legacy C5 (C3f_halflife_min ...,
+            # were C5_halflife_min ...). Group 3's C3_* keys are left as they are (C3o; not in the brief).
+            _k = "C3f" if int(cid) == 5 else f"C{int(cid)}"
             if n:
-                rpt.add(f"C{int(cid)}_halflife_min", float(hl.min()), unit="months",
-                        note=f"min t½, C{int(cid)}, cluster-level reference wells, n={n}, basis {PER_WELL_RECESSION_BASIS} (D-192)")
-                rpt.add(f"C{int(cid)}_halflife_max", float(hl.max()), unit="months",
-                        note=f"max t½, C{int(cid)}, cluster-level reference wells, n={n}, basis {PER_WELL_RECESSION_BASIS} (D-192)")
-                rpt.add(f"C{int(cid)}_halflife_mean", float(hl.mean()), unit="months",
-                        note=f"mean t½, C{int(cid)}, cluster-level reference wells, n={n}, basis {PER_WELL_RECESSION_BASIS} (D-192)")
-                rpt.add(f"C{int(cid)}_recip_b3_mean", float(rb3.mean()), unit="months",
-                        note=f"mean 1/β₃, C{int(cid)}, cluster-level reference wells, n={n}, basis {PER_WELL_RECESSION_BASIS} (D-192)")
+                rpt.add(f"{_k}_halflife_min", float(hl.min()), unit="months",
+                        note=f"min t½, {_k}, cluster-level reference wells, n={n}, basis {PER_WELL_RECESSION_BASIS} (D-192)")
+                rpt.add(f"{_k}_halflife_max", float(hl.max()), unit="months",
+                        note=f"max t½, {_k}, cluster-level reference wells, n={n}, basis {PER_WELL_RECESSION_BASIS} (D-192)")
+                rpt.add(f"{_k}_halflife_mean", float(hl.mean()), unit="months",
+                        note=f"mean t½, {_k}, cluster-level reference wells, n={n}, basis {PER_WELL_RECESSION_BASIS} (D-192)")
+                rpt.add(f"{_k}_recip_b3_mean", float(rb3.mean()), unit="months",
+                        note=f"mean 1/β₃, {_k}, cluster-level reference wells, n={n}, basis {PER_WELL_RECESSION_BASIS} (D-192)")
 
         # The other basis, where the documents quote it (T-84). The window
         # values are what the report sets against the full record to show the

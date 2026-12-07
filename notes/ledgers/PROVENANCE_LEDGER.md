@@ -33,7 +33,7 @@
 | `02_02_validation_plots.png` | Paper 1 | Figure 4 | Ward's dendrogram (links coloured by Ward's cut, consensus placements starred) + |
 |  | report9.odt | Figure 7 | Figure 1.4: Cluster validation plots for k = 2–10: Ward&apos;s merge distance (e |
 | `02_03_cluster_hydrographs_wb.png` | Paper 1 | Figure 6 | (a) levelled cumulative water balance; (b) cluster-mean hydrographs from the fir |
-|  | report9.odt | Figure 9 | Figure 1.6: Cluster-mean relative water level hydrographs for the five hydrogeol |
+|  | report9.odt | Figure 9 | Figure 1.6: Cluster-mean water level hydrographs for the four hydrogeological cl |
 | `02_03b_cluster_spaghetti.png` | Paper 1 | Figure 7 | Every reference well by group, boundary wells dashed |
 |  | report9.odt | Figure 10 | Figure 1.7: Per-well relative water level for the 66 reference wells, shown as o |
 | `02_06_k_sweep_validation.csv` | Paper 1 | Figure 4 | Ward's dendrogram (links coloured by Ward's cut, consensus placements starred) + |
@@ -221,7 +221,7 @@
 | `fig_scraping_summer_minima.jpg` | Paper 2 | Figure 2 | CEH36 vs CEH4 paired summer minima |
 | `fig_summer_minima_violin.jpg` | Paper 2 | Figure 4 | Summer-minimum distributions by tier |
 
-## Outputs no exhibit renders (631)
+## Outputs no exhibit renders (632)
 
 *Not a fault on its own — most outputs are intermediates. Listed so that an output which SHOULD be on a page is visible when it is not.*
 
@@ -370,6 +370,7 @@
 - `10a_S1_baci_timeseries_impact_3panel.png`
 - `10a_S2_baci_timeseries_edge_3panel.png`
 - `10a_S3_climate_sensitivity_3panel.png`
+- `10b_report_numbers.csv`
 - `10b_spatial_fell_raw.png`
 - `10b_spatial_scrape_raw.png`
 - `10b_spatial_step_data.csv`
@@ -624,4 +625,3 @@
 - `30_c4_constrained_report_numbers.csv`
 - `30_c4_drainage_identifiability.png`
 - `30_c4_perwell_beta3.csv`
-- `30_c4_report_numbers.csv`

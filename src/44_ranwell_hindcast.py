@@ -112,7 +112,7 @@ Outputs (outputs/44_ranwell_hindcast/):
 
 from __future__ import annotations
 
-__version__ = "1.18.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the 44_09 and 44_10 legends name the groups by config.CLUSTER_SHORT (C3o, C3f; D-348). No number moves; report keys unchanged. Was "1.17.0"  # 2026-11-27 (D-349 (1), (8)): every fit states its window - the fixed-floor fits and the "pre2018" / "whole" refits take start=config.RECORD_FIT_START (D-347 (6); no number moves); the open-dune count within the coastal reach is by land cover (01_locations.in_forest, not the group id) with the edge wells out (cluster_series.is_edge: WMC3 left it); the per-cluster slack-floor medians are over cluster-level wells. Was "1.16.0"  # 2026-11-27 (D-348): the inland slack-floor baseline and the per-forest-group summaries (residuals, pre-planting changes) from cluster-level wells; forest groups from FOREST_CIDS; notes name C3o and C3f, C5 keys kept. Was "1.15.0"  # Hollingham (2026) - 2026-11-23 (J-31). Emit-only: 44_report_numbers.csv gains
+__version__ = "1.19.0"  # 2026-12-07 (coordinator; Martin: "1. Restyle 44_07; add a paper-style copy of 47_06"): plot_hindcast_paper() writes 44_07c_hindcast_paper.png for Paper M in Script 50b's 50_56 style (observed black, fitted-floor model green, no suptitle, 7.2 in wide). Additive: 44_07 and 44_07b, which the MS and report10 embed, unchanged. Was "1.18.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the 44_09 and 44_10 legends name the groups by config.CLUSTER_SHORT (C3o, C3f; D-348). No number moves; report keys unchanged. Was "1.17.0"  # 2026-11-27 (D-349 (1), (8)): every fit states its window - the fixed-floor fits and the "pre2018" / "whole" refits take start=config.RECORD_FIT_START (D-347 (6); no number moves); the open-dune count within the coastal reach is by land cover (01_locations.in_forest, not the group id) with the edge wells out (cluster_series.is_edge: WMC3 left it); the per-cluster slack-floor medians are over cluster-level wells. Was "1.16.0"  # 2026-11-27 (D-348): the inland slack-floor baseline and the per-forest-group summaries (residuals, pre-planting changes) from cluster-level wells; forest groups from FOREST_CIDS; notes name C3o and C3f, C5 keys kept. Was "1.15.0"  # Hollingham (2026) - 2026-11-23 (J-31). Emit-only: 44_report_numbers.csv gains
 #   ranwell_span_first_month and ranwell_span_last_month, ISO dates (config.RANWELL_HINDCAST_SPAN), so the
 #   documents' "1951–53" are date fields (field_sync 1.3.0). No other output moves.
 # 1.14.0  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Script 03 1.31.0 puts Model B in
@@ -513,6 +513,50 @@ def plot_hindcast(series: pd.DataFrame, metrics: pd.DataFrame, fig_path, report:
                      "last 100 months (2017\u201311 to 2026\u201302)\nits own offset removed \u2014 only "
                      "SHAPE is scored here", fontsize=9)
     fig.tight_layout(rect=(0, 0.45 / fig.get_size_inches()[1], 1, 1))
+    render_figure(fig, fig_path)
+    plt.close(fig)
+
+
+def plot_hindcast_paper(series: pd.DataFrame, metrics: pd.DataFrame, fig_path) -> None:
+    """2026-12-07 (Martin: "1. Restyle 44_07; add a paper-style copy of 47_06"): Scenario 3 for Paper M.
+
+    The same data and the same offset-removed, surface-capped Model B line as 44_07, drawn in the style of
+    Script 50b's 50_56 so the paper's fit figures read as one set: Ranwell's monthly means in black, the
+    fitted-floor model in green, the ground surface dotted; each panel names the site, its paired well, the
+    NSE after the offset and the offset removed. No suptitle (the caption lives in the document). 44_07 and
+    44_07b are unchanged: the Methods Supplement and report10 embed them.
+    """
+    sites = sorted(series["site_no"].unique())
+    fig, axes = plt.subplots(len(sites), 1, figsize=(7.2, 1.9 * len(sites) + 0.5), sharex=True)
+    axes = np.atleast_1d(axes)
+    for ax, s in zip(axes, sites):
+        sub = series[(series["site_no"] == s) & series["headline"]]
+        m = metrics[(metrics["site_no"] == s) & metrics["headline"]].iloc[0]
+        t = sub["month"].dt.to_timestamp()
+        ax.plot(t, sub["obs_level_m_od"], "o-", ms=3, lw=1.4, color="black",
+                label="Ranwell 1951\u201353, monthly mean of readings", zorder=3)
+        has_b = ("model_b_level_m_od" in sub and sub["model_b_level_m_od"].notna().any()
+                 and np.isfinite(m.get("offset_m_modelB", np.nan)))
+        if has_b:
+            capped_b = np.minimum(sub["model_b_level_m_od"] + m["offset_m_modelB"], m["ground_m_od"])
+            ax.plot(t, capped_b, "-", lw=1.3, color="#1f7a4d",
+                    label="fitted-floor model (free run), own offset removed, capped at the surface", zorder=2)
+            ttl = (f"Site {s} ({SLACK_NAMES.get(m['sketch_slack'], m['sketch_slack'])}), {m['well']}: "
+                   f"NSE {m['nse_after_offset_modelB']:.2f} after an offset of "
+                   + f"{m['offset_m_modelB']:+.2f} m".replace("-", "\u2212"))
+        else:
+            ttl = f"Site {s} ({SLACK_NAMES.get(m['sketch_slack'], m['sketch_slack'])}), {m['well']}: no model"
+        ax.set_title(ttl, fontsize=7.5, loc="left")
+        ax.axhline(m["ground_m_od"], color="#888888", lw=0.7, ls=":", zorder=0)
+        ax.set_ylabel("level (m OD)", fontsize=8)
+        ax.tick_params(labelsize=7)
+    _h, _l = [], []
+    for ax in axes:
+        hh, ll = ax.get_legend_handles_labels()
+        if len(ll) > len(_l):
+            _h, _l = hh, ll
+    fig.legend(_h, _l, loc="lower center", ncol=1, fontsize=7.5, frameon=False)
+    fig.tight_layout(rect=(0, 0.6 / fig.get_size_inches()[1], 1, 1))
     render_figure(fig, fig_path)
     plt.close(fig)
 
@@ -1485,6 +1529,8 @@ def main() -> int:
         saved(paths.OUT_44_HINDCAST_FIG.name)
         plot_hindcast(series, metrics, paths.OUT_44_HINDCAST_REPORT_FIG, report=True)
         saved(paths.OUT_44_HINDCAST_REPORT_FIG.name)
+        plot_hindcast_paper(series, metrics, paths.OUT_44_HINDCAST_PAPER_FIG)
+        saved(paths.OUT_44_HINDCAST_PAPER_FIG.name)
     plot_level_change(lc, paths.OUT_44_CHANGE_FIG)
     saved(paths.OUT_44_CHANGE_FIG.name)
     sfd.to_csv(paths.OUT_44_SLACK_FLOOR_DATUM, index=False)

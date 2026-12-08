@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/public_summaries/public_summary_CY.odt — do not edit. source-sha256=b7a98c83bc219006 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/public_summaries/public_summary_CY.odt — do not edit. source-sha256=bfffd61feb9d8163 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Cwningar Niwbwrch: beth sy'n digwydd i lefel y dŵr yn y twyni
@@ -29,7 +29,7 @@ Nodyn am sicrwydd: mae *maint* yr effaith arfordirol wedi'i fodelu, ac ni all y 
 
 ## []{#anchor}Mae rheolaeth yn helpu --- ond mae'n gyfyngedig, a gall un offeryn wneud niwed
 
-**Clirio'r goedwig.** Cododd cwympo'r blanhigfa gonwydd lefel *gyfartalog* y dŵr lle tynnwyd y coed allan --- tua **11 centimetr dros y flwyddyn** yn ein hamcangyfrif gorau. Daeth y rhan fwyaf o hynny yn y tair blynedd gyntaf ar ôl y cwympo; ers 2021 mae\'r ennill wedi bod yn llawer llai (tua −4 centimetr). Ond ni chododd y **pwynt isel yn yr haf** --- a'r isel haf yw'r foment sy'n penderfynu mewn gwirionedd a yw llaciau'n aros yn wlyb. Felly mae cwympo'n helpu, yn gymedrol, ond nid yw'n trwsio'r tymor sydd bwysicaf.
+**Clirio'r goedwig.** Cododd cwympo'r blanhigfa gonwydd lefel *gyfartalog* y dŵr lle tynnwyd y coed allan --- tua **11 centimetr dros y flwyddyn** yn ein hamcangyfrif gorau. Daeth y rhan fwyaf o hynny yn y tair blynedd gyntaf ar ôl y cwympo; ers 2021 mae\'r ennill wedi diflannu. Ond ni chododd y **pwynt isel yn yr haf** --- a'r isel haf yw'r foment sy'n penderfynu mewn gwirionedd a yw llaciau'n aros yn wlyb. Felly mae cwympo'n helpu, yn gymedrol, ond nid yw'n trwsio'r tymor sydd bwysicaf.
 
 **Crafu llaciau.** Mae crafu --- tynnu llaciau'n ôl i lawr at lefel y dŵr --- yn gwneud y pant a grafwyd ei hun yn wlypach yn ddibynadwy. Ond ger y lan mae'n gweithio yn ôl yr **un mecanwaith ag erydiad**: mae torri'n ôl i mewn i ymyl tir y llaciau yn tynnu lefel y dŵr i lawr yn y tir o'i gwmpas. Felly, yn y model, gall craf sychu ei gymdogion hyd yn oed wrth iddo wlychu ei hun --- ni all y ffynhonnau gadarnhau hynny eto. Mae lleoliad yn hollbwysig.
 

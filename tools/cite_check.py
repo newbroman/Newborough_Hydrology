@@ -45,7 +45,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.52.0"  # 2026-12-06 (T-19, J-54): the drift net covers every output the citation index names. 10f_02 (synthetic control) and 03_19 (t_half_months) join EXTRA_VALUE_TABLES; LONG_VALUE_TABLES (key, metric, value) takes 03_11; the columns section FAULTs on an index source that exists and is not loaded, and notes one that no longer exists. Was "1.51.0"  # 2026-12-05 (J-49, card review-2026-12-04-ms-c1): value columns 03_03 pvalue_alpha and 03_16 ratio_t_half_A_over_B, so the Methods Supplement's Model B persistence sentence quotes them as fields. Additive. Was "1.50.0"  # 2026-12-04 (J-16): value columns std_P_winter, std_h_min (11 winter transfer functions) and Slope_m_per_yr_robust (14 winter trends). Was "1.49.1"  # 2026-12-03 (J-48, D-350): 09b_02 also yields baci_db3, baci_db3_se and baci_db3_model_a, 25_10 composition_gap_mm_yr, and 03_05 beta_1_frac_positive, so the Methods Supplement quotes the uphill beta_3 shifts in units with their errors, never as percentages. Was "1.49.0"  # 2026-11-29 (numbers pass, Martin: "every number should be a field and traceable"). CONSTANT_SOURCES
+__version__ = "1.52.1"  # 2026-12-08 (T-233; Martin 12:09-12:15Z "1. Approve all as drafted" on cards B3 and C1): value columns 09b_01 baci_db3 and baci_db3_model_a, and 10a_09 p_vs_zero, so the approved sentences quote them as fields. Additive. Was "1.52.0"  # 2026-12-06 (T-19, J-54): the drift net covers every output the citation index names. 10f_02 (synthetic control) and 03_19 (t_half_months) join EXTRA_VALUE_TABLES; LONG_VALUE_TABLES (key, metric, value) takes 03_11; the columns section FAULTs on an index source that exists and is not loaded, and notes one that no longer exists. Was "1.51.0"  # 2026-12-05 (J-49, card review-2026-12-04-ms-c1): value columns 03_03 pvalue_alpha and 03_16 ratio_t_half_A_over_B, so the Methods Supplement's Model B persistence sentence quotes them as fields. Additive. Was "1.50.0"  # 2026-12-04 (J-16): value columns std_P_winter, std_h_min (11 winter transfer functions) and Slope_m_per_yr_robust (14 winter trends). Was "1.49.1"  # 2026-12-03 (J-48, D-350): 09b_02 also yields baci_db3, baci_db3_se and baci_db3_model_a, 25_10 composition_gap_mm_yr, and 03_05 beta_1_frac_positive, so the Methods Supplement quotes the uphill beta_3 shifts in units with their errors, never as percentages. Was "1.49.0"  # 2026-11-29 (numbers pass, Martin: "every number should be a field and traceable"). CONSTANT_SOURCES
 #   gains src/utils/document_register.py; a module-level dict, list or tuple of numbers in a constant source registers
 #   each member (NAME["k"][i], NAME[i]; dict(k=v) too) through ast, not a regex; and EXTRA_VALUE_TABLES gains the
 #   columns the wave-1 reading pass bound and nothing held (block "numbers pass 2026-11-29"). Was "1.48.0"  # 2026-11-27 (D-349 B2): 09d/09b columns Delta_storage_sustained_mm / _summer_mm (were Delta_vol_mm_per_month / _summer_). Was "1.47.0"  # Hollingham (2026) — 2026-11-25 (D-343, changelog 2026-11-25f). 14_summer_trend_stats robust_start and
@@ -1009,7 +1009,7 @@ EXTRA_VALUE_TABLES = [
     ("outputs/10_clearfell_baci/10k_03_easting_sensitivity.csv", ("zone", "specification"),
      ["clearfell_step_m", "clearfell_p"]),
     ("outputs/10_clearfell_baci/10a_09_coastal_scale_factor.csv", ("control_tier", "zone"),
-     ["s_coast", "s_coast_se", "coastal_differential_mm_yr", "p_vs_one"]),
+     ["s_coast", "s_coast_se", "coastal_differential_mm_yr", "p_vs_one", "p_vs_zero"]),  # 1.52.1 (T-233 B3)
     ("outputs/10_clearfell_baci/10a_10_coastal_fixed1_sensitivity.csv", ("control_tier", "zone"),
      ["clearfell_step_free_m", "clearfell_step_fixed1_m", "s_coast_fitted", "clearfell_step_fixed1_p"]),
     ("outputs/10_clearfell_baci/10f_01_ssm_residual_results.csv", "Well", ["Step_m"]),
@@ -1073,7 +1073,7 @@ EXTRA_VALUE_TABLES = [
      ["Delta_storage_sustained_summer_mm"]),
     # Script 09b's uphill propagation shifts, per well and per centroid (T-84, 2026-09-26).
     ("outputs/09_scraping_intervention/09b_01_individual_well_baci.csv", "well",
-     ["baci_db3_pct"]),
+     ["baci_db3_pct", "baci_db3", "baci_db3_model_a"]),  # 1.52.1 (T-233 C1): WMC3's shift in units, both models (D-350)
     # 1.49.1 (J-48): the MS's "beta_1 frac positive" was bound to Script 32's n_sig_ar, which printed 1.000 by coincidence.
     ("outputs/03_state_space_model/03_05_bootstrap_ci.csv", "Cluster_Label", ["beta_1_frac_positive"]),
     ("outputs/09_scraping_intervention/09b_02_centroid_summaries.csv", "group",

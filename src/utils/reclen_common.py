@@ -4,7 +4,7 @@ datum runs and the beta_3-bound count. Moved whole from 50_record_length.py 1.30
 """
 from __future__ import annotations
 
-__version__ = "1.1.0"  # 2026-11-27 (D-349 (1)): every fit states its window - fit_frame start=None (the caller lays out the frame), _censored_well_fit start=RECORD_FIT_START unless told; load_inputs() cuts the levels at RECORD_FIT_START once (record_window=False for the 2005-09 experiments), record_dry_bounds() cuts the dry bounds the same way; describe() labels fit_start/fit_end from the months fitted. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208).
+__version__ = "1.2.0"  # 2026-12-08 (D-373): the TLM form T (Model B with beta_3 held at 0): fit_frame(fixed_beta_3=), free_run runs a beta_3 = 0 fit with its alpha as drift and no datum. Additive: A, B and M are unchanged. Was "1.1.0"  # 2026-11-27 (D-349 (1)): every fit states its window - fit_frame start=None (the caller lays out the frame), _censored_well_fit start=RECORD_FIT_START unless told; load_inputs() cuts the levels at RECORD_FIT_START once (record_window=False for the 2005-09 experiments), record_dry_bounds() cuts the dry bounds the same way; describe() labels fit_start/fit_end from the months fitted. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208).
 
 import argparse
 import importlib.util
@@ -100,6 +100,9 @@ FORMS = (("A", False), ("B", True))
 # built at DRAINAGE_DATUM); REPORT_FORMS is FORMS plus it, for the summaries and report numbers.
 FORM_MHW = "M"
 REPORT_FORMS = FORMS + ((FORM_MHW, False),)
+# 1.2.0 (D-373): the TLM, Model B with beta_3 held at 0 (as Script 08 defines it): scored on the forecast tests of
+# Paper M beside A and B. Not a member of FORMS: it has no beta_3 to be stable and no datum to run at.
+FORM_TLM = "T"
 FULL = "full"
 LENGTHS = tuple(str(L) for L in RECLEN_LENGTHS_MONTHS) + (FULL,)
 SIG_P = 0.05
@@ -108,13 +111,15 @@ SIG_P = 0.05
 # ──────────────────────────────────────────────────────────────────────────────
 # Fitting and running one record
 # ──────────────────────────────────────────────────────────────────────────────
-def fit_frame(frame: pd.DataFrame, intercept: bool):
-    """The SSM on exactly the rows of `frame` (a slice of build_ssm_frame's output)."""
+def fit_frame(frame: pd.DataFrame, intercept: bool, fixed_beta_3=None):
+    """The SSM on exactly the rows of `frame` (a slice of build_ssm_frame's output).
+    1.2.0 (D-373): fixed_beta_3=0 with intercept=True is the TLM."""
     if frame is None or len(frame) < RECLEN_MIN_FIT_MONTHS:
         return None
     try:
         return fit_ssm(pre_built_frame=frame, intercept=intercept,
                        min_obs=RECLEN_MIN_FIT_MONTHS, with_corr=True,
+                       fixed_beta_3=fixed_beta_3,
                        start=None)   # 1.1.0 (D-349 (1)): the caller lays out the frame, on load_inputs()' cut record
     except Exception:
         return None
@@ -183,9 +188,13 @@ def free_run(h_test: pd.Series, cl: pd.DataFrame, fit: dict, intercept: bool,
     clim = cl.reindex(months)
     if clim[["P_m", "PET"]].iloc[1:].isna().any().any():
         return out
+    # 1.2.0 (D-373): the TLM (beta_3 = 0) has no datum to run at; its alpha is a drift, carried every month
+    tlm = bool(intercept and fit["beta_3_drainage"] == 0)
     sim = pd.Series(simulate_ssm(float(h.iloc[0]), clim["P_m"].values[1:], clim["PET"].values[1:],
                                  fit["beta_1_recharge"], fit["beta_2_atmospheric_draw"],
-                                 fit["beta_3_drainage"], drainage_datum=run_datum(fit, intercept, base)),
+                                 fit["beta_3_drainage"],
+                                 drainage_datum=base if tlm else run_datum(fit, intercept, base),
+                                 alpha=float(fit["alpha"]) if tlm else 0.0),
                     index=months[1:])
     obs = h.iloc[1:]
     s_ = sim.reindex(obs.index)

@@ -121,7 +121,7 @@ Outputs (outputs/39_ccw_hindcast/):
 
 from __future__ import annotations
 
-__version__ = "1.13.0"  # 2026-12-08 (D-373; Martin: "The legends on the graphs … mention model B. … Figure 5"): Figure 39_04 (Paper M Figure 5) and 39_09's bar legend name the models as Paper M does - "fitted-floor model" for Model B, "fixed-floor model at 3.7 m / at mean high water" for Model A (no longer "bound": in Paper M Model A is a compared model, D-373). Labels only; no number changes. Was "1.12.0"  # 2026-11-27 (D-349 (1)): every fit states its window - the fixed-floor fits and the "pre2018" /
+__version__ = "1.14.0"  # 2026-12-08 (D-373; Martin on cards question-2026-12-08-paperM-dry-wells, "1. Dry = any reading within 0.1 m of the pipe base (6 wells kept); report the flagged-only set too", and question-2026-12-08-paperM-tlm-hindcast, "2. Also add a 1989-96 run from the first reading, for all three models"): 39_10 gains a TLM row per well (Model B with beta_3 held at 0, tlm_fit; no 1930 run, the TLM has no equilibrium), every form run from the first reading not at the pipe base (nse_first_reading, bias_m_first_reading, n_read_first_reading), and the dry flags (min_reading_m, dry_by_margin at CCW_DRY_MARGIN_M = 0.10 m, dry_flagged); report keys ccw_{1930,first}_{all,notdry_margin,notdry_flag}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_*_n_wells. Additive: no existing column or key moves. Was "1.13.0"  # 2026-12-08 (D-373; Martin: "The legends on the graphs … mention model B. … Figure 5"): Figure 39_04 (Paper M Figure 5) and 39_09's bar legend name the models as Paper M does - "fitted-floor model" for Model B, "fixed-floor model at 3.7 m / at mean high water" for Model A (no longer "bound": in Paper M Model A is a compared model, D-373). Labels only; no number changes. Was "1.12.0"  # 2026-11-27 (D-349 (1)): every fit states its window - the fixed-floor fits and the "pre2018" /
 #   "whole" window refits take start=config.RECORD_FIT_START (D-347 (6): the hindcasts run from the 2010 fits), so
 #   "pre2018" is 2010-17 and "whole" 2010-26, as they already were under model_utils 1.15.0's default; no number
 #   moves. The stale "every month available" comment, the docstring and the summary text's "fitted over 2005-2026"
@@ -266,6 +266,11 @@ PIPE_BASE_M = config.CCW_PIPE_BASE_M
 BETA1_SCALINGS = config.CCW_BETA1_SCALINGS
 H0_PROBE_OFFSETS_M = config.CCW_H0_PROBE_OFFSETS_M
 DATUM = config.DRAINAGE_DATUM
+# 1.14.0 (D-373; Martin 2026-12-08, card question-2026-12-08-paperM-dry-wells: "1. Dry = any reading within 0.1 m of the
+# pipe base (6 wells kept); report the flagged-only set too"). A well "goes dry" in 1989-96 when any reading lies within
+# this margin of the pipe base. Held here, not in config, so that a one-script change does not seed a full run
+# (tools/code_signature.py hashes config for every step); it moves to config at the next full run.
+CCW_DRY_MARGIN_M = 0.10
 # J-6: minimum aligned months for an alternative-window refit (below). Deliberately LOWER than
 # the pipeline's usual MIN_OBS, because the pre-2018 window is short at some wells by construction
 # and a well dropped for want of months is a well whose window comparison cannot be made at all.
@@ -409,6 +414,35 @@ def write_report_numbers(pw, sr, cl, wells_clean, first_month, last_month, sens,
                         f"the pipe base (Addendum 2), {lab[form]}")
             rn.add(f"n_wells_best_with_dry{sfx}", int((tf.drop_duplicates("well")["best_form_with_dry"] == form).sum()),
                    unit="wells", note=f"wells at which {lab[form]} has the lowest error counting dry months")
+        # 1.14.0 (D-373): Paper M's comparison. The 1930 hindcast (nse, bias_m) on the wells that do not go dry, two
+        # ways (Martin: within CCW_DRY_MARGIN_M of the pipe base, and the CCW record's own dry flag); and every form,
+        # the TLM included, run from the first reading (nse_first_reading, bias_m_first_reading), on all and the
+        # margin set.
+        lab["TLM"] = "the TLM (Model B with beta_3 = 0)"
+        slug = {"B": "B", "A_3.7": "A37", "A_MHW": "AMHW", "TLM": "TLM"}
+        subsets = (("all", tf["well"].notna()), ("notdry_margin", ~tf["dry_by_margin"].astype(bool)),
+                   ("notdry_flag", ~tf["dry_flagged"].astype(bool)))
+        what = {"all": "all admitted wells",
+                "notdry_margin": f"wells with no reading within {CCW_DRY_MARGIN_M:g} m of the pipe base",
+                "notdry_flag": "wells the CCW record never flags dry"}
+        for sub, mask in subsets:
+            for form in ("B", "A_3.7", "A_MHW", "TLM"):
+                g = tf[mask & (tf["form"] == form)]
+                for col, run in (("nse", "1930"), ("bias_m", "1930"),
+                                 ("nse_first_reading", "first"), ("bias_m_first_reading", "first")):
+                    if run == "1930" and form == "TLM":
+                        continue           # the TLM has no equilibrium to start a 1930 run from
+                    v = pd.to_numeric(g[col], errors="coerce").dropna()
+                    q = "nse" if col.startswith("nse") else "bias_m"
+                    rn.add(f"ccw_{run}_{sub}_{q}_median_{slug[form]}", float(v.median()) if len(v) else np.nan,
+                           unit=("" if q == "nse" else "m"),
+                           note=(f"median per-well {'NSE' if q == 'nse' else 'bias, predicted less observed,'} over "
+                                 f"1989-96, {lab[form]}, "
+                                 + ("run from 1930 at its equilibrium" if run == "1930"
+                                    else "run from the first reading not at the pipe base")
+                                 + f"; {what[sub]}, n = {len(v)}; D-373"))
+            rn.add(f"ccw_{sub}_n_wells", int(tf[mask]["well"].nunique()), unit="wells",
+                   note=f"{what[sub]} (1989-96 CCW record); D-373")
 
     # the climate contrast between the CCW window and the modern well record
     def _means(a, b):
@@ -665,6 +699,42 @@ def three_form_scores(obs: pd.DataFrame, code: str, offset_m: float, preds: dict
                          dry_miss_mean_m=float(e_dry.mean()) if len(e_dry) else np.nan,
                          rmse_with_dry_m=float(np.sqrt((allerr ** 2).mean()))))
     return rows
+
+
+def tlm_fit(h: pd.Series, cl: pd.DataFrame):
+    """1.14.0 (D-373): the TLM - Model B with beta_3 held at 0 (as Script 08 defines it) - on the comparison window
+    Model B is fitted on (the last LCSC_DATA_LIMIT months, inside D-347's record). Dry months are dropped, not
+    censored: fit_ssm's censored path does not take a fixed beta_3. None where the fit fails."""
+    try:
+        return fit_ssm(h, cl, lag=config.HEADLINE_LAG, window=config.LCSC_DATA_LIMIT, intercept=True,
+                       fixed_beta_3=0.0, min_obs=config.RECLEN_MIN_FIT_MONTHS, start=config.RECORD_FIT_START)
+    except Exception as e:                                       # noqa: BLE001
+        warn(f"TLM fit failed ({type(e).__name__}: {e})")
+        return None
+
+
+def from_first_reading(obs: pd.DataFrame, code: str, offset_m: float, cl: pd.DataFrame, last_month,
+                       forms: dict) -> dict:
+    """1.14.0 (D-373; Martin: "Also add a 1989-96 run from the first reading, for all three models"). Each form runs
+    freely from the code's first reading that is not held at the pipe base, over the months to last_month: no spin-up
+    and no equilibrium start, so the TLM - which has no level to return to - takes the same test as A and B.
+    forms: {form: (b1, b2, b3, datum, alpha) or None}. Returns {form: predicted series or None}."""
+    g = obs[obs["code"] == code].sort_values("month")
+    g = g[~g["censored_at_pipe_base"].astype(bool)]
+    if g.empty:
+        return {f: None for f in forms}
+    off = offset_m if np.isfinite(offset_m) else 0.0
+    t0, h0 = g["month"].iloc[0], float(g["depth_m_bg"].iloc[0] + off)
+    sub = cl.loc[t0:last_month]
+    out = {}
+    for f, c in forms.items():
+        if c is None or len(sub) < 2:
+            out[f] = None
+            continue
+        b1, b2, b3, d, a = c
+        out[f] = pd.Series(simulate_ssm(h0, sub["P_m"].values[1:], sub["PET"].values[1:], b1, b2, b3,
+                                        drainage_datum=d, alpha=a), index=sub.index[1:])
+    return out
 
 
 # ── figure ────────────────────────────────────────────────────────────────────
@@ -1246,11 +1316,37 @@ def main() -> int:
         _bet = {"B": (b_entry[0] if b_entry is not None else (np.nan,) * 3), "A_3.7": betas,
                 "A_MHW": ((fit_m["beta_1_recharge"], fit_m["beta_2_atmospheric_draw"], fit_m["beta_3_drainage"])
                           if fit_m is not None else (np.nan,) * 3)}
+        # 1.14.0 (D-373): the TLM beside them, every form also run from the first reading, and the dry flags
+        _ft = (tlm_fit(pd.to_numeric(wells_clean[_col], errors="coerce").dropna(), cl)
+               if _col is not None else None)
+        _bet["TLM"] = ((_ft["beta_1_recharge"], _ft["beta_2_atmospheric_draw"], 0.0) if _ft is not None
+                       else (np.nan,) * 3)
+        _dat["TLM"] = np.nan
+        _first = from_first_reading(obs, r.code, r.datum_offset_m, cl, last_month, {
+            "B": ((*b_entry[0], b_entry[1], 0.0) if b_entry is not None else None),
+            "A_3.7": ((*betas, DATUM, 0.0) if a_ok else None),
+            "A_MHW": ((fit_m["beta_1_recharge"], fit_m["beta_2_atmospheric_draw"], fit_m["beta_3_drainage"],
+                       d_mhw, 0.0) if (fit_m is not None and fit_m["beta_3_drainage"] > 0) else None),
+            "TLM": ((_ft["beta_1_recharge"], _ft["beta_2_atmospheric_draw"], 0.0, DATUM, float(_ft["alpha"]))
+                    if _ft is not None else None)})
+        _tf1 = {t["form"]: t for t in three_form_scores(obs, r.code, r.datum_offset_m, _first)}
+        _gr = obs[obs["code"] == r.code]
+        _off = r.datum_offset_m if np.isfinite(r.datum_offset_m) else 0.0
+        _rd = _gr.loc[~_gr["censored_at_pipe_base"].astype(bool), "depth_m_bg"] + _off
+        _minr = float(_rd.min()) if len(_rd) else np.nan
+        _dry_m = bool(np.isfinite(_minr) and _minr <= PIPE_BASE_M + CCW_DRY_MARGIN_M)
+        _tf.append(dict(form="TLM", n_read=_tf1.get("TLM", {}).get("n_read", 0),
+                        n_dry=_tf1.get("TLM", {}).get("n_dry", 0)))      # no 1930 run: the TLM has no equilibrium
         for t_ in _tf:
             f_ = t_["form"]
+            _t1 = _tf1.get(f_, {})
             tf_rows.append(dict(well=r.well, code=r.code, **t_, datum_m=_dat[f_],
                                 beta_1=_bet[f_][0], beta_2=_bet[f_][1], beta_3=_bet[f_][2],
-                                beta_3_bound_binds=(bool(kb in mb_binds) if f_ == "B" else False)))
+                                beta_3_bound_binds=(bool(kb in mb_binds) if f_ == "B" else False),
+                                nse_first_reading=_t1.get("nse", np.nan), bias_m_first_reading=_t1.get("bias_m", np.nan),
+                                n_read_first_reading=_t1.get("n_read", 0),
+                                min_reading_m=_minr, dry_by_margin=_dry_m,
+                                dry_flagged=bool(int(_gr["censored_at_pipe_base"].astype(bool).sum()) > 0)))
 
         for t in common:
             series_rows.append(dict(

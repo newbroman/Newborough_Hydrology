@@ -1,5 +1,9 @@
 # Canopy interception treatment in the SSM water balance
 
+> **Notation (2026-12-08, D-365, T-234).** This note was written before D-365. A bare *I* here
+> means canopy interception, which every document now writes Pᵢ. The text is kept as written
+> (Martin, 2026-12-08), and `symbol_check` does not sweep this file.
+
 > **Provenance.** First written 2026-04-25 and held in the project's Drive store
 > rather than the repository, which is why `config.py` and `DECISION_LOG.md`
 > D-022 both pointed at a filename that did not exist here. Recovered and

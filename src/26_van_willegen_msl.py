@@ -105,7 +105,7 @@ Version 2, Table 2 — SD15b/SD16 mean spring levels, drawn on the MSL5 figures
 
 from __future__ import annotations
 
-__version__ = "1.39.0"  # 2026-12-08 (T-63, Note S12; Martin 2026-12-08: "Laurence has released it: build the Script 26 pass for 2010 now (the input goes into the private data folder like Ecohydrology_dataset.xlsx)"): Pass 7e, community_reference_values() - per NVC community the four-year mean annual minimum and maximum over hydrological years 2007-2010 at Curreli's 2010-classified quadrats (each quadrat its piezometer less its Pass 7b datum offset), set against Curreli et al. (2013) Table 4 (utils/curreli_table4.py); the annual and five-year mean spring level per community for each assignment whose reproduction passes (S12.5). Writes 26_community_reference_values.csv and community_ref_* keys. The per-quadrat classes are a private input (data/curreli_2010_nvc_quadrats.txt); the pass skips without them. Additive: no existing output moves. Was "1.38.0"  # 2026-11-27 (D-349 (1), (8)): the extended-tier fits state D-347's window (start=RECORD_FIT_START, the cut fit_ssm made silently before); the EWI open-dune scope leaves out the edge wells (cluster_series.is_edge) in place of LANDCOVER_SET_ASIDE_WELLS. Was "1.37.0"  # 2026-11-27 (D-348): cluster MSL5, MAX5 and rolling-minimum trajectories, the MSL5-MIN5 cluster pairs and the metric-diagnostic rollup from cluster-level wells (boundary and set-aside reference wells out); EWI open-dune scope by FOREST_CIDS with WMC3 set aside; Method B labels from CLUSTER_LABELS. Was "1.36.1"  # Hollingham (2026) — 2026-11-26 (D-347): C3's label is "C3 (Western Dune)".
+__version__ = "1.40.0"  # 2026-12-08 (T-63; Martin 2026-12-08: "add the Curreli regression test"): Pass 7e also rebuilds Curreli's route to the four-year values - the four-year mean regressed on hydrological year 2011 (her "2010") at the matched piezometers that have both, the line used where only 2011 exists - and tests it against Table 4 the same way (method column; community_ref_reg_* keys). Reported beside the measured test; the spring-row gate stays on the measured test. Additive. Was "1.39.0"  # 2026-12-08 (T-63, Note S12; Martin 2026-12-08: "Laurence has released it: build the Script 26 pass for 2010 now (the input goes into the private data folder like Ecohydrology_dataset.xlsx)"): Pass 7e, community_reference_values() - per NVC community the four-year mean annual minimum and maximum over hydrological years 2007-2010 at Curreli's 2010-classified quadrats (each quadrat its piezometer less its Pass 7b datum offset), set against Curreli et al. (2013) Table 4 (utils/curreli_table4.py); the annual and five-year mean spring level per community for each assignment whose reproduction passes (S12.5). Writes 26_community_reference_values.csv and community_ref_* keys. The per-quadrat classes are a private input (data/curreli_2010_nvc_quadrats.txt); the pass skips without them. Additive: no existing output moves. Was "1.38.0"  # 2026-11-27 (D-349 (1), (8)): the extended-tier fits state D-347's window (start=RECORD_FIT_START, the cut fit_ssm made silently before); the EWI open-dune scope leaves out the edge wells (cluster_series.is_edge) in place of LANDCOVER_SET_ASIDE_WELLS. Was "1.37.0"  # 2026-11-27 (D-348): cluster MSL5, MAX5 and rolling-minimum trajectories, the MSL5-MIN5 cluster pairs and the metric-diagnostic rollup from cluster-level wells (boundary and set-aside reference wells out); EWI open-dune scope by FOREST_CIDS with WMC3 set aside; Method B labels from CLUSTER_LABELS. Was "1.36.1"  # Hollingham (2026) — 2026-11-26 (D-347): C3's label is "C3 (Western Dune)".
 # 1.36.0  # Hollingham (2026) - 2026-11-13 (J-9 phase 3, first step; Martin 2026-11-13 "Yes to both
 #   questions"). The full EWI standard error (EWI_se_m_full, ewi_se_mm_full) carries the alpha-beta_3 covariance,
 #   cov = corr_alpha_beta_3 * se_alpha * se_beta_3 (reference wells: Script 03 1.32.0's corr_alpha_beta_3; extended wells:
@@ -2078,6 +2078,31 @@ def community_reference_values(repro_df: pd.DataFrame, annual: pd.DataFrame, per
         n = g.count()
         return g.mean()[n == ct4.CURRELI_WINDOW_YEARS]          # every year present (S12.5)
     piezo = {"min4": _four_year("MIN_m_bg", "min_valid"), "max4": _four_year("MAX_m_bg", "valid")}
+
+    # Curreli's own route to the four-year values (2013, Methods; Martin 2026-12-08: "add the Curreli regression
+    # test"): the four-year mean at the piezometers that have it, regressed on the single year after the window
+    # (her "2010", the pipeline's hydrological year CURRELI_WINDOW_END + 1), and the fitted line used for the
+    # piezometers that have only that year. Measured values stand where they exist. Calibrated on the matched
+    # piezometers only, as hers were "twelve piezometers located in the main dune slack community types".
+    y_single = ct4.CURRELI_WINDOW_END + 1
+    matched = set(q["well"])
+    piezo_reg = {}
+    for metric, col, ok in (("min4", "MIN_m_bg", "min_valid"), ("max4", "MAX_m_bg", "valid")):
+        one = a[(a["hydro_year"] == y_single) & a[ok].astype(bool)].set_index("well")[col]
+        one = one[one.index.isin(matched)]
+        cal = pd.concat([piezo[metric].rename("four"), one.rename("one")], axis=1, join="inner")
+        cal = cal[cal.index.isin(matched)]
+        if len(cal) >= 3:
+            b, c0 = np.polyfit(cal["one"], cal["four"], 1)
+            r2 = float(np.corrcoef(cal["one"], cal["four"])[0, 1] ** 2)
+            est = pd.Series(c0 + b * one.values, index=one.index)
+            meas = piezo[metric][piezo[metric].index.isin(matched)]
+            piezo_reg[metric] = pd.concat([meas, est[~est.index.isin(meas.index)]])
+            nums[f"community_ref_reg_{metric}_n_calibration"] = int(len(cal))
+            nums[f"community_ref_reg_{metric}_slope"] = float(b)
+            nums[f"community_ref_reg_{metric}_intercept_m"] = float(c0)
+            nums[f"community_ref_reg_{metric}_r2_pct"] = 100.0 * r2
+            nums[f"community_ref_reg_{metric}_n_estimated"] = int((~est.index.isin(meas.index)).sum())
     spring = a[a["n_spring_months"] >= 3].set_index(["well", "hydro_year"])["MSL_m_bg"]
     p5 = per_well.copy()
     p5["well"] = p5["well"].astype(str).str.lower()
@@ -2096,6 +2121,32 @@ def community_reference_values(repro_df: pd.DataFrame, annual: pd.DataFrame, per
               "agree": q[q["top"] == q["grp"]].assign(community=lambda d: d["top"]),
               "top_group": q.assign(community=q["top"].map(ct4.group_of))}
     rows, verdict = [], {}
+    if len(piezo_reg) == 2:                            # the regression test: rows and verdicts only, no spring rows
+        for name, d in assign.items():
+            ref = ct4.TABLE4_CORE_TRANS if name == "top_group" else ct4.TABLE4_CORE
+            n_cmp = n_ok = 0
+            for metric, col_m, col_s in (("min4", 1, 2), ("max4", 5, 6)):
+                pv = piezo_reg[metric]
+                for comm, g in d.groupby("community"):
+                    g = g[g["well"].isin(pv.index)]
+                    if g.empty:
+                        continue
+                    vals = pd.DataFrame({"well": g["well"], "v": pv.loc[g["well"]].values - g["datum_offset_m"].values})
+                    row = dict(assignment=name, method="regression", community=comm, metric=metric,
+                               period=f"{y0}-{y1} via {y_single}", **_stats(vals))
+                    if comm in ref:
+                        t = ref[comm]
+                        within = abs(row["mean_m"] - t[col_m]) <= ct4.CURRELI_REPRO_N_SE * t[col_s]
+                        row.update(curreli_n=t[0], curreli_mean_m=t[col_m], curreli_se_m=t[col_s],
+                                   within_n_se=bool(within))
+                        if row["n_quadrats"] >= 2:
+                            n_cmp += 1
+                            n_ok += int(within)
+                    rows.append(row)
+            nums[f"community_ref_reg_repro_{name}_n_compared"] = n_cmp
+            nums[f"community_ref_reg_repro_{name}_n_within"] = n_ok
+            nums[f"community_ref_reg_repro_{name}_passed"] = int(bool(n_cmp and n_ok == n_cmp))
+            nums[f"community_ref_reg_{name}_n_matched"] = int(d["well"].isin(piezo_reg["min4"].index).sum())
     for name, d in assign.items():
         ref = ct4.TABLE4_CORE_TRANS if name == "top_group" else ct4.TABLE4_CORE
         n_cmp = n_ok = 0
@@ -2106,7 +2157,8 @@ def community_reference_values(repro_df: pd.DataFrame, annual: pd.DataFrame, per
                 if g.empty:
                     continue
                 vals = pd.DataFrame({"well": g["well"], "v": pv.loc[g["well"]].values - g["datum_offset_m"].values})
-                row = dict(assignment=name, community=comm, metric=metric, period=f"{y0}-{y1}", **_stats(vals))
+                row = dict(assignment=name, method="measured", community=comm, metric=metric, period=f"{y0}-{y1}",
+                           **_stats(vals))
                 if comm in ref:
                     t = ref[comm]
                     within = abs(row["mean_m"] - t[col_m]) <= ct4.CURRELI_REPRO_N_SE * t[col_s]
@@ -2131,7 +2183,7 @@ def community_reference_values(repro_df: pd.DataFrame, annual: pd.DataFrame, per
                 vals = pd.DataFrame({"well": gg["well"],
                                      "v": spring.loc[list(zip(gg["well"], [yr] * len(gg)))].values
                                           - gg["datum_offset_m"].values})
-                rows.append(dict(assignment=name, community=comm, metric="msl_annual", period=str(int(yr)), **_stats(vals)))
+                rows.append(dict(assignment=name, method="measured", community=comm, metric="msl_annual", period=str(int(yr)), **_stats(vals)))
             for yr in sorted(msl5.index.get_level_values(1).unique()):
                 gg = g[[(w, yr) in msl5.index for w in g["well"]]]
                 if gg.empty:
@@ -2139,7 +2191,7 @@ def community_reference_values(repro_df: pd.DataFrame, annual: pd.DataFrame, per
                 vals = pd.DataFrame({"well": gg["well"],
                                      "v": msl5.loc[list(zip(gg["well"], [yr] * len(gg)))].values
                                           - gg["datum_offset_m"].values})
-                rows.append(dict(assignment=name, community=comm, metric="msl5", period=str(int(yr)), **_stats(vals)))
+                rows.append(dict(assignment=name, method="measured", community=comm, metric="msl5", period=str(int(yr)), **_stats(vals)))
     return pd.DataFrame(rows), nums
 
 

@@ -204,7 +204,7 @@ claim or shipping. What binds every session, in one line each:
 
 ## 4e. The ledgers are keyed by OUTPUT FILE (2026-09-20)
 
-`PROVENANCE_LEDGER.md` and `VALUE_REGISTER.md` answer *this script's output changed — what has to be re-read?*
+`PROVENANCE_LEDGER.md` answers *this script's output changed — what has to be re-read?* (exhibits, and since T-82 the cited values and symbols that `VALUE_REGISTER.md` held).
 **A table cannot have no CSV** (Martin) — gated by `table_provenance_lint` (R23). All <!--PL:report_tables-->46<!--/PL:report_tables--> report tables trace to an output.
 
 **When auditing references, relate them to the CSV.** The report, Paper 1 and

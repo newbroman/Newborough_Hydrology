@@ -1,136 +1,61 @@
 #!/usr/bin/env python3
 """
-build_value_register.py — every cited quantity and symbol, keyed by its output file.
+build_value_register.py — RETIRED 2026-12-08 (T-82). VALUE_REGISTER is a section of PROVENANCE_LEDGER.
 
-WHY
+WHY RETIRED
 
-  The provenance ledger answers "which EXHIBIT renders this output". This answers
-  the same question one level down: which NUMBERS and which SYMBOLS come out of
-  this output, and which documents quote them. Between the two, a changed script
-  output names everything downstream that has to be re-read — tables, figures,
-  cited values and the glyphs that carry them — without a single grep.
+  The register keyed cited VALUES and SYMBOLS by output file; PROVENANCE_LEDGER keys EXHIBITS by output
+  file. Two ledgers answering one question ("this script's output changed - what has to be re-read?") were
+  folded into one (spec working/updates/NRG_spec_T82_ledger_consolidation_2026-10-06.md, signed off by
+  Martin 2026-10-06; built 2026-12-08 on his "T82, that's the important one").
 
-  tools/citation_index.csv already holds key -> source_csv -> document for 2,200
-  committed values, and tools/symbol_register.csv holds the glyph senses. Neither
-  was ever presented output-first, so neither could answer that question.
+  The code that built it moved verbatim into tools/build_provenance_ledger.py 1.3.0 (value_sections()),
+  which writes the same rows under "## Cited values and symbols, by output file" and gates them in its own
+  --check. Witness on the day: 4,561 table rows, identical, and the same counts line (201 output files,
+  4,509 cited quantities, 52 symbol senses).
 
-  The symbol half is the weaker of the two, deliberately so. A glyph is defined
-  in prose, not in a CSV; what this does is bind each glyph to the output columns
-  whose names carry it, and say plainly which glyphs it could not bind. An
-  unbound glyph is not automatically a fault — many are pure notation — but a
-  glyph that ought to carry pipeline values and binds to nothing is exactly the
-  case that goes stale unseen.
+WHAT THIS DOES NOW
+
+  Like build_table_ledger.py after TABLE_LEDGER's retirement, it only asserts the retirement:
+    --check   passes while notes/ledgers/VALUE_REGISTER.md is ABSENT and PROVENANCE_LEDGER.md carries the
+              section; fails if the old file has come back or the section has gone.
+    (no flag) refuses: there is nothing to build.
 
 Usage:
-    python3 tools/build_value_register.py
     python3 tools/build_value_register.py --check
 """
 from __future__ import annotations
 
-__version__ = "1.0.0"  # Hollingham (2026) — 2026-09-19.
+__version__ = "2.0.0"  # Hollingham (2026) — 2026-12-08 (T-82): retired; asserts the retirement. Was "1.0.0" (2026-09-19).
 
 import argparse
-import csv as _csv
 import pathlib
-import re
 import sys
-from collections import defaultdict
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-OUT = REPO / "notes/ledgers/VALUE_REGISTER.md"
-
-
-def _rows(path: pathlib.Path):
-    if not path.exists():
-        return []
-    with path.open(newline="", encoding="utf-8") as fh:
-        return list(_csv.DictReader(fh))
+OLD = REPO / "notes/ledgers/VALUE_REGISTER.md"
+LEDGER = REPO / "notes/ledgers/PROVENANCE_LEDGER.md"
+HEAD = "## Cited values and symbols, by output file"
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
-
-    cites = _rows(REPO / "tools/citation_index.csv")
-    by_src: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
-    for r in cites:
-        src = pathlib.Path(r.get("source_csv") or "").name or "(no source)"
-        key = (r.get("key") or "").strip()
-        doc = pathlib.Path(r.get("document") or "").name
-        if key:
-            by_src[src][key].add(doc)
-
-    # column names available per output, for binding glyphs
-    cols: dict[str, set[str]] = {}
-    for p in (REPO / "outputs").rglob("*.csv"):
-        try:
-            with p.open(newline="", encoding="utf-8") as fh:
-                cols[p.name] = set(next(_csv.reader(fh), []))
-        except (OSError, UnicodeDecodeError, StopIteration):
-            continue
-
-    syms = _rows(REPO / "tools/symbol_register.csv")
-    bound, unbound = [], []
-    for s in syms:
-        glyph = (s.get("glyph") or "").strip()
-        form = (s.get("form") or "").strip()
-        if not glyph:
-            continue
-        # `form` is a SHAPE ("bare", "subscripted"), not the symbol's text — the
-        # first version matched on it and bound 0 of 43. The identifiers live in
-        # sense_id and in the pipe-separated context_any tokens.
-        cands = {(s.get("sense_id") or "").strip()}
-        cands |= {t for t in re.split(r"\|", s.get("context_any") or "")
-                  if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{2,}", t.strip())
-                  for t in [t.strip()]}
-        cands = {c.lower() for c in cands if len(c) >= 3}
-        hits = sorted({f for f, cs in cols.items()
-                       if any(c in col.lower() for col in cs for c in cands)})
-        (bound if hits else unbound).append(
-            (glyph, (s.get("sense_id") or form).strip(),
-             s.get("meaning", "")[:60], hits))
-
-    L = ["<!-- GENERATED LEDGER — do not edit.",
-         "     Regenerate with: python3 tools/build_value_register.py -->", "",
-         "# VALUE_REGISTER — cited quantities and symbols, keyed by output file", "",
-         "*Derived live from `tools/citation_index.csv` and `tools/symbol_register.csv`. "
-         "Companion to `PROVENANCE_LEDGER.md`, which keys EXHIBITS by output file; "
-         "this keys VALUES and SYMBOLS by output file.*", "",
-         f"**{len(by_src)} output file(s)** supply **{sum(len(v) for v in by_src.values())} "
-         f"cited quantity(ies)**; **{len(syms)} symbol sense(s)** registered, "
-         f"{len(bound)} bound to an output column, {len(unbound)} not.", "",
-         "## Cited quantities by output file", "",
-         "| Output file | Quantity (citation key) | Cited in |", "|---|---|---|"]
-    for src in sorted(by_src):
-        for i, key in enumerate(sorted(by_src[src])):
-            docs = ", ".join(sorted(by_src[src][key]))
-            L.append(f"| {'`'+src+'`' if i == 0 else ''} | {key[:70]} | {docs} |")
-
-    L += ["", "## Symbols bound to output columns", "",
-          "| Glyph | Sense | Meaning | Output file(s) carrying it |", "|---|---|---|---|"]
-    for glyph, form, meaning, hits in sorted(bound):
-        L.append(f"| {glyph} | `{form}` | {meaning} | "
-                 f"{', '.join('`'+h+'`' for h in hits[:6])}"
-                 f"{' …' if len(hits) > 6 else ''} |")
-    L += ["", f"## Symbols with no output column ({len(unbound)})", "",
-          "*Notation rather than data for most of these. Worth a look when a glyph "
-          "here is one the pipeline is supposed to compute.*", "",
-          "| Glyph | Sense | Meaning |", "|---|---|---|"]
-    for glyph, form, meaning, _ in sorted(unbound):
-        L.append(f"| {glyph} | `{form}` | {meaning} |")
-    text = "\n".join(L) + "\n"
-
-    if args.check:
-        cur = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
-        if cur != text:
-            print("build_value_register: STALE — regenerate")
-            return 1
-        print("build_value_register: OK — register matches the index")
-        return 0
-    OUT.write_text(text, encoding="utf-8")
-    print(f"wrote {OUT.relative_to(REPO)}  ({len(by_src)} output(s), "
-          f"{len(syms)} symbol sense(s), {len(unbound)} unbound)")
+    if not args.check:
+        print("build_value_register: REFUSED - retired 2026-12-08 (T-82); "
+              "run python3 tools/build_provenance_ledger.py, which writes these rows")
+        return 1
+    faults = []
+    if OLD.exists():
+        faults.append(f"{OLD.relative_to(REPO)} has come back; it is retired (T-82) - its rows are in PROVENANCE_LEDGER.md")
+    if not LEDGER.exists() or HEAD not in LEDGER.read_text(encoding="utf-8"):
+        faults.append(f"{LEDGER.relative_to(REPO)} has no '{HEAD}' section")
+    if faults:
+        for f in faults:
+            print(f"build_value_register: FAIL - {f}")
+        return 1
+    print("build_value_register: OK - retired (T-82); its rows are a section of PROVENANCE_LEDGER.md")
     return 0
 
 

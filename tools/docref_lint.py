@@ -243,6 +243,13 @@ RETIRED = {
         "repository and is the maintained surface; an old copy survives in the "
         "desktop trash but restoring it would reintroduce the fork the successor "
         "removed (cf. paper2.md).",
+    # 2026-12-08, T-82 (spec signed off 2026-10-06; Martin 2026-12-08: "T82, that's the important one").
+    'VALUE_REGISTER.md':
+        "folded into PROVENANCE_LEDGER.md as the section 'Cited values and symbols, by output file' "
+        "(T-82, 2026-12-08), row for row; tools/build_value_register.py --check asserts it stays retired. "
+        "Citations before that date name the register as it then was.",
+    'notes/ledgers/VALUE_REGISTER.md':
+        "the same file by its path - retired by T-82 (2026-12-08); see VALUE_REGISTER.md above.",
 }
 
 KNOWN_DANGLING = {
@@ -282,7 +289,7 @@ _GENERATED = ("working/PROJECT_DIARY.md", "notes/PROJECT_HISTORY.md",
               # snippets quote prose verbatim and can contain truncated
               # filename fragments that are not real references.
               "notes/ledgers/VALUE_LEDGER.md", "notes/ledgers/VALUE_LEDGER_report.md",
-              "notes/ledgers/PROVENANCE_LEDGER.md", "notes/ledgers/VALUE_REGISTER.md")
+              "notes/ledgers/PROVENANCE_LEDGER.md")  # VALUE_REGISTER folded in (T-82, 2026-12-08)
 
 
 def iter_files():

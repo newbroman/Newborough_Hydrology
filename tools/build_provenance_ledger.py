@@ -37,7 +37,8 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.2.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: chapter ODTs and declared inputs.
+__version__ = "1.3.0"  # Hollingham (2026) — 2026-12-08 (T-82; spec signed off 2026-10-06, Martin 2026-12-08: "T82, that's the important one. We should get that one done"): VALUE_REGISTER is a section of this ledger. Below the exhibits, "Cited values and symbols, by output file" carries what build_value_register.py 1.0.0 wrote to VALUE_REGISTER.md, row for row (value_sections(), moved verbatim). --check gates both halves; without the ODTs the exhibit half SKIPs as before and the values half - which never needed them - is still compared on its own, so a session without the Drive secret keeps the gate VALUE_REGISTER had.
+# 1.2.1  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: chapter ODTs and declared inputs.
 # 1.2.0  # Hollingham (2026) — 2026-11-26 (the Fable gate review; D-327): declares the ODTs as an input - SKIP without them
 #   (a session without the Drive secret) instead of a crash or a false "STALE, regenerate"; a WRITE without them is
 #   refused, because it rebuilt the committed file from nothing (87 provenance-ledger lines deleted in the review).
@@ -196,6 +197,86 @@ def paper_exhibits():
     return out
 
 
+VALUES_HEAD = "## Cited values and symbols, by output file"
+
+
+def value_sections() -> list[str]:
+    """1.3.0 (T-82): the former VALUE_REGISTER.md, as this ledger's second half. Moved verbatim from
+    build_value_register.py 1.0.0 (2026-09-19): cited quantities keyed by output file from
+    tools/citation_index.csv, and the symbol senses of tools/symbol_register.csv bound to the output
+    columns that carry them. Needs no ODT."""
+    def _rows(path: pathlib.Path):
+        if not path.exists():
+            return []
+        with path.open(newline="", encoding="utf-8") as fh:
+            return list(_csv.DictReader(fh))
+
+    cites = _rows(REPO / "tools/citation_index.csv")
+    by_src: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
+    for r in cites:
+        src = pathlib.Path(r.get("source_csv") or "").name or "(no source)"
+        key = (r.get("key") or "").strip()
+        doc = pathlib.Path(r.get("document") or "").name
+        if key:
+            by_src[src][key].add(doc)
+
+    cols: dict[str, set[str]] = {}
+    for p in (REPO / "outputs").rglob("*.csv"):
+        try:
+            with p.open(newline="", encoding="utf-8") as fh:
+                cols[p.name] = set(next(_csv.reader(fh), []))
+        except (OSError, UnicodeDecodeError, StopIteration):
+            continue
+
+    syms = _rows(REPO / "tools/symbol_register.csv")
+    bound, unbound = [], []
+    for s in syms:
+        glyph = (s.get("glyph") or "").strip()
+        form = (s.get("form") or "").strip()
+        if not glyph:
+            continue
+        # `form` is a SHAPE ("bare", "subscripted"), not the symbol's text; the identifiers live in
+        # sense_id and in the pipe-separated context_any tokens (build_value_register 1.0.0's note).
+        cands = {(s.get("sense_id") or "").strip()}
+        cands |= {t for t in re.split(r"\|", s.get("context_any") or "")
+                  if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{2,}", t.strip())
+                  for t in [t.strip()]}
+        cands = {c.lower() for c in cands if len(c) >= 3}
+        hits = sorted({f for f, cs in cols.items()
+                       if any(c in col.lower() for col in cs for c in cands)})
+        (bound if hits else unbound).append(
+            (glyph, (s.get("sense_id") or form).strip(),
+             s.get("meaning", "")[:60], hits))
+
+    L = [VALUES_HEAD, "",
+         "*Was `VALUE_REGISTER.md` (T-82, 2026-12-08). Derived live from `tools/citation_index.csv` and "
+         "`tools/symbol_register.csv`. The exhibits above are keyed by output file; so are the VALUES and "
+         "SYMBOLS here, so one output file's change names every table, figure, cited value and glyph "
+         "downstream of it.*", "",
+         f"**{len(by_src)} output file(s)** supply **{sum(len(v) for v in by_src.values())} "
+         f"cited quantity(ies)**; **{len(syms)} symbol sense(s)** registered, "
+         f"{len(bound)} bound to an output column, {len(unbound)} not.", "",
+         "### Cited quantities by output file", "",
+         "| Output file | Quantity (citation key) | Cited in |", "|---|---|---|"]
+    for src in sorted(by_src):
+        for i, key in enumerate(sorted(by_src[src])):
+            docs = ", ".join(sorted(by_src[src][key]))
+            L.append(f"| {'`'+src+'`' if i == 0 else ''} | {key[:70]} | {docs} |")
+    L += ["", "### Symbols bound to output columns", "",
+          "| Glyph | Sense | Meaning | Output file(s) carrying it |", "|---|---|---|---|"]
+    for glyph, form, meaning, hits in sorted(bound):
+        L.append(f"| {glyph} | `{form}` | {meaning} | "
+                 f"{', '.join('`'+h+'`' for h in hits[:6])}"
+                 f"{' …' if len(hits) > 6 else ''} |")
+    L += ["", f"### Symbols with no output column ({len(unbound)})", "",
+          "*Notation rather than data for most of these. Worth a look when a glyph "
+          "here is one the pipeline is supposed to compute.*", "",
+          "| Glyph | Sense | Meaning |", "|---|---|---|"]
+    for glyph, form, meaning, _ in sorted(unbound):
+        L.append(f"| {glyph} | `{form}` | {meaning} |")
+    return L
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -209,6 +290,15 @@ def main() -> int:
         print("build_provenance_ledger: REFUSED - no ODTs here; writing now would rebuild the committed file from nothing")
         return 1
     if _inp.absent:
+        # 1.3.0 (T-82): the values half needs no ODT, so it is still gated here, against the committed section.
+        cur = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
+        vals = "\n".join(value_sections()) + "\n"
+        k = cur.find(VALUES_HEAD)
+        if k < 0 or cur[k:] != vals:
+            print("build_provenance_ledger: STALE — the cited-values section does not match tools/citation_index.csv; "
+                  "regenerate where the ODTs are")
+            return 1
+        print("build_provenance_ledger: cited-values section OK (exhibit half skipped: no ODTs)")
         return _inp.skip()
 
     rows = report_tables() + report_figures() + paper_exhibits()
@@ -242,6 +332,7 @@ def main() -> int:
           "that an output which SHOULD be on a page is visible when it is not.*",
           ""]
     L += ["- `" + n + "`" for n in orphan[:400]]
+    L += [""] + value_sections()       # 1.3.0 (T-82): was VALUE_REGISTER.md; kept LAST so the no-ODT check can find it
     text = "\n".join(L) + "\n"
 
     if args.check:

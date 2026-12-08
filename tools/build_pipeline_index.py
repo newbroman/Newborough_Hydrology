@@ -20,7 +20,7 @@ Where each part comes from.
                         script's last run) is left out and listed at the foot of the page.
   documents             notes/ledgers/PROVENANCE_LEDGER.md (exhibits, keyed by output file) and
                         tools/citation_index.csv (quoted values, keyed by source CSV) - the same two
-                        sources VALUE_REGISTER and PROVENANCE_LEDGER are built from (CLAUDE.md 4e).
+                        sources PROVENANCE_LEDGER is built from (CLAUDE.md 4e; VALUE_REGISTER folded in, T-82).
                         Internal reference notes (notes/...) are not documents and are left out.
   what it does          the first usable line of the script's module docstring, which travels with
                         the code. A script whose docstring opens with nothing usable (only its file
@@ -39,7 +39,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.0.1"  # Hollingham (2026) - 2026-11-23 (J-32 remainder). DOC_FAMILIES gains PaperC_SI.
+__version__ = "1.0.2"  # Hollingham (2026) - 2026-12-08 (T-82): comments name build_provenance_ledger for the citation reading VALUE_REGISTER did; no code change. Was "1.0.1"  # Hollingham (2026) - 2026-11-23 (J-32 remainder). DOC_FAMILIES gains PaperC_SI.
 # 1.0.0  # Hollingham (2026) - 2026-11-11. T-197 / J-13: first issue.
 
 import argparse
@@ -175,7 +175,7 @@ def exhibits() -> dict[str, list[tuple[str, str]]]:
 
 def citations() -> dict[str, dict[str, set[str]]]:
     """Source CSV name -> document -> {citation keys}, from tools/citation_index.csv.
-    Same reading as build_value_register.py; reference notes under notes/ are not documents."""
+    Same reading as build_provenance_ledger.value_sections() (was build_value_register.py, T-82); reference notes under notes/ are not documents."""
     out: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
     if not CITATIONS.exists():
         return out

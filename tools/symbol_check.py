@@ -46,7 +46,7 @@ Usage
 
 from __future__ import annotations
 
-__version__ = "1.9.1"  # Hollingham (2026) — 2026-12-08. EXCLUDE_PREFIXES
+__version__ = "1.9.2"  # Hollingham (2026) — 2026-12-08 (T-82): VALUE_REGISTER.md leaves EXCLUDE_PREFIXES; its rows are in PROVENANCE_LEDGER.md, still excluded. Was "1.9.1"  # Hollingham (2026) — 2026-12-08. EXCLUDE_PREFIXES
 #   gains notes/reference/INTERCEPTION_TREATMENT.md, a preserved note first
 #   written 2026-04-25, before D-365 gave canopy interception the symbol Pᵢ.
 #   Martin's ruling on T-234 (coordinator page, 2026-12-08): "Banner it, leave
@@ -189,8 +189,7 @@ EXCLUDE_PREFIXES = ("living/", "working/DECISION_LOG.md",
                     # ledgers. They quote glyphs because they INDEX them; a bare
                     # d or delta in a generated index is not a document using
                     # the glyph, and sweeping them reopened T-01 with 8 hits.
-                    "notes/ledgers/PROVENANCE_LEDGER.md",
-                    "notes/ledgers/VALUE_REGISTER.md",
+                    "notes/ledgers/PROVENANCE_LEDGER.md",   # carries VALUE_REGISTER's rows since T-82
                     # 2026-12-08 (T-234, Martin: "Banner it, leave the text as
                     # written"): a preserved note from 2026-04-25 whose bare I
                     # is canopy interception, written before D-365 made it Pᵢ.

@@ -29,17 +29,17 @@
     "ledgers/README.md": 26,
     "notes/ledgers/SCRIPT_LEDGER.md": 152,
     "readme.md": 153,
-    "report_edits/text/report.md": 60,
-    "report_edits/text/report10.md": 681,
-    "report_edits/text/report11.md": 33,
-    "report_edits/text/report12.md": 84,
-    "report_edits/text/report13.md": 149,
-    "report_edits/text/report14.md": 0,
-    "report_edits/text/report15.md": 3,
-    "report_edits/text/report6.md": 26,
-    "report_edits/text/report7.md": 29,
-    "report_edits/text/report8.md": 549,
-    "report_edits/text/report9.md": 2000
+    "docs/report/source/text/report.md": 60,
+    "docs/report/source/text/report10.md": 681,
+    "docs/report/source/text/report11.md": 33,
+    "docs/report/source/text/report12.md": 84,
+    "docs/report/source/text/report13.md": 149,
+    "docs/report/source/text/report14.md": 0,
+    "docs/report/source/text/report15.md": 3,
+    "docs/report/source/text/report6.md": 26,
+    "docs/report/source/text/report7.md": 29,
+    "docs/report/source/text/report8.md": 549,
+    "docs/report/source/text/report9.md": 2000
   },
   "total": 22521
 }

@@ -26,30 +26,30 @@ asserts without changing anything a proof-reader would notice.
 
 | document | object | glyph(s) | formula |
 |---|---|---|---|
-| report_edits/odt/report8.odt | Object 1 | I | `I = sum from {m = 1} to {12} {{left ({{T} rsub {m}} over {5} right )} ^ {1.514}}` |
-| report_edits/odt/report8.odt | Object 2 | I α | `{PET} rsub {unadj} = 16 × {left ({10 T} over {I} right )} ^ {α}` |
-| report_edits/odt/report8.odt | Object 3 | I α | `α = 6.75 × {10} ^ {− 7} {I} ^ {3} − 7.71 × {10} ^ {− 5} {I} ^ {2} + 1.792 × {10} ^ {− 2} I + 0.49239` |
-| report_edits/odt/report8.odt | Object 5 | d | `PET = {PET} rsub {unadj} × K , "where" K = left ({N} over {12} right ) × left ({d} over {30} right )` |
-| report_edits/odt/report8.odt | Object 6 | d | `{d} rsub {i , j}` |
-| report_edits/odt/report8.odt | Object 7 | d | `{d} rsub {i , j} = 1 − {r} rsub {i , j}` |
-| report_edits/odt/report8.odt | Object 20 | c | `Δ {h} rsub {t} = {β} rsub {1} ⋅ {P} rsub {t} − {β} rsub {2} ⋅ {PET} rsub {t} + c` |
-| report_edits/odt/report8.odt | Object 28 | I | `{BACI} rsub {"effect"} = left ({μ} rsub {I , A} − {μ} rsub {C , A} right ) − left ({μ} rsub {I , B} − {μ} rsub…` |
-| report_edits/odt/report8.odt | Object 31 | I | `{"Net Benefit"} rsub {E 1 → E 2} = left ({μ} rsub {I , E 2} − {μ} rsub {{C} rsub {"local"} , E 2} right ) − le…` |
-| report_edits/odt/report8.odt | Object 32 | D | `{D} rsub {residual} = Δ {h} rsub {t} − {β} rsub {1} ⋅ {P} rsub {t} − {β} rsub {2} ⋅ left (− {PET} rsub {t} rig…` |
-| report_edits/odt/report8.odt | Object 33 | D c | `{D} rsub {residual} = − {β} rsub {3} ⋅ left (− {h} rsub {disp , t − 1} right ) + c + ϵ` |
-| report_edits/odt/report8.odt | Object 34 | D α δ | `{BACI} rsub {gap} = {α} rsub {B} + {%delta} rsub {cwb} ⋅ CWB + %sigma ⋅ {D} rsub {scrape} left (t right ) + %p…` |
-| report_edits/odt/report8.odt | Object 35 | α δ | `{h} rsub {"it"} = {α} rsub {B} + {%delta} rsub {F} ⋅ {CWB} rsub {t}` |
-| report_edits/odt/report8.odt | Object 36 | I δ | `stack { + {δ} rsub {W} ⋅ {CWB} rsub {t} ⋅ {Warren} rsub {i} + {δ} rsub {E} ⋅ {CWB} rsub {t} ⋅ {Edge} rsub {i} …` |
-| report_edits/odt/report8.odt | Object 38 | I | `stack { + {σ} rsub {W} ⋅ {Scr} rsub {t} ⋅ {Warren} rsub {i} + {σ} rsub {E} ⋅ {Scr} rsub {t} ⋅ {Edge} rsub {i} …` |
-| report_edits/odt/report8.odt | Object 39 | I | `stack { + {ϕ} rsub {W} ⋅ {Post} rsub {t} ⋅ {Warren} rsub {i} + {ϕ} rsub {E} ⋅ {Post} rsub {t} ⋅ {Edge} rsub {i…` |
-| report_edits/odt/report8.odt | Object 42 | D α | `gap = {%alpha} rsub {B} + %phi ⋅ {D} rsub {fell} + %sigma ⋅ {D} rsub {scrape} + {u} rsub {well} + ϵ` |
-| report_edits/odt/report8.odt | Object 44 | c | `{h} rsub {peak} = a ⋅ {P} rsub {winter} + b ⋅ {h} rsub {min} + c` |
-| report_edits/odt/report8.odt | Object 45 | c | `{h} rsub {min} = a ⋅ {P} rsub {summer} + b ⋅ {h} rsub {max , winter} + c` |
-| report_edits/odt/report8.odt | Object 53 | L c d δ | `δ left (d right ) = max left ({δ} rsub {0} ⋅ left (1 − {d} / {{L} rsub {cg}} right ) , 0 right ) + {c} rsub {f…` |
-| report_edits/odt/report8.odt | Object 54 | L c d δ | `δ left (d right ) = {δ} rsub {0} ⋅ exp left ({− d} / {{L} rsub {cg}} right ) + {c} rsub {far}` |
-| report_edits/odt/report8.odt | Object 55 | c α | `{MSL} rsub {y} = {α} rsub {W} ⋅ {h} rsub {max , winter} + b ⋅ {P} rsub {win − spr} + γ ⋅ {PET} rsub {win − spr…` |
-| report_edits/odt/report8.odt | Object 60 | c | `c` |
-| report_edits/odt/report8.odt | Object 71 | α | `{α} rsub {B} = left ({β} rsub {2} ⋅ overline {PET} + {β} rsub {3} ⋅ overline {{h} rsub {disp}} right ) − {β} r…` |
+| docs/report/source/odt/report8.odt | Object 1 | I | `I = sum from {m = 1} to {12} {{left ({{T} rsub {m}} over {5} right )} ^ {1.514}}` |
+| docs/report/source/odt/report8.odt | Object 2 | I α | `{PET} rsub {unadj} = 16 × {left ({10 T} over {I} right )} ^ {α}` |
+| docs/report/source/odt/report8.odt | Object 3 | I α | `α = 6.75 × {10} ^ {− 7} {I} ^ {3} − 7.71 × {10} ^ {− 5} {I} ^ {2} + 1.792 × {10} ^ {− 2} I + 0.49239` |
+| docs/report/source/odt/report8.odt | Object 5 | d | `PET = {PET} rsub {unadj} × K , "where" K = left ({N} over {12} right ) × left ({d} over {30} right )` |
+| docs/report/source/odt/report8.odt | Object 6 | d | `{d} rsub {i , j}` |
+| docs/report/source/odt/report8.odt | Object 7 | d | `{d} rsub {i , j} = 1 − {r} rsub {i , j}` |
+| docs/report/source/odt/report8.odt | Object 20 | c | `Δ {h} rsub {t} = {β} rsub {1} ⋅ {P} rsub {t} − {β} rsub {2} ⋅ {PET} rsub {t} + c` |
+| docs/report/source/odt/report8.odt | Object 28 | I | `{BACI} rsub {"effect"} = left ({μ} rsub {I , A} − {μ} rsub {C , A} right ) − left ({μ} rsub {I , B} − {μ} rsub…` |
+| docs/report/source/odt/report8.odt | Object 31 | I | `{"Net Benefit"} rsub {E 1 → E 2} = left ({μ} rsub {I , E 2} − {μ} rsub {{C} rsub {"local"} , E 2} right ) − le…` |
+| docs/report/source/odt/report8.odt | Object 32 | D | `{D} rsub {residual} = Δ {h} rsub {t} − {β} rsub {1} ⋅ {P} rsub {t} − {β} rsub {2} ⋅ left (− {PET} rsub {t} rig…` |
+| docs/report/source/odt/report8.odt | Object 33 | D c | `{D} rsub {residual} = − {β} rsub {3} ⋅ left (− {h} rsub {disp , t − 1} right ) + c + ϵ` |
+| docs/report/source/odt/report8.odt | Object 34 | D α δ | `{BACI} rsub {gap} = {α} rsub {B} + {%delta} rsub {cwb} ⋅ CWB + %sigma ⋅ {D} rsub {scrape} left (t right ) + %p…` |
+| docs/report/source/odt/report8.odt | Object 35 | α δ | `{h} rsub {"it"} = {α} rsub {B} + {%delta} rsub {F} ⋅ {CWB} rsub {t}` |
+| docs/report/source/odt/report8.odt | Object 36 | I δ | `stack { + {δ} rsub {W} ⋅ {CWB} rsub {t} ⋅ {Warren} rsub {i} + {δ} rsub {E} ⋅ {CWB} rsub {t} ⋅ {Edge} rsub {i} …` |
+| docs/report/source/odt/report8.odt | Object 38 | I | `stack { + {σ} rsub {W} ⋅ {Scr} rsub {t} ⋅ {Warren} rsub {i} + {σ} rsub {E} ⋅ {Scr} rsub {t} ⋅ {Edge} rsub {i} …` |
+| docs/report/source/odt/report8.odt | Object 39 | I | `stack { + {ϕ} rsub {W} ⋅ {Post} rsub {t} ⋅ {Warren} rsub {i} + {ϕ} rsub {E} ⋅ {Post} rsub {t} ⋅ {Edge} rsub {i…` |
+| docs/report/source/odt/report8.odt | Object 42 | D α | `gap = {%alpha} rsub {B} + %phi ⋅ {D} rsub {fell} + %sigma ⋅ {D} rsub {scrape} + {u} rsub {well} + ϵ` |
+| docs/report/source/odt/report8.odt | Object 44 | c | `{h} rsub {peak} = a ⋅ {P} rsub {winter} + b ⋅ {h} rsub {min} + c` |
+| docs/report/source/odt/report8.odt | Object 45 | c | `{h} rsub {min} = a ⋅ {P} rsub {summer} + b ⋅ {h} rsub {max , winter} + c` |
+| docs/report/source/odt/report8.odt | Object 53 | L c d δ | `δ left (d right ) = max left ({δ} rsub {0} ⋅ left (1 − {d} / {{L} rsub {cg}} right ) , 0 right ) + {c} rsub {f…` |
+| docs/report/source/odt/report8.odt | Object 54 | L c d δ | `δ left (d right ) = {δ} rsub {0} ⋅ exp left ({− d} / {{L} rsub {cg}} right ) + {c} rsub {far}` |
+| docs/report/source/odt/report8.odt | Object 55 | c α | `{MSL} rsub {y} = {α} rsub {W} ⋅ {h} rsub {max , winter} + b ⋅ {P} rsub {win − spr} + γ ⋅ {PET} rsub {win − spr…` |
+| docs/report/source/odt/report8.odt | Object 60 | c | `c` |
+| docs/report/source/odt/report8.odt | Object 71 | α | `{α} rsub {B} = left ({β} rsub {2} ⋅ overline {PET} + {β} rsub {3} ⋅ overline {{h} rsub {disp}} right ) − {β} r…` |
 | docs/papers/paper_1/PAPER1_SI_methods_v1_59.odt | Object 3 | α | `"drainage"   =   {β} rsub {3} ⋅ bar {{h} rsub {"disp"}} − α` |
 | docs/papers/paper_1/PAPER1_SI_methods_v1_59.odt | Object 4 | α | `Δ bar {h}   =   {β} rsub {1} ⋅ bar {P} − {β} rsub {2} ⋅ overline {PET} − ( {β} rsub {3} ⋅ bar {{h} rsub {"disp…` |
 | docs/papers/paper_1/PAPER1_SI_methods_v1_59.odt | Object 5 | d α δ | `{t} rsub {ij}   =   δ left ({d} rsub {i} right ) + {α} rsub {i} + {α} rsub {j} + γ ⋅ {W} rsub {ij} + {ϵ} rsub …` |
@@ -64,14 +64,14 @@ equations sat outside the symbol register with neither side noticing.
 
 | document | object | variant | canonical |
 |---|---|---|---|
-| report_edits/odt/report8.odt | Object 33 | ϵ U+03F5 | ε U+03B5 |
-| report_edits/odt/report8.odt | Object 34 | ϕ U+03D5 | φ U+03C6 |
-| report_edits/odt/report8.odt | Object 34 | ϵ U+03F5 | ε U+03B5 |
-| report_edits/odt/report8.odt | Object 39 | ϕ U+03D5 | φ U+03C6 |
-| report_edits/odt/report8.odt | Object 40 | ϕ U+03D5 | φ U+03C6 |
-| report_edits/odt/report8.odt | Object 41 | ϵ U+03F5 | ε U+03B5 |
-| report_edits/odt/report8.odt | Object 42 | ϕ U+03D5 | φ U+03C6 |
-| report_edits/odt/report8.odt | Object 42 | ϵ U+03F5 | ε U+03B5 |
+| docs/report/source/odt/report8.odt | Object 33 | ϵ U+03F5 | ε U+03B5 |
+| docs/report/source/odt/report8.odt | Object 34 | ϕ U+03D5 | φ U+03C6 |
+| docs/report/source/odt/report8.odt | Object 34 | ϵ U+03F5 | ε U+03B5 |
+| docs/report/source/odt/report8.odt | Object 39 | ϕ U+03D5 | φ U+03C6 |
+| docs/report/source/odt/report8.odt | Object 40 | ϕ U+03D5 | φ U+03C6 |
+| docs/report/source/odt/report8.odt | Object 41 | ϵ U+03F5 | ε U+03B5 |
+| docs/report/source/odt/report8.odt | Object 42 | ϕ U+03D5 | φ U+03C6 |
+| docs/report/source/odt/report8.odt | Object 42 | ϵ U+03F5 | ε U+03B5 |
 | docs/papers/paper_1/PAPER1_SI_methods_v1_59.odt | Object 4 | ϵ U+03F5 | ε U+03B5 |
 | docs/papers/paper_1/PAPER1_SI_methods_v1_59.odt | Object 5 | ϵ U+03F5 | ε U+03B5 |
 
@@ -87,7 +87,7 @@ equations sat outside the symbol register with neither side noticing.
 | Object 4 | α ε | `Δ bar {h}   =   {β} rsub {1} ⋅ bar {P} − {β} rsub {2} ⋅ overline {PET} − ( {β} rsub {3} ⋅ bar {{h} rsub {"disp"}} − α ) + bar {ϵ}   ≈   0` |
 | Object 5 | d α δ ε | `{t} rsub {ij}   =   δ left ({d} rsub {i} right ) + {α} rsub {i} + {α} rsub {j} + γ ⋅ {W} rsub {ij} + {ϵ} rsub {ij}` |
 
-### report_edits/odt/report8.odt
+### docs/report/source/odt/report8.odt
 
 | object | glyphs | StarMath |
 |---|---|---|

@@ -33,7 +33,7 @@ Usage
 """
 from __future__ import annotations
 
-__version__ = "1.0.0"  # Hollingham (2026) — 2026-08-22. First issue, built for
+__version__ = "1.0.1"  # 2026-12-08 (T-16): unreachable() knows the report's sibling odt/ folder, now that its mirrors sit under docs/. Was "1.0.0"  # Hollingham (2026) — 2026-08-22. First issue, built for
 #   the D -> z₀ datum rename (M21). The audit had produced a 129-edit proposal
 #   with nothing able to apply it except by hand, across seven documents, on a
 #   glyph that means three different things.
@@ -92,7 +92,8 @@ def unreachable() -> list[str]:
     out = []
     for mirror in sorted(REPO.glob("docs/**/text/*.md")):
         family = mirror.parent.parent / mirror.stem
-        if any(c.parent == family.parent and c.stem.startswith(family.name)
+        # 1.x (T-16, 2026-12-08): the report keeps its ODTs in a sibling odt/ (docs/report/source/{odt,text})
+        if any(c.parent in (family.parent, family.parent / "odt") and c.stem.startswith(family.name)
                for c in covered):
             continue
         out.append(mirror.relative_to(REPO).as_posix())

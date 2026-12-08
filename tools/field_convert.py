@@ -36,7 +36,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.7.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: --content's mirror lookup.
+__version__ = "1.7.2"  # 2026-12-08 (T-16, 2026-12-08: the report chapters now live under docs/, so the docs/** sweep also finds them - each once). Was "1.7.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: --content's mirror lookup.
 # 1.7.0  # 2026-12-06 (J-51; Martin 2026-12-05 23:38: "Add the 'below' threshold to the field tooling"): a binding row may carry `below` (field_sync 1.8.0), read with the other rendering columns, compared on re-registration and tagged in the field name (_below0p001). Was "1.6.0"  # 2026-11-30 (Martin: "add the audit to field_convert, so a wrong key is refused at binding time"). Before a
 #   conversion replaces the document, the candidate result is read by tools/field_meaning_audit.py and every field THIS
 #   run creates is judged in its sentence (section scope, subject/quantity anchors, the paragraph's other fields, scale
@@ -257,7 +257,7 @@ def main() -> int:
     a = ap.parse_args()
     if a.content:      # 1.2.0: the ODT may not be on this machine; the mirror names the document
         src = None
-        hits = [p for p in list(REPO.glob(MIRROR_ANY)) + list(REPO.glob("docs/**/text/*.md")) if p.stem == a.stem]
+        hits = [p for p in dict.fromkeys(list(REPO.glob(MIRROR_ANY)) + list(REPO.glob("docs/**/text/*.md"))) if p.stem == a.stem]
         if len(hits) != 1:
             raise SystemExit(f"--content: {len(hits)} mirrors with stem {a.stem!r}")
         mirror = hits[0]

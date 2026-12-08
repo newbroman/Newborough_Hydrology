@@ -53,7 +53,7 @@ outputs/logs/*.log
 living/inbox/
 living/output/
 
-# --- Report editing sources (report_edits/) ---
+# --- Report editing sources (docs/report/source/; was report_edits/ until T-16, 2026-12-08) ---
 # Policy: version the TEXT MIRROR, not the binaries.
 #
 # The .odt subdocuments and the frozen pre-edit backups are ~200 MB each. They
@@ -61,14 +61,14 @@ living/output/
 # would store a fresh 200 MB blob, and GitHub hard-rejects any file over 100 MB.
 # They are working files, backed up outside the repo (external drive / Drive).
 #
-# What IS versioned: report_edits/text/*.md (the pandoc mirror — small, diffable,
+# What IS versioned: docs/report/source/text/*.md (the pandoc mirror — small, diffable,
 # equations preserved as LaTeX), CHAPTER_MAP.md, and make_text_mirror.sh.
 # Regenerate the mirror after every .odt edit and commit it alongside.
-report_edits/odt/
+docs/report/source/odt/
 
 # The three graveyards — _frozen/, backups/, _superseded/ — moved to scratch/
 # on 2026-08-27. 888 MB of pre-edit snapshots that had been sitting inside a
-# content directory. report_edits/ now holds only the live documents (odt/)
+# content directory. docs/report/source/ (then report_edits/) now holds only the live documents (odt/)
 # and their mirrors (text/).
 /scratch/
 # Pre-edit safety copies of the chapter .odt files, written before any
@@ -78,17 +78,17 @@ report_edits/odt/
 # them were committed by accident and the push was rejected.
 
 # Re-open the blanket *.sh rule for the mirror script only.
-!report_edits/*.sh
+!docs/report/source/*.sh
 
 # The master .odm carries only links and styles, so it is small and safe to
-# track. Confirm with `du -h report_edits/report.odm` before the first commit;
+# track. Confirm with `du -h docs/report/source/odt/report.odm` before the first commit;
 # if it is large, ignore it too.
-!report_edits/*.odm
+!docs/report/source/*.odm
 
 # Keep LibreOffice lock/backup cruft out of the tracked folder regardless.
-report_edits/**/.~lock.*#
-report_edits/**/*.bak
-report_edits/**/*~
+docs/report/source/**/.~lock.*#
+docs/report/source/**/*.bak
+docs/report/source/**/*~
 
 # Sentinel-watcher auto-push state (runtime only; never versioned).
 # Sentinel, logs, result and lock for tools/nrg_push_watch.sh + nrg_autopush.sh.

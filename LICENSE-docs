@@ -4,7 +4,7 @@ Copyright (c) 2026 Martin Hollingham
 
 What this covers. Everything in this repository that is not software: the dipwell
 records and other data the author collected (data/), the pipeline outputs and figures
-(outputs/, living/), the documents and their text mirrors (docs/, report_edits/, notes/),
+(outputs/, living/), the documents and their text mirrors (docs/, docs/report/source/, notes/),
 the web pages (*.html) and the project's markdown. The software (src/, tools/,
 run_analysis.py and other scripts) is under the MIT licence in LICENSE.
 

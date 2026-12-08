@@ -12,7 +12,7 @@ R10,CLAUDE.md §3,Mirrors need pandoc >= 3.0,tool-refusal,refresh_mirrors,
 R11,CLAUDE.md §3,Do not send a reader to the Methods Supplement; say the thing or name the script,gated,xref_lint,gated 2026-09-21j; 18 pre-existing pointers await ruling in xref_allow.csv; the Supplement's self-references are advisory
 R12,CLAUDE.md §3,A 0.01 difference at the quoted precision is not a correction,by-design,cite_check,tolerance is built into the drift comparison
 R13,CLAUDE.md §3,export_master_pdf exports JPEG at quality 80,partial,artefact_lint,the constant is in the tool; no gate reads the PDF's image quality — a sudden size jump is caught only by eye
-R14,CLAUDE.md §3,A stripped (Pictures-less) ODT is a read path only — never committed or placed under report_edits/odt,procedural,,ODTs are not tracked by git; nothing can detect a stripped copy in place
+R14,CLAUDE.md §3,A stripped (Pictures-less) ODT is a read path only — never committed or placed under docs/report/source/odt,procedural,,ODTs are not tracked by git; nothing can detect a stripped copy in place
 R15,CLAUDE.md §4 / D-155,Pipeline runs and PDF builds happen on the publishing machine; the bridge does not produce committable artefacts,gated,env_audit artefact_lint,env_audit fails on the bridge by design; artefact_lint Check C rejects a foreign PDF Producer
 R16,CLAUDE.md §4,Anything handed to Martin that runs more than a few seconds prints progress,procedural,,no console_utils progress() helper yet; not lintable
 R17,CLAUDE.md §4,Sweep git lock and tmp_obj residue after every bridge git write,tool-refusal,,working/wgit sweeps; a missed sweep fails the NEXT git command loudly
@@ -47,7 +47,7 @@ R45,Project box,A script that emits an artefact is verified by reading the artef
 R46,Project box,Figure and section numbers are hard-typed; a caption's own number is at its start only,gated,reference_lint figref_lint ref_audit section_ref_audit,
 R47,Project box,Versioned documents are never edited in place; numeric version comparison,gated,doc_version_sync,
 R48,Project box,report.pdf is built by export_master_pdf not build_pdfs; it is outside PDF_MANIFEST and the Producer check,by-design,export_lag,
-R49,Project box,Every ODT is in the drift net through a mirror and DOC_GLOBS; a glob that does not match the filename hides a document,gated,docglob_lint,"gated 2026-09-21: every ODT under docs/ and report_edits/odt has a refresh_mirrors family and a current mirror, every mirror is matched by DOC_GLOBS, versioned mirrors name the highest NUMERIC version"
+R49,Project box,Every ODT is in the drift net through a mirror and DOC_GLOBS; a glob that does not match the filename hides a document,gated,docglob_lint,"gated 2026-09-21: every ODT under docs/ and docs/report/source/odt has a refresh_mirrors family and a current mirror, every mirror is matched by DOC_GLOBS, versioned mirrors name the highest NUMERIC version"
 R50,Project box,Even-handed framing; 'consistent with' not 'confirms' where evidence is incomplete,none,,PROPOSED advisory wording count ('confirms' 'demonstrates' 'proves') per chapter — 20c found four over-strong uses by hand
 R51,Project box,Registered inequality claims bind to committed values,gated,inequality_lint,
 R52,Project box,Do not extrapolate a fitted relationship outside the observed range,procedural,,scientific rule

@@ -71,7 +71,8 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.2.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: selftest 7d.
+__version__ = "1.3.0"  # Hollingham (2026) — 2026-12-08 (Martin 2026-12-08, on the page's findings: "I think you are the NRG coordinator, so and the supervisor setup, so a lot of these could be cleared"). claim-coverage compares SESSIONS, not names: a renamed chat keeps its link, so the register holds two rows for one session ('Supervisor setup' -> 'NRG coordinator'), and `links[link] = chat` kept the LAST row - the old name - and reported every commit the holder made as a breach (8 serious findings, 2026-12-07). A commit now breaches a claim only when the holder is none of the chats registered to its session; it is labelled with the row whose `opened` is latest but not after the commit. Selftest 2d.
+# 1.2.1  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: selftest 7d.
 # 1.2.0  # Hollingham (2026) — 2026-11-26 (Martin: "Fix the other 5 serious findings"). A trailer whose value
 #   starts "tool:" (TOOL_SESSION_PREFIX) marks a tool's own commit - doc_lock 1.11.0, cloud_ship 1.4.0 and nrg_git 1.44.0
 #   now sign theirs "Claude-Session: tool:<name>" - and is neither a session-trailer finding nor unattributed; a chat named
@@ -419,15 +420,18 @@ TOOL_SESSION_PREFIX = "tool:"     # 1.2.0: "Claude-Session: tool:<name>" on a to
 def rule_claims_and_trailers(a: Audit, cs: list[dict], timeline: list[dict],
                              reg: list[dict]) -> None:
     """claim-coverage and session-trailer. See the docstring on attribution."""
-    links = {}
+    links, link_chats = {}, {}
     for r in reg:
         link = (r.get("link") or "").strip()
         if link:
-            links[link] = r.get("chat")
+            # 1.3.0: one session can carry several register rows (a chat renamed, a session reused). The label is the
+            # row opened latest (refined per commit below); the claim test uses every name the session has had.
+            link_chats.setdefault(link, []).append((r.get("opened") or "", r.get("chat")))
+            links[link] = max(link_chats[link])[1]
     names = {(r.get("chat") or "").strip() for r in reg if (r.get("chat") or "").strip()}
     unattributed = []
     for c in cs:
-        chat = None
+        chat, session_names = None, set()
         # 1.1.0: doc_lock's own commits are attributed by their subject, not by a trailer;
         # 1.2.0: so is any commit a tool signs "Claude-Session: tool:<name>".
         if (c["subject"].startswith(DOC_LOCK_SUBJECT) and not c["session"]) \
@@ -437,8 +441,16 @@ def rule_claims_and_trailers(a: Audit, cs: list[dict], timeline: list[dict],
                 continue                          # "doc_lock: chat register" - a tool commit, nothing to attribute
             chat = m.group(1)
         elif c["session"]:
-            chat = links.get(c["session"]) or next(
-                (v for k, v in links.items() if k and (k in c["session"] or c["session"] in k)), None)
+            key = c["session"] if c["session"] in links else next(
+                (k for k in links if k and (k in c["session"] or c["session"] in k)), None)
+            if key is not None:
+                rows = sorted(link_chats[key])
+                chat = rows[-1][1]
+                for opened, name in rows:                       # the row opened latest but not after the commit
+                    if opened and c["at"] and _parse(opened) and _parse(c["at"]) \
+                            and _parse(opened) <= _parse(c["at"]):
+                        chat = name
+                session_names = {n for _, n in rows}
         if chat is None and not c["session"]:
             a.add("session-trailer", c["sha"], f"commit {c['sha']} carries no Claude-Session trailer",
                   "Spec §6: the trailer is what lets a commit be matched to a registered chat. "
@@ -452,13 +464,15 @@ def rule_claims_and_trailers(a: Audit, cs: list[dict], timeline: list[dict],
                   f"commit {c['sha']} is from chat {chat!r}, which is not registered",
                   "D-301: a chat registers in working/chat_register.csv before its first claim "
                   "or commit.", serious=True, chat=chat, commit=c["sha"], at=c["at"])
+        same_session = session_names if c["session"] and not c["session"].startswith(TOOL_SESSION_PREFIX) \
+            and chat in session_names else {chat}
         when = _parse(c["at"])
         for f in c["files"]:
             cl = doc_lock.claim_for_path(f)
             if not cl:
                 continue
             h = holder_at(timeline, cl, when)
-            if h and h != chat:
+            if h and h not in same_session:
                 a.add("claim-coverage", f"{c['sha']}/{f}",
                       f"{f} was changed by chat {chat!r} while {cl} was held by {h!r}",
                       "CLAUDE.md §4b: a claim held by another chat is a refusal, not advice.",
@@ -1012,6 +1026,27 @@ def _selftest() -> int:
         check_("2c the holding chat's own commit is NOT a claim-coverage finding",
                not [f for f in p2["findings"] if f["rule"] == "claim-coverage" and f["file"]],
                json.dumps([f for f in p2["findings"] if f["rule"] == "claim-coverage"], indent=1)[:700])
+
+        # 2d (1.3.0). A renamed chat: two register rows share one session link, the old name 'done' and listed LAST.
+        #    The holder (the new name) commits under its own claim: no finding. 1.2.1 labelled it with the old name.
+        t2d = T / "coverage_renamed"
+        _mkrepo(t2d, lock=None)
+        (t2d / "working/chat_register.csv").write_text(
+            "chat,kind,claim,mode,link,opened,touched,status,purpose,outcome,registered_by\n"
+            "New name,tools,tools,cloud,sess_R,2026-11-02T00:00:00Z,2026-11-02,active,x,,New name\n"
+            "Old name,tools,tools,cloud,sess_R,2026-11-01T00:00:00Z,2026-11-01,done,x,renamed,Old name\n",
+            encoding="utf-8")
+        (t2d / "working/DOCUMENT_LOCK.json").write_text(json.dumps(
+            {"holder": None, "claims": {"tools": {"chat": "New name", "since": "2026-11-01T00:00:00Z",
+                                                  "touched": stamp()}}}, indent=2), encoding="utf-8")
+        _commit(t2d, ["working/chat_register.csv", "working/DOCUMENT_LOCK.json"],
+                "the register and the lock", private=True)
+        (t2d / "tools/thing.py").write_text("__version__ = '1.0.0'\n", encoding="utf-8")
+        _commit(t2d, ["tools/thing.py"], "edit a tools file\n\nClaude-Session: sess_R\n")
+        p2d = payload(t2d)
+        check_("2d a renamed chat's commit under its own claim is NOT a claim-coverage finding",
+               not [f for f in p2d["findings"] if f["rule"] == "claim-coverage" and f["file"]],
+               json.dumps([f for f in p2d["findings"] if f["rule"] == "claim-coverage"], indent=1)[:700])
 
         # 3. A commit with no trailer is SERIOUS; one with a trailer whose chat is registered is not.
         # 3. A commit with no trailer is SERIOUS; one whose chat is registered raises nothing.

@@ -481,8 +481,10 @@ if [ "$FIX" = "1" ]; then
     else
         echo "  --fix: rebuilding the text artefacts (ship_regenerate's builders), with a before/after snapshot"
         python3 tools/ship_stage.py snapshot scratch/check_all_fix_snapshot.json >/dev/null || rc=1
-        for t in build_figure_ledger build_provenance_ledger build_value_register build_doc_ledger \
-                 build_number_ledger build_pipeline_index build_public_decisions section_map build_chat_corpus; do
+        # T-82 (2026-12-08): build_value_register and build_number_ledger are retired (they refuse a plain run);
+        # their rows and gate are in build_provenance_ledger and build_value_ledger, both rebuilt here.
+        for t in build_figure_ledger build_provenance_ledger build_doc_ledger \
+                 build_pipeline_index build_public_decisions section_map build_chat_corpus; do
             python3 "tools/${t}.py" >/dev/null || { echo "  FAIL --fix: ${t}"; rc=1; }
         done
         python3 tools/build_value_ledger.py --write >/dev/null || { echo "  FAIL --fix: build_value_ledger"; rc=1; }
@@ -1050,16 +1052,19 @@ python3 tools/reference_lint.py --kind figure || rc=1
 # Every caption carries a "(Source: file)" marker that figure_map resolves on disk;
 # FIGURE_LEDGER is generated from them. A missing marker or a stale ledger fails.
 python3 tools/build_figure_ledger.py --check || rc=1
-# PROVENANCE_LEDGER (exhibits by output file) and VALUE_REGISTER (cited values
-# and symbols by output file). Gated for the reason TABLE_LEDGER was not: it was
+# PROVENANCE_LEDGER (exhibits by output file, and since T-82 on 2026-12-08 the
+# cited values and symbols by output file that VALUE_REGISTER.md held; the
+# register's builder now asserts its retirement, as TABLE_LEDGER's does). Gated for the reason TABLE_LEDGER was not: it was
 # the only generated ledger with no --check in this file, and by 2026-09-19 it
 # carried 19 empty sources and named a supplement version five bumps old.
 python3 tools/build_provenance_ledger.py --check || rc=1
 python3 tools/build_value_register.py --check || rc=1
 # R22 (2026-09-21): the three generated ledgers that had no --check, and the
 # one whose --check nothing ran. TABLE_LEDGER is retired (2026-09-19) and its
-# check asserts the retirement banner is intact; NUMBER_LEDGER's is the
-# collision test (one key, two values across scripts — study_area_ha was).
+# check asserts the retirement banner is intact. The collision test (one key,
+# two values across scripts — study_area_ha was) runs in build_value_ledger
+# --check since T-82 (2026-12-08); build_number_ledger --check now asserts that
+# VALUE_LEDGER carries it, as build_value_register --check does for its rows.
 python3 tools/build_doc_ledger.py --check || rc=1
 python3 tools/build_number_ledger.py --check || rc=1
 python3 tools/build_value_ledger.py --check || rc=1

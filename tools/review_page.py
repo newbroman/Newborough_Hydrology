@@ -26,7 +26,7 @@ tools/odt_edit.py as the next version. Numbers are fields: the page says so, and
 """
 from __future__ import annotations
 
-__version__ = "1.4.0"  # 2026-12-08 (Martin: "paper M review doesnt have figures within the text"): --figures-inline moves each figure and its caption, on the PAGE only, to follow the first paragraph that cites it - for a document whose ODT keeps its figures in an end section (journal layout). blocks_src and every id are unchanged, so edits still apply to the ODT as before. Was "1.3.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: the usage error.
+__version__ = "1.5.0"  # 2026-12-08 (Martin: "In the review artifacts can we add a voice dictation button so that I can dictate notes to paragrapghs?"): the template gains a 🎤 Dictate note button on every paragraph and caption (the page declares the dictation capability; hidden where the browser does not offer it); notes are a textarea. Was "1.4.0"  # 2026-12-08 (Martin: "paper M review doesnt have figures within the text"): --figures-inline moves each figure and its caption, on the PAGE only, to follow the first paragraph that cites it - for a document whose ODT keeps its figures in an end section (journal layout). blocks_src and every id are unchanged, so edits still apply to the ODT as before. Was "1.3.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: the usage error.
 # 1.3.0  # 2026-11-30 (Martin: "no figures or table headings in the paper c review doc"): tables are read from the ODT with their header rows (pandoc's ODT reader drops them from the mirror); odt_tables(), table_text(). Was "1.2.0"  # Hollingham (2026) — 2026-11-26 (Martin: "change the existing editing document to include the
 #   new drafts, so I can review them in place"). --compare-to CURRENT_MIRROR: the page is built from a DRAFT mirror and
 #   every block that differs from the current one is marked - "chg": "changed" (with "was", the current text, shown
@@ -457,7 +457,7 @@ def main() -> int:
         print(f"  over one publish ({PUBLISH_BUDGET / 1e6:.0f} MB): publish the figures in several calls to the same url")
     rel = out.relative_to(REPO)
     print(f"  publish: Artifact file_path={rel}/index.html, files={{'{r['jname']}': '{rel}/{r['jname']}', "
-          f"'fig/…': each of {rel}/fig/*}}, capabilities {{\"db\": {{}}}}")
+          f"'fig/…': each of {rel}/fig/*}}, capabilities {{\"db\": {{}}, \"dictation\": {{}}}}")
     return 0
 
 

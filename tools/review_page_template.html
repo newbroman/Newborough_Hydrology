@@ -61,6 +61,10 @@ h1 { font-size: 1.35rem; font-weight: 600; } h2 { font-size: 1.1rem; font-weight
 .blk.edited .tools, .blk.noted .tools, .blk:focus-within .tools { display: flex; }
 .tools button { font-size: 12px; padding: .15rem .45rem; }
 .tools .lbl { color: var(--muted); }
+/* 1.4.0 (Martin 2026-12-08: "can we add a voice dictation button so that I can dictate notes to paragraphs?") */
+.tools button.mic[aria-pressed="true"] { background: var(--edit-soft); border-color: var(--edit); color: var(--edit); }
+.tools .heard { color: var(--muted); font-style: italic; width: 100%; }
+textarea.note { resize: vertical; min-height: 2.2em; line-height: 1.4; }
 .note { width: 100%; max-width: 40rem; font: 13px var(--sans); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px; padding: .3rem .5rem; }
 .ro { font-family: var(--sans); font-size: 12px; color: var(--muted); margin: .9rem 0 .2rem 2.25rem; letter-spacing: .04em; text-transform: uppercase; }
 figure.fig { margin: 1.4rem 0 .2rem 2.25rem; max-width: 66ch; }
@@ -101,6 +105,7 @@ h2.draft::after, h3.draft::after, h4.draft::after { content: " · proposed"; fon
 <script>
 const $ = id => document.getElementById(id);
 let DATA = null, coll = null;
+let DICT = null, dictTo = null;   // 1.4.0: the dictation namespace, and the note being dictated into
 const saved = {};
 const timers = {};
 const LKEY = "__LKEY__";
@@ -171,13 +176,35 @@ function editableBlock(b, n, doc) {
   const rb = document.createElement("button"); rb.type = "button"; rb.textContent = b.chg ? "Revert to the proposal" : "Revert to " + DATA.short;
   tools.append(lbl, nb, rb);
   let note = null;
+  // 1.4.0: dictate a note. Only where the viewer's browser offers dictation (DICT is null otherwise).
+  if (DICT) {
+    const mb = document.createElement("button"); mb.type = "button"; mb.className = "mic";
+    mb.textContent = "🎤 Dictate note"; mb.setAttribute("aria-pressed", "false");
+    const heard = document.createElement("span"); heard.className = "heard"; heard.hidden = true;
+    mb.addEventListener("click", () => {
+      if (dictTo && dictTo.mb === mb) { DICT.stop(); return; }        // second press: stop
+      if (dictTo) DICT.stop();                                          // one note at a time
+      if (!note) addNote("");
+      dictTo = { mb, heard, note: () => note, save: () => schedule(b, wrap, 800) };
+      DICT.start().catch(err => {                                       // called straight from the click
+        const c = err && err.code;
+        setState(c === "not_granted" ? "dictation is switched off for this page (its Permissions menu)" :
+                 c === "dismissed" ? "dictation was not allowed; press the button again to be asked" :
+                 c === "unavailable" ? "dictation is not available here" :
+                 c === "rate_limited" ? "dictation is busy; try again in a moment" :
+                 c === "stopped" ? "" : "dictation failed: " + (err && err.message || c), c === "stopped" ? "" : "warn");
+        if (c === "unavailable" || c === "not_granted") document.querySelectorAll(".tools button.mic").forEach(x => x.hidden = true);
+      });
+    });
+    tools.insertBefore(mb, rb); tools.appendChild(heard);
+  }
   const addNote = (val) => {
     if (note) { note.focus(); return; }
-    note = document.createElement("input"); note.className = "note"; note.type = "text";
+    note = document.createElement("textarea"); note.className = "note"; note.rows = 2;   // 1.4.0: room for a dictated note
     note.setAttribute("aria-label", "Note to Claude");
     note.placeholder = "Note to Claude about this " + (b.k === "cap" ? "figure" : "paragraph") + " (e.g. cut it, move it, check this number)";
     note.value = val || ""; note.addEventListener("input", () => schedule(b, wrap, 1200)); note.addEventListener("blur", () => schedule(b, wrap, 0));
-    tools.appendChild(note); nb.hidden = true;
+    tools.insertBefore(note, tools.querySelector(".heard")); nb.hidden = true;
   };
   nb.addEventListener("click", () => { addNote(""); note.focus(); });
   rb.addEventListener("click", () => { el.textContent = b.t; if (note) { note.value = ""; } schedule(b, wrap, 0); });
@@ -259,6 +286,32 @@ $("only").addEventListener("click", ev => { const on = ev.currentTarget.getAttri
   if (DATA.blocks.some(b => b.chg || b.k === "del")) {
     const h = document.querySelector(".how");
     h.insertAdjacentHTML("beforeend", " <b>Proposed changes</b> are marked in blue, with the current text one click away; proposed deletions are struck through. Edit a proposal in place, or add a note to it; \"Show edited only\" also shows every proposal.");
+  }
+  // 1.4.0: dictation, if this view offers it; wired once, routed to whichever note pressed the button
+  try { DICT = window.claude && claude.use ? await claude.use("dictation") : null; } catch (e) { DICT = null; }
+  if (DICT) {
+    DICT.onPartial(({ text }) => { if (dictTo) { dictTo.heard.hidden = !text; dictTo.heard.textContent = text; } });
+    DICT.onFinal(({ text }) => {
+      if (!dictTo) return; const n = dictTo.note(); if (!n) return;
+      n.value = n.value ? n.value + text : text.replace(/^\s+/, ""); dictTo.save();
+    });
+    DICT.onState(({ state, reason }) => {
+      if (!dictTo) return;
+      const on = state !== "idle";
+      dictTo.mb.setAttribute("aria-pressed", String(on));
+      dictTo.mb.textContent = state === "listening" ? "■ Stop dictating" : state === "starting" ? "🎤 Starting…" :
+                              state === "finishing" ? "🎤 Finishing…" : "🎤 Dictate note";
+      if (state === "listening") setState("listening — speak your note", "ok");
+      if (!on) {
+        dictTo.heard.hidden = true; dictTo.save();
+        if (reason === "unavailable") document.querySelectorAll(".tools button.mic").forEach(x => x.hidden = true);
+        else if (reason === "rate_limited") setState("dictation is busy; try again in a moment", "warn");
+        else if (reason === "upstream_error") setState("dictation stopped: the microphone or speech service failed", "warn");
+        else if (reason === "time_limit") setState("dictation stops after an hour; press again to go on", "warn");
+        dictTo = null;
+      }
+    });
+    document.querySelector(".how").insertAdjacentHTML("beforeend", " <b>Dictate a note:</b> press 🎤 beside a paragraph and speak; press it again to stop. The words go into that paragraph's note and save like typing.");
   }
   render();
   setState("connecting to the store…");

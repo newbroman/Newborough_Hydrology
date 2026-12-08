@@ -42,7 +42,8 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.1.0"  # Hollingham (2026) — 2026-11-24 (D-325, R07). The gate gets a witness: a frozen family's
+__version__ = "1.1.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: ODT_GLOBS, MIRROR_GLOBS.
+# 1.1.0  # Hollingham (2026) — 2026-11-24 (D-325, R07). The gate gets a witness: a frozen family's
 #   committed mirror against its own earlier committed state, and a prose change must have a D-number/changelog row
 #   in working/doc_tier_log.csv (check 5). Until now nothing here read a document, so a prose edit to a frozen ODT
 #   made outside odt_edit, or under a mechanical tool's name, passed. Measured on the day: 35 mirror steps in this
@@ -61,8 +62,9 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
 from doc_tier import (REGISTER, LOG, REASON_RE, STATES, family, read_register,   # noqa: E402
                       reason_is_valid)
+from doc_paths import MIRROR_ANY, ODT_ANY, ODT_REL  # noqa: E402
 
-ODT_GLOBS = ("docs/**/*.odt", "docs/**/*.odm", "report_edits/odt/*.odt", "report_edits/odt/*.odm")
+ODT_GLOBS = ("docs/**/*.odt", "docs/**/*.odm", ODT_ANY, f"{ODT_REL}/*.odm")
 
 
 def families_on_disk() -> set[str]:
@@ -132,7 +134,7 @@ def read_log() -> list[dict]:
 
 # ---------------------------------------------------------------- check 5: the witness (D-325)
 
-MIRROR_GLOBS = ("docs/**/text/*.md", "report_edits/text/*.md")
+MIRROR_GLOBS = ("docs/**/text/*.md", MIRROR_ANY)
 _SRC = re.compile(r"GENERATED MIRROR of (\S+\.od[tm])")
 _NUM = re.compile(r"[-−–+]?\d+(?:[.,]\d+)*")
 _MONTH = re.compile(r"\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|"

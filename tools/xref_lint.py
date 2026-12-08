@@ -55,11 +55,14 @@ import re
 import sys
 from pathlib import Path
 
-__version__ = "1.0.0"  # Hollingham (2026) — 2026-09-21. First gate for the
+__version__ = "1.0.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: MIRRORS.
+# 1.0.0  # Hollingham (2026) — 2026-09-21. First gate for the
 #   CLAUDE.md "do not send a reader to the Methods Supplement" rule.
 
 REPO = Path(__file__).resolve().parents[1]
-MIRRORS = sorted(REPO.glob("report_edits/text/report*.md"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # tools/: doc_paths spells report_edits once (T-16)
+from doc_paths import MIRROR_GLOB  # noqa: E402
+MIRRORS = sorted(REPO.glob(MIRROR_GLOB))
 MS_MIRROR = REPO / "docs/report/text/Newborough_Methods_Supplement.md"
 ALLOW = REPO / "tools/xref_allow.csv"
 

@@ -51,12 +51,15 @@ import subprocess
 import sys
 import datetime
 
-__version__ = "1.3.0"  # 2026-12-07 (Martin, coordinator page 21:00Z: "So fix the tool"): an unversioned source's mtime-only "STALE?" from export_lag is classified "unversioned", so the ledger no longer flips with the regenerating machine's disk times. Was "1.2.0"  # Hollingham (2026) — 2026-11-26 (the Fable gate review; D-327): declares the ODTs as an input - SKIP without them
+__version__ = "1.3.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: declared inputs.
+# 1.3.0  # 2026-12-07 (Martin, coordinator page 21:00Z: "So fix the tool"): an unversioned source's mtime-only "STALE?" from export_lag is classified "unversioned", so the ledger no longer flips with the regenerating machine's disk times. Was "1.2.0"  # Hollingham (2026) — 2026-11-26 (the Fable gate review; D-327): declares the ODTs as an input - SKIP without them
 #   (a session without the Drive secret) instead of a crash or a false "STALE, regenerate"; a WRITE without them is
 #   refused, because it rebuilt the committed file from nothing (87 provenance-ledger lines deleted in the review).
 # 1.1.0  # Hollingham (2026) — 2026-09-21. See CHANGELOG above.
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # tools/: doc_paths spells report_edits once (T-16)
+from doc_paths import ODT_GLOB, ODM_GLOB  # noqa: E402
 MANIFEST = REPO / "docs" / "PDF_MANIFEST.txt"
 EXPORT_LAG = REPO / "tools" / "export_lag.py"
 DEFAULT_OUT = REPO / "notes" / "ledgers" / "DOC_LEDGER.md"
@@ -185,7 +188,7 @@ def main() -> int:
     # Drive secret, CLAUDE.md 4g) this gate said STALE or crashed; it now says SKIP and names what is missing.
     sys.path.insert(0, str(REPO / "tools"))
     from gate_inputs import declare_inputs
-    _inp = declare_inputs("build_doc_ledger", odts=["report_edits/odt/report*.odt", "report_edits/odt/report.odm", "docs/papers/*/*.odt"])
+    _inp = declare_inputs("build_doc_ledger", odts=[ODT_GLOB, ODM_GLOB, "docs/papers/*/*.odt"])
     if _inp.absent and not (a.check or a.stdout):
         print("build_doc_ledger: REFUSED - no ODTs here; writing now would rebuild the committed file from nothing")
         return 1

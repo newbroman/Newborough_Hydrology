@@ -28,7 +28,8 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.3.0"  # Hollingham (2026) — 2026-11-25 (D-342): the forms' names, "fixed-floor" and "fitted-floor", and "the SSM"
+__version__ = "1.3.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: declared inputs.
+# 1.3.0  # Hollingham (2026) — 2026-11-25 (D-342): the forms' names, "fixed-floor" and "fitted-floor", and "the SSM"
 #   in a paper that uses only the fitted floor (D-342 (2)), name the form as "Model A/B" did.
 # 1.2.0  # Hollingham (2026) — 2026-11-24 (T-204, D-327): declares its inputs (tools/gate_inputs.py); SKIP when they are absent by
 #   design, FAIL on zero subjects.
@@ -49,6 +50,7 @@ import sys
 REPO = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "tools"))
 from gate_inputs import declare_inputs  # noqa: E402  (T-204, D-327)
+from doc_paths import ODT_ANY  # noqa: E402
 EXEMPT = REPO / "tools/form_label_exempt.csv"
 
 FIELD_KEY = re.compile(r"drain(age)?_share|drain_frac|drain_pct|(^|_)ET_(pct|frac|share)|et_share|"
@@ -151,7 +153,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--list", action="store_true")
     a = ap.parse_args()
-    inp = declare_inputs("form_label_lint", documents=["docs/**/*.odt", "report_edits/odt/*.odt"])
+    inp = declare_inputs("form_label_lint", documents=["docs/**/*.odt", ODT_ANY])
     if inp.absent:
         return inp.skip()
     ex = load_exempt()

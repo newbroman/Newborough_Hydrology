@@ -62,7 +62,8 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "2.9.0"  # Hollingham (2026) — 2026-11-24 (T-168, T-140). REPO honours NRG_REPO_ROOT, as doc_lock does;
+__version__ = "2.9.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: DOC_DIRS (relative to its own REPO, which honours NRG_REPO_ROOT).
+# 2.9.0  # Hollingham (2026) — 2026-11-24 (T-168, T-140). REPO honours NRG_REPO_ROOT, as doc_lock does;
 #   TIER0_PROSE_BUDGET back to 600 (fences excluded since 2.x);
 #   imports follow HERE, the file's own tree.
 # "2.8.0"  # Hollingham (2026) — 2026-11-23 (T-162, Martin: "lets look at these"). Archive stubs no
@@ -133,6 +134,8 @@ from pathlib import Path
 # (2026-11-06: four --write passes of a T-162 test landed in the real HANDOVER_NOTE). Imports follow HERE.
 HERE = Path(__file__).resolve().parent.parent
 REPO = Path(os.environ.get("NRG_REPO_ROOT") or HERE).resolve()
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # tools/: doc_paths spells report_edits once (T-16)
+from doc_paths import ODT_REL  # noqa: E402
 PRIVATE_GIT = REPO / ".git-working"
 UPDATES = REPO / "working" / "updates"
 REGISTER = UPDATES / "NRG_WORK_REGISTER.md"
@@ -214,7 +217,7 @@ CODE_ROOTS = ("src/", "tools/", "run_analysis.py", "run_09_scraping.py", "run_10
 
 DOC_DIRS = [REPO / "docs" / "report",
             REPO / "docs" / "papers" / "paper_1",
-            REPO / "report_edits" / "odt"]
+            REPO / ODT_REL]
 
 # Modules the pipeline needs that a sandboxed bridge often lacks. Probed rather
 # than assumed, because "it imported last time" is not a property of this host.

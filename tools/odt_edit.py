@@ -52,7 +52,12 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.12.0"  # Hollingham (2026) — 2026-11-24 (R47, D-325). Every write is journalled in
+__version__ = "1.13.0"  # Hollingham (2026) — 2026-12-08 (T-174, Martin: "Approve; uncaptioned table of
+#   words"). insert_table() gains template_from= (style a table after one in ANOTHER document, copying exactly
+#   the automatic styles that template uses, refusing on a name that collides with a different definition) and
+#   caption=None (an uncaptioned table: no sequence field, so it is no numbered table and the table-provenance
+#   rule, which is about numbers, does not reach it). PaperM_plain had no table of its own to copy.
+# 1.12.0  # Hollingham (2026) — 2026-11-24 (R47, D-325). Every write is journalled in
 #   working/odt_write_log.csv (path, MD5 before/after, reason, chat) so an in-place edit outside this module shows.
 # 1.11.0  # Hollingham (2026) — 2026-11-18 (J-18). add_pictures(): new image entries plus their
 #   manifest lines, with counted content.xml substitutions under the same guards as edit(). For a document whose
@@ -1003,7 +1008,8 @@ def insert_table(src, dst, before: str, header, rows, template_table: str,
                  letter: str = "", seq_ref_name: str | None = None,
                  seq_fallback: str = "0",
                  caption_is_markup: bool = False,
-                 trailing_blank: bool = True) -> bool:
+                 trailing_blank: bool = True,
+                 template_from=None) -> bool:
     """Insert a captioned table before the marker `before`, styled like a neighbour.
 
     WHY THIS IS NOT edit()
@@ -1044,6 +1050,19 @@ def insert_table(src, dst, before: str, header, rows, template_table: str,
       `caption` is the text AFTER the number and separator; "Table N: " is
       generated. It is XML-escaped unless caption_is_markup is set.
 
+      caption=None (1.13.0) writes NO caption: no sequence field, no number. Use it
+      only for a table of words with no numbers in it (Martin, 2026-12-08, T-174).
+      A numbered table must have a caption and a source CSV (R23).
+
+    A TEMPLATE FROM ANOTHER DOCUMENT (1.13.0)
+
+      template_from=<path to an ODT> takes `template_table` from that document
+      instead. The automatic styles the template uses (table, column, row, cell)
+      are copied into this document's automatic styles under the same names; a
+      name this document already declares is reused only if its definition is
+      identical, otherwise the insert is refused. Paragraph styles are NOT copied:
+      they must already be declared here, which the declared-style guard checks.
+
     Returns True on success; on any failed guard prints why and leaves dst alone.
     """
     import xml.etree.ElementTree as ET
@@ -1058,6 +1077,10 @@ def insert_table(src, dst, before: str, header, rows, template_table: str,
         print(f"  ABORT {src.name}: mimetype is not the first archive entry")
         zin.close(); return False
     xml = orig_xml = zin.read("content.xml").decode("utf-8")
+    tpl_xml = xml
+    if template_from is not None:
+        with zipfile.ZipFile(template_from) as ztpl:
+            tpl_xml = ztpl.read("content.xml").decode("utf-8")
 
     # ── the marker ────────────────────────────────────────────────────────────
     n = xml.count(before)
@@ -1072,7 +1095,7 @@ def insert_table(src, dst, before: str, header, rows, template_table: str,
         zin.close(); return False
 
     # ── the template ──────────────────────────────────────────────────────────
-    shape, err = _parse_template_table(xml, template_table)
+    shape, err = _parse_template_table(tpl_xml, template_table)
     if shape is None:
         print(f"  ABORT: {err}")
         zin.close(); return False
@@ -1107,16 +1130,19 @@ def insert_table(src, dst, before: str, header, rows, template_table: str,
         zin.close(); return False
 
     # ── caption styles must already be in use ─────────────────────────────────
-    for st in (caption_para_style, caption_run_style,
-               caption_letter_style or caption_run_style):
+    for st in (() if caption is None else
+               (caption_para_style, caption_run_style,
+                caption_letter_style or caption_run_style)):
         if f'text:style-name="{st}"' not in xml:
             print(f"  ABORT: text style {st} is not used in this document")
             zin.close(); return False
 
     # ── the caption ───────────────────────────────────────────────────────────
     lstyle = caption_letter_style or caption_run_style
-    body_text = caption if caption_is_markup else _xesc(caption)
-    if letter:
+    body_text = "" if caption is None else (caption if caption_is_markup else _xesc(caption))
+    if caption is None:
+        number = ""
+    elif letter:
         if not seq_ref_name:
             print("  ABORT: letter= needs seq_ref_name= (the group's sequence field)")
             zin.close(); return False
@@ -1146,7 +1172,9 @@ def insert_table(src, dst, before: str, header, rows, template_table: str,
                f'{number}'
                f'<text:span text:style-name="{caption_run_style}">: </text:span>'
                f'{body_text}</text:p>')
-    if trailing_blank:
+    if caption is None:
+        cap_xml = ""
+    elif trailing_blank:
         cap_xml += f'<text:p text:style-name="{caption_para_style}"/>'
 
     # ── the table ─────────────────────────────────────────────────────────────
@@ -1163,7 +1191,7 @@ def insert_table(src, dst, before: str, header, rows, template_table: str,
         return f"<table:table-row{rs}>" + "".join(out) + "</table:table-row>"
 
     tstyle = re.search(rf'<table:table table:name="{re.escape(template_table)}"'
-                       rf'[^>]*table:style-name="([^"]+)"', xml)
+                       rf'[^>]*table:style-name="([^"]+)"', tpl_xml)
     head = _row(tpl_rows[0], header)
     if header_wrapped:
         head = f"<table:table-header-rows>{head}</table:table-header-rows>"
@@ -1177,6 +1205,34 @@ def insert_table(src, dst, before: str, header, rows, template_table: str,
                + ">" + "".join(cols) + head + body + "</table:table>")
 
     xml = xml.replace(before, tbl_xml + cap_xml + before, 1)
+
+    # ── styles copied from another document (template_from) ───────────────────
+    if template_from is not None:
+        need = set(re.findall(r'table:style-name="([^"]+)"', tbl_xml))
+        tpl_auto = re.search(r"<office:automatic-styles>(.*?)</office:automatic-styles>", tpl_xml, re.S)
+        dst_styles = zin.read("styles.xml").decode("utf-8")
+        add = []
+        for nm in sorted(need):
+            pat = rf'<style:style style:name="{re.escape(nm)}"[^>]*?(?:/>|>.*?</style:style>)'
+            d = re.search(pat, tpl_auto.group(1) if tpl_auto else "", re.S)
+            if d is None:
+                print(f"  ABORT: template style {nm!r} is not an automatic style of {pathlib.Path(template_from).name}")
+                zin.close(); return False
+            have = re.search(pat, xml, re.S) or re.search(pat, dst_styles, re.S)
+            if have is not None:
+                if have.group(0) != d.group(0):
+                    print(f"  ABORT: style {nm!r} is already declared here with a different definition")
+                    zin.close(); return False
+                continue
+            add.append(d.group(0))
+        if add:
+            if "<office:automatic-styles/>" in xml:
+                xml = xml.replace("<office:automatic-styles/>",
+                                  "<office:automatic-styles>" + "".join(add) + "</office:automatic-styles>", 1)
+            else:
+                xml = xml.replace("</office:automatic-styles>", "".join(add) + "</office:automatic-styles>", 1)
+        print(f"  note: styled from {template_table} in {pathlib.Path(template_from).name}; "
+              f"{len(add)} automatic style(s) copied")
 
     # ── guards ────────────────────────────────────────────────────────────────
     if not _guards(orig_xml, xml, zin, src.name, allow_tag_change=True):
@@ -1192,6 +1248,9 @@ def insert_table(src, dst, before: str, header, rows, template_table: str,
     if ok:
         print(f"      {table_name}: {len(header)} column(s) x {len(rows)} row(s), "
               f"styled from {template_table}")
+        if caption is None:
+            print("      uncaptioned: no sequence field, no number; nothing to snapshot")
+            return ok
         print("      the caption carries a sequence FIELD; open in LibreOffice and "
               "Tools > Update > Fields to render its number")
         print("      still to do by hand: a tools/table_configs.py entry so "

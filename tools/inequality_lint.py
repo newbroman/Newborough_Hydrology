@@ -38,7 +38,8 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.0.0"  # Hollingham (2026) — 2026-09-09. First version (T15b).
+__version__ = "1.0.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: DOC_GLOBS.
+# 1.0.0  # Hollingham (2026) — 2026-09-09. First version (T15b).
 
 import csv
 import re
@@ -46,9 +47,11 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # tools/: doc_paths spells report_edits once (T-16)
+from doc_paths import MIRROR_ANY  # noqa: E402
 REGISTER = REPO / "tools" / "inequality_claims.csv"
 
-DOC_GLOBS = ["report_edits/text/*.md", "docs/*/text/*.md", "docs/*/*/text/*.md"]
+DOC_GLOBS = [MIRROR_ANY, "docs/*/text/*.md", "docs/*/*/text/*.md"]
 
 # Pandoc escapes "<" as "\<" in the mirrors, so both forms must match. The
 # trailing boundary stops "0.05" matching inside "0.055".

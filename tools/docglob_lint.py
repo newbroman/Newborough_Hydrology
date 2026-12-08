@@ -84,7 +84,8 @@ import re
 import sys
 from pathlib import Path
 
-__version__ = "1.0.0"  # Hollingham (2026) — 2026-09-21. First gate for "every
+__version__ = "1.0.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: the real run's ODT root and the selftest's temp tree.
+# 1.0.0  # Hollingham (2026) — 2026-09-21. First gate for "every
 #   document is in the drift net" — reuses refresh_mirrors.SOURCES/resolve()
 #   and doc_globs.DOC_GLOBS rather than restating either list.
 
@@ -99,6 +100,7 @@ SRC_STAMP_RE = re.compile(r"GENERATED MIRROR of (\S+)")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import doc_globs  # noqa: E402 — the canonical DOC_GLOBS list; pure constant,
 #   no import-time side effects (its own docstring's argument for existing).
+from doc_paths import ODT_GLOB, ODT_REL, MIRROR_GLOB, MIRROR_REL, chapter_md_rel, chapter_odt_rel  # noqa: E402
 
 # refresh_mirrors is the canonical SOURCES/resolve(); importing it runs a
 # `pandoc --version` read at module load (its own PANDOC_VERSION) but touches
@@ -230,7 +232,7 @@ def scan(repo: Path = REPO):
                 kept.append((path, reason))
         return kept
 
-    odt_files = find_odts(repo, ["docs", "report_edits/odt"])
+    odt_files = find_odts(repo, ["docs", ODT_REL])
     faults_a = check_odt_coverage(odt_files, repo, rm.SOURCES)
     jobs = rm.resolve()
     faults_a += check_mirrors_present(jobs, repo)
@@ -274,18 +276,18 @@ def selftest() -> bool:
     ok = True
     with tempfile.TemporaryDirectory() as td:
         repo = Path(td)
-        (repo / "report_edits" / "odt").mkdir(parents=True)
-        (repo / "report_edits" / "text").mkdir(parents=True)
+        (repo / ODT_REL).mkdir(parents=True)
+        (repo / MIRROR_REL).mkdir(parents=True)
         (repo / "docs" / "paper" / "text").mkdir(parents=True)
         (repo / "archive").mkdir(parents=True)
 
         # covered, non-versioned, mirror present
-        (repo / "report_edits" / "odt" / "report7.odt").write_bytes(b"x")
-        (repo / "report_edits" / "text" / "report7.md").write_text(
-            "<!-- GENERATED MIRROR of report_edits/odt/report7.odt -->\n", encoding="utf8")
+        (repo / chapter_odt_rel(7)).write_bytes(b"x")
+        (repo / chapter_md_rel(7)).write_text(
+            f"<!-- GENERATED MIRROR of {chapter_odt_rel(7)} -->\n", encoding="utf8")
 
         # covered, non-versioned, mirror MISSING
-        (repo / "report_edits" / "odt" / "report8.odt").write_bytes(b"x")
+        (repo / chapter_odt_rel(8)).write_bytes(b"x")
 
         # NOT covered by any pattern
         (repo / "docs" / "paper" / "orphan.odt").write_bytes(b"x")
@@ -294,22 +296,22 @@ def selftest() -> bool:
         (repo / "archive" / "old.odt").write_bytes(b"x")
 
         sources = [
-            ("report_edits/odt/report*.odt", "report_edits/text", False),
+            (ODT_GLOB, MIRROR_REL, False),
             ("docs/paper/Paper_v*.odt", "docs/paper/text", True),
         ]
 
-        odt_files = find_odts(repo, ["docs", "report_edits/odt"])
+        odt_files = find_odts(repo, ["docs", ODT_REL])
         assert repo / "archive" / "old.odt" not in odt_files, "archive/ not excluded"
         faults_a = check_odt_coverage(odt_files, repo, sources)
         names_a = {f[0] for f in faults_a}
         if "docs/paper/orphan.odt" not in names_a:
             print("  selftest FAIL: orphan.odt not flagged"); ok = False
-        if "report_edits/odt/report7.odt" in names_a or "report_edits/odt/report8.odt" in names_a:
+        if chapter_odt_rel(7) in names_a or chapter_odt_rel(8) in names_a:
             print("  selftest FAIL: covered odt flagged as uncovered"); ok = False
 
         jobs = [
-            (repo / "report_edits/odt/report7.odt", repo / "report_edits/text/report7.md"),
-            (repo / "report_edits/odt/report8.odt", repo / "report_edits/text/report8.md"),
+            (repo / chapter_odt_rel(7), repo / chapter_md_rel(7)),
+            (repo / chapter_odt_rel(8), repo / chapter_md_rel(8)),
         ]
         faults_missing = check_mirrors_present(jobs, repo)
         if len(faults_missing) != 1 or "report8.md" not in faults_missing[0][0]:
@@ -317,8 +319,8 @@ def selftest() -> bool:
             ok = False
 
         # (b) docglob coverage
-        doc_globs_list = ["report_edits/text/report*.md"]
-        mirror_paths = [repo / "report_edits/text/report7.md",
+        doc_globs_list = [MIRROR_GLOB]
+        mirror_paths = [repo / chapter_md_rel(7),
                          repo / "docs/paper/text/Paper.md"]  # second not on a swept glob
         (repo / "docs/paper/text/Paper.md").write_text("x", encoding="utf8")
         faults_b = check_docglob_coverage(mirror_paths, repo, doc_globs_list)

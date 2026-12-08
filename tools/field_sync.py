@@ -54,7 +54,8 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.8.0"  # 2026-12-06 (J-51; Martin 2026-12-05 23:38, review-2026-12-05-j51-p-threshold: "1. Add the 'below'
+__version__ = "1.8.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: declared inputs.
+# 1.8.0  # 2026-12-06 (J-51; Martin 2026-12-05 23:38, review-2026-12-05-j51-p-threshold: "1. Add the 'below'
 #   threshold to the field tooling; keep the wording as approved"): a `below` column; render() writes "< 0.001" when
 #   |x| < below. Rows with `below` empty render exactly as 1.7.0 (selftest pins it). Was "1.7.0"  # 2026-12-02 (J-38; Martin, relayed by the coordinator: "yes"): --write --leave-novalue writes every
 #   field that renders and leaves a no-value field exactly as it stands (still a fault under --check), so a document is no
@@ -84,6 +85,7 @@ import zipfile
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "tools"))
+from doc_paths import ODT_ANY  # noqa: E402
 from gate_inputs import declare_inputs  # noqa: E402  (T-204, D-327)
 
 REGISTER = REPO / "tools" / "number_fields.csv"
@@ -400,7 +402,7 @@ def main() -> int:
         ap.error("--leave-novalue goes with --write")
     if a.selftest:
         return selftest()
-    inp = declare_inputs("field_sync", documents=["docs/**/*.odt", "report_edits/odt/*.odt"],
+    inp = declare_inputs("field_sync", documents=["docs/**/*.odt", ODT_ANY],
                          register="tools/number_fields.csv")
     if inp.absent and (a.check or a.write):
         return inp.skip()

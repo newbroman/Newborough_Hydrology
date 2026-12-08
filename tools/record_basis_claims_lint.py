@@ -55,18 +55,18 @@ import re
 import sys
 from pathlib import Path
 
-__version__ = "1.1.0"  # Hollingham (2026) — 2026-10-27. Paper M joins DOCS (RB-50s, the projection by datum, is stated in
+__version__ = "1.1.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: DOCS.
+# 1.1.0  # Hollingham (2026) — 2026-10-27. Paper M joins DOCS (RB-50s, the projection by datum, is stated in
 #   its §4.7).
 # 1.0.0  # Hollingham (2026) — 2026-09-21. Option B for the record basis.
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # tools/: doc_paths spells report_edits once (T-16)
+from doc_paths import chapter_md_rel  # noqa: E402
 REGISTER = REPO / "tools/record_basis.csv"
 CLAIMS = REPO / "tools/record_basis_claims.csv"
 DOCS = {
-    "report6": "report_edits/text/report6.md", "report7": "report_edits/text/report7.md",
-    "report8": "report_edits/text/report8.md", "report9": "report_edits/text/report9.md",
-    "report10": "report_edits/text/report10.md", "report11": "report_edits/text/report11.md",
-    "report12": "report_edits/text/report12.md",
+    **{f"report{n}": chapter_md_rel(n) for n in range(6, 13)},   # report6 ... report12
     "MS": "docs/report/text/Newborough_Methods_Supplement.md",
     "SM": "docs/report/text/Supplementary_Material.md",
     "Paper1": "docs/papers/paper_1/text/Paper1.md",

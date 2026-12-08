@@ -60,7 +60,8 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.0.1"  # Hollingham (2026) — 2026-09-10. Two further unregisterable
+__version__ = "1.0.2"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: DOC_GLOBS.
+# 1.0.1  # Hollingham (2026) — 2026-09-10. Two further unregisterable
 #   shapes documented (word-form counts; a count adjacent to a script number),
 #   found when by_exec.ondemand was added. No behaviour change.
 #
@@ -73,12 +74,14 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # tools/: doc_paths spells report_edits once (T-16)
+from doc_paths import MIRROR_ANY  # noqa: E402
 MANIFEST = REPO / "outputs" / "pipeline_manifest.json"
 REGISTER = REPO / "tools" / "pipeline_count_claims.csv"
 
 # Documents that state a count in prose and cannot be stamped. index.html and
 # PIPELINE_README.md are deliberately absent: sync_index_counts.py owns them.
-DOC_GLOBS = ["report_edits/text/*.md", "docs/*/text/*.md", "docs/*/*/text/*.md"]
+DOC_GLOBS = [MIRROR_ANY, "docs/*/text/*.md", "docs/*/*/text/*.md"]
 
 NUM = re.compile(r"\d+")
 

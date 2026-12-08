@@ -71,7 +71,8 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.2.0"  # Hollingham (2026) — 2026-11-26 (Martin: "Fix the other 5 serious findings"). A trailer whose value
+__version__ = "1.2.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: selftest 7d.
+# 1.2.0  # Hollingham (2026) — 2026-11-26 (Martin: "Fix the other 5 serious findings"). A trailer whose value
 #   starts "tool:" (TOOL_SESSION_PREFIX) marks a tool's own commit - doc_lock 1.11.0, cloud_ship 1.4.0 and nrg_git 1.44.0
 #   now sign theirs "Claude-Session: tool:<name>" - and is neither a session-trailer finding nor unattributed; a chat named
 #   in the subject ("... by chat 'X'") is still used for claim-coverage. Selftest 3e. And the override window starts
@@ -103,6 +104,8 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parents[1]
 REPO = pathlib.Path(os.environ.get("NRG_REPO_ROOT") or HERE).resolve()
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # tools/: doc_paths spells report_edits once (T-16)
+from doc_paths import chapter_md_rel, chapter_odt_rel  # noqa: E402
 sys.path.insert(0, str(HERE / "tools"))
 
 import doc_lock                                                       # noqa: E402
@@ -1181,9 +1184,9 @@ def _selftest() -> int:
         # 7d. An UNVERSIONED document - a report chapter, the master, a public summary - has a
         #     stable filename by design, so a moved sha is its normal state. Without this branch the
         #     rule fired on 5 legitimate report commits in the real tree (measured 2026-11-05).
-        unv = t7 / "report_edits/text/report8.md"
+        unv = t7 / chapter_md_rel(8)
         unv.parent.mkdir(parents=True, exist_ok=True)
-        uhead = ("<!-- GENERATED MIRROR of report_edits/odt/report8.odt — do not edit. "
+        uhead = (f"<!-- GENERATED MIRROR of {chapter_odt_rel(8)} — do not edit. "
                  "source-sha256={} pandoc=3.1.3 -->\n")
         unv.write_text(uhead.format("1111aaaa") + "chapter\n", encoding="utf-8")
         _commit(t7, [str(unv.relative_to(t7))], "an unversioned chapter")

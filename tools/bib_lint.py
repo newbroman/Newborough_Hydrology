@@ -31,7 +31,8 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.0.0"  # Hollingham (2026) -- 2026-09-08. First issue (spec
+__version__ = "1.0.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: DEFAULT_BIB, DEFAULT_CORPUS_DIR.
+# 1.0.0  # Hollingham (2026) -- 2026-09-08. First issue (spec
 #   NRG_spec_bib_lint_2026-09-08.md): entry -> citation and citation -> entry,
 #   both directions, against the report mirrors; tools/bib_exemptions.csv
 #   seeded with the six known-uncited entries. Read-only, not wired into
@@ -44,8 +45,10 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-DEFAULT_BIB = REPO / "report_edits" / "text" / "report13.md"
-DEFAULT_CORPUS_DIR = REPO / "report_edits" / "text"
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # tools/: doc_paths spells report_edits once (T-16)
+from doc_paths import MIRROR_DIR, chapter_md  # noqa: E402
+DEFAULT_BIB = chapter_md(13)
+DEFAULT_CORPUS_DIR = MIRROR_DIR
 EXEMPTIONS = REPO / "tools" / "bib_exemptions.csv"
 
 YEAR = r"(?:1[5-9]\d{2}|20\d{2})"

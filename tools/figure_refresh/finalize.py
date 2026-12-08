@@ -1,4 +1,7 @@
 import os,json,zipfile,struct,hashlib
+import sys as _sys  # 2026-12-08 (T-16 Step 0; Martin 2026-12-08): the ODT paths come from tools/doc_paths.py
+_sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from doc_paths import chapter_odt_rel  # noqa: E402
 from lxml import etree
 NRG=os.path.expanduser("~/mnt/NRG")
 NS={'draw':'urn:oasis:names:tc:opendocument:xmlns:drawing:1.0','xlink':'http://www.w3.org/1999/xlink'}
@@ -35,9 +38,9 @@ def make(odt, idx_src):
     return out
 
 SMALL={
- "report_edits/odt/report7.odt":{1:"outputs/13_figure_experimental_design/13_01_experimental_setup_map.png"},
- "report_edits/odt/report8.odt":{0:"outputs/01_data_prep/01_coverage_states_reference.png",1:"outputs/01_data_prep/01_coverage_states_extended.png"},
- "report_edits/odt/report10.odt":{0:"outputs/14_climate_projections/14b_year_of_crossing.png",1:"outputs/21_forestry_scenarios/21_forestry_01_hydrograph.png",4:"outputs/11b_spatial_thresholds/11c_pflood_achievability.png"},
+ chapter_odt_rel(7):{1:"outputs/13_figure_experimental_design/13_01_experimental_setup_map.png"},
+ chapter_odt_rel(8):{0:"outputs/01_data_prep/01_coverage_states_reference.png",1:"outputs/01_data_prep/01_coverage_states_extended.png"},
+ chapter_odt_rel(10):{0:"outputs/14_climate_projections/14b_year_of_crossing.png",1:"outputs/21_forestry_scenarios/21_forestry_01_hydrograph.png",4:"outputs/11b_spatial_thresholds/11c_pflood_achievability.png"},
  "docs/academic_summaries/academic_Summary_v1_4.odt":{3:"outputs/20_spatial_figures/20_msl5_change_2017_2023.png"},
 }
 final={}
@@ -47,7 +50,7 @@ for odt,m in SMALL.items():
 r9=[]
 for s in plans["report9.odt"]["swaps"]:
     r9.append({"idx":s["idx"],"href":s["href"],"src":s["src"],"emb_dim":s["emb_dim"],"src_dim":s["src_dim"],"adjust_height":bool(s["aspect_change"])})
-final["report_edits/odt/report9.odt"]=r9
+final[chapter_odt_rel(9)]=r9
 for odt,sw in final.items():
     key=os.path.basename(odt)
     json.dump({"odt":odt,"swaps":sw}, open(f"/tmp/figref/final/{key}.json","w"), indent=1)

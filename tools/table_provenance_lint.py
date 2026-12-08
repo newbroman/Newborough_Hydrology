@@ -34,7 +34,8 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.2.0"  # Hollingham (2026) — 2026-11-24 (T-204, D-327): declares its inputs (tools/gate_inputs.py); SKIP when they are absent by
+__version__ = "1.2.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: chapter ODTs and declared inputs.
+# 1.2.0  # Hollingham (2026) — 2026-11-24 (T-204, D-327): declares its inputs (tools/gate_inputs.py); SKIP when they are absent by
 #   design, FAIL on zero subjects.
 # "1.1.0"  # Hollingham (2026) — 2026-11-23 (J-31 follow-up). Also compares the tables found here with the
 #   tables notes/ledgers/PROVENANCE_LEDGER.md lists: 92c20fa5's ledger dropped Table 1.11 while this lint traced it,
@@ -54,6 +55,7 @@ import zipfile
 REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
 from gate_inputs import declare_inputs  # noqa: E402  (T-204, D-327)
+from doc_paths import ODT_DIR, ODT_GLOB  # noqa: E402
 
 TAG = re.compile(r"<[^>]+>")
 CAPTION = re.compile(r"\s*Tables?\s+(\d+(?:\.\d+)?)\s*([a-d])?\s*[:.]\s*(.*)", re.S)
@@ -118,7 +120,7 @@ def main() -> int:
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args()
 
-    inp = declare_inputs("table_provenance_lint", report_chapters="report_edits/odt/report*.odt")
+    inp = declare_inputs("table_provenance_lint", report_chapters=ODT_GLOB)
     if inp.absent:
         return inp.skip()
     src = source_map()
@@ -128,7 +130,7 @@ def main() -> int:
     print("TABLE PROVENANCE — does every table name a pipeline output?")
     print("=" * 74)
     for stem in CHAPTERS:
-        odt = REPO / "report_edits/odt" / f"{stem}.odt"
+        odt = ODT_DIR / f"{stem}.odt"
         if not odt.exists():
             continue
         for name, num, title in captions_in(odt):
@@ -149,8 +151,8 @@ def main() -> int:
                 print(f"  ok    Table {num:<6} {stem:<9} {sorted(csvs)[0]}")
     # 1.1.0: the provenance ledger must list the same tables this lint found
     found = {f"Table {num.rstrip('abcd')}" for stem in CHAPTERS
-             if (REPO / "report_edits/odt" / f"{stem}.odt").exists()
-             for _n, num, _t in captions_in(REPO / "report_edits/odt" / f"{stem}.odt") if num}
+             if (ODT_DIR / f"{stem}.odt").exists()
+             for _n, num, _t in captions_in(ODT_DIR / f"{stem}.odt") if num}
     ledger = REPO / "notes/ledgers/PROVENANCE_LEDGER.md"
     if ledger.is_file():
         listed = set(re.findall(r"Table 1\.\d+", ledger.read_text(encoding="utf-8")))

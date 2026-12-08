@@ -73,7 +73,8 @@ import re
 import sys
 from pathlib import Path
 
-__version__ = "1.1.0"  # Hollingham (2026) — 2026-11-24 (R58, D-325): the index is what git TRACKS (both repositories),
+__version__ = "1.1.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: doc_list().
+# 1.1.0  # Hollingham (2026) — 2026-11-24 (R58, D-325): the index is what git TRACKS (both repositories),
 #   not the disk, so an untracked or ignored file no longer satisfies a mention.
 # 1.0.0  # Hollingham (2026) — 2026-09-21. First gate for "every
 #   CSV a document names exists" — basename search over outputs/data/tools/
@@ -81,6 +82,8 @@ __version__ = "1.1.0"  # Hollingham (2026) — 2026-11-24 (R58, D-325): the inde
 #   guessed) count of what that cleanup could not resolve.
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # tools/: doc_paths spells report_edits once (T-16)
+from doc_paths import MIRROR_ANY  # noqa: E402
 ALLOW = REPO / "tools" / "csv_mention_allow.csv"
 
 SEARCH_ROOTS = ["outputs", "data", "tools", "living", "docs"]
@@ -214,7 +217,7 @@ def _allow() -> list[dict]:
 # ── the real run ─────────────────────────────────────────────────────────
 
 def doc_list(repo: Path = REPO) -> list[Path]:
-    docs = sorted(repo.glob("report_edits/text/*.md")) + sorted(repo.glob("docs/**/text/*.md"))
+    docs = sorted(repo.glob(MIRROR_ANY)) + sorted(repo.glob("docs/**/text/*.md"))
     for extra in ("index.html", "PIPELINE_README.md"):
         p = repo / extra
         if p.exists():

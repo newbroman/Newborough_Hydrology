@@ -34,6 +34,9 @@ import sys
 import tempfile
 import zipfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # tools/: doc_paths spells report_edits once (T-16)
+from doc_paths import chapter_odt_rel  # noqa: E402
+
 HEADER_BG = "#ededed"
 SUMMARY_BG = "#e8e8e8"
 BLACK = "#000000"
@@ -324,7 +327,7 @@ def signatures(xml):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('odt', nargs='?',
-                    default='report_edits/odt/report9.odt')
+                    default=chapter_odt_rel(9))   # 2026-12-08 (T-16 Step 0): from doc_paths, no literal
     ap.add_argument('--dry-run', action='store_true',
                     help='classify + print report, do not write')
     args = ap.parse_args()

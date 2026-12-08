@@ -32,7 +32,8 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.1.0"  # Hollingham (2026) — 2026-09-21. A caption is fingerprinted from its
+__version__ = "1.1.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: MIRROR_GLOBS.
+# 1.1.0  # Hollingham (2026) — 2026-09-21. A caption is fingerprinted from its
 #   body — the mirror renders an unfilled sequence field as "Table :" while the PDF
 #   says "Table 12:", so every caption read as absent — and a block carrying display
 #   maths is not fingerprinted at all (pdftotext lays equations out differently, and
@@ -51,6 +52,8 @@ import subprocess
 import sys
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # tools/: doc_paths spells report_edits once (T-16)
+from doc_paths import MIRROR_ANY  # noqa: E402
 OUT = REPO / "tools" / "pdf_page_index.csv"
 FIG_MAP = REPO / "tools" / "figure_map.csv"
 TAB_MAP = REPO / "tools" / "reference_index_table.csv"
@@ -73,7 +76,7 @@ PDF_OF = {
     "NRG_Web_Tools_Technical_Note": "docs/web_tools/NRG_Web_Tools_Technical_Note.pdf",
     "NRG_Web_Tools_User_Manual": "docs/web_tools/NRG_Web_Tools_User_Manual.pdf",
 }
-MIRROR_GLOBS = ("report_edits/text/*.md", "docs/**/text/*.md")
+MIRROR_GLOBS = (MIRROR_ANY, "docs/**/text/*.md")
 _MARKUP = re.compile(r"!\[[^\]]*\]\([^)]*\)(\{[^}]*\})?|\[\]\{#[^}]*\}|\{[^}]*\}|\*\*|\\(.)")
 _HEAD = re.compile(r"^(#{1,4})\s+(.*)$")
 

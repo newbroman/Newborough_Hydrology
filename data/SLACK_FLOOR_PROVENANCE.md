@@ -157,3 +157,15 @@ The pairs are merged into one row each, under the hub's lowercase name:
 reads this file. Script 44's `slack_floor_wells_within_reach_*` keys share the name, not the data.
 
 The counts written above (125, 115 + 9 + 1 positions) are left as written. They describe the file as it then was.
+
+## Answers recorded 2026-12-08 (chat 'NRG coordinator'): every well answered
+
+Martin answered each well on the T-195 review page (artifact GLwNyWwDs7CqD5E1Xh4GiL, collection `slack`), 2026-12-08
+11:06–11:29Z. His answers are written to `slack_floor` here, with `source` naming the page and `dated` 2026-12-08:
+**58 yes, 21 marginal, 19 no; none unknown.**
+
+- The page held a card for both spellings of the 27 merged wells. The two answers agree for 26 of them.
+- They disagree for L7/l7: L7 "yes", l7 "no". Martin settled it in chat the same day: *"l7 and L7 are the same well
+  both are marked no"*. The row says "no", and its note records the clash.
+- The nine wells with no lowercase twin (D29, D31, D33, D34, D39, D45, L1, L4, T29) keep their uppercase names and
+  were answered under them.

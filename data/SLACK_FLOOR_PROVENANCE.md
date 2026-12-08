@@ -139,3 +139,21 @@ WARD IDS at k=5 and its numbers do not correspond to C1–C5; comparing the two 
 shows 25 "disagreements" that are not disagreements. `CLUSTER_LABELS` in `src/utils/config.py` is
 authoritative, and `outputs/02_cluster_stats.csv` is where the labelled assignment lives (matrix row
 R34).
+
+## Correction appended 2026-12-08 (chat 'NRG coordinator'): 98 wells, not 125
+
+Martin, answering T-195 on its review page: *"I notice a lot of duplicates."* He was right. The file was
+built as the union of `well_metadata.csv` and the reading hub, matched **case-sensitively**, so 27 wells
+appeared twice: once under the well table's spelling (`D10`, `Ceh32`, `Nw8b`, `FE1`, `T41a`, …) and once
+under the hub's (`d10`, `ceh32`, `nw8b`, `fe1`, `t41a`, …). Each pair has the identical position. The
+"27 hub-only names" in the 2026-11-09 sections above are these 27. They are not extra wells.
+
+The pairs are merged into one row each, under the hub's lowercase name:
+- `in_well_metadata` = yes;
+- the hub's group and last reading, and the well table's distance and ground source;
+- a note naming the other spelling.
+
+**125 rows -> 98.** No well was lost, and every value present in either row is kept. Nothing in `src/` or `tools/`
+reads this file. Script 44's `slack_floor_wells_within_reach_*` keys share the name, not the data.
+
+The counts written above (125, 115 + 9 + 1 positions) are left as written. They describe the file as it then was.

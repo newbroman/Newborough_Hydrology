@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/public_summaries/public_summary_EN.odt — do not edit. source-sha256=9c965968c689f682 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/public_summaries/public_summary_EN.odt — do not edit. source-sha256=7d1844338fa8c157 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Newborough Warren: what is happening to the dune water table
@@ -19,7 +19,7 @@ Two forces are pulling the Warren's water table down, and both are bigger than t
 
 **Climate --- the steady one.** Right across the site, the water table is drifting down year on year --- as early summers grow hotter and thirstier. It is not dramatic in any single year, but it never stops and it acts *everywhere at once*. We can see the fall in the levels themselves. What twenty-one years cannot do is say **how fast** it is going, because the swing from one year to the next is larger than the drift hidden inside it. So we describe this pressure by its direction and its reach, and we do not put a number on its rate.
 
-**Coastal erosion --- the sleeper.** Where the sea is cutting into the dune front, it draws the water table down with it. This effect is **strongest right at the shore and fades inland**, reaching background levels roughly **900 metres** in. It has been easy to overlook, but it is a serious and ongoing pressure. It also works by *exactly the same physics* as one of the management tools below --- a point we return to.
+**Coastal erosion --- the sleeper.** Where the sea is cutting into the dune front, it draws the water table down with it. This effect is **strongest right at the shore and fades inland**, reaching background levels roughly **500 metres** in. It has been easy to overlook, but it is a serious and ongoing pressure. It also works by *exactly the same physics* as one of the management tools below --- a point we return to.
 
 **Where the two meet.** Near the coast, erosion dominates. Further inland its effect fades, while the climate pressure acts everywhere at once --- so the further from the sea you go, the more of what you see is the site-wide drift rather than the shore (Figure 1). We can no longer say where the two cross: that would need a rate for the climate term, and we do not have one.
 

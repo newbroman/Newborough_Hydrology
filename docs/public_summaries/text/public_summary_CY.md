@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/public_summaries/public_summary_CY.odt — do not edit. source-sha256=bfffd61feb9d8163 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/public_summaries/public_summary_CY.odt — do not edit. source-sha256=856d0f13887ff411 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Cwningar Niwbwrch: beth sy'n digwydd i lefel y dŵr yn y twyni
@@ -17,7 +17,7 @@ Mae dau rym yn tynnu lefel y dŵr yn y Cwningar i lawr, a'r ddau'n fwy na'r offe
 
 **Hinsawdd --- yr un cyson.** Ar draws y safle cyfan, mae lefel y dŵr yn gostwng o flwyddyn i flwyddyn --- wrth i hafau cynnar fynd yn boethach ac yn sychach. Nid yw'n ddramatig mewn unrhyw flwyddyn unigol, ond nid yw byth yn peidio ac mae'n gweithredu *ym mhobman ar unwaith*. Gallwn weld y gostyngiad yn y lefelau eu hunain. Yr hyn na all un mlynedd ar hugain ei wneud yw dweud **pa mor gyflym** y mae'n digwydd, oherwydd bod yr amrywiad o un flwyddyn i'r nesaf yn fwy na'r duedd sydd wedi'i chuddio y tu mewn iddo. Felly rydym yn disgrifio'r pwysau hwn yn ôl ei gyfeiriad a'i gyrhaeddiad, ac nid ydym yn rhoi rhif ar ei gyfradd.
 
-**Erydiad arfordirol --- yr un cudd.** Lle mae'r môr yn bwyta i mewn i flaen y twyni, mae'n tynnu lefel y dŵr i lawr gydag ef. Mae'r effaith hon **gryfaf wrth y lan ac yn pylu wrth fynd i mewn i'r tir**, gan gyrraedd lefelau cefndir tua **900 metr** i mewn. Mae wedi bod yn hawdd ei anwybyddu, ond mae'n bwysau difrifol a pharhaus. Mae hefyd yn gweithio yn ôl yr *un ffiseg* ag un o'r offer rheoli isod.
+**Erydiad arfordirol --- yr un cudd.** Lle mae'r môr yn bwyta i mewn i flaen y twyni, mae'n tynnu lefel y dŵr i lawr gydag ef. Mae'r effaith hon **gryfaf wrth y lan ac yn pylu wrth fynd i mewn i'r tir**, gan gyrraedd lefelau cefndir tua **500 metr** i mewn. Mae wedi bod yn hawdd ei anwybyddu, ond mae'n bwysau difrifol a pharhaus. Mae hefyd yn gweithio yn ôl yr *un ffiseg* ag un o'r offer rheoli isod.
 
 **Lle mae'r ddau'n cwrdd.** Wrth y lan, mae erydiad yn drech. Ymhellach i mewn i'r tir mae ei effaith yn pylu, tra bod pwysau'r hinsawdd yn gweithredu ym mhobman ar unwaith --- felly po bellaf yr ewch o'r môr, mwyaf o'r hyn a welwch sy'n ostyngiad ar draws y safle cyfan yn hytrach nag effaith y lan (Ffigur 1). Ni allwn bellach ddweud ble mae'r ddau'n croesi: byddai hynny'n gofyn am gyfradd ar gyfer term yr hinsawdd, ac nid oes gennym un.
 

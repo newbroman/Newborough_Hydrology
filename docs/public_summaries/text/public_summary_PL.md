@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/public_summaries/public_summary_PL.odt — do not edit. source-sha256=ad063bc2c8fdad63 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/public_summaries/public_summary_PL.odt — do not edit. source-sha256=a1edca40715047fe pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Newborough Warren: co dzieje się z poziomem wód gruntowych w wydmach
@@ -17,7 +17,7 @@ Dwie siły obniżają poziom wód gruntowych w Warren, i obie są większe niż 
 
 **Klimat --- ten stały.** W całym terenie poziom wody obniża się z roku na rok --- w miarę jak wczesne lata stają się cieplejsze i bardziej spragnione wody. W pojedynczym roku nie jest to dramatyczne, ale nigdy nie ustaje i działa *wszędzie naraz*. Sam spadek widzimy w poziomach wody. Czego dwadzieścia jeden lat nie pozwala ustalić, to **jak szybko** on postępuje, ponieważ wahania z roku na rok są większe niż ukryty w nich trend. Dlatego opisujemy tę presję przez jej kierunek i zasięg, a nie podajemy liczby określającej jej tempo.
 
-**Erozja wybrzeża --- ta ukryta.** Tam, gdzie morze wgryza się w czoło wydmy, ściąga poziom wody wraz z sobą. Efekt ten jest **najsilniejszy tuż przy brzegu i słabnie w głąb lądu**, osiągając poziom tła około **900 metrów** w głąb. Łatwo było go przeoczyć, ale jest to poważna i trwała presja. Działa również według *tej samej fizyki* co jedno z narzędzi zarządzania poniżej.
+**Erozja wybrzeża --- ta ukryta.** Tam, gdzie morze wgryza się w czoło wydmy, ściąga poziom wody wraz z sobą. Efekt ten jest **najsilniejszy tuż przy brzegu i słabnie w głąb lądu**, osiągając poziom tła około **500 metrów** w głąb. Łatwo było go przeoczyć, ale jest to poważna i trwała presja. Działa również według *tej samej fizyki* co jedno z narzędzi zarządzania poniżej.
 
 **Gdzie się spotykają.** Przy brzegu dominuje erozja. Dalej w głąb lądu jej wpływ słabnie, podczas gdy presja klimatyczna działa wszędzie naraz --- im dalej od morza, tym więcej z tego, co widać, jest ogólnoterenowym obniżeniem, a nie skutkiem cofania się brzegu (Rycina 1). Nie możemy już podać, gdzie obie się przecinają: wymagałoby to tempa dla członu klimatycznego, a takiego nie mamy.
 

@@ -38,6 +38,11 @@ community_ref_repro_top_group_passed,0
 community_ref_repro_top_n_compared,8
 community_ref_repro_top_n_within,4
 community_ref_repro_top_passed,0
+community_ref_spring_n_flagged_agree,2
+community_ref_spring_n_flagged_top,2
+community_ref_spring_released_agree,1
+community_ref_spring_released_top,1
+community_ref_spring_released_top_group,0
 curreli_min4_c1_max_m,-0.8085714285686288
 curreli_min4_c1_min_m,-0.8964880952352955
 curreli_min4_c2_max_m,-0.9668878558186578

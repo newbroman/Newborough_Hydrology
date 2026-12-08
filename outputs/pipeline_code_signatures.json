@@ -659,8 +659,8 @@
    }
   },
   "26_van_willegen_msl.py": {
-   "recorded": "2026-12-08T21:09:57Z",
-   "sig": "40344bef38a71514",
+   "recorded": "2026-12-08T22:17:57Z",
+   "sig": "9daf25e143fce199",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",
     "utils/cluster_series.py": "2df711b07e3ac3a6",

@@ -19,7 +19,9 @@ bookkeeping was. So this tool checks that each round's bookkeeping COMPLETED, in
                  NOTE_DATE_GRACE_DAYS, was carried across by a column copy and is a fault.
   4. CHANGE      newest - previous per well, from the two newest dated columns FOUND AT RUN TIME
                  (never a named column, so it cannot lag as KO did), rounded to 0.01 m; changes beyond
-                 intake_monthly's OUTLIER_M are listed and counted.
+                 intake_monthly's OUTLIER_M are LISTED for Martin (1.1.0), each beside the median change of
+                 its NEIGHBOURS nearest wells: a jump the neighbours share is weather, one they do not is a
+                 reading to confirm. Not a fault.
   5. VERDICT     one line: `ROUND YYYY-MM-DD: OK`, or the count of faults by part.
 
 READ-ONLY. It opens the workbook and the recordsheet as zip/XML and through pandas; it writes no cell and
@@ -59,7 +61,14 @@ sys.path.insert(0, str(REPO / "living"))
 import intake_monthly as im                                     # noqa: E402  (readers, NORM, tolerances)
 from utils import comment_states as cs                          # noqa: E402  (note vocabulary, dry depth)
 
-__version__ = "1.0.0"  # Hollingham (2026) — 2026-12-08 (T-161): new; the read-only monthly round check (spec §4)
+__version__ = "1.1.0"  # Hollingham (2026) — 2026-12-08 (T-161; Martin's answers on the coordinator page, 12:57-13:01Z):
+#   Q7 "list for me to look at - it depends on how much neighbouring wells have risen too": a change beyond OUTLIER_M
+#   is LISTED, not a fault, beside the median change of its NEIGHBOURS (nearest wells by E/N in well_metadata.csv;
+#   the network median when no positions are given). Q3 "Llyn Rhos Ddu": the lake's label in column K; NORM gives
+#   "llynrhosddu", already the lake's canonical key, so no mapping is needed (the selftest now uses that label).
+#   Q6 "these well exist so is it a capitalisation error": NORM is case-blind, so not here; a value with no staging
+#   value is reported as a label the workbook's own import did not match. Q1, Q2, Q4, Q5 confirmed as set.
+# 1.0.0  # Hollingham (2026) — 2026-12-08 (T-161): new; the read-only monthly round check (spec §4)
 
 # ── layout (the open questions are these constants) ──────────────────────────────────────────────────
 MEAS_SHEET = "measured"
@@ -69,6 +78,7 @@ FIRST_DATE_COL = 11                   # column L: the first dated column (spec �
 FIRST_DATA_ROW = 2                    # wells start on row 3
 STAGING_LABEL = "m values"            # row-2 text over the converted staging value (KN on 03 Nov, spec note 2)
 NOTE_DATE_GRACE_DAYS = 1              # a note may be typed up to a day BEFORE its column's date (clock/zone)
+NEIGHBOURS = 5                        # 1.1.0: nearest wells (by E/N) a listed change is set beside
 # Wells a source is known never to carry. Empty until Martin says otherwise: with nothing listed, every
 # one-source well is reported, which is what the spec asks for.
 EXPECTED_ABSENT = {"logger": set(), "recordsheet": set(), "measured": set()}
@@ -189,9 +199,15 @@ def _gauge_target(known):
 # ── the check ────────────────────────────────────────────────────────────────────────────────────────
 def reconcile(workbook, recordsheet=None, logger=None, metadata=None):
     """Run the five parts; return (lines, faults, round_date). Reads only."""
-    alias = {}
+    alias, pos = {}, {}
     if metadata:
         alias, _geom = im.load_metadata(metadata)
+        _md = pd.read_csv(metadata)                               # 1.1.0: E/N for the neighbours of a listed change
+        if {"Name", "E", "N"} <= set(_md.columns):
+            for _, r in _md.iterrows():
+                e, n = im._num(r["E"]), im._num(r["N"])
+                if e is not None and n is not None and im.NORM(r["Name"]) not in ("", "nan"):
+                    pos[im.NORM(r["Name"])] = (e, n)
     _status(f"reading {MEAS_SHEET} from {os.path.basename(workbook)}")
     M = read_measured(workbook, alias)
     known = set(M["wells"]) | set(alias.values())
@@ -346,7 +362,9 @@ def reconcile(workbook, recordsheet=None, logger=None, metadata=None):
         L.append(f"  {len(staged)} staged rows: {n_val} values, {n_note} notes")
         unstaged = sorted(w for w, v in M["wells"].items() if v["staged"] is None and v["new"] is not None)
         if unstaged:
-            L.append(f"  info   a value in {col_letters(new_c)} with no staging value: {', '.join(unstaged)}")
+            L.append(f"  info   a value in {col_letters(new_c)} with no staging value: {', '.join(unstaged)}"
+                     " (this tool matches names case-blind, so the workbook's own import did not find these"
+                     " labels: compare column K with the import sheet's spelling and spacing)")
 
     # ── 3. dry notes, each with its own date ──
     L.append("")
@@ -375,14 +393,27 @@ def reconcile(workbook, recordsheet=None, logger=None, metadata=None):
     # ── 4. month-on-month change ──
     L.append("")
     L.append(f"4. CHANGE  {col_letters(new_c)} - {col_letters(prev_c)} ({round_d} - {prev_d}), "
-             f"rounded to 0.01 m; outlier beyond {OUTLIER} m")
+             f"rounded to 0.01 m; beyond {OUTLIER} m LISTED beside its neighbours (not a fault)")
     ch = {w: round(v["new"] - v["prev"], 2) for w, v in M["wells"].items()
           if v["new"] is not None and v["prev"] is not None}
     L.append(f"  {len(ch)} wells with both readings")
+    listed = []
     for w in sorted(ch):
         if abs(ch[w]) > OUTLIER:
             v = M["wells"][w]
-            fault("change", f"{w}: {v['prev']:.2f} -> {v['new']:.2f} (change {ch[w]:+.2f} m) - confirm")
+            others = [o for o in ch if o != w]
+            if w in pos and sum(o in pos for o in others) >= 1:
+                ex, ny = pos[w]
+                near = sorted((o for o in others if o in pos),
+                              key=lambda o: (pos[o][0] - ex) ** 2 + (pos[o][1] - ny) ** 2)[:NEIGHBOURS]
+                basis = f"{len(near)} nearest: {', '.join(near)}"
+            else:
+                near, basis = others, f"network median, {len(others)} wells (no positions)"
+            med = float(pd.Series([ch[o] for o in near]).median()) if near else None
+            ctx = (f"; neighbours' median {med:+.2f} m ({basis}), so {ch[w] - med:+.2f} m beyond them"
+                   if med is not None else "; no neighbour has both readings")
+            listed.append(w)
+            L.append(f"  LIST   {w}: {v['prev']:.2f} -> {v['new']:.2f} (change {ch[w]:+.2f} m){ctx}")
     if ch:
         body = "  ".join(f"{w} {ch[w]:+.2f}" for w in sorted(ch))
         L.append(f"  {body}")
@@ -395,8 +426,10 @@ def reconcile(workbook, recordsheet=None, logger=None, metadata=None):
         by = {}
         for p, _ in faults:
             by[p] = by.get(p, 0) + 1
-        parts = ", ".join(f"{p} {by.get(p, 0)}" for p in ("agreement", "completion", "notes", "change"))
+        parts = ", ".join(f"{p} {by.get(p, 0)}" for p in ("agreement", "completion", "notes"))
         verdict = f"ROUND {round_d}: {len(faults)} fault{'s' if len(faults) != 1 else ''} ({parts})"
+    if listed:
+        L.append(f"  ({len(listed)} change(s) beyond {OUTLIER} m listed for you under 4: {', '.join(listed)})")
     L.append(verdict)
     return L, faults, round_d
 
@@ -489,7 +522,8 @@ def _build_case(d, variant="nov03"):
         vals = [a, b, c]
         cells = [_cell(v, note=nt.get(dd)) for v, dd in zip(vals, (d8, d10, d11))]
         ko = round(b - a, 2) if (a is not None and b is not None) else None     # names KI/KJ: lags a month
-        rows.append(filler + [_cell(w)] + cells + [_cell(), _cell(None if kn is None else kn * 100),
+        label = "Llyn Rhos Ddu" if w == "ll" else w           # 1.1.0: the lake's real label (Martin, Q3)
+        rows.append(filler + [_cell(label)] + cells + [_cell(), _cell(None if kn is None else kn * 100),
                                                    _cell(kn), _cell(ko)])
     wb = os.path.join(d, f"master_{variant}.ods")
     _write_ods(wb, {"measured": rows, "Absolute Level": [[_cell("stub")]]})
@@ -548,7 +582,7 @@ def selftest():
         check(not any("nw6" in m for m in fn), "notes: NW6's note dated 2026-11-03 is fresh")
         check("nw1 -0.15" in text and "nw4 -0.11" in text and "nw2 -0.13" in text,
               "change: KK-KJ (nw1 -0.15, nw2 -0.13, nw4 -0.11), not the lagging KJ-KI")
-        check("ROUND 2026-11-03: 2 faults (agreement 0, completion 1, notes 1, change 0)" in text,
+        check("ROUND 2026-11-03: 2 faults (agreement 0, completion 1, notes 1)" in text,
               "verdict line counts the two bookkeeping faults")
         check(all(Path(p).read_bytes() == b for p, b in before.items()), "read-only: no input file changed")
 
@@ -562,7 +596,9 @@ def selftest():
         check(any(m.startswith("nw1:") and "logger 2.410" in m for m in fa), "agreement: nw1 logger 2.41 vs 2.39")
         check(any(m.startswith("nw4:") and "missing from recordsheet" in m for m in fa),
               "agreement: nw4 present elsewhere, missing from the recordsheet")
-        check(any(p == "change" and m.startswith("nw2:") for p, m in faults), "change: nw2 +0.68 listed as an outlier")
+        check(not any(p == "change" for p, _ in faults), "change: an outlier is never a fault (Martin, Q7)")
+        check(any(l.startswith("  LIST   nw2:") and "+0.68" in l and "neighbours' median" in l for l in L),
+              "change: nw2 +0.68 LISTED beside its neighbours' median")
 
         # C. the round booked correctly
         wb, rs, lg = _build_case(d, "clean")

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_69.odt — do not edit. source-sha256=9fad10b1a9e23f40 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_70.odt — do not edit. source-sha256=7d17400be99ca820 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 One model for a dune water table: what a monthly linear-reservoir model fitted to dipwell levels can forecast, and how far to trust it
@@ -99,7 +99,7 @@ Run freely, the TLM drifts. Across the 64 wells its median NSE is 0.38, and it i
 
 ## []{#anchor-3}4.2 Within the recorded climate
 
-Fitted before January 2018 and run freely over the years after, the fitted-floor model's median NSE is 0.76; fitted after and run back over the years before, 0.79. On the open dune it is 0.79 and 0.80, and in the coastal forest 0.78 and 0.80. Under the main forest it fails, at 0.12 forward and 0.20 in reverse. The split at January 2018 falls a month after the December 2017 clearfell beside the main forest, so at the felled well and the wells beside it the forecast runs across a change the model does not know about. That touches a handful of wells, not the main forest as a whole, and it cannot explain the main forest's failure, which is the same running back, from coefficients fitted after the felling.
+Fitted before January 2018 and run freely over the years after, the fitted-floor model's median NSE is 0.76; fitted after and run back over the years before, 0.79 (Figure 2; every well in Appendix A). On the open dune it is 0.79 and 0.80, and in the coastal forest 0.78 and 0.80. Under the main forest it fails, at 0.12 forward and 0.20 in reverse. The split at January 2018 falls a month after the December 2017 clearfell beside the main forest, so at the felled well and the wells beside it the forecast runs across a change the model does not know about. That touches a handful of wells, not the main forest as a whole, and it cannot explain the main forest's failure, which is the same running back, from coefficients fitted after the felling.
 
 ## []{#anchor-3}4.3 How much record it needs
 
@@ -111,11 +111,11 @@ Two kinds of hindcast run from 1930 on the RAF Valley weather, and they do diffe
 
 In the per-well hindcasts each well free-runs from 1930 on its own present-day coefficients, and its levels over 1989--96 and 1951--53 are scored against readings that no fit has seen. The run is long so that the starting level is forgotten before the scored years: the 1989--96 levels do not depend on it. The coefficients are those of today's aquifer, so the test asks whether today's aquifer, given that era's weather, reproduces the levels then recorded; it is not a reconstruction of the aquifer as it was. These hindcasts carry the out-of-sample evidence of this section and of Section 5.1.
 
-The warren hindcast (Figure 2) describes the open dune as a whole. One rule for the open dune is run from 1930, quantile-mapped to the observed median of the reference network over the years the wells were read, and passed through two curves that relate that median level to the area of open water and of wet slack floor counted on 43 Sentinel-2 scenes (rank correlations 0.80 and 0.85). It shows how wet the warren would have been under the weather of each month since 1930. Because it is calibrated to the well record, it is not evidence of the model's skill.
+The warren hindcast (Figure 4) describes the open dune as a whole. Over the years the wells were read, the rule's free run, before any mapping, follows the median of the reference network (Figure 3). Its coefficients are fitted to those wells, so the agreement shows the fit, not the model's skill. One rule for the open dune is run from 1930, quantile-mapped to the observed median of the reference network over the years the wells were read, and passed through two curves that relate that median level to the area of open water and of wet slack floor counted on 43 Sentinel-2 scenes (rank correlations 0.80 and 0.85). It shows how wet the warren would have been under the weather of each month since 1930. Because it is calibrated to the well record, it is not evidence of the model's skill.
 
-On the drier decade, with each well's coefficients fitted to its last 98 months of record, which do not overlap the years being predicted, the fitted-floor model puts the water table 0.18 m too high at the median well (0.17 m with coefficients fitted to the whole record). Here the question is whether the model puts the level in the right place, and it does not. Its median NSE is 0.08, below zero because the monthly errors exceed the spread of the levels about their own 1989--96 mean; on this test the bias, not the NSE, is the measure. The spread matters as well as the median (Figure 3): at most wells the free run tracks the measured record closely over seven years it never saw, and at two it sits well above the readings through the dry middle years, at one of them because the readings there record the bottom of the dipwell, not the water table.
+On the drier decade, with each well's coefficients fitted to its last 98 months of record, which do not overlap the years being predicted, the fitted-floor model puts the water table 0.18 m too high at the median well (0.17 m with coefficients fitted to the whole record). Here the question is whether the model puts the level in the right place, and it does not. Its median NSE is 0.08, below zero because the monthly errors exceed the spread of the levels about their own 1989--96 mean; on this test the bias, not the NSE, is the measure. The spread matters as well as the median (Figure 5): at most wells the free run tracks the measured record closely over seven years it never saw, and at two it sits well above the readings through the dry middle years, at one of them because the readings there record the bottom of the dipwell, not the water table.
 
-On Ranwell's seasons the fitted-floor model does well. With each hindcast's mean offset removed, its median NSE is 0.83 at the three headline pairings and 0.67 over all eleven. The seasonal timing is reproduced at all three sites. The 1951 summer draw-down is under-predicted at two of them, and the 1953 recession over-predicted.
+On Ranwell's seasons the fitted-floor model does well (Figure 6). With each hindcast's mean offset removed, its median NSE is 0.83 at the three headline pairings and 0.67 over all eleven. The seasonal timing is reproduced at all three sites. The 1951 summer draw-down is under-predicted at two of them, and the 1953 recession over-predicted.
 
 The two results do not conflict: the seasons test scores the swing about the mean, and the drier decade scores the mean itself. Section 5.1 takes up why the model is too wet there.
 
@@ -123,13 +123,13 @@ The two results do not conflict: the seasons test scores the swing about the mea
 
 A gap in a well's record can be filled from its neighbours. Where two wells were both read, a straight line relating one to the other is fitted, and the line turns the donor's reading in a missing month into an estimate for the target. To test this, months that had been read were hidden and put back, twice, for two stretches of 54 months: one starting in March 2006, near the start of the record, and one ending with its last month. Every well read in at least 80 % of a stretch was a target. Its hidden months were filled three ways: from the nearest well that correlates with it at r ≥ 0.95; from the best-correlated well; and from the fitted-floor model run on the weather, with the fixed-floor model run beside it. Each line was fitted only on months outside the hidden stretch (at least 48), and donors within 50 m of their target were left out as near-twins. Each method was scored by how far it missed the mean spring (March--May) level of each hidden year. The method was chosen by a rule set before the test: the smallest median miss over both stretches.
 
-Copying from the nearest well did best, and was adopted (Figure 4a). Over both stretches it missed the hidden spring levels by a median 0.041 m, against 0.091 m for the fitted-floor model run on the weather and 0.143 m for the fixed-floor model. The early stretch, which holds the high water of 2006--08 that the model does not reproduce (Hollingham, 2026d), was harder for both: 0.075 against 0.207 m; the late stretch gave 0.037 against 0.082 m. The best-correlated well did almost as well (0.043 m). The further the donor, the larger the miss (Figure 4b; Spearman ρ = +0.61). With the adopted method, 72 wells gain 4,721 filled months, and 28 gaps have no suitable donor and stay empty. Filled months are marked as such. This tests the repair of a record, not prediction.
+Copying from the nearest well did best, and was adopted (Figure 7a). Over both stretches it missed the hidden spring levels by a median 0.041 m, against 0.091 m for the fitted-floor model run on the weather and 0.143 m for the fixed-floor model. The early stretch, which holds the high water of 2006--08 that the model does not reproduce (Hollingham, 2026d), was harder for both: 0.075 against 0.207 m; the late stretch gave 0.037 against 0.082 m. The best-correlated well did almost as well (0.043 m). The further the donor, the larger the miss (Figure 7b; Spearman ρ = +0.61). With the adopted method, 72 wells gain 4,721 filled months, and 28 gaps have no suitable donor and stay empty. Filled months are marked as such. This tests the repair of a record, not prediction.
 
 The direct test of transfer runs one well's coefficients, fitted before 2018 with the intercept borrowed with them, at its nearest neighbour (median distance 123 m), scored on the neighbour's record after 2018 against tolerances fixed in advance: 0.05 in r² and 0.05 m in median absolute bias. It holds across the open dune: median r² 0.82 against 0.83 on the wells' own coefficients, and median absolute bias 0.10 m against 0.07 m. In the forest the shape transfers (0.68 against 0.70) and the level holds, narrowly: median absolute bias 0.22 m against 0.18 m, a difference of 0.048 m inside the 0.05 m tolerance.
 
 ## []{#anchor-3}4.6 What the model lets you predict
 
-There are two choices in using the model: whose coefficients, a well's own or its nearest neighbour's, and how much record, the full record or only a few years (Figure 5). On the coming years each serves: a well's own coefficients give 0.76 on the full record and 0.71 on 24 months, and a neighbour's forecast the open dune nearly as well as the well's own (r² 0.82 against 0.83). This is the result a manager with a new dipwell can use. On another climate's seasons a well's own coefficients serve (0.83). For a lasting drier shift none serves: every combination puts the 1989--96 water table too high, by 0.13--0.23 m on short records, because the error comes from the model, not from the wells or the record.
+There are two choices in using the model: whose coefficients, a well's own or its nearest neighbour's, and how much record, the full record or only a few years (Figure 8). On the coming years each serves: a well's own coefficients give 0.76 on the full record and 0.71 on 24 months, and a neighbour's forecast the open dune nearly as well as the well's own (r² 0.82 against 0.83). This is the result a manager with a new dipwell can use. On another climate's seasons a well's own coefficients serve (0.83). For a lasting drier shift none serves: every combination puts the 1989--96 water table too high, by 0.13--0.23 m on short records, because the error comes from the model, not from the wells or the record.
 
 ## []{#anchor-3}4.7 What the drainage coefficient measures
 
@@ -149,7 +149,7 @@ The two epochs ask for two time scales, a fast return to the mean and a slow one
 
 Two other explanations were checked. The hindcast assumes the coefficients were the same then as now. Fitting 17 wells separately before and after the December 2017 clearfell, the rainfall response fell by 4.7 % across all of them, by 13 % at the wells beside the felling and by under 1 % at the two groups of unfelled control wells (−0.8 % and −0.3 %), so away from felling the assumption holds; and felling raises the water table, so where it reached a well it would make the model look less wet, not more. The evaporation formula is not the cause either: Penman--Monteith, computed from the station's full weather record, puts demand in 1989--96 lower relative to the fitting window than Thornthwaite does, which would raise the modelled level further, and by about a tenth of the bias.
 
-A third possibility is that the site used more water then than now. In the per-well hindcast of Figure 3, the 2 wells under canopy in 1989 rank among the 3 most over-predicted of the 9, a median of 0.48 m too high against 0.14 m at the 7 on open ground. A mature plantation would push the level that way, and so would the heavier vegetation of the years before grazing pressure rose. So few wells cannot carry the explanation: an open well is as far off, a ranking as extreme arises by chance with p = 0.06, and the two causes cannot be told apart in these records.
+A third possibility is that the site used more water then than now. In the per-well hindcast of Figure 5, the 2 wells under canopy in 1989 rank among the 3 most over-predicted of the 9, a median of 0.48 m too high against 0.14 m at the 7 on open ground. A mature plantation would push the level that way, and so would the heavier vegetation of the years before grazing pressure rose. So few wells cannot carry the explanation: an open well is as far off, a ranking as extreme arises by chance with p = 0.06, and the two causes cannot be told apart in these records.
 
 ## []{#anchor-4}5.2 The main forest
 
@@ -175,7 +175,7 @@ Three readings are reported, each free of something the others need (Table 2). T
 
 The seasonal recession rates read the split without any model. Winter recession, with potential evapotranspiration near zero, is close to drainage alone, and summer recession is drainage and evapotranspiration together, so this recession ratio, of the mean monthly recession rates, is drainage's share of the summer loss, and it needs neither a base nor a storage coefficient: 60 % at the median well (42--81 % between the 10th and 90th percentile wells, over the 64 wells with at least eight falling months in each season). It is a share of summer recession rather than of the mean annual loss; it rests on the months in which the level fell at all, a median of 13 winter months against 46 summer months at a well; and drainage rises with head, which inflates a winter numerator.
 
-A water balance reads the split with the storage coefficient taken from outside the fit. Rainfall less potential evapotranspiration is a monthly surplus; the change in storage is the water-table change multiplied by the well's apparent storage coefficient Sₐ, measured by the water-table fluctuation method (the 'apparent specific yield' of Healy and Cook, 2002) and fixed before the fit; and what the surplus does not account for is taken as drainage and regressed on the previous month's head (Figure 6). Sₐ is two to three times the textbook specific yield of dune sand, because the fluctuation method takes in the moist zone above the water table as well as the sand; it ranks wells reliably but is high in absolute terms. Over 66 wells the water balance books between 0.75 and 1.03 of potential evapotranspiration as actual, between the 10th and 90th percentile wells (Figure 7). Winter months, with evapotranspiration near zero, estimate Sₐ and the drainage law together and borrow nothing from the fluctuation method; both regression directions are fitted, because the rainfall comes from an off-site gauge and the head change carries reading error. With the fluctuation-method Sₐ the water balance puts drainage at 29 % of the annual loss at the median well; with the winter fit's two Sₐ estimates, which lie mostly below it, it puts drainage at 34--55 %. These are two water-balance estimates, not an interval around 29 %. The reading is a diagnostic and not a forecaster: run free on the half of the record it was not fitted to it reaches a median NSE of 0.66 forward and 0.65 in reverse, against the fitted-floor model's 0.76 and 0.79.
+A water balance reads the split with the storage coefficient taken from outside the fit. Rainfall less potential evapotranspiration is a monthly surplus; the change in storage is the water-table change multiplied by the well's apparent storage coefficient Sₐ, measured by the water-table fluctuation method (the 'apparent specific yield' of Healy and Cook, 2002) and fixed before the fit; and what the surplus does not account for is taken as drainage and regressed on the previous month's head (Figure 9). Sₐ is two to three times the textbook specific yield of dune sand, because the fluctuation method takes in the moist zone above the water table as well as the sand; it ranks wells reliably but is high in absolute terms. Over 66 wells the water balance books between 0.75 and 1.03 of potential evapotranspiration as actual, between the 10th and 90th percentile wells (Figure 10). Winter months, with evapotranspiration near zero, estimate Sₐ and the drainage law together and borrow nothing from the fluctuation method; both regression directions are fitted, because the rainfall comes from an off-site gauge and the head change carries reading error. With the fluctuation-method Sₐ the water balance puts drainage at 29 % of the annual loss at the median well; with the winter fit's two Sₐ estimates, which lie mostly below it, it puts drainage at 34--55 %. These are two water-balance estimates, not an interval around 29 %. The reading is a diagnostic and not a forecaster: run free on the half of the record it was not fitted to it reaches a median NSE of 0.66 forward and 0.65 in reverse, against the fitted-floor model's 0.76 and 0.79.
 
 **Table 2.** The drainage share of the mean loss, three ways (%): the median over wells, with the 10th and 90th percentile wells in brackets. Fitted floor: each well's fitted-floor partition. Recession ratio: the winter over the summer mean monthly recession rate at each well, with no model, over the 64 wells with at least eight falling months in each season. Water balance: the drainage share of the mean annual loss with Sₐ from the fluctuation method. The water balance counts every loss of the rain, including water that evaporates before it reaches the water table, so its share is not on quite the same footing as the other two.
 
@@ -280,29 +280,41 @@ During the preparation of this work the author used Anthropic's Claude (successi
 
 Figure 1. Per-well coefficients of Pastas's exponential-response model against the fitted-floor model on the full record. Crosses mark wells whose response time Pastas does not identify. Dashed: 1:1.
 
+![](Pictures/NRG_50_56_split_model_b.png){width="468.00pt" height="378.58pt"}
+
+Figure 2. The split-sample test at January 2018. For the open dune, the coastal forest and the main forest, the well whose NSE is the median of its set, run forward over the years after the split on coefficients fitted to the years before (left), and back over the years before on coefficients fitted to the years after (right). Observed in black; the fitted-floor model in green; the fixed-floor model of Section 7 in grey, with the floor at 3.7 m (dashed) and at mean high water (dash-dot). Heads are relative to the ground surface (dotted).
+
+![](Pictures/NRG_47_06b_free_run_vs_wells_paper.png){width="468.00pt" height="209.37pt"}
+
+Figure 3. The open-dune rule run freely from 1930 on the RAF Valley weather (green), against the median of the reference network in months with at least 20 wells read (black), over the years the wells were read, before the quantile mapping. The rule's coefficients are fitted to these wells, so the figure shows the fit, not out-of-sample skill. Water table relative to the ground surface.
+
 ![](Pictures/NRG_47_04_hindcast_still_2000-12.png){width="468.00pt" height="263.25pt"}
 
-Figure 2. One month of the warren hindcast (December 2000). The open-dune rule, run from 1930 and quantile-mapped to the reference network's observed median over the well years, is shown through the two Sentinel-2 wet-area curves. It uses the model and is calibrated to the well record; it is not a test of skill.
+Figure 4. One month of the warren hindcast (December 2000). The open-dune rule, run from 1930 and quantile-mapped to the reference network's observed median over the well years, is shown through the two Sentinel-2 wet-area curves. It uses the model and is calibrated to the well record; it is not a test of skill.
 
 ![](Pictures/NRG_39_04_hindcast.png){width="468.00pt" height="600.35pt"}
 
-Figure 3. The per-well hindcast of 1989--96. Each well free-runs from 1930 on fitted-floor coefficients fitted to its last 98 months of record, which do not overlap the decade, and is compared with the Countryside Council for Wales readings. The grey lines are the fixed-floor form of Section 7, with the floor at 3.7 m (dashed) and at each well's depth to mean high water (dash-dot). They illustrate the bound that a drier climate sets on the model (Section 5.4) and are not a second answer.
+Figure 5. The per-well hindcast of 1989--96. Each well free-runs from 1930 on fitted-floor coefficients fitted to its last 98 months of record, which do not overlap the decade, and is compared with the Countryside Council for Wales readings. The grey lines are the fixed-floor form of Section 7, with the floor at 3.7 m (dashed) and at each well's depth to mean high water (dash-dot). They illustrate the bound that a drier climate sets on the model (Section 5.4) and are not a second answer.
+
+![](Pictures/NRG_44_07c_hindcast_paper.png){width="468.00pt" height="407.68pt"}
+
+Figure 6. Ranwell's 1951--53 monthly mean levels at the three headline sites (black) against the fitted-floor model's free run at the paired well (green), on coefficients fitted to the last 98 months of each well's record. Each run's mean offset is removed, so the figure scores the seasonal swing, not the level; the model is capped at the ground surface (dotted).
 
 ![](Pictures/NRG_51_10_gap_fill_nearest.png){width="468.00pt" height="224.64pt"}
 
-Figure 4. Filling gaps from neighbouring wells (Section 4.5). (a) How far each method missed the hidden spring level, in the stretch from March 2006 (red) and the stretch ending with the record (blue), with donors within 50 m of their target left out; bars are medians, on a log scale. The model bar is the fitted-floor model run on the weather. (b) The same misses against the distance from donor to target, for the nearest-well and best-correlated methods; the dashed line is the 50 m cut-off.
+Figure 7. Filling gaps from neighbouring wells (Section 4.5). (a) How far each method missed the hidden spring level, in the stretch from March 2006 (red) and the stretch ending with the record (blue), with donors within 50 m of their target left out; bars are medians, on a log scale. The model bar is the fitted-floor model run on the weather. (b) The same misses against the distance from donor to target, for the nearest-well and best-correlated methods; the dashed line is the 50 m cut-off.
 
 ![](Pictures/NRG_50_55_decision_tree_wells.png){width="468.00pt" height="424.13pt"}
 
-Figure 5. What the model lets you predict (Section 4.6). Each path from a well's record ends in the fitted-floor model's skill on the coming years (the forecast beyond 2018), on another climate's seasons (Ranwell's 1951--53 readings) and over a lasting drier shift (the 1989--96 level). Ticks and crosses mark the neighbour test against each well's own coefficients, on a rule fixed before the run; the main forest is not predicted. The values are drawn from the same outputs as the text of Section 4.6.
+Figure 8. What the model lets you predict (Section 4.6). Each path from a well's record ends in the fitted-floor model's skill on the coming years (the forecast beyond 2018), on another climate's seasons (Ranwell's 1951--53 readings) and over a lasting drier shift (the 1989--96 level). Ticks and crosses mark the neighbour test against each well's own coefficients, on a rule fixed before the run; the main forest is not predicted. The values are drawn from the same outputs as the text of Section 4.6.
 
 ![](Pictures/NRG_55_19_drainage_law_landcover.png){width="468.00pt" height="176.80pt"}
 
-Figure 6. The residual drainage law. Left: each reference well's drainage rate k above its threshold against the threshold depth h₀, by land cover. Right: the fraction of the wells under each land cover at which the threshold form beats the straight line by more than 2 in BIC.
+Figure 9. The residual drainage law. Left: each reference well's drainage rate k above its threshold against the threshold depth h₀, by land cover. Right: the fraction of the wells under each land cover at which the threshold form beats the straight line by more than 2 in BIC.
 
 ![](Pictures/NRG_55_20_et_vs_pet_landcover.png){width="468.00pt" height="306.00pt"}
 
-Figure 7. Evapotranspiration inferred from the winter drainage law, as a fraction of potential evapotranspiration: each well's summer fraction against its annual, by land cover. Line: 1:1.
+Figure 10. Evapotranspiration inferred from the winter drainage law, as a fraction of potential evapotranspiration: each well's summer fraction against its annual, by land cover. Line: 1:1.
 
 # []{#anchor-7}References
 
@@ -345,3 +357,43 @@ Peterson, T.J. and Western, A.W. (2014) Nonlinear time-series modeling of unconf
 Ranwell, D.S. (1959) Newborough Warren, Anglesey. I. The dune system and dune slack habitat. *Journal of Ecology* 47(3), 571--601.
 
 von Asmuth, J.R., Bierkens, M.F.P. and Maas, K. (2002) Transfer function-noise modelling in continuous time using predefined impulse response functions. *Water Resources Research* 38(12), 1287. doi:10.1029/2001WR001136
+
+# []{#anchor-7}Appendix A. Every well either side of January 2018
+
+Each well's free run under the fitted-floor model, forward over the years after January 2018 on coefficients fitted to the years before (left) and back over the years before on coefficients fitted to the years after (right), against its readings (black), with its NSE. The wells are grouped as in Section 4.2; lines break where the record has a gap.
+
+![](Pictures/NRG_50_57_split_every_well_open_dune_part1.png){width="381.82pt" height="640.00pt"}
+
+Figure A1. Open dune, part 1 of 6.
+
+![](Pictures/NRG_50_57_split_every_well_open_dune_part2.png){width="381.82pt" height="640.00pt"}
+
+Figure A2. Open dune, part 2 of 6.
+
+![](Pictures/NRG_50_57_split_every_well_open_dune_part3.png){width="381.82pt" height="640.00pt"}
+
+Figure A3. Open dune, part 3 of 6.
+
+![](Pictures/NRG_50_57_split_every_well_open_dune_part4.png){width="381.82pt" height="640.00pt"}
+
+Figure A4. Open dune, part 4 of 6.
+
+![](Pictures/NRG_50_57_split_every_well_open_dune_part5.png){width="381.82pt" height="640.00pt"}
+
+Figure A5. Open dune, part 5 of 6.
+
+![](Pictures/NRG_50_57_split_every_well_open_dune_part6.png){width="468.00pt" height="459.67pt"}
+
+Figure A6. Open dune, part 6 of 6.
+
+![](Pictures/NRG_50_57_split_every_well_coastal_forest.png){width="468.00pt" height="460.17pt"}
+
+Figure A7. Coastal forest.
+
+![](Pictures/NRG_50_57_split_every_well_main_forest.png){width="381.82pt" height="640.00pt"}
+
+Figure A8. Main forest.
+
+![](Pictures/NRG_50_57_split_every_well_pine_forest_other.png){width="468.00pt" height="219.68pt"}
+
+Figure A9. Other pine-forest wells.

@@ -53,7 +53,7 @@
 | `03_10_well_datum_r2max_map.png` | report9.odt | Figure 53 | Figure 1.49a: Per-well optimal SSM drainage datum across the 66-well reference n |
 | `03_14_centroid_window_sensitivity.csv` | report9.odt | Table 1.5 | Cluster mechanistic characterization derived from the displacement-formulation S |
 | `03_report_numbers.csv` | report9.odt | Table 1.3 | Cluster-mean water level and water-table elevation. Mean level is the mean of th |
-| `05_pear_01_spatial_confidence_map.png` | report9.odt | Figure 15 | Figure 1.12a: Spatial distribution of the five primary hydrogeological clusters |
+| `05_pear_01_spatial_confidence_map.png` | report9.odt | Figure 15 | Figure 1.12a: Spatial distribution of the four hydrogeological clusters checked |
 | `06_pear_01_affinity_chart_extended.png` | report9.odt | Figure 14 | Figure 1.11: Pearson affinity analysis of selected reference and extended networ |
 | `06_pear_membership_audit_sitewide.csv` | report9.odt | Table 1.13 | Pearson affinity of the clearfell wells to the five group centroids (Script 06). |
 | `07_coeff_01_beta1_recharge.png` | Paper 1 | Figure 11 | β₁ recharge-sensitivity surface |
@@ -85,7 +85,7 @@
 | `09d_01_scenario_comparison.csv` | report9.odt | Table 1.22 | Equilibrium volumetric water-table change at CEH36 by scenario, mm water-equival |
 | `09d_01_scenario_comparison.jpg` | report9.odt | Figure 28 | Figure 1.24: Scenario comparison at CEH36 (scraped site) — annual-mean forcing. |
 | `09d_02_summer_scenario_comparison.csv` | report9.odt | Table 1.22 | Equilibrium volumetric water-table change at CEH36 by scenario, mm water-equival |
-| `09d_02_summer_scenario_comparison.png` | report9.odt | Figure 29 | Figure 1.25: Scenario comparison at CEH36 (scraped site) — summer (July–Septembe |
+| `09d_02_summer_scenario_comparison.png` | report9.odt | Figure 29 | Figure 1.25: Scenario comparison at CEH36 (scraped site) — summer (June–Septembe |
 | `09f_management_effects.png` | report10.odt | Figure 83 | Figure 1.2: Spatial reach and development timescale of the management interventi |
 | `09g_mechanism_grid.png` | report10.odt | Figure 84 | Figure 1.3: Three drivers of water-table change and the undisturbed state — sche |
 | `10_16_seasonal_step_table.csv` | report9.odt | Table 1.28 | The clearfell step by season, Impact tier (WMC3) against the Forest control (Scr |

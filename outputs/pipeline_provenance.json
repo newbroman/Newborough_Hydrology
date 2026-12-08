@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T20:52:06",
+ "generated": "2026-12-08T21:09:57",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -930,7 +930,7 @@
   },
   "26_van_willegen_msl.py": {
    "emitted": {
-    "outputs/26_van_willegen_msl/26_community_reference_values.csv": "a80652aa700f0cebbd47cbc67e6d1f5f4f9a17ee12a8f03be697c7d277951746",
+    "outputs/26_van_willegen_msl/26_community_reference_values.csv": "aaed73b5720f93d138f0af08039bbab528a6fa7b7a07e87cebca44e5f3510add",
     "outputs/26_van_willegen_msl/26_curreli_min_cluster_threshold_summary.csv": "bf51b6b9a5fc3b0279da0672e23c130c97675185720d4aac729f2af66ccf93c2",
     "outputs/26_van_willegen_msl/26_curreli_min_per_cluster.csv": "ff0fe7b1e6955731e57a1b757dc6f1842ed3735f46ebd9133f935da58c96698d",
     "outputs/26_van_willegen_msl/26_curreli_min_per_well.csv": "882dc8db18e7da762b943919a19c54d3dbd94aa55aae570ecd08526f6ce2ecdc",
@@ -956,7 +956,7 @@
     "outputs/26_van_willegen_msl/26_msl_5yr_trajectory.png": "543fd4e59ce2d90169cbde8cf2a0f8096b8fdaed797ebea5afbf6257401ec6d1",
     "outputs/26_van_willegen_msl/26_msl_annual_per_well.csv": "b66e8c4d4d210c68c49c0aff0ebe1090a33f4ae719034d815a1e2c7f138c59dc",
     "outputs/26_van_willegen_msl/26_msl_results.txt": "741acddec557a9935236da171f96c7b7966a7d7e284d838836e0830b8dbf6e8c",
-    "outputs/26_van_willegen_msl/26_report_numbers.csv": "598eda6c2fc0f38c64b9b6a2bb86404d411aabbbc415eb81397cfea8e510cfad",
+    "outputs/26_van_willegen_msl/26_report_numbers.csv": "846392ad75360fbf545c100a9ec2b188965d8356e8dba10b7e1c8de65bfa9374",
     "outputs/26_van_willegen_msl/26_table_s7_1_ewi_per_well.csv": "6de681b8e46799e889f9d22d40acca8c3b9386f92d14fcc6c452204aeabcf8a5",
     "outputs/26_van_willegen_msl/26_table_s7_1_ewi_per_well.md": "b8945ef001350f52d3c53c0edea1810541d0ed2bffbaf456bd2a1bc2dfef466c",
     "outputs/26_van_willegen_msl/26_table_s7_2_vw_datum_offsets.csv": "ca2761f7dd42211614abfe58e3e8a51616fbdce20d55a06a090600d8c9ae698d",
@@ -980,9 +980,9 @@
     "outputs/06_pear_membership_audit_sitewide.csv": "8c1be099f2396c2c13304423e4b08c3f2d1a147808cb5c79cad19e25a6718602"
    },
    "inputs_unresolved": [],
-   "seconds": 20.2,
-   "started": "2026-12-08T20:51:22",
-   "version": "1.39.0"
+   "seconds": 18.7,
+   "started": "2026-12-08T21:09:39",
+   "version": "1.40.0"
   },
   "26b_van_willegen_msl_projections.py": {
    "emitted": {

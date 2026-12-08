@@ -46,7 +46,14 @@ Usage
 
 from __future__ import annotations
 
-__version__ = "1.9.0"  # Hollingham (2026) — 2026-09-09. classify() reads
+__version__ = "1.9.1"  # Hollingham (2026) — 2026-12-08. EXCLUDE_PREFIXES
+#   gains notes/reference/INTERCEPTION_TREATMENT.md, a preserved note first
+#   written 2026-04-25, before D-365 gave canopy interception the symbol Pᵢ.
+#   Martin's ruling on T-234 (coordinator page, 2026-12-08): "Banner it, leave
+#   the text as written". The note now carries a dated banner saying what its
+#   bare I means; rewriting it would make it say what nobody wrote in April.
+#
+# v1.9.0  # Hollingham (2026) — 2026-09-09. classify() reads
 #   the corpus as PANDOC MARKDOWN, so a phrase can no longer be hidden by
 #   emphasis or by formula spacing (W150, T5): asterisks are dropped and
 #   whitespace against punctuation is removed, which is the bulk of the
@@ -183,7 +190,12 @@ EXCLUDE_PREFIXES = ("living/", "working/DECISION_LOG.md",
                     # d or delta in a generated index is not a document using
                     # the glyph, and sweeping them reopened T-01 with 8 hits.
                     "notes/ledgers/PROVENANCE_LEDGER.md",
-                    "notes/ledgers/VALUE_REGISTER.md")
+                    "notes/ledgers/VALUE_REGISTER.md",
+                    # 2026-12-08 (T-234, Martin: "Banner it, leave the text as
+                    # written"): a preserved note from 2026-04-25 whose bare I
+                    # is canopy interception, written before D-365 made it Pᵢ.
+                    # Its banner says so; the text is a record of its time.
+                    "notes/reference/INTERCEPTION_TREATMENT.md")
 
 
 def _excluded(rel: str) -> bool:

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_166.odt — do not edit. source-sha256=35ab381c925dc923 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_167.odt — do not edit. source-sha256=5d86bf201a966e73 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Dune-aquifer architecture from manual dipwell records: clusters, coefficients and storage at Newborough Warren
@@ -9,11 +9,11 @@ Draft --- 2026
 
 # Abstract
 
-**Study region:** Newborough Warren, Anglesey, Wales: a coastal dune aquifer read monthly at 88 manual dipwells since 2005, with one climate station.
+**Study region:** Newborough Warren, Anglesey, Wales: a coastal dune aquifer read monthly at 88 manual dipwells since 2005.
 
 **Study focus:** Dune-slack vegetation depends on water-table depth within a few tens of centimetres, yet distributed flow models need conductivity and thickness fields that are poorly constrained. We ask how much of a dune aquifer\'s architecture routine dipwell records can resolve. Hierarchical clustering of hydrograph dynamics is coupled to a three-term state-space model of recharge, atmospheric draw and head-dependent drainage, fitted at each well from monthly rainfall and temperature, without coring, hydraulic testing or flow-model calibration.
 
-**New hydrological insights for the region:** The records from 2010 resolve four hydrogeological clusters: a lake edge, an eastern dune, a western dune and a forest. They are a cut of a continuum: 14 of 66 reference wells lie on a boundary. They hold across the two halves of the record, but not back to 1989--96. Their fitted coefficients alone return 79--91 % of wells to their own cluster, at every cutoff tested for the boundary wells. On the same western sand, forest wells respond to rain at 0.75 of the open rate, as 24% interception predicts: the canopy, not storage, weakens recharge. The fit closes the mean water balance to within 0.6% of losses, a property of the fit; heads alone do not split the loss between drainage and evaporation. Since 2010 neither spring levels nor summer minima show a lasting trend.
+**New hydrological insights for the region:** The records from 2010 resolve four hydrogeological clusters: a lake edge, an eastern dune, a western dune and a forest. They are a cut of a continuum: 14 of 66 reference wells lie on a boundary. They hold across the two halves of the record, but not back to 1989--96. Their fitted coefficients alone return 79--91 % of wells to their own cluster, at every boundary-well cutoff tested. On the same western sand, forest wells respond to rain at 0.75 of the open rate, as 24% interception predicts: the canopy, not storage, weakens recharge. The fit closes the mean water balance to within 0.6% of losses, a property of the fit; heads alone do not split the loss between drainage and evaporation. Since 2010 neither spring levels nor summer minima show a lasting trend.
 
 **Keywords:** coastal dune aquifer; dune slack; state-space model; apparent specific yield; groundwater characterization
 

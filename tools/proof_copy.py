@@ -78,7 +78,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.38.3"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: resolve_doc().
+__version__ = "1.39.0"  # 2026-12-08 (T-82, Martin answer D): ledger_of() reads tools/number_fields.csv; NUMBER_LEDGER.md retired. Was "1.38.3"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: resolve_doc().
 # 1.38.2  # Hollingham (2026) — 2026-12-03. PaperC_SI out of BUNDLE_ORDER (D-354 retired it; no mirror). Was "1.38.1"  # Hollingham (2026) — 2026-11-23 (J-32 remainder). BUNDLE_ORDER/LABEL gain PaperC_SI (the 1.33.0 rule: every mirrored document).
 # 1.38.0  # Hollingham (2026) — 2026-11-11 (J-12, T-196; Martin 2026-11-09 on the J-10
 #   review's Q9: "move to the hq daily pass"). bundle_sha256 is now a function of WHAT THE BUNDLE IS
@@ -278,7 +278,7 @@ __version__ = "1.38.3"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 
 #   figure_map.csv, reference_index_table.csv and section_map.csv, and checked by
 #   meaning the way ref_audit and section_ref_audit do — a script or PNG named in
 #   the sentence must be the figure's own, a figure cited beside a § must live in
-#   that section. The NUMBER_LEDGER and the symbol register are consulted: a red
+#   that section. The NUMBER_LEDGER (since 1.39.0 the number-field register) and the symbol register are consulted: a red
 #   number whose sentence matches a ledger row shows where the ledger says it
 #   lives, and a number introduced by a registered glyph (β₃, λ, δ₀, τ…) is
 #   admitted only from that sense's own keys, in that sense's units.
@@ -2948,45 +2948,44 @@ def _history_index() -> dict:
     return idx
 
 
-LEDGER = REPO / "notes" / "ledgers" / "NUMBER_LEDGER.md"
+# 1.39.0 (T-82, Martin answer D 2026-12-08): the lookup reads the NUMBER-FIELD REGISTER, not the
+# hand-written NUMBER_LEDGER.md (retired: it held numbers no script verified). Each row is a field
+# the documents actually bind, with its real source CSV and key; the match is on the key's words.
+LEDGER = REPO / "tools" / "number_fields.csv"
 _LEDGER: list | None = None
 
 
 def _ledger_rows() -> list:
-    """(id, quantity, source, cited_in, notes, words) from NUMBER_LEDGER.md's tables."""
+    """(field, key, source_csv, words) from tools/number_fields.csv."""
     global _LEDGER
     if _LEDGER is not None:
         return _LEDGER
     rows = []
     if LEDGER.exists():
-        for line in LEDGER.read_text(encoding="utf8").splitlines():
-            if not line.startswith("| N-"):
-                continue
-            cells = [c.strip() for c in line.strip("|").split("|")]
-            if len(cells) < 4:
-                continue
-            nid, qty, src = cells[0], cells[1], cells[2]
-            notes = cells[5] if len(cells) > 5 else ""
-            words = {w for w in _WORD.findall((qty + " " + notes).lower()) if len(w) >= 5 and w not in cc._STOPWORDS}
-            rows.append((nid, qty, src, cells[4] if len(cells) > 4 else "", notes, words))
+        with open(LEDGER, encoding="utf8", newline="") as fh:
+            for r in csv.DictReader(fh):
+                key, src = r.get("key", ""), r.get("source_csv", "")
+                text = (key + " " + pathlib.Path(src).stem).replace("_", " ").lower()
+                words = {w for w in _WORD.findall(text) if len(w) >= 5 and w not in cc._STOPWORDS}
+                rows.append((r.get("field", ""), key, src, words))
     _LEDGER = rows
     return rows
 
 
 def ledger_of(clause: str) -> str:
-    """The NUMBER_LEDGER row whose quantity the sentence is talking about, if any:
-    where the ledger says this number LIVES (Martin: "don't we have a number and
-    symbols ledger?"). Two shared content words or more; the best row only."""
+    """The number field whose quantity the sentence is talking about, if any: where the
+    field register says this number LIVES (Martin: "don't we have a number and symbols
+    ledger?"). Two shared content words or more; the best row only."""
     cw = {w for w in _WORD.findall(clause.lower()) if len(w) >= 5 and w not in cc._STOPWORDS}
     best = None
-    for nid, qty, src, cited, notes, words in _ledger_rows():
+    for field, key, src, words in _ledger_rows():
         k = len(cw & words)
         if k >= 2 and (best is None or k > best[0]):
-            best = (k, nid, qty, src)
+            best = (k, field, key, src)
     if not best:
         return ""
-    k, nid, qty, src = best
-    return f" ‖ ledger {nid}: {qty} — lives in {src}"
+    k, field, key, src = best
+    return f" ‖ field {{{field}}}: {key} — lives in {src}"
 
 
 _MS_SCRIPT = re.compile(r"\[Script (\d{2}[a-z]?)\]")

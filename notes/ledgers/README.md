@@ -18,7 +18,7 @@ replaces the other, and the whole point is that you should never have to replay
 | File | Answers | Status |
 |------|---------|--------|
 | `SCRIPT_LEDGER.md` | what does each script consume, emit, and which documents describe it? | hand-maintained (one row per script, bumped with the script); gated by `tools/ledger_lint.py` |
-| `NUMBER_LEDGER.md` | which report-numbers key is cited where; key collisions across scripts | living; its value columns were retired 2026-08-25 (the values are checked by `cite_check`); `tools/build_number_ledger.py --check` gates key collisions |
+| `NUMBER_LEDGER.md` | — | **RETIRED 2026-12-08 (T-82)**: a hand-written index whose notes still held numbers no script verified (Martin: "I'm very hesitant to have a file that contains numbers that can't be verified by a script"). Key collisions are gated by `build_value_ledger --check` ("Keys and collisions" in `VALUE_LEDGER.md`), volatility is derived there from each number's source, and `proof_copy` looks numbers up in `tools/number_fields.csv`. The file is removed (git keeps it); `tools/build_number_ledger.py --check` asserts it stays retired |
 | `FIGURE_LEDGER.md` | figure no. → section → caption → source PNG → on-disk resolution | **generated** by `tools/build_figure_ledger.py` (report figures from `tools/figure_map.py`; Source column is each figure's caption `Source:` marker, resolved on disk); `--check` gates |
 | `PROVENANCE_LEDGER.md` | every pipeline output → the exhibits (tables, figures) that render it, and (since T-82) the values and symbols cited from it, keyed by OUTPUT FILE | **generated** by `tools/build_provenance_ledger.py`; `--check` gates both halves (the values half also without the ODTs); `table_provenance_lint` enforces that no table lacks a CSV |
 | `VALUE_REGISTER.md` | — | **RETIRED 2026-12-08 (T-82)**: its cited quantities and symbols, keyed by output file, are the section "Cited values and symbols, by output file" of `PROVENANCE_LEDGER.md`. The file is removed; `tools/build_value_register.py --check` asserts it stays retired |
@@ -60,6 +60,7 @@ retired here with a date, not silently dropped or left to drift.
   table-generation program that closed 2026-09-05 wired every corpus table to a
   CSV without one. The rule had been superseded by tooling and nobody said so;
   `NUMBER_LEDGER.md` stays on disk as history. Replaced by the rule 3 above.
+  (2026-12-08: the file itself is retired by T-82; see the table above.)
 
 ## Why the Decision Log exists
 

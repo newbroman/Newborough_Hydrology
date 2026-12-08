@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/public_summaries/public_summary_PL.odt — do not edit. source-sha256=99a6c37e932f5e83 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/public_summaries/public_summary_PL.odt — do not edit. source-sha256=ad063bc2c8fdad63 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Newborough Warren: co dzieje się z poziomem wód gruntowych w wydmach
@@ -29,7 +29,7 @@ Uwaga o pewności: *wielkość* efektu przybrzeżnego jest wynikiem modelowania 
 
 ## []{#anchor}Zarządzanie pomaga --- ale jest ograniczone, a jedno narzędzie może przynieść odwrotny skutek
 
-**Wycinka lasu.** Wycięcie plantacji iglastej podniosło *średni* poziom wody tam, gdzie usunięto drzewa --- o około **11 centymetrów w skali roku** według naszego najlepszego oszacowania. Większość tego wzrostu przypadła na pierwsze trzy lata po wycince; od 2021 roku zysk jest znacznie mniejszy (około −4 centymetrów). Ale nie podniosło **letniego minimum** --- a to letnie minimum decyduje w rzeczywistości o tym, czy niecka pozostaje wilgotna. Więc wycinka pomaga, umiarkowanie, ale nie naprawia sezonu, który liczy się najbardziej.
+**Wycinka lasu.** Wycięcie plantacji iglastej podniosło *średni* poziom wody tam, gdzie usunięto drzewa --- o około **11 centymetrów w skali roku** według naszego najlepszego oszacowania. Większość tego wzrostu przypadła na pierwsze trzy lata po wycince; od 2021 roku tego zysku już nie ma. Ale nie podniosło **letniego minimum** --- a to letnie minimum decyduje w rzeczywistości o tym, czy niecka pozostaje wilgotna. Więc wycinka pomaga, umiarkowanie, ale nie naprawia sezonu, który liczy się najbardziej.
 
 **Zdzieranie niecek (scraping).** Zdzieranie --- ścięcie niecki z powrotem do poziomu wody --- niezawodnie sprawia, że sama zdarta niecka staje się wilgotniejsza. Ale przy brzegu działa według **tego samego mechanizmu co erozja**: wcinanie się w lądową krawędź niecki ściąga poziom wody w gruncie wokół niej. Więc zdzieranie może, według modelu, osuszyć sąsiadów, nawet gdy samo się nawadnia --- studzienki nie potwierdzają tego jeszcze. Umiejscowienie jest wszystkim.
 

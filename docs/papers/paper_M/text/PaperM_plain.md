@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_16.odt — do not edit. source-sha256=9bc61105a2481708 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_17.odt — do not edit. source-sha256=5d6a08e26de01454 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 What monthly water levels can tell us: a plain-language guide to the methods paper
@@ -48,6 +48,16 @@ Leaving drainage out altogether gives the simplest model of all, the **tradition
 ## []{#anchor}How the model is tested
 
 Every test is a **free run**: the numbers are fitted to a stretch of record, and the model is then run forward on the weather alone, working out each month from its own previous month and never from the readings. It is scored with the **forecast skill**, where 1 is perfect, 0 is no better than the well's average level and below 0 is worse. Three tests take the model outside the months it was fitted on: the modern record split at January 2018, fitted on one side and run across the other, both ways; the Countryside Council for Wales readings of 1989--96 at 9 wells, in a decade drier than anything in the modern record; and Derek Ranwell's readings of 1951--53 at three places on the Warren, whose positions are uncertain, so that only the seasonal rise and fall is scored.
+
+## []{#anchor}Three models, and what each is for
+
+The paper uses three versions of the bath. Only one of them is used to forecast; the other two each have a narrower job.
+
+  --------------------------------------- ------------------------------------------------------------------ ------------------------------------------------------------------------------------------------------------ --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ----------------------------------------------------------------------------
+  Traditional linear model                Rain in, evaporation out, no drainage                              A baseline, to show what the drainage term adds                                                              Running forward on its own: nothing pulls the level back, so each month's error is carried into every month after it                                                                                      Its free run against Model B's (4.1)
+  Model B (Pastas, one month at a time)   The bath with a slow leak, finding its own resting level           Forecasting a well within the recorded climate; giving a new well its neighbour's numbers; the return time   Saying where the bottom of the aquifer is, because its resting level is fitted (5.3); the main forest, where the drainage number cannot be worked out (5.2); a lastingly drier climate on its own (5.1)   The split at January 2018, run both ways, and the two hindcasts (4.2, 4.4)
+  Fixed floor                             The same bath, with drainage running to a floor fixed in advance   A check: a result counts only if it holds here too; the bound on a drier climate                             Forecasting: it does no better, and its results depend on where the floor is put (7)                                                                                                                      Whether a Model B result survives it (7)
+  --------------------------------------- ------------------------------------------------------------------ ------------------------------------------------------------------------------------------------------------ --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ----------------------------------------------------------------------------
 
 # []{#anchor}3. The site, the record and the wells
 

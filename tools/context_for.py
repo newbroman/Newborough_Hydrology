@@ -34,7 +34,8 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.6.0"  # Hollingham (2026) — 2026-08-28.
+__version__ = "1.6.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: DIR_STOP.
+# 1.6.0  # Hollingham (2026) — 2026-08-28.
 
 import re
 import subprocess
@@ -42,6 +43,8 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # tools/: doc_paths spells report_edits once (T-16)
+from doc_paths import REPORT_EDITS_REL  # noqa: E402
 PRIVATE_GIT = REPO / ".git-working"
 DECISIONS = REPO / "working" / "DECISION_LOG.md"
 REGISTER = REPO / "working" / "updates" / "NRG_WORK_REGISTER.md"
@@ -84,7 +87,7 @@ STOP = {"python", "script", "scripts", "output", "outputs", "report", "reports",
 # Directory names are not content. Every file lives in one, so matching on it
 # returns the whole log and buries the entries that actually bear on the file.
 DIR_STOP = {"tools", "src", "utils", "working", "outputs", "docs", "notes",
-            "updates", "changelogs", "report_edits", "odt", "text", "md",
+            "updates", "changelogs", *Path(REPORT_EDITS_REL).parts, "odt", "text", "md",
             "papers", "paper_1", "ledgers", "reference", "data", "scratch"}
 
 

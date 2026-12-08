@@ -36,6 +36,8 @@ WHAT IT DELIBERATELY DOES NOT DO
 import re, sys, pathlib, argparse
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
+# 2026-12-08 (T-16 Step 0): the one report_edits spelling here is marked `doc_paths: literal` - it is prose
+#   quoted in recovered documents, so it must keep its old spelling after a move (tools/doc_paths.py --check).
 
 # Live source and live prose only. changelogs/ is deliberately absent: a
 # changelog is a dated record of what was true then, and a path that existed in
@@ -125,7 +127,8 @@ EXEMPT = {
     # placeholders with a stand-in for a number, written as prose in the
     # recovered documents: "methods_supplement_master_v1_8_N" means any of the
     # v1_8_* series, "report_edits/text/reportN.md" means report8, 9, 10...
-    "methods_supplement_master_v1_8_N.md", "report_edits/text/reportN.md",
+    "methods_supplement_master_v1_8_N.md",
+    "report_edits/text/reportN.md",  # doc_paths: literal - a phrase quoted in recovered documents, not a path (T-16)
     # a generic pointer, not a document with that name; the project keeps
     # dated deltas in changelogs/ (T-10 ruling, 2026-09-04)
     "CHANGELOG.md",

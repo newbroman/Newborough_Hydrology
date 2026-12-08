@@ -24,7 +24,8 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.12.0"  # 2026-11-30 (D-354): PaperC_SI retired - no longer a mirror source, so field_sync no longer checks it. Was "1.11.0"  # Hollingham (2026) — 2026-11-26 (the Fable gate review; D-327): declares the ODTs as an input - SKIP without them
+__version__ = "1.12.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: declared inputs.
+# 1.12.0  # 2026-11-30 (D-354): PaperC_SI retired - no longer a mirror source, so field_sync no longer checks it. Was "1.11.0"  # Hollingham (2026) — 2026-11-26 (the Fable gate review; D-327): declares the ODTs as an input - SKIP without them
 #   (a session without the Drive secret) instead of a crash or a false "STALE, regenerate"; a WRITE without them is
 #   refused, because it rebuilt the committed file from nothing (87 provenance-ledger lines deleted in the review).
 # 1.10.0  # Hollingham (2026) - 2026-11-23 (J-32 for J-29). PaperC_SI_v*.odt, the SI of Paper C, joins the mirrors
@@ -324,7 +325,7 @@ def main() -> int:
     # Drive secret, CLAUDE.md 4g) this gate said STALE or crashed; it now says SKIP and names what is missing.
     sys.path.insert(0, str(REPO / "tools"))
     from gate_inputs import declare_inputs
-    _inp = declare_inputs("refresh_mirrors", odts=["report_edits/odt/report*.odt", "report_edits/odt/report.odm", "docs/papers/*/*.odt"])
+    _inp = declare_inputs("refresh_mirrors", odts=[ODT_GLOB, ODM_GLOB, "docs/papers/*/*.odt"])
     if _inp.absent and not (args.check or args.paths):
         print("refresh_mirrors: REFUSED - no ODTs here; writing now would rebuild the committed file from nothing")
         return 1

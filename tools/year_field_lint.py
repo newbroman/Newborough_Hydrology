@@ -22,7 +22,8 @@ WHY
 """
 from __future__ import annotations
 
-__version__ = "1.0.1"  # Hollingham (2026) — 2026-11-24. Martin: "we should only be changing 2026 in references with
+__version__ = "1.0.2"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: MIRRORS.
+# 1.0.1  # Hollingham (2026) — 2026-11-24. Martin: "we should only be changing 2026 in references with
 #   Hollingham, written before hand" and "the two by lines will need updating too": a year after "Hollingham" in a
 #   reference or citation, and the year under "M. Hollingham" in a byline, count; a record date ("by early 2026") never.
 # 1.0.0  # Hollingham (2026) — 2026-11-24. New (D-341 draft).
@@ -37,8 +38,9 @@ import zipfile
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "tools"))
+from doc_paths import MIRROR_GLOB  # noqa: E402
 INVENTORY = REPO / "tools" / "year_field_inventory.csv"
-MIRRORS = ("report_edits/text/report*.md", "docs/report/text/*.md", "docs/papers/*/text/*.md")
+MIRRORS = (MIRROR_GLOB, "docs/report/text/*.md", "docs/papers/*/text/*.md")
 
 FIELD = re.compile(r"<text:user-field-get\b.*?</text:user-field-get>", re.S)
 PARA = re.compile(r"<text:(p|h)\b[^>]*?(?<!/)>(.*?)</text:\1>", re.S)

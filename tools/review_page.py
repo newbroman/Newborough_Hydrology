@@ -26,7 +26,8 @@ tools/odt_edit.py as the next version. Numbers are fields: the page says so, and
 """
 from __future__ import annotations
 
-__version__ = "1.3.0"  # 2026-11-30 (Martin: "no figures or table headings in the paper c review doc"): tables are read from the ODT with their header rows (pandoc's ODT reader drops them from the mirror); odt_tables(), table_text(). Was "1.2.0"  # Hollingham (2026) — 2026-11-26 (Martin: "change the existing editing document to include the
+__version__ = "1.3.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: the usage error.
+# 1.3.0  # 2026-11-30 (Martin: "no figures or table headings in the paper c review doc"): tables are read from the ODT with their header rows (pandoc's ODT reader drops them from the mirror); odt_tables(), table_text(). Was "1.2.0"  # Hollingham (2026) — 2026-11-26 (Martin: "change the existing editing document to include the
 #   new drafts, so I can review them in place"). --compare-to CURRENT_MIRROR: the page is built from a DRAFT mirror and
 #   every block that differs from the current one is marked - "chg": "changed" (with "was", the current text, shown
 #   one click away) or "new" - and every block the draft removes is shown struck through ("k": "del", read only). A
@@ -47,6 +48,8 @@ import sys
 import zipfile
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # tools/: doc_paths spells report_edits once (T-16)
+from doc_paths import chapter_md_rel  # noqa: E402
 TEMPLATE = REPO / "tools" / "review_page_template.html"
 FIG_MAX_W = 1600
 FIG_Q = 82
@@ -385,7 +388,7 @@ def main() -> int:
     if a.selftest:
         return selftest()
     if not a.mirror:
-        ap.error("name a mirror, e.g. report_edits/text/report9.md")
+        ap.error(f"name a mirror, e.g. {chapter_md_rel(9)}")
     mirror = (REPO / a.mirror).resolve() if not pathlib.Path(a.mirror).is_absolute() else pathlib.Path(a.mirror)
     r = build(mirror, a.title, json_name=a.json_name,
               old_ids=(REPO / a.keep_ids) if a.keep_ids else None,

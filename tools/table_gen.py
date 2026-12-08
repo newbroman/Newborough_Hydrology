@@ -54,7 +54,8 @@ USAGE
 """
 from __future__ import annotations
 
-__version__ = "1.15.1"  # Hollingham (2026) — 2026-11-24 (2026-11-24j audit). A header cell's paragraphs are found
+__version__ = "1.15.2"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: declared inputs.
+# 1.15.1  # Hollingham (2026) — 2026-11-24 (2026-11-24j audit). A header cell's paragraphs are found
 #   with a pattern that refuses a self-closing <text:p/>: the old one let an empty paragraph's "body" run into the
 #   next. Here it was harmless (the joined text came out the same); the same pattern deleted two report9 headings in
 #   the J-16 builds that day. Behaviour unchanged: table_gen --check, 68 tables, identical.
@@ -181,7 +182,7 @@ from xml.sax.saxutils import escape, unescape
 import zipfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from doc_paths import REPO, chapter_odt, rel      # noqa: E402
+from doc_paths import REPO, ODT_ANY, chapter_odt, rel      # noqa: E402
 from odt_edit import edit_spans                   # noqa: E402
 import odt_edit                                   # noqa: E402
 odt_edit.REASON = "table_gen"   # mechanical caller, exempt from the D-144 prose freeze
@@ -714,7 +715,7 @@ def main() -> int:
     args = ap.parse_args()
 
     from gate_inputs import declare_inputs          # T-204, D-327
-    inp = declare_inputs("table_gen", documents=["docs/**/*.odt", "report_edits/odt/*.odt"])
+    inp = declare_inputs("table_gen", documents=["docs/**/*.odt", ODT_ANY])
     if inp.absent and not args.src:
         return inp.skip()
     tables = [table_configs.by_id(args.id)] if args.id else table_configs.TABLES

@@ -59,7 +59,8 @@ Usage:
 #     a traceback. QA and the hub append are written first, so they always land.
 #     The master normally auto-populates from its recordsheet link, so the ODS
 #     copy is incidental for the forecaster/hub workflow.
-__version__ = "1.6.0"  # Hollingham (2026) — 2026-12-05: the recordsheet's colours mark dry wells and checks (see MARKS)
+__version__ = "1.6.1"  # Hollingham (2026) — 2026-12-08 (T-161): TOLERANCE_M and OUTLIER_M are module constants, so tools/round_reconcile.py reuses them
+# "1.6.0" — 2026-12-05: the recordsheet's colours mark dry wells and checks (see MARKS)
 # "1.5.0" — 2026-12-05: Llyn Rhos Ddu is a GAUGE, not a dipwell (see GAUGES)
 # v1.6.0 (2026-12-05)
 #   * Dry wells. On the recordsheet a dry well carries its dry depth as an ordinary number (02 Dec: D7 106,
@@ -88,6 +89,11 @@ import argparse, os, re, sys, math, subprocess, time, datetime as dt
 import pandas as pd
 
 NORM = lambda s: re.sub(r'[^a-z0-9]', '', str(s).strip().lower().split('/')[0])
+
+# 1.6.1 (T-161): the two thresholds, named once. They were argparse defaults only, which
+# tools/round_reconcile.py could not import without restating the numbers.
+TOLERANCE_M = 0.005   # two captures of one reading agree within this, m
+OUTLIER_M = 0.5       # a month-over-month change beyond this is listed, m
 
 def bucket_month(d):
     """Field rule: day>15 -> that month; day<=15 -> previous month. Returns 'YYYY-MM'."""
@@ -526,8 +532,8 @@ def main():
     src.add_argument('--logger', help='well-levels-YYYY-MM.csv from the field logger')
     src.add_argument('--recordsheet', help='recordsheet.ods (cm readings)')
     ap.add_argument('--month', help='YYYY-MM (required for --recordsheet; for --logger, derived if omitted)')
-    ap.add_argument('--tolerance', type=float, default=0.005, help='logger cross-check tolerance, m')
-    ap.add_argument('--outlier', type=float, default=0.5, help='month-over-month outlier flag, m')
+    ap.add_argument('--tolerance', type=float, default=TOLERANCE_M, help='logger cross-check tolerance, m')
+    ap.add_argument('--outlier', type=float, default=OUTLIER_M, help='month-over-month outlier flag, m')
     ap.add_argument('--outdir', default='.')
     ap.add_argument('--hub', help='living hub CSV (readings_living.csv); if given, upsert this month into the hub')
     ap.add_argument('--metadata', help='well_metadata.csv; if given, resolve well ids via its aliases and take geometry from it (canonical basis, recovers wells the master lacks)')

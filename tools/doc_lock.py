@@ -91,7 +91,8 @@ STALENESS IS MEASURED FROM ACTIVITY, NOT FROM WHEN THE CLAIM WAS TAKEN (1.4.0)
 """
 from __future__ import annotations
 
-__version__ = "1.12.0"  # Hollingham (2026) - 2026-12-06 (T-237, J-54). The documents lock records the taking
+__version__ = "1.12.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: family_of_path() and selftests 4/5.
+# 1.12.0  # Hollingham (2026) - 2026-12-06 (T-237, J-54). The documents lock records the taking
 #   chat as "holder_chat" beside holder (USER@host). holds() compares chat as well as host in take, status/check and
 #   release: every cloud container is '?@vm', so two chats were each told "you hold it" (J-41/J-49, 2026-12-05). A
 #   record with no holder_chat is read by host as before; a cloud shell naming no chat is not the holder; a release
@@ -170,6 +171,7 @@ REPO = pathlib.Path(os.environ.get("NRG_REPO_ROOT") or HERE).resolve()
 LOCK = pathlib.Path(os.environ["NRG_DOC_LOCK_FILE"]).resolve() if os.environ.get("NRG_DOC_LOCK_FILE") \
     else REPO / "working/DOCUMENT_LOCK.json"
 sys.path.insert(0, str(HERE / "tools"))
+from doc_paths import REPORT_EDITS_REL, chapter_odt_rel  # noqa: E402
 
 
 def override_warnings() -> list[str]:
@@ -857,7 +859,7 @@ def family_of_path(rel: str) -> str | None:
     """The document family a path belongs to: its ODT, its mirror or its published PDF."""
     import doc_tier
     rel = rel.replace("\\", "/")
-    if rel.startswith("report_edits/") or rel == "docs/report/report.pdf":
+    if rel.startswith(REPORT_EDITS_REL + "/") or rel == "docs/report/report.pdf":
         name = rel.rsplit("/", 1)[-1]
         if re.fullmatch(r"report\d*\.(odt|odm|md)", name) or rel == "docs/report/report.pdf":
             return "report"
@@ -1202,13 +1204,13 @@ def _selftest() -> int:
               json.loads(out)["stale"].get("doc:report") is None, out)
 
         # 4. A path under another chat's claim is named, with its holder.
-        rc, out = _run(["doc_lock.py", "who", "report_edits/odt/report9.odt"], t3)
+        rc, out = _run(["doc_lock.py", "who", chapter_odt_rel(9)], t3)
         check("4a who names the holder", "doc:report" in out and "Quiet" in out, out)
         check("4b who shows the staleness", "STALE" in out, out)
 
         # 5. check_write: refuses doc:*, warns and permits pipeline/tools, with no private store.
         code = ("import sys,doc_lock;"
-                "a=doc_lock.check_write('report_edits/odt/report9.odt','X');"
+                f"a=doc_lock.check_write('{chapter_odt_rel(9)}','X');"
                 "b=doc_lock.check_write('tools/x.py','X');"
                 "print('DOC',a[0]);print('TOOLS',b[0]);print('WHY',a[1][:80])")
         r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
@@ -1300,7 +1302,7 @@ def _selftest() -> int:
         # the same take with the switch off is only a warning (phase 3, before T-138)
         src = (HERE / "tools/doc_lock.py").read_text(encoding="utf-8")
         (t10 / "tools").mkdir(exist_ok=True)
-        for mod in ("register_io.py", "chat_register.py", "job_queue.py", "doc_tier.py"):
+        for mod in ("register_io.py", "chat_register.py", "job_queue.py", "doc_tier.py", "doc_paths.py"):  # doc_paths: 1.12.1
             f = HERE / "tools" / mod
             if f.exists():
                 (t10 / "tools" / mod).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")

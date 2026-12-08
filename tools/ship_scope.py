@@ -57,7 +57,8 @@ Exit: 0 go, 1 refused or stopped (the reason printed), 2 usage.
 """
 from __future__ import annotations
 
-__version__ = "1.4.0"  # Hollingham (2026) — 2026-11-24 (D-339, T-145). The commit point: a changed path ships only
+__version__ = "1.4.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: DERIVED_PREFIXES.
+# 1.4.0  # Hollingham (2026) — 2026-11-24 (D-339, T-145). The commit point: a changed path ships only
 #   under a declared claim, named in `paths`, or as a derived file ship_stage judges; a dirty shared register
 #   (tools/*.csv) not named STOPS the ship and is never parked; other unexplained work is held.
 # "1.2.0"  # Hollingham (2026) — 2026-11-05. `pathspec`: the paths a ship must keep out of
@@ -81,6 +82,8 @@ import sys
 import zipfile
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # tools/: doc_paths spells report_edits once (T-16)
+from doc_paths import MIRROR_REL  # noqa: E402
 sys.path.insert(0, str(REPO / "tools"))
 HOLD = REPO / ".ship_hold"
 
@@ -187,7 +190,7 @@ def is_register(p: str) -> bool:
 
 
 # D-339: what ship_regenerate() rebuilds; ship_stage judges these after it, so the plan does not hold them
-DERIVED_PREFIXES = ("notes/ledgers/", "outputs/chat/", "chat/", "report_edits/text/")
+DERIVED_PREFIXES = ("notes/ledgers/", "outputs/chat/", "chat/", MIRROR_REL + "/")
 DERIVED_FILES = ("DECISIONS_PUBLIC.md", "docs/PDF_MANIFEST.txt", "pipeline_index.html",
                  "outputs/pipeline_manifest.json", "data/geo/site_outline.geojson")
 

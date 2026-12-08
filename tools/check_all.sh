@@ -18,7 +18,13 @@
 # mirrors regenerated before it would be stale the moment it ran.
 #
 # ============================================================================
-# VERSION 1.49.0 - 2026-11-26   the Fable gate review (Martin: "fix the whole check-all process"): cite_check
+# VERSION 1.51.0 - 2026-12-08   T-161 (Martin 2026-12-08: "1. Build it in that order"): the document net section
+#                               gates `round_reconcile.py --selftest`, the monthly round check's synthetic 03 Nov case
+#                               (R22: a check joins check_all the day it is written).
+# 1.50.0 - 2026-12-08   T-16 Step 0 (Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the document
+#                               net section gates `doc_paths.py --selftest` and `--check` - report_edits is spelled
+#                               live only in tools/doc_paths.py; this script's two ODT globs read ODT_REL from it.
+# 1.49.0 - 2026-11-26   the Fable gate review (Martin: "fix the whole check-all process"): cite_check
 #                               --index-only once (was 7 runs), task_lint once (register_lint reads its states),
 #                               task checks in parallel; selftest_gate keeps every failing selftest's output; the
 #                               summary JSON names the commits it judged; the ending lists the red sections; the
@@ -257,6 +263,8 @@
 # ============================================================================
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
+# 1.50.0 (T-16 Step 0): the report sources' path, from its one spelling in tools/doc_paths.py
+ODT_REL="$(python3 -c 'import sys; sys.path.insert(0, "tools"); from doc_paths import ODT_REL; print(ODT_REL)' 2>/dev/null)"
 
 # ── one run at a time per tree (1.43.0, T-146) ──────────────────────────────────────────────────────
 # Two chats running this over one tree at once (D-301) overwrote each other's scratch/check_all_summary.json,
@@ -368,6 +376,8 @@ def _judged():
     # 1.49.0 (the Fable review: "the verdict names no commit"): WHAT was judged, so a commit message's quoted
     # verdict has a witness - both HEADs, whether either tree was dirty, the store, the ODTs, the interpreter.
     import glob, os, subprocess
+    sys.path.insert(0, "tools")
+    from doc_paths import ODT_REL as _odt_rel   # 1.50.0 (T-16): the one spelling
     def g(*a):
         r = subprocess.run(["git", *a], capture_output=True, text=True)
         return r.stdout.strip() if r.returncode == 0 else None
@@ -377,7 +387,7 @@ def _judged():
             "private_head": g(*w, "rev-parse", "HEAD") if pw else None,
             "private_dirty": bool(g(*w, "status", "--porcelain", "-uno")) if pw else None,
             "private_store": "present" if pw else "ABSENT",
-            "odts": len(glob.glob("report_edits/odt/*.odt") + glob.glob("docs/papers/*/*.odt")),
+            "odts": len(glob.glob(f"{_odt_rel}/*.odt") + glob.glob("docs/papers/*/*.odt")),   # 1.50.0 (T-16)
             "python": sys.version.split()[0]}
 out.write_text(json.dumps({
     "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -463,7 +473,7 @@ esac
 # never rebuilds: a stale artefact there stays red, which is ship_regen_lint's (R66) signal.
 _FIXED=""
 if [ "$FIX" = "1" ]; then
-    _odts=$(ls report_edits/odt/*.odt docs/papers/*/*.odt 2>/dev/null | wc -l)
+    _odts=$(ls "$ODT_REL"/*.odt docs/papers/*/*.odt 2>/dev/null | wc -l)   # 1.50.0 (T-16): ODT_REL from doc_paths
     if [ "${_store%%|*}" = "ABSENT" ] || [ "$_odts" -eq 0 ]; then
         echo "  --fix REFUSED: it rebuilds only where the private store AND the ODTs are present (store ${_store%%|*}, ${_odts} ODTs)."
         echo "        Nothing was rewritten; the run continues as a plain check."
@@ -659,6 +669,11 @@ section "── document net (is every ODT and mirror inside the drift net?) ─
 # filename hides a document from cite_check and audit_number_drift.
 selftest_gate tools/docglob_lint.py --selftest
 python3 tools/docglob_lint.py --quiet || rc=1
+# 1.50.0 (T-16 Step 0, Martin 2026-12-08): the path the net is cast from lives in ONE place. By 2026-12-06 it was
+# spelled live in 41 tool files, so a move would have narrowed cite_check and table_ref_audit silently.
+selftest_gate tools/doc_paths.py --selftest
+python3 tools/doc_paths.py --check | grep -E "LIVE|advisory|^doc_paths" ; [ "${PIPESTATUS[0]}" -eq 0 ] || rc=1
+selftest_gate tools/round_reconcile.py --selftest   # 1.51.0 (T-161)
 echo
 
 section "── file mentions (does every CSV or JSON a document names exist?) ────"

@@ -36,7 +36,8 @@ See claude/NRG_spec_chatbot_2026-10-08.md and the decision recorded with it.
 """
 from __future__ import annotations
 
-__version__ = "1.1.2"  # Hollingham (2026) - 2026-10-09. The page settings carry issues_url (D-248:
+__version__ = "1.1.3"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: the report title test and the selftest's must_allow.
+# 1.1.2  # Hollingham (2026) - 2026-10-09. The page settings carry issues_url (D-248:
 #   anonymous feedback; replies through GitHub issues).
 # 1.1.1  # Hollingham (2026) - 2026-10-09. The page settings carry claude_url and
 #   daily_questions from tools/chat_public.json (D-247: 10 a day, then the Claude version).
@@ -69,6 +70,8 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # tools/: doc_paths spells report_edits once (T-16)
+from doc_paths import REPORT_EDITS_REL, chapter_md_rel  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "tools" / "chat_corpus_sources.csv"
@@ -297,7 +300,7 @@ def collect() -> tuple[dict, list[str]]:
             digest.update(rel.encode() + b"\0" + _fingerprint_bytes(rel, raw) + b"\0")
             kind = src["kind"]
             title = src["title"]
-            if kind == "md" and src["path"].startswith("report_edits/"):
+            if kind == "md" and src["path"].startswith(REPORT_EDITS_REL + "/"):
                 title = f"Report — {Path(rel).stem}"
             if src["path"].startswith("literature/open/"):
                 title = Path(rel).stem
@@ -442,7 +445,7 @@ def selftest() -> int:
         "docs/report/text/Paper1_extract.md",
     ]
     must_allow = [
-        "report_edits/text/report9.md", "DECISIONS_PUBLIC.md",
+        chapter_md_rel(9), "DECISIONS_PUBLIC.md",
         "docs/report/text/Newborough_Methods_Supplement.md",
         "literature/README.md", "literature/open/van_willegen_2025.md",
         "outputs/20_spatial_figures/20_report_numbers.csv",

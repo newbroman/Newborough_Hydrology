@@ -36,7 +36,8 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.0.0"  # Hollingham (2026) — 2026-09-19.
+__version__ = "1.0.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: DOCS, report_index() and verdict()'s in_report.
+# 1.0.0  # Hollingham (2026) — 2026-09-19.
 
 import argparse
 import pathlib
@@ -44,10 +45,10 @@ import re
 import sys
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # tools/: doc_paths spells report_edits once (T-16)
+from doc_paths import REPORT_EDITS_REL, chapter_md_rel  # noqa: E402
 
-DOCS = ["report_edits/text/report8.md", "report_edits/text/report9.md",
-        "report_edits/text/report10.md", "report_edits/text/report11.md",
-        "report_edits/text/report12.md",
+DOCS = [*(chapter_md_rel(n) for n in range(8, 13)),     # report8 ... report12
         "docs/report/text/Newborough_Methods_Supplement.md",
         "docs/report/text/Supplementary_Material.md",
         "docs/academic_summaries/text/academic_Summary.md",
@@ -155,7 +156,7 @@ def csv_rows(path: pathlib.Path):
 def report_index() -> dict[str, str]:
     """{'4a': caption, '5': caption, ...} in document order, from the mirrors."""
     idx = {}
-    for doc in ("report_edits/text/report9.md", "report_edits/text/report10.md"):
+    for doc in (chapter_md_rel(9), chapter_md_rel(10)):
         p = REPO / doc
         if not p.exists():
             continue
@@ -314,7 +315,7 @@ def verdict(doc: str, cited: str, ctx: str, rmap, p1map, p2map):
     """(tag, note). The CSV link decides where it can; scoping decides the rest."""
     # A report chapter citing a bare "Table N" means the report's table. There is
     # no other numbering in scope inside the report's own prose.
-    in_report = doc.startswith("report_edits/")
+    in_report = doc.startswith(REPORT_EDITS_REL + "/")
     names = [pathlib.Path(c).name for c in CSV.findall(ctx)]
     hits = []
     for nm in names:

@@ -30,7 +30,8 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.0.0"  # Hollingham (2026) — 2026-09-20.
+__version__ = "1.0.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: the chapter ODTs.
+# 1.0.0  # Hollingham (2026) — 2026-09-20.
 
 import argparse
 import pathlib
@@ -42,6 +43,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import odt_edit                                            # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # tools/: doc_paths spells report_edits once (T-16)
+from doc_paths import ODT_DIR  # noqa: E402
 MAX_ROWS = 25
 TAG = re.compile(r"<[^>]+>")
 FRAME_ONLY = re.compile(r"<text:p([^>]*)>\s*(<draw:frame.*?</draw:frame>)\s*</text:p>", re.S)
@@ -109,7 +112,7 @@ def main() -> int:
     if not (args.apply or args.check):
         ap.error("choose --check or --apply")
 
-    odts = sorted((REPO / "report_edits/odt").glob("report*.odt"))
+    odts = sorted(ODT_DIR.glob("report*.odt"))
     if args.doc:
         odts = [p for p in odts if p.stem == args.doc]
     rc = 0

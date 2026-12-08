@@ -1,10 +1,13 @@
 import os, re, json, zipfile, hashlib
+import sys as _sys  # 2026-12-08 (T-16 Step 0; Martin 2026-12-08): the ODT paths come from tools/doc_paths.py
+_sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from doc_paths import chapter_odt_rel  # noqa: E402
 from lxml import etree
 NRG=os.path.expanduser("~/mnt/NRG")
 DAT=json.load(open("/tmp/figref/figmap.json"))
 NS={'draw':'urn:oasis:names:tc:opendocument:xmlns:drawing:1.0','xlink':'http://www.w3.org/1999/xlink','text':'urn:oasis:names:tc:opendocument:xmlns:text:1.0'}
 def q(t): p,l=t.split(':'); return '{%s}%s'%(NS[p],l)
-odt="report_edits/odt/report9.odt"; key="report9.odt"
+odt=chapter_odt_rel(9); key="report9.odt"
 z=zipfile.ZipFile(os.path.join(NRG,odt))
 root=etree.fromstring(z.read('content.xml'))
 srcpath={os.path.basename(s):s for s in DAT[key]}

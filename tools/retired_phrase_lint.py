@@ -70,7 +70,8 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.0.0"  # Hollingham (2026) — 2026-09-21. First issue: gates
+__version__ = "1.0.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: find_mirrors().
+# 1.0.0  # Hollingham (2026) — 2026-09-21. First issue: gates
 #   CLAUDE.md's "Retired and corrected quantities" and the related
 #   non-negotiables (no Pye & Blott figure, no em space, no YYYY-MM-DD for
 #   monthly data) against the markdown mirror corpus.
@@ -82,6 +83,8 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # tools/: doc_paths spells report_edits once (T-16)
+from doc_paths import MIRROR_ANY  # noqa: E402
 CSV_PATH = REPO / "tools" / "retired_phrases.csv"
 
 VALID_KINDS = {"phrase", "number", "char", "date"}
@@ -92,7 +95,7 @@ ALLOW_CONTEXT_WIDTH = 60    # chars BEFORE the hit that allow_context scans
 
 
 def find_mirrors(repo: Path = REPO) -> list[Path]:
-    mirrors = (sorted(repo.glob("report_edits/text/*.md"))
+    mirrors = (sorted(repo.glob(MIRROR_ANY))
                + sorted(repo.glob("docs/**/text/*.md"))
                + [repo / "index.html", repo / "PIPELINE_README.md"])
     return [m for m in mirrors if m.exists()]

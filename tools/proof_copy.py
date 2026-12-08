@@ -78,7 +78,8 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.38.2"  # Hollingham (2026) — 2026-12-03. PaperC_SI out of BUNDLE_ORDER (D-354 retired it; no mirror). Was "1.38.1"  # Hollingham (2026) — 2026-11-23 (J-32 remainder). BUNDLE_ORDER/LABEL gain PaperC_SI (the 1.33.0 rule: every mirrored document).
+__version__ = "1.38.3"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: resolve_doc().
+# 1.38.2  # Hollingham (2026) — 2026-12-03. PaperC_SI out of BUNDLE_ORDER (D-354 retired it; no mirror). Was "1.38.1"  # Hollingham (2026) — 2026-11-23 (J-32 remainder). BUNDLE_ORDER/LABEL gain PaperC_SI (the 1.33.0 rule: every mirrored document).
 # 1.38.0  # Hollingham (2026) — 2026-11-11 (J-12, T-196; Martin 2026-11-09 on the J-10
 #   review's Q9: "move to the hq daily pass"). bundle_sha256 is now a function of WHAT THE BUNDLE IS
 #   BUILT FROM - the chapter input hashes of the chapters in it and the Bindings tabs' content - via
@@ -347,6 +348,8 @@ import sys
 from collections import defaultdict, namedtuple
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # tools/: doc_paths spells report_edits once (T-16)
+from doc_paths import MIRROR_ANY  # noqa: E402
 sys.path.insert(0, str(REPO / "tools"))
 import cite_check as cc  # noqa: E402  the authoritative value map and anchors
 import pdf_page_index as _ppi  # noqa: E402  the paragraph fingerprint the page index is keyed by
@@ -384,10 +387,10 @@ def resolve_doc(name: str) -> pathlib.Path:
     p = pathlib.Path(name)
     if p.exists():
         return p.resolve()
-    cands = [q for g in ("report_edits/text/*.md", "docs/**/text/*.md")
+    cands = [q for g in (MIRROR_ANY, "docs/**/text/*.md")
              for q in REPO.glob(g) if q.stem.lower() == name.lower()]
     if not cands:
-        cands = [q for g in ("report_edits/text/*.md", "docs/**/text/*.md")
+        cands = [q for g in (MIRROR_ANY, "docs/**/text/*.md")
                  for q in REPO.glob(g) if name.lower() in q.stem.lower()]
     if len(cands) != 1:
         sys.exit(f"cannot resolve {name!r}: {[str(c.relative_to(REPO)) for c in cands]}")

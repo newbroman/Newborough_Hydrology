@@ -1,4 +1,7 @@
 import os, re, json, zipfile, hashlib, struct
+import sys as _sys  # 2026-12-08 (T-16 Step 0; Martin 2026-12-08): the ODT paths come from tools/doc_paths.py
+_sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from doc_paths import chapter_odt_rel  # noqa: E402
 from lxml import etree
 NRG=os.path.expanduser("~/mnt/NRG")
 DAT=json.load(open("/tmp/figref/figmap.json"))
@@ -17,8 +20,8 @@ def dims(b):
     if b[:8]==b'\x89PNG\r\n\x1a\n': return struct.unpack('>II',b[16:24])
     if b[:2]==b'\xff\xd8': return jpg_dims(b)
     return None
-TARGETS={"report7.odt":"report_edits/odt/report7.odt","report8.odt":"report_edits/odt/report8.odt",
- "report10.odt":"report_edits/odt/report10.odt","report9.odt":"report_edits/odt/report9.odt",
+TARGETS={"report7.odt":chapter_odt_rel(7),"report8.odt":chapter_odt_rel(8),
+ "report10.odt":chapter_odt_rel(10),"report9.odt":chapter_odt_rel(9),
  "academic_Summary_v1_4.odt":"docs/academic_summaries/academic_Summary_v1_4.odt"}
 OVERRIDES={"report9.odt":{
   47:"outputs/07_spatial_coefficients/07_coeff_01_beta1_recharge.png",

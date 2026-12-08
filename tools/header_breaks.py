@@ -36,7 +36,8 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.0.1"  # Hollingham (2026) — 2026-09-19. 1.0.1 (2026-11-24): PARA no longer opens on a self-closing <text:p/>.
+__version__ = "1.0.2"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: the chapter ODTs.
+# 1.0.1  # Hollingham (2026) — 2026-09-19. 1.0.1 (2026-11-24): PARA no longer opens on a self-closing <text:p/>.
 
 import argparse
 import pathlib
@@ -49,6 +50,8 @@ import odt_edit                                            # noqa: E402
 
 ZWSP = "​"
 REPO = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # tools/: doc_paths spells report_edits once (T-16)
+from doc_paths import ODT_DIR  # noqa: E402
 CELL = re.compile(r"<table:table-cell\b.*?</table:table-cell>", re.S)
 PARA = re.compile(r"(<text:p\b[^>]*?(?<!/)>)(.*?)(</text:p>)", re.S)
 
@@ -97,7 +100,7 @@ def main() -> int:
     if not (args.apply or args.check):
         ap.error("choose --check or --apply")
 
-    odts = sorted((REPO / "report_edits/odt").glob("report*.odt"))
+    odts = sorted(ODT_DIR.glob("report*.odt"))
     if args.doc:
         odts = [p for p in odts if p.stem == args.doc]
     rc = 0

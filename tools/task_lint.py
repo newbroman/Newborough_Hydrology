@@ -70,7 +70,8 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.4.0"  # Hollingham (2026) — 2026-11-26 (Martin: "fix the whole check-all process"; the Fable gate
+__version__ = "1.4.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: ODT_GLOBS.
+# 1.4.0  # Hollingham (2026) — 2026-11-26 (Martin: "fix the whole check-all process"; the Fable gate
 #   review of the same day). (1) The register's `needs` column (private | odt) says what a check reads that a
 #   public clone lacks; task_lint still infers nothing from the command. A `private` check with the private store
 #   ABSENT is a FLAG and a FAIL - "The private repository should always be present, surely" (Martin, 2026-11-26) -
@@ -104,6 +105,8 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # tools/: doc_paths spells report_edits once (T-16)
+from doc_paths import ODT_GLOB  # noqa: E402
 sys.path.insert(0, str(REPO / "tools"))          # 1.2.0: doc_lock, for the store state in --json
 REGISTER = REPO / "tools/task_register.csv"
 TIMEOUT = 120
@@ -152,7 +155,7 @@ def run_check(cmd: str) -> tuple[str | None, str]:
 
 
 CITE_ENV = "NRG_CITE_INDEX_OUT"
-ODT_GLOBS = ("report_edits/odt/report*.odt", "docs/papers/*/*.odt")
+ODT_GLOBS = (ODT_GLOB, "docs/papers/*/*.odt")
 PRIVATE_FLAG = ("the private repository is absent - it should always be present (Martin, 2026-11-26); "
                 "this check reads it and cannot answer")
 

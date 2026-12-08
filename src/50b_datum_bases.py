@@ -8,7 +8,7 @@ utils/reclen_common.py.
 """
 from __future__ import annotations
 
-__version__ = "1.3.0"  # 2026-12-07 (coordinator; Martin, Paper M fit figures: "Option 1"): plot_split_model_b() draws 50_56 (the Jan-2018 split for Paper M, Model B in front, the fixed-floor forms grey) and plot_split_every_well() draws 50_57_split_every_well_<group>[_partN].png (every well, both directions, for the SM; drawn by hand for the note to Laurence until now). Additive: 50_48 and 50_49 unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3): every fit states its window; the levels come cut at RECORD_FIT_START from reclen_common.load_inputs() 1.1.0, so E6's and the split series' reverse tests score 2010-17, not 2005-17 (forward train 2010-17); the full-record bases are D-347's; the split figure's panel titles say so. Was "1.1.0"  # 2026-11-27 (D-348): the E17 cluster bases, cluster table and per-cluster verdict tests, and the per-cluster e-fold medians from cluster-level wells (site-wide counts keep every well); cluster loop over CLUSTER_LABELS, not range(1, 6). Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
+__version__ = "1.3.1"  # 2026-12-07 (coordinator; D-362, Paper M is cluster-free): 50_56 and 50_57 group the wells by land cover and named location (utils/well_sets.py: open dune, coastal forest, main forest, other pine forest), not by cluster; 50_57 files are named by set; forward is the left column (Paper M 4.2 order); lines break at missing months (_gapped). 50_49 keeps its clusters. Was "1.3.0"  # 2026-12-07 (coordinator; Martin, Paper M fit figures: "Option 1"): plot_split_model_b() draws 50_56 (the Jan-2018 split for Paper M, Model B in front, the fixed-floor forms grey) and plot_split_every_well() draws 50_57_split_every_well_<group>[_partN].png (every well, both directions, for the SM; drawn by hand for the note to Laurence until now). Additive: 50_48 and 50_49 unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3): every fit states its window; the levels come cut at RECORD_FIT_START from reclen_common.load_inputs() 1.1.0, so E6's and the split series' reverse tests score 2010-17, not 2005-17 (forward train 2010-17); the full-record bases are D-347's; the split figure's panel titles say so. Was "1.1.0"  # 2026-11-27 (D-348): the E17 cluster bases, cluster table and per-cluster verdict tests, and the per-cluster e-fold medians from cluster-level wells (site-wide counts keep every well); cluster loop over CLUSTER_LABELS, not range(1, 6). Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
 
 import argparse
 import importlib.util
@@ -43,7 +43,7 @@ from utils.paths import (                                     # noqa: E402
     OUT_50_E13_FIG, OUT_50_ELEV_DATUM_TESTS, OUT_50_ELEV_DATUM_SUMMARY, OUT_01B_REPORT_NUMBERS, OUT_50_CLUSTER_BASE_TESTS, OUT_50_CLUSTER_BASE_SUMMARY, OUT_03_WELL_OPTIMAL_DATUMS, OUT_50_CCW_QMAP, OUT_50_CCW_FILM_MAP, OUT_50_CCW_FILM_MAP_YEARS, OUT_50_E13B_CMP, OUT_50_E13B_FIG, OUT_50_E13B_RESID, OUT_50_E13B_INPUTS, INT_24_CLIMATOLOGY_TABLE, MIDAS_WEATHER_DIR, INT_WELLS_REFERENCE, INT_WELLS_EXTENDED, RANWELL_PARC_MAWR_RAIN, RANWELL_EPOCH_CANDIDATES, DATA_FOREST_BOUNDARY, OUT_20_REPORT_NUMBERS,
 )
 from utils.config import (                                    # noqa: E402
-    DRAINAGE_DATUM, HEADLINE_LAG, CLUSTER_LABELS, CLUSTER_SHORT, CLUSTER_COLOURS, LCSC_DATA_LIMIT,
+    DRAINAGE_DATUM, HEADLINE_LAG, CLUSTER_LABELS, CLUSTER_COLOURS, LCSC_DATA_LIMIT,
     MODEL_AB_SPLIT_DATE, MODEL_AB_MIN_TEST_MONTHS, PASTAS_IDENT_EFOLD_WINDOW_FRAC,
     TRANSFER_R2_TOL, TRANSFER_BIAS_TOL_M,
     RECLEN_LENGTHS_MONTHS, RECLEN_MIN_FIT_MONTHS, RECLEN_STABLE_TOL,
@@ -363,22 +363,41 @@ def _split_nse(g: pd.DataFrame) -> float:
     return float(1 - ((o - p) ** 2).sum() / ((o - o.mean()) ** 2).sum())
 
 
-_SPLIT_PANELS = (("rev", "Backward: fitted 2018–26, run back over 2010–17"),
-                 ("fwd", "Forward: fitted 2010–17, run forward over 2018–26"))
+_SPLIT_PANELS = (("fwd", "Forward: fitted 2010–17, run forward over 2018–26"),   # Paper M 4.2's order
+                 ("rev", "Backward: fitted 2018–26, run back over 2010–17"))
 _B_COLOUR = "#1f7a4d"        # Model B, as in the note to Laurence (green)
 _A_GREY = "#b5b5b5"
 
 
-def _split_group_order(series: pd.DataFrame) -> list:
-    """Groups in reading order: C1, C2, C3o, C3f, C4."""
-    order = {1: 0, 2: 1, 3: 2, 5: 3, 4: 4}
-    return sorted(series["cluster"].unique(), key=lambda c: order.get(int(c), 99))
+def _gapped(months, values):
+    """(dates, values) on a complete monthly index, NaN where a month is missing, so a line breaks across a gap
+    in the record instead of drawing a straight segment that reads as data (1.3.1)."""
+    s = pd.Series(np.asarray(values, float), index=pd.PeriodIndex(pd.Series(months).astype(str), freq="M"))
+    s = s[~s.index.duplicated()].sort_index()
+    full = s.reindex(pd.period_range(s.index.min(), s.index.max(), freq="M"))
+    return full.index.to_timestamp(), full.values
+
+
+def _split_well_sets(series: pd.DataFrame) -> list:
+    """D-362 (Paper M is cluster-free): [(label, set of wells)] by land cover and named location, from
+    utils/well_sets.py -- open dune, the coastal forest, the main forest, and any other pine-forest wells. No
+    cluster membership is read. Every well of the series falls in exactly one set."""
+    from utils.well_sets import well_sets
+    wells = pd.DataFrame({"well": sorted(series["well"].unique())})
+    sets = {k: set(v["well"]) for k, v in well_sets(wells, "well")}
+    other = sets["forest"] - sets["main_forest"] - sets["coastal_forest"]
+    out = [("Open dune", sets["open_dune"]), ("Coastal forest", sets["coastal_forest"]),
+           ("Main forest", sets["main_forest"])]
+    if other:
+        out.append(("Pine forest, other", other))
+    return [(lab, ws) for lab, ws in out if ws]
 
 
 def plot_split_model_b(series: pd.DataFrame) -> None:
     """2026-12-07 (Martin: "Option 1"): the January 2018 split for Paper M, Model B in front.
 
-    The same median-NSE well per group as 50_49, but Model B is the one coloured line and the two
+    1.3.1 (D-362, Paper M is cluster-free): the rows are the well sets of utils/well_sets.py that Paper M's
+    Section 4.2 reports -- open dune, coastal forest, main forest -- not clusters. The median-NSE well per set, as 50_49 picks per cluster, but Model B is the one coloured line and the two
     fixed-floor forms are drawn thin and grey behind it, as Paper M's Figure 3 draws them: they are
     the comparison of Section 7, not a second answer. Each panel states the well's own Model B NSE and
     the group median; one shared y scale. 50_49 is kept unchanged (Script 50a's audit trail cites it).
@@ -390,13 +409,13 @@ def plot_split_model_b(series: pd.DataFrame) -> None:
     import matplotlib.pyplot as plt
     import matplotlib.dates as mdates
     apply_house_style()
-    groups = _split_group_order(series)
-    fig, axes = plt.subplots(len(groups), 2, figsize=(7.2, 1.6 * len(groups) + 0.5), squeeze=False)
+    groups = [(lab, ws) for lab, ws in _split_well_sets(series) if lab != "Pine forest, other"]   # as §4.2 reports
+    fig, axes = plt.subplots(len(groups), 2, figsize=(7.2, 1.75 * len(groups) + 0.5), squeeze=False)
     picked, vals = {}, []
     for direction, _ in _SPLIT_PANELS:
         d = series[(series["direction"] == direction)]
-        for cid in groups:
-            dc = d[d["cluster"] == cid]
+        for cid, wset in groups:
+            dc = d[d["well"].isin(wset)]
             per = {w: _split_nse(g) for w, g in dc[dc["form"] == "B"].groupby("well")}
             if not per:
                 continue
@@ -407,7 +426,7 @@ def plot_split_model_b(series: pd.DataFrame) -> None:
             vals += [g["observed_m"].min(), g["observed_m"].max(), g["predicted_m"].min(), g["predicted_m"].max()]
     ylo, yhi = np.floor(min(vals) * 2) / 2, np.ceil(max(vals) * 2) / 2
     for col, (direction, head) in enumerate(_SPLIT_PANELS):
-        for row, cid in enumerate(groups):
+        for row, (cid, _ws) in enumerate(groups):
             ax = axes[row][col]
             if (direction, cid) not in picked:
                 ax.set_visible(False)
@@ -417,11 +436,11 @@ def plot_split_model_b(series: pd.DataFrame) -> None:
             for form, ls, lab in (("A", "--", "fixed floor at 3.7 m"), (FORM_MHW, "-.", "fixed floor at mean high water")):
                 f_ = g[g["form"] == form].drop_duplicates("month")
                 if not f_.empty:
-                    ax.plot(pd.to_datetime(f_["month"]), f_["predicted_m"].values, color=_A_GREY, lw=0.9, ls=ls,
+                    ax.plot(*_gapped(f_["month"], f_["predicted_m"]), color=_A_GREY, lw=0.9, ls=ls,
                             label=lab, zorder=1)
             b = g[g["form"] == "B"].drop_duplicates("month")
-            ax.plot(pd.to_datetime(b["month"]), b["observed_m"].values, color="black", lw=1.6, label="observed", zorder=3)
-            ax.plot(pd.to_datetime(b["month"]), b["predicted_m"].values, color=_B_COLOUR, lw=1.4,
+            ax.plot(*_gapped(b["month"], b["observed_m"]), color="black", lw=1.6, label="observed", zorder=3)
+            ax.plot(*_gapped(b["month"], b["predicted_m"]), color=_B_COLOUR, lw=1.4,
                     label="fitted-floor model (free run)", zorder=2)
             ax.axhline(0.0, color="#888888", lw=0.7, ls=":", zorder=0)
             ax.set_ylim(ylo, yhi)
@@ -430,8 +449,8 @@ def plot_split_model_b(series: pd.DataFrame) -> None:
             ax.xaxis.set_major_locator(mdates.YearLocator(2))
             ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
             ax.set_title((head + "\n" if row == 0 else "")
-                         + f"{CLUSTER_SHORT.get(int(cid), f'C{int(cid)}')}, {w}: NSE {nse_w:.2f} "
-                         f"(group median {med:.2f}, {n} wells)", fontsize=7.5, loc="left")
+                         + f"{cid}, {w}: NSE {nse_w:.2f} (median of {n} wells {med:.2f})",
+                         fontsize=7.5, loc="left")
     _h = {}
     for a in axes.ravel():
         for hh, ll in zip(*a.get_legend_handles_labels()):
@@ -445,7 +464,8 @@ def plot_split_model_b(series: pd.DataFrame) -> None:
 def plot_split_every_well(series: pd.DataFrame, per_page: int = 9) -> int:
     """2026-12-07 (Martin: "Option 1"): every well either side of January 2018, for the Supplementary Material.
 
-    One PNG per group (two when a group has more than `per_page` wells): a row per well, backward on the
+    1.3.1 (D-362): grouped by land cover and named location (utils/well_sets.py), not by cluster.
+    One PNG per set (two or more when a group has more than `per_page` wells): a row per well, backward on the
     left and forward on the right, observed in black and Model B's free run in green, each panel titled with
     its NSE. One y scale within a page. These were drawn by hand for the note to Laurence (2026-11-15) and
     were not a pipeline output; they are now, from 50_48. Returns the number of files written; stale pages
@@ -462,8 +482,8 @@ def plot_split_every_well(series: pd.DataFrame, per_page: int = 9) -> int:
         old.unlink()
     b_all = series[series["form"] == "B"]
     n_files = 0
-    for cid in _split_group_order(b_all):
-        dc = b_all[b_all["cluster"] == cid]
+    for cid, wset in _split_well_sets(b_all):
+        dc = b_all[b_all["well"].isin(wset)]
         wells = sorted(dc["well"].unique(), key=lambda w: (len(w), w))
         pages = [wells[i:i + per_page] for i in range(0, len(wells), per_page)]
         for k, page in enumerate(pages, start=1):
@@ -478,9 +498,8 @@ def plot_split_every_well(series: pd.DataFrame, per_page: int = 9) -> int:
                     if g.empty:
                         ax.set_visible(False)
                         continue
-                    t = pd.to_datetime(g["month"])
-                    ax.plot(t, g["observed_m"].values, color="black", lw=1.4, label="observed", zorder=3)
-                    ax.plot(t, g["predicted_m"].values, color=_B_COLOUR, lw=1.2,
+                    ax.plot(*_gapped(g["month"], g["observed_m"]), color="black", lw=1.4, label="observed", zorder=3)
+                    ax.plot(*_gapped(g["month"], g["predicted_m"]), color=_B_COLOUR, lw=1.2,
                             label="fitted-floor model (free run)", zorder=2)
                     ax.axhline(0.0, color="#888888", lw=0.7, ls=":", zorder=0)
                     ax.set_ylim(ylo, yhi)
@@ -491,12 +510,12 @@ def plot_split_every_well(series: pd.DataFrame, per_page: int = 9) -> int:
                                  fontsize=8, loc="left")
                 axes[row][0].set_ylabel("head (m)", fontsize=7)
             part = f" (part {k} of {len(pages)})" if len(pages) > 1 else ""
-            fig.suptitle(f"{CLUSTER_LABELS.get(int(cid), f'C{int(cid)}')}: every well either side of January 2018{part}",
+            fig.suptitle(f"{cid}: every well either side of January 2018{part}",
                          fontsize=10)
             _h = dict(zip(*reversed(axes[0][0].get_legend_handles_labels())))
             fig.legend(list(_h.values()), list(_h.keys()), loc="lower center", ncol=2, frameon=False, fontsize=8)
             fig.tight_layout(rect=(0, 0.03, 1, 0.97))
-            sfx = CLUSTER_SHORT.get(int(cid), f"C{int(cid)}") + (f"_part{k}" if len(pages) > 1 else "")
+            sfx = cid.lower().replace(", ", "_").replace(" ", "_") + (f"_part{k}" if len(pages) > 1 else "")
             render_figure(fig, OUT_50_SPLIT_EVERY_WELL.parent / f"{OUT_50_SPLIT_EVERY_WELL.name}_{sfx}.png")
             plt.close(fig)
             n_files += 1

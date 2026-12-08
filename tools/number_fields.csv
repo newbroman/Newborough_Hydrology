@@ -1296,6 +1296,7 @@ Pre_scraping_baseline_years_CEH18_pre_2015_scrape_dp1,outputs/09_scraping_interv
 Pre_scraping_baseline_years_CEH21_pre_2015_scrape_dp1,outputs/09_scraping_intervention/09_scrape_report_numbers.csv,Pre_scraping_baseline_years · CEH21 · pre_2015_scrape,1,,1,,−,,converted from citation_index (report_edits/text/report8.md),,
 Pre_scraping_baseline_years_CEH36_pre_2015_scrape_dp1,outputs/09_scraping_intervention/09_scrape_report_numbers.csv,Pre_scraping_baseline_years · CEH36 · pre_2015_scrape,1,,1,,−,,converted from citation_index (report_edits/text/report8.md),,
 Pre_scraping_baseline_years_CEH4_pre_2015_scrape_dp1,outputs/09_scraping_intervention/09_scrape_report_numbers.csv,Pre_scraping_baseline_years · CEH4 · pre_2015_scrape,1,,1,,−,,converted from citation_index (report_edits/text/report8.md),,
+QMAP_MIN_WELLS_dp0,src/utils/config.py,QMAP_MIN_WELLS,1,,0,,−,,bound by bind.csv (docs/papers/paper_M/text/PaperM.md),,
 R2_easting_only_x100_dp0,outputs/10_clearfell_baci/10c_report_numbers.csv,R2_easting_only,100,,0,,−,,bound by r9_bulk.csv (report_edits/text/report9.md),,
 RAF_VALLEY_LAT_DEG_dp2,src/utils/config.py,RAF_VALLEY_LAT_DEG,1,,2,,−,,bound by PAPER1_SI_methods_apply_bind.csv (docs/papers/paper_1/text/PAPER1_SI_methods.md),,
 RAF_VALLEY_OSGB_E_dp0,src/utils/config.py,RAF_VALLEY_OSGB_E,1,,0,,−,,bound by report8_apply_bind.csv (report_edits/text/report8.md),,

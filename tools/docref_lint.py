@@ -129,6 +129,9 @@ EXEMPT = {
     # v1_8_* series, "report_edits/text/reportN.md" means report8, 9, 10...
     "methods_supplement_master_v1_8_N.md",
     "report_edits/text/reportN.md",  # doc_paths: literal - a phrase quoted in recovered documents, not a path (T-16)
+    # T-16 Step 2 (2026-12-08): the same placeholder at the sources' new home, as notes/reference/REPORT_STRUCTURE.md
+    # now writes it ("the text mirror at docs/report/source/text/reportN.md").
+    "docs/report/source/text/reportN.md",
     # a generic pointer, not a document with that name; the project keeps
     # dated deltas in changelogs/ (T-10 ruling, 2026-09-04)
     "CHANGELOG.md",

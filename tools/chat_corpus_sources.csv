@@ -1,5 +1,5 @@
 path,kind,title,lang,note
-report_edits/text/report*.md,md,Report,en,Chapter mirrors - how the report is read
+docs/report/source/text/report*.md,md,Report,en,Chapter mirrors - how the report is read
 docs/report/text/Newborough_Methods_Supplement.md,md,Methods Supplement,en,
 docs/report/text/Supplementary_Material.md,md,Supplementary Material,en,
 docs/public_summaries/text/public_summary_EN.md,md,Public summary,en,

@@ -42,7 +42,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.1.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: ODT_GLOBS, MIRROR_GLOBS.
+__version__ = "1.1.2"  # 2026-12-08 (T-16, 2026-12-08: the report chapters now live under docs/, so the docs/** sweep also finds them - each once). Was "1.1.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: ODT_GLOBS, MIRROR_GLOBS.
 # 1.1.0  # Hollingham (2026) — 2026-11-24 (D-325, R07). The gate gets a witness: a frozen family's
 #   committed mirror against its own earlier committed state, and a prose change must have a D-number/changelog row
 #   in working/doc_tier_log.csv (check 5). Until now nothing here read a document, so a prose edit to a frozen ODT
@@ -219,8 +219,8 @@ def witness(repo: Path, log_rows: list[dict], now: str | None = None) -> tuple[l
     """(faults, steps judged, notes). One step per frozen family: the latest in which its mirror's prose moved."""
     faults, notes, judged = [], [], 0
     now = now or datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
-    for g in MIRROR_GLOBS:
-        for mp in sorted(repo.glob(g)):
+    for g in MIRROR_GLOBS[:1]:                     # (T-16, 2026-12-08: the report chapters now live under docs/, so the docs/** sweep also finds them - each once)
+        for mp in sorted({p for g2 in MIRROR_GLOBS for p in repo.glob(g2)}):
             tree = mp.read_text(encoding="utf-8", errors="replace")
             src = mirror_source(tree)
             fam = family(src) if src else None

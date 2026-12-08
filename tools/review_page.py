@@ -26,7 +26,7 @@ tools/odt_edit.py as the next version. Numbers are fields: the page says so, and
 """
 from __future__ import annotations
 
-__version__ = "1.3.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: the usage error.
+__version__ = "1.4.0"  # 2026-12-08 (Martin: "paper M review doesnt have figures within the text"): --figures-inline moves each figure and its caption, on the PAGE only, to follow the first paragraph that cites it - for a document whose ODT keeps its figures in an end section (journal layout). blocks_src and every id are unchanged, so edits still apply to the ODT as before. Was "1.3.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: the usage error.
 # 1.3.0  # 2026-11-30 (Martin: "no figures or table headings in the paper c review doc"): tables are read from the ODT with their header rows (pandoc's ODT reader drops them from the mirror); odt_tables(), table_text(). Was "1.2.0"  # Hollingham (2026) — 2026-11-26 (Martin: "change the existing editing document to include the
 #   new drafts, so I can review them in place"). --compare-to CURRENT_MIRROR: the page is built from a DRAFT mirror and
 #   every block that differs from the current one is marked - "chg": "changed" (with "was", the current text, shown
@@ -277,9 +277,52 @@ def mark_changes(blocks: list[dict], cur: list[dict]) -> tuple[list[dict], dict]
     return out, n
 
 
+_FIGCITE = re.compile(r"\bFig(?:ure)?s?\.?\s*(\d+(?:\s*(?:–|-|,|and|&)\s*\d+)*)")
+_CAPNUM = re.compile(r"^\s*Fig(?:ure)?\.?\s*(\d+)")
+
+
+def inline_figures(pub: list) -> tuple[list, int]:
+    """1.4.0: the page's block order with each (figure, caption) pair moved to follow the first
+    paragraph citing it ("Figure 3", "Figs 2 and 3", "Figures 2–4"). Uncited figures keep their place.
+    Order on the page only: ids, text and the ODT source are untouched."""
+    pairs, rest, i = {}, [], 0
+    while i < len(pub):
+        b = pub[i]
+        if b["k"] == "fig" and i + 1 < len(pub) and pub[i + 1]["k"] == "cap":
+            m = _CAPNUM.match(pub[i + 1].get("t", ""))
+            if m and int(m.group(1)) not in pairs:
+                pairs[int(m.group(1))] = [b, pub[i + 1]]
+                rest.append(("PAIR", int(m.group(1)))); i += 2; continue
+        rest.append(b); i += 1
+    first = {}
+    for j, b in enumerate(rest):
+        if isinstance(b, dict) and b["k"] in ("p", "li"):
+            for m in _FIGCITE.finditer(b.get("t", "")):
+                nums = [int(x) for x in re.findall(r"\d+", m.group(1))]
+                if len(nums) == 2 and re.search(r"[–-]", m.group(1)):
+                    nums = list(range(nums[0], nums[1] + 1))
+                for n in nums:
+                    if n in pairs and n not in first:
+                        first[n] = j
+    after = {}
+    for n, j in first.items():
+        after.setdefault(j, []).append(n)
+    out = []
+    for j, b in enumerate(rest):
+        if isinstance(b, tuple):
+            if b[1] not in first:
+                out += pairs[b[1]]
+            continue
+        out.append(b)
+        for n in sorted(after.get(j, [])):
+            out += pairs[n]
+    return out, len(first)
+
+
 def build(mirror: pathlib.Path, title: str | None = None, out_root: pathlib.Path | None = None,
           json_name: str | None = None, old_ids: pathlib.Path | None = None,
-          compare_to: pathlib.Path | None = None, version_label: str | None = None) -> dict:
+          compare_to: pathlib.Path | None = None, version_label: str | None = None,
+          figures_inline: bool = False) -> dict:
     md = mirror.read_text(encoding="utf-8")
     odt_rel, sha = source_odt(md)
     name = mirror.stem
@@ -311,6 +354,9 @@ def build(mirror: pathlib.Path, title: str | None = None, out_root: pathlib.Path
         version, short = version_label, version_label
     pub = [{k: b[k] for k in ("id", "k", "lvl", "sec", "t", "img", "w", "h", "alt", "name", "chg", "was", "was_k")
             if k in b} for b in blocks]
+    moved = 0
+    if figures_inline:
+        pub, moved = inline_figures(pub)
     jname = json_name or f"{name}.json"
     (out / jname).write_text(json.dumps({"version": version, "short": short, "sha": sha, "blocks": pub},
                                                  ensure_ascii=False), encoding="utf-8")
@@ -326,7 +372,7 @@ def build(mirror: pathlib.Path, title: str | None = None, out_root: pathlib.Path
                 .replace("__JSON__", jname).replace("__LKEY__", f"{name}_review_local"))
     (out / "index.html").write_text(html, encoding="utf-8")
     figs = [b for b in blocks if b["k"] == "fig"]
-    return dict(out=out, name=name, jname=jname, kept=kept, version=version, blocks=len(blocks), figs=len(figs),
+    return dict(out=out, name=name, jname=jname, kept=kept, moved=moved, version=version, blocks=len(blocks), figs=len(figs),
                 changes=changes,
                 figs_found=sum(1 for b in figs if "img" in b), figbytes=figbytes,
                 editable=sum(1 for b in blocks if b["k"] in ("p", "li", "cap")))
@@ -383,6 +429,9 @@ def main() -> int:
     ap.add_argument("--compare-to", help="1.2.0: the CURRENT mirror; the page marks every block the draft changes, adds "
                                          "or removes")
     ap.add_argument("--version-label", help="1.2.0: the draft's name on the page, e.g. 'v1_116 draft'")
+    ap.add_argument("--figures-inline", action="store_true",
+                    help="1.4.0: show each figure after the first paragraph citing it (for documents that keep "
+                         "figures in an end section); the ODT and the edit ids are unaffected")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -392,7 +441,8 @@ def main() -> int:
     mirror = (REPO / a.mirror).resolve() if not pathlib.Path(a.mirror).is_absolute() else pathlib.Path(a.mirror)
     r = build(mirror, a.title, json_name=a.json_name,
               old_ids=(REPO / a.keep_ids) if a.keep_ids else None,
-              compare_to=(REPO / a.compare_to) if a.compare_to else None, version_label=a.version_label)
+              compare_to=(REPO / a.compare_to) if a.compare_to else None, version_label=a.version_label,
+              figures_inline=a.figures_inline)
     out = r["out"]
     files = sorted(p for p in out.rglob("*") if p.is_file() and p.name != "index.html")
     size = sum(p.stat().st_size for p in files)

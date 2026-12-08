@@ -65,7 +65,8 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.1.0"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now
+__version__ = "1.2.0"  # 2026-12-08 (T-16 Step 2; Martin card 16:05 "1. T-16 Steps 1–4 now", chat "go ahead with T-16"): THE MOVE. REPORT_EDITS_REL is "docs/report/source"; the mirrors were git-mv'd, the ODTs moved, and the data registers rewritten in the same commit (5,929 substitutions, counted).
+# Was "1.1.0"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now
 #   (tooling only)"). REPORT_EDITS_REL is the one live spelling; ODT_REL, MIRROR_REL, ODT_ANY, chapter_*_rel()
 #   added and the four globs DERIVED from it (were spelled out); --check, the guard, and --selftest. Nothing moved.
 # 1.0.0  # Hollingham (2026) — 2026-08-27.
@@ -77,7 +78,7 @@ REPO = Path(__file__).resolve().parents[1]
 # ── the roots ────────────────────────────────────────────────────────────────
 # REPORT_EDITS_REL is THE spelling (1.1.0). A move of the report sources edits this line;
 # the relative forms, the Paths and the globs below all follow it.
-REPORT_EDITS_REL = "report_edits"
+REPORT_EDITS_REL = "docs/report/source"  # T-16 Step 2, 2026-12-08: was "report_edits"
 ODT_REL      = f"{REPORT_EDITS_REL}/odt"  # repo-relative, for globs, prefixes and declared inputs
 MIRROR_REL   = f"{REPORT_EDITS_REL}/text"
 REPORT_EDITS = REPO / REPORT_EDITS_REL    # the editable report sources

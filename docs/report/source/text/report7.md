@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of report_edits/odt/report7.odt — do not edit. source-sha256=da6e31f4081586a1 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/source/odt/report7.odt — do not edit. source-sha256=da6e31f4081586a1 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Study Site

@@ -170,7 +170,7 @@ history moved out.
   against a mirror generated on Martin's own machine: diff 0 lines). Write the
   stripped copy to the VM's `/tmp` (its home volume is full), never into the mounted folder. **A read path only** —
   never commit or edit the stripped file, and never let it near
-  `report_edits/odt/`.
+  `docs/report/source/odt/`.
   `refresh_mirrors.py` refuses below 3.0 — let it.
 
 ## 4c. The bridge: what it can do, and three ways to break it (2026-09-20)
@@ -190,7 +190,7 @@ Three traps, each of which bit on 2026-09-20:
 
 1. **A timed-out shell orphans `soffice`** — the driver dies, the process does
    not, and the next export hangs on the stale UNO listener. Before any export:
-   `pgrep -x soffice.bin` and `ls report_edits/odt/.~lock*`.
+   `pgrep -x soffice.bin` and `ls docs/report/source/odt/.~lock*`.
 2. **`pkill -f soffice` kills the shell asking** — its own command line matches.
 3. **`pgrep -f 'office.bin'` returned pids 1, 2, 3** — the VM's init, which then
    received `kill -9`. **Always `pgrep -x soffice.bin`.**

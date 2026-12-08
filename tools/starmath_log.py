@@ -51,7 +51,7 @@ Usage
 """
 from __future__ import annotations
 
-__version__ = "1.2.0"  # Hollingham (2026) — 2026-09-24. --check: the ledger on disk must equal
+__version__ = "1.2.1"  # 2026-12-08 (T-16): the docs/ sweep skips the report chapters, which now live under docs/ and are read once from doc_paths. Was "1.2.0"  # Hollingham (2026) — 2026-09-24. --check: the ledger on disk must equal
 #   the one this run would write. EQUATION_LEDGER had no --check (R22, CLAUDE.md §4d) and
 #   was found 16 lines stale, last regenerated 2026-08-27, in the documentation-layer
 #   audit; check_all now runs --check.
@@ -165,7 +165,9 @@ def source_odts() -> list[Path]:
     """Every ODT that could hold a formula: the live chapters plus the newest
     export of each published document."""
     chapters = sorted(dp.ODT_DIR.glob("report*.odt"))
-    published = latest_versions(sorted((REPO / "docs").rglob("*.odt")))
+    # 1.2.1 (T-16, 2026-12-08): the chapters live under docs/ now (docs/report/source/odt), so the docs/ sweep
+    # would count each of them a second time (87 objects read as 169). Chapters once, from doc_paths.
+    published = latest_versions(sorted(p for p in (REPO / "docs").rglob("*.odt") if dp.ODT_DIR not in p.parents))
     return chapters + published
 
 

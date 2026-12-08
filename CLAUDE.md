@@ -360,7 +360,7 @@ environment is built: the laptop, or a cloud session (D-227).
 
 **A document goes to Martin for review as a review page, by default** (Martin, 2026-11-24: the Paper 1 editing
 copy "is the clearest you have shown me for a document edit … please add this to the project as the default way to
-present docs for review"). `python3 tools/review_page.py report_edits/text/report9.md` (any document's mirror) builds it, with
+present docs for review"). `python3 tools/review_page.py docs/report/source/text/report9.md` (any document's mirror) builds it, with
 every figure pulled from the ODT and shown beside its caption; publish it as an Artifact with the `db` capability
 (the command prints the call). He edits paragraphs and captions in place, and each edit is saved to the page's
 `edits` collection; read them with ArtifactData and apply them through `odt_edit` as the next version, with the

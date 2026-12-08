@@ -32,7 +32,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.1.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: MIRROR_GLOBS.
+__version__ = "1.1.2"  # 2026-12-08 (T-16, 2026-12-08: the report chapters now live under docs/, so the docs/** sweep also finds them - each once). Was "1.1.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: MIRROR_GLOBS.
 # 1.1.0  # Hollingham (2026) — 2026-09-21. A caption is fingerprinted from its
 #   body — the mirror renders an unfilled sequence field as "Table :" while the PDF
 #   says "Table 12:", so every caption read as absent — and a block carrying display
@@ -137,7 +137,7 @@ def main() -> int:
     figs = list(csv.DictReader(FIG_MAP.open(encoding="utf8"))) if FIG_MAP.exists() else []
     tabs = list(csv.DictReader(TAB_MAP.open(encoding="utf8"))) if TAB_MAP.exists() else []
     rows, cache = [], {}
-    mirrors = sorted(p for g in MIRROR_GLOBS for p in REPO.glob(g))
+    mirrors = sorted({p for g in MIRROR_GLOBS for p in REPO.glob(g)})  # (T-16, 2026-12-08: the report chapters now live under docs/, so the docs/** sweep also finds them - each once)
     for mirror in mirrors:
         stem = mirror.stem
         if a.only and a.only.lower() not in stem.lower():

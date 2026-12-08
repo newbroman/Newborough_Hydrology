@@ -70,7 +70,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.0.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: find_mirrors().
+__version__ = "1.0.2"  # 2026-12-08 (T-16, 2026-12-08: the report chapters now live under docs/, so the docs/** sweep also finds them - each once). Was "1.0.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: find_mirrors().
 # 1.0.0  # Hollingham (2026) — 2026-09-21. First issue: gates
 #   CLAUDE.md's "Retired and corrected quantities" and the related
 #   non-negotiables (no Pye & Blott figure, no em space, no YYYY-MM-DD for
@@ -98,7 +98,7 @@ def find_mirrors(repo: Path = REPO) -> list[Path]:
     mirrors = (sorted(repo.glob(MIRROR_ANY))
                + sorted(repo.glob("docs/**/text/*.md"))
                + [repo / "index.html", repo / "PIPELINE_README.md"])
-    return [m for m in mirrors if m.exists()]
+    return [m for m in dict.fromkeys(mirrors) if m.exists()]  # (T-16, 2026-12-08: the report chapters now live under docs/, so the docs/** sweep also finds them - each once)
 
 
 def load_rows(csv_path: Path = CSV_PATH) -> tuple[list[dict], list[str]]:

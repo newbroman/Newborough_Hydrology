@@ -226,7 +226,7 @@ purpose — CLAUDE.md §4g's "long work goes on a branch" — is pushed by hand,
 
 Three gates read the ODTs themselves and report STALE on a tree that has none:
 `starmath_log` (EQUATION_LEDGER), `build_provenance_ledger` and `build_doc_ledger`
-(measured 2026-11-03: all three read `report_edits/odt/` or `docs/**/*.odt`). So a
+(measured 2026-11-03: all three read `docs/report/source/odt/` or `docs/**/*.odt`). So a
 chat session's `check_all` ends FAIL by construction. Quote it, name those three
 as the documents-only reds, and treat any OTHER red as real. The binding verdict
 comes from a session that has the documents (claude.ai/code with the secret, the
@@ -313,7 +313,7 @@ none of those tells. Measured in that session on 2026-11-07:
 | `soffice` | `/usr/bin/soffice` |
 | `rclone` | v1.75.2, remotes configured: `gdrive:` `gdrivefile:` |
 | `gh`, `git`, `uv` | present |
-| ODTs | `report_edits/odt/` populated **on disk** |
+| ODTs | `docs/report/source/odt/` populated **on disk** |
 | `venv`, `venv/.bridge` | both present |
 | a browser | **yes** — the app's own cookie-isolated browser pane |
 

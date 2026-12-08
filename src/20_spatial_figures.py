@@ -108,7 +108,7 @@ References
   Curreli et al. (2013) — eco-hydrological thresholds (config.SD15b / config.SD16)
 """
 
-__version__ = "1.74.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): every cluster legend names the groups by config.CLUSTER_SHORT (C3o, C3f; D-348), not C1-C5. No number moves. Was "1.73.0"  # 2026-12-06 (J-55, T-185/T-180; Martin q-2026-12-06-j55-borehole-b "1. B: C3 = 6.5 m (NH1/NH2), the per-cluster set above; T-180 wedge along the borehole plane"): b is C3's DRAWDOWN_B_BY_CLUSTER value (B_C3_M, 6.5 m; was the site-wide DRAWDOWN_B_M = 5.0) in lambda, D, the SLR field, the drain cones, the forest and broadleaf fields and the scrape maps; new _b_profile_rows() emits the T-180 wedge and the borehole plane (b at each group centroid, lambda and D at C3o) as labelled sensitivity rows. Was "1.72.1"  # 2026-12-04 (J-49, Martin q-2026-12-04-interception-A "1. Code is right"): comment only, the DEFECT D1 note states the reason as D-349 (3) / D-365 (2) do (interception reduces recharge through the smaller fitted β₁ of a gross-rain fit; PET unaffected), no longer "carried inside β₂·PET̄". No code changes. Was "1.72.0"  # 2026-12-03 (J-39, D-357(2); method approved by Martin 2026-12-02 "yes, approve the method at 80%"): trial_block_radius_m_keep{50,80,90}, trial_block_area_ha_keep{50,80,90} and trial_control_min_distance_m_spill10, at lambda and the K and b bounds -- the designed-trial block size from the clearfell disc model. Additive. Was "1.71.0"  # 2026-11-29 (Martin: "every number should be a field"): residual_close_band_m. Additive. Was "1.70.0"  # 2026-11-28 (D-348, review stage 2): residual_cluster_median/_mean and the Script 16 gap over each group's cluster-level wells (In_Cluster_Level). Was "1.69.0"  # 2026-11-27 (D-349 A8): the C3o Sy behind lambda, D and the drain-cone maps from the group's cluster-level wells (_c3_sy(), one helper for the seven reads; was every well whose Sy-table Cluster was 3). Was "1.68.0"  # 2026-11-27 (D-348): comments and docstrings name C3f and C3o; no code change. Was "1.67.0"  # Hollingham (2026) - 2026-11-24 (J-16 §4.5, Martin: "0.35 would seem about right"). The
+__version__ = "1.74.1"  # 2026-12-08 (D-354 sweep; Martin 2026-12-08 "approvew as drafted"): the coastal_h0 and coastal_delta0 notes in 20_report_numbers.csv name the fit window from config.COASTAL_FIT_START, not "2005-03 to 2026-02" (the values were already the 2010 fit). Note text only; no value changes. Was "1.74.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): every cluster legend names the groups by config.CLUSTER_SHORT (C3o, C3f; D-348), not C1-C5. No number moves. Was "1.73.0"  # 2026-12-06 (J-55, T-185/T-180; Martin q-2026-12-06-j55-borehole-b "1. B: C3 = 6.5 m (NH1/NH2), the per-cluster set above; T-180 wedge along the borehole plane"): b is C3's DRAWDOWN_B_BY_CLUSTER value (B_C3_M, 6.5 m; was the site-wide DRAWDOWN_B_M = 5.0) in lambda, D, the SLR field, the drain cones, the forest and broadleaf fields and the scrape maps; new _b_profile_rows() emits the T-180 wedge and the borehole plane (b at each group centroid, lambda and D at C3o) as labelled sensitivity rows. Was "1.72.1"  # 2026-12-04 (J-49, Martin q-2026-12-04-interception-A "1. Code is right"): comment only, the DEFECT D1 note states the reason as D-349 (3) / D-365 (2) do (interception reduces recharge through the smaller fitted β₁ of a gross-rain fit; PET unaffected), no longer "carried inside β₂·PET̄". No code changes. Was "1.72.0"  # 2026-12-03 (J-39, D-357(2); method approved by Martin 2026-12-02 "yes, approve the method at 80%"): trial_block_radius_m_keep{50,80,90}, trial_block_area_ha_keep{50,80,90} and trial_control_min_distance_m_spill10, at lambda and the K and b bounds -- the designed-trial block size from the clearfell disc model. Additive. Was "1.71.0"  # 2026-11-29 (Martin: "every number should be a field"): residual_close_band_m. Additive. Was "1.70.0"  # 2026-11-28 (D-348, review stage 2): residual_cluster_median/_mean and the Script 16 gap over each group's cluster-level wells (In_Cluster_Level). Was "1.69.0"  # 2026-11-27 (D-349 A8): the C3o Sy behind lambda, D and the drain-cone maps from the group's cluster-level wells (_c3_sy(), one helper for the seven reads; was every well whose Sy-table Cluster was 3). Was "1.68.0"  # 2026-11-27 (D-348): comments and docstrings name C3f and C3o; no code change. Was "1.67.0"  # Hollingham (2026) - 2026-11-24 (J-16 §4.5, Martin: "0.35 would seem about right"). The
 #   inferred CEH36 cut depth divides by CEH36's own Sy (0.366) instead of the C3 median (0.298): 0.43 -> 0.35 m. CEH36's
 #   own S_a x beta_1 is 0.89, so the C3 surplus (T-215) gives no reason to lower it. New key scrape_sy_ceh36; the C3
 #   median stays for lambda. Moves one published number (scrape_inferred_cut_depth_m).
@@ -409,7 +409,7 @@ from utils.paths import (
 )
 from utils.map_utils import (load_dem_hillshade, load_scrape_kml, add_en_axes,
                              load_site_outline)
-from utils.config import (CLUSTER_COLOURS, CLUSTER_LABELS, CLUSTER_SHORT, DRAINAGE_DATUM, FOREST_INTERCEPTION,
+from utils.config import (COASTAL_FIT_START, CLUSTER_COLOURS, CLUSTER_LABELS, CLUSTER_SHORT, DRAINAGE_DATUM, FOREST_INTERCEPTION,
                           SCRAPE_KML_FILES,
                           DRAWDOWN_H0_MM, DRAWDOWN_K_MDAY, DRAWDOWN_B_BY_CLUSTER, DRAWDOWN_QUOTE_LEVELS_MM,
                           DRAWDOWN_BOREHOLES, DRAWDOWN_B_PROFILE,
@@ -1983,14 +1983,14 @@ def plot_drawdown_propagation(wt, features, dpi=300, show_head=True):
     rpt.add("coastal_h0", float(_h0), unit="mm",
             note=f"single-event edge drawdown, {_rm:.1f} m retreat × "
                  f"(δ₀/measured retreat rate); δ₀={_d0:.2f} mm/yr "
-                 f"[Script 25 forest-free linear_capped, 2005-03 to 2026-02], "
+                 f"[Script 25 forest-free linear_capped, fitted from {COASTAL_FIT_START[:7]} (D-354)], "
                  f"rate={_rate:.4f} m/yr [{_prov}] — windows matched to 99 %, D-090")
     rpt.add("coastal_h0_per_metre", float(_pm), unit="mm/m",
             note="δ₀/measured retreat rate — head per metre of shoreline "
                  "retreat; the quantity Scripts 20 and 09f divide by")
     rpt.add("coastal_delta0", float(_d0), unit="mm/yr",
             note="live Script 25 forest-free linear_capped δ₀ (absolute); "
-                 "fitted 2005-03 to 2026-02")
+                 f"fitted from {COASTAL_FIT_START[:7]} (D-354)")
     # 1.62.0 (emit-first, report9 §3.8.1/§5.8): the coastal toe drawdown on each driver-change map,
     # horizon x δ₀ - the same product _driver_change_net() builds the coastal field from.
     rpt.add("coastal_drawdown_20yr_mm", float(MECHANISM_HORIZON_YEARS * _d0), unit="mm",

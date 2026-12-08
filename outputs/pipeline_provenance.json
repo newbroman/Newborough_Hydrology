@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T15:45:22",
+ "generated": "2026-12-08T18:14:10",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -1341,15 +1341,15 @@
     "outputs/39_ccw_hindcast/39_01_hindcast_per_well.csv": "dd31851faebed555ce34f39bc11bc276cc94028417389761f86cef64a1fcc232",
     "outputs/39_ccw_hindcast/39_02_hindcast_series.csv": "e28bc3e565d811e70b78a882af425f41e8ed59effb973da55519aafb50f30aec",
     "outputs/39_ccw_hindcast/39_03_beta1_sensitivity.csv": "8175cc25215266d502b0a087d9e344fb4f41dc679c9c072e8fe91311ecef2fb8",
-    "outputs/39_ccw_hindcast/39_04_hindcast.png": "a61e9cfbbc5635b24bab32047fb1a9f97a76db5dac6c879297800a2331f20dbf",
+    "outputs/39_ccw_hindcast/39_04_hindcast.png": "a4550d56ff5f2ba1a863cdbdaf548d136b146a4c76d7d438ad1ba379d1879398",
     "outputs/39_ccw_hindcast/39_05_full_hindcast_site.csv": "63cd1a38d229cac52a9de4867276be5b59936606bfabf6c650f94b2470213e5b",
     "outputs/39_ccw_hindcast/39_06_full_hindcast_decadal.csv": "6c6e329bff46d84f5d6417d53ca2ab79812dd85d581375aa93b0dc7b58dd87c3",
-    "outputs/39_ccw_hindcast/39_07_full_hindcast.png": "7695fd302af96d135806e3ec6c1990b3d8597c7c1ace24983f3b9f8f75caad74",
+    "outputs/39_ccw_hindcast/39_07_full_hindcast.png": "eebd922eff30e747ff59a9aca72131a764ecf7080b249770472ae66e211d9ff7",
     "outputs/39_ccw_hindcast/39_08_fit_window_scorecard.csv": "2416bb7525ccfadacba0150aaa40fad5c65d56080f2ee719e372a185bb548cc1",
     "outputs/39_ccw_hindcast/39_09_fit_windows.png": "7f31f9399938b3d1471d222e37c2780a866efe4b51b6c95a0c1d3b85e4873de6",
     "outputs/39_ccw_hindcast/39_10_three_forms_per_well.csv": "6603417eaaa98547b5e8e97f65deb75aec3ad444684cf4a79265c92a1cf0d4be",
     "outputs/39_ccw_hindcast/39_report_numbers.csv": "72edddb4d473bb13e26e055e7c2c94e41bd8070dc8cfc1e095293d17494bcc15",
-    "outputs/39_ccw_hindcast/39_results.txt": "143b7832f64f0adfe19441ed6230a8966727ff87353b07bfd0e3b8e16d53fa52"
+    "outputs/39_ccw_hindcast/39_results.txt": "19adc05da89f7b94d588f2c20fee3e10431976de0795e3fdaf2f0f3ddb038a47"
    },
    "fallbacks": [],
    "inputs": {
@@ -1359,9 +1359,9 @@
     "outputs/03_master_data.csv": "33908d267b309a458d3311e0a898c128ac8e7a631b63b87adfb2b6627437c531"
    },
    "inputs_unresolved": [],
-   "seconds": 17.5,
-   "started": "2026-12-06T03:34:59",
-   "version": "1.12.0"
+   "seconds": 22.4,
+   "started": "2026-12-08T18:13:47",
+   "version": "1.13.0"
   },
   "40_shoreline_retreat.py": {
    "emitted": {

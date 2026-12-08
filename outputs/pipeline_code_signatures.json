@@ -880,8 +880,8 @@
    }
   },
   "39_ccw_hindcast.py": {
-   "recorded": "2026-12-06T03:35:16Z",
-   "sig": "dd8140835050219e",
+   "recorded": "2026-12-08T18:14:10Z",
+   "sig": "8930b13c6700f0eb",
    "utils": {
     "utils/config.py": "a5d0af3a585e8bfe",
     "utils/console_utils.py": "d72037dc511ba6fa",

@@ -121,7 +121,7 @@ Outputs (outputs/39_ccw_hindcast/):
 
 from __future__ import annotations
 
-__version__ = "1.12.0"  # 2026-11-27 (D-349 (1)): every fit states its window - the fixed-floor fits and the "pre2018" /
+__version__ = "1.13.0"  # 2026-12-08 (D-373; Martin: "The legends on the graphs … mention model B. … Figure 5"): Figure 39_04 (Paper M Figure 5) and 39_09's bar legend name the models as Paper M does - "fitted-floor model" for Model B, "fixed-floor model at 3.7 m / at mean high water" for Model A (no longer "bound": in Paper M Model A is a compared model, D-373). Labels only; no number changes. Was "1.12.0"  # 2026-11-27 (D-349 (1)): every fit states its window - the fixed-floor fits and the "pre2018" /
 #   "whole" window refits take start=config.RECORD_FIT_START (D-347 (6): the hindcasts run from the 2010 fits), so
 #   "pre2018" is 2010-17 and "whole" 2010-26, as they already were under model_utils 1.15.0's default; no number
 #   moves. The stale "every month available" comment, the docstring and the summary text's "fitted over 2005-2026"
@@ -695,20 +695,20 @@ def plot_hindcast(series: pd.DataFrame, adm: pd.DataFrame, fig_path) -> None:
         if has_b:
             ax.fill_between(g["month"], g["predicted_b_lo_m_bg"], g["predicted_b_hi_m_bg"],
                             color="#2b6cb0", alpha=0.20, lw=0,
-                            label=r"Model B, $\beta_1$ range")
+                            label=r"fitted-floor model, $\beta_1$ range")
             ax.plot(g["month"], g["predicted_b_m_bg"], "-", lw=1.4,
-                    label="Model B", color="#2b6cb0")
+                    label="fitted-floor model", color="#2b6cb0")
         # 1.11.0 (J-26, the D-334 Note of 2026-11-20): Model A's two fixed floors, thin and grey, as the drier-climate
         # BOUND beside Model B, not as further candidate models. Already in 39_02 (predicted_m_bg, predicted_mhw_m_bg).
         if "predicted_m_bg" in g and g["predicted_m_bg"].notna().any():
             ax.plot(g["month"], g["predicted_m_bg"], "--", lw=0.8, color="#8a8a8a",
-                    label=f"bound: fixed floor at {DATUM:g} m")
+                    label=f"fixed-floor model at {DATUM:g} m")
         if "predicted_mhw_m_bg" in g and g["predicted_mhw_m_bg"].notna().any():
             ax.plot(g["month"], g["predicted_mhw_m_bg"], "-.", lw=0.8, color="#8a8a8a",   # not ":" (the pipe base)
-                    label="bound: fixed floor at mean high water")
+                    label="fixed-floor model at mean high water")
         row = adm[adm["well"] == w]
         code = row["code"].iloc[0] if len(row) else "?"
-        ax.set_title(f"{w} (CCW {code})" + ("" if has_b else " \u2014 Model B not defined here"),
+        ax.set_title(f"{w} (CCW {code})" + ("" if has_b else " \u2014 fitted-floor model not defined here"),
                      fontsize=10, loc="left")
         ax.axhline(PIPE_BASE_M, color="#777777", lw=0.8, ls=":")
         ax.set_ylabel("m below ground", fontsize=9)
@@ -722,7 +722,7 @@ def plot_hindcast(series: pd.DataFrame, adm: pd.DataFrame, fig_path) -> None:
             _h, _l = hh, ll
     fig.legend(_h, _l, loc="lower center", ncol=3, fontsize=8.5, frameon=False,
                bbox_to_anchor=(0.5, 0.0))
-    fig.suptitle("SSM hindcast against the 1989\u201396 CCW record: Model B (fitted intercept), "
+    fig.suptitle("SSM hindcast against the 1989\u201396 CCW record: the fitted-floor model, "
                  f"coefficients fitted on the\ncomparison window ({config.LCSC_DATA_LIMIT} months, "
                  f"{config.COMPARISON_WINDOW_START[:7].replace('-', '\u2011')} to {config.REFERENCE_CUTOFF_DATE[:7].replace('-', '\u2011')}) \u2014 its intercept is a MODERN-RECORD quantity "
                  "applied to a drier decade",
@@ -918,7 +918,7 @@ def plot_full_hindcast(site: pd.DataFrame, epoch: pd.DataFrame,
         bx.bar(idx - 0.19, epoch["observed_epoch_anomaly_m"], width=0.38,
                color="#1b1b1b", label="observed")
         bx.bar(idx + 0.19, epoch["hindcast_epoch_anomaly_m"], width=0.38,
-               color="#2b6cb0", label="hindcast, Model B")
+               color="#2b6cb0", label="hindcast, fitted-floor model")
         bx.set_xticks(idx)
         bx.set_xticklabels(epoch["well"], fontsize=9)
         bx.axhline(0.0, color="#777777", lw=0.8)

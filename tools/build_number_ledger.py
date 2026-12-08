@@ -16,7 +16,8 @@ WHY RETIRED
 
 WHAT THIS DOES NOW
 
-    --check   passes while VALUE_LEDGER.md carries the "Keys and collisions" section (the gate's new home);
+    --check   fails if notes/ledgers/NUMBER_LEDGER.md has come back (2.1.0: the hand file is retired too,
+              Martin's answer D 2026-12-08 - its notes held numbers no script verified); passes while VALUE_LEDGER.md carries the "Keys and collisions" section (the gate's new home);
               the collision test itself runs in build_value_ledger --check.
     (no flag) refuses: there is nothing to build.
 
@@ -29,7 +30,7 @@ import argparse
 import pathlib
 import sys
 
-__version__ = "2.0.0"  # Hollingham (2026) — 2026-12-08 (T-82): retired; its gate moved to build_value_ledger 1.4.0. Was "1.1.1" (2026-09-21).
+__version__ = "2.1.0"  # 2026-12-08 (T-82, Martin answer D): --check also fails if NUMBER_LEDGER.md comes back. Was "2.0.0"  # Hollingham (2026) — 2026-12-08 (T-82): retired; its gate moved to build_value_ledger 1.4.0. Was "1.1.1" (2026-09-21).
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
 VALUE_LEDGER = REPO / "notes" / "ledgers" / "VALUE_LEDGER.md"
@@ -43,6 +44,11 @@ def main() -> int:
     if not a.check:
         print("  number_ledger: REFUSED - retired 2026-12-08 (T-82); the collision gate is "
               "python3 tools/build_value_ledger.py --check")
+        return 1
+    old = REPO / "notes" / "ledgers" / "NUMBER_LEDGER.md"
+    if old.exists():   # 2.1.0: the hand file itself is retired (Martin, card answer D, 2026-12-08)
+        print(f"  number_ledger: FAIL - {old.relative_to(REPO)} has come back; it is retired (T-82): "
+              "volatility is derived in build_value_ledger, the lookup reads tools/number_fields.csv")
         return 1
     if not VALUE_LEDGER.exists() or HEAD not in VALUE_LEDGER.read_text(encoding="utf-8"):
         print(f"  number_ledger: FAIL - {VALUE_LEDGER.relative_to(REPO)} has no '{HEAD}' section; "

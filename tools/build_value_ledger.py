@@ -11,7 +11,7 @@ CONFIRMED drift here is exactly a CONFIRMED drift in `cite_check --index-only`.
 Sources: tools/citation_index.csv (the citations + confirmed/proposed status),
 cite_check.collect_values() (live committed values from outputs/**/report_numbers
 + registered tables), tools/symbol_register.csv (symbol + defining section),
-notes/ledgers/NUMBER_LEDGER.md (volatility), tools/section_map.csv + the mirrors
+volatility derived from the source (1.5.0), tools/section_map.csv + the mirrors
 (report reading-order).
 
 Outputs:
@@ -32,7 +32,7 @@ from __future__ import annotations
 import argparse, csv, html, pathlib, re, sys
 from collections import defaultdict
 
-__version__ = "1.4.0"  # 2026-12-08 (T-82; spec signed off 2026-10-06, Martin 2026-12-08: "T82, that's the important one"): NUMBER_LEDGER's key index and collision test are a section of this ledger. key_collisions() is build_number_ledger.py 1.1.1's collect(), moved verbatim minus the gitignored CSV nobody read; VALUE_LEDGER.md gains "Keys and collisions"; --check fails on a collision exactly as build_number_ledger --check did. Drift logic unchanged.
+__version__ = "1.5.0"  # 2026-12-08 (T-82, Martin answer D): volatility derived from the source (config.py -> constant, pipeline output -> volatile); NUMBER_LEDGER.md no longer read. Was "1.4.0"  # 2026-12-08 (T-82; spec signed off 2026-10-06, Martin 2026-12-08: "T82, that's the important one"): NUMBER_LEDGER's key index and collision test are a section of this ledger. key_collisions() is build_number_ledger.py 1.1.1's collect(), moved verbatim minus the gitignored CSV nobody read; VALUE_LEDGER.md gains "Keys and collisions"; --check fails on a collision exactly as build_number_ledger --check did. Drift logic unchanged.
 # 1.3.0  # 2026-09-24: a row is checked against its OWN source_csv before the
 #   label-only fallback, as cite_check does — "Long-term mean · P_PET_ratio" lives in two CSVs
 #   (1931-2025 and the well record) and the ledger was reading report10's 1.37 against 1.35.
@@ -42,7 +42,6 @@ sys.path.insert(0, str(REPO / "tools"))
 import cite_check as cc  # noqa: E402  reuse the authoritative value/drift logic
 
 SYMBOL_REGISTER = REPO / "tools" / "symbol_register.csv"
-NUMBER_LEDGER = REPO / "notes" / "ledgers" / "NUMBER_LEDGER.md"
 SECTION_MAP = REPO / "tools" / "section_map.csv"
 CITATION_INDEX = REPO / "tools" / "citation_index.csv"
 OUT_MD = REPO / "notes" / "ledgers" / "VALUE_LEDGER.md"
@@ -104,18 +103,14 @@ def resolve_symbol(key, context, syms):
             return {"glyph": glyph, "definition": defn or reg_meaning, "defined_in": defined}
     return None
 
-def load_volatility():
-    vol = {}
-    if NUMBER_LEDGER.is_file():
-        for line in NUMBER_LEDGER.read_text(encoding="utf-8").splitlines():
-            if line.startswith("|") and "`" in line:
-                cells = [c.strip() for c in line.strip("|").split("|")]
-                m = re.search(r"`([^`]+)`", cells[0]) if cells else None
-                if m:
-                    for c in cells:
-                        if c.lower() in ("constant","stable","volatile","moving"):
-                            vol[m.group(1)] = c.lower(); break
-    return vol
+def load_volatility(source_by_key):
+    """1.5.0 (T-82): DERIVED, not read. A number whose source is src/utils/config.py is a constant
+    (it moves only when someone edits config); one whose source is a pipeline output is volatile (a
+    rerun can move it). This replaces the hand-written NUMBER_LEDGER.md column, retired 2026-12-08 on
+    Martin's answer D ("retire it completely; derive volatility") - a column nothing could verify.
+    Before this the column was empty: the reader's backtick pattern matched no NUMBER_LEDGER row."""
+    return {k: ("constant" if src.endswith("config.py") else "volatile")
+            for k, src in source_by_key.items()}
 
 def load_section_map():
     smap = defaultdict(list)
@@ -269,7 +264,7 @@ def build():
         by_source[(source, label)] = v
     docs = cc.load_documents()
     fp = cc.load_false_positives()
-    syms, vol, smap = load_symbols(), load_volatility(), load_section_map()
+    syms, vol, smap = load_symbols(), load_volatility(source_by_key), load_section_map()
     _load_symbol_defs(syms)
 
     qu = defaultdict(lambda: {"src": "", "committed": None, "sym": None, "occ": []})

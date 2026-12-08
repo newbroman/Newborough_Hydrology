@@ -45,7 +45,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from doc_globs import DOC_GLOBS
 
-__version__ = "2.0.1"  # Hollingham (2026) — 2026-09-03. Excludes HISTORY_DOCS
+__version__ = "2.0.2"  # 2026-12-08 (T-82): NUMBER_LEDGER.md leaves HISTORY_DOCS (retired). Was "2.0.1"  # Hollingham (2026) — 2026-09-03. Excludes HISTORY_DOCS
 #   (decision log, public decisions, ledgers) which quote superseded/example
 #   locators. v2.0.0 keyed on script identity;
 #   excludes the supplement's 27-chapter walk. (v1 keyed on numerator alone and
@@ -60,7 +60,7 @@ WALK_DENOMINATOR = 27  # the supplement's analytical-chapter walk; never a step 
 # log describes drift like Script 27 "step 44"; the ledgers record past states).
 # cite_check excludes the same set from its spread/citation checks — this is the
 # same idea, not a coincidence. DECISIONS_PUBLIC.md is built from the decision log.
-HISTORY_DOCS = {"DECISION_LOG.md", "DECISIONS_PUBLIC.md", "NUMBER_LEDGER.md",
+HISTORY_DOCS = {"DECISION_LOG.md", "DECISIONS_PUBLIC.md",  # NUMBER_LEDGER.md retired 2026-12-08 (T-82)
                 "SCRIPT_LEDGER.md", "FIGURE_LEDGER.md", "TABLE_LEDGER.md",
                 "DOC_LEDGER.md", "PARTITION_HISTORY.md"}
 

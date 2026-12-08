@@ -250,6 +250,16 @@ RETIRED = {
         "Citations before that date name the register as it then was.",
     'notes/ledgers/VALUE_REGISTER.md':
         "the same file by its path - retired by T-82 (2026-12-08); see VALUE_REGISTER.md above.",
+    # 2026-12-08, T-82 (Martin's card answer D: "retire it completely; derive volatility; proof page reads
+    # the field register").
+    'NUMBER_LEDGER.md':
+        "retired 2026-12-08 (T-82): a hand-written index whose notes held numbers no script verified. Its "
+        "collision gate is build_value_ledger --check, volatility is derived there, and proof_copy's lookup "
+        "reads tools/number_fields.csv. Citations before that date name the ledger as it then was.",
+    'notes/ledgers/NUMBER_LEDGER.md':
+        "the same file by its path - retired by T-82 (2026-12-08); see NUMBER_LEDGER.md above.",
+    'ledgers/NUMBER_LEDGER.md':
+        "the same file by a shorter path (DECISION_LOG.md, a dated record) - retired by T-82; see above.",
 }
 
 KNOWN_DANGLING = {

@@ -313,3 +313,7 @@ outputs/14_climate_projections/14b_year_of_crossing_results.md
 # 2026-11-29 (Script 26d 1.9.0): the Welsh Government LiDAR mosaic, a third-party input, lives in the private
 # repository (CLAUDE.md section 4g); tools/build_wide_dem.py rebuilds it and lidar_wg_2020_22_tiles.csv lists its tiles.
 data/geo/lidar_wg_2020_22_10m.tif
+
+# --- Private input (T-63): Curreli's 2010 NVC class per permanent quadrat, released by Laurence Jones for the
+#     Script 26 community pass (Martin 2026-12-08); tracked by the PRIVATE repository, like data/Ecohydrology_dataset.xlsx
+data/curreli_2010_nvc_quadrats.txt

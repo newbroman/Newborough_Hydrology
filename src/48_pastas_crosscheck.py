@@ -61,7 +61,7 @@ USAGE
   python3 src/48_pastas_crosscheck.py --no-fig
 """
 from __future__ import annotations
-__version__ = "1.13.0"  # 2026-12-03 (J-40, D-362; Martin: "Have paper M cluster free"): wellset_summary() - per-well medians (Model B coefficients, drainage share, mean-reversion times, split-sample NSE, beta_3 identified count) over all wells, land cover and the two named forest sets of utils/well_sets.py; 48_06_wellset_summary.csv and wellset_* report numbers, Paper M's Tables 1/4 and its main- and coastal-forest numbers. Additive: no existing key moves. Was "1.12.0"  # 2026-11-27 (D-349 (1), A3; D-348): every fit states its window. The full_record basis is
+__version__ = "1.14.0"  # 2026-12-08 (D-373; Martin: Paper M compares "the Pastor's SSM model B ... the old model A, or the TLM, and how good their forecasting abilities are"): the split-sample test scores the TLM too - form T, Model B with beta_3 held at 0 (fit_ssm fixed_beta_3=0, as Script 08 defines the TLM), free-run with its alpha as drift; columns nse_{fwd,rev}_T; the well-set summary (48_wellset_summary) adds the A and T split medians and the T negative counts, with wellset_* keys. Additive: no A, B or M value moves. Was "1.13.0"  # 2026-12-03 (J-40, D-362; Martin: "Have paper M cluster free"): wellset_summary() - per-well medians (Model B coefficients, drainage share, mean-reversion times, split-sample NSE, beta_3 identified count) over all wells, land cover and the two named forest sets of utils/well_sets.py; 48_06_wellset_summary.csv and wellset_* report numbers, Paper M's Tables 1/4 and its main- and coastal-forest numbers. Additive: no existing key moves. Was "1.12.0"  # 2026-11-27 (D-349 (1), A3; D-348): every fit states its window. The full_record basis is
 #   D-347's record: Pastas is solved from tmin = RECORD_FIT_START and Model B refitted with start=RECORD_FIT_START, so
 #   the two codes see the same 2010-26 months, and fit_start says so. The A/B/M diagnostics, the lag-1 memory statistic
 #   and the split tests run on the record cut at RECORD_FIT_START: forward trains 2010-17, the reverse test scores
@@ -490,9 +490,13 @@ def _free_run_nse(h: pd.Series, cl: pd.DataFrame, fit: dict, intercept: bool,
     if clim[["P_m", "PET"]].iloc[1:].isna().any().any():
         return np.nan, 0
     b1, b2, b3 = fit["beta_1_recharge"], fit["beta_2_atmospheric_draw"], fit["beta_3_drainage"]
-    datum = datum - (fit["alpha"] / b3 if intercept else 0.0)   # Model B = Model A at its fitted base
+    alpha = 0.0
+    if intercept and b3 == 0:      # 1.14.0 (D-373): the TLM - Model B with beta_3 held at 0; alpha is its drift
+        alpha = float(fit["alpha"])
+    else:
+        datum = datum - (fit["alpha"] / b3 if intercept else 0.0)   # Model B = Model A at its fitted base
     sim = pd.Series(simulate_ssm(float(h.iloc[0]), clim["P_m"].values[1:], clim["PET"].values[1:],
-                                 b1, b2, b3, drainage_datum=datum), index=months[1:])
+                                 b1, b2, b3, drainage_datum=datum, alpha=alpha), index=months[1:])
     obs = h.iloc[1:]
     s_ = sim.reindex(obs.index)
     ok = s_.notna()
@@ -620,13 +624,16 @@ def model_ab_diagnostics(lev: pd.DataFrame, lev_cols: dict, cl: pd.DataFrame,
         # split-sample, both directions
         for d_, tr, te in (("fwd", h[h.index < split], h[h.index >= split]),
                            ("rev", h[h.index >= split], h[h.index < split])):
+            # 1.14.0 (D-373): T is the TLM - Model B with beta_3 held at 0 (as Script 08 defines it), fitted on the
+            # same rows by the same fitter, so Paper M can score all three candidates on the split
             for tag, icpt, datum in (("A", False, DRAINAGE_DATUM), ("B", True, DRAINAGE_DATUM),
-                                     ("M", False, dM)):
+                                     ("M", False, dM), ("T", True, DRAINAGE_DATUM)):
                 if not np.isfinite(datum):
                     row[f"nse_{d_}_{tag}"] = np.nan
                     continue
                 try:
                     ft = fit_ssm(h_series=tr, climate=cl, intercept=icpt, drainage_datum=datum,
+                                 fixed_beta_3=(0.0 if tag == "T" else None),
                                  start=None)   # 1.12.0 (D-349 (1)): the side is laid out above, on the cut record
                 except Exception:
                     ft = None
@@ -720,6 +727,9 @@ def wellset_summary(ab: pd.DataFrame, master: pd.DataFrame) -> pd.DataFrame:
             drainage_share_B=g["drainage_share_B"].median(),
             efold_B_months=g["efold_B_months"].median(), efold_obs_months=g["efold_obs_months"].median(),
             nse_fwd_B=g["nse_fwd_B"].median(), nse_rev_B=g["nse_rev_B"].median(),
+            nse_fwd_A=g["nse_fwd_A"].median(), nse_rev_A=g["nse_rev_A"].median(),     # 1.14.0 (D-373)
+            nse_fwd_T=g["nse_fwd_T"].median(), nse_rev_T=g["nse_rev_T"].median(),     # 1.14.0 (D-373)
+            n_neg_fwd_T=int((g["nse_fwd_T"] < 0).sum()), n_neg_rev_T=int((g["nse_rev_T"] < 0).sum()),
             nse_fwd_B_min=g["nse_fwd_B"].min(), nse_fwd_B_max=g["nse_fwd_B"].max(),
             nse_rev_B_min=g["nse_rev_B"].min(), nse_rev_B_max=g["nse_rev_B"].max(),
             wells=" ".join(sorted(g["well"]))))
@@ -810,6 +820,16 @@ def main(no_fig: bool = False) -> int:
             if len(both):
                 rr.add(f"modelab_nse_{d_}_share_B_better_{gname}", float((both.iloc[:, 1] > both.iloc[:, 0]).mean()),
                        unit="fraction", note=f"share of wells where Model B's out-of-sample NSE beats Model A's ({d_}, {gname}, n = {len(both)})")
+    # 1.14.0 (D-373): form T, the TLM, over every well where it ran (all reference wells; Paper M is cluster-free)
+    for d_ in ("fwd", "rev"):
+        v, n_ = _med(f"nse_{d_}_T", ab)
+        rr.add(f"modelab_nse_{d_}_T_median_all", v, unit="",
+               note=f"median out-of-sample NSE, the TLM (Model B with beta_3 = 0), "
+                    + ("fitted before" if d_ == "fwd" else "fitted from")
+                    + f" {MODEL_AB_SPLIT_DATE}, free-run over the other side; n = {n_} wells (all); D-373")
+        t = pd.to_numeric(ab[f"nse_{d_}_T"], errors="coerce").dropna()
+        rr.add(f"modelab_nse_{d_}_T_n_negative_all", int((t < 0).sum()), unit="wells",
+               note=f"wells whose TLM out-of-sample NSE is negative ({d_}), of {len(t)}; D-373")
     # form M (1.5.0): Model A at each well's depth to MHW, paired against Model A at DRAINAGE_DATUM
     for gname, g in groups:
         for d_ in ("fwd", "rev"):
@@ -948,6 +968,12 @@ def main(no_fig: bool = False) -> int:
     for r in ws_sum.itertuples():                           # 1.13.0 (D-362): Paper M's groupings, no cluster
         for col, unit, what in (("n", "count", "wells"), ("nse_fwd_B", "", "split-sample NSE, fitted before 2018"),
                                 ("nse_rev_B", "", "split-sample NSE, fitted from 2018"),
+                                ("nse_fwd_A", "", "Model A split-sample NSE, fitted before 2018"),
+                                ("nse_rev_A", "", "Model A split-sample NSE, fitted from 2018"),
+                                ("nse_fwd_T", "", "TLM split-sample NSE, fitted before 2018 (D-373)"),
+                                ("nse_rev_T", "", "TLM split-sample NSE, fitted from 2018 (D-373)"),
+                                ("n_neg_fwd_T", "count", "wells with negative TLM split-sample NSE, fitted before 2018"),
+                                ("n_neg_rev_T", "count", "wells with negative TLM split-sample NSE, fitted from 2018"),
                                 ("efold_B_months", "months", "Model B mean-reversion time"),
                                 ("efold_obs_months", "months", "model-free mean-reversion time"),
                                 ("drainage_share_B", "", "Model B drainage share of the loss"),

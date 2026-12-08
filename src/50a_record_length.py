@@ -8,7 +8,7 @@ utils/reclen_common.py.
 """
 from __future__ import annotations
 
-__version__ = "1.3.0"  # 2026-12-03 (J-40, D-362): the stable-length report numbers also over land cover and the two named forest sets (utils/well_sets.py), reclen_stable_*_{open_dune,forest,main_forest,coastal_forest}, for Paper M's Table 4 without clusters. Additive. Was "1.2.0"  # 2026-11-27 (D-349 (1), A2): the record-length layout lies on D-347's window - load_inputs() cuts the levels and record_dry_bounds() the dry months at RECORD_FIT_START, so the forecast/hindcast sides, the stability blocks and the CCW start placement are laid out on 2010 onward (forecast lengths above the 96 months of 2010-17 no longer fit, so they are absent, not equal to the full fit); fit_start/fit_end come from the fit; every fit states its window. Was "1.1.0"  # 2026-11-27 (D-348): the per-cluster summary groups over cluster-level wells (boundary and set-aside out); the all-wells group unchanged. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
+__version__ = "1.4.0"  # 2026-12-08 (D-373): the TLM (form T, Model B with beta_3 held at 0; reclen_common 1.2.0) is scored on the forecast and within-record hindcast experiments at every length, with reclen_nse_{fwd,rev}_T_* keys; no stability rows (no beta_3). Additive: A, B and M unchanged. Was "1.3.0"  # 2026-12-03 (J-40, D-362): the stable-length report numbers also over land cover and the two named forest sets (utils/well_sets.py), reclen_stable_*_{open_dune,forest,main_forest,coastal_forest}, for Paper M's Table 4 without clusters. Additive. Was "1.2.0"  # 2026-11-27 (D-349 (1), A2): the record-length layout lies on D-347's window - load_inputs() cuts the levels and record_dry_bounds() the dry months at RECORD_FIT_START, so the forecast/hindcast sides, the stability blocks and the CCW start placement are laid out on 2010 onward (forecast lengths above the 96 months of 2010-17 no longer fit, so they are absent, not equal to the full fit); fit_start/fit_end come from the fit; every fit states its window. Was "1.1.0"  # 2026-11-27 (D-348): the per-cluster summary groups over cluster-level wells (boundary and set-aside out); the all-wells group unchanged. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Script 50 (50_record_length.py) as it was at 1.30.0, carried over whole by J-15: its docstring, then its
@@ -444,6 +444,7 @@ from utils.reclen_common import (   # noqa: E402  (the suite's shared helpers, J
     _censored_well_fit, _dkey, _e16_grounds, _e16_mhw, _model_a_store,
     _nse, beta3_bound_report, describe, fit_frame, free_run,
     load_inputs, mhw_depths, run_datum, record_dry_bounds,
+    FORM_TLM,                            # 1.4.0 (D-373)
 )
 
 
@@ -464,6 +465,7 @@ def well_experiments(well: str, cluster: int, h: pd.Series, cl: pd.DataFrame, mh
     forms = [(form, icpt, DRAINAGE_DATUM) for form, icpt in FORMS]
     if mhw_datum is not None and np.isfinite(mhw_datum):
         forms.append((FORM_MHW, False, float(mhw_datum)))
+    forms.append((FORM_TLM, True, DRAINAGE_DATUM))      # 1.4.0 (D-373): the TLM, forecast tests only
     rows = []
     base = {"well": well, "cluster": cluster}
     for form, icpt, D in forms:
@@ -481,11 +483,13 @@ def well_experiments(well: str, cluster: int, h: pd.Series, cl: pd.DataFrame, mh
                         fr = fr_all[fr_all.index < split + pd.DateOffset(months=int(L))]
                     if not len(fr) or (fr.index[-1].to_period("M") - fr.index[0].to_period("M")).n + 1 < int(L) - 1:
                         continue   # the side does not span L calendar months
-                f = fit_frame(fr, icpt)
+                f = fit_frame(fr, icpt, fixed_beta_3=(0.0 if form == FORM_TLM else None))
                 row = dict(base, form=form, experiment=exp, length=L, placement="adjacent")
                 row.update(describe(f, icpt, fr))
                 row.update(free_run(te[exp], cl, f, icpt, base=D))     # base explicit: the default binds 3.7 m
                 rows.append(row)
+        if form == FORM_TLM:
+            continue     # 1.4.0 (D-373): the TLM has no beta_3 whose stability could be measured
         for L in LENGTHS:
             if L == FULL:
                 frames = [("all", full)]
@@ -721,12 +725,12 @@ def report_numbers(df, dev, stab, ccw, summ, checks) -> ReportNumbers:
     gnames = ["all"] + [f"C{c}" for c in sorted(int(x) for x in df["cluster"].unique() if int(x) > 0)]
     for exp, tag in (("forecast", "fwd"), ("hindcast_within", "rev")):
         for g in gnames:
-            for form, _ in REPORT_FORMS:          # 1.25.0: and the MHW form, M
+            for form, _ in REPORT_FORMS + ((FORM_TLM, True),):   # 1.25.0: and the MHW form, M; 1.4.0 (D-373): the TLM
                 for L in LENGTHS:
                     v, n = get(exp, g, form, L, "nse")
                     if n:
                         rr.add(f"reclen_nse_{tag}_{form}_median_L{L}_{g}", v, unit="",
-                               note=f"median free-run NSE, Model {form}, fitted on {L} months "
+                               note=f"median free-run NSE, {'the TLM' if form == FORM_TLM else 'Model ' + form}, fitted on {L} months "
                                     + ("before" if tag == "fwd" else "from")
                                     + f" {MODEL_AB_SPLIT_DATE}; n = {n} wells ({g})")
     for g in gnames:

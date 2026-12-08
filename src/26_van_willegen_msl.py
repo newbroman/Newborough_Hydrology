@@ -105,7 +105,7 @@ Version 2, Table 2 — SD15b/SD16 mean spring levels, drawn on the MSL5 figures
 
 from __future__ import annotations
 
-__version__ = "1.40.0"  # 2026-12-08 (T-63; Martin 2026-12-08: "add the Curreli regression test"): Pass 7e also rebuilds Curreli's route to the four-year values - the four-year mean regressed on hydrological year 2011 (her "2010") at the matched piezometers that have both, the line used where only 2011 exists - and tests it against Table 4 the same way (method column; community_ref_reg_* keys). Reported beside the measured test; the spring-row gate stays on the measured test. Additive. Was "1.39.0"  # 2026-12-08 (T-63, Note S12; Martin 2026-12-08: "Laurence has released it: build the Script 26 pass for 2010 now (the input goes into the private data folder like Ecohydrology_dataset.xlsx)"): Pass 7e, community_reference_values() - per NVC community the four-year mean annual minimum and maximum over hydrological years 2007-2010 at Curreli's 2010-classified quadrats (each quadrat its piezometer less its Pass 7b datum offset), set against Curreli et al. (2013) Table 4 (utils/curreli_table4.py); the annual and five-year mean spring level per community for each assignment whose reproduction passes (S12.5). Writes 26_community_reference_values.csv and community_ref_* keys. The per-quadrat classes are a private input (data/curreli_2010_nvc_quadrats.txt); the pass skips without them. Additive: no existing output moves. Was "1.38.0"  # 2026-11-27 (D-349 (1), (8)): the extended-tier fits state D-347's window (start=RECORD_FIT_START, the cut fit_ssm made silently before); the EWI open-dune scope leaves out the edge wells (cluster_series.is_edge) in place of LANDCOVER_SET_ASIDE_WELLS. Was "1.37.0"  # 2026-11-27 (D-348): cluster MSL5, MAX5 and rolling-minimum trajectories, the MSL5-MIN5 cluster pairs and the metric-diagnostic rollup from cluster-level wells (boundary and set-aside reference wells out); EWI open-dune scope by FOREST_CIDS with WMC3 set aside; Method B labels from CLUSTER_LABELS. Was "1.36.1"  # Hollingham (2026) — 2026-11-26 (D-347): C3's label is "C3 (Western Dune)".
+__version__ = "1.41.0"  # 2026-12-08 (T-63; Martin 2026-12-08, card: "1. Release the spring rows on the regression test, listing SD14c and SD14d as outside 2 SE"): the spring rows (msl_annual, msl5) are released for the per-quadrat assignments (top, agree; SPRING_RELEASE_ON_REGRESSION) on the regression reproduction, each row carrying released_on and repro_status (within 2 SE / outside 2 SE / not in Table 4); the group assignment stays withheld. Was "1.40.0"  # 2026-12-08 (T-63; Martin 2026-12-08: "add the Curreli regression test"): Pass 7e also rebuilds Curreli's route to the four-year values - the four-year mean regressed on hydrological year 2011 (her "2010") at the matched piezometers that have both, the line used where only 2011 exists - and tests it against Table 4 the same way (method column; community_ref_reg_* keys). Reported beside the measured test; the spring-row gate stays on the measured test. Additive. Was "1.39.0"  # 2026-12-08 (T-63, Note S12; Martin 2026-12-08: "Laurence has released it: build the Script 26 pass for 2010 now (the input goes into the private data folder like Ecohydrology_dataset.xlsx)"): Pass 7e, community_reference_values() - per NVC community the four-year mean annual minimum and maximum over hydrological years 2007-2010 at Curreli's 2010-classified quadrats (each quadrat its piezometer less its Pass 7b datum offset), set against Curreli et al. (2013) Table 4 (utils/curreli_table4.py); the annual and five-year mean spring level per community for each assignment whose reproduction passes (S12.5). Writes 26_community_reference_values.csv and community_ref_* keys. The per-quadrat classes are a private input (data/curreli_2010_nvc_quadrats.txt); the pass skips without them. Additive: no existing output moves. Was "1.38.0"  # 2026-11-27 (D-349 (1), (8)): the extended-tier fits state D-347's window (start=RECORD_FIT_START, the cut fit_ssm made silently before); the EWI open-dune scope leaves out the edge wells (cluster_series.is_edge) in place of LANDCOVER_SET_ASIDE_WELLS. Was "1.37.0"  # 2026-11-27 (D-348): cluster MSL5, MAX5 and rolling-minimum trajectories, the MSL5-MIN5 cluster pairs and the metric-diagnostic rollup from cluster-level wells (boundary and set-aside reference wells out); EWI open-dune scope by FOREST_CIDS with WMC3 set aside; Method B labels from CLUSTER_LABELS. Was "1.36.1"  # Hollingham (2026) — 2026-11-26 (D-347): C3's label is "C3 (Western Dune)".
 # 1.36.0  # Hollingham (2026) - 2026-11-13 (J-9 phase 3, first step; Martin 2026-11-13 "Yes to both
 #   questions"). The full EWI standard error (EWI_se_m_full, ewi_se_mm_full) carries the alpha-beta_3 covariance,
 #   cov = corr_alpha_beta_3 * se_alpha * se_beta_3 (reference wells: Script 03 1.32.0's corr_alpha_beta_3; extended wells:
@@ -2043,6 +2043,12 @@ def _norm_quadrat(ident: str):
     return f"{m.group(1).upper()}-{m.group(2)}" if m else None
 
 
+# T-63's spring-row gate (Martin 2026-12-08, "1. Release the spring rows on the regression test, listing SD14c and
+# SD14d as outside 2 SE"): the assignments released on the regression reproduction - the per-quadrat ones, which
+# scored 8 of 10 there. Held here, not in curreli_table4.py, because it is this script's rule (one consumer).
+SPRING_RELEASE_ON_REGRESSION = ("top", "agree")
+
+
 def community_reference_values(repro_df: pd.DataFrame, annual: pd.DataFrame, per_well: pd.DataFrame):
     """T-63 (Note S12): per NVC community, the mean, standard errors, range and counts of the four-year mean annual
     minimum and maximum (the reproduction rows, against Curreli et al. 2013 Table 4) and of the annual and five-year
@@ -2120,7 +2126,7 @@ def community_reference_values(repro_df: pd.DataFrame, annual: pd.DataFrame, per
     assign = {"top": q.assign(community=q["top"]),
               "agree": q[q["top"] == q["grp"]].assign(community=lambda d: d["top"]),
               "top_group": q.assign(community=q["top"].map(ct4.group_of))}
-    rows, verdict = [], {}
+    rows, verdict, reg_outside = [], {}, {}
     if len(piezo_reg) == 2:                            # the regression test: rows and verdicts only, no spring rows
         for name, d in assign.items():
             ref = ct4.TABLE4_CORE_TRANS if name == "top_group" else ct4.TABLE4_CORE
@@ -2142,7 +2148,10 @@ def community_reference_values(repro_df: pd.DataFrame, annual: pd.DataFrame, per
                         if row["n_quadrats"] >= 2:
                             n_cmp += 1
                             n_ok += int(within)
+                            if not within:
+                                reg_outside.setdefault(name, set()).add(comm)
                     rows.append(row)
+            reg_outside.setdefault(name, set())
             nums[f"community_ref_reg_repro_{name}_n_compared"] = n_cmp
             nums[f"community_ref_reg_repro_{name}_n_within"] = n_ok
             nums[f"community_ref_reg_repro_{name}_passed"] = int(bool(n_cmp and n_ok == n_cmp))
@@ -2172,8 +2181,17 @@ def community_reference_values(repro_df: pd.DataFrame, annual: pd.DataFrame, per
         nums[f"community_ref_repro_{name}_n_compared"] = n_cmp
         nums[f"community_ref_repro_{name}_n_within"] = n_ok
         nums[f"community_ref_repro_{name}_passed"] = int(passed)
-        if not passed:
+        # The gate (Martin 2026-12-08, card question-2026-12-08-T63-gate: "1. Release the spring rows on the
+        # regression test, listing SD14c and SD14d as outside 2 SE"): the spring rows are released for the
+        # per-quadrat assignments on the regression reproduction, each community the regression places outside 2 of
+        # Curreli's SE flagged on its rows; the group assignment (3 of 6 on that run) stays withheld.
+        on_reg = name in SPRING_RELEASE_ON_REGRESSION and name in reg_outside
+        nums[f"community_ref_spring_released_{name}"] = int(passed or on_reg)
+        if not (passed or on_reg):
             continue                                   # S12.5: the spring rows are withheld
+        outside = reg_outside.get(name, set()) if not passed else set()
+        nums[f"community_ref_spring_n_flagged_{name}"] = len(outside)
+        n_before = len(rows)
         for comm, g in d.groupby("community"):
             for yr in sorted(spring.index.get_level_values(1).unique()):
                 k = [(w, yr) for w in g["well"] if (w, yr) in spring.index]
@@ -2192,6 +2210,10 @@ def community_reference_values(repro_df: pd.DataFrame, annual: pd.DataFrame, per
                                      "v": msl5.loc[list(zip(gg["well"], [yr] * len(gg)))].values
                                           - gg["datum_offset_m"].values})
                 rows.append(dict(assignment=name, method="measured", community=comm, metric="msl5", period=str(int(yr)), **_stats(vals)))
+        for r in rows[n_before:]:
+            r["released_on"] = "measured" if passed else "regression"
+            r["repro_status"] = ("outside 2 SE" if r["community"] in outside
+                                 else "within 2 SE" if r["community"] in ref else "not in Table 4")
     return pd.DataFrame(rows), nums
 
 

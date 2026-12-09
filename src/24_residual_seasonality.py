@@ -53,7 +53,7 @@ C3 split threshold: 1000 m from ridge (forest-adjacent vs warren-interior)
 ====================================================================================
 """
 
-__version__ = "1.7.0"  # 2026-11-27 (D-349 (1)): the residual fit states its window, start=RECORD_FIT_START (D-347; the value the 1.15.0 default gave). Was "1.6.0"  # 2026-11-27 (D-348): per-cluster seasonal statistics, the summer-minus-winter tests, the amplitude keys, the C3o split and the panels' bold cluster means from cluster-level wells; per-well table and figures keep every well. Was "1.5.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
+__version__ = "1.8.0"  # 2026-12-09 (T-49, emit-first; Martin 2026-12-08 "starts T16 and T49"): residual_sunshine_corr_cluster_mean, per group over its cluster-level wells (In_Cluster_Level, the subset the cluster series use), the per-cluster range Supplementary Material S6.3 quotes. Additive: no existing key or output moves. Was "1.7.0"  # 2026-11-27 (D-349 (1)): the residual fit states its window, start=RECORD_FIT_START (D-347; the value the 1.15.0 default gave). Was "1.6.0"  # 2026-11-27 (D-348): per-cluster seasonal statistics, the summer-minus-winter tests, the amplitude keys, the C3o split and the panels' bold cluster means from cluster-level wells; per-well table and figures keep every well. Was "1.5.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
 #   replaces this script's inline rcParams dict, so MPL_DEFAULTS (fonts, T-176's hinting pins) reaches its figures;
 #   only the keys where it departs from the house are set after it. Figures move on the next run.
 # "1.4.1"  # Hollingham (2026) — 2026-10-08. Comment only: the Paper 1 SI
@@ -614,6 +614,14 @@ def write_summary(clim_df, output_path, rpt=None):
                 note="Network mean of per-well Pearson r between SSM residual and "
                      "monthly sunshine hours (independent ET proxy, not in the "
                      "regression); see 24_05_diagnostic_summary.txt.")
+        # 1.8.0 (T-49): the same per group, over its cluster-level wells
+        _lvl = (clim_df['In_Cluster_Level'].astype(bool) if 'In_Cluster_Level' in clim_df
+                else pd.Series(True, index=clim_df.index))
+        for _cid, _g in clim_df[_lvl].groupby('Cluster'):
+            _lab = CLUSTER_LABELS.get(int(_cid), f"C{int(_cid)}")
+            rpt.add("residual_sunshine_corr_cluster_mean", _g['corr_sun_resid'].mean(), unit="", well=_lab,
+                    note=f"mean of per-well r (SSM residual vs sunshine hours) over the {_g['corr_sun_resid'].notna().sum()} "
+                         f"cluster-level wells of {_lab} (1.8.0, T-49)")
 
     if abs(mean_sun_corr) < thresh and abs(mean_sw) < 0.04:
         lines.append("  NULL on ET hypothesis: sunshine-residual correlation is within the")

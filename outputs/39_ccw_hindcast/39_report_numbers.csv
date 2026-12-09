@@ -45,6 +45,8 @@ epoch_shift_min,,,-0.13463930248796008,m,smallest shift (1989-96 mean less moder
 epoch_shift_max,,,-0.8347554606475993,m,largest shift
 epoch_shift_median,,,-0.5888264072218719,m,all wells
 open_epoch_shift_median,,,-0.3466287544870408,m,open ground
+ccw_datum_offset_n,,,4.0,wells,admitted wells with a datum offset in the CCW code map (data/ccw_1989_1996_code_map.csv)
+ccw_datum_offset_max_abs_m,,,0.061,m,largest absolute datum offset among them
 n_wells_model_b_bound_binds,,,0.0,wells,"admitted wells whose Model B beta_3 sits at the lower bound MODEL_B_BETA3_MIN (0.0001/month), fit kept (D-332)"
 n_wells_model_b_excluded_datum,,,0.0,wells,admitted wells left out of the Model B headline: implied datum DRAINAGE_DATUM - alpha/beta_3 not below ground
 n_wells_model_b_bound_binds_network,,,0.0,wells,every well in Script 03's 03_16 whose Model B beta_3 sits at the lower bound

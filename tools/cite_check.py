@@ -45,7 +45,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.52.2"  # 2026-12-08 (T-82, Martin answer D): NUMBER_LEDGER.md leaves HISTORY_DOCS; the file is retired. Was "1.52.1"  # 2026-12-08 (T-233; Martin 12:09-12:15Z "1. Approve all as drafted" on cards B3 and C1): value columns 09b_01 baci_db3 and baci_db3_model_a, and 10a_09 p_vs_zero, so the approved sentences quote them as fields. Additive. Was "1.52.0"  # 2026-12-06 (T-19, J-54): the drift net covers every output the citation index names. 10f_02 (synthetic control) and 03_19 (t_half_months) join EXTRA_VALUE_TABLES; LONG_VALUE_TABLES (key, metric, value) takes 03_11; the columns section FAULTs on an index source that exists and is not loaded, and notes one that no longer exists. Was "1.51.0"  # 2026-12-05 (J-49, card review-2026-12-04-ms-c1): value columns 03_03 pvalue_alpha and 03_16 ratio_t_half_A_over_B, so the Methods Supplement's Model B persistence sentence quotes them as fields. Additive. Was "1.50.0"  # 2026-12-04 (J-16): value columns std_P_winter, std_h_min (11 winter transfer functions) and Slope_m_per_yr_robust (14 winter trends). Was "1.49.1"  # 2026-12-03 (J-48, D-350): 09b_02 also yields baci_db3, baci_db3_se and baci_db3_model_a, 25_10 composition_gap_mm_yr, and 03_05 beta_1_frac_positive, so the Methods Supplement quotes the uphill beta_3 shifts in units with their errors, never as percentages. Was "1.49.0"  # 2026-11-29 (numbers pass, Martin: "every number should be a field and traceable"). CONSTANT_SOURCES
+__version__ = "1.53.0"  # 2026-12-08 (T-49; Martin 2026-12-08: "starts T16 and T49"): EXTRA_VALUE_TABLES gains 15 tables quoted by Paper 1, its SI, the Methods Supplement and the Supplementary Material, from the four-batch registration pass (scratch/t49/proposals; changelog 2026-12-08p). Was "1.52.2"  # 2026-12-08 (T-82, Martin answer D): NUMBER_LEDGER.md leaves HISTORY_DOCS; the file is retired. Was "1.52.1"  # 2026-12-08 (T-233; Martin 12:09-12:15Z "1. Approve all as drafted" on cards B3 and C1): value columns 09b_01 baci_db3 and baci_db3_model_a, and 10a_09 p_vs_zero, so the approved sentences quote them as fields. Additive. Was "1.52.0"  # 2026-12-06 (T-19, J-54): the drift net covers every output the citation index names. 10f_02 (synthetic control) and 03_19 (t_half_months) join EXTRA_VALUE_TABLES; LONG_VALUE_TABLES (key, metric, value) takes 03_11; the columns section FAULTs on an index source that exists and is not loaded, and notes one that no longer exists. Was "1.51.0"  # 2026-12-05 (J-49, card review-2026-12-04-ms-c1): value columns 03_03 pvalue_alpha and 03_16 ratio_t_half_A_over_B, so the Methods Supplement's Model B persistence sentence quotes them as fields. Additive. Was "1.50.0"  # 2026-12-04 (J-16): value columns std_P_winter, std_h_min (11 winter transfer functions) and Slope_m_per_yr_robust (14 winter trends). Was "1.49.1"  # 2026-12-03 (J-48, D-350): 09b_02 also yields baci_db3, baci_db3_se and baci_db3_model_a, 25_10 composition_gap_mm_yr, and 03_05 beta_1_frac_positive, so the Methods Supplement quotes the uphill beta_3 shifts in units with their errors, never as percentages. Was "1.49.0"  # 2026-11-29 (numbers pass, Martin: "every number should be a field and traceable"). CONSTANT_SOURCES
 #   gains src/utils/document_register.py; a module-level dict, list or tuple of numbers in a constant source registers
 #   each member (NAME["k"][i], NAME[i]; dict(k=v) too) through ast, not a regex; and EXTRA_VALUE_TABLES gains the
 #   columns the wave-1 reading pass bound and nothing held (block "numbers pass 2026-11-29"). Was "1.48.0"  # 2026-11-27 (D-349 B2): 09d/09b columns Delta_storage_sustained_mm / _summer_mm (were Delta_vol_mm_per_month / _summer_). Was "1.47.0"  # Hollingham (2026) — 2026-11-25 (D-343, changelog 2026-11-25f). 14_summer_trend_stats robust_start and
@@ -1214,6 +1214,54 @@ EXTRA_VALUE_TABLES = [
     ('outputs/30_c4_drainage_identifiability/30_c4_centroid_sensitivity.csv', 'basis', ['n_members']),
     ('outputs/01_locations.csv', 'Name', ['ground_elev_m']),
     ('outputs/25_coastal_gradient/25_03_cluster_partition.csv', 'cluster_label', ['observed_balanced_annual_mean_mm_yr']),
+    # T-49 registration pass (2026-12-08; Martin 2026-12-08 "starts ... T49"): Paper 1, its SI, the Methods
+    # Supplement and the Supplementary Material. Proposals: scratch/t49/proposals/*.json (four batches by
+    # owning script); every key checked unique. Changelog 2026-12-08p.
+    # Paper1 §4.5, Methods Supplement S.18b.3.4, Methods Supplement Site-specific choices
+    ('outputs/03_state_space_model/03_02_cluster_summary_table.csv', 'Cluster',
+     ['n_wells', 'beta_1_recharge', 'beta_1_boot_lo', 'beta_1_boot_hi', 'pvalue_beta_1', 'beta_2_atmospheric_draw', 'pvalue_beta_2', 'beta_3_drainage', 'pvalue_beta_3', 'R2', 'LCSC_percent', 'LCSC_boot_lo', 'LCSC_boot_hi', 'post2018_amp_lo_m', 'post2018_amp_hi_m', 'alpha', 'pvalue_alpha', 'implied_datum_m']),
+    # Methods Supplement Limitations and known caveats
+    ('outputs/03_state_space_model/03_08_datum_sensitivity.csv', ('ref_depth', 'Cluster'),
+     ['beta_1_recharge', 'beta_2_atmospheric_draw', 'beta_3_drainage', 'pvalue_beta_1', 'pvalue_beta_2', 'pvalue_beta_3', 'R2', 'AIC']),
+    # Methods Supplement Limitations and known caveats
+    ('outputs/02_clustering/02_05_bootstrap_stability_per_well.csv', ('well', 'k'),
+     ['stability']),
+    # Newborough_Methods_Supplement (PEAR audit: spies ceh10, nw13, wmc4)
+    ('outputs/05_pear_membership_audit.csv', 'Well_Normalised',
+     ['Assigned_r', 'Best_Match_r', 'Delta_Assigned_vs_NextBest']),
+    # Newborough_Methods_Supplement (headline ancova / Oct-Mar winter rise +128 mm, p = 0.048)
+    ('outputs/10_clearfell_baci/10_16_seasonal_step_table.csv', ('Window', 'Specification'),
+     ['Step_mm', 'CI_lo_mm', 'CI_hi_mm', 'p']),
+    # Newborough_Methods_Supplement (robustness variants a, b, c: +78 [-16,+172] 0.104; +94 [-24
+    ('outputs/10_clearfell_baci/10_17_robustness_table.csv', 'Method',
+     ['Impact_mm', 'Impact_CI_lo_mm', 'Impact_CI_hi_mm', 'Impact_p', 'Edge_mm', 'Edge_p']),
+    # Supplementary_Material S7.2 (Table S7.2)
+    ('outputs/26_van_willegen_msl/26_table_s7_2_vw_datum_offsets.csv', 'Quadrat',
+     ['n', 'Datum offset (mm)', 'Residual MAD (mm)']),
+    # Supplementary_Material S7.3 (Table S7.3, windows 2010 = 2007-10 and 2025 = 2022-25)
+    ('outputs/26_van_willegen_msl/26_curreli_min_quadrat_bands.csv', ('quadrat', 'window_end_year'),
+     ['MINw_quadrat_m', 'MINw_piezometer_m_bg', 'datum_offset_m']),
+    # Supplementary_Material S7.1 (Table S7.1 beta_3 and EWI columns)
+    ('outputs/26_van_willegen_msl/26_equilibrium_wetness_index_per_well.csv', 'well',
+     ['beta_3_drainage', 'EWI_m_bg']),
+    # Supplementary_Material S7.1 (Table S7.1 SE (mm) column)
+    ('outputs/26_van_willegen_msl/26_metric_diagnostics_per_well.csv', 'well',
+     ['ewi_se_mm_beta3', 'ewi_se_mm_full', 'beta_3_B']),
+    # Paper1 §4.11
+    ('outputs/26d_spring_summer_gap/26d_group_summary.csv', 'group',
+     ['n_wells', 'spring_median_mm_yr', 'summer_min_median_mm_yr', 'gap_median_mm_yr', 'gap_theil_sen_median_mm_yr', 'n_gap_widening', 'n_spring_falling', 'n_summer_min_falling']),
+    # Paper1 §4.11
+    ('outputs/26d_spring_summer_gap/26d_robustness.csv', ('group', 'key'),
+     ['n_wells', 'spring_median_mm_yr', 'summer_min_median_mm_yr', 'gap_median_mm_yr', 'n_gap_widening', 'n_spring_falling', 'n_summer_min_falling']),
+    # Paper1 §5.5
+    ('outputs/40_shoreline_retreat/40_09_storm_winters.csv', 'winter',
+     ['gale_days_onshore', 'severe_gale_days_onshore', 'event_days', 'max_surge_m', 'max_hs_m', 'gale_days_above_hw_threshold', 'days_hs_above_threshold', 'gale_days_hs_above_threshold']),
+    # Methods Supplement Methodology (Script 41), Methods Supplement Limitations and known cavea
+    ('outputs/41_canopy_cover/41_03_registration.csv', 'frame',
+     ['gsd_m', 'n_control_points', 'residual_median_m', 'residual_p95_m']),
+    # Supplementary Material S2.2.2
+    ('outputs/30_c4_constrained_fit/30_c4_constrained_perwell.csv', 'well',
+     ['Sy', 'b1_uncon', 'b2_uncon', 'b3_uncon', 'b1_anchor', 'b2_anchor', 'b3_anchor']),
 ]
 
 

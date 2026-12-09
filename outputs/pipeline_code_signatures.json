@@ -128,15 +128,15 @@
    }
   },
   "08_model_benchmarking.py": {
-   "recorded": "2026-12-09T01:17:39Z",
-   "sig": "c312487df41c847a",
+   "recorded": "2026-12-09T02:26:20Z",
+   "sig": "61bb0f206b5a768b",
    "utils": {
     "utils/config.py": "8233b02742114d0e",
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/map_utils.py": "193d6a34a43848c0",
     "utils/model_utils.py": "a06a87c04dbff139",
-    "utils/paths.py": "3ada25e37ecfb01b",
+    "utils/paths.py": "8f27563d10ab5c2a",
     "utils/render_utils.py": "d0922edf110ab2b2",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
     "utils/well_sets.py": "b81191745fce5e19"

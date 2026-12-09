@@ -27,6 +27,9 @@ Purpose:
         - Map 2: Iterative NSE Improvement (Water Balance Residuals & Anomalies).
         - 08_lcsc_05_nse_gain_atlas.png (2.1.0): the iterative-NSE gain of Model B over the TLM as an
           IDW surface over hillshade, ridge-masked, in Script 07's atlas style (Paper 1 Figure 10).
+        - 08_lcsc_06_three_model_free_run.png and 08_lcsc_06_free_run_wells.csv (2.6.0, D-373): the TLM,
+          Model A (3.7 m) and Model B free-running at the open-dune and Main Forest wells whose three NSEs lie
+          nearest their set's medians (Paper M v1_71 Figure 2).
 ====================================================================================
 """
 
@@ -36,7 +39,7 @@ Purpose:
 #     here they clutter the well markers, so they are suppressed. Figures only;
 #     model formulations and metrics unchanged.
 
-__version__ = "2.5.0"  # 2026-12-09 (D-373; Martin 2026-12-08 approved the Paper M mapping, Table 1 "gains Model A's columns"): 08_wellset_nse_medians.csv adds Model A's free-running NSE medians and positive counts at 3.7 m and at mean high water (n_MHW: wells with a ground level). Additive. Was "2.4.0"  # 2026-12-03 (J-40, D-362): 08_wellset_nse_medians.csv - the free-running TLM and Model B NSE medians and positive counts of 08_perwell_nse.csv over all wells, land cover and the two named forest sets (utils/well_sets.py), Paper M's Table 1 without clusters. Additive. Was "2.3.0"  # 2026-11-27 (D-349 A16): the one-step and free-run series (SSM forms and TLM) restart at every
+__version__ = "2.6.0"  # 2026-12-09 (D-373; Paper M v1_71 Figure 2, approved mapping: "the TLM, Model A and Model B free-running at one or two wells"): 08_lcsc_06_three_model_free_run.png and 08_lcsc_06_free_run_wells.csv - in each of the open dune and the Main Forest, the well whose free-running NSE under all three models lies nearest the set medians (Euclidean, TLM/Model A at 3.7 m/Model B) is drawn, free run only. The showdown payload carries Model A's free run. Additive: no number moves. Was "2.5.0"  # 2026-12-09 (D-373; Martin 2026-12-08 approved the Paper M mapping, Table 1 "gains Model A's columns"): 08_wellset_nse_medians.csv adds Model A's free-running NSE medians and positive counts at 3.7 m and at mean high water (n_MHW: wells with a ground level). Additive. Was "2.4.0"  # 2026-12-03 (J-40, D-362): 08_wellset_nse_medians.csv - the free-running TLM and Model B NSE medians and positive counts of 08_perwell_nse.csv over all wells, land cover and the two named forest sets (utils/well_sets.py), Paper M's Table 1 without clusters. Additive. Was "2.3.0"  # 2026-11-27 (D-349 A16): the one-step and free-run series (SSM forms and TLM) restart at every
 #   calendar break in the window's rows, so no run steps across a gap; Free_Run_Segments records the runs. The fits
 #   state start=None (the 98-month window is this script's own, inside D-347's).
 # "2.2.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
@@ -154,6 +157,8 @@ from utils.paths import (
     OUT_08_PERWELL_NSE,
     OUT_08_CLUSTER_NSE_MEDIANS,
     OUT_08_WELLSET_NSE,
+    OUT_08_FREE_RUN_FIG,
+    OUT_08_FREE_RUN_WELLS,
     OUT_08_REPORT_NUMBERS,
     INT_WELL_ELEVATIONS,
     OUT_01B_REPORT_NUMBERS,
@@ -476,6 +481,9 @@ def compute_showdown_metrics(target_well_name, df_clean, df_climate, mhw_datum=N
         'r2_trad_iter': r2_trad_iter,
         'r2_lcsc_iter': r2_lcsc_iter,
         'well_label': target_norm.upper(),
+        # 2.6.0 (D-373): Model A's free run (3.7 m), for the three-model figure
+        'h_a_iter': ra['iter'] if ra is not None else None,
+        'nse_a': _g(ra, 'nse'),
     }
     return base_row, payload
 
@@ -969,6 +977,60 @@ def export_wellset_nse(perwell_path: Path, output_path: Path) -> None:
     pd.DataFrame(rows).to_csv(output_path, index=False, float_format="%.6g")
     print(f" -> Exported {output_path.name} ({len(rows)} well sets, D-362)")
 
+FREE_RUN_SETS = ("open_dune", "main_forest")      # 2.6.0 (D-373): one typical well from each
+FREE_RUN_SET_LABELS = {"open_dune": "open dune", "main_forest": "Main Forest"}
+FREE_RUN_NSE_COLS = ("TLM_NSE", "SSM_NSE_model_a", "ModelB_NSE")
+
+
+def select_free_run_wells(perwell_path: Path, output_path: Path) -> pd.DataFrame:
+    """2.6.0 (D-373): in each set of FREE_RUN_SETS, the well whose free-running NSE under the TLM, Model A (3.7 m)
+    and Model B lies nearest the set's three medians (Euclidean distance) - a typical well, not a chosen one."""
+    from utils.well_sets import well_sets
+    pw = pd.read_csv(perwell_path)
+    cols = list(FREE_RUN_NSE_COLS)
+    rows = []
+    for name, g in well_sets(pw, "Well_Normalized"):
+        if name not in FREE_RUN_SETS:
+            continue
+        g = g.dropna(subset=cols)
+        med = g[cols].median()
+        d = np.sqrt(((g[cols] - med) ** 2).sum(axis=1))
+        r = g.loc[d.idxmin()]
+        rows.append(dict(well_set=name, well=r["Well_Normalized"], n_in_set=len(g), distance=float(d.min()),
+                         TLM_NSE=r["TLM_NSE"], ModelA_NSE=r["SSM_NSE_model_a"], ModelB_NSE=r["ModelB_NSE"],
+                         median_TLM_NSE=med["TLM_NSE"], median_ModelA_NSE=med["SSM_NSE_model_a"],
+                         median_ModelB_NSE=med["ModelB_NSE"]))
+    out = pd.DataFrame(rows)
+    out.to_csv(output_path, index=False, float_format="%.6g")
+    print(f" -> Exported {output_path.name} ({len(out)} wells, D-373)")
+    return out
+
+
+def plot_three_model_free_run(output_path, payloads, set_labels):
+    """2.6.0 (D-373): Paper M v1_71 Figure 2 - observed, and the TLM, Model A (3.7 m) and Model B each run free
+    from the first month of the comparison window, one panel per well."""
+    fig, axes = plt.subplots(len(payloads), 1, figsize=(7.2, 3.0 * len(payloads)), dpi=300, sharex=True)
+    axes = np.atleast_1d(axes)
+    for ax, p, lab in zip(axes, payloads, set_labels):
+        ax.plot(p['index'], p['h_obs'], color='black', lw=1.6, label='observed')
+        ax.plot(p['index'], p['h_trad_iter'], color='#D55E00', lw=1.4, ls=':',
+                label=f"TLM (NSE {p['nse_trad']:.2f})")
+        if p.get('h_a_iter') is not None:
+            ax.plot(p['index'], p['h_a_iter'], color='#009E73', lw=1.4, ls='-.',
+                    label=f"Model A, floor 3.7 m (NSE {p['nse_a']:.2f})")
+        ax.plot(p['index'], p['h_lcsc_iter'], color='#0072B2', lw=1.4, ls='--',
+                label=f"Model B, fitted floor (NSE {p['nse_lcsc']:.2f})")
+        ax.set_title(f"{p['well_label']} ({lab})", fontsize=10, loc='left')
+        ax.set_ylabel('water table (m; 0 = ground)', fontsize=9)
+        ax.grid(True, ls='--', alpha=0.4, lw=0.5)
+        ax.tick_params(labelsize=8)
+        ax.legend(loc='upper left', bbox_to_anchor=(1.01, 1.0), fontsize=8, frameon=False)
+    axes[-1].xaxis.set_major_formatter(mdates.DateFormatter('%Y'))
+    plt.tight_layout()
+    render_figure(fig, output_path)
+    plt.close(fig)
+
+
 def export_table3_summary(ok_df: pd.DataFrame, output_path: Path) -> None:
     """Export manuscript Table 3 (report Table 5) benchmark summary from per-well model metrics.
 
@@ -1137,6 +1199,20 @@ if __name__ == '__main__':
         step(f"Saved CEH6 showdown: {showdown_path.name}")
     else:
         warn("Could not build CEH6 showdown (missing CEH6 payload).")
+
+    # 2.6.0 (D-373): Paper M v1_71 Figure 2 - a typical open-dune and Main Forest well, three models free-running
+    fr = select_free_run_wells(OUT_08_PERWELL_NSE, OUT_08_FREE_RUN_WELLS)
+    fr_payloads, fr_labels = [], []
+    for _, r in fr.iterrows():
+        _, pl = compute_showdown_metrics(r['well'], wells_clean, climate)
+        if pl is None:
+            warn(f"three-model free run: no payload for {r['well']}")
+            continue
+        fr_payloads.append(pl)
+        fr_labels.append(FREE_RUN_SET_LABELS.get(r['well_set'], r['well_set']))
+    if fr_payloads:
+        plot_three_model_free_run(OUT_08_FREE_RUN_FIG, fr_payloads, fr_labels)
+        step(f"Saved three-model free run: {OUT_08_FREE_RUN_FIG.name} ({', '.join(fr['well'])})")
 
     # Join metrics with coordinates for map visualizations
     if MASTER_PATH.exists():

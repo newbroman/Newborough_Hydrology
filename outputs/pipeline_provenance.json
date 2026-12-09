@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T02:17:38",
+ "generated": "2026-12-09T02:26:20",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -312,6 +312,8 @@
     "outputs/08_model_benchmarking/08_lcsc_03_nse_improvement_map.png": "db27af7b345a5622c3f922fc007e90b9602aca1d0c66e593ec5b9b115c422b33",
     "outputs/08_model_benchmarking/08_lcsc_04_table3_benchmark_summary.csv": "4064536ef288538861b349fc6dc65f35057cd7c758067cb1e20638c83d52760a",
     "outputs/08_model_benchmarking/08_lcsc_05_nse_gain_atlas.png": "cd6154412354109ebd4884f6e86cecbec0403bc55fa2388e061eac78a33a48a1",
+    "outputs/08_model_benchmarking/08_lcsc_06_free_run_wells.csv": "d86095d7d33f4edba795d18307b36926fbf941ea0e36aa858d6eec4812c544ad",
+    "outputs/08_model_benchmarking/08_lcsc_06_three_model_free_run.png": "1f822da2ec4a658a9c51cb03f8e7f6558018b3c4e6e2ba533626644a12c46f42",
     "outputs/08_model_benchmarking/08_perwell_nse.csv": "fd3f08060c0e708e94b1da38239cb83eb6e18779ec815fea408bd29dde5e19df",
     "outputs/08_model_benchmarking/08_report_numbers.csv": "41e912b91e586203aa284c2db8c9638d66ae531f0b1b0c0264d606dcdd11f8f6",
     "outputs/08_model_benchmarking/08_wellset_nse_medians.csv": "5b91e80303e5195bee38b23fdfadd0e2506e1384ba3ddf6f85c2efac2306dc05"
@@ -327,9 +329,9 @@
     "outputs/03_master_data.csv": "33908d267b309a458d3311e0a898c128ac8e7a631b63b87adfb2b6627437c531"
    },
    "inputs_unresolved": [],
-   "seconds": 49.5,
-   "started": "2026-12-09T01:16:49",
-   "version": "2.5.0"
+   "seconds": 64.1,
+   "started": "2026-12-09T02:25:16",
+   "version": "2.6.0"
   },
   "09f_management_effects.py": {
    "emitted": {

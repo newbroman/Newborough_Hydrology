@@ -16,7 +16,7 @@ Requirements:
     pandas, numpy
 """
 
-__version__ = "1.31.0"  # 2026-11-27 (D-348): the record-coverage strip iterates over CLUSTER_LABELS (the five groups), not range(1, 6); no value change. Was "1.30.0"  # Hollingham (2026) - 2026-11-23 (J-31 follow-up). Emit-only: 01_report_numbers.csv gains the
+__version__ = "1.32.0"  # 2026-12-09 (T-49, emit-first; Martin 2026-12-08 "starts T16 and T49"): pet_trailing_vs_calendar_max_abs_pct, the largest monthly difference between the two heat-index forms (the Methods Supplement's "up to 16.6%"). Additive: no existing key or output moves. Was "1.31.0"  # 2026-11-27 (D-348): the record-coverage strip iterates over CLUSTER_LABELS (the five groups), not range(1, 6); no value change. Was "1.30.0"  # Hollingham (2026) - 2026-11-23 (J-31 follow-up). Emit-only: 01_report_numbers.csv gains the
 #   intervention and era dates as ISO rows - scraping_month, rescraping_month (SCRAPING_DATE_ISO, _2_ISO),
 #   scraping_era_last_month (the month before CLEARFELL_DATE_ISO), clearfell_era_split (CLEARFELL_ERA_SPLIT),
 #   clearfell_early_era_last_month (the month before it) - and cwb_detrend_start / _end (DETREND_START / _END).
@@ -947,6 +947,8 @@ def _report_elevation_check(elev_df, src, pet_cmp=None, rain_trend=None, network
         rr.add("pet_trailing_vs_calendar_p05_pct", pet_cmp["p05_pct"], unit="%", note="5th percentile of the same")
         rr.add("pet_trailing_vs_calendar_p95_pct", pet_cmp["p95_pct"], unit="%", note="95th percentile of the same")
         rr.add("pet_trailing_vs_calendar_mean_abs_pct", pet_cmp["mean_abs_pct"], unit="%", note="mean absolute difference")
+        rr.add("pet_trailing_vs_calendar_max_abs_pct", pet_cmp["max_abs_pct"], unit="%",
+               note="largest absolute monthly difference over the same months (1.32.0, T-49)")
         rr.add("pet_calendar_undefined_n_months", pet_cmp["n_undefined"], unit="count",
                note="well-record months for which the calendar-year form cannot be computed (the year is incomplete): " + pet_cmp["undefined_months"])
     if rain_trend:
@@ -1125,6 +1127,7 @@ if __name__ == "__main__":
     pet_cmp = {"n_months": int(_both.sum()), "median_pct": float(_pct.median()),
                "p05_pct": float(_pct.quantile(0.05)), "p95_pct": float(_pct.quantile(0.95)),
                "mean_abs_pct": float(_pct.abs().mean()),
+               "max_abs_pct": float(_pct.abs().max()),     # 1.32.0 (T-49)
                "n_undefined": int(len(_undef)),
                "undefined_months": ", ".join(d.strftime("%Y-%m") for d in _undef)}
 

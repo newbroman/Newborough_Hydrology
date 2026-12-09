@@ -8,7 +8,7 @@ Full per-script methodology: see chapter S.4 of the Methods Supplement
 (docs/report/Supplementary_Material_Methods.pdf).
 """
 
-__version__ = "1.11.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the map's cluster key lists the GROUPS the markers are coloured by (config.CLUSTER_LABELS, five with C3o and C3f), so C3f's brown has an entry. No number moves. Was "1.10.0"  # 2026-11-27 (D-349 A5): the well matrix is cut at RECORD_FIT_START (2010-01), the window the partition was formed on. Was "1.9.0"  # 2026-11-27 (D-348): tested against the four cluster centroids from cluster-level wells; ids reported as groups by land cover. Was "1.8.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
+__version__ = "1.12.0"  # 2026-12-09 (T-49, emit-first; Martin 2026-12-08 "starts T16 and T49"): pear_class_n, the count of reference wells in each audit Class (Core, Fuzzy, Spy), which the Methods Supplement's PEAR audit quotes. Additive: no existing key or output moves. Was "1.11.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the map's cluster key lists the GROUPS the markers are coloured by (config.CLUSTER_LABELS, five with C3o and C3f), so C3f's brown has an entry. No number moves. Was "1.10.0"  # 2026-11-27 (D-349 A5): the well matrix is cut at RECORD_FIT_START (2010-01), the window the partition was formed on. Was "1.9.0"  # 2026-11-27 (D-348): tested against the four cluster centroids from cluster-level wells; ids reported as groups by land cover. Was "1.8.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
 #   replaces this script's inline rcParams dict, so MPL_DEFAULTS (fonts, T-176's hinting pins) reaches its figures;
 #   only the keys where it departs from the house are set after it. Figures move on the next run.
 # "1.7.2"  # Hollingham (2026) - 2026-11-11. Docstring only: its first line now says what the script does, for pipeline_index.html (T-197 follow-up). No code change.
@@ -213,6 +213,10 @@ def main():
                 note=(f"largest absolute difference between the assigned-centroid r and the best-match r "
                       f"among the {len(_spy)} Spy wells (|Delta_Assigned_vs_NextBest|, 05_pear_membership_audit). "
                       f"report9 §4.3"))
+    # 1.12.0 (T-49): the audit's Class counts, one row per class, the class in the Well cell
+    for _cls, _n in audit_df["Class"].value_counts().sort_index().items():
+        rpt.add("pear_class_n", int(_n), unit="wells", well=str(_cls),
+                note=f"reference wells whose PEAR audit Class is {_cls} (05_pear_membership_audit), of n={_n_audit}")
     n_saved = rpt.save(OUT_05_REPORT_NUMBERS)
     saved(f"{OUT_05_REPORT_NUMBERS.name} ({n_saved} rows)")
 

@@ -1,0 +1,7 @@
+well_set,well,model,label,fitted_before,nse_out_of_sample,n_test_months,n_train_months
+open_dune,wmc1,T,TLM,2018-01-01,-0.517974,97,92
+open_dune,wmc1,A,"fixed-floor model, 3.7 m",2018-01-01,0.555191,97,92
+open_dune,wmc1,B,fitted-floor model,2018-01-01,0.79027,97,92
+main_forest,ceh34,T,TLM,2018-01-01,-1.23643,97,87
+main_forest,ceh34,A,"fixed-floor model, 3.7 m",2018-01-01,0.0641249,97,87
+main_forest,ceh34,B,fitted-floor model,2018-01-01,0.381728,97,87

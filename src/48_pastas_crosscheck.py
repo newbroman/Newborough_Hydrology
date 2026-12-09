@@ -61,7 +61,7 @@ USAGE
   python3 src/48_pastas_crosscheck.py --no-fig
 """
 from __future__ import annotations
-__version__ = "1.14.0"  # 2026-12-08 (D-373; Martin: Paper M compares "the Pastor's SSM model B ... the old model A, or the TLM, and how good their forecasting abilities are"): the split-sample test scores the TLM too - form T, Model B with beta_3 held at 0 (fit_ssm fixed_beta_3=0, as Script 08 defines the TLM), free-run with its alpha as drift; columns nse_{fwd,rev}_T; the well-set summary (48_wellset_summary) adds the A and T split medians and the T negative counts, with wellset_* keys. Additive: no A, B or M value moves. Was "1.13.0"  # 2026-12-03 (J-40, D-362; Martin: "Have paper M cluster free"): wellset_summary() - per-well medians (Model B coefficients, drainage share, mean-reversion times, split-sample NSE, beta_3 identified count) over all wells, land cover and the two named forest sets of utils/well_sets.py; 48_06_wellset_summary.csv and wellset_* report numbers, Paper M's Tables 1/4 and its main- and coastal-forest numbers. Additive: no existing key moves. Was "1.12.0"  # 2026-11-27 (D-349 (1), A3; D-348): every fit states its window. The full_record basis is
+__version__ = "1.15.0"  # 2026-12-09 (D-373; Martin 10:08Z on card question-2026-12-09-paperM-fig2, option 1: "Redraw Figure 2 as the split-sample forecast (fitted before 2018, run free from 2018), same two wells: it shows the drift the paper argues from"): 48_07_split_free_run.png and 48_07_split_free_run_wells.csv - at the wells 08_lcsc_06_free_run_wells.csv names, the TLM, Model A and Model B fitted before MODEL_AB_SPLIT_DATE exactly as the split test fits them and run free after it. _free_run_series() is the free run _free_run_nse() always made, returned; the NSE is computed from it unchanged. The figures' labels name the forms as D-342 does (fixed-floor, fitted-floor; Martin 2026-12-09: "Its the model A and b labels I thought we had dropped"). Additive: no number moves. Was "1.14.0"  # 2026-12-08 (D-373; Martin: Paper M compares "the Pastor's SSM model B ... the old model A, or the TLM, and how good their forecasting abilities are"): the split-sample test scores the TLM too - form T, Model B with beta_3 held at 0 (fit_ssm fixed_beta_3=0, as Script 08 defines the TLM), free-run with its alpha as drift; columns nse_{fwd,rev}_T; the well-set summary (48_wellset_summary) adds the A and T split medians and the T negative counts, with wellset_* keys. Additive: no A, B or M value moves. Was "1.13.0"  # 2026-12-03 (J-40, D-362; Martin: "Have paper M cluster free"): wellset_summary() - per-well medians (Model B coefficients, drainage share, mean-reversion times, split-sample NSE, beta_3 identified count) over all wells, land cover and the two named forest sets of utils/well_sets.py; 48_06_wellset_summary.csv and wellset_* report numbers, Paper M's Tables 1/4 and its main- and coastal-forest numbers. Additive: no existing key moves. Was "1.12.0"  # 2026-11-27 (D-349 (1), A3; D-348): every fit states its window. The full_record basis is
 #   D-347's record: Pastas is solved from tmin = RECORD_FIT_START and Model B refitted with start=RECORD_FIT_START, so
 #   the two codes see the same 2010-26 months, and fit_start says so. The A/B/M diagnostics, the lag-1 memory statistic
 #   and the split tests run on the record cut at RECORD_FIT_START: forward trains 2010-17, the reverse test scores
@@ -157,7 +157,7 @@ from scipy import stats as scipy_stats                        # noqa: E402
 from utils.pastas_utils import spread_daily  # noqa: E402
 from utils.paths import (                                     # noqa: E402
     DIR_48, OUT_48_PER_WELL, OUT_48_AGREEMENT, OUT_48_SYNTHETIC, OUT_48_FIG, OUT_48_REPORT_NUMBERS,
-    OUT_48_MODEL_AB, OUT_48_WELLSETS,
+    OUT_48_MODEL_AB, OUT_48_WELLSETS, OUT_48_SPLIT_FREE_RUN_FIG, OUT_48_SPLIT_FREE_RUN, OUT_08_FREE_RUN_WELLS,
     INT_WELLS_ALL, INT_CLIMATE, INT_MASTER_DATA, OUT_03_MODEL_B_PERSISTENCE,
     OUT_03_PER_WELL_WINDOW_SENS, INT_WELL_ELEVATIONS, OUT_01B_REPORT_NUMBERS,
 )
@@ -478,25 +478,35 @@ def _agreement_one(df: pd.DataFrame, basis: str) -> list:
 # ──────────────────────────────────────────────────────────────────────────────
 # Model A against Model B (1.4.0, D-217)
 # ──────────────────────────────────────────────────────────────────────────────
-def _free_run_nse(h: pd.Series, cl: pd.DataFrame, fit: dict, intercept: bool,
-                  datum: float = DRAINAGE_DATUM) -> tuple[float, int]:
-    """NSE of a free run over the observed months of h, started from h's first reading, at the
-    datum the form was fitted with (Model B at its fitted base)."""
+def _free_run_series(h: pd.Series, cl: pd.DataFrame, fit: dict, intercept: bool,
+                     datum: float = DRAINAGE_DATUM) -> pd.Series | None:
+    """The free run over h's span, started from h's first reading, at the datum the form was fitted with (Model B
+    at its fitted base). 1.15.0: split out of _free_run_nse unchanged, so the figure draws the run the NSE scores."""
     h = h.dropna()
     if len(h) < MODEL_AB_MIN_TEST_MONTHS + 1 or fit is None:
-        return np.nan, 0
+        return None
     months = pd.date_range(h.index[0], h.index[-1], freq="MS")
     clim = cl.reindex(months)
     if clim[["P_m", "PET"]].iloc[1:].isna().any().any():
-        return np.nan, 0
+        return None
     b1, b2, b3 = fit["beta_1_recharge"], fit["beta_2_atmospheric_draw"], fit["beta_3_drainage"]
     alpha = 0.0
     if intercept and b3 == 0:      # 1.14.0 (D-373): the TLM - Model B with beta_3 held at 0; alpha is its drift
         alpha = float(fit["alpha"])
     else:
         datum = datum - (fit["alpha"] / b3 if intercept else 0.0)   # Model B = Model A at its fitted base
-    sim = pd.Series(simulate_ssm(float(h.iloc[0]), clim["P_m"].values[1:], clim["PET"].values[1:],
-                                 b1, b2, b3, drainage_datum=datum, alpha=alpha), index=months[1:])
+    return pd.Series(simulate_ssm(float(h.iloc[0]), clim["P_m"].values[1:], clim["PET"].values[1:],
+                                  b1, b2, b3, drainage_datum=datum, alpha=alpha), index=months[1:])
+
+
+def _free_run_nse(h: pd.Series, cl: pd.DataFrame, fit: dict, intercept: bool,
+                  datum: float = DRAINAGE_DATUM) -> tuple[float, int]:
+    """NSE of a free run over the observed months of h, started from h's first reading, at the
+    datum the form was fitted with (Model B at its fitted base)."""
+    h = h.dropna()
+    sim = _free_run_series(h, cl, fit, intercept, datum)
+    if sim is None:
+        return np.nan, 0
     obs = h.iloc[1:]
     s_ = sim.reindex(obs.index)
     ok = s_.notna()
@@ -505,6 +515,80 @@ def _free_run_nse(h: pd.Series, cl: pd.DataFrame, fit: dict, intercept: bool,
     o, m = obs[ok], s_[ok]
     den = float(((o - o.mean()) ** 2).sum())
     return (1.0 - float(((o - m) ** 2).sum()) / den if den > 0 else np.nan), int(ok.sum())
+
+
+SPLIT_FIG_FORMS = (("T", True, "TLM", "#D55E00", ":"),
+                   ("A", False, f"fixed-floor model, {DRAINAGE_DATUM:g} m", "#009E73", "-."),
+                   ("B", True, "fitted-floor model", "#0072B2", "--"))
+
+
+def split_free_run(lev: pd.DataFrame, lev_cols: dict, cl: pd.DataFrame, no_fig: bool = False) -> pd.DataFrame:
+    """1.15.0 (D-373): Paper M v1_71 Figure 2. At each well 08_lcsc_06_free_run_wells.csv names (the open-dune and
+    Main Forest wells whose three free-run NSEs lie nearest their set's medians), the TLM, Model A and Model B are
+    fitted before MODEL_AB_SPLIT_DATE exactly as model_ab_diagnostics fits the forward split, and run free after it."""
+    if not OUT_08_FREE_RUN_WELLS.exists():
+        warn(f"{OUT_08_FREE_RUN_WELLS.name} not found - run Script 08 first; split free-run figure skipped")
+        return pd.DataFrame()
+    sel = pd.read_csv(OUT_08_FREE_RUN_WELLS)
+    split = pd.Timestamp(MODEL_AB_SPLIT_DATE)
+    rows, panels = [], []
+    for _, w in sel.iterrows():
+        col = lev_cols.get(normalize_well_name(str(w["well"])))
+        if col is None:
+            warn(f"split free run: {w['well']} not in the level record")
+            continue
+        h = lev[col].dropna()
+        h = h[h.index >= pd.Timestamp(RECORD_FIT_START)]
+        tr, te = h[h.index < split], h[h.index >= split]
+        runs = {}
+        for tag, icpt, label, _c, _ls in SPLIT_FIG_FORMS:
+            try:
+                ft = fit_ssm(h_series=tr, climate=cl, intercept=icpt, drainage_datum=DRAINAGE_DATUM,
+                             fixed_beta_3=(0.0 if tag == "T" else None), start=None)
+            except Exception:
+                ft = None
+            nse, n_ = _free_run_nse(te, cl, ft, icpt, DRAINAGE_DATUM)
+            runs[tag] = _free_run_series(te, cl, ft, icpt, DRAINAGE_DATUM)
+            rows.append(dict(well_set=w["well_set"], well=w["well"], model=tag, label=label,
+                             fitted_before=MODEL_AB_SPLIT_DATE, nse_out_of_sample=nse, n_test_months=n_,
+                             n_train_months=int(len(tr))))
+        panels.append((w, h, runs))
+    out = pd.DataFrame(rows)
+    out.to_csv(OUT_48_SPLIT_FREE_RUN, index=False, float_format="%.6g")
+    saved(f"{OUT_48_SPLIT_FREE_RUN.name} ({len(out)} rows)")
+    if no_fig or not panels:
+        return out
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import matplotlib.dates as mdates
+    from utils.render_utils import render_figure
+    plt.rcParams.update(MPL_DEFAULTS)
+    set_label = {"open_dune": "open dune", "main_forest": "Main Forest"}
+    fig, axes = plt.subplots(len(panels), 1, figsize=(7.2, 3.0 * len(panels)), dpi=300, sharex=True)
+    axes = np.atleast_1d(axes)
+    for ax, (w, h, runs) in zip(axes, panels):
+        ax.axvspan(h.index[0], split, color="0.93", lw=0, zorder=0)
+        ax.axvline(split, color="0.4", lw=0.8)
+        ax.plot(h.index, h.values, color="black", lw=1.4, label="observed")
+        for tag, _i, label, c, ls in SPLIT_FIG_FORMS:
+            s_ = runs.get(tag)
+            if s_ is None:
+                continue
+            nse = out.loc[(out.well == w["well"]) & (out.model == tag), "nse_out_of_sample"].iloc[0]
+            ax.plot(s_.index, s_.values, color=c, lw=1.4, ls=ls, label=f"{label} (NSE {nse:.2f})")
+        ax.set_title(f"{str(w['well']).upper()} ({set_label.get(w['well_set'], w['well_set'])})", fontsize=10, loc="left")
+        ax.text(0.01, 0.04, f"fitted before {split:%Y}", transform=ax.transAxes, fontsize=8, color="0.35")
+        ax.text(split, 1.01, f" run free from {split:%Y}", transform=ax.get_xaxis_transform(), fontsize=8, color="0.35")
+        ax.set_ylabel("water table (m; 0 = ground)", fontsize=9)
+        ax.grid(True, ls="--", alpha=0.4, lw=0.5)
+        ax.tick_params(labelsize=8)
+        ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=8, frameon=False)
+    axes[-1].xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+    plt.tight_layout()
+    render_figure(fig, OUT_48_SPLIT_FREE_RUN_FIG)
+    plt.close(fig)
+    return out
 
 
 def mhw_datums() -> tuple[dict, float]:
@@ -682,7 +766,7 @@ def plot(df_all: pd.DataFrame, agree_all: pd.DataFrame) -> None:
         a = agree[(agree.fit == "pastas_ar1") & (agree.ssm_model == "ssmB") & (agree.quantity == q) & (agree.group == "identified")]
         if len(a):
             r = a.iloc[0]
-            ax.set_title(f"{titles[q]}\nidentified wells vs Model B: ρ = {r.spearman_rho:.2f}, n = {int(r.n)}"
+            ax.set_title(f"{titles[q]}\nidentified wells vs the fitted-floor model: ρ = {r.spearman_rho:.2f}, n = {int(r.n)}"
                          + ("" if q == "base_level_m" else f", median ratio {r.median_ratio_pastas_over_ssm:.2f}"),
                          fontsize=7.5)
         ax.set_xlabel("SSM — Model B", fontsize=7)
@@ -992,6 +1076,7 @@ def main(no_fig: bool = False) -> int:
     if not no_fig:
         phase(6, "Figure")
         plot(df, agree)
+    split_free_run(lev, lev_cols, cl, no_fig=no_fig)          # 1.15.0 (D-373): Paper M v1_71 Figure 2
     result("Pastas cross-check", f"{len(df)} wells; see {OUT_48_AGREEMENT.name}")
     done("48")
     return 0

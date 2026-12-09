@@ -39,7 +39,7 @@ Purpose:
 #     here they clutter the well markers, so they are suppressed. Figures only;
 #     model formulations and metrics unchanged.
 
-__version__ = "2.6.0"  # 2026-12-09 (D-373; Paper M v1_71 Figure 2, approved mapping: "the TLM, Model A and Model B free-running at one or two wells"): 08_lcsc_06_three_model_free_run.png and 08_lcsc_06_free_run_wells.csv - in each of the open dune and the Main Forest, the well whose free-running NSE under all three models lies nearest the set medians (Euclidean, TLM/Model A at 3.7 m/Model B) is drawn, free run only. The showdown payload carries Model A's free run. Additive: no number moves. Was "2.5.0"  # 2026-12-09 (D-373; Martin 2026-12-08 approved the Paper M mapping, Table 1 "gains Model A's columns"): 08_wellset_nse_medians.csv adds Model A's free-running NSE medians and positive counts at 3.7 m and at mean high water (n_MHW: wells with a ground level). Additive. Was "2.4.0"  # 2026-12-03 (J-40, D-362): 08_wellset_nse_medians.csv - the free-running TLM and Model B NSE medians and positive counts of 08_perwell_nse.csv over all wells, land cover and the two named forest sets (utils/well_sets.py), Paper M's Table 1 without clusters. Additive. Was "2.3.0"  # 2026-11-27 (D-349 A16): the one-step and free-run series (SSM forms and TLM) restart at every
+__version__ = "2.6.1"  # 2026-12-09 (D-342, Martin 10:2xZ: "Its the model A and b labels I thought we had dropped"): every label this script draws names the forms "fixed-floor model" and "fitted-floor model" (D-342: figure labels follow when a script is next changed; 2.5.0/2.6.0 should have). Labels only. Was "2.6.0"  # 2026-12-09 (D-373; Paper M v1_71 Figure 2, approved mapping: "the TLM, Model A and Model B free-running at one or two wells"): 08_lcsc_06_three_model_free_run.png and 08_lcsc_06_free_run_wells.csv - in each of the open dune and the Main Forest, the well whose free-running NSE under all three models lies nearest the set medians (Euclidean, TLM/Model A at 3.7 m/Model B) is drawn, free run only. The showdown payload carries Model A's free run. Additive: no number moves. Was "2.5.0"  # 2026-12-09 (D-373; Martin 2026-12-08 approved the Paper M mapping, Table 1 "gains Model A's columns"): 08_wellset_nse_medians.csv adds Model A's free-running NSE medians and positive counts at 3.7 m and at mean high water (n_MHW: wells with a ground level). Additive. Was "2.4.0"  # 2026-12-03 (J-40, D-362): 08_wellset_nse_medians.csv - the free-running TLM and Model B NSE medians and positive counts of 08_perwell_nse.csv over all wells, land cover and the two named forest sets (utils/well_sets.py), Paper M's Table 1 without clusters. Additive. Was "2.3.0"  # 2026-11-27 (D-349 A16): the one-step and free-run series (SSM forms and TLM) restart at every
 #   calendar break in the window's rows, so no run steps across a gap; Free_Run_Segments records the runs. The fits
 #   state start=None (the 98-month window is this script's own, inside D-347's).
 # "2.2.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
@@ -496,7 +496,7 @@ def plot_showdown(output_path, payload):
     # Top Panel: Diagnostic Fit (One-Step)
     ax_top.plot(payload['index'], payload['h_obs'], color='black', lw=2.8, label='Observed')
     ax_top.plot(payload['index'], payload['h_trad_one'], color='#D55E00', lw=2.2, ls=':', label=f"TLM (R\u00b2={payload['r2_trad_one']:.3f})")
-    ax_top.plot(payload['index'], payload['h_lcsc_one'], color='#0072B2', lw=2.2, ls='--', label=f"SSM, Model B (R\u00b2={payload['r2_lcsc_one']:.3f})")
+    ax_top.plot(payload['index'], payload['h_lcsc_one'], color='#0072B2', lw=2.2, ls='--', label=f"fitted-floor model (R\u00b2={payload['r2_lcsc_one']:.3f})")
     ax_top.set_title(f'{well_label}: Diagnostic Fit (One-Step)', fontweight='bold')
     ax_top.set_ylabel('Water Depth (m below surface)')
     ax_top.grid(True, ls='--', alpha=0.5)
@@ -522,7 +522,7 @@ def plot_showdown(output_path, payload):
         lw=2.2,
         ls='--',
         label=(
-            f"SSM, Model B (NSE={payload['nse_lcsc']:.3f}, "
+            f"fitted-floor model (NSE={payload['nse_lcsc']:.3f}, "
             f"RMSE={payload['rmse_lcsc']:.3f}, R²={payload['r2_lcsc_iter']:.3f})"
         ),
     )
@@ -1017,9 +1017,9 @@ def plot_three_model_free_run(output_path, payloads, set_labels):
                 label=f"TLM (NSE {p['nse_trad']:.2f})")
         if p.get('h_a_iter') is not None:
             ax.plot(p['index'], p['h_a_iter'], color='#009E73', lw=1.4, ls='-.',
-                    label=f"Model A, floor 3.7 m (NSE {p['nse_a']:.2f})")
+                    label=f"fixed-floor model, 3.7 m (NSE {p['nse_a']:.2f})")
         ax.plot(p['index'], p['h_lcsc_iter'], color='#0072B2', lw=1.4, ls='--',
-                label=f"Model B, fitted floor (NSE {p['nse_lcsc']:.2f})")
+                label=f"fitted-floor model (NSE {p['nse_lcsc']:.2f})")
         ax.set_title(f"{p['well_label']} ({lab})", fontsize=10, loc='left')
         ax.set_ylabel('water table (m; 0 = ground)', fontsize=9)
         ax.grid(True, ls='--', alpha=0.4, lw=0.5)
@@ -1258,7 +1258,7 @@ if __name__ == '__main__':
         plot_metric_map(
             map_df,
             value_col='Iterative_R2_Improvement',
-            title='Structural Memory: Iterative R² Improvement (State-Space Gain, Model B)',
+            title='Structural Memory: Iterative R² Improvement (State-Space Gain, fitted-floor model)',
             output_path=improvement_map_path,
             cmap='RdYlBu',
             vmin=r2_vmin,
@@ -1270,7 +1270,7 @@ if __name__ == '__main__':
         plot_metric_map(
             map_df,
             value_col='Iterative_NSE_Improvement',
-            title='Water Balance Residuals: Iterative NSE Improvement, Model B (Anomaly Detection)',
+            title='Water Balance Residuals: Iterative NSE Improvement, fitted-floor model (Anomaly Detection)',
             output_path=nse_anomaly_map_path,
             cmap='plasma',
             vmin=0.0,
@@ -1292,7 +1292,7 @@ if __name__ == '__main__':
                 "Iterative NSE gain of Model B over the traditional linear model\n"
                 "Per-well, comparison window — Newborough Warren",
                 OUT_08_NSE_GAIN_ATLAS, cmap="viridis",
-                cbar_label="ΔNSE (Model B − TLM), iterative; scale capped at 1.5",
+                cbar_label="ΔNSE (fitted-floor model − TLM), iterative; scale capped at 1.5",
                 vmin=0.0, vmax=1.5, contour_levels=[0.25, 0.5, 1.0], contour_fmt="%.2f",
             )
             step(f"Saved Paper 1 Figure 10 atlas: {OUT_08_NSE_GAIN_ATLAS.name} ({len(_atlas)} wells)")

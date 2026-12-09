@@ -36,7 +36,7 @@ Purpose:
 #     here they clutter the well markers, so they are suppressed. Figures only;
 #     model formulations and metrics unchanged.
 
-__version__ = "2.4.0"  # 2026-12-03 (J-40, D-362): 08_wellset_nse_medians.csv - the free-running TLM and Model B NSE medians and positive counts of 08_perwell_nse.csv over all wells, land cover and the two named forest sets (utils/well_sets.py), Paper M's Table 1 without clusters. Additive. Was "2.3.0"  # 2026-11-27 (D-349 A16): the one-step and free-run series (SSM forms and TLM) restart at every
+__version__ = "2.5.0"  # 2026-12-09 (D-373; Martin 2026-12-08 approved the Paper M mapping, Table 1 "gains Model A's columns"): 08_wellset_nse_medians.csv adds Model A's free-running NSE medians and positive counts at 3.7 m and at mean high water (n_MHW: wells with a ground level). Additive. Was "2.4.0"  # 2026-12-03 (J-40, D-362): 08_wellset_nse_medians.csv - the free-running TLM and Model B NSE medians and positive counts of 08_perwell_nse.csv over all wells, land cover and the two named forest sets (utils/well_sets.py), Paper M's Table 1 without clusters. Additive. Was "2.3.0"  # 2026-11-27 (D-349 A16): the one-step and free-run series (SSM forms and TLM) restart at every
 #   calendar break in the window's rows, so no run steps across a gap; Free_Run_Segments records the runs. The fits
 #   state start=None (the 98-month window is this script's own, inside D-347's).
 # "2.2.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
@@ -959,7 +959,13 @@ def export_wellset_nse(perwell_path: Path, output_path: Path) -> None:
         rows.append(dict(well_set=name, n=len(g),
                          median_TLM_NSE=g["TLM_NSE"].median(), median_ModelB_NSE=g["ModelB_NSE"].median(),
                          positive_TLM_NSE=int((g["TLM_NSE"] > 0).sum()),
-                         positive_ModelB_NSE=int((g["ModelB_NSE"] > 0).sum())))
+                         positive_ModelB_NSE=int((g["ModelB_NSE"] > 0).sum()),
+                         # 2.5.0 (D-373): Model A at 3.7 m and at mean high water, for Paper M's three-model Table 1
+                         median_ModelA_NSE=g["SSM_NSE_model_a"].median(),
+                         median_MHW_NSE=g["MHW_NSE"].median(),
+                         positive_ModelA_NSE=int((g["SSM_NSE_model_a"] > 0).sum()),
+                         positive_MHW_NSE=int((g["MHW_NSE"] > 0).sum()),
+                         n_MHW=int(g["MHW_NSE"].notna().sum())))
     pd.DataFrame(rows).to_csv(output_path, index=False, float_format="%.6g")
     print(f" -> Exported {output_path.name} ({len(rows)} well sets, D-362)")
 

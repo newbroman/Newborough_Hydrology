@@ -1,6 +1,6 @@
-well_set,n,median_TLM_NSE,median_ModelB_NSE,positive_TLM_NSE,positive_ModelB_NSE
-all,64,0.384557,0.827212,58,63
-open_dune,48,0.351242,0.838647,43,48
-forest,16,0.449186,0.725814,15,15
-main_forest,9,0.431855,0.642935,8,8
-coastal_forest,5,0.530378,0.809897,5,5
+well_set,n,median_TLM_NSE,median_ModelB_NSE,positive_TLM_NSE,positive_ModelB_NSE,median_ModelA_NSE,median_MHW_NSE,positive_ModelA_NSE,positive_MHW_NSE,n_MHW
+all,64,0.384557,0.827212,58,63,0.757065,0.699996,62,62,64
+open_dune,48,0.351242,0.838647,43,48,0.767433,0.705902,48,48,48
+forest,16,0.449186,0.725814,15,15,0.707663,0.618167,14,14,16
+main_forest,9,0.431855,0.642935,8,8,0.626804,0.527045,7,7,9
+coastal_forest,5,0.530378,0.809897,5,5,0.802848,0.794228,5,5,5

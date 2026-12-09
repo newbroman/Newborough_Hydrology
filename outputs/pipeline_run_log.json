@@ -55,8 +55,8 @@
    "step": "8/70  Spatial coefficient mapping"
   },
   "08_model_benchmarking.py": {
-   "last_run": "2026-12-09T08:06:54",
-   "seconds": 36.5,
+   "last_run": "2026-12-09T10:16:05",
+   "seconds": 40.4,
    "status": "ok",
    "step": "9/70  Model benchmarking (LCSC vs Traditional)"
   },
@@ -289,8 +289,8 @@
    "step": "48/70  Coast-to-inland MAM transect \u2014 observational delta_0 diagnostic (\u00a75.7)"
   },
   "39_ccw_hindcast.py": {
-   "last_run": "2026-12-09T08:29:21",
-   "seconds": 19.4,
+   "last_run": "2026-12-09T10:16:30",
+   "seconds": 21.6,
    "status": "ok",
    "step": "49/70  SSM hindcast against the 1989\u201396 CCW record \u2014 out-of-sample validation (\u00a75.7.8)"
   },
@@ -337,8 +337,8 @@
    "step": "59/70  The century hindcast film (T-39, D-178): a free-running SSM from 1930 through the wet-area model, calibrated to the well period. On demand only (--hindcast-film); renders a frame per month and needs ffmpeg, so it is not part of --full"
   },
   "48_pastas_crosscheck.py": {
-   "last_run": "2026-12-09T08:31:07",
-   "seconds": 55.3,
+   "last_run": "2026-12-09T10:17:31",
+   "seconds": 57.5,
    "status": "ok",
    "step": "60/70  Pastas cross-check of the per-well SSM: gain, response time, evaporation factor and base level from an independent transfer-function model on the same monthly record, against Model B (its exact counterpart) and Model A (datum-conditional); the unit conversion verified on SSM-generated wells. Needs pastas (requirements.txt)"
   },
@@ -427,5 +427,5 @@
    "step": "11/70  Clear-fell BACI analysis suite (10a\u201310m)"
   }
  },
- "updated": "2026-12-09T09:39:03"
+ "updated": "2026-12-09T10:17:31"
 }

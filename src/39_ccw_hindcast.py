@@ -121,7 +121,7 @@ Outputs (outputs/39_ccw_hindcast/):
 
 from __future__ import annotations
 
-__version__ = "1.16.0"  # 2026-12-09 (T-49, emit-first; Martin 2026-12-08 "starts T16 and T49"): ccw_datum_offset_n and ccw_datum_offset_max_abs_m, over the admitted wells of 39_01 (the Methods Supplement's "four of the admitted wells, at most 0.061 m"). Additive: no existing key or output moves. Was "1.15.0"  # 2026-12-09 (D-373, the approved Paper M mapping: "the dotted 2 m line is the pipe base and should say so"; the v1_71 draft's Figure 6): Figure 39_04 names the pipe base in its legend and marks each well that goes dry (dry_by_margin) in its panel title. Figure only; no number changes. Was "1.14.0"  # 2026-12-08 (D-373; Martin on cards question-2026-12-08-paperM-dry-wells, "1. Dry = any reading within 0.1 m of the pipe base (6 wells kept); report the flagged-only set too", and question-2026-12-08-paperM-tlm-hindcast, "2. Also add a 1989-96 run from the first reading, for all three models"): 39_10 gains a TLM row per well (Model B with beta_3 held at 0, tlm_fit; no 1930 run, the TLM has no equilibrium), every form run from the first reading not at the pipe base (nse_first_reading, bias_m_first_reading, n_read_first_reading), and the dry flags (min_reading_m, dry_by_margin at CCW_DRY_MARGIN_M = 0.10 m, dry_flagged); report keys ccw_{1930,first}_{all,notdry_margin,notdry_flag}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_*_n_wells. Additive: no existing column or key moves. Was "1.13.0"  # 2026-12-08 (D-373; Martin: "The legends on the graphs … mention model B. … Figure 5"): Figure 39_04 (Paper M Figure 5) and 39_09's bar legend name the models as Paper M does - "fitted-floor model" for Model B, "fixed-floor model at 3.7 m / at mean high water" for Model A (no longer "bound": in Paper M Model A is a compared model, D-373). Labels only; no number changes. Was "1.12.0"  # 2026-11-27 (D-349 (1)): every fit states its window - the fixed-floor fits and the "pre2018" /
+__version__ = "1.16.1"  # 2026-12-09 (D-342, Martin: "Its the model A and b labels I thought we had dropped"): the fitting-window figure's panel titles and suptitle and the open-ground figure's title name the forms as D-342 does (FORM_NAME). Labels only. Was "1.16.0"  # 2026-12-09 (T-49, emit-first; Martin 2026-12-08 "starts T16 and T49"): ccw_datum_offset_n and ccw_datum_offset_max_abs_m, over the admitted wells of 39_01 (the Methods Supplement's "four of the admitted wells, at most 0.061 m"). Additive: no existing key or output moves. Was "1.15.0"  # 2026-12-09 (D-373, the approved Paper M mapping: "the dotted 2 m line is the pipe base and should say so"; the v1_71 draft's Figure 6): Figure 39_04 names the pipe base in its legend and marks each well that goes dry (dry_by_margin) in its panel title. Figure only; no number changes. Was "1.14.0"  # 2026-12-08 (D-373; Martin on cards question-2026-12-08-paperM-dry-wells, "1. Dry = any reading within 0.1 m of the pipe base (6 wells kept); report the flagged-only set too", and question-2026-12-08-paperM-tlm-hindcast, "2. Also add a 1989-96 run from the first reading, for all three models"): 39_10 gains a TLM row per well (Model B with beta_3 held at 0, tlm_fit; no 1930 run, the TLM has no equilibrium), every form run from the first reading not at the pipe base (nse_first_reading, bias_m_first_reading, n_read_first_reading), and the dry flags (min_reading_m, dry_by_margin at CCW_DRY_MARGIN_M = 0.10 m, dry_flagged); report keys ccw_{1930,first}_{all,notdry_margin,notdry_flag}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_*_n_wells. Additive: no existing column or key moves. Was "1.13.0"  # 2026-12-08 (D-373; Martin: "The legends on the graphs … mention model B. … Figure 5"): Figure 39_04 (Paper M Figure 5) and 39_09's bar legend name the models as Paper M does - "fitted-floor model" for Model B, "fixed-floor model at 3.7 m / at mean high water" for Model A (no longer "bound": in Paper M Model A is a compared model, D-373). Labels only; no number changes. Was "1.12.0"  # 2026-11-27 (D-349 (1)): every fit states its window - the fixed-floor fits and the "pre2018" /
 #   "whole" window refits take start=config.RECORD_FIT_START (D-347 (6): the hindcasts run from the 2010 fits), so
 #   "pre2018" is 2010-17 and "whole" 2010-26, as they already were under model_utils 1.15.0's default; no number
 #   moves. The stale "every month available" comment, the docstring and the summary text's "fitted over 2005-2026"
@@ -308,6 +308,9 @@ FORM_SUFFIX = {"B": "", "A_3.7": "_model_a", "A_MHW": "_mhw"}
 MODEL_COLS = ("nse", "rmse_m", "bias_m", "pearson_r", "nse_bias_removed", "residual_mean_m",
               "mean_predicted_m")
 
+
+# 1.16.1 (D-342): the names figures give the forms; code keeps A / B
+FORM_NAME = {"A": f"fixed-floor model ({DATUM:g} m)", "B": "fitted-floor model"}
 
 def model_view(pw: pd.DataFrame, form: str) -> pd.DataFrame:
     """The per-well table with one form's metrics under the shared column names, restricted to the
@@ -866,7 +869,7 @@ def plot_fit_windows(series: pd.DataFrame, adm: pd.DataFrame, fw: pd.DataFrame,
                 sc = fw[(fw["scope"] == "well") & (fw["well"] == w)
                         & (fw["fit_window"] == win) & (fw["model"] == form)]
                 nses.append("n/a" if sc.empty else f"{sc['nse'].iloc[0]:+.2f}")
-            ax.set_title(f"{w} (CCW {code}) — Model {form}   NSE " + " / ".join(nses),
+            ax.set_title(f"{w} (CCW {code}) — {FORM_NAME[form]}   NSE " + " / ".join(nses),
                          fontsize=9, loc="left")
             if j == 0:
                 ax.set_ylabel("m below ground", fontsize=9)
@@ -884,8 +887,8 @@ def plot_fit_windows(series: pd.DataFrame, adm: pd.DataFrame, fw: pd.DataFrame,
     fig.suptitle(
         "Does the fitting window change the 1989–96 hindcast? Both forms, three windows\n"
         "panel NSE is quoted comparison / pre2018 / whole, the legend’s order\n"
-        f"pooled over all paired months — Model A: {pooled['A']}\n"
-        f"Model B: {pooled['B']}",
+        f"pooled over all paired months — fixed-floor model: {pooled['A']}\n"
+        f"fitted-floor model: {pooled['B']}",
         fontsize=9)
     # Reserve room at the top for the four-line suptitle AND the shared legend. The fraction
     # has to scale with the figure height or the title lands on the first row of panel
@@ -993,7 +996,7 @@ def plot_full_hindcast(site: pd.DataFrame, epoch: pd.DataFrame,
                 fontsize=9, color="#8c3b02", va="top")
     ax.set_ylabel("anomaly vs modelled modern mean (m)", fontsize=9)
     ax.tick_params(labelsize=9)
-    ax.set_title("Open-ground water table under the observed climate record, Model B, "
+    ax.set_title("Open-ground water table under the observed climate record, fitted-floor model, "
                  "modern coefficients throughout", fontsize=11, loc="left")
 
     if not epoch.empty:

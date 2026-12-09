@@ -53,7 +53,7 @@ C3 split threshold: 1000 m from ridge (forest-adjacent vs warren-interior)
 ====================================================================================
 """
 
-__version__ = "1.8.0"  # 2026-12-09 (T-49, emit-first; Martin 2026-12-08 "starts T16 and T49"): residual_sunshine_corr_cluster_mean, per group over its cluster-level wells (In_Cluster_Level, the subset the cluster series use), the per-cluster range Supplementary Material S6.3 quotes. Additive: no existing key or output moves. Was "1.7.0"  # 2026-11-27 (D-349 (1)): the residual fit states its window, start=RECORD_FIT_START (D-347; the value the 1.15.0 default gave). Was "1.6.0"  # 2026-11-27 (D-348): per-cluster seasonal statistics, the summer-minus-winter tests, the amplitude keys, the C3o split and the panels' bold cluster means from cluster-level wells; per-well table and figures keep every well. Was "1.5.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
+__version__ = "1.9.0"  # 2026-12-09 (Martin, card question-2026-12-09-s63-49-or-63: "1. All 63 for the network test ..., cluster-level wells for the per-cluster means; Script 24 emits both counts"): the sunshine test over EVERY analysed well, before the D-348 filter, as residual_sunshine_corr_network_mean_all, residual_sunshine_n_wells_all and residual_sunshine_n_null_band_all (Supplementary Material S6.3); residual_seasonality_n_wells_analysed keeps its value (the cluster-level wells; the Methods Supplement binds it) and its note now says so. Additive: no existing value moves. Was "1.8.0"  # 2026-12-09 (T-49, emit-first; Martin 2026-12-08 "starts T16 and T49"): residual_sunshine_corr_cluster_mean, per group over its cluster-level wells (In_Cluster_Level, the subset the cluster series use), the per-cluster range Supplementary Material S6.3 quotes. Additive: no existing key or output moves. Was "1.7.0"  # 2026-11-27 (D-349 (1)): the residual fit states its window, start=RECORD_FIT_START (D-347; the value the 1.15.0 default gave). Was "1.6.0"  # 2026-11-27 (D-348): per-cluster seasonal statistics, the summer-minus-winter tests, the amplitude keys, the C3o split and the panels' bold cluster means from cluster-level wells; per-well table and figures keep every well. Was "1.5.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
 #   replaces this script's inline rcParams dict, so MPL_DEFAULTS (fonts, T-176's hinting pins) reaches its figures;
 #   only the keys where it departs from the house are set after it. Figures move on the next run.
 # "1.4.1"  # Hollingham (2026) — 2026-10-08. Comment only: the Paper 1 SI
@@ -479,6 +479,7 @@ def write_summary(clim_df, output_path, rpt=None):
     lines.append("")
     # D-348: every cluster statistic and test below is over the cluster-level wells (In_Cluster_Level;
     # boundary and set-aside wells out). The per-well table and figures keep every well.
+    clim_all = clim_df  # 1.9.0: every analysed well, for the network sunshine test (Martin 2026-12-09)
     if 'In_Cluster_Level' in clim_df:
         clim_df = clim_df[clim_df['In_Cluster_Level'].astype(bool)]
     lines.append(f"  Cluster statistics over the {len(clim_df)} cluster-level wells (D-348)")
@@ -596,6 +597,11 @@ def write_summary(clim_df, output_path, rpt=None):
     lines.append(f"  Wells within Bartlett null band:                          "
                  f"{null} / {len(vals)}")
     lines.append(f"  Network mean: {vals.mean():+.4f}")
+    # 1.9.0: the same test over every analysed well (no cluster membership needed for a per-well r)
+    vals_all = clim_all['corr_sun_resid'].dropna()
+    null_all = int(((vals_all >= -thresh) & (vals_all <= thresh)).sum())
+    lines.append(f"  Over all {len(vals_all)} analysed wells: {null_all} / {len(vals_all)} within the null band; "
+                 f"network mean {vals_all.mean():+.4f}; largest |r| {vals_all.abs().max():.3f}")
     lines.append("")
 
     # Interpretation
@@ -652,7 +658,16 @@ def write_summary(clim_df, output_path, rpt=None):
         # T-96: the phase counts above and their denominator (report10 §5.2.1, §5.3.1:
         # "no wells of the 63 analysed peaking in summer", "48 of 63").
         rpt.add("residual_seasonality_n_wells_analysed", int(len(clim_df)), unit="wells",
-                note="wells in the residual climatology (rows of 24_residual_climatology.csv)")
+                note="cluster-level wells in the residual climatology, the denominator of the phase counts and "
+                     "cluster statistics (D-348); the analysed wells are residual_sunshine_n_wells_all (1.9.0)")
+        rpt.add("residual_sunshine_n_wells_all", int(len(vals_all)), unit="wells",
+                note="every analysed well (rows of 24_residual_climatology.csv with a sunshine r), before the "
+                     "D-348 cluster-level filter (1.9.0)")
+        rpt.add("residual_sunshine_n_null_band_all", null_all, unit="wells",
+                note=f"analysed wells whose sunshine r lies inside the Bartlett band |r| <= {thresh:.3f} (1.9.0)")
+        rpt.add("residual_sunshine_corr_network_mean_all", float(vals_all.mean()), unit="",
+                note="mean of per-well r (SSM residual vs sunshine hours) over every analysed well, before the "
+                     "D-348 cluster-level filter (1.9.0; Supplementary Material S6.3)")
         rpt.add("residual_phase_peak_winter_n_wells", int(winter_peaking), unit="wells",
                 era="Nov-Mar",
                 note=f"wells whose residual climatology peaks Nov-Mar, of {len(clim_df)}")

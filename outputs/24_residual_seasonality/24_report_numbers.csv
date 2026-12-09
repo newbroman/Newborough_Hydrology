@@ -7,6 +7,9 @@ residual_sunshine_corr_cluster_mean,C2 (Dune),,-0.03347009147843285,,"mean of pe
 residual_sunshine_corr_cluster_mean,"C3o (Western Dune, open)",,-0.02222465522672481,,"mean of per-well r (SSM residual vs sunshine hours) over the 10 cluster-level wells of C3o (Western Dune, open) (1.8.0, T-49)"
 residual_sunshine_corr_cluster_mean,C4 (Main Forest),,-0.014565726826138745,,"mean of per-well r (SSM residual vs sunshine hours) over the 9 cluster-level wells of C4 (Main Forest) (1.8.0, T-49)"
 residual_sunshine_corr_cluster_mean,"C3f (Western Dune, forest)",,-0.02053031390733219,,"mean of per-well r (SSM residual vs sunshine hours) over the 5 cluster-level wells of C3f (Western Dune, forest) (1.8.0, T-49)"
-residual_seasonality_n_wells_analysed,,,49.0,wells,wells in the residual climatology (rows of 24_residual_climatology.csv)
+residual_seasonality_n_wells_analysed,,,49.0,wells,"cluster-level wells in the residual climatology, the denominator of the phase counts and cluster statistics (D-348); the analysed wells are residual_sunshine_n_wells_all (1.9.0)"
+residual_sunshine_n_wells_all,,,63.0,wells,"every analysed well (rows of 24_residual_climatology.csv with a sunshine r), before the D-348 cluster-level filter (1.9.0)"
+residual_sunshine_n_null_band_all,,,63.0,wells,analysed wells whose sunshine r lies inside the Bartlett band |r| <= 0.150 (1.9.0)
+residual_sunshine_corr_network_mean_all,,,-0.03608145096861696,,"mean of per-well r (SSM residual vs sunshine hours) over every analysed well, before the D-348 cluster-level filter (1.9.0; Supplementary Material S6.3)"
 residual_phase_peak_winter_n_wells,,Nov-Mar,40.0,wells,"wells whose residual climatology peaks Nov-Mar, of 49"
 residual_phase_peak_summer_n_wells,,May-Aug,0.0,wells,"wells whose residual climatology peaks May-Aug, of 49"

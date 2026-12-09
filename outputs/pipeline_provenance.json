@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T10:17:31",
+ "generated": "2026-12-09T11:30:13",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -836,8 +836,8 @@
     "outputs/24_residual_seasonality/24_02_seasonal_amplitude_map.png": "9032e745f68bd996bf5f662f97789897d7669dae9d45a002636703b2d00ad14a",
     "outputs/24_residual_seasonality/24_03_sun_residual_correlation.png": "da059ed7055c35f8474dbcf6ff173e2e5022a0168637f2e9feb0eee62112d341",
     "outputs/24_residual_seasonality/24_04_phase_by_cluster.png": "87f351088fd96123fef3a9d6b30e73c106cacb4e2b17483b0a09d987cf1276ad",
-    "outputs/24_residual_seasonality/24_05_diagnostic_summary.txt": "6e0a6550414215c0fda6036125dea9b35eb943b1248e6b4b90fb8e07559cb9d2",
-    "outputs/24_residual_seasonality/24_report_numbers.csv": "79859ecff5014afdff176fd357df184f60a8174ebaba86f5e7fd09ef4b890007"
+    "outputs/24_residual_seasonality/24_05_diagnostic_summary.txt": "36a21aa49bac802ba80867c57a18df312e69c3a5c79df0504773139af73fbf57",
+    "outputs/24_residual_seasonality/24_report_numbers.csv": "8217d591a2af4df29e0258edea84ce491f6e298dcaa5ef091089de6075402ce6"
    },
    "fallbacks": [],
    "inputs": {
@@ -847,9 +847,9 @@
     "outputs/02_cluster_stats.csv": "f95461ab448af12b63cb01750dc78c90492e20bf5147af59d4917d179c0c3acc"
    },
    "inputs_unresolved": [],
-   "seconds": 14.1,
-   "started": "2026-12-09T08:20:49",
-   "version": "1.8.0"
+   "seconds": 13.7,
+   "started": "2026-12-09T11:29:59",
+   "version": "1.9.0"
   },
   "24b_residual_climatology.py": {
    "emitted": {

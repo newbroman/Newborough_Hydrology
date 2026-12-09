@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Supplementary_Material_v1_86.odt — do not edit. source-sha256=c11547737c32b8bb pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Supplementary_Material_v1_87.odt — do not edit. source-sha256=3309552b206dd049 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Supplementary Material
@@ -307,7 +307,7 @@ Three complementary tests are computed from the residuals ε(t) produced by Scri
 
 ## S6.3 Result: the PET Hypothesis Is Not Supported
 
-The sunshine-hours correlation is consistently negative in sign across every cluster, with network mean r = −0.030 and per-cluster means ranging from −0.015 (C4 Main Forest) to −0.064 (C1 Lake Edge). None of the 49 wells exceeds the Bartlett 95% significance threshold of \|r\| = 0.15 --- all 49 fall inside the null band. The sign is directionally consistent with Thornthwaite slightly underestimating radiation-driven PET, but the magnitude of the bias is below the resolution of the monthly water-level data to detect.
+The sunshine-hours correlation is consistently negative in sign across every cluster, with network mean r = −0.036 and per-cluster means ranging from −0.015 (C4 Main Forest) to −0.064 (C1 Lake Edge). None of the 63 wells exceeds the Bartlett 95% significance threshold of \|r\| = 0.15 --- all 63 fall inside the null band. The sign is directionally consistent with Thornthwaite slightly underestimating radiation-driven PET, but the magnitude of the bias is below the resolution of the monthly water-level data to detect.
 
 The winter-minus-summer residual is small and of either sign, from −1 mm in C3f to +9 mm in C3o (C1 +7 mm, C2 0 mm, C4 +4 mm). These are an order of magnitude smaller than the month-to-month variability of the residuals themselves (typical well-level residual standard deviation of order 0.1 m) and should not be read as a summer-AET signal, although the C3o difference is distinguishable from zero (p = 0.0002). Notably, C4 --- the cluster where canopy interception would most plausibly produce Thornthwaite miscalibration --- has the weakest sunshine correlation of any cluster, indicating that the cluster-mean β₂ has absorbed forest-specific AET behaviour reasonably well despite the simplicity of the fitted model.
 

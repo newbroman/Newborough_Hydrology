@@ -615,8 +615,8 @@
    }
   },
   "24_residual_seasonality.py": {
-   "recorded": "2026-12-09T08:21:03Z",
-   "sig": "91e70f07a1b73ee3",
+   "recorded": "2026-12-09T11:30:13Z",
+   "sig": "a25d01f64a0b01b7",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "6ab95245eb6c4a5e",

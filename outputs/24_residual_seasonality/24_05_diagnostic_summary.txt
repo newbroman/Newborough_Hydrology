@@ -53,6 +53,7 @@ Cluster
   Wells with r >  +0.150:                                0 / 49
   Wells within Bartlett null band:                          49 / 49
   Network mean: -0.0301
+  Over all 63 analysed wells: 63 / 63 within the null band; network mean -0.0361; largest |r| 0.110
 
 ------------------------------------------------------------------------------
   INTERPRETATION

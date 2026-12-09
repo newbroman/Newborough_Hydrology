@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T22:17:57",
+ "generated": "2026-12-09T01:17:39",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -314,19 +314,22 @@
     "outputs/08_model_benchmarking/08_lcsc_05_nse_gain_atlas.png": "cd6154412354109ebd4884f6e86cecbec0403bc55fa2388e061eac78a33a48a1",
     "outputs/08_model_benchmarking/08_perwell_nse.csv": "fd3f08060c0e708e94b1da38239cb83eb6e18779ec815fea408bd29dde5e19df",
     "outputs/08_model_benchmarking/08_report_numbers.csv": "41e912b91e586203aa284c2db8c9638d66ae531f0b1b0c0264d606dcdd11f8f6",
-    "outputs/08_model_benchmarking/08_wellset_nse_medians.csv": "ddcfa5b97322aa7bdaf8e1490b2c1a6780ee4c2c85e5d54a18b72f0b1ef122c6"
+    "outputs/08_model_benchmarking/08_wellset_nse_medians.csv": "5b91e80303e5195bee38b23fdfadd0e2506e1384ba3ddf6f85c2efac2306dc05"
    },
    "fallbacks": [],
    "inputs": {
     "outputs/01_climate.csv": "af3384628d1c66eb29c5b7b118408a3ad385d5b33610d35e614f7af00125bab3",
+    "outputs/01_well_elevations.csv": "11672043adfecb51a9ea5dbce357c4023beaa80d142cf506a9a3f6caa0dc0825",
     "outputs/01_wells_clean.csv": "b1872d552ef17b68d8c8958c9f4566d5ece75523802bd21c141d3667f8605371",
+    "outputs/01_wells_reference.csv": "0c5afacf84a89ed0bf468739ac10e358b19972c2626501c639c5c2edc994cd77",
+    "outputs/01b_water_table/01b_report_numbers.csv": "4e8483604eb64ef01ac65e9773871d6625bfa6556a5c4aa236c5a94f181dc269",
     "outputs/02_cluster_stats.csv": "f95461ab448af12b63cb01750dc78c90492e20bf5147af59d4917d179c0c3acc",
     "outputs/03_master_data.csv": "33908d267b309a458d3311e0a898c128ac8e7a631b63b87adfb2b6627437c531"
    },
    "inputs_unresolved": [],
-   "seconds": 30.8,
-   "started": "2026-12-06T03:15:27",
-   "version": "2.4.0"
+   "seconds": 49.5,
+   "started": "2026-12-09T01:16:49",
+   "version": "2.5.0"
   },
   "09f_management_effects.py": {
    "emitted": {

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T01:17:39",
+ "generated": "2026-12-09T02:17:38",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -1345,7 +1345,7 @@
     "outputs/39_ccw_hindcast/39_01_hindcast_per_well.csv": "dd31851faebed555ce34f39bc11bc276cc94028417389761f86cef64a1fcc232",
     "outputs/39_ccw_hindcast/39_02_hindcast_series.csv": "e28bc3e565d811e70b78a882af425f41e8ed59effb973da55519aafb50f30aec",
     "outputs/39_ccw_hindcast/39_03_beta1_sensitivity.csv": "8175cc25215266d502b0a087d9e344fb4f41dc679c9c072e8fe91311ecef2fb8",
-    "outputs/39_ccw_hindcast/39_04_hindcast.png": "a4550d56ff5f2ba1a863cdbdaf548d136b146a4c76d7d438ad1ba379d1879398",
+    "outputs/39_ccw_hindcast/39_04_hindcast.png": "e4f2fe2b78120f7dca4e79eb9abeb18793dc5bff9f1ac47272dbd8529c41790d",
     "outputs/39_ccw_hindcast/39_05_full_hindcast_site.csv": "63cd1a38d229cac52a9de4867276be5b59936606bfabf6c650f94b2470213e5b",
     "outputs/39_ccw_hindcast/39_06_full_hindcast_decadal.csv": "6c6e329bff46d84f5d6417d53ca2ab79812dd85d581375aa93b0dc7b58dd87c3",
     "outputs/39_ccw_hindcast/39_07_full_hindcast.png": "eebd922eff30e747ff59a9aca72131a764ecf7080b249770472ae66e211d9ff7",
@@ -1353,7 +1353,7 @@
     "outputs/39_ccw_hindcast/39_09_fit_windows.png": "7f31f9399938b3d1471d222e37c2780a866efe4b51b6c95a0c1d3b85e4873de6",
     "outputs/39_ccw_hindcast/39_10_three_forms_per_well.csv": "92409e318f5697ab05106b64ba2992bdf62e918708f23966c95f4c2a916a0cec",
     "outputs/39_ccw_hindcast/39_report_numbers.csv": "56a317db53f40b377485ea13f9b35011349a2bd27ef1ab9153680f851e43066c",
-    "outputs/39_ccw_hindcast/39_results.txt": "8422866627aa575551028ac953c55a51f9f1f6fad6c7ed6d3d54a626f4d205e0"
+    "outputs/39_ccw_hindcast/39_results.txt": "17eb85cd73166cf7ae70801c43dd5c549c157d0f3e1d5c3e6a5a057a5b059a88"
    },
    "fallbacks": [],
    "inputs": {
@@ -1363,9 +1363,9 @@
     "outputs/03_master_data.csv": "33908d267b309a458d3311e0a898c128ac8e7a631b63b87adfb2b6627437c531"
    },
    "inputs_unresolved": [],
-   "seconds": 19.4,
-   "started": "2026-12-08T20:51:46",
-   "version": "1.14.0"
+   "seconds": 37.0,
+   "started": "2026-12-09T02:17:00",
+   "version": "1.15.0"
   },
   "40_shoreline_retreat.py": {
    "emitted": {

@@ -121,7 +121,7 @@ Outputs (outputs/39_ccw_hindcast/):
 
 from __future__ import annotations
 
-__version__ = "1.14.0"  # 2026-12-08 (D-373; Martin on cards question-2026-12-08-paperM-dry-wells, "1. Dry = any reading within 0.1 m of the pipe base (6 wells kept); report the flagged-only set too", and question-2026-12-08-paperM-tlm-hindcast, "2. Also add a 1989-96 run from the first reading, for all three models"): 39_10 gains a TLM row per well (Model B with beta_3 held at 0, tlm_fit; no 1930 run, the TLM has no equilibrium), every form run from the first reading not at the pipe base (nse_first_reading, bias_m_first_reading, n_read_first_reading), and the dry flags (min_reading_m, dry_by_margin at CCW_DRY_MARGIN_M = 0.10 m, dry_flagged); report keys ccw_{1930,first}_{all,notdry_margin,notdry_flag}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_*_n_wells. Additive: no existing column or key moves. Was "1.13.0"  # 2026-12-08 (D-373; Martin: "The legends on the graphs … mention model B. … Figure 5"): Figure 39_04 (Paper M Figure 5) and 39_09's bar legend name the models as Paper M does - "fitted-floor model" for Model B, "fixed-floor model at 3.7 m / at mean high water" for Model A (no longer "bound": in Paper M Model A is a compared model, D-373). Labels only; no number changes. Was "1.12.0"  # 2026-11-27 (D-349 (1)): every fit states its window - the fixed-floor fits and the "pre2018" /
+__version__ = "1.15.0"  # 2026-12-09 (D-373, the approved Paper M mapping: "the dotted 2 m line is the pipe base and should say so"; the v1_71 draft's Figure 6): Figure 39_04 names the pipe base in its legend and marks each well that goes dry (dry_by_margin) in its panel title. Figure only; no number changes. Was "1.14.0"  # 2026-12-08 (D-373; Martin on cards question-2026-12-08-paperM-dry-wells, "1. Dry = any reading within 0.1 m of the pipe base (6 wells kept); report the flagged-only set too", and question-2026-12-08-paperM-tlm-hindcast, "2. Also add a 1989-96 run from the first reading, for all three models"): 39_10 gains a TLM row per well (Model B with beta_3 held at 0, tlm_fit; no 1930 run, the TLM has no equilibrium), every form run from the first reading not at the pipe base (nse_first_reading, bias_m_first_reading, n_read_first_reading), and the dry flags (min_reading_m, dry_by_margin at CCW_DRY_MARGIN_M = 0.10 m, dry_flagged); report keys ccw_{1930,first}_{all,notdry_margin,notdry_flag}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_*_n_wells. Additive: no existing column or key moves. Was "1.13.0"  # 2026-12-08 (D-373; Martin: "The legends on the graphs … mention model B. … Figure 5"): Figure 39_04 (Paper M Figure 5) and 39_09's bar legend name the models as Paper M does - "fitted-floor model" for Model B, "fixed-floor model at 3.7 m / at mean high water" for Model A (no longer "bound": in Paper M Model A is a compared model, D-373). Labels only; no number changes. Was "1.12.0"  # 2026-11-27 (D-349 (1)): every fit states its window - the fixed-floor fits and the "pre2018" /
 #   "whole" window refits take start=config.RECORD_FIT_START (D-347 (6): the hindcasts run from the 2010 fits), so
 #   "pre2018" is 2010-17 and "whole" 2010-26, as they already were under model_utils 1.15.0's default; no number
 #   moves. The stale "every month available" comment, the docstring and the summary text's "fitted over 2005-2026"
@@ -738,7 +738,7 @@ def from_first_reading(obs: pd.DataFrame, code: str, offset_m: float, cl: pd.Dat
 
 
 # ── figure ────────────────────────────────────────────────────────────────────
-def plot_hindcast(series: pd.DataFrame, adm: pd.DataFrame, fig_path) -> None:
+def plot_hindcast(series: pd.DataFrame, adm: pd.DataFrame, fig_path, dry_wells=frozenset()) -> None:
     """The headline 1989-96 hindcast: Model B (the forecaster, D-332) with its beta_1 range.
 
     1.7.0 (D-332, brief Phase 2 "Legends off the data"): Model A's line leaves this figure -- it
@@ -749,6 +749,10 @@ def plot_hindcast(series: pd.DataFrame, adm: pd.DataFrame, fig_path) -> None:
     1.11.0 (J-26): Model A comes back to THIS figure only, under the D-334 Note of 2026-11-20, as both
     fixed floors drawn thin and grey and labelled "bound": an illustration of the drier-climate bound,
     not a second answer.
+
+    1.15.0 (D-373, the approved mapping: "the dotted 2 m line is the pipe base and should say so"; v1_71 draft
+    Figure 6): the pipe base is in the legend, and each well that goes dry (a reading within CCW_DRY_MARGIN_M of
+    the pipe base, dry_wells) says so in its panel title.
     """
     wells = list(dict.fromkeys(series["well"]))
     if not wells:
@@ -778,9 +782,11 @@ def plot_hindcast(series: pd.DataFrame, adm: pd.DataFrame, fig_path) -> None:
                     label="fixed-floor model at mean high water")
         row = adm[adm["well"] == w]
         code = row["code"].iloc[0] if len(row) else "?"
-        ax.set_title(f"{w} (CCW {code})" + ("" if has_b else " \u2014 fitted-floor model not defined here"),
+        ax.set_title(f"{w} (CCW {code})" + ("" if has_b else " \u2014 fitted-floor model not defined here")
+                     + (" \u2014 goes dry" if w in dry_wells else ""),
                      fontsize=10, loc="left")
-        ax.axhline(PIPE_BASE_M, color="#777777", lw=0.8, ls=":")
+        ax.axhline(PIPE_BASE_M, color="#777777", lw=0.8, ls=":",
+                   label=f"pipe base ({abs(PIPE_BASE_M):g} m): a reading here means the water was lower")
         ax.set_ylabel("m below ground", fontsize=9)
         ax.tick_params(labelsize=9)
     for ax in axes[len(wells):]:
@@ -797,7 +803,7 @@ def plot_hindcast(series: pd.DataFrame, adm: pd.DataFrame, fig_path) -> None:
                  f"{config.COMPARISON_WINDOW_START[:7].replace('-', '\u2011')} to {config.REFERENCE_CUTOFF_DATE[:7].replace('-', '\u2011')}) \u2014 its intercept is a MODERN-RECORD quantity "
                  "applied to a drier decade",
                  fontsize=9)
-    fig.tight_layout(rect=(0, 0.7 / fig.get_size_inches()[1], 1, 1))   # 1.11.0: two legend rows
+    fig.tight_layout(rect=(0, 0.95 / fig.get_size_inches()[1], 1, 1))   # 1.15.0: three legend rows (the pipe base)
     render_figure(fig, fig_path)
     plt.close(fig)
 
@@ -1480,7 +1486,9 @@ def main() -> int:
     if not sr.empty:
         sr_plot = sr.copy()
         sr_plot["month"] = pd.PeriodIndex(sr_plot["month"], freq="M").to_timestamp()
-        plot_hindcast(sr_plot, admitted, OUT_FIG); saved(OUT_FIG.name)
+        _dry = (frozenset(tf.loc[tf["dry_by_margin"].astype(bool), "well"]) if isinstance(tf, pd.DataFrame)
+                and "dry_by_margin" in tf else frozenset())
+        plot_hindcast(sr_plot, admitted, OUT_FIG, dry_wells=_dry); saved(OUT_FIG.name)
         if not fw.empty:
             plot_fit_windows(sr_plot, admitted, fw, OUT_FIT_WINDOW_FIG)
             saved(OUT_FIT_WINDOW_FIG.name)

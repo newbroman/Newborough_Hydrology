@@ -58,7 +58,7 @@ References:
     Freeman, S. (2008) Hydrological impact of Corsican pine at Newborough Warren.
 """
 
-__version__ = "1.27.0"  # 2026-12-10 (Martin, audit A9b: "do both - model-free panel and lower bounds"): Paper 1 Figure 14 (18_wtf_06_mean_reversion_atlas.png) becomes two panels on one colour scale: (a) the model-free mean-reversion time at every reference well (utils/model_utils.model_free_efold, as Script 48 publishes it); (b) the SSM e-folding time -1/ln(1 - beta_3) on the full record (03_19), each well whose beta_3 is not significantly positive drawn at -1/ln(1 - (beta_3 + 1.96 SE)), ringed and labelled ">=": the shortest time its record allows. CEH13 is now drawn (a lower bound) instead of left out; a well whose Model B is not defined (CEH14) is still crossed. Was 1/beta_3; the e-folding form is the one Paper 1 section 3.5 defines. New keys fig14_*. Additive: no existing key moves. Was "1.26.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): group 5's per-cluster recession keys are renamed C5_* -> C3f_* (C3f_halflife_min, _max, _mean, C3f_recip_b3_mean; D-348). Values unchanged; report9's bound fields follow. Was "1.25.2"  # 2026-11-28: the five map titles name the fit window from RECORD_FIT_START (D-347), not "2005"; no number changes. Was "1.25.1"  # 2026-11-28 (D-320 Note, Martin: "use apparent specific yield everywhere"): S_a is labelled the apparent specific yield (Healy and Cook, 2002) in figure titles, axis labels and the banner; no number changes. Was "1.25.0"  # 2026-11-27 (D-349 rule 4, A13; D-349 (1)): the per-well canopy correction (reference, windowed and extended wells) is keyed on the well's Land_Cover (the polygon; 01_locations.in_forest for an extended well), not its group, and a well inside the 2017 clearfell is not corrected from CLEARFELL_DATE_ISO on; the open-dune plane is the open wells less the land-cover edge wells (Edge), and the within-forest correlations select forest by Land_Cover; the extended wells are cut at RECORD_FIT_START as the reference wells are (D-347). Was "1.24.0"  # 2026-11-27 (D-348): cluster summaries of per-well values (t½ ranges and Table 6 summary, cluster-mean Sy, synthesis-figure cluster means) from cluster-level wells; per-well maps and tables keep every well; text names C3f. Was "1.23.0"  # Hollingham (2026) — 2026-11-26 (D-347): WTF S_a events are read from config.RECORD_FIT_START (January 2010).
+__version__ = "1.28.0"  # 2026-12-10 (Martin: "panel b to the supplementary"): Paper 1 Figure 14 (18_wtf_06_mean_reversion_atlas.png) is the model-free map alone; the SSM e-folding map with its lower bounds is 18_wtf_06b_mean_reversion_ssm.png (Supplementary Material), same colour scale; the per-well values of both are 18_wtf_06c_mean_reversion_per_well.csv. Keys unchanged. Was "1.27.0"  # 2026-12-10 (Martin, audit A9b: "do both - model-free panel and lower bounds"): Paper 1 Figure 14 (18_wtf_06_mean_reversion_atlas.png) becomes two panels on one colour scale: (a) the model-free mean-reversion time at every reference well (utils/model_utils.model_free_efold, as Script 48 publishes it); (b) the SSM e-folding time -1/ln(1 - beta_3) on the full record (03_19), each well whose beta_3 is not significantly positive drawn at -1/ln(1 - (beta_3 + 1.96 SE)), ringed and labelled ">=": the shortest time its record allows. CEH13 is now drawn (a lower bound) instead of left out; a well whose Model B is not defined (CEH14) is still crossed. Was 1/beta_3; the e-folding form is the one Paper 1 section 3.5 defines. New keys fig14_*. Additive: no existing key moves. Was "1.26.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): group 5's per-cluster recession keys are renamed C5_* -> C3f_* (C3f_halflife_min, _max, _mean, C3f_recip_b3_mean; D-348). Values unchanged; report9's bound fields follow. Was "1.25.2"  # 2026-11-28: the five map titles name the fit window from RECORD_FIT_START (D-347), not "2005"; no number changes. Was "1.25.1"  # 2026-11-28 (D-320 Note, Martin: "use apparent specific yield everywhere"): S_a is labelled the apparent specific yield (Healy and Cook, 2002) in figure titles, axis labels and the banner; no number changes. Was "1.25.0"  # 2026-11-27 (D-349 rule 4, A13; D-349 (1)): the per-well canopy correction (reference, windowed and extended wells) is keyed on the well's Land_Cover (the polygon; 01_locations.in_forest for an extended well), not its group, and a well inside the 2017 clearfell is not corrected from CLEARFELL_DATE_ISO on; the open-dune plane is the open wells less the land-cover edge wells (Edge), and the within-forest correlations select forest by Land_Cover; the extended wells are cut at RECORD_FIT_START as the reference wells are (D-347). Was "1.24.0"  # 2026-11-27 (D-348): cluster summaries of per-well values (t½ ranges and Table 6 summary, cluster-mean Sy, synthesis-figure cluster means) from cluster-level wells; per-well maps and tables keep every well; text names C3f. Was "1.23.0"  # Hollingham (2026) — 2026-11-26 (D-347): WTF S_a events are read from config.RECORD_FIT_START (January 2010).
 # 1.22.0  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
 #   replaces this script's inline rcParams dict, so MPL_DEFAULTS (fonts, T-176's hinting pins) reaches its figures;
 #   only the keys where it departs from the house are set after it. Figures move on the next run.
@@ -173,7 +173,7 @@ from utils.paths import (
     INT_PEAR_AUDIT_SITEWIDE, DATA_DIR,
     INT_LCSC_MODEL_STATS,
     OUT_18_WELL_SY_TABLE, OUT_18_SY_MAP, OUT_18_SY_CONTOUR,
-    OUT_18_SY_CONTOUR_EXT, OUT_18_WELL_SY_TABLE, OUT_18_HALFLIFE_MAP, OUT_18_MEAN_REVERSION_ATLAS,
+    OUT_18_SY_CONTOUR_EXT, OUT_18_WELL_SY_TABLE, OUT_18_HALFLIFE_MAP, OUT_18_MEAN_REVERSION_ATLAS, OUT_18_MEAN_REVERSION_SSM, OUT_18_MEAN_REVERSION_CSV,
     OUT_18_STORAGE_DRAINAGE_INDEX_CSV,
     OUT_18_AQUIFER_SYNTHESIS, OUT_18_REPORT_NUMBERS,
     OUT_18_SY_SPATIAL_TRENDS,
@@ -1634,27 +1634,35 @@ def main(supplementary=True):
             _fa, _fb = Path(_td) / "a.png", Path(_td) / "b.png"
             _s07.make_coefficient_map(
                 _pa, "efold_mf",
-                f"(a) Model-free mean-reversion time (months), from {_START_YEAR}\n"
+                f"Model-free mean-reversion time (months), from {_START_YEAR}\n"
                 "lag-1 autocorrelation of the monthly anomaly: no model, no floor",
                 _fa, cmap="viridis_r", cbar_label="months (log scale)", log_scale=True,
                 vmin=_vmin, vmax=_vmax, contour_levels=_lev125, contour_fmt="%g")
             _s07.make_coefficient_map(
                 _pb, "efold_ssm",
-                f"(b) SSM e-folding time \u22121/ln(1\u2212\u03b2\u2083) (months), from {_START_YEAR}\n"
+                f"SSM e-folding time \u22121/ln(1\u2212\u03b2\u2083) (months), from {_START_YEAR}\n"
                 "ringed: \u03b2\u2083 not identified, drawn at the shortest time the record allows",
                 _fb, cmap="viridis_r", cbar_label="months (log scale)", log_scale=True,
                 vmin=_vmin, vmax=_vmax, contour_levels=_lev125, contour_fmt="%g", extra=_mark_b)
-            _ia, _ib = plt.imread(_fa), plt.imread(_fb)
-            _fig, _axs = plt.subplots(1, 2, figsize=(24, 10), facecolor="white",
-                                      gridspec_kw=dict(width_ratios=[_ia.shape[1], _ib.shape[1]], wspace=0.01))
-            for _ax, _im in zip(_axs, (_ia, _ib)):
-                _ax.imshow(_im)
-                _ax.axis("off")
-            render_figure(_fig, OUT_18_MEAN_REVERSION_ATLAS, bbox_inches="tight")
-            plt.close(_fig)
+            # 1.28.0 (Martin 2026-12-10: "panel b to the supplementary"): (a) alone is Paper 1 Figure 14; (b) is its own
+            # Supplementary Material figure, on the same colour scale so the two can still be read together.
+            for _src, _out in ((_fa, OUT_18_MEAN_REVERSION_ATLAS), (_fb, OUT_18_MEAN_REVERSION_SSM)):
+                _im = plt.imread(_src)
+                _fig = plt.figure(figsize=(_im.shape[1] / 100, _im.shape[0] / 100), facecolor="white")
+                _ax = _fig.add_axes([0, 0, 1, 1]); _ax.imshow(_im); _ax.axis("off")
+                render_figure(_fig, _out)
+                plt.close(_fig)
         _mr = _pb
-        print(f"  Saved Paper 1 Figure 14 (two panels) → {OUT_18_MEAN_REVERSION_ATLAS.name} "
-              f"({_pa['efold_mf'].notna().sum()} wells model-free; {len(_pb)} SSM, "
+        # per-well values behind both maps (a table cannot have no CSV)
+        _csv = _pa[["Name_Original", "Cluster_ID", "E", "N", "efold_mf"]].merge(
+            _pb[["Name_Original", "efold_ssm", "lower_bound"]], on="Name_Original", how="left")
+        _csv.insert(5, "efold_ssm_not_defined", _csv["Name_Original"].str.lower().str.strip().isin(_und))
+        _csv.rename(columns={"Name_Original": "well", "efold_mf": "efold_model_free_months",
+                             "efold_ssm": "efold_ssm_months", "lower_bound": "efold_ssm_is_lower_bound"}
+                    ).round(4).to_csv(OUT_18_MEAN_REVERSION_CSV, index=False)
+        saved(f"{OUT_18_MEAN_REVERSION_CSV.name} ({len(_csv)} wells)")
+        print(f"  Saved Paper 1 Figure 14 (model-free) → {OUT_18_MEAN_REVERSION_ATLAS.name}; Supplementary SSM panel → "
+              f"{OUT_18_MEAN_REVERSION_SSM.name} ({_pa['efold_mf'].notna().sum()} wells model-free; {len(_pb)} SSM, "
               f"{int(_pb['lower_bound'].sum())} as lower bounds)")
         _fig14 = dict(pa=_pa, pb=_pb)
 

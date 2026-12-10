@@ -522,8 +522,8 @@
    }
   },
   "18_wtf_spatial.py": {
-   "recorded": "2026-12-10T15:38:24Z",
-   "sig": "10fdb95f8e08ea8a",
+   "recorded": "2026-12-10T19:09:08Z",
+   "sig": "128f1b1140ee1345",
    "utils": {
     "utils/cluster_series.py": "66ce2df0eddbf1c8",
     "utils/config.py": "da4e1888dad8373b",
@@ -531,7 +531,7 @@
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/map_utils.py": "a06798142226b20c",
     "utils/model_utils.py": "b7bae2e59db353b1",
-    "utils/paths.py": "5f0950371b58fa1f",
+    "utils/paths.py": "36b322be685f20f1",
     "utils/render_utils.py": "d0922edf110ab2b2",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }

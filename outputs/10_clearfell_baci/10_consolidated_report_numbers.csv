@@ -377,6 +377,12 @@ trial_mds_m_wells10_base5_after3_prescrape,,,0.2600096328107669,m,"as trial_mds_
 trial_mds_floor_m_base5_after3_prescrape,,,0.2576890463095473,m,"as trial_mds_floor_m_base5_after3, noise from the pre-scrape months",10a
 trial_blocks_needed_mds10_base5_after3_prescrape,,,8.0,blocks,"as trial_blocks_needed_mds10_base5_after3, pre-scrape noise",10a
 trial_blocks_needed_mds05_base5_after3_prescrape,,,32.0,blocks,"as trial_blocks_needed_mds05_base5_after3, pre-scrape noise",10a
+trial_2017_mds_m_base2_after3,,,0.2608525945051326,m,"the 2017 design: one block, 2-yr clean baseline (after the April 2015 scrape), 3-yr after; a 0.05 two-sided, power 0.8, AR(1) + free linear drift",10a
+trial_2017_full_effect_m_base2_after3,,,1.2389228091203484,m,full effect that design could detect: trial_2017_mds_m_base2_after3 / clearfell_gain_retained_centre (0.211),10a
+trial_total_area_ha_mds10_keep80,,,425.288305100428,ha,trial_blocks_needed_mds10_base5_after3 (6) x trial_block_area_ha_keep80 (70.9 ha),10a
+trial_2017_observed_full_effect_m,,,0.5140410533137628,m,ANCOVA_Forest_Impact_clearfell_step scaled to a full block: / clearfell_gain_retained_centre (0.211),10a
+trial_2017_observed_full_effect_m_lo,,,-0.0976984915009791,m,ANCOVA_Forest_Impact_clearfell_step_ci_lo_hac scaled to a full block: / clearfell_gain_retained_centre (0.211),10a
+trial_2017_observed_full_effect_m_hi,,,1.1257805981285047,m,ANCOVA_Forest_Impact_clearfell_step_ci_hi_hac scaled to a full block: / clearfell_gain_retained_centre (0.211),10a
 paired_WMC3_Forest_step,WMC3,,0.015872509751166,m/month,"post-felling step in monthly change, WMC3 minus the Forest-control mean, HAC (6 lags) (10a_15_paired_attribution.csv)",10a
 paired_WMC3_Forest_step_p,WMC3,,0.124415941217341,,HAC p of paired_WMC3_Forest_step (10a_15_paired_attribution.csv),10a
 paired_placebo_step_n_as_large,placebos,,3.0,wells,"control wells (each against the rest of its tier, n=10) whose step is at least as large in magnitude as WMC3-Forest's (10a_15_paired_attribution.csv)",10a

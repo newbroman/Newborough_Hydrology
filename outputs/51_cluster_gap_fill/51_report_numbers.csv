@@ -1,4 +1,8 @@
 Parameter,Well,Era,Value,Unit,Note
+gapfill_window_early_first_month,,,2006-03-01,date,first month of the early hold-out window (54 months)
+gapfill_window_early_last_month,,,2010-08-01,date,last month of the early hold-out window
+gapfill_window_late_first_month,,,2021-09-01,date,first month of the late hold-out window (54 months)
+gapfill_window_late_last_month,,,2026-02-01,date,last month of the late hold-out window
 gapfill_ccw_k,,,3.0,count,"CCW wells, 1989-05 to 1996-04, clustered as Script 02 and compared with the modern clusters (D-275)"
 gapfill_ccw_n_scored,,,11.0,count,"CCW wells, 1989-05 to 1996-04, clustered as Script 02 and compared with the modern clusters (D-275)"
 gapfill_ccw_ari,,,0.05921052631578947,,"CCW wells, 1989-05 to 1996-04, clustered as Script 02 and compared with the modern clusters (D-275)"

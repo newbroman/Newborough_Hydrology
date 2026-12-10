@@ -1,6 +1,8 @@
 Parameter,Well,Era,Value,Unit,Note
 beta3_bound_B_n_forest_forcing,,,0.0,count,"Model B fits with beta_3 held at its lower bound 0.0001, of 96 fitted: E10's full-record fits (50_27)"
+beta3_bound_B_n_fitted_forest_forcing,,,96.0,count,Model B fits made (the denominator of beta3_bound_B_n_forest_forcing): E10's full-record fits (50_27)
 beta3_bound_B_n_e13,,,6.0,count,"Model B fits with beta_3 held at its lower bound 0.0001, of 40 fitted: E13's centroid fits under each evaporation estimate (50_32)"
+beta3_bound_B_n_fitted_e13,,,40.0,count,Model B fits made (the denominator of beta3_bound_B_n_e13): E13's centroid fits under each evaporation estimate (50_32)
 forest_forcing_verdict_C4,,,1.0,code,"C4: not resolved (2 supported, 1 not resolved, 0 not supported); E10, the forest forcing test, rule fixed before the run (D-260)"
 forest_forcing_best_variant_C4,,,0.0,code,"C4: best of F1-F3 by summed Model A BIC, counted only where it is below F0's (0 none: F0 stands; 1 interception, 2 interception with the canopy, 3 and a post-felling evaporation coefficient; D-349: F1 is F0 under BIC and cannot win a tie)"
 forest_forcing_dbic_F1_C4,,,0.0,BIC,"C4: summed Model A BIC of F0 minus F1's - zero up to float noise, since a constant scaling of P is absorbed by beta_1 (D-349)"

@@ -289,8 +289,8 @@
    "step": "48/70  Coast-to-inland MAM transect \u2014 observational delta_0 diagnostic (\u00a75.7)"
   },
   "39_ccw_hindcast.py": {
-   "last_run": "2026-12-10T09:11:09",
-   "seconds": 25.4,
+   "last_run": "2026-12-10T11:39:24",
+   "seconds": 24.3,
    "status": "ok",
    "step": "49/70  SSM hindcast against the 1989\u201396 CCW record \u2014 out-of-sample validation (\u00a75.7.8)"
   },
@@ -355,38 +355,38 @@
    "step": "60/64  What the record length decides (D-222): Model A and Model B refitted at every reference well on records of RECLEN_LENGTHS_MONTHS and the full record \u2014 coefficient stability, split-sample forecast and within-record hindcast skill, and the CCW 1989\u201396 hindcast (Script 39's, via utils/hindcast_utils.py) at each length. Opt-in diagnostic"
   },
   "50a_record_length.py": {
-   "last_run": "2026-12-10T09:14:40",
-   "seconds": 92.8,
+   "last_run": "2026-12-10T10:33:55",
+   "seconds": 83.3,
    "status": "ok",
    "step": "61/70  What the record length decides (D-222): Model A and Model B refitted at every reference well on records of RECLEN_LENGTHS_MONTHS and the full record \u2014 coefficient stability, split-sample forecast and within-record hindcast skill, and the CCW 1989\u201396 hindcast (Script 39's, via utils/hindcast_utils.py) at each length. Opt-in diagnostic"
   },
   "50b_datum_bases.py": {
-   "last_run": "2026-12-10T09:29:43",
-   "seconds": 902.5,
+   "last_run": "2026-12-10T11:55:53",
+   "seconds": 985.7,
    "status": "ok",
    "step": "62/70  Which datum and drainage base the record supports (D-225, D-229, D-286, D-287): Model A refitted at every datum of Script 03's sweep against the CCW and Ranwell hindcasts, the split test and the UKCP18 projection; one base in elevation (E16) and a base per cluster (E17). Opt-in diagnostic"
   },
   "50c_transfer.py": {
-   "last_run": "2026-12-10T09:30:22",
-   "seconds": 34.9,
+   "last_run": "2026-12-10T12:05:09",
+   "seconds": 31.6,
    "status": "ok",
    "step": "63/70  Transfer between wells (T-173, D-268, D-282, D-290): a neighbour's coefficients at a well and the transfer rule, per well or per cluster on both hindcasts (E12), placing a new well from a short record (E12b), and a modern-record calibration at CCW 1989\u201396 (E18); Paper M's decision tree. Opt-in diagnostic"
   },
   "50d_two_stores.py": {
-   "last_run": "2026-12-10T10:17:39",
-   "seconds": 2837.3,
+   "last_run": "2026-12-10T11:37:10",
+   "seconds": 2823.4,
    "status": "ok",
    "step": "64/70  Two stores and non-climatic change (D-231 to D-236, D-255): two drainage time scales per cluster (E8), a non-climatic change and surface flow (E8b/c), rain event structure (E8d), the felling north of NW9 (E8e), the 2014/15 shore clearance (E8f) and the pre-canopy store (E8g). Opt-in diagnostic"
   },
   "50e_drier_epochs.py": {
-   "last_run": "2026-12-10T10:18:23",
-   "seconds": 42.9,
+   "last_run": "2026-12-10T11:38:02",
+   "seconds": 49.6,
    "status": "ok",
    "step": "65/70  Drier epochs and forcing (D-260, D-261, D-273, D-274, D-292): the forest's forcing (E10), what Ranwell's 1951\u201353 readings need (E11), other evaporation estimates and a recharge break (E13/E13b), and whether the film's correction transfers (E19). Opt-in diagnostic"
   },
   "51_cluster_gap_fill.py": {
-   "last_run": "2026-12-10T10:19:12",
-   "seconds": 49.2,
+   "last_run": "2026-12-10T11:57:29",
+   "seconds": 55.3,
    "status": "ok",
    "step": "66/70  Filling gaps in the record from cluster-mates (D-275): the CCW wells clustered on 1989\u201396 alone against the modern clusters; a hold-out test of five donor rules (nearest, best-correlated, nearest cluster-mate, cluster median, and Model A as reference) over an early and a late window, with the rule adopted by a rule fixed before the run; and every well's gaps filled by it, flagged reconstructed and kept out of every other step. Opt-in diagnostic"
   },
@@ -427,5 +427,5 @@
    "step": "11/70  Clear-fell BACI analysis suite (10a\u201310m)"
   }
  },
- "updated": "2026-12-10T10:19:37"
+ "updated": "2026-12-10T12:05:09"
 }

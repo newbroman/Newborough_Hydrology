@@ -8,7 +8,7 @@ utils/reclen_common.py.
 """
 from __future__ import annotations
 
-__version__ = "1.3.1"  # 2026-12-07 (coordinator; D-362, Paper M is cluster-free): 50_56 and 50_57 group the wells by land cover and named location (utils/well_sets.py: open dune, coastal forest, main forest, other pine forest), not by cluster; 50_57 files are named by set; forward is the left column (Paper M 4.2 order); lines break at missing months (_gapped). 50_49 keeps its clusters. Was "1.3.0"  # 2026-12-07 (coordinator; Martin, Paper M fit figures: "Option 1"): plot_split_model_b() draws 50_56 (the Jan-2018 split for Paper M, Model B in front, the fixed-floor forms grey) and plot_split_every_well() draws 50_57_split_every_well_<group>[_partN].png (every well, both directions, for the SM; drawn by hand for the note to Laurence until now). Additive: 50_48 and 50_49 unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3): every fit states its window; the levels come cut at RECORD_FIT_START from reclen_common.load_inputs() 1.1.0, so E6's and the split series' reverse tests score 2010-17, not 2005-17 (forward train 2010-17); the full-record bases are D-347's; the split figure's panel titles say so. Was "1.1.0"  # 2026-11-27 (D-348): the E17 cluster bases, cluster table and per-cluster verdict tests, and the per-cluster e-fold medians from cluster-level wells (site-wide counts keep every well); cluster loop over CLUSTER_LABELS, not range(1, 6). Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
+__version__ = "1.4.0"  # 2026-12-10 (D-373; Martin: "Add the main forest offset to a script so they can be quoted, and draft a sentence for 5.2"): split_offset_report() - the Jan-2018 split test's level offset (model less observed) by direction, form and well set from 50_48, the main forest's reverse offset at the wells beside the clearfell and at the unfelled forest controls, the counts of main-forest wells too high / too low under every form, and the reverse offset's first and last test year. Report numbers only; no existing key or file moves. Was "1.3.1"  # 2026-12-07 (coordinator; D-362, Paper M is cluster-free): 50_56 and 50_57 group the wells by land cover and named location (utils/well_sets.py: open dune, coastal forest, main forest, other pine forest), not by cluster; 50_57 files are named by set; forward is the left column (Paper M 4.2 order); lines break at missing months (_gapped). 50_49 keeps its clusters. Was "1.3.0"  # 2026-12-07 (coordinator; Martin, Paper M fit figures: "Option 1"): plot_split_model_b() draws 50_56 (the Jan-2018 split for Paper M, Model B in front, the fixed-floor forms grey) and plot_split_every_well() draws 50_57_split_every_well_<group>[_partN].png (every well, both directions, for the SM; drawn by hand for the note to Laurence until now). Additive: 50_48 and 50_49 unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3): every fit states its window; the levels come cut at RECORD_FIT_START from reclen_common.load_inputs() 1.1.0, so E6's and the split series' reverse tests score 2010-17, not 2005-17 (forward train 2010-17); the full-record bases are D-347's; the split figure's panel titles say so. Was "1.1.0"  # 2026-11-27 (D-348): the E17 cluster bases, cluster table and per-cluster verdict tests, and the per-cluster e-fold medians from cluster-level wells (site-wide counts keep every well); cluster loop over CLUSTER_LABELS, not range(1, 6). Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
 
 import argparse
 import importlib.util
@@ -391,6 +391,53 @@ def _split_well_sets(series: pd.DataFrame) -> list:
     if other:
         out.append(("Pine forest, other", other))
     return [(lab, ws) for lab, ws in out if ws]
+
+
+def split_offset_report(rr, series: pd.DataFrame) -> None:
+    """1.4.0 (D-373; Martin 2026-12-10: "Add the main forest offset to a script so they can be quoted"): the split
+    test's level offset, model less observed (m), by direction, form and well set. Each well's offset is the mean of
+    its test months; a set's is the median over its wells. The main forest's reverse offset is also given at the wells
+    beside the December 2017 clearfell and at the unfelled forest controls (utils/clearfell_common, Script 10's
+    tiers), with the count of main-forest wells too high under every form, and its year-by-year growth over the
+    reverse test years (median over the main-forest wells of each calendar year's mean error, fitted floor)."""
+    from utils.clearfell_common import FOREST_CONTROL_WELLS
+    s_ = series.assign(err=series["predicted_m"] - series["observed_m"]).dropna(subset=["err"])
+    per = s_.groupby(["well", "form", "direction"])["err"].mean()
+    keys = {"Open dune": "open_dune", "Coastal forest": "coastal_forest", "Main forest": "main_forest"}
+    sets = {keys[lab]: ws for lab, ws in _split_well_sets(series) if lab in keys}
+    for name, ws in sets.items():
+        for d_ in ("fwd", "rev"):
+            for f_ in ("A", "B", "M"):
+                v = per.xs((f_, d_), level=("form", "direction"))
+                v = v[v.index.isin(ws)]
+                rr.add(f"split_offset_m_{d_}_{f_}_{name}", float(v.median()), unit="m",
+                       note=f"median over {len(v)} wells of each well's mean split-test error (model less observed), "
+                            f"{d_}, form {f_}, Jan-2018 split (50_48)")
+    mf = sets["main_forest"]
+    rev = per.xs("rev", level="direction")
+    for tier, ws in (("edge", set(EDGE_WELLS) & mf), ("forest_ctrl", set(FOREST_CONTROL_WELLS) & mf)):
+        v = rev.xs("B", level="form")
+        v = v[v.index.isin(ws)]
+        rr.add(f"split_offset_m_rev_B_main_forest_{tier}", float(v.median()), unit="m",
+               note=f"main-forest wells {'beside the clearfell' if tier == 'edge' else 'unfelled forest controls'} "
+                    f"(Script 10 tiers): {', '.join(sorted(v.index))}; median reverse offset, fitted floor")
+        rr.add(f"split_offset_n_wells_main_forest_{tier}", float(len(v)), unit="wells")
+    hi = rev.unstack("form")
+    hi = hi[hi.index.isin(mf)]
+    rr.add("split_offset_n_wells_main_forest_rev_high_all_forms", float((hi[["A", "B", "M"]] > 0).all(axis=1).sum()),
+           unit="wells", note=f"of {len(hi)} main-forest wells, run back too high under all three forms")
+    fwd = per.xs("fwd", level="direction").unstack("form")
+    fwd = fwd[fwd.index.isin(mf)]
+    rr.add("split_offset_n_wells_main_forest_fwd_low_all_forms", float((fwd[["A", "B", "M"]] < 0).all(axis=1).sum()),
+           unit="wells", note=f"of {len(fwd)} main-forest wells, run forward too low under all three forms")
+    rr.add("split_offset_n_wells_main_forest", float(len(hi)), unit="wells")
+    yr = s_[(s_["direction"] == "rev") & (s_["form"] == "B") & s_["well"].isin(mf)].copy()
+    yr["year"] = yr["month"].astype(str).str[:4].astype(int)
+    by = yr.groupby(["year", "well"])["err"].mean().groupby("year").median()
+    for tag, y in (("first", by.index.min()), ("last", by.index.max())):
+        rr.add(f"split_offset_m_rev_B_main_forest_year_{tag}", float(by.loc[y]), unit="m",
+               note=f"{y}: median over main-forest wells of the year's mean reverse error, fitted floor")
+        rr.add(f"split_offset_rev_year_{tag}", float(y), unit="year")
 
 
 def plot_split_model_b(series: pd.DataFrame) -> None:
@@ -1500,6 +1547,7 @@ def main(no_fig: bool = False) -> int:
     water_balance_report(rr, cl)
     if len(rw):
         ranwell_report(rr, rw, lo, hi)
+    split_offset_report(rr, split_s)   # 1.4.0 (D-373)
     e16_report(rr, e16[1], e16[2], e16[3], e16[0])
     if e17 is not None:
         e17_report(rr, *e17)

@@ -881,8 +881,8 @@
    }
   },
   "39_ccw_hindcast.py": {
-   "recorded": "2026-12-10T09:11:09Z",
-   "sig": "77d7839a564265ed",
+   "recorded": "2026-12-10T11:39:24Z",
+   "sig": "a75680f68eb94bb6",
    "utils": {
     "utils/config.py": "a5d0af3a585e8bfe",
     "utils/console_utils.py": "d72037dc511ba6fa",
@@ -1018,7 +1018,7 @@
    }
   },
   "50a_record_length.py": {
-   "recorded": "2026-12-10T09:14:40Z",
+   "recorded": "2026-12-10T10:33:55Z",
    "sig": "eb290999f12f5e19",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",
@@ -1032,17 +1032,17 @@
     "utils/pastas_utils.py": "e837d213fabfb905",
     "utils/paths.py": "943ad3cf20f9c486",
     "utils/pet_alternatives.py": "35bb9070197a8978",
-    "utils/reclen_common.py": "b7e81342bbcdc2eb",
+    "utils/reclen_common.py": "51710ebe53122fdc",
     "utils/render_utils.py": "d0922edf110ab2b2",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
     "utils/well_sets.py": "b81191745fce5e19"
    }
   },
   "50b_datum_bases.py": {
-   "recorded": "2026-12-10T09:29:45Z",
-   "sig": "9d6fdaf2df9c9d33",
+   "recorded": "2026-12-10T11:55:54Z",
+   "sig": "65a68eea9a429d82",
    "utils": {
-    "utils/clearfell_common.py": "47000681cc25a619",
+    "utils/clearfell_common.py": "34a57794e4373b82",
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "681d899162135489",
     "utils/console_utils.py": "7e47b046eb1082d0",
@@ -1053,15 +1053,15 @@
     "utils/pastas_utils.py": "e837d213fabfb905",
     "utils/paths.py": "943ad3cf20f9c486",
     "utils/pet_alternatives.py": "35bb9070197a8978",
-    "utils/reclen_common.py": "24932f7a94754c16",
+    "utils/reclen_common.py": "a2f4bbcf51a69d53",
     "utils/render_utils.py": "d0922edf110ab2b2",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
     "utils/well_sets.py": "b81191745fce5e19"
    }
   },
   "50c_transfer.py": {
-   "recorded": "2026-12-10T09:30:22Z",
-   "sig": "1ad820073ef419b7",
+   "recorded": "2026-12-10T12:05:09Z",
+   "sig": "9e876aef3e5e8b87",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",
     "utils/cluster_series.py": "30124698716afc6d",
@@ -1074,13 +1074,13 @@
     "utils/pastas_utils.py": "e837d213fabfb905",
     "utils/paths.py": "907b420505ccba3e",
     "utils/pet_alternatives.py": "35bb9070197a8978",
-    "utils/reclen_common.py": "24932f7a94754c16",
+    "utils/reclen_common.py": "a2f4bbcf51a69d53",
     "utils/render_utils.py": "d0922edf110ab2b2",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "50d_two_stores.py": {
-   "recorded": "2026-12-10T10:17:39Z",
+   "recorded": "2026-12-10T11:37:10Z",
    "sig": "5181dc4251bd6d3c",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",
@@ -1094,13 +1094,13 @@
     "utils/pastas_utils.py": "e837d213fabfb905",
     "utils/paths.py": "e1be3a38f13c1bc8",
     "utils/pet_alternatives.py": "35bb9070197a8978",
-    "utils/reclen_common.py": "24932f7a94754c16",
+    "utils/reclen_common.py": "a2f4bbcf51a69d53",
     "utils/render_utils.py": "d0922edf110ab2b2",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "50e_drier_epochs.py": {
-   "recorded": "2026-12-10T10:18:23Z",
+   "recorded": "2026-12-10T11:38:02Z",
    "sig": "68cec326905ab37b",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",
@@ -1114,17 +1114,17 @@
     "utils/pastas_utils.py": "e837d213fabfb905",
     "utils/paths.py": "943ad3cf20f9c486",
     "utils/pet_alternatives.py": "35bb9070197a8978",
-    "utils/reclen_common.py": "24932f7a94754c16",
+    "utils/reclen_common.py": "a2f4bbcf51a69d53",
     "utils/render_utils.py": "d0922edf110ab2b2",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "51_cluster_gap_fill.py": {
-   "recorded": "2026-12-10T10:19:13Z",
-   "sig": "581b066694fb4792",
+   "recorded": "2026-12-10T11:57:29Z",
+   "sig": "1097bfbb3847c2e9",
    "utils": {
     "utils/cluster_series.py": "9b7ea41a7f4f8af7",
-    "utils/config.py": "0eaef1d61d6471fc",
+    "utils/config.py": "54a8534e8449012f",
     "utils/console_utils.py": "b821f3863b17364f",
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/hindcast_utils.py": "844cdf2bdab7873e",

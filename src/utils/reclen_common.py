@@ -4,7 +4,7 @@ datum runs and the beta_3-bound count. Moved whole from 50_record_length.py 1.30
 """
 from __future__ import annotations
 
-__version__ = "1.2.0"  # 2026-12-08 (D-373): the TLM form T (Model B with beta_3 held at 0): fit_frame(fixed_beta_3=), free_run runs a beta_3 = 0 fit with its alpha as drift and no datum. Additive: A, B and M are unchanged. Was "1.1.0"  # 2026-11-27 (D-349 (1)): every fit states its window - fit_frame start=None (the caller lays out the frame), _censored_well_fit start=RECORD_FIT_START unless told; load_inputs() cuts the levels at RECORD_FIT_START once (record_window=False for the 2005-09 experiments), record_dry_bounds() cuts the dry bounds the same way; describe() labels fit_start/fit_end from the months fitted. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208).
+__version__ = "1.3.0"  # 2026-12-10 (D-373; the Paper M v1_71 ODT build, every number a field): beta3_bound_report() also emits beta3_bound_B_n_fitted_<test>, the number of Model B fits each bound count is out of (2,222 record-length fits, 139 CCW by-length fits). Additive. Was "1.2.0"  # 2026-12-08 (D-373): the TLM form T (Model B with beta_3 held at 0): fit_frame(fixed_beta_3=), free_run runs a beta_3 = 0 fit with its alpha as drift and no datum. Additive: A, B and M are unchanged. Was "1.1.0"  # 2026-11-27 (D-349 (1)): every fit states its window - fit_frame start=None (the caller lays out the frame), _censored_well_fit start=RECORD_FIT_START unless told; load_inputs() cuts the levels at RECORD_FIT_START once (record_window=False for the 2005-09 experiments), record_dry_bounds() cuts the dry bounds the same way; describe() labels fit_start/fit_end from the months fitted. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208).
 
 import argparse
 import importlib.util
@@ -308,3 +308,6 @@ def beta3_bound_report(rr, tables: dict) -> None:
         n_b = int(b.notna().sum())
         rr.add(f"beta3_bound_B_n_{name}", float((b == MODEL_B_BETA3_MIN).sum()), unit="count",
                note=f"Model B fits with beta_3 held at its lower bound {MODEL_B_BETA3_MIN:g}, of {n_b} fitted: {what}")
+        # 1.3.0 (D-373; Martin 2026-12-10, the v1_71 ODT build: every number a field): the denominator as its own key
+        rr.add(f"beta3_bound_B_n_fitted_{name}", float(n_b), unit="count",
+               note=f"Model B fits made (the denominator of beta3_bound_B_n_{name}): {what}")

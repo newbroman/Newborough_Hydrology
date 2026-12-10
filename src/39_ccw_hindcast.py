@@ -121,7 +121,7 @@ Outputs (outputs/39_ccw_hindcast/):
 
 from __future__ import annotations
 
-__version__ = "1.16.1"  # 2026-12-09 (D-342, Martin: "Its the model A and b labels I thought we had dropped"): the fitting-window figure's panel titles and suptitle and the open-ground figure's title name the forms as D-342 does (FORM_NAME). Labels only. Was "1.16.0"  # 2026-12-09 (T-49, emit-first; Martin 2026-12-08 "starts T16 and T49"): ccw_datum_offset_n and ccw_datum_offset_max_abs_m, over the admitted wells of 39_01 (the Methods Supplement's "four of the admitted wells, at most 0.061 m"). Additive: no existing key or output moves. Was "1.15.0"  # 2026-12-09 (D-373, the approved Paper M mapping: "the dotted 2 m line is the pipe base and should say so"; the v1_71 draft's Figure 6): Figure 39_04 names the pipe base in its legend and marks each well that goes dry (dry_by_margin) in its panel title. Figure only; no number changes. Was "1.14.0"  # 2026-12-08 (D-373; Martin on cards question-2026-12-08-paperM-dry-wells, "1. Dry = any reading within 0.1 m of the pipe base (6 wells kept); report the flagged-only set too", and question-2026-12-08-paperM-tlm-hindcast, "2. Also add a 1989-96 run from the first reading, for all three models"): 39_10 gains a TLM row per well (Model B with beta_3 held at 0, tlm_fit; no 1930 run, the TLM has no equilibrium), every form run from the first reading not at the pipe base (nse_first_reading, bias_m_first_reading, n_read_first_reading), and the dry flags (min_reading_m, dry_by_margin at CCW_DRY_MARGIN_M = 0.10 m, dry_flagged); report keys ccw_{1930,first}_{all,notdry_margin,notdry_flag}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_*_n_wells. Additive: no existing column or key moves. Was "1.13.0"  # 2026-12-08 (D-373; Martin: "The legends on the graphs … mention model B. … Figure 5"): Figure 39_04 (Paper M Figure 5) and 39_09's bar legend name the models as Paper M does - "fitted-floor model" for Model B, "fixed-floor model at 3.7 m / at mean high water" for Model A (no longer "bound": in Paper M Model A is a compared model, D-373). Labels only; no number changes. Was "1.12.0"  # 2026-11-27 (D-349 (1)): every fit states its window - the fixed-floor fits and the "pre2018" /
+__version__ = "1.17.0"  # 2026-12-10 (D-373; Martin: "we need to make the coastal erosion check a proper test, but it's fine keeping it just as a simple sentence in the paper"): report numbers ccw_{1930,first}_coast_bias_{rho,p}_B (Spearman rho of the fitted-floor model's 1989-96 bias against dist_coast_m, exact permutation p) and ccw_coast_dist_{min,max}_m. Additive: no existing key moves. Was "1.16.1"  # 2026-12-09 (D-342, Martin: "Its the model A and b labels I thought we had dropped"): the fitting-window figure's panel titles and suptitle and the open-ground figure's title name the forms as D-342 does (FORM_NAME). Labels only. Was "1.16.0"  # 2026-12-09 (T-49, emit-first; Martin 2026-12-08 "starts T16 and T49"): ccw_datum_offset_n and ccw_datum_offset_max_abs_m, over the admitted wells of 39_01 (the Methods Supplement's "four of the admitted wells, at most 0.061 m"). Additive: no existing key or output moves. Was "1.15.0"  # 2026-12-09 (D-373, the approved Paper M mapping: "the dotted 2 m line is the pipe base and should say so"; the v1_71 draft's Figure 6): Figure 39_04 names the pipe base in its legend and marks each well that goes dry (dry_by_margin) in its panel title. Figure only; no number changes. Was "1.14.0"  # 2026-12-08 (D-373; Martin on cards question-2026-12-08-paperM-dry-wells, "1. Dry = any reading within 0.1 m of the pipe base (6 wells kept); report the flagged-only set too", and question-2026-12-08-paperM-tlm-hindcast, "2. Also add a 1989-96 run from the first reading, for all three models"): 39_10 gains a TLM row per well (Model B with beta_3 held at 0, tlm_fit; no 1930 run, the TLM has no equilibrium), every form run from the first reading not at the pipe base (nse_first_reading, bias_m_first_reading, n_read_first_reading), and the dry flags (min_reading_m, dry_by_margin at CCW_DRY_MARGIN_M = 0.10 m, dry_flagged); report keys ccw_{1930,first}_{all,notdry_margin,notdry_flag}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_*_n_wells. Additive: no existing column or key moves. Was "1.13.0"  # 2026-12-08 (D-373; Martin: "The legends on the graphs … mention model B. … Figure 5"): Figure 39_04 (Paper M Figure 5) and 39_09's bar legend name the models as Paper M does - "fitted-floor model" for Model B, "fixed-floor model at 3.7 m / at mean high water" for Model A (no longer "bound": in Paper M Model A is a compared model, D-373). Labels only; no number changes. Was "1.12.0"  # 2026-11-27 (D-349 (1)): every fit states its window - the fixed-floor fits and the "pre2018" /
 #   "whole" window refits take start=config.RECORD_FIT_START (D-347 (6): the hindcasts run from the 2010 fits), so
 #   "pre2018" is 2010-17 and "whole" 2010-26, as they already were under model_utils 1.15.0's default; no number
 #   moves. The stale "every month available" comment, the docstring and the summary text's "fitted over 2005-2026"
@@ -453,6 +453,42 @@ def write_report_numbers(pw, sr, cl, wells_clean, first_month, last_month, sens,
                                  + f"; {what[sub]}, n = {len(v)}; D-373"))
             rn.add(f"ccw_{sub}_n_wells", int(tf[mask]["well"].nunique()), unit="wells",
                    note=f"{what[sub]} (1989-96 CCW record); D-373")
+        # 1.17.0 (D-373; Martin 2026-12-10, "we need to make the coastal erosion check a proper test"): if the
+        # coast's retreat since 1989-96 had lowered the water table near the shore, a model fitted to the modern
+        # record would hindcast the near-shore wells too low, so the fitted-floor model's 1989-96 bias would
+        # rise with distance from the coast. Spearman's rho between each well's bias and dist_coast_m
+        # (01_locations), with an exact two-sided permutation p over every ordering of the wells.
+        _loc = pd.read_csv(paths.INT_LOCATIONS)
+        _dc = {normalize_well_name(n): float(d) for n, d in zip(_loc["Name"], _loc["dist_coast_m"])}
+        for col, run in (("bias_m", "1930"), ("bias_m_first_reading", "first")):
+            g = tf[tf["form"] == "B"][["well", col]].copy()
+            g["d"] = g["well"].map(lambda w: _dc.get(normalize_well_name(w), np.nan))
+            g[col] = pd.to_numeric(g[col], errors="coerce")
+            g = g.dropna()
+            rho, pval = np.nan, np.nan
+            if 3 <= len(g) <= 10:
+                from itertools import permutations
+                rx = stats.rankdata(g[col].to_numpy())
+                ry = stats.rankdata(g["d"].to_numpy())
+                rho = float(np.corrcoef(rx, ry)[0, 1])
+                perm = np.array(list(permutations(ry)))
+                pr = ((perm - perm.mean(1, keepdims=True)) @ (rx - rx.mean())
+                      / (np.sqrt(((perm - perm.mean(1, keepdims=True)) ** 2).sum(1)) * np.sqrt(((rx - rx.mean()) ** 2).sum())))
+                pval = float((np.abs(pr) >= abs(rho) - 1e-12).mean())
+            how = ("run from 1930 at its equilibrium" if run == "1930"
+                   else "run from the first reading not at the pipe base")
+            rn.add(f"ccw_{run}_coast_bias_rho_B", rho, unit="",
+                   note=f"Spearman rho, fitted-floor model's 1989-96 bias (predicted less observed) against distance "
+                        f"from the coast (01_locations dist_coast_m), {how}, n = {len(g)}; coastal-erosion test, D-373")
+            rn.add(f"ccw_{run}_coast_bias_p_B", pval, unit="",
+                   note=f"exact two-sided permutation p for ccw_{run}_coast_bias_rho_B (every ordering of the "
+                        f"{len(g)} wells); D-373")
+        _gB = tf[tf["form"] == "B"]
+        _dB = _gB["well"].map(lambda w: _dc.get(normalize_well_name(w), np.nan))
+        rn.add("ccw_coast_dist_min_m", float(_dB.min()), unit="m",
+               note="nearest admitted CCW well to the coast (01_locations dist_coast_m); D-373")
+        rn.add("ccw_coast_dist_max_m", float(_dB.max()), unit="m",
+               note="farthest admitted CCW well from the coast (01_locations dist_coast_m); D-373")
 
     # the climate contrast between the CCW window and the modern well record
     def _means(a, b):

@@ -113,6 +113,12 @@ ccw_first_notdry_flag_bias_m_median_AMHW,,,-0.23578331819393306,m,"median per-we
 ccw_first_notdry_flag_nse_median_TLM,,,-33.30123406825827,,"median per-well NSE over 1989-96, the TLM (Model B with beta_3 = 0), run from the first reading not at the pipe base; wells the CCW record never flags dry, n = 8; D-373"
 ccw_first_notdry_flag_bias_m_median_TLM,,,-1.4272375237781003,m,"median per-well bias, predicted less observed, over 1989-96, the TLM (Model B with beta_3 = 0), run from the first reading not at the pipe base; wells the CCW record never flags dry, n = 8; D-373"
 ccw_notdry_flag_n_wells,,,8.0,wells,wells the CCW record never flags dry (1989-96 CCW record); D-373
+ccw_1930_coast_bias_rho_B,,,0.2333333333333333,,"Spearman rho, fitted-floor model's 1989-96 bias (predicted less observed) against distance from the coast (01_locations dist_coast_m), run from 1930 at its equilibrium, n = 9; coastal-erosion test, D-373"
+ccw_1930_coast_bias_p_B,,,0.5517085537918871,,exact two-sided permutation p for ccw_1930_coast_bias_rho_B (every ordering of the 9 wells); D-373
+ccw_first_coast_bias_rho_B,,,0.2333333333333333,,"Spearman rho, fitted-floor model's 1989-96 bias (predicted less observed) against distance from the coast (01_locations dist_coast_m), run from the first reading not at the pipe base, n = 9; coastal-erosion test, D-373"
+ccw_first_coast_bias_p_B,,,0.5517085537918871,,exact two-sided permutation p for ccw_first_coast_bias_rho_B (every ordering of the 9 wells); D-373
+ccw_coast_dist_min_m,,,419.4,m,nearest admitted CCW well to the coast (01_locations dist_coast_m); D-373
+ccw_coast_dist_max_m,,,1478.0,m,farthest admitted CCW well from the coast (01_locations dist_coast_m); D-373
 rain_mean_window_m_yr,,,0.7700714285714284,m/yr,mean annual rainfall 1989-05 to 1996-04
 surplus_mean_window_m_yr,,,0.1272508214047226,m/yr,mean annual P - PET 1989-05 to 1996-04
 rain_mean_modern_m_yr,,,0.889338095238095,m/yr,mean annual rainfall 2005-03 to 2026-02

@@ -982,13 +982,14 @@
    }
   },
   "48_pastas_crosscheck.py": {
-   "recorded": "2026-12-09T10:17:31Z",
-   "sig": "88436929b7d7dda2",
+   "recorded": "2026-12-09T23:57:27Z",
+   "sig": "6bf4f7f2f61426b1",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "3bbf1882c8862c47",
     "utils/console_utils.py": "7e47b046eb1082d0",
     "utils/data_utils.py": "abf6466eab534cf2",
+    "utils/hindcast_utils.py": "7d914e8ef0f22c2e",
     "utils/model_utils.py": "97f07c81626b809e",
     "utils/pastas_utils.py": "c72e9b64f9313d72",
     "utils/paths.py": "206abb7df574edab",
@@ -1017,7 +1018,7 @@
    }
   },
   "50a_record_length.py": {
-   "recorded": "2026-12-09T08:32:29Z",
+   "recorded": "2026-12-09T23:59:05Z",
    "sig": "eb290999f12f5e19",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",
@@ -1059,7 +1060,7 @@
    }
   },
   "50c_transfer.py": {
-   "recorded": "2026-12-09T08:48:28Z",
+   "recorded": "2026-12-09T23:59:41Z",
    "sig": "1ad820073ef419b7",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",
@@ -1161,7 +1162,7 @@
    }
   },
   "55_water_balance_drainage.py": {
-   "recorded": "2026-12-09T11:52:07Z",
+   "recorded": "2026-12-10T00:00:07Z",
    "sig": "39d813316ea3df81",
    "utils": {
     "utils/cluster_series.py": "96c7d0458d95f4f7",

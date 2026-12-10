@@ -117,6 +117,7 @@ ccw_1930_coast_bias_rho_B,,,0.2333333333333333,,"Spearman rho, fitted-floor mode
 ccw_1930_coast_bias_p_B,,,0.5517085537918871,,exact two-sided permutation p for ccw_1930_coast_bias_rho_B (every ordering of the 9 wells); D-373
 ccw_first_coast_bias_rho_B,,,0.2333333333333333,,"Spearman rho, fitted-floor model's 1989-96 bias (predicted less observed) against distance from the coast (01_locations dist_coast_m), run from the first reading not at the pipe base, n = 9; coastal-erosion test, D-373"
 ccw_first_coast_bias_p_B,,,0.5517085537918871,,exact two-sided permutation p for ccw_first_coast_bias_rho_B (every ordering of the 9 wells); D-373
+ccw_dry_margin_m,,,0.1,m,a well counts as going dry if any reading lies within this of the pipe base (Martin 2026-12-08); D-373
 ccw_coast_dist_min_m,,,419.4,m,nearest admitted CCW well to the coast (01_locations dist_coast_m); D-373
 ccw_coast_dist_max_m,,,1478.0,m,farthest admitted CCW well from the coast (01_locations dist_coast_m); D-373
 rain_mean_window_m_yr,,,0.7700714285714284,m/yr,mean annual rainfall 1989-05 to 1996-04

@@ -78,7 +78,7 @@ Run directly:  python3 src/51_cluster_gap_fill.py [--no-fig]
 """
 from __future__ import annotations
 
-__version__ = "1.7.0"  # 2026-12-03 (J-40, D-362; Martin: "just to adopt the nearest well anyway"): the tested product is also built with the nearest-well rule (no cluster), keys gapfill_nearest_wells_filled / _months_filled / _gaps_unfilled; 51_10_gap_fill_nearest.png is panels (a) and (b) without the cluster rules, for Paper M. The adopted rule, its product and every existing key are unchanged. Was "1.6.0"  # 2026-11-27 (D-349 A10): the CCW test and its control scored against Hydro_Cluster; the control on the modern record from RECORD_FIT_START; extended wells matched to the cluster centroids and given the group of that cluster and their land cover; the SSM rule fits from RECORD_FIT_START. Was "1.5.0"  # 2026-11-27 (D-348): the reference centroids the extended wells are matched to, and the cluster-median donor series, from cluster-level members; every well keeps its membership and is still filled. Was "1.4.1"  # 2026-11-27: Ward on sqrt(2(1 - r)), as Script 02 1.21.0. Was "1.4.0"  # Hollingham (2026) - 2026-11-24 (Paper 1 review). Figure 51_07 panel (c) names the wells in its
+__version__ = "1.8.1"  # 2026-12-10 (Martin, Paper M Figure 8: "I think it would be better in centimeters"): 51_10 in cm on plain-number log axes, its windows named before / after 2018 with their dates, the model rule named "fitted-floor model" (D-342). 51_07 and every number unchanged. Was "1.8.0"  # 2026-12-10 (D-373; Martin on the plain guide's Figure 8: "shouldn't you say stretch from March 2006, and then for the second one ... from January 2018? That would be clearer"): report numbers gapfill_window_{early,late}_{first,last}_month, the two hold-out stretches as dates, so the captions can name both. Additive. Was "1.7.0"  # 2026-12-03 (J-40, D-362; Martin: "just to adopt the nearest well anyway"): the tested product is also built with the nearest-well rule (no cluster), keys gapfill_nearest_wells_filled / _months_filled / _gaps_unfilled; 51_10_gap_fill_nearest.png is panels (a) and (b) without the cluster rules, for Paper M. The adopted rule, its product and every existing key are unchanged. Was "1.6.0"  # 2026-11-27 (D-349 A10): the CCW test and its control scored against Hydro_Cluster; the control on the modern record from RECORD_FIT_START; extended wells matched to the cluster centroids and given the group of that cluster and their land cover; the SSM rule fits from RECORD_FIT_START. Was "1.5.0"  # 2026-11-27 (D-348): the reference centroids the extended wells are matched to, and the cluster-median donor series, from cluster-level members; every well keeps its membership and is still filled. Was "1.4.1"  # 2026-11-27: Ward on sqrt(2(1 - r)), as Script 02 1.21.0. Was "1.4.0"  # Hollingham (2026) - 2026-11-24 (Paper 1 review). Figure 51_07 panel (c) names the wells in its
 #   cells (Martin: "might be better to put the well names in the table cells"); the grey still carries the count.
 # "1.3.0"  # Hollingham (2026) - 2026-11-24 (T-220, D-334). Figure 51_07 panel (a) draws the Model B
 #   SSM run and no longer the Model A fixed-floor column; Model A stays in the CSV and report numbers as reference.
@@ -116,6 +116,7 @@ from utils.paths import (                                     # noqa: E402
     INT_CLIMATE, INT_PEAR_AUDIT_SITEWIDE, DATA_WELL_METADATA, DATA_CCW_SIMILARITY_MARTIN,
 )
 from utils.config import (                                    # noqa: E402
+    MODEL_AB_SPLIT_DATE,
     DONOR_MIN_R, DONOR_TWIN_EXCLUDE_M, DONOR_MIN_OVERLAP_MONTHS, GAPFILL_HOLDOUT_MONTHS,
     GAPFILL_EARLY_START, GAPFILL_MIN_WINDOW_COVER, GAPFILL_MIN_CLUSTER_MEMBERS, GAPFILL_N_BOOT,
     GAPFILL_N_PERM, GAPFILL_SEED, GAPFILL_DURABLE_PAIR_SHARE, GAPFILL_CCW_MAX_CENSORED_SHARE, GAPFILL_RULE_ORDER, GAPFILL_PRODUCT_PARTIAL_COVER, E8E_P,
@@ -580,6 +581,11 @@ def reconstruct(W, ref_cols, ext_cols, aud, xy, rule: str, cover: float, product
 # ──────────────────────────────────────────────────────────────────────────────
 def report_numbers(cd, sc, adopted, best_rule, dr, pairs, recon, pairs_p, recon_p) -> ReportNumbers:
     rr = ReportNumbers()
+    for wname, win in windows().items():    # 1.8.0 (D-373): the two hidden stretches, for Paper M's Figure 8 caption
+        rr.add(f"gapfill_window_{wname}_first_month", f"{win[0]:%Y-%m-%d}", unit="date",
+               note=f"first month of the {wname} hold-out window ({GAPFILL_HOLDOUT_MONTHS} months)")
+        rr.add(f"gapfill_window_{wname}_last_month", f"{win[-1]:%Y-%m-%d}", unit="date",
+               note=f"last month of the {wname} hold-out window")
     if cd:
         for k in ("k", "n_scored", "ari", "p", "pair_share", "n_pairs", "control_ari", "sens_ari_censored_kept",
                   "sens_ari_low_censored", "sens_n_low_censored", "martin_similar_one_cluster", "martin_similar_n"):
@@ -632,8 +638,11 @@ def report_numbers(cd, sc, adopted, best_rule, dr, pairs, recon, pairs_p, recon_
     return rr
 
 
-def plot(ho, cdt, cd, rules=None, out=None, panel_c=True) -> None:
-    """1.7.0 (D-362): rules / out / panel_c let the same figure be drawn without the cluster rules or panel (c)."""
+def plot(ho, cdt, cd, rules=None, out=None, panel_c=True, paper=False) -> None:
+    """1.7.0 (D-362): rules / out / panel_c let the same figure be drawn without the cluster rules or panel (c).
+    1.8.1 (Martin 2026-12-10, Paper M Figure 8: "it's in millimeters. I think it would be better in centimeters"):
+    paper=True draws the errors in cm on plain-number log axes, names the windows by their dates either side of 2018
+    and the model rule as D-342 does (fitted-floor model). 51_07 is unchanged."""
     rules = FIG_RULES if rules is None else rules
     out = OUT_51_FIG if out is None else out
     import matplotlib
@@ -644,32 +653,53 @@ def plot(ho, cdt, cd, rules=None, out=None, panel_c=True) -> None:
         fig, ax = plt.subplots(1, 3, figsize=(14, 4.8), dpi=160, gridspec_kw={"width_ratios": [1.6, 1, 0.9]})
     else:
         fig, ax = plt.subplots(1, 2, figsize=(10, 4.8), dpi=160, gridspec_kw={"width_ratios": [1.3, 1]})
+    import matplotlib.ticker as mticker
+    k_, u_ = (100, "cm") if paper else (1000, "mm")
+    wlab = {}
+    for wname, win in windows().items():
+        wlab[wname] = (f"{'before' if win[-1] < pd.Timestamp(MODEL_AB_SPLIT_DATE) else 'after'} "
+                       f"{pd.Timestamp(MODEL_AB_SPLIT_DATE):%Y} ({win[0]:%b %Y} to {win[-1]:%b %Y})") if paper else f"{wname} window"
+    rlab = (lambda r: {"ssm_model_b": "fitted-floor model", "best_r": "best-correlated well",
+                       "nearest": "nearest well"}.get(r, r.replace("_", " "))) if paper else (lambda r: r.replace("_", " "))
+
+    def _plain(axis, log=True):
+        if paper:
+            if log:
+                axis.set_major_locator(mticker.FixedLocator([0.5, 1, 2, 5, 10, 20, 50]))
+                axis.set_minor_formatter(mticker.NullFormatter())
+            axis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{v:g}"))
     a = ax[0]
     h = ho[ho["twins"] == "excluded"]
     for j, (wname, col) in enumerate((("early", "#b2182b"), ("late", "#2166ac"))):
         for i, rule in enumerate(rules):
-            v = h[(h["window"] == wname) & (h["rule"] == rule)]["msl_abs_err"].dropna() * 1000
+            v = h[(h["window"] == wname) & (h["rule"] == rule)]["msl_abs_err"].dropna() * k_
             x = i + (j - 0.5) * 0.3
             a.plot(np.full(len(v), x), v, "o", ms=2.5, color=col, alpha=0.4)
             if len(v):
                 a.plot([x - 0.12, x + 0.12], [v.median()] * 2, color=col, lw=2,
-                       label=f"{wname} window" if i == 0 else None)
+                       label=wlab[wname] if i == 0 else None)
     a.set_xticks(range(len(rules)))
-    a.set_xticklabels([r.replace("_", " ") for r in rules], rotation=20, ha="right", fontsize=7)
-    a.set_ylabel("held-out spring level (MSL) error, |mm|")
+    a.set_xticklabels([rlab(r) for r in rules], rotation=20, ha="right", fontsize=7)
+    a.set_ylabel(f"held-out spring level (MSL) error, |{u_}|" if not paper else f"miss in the spring level ({u_})")
     a.set_yscale("log")
-    a.set_title("(a) each rule, both windows, twins excluded; bars are medians", loc="left", fontsize=8)
+    _plain(a.yaxis)
+    a.set_title("(a) each rule, both windows, twins excluded; bars are medians" if not paper else
+                f"(a) each method; bars are medians; neighbours under {DONOR_TWIN_EXCLUDE_M:g} m left out", loc="left", fontsize=8)
     a.legend(fontsize=7)
     a = ax[1]
     g = ho[ho["rule"].isin(["nearest", "best_r"]) & (ho["twins"] == "allowed")].dropna(subset=["dist_m", "msl_abs_err"])
     for rule, mk in (("nearest", "o"), ("best_r", "s")):
         s = g[g["rule"] == rule]
-        a.plot(s["dist_m"], s["msl_abs_err"] * 1000, mk, ms=3, alpha=0.6, label=rule.replace("_", " "))
+        a.plot(s["dist_m"], s["msl_abs_err"] * k_, mk, ms=3, alpha=0.6, label=rlab(rule))
     a.axvline(DONOR_TWIN_EXCLUDE_M, color="0.6", lw=0.7, ls="--")
     a.set_xscale("log")
-    a.set_xlabel("donor distance (m)")
-    a.set_ylabel("|MSL error| (mm)")
-    a.set_title("(b) error against donor distance", loc="left", fontsize=8)
+    a.set_xlabel("donor distance (m)" if not paper else "distance to the neighbour (m)")
+    a.set_ylabel(f"|MSL error| ({u_})" if not paper else f"miss in the spring level ({u_})")
+    if paper:
+        a.xaxis.set_major_locator(mticker.FixedLocator([1, 10, 100, 1000]))
+    _plain(a.xaxis, log=False); _plain(a.yaxis, log=False)
+    a.set_title("(b) error against donor distance" if not paper else "(b) the miss against the distance to the neighbour",
+                loc="left", fontsize=8)
     a.legend(fontsize=7)
     if not panel_c:
         fig.tight_layout()
@@ -776,7 +806,7 @@ def main(no_fig: bool = False) -> int:
     rr.save(OUT_51_REPORT_NUMBERS); saved(f"{OUT_51_REPORT_NUMBERS.name} ({len(rr.rows)} rows)")
     if not no_fig:
         plot(ho, cdt, cd)
-        plot(ho, cdt, cd, rules=("nearest", "best_r", "ssm_model_b"), out=OUT_51_FIG_NEAREST, panel_c=False)   # 1.7.0
+        plot(ho, cdt, cd, rules=("nearest", "best_r", "ssm_model_b"), out=OUT_51_FIG_NEAREST, panel_c=False, paper=True)   # 1.7.0
     done("51")
     return 0
 

@@ -795,5 +795,8 @@ reclen_check_vs48_max_abs_nse_diff,,,9.71445146547012e-17,,identity check: full-
 reclen_check_vs48_M_max_abs_nse_diff,,,4.440892098500626e-16,,identity check: full-length forecast / hindcast_within NSE of the MHW form against Script 48's form M (nse_fwd_M / nse_rev_M); largest absolute difference over 132 well-direction pairs (expected 0)
 reclen_check_vs39_max_abs_nse_diff,,,,,"identity check: CCW hindcast NSE, Model A on the last 98 months, against Script 39; largest absolute difference over 0 wells (expected 0)"
 beta3_bound_B_n_reclen_fits,,,40.0,count,"Model B fits with beta_3 held at its lower bound 0.0001, of 2222 fitted: every record-length fit (50_01: forecast, within-record hindcast, stability)"
+beta3_bound_B_n_fitted_reclen_fits,,,2222.0,count,"Model B fits made (the denominator of beta3_bound_B_n_reclen_fits): every record-length fit (50_01: forecast, within-record hindcast, stability)"
 beta3_bound_B_n_reclen_full_record,,,0.0,count,"Model B fits with beta_3 held at its lower bound 0.0001, of 66 fitted: full-record fit per well (50_01 stability, full)"
+beta3_bound_B_n_fitted_reclen_full_record,,,66.0,count,"Model B fits made (the denominator of beta3_bound_B_n_reclen_full_record): full-record fit per well (50_01 stability, full)"
 beta3_bound_B_n_ccw_by_length,,,1.0,count,"Model B fits with beta_3 held at its lower bound 0.0001, of 139 fitted: the CCW hindcast at every length (50_03)"
+beta3_bound_B_n_fitted_ccw_by_length,,,139.0,count,Model B fits made (the denominator of beta3_bound_B_n_ccw_by_length): the CCW hindcast at every length (50_03)

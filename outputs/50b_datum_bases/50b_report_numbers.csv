@@ -1,5 +1,6 @@
 Parameter,Well,Era,Value,Unit,Note
 beta3_bound_B_n_ranwell,,,0.0,count,"Model B fits with beta_3 held at its lower bound 0.0001, of 22 fitted: E9's Ranwell hindcast (50_10)"
+beta3_bound_B_n_fitted_ranwell,,,22.0,count,Model B fits made (the denominator of beta3_bound_B_n_ranwell): E9's Ranwell hindcast (50_10)
 datum_ccw_supported_m,,,2.8,m,"datum maximizing the median CCW 1989-96 hindcast NSE, Model A on the comparison window (rule fixed before the run, D-225); n wells per datum up to 9"
 datum_ccw_band_min_m,,,2.8,m,shallowest datum within 0.05 NSE of the best (D-225)
 datum_ccw_band_max_m,,,2.9,m,deepest datum within 0.05 NSE of the best (D-225)
@@ -64,6 +65,35 @@ ranwell_nse_dry_year_median_model_b,,,0.9238495124103601,,"median NSE after offs
 ranwell_range_ratio_median_model_b,,,1.010052583400805,,"median model range / observed range, headline pairings, Model B (its own zero-drainage datum), comparison window"
 datum_ranwell_supported_all_pairings_m,,,0.8,m,"the same rule over every Script 44 pairing (check, D-229)"
 datum_ranwell_supported_dry_year_m,,,0.7,m,"the same rule on 1953 alone, below the surface (check against D-059, D-229)"
+split_offset_m_fwd_A_open_dune,,,-0.150374849032162,m,"median over 50 wells of each well's mean split-test error (model less observed), fwd, form A, Jan-2018 split (50_48)"
+split_offset_m_fwd_B_open_dune,,,-0.07231913897832218,m,"median over 50 wells of each well's mean split-test error (model less observed), fwd, form B, Jan-2018 split (50_48)"
+split_offset_m_fwd_M_open_dune,,,-0.1594263020724231,m,"median over 50 wells of each well's mean split-test error (model less observed), fwd, form M, Jan-2018 split (50_48)"
+split_offset_m_rev_A_open_dune,,,0.07390208450629474,m,"median over 50 wells of each well's mean split-test error (model less observed), rev, form A, Jan-2018 split (50_48)"
+split_offset_m_rev_B_open_dune,,,0.09234543487561611,m,"median over 50 wells of each well's mean split-test error (model less observed), rev, form B, Jan-2018 split (50_48)"
+split_offset_m_rev_M_open_dune,,,0.06470192196103483,m,"median over 50 wells of each well's mean split-test error (model less observed), rev, form M, Jan-2018 split (50_48)"
+split_offset_m_fwd_A_coastal_forest,,,-0.0776873295200586,m,"median over 5 wells of each well's mean split-test error (model less observed), fwd, form A, Jan-2018 split (50_48)"
+split_offset_m_fwd_B_coastal_forest,,,-0.039622254784138895,m,"median over 5 wells of each well's mean split-test error (model less observed), fwd, form B, Jan-2018 split (50_48)"
+split_offset_m_fwd_M_coastal_forest,,,-0.08211943779568748,m,"median over 5 wells of each well's mean split-test error (model less observed), fwd, form M, Jan-2018 split (50_48)"
+split_offset_m_rev_A_coastal_forest,,,0.037255462409846236,m,"median over 5 wells of each well's mean split-test error (model less observed), rev, form A, Jan-2018 split (50_48)"
+split_offset_m_rev_B_coastal_forest,,,0.03122615832482708,m,"median over 5 wells of each well's mean split-test error (model less observed), rev, form B, Jan-2018 split (50_48)"
+split_offset_m_rev_M_coastal_forest,,,0.038018111468338944,m,"median over 5 wells of each well's mean split-test error (model less observed), rev, form M, Jan-2018 split (50_48)"
+split_offset_m_fwd_A_main_forest,,,-0.2734720742308415,m,"median over 9 wells of each well's mean split-test error (model less observed), fwd, form A, Jan-2018 split (50_48)"
+split_offset_m_fwd_B_main_forest,,,-0.28197986208069126,m,"median over 9 wells of each well's mean split-test error (model less observed), fwd, form B, Jan-2018 split (50_48)"
+split_offset_m_fwd_M_main_forest,,,-0.435370709842898,m,"median over 9 wells of each well's mean split-test error (model less observed), fwd, form M, Jan-2018 split (50_48)"
+split_offset_m_rev_A_main_forest,,,0.24036718522800757,m,"median over 9 wells of each well's mean split-test error (model less observed), rev, form A, Jan-2018 split (50_48)"
+split_offset_m_rev_B_main_forest,,,0.27279848241639093,m,"median over 9 wells of each well's mean split-test error (model less observed), rev, form B, Jan-2018 split (50_48)"
+split_offset_m_rev_M_main_forest,,,0.2621961035938093,m,"median over 9 wells of each well's mean split-test error (model less observed), rev, form M, Jan-2018 split (50_48)"
+split_offset_m_rev_B_main_forest_edge,,,0.27200890406848627,m,"main-forest wells beside the clearfell (Script 10 tiers): ceh20, ceh30; median reverse offset, fitted floor"
+split_offset_n_wells_main_forest_edge,,,2.0,wells,
+split_offset_m_rev_B_main_forest_forest_ctrl,,,0.24032186063178804,m,"main-forest wells unfelled forest controls (Script 10 tiers): ceh2, ceh32, ceh33, ceh34, nw10; median reverse offset, fitted floor"
+split_offset_n_wells_main_forest_forest_ctrl,,,5.0,wells,
+split_offset_n_wells_main_forest_rev_high_all_forms,,,8.0,wells,"of 9 main-forest wells, run back too high under all three forms"
+split_offset_n_wells_main_forest_fwd_low_all_forms,,,9.0,wells,"of 9 main-forest wells, run forward too low under all three forms"
+split_offset_n_wells_main_forest,,,9.0,wells,
+split_offset_m_rev_B_main_forest_year_first,,,0.12457175887099246,m,"2010: median over main-forest wells of the year's mean reverse error, fitted floor"
+split_offset_rev_year_first,,,2010.0,year,
+split_offset_m_rev_B_main_forest_year_last,,,0.6723227806568355,m,"2017: median over main-forest wells of the year's mean reverse error, fitted floor"
+split_offset_rev_year_last,,,2017.0,year,
 e16_verdict,,,0.0,code,"Model A(ii), one drainage base in elevation: not adopted (1 adopted, 0 not adopted, -1 not run); rule fixed before the run (D-286)"
 e16_z0_best_m_aod,,,3.75,m AOD,"the elevation datum maximizing the median CCW 1989-96 NSE, Model A, comparison window, among the datums that score the same wells as the depth datum (E16, D-286)"
 e16_z0_best_any_coverage_m_aod,,,7.25,m AOD,"the same choice without the like-for-like condition (the first run's rule), for the record"

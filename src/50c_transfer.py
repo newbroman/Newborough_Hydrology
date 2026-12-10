@@ -8,7 +8,7 @@ utils/reclen_common.py.
 """
 from __future__ import annotations
 
-__version__ = "1.3.0"  # 2026-12-03 (J-40, D-362): plot_decision_tree_wells() - Paper M Figure 5 without clusters: own coefficients (full record, 24 months) against a nearest neighbour's (the open-dune transfer test, marked by the same tolerances, TRANSFER_R2_TOL and TRANSFER_BIAS_TOL_M); the main forest named as a set, not as C4. 50_55_decision_tree_wells.png; 50_54 is unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3, D-348 leftovers): every fit states its window; the levels come cut at RECORD_FIT_START (reclen_common 1.1.0) and E12's centroid series is cut the same way, so the reverse split scores 2010-17 and E12's shift covers the months the fit saw (N7); T-173's centroids are medians over cluster-level wells (every well still a target), its per-cluster medians over cluster-level wells and its open-dune/forest medians without edge wells (D-349 (8)). Was "1.1.0"  # 2026-11-27 (D-348): E12b placement centroids from cluster-level members (every well still placed); diagram names C3o and C3f. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
+__version__ = "1.3.1"  # 2026-12-10 (Martin, Paper M Figure 9: "the brackets in that box are outside the drawn box, and also neighbours coefficients open dune, that's also outside the drawn box"): 50_55 boxes widened so every label sits inside its box (top box 38, choice boxes 32, leaves 25 wide), and the column headings raised a line clear of "the coming years" (Martin: "It needs another line above the coming years"); the footnote names the fitted-floor model (D-342), not Model B. Figure only. Was "1.3.0"  # 2026-12-03 (J-40, D-362): plot_decision_tree_wells() - Paper M Figure 5 without clusters: own coefficients (full record, 24 months) against a nearest neighbour's (the open-dune transfer test, marked by the same tolerances, TRANSFER_R2_TOL and TRANSFER_BIAS_TOL_M); the main forest named as a set, not as C4. 50_55_decision_tree_wells.png; 50_54 is unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3, D-348 leftovers): every fit states its window; the levels come cut at RECORD_FIT_START (reclen_common 1.1.0) and E12's centroid series is cut the same way, so the reverse split scores 2010-17 and E12's shift covers the months the fit saw (N7); T-173's centroids are medians over cluster-level wells (every well still a target), its per-cluster medians over cluster-level wells and its open-dune/forest medians without edge wells (D-349 (8)). Was "1.1.0"  # 2026-11-27 (D-348): E12b placement centroids from cluster-level members (every well still placed); diagram names C3o and C3f. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
 
 import argparse
 import importlib.util
@@ -1118,30 +1118,31 @@ def plot_decision_tree_wells() -> None:
     def arrow(x0, y0, x1, y1, color=MUTED):
         ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
                     arrowprops=dict(arrowstyle="-|>", color=color, lw=0.8, shrinkA=0, shrinkB=0))
-    box(45, 93, 30, 6, "A well's record\n(open dune and coastal forest)", weight="bold")
+    box(42, 93, 38, 6, "A well's record\n(open dune and coastal forest)", weight="bold")   # 1.3.1: wide enough for its text
     box(85, 93, 20, 6, "Main forest:\nstop", fc="#fdecea", ec=NO, color=NO, weight="bold")
     ax.text(85, 87.5, "drainage not identified;\nforecast fails (Section 5.2)", ha="center", va="top", fontsize=6.5, color=NO)
-    arrow(61, 93, 74.5, 93, NO)
-    box(28, 78, 30, 5.5, "Use the well's own coefficients")
-    box(72, 78, 30, 5.5, "Use a neighbour's coefficients")
-    arrow(38, 89.8, 30, 81); arrow(52, 89.8, 70, 81)
-    xs = [16, 40, 72]
+    arrow(61.6, 93, 74.4, 93, NO)
+    box(28.5, 78, 32, 5.5, "Use the well's own coefficients")
+    box(74, 78, 32, 5.5, "Use a neighbour's coefficients")
+    arrow(36, 89.8, 30, 81); arrow(50, 89.8, 72, 81)
+    xs = [15, 42, 74]   # 1.3.1: leaves 25 wide, so the longest heading and the neighbour cell sit inside
     for x, (head, rows) in zip(xs, leaves):
-        arrow(28 if x < 50 else 72, 75.2, x, 66.5)
-        box(x, 63, 21, 6.5, head, fc="#ffffff", weight="bold", fs=7.2)
+        arrow(28.5 if x < 50 else 74, 75.2, x, 70.2)
+        box(x, 66.3, 25, 6.5, head,   # 1.3.1: a line of space above the first row label
+            fc="#ffffff", weight="bold", fs=7.2)
         for k, (txt, ok) in enumerate(rows):
             y = 52 - 15 * k
             fc, ec, col = ("#f4f6f8", "#c4cbd2", INK) if ok is None else (("#e7f5ec", OK, INK) if ok else ("#fdecea", NO, INK))
-            box(x, y, 21, 8.5, txt, fc=fc, ec=ec, color=col, fs=7.2)
+            box(x, y, 25, 8.5, txt, fc=fc, ec=ec, color=col, fs=7.2)
             if ok is not None:
-                ax.text(x + 9.6, y + 3.0, "✓" if ok else "✗", ha="right", va="center", fontsize=9,
+                ax.text(x + 11.6, y + 3.0, "✓" if ok else "✗", ha="right", va="center", fontsize=9,
                         color=OK if ok else NO, weight="bold")
     for k, name in enumerate(ROWS):
         ax.text(0.5, 52 - 15 * k + 6.4, name, ha="left", va="center", fontsize=7, color=MUTED, style="italic")
     ax.text(50, 9, f"✓ / ✗: the neighbour test against each well's own coefficients, on a rule fixed before the run\n"
                    f"(r² within {TRANSFER_R2_TOL:g}; median absolute bias within {TRANSFER_BIAS_TOL_M:g} m). Own-coefficient "
                    f"drier-shift rows are marked\nagainst a level tolerance of {BASIS_TOL_BIAS_M:g} m; unmarked rows are the reference. "
-                   "Model B throughout;\nmedians over the reference wells.",
+                   "The fitted-floor model throughout;\nmedians over the reference wells.",
             ha="center", va="center", fontsize=6.3, color=MUTED)
     fig.suptitle("What the model lets you predict", fontsize=10, weight="bold", y=0.985)
     render_figure(fig, OUT_50_DECISION_FIG_WELLS)

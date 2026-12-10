@@ -558,3 +558,19 @@ wellset_nse_fwd_B_min_coastal_forest,,,0.6767717916409423,,min over the set's we
 wellset_nse_fwd_B_max_coastal_forest,,,0.8315274685815139,,max over the set's wells of the split-sample NSE; set coastal_forest; D-362
 wellset_nse_rev_B_min_coastal_forest,,,0.6412281703792241,,min over the set's wells of the split-sample NSE; set coastal_forest; D-362
 wellset_nse_rev_B_max_coastal_forest,,,0.8597493185760219,,max over the set's wells of the split-sample NSE; set coastal_forest; D-362
+pastas_efold_full_median_C1,,,2.428664657631483,months,"median over cluster-level wells of the Pastas recession e-folding time (gamma response), full record from RECORD_FIT_START; C1 (Lake Edge), n = 6"
+pastas_efold_full_min_C1,,,1.7360052874039578,months,"min over cluster-level wells of the Pastas recession e-folding time (gamma response), full record from RECORD_FIT_START; C1 (Lake Edge), n = 6"
+pastas_efold_full_max_C1,,,3.4383190784724675,months,"max over cluster-level wells of the Pastas recession e-folding time (gamma response), full record from RECORD_FIT_START; C1 (Lake Edge), n = 6"
+pastas_efold_full_median_C2,,,6.068813382728454,months,"median over cluster-level wells of the Pastas recession e-folding time (gamma response), full record from RECORD_FIT_START; C2 (Dune), n = 19"
+pastas_efold_full_min_C2,,,4.683032967820582,months,"min over cluster-level wells of the Pastas recession e-folding time (gamma response), full record from RECORD_FIT_START; C2 (Dune), n = 19"
+pastas_efold_full_max_C2,,,7.699738938411457,months,"max over cluster-level wells of the Pastas recession e-folding time (gamma response), full record from RECORD_FIT_START; C2 (Dune), n = 19"
+pastas_efold_full_median_C3,,,8.988648679621797,months,"median over cluster-level wells of the Pastas recession e-folding time (gamma response), full record from RECORD_FIT_START; C3o (Western Dune, open), n = 12"
+pastas_efold_full_min_C3,,,6.130655564542607,months,"min over cluster-level wells of the Pastas recession e-folding time (gamma response), full record from RECORD_FIT_START; C3o (Western Dune, open), n = 12"
+pastas_efold_full_max_C3,,,12.1043380067254,months,"max over cluster-level wells of the Pastas recession e-folding time (gamma response), full record from RECORD_FIT_START; C3o (Western Dune, open), n = 12"
+pastas_efold_full_median_C4,,,17.374080695522935,months,"median over cluster-level wells of the Pastas recession e-folding time (gamma response), full record from RECORD_FIT_START; C4 (Main Forest), n = 9"
+pastas_efold_full_min_C4,,,12.832053903736544,months,"min over cluster-level wells of the Pastas recession e-folding time (gamma response), full record from RECORD_FIT_START; C4 (Main Forest), n = 9"
+pastas_efold_full_max_C4,,,20.64635073569735,months,"max over cluster-level wells of the Pastas recession e-folding time (gamma response), full record from RECORD_FIT_START; C4 (Main Forest), n = 9"
+pastas_efold_full_median_C5,,,11.324353067278535,months,"median over cluster-level wells of the Pastas recession e-folding time (gamma response), full record from RECORD_FIT_START; C3f (Western Dune, forest), n = 5"
+pastas_efold_full_min_C5,,,9.716713739630022,months,"min over cluster-level wells of the Pastas recession e-folding time (gamma response), full record from RECORD_FIT_START; C3f (Western Dune, forest), n = 5"
+pastas_efold_full_max_C5,,,13.440838133525862,months,"max over cluster-level wells of the Pastas recession e-folding time (gamma response), full record from RECORD_FIT_START; C3f (Western Dune, forest), n = 5"
+pastas_efold_full_c4_min_minus_open_max,,,0.7277158970111444,months,"the Main Forest's (C4) fastest well less the open dune's (C1, C2, C3o) slowest, Pastas recession e-fold, full record; positive = every Main Forest well is slower than every open-dune well"

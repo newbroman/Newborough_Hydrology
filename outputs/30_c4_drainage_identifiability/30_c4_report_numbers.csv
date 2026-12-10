@@ -40,3 +40,22 @@ perwell_vif_median_window,C4 (Main Forest),98-month window,1.2117746575229043,,"
 perwell_vif_median_window,"C3f (Western Dune, forest)",98-month window,1.3237398632002626,,"median over the cluster's per-well fits of the VIF of h_disp_prev on {P,PET} (30_c4_perwell_beta3.csv VIF), n = 7 wells; not the centroid VIF"
 c4_centroid_recession_time_excl,,,44.54147936162141,months,"C4 t_R = 1/β₃ excluding MSL5_EXCLUDED_WELLS — sensitivity, not the headline"
 c4_centroid_recession_time_excl_model_a,,,37.459376676437934,months,"as c4_centroid_recession_time_excl; Model A at 3.7 m, sensitivity (D-332)"
+c4_beta3_diff_C1,,,0.3527169591974662,per month,"C1 centroid beta_3 minus the C4 (Main Forest) centroid's, Model B, full record from 2010-01 (D-347)"
+c4_beta3_diff_C1_se,,,0.03162683527708104,per month,"SE of c4_beta3_diff_C1: sqrt(se^2 + se^2), the fits treated as independent (conservative)"
+c4_beta3_diff_C1_z,,,11.152458224394932,,z of c4_beta3_diff_C1
+c4_beta3_diff_C1_p,,,3.482750958888162e-29,,one-sided p that C1 drains faster than C4 (normal approximation)
+c4_beta3_diff_C2,,,0.16262693530076872,per month,"C2 centroid beta_3 minus the C4 (Main Forest) centroid's, Model B, full record from 2010-01 (D-347)"
+c4_beta3_diff_C2_se,,,0.025305693060248168,per month,"SE of c4_beta3_diff_C2: sqrt(se^2 + se^2), the fits treated as independent (conservative)"
+c4_beta3_diff_C2_z,,,6.4264960028395235,,z of c4_beta3_diff_C2
+c4_beta3_diff_C2_p,,,6.528942692891989e-11,,one-sided p that C2 drains faster than C4 (normal approximation)
+c4_beta3_diff_C3o,,,0.0731149168692073,per month,"C3o centroid beta_3 minus the C4 (Main Forest) centroid's, Model B, full record from 2010-01 (D-347)"
+c4_beta3_diff_C3o_se,,,0.021639938735252814,per month,"SE of c4_beta3_diff_C3o: sqrt(se^2 + se^2), the fits treated as independent (conservative)"
+c4_beta3_diff_C3o_z,,,3.3787025815419027,,z of c4_beta3_diff_C3o
+c4_beta3_diff_C3o_p,,,0.0003641437603062573,,one-sided p that C3o drains faster than C4 (normal approximation)
+c4_beta3_diff_C3f,,,0.06736521504984455,per month,"C3f centroid beta_3 minus the C4 (Main Forest) centroid's, Model B, full record from 2010-01 (D-347)"
+c4_beta3_diff_C3f_se,,,0.023363123867377412,per month,"SE of c4_beta3_diff_C3f: sqrt(se^2 + se^2), the fits treated as independent (conservative)"
+c4_beta3_diff_C3f_z,,,2.88339930191906,,z of c4_beta3_diff_C3f
+c4_beta3_diff_C3f_p,,,0.0019670420283015113,,one-sided p that C3f drains faster than C4 (normal approximation)
+c4_beta3_upper95,,,0.04220103940510997,per month,"C4 centroid beta_3 + 1.96 SE, Model B: the upper bound the record sets on the Main Forest's drainage"
+c4_efold_lower95_months,,,23.192505815449113,months,-1/ln(1 - c4_beta3_upper95): the shortest e-folding time the record allows the Main Forest
+c4_beta3_n_faster_sig,,,4.0,clusters,clusters whose centroid beta_3 exceeds C4's at one-sided p < 0.05 (c4_beta3_diff_*_p)

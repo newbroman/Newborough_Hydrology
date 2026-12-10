@@ -522,15 +522,16 @@
    }
   },
   "18_wtf_spatial.py": {
-   "recorded": "2026-12-10T08:53:11Z",
-   "sig": "d4cbf336e839981a",
+   "recorded": "2026-12-10T15:38:24Z",
+   "sig": "10fdb95f8e08ea8a",
    "utils": {
     "utils/cluster_series.py": "66ce2df0eddbf1c8",
     "utils/config.py": "da4e1888dad8373b",
     "utils/console_utils.py": "397ca4551f9b01c2",
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/map_utils.py": "a06798142226b20c",
-    "utils/paths.py": "b9de49a31bfe05fc",
+    "utils/model_utils.py": "b7bae2e59db353b1",
+    "utils/paths.py": "5f0950371b58fa1f",
     "utils/render_utils.py": "d0922edf110ab2b2",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
@@ -737,8 +738,8 @@
    }
   },
   "30_c4_drainage_identifiability.py": {
-   "recorded": "2026-12-10T09:07:02Z",
-   "sig": "e2d63dcd45d0576d",
+   "recorded": "2026-12-10T15:39:12Z",
+   "sig": "dd5ea67e4ba60055",
    "utils": {
     "utils/cluster_series.py": "447fab94fa2cfb75",
     "utils/config.py": "8f0b03fad67acbef",
@@ -982,8 +983,8 @@
    }
   },
   "48_pastas_crosscheck.py": {
-   "recorded": "2026-12-10T13:16:20Z",
-   "sig": "30bcb830e2a3b615",
+   "recorded": "2026-12-10T15:40:09Z",
+   "sig": "ff4788c14ee13085",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "3bbf1882c8862c47",
@@ -991,7 +992,7 @@
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/hindcast_utils.py": "7d914e8ef0f22c2e",
     "utils/map_utils.py": "e80a4dabae4c86a7",
-    "utils/model_utils.py": "97f07c81626b809e",
+    "utils/model_utils.py": "d8373b0418a793b4",
     "utils/pastas_utils.py": "c72e9b64f9313d72",
     "utils/paths.py": "7725adbd4af1868e",
     "utils/render_utils.py": "5e164ff2f141d21a",
@@ -1061,7 +1062,7 @@
    }
   },
   "50c_transfer.py": {
-   "recorded": "2026-12-10T12:05:09Z",
+   "recorded": "2026-12-10T15:40:40Z",
    "sig": "9e876aef3e5e8b87",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",

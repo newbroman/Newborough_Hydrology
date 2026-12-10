@@ -76,7 +76,7 @@ def _from(obj, t0):
 from utils.buckets import month_bucket                            # noqa: F401,E402
 
 
-__version__ = "1.17.0"  # 2026-11-28 (Martin: the canopy return divides by (1 - F): a beta_1 fitted under canopy on gross rain is the open-ground beta_1 times (1 - F), so a change of interception from I0 to Is moves recharge by beta_1 P sP (I0 - Is)/(1 - I0)). Was "1.16.0"  # 2026-11-27 (D-349 (1)): no default window - every fit_ssm / fit_ssm_censored / fit_ssm_intercept call states start=; start=None is passed on every inner path (the censored fit's OLS calls, the Model B bound refit); extra regressors are cut with the series. Was "1.15.0"  # Hollingham (2026) — 2026-11-26 (D-347: one record window). fit_ssm and fit_ssm_censored
+__version__ = "1.18.0"  # 2026-12-10 (Martin 2026-12-10, audit A9b: "do both - model-free panel and lower bounds"): model_free_efold(), the model-free mean-reversion time (lag-1 autocorrelation of the calendar-month anomaly from RECORD_FIT_START; Delworth and Manabe 1988), moved here from Script 48 so Script 18's Figure 14 panel (a) and Script 48 compute it once; and efold_from_beta3(). Values unchanged. Was "1.17.0"  # 2026-11-28 (Martin: the canopy return divides by (1 - F): a beta_1 fitted under canopy on gross rain is the open-ground beta_1 times (1 - F), so a change of interception from I0 to Is moves recharge by beta_1 P sP (I0 - Is)/(1 - I0)). Was "1.16.0"  # 2026-11-27 (D-349 (1)): no default window - every fit_ssm / fit_ssm_censored / fit_ssm_intercept call states start=; start=None is passed on every inner path (the censored fit's OLS calls, the Model B bound refit); extra regressors are cut with the series. Was "1.15.0"  # Hollingham (2026) — 2026-11-26 (D-347: one record window). fit_ssm and fit_ssm_censored
 #   start at config.RECORD_FIT_START (January 2010) unless told otherwise: `start=None` fits the whole series, for the
 #   analyses whose subject is 2005-09 (D-347 (5): the coastal step tests), and any ISO date fits from there. A window
 #   (`window=`, months ending at the last reading) inside the record is unchanged; a pre-built frame is cut the same way.
@@ -202,6 +202,30 @@ def _on_monthly_calendar(df: pd.DataFrame) -> pd.DataFrame:
         return out
     return out.set_axis(pd.DatetimeIndex([orig.get(q, q.to_timestamp()) for q in full],
                                          name=idx.name))
+
+
+def model_free_efold(h, start=_FIT_START_DEFAULT):
+    """1.18.0: the model-free mean-reversion time of one well's monthly level. The level from `start`
+    (config.RECORD_FIT_START by default, D-347) is put on a month-start calendar, each month less the mean for its
+    calendar month, and the anomaly's lag-1 autocorrelation r1 gives the e-folding time -1/ln(r1) (Delworth and
+    Manabe, 1988). Returns (r1, efold_months, hm, anom); efold is NaN unless 0 < r1 < 1. Script 48's published
+    estimate and Script 18's Figure 14 panel (a) both call this."""
+    s = h.dropna()
+    s0 = RECORD_FIT_START if start is _FIT_START_DEFAULT else start
+    if s0 is not None:
+        s = s[s.index >= pd.Timestamp(s0)]
+    hm = s.asfreq("MS")
+    anom = hm - hm.groupby(hm.index.month).transform("mean")
+    r1 = anom.autocorr(1)
+    ef = (-1.0 / np.log(r1)) if (np.isfinite(r1) and 0 < r1 < 1) else np.nan
+    return r1, ef, hm, anom
+
+
+def efold_from_beta3(b3):
+    """1.18.0: the SSM's e-folding time of a departure, -1/ln(1 - beta_3), months; NaN unless 0 < beta_3 < 1."""
+    b3 = np.asarray(b3, dtype=float)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        return np.where((b3 > 0) & (b3 < 1), -1.0 / np.log1p(-b3), np.nan)
 
 
 def build_ssm_frame(h_series, climate, lag=None, window=None,

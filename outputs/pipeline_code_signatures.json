@@ -982,8 +982,8 @@
    }
   },
   "48_pastas_crosscheck.py": {
-   "recorded": "2026-12-10T09:13:06Z",
-   "sig": "32a097ed2a3f8bc1",
+   "recorded": "2026-12-10T12:29:03Z",
+   "sig": "ccf6f9da38323598",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "3bbf1882c8862c47",

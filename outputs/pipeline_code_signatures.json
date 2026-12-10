@@ -982,17 +982,18 @@
    }
   },
   "48_pastas_crosscheck.py": {
-   "recorded": "2026-12-10T12:29:03Z",
-   "sig": "ccf6f9da38323598",
+   "recorded": "2026-12-10T13:16:20Z",
+   "sig": "30bcb830e2a3b615",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "3bbf1882c8862c47",
     "utils/console_utils.py": "7e47b046eb1082d0",
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/hindcast_utils.py": "7d914e8ef0f22c2e",
+    "utils/map_utils.py": "e80a4dabae4c86a7",
     "utils/model_utils.py": "97f07c81626b809e",
     "utils/pastas_utils.py": "c72e9b64f9313d72",
-    "utils/paths.py": "260b5e13c162f914",
+    "utils/paths.py": "7725adbd4af1868e",
     "utils/render_utils.py": "5e164ff2f141d21a",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
     "utils/well_sets.py": "b81191745fce5e19"

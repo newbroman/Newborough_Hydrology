@@ -1,4 +1,12 @@
 Parameter,Well,Era,Value,Unit,Note
+fig14_n_lower_bound,,,7.0,wells,"Figure 14(b): wells whose full-record beta_3 is not significantly positive, drawn at -1/ln(1 - (beta_3 + 1.96 SE)), the shortest e-folding time the record allows"
+fig14_c4_lower_bound_min,,,14.884205969851177,months,min over C4 (Main Forest) wells of Figure 14(b)'s lower bound on the e-folding time
+fig14_c4_lower_bound_median,,,16.874542842757222,months,median over C4 (Main Forest) wells of Figure 14(b)'s lower bound on the e-folding time
+fig14_c4_lower_bound_max,,,24.994467143188487,months,max over C4 (Main Forest) wells of Figure 14(b)'s lower bound on the e-folding time
+fig14_c4_n_lower_bound,,,7.0,wells,C4 (Main Forest) wells drawn as lower bounds in Figure 14(b)
+fig14_mf_c4_median,,,15.549093599277501,months,"Figure 14(a): median model-free mean-reversion time over C4 (Main Forest) wells (all wells of the cluster, not only cluster-level)"
+fig14_mf_open_median,,,4.558992016514312,months,"Figure 14(a): median model-free mean-reversion time over the open-dune wells (C1, C2, C3o)"
+fig14_mf_n_wells,,,66.0,wells,Figure 14(a): wells with a model-free time (0 < lag-1 autocorrelation < 1)
 recip_b3_ceh13,CEH13,excluded,,months,near-zero β₃ outlier (excluded from half-life map)
 recip_b3_ceh14,CEH14,excluded,,months,"Model B not defined, implied base above ground (excluded from half-life map; negative β₃ under Model A)"
 recession_n_excluded_datum,,,1.0,wells,wells left out of the t½ and 1/β₃ products: Model B implied base DRAINAGE_DATUM - alpha/beta_3 not below ground (D-332) (CEH14)

@@ -78,7 +78,7 @@ This is a supplementary diagnostic (Phase 14, opt-in). It does NOT revise the
 canonical C4 coefficients; nothing downstream reads its outputs.
 """
 from __future__ import annotations
-__version__ = "2.12.0"  # 2026-11-27 (D-349 (1), A5 / N5): every fit states start=RECORD_FIT_START (D-347), and the centroid frames for tests A-D (VIF, corr, cond, hd_sd, the recession test, the closure means) and the per-well panel's frame are cut at RECORD_FIT_START with the fit, so diagnostics and fit share one sample. Was "2.11.0"  # 2026-11-27 (D-348): the centroids and the C4 exclusion sensitivity from cluster-level members (In_Cluster_Level), as Script 03 1.34.0 builds them. Was "2.10.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
+__version__ = "2.13.0"  # 2026-12-10 (Martin, audit A9b: "get script 30 to do the difference tests"): the Main Forest's drainage is not identified as a value (C4 centroid beta_3 p 0.37) but can be identified as the SLOWEST - each other cluster centroid's Model B beta_3 minus C4's, SE = sqrt(se_k^2 + se_C4^2) (the two fits treated as independent; the centroids share the climate and their residuals correlate positively, so this SE is conservative), z and the one-sided p that the other cluster drains faster: c4_beta3_diff_{C1,C2,C3o,C3f}{,_se,_z,_p}; c4_beta3_upper95 (C4 beta_3 + 1.96 SE) and its e-folding time c4_efold_lower95_months (-1/ln(1 - upper)); c4_beta3_n_faster_sig (clusters whose beta_3 exceeds C4's at one-sided p < 0.05). Additive. Was "2.12.0"  # 2026-11-27 (D-349 (1), A5 / N5): every fit states start=RECORD_FIT_START (D-347), and the centroid frames for tests A-D (VIF, corr, cond, hd_sd, the recession test, the closure means) and the per-well panel's frame are cut at RECORD_FIT_START with the fit, so diagnostics and fit share one sample. Was "2.11.0"  # 2026-11-27 (D-348): the centroids and the C4 exclusion sensitivity from cluster-level members (In_Cluster_Level), as Script 03 1.34.0 builds them. Was "2.10.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
 #   replaces this script's inline rcParams dict, so MPL_DEFAULTS (fonts, T-176's hinting pins) reaches its figures;
 #   only the keys where it departs from the house are set after it. Figures move on the next run.
 # "2.9.0"  # Hollingham (2026) - 2026-11-18 (J-16). The canonical fits reproduce Script 03 again. Since
@@ -627,6 +627,34 @@ def main():
                  "not the headline")
     rpt.add("c4_centroid_recession_time_excl_model_a", float(_ex["recession_1_over_b3_months_model_a"]),
             unit="months", note=f"as c4_centroid_recession_time_excl; {_MA}")
+    # 2.13.0 (audit A9b): slowest, not a value. Each cluster centroid's beta_3 against C4's, Model B, on `ident`.
+    from scipy.stats import norm as _norm_dist
+    _c4r = ident.loc[ident["cid"] == C4_ID].iloc[0]
+    _n_fast = 0
+    for _, _r in ident[ident["cid"] != C4_ID].iterrows():
+        _tag = str(_r["cluster"]).split(" ")[0]          # "C1", "C2", "C3o", "C3f"
+        _d = float(_r["beta3"] - _c4r["beta3"])
+        _se = float(np.hypot(_r["se3"], _c4r["se3"]))
+        _z = _d / _se if _se > 0 else np.nan
+        _p = float(_norm_dist.sf(_z)) if np.isfinite(_z) else np.nan
+        _n_fast += int(np.isfinite(_p) and _p < 0.05)
+        _what = (f"{_tag} centroid beta_3 minus the C4 (Main Forest) centroid's, Model B, full record from "
+                 f"{RECORD_FIT_START[:7]} (D-347)")
+        rpt.add(f"c4_beta3_diff_{_tag}", _d, unit="per month", note=_what)
+        rpt.add(f"c4_beta3_diff_{_tag}_se", _se, unit="per month",
+                note=f"SE of c4_beta3_diff_{_tag}: sqrt(se^2 + se^2), the fits treated as independent (conservative)")
+        rpt.add(f"c4_beta3_diff_{_tag}_z", _z, unit="", note=f"z of c4_beta3_diff_{_tag}")
+        rpt.add(f"c4_beta3_diff_{_tag}_p", _p, unit="",
+                note=f"one-sided p that {_tag} drains faster than C4 (normal approximation)")
+    _up = float(_c4r["beta3"] + 1.96 * _c4r["se3"])
+    rpt.add("c4_beta3_upper95", _up, unit="per month",
+            note="C4 centroid beta_3 + 1.96 SE, Model B: the upper bound the record sets on the Main Forest's drainage")
+    rpt.add("c4_efold_lower95_months", float(-1.0 / np.log1p(-_up)) if 0 < _up < 1 else np.nan, unit="months",
+            note="-1/ln(1 - c4_beta3_upper95): the shortest e-folding time the record allows the Main Forest")
+    rpt.add("c4_beta3_n_faster_sig", _n_fast, unit="clusters",
+            note="clusters whose centroid beta_3 exceeds C4's at one-sided p < 0.05 (c4_beta3_diff_*_p)")
+    info(f"Main Forest slowest: {_n_fast} of {len(ident) - 1} clusters drain faster at p < 0.05; "
+         f"C4 beta_3 <= {_up:.4f}/month (95 %)")
     n_saved = rpt.save(OUT_30_C4_REPORT_NUMBERS)
     saved(f"{OUT_30_C4_REPORT_NUMBERS.name} ({n_saved} numbers)")
 

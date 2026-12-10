@@ -61,7 +61,7 @@ USAGE
   python3 src/48_pastas_crosscheck.py --no-fig
 """
 from __future__ import annotations
-__version__ = "1.15.0"  # 2026-12-09 (D-373; Martin 10:08Z on card question-2026-12-09-paperM-fig2, option 1: "Redraw Figure 2 as the split-sample forecast (fitted before 2018, run free from 2018), same two wells: it shows the drift the paper argues from"): 48_07_split_free_run.png and 48_07_split_free_run_wells.csv - at the wells 08_lcsc_06_free_run_wells.csv names, the TLM, Model A and Model B fitted before MODEL_AB_SPLIT_DATE exactly as the split test fits them and run free after it. _free_run_series() is the free run _free_run_nse() always made, returned; the NSE is computed from it unchanged. The figures' labels name the forms as D-342 does (fixed-floor, fitted-floor; Martin 2026-12-09: "Its the model A and b labels I thought we had dropped"). Additive: no number moves. Was "1.14.0"  # 2026-12-08 (D-373; Martin: Paper M compares "the Pastor's SSM model B ... the old model A, or the TLM, and how good their forecasting abilities are"): the split-sample test scores the TLM too - form T, Model B with beta_3 held at 0 (fit_ssm fixed_beta_3=0, as Script 08 defines the TLM), free-run with its alpha as drift; columns nse_{fwd,rev}_T; the well-set summary (48_wellset_summary) adds the A and T split medians and the T negative counts, with wellset_* keys. Additive: no A, B or M value moves. Was "1.13.0"  # 2026-12-03 (J-40, D-362; Martin: "Have paper M cluster free"): wellset_summary() - per-well medians (Model B coefficients, drainage share, mean-reversion times, split-sample NSE, beta_3 identified count) over all wells, land cover and the two named forest sets of utils/well_sets.py; 48_06_wellset_summary.csv and wellset_* report numbers, Paper M's Tables 1/4 and its main- and coastal-forest numbers. Additive: no existing key moves. Was "1.12.0"  # 2026-11-27 (D-349 (1), A3; D-348): every fit states its window. The full_record basis is
+__version__ = "1.16.0"  # 2026-12-09 (D-373; Martin 2026-12-09 in chat, "yes, add it to Script 48 and the paper", on his question "when we do the split ... shouldn't we also spin that from 1930 to test it?"): the split test is scored a second way beside the published one, which does not move. Each form fitted on one side (the same fit) is also run from the first month of the climate record at its own equilibrium - utils/hindcast_utils.hindcast_well and equilibrium_depth, exactly as Script 39 spins up the 1989-96 hindcast, the climate's one missing month dropped as Script 39 drops it - and scored on the same test months. Columns nse1930_{fwd,rev}_{A,B,M}; keys modelab_nse1930_{fwd,rev}_{A,B}_median_all, modelab_nse1930_{fwd,rev}_share_B_better_all and modelab_nse1930_max_median_shift_all (the largest change, either direction, either form, of the median against the published start-from-first-reading median). The TLM has no equilibrium and is not spun up. Additive. Was "1.15.0"  # 2026-12-09 (D-373; Martin 10:08Z on card question-2026-12-09-paperM-fig2, option 1: "Redraw Figure 2 as the split-sample forecast (fitted before 2018, run free from 2018), same two wells: it shows the drift the paper argues from"): 48_07_split_free_run.png and 48_07_split_free_run_wells.csv - at the wells 08_lcsc_06_free_run_wells.csv names, the TLM, Model A and Model B fitted before MODEL_AB_SPLIT_DATE exactly as the split test fits them and run free after it. _free_run_series() is the free run _free_run_nse() always made, returned; the NSE is computed from it unchanged. The figures' labels name the forms as D-342 does (fixed-floor, fitted-floor; Martin 2026-12-09: "Its the model A and b labels I thought we had dropped"). Additive: no number moves. Was "1.14.0"  # 2026-12-08 (D-373; Martin: Paper M compares "the Pastor's SSM model B ... the old model A, or the TLM, and how good their forecasting abilities are"): the split-sample test scores the TLM too - form T, Model B with beta_3 held at 0 (fit_ssm fixed_beta_3=0, as Script 08 defines the TLM), free-run with its alpha as drift; columns nse_{fwd,rev}_T; the well-set summary (48_wellset_summary) adds the A and T split medians and the T negative counts, with wellset_* keys. Additive: no A, B or M value moves. Was "1.13.0"  # 2026-12-03 (J-40, D-362; Martin: "Have paper M cluster free"): wellset_summary() - per-well medians (Model B coefficients, drainage share, mean-reversion times, split-sample NSE, beta_3 identified count) over all wells, land cover and the two named forest sets of utils/well_sets.py; 48_06_wellset_summary.csv and wellset_* report numbers, Paper M's Tables 1/4 and its main- and coastal-forest numbers. Additive: no existing key moves. Was "1.12.0"  # 2026-11-27 (D-349 (1), A3; D-348): every fit states its window. The full_record basis is
 #   D-347's record: Pastas is solved from tmin = RECORD_FIT_START and Model B refitted with start=RECORD_FIT_START, so
 #   the two codes see the same 2010-26 months, and fit_start says so. The A/B/M diagnostics, the lag-1 memory statistic
 #   and the split tests run on the record cut at RECORD_FIT_START: forward trains 2010-17, the reverse test scores
@@ -172,6 +172,7 @@ from utils.config import (                                    # noqa: E402
 from utils.render_utils import MPL_DEFAULTS                   # noqa: E402
 from utils.data_utils import normalize_well_name              # noqa: E402
 from utils.model_utils import fit_ssm_intercept, fit_ssm, simulate_ssm   # noqa: E402
+from utils.hindcast_utils import hindcast_well, equilibrium_depth   # noqa: E402  (1.16.0)
 from utils.report_numbers_utils import ReportNumbers          # noqa: E402
 from utils.console_utils import (                             # noqa: E402
     banner, done, info, phase, result, saved, step, track, warn,
@@ -517,6 +518,35 @@ def _free_run_nse(h: pd.Series, cl: pd.DataFrame, fit: dict, intercept: bool,
     return (1.0 - float(((o - m) ** 2).sum()) / den if den > 0 else np.nan), int(ok.sum())
 
 
+def _spun_run_nse(h: pd.Series, cl: pd.DataFrame, fit: dict, intercept: bool,
+                  datum: float = DRAINAGE_DATUM) -> float:
+    """1.16.0 (D-373): NSE over the same observed months _free_run_nse scores (h less its first reading), of a run
+    started at the form's own equilibrium in the first month of the climate record - Script 39's spin-up
+    (hindcast_well, equilibrium_depth on the record's mean P and PET), not the test side's first reading. Model B runs
+    as Model A at its fitted base, alpha 0. The TLM (beta_3 = 0) has no equilibrium: NaN."""
+    h = h.dropna()
+    if len(h) < MODEL_AB_MIN_TEST_MONTHS + 1 or fit is None:
+        return np.nan
+    b1, b2, b3 = fit["beta_1_recharge"], fit["beta_2_atmospheric_draw"], fit["beta_3_drainage"]
+    if not np.isfinite(b3) or b3 <= 0:
+        return np.nan
+    if intercept:
+        datum = datum - fit["alpha"] / b3
+    c = cl[["P_m", "PET"]].apply(pd.to_numeric, errors="coerce").dropna()   # as Script 39's load_inputs
+    h0 = equilibrium_depth((b1, b2, b3), float(c["P_m"].mean()), float(c["PET"].mean()), drainage_datum=datum)
+    if not np.isfinite(h0):
+        return np.nan
+    sim, _ = hindcast_well(c, (b1, b2, b3), h0, h.index[1], h.index[-1], 1.0, drainage_datum=datum)
+    obs = h.iloc[1:]
+    s_ = sim.reindex(obs.index)
+    ok = s_.notna()
+    if ok.sum() < MODEL_AB_MIN_TEST_MONTHS:
+        return np.nan
+    o, m = obs[ok], s_[ok]
+    den = float(((o - o.mean()) ** 2).sum())
+    return 1.0 - float(((o - m) ** 2).sum()) / den if den > 0 else np.nan
+
+
 SPLIT_FIG_FORMS = (("T", True, "TLM", "#D55E00", ":"),
                    ("A", False, f"fixed-floor model, {DRAINAGE_DATUM:g} m", "#009E73", "-."),
                    ("B", True, "fitted-floor model", "#0072B2", "--"))
@@ -724,6 +754,8 @@ def model_ab_diagnostics(lev: pd.DataFrame, lev_cols: dict, cl: pd.DataFrame,
                 nse, n_ = _free_run_nse(te, cl, ft, icpt, datum)
                 row[f"nse_{d_}_{tag}"] = nse
                 row[f"n_test_{d_}"] = n_
+                if tag != "T":     # 1.16.0 (D-373): the same fit, spun up from 1930 as Script 39's hindcast is
+                    row[f"nse1930_{d_}_{tag}"] = _spun_run_nse(te, cl, ft, icpt, datum)
         rows.append(row)
     return pd.DataFrame(rows)
 
@@ -914,6 +946,27 @@ def main(no_fig: bool = False) -> int:
         t = pd.to_numeric(ab[f"nse_{d_}_T"], errors="coerce").dropna()
         rr.add(f"modelab_nse_{d_}_T_n_negative_all", int((t < 0).sum()), unit="wells",
                note=f"wells whose TLM out-of-sample NSE is negative ({d_}), of {len(t)}; D-373")
+    # 1.16.0 (D-373): the split scored from a 1930 spin-up, beside the published start-from-first-reading medians
+    shifts = []
+    for d_ in ("fwd", "rev"):
+        both = ab[[f"nse1930_{d_}_A", f"nse1930_{d_}_B"]].dropna()
+        for tag in ("A", "B"):
+            v, n_ = _med(f"nse1930_{d_}_{tag}", both)
+            rr.add(f"modelab_nse1930_{d_}_{tag}_median_all", v, unit="",
+                   note=f"median out-of-sample NSE, Model {tag}, "
+                        + ("fitted before" if d_ == "fwd" else "fitted from")
+                        + f" {MODEL_AB_SPLIT_DATE}, run from the first month of the climate record at its own equilibrium "
+                          f"(Script 39's spin-up) and scored on the other side; n = {n_} wells (all); D-373")
+            pub = _med(f"nse_{d_}_{tag}", ab[[f"nse_{d_}_A", f"nse_{d_}_B"]].dropna())[0]
+            if np.isfinite(v) and np.isfinite(pub):
+                shifts.append(abs(v - pub))
+        if len(both):
+            rr.add(f"modelab_nse1930_{d_}_share_B_better_all", float((both.iloc[:, 1] > both.iloc[:, 0]).mean()),
+                   unit="fraction", note=f"share of wells where Model B's NSE beats Model A's, both spun up from 1930 "
+                                         f"({d_}, n = {len(both)}); D-373")
+    rr.add("modelab_nse1930_max_median_shift_all", float(max(shifts)) if shifts else np.nan, unit="",
+           note="largest absolute change, over both directions and Models A and B, of the median split-sample NSE "
+                "when each run is spun up from 1930 instead of started from the test side's first reading; D-373")
     # form M (1.5.0): Model A at each well's depth to MHW, paired against Model A at DRAINAGE_DATUM
     for gname, g in groups:
         for d_ in ("fwd", "rev"):

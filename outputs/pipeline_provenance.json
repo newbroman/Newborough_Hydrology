@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T16:02:06",
+ "generated": "2026-12-10T19:09:08",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -613,8 +613,10 @@
     "outputs/18_wtf_spatial/18_wtf_05_halflife_map.png": "196625c2b2a9b42ca6a784cfcd91bdc946cd5b8efe65688a6b2c9d407a914997",
     "outputs/18_wtf_spatial/18_wtf_05_storage_drainage_index.csv": "faa2a0edd2e04a62c66e81deefb6816b7c93b1e26899458a6f37749b4ea5eed3",
     "outputs/18_wtf_spatial/18_wtf_06_aquifer_diagnostic_synthesis.png": "886e61a028d73a9d3375e5978ad8d4aad33960080685e70cf43c0f0cf7321890",
-    "outputs/18_wtf_spatial/18_wtf_06_mean_reversion_atlas.png": "03df20aef6a386e360a8a992cb940f697d2ebf8c2529f130b2ee5d035d05cf5f",
+    "outputs/18_wtf_spatial/18_wtf_06_mean_reversion_atlas.png": "300921e14173a9fe540c2b948afaca23880ae87970ec552c64afe8cceae59e3c",
     "outputs/18_wtf_spatial/18_wtf_06_well_sy_by_window.csv": "769a1f48b0a874dd749a3b84a897dda5cc0141fc060f6e03c42bffba2e1b796c",
+    "outputs/18_wtf_spatial/18_wtf_06b_mean_reversion_ssm.png": "90e851cb16835742d50a2548f65c4e92b1f76e6fb127ba618e377a268e77d6b6",
+    "outputs/18_wtf_spatial/18_wtf_06c_mean_reversion_per_well.csv": "67035b2be57f64a4d50b81396b17577345b9a0222f5fe44d0bc816e5b46dfb2e",
     "outputs/18_wtf_spatial/18_wtf_07_sy_spatial_trends.csv": "45cf93575203fd38e1c70e36284fd05e18b17763193aa83335612c41aaa65866",
     "outputs/18_wtf_spatial/18_wtf_08_cluster_half_life_summary.csv": "c66af4372eab53a9554c2fb91ad25c9c4ff4c59d6e7ce6ba84d45b4c293b1caf"
    },
@@ -632,9 +634,9 @@
     "outputs/08_lcsc_model_stats.csv": "d841e7a91c46c8c267f308afde856df61acaa75b813b475202a34f2a160f5c61"
    },
    "inputs_unresolved": [],
-   "seconds": 77.5,
-   "started": "2026-12-10T15:37:07",
-   "version": "1.27.0"
+   "seconds": 120.1,
+   "started": "2026-12-10T19:07:07",
+   "version": "1.28.0"
   },
   "19_spatial_groundwater.py": {
    "emitted": {

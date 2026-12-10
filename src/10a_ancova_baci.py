@@ -33,7 +33,7 @@ Hollingham (2026), §4.6.  Part of the Script 10 clearfell analysis suite.
 ====================================================================================
 """
 
-__version__ = "1.32.0"  # 2026-12-05 (J-51; Martin 23:11, review-2026-12-05-forest5-wording): Canopy_era_{Impact,Edge}_{early,late}_step_p, the OLS p of the fixed_s25 era steps already in 10a_13_era_split.csv. Additive, no new fit. Was "1.31.0"  # 2026-12-03 (J-39; Martin 08:30Z/08:31Z): the trial noise on the pre-scrape months too (trial_*_prescrape rows), and 10a_18_trial_design_table.csv -- blocks 1-8 x block size x baseline 2-15 yr x after 3/5/10 yr -> step detectable at the wells and full effect, both noise bases. Additive. Was "1.30.0"  # 2026-12-03 (J-39, D-357(2); methods approved by Martin 2026-12-02): 10a_17_trial_detectable_step.csv and the trial_* rows -- the smallest step a designed felling trial could detect, by baseline, wells per block and blocks. Additive. Was "1.29.0"  # 2026-11-27 (D-349 B3): ANCOVA_Forest_Impact_clearfell_step_winter_s_fixed1, the Oct-Mar step with s_coast fixed at 1 (the drift-fixed member of the clearfell anchor range that clearfell_common carries through every forest scenario). Additive. Was "1.28.0"  # Hollingham (2026) — 2026-11-26 (Martin: "Add the 2014–15 term inside Script 10a as a
+__version__ = "1.33.0"  # 2026-12-10 (N07b, Martin: "option 1, and add the scaled sentence"): trial_2017_mds_m_base2_after3, trial_2017_full_effect_m_base2_after3, trial_total_area_ha_mds10_keep80, trial_2017_observed_full_effect_m[_lo/_hi]. Additive. Was "1.32.0"  # 2026-12-05 (J-51; Martin 23:11, review-2026-12-05-forest5-wording): Canopy_era_{Impact,Edge}_{early,late}_step_p, the OLS p of the fixed_s25 era steps already in 10a_13_era_split.csv. Additive, no new fit. Was "1.31.0"  # 2026-12-03 (J-39; Martin 08:30Z/08:31Z): the trial noise on the pre-scrape months too (trial_*_prescrape rows), and 10a_18_trial_design_table.csv -- blocks 1-8 x block size x baseline 2-15 yr x after 3/5/10 yr -> step detectable at the wells and full effect, both noise bases. Additive. Was "1.30.0"  # 2026-12-03 (J-39, D-357(2); methods approved by Martin 2026-12-02): 10a_17_trial_detectable_step.csv and the trial_* rows -- the smallest step a designed felling trial could detect, by baseline, wells per block and blocks. Additive. Was "1.29.0"  # 2026-11-27 (D-349 B3): ANCOVA_Forest_Impact_clearfell_step_winter_s_fixed1, the Oct-Mar step with s_coast fixed at 1 (the drift-fixed member of the clearfell anchor range that clearfell_common carries through every forest scenario). Additive. Was "1.28.0"  # Hollingham (2026) — 2026-11-26 (Martin: "Add the 2014–15 term inside Script 10a as a
 #   sensitivity"). 10a_16_control_step_2014_sensitivity.csv: every control tier x zone refitted with one extra
 #   regressor, a step 1[t >= t*] at the best-AIC month of 2014-06..2015-06 (the winter 2014-15 drop at CEH17/CEH19 and
 #   across the site, inside the clearfell BEFORE period); Ctrl_step_2014_* report rows. run_ancova() gains
@@ -2997,6 +2997,30 @@ def main():
                                                mds_at_wells_m=_mk, full_effect_detectable_m=_mk / _sh))
         pd.DataFrame(_drows).to_csv(OUT_10A_18, index=False)
         saved(f"{OUT_10A_18.name} ({len(_drows)} rows)")
+        # 1.33.0 (N07b; Martin 2026-12-10: "option 1, and add the scaled sentence"): the 2017 felling as it was --
+        # one block, the clean baseline after the April 2015 scrape (2 yr), 3 yr after -- the total felling that
+        # 0.10 m would take at the keep-80% block size, and the observed step scaled to a full block.
+        if _sizes and _sizes[0][0] == '2017':
+            _sh17 = _sizes[0][2]
+            _nb17 = _NB.get('pre_felling')
+            if _nb17:
+                _m17 = _z * _mds1(2, 3, _nb17['sig'], _nb17['phi'])
+                rpt.add("trial_2017_mds_m_base2_after3", _m17, unit="m",
+                        note=f"the 2017 design: one block, 2-yr clean baseline (after the April 2015 scrape), 3-yr after; {_spec}")
+                rpt.add("trial_2017_full_effect_m_base2_after3", _m17 / _sh17, unit="m",
+                        note=f"full effect that design could detect: trial_2017_mds_m_base2_after3 / clearfell_gain_retained_centre ({_sh17:.3f})")
+            _k80 = [h for lab, h, _ in _sizes if lab == 'keep80']
+            if _k80:
+                _nblk = int(np.ceil((_m1 / 0.10) ** 2))
+                rpt.add("trial_total_area_ha_mds10_keep80", _nblk * _k80[0], unit="ha",
+                        note=f"trial_blocks_needed_mds10_base5_after3 ({_nblk}) x trial_block_area_ha_keep80 ({_k80[0]:.1f} ha)")
+            _rd = rpt.to_dataframe().set_index('Parameter')['Value']
+            for _sfx, _src in (("", "ANCOVA_Forest_Impact_clearfell_step"),
+                               ("_lo", "ANCOVA_Forest_Impact_clearfell_step_ci_lo_hac"),
+                               ("_hi", "ANCOVA_Forest_Impact_clearfell_step_ci_hi_hac")):
+                if _src in _rd.index:
+                    rpt.add(f"trial_2017_observed_full_effect_m{_sfx}", float(pd.Series(_rd[_src]).iloc[0]) / _sh17, unit="m",
+                            note=f"{_src} scaled to a full block: / clearfell_gain_retained_centre ({_sh17:.3f})")
     else:
         warn("trial detectable step skipped: no Impact/Edge well had a usable pre-felling frame")
 

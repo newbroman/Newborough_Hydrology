@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_71.odt — do not edit. source-sha256=52bebd915ec40236 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_72.odt — do not edit. source-sha256=2888fc76f76efe64 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -190,7 +190,7 @@ The direct test of transfer runs one well's fitted-floor coefficients, fitted be
 
 The fixed-floor model does better than the fitted-floor model on two things: its β₃ settles on a shorter record, 36 months at the median well against 60; and it is identified under the main forest, where the fitted-floor model's β₃ is not. Both come from fixing the floor: a set floor does not trade against an intercept (Section 5.2).
 
-It did not deliver the physics it was built for. At one main-forest well, CEH14, the 3.7 m floor still returns a negative β₃ and the free run diverges: NSE −3.53, against 0.00 for the TLM and 0.28 for the fitted-floor model. Its closer median on the drier decade does not survive removing the wells that go dry (Section 4.4).
+It did not deliver the physics it was built for. At one main-forest well, CEH14, the 3.7 m floor still returns a negative β₃ and the free run diverges: NSE −3.53, against 0.00 for the TLM and 0.28 for the fitted-floor model. Its closer median on the drier decade does not survive removing the wells that go dry (Section 4.4). Table 2 sets the three models side by side on every test in this paper.
 
 **Table 2.** The three models on every test in this paper. Medians over the reference wells unless stated. Free-run NSE: in-sample over the comparison window (Section 4.1). Split-sample NSE: fitted on one side of January 2018 and run freely across the other (Section 4.2). Ranwell: NSE after each hindcast's mean offset is removed, three headline pairings (Section 4.4). 1989--96 bias: modelled less observed level, + = too wet (Section 4.4); the TLM is run from each well's first reading. Record for a stable β₃: Section 4.3. Summer fall: UKCP18 RCP8.5, at the 56 wells where β₃ is identified under both forms (Section 5.3). ---: not computed.
 

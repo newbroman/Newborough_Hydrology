@@ -221,7 +221,7 @@
 | `fig_scraping_summer_minima.jpg` | Paper 2 | Figure 2 | CEH36 vs CEH4 paired summer minima |
 | `fig_summer_minima_violin.jpg` | Paper 2 | Figure 4 | Summer-minimum distributions by tier |
 
-## Outputs no exhibit renders (650)
+## Outputs no exhibit renders (652)
 
 *Not a fault on its own — most outputs are intermediates. Listed so that an output which SHOULD be on a page is visible when it is not.*
 
@@ -467,6 +467,8 @@
 - `18_wtf_05a_recip_beta3_map.png`
 - `18_wtf_06_aquifer_diagnostic_synthesis.png`
 - `18_wtf_06_well_sy_by_window.csv`
+- `18_wtf_06b_mean_reversion_ssm.png`
+- `18_wtf_06c_mean_reversion_per_well.csv`
 - `18_wtf_07_sy_spatial_trends.csv`
 - `19_report_numbers.csv`
 - `19_scenario_perwell.csv`
@@ -623,8 +625,6 @@
 - `29_univariate_R2.csv`
 - `29_within_c3_variance.csv`
 - `29_within_c3_variance_panel.png`
-- `30_c4_constrained_fit.png`
-- `30_c4_constrained_perwell.csv`
 
 ## Cited values and symbols, by output file
 

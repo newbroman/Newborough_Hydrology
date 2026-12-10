@@ -1,12 +1,12 @@
 {
- "source_sha256": "53823063a59522036f4beca804c5978b3e255a27df77086e628ad8f9d691727d",
+ "source_sha256": "a56b4c8b563b34b5e43ddbe2b2c40dee9ee7f53036bba7b346c96d4ebae4da9f",
  "page_sha256": "fc04711a322b47576f2323c4db64fba335ff8d4bc0de683884522bc055a33504",
  "builder": "tools/build_chat_corpus.py 1.1.3",
  "counts": {
   "sources": 115,
   "chunks": 1477,
   "numbers": 11698,
-  "references": 19
+  "references": 21
  },
  "sources": [
   "docs/report/source/text/report.md",

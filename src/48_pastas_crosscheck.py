@@ -61,7 +61,7 @@ USAGE
   python3 src/48_pastas_crosscheck.py --no-fig
 """
 from __future__ import annotations
-__version__ = "1.16.0"  # 2026-12-09 (D-373; Martin 2026-12-09 in chat, "yes, add it to Script 48 and the paper", on his question "when we do the split ... shouldn't we also spin that from 1930 to test it?"): the split test is scored a second way beside the published one, which does not move. Each form fitted on one side (the same fit) is also run from the first month of the climate record at its own equilibrium - utils/hindcast_utils.hindcast_well and equilibrium_depth, exactly as Script 39 spins up the 1989-96 hindcast, the climate's one missing month dropped as Script 39 drops it - and scored on the same test months. Columns nse1930_{fwd,rev}_{A,B,M}; keys modelab_nse1930_{fwd,rev}_{A,B}_median_all, modelab_nse1930_{fwd,rev}_share_B_better_all and modelab_nse1930_max_median_shift_all (the largest change, either direction, either form, of the median against the published start-from-first-reading median). The TLM has no equilibrium and is not spun up. Additive. Was "1.15.0"  # 2026-12-09 (D-373; Martin 10:08Z on card question-2026-12-09-paperM-fig2, option 1: "Redraw Figure 2 as the split-sample forecast (fitted before 2018, run free from 2018), same two wells: it shows the drift the paper argues from"): 48_07_split_free_run.png and 48_07_split_free_run_wells.csv - at the wells 08_lcsc_06_free_run_wells.csv names, the TLM, Model A and Model B fitted before MODEL_AB_SPLIT_DATE exactly as the split test fits them and run free after it. _free_run_series() is the free run _free_run_nse() always made, returned; the NSE is computed from it unchanged. The figures' labels name the forms as D-342 does (fixed-floor, fitted-floor; Martin 2026-12-09: "Its the model A and b labels I thought we had dropped"). Additive: no number moves. Was "1.14.0"  # 2026-12-08 (D-373; Martin: Paper M compares "the Pastor's SSM model B ... the old model A, or the TLM, and how good their forecasting abilities are"): the split-sample test scores the TLM too - form T, Model B with beta_3 held at 0 (fit_ssm fixed_beta_3=0, as Script 08 defines the TLM), free-run with its alpha as drift; columns nse_{fwd,rev}_T; the well-set summary (48_wellset_summary) adds the A and T split medians and the T negative counts, with wellset_* keys. Additive: no A, B or M value moves. Was "1.13.0"  # 2026-12-03 (J-40, D-362; Martin: "Have paper M cluster free"): wellset_summary() - per-well medians (Model B coefficients, drainage share, mean-reversion times, split-sample NSE, beta_3 identified count) over all wells, land cover and the two named forest sets of utils/well_sets.py; 48_06_wellset_summary.csv and wellset_* report numbers, Paper M's Tables 1/4 and its main- and coastal-forest numbers. Additive: no existing key moves. Was "1.12.0"  # 2026-11-27 (D-349 (1), A3; D-348): every fit states its window. The full_record basis is
+__version__ = "1.17.0"  # 2026-12-10 (D-373; Martin: "Add the coefficients for the fixed floor and the TLM"): the well-set summary 48_06 gains the per-set medians of Model A's coefficients (03_master_data *_model_a) and the TLM's (Script 08 2.7.0, 08_perwell_nse TLM_*), all on the comparison window, with wellset_{beta_1,beta_2,beta_3}_A_*, wellset_{beta_1,beta_2}_T_* and wellset_alpha_T_mm_* keys, for Paper M Table 4. Additive. Was "1.16.0"  # 2026-12-09 (D-373; Martin 2026-12-09 in chat, "yes, add it to Script 48 and the paper", on his question "when we do the split ... shouldn't we also spin that from 1930 to test it?"): the split test is scored a second way beside the published one, which does not move. Each form fitted on one side (the same fit) is also run from the first month of the climate record at its own equilibrium - utils/hindcast_utils.hindcast_well and equilibrium_depth, exactly as Script 39 spins up the 1989-96 hindcast, the climate's one missing month dropped as Script 39 drops it - and scored on the same test months. Columns nse1930_{fwd,rev}_{A,B,M}; keys modelab_nse1930_{fwd,rev}_{A,B}_median_all, modelab_nse1930_{fwd,rev}_share_B_better_all and modelab_nse1930_max_median_shift_all (the largest change, either direction, either form, of the median against the published start-from-first-reading median). The TLM has no equilibrium and is not spun up. Additive. Was "1.15.0"  # 2026-12-09 (D-373; Martin 10:08Z on card question-2026-12-09-paperM-fig2, option 1: "Redraw Figure 2 as the split-sample forecast (fitted before 2018, run free from 2018), same two wells: it shows the drift the paper argues from"): 48_07_split_free_run.png and 48_07_split_free_run_wells.csv - at the wells 08_lcsc_06_free_run_wells.csv names, the TLM, Model A and Model B fitted before MODEL_AB_SPLIT_DATE exactly as the split test fits them and run free after it. _free_run_series() is the free run _free_run_nse() always made, returned; the NSE is computed from it unchanged. The figures' labels name the forms as D-342 does (fixed-floor, fitted-floor; Martin 2026-12-09: "Its the model A and b labels I thought we had dropped"). Additive: no number moves. Was "1.14.0"  # 2026-12-08 (D-373; Martin: Paper M compares "the Pastor's SSM model B ... the old model A, or the TLM, and how good their forecasting abilities are"): the split-sample test scores the TLM too - form T, Model B with beta_3 held at 0 (fit_ssm fixed_beta_3=0, as Script 08 defines the TLM), free-run with its alpha as drift; columns nse_{fwd,rev}_T; the well-set summary (48_wellset_summary) adds the A and T split medians and the T negative counts, with wellset_* keys. Additive: no A, B or M value moves. Was "1.13.0"  # 2026-12-03 (J-40, D-362; Martin: "Have paper M cluster free"): wellset_summary() - per-well medians (Model B coefficients, drainage share, mean-reversion times, split-sample NSE, beta_3 identified count) over all wells, land cover and the two named forest sets of utils/well_sets.py; 48_06_wellset_summary.csv and wellset_* report numbers, Paper M's Tables 1/4 and its main- and coastal-forest numbers. Additive: no existing key moves. Was "1.12.0"  # 2026-11-27 (D-349 (1), A3; D-348): every fit states its window. The full_record basis is
 #   D-347's record: Pastas is solved from tmin = RECORD_FIT_START and Model B refitted with start=RECORD_FIT_START, so
 #   the two codes see the same 2010-26 months, and fit_start says so. The A/B/M diagnostics, the lag-1 memory statistic
 #   and the split tests run on the record cut at RECORD_FIT_START: forward trains 2010-17, the reverse test scores
@@ -157,7 +157,7 @@ from scipy import stats as scipy_stats                        # noqa: E402
 from utils.pastas_utils import spread_daily  # noqa: E402
 from utils.paths import (                                     # noqa: E402
     DIR_48, OUT_48_PER_WELL, OUT_48_AGREEMENT, OUT_48_SYNTHETIC, OUT_48_FIG, OUT_48_REPORT_NUMBERS,
-    OUT_48_MODEL_AB, OUT_48_WELLSETS, OUT_48_SPLIT_FREE_RUN_FIG, OUT_48_SPLIT_FREE_RUN, OUT_08_FREE_RUN_WELLS,
+    OUT_48_MODEL_AB, OUT_48_WELLSETS, OUT_48_SPLIT_FREE_RUN_FIG, OUT_48_SPLIT_FREE_RUN, OUT_08_FREE_RUN_WELLS, OUT_08_PERWELL_NSE,
     INT_WELLS_ALL, INT_CLIMATE, INT_MASTER_DATA, OUT_03_MODEL_B_PERSISTENCE,
     OUT_03_PER_WELL_WINDOW_SENS, INT_WELL_ELEVATIONS, OUT_01B_REPORT_NUMBERS,
 )
@@ -831,14 +831,26 @@ def wellset_summary(ab: pd.DataFrame, master: pd.DataFrame) -> pd.DataFrame:
     are 48_04's per-well columns."""
     from utils.well_sets import well_sets
     m = master.assign(well=master["Name_Original"].astype(str).str.lower())[
-        ["well", "beta_1_recharge", "beta_2_atmospheric_draw", "beta_3_drainage", "pvalue_beta_3"]]
+        ["well", "beta_1_recharge", "beta_2_atmospheric_draw", "beta_3_drainage", "pvalue_beta_3",
+         "beta_1_recharge_model_a", "beta_2_atmospheric_draw_model_a", "beta_3_drainage_model_a"]]
     d = ab.assign(well=ab["well"].astype(str).str.lower()).merge(m, on="well", how="left")
+    # 1.17.0 (D-373): the TLM's coefficients on the same comparison window, from Script 08 (08_perwell_nse)
+    _t = pd.read_csv(OUT_08_PERWELL_NSE)
+    _t = _t.assign(well=_t["Well_Normalized"].astype(str).str.lower())[
+        ["well", "TLM_beta_1_recharge", "TLM_beta_2_atmospheric_draw", "TLM_alpha"]]
+    d = d.merge(_t, on="well", how="left")
     rows = []
     for name, g in well_sets(d, "well"):
         rows.append(dict(
             well_set=name, n=len(g),
             beta_1_B=g["beta_1_recharge"].median(), beta_2_B=g["beta_2_atmospheric_draw"].median(),
             beta_3_B=g["beta_3_drainage"].median(),
+            beta_1_A=g["beta_1_recharge_model_a"].median(),               # 1.17.0 (D-373): fixed floor
+            beta_2_A=g["beta_2_atmospheric_draw_model_a"].median(),
+            beta_3_A=g["beta_3_drainage_model_a"].median(),
+            beta_1_T=g["TLM_beta_1_recharge"].median(),                   # 1.17.0 (D-373): TLM
+            beta_2_T=g["TLM_beta_2_atmospheric_draw"].median(),
+            alpha_T_mm=1000.0 * g["TLM_alpha"].median(),
             n_beta3_identified=int((g["pvalue_beta_3"] < 0.05).sum()),
             drainage_share_B=g["drainage_share_B"].median(),
             efold_B_months=g["efold_B_months"].median(), efold_obs_months=g["efold_obs_months"].median(),
@@ -1116,6 +1128,12 @@ def main(no_fig: bool = False) -> int:
                                 ("drainage_share_B", "", "Model B drainage share of the loss"),
                                 ("beta_1_B", "", "Model B beta_1"), ("beta_2_B", "", "Model B beta_2"),
                                 ("beta_3_B", "", "Model B beta_3"),
+                                ("beta_1_A", "", "Model A (fixed floor at DRAINAGE_DATUM) beta_1, comparison window"),
+                                ("beta_2_A", "", "Model A beta_2, comparison window"),
+                                ("beta_3_A", "", "Model A beta_3, comparison window"),
+                                ("beta_1_T", "", "TLM beta_1, comparison window (Script 08)"),
+                                ("beta_2_T", "", "TLM beta_2, comparison window (Script 08)"),
+                                ("alpha_T_mm", "mm/month", "TLM constant, comparison window (Script 08)"),
                                 ("n_beta3_identified", "count", "wells with Model B beta_3 p < 0.05")):
             rr.add(f"wellset_{col}_{r.well_set}", getattr(r, col), unit=unit,
                    note=f"{'median over wells of ' if not col.startswith('n') else ''}{what}; set {r.well_set} "

@@ -88,7 +88,7 @@ Full per-script methodology: see chapter S.3 of the Methods Supplement
 (docs/report/Supplementary_Material_Methods.pdf).
 """
 
-__version__ = "1.35.0"  # 2026-11-27 (D-349): every fit states start=RECORD_FIT_START (_fit_b requires it); the bootstrap, leave-one-out, C1 split and n_wells on cluster-level wells (A6); the m AOD series and mean elevations from cluster-level wells, the scalar from 2010 (A6). Was "1.34.0"  # 2026-11-27 (D-348): centroids, the composition check and the open-dune warren fit from cluster-level members only; 03_master_data.csv carries the D-348 membership columns. Was "1.33.0"  # Hollingham (2026) - 2026-11-22. cluster_well_median_beta_3_drainage per cluster (03_report_numbers):
+__version__ = "1.36.0"  # 2026-12-10 (D-373; Martin: "Paper M version 1-7.1 should report the 0001 limit"): report number model_b_beta3_min, the bound MODEL_B_BETA3_MIN itself, so Paper M quotes it as a field. Additive: no existing key moves. Was "1.35.0"  # 2026-11-27 (D-349): every fit states start=RECORD_FIT_START (_fit_b requires it); the bootstrap, leave-one-out, C1 split and n_wells on cluster-level wells (A6); the m AOD series and mean elevations from cluster-level wells, the scalar from 2010 (A6). Was "1.34.0"  # 2026-11-27 (D-348): centroids, the composition check and the open-dune warren fit from cluster-level members only; 03_master_data.csv carries the D-348 membership columns. Was "1.33.0"  # Hollingham (2026) - 2026-11-22. cluster_well_median_beta_3_drainage per cluster (03_report_numbers):
 #   report9 quotes the C4 per-well median beta_3 beside NW10's, and it had no key (Martin: "creae one").
 __version_prev__ = "1.32.0"  # Hollingham (2026) - 2026-11-13 (J-9 phase 3, first step; Martin 2026-11-13 "Yes to both
 #   questions"). Every Model B row also carries se_alpha and corr_alpha_beta_3 (fit_ssm's with_corr, now on for the
@@ -2925,6 +2925,11 @@ def _model_b_count_report_numbers(rpt, master_df: pd.DataFrame) -> None:
     rpt.add("model_b_n_wells_beta3_bound", int(bind.sum()), unit="wells",
             note=f"reference wells whose Model B beta_3 sits at the lower bound {MODEL_B_BETA3_MIN} "
                  f"(comparison window, 03_master_data; of {_n}); fit kept")
+    # 1.36.0 (D-373; Martin 2026-12-10, "Paper M version 1-7.1 should report the 0001 limit"): the bound itself,
+    # so Paper M section 3.2 quotes it as a field rather than as typed text.
+    rpt.add("model_b_beta3_min", float(MODEL_B_BETA3_MIN), unit="per month",
+            note="lower bound on Model B's beta_3 (config MODEL_B_BETA3_MIN; model_utils fit_ssm refits with "
+                 "beta_3 held there when the least-squares estimate falls below it); D-332")
     rpt.add("model_b_n_wells_base_above_ground", int(above.sum()), unit="wells",
             note=f"reference wells whose Model B implied drainage base (DRAINAGE_DATUM - alpha/beta_3) is "
                  f"not below ground, of {_n}: "

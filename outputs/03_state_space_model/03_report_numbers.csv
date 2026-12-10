@@ -49,6 +49,7 @@ open_dune_r2_p90,,,0.8326500759291988,,"90th percentile of per-well SSM R2 (comp
 open_dune_r2_min,,,0.6813423375759182,,"minimum of per-well SSM R2 (comparison window, 03_master_data) over the 50 open-dune wells (clusters not in FOREST_CIDS)"
 open_dune_r2_max,,,0.8780683365226475,,"maximum of per-well SSM R2 (comparison window, 03_master_data) over the 50 open-dune wells (clusters not in FOREST_CIDS)"
 model_b_n_wells_beta3_bound,,,0.0,wells,"reference wells whose Model B beta_3 sits at the lower bound 0.0001 (comparison window, 03_master_data; of 66); fit kept"
+model_b_beta3_min,,,0.0001,per month,lower bound on Model B's beta_3 (config MODEL_B_BETA3_MIN; model_utils fit_ssm refits with beta_3 held there when the least-squares estimate falls below it); D-332
 model_b_n_wells_base_above_ground,,,1.0,wells,"reference wells whose Model B implied drainage base (DRAINAGE_DATUM - alpha/beta_3) is not below ground, of 66: ceh14; coefficients published, left out of forward uses"
 datum0_n_clusters_beta3_negative,,,2.0,count,"cluster centroids with beta_3 < 0 under Model A at DATUM_RAW_DEPTH_M (raw depth, no drainage base): C4, C5 (03_19_datum_zero_fit.csv)"
 datum0_n_clusters_beta3_pos_sig,,,2.0,count,cluster centroids with beta_3 > 0 and p < 0.05 at DATUM_RAW_DEPTH_M (03_19_datum_zero_fit.csv)

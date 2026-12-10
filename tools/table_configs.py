@@ -115,7 +115,7 @@ SCHEMA (one dict per table)
 """
 from __future__ import annotations
 
-__version__ = "1.40.0"  # 2026-12-06 (J-54, T-234, D-365): paper1/Table3 header "Pᵢ", "Pᵢ + AET" (was "I", "I + AET"), as Paper 1 v1_165 prints them. Was "1.39.0"  # 2026-12-05 (J-16, D-348; Martin 13:58 card review-2026-12-05-report-relabel "1. All as recommended"): report9 Table4/Table5 Cluster cell C3o/C3f for groups 3/5 and the Label regex takes C3o/C3f (was printing "C3 | C3o (Western Dune, open)"); TableClearfellAffinity best/next C3o/C3f; TableBenchmarkCluster/TableDepthPET C3o/C3f row labels. Was "1.38.0"  # 2026-12-04 (J-49, D-348): ms/Table71 Block labels C3o Western Dune, open and C3f Western Dune, forest (group ids 3 and 5), as MS v2_0_187 prints them. Was "1.37.0"  # 2026-12-04 (J-16 window 2): report9 caption numbers after the renumber (38-43 -> 39, 40, 41, 44, 45, 46; Tables C, D, E -> 1.38, 1.42, 1.43). Was "1.36.0"  # 2026-12-04 (J-16, §4.9 Q13): report9/TableHalfLifeByGroup (18_wtf_08). Was "1.35.0"  # 2026-12-04 (J-16, §4.8 Q10/Q11): report9/TableTrendsByGroup (Script 14 summer + winter trends), report9/TableIndexPrecision (26_index_precision_by_cluster, reference scope). Was "1.34.0"  # 2026-12-04 (J-16; Martin Q2 "yes" and "Leave the names as they are (Western Dune); add the C3 row"): report9/Table14 and Table15 Block labels C1 Lake Edge … C3f (Western Dune, forest), plus the combined C3 row Western_Dune_all; report9/Table17 Cluster cell C3o/C3f for groups 3/5. Was "1.33.0"  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). report9/Table3 "AET = summer − winter".
+__version__ = "1.41.0"  # 2026-12-10 (Paper M v1_71): paperM/Table1 all three models (fixed floor at depth and MHW); paperM/Table3 transposed, the three models' coefficients; paperM/Table2 retired with Section 6. Was "1.40.0"  # 2026-12-06 (J-54, T-234, D-365): paper1/Table3 header "Pᵢ", "Pᵢ + AET" (was "I", "I + AET"), as Paper 1 v1_165 prints them. Was "1.39.0"  # 2026-12-05 (J-16, D-348; Martin 13:58 card review-2026-12-05-report-relabel "1. All as recommended"): report9 Table4/Table5 Cluster cell C3o/C3f for groups 3/5 and the Label regex takes C3o/C3f (was printing "C3 | C3o (Western Dune, open)"); TableClearfellAffinity best/next C3o/C3f; TableBenchmarkCluster/TableDepthPET C3o/C3f row labels. Was "1.38.0"  # 2026-12-04 (J-49, D-348): ms/Table71 Block labels C3o Western Dune, open and C3f Western Dune, forest (group ids 3 and 5), as MS v2_0_187 prints them. Was "1.37.0"  # 2026-12-04 (J-16 window 2): report9 caption numbers after the renumber (38-43 -> 39, 40, 41, 44, 45, 46; Tables C, D, E -> 1.38, 1.42, 1.43). Was "1.36.0"  # 2026-12-04 (J-16, §4.9 Q13): report9/TableHalfLifeByGroup (18_wtf_08). Was "1.35.0"  # 2026-12-04 (J-16, §4.8 Q10/Q11): report9/TableTrendsByGroup (Script 14 summer + winter trends), report9/TableIndexPrecision (26_index_precision_by_cluster, reference scope). Was "1.34.0"  # 2026-12-04 (J-16; Martin Q2 "yes" and "Leave the names as they are (Western Dune); add the C3 row"): report9/Table14 and Table15 Block labels C1 Lake Edge … C3f (Western Dune, forest), plus the combined C3 row Western_Dune_all; report9/Table17 Cluster cell C3o/C3f for groups 3/5. Was "1.33.0"  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). report9/Table3 "AET = summer − winter".
 # 1.32.0  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). paper1/Table2 "Drain % / AET %", paper1/Table3 "AET", "I + AET".
 # 1.31.0  # Hollingham (2026) — 2026-12-03 (J-43, D-365 Note: actual ET is AET). report9/Table5 headers AET, Pᵢ + AET.
 # 1.30.0  # Hollingham (2026) — 2026-12-03 (J-43, D-365). report9/Table5 headers write interception as Pᵢ,
@@ -1671,85 +1671,59 @@ TABLES = [
         "id": "paperM/Table1",
         "doc": "docs/papers/paper_M/PaperM_v*.odt",
         "table_name": "Table1",
-        "caption": "Paper M - free-running skill: TLM against the fitted floor, by well set (Script 08)",
+        "caption": "Paper M - free-running skill of the TLM, the fixed floor (depth, MHW) and the fitted floor, by well set (Script 08)",
         # 2026-12-03 (J-40, D-362): rows are well sets, not clusters (utils/well_sets.py). The coastal forest is the
         # named set of five; the two boundary forest wells (NW11, WMC3) are in All wells only, so the rows do not sum.
+        # 2026-12-10 (Paper M v1_71; Martin: "a table which describes how accurate their NSE ratings are for the
+        # different models"): all three models, the fixed floor at both of its depths. The depth itself is a field in
+        # the caption, not a number in the header.
         "sources": {"nse": "outputs/08_model_benchmarking/08_wellset_nse_medians.csv"},
         "rows": {"source": "nse", "filter": {"well_set": ["open_dune", "coastal_forest", "main_forest", "all"]},
                  "order": {"col": "well_set", "values": ["open_dune", "coastal_forest", "main_forest", "all"]}},
-        "header": ["Wells", "n", "Median NSE, TLM", "Median NSE, fitted floor",
-                   "NSE > 0, TLM", "NSE > 0, fitted floor"],
+        "header": ["Well set", "n", "TLM", "Fixed floor, depth", "Fixed floor, MHW", "Fitted floor",
+                   "NSE > 0 (TLM / depth / MHW / fitted)"],
         "columns": [
             {"col": "well_set", "fmt": "map", "map": {
                 "open_dune": "Open dune", "coastal_forest": "Coastal forest",
                 "main_forest": "Main forest", "all": "All wells"}},
             {"col": "n",                   "fmt": "int"},
             {"col": "median_TLM_NSE",      "fmt": "fixed", "dp": 3},
+            {"col": "median_ModelA_NSE",   "fmt": "fixed", "dp": 3},
+            {"col": "median_MHW_NSE",      "fmt": "fixed", "dp": 3},
             {"col": "median_ModelB_NSE",   "fmt": "fixed", "dp": 3},
-            {"col": "positive_TLM_NSE",    "fmt": "int"},
-            {"col": "positive_ModelB_NSE", "fmt": "int"},
+            {"fmt": "template",
+             "template": "{positive_TLM_NSE:.0f} / {positive_ModelA_NSE:.0f} / {positive_MHW_NSE:.0f} / {positive_ModelB_NSE:.0f}"},
         ],
     },
     {
         "id": "paperM/Table3",
         "doc": "docs/papers/paper_M/PaperM_v*.odt",
         "table_name": "Table3",
-        "caption": "Paper M - the procedure at Newborough, by well set, on Model B",
-        # 2026-12-03 (J-40, D-362): per-well medians over each well set (Script 48 48_06), no centroid fit; the
-        # centroid closure residual leaves. The main forest's beta_3 is not identified at any of its nine wells, so
-        # its drainage share and mean-reversion time read "n.i.". Stable record: Script 50a by well set.
+        "caption": "Paper M - the three models' coefficients, by well set (Script 48 48_06; Script 50a for L_B)",
+        # 2026-12-10 (Paper M v1_71; Martin: "Add the coefficients for the fixed floor and the TLM"): transposed,
+        # one table column per well set and one row per model coefficient; per-well medians (Script 48 1.17.0).
+        # The drainage share and the mean-reversion times leave with Paper M's Section 6 (v1_71).
         "sources": {"ws": "outputs/48_pastas_crosscheck/48_06_wellset_summary.csv",
                     "r50": "outputs/50a_record_length/50a_report_numbers.csv"},
         "rows": {"source": "ws", "filter": {"well_set": ["open_dune", "coastal_forest", "main_forest", "all"]},
                  "order": {"col": "well_set", "values": ["open_dune", "coastal_forest", "main_forest", "all"]}},
-        "header": ["Wells", "β₁", "β₂", "β₃", "Drainage share (%)",
-                   "τ_B / τ_obs (months)", "L_B (months)"],   # symbols defined in the caption
-        "columns": [
-            {"col": "well_set", "fmt": "map", "map": {
-                "open_dune": "Open dune", "coastal_forest": "Coastal forest",
-                "main_forest": "Main forest", "all": "All wells"}},
-            {"col": "beta_1_B", "fmt": "fixed", "dp": 3},
-            {"col": "beta_2_B", "fmt": "fixed", "dp": 3},
-            {"col": "beta_3_B", "fmt": "fixed", "dp": 3},
-            {"col": "drainage_share_B", "fmt": "fixed", "dp": 0, "scale": 100,
-             "unless": {"well_set": "main_forest"}, "else": "n.i."},
-            {"fmt": "template", "template": "{efold_B_months:.1f} / {efold_obs_months:.1f}",
-             "unless": {"well_set": "main_forest"}, "else": "n.i."},
-            {"fmt": "template", "template": "{b:.0f}",
-             "params": {"b": {"source": "r50", "param": "reclen_stable_length_months_B_median_{well_set}"}}},
-        ],
-    },
-    {
-        "id": "paperM/Table2",
-        "doc": "docs/papers/paper_M/PaperM_v*.odt",
-        "table_name": "Table2",
-        "caption": "Paper M - the drainage share of the mean loss, three readings, over the wells (Scripts 48, 16, 55)",
-        # 2026-12-03 (J-40, D-362; Martin Q1: "network median and range only"): one table column (all wells),
-        # one row per reading, transposed. Fitted floor: per-well Model B partition (48); recession ratio: per-well
-        # ratio, >= 8 falling months each season (16 1.25.0); water balance: per-well share with the
-        # fluctuation-method Sa (55). Each cell is the median (10th-90th percentile) in %.
-        "sources": {"ws": "outputs/48_pastas_crosscheck/48_06_wellset_summary.csv",
-                    "r48": "outputs/48_pastas_crosscheck/48_report_numbers.csv",
-                    "r16": "outputs/16_water_balance/16_report_numbers.csv",
-                    "r55": "outputs/55_water_balance_drainage/55_report_numbers.csv"},
-        "rows": {"source": "ws", "filter": {"well_set": ["all"]}},
         "transpose": True,
-        "header": ["Reading", "Median over wells (10th–90th percentile)"],
+        "header": ["Model and coefficient", "Open dune", "Coastal forest", "Main forest", "All wells"],
         "columns": [
-            {"label": "Fitted floor", "fmt": "template", "template": "{m:.0f} ({lo:.0f}–{hi:.0f})",
-             "params": {"m": {"source": "r48", "param": "modelab_drainage_share_B_median_all", "scale": 100},
-                        "lo": {"source": "r48", "param": "modelab_drainage_share_B_p10_all", "scale": 100},
-                        "hi": {"source": "r48", "param": "modelab_drainage_share_B_p90_all", "scale": 100}}},
-            {"label": "Recession ratio", "fmt": "template", "template": "{m:.0f} ({lo:.0f}–{hi:.0f})",
-             "params": {"m": {"source": "r16", "param": "rec_drain_frac_median_all", "scale": 100},
-                        "lo": {"source": "r16", "param": "rec_drain_frac_p10_all", "scale": 100},
-                        "hi": {"source": "r16", "param": "rec_drain_frac_p90_all", "scale": 100}}},
-            {"label": "Water balance", "fmt": "template", "template": "{m:.0f} ({lo:.0f}–{hi:.0f})",
-             "params": {"m": {"source": "r55", "param": "wb_drain_share_median", "scale": 100},
-                        "lo": {"source": "r55", "param": "wb_drain_share_p10_all", "scale": 100},
-                        "hi": {"source": "r55", "param": "wb_drain_share_p90_all", "scale": 100}}},
+            {"label": "Fitted floor: β₁", "col": "beta_1_B", "fmt": "fixed", "dp": 3},
+            {"label": "Fitted floor: β₂", "col": "beta_2_B", "fmt": "fixed", "dp": 3},
+            {"label": "Fitted floor: β₃", "col": "beta_3_B", "fmt": "fixed", "dp": 3},
+            {"label": "Fitted floor: L_B (months)", "fmt": "template", "template": "{b:.0f}",
+             "params": {"b": {"source": "r50", "param": "reclen_stable_length_months_B_median_{well_set}"}}},
+            {"label": "Fixed floor: β₁", "col": "beta_1_A", "fmt": "fixed", "dp": 3},
+            {"label": "Fixed floor: β₂", "col": "beta_2_A", "fmt": "fixed", "dp": 3},
+            {"label": "Fixed floor: β₃", "col": "beta_3_A", "fmt": "fixed", "dp": 3},
+            {"label": "TLM: β₁", "col": "beta_1_T", "fmt": "fixed", "dp": 3},
+            {"label": "TLM: β₂", "col": "beta_2_T", "fmt": "fixed", "dp": 3},
+            {"label": "TLM: α₀ (mm)", "col": "alpha_T_mm", "fmt": "fixed", "dp": 0},
         ],
     },
+    # paperM/Table2 retired 2026-12-10: Paper M v1_71 drops Section 6 (the drainage share); Martin's v1_71 mapping.
     # paperM/Table3 retired 2026-10-28: D-279 (Paper M v1_27) moved the table to the Methods Supplement; no Table3 exists in Paper M since.
     {
         "id": "paper1/Table6",

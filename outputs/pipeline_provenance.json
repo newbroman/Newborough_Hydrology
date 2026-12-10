@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T12:29:03",
+ "generated": "2026-12-10T13:16:20",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -1651,6 +1651,7 @@
     "outputs/48_pastas_crosscheck/48_06_wellset_summary.csv": "5a7baa6b826b9b297d125fafd8065147f94d8a63f117ddd346e338c24b7073aa",
     "outputs/48_pastas_crosscheck/48_07_split_free_run.png": "f78a8b77c3bedc5f8e650afd411da090a4ee981382dc7d7303f602f0a0e9759b",
     "outputs/48_pastas_crosscheck/48_07_split_free_run_wells.csv": "276c3fb8797cb3f4a5354ccd71de6e5c280b911ab74c680f7ebc937aedafeee4",
+    "outputs/48_pastas_crosscheck/48_08_site_map.png": "9b978db79263a7918db4afa36f7c3e413e97a97d442df3cb70b7f9af2339a599",
     "outputs/48_pastas_crosscheck/48_report_numbers.csv": "83e21d65948a7d1091a65153c94442227f8c2a57f689a971aad59d763e01ba19"
    },
    "fallbacks": [],
@@ -1666,9 +1667,9 @@
     "outputs/08_model_benchmarking/08_perwell_nse.csv": "33e8fe15a218747c4a9335e978ae07bd369bcc271147df5ac6c17e76f857b15d"
    },
    "inputs_unresolved": [],
-   "seconds": 57.5,
-   "started": "2026-12-10T12:28:05",
-   "version": "1.18.0"
+   "seconds": 52.9,
+   "started": "2026-12-10T13:15:27",
+   "version": "1.19.0"
   },
   "50a_record_length.py": {
    "emitted": {

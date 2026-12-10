@@ -700,15 +700,15 @@
    }
   },
   "26d_spring_summer_gap.py": {
-   "recorded": "2026-12-10T09:06:02Z",
-   "sig": "ac1d19f959ebcdce",
+   "recorded": "2026-12-10T16:02:06Z",
+   "sig": "0500cee7d902eb20",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "ac03525cda876a54",
     "utils/console_utils.py": "f617b22f1fb8139e",
     "utils/map_utils.py": "efceb7b19a04752a",
-    "utils/model_utils.py": "dae7076769b06f48",
-    "utils/paths.py": "8dc7ff45a9e757f3",
+    "utils/model_utils.py": "e2336f52b81b0ed5",
+    "utils/paths.py": "06db5e162acee17a",
     "utils/render_utils.py": "a2081811a4b88dbc",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }

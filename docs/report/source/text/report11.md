@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/source/odt/report11.odt — do not edit. source-sha256=4e40d9be991b87ca pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/source/odt/report11.odt — do not edit. source-sha256=ab39e873c89c97f5 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Limitations
@@ -73,6 +73,6 @@ One consequence of the metric\'s provenance is a limit that should be stated. Va
 
 ## **Reconstructed records --- borrowed from a cluster-mate**
 
-A reconstructed month is the donor\'s level carried across by a line fitted over the months both wells were read. It is right only to the extent that the target shared its donor\'s departures outside that overlap, which the overlap cannot show; that is why the test hides months that exist (Section 3.3.4). The test has three weaknesses. The early window is thin: few wells were read through it, so its errors rest on 16 targets against 69 in the late window. The rules are not scored on identical targets, because each is scored on the targets it can serve, and Model A could be fitted outside the early window at only 10. And the reference partition is used as committed, so the rules that use no cluster are the clean comparison, and they come close to the cluster-mate.
+A reconstructed month is the donor\'s level carried across by a line fitted over the months both wells were read. It is right only to the extent that the target shared its donor\'s departures outside that overlap, which the overlap cannot show; that is why the test hides months that exist (Section 3.3.4). The test has three weaknesses. The early window is thin: few wells were read through it, so its errors rest on 16 targets against 69 in the late window. The rules are not scored on identical targets, because each is scored on the targets it can serve, and the fixed-floor model could be fitted outside the early window at only 10. And the reference partition is used as committed, so the rules that use no cluster are the clean comparison, and they come close to the cluster-mate.
 
 Some gaps cannot be checked by the test at all. A target that experienced something its donor did not, such as a local felling, a scrape or a drain, is filled wrongly, and the version that accepts donors read through half the gap was not tested. The reconstructed values are therefore kept apart from the measured record, flagged, and not used in any coefficient, threshold or projection in this report; using them in the MSL5 comparison or the vegetation references would be a separate decision.

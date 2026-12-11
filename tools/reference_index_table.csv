@@ -16,7 +16,7 @@ number,document,title
 15,report9.odt,"Median error (m) in the held-out spring level by donor rule (Script 51), twin wells exclud"
 16,report9.odt,Model benchmarking summary comparing the Traditional Linear Model (TLM) and State-Space Mo
 17,report9.odt,"Iterative NSE by cluster, traditional linear model (TLM) against the state-space model (SS"
-18,report9.odt,"Depth-dependent PET grid search by cluster (Script 15, Model B): iterative NSE of the clus"
+18,report9.odt,"Depth-dependent PET grid search by cluster (Script 15, fitted-floor model): iterative NSE "
 19,report9.odt,Era-specific β₃ storage decay coefficients at scraping treatment and control wells with 95
 20,report9.odt,Era mean of the annual summer minimum (June–September) at the scraping treatment wells and
 21,report9.odt,"BACI shift in the annual summer minimum (positive = shallower), against the paired control"

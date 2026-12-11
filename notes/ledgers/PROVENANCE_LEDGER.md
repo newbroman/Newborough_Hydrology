@@ -131,8 +131,8 @@
 | `14_summer_trend_stats.csv` | Paper 1 | Table 7 | Trend in the annual summer minimum by cluster (mm/yr), full record and from 2011 |
 |  | report9.odt | Table 1.38 | Linear trend in each group&apos;s annual summer minimum and winter maximum: the |
 | `14_winter_trend_stats.csv` | report9.odt | Table 1.38 | Linear trend in each group&apos;s annual summer minimum and winter maximum: the |
-| `15_03_benchmark_table.csv` | report9.odt | Table 1.18 | Depth-dependent PET grid search by cluster (Script 15, Model B): iterative NSE o |
-| `15_report_numbers.csv` | report9.odt | Table 1.18 | Depth-dependent PET grid search by cluster (Script 15, Model B): iterative NSE o |
+| `15_03_benchmark_table.csv` | report9.odt | Table 1.18 | Depth-dependent PET grid search by cluster (Script 15, fitted-floor model): iter |
+| `15_report_numbers.csv` | report9.odt | Table 1.18 | Depth-dependent PET grid search by cluster (Script 15, fitted-floor model): iter |
 | `16_water_bal_bar_ms.png` | Paper 1 | Figure 9 | Water-balance decomposition by cluster |
 |  | report9.odt | Figure 11 | Figure 1.8: Water balance decomposition by hydrogeological cluster, Newborough W |
 | `16_water_bal_rec_table.csv` | report9.odt | Table 1.10 | Seasonal-recession partition of water-table losses by cluster (Section 3.7.2). W |

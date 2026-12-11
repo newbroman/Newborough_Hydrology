@@ -115,7 +115,7 @@ SCHEMA (one dict per table)
 """
 from __future__ import annotations
 
-__version__ = "1.41.0"  # 2026-12-10 (Paper M v1_71): paperM/Table1 all three models (fixed floor at depth and MHW); paperM/Table3 transposed, the three models' coefficients; paperM/Table2 retired with Section 6. Was "1.40.0"  # 2026-12-06 (J-54, T-234, D-365): paper1/Table3 header "Pᵢ", "Pᵢ + AET" (was "I", "I + AET"), as Paper 1 v1_165 prints them. Was "1.39.0"  # 2026-12-05 (J-16, D-348; Martin 13:58 card review-2026-12-05-report-relabel "1. All as recommended"): report9 Table4/Table5 Cluster cell C3o/C3f for groups 3/5 and the Label regex takes C3o/C3f (was printing "C3 | C3o (Western Dune, open)"); TableClearfellAffinity best/next C3o/C3f; TableBenchmarkCluster/TableDepthPET C3o/C3f row labels. Was "1.38.0"  # 2026-12-04 (J-49, D-348): ms/Table71 Block labels C3o Western Dune, open and C3f Western Dune, forest (group ids 3 and 5), as MS v2_0_187 prints them. Was "1.37.0"  # 2026-12-04 (J-16 window 2): report9 caption numbers after the renumber (38-43 -> 39, 40, 41, 44, 45, 46; Tables C, D, E -> 1.38, 1.42, 1.43). Was "1.36.0"  # 2026-12-04 (J-16, §4.9 Q13): report9/TableHalfLifeByGroup (18_wtf_08). Was "1.35.0"  # 2026-12-04 (J-16, §4.8 Q10/Q11): report9/TableTrendsByGroup (Script 14 summer + winter trends), report9/TableIndexPrecision (26_index_precision_by_cluster, reference scope). Was "1.34.0"  # 2026-12-04 (J-16; Martin Q2 "yes" and "Leave the names as they are (Western Dune); add the C3 row"): report9/Table14 and Table15 Block labels C1 Lake Edge … C3f (Western Dune, forest), plus the combined C3 row Western_Dune_all; report9/Table17 Cluster cell C3o/C3f for groups 3/5. Was "1.33.0"  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). report9/Table3 "AET = summer − winter".
+__version__ = "1.42.0"  # 2026-12-11 (changelog 2026-12-11b, D-342 names in the report): report9/Table5 AET, Pᵢ + AET and drainage headers, report9/Table3 drainage-fraction header and report9/TableGapFill row label say "fitted-floor model" for "Model B", as report9 now prints them. Was "1.41.0"  # 2026-12-10 (Paper M v1_71): paperM/Table1 all three models (fixed floor at depth and MHW); paperM/Table3 transposed, the three models' coefficients; paperM/Table2 retired with Section 6. Was "1.40.0"  # 2026-12-06 (J-54, T-234, D-365): paper1/Table3 header "Pᵢ", "Pᵢ + AET" (was "I", "I + AET"), as Paper 1 v1_165 prints them. Was "1.39.0"  # 2026-12-05 (J-16, D-348; Martin 13:58 card review-2026-12-05-report-relabel "1. All as recommended"): report9 Table4/Table5 Cluster cell C3o/C3f for groups 3/5 and the Label regex takes C3o/C3f (was printing "C3 | C3o (Western Dune, open)"); TableClearfellAffinity best/next C3o/C3f; TableBenchmarkCluster/TableDepthPET C3o/C3f row labels. Was "1.38.0"  # 2026-12-04 (J-49, D-348): ms/Table71 Block labels C3o Western Dune, open and C3f Western Dune, forest (group ids 3 and 5), as MS v2_0_187 prints them. Was "1.37.0"  # 2026-12-04 (J-16 window 2): report9 caption numbers after the renumber (38-43 -> 39, 40, 41, 44, 45, 46; Tables C, D, E -> 1.38, 1.42, 1.43). Was "1.36.0"  # 2026-12-04 (J-16, §4.9 Q13): report9/TableHalfLifeByGroup (18_wtf_08). Was "1.35.0"  # 2026-12-04 (J-16, §4.8 Q10/Q11): report9/TableTrendsByGroup (Script 14 summer + winter trends), report9/TableIndexPrecision (26_index_precision_by_cluster, reference scope). Was "1.34.0"  # 2026-12-04 (J-16; Martin Q2 "yes" and "Leave the names as they are (Western Dune); add the C3 row"): report9/Table14 and Table15 Block labels C1 Lake Edge … C3f (Western Dune, forest), plus the combined C3 row Western_Dune_all; report9/Table17 Cluster cell C3o/C3f for groups 3/5. Was "1.33.0"  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). report9/Table3 "AET = summer − winter".
 # 1.32.0  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). paper1/Table2 "Drain % / AET %", paper1/Table3 "AET", "I + AET".
 # 1.31.0  # Hollingham (2026) — 2026-12-03 (J-43, D-365 Note: actual ET is AET). report9/Table5 headers AET, Pᵢ + AET.
 # 1.30.0  # Hollingham (2026) — 2026-12-03 (J-43, D-365). report9/Table5 headers write interception as Pᵢ,
@@ -308,7 +308,7 @@ TABLES = [
         "sources": {"vol": "outputs/16_water_balance/16_water_bal_vol_table.csv"},
         "rows": {"source": "vol"},
         "header": ["Cluster", "Label", "P (mm/yr)", "Pᵢ (mm/yr)", "P_net (mm/yr)",
-                   "AET, Model B (mm/yr)", "Pᵢ + AET, Model B (mm/yr)", "Drainage, Model B (mm/yr)"],   # D-283; Pᵢ D-365; AET D-365 Note
+                   "AET, fitted-floor model (mm/yr)", "Pᵢ + AET, fitted-floor model (mm/yr)", "Drainage, fitted-floor model (mm/yr)"],   # D-283; Pᵢ D-365; AET D-365 Note
         "columns": [
             {"col": "Cluster", "fmt": "map", "map": {"1": "C1", "2": "C2", "3": "C3o", "4": "C4", "5": "C3f", "1.0": "C1", "2.0": "C2", "3.0": "C3o", "4.0": "C4", "5.0": "C3f"}},  # J-16 2026-12-05: C3o/C3f for groups 3/5 (D-348)
             {"col": "Label", "fmt": "text", "re": [r"^C\d[of]? \((.+)\)$", r"\1"]},
@@ -635,7 +635,7 @@ TABLES = [
         # summer less winter is ET, and their ratio is the fraction.
         "header": ["Cluster", "Winter decline (mm/month)", "Summer decline (mm/month)",
                    "AET = summer \u2212 winter (mm/month)", "n months (winter/summer)",   # J-46 AET (D-365 Note)
-                   "Drainage fraction (recession)", "Drainage fraction: Model B; depth-dependent model"],   # D-334
+                   "Drainage fraction (recession)", "Drainage fraction: the fitted-floor model; depth-dependent model"],   # D-334
         "columns": [
             {"col": "Label", "fmt": "text", "re": [r"^(C\d) \(([^)]+)\)$", r"\1 \2"]},
             # declines are negative in the CSV; tabulated as positive magnitudes
@@ -1011,7 +1011,7 @@ TABLES = [
             {"col": "rule", "fmt": "map", "map": {"nearest_cluster": "Nearest cluster-mate (adopted)",
                                                   "nearest": "Nearest well", "best_r": "Best-correlated well",
                                                   "cluster_median": "Cluster median",
-                                                  "ssm_model_b": "Climate model (Model B)"}},
+                                                  "ssm_model_b": "Climate model (fitted-floor model)"}},
             {"lookup": {"source": "gs", "key": "rule", "col": "msl_abs_err_median",
                         "where": {"window": "early", "twins": "excluded"}}, "fmt": "fixed", "dp": 3},
             {"lookup": {"source": "gs", "key": "rule", "col": "msl_abs_err_median",

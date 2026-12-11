@@ -12,7 +12,7 @@ paper1,figure,10,"Apparent specific yield Sₐ, water-table-fluctuation method, 
 paper1,figure,11,Spatial SSM coefficient atlas for the 66-well reference netw
 paper1,figure,12,As Figure 11: β₂ atmospheric draw (mm water-table decline pe
 paper1,figure,13,As Figure 11: β₃ drainage coefficient (% of a departure from
-paper1,figure,14,"Mean-reversion time 1/β₃ (months, log scale) across the refe"
+paper1,figure,14,"Mean-reversion time without the model (months, log scale) ac"
 paper1,figure,15,The water table kriged from the dipwells in (a) the wet stat
 paper1,figure,16,SSM water-balance residual at the 65 reference wells carryin
 paper1,figure,17,"Change in the mean spring level, the mean of 2010–2025 minus"
@@ -40,12 +40,6 @@ paper2,figure,7,The reach of the existing plantation (illustrative). Forest-
 paper2,figure,8,Modelled steady-state drawdown field around the 2015 CEH36 s
 paper2,table,1,Three-counterfactual ANCOVA-BACI clearfell-step estimates (m
 paper2,table,2,"Smallest step a felling trial could detect (α = 0.05, power "
-paperC,figure,1,"The wells, the pine plantation, the 1998 and 2017 fellings, "
-paperC,figure,2,(a) Each well’s drainage coefficient β₃ before the fall (200
-paperC,figure,3,The 2009–10 fall by distance from the shore: (a) the mean sp
-paperC,figure,4,(a) Where a source would explain the timing of the drop: the
-paperC,figure,5,(a) Recharge per unit of rain after the fall over before it 
-paperC,figure,6,The trend in the water table from 2010 by distance from the 
 paperM,figure,1,"The reference wells by well group: the open dune, the coasta"
 paperM,figure,2,Per-well coefficients of Pastas’s exponential-response model
 paperM,figure,3,"The split-sample forecast at two wells. The TLM, the fixed-f"
@@ -59,3 +53,9 @@ paperM,figure,10,What the model lets you predict (Section 5.3). Each path fro
 paperM,table,1,"Free-running skill of the three models, each fitted per well"
 paperM,table,2,The three models on every test in this paper. Medians over t
 paperM,table,3,"The three models’ coefficients at Newborough, by well set (S"
+paperC,figure,1,"The wells, the pine plantation, the 1993 and 2017 fellings, "
+paperC,figure,2,(a) Each well’s drainage coefficient β₃ before the fall (200
+paperC,figure,3,The 2009–10 fall by distance from the shore: (a) the mean sp
+paperC,figure,4,(a) Where a source would explain the timing of the drop: the
+paperC,figure,5,(a) Recharge per unit of rain after the fall over before it 
+paperC,figure,6,The trend in the water table from 2010 by distance from the 

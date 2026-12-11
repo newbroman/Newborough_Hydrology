@@ -3,3 +3,6 @@ doc,match,reason
 *,closes the mean balance,the closure residual of the balance is a share of losses but not a split between forms
 Paper1_plain,drainage share runs from 73% to 89% at the Lake Edge,the plain guide names the form as 'the floor' throughout (a fixed datum is Model A); the same paragraph opens 'With the floor at 3.7 m' and says the split depends on where the floor is put. Model A/B is jargon this companion deliberately avoids (D-265)
 Paper1_plain,typically 8.0 months at the Lake Edge,"same: 'the time the water above the floor takes to halve' names the fixed-datum form in plain words, and the next paragraph contrasts it with the model-free estimate measured straight from the readings"
+*,wellset_efold_obs_months_main_forest_dp1,"model-free: the observed mean-reversion time ('without the model', Figure 14 panel (a)); A9b, changelog 2026-12-11b"
+*,pastas_efold_full_median_C4_dp1,"Pastas recession e-folding time ('a recession fitted without the state-space model'), not an SSM form; A9b, changelog 2026-12-11b"
+Paper1,e-folding time of 17.4 months,"the typed mirror rendering of pastas_efold_full_median_C4_dp1: a Pastas recession, not an SSM form; changelog 2026-12-11b"

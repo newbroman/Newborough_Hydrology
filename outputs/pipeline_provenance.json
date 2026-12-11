@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T23:43:33",
+ "generated": "2026-12-11T10:07:42",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -922,11 +922,11 @@
     "outputs/25_coastal_gradient/25_31_drawdown_source_models.csv": "6d53f82cdb955e44d4c92ad361059cb57924603864dcfea5c94f778fb6eb68b7",
     "outputs/25_coastal_gradient/25_31b_drawdown_source_grid.csv": "c0e903ded4fc5b0a5bea788689846373f34f6b4cf96e361ef61ed1141178472c",
     "outputs/25_coastal_gradient/25_31c_drawdown_source_wells.csv": "48b5e24496555d6ab66034c70ec6aeea60886929ff237764127afcdf9e7a14a0",
-    "outputs/25_coastal_gradient/25_32_drawdown_source.png": "2503e22116e2a3319c3fe505d373acf310ec19a4c98fddbf30d5e540dba1d43d",
+    "outputs/25_coastal_gradient/25_32_drawdown_source.png": "a403e22df5f6b958febef0851f30f44ce6ca78a778873f384da5f457c9e60680",
     "outputs/25_coastal_gradient/25_33_recharge_shift.csv": "57b8fe64062e72d571eb42a93d07b84ab538648080037e04b506678dda5beff1",
     "outputs/25_coastal_gradient/25_34_recharge_shift.png": "a04e8f987181096f191cb41c48369e2b96f7f479b7034c80134d766204b8ca7f",
     "outputs/25_coastal_gradient/25_35_distance_bands.png": "bf3f2b80111386718d618b709bad14a07a1fc8fc1b838fdb82adadc32588b717",
-    "outputs/25_coastal_gradient/25_report_numbers.csv": "2ffd5144103e91b950f2f555d3e39ab699f513dfed56964e2bde833f7d95bff5"
+    "outputs/25_coastal_gradient/25_report_numbers.csv": "b06e2740342caa414683f4b436b9f1d8e7e6ea1408f23992c60469d2c33081ec"
    },
    "fallbacks": [],
    "inputs": {
@@ -959,9 +959,9 @@
     "2015.kml",
     "3.geojson"
    ],
-   "seconds": 330.8,
-   "started": "2026-12-10T22:51:06",
-   "version": "1.52.1"
+   "seconds": 323.5,
+   "started": "2026-12-11T09:22:40",
+   "version": "1.53.0"
   },
   "26_van_willegen_msl.py": {
    "emitted": {
@@ -1788,18 +1788,18 @@
     "outputs/50d_two_stores/50_20_rain_events.png": "84cf6cecd52fc79dda1cbf38a75a0b889aeecdb4e114842fb3c0877c914675a3",
     "outputs/50d_two_stores/50_21_felling_distance_by_well.csv": "c907c75f105edeffbaa7ada9916a770befa90822984ccc0b3e846b0ae50c8756",
     "outputs/50d_two_stores/50_22_nw9_regrowth_timing.csv": "b499203f5564c8cc2f133ed9a3706f79f8193aa49bd66f40ad0cf4a915800de0",
-    "outputs/50d_two_stores/50_23_felling_regrowth.png": "5ccc883961552ae5814f2cf9045067e51bd427b819f4e0350b0a1ce790ada088",
+    "outputs/50d_two_stores/50_23_felling_regrowth.png": "96f06e7054a1a1d517b966f6abd7fa465ea0b3ab892ab99fd7a6863e188c7b9e",
     "outputs/50d_two_stores/50_24_clearance_step_by_well.csv": "e5edbc757c1057a44702bf9f2b402df5a508994de757fc86a6656069b8292ea3",
     "outputs/50d_two_stores/50_25_clearance_step.png": "3ac83cb178a7330c8db394a12e0869e7d3abb5ef66fd74b419c9b1f1d1a82c47",
     "outputs/50d_two_stores/50_26_precanopy_by_case.csv": "8d0d068d3d8bcc6eda79504658dd6bc966bfd9d369bba4af460d679748e4cd4a",
-    "outputs/50d_two_stores/50d_report_numbers.csv": "bbaf67406d8e239719b8da79173e77653175b85b77dae5571c74ad99c6819f6a"
+    "outputs/50d_two_stores/50d_report_numbers.csv": "c9d9c0d9aaea3740aaf742a5b6a3eda852509449d6defce190265a48fff033b0"
    },
    "fallbacks": [],
    "inputs": {},
    "inputs_unresolved": [],
-   "seconds": 2823.4,
-   "started": "2026-12-10T10:50:06",
-   "version": "1.3.0"
+   "seconds": 2375.7,
+   "started": "2026-12-11T09:28:06",
+   "version": "1.4.0"
   },
   "50e_drier_epochs.py": {
    "emitted": {

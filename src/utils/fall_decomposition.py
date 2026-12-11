@@ -27,7 +27,7 @@ Hollingham (2026) — 1.0.0 — 2026-11-30 (Paper C replacement; chat '2009 fall
 """
 from __future__ import annotations
 
-__version__ = "1.10.0"  # 2026-12-10 (N16, Martin: "there's nothing there that would have changed the warren"): recharge_shift() adds fall_recharge_{post,late}_implied_interception[_lo/_hi/_uncontrolled], the interception implied by the loss on FOREST_INTERCEPTION. Additive. Was "1.9.0"  # 2026-12-05 (J-42, card review-2026-12-05-paperC-four-edits: "Key Edit 2's numbers"): source_fit adds fall_src_edge_band_* (the drained excess by signed distance from the plantation edge) and fall_src_well_* for the wells Paper C names. Additive. Was "1.8.0"  # 2026-12-03 (Martin: "Approve the test"): recharge_within_cluster() - the recharge shift within the Western Dune cluster, C3f against C3o, by RECHARGE_WITHIN_* (keys fall_recharge_within_*). Was "1.7.0"  # 2026-12-01 (Martin: "They need to be averaged"): recharge_shift() adds each group's geometric mean ratio and forest/open with 95% bootstrap intervals over wells (keys fall_recharge_*_gmean_*, *_forest_over_open*). Was "1.6.0"  # 2026-11-30 (Martin: "Could it be increased interception"; "make it a pipeline test"): recharge_shift() - beta_1 before and after the fall per well, forest against open, by the RECHARGE_* rule (25_33, 25_34; keys fall_recharge_*). Was "1.5.0"  # 2026-11-30 (Martin: "use ceh11. I think we can test if it's coast affected"; "we aren't fitting a theis curve to the coastal draw down ... if we find the source of this drawdown"): reference_check() - each inland reference against the others per coastline epoch (25_30, keys fall_ref_*); source_fit() - the 2009 drawdown as a diffusive arrival from the shore, the plantation edge, the 1998 fellings or a free point, against one drop everywhere at once (25_31/25_32, keys fall_src_*). Was "1.4.0"  # 2026-11-30 (Martin: "shorten the comparison window to only where all wells have water in them during the summer"): window_sensitivity() - the fall on FALL_SENSITIVITY_WINDOWS and on the derived all-wet windows, both measures (25_29; keys fall_win_*), and the dry-summer counts per year (fall_dry_summer_wells_*). Was "1.3.0"  # 2026-11-30 (Martin: "I think we need to present both, which is more honest"): the fall on the mean spring level (fall_*) AND on the summer minimum (fall_smin_*), each on its own complete wells; the excess, timing and shore tests are unchanged. Was "1.2.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall and its simulation are on the mean spring level, observed springs 3-of-3, the free run read on the same years. Was "1.1.0"  # 2026-11-30: local_shore() - the early excess against the behaviour of the nearest shore (Script 40 normals). Was "1.0.0"
+__version__ = "1.11.0"  # 2026-12-10 (N31, Martin: "Fix labels, keep ids"): SOURCE_LABEL; the fall_src_* notes name the felling_1998 blocks "1993 fellings" (and forest_edge "plantation edge"). Notes only; ids, keys and values unchanged. Was "1.10.0"  # 2026-12-10 (N16, Martin: "there's nothing there that would have changed the warren"): recharge_shift() adds fall_recharge_{post,late}_implied_interception[_lo/_hi/_uncontrolled], the interception implied by the loss on FOREST_INTERCEPTION. Additive. Was "1.9.0"  # 2026-12-05 (J-42, card review-2026-12-05-paperC-four-edits: "Key Edit 2's numbers"): source_fit adds fall_src_edge_band_* (the drained excess by signed distance from the plantation edge) and fall_src_well_* for the wells Paper C names. Additive. Was "1.8.0"  # 2026-12-03 (Martin: "Approve the test"): recharge_within_cluster() - the recharge shift within the Western Dune cluster, C3f against C3o, by RECHARGE_WITHIN_* (keys fall_recharge_within_*). Was "1.7.0"  # 2026-12-01 (Martin: "They need to be averaged"): recharge_shift() adds each group's geometric mean ratio and forest/open with 95% bootstrap intervals over wells (keys fall_recharge_*_gmean_*, *_forest_over_open*). Was "1.6.0"  # 2026-11-30 (Martin: "Could it be increased interception"; "make it a pipeline test"): recharge_shift() - beta_1 before and after the fall per well, forest against open, by the RECHARGE_* rule (25_33, 25_34; keys fall_recharge_*). Was "1.5.0"  # 2026-11-30 (Martin: "use ceh11. I think we can test if it's coast affected"; "we aren't fitting a theis curve to the coastal draw down ... if we find the source of this drawdown"): reference_check() - each inland reference against the others per coastline epoch (25_30, keys fall_ref_*); source_fit() - the 2009 drawdown as a diffusive arrival from the shore, the plantation edge, the 1998 fellings or a free point, against one drop everywhere at once (25_31/25_32, keys fall_src_*). Was "1.4.0"  # 2026-11-30 (Martin: "shorten the comparison window to only where all wells have water in them during the summer"): window_sensitivity() - the fall on FALL_SENSITIVITY_WINDOWS and on the derived all-wet windows, both measures (25_29; keys fall_win_*), and the dry-summer counts per year (fall_dry_summer_wells_*). Was "1.3.0"  # 2026-11-30 (Martin: "I think we need to present both, which is more honest"): the fall on the mean spring level (fall_*) AND on the summer minimum (fall_smin_*), each on its own complete wells; the excess, timing and shore tests are unchanged. Was "1.2.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall and its simulation are on the mean spring level, observed springs 3-of-3, the free run read on the same years. Was "1.1.0"  # 2026-11-30: local_shore() - the early excess against the behaviour of the nearest shore (Script 40 normals). Was "1.0.0"
 
 import numpy as np
 import pandas as pd
@@ -35,6 +35,11 @@ import statsmodels.api as sm
 from scipy.stats import spearmanr
 
 from utils import paths
+
+# 1.11.0 (N31, Martin 2026-12-10: "Fix labels, keep ids"): the blocks behind the ids felling_1998_* were clearfelled
+# in 1993 (data/canopy_history.csv); 1998 is the replant year. Ids, keys and file names keep 'felling_1998' so that
+# bound document fields hold; every label a reader sees says what the blocks are.
+SOURCE_LABEL = {"shore": "shore", "forest_edge": "plantation edge", "felling_1998": "1993 fellings", "point": "free point"}
 from utils.model_utils import fit_ssm, dry_bounds
 from utils.config import (FOREST_INTERCEPTION, DRAINAGE_DATUM, HEADLINE_LAG, LCSC_DATA_LIMIT, RECORD_FIT_START, SSM_MIN_OBS,
                           TWO_STORE_EARLY_YEARS, E8E_LATER_YEARS,
@@ -590,7 +595,8 @@ def reference_check(R: pd.DataFrame, refs, dist: pd.DataFrame) -> tuple[list[dic
 # ── 1.5.0: where the 2009 drawdown came from (Martin: "we aren't fitting a theis curve to the coastal draw down ...
 #    if we find the source of this drawdown, where it's coming from") ─────────────────────────────────────────────
 def _geom_distances(dist: pd.DataFrame, wells) -> pd.DataFrame:
-    """Distance (m) from each well to the plantation boundary and to the nearest 1998 felling."""
+    """Distance (m) from each well to the plantation boundary and to the nearest of the 1993 fellings
+    (data/geo/felling_1998_*: the ids keep the old name; N31)."""
     import json
     from shapely.geometry import shape, Point
     from shapely.ops import unary_union
@@ -711,17 +717,18 @@ def source_fit(T: pd.DataFrame, R: pd.DataFrame, dist: pd.DataFrame) -> tuple[li
     sup = M[M["supported"]].sort_values("bic")
     best = sup.iloc[0] if len(sup) else M.iloc[0]
     rows = []
+    _L = lambda k: SOURCE_LABEL.get(k, k.replace("_", " "))
     def add(key, v, unit, note):
         rows.append({"Parameter": f"fall_src_{key}", "Well": "", "Era": "", "Value": float(v), "Unit": unit,
                      "Note": f"25_31 ({__version__}): {note}."})
     for r in M.itertuples():
         tag = r.source if r.model == "line" else r.model
-        add(f"{tag}_dbic", r.dbic_vs_null, "BIC", f"{r.model} {r.source}: BIC less the null's (negative = better)")
-        add(f"{tag}_t0", r.t0, "yr", f"{r.model} {r.source}: arrival at the source (decimal year)")
-        add(f"{tag}_w_yr", r.w_yr, "yr", f"{r.model} {r.source}: width of the drop")
+        add(f"{tag}_dbic", r.dbic_vs_null, "BIC", f"{r.model} {_L(r.source)}: BIC less the null's (negative = better)")
+        add(f"{tag}_t0", r.t0, "yr", f"{r.model} {_L(r.source)}: arrival at the source (decimal year)")
+        add(f"{tag}_w_yr", r.w_yr, "yr", f"{r.model} {_L(r.source)}: width of the drop")
         if r.model != "null":
-            add(f"{tag}_D_km2_yr", r.D_km2_yr, "km2/yr", f"{r.model} {r.source}: diffusivity of the arrival")
-            add(f"{tag}_delay_1km_yr", 1.0 / (4 * r.D_km2_yr), "yr", f"{r.model} {r.source}: arrival delay 1 km from the source")
+            add(f"{tag}_D_km2_yr", r.D_km2_yr, "km2/yr", f"{r.model} {_L(r.source)}: diffusivity of the arrival")
+            add(f"{tag}_delay_1km_yr", 1.0 / (4 * r.D_km2_yr), "yr", f"{r.model} {_L(r.source)}: arrival delay 1 km from the source")
     add("point_E", bp["E"], "m", "best free point source, easting (OSGB36)")
     add("point_N", bp["N"], "m", "best free point source, northing (OSGB36)")
     add("point_dist_forest_edge_m", fb.boundary.distance(Point(bp["E"], bp["N"])), "m", "best point's distance from the plantation boundary")
@@ -734,7 +741,7 @@ def source_fit(T: pd.DataFrame, R: pd.DataFrame, dist: pd.DataFrame) -> tuple[li
     add("null_rho_amp_shore_p", rho_a[1], "p", "its p-value")
     for c in ("dist_forest_edge_m", "dist_felling_1998_m"):
         r_ = spearmanr(W[c], W["A_null_m"])
-        add(f"null_rho_amp_{c[5:-2]}", r_[0], "rho", f"Spearman, the drained excess against {c}")
+        add(f"null_rho_amp_{c[5:-2]}", r_[0], "rho", f"Spearman, the drained excess against distance from the {_L(c[5:-2])}")
         add(f"null_rho_amp_{c[5:-2]}_p", r_[1], "p", "its p-value")
     def _partial(y, x, z):
         d = pd.DataFrame({"y": y, "x": x, "z": z}).dropna().rank()
@@ -746,7 +753,7 @@ def source_fit(T: pd.DataFrame, R: pd.DataFrame, dist: pd.DataFrame) -> tuple[li
         for b in cand:
             if a != b:
                 add(f"null_prho_amp_{a}_given_{b}", _partial(W["A_null_m"], cand[a], cand[b]), "rho",
-                    f"partial Spearman, the drained excess against distance from the {a.replace('_', ' ')}, the {b.replace('_', ' ')} held fixed")
+                    f"partial Spearman, the drained excess against distance from the {_L(a)}, the {_L(b)} held fixed")
     # 1.9.0 (J-42; Martin, card review-2026-12-05-paperC-four-edits: "Key Edit 2's numbers"): the drained excess by
     # SIGNED distance from the plantation edge. Method (config, fixed before the run): every well inside the
     # plantation as one group; open-dune wells in SOURCE_EDGE_BANDS_OPEN_M bands; median and count per group. A

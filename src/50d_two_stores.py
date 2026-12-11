@@ -8,7 +8,7 @@ utils/reclen_common.py.
 """
 from __future__ import annotations
 
-__version__ = "1.3.0"  # 2026-11-27 (D-349 (1)): reads the levels with reclen_common.load_inputs(record_window=False) - E8's subject is the 2006-08 excess and the 2007 flood winter (D-347 (5)), so the 1.1.0 cut at RECORD_FIT_START does not apply; no fit_ssm call here; outputs unchanged. Was "1.2.0"  # 2026-11-27 (D-348): the E8d note names the groups C2, C3o, C4, C3f; centroids are Script 03's cluster-level series, no code change. Was "1.1.0"  # Hollingham (2026) - 2026-11-25 (Martin: "the forest was cleared after May 2012 - the forest is
+__version__ = "1.4.0"  # 2026-12-10 (N31, Martin: "Fix labels, keep ids"): the e8e notes and the 50_23 axis name the felling_1998 blocks "the 1993 fellings". Text only. Was "1.3.0"  # 2026-11-27 (D-349 (1)): reads the levels with reclen_common.load_inputs(record_window=False) - E8's subject is the 2006-08 excess and the 2007 flood winter (D-347 (5)), so the 1.1.0 cut at RECORD_FIT_START does not apply; no fit_ssm call here; outputs unchanged. Was "1.2.0"  # 2026-11-27 (D-348): the E8d note names the groups C2, C3o, C4, C3f; centroids are Script 03's cluster-level series, no code change. Was "1.1.0"  # Hollingham (2026) - 2026-11-25 (Martin: "the forest was cleared after May 2012 - the forest is
 #   there in the aerial photo but missing in March 2017; I have no photos in between"). E8f's step date is now
 #   ESTIMATED over config.E8F_STEP_WINDOW = 2012-06..2017-03 (was 2014-10..2015-04, which assumed the date). Labels say
 #   "the shore clearance (2012-17)"; the site-wide verdict is "site-wide shift" (code 0 unchanged). The file name
@@ -1165,11 +1165,11 @@ def e8e_report(rr, verdict, ie) -> None:
     rr.add("e8e_verdict", E8E_VERDICT[verdict], unit="code",
            note=f"{verdict} (2 supported, 1 place only, 0 not supported; E8e, D-235)")
     rr.add("e8e_n_wells", ie["n"], unit="count", note=f"wells with at least {E8E_MIN_EARLY_MONTHS} readings in 2006-08 and a single-store fit")
-    rr.add("e8e_rho_felling", ie["rho_felling"], unit="rho", note="Spearman rho, 2006-08 excess against distance to the nearest 1998 felling")
+    rr.add("e8e_rho_felling", ie["rho_felling"], unit="rho", note="Spearman rho, 2006-08 excess against distance to the nearest of the 1993 fellings")
     rr.add("e8e_p_felling", ie["p_felling"], unit="p", note="its p-value")
     rr.add("e8e_rho_coast", ie["rho_coast"], unit="rho", note="Spearman rho, 2006-08 excess against distance to the coast")
     rr.add("e8e_p_coast", ie["p_coast"], unit="p", note="its p-value")
-    rr.add("e8e_median_near_m", ie["median_near_m"], unit="m", note=f"median 2006-08 excess, wells within {E8E_NEAR_M:.0f} m of a 1998 felling (n {ie['n_near']})")
+    rr.add("e8e_median_near_m", ie["median_near_m"], unit="m", note=f"median 2006-08 excess, wells within {E8E_NEAR_M:.0f} m of one of the 1993 fellings (n {ie['n_near']})")
     rr.add("e8e_median_rest_m", ie["median_rest_m"], unit="m", note=f"median 2006-08 excess, the other wells (n {ie['n_rest']})")
     rr.add("e8e_mw_p", ie["mw_p"], unit="p", note="Mann-Whitney, near greater than the rest (reported, not the rule)")
     rr.add("e8e_median_far_open_m", ie["median_far_open_m"], unit="m",
@@ -1197,7 +1197,7 @@ def plot_felling(tab, timing, ie) -> None:
     gs = fig.add_gridspec(2, 2)
     t = tab[tab["excess_m"].notna()]
     k = normalize_well_name(E8E_CHECK_WELL)
-    for j, (col, lab, rho, p) in enumerate((("dist_1998_felling_m", "distance to the nearest 1998 felling (m)", ie["rho_felling"], ie["p_felling"]),
+    for j, (col, lab, rho, p) in enumerate((("dist_1998_felling_m", "distance to the nearest 1993 felling (m)", ie["rho_felling"], ie["p_felling"]),
                                             ("dist_coast_m", "distance to the coast (m)", ie["rho_coast"], ie["p_coast"]))):
         ax = fig.add_subplot(gs[0, j])
         for forest, mk, c in ((False, "o", "#b8860b"), (True, "^", "#1b7837")):

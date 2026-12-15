@@ -4202,3 +4202,4 @@ era_split_free_global_impact_early_step_x0p001_dp3_plus,outputs/10_clearfell_bac
 era_split_free_global_impact_late_step_x0p001_dp3_plus,outputs/10_clearfell_baci/10a_13_era_split.csv,WMC3-Forest5 / free_global / 2021-01..2026-02 · step_mm,0.001,,3,1,−,,born a field in Hollingham_2026_Paper2_amended,,
 reclen_ccw_bias_m_B_median_L48_start_dp2,outputs/50a_record_length/50a_report_numbers.csv,reclen_ccw_bias_m_B_median_L48_start,1,,2,,−,,born a field in PaperM,,
 reclen_ccw_bias_m_B_median_L36_end_dp2,outputs/50a_record_length/50a_report_numbers.csv,reclen_ccw_bias_m_B_median_L36_end,1,,2,,−,,born a field in PaperM,,
+REPLANT_2002_YEAR_dp0,src/utils/document_register.py,REPLANT_2002_YEAR,1,,0,,−,,the 1993-felled blocks replanted in 2002 (NRW FRP Map 2 2024; N12b),,

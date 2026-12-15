@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T11:22:05",
+ "generated": "2026-12-15T11:42:16",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -1487,8 +1487,8 @@
     "outputs/07_spatial_coefficients/07_coeff_maps_data.csv": "775b08ef225dd88ce96da187353e255eb53117d7ab4196c490a927e41594ef73"
    },
    "inputs_unresolved": [],
-   "seconds": 1.4,
-   "started": "2026-12-10T09:11:23",
+   "seconds": 1.3,
+   "started": "2026-12-15T11:42:15",
    "version": "2.17.0"
   },
   "43_ranwell_sites.py": {
@@ -1537,7 +1537,7 @@
     "outputs/44_ranwell_hindcast/44_09_slack_floor_datum.csv": "5c29665518633566cdce1cb11a441b0362ba6d27baa5518432cc4e05fd42e07a",
     "outputs/44_ranwell_hindcast/44_09_slack_floor_datum.png": "3b960c8598fbd4f0d0c74d679c58f432bd4daa64d1f3d4e0d0c6676b27323b0b",
     "outputs/44_ranwell_hindcast/44_10_forest_floor_excess.csv": "7730e3aa90df791664120990e3c904c705beb9726df5782839732b53c804bd81",
-    "outputs/44_ranwell_hindcast/44_10_forest_floor_excess.png": "4174a2ed3c406a53aaecaf376193197b929196a2c2eaa9e6d526b82af59467fa",
+    "outputs/44_ranwell_hindcast/44_10_forest_floor_excess.png": "3f13366a129610de1ad2272e6babc12f05eaf346054ce4895f793ab44747c5f0",
     "outputs/44_ranwell_hindcast/44_report_numbers.csv": "75cf62927ecf397daa2e0938903d474207b37284452a9881576e80a347eaf1a4"
    },
    "fallbacks": [],
@@ -1570,9 +1570,9 @@
     "outputs/43_ranwell/43_07_modern_well_basins.csv": "d4938d352e042a18d2a05ca3f3fe519f06fde5fe8b13b262e953493a489dfa92"
    },
    "inputs_unresolved": [],
-   "seconds": 22.0,
-   "started": "2026-12-15T11:21:43",
-   "version": "1.19.0"
+   "seconds": 16.1,
+   "started": "2026-12-15T11:37:45",
+   "version": "1.20.0"
   },
   "45_wet_area_model.py": {
    "emitted": {

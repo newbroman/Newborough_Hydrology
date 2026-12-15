@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_C/PaperC_v1_10.odt — do not edit. source-sha256=85bd65d24d2db40a pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_C/PaperC_v1_11.odt — do not edit. source-sha256=820f26d70102c367 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 A wet period drained and a canopy closed: what lowered a coastal dune water table in 2009--10
@@ -39,7 +39,7 @@ Models fitted to observation-well records are an established way of separating c
 
 # []{#anchor}2. Study site
 
-Newborough Warren is a coastal sand body on the south-west coast of Anglesey, bounded by the Menai Strait to the south-east and Caernarfon Bay to the west. A mature Corsican pine plantation runs parallel to the coast along the ridge and reaches the shore; the open dune to the east holds the dune slacks and the lake Llyn Rhos-Ddu. Three compartments in the north of the plantation were felled in 1993 and replanted in 1998, and a further compartment was felled in December 2017. The groundwater body is unconfined dune sand over glacial till and bedrock, with a bedrock ridge rising above 20 m in the north. The site is a National Nature Reserve and part of a Special Area of Conservation; Ranwell (1959) described its slacks and their seasonal water table.
+Newborough Warren is a coastal sand body on the south-west coast of Anglesey, bounded by the Menai Strait to the south-east and Caernarfon Bay to the west. A mature Corsican pine plantation runs parallel to the coast along the ridge and reaches the shore; the open dune to the east holds the dune slacks and the lake Llyn Rhos-Ddu. Three compartments in the north of the plantation were felled in 1993 and replanted in 2002 (Natural Resources Wales, 2024), and a further compartment was felled in December 2017. The groundwater body is unconfined dune sand over glacial till and bedrock, with a bedrock ridge rising above 20 m in the north. The site is a National Nature Reserve and part of a Special Area of Conservation; Ranwell (1959) described its slacks and their seasonal water table.
 
 The Caernarfon Bay shoreline is the only eroding boundary considered. Retreat along it is not uniform: Pye and Blott (2024) record progradation in the north and chronic retreat at the southern frontage. Figure 1 shows the wells, the plantation, the fellings and the shorelines of 2006--2026.
 
@@ -219,6 +219,8 @@ Hollingham, M. (2026a) Dune-aquifer architecture from manual dipwell records: cl
 Hollingham, M. (2026b) Hydrological response of a coastal dune aquifer to plantation clearfell and dune scraping: a BACI analysis of a 21-year manual record. *In preparation.*
 
 Hollingham, M. (2026c) One model for a dune water table: what a monthly linear-reservoir model fitted to dipwell levels can forecast, and how far to trust it. *In preparation.*
+
+Natural Resources Wales (2024) *Newborough Forest Resource Plan, Map 2: Forest Management and Felling Strategy* (1:10,000). Bangor: Natural Resources Wales.
 
 Obergfell, C., Bakker, M. and Maas, K. (2019) Identification and explanation of a change in the groundwater regime using time series analysis. *Groundwater* 57(6), 886--894. doi:10.1111/gwat.12891
 

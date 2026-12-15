@@ -9,7 +9,7 @@ One constant per number: NAME = value  # where it is documented. No pipeline scr
 here re-runs nothing. Entries are added from the reading pass's `register` decisions
 (working/updates/numbers_2026-11-29/*/DECISIONS_*.csv), checked before they land.
 """
-__version__ = "1.1.0"  # 2026-11-29: filled from the reading pass, wave 1 (Martin: "carry on with the register"); synonyms merged (ALIASES in working/updates/numbers_2026-11-29/register_aliases.csv); held: the first planting year (1947/1948), the dune-system area, four dated frames.
+__version__ = "1.2.0"  # 2026-12-15 (N12b): REPLANT_2002_YEAR from NRW FRP Map 2. Additive. Was "1.1.0"  # 2026-11-29: filled from the reading pass, wave 1 (Martin: "carry on with the register"); synonyms merged (ALIASES in working/updates/numbers_2026-11-29/register_aliases.csv); held: the first planting year (1947/1948), the dune-system area, four dated frames.
 
 BOREHOLE_SAT_THICKNESS_MAX_M = 12.8  # saturated thickness at the four site boreholes, the largest lower bound ("more than 12.8 m"): Supplementary Material Table S2.1
 BOREHOLE_SAT_THICKNESS_MIN_M = 3.65  # saturated thickness at the four site boreholes, minimum: Supplementary Material Table S2.1 (site borehole logs)
@@ -23,6 +23,7 @@ DROUGHT_2006_2012_FIRST_YEAR = 2006  # the 2006–2012 drought of the record (th
 DROUGHT_SUMMER_2018_YEAR = 2018  # the severe 2018 summer drought: a dated event of the record (Section 4.1; Petalophyllum survey cited in the sentence)
 ENVELOPE_EXCLUDED_WET_YEAR = 2006  # config.py comment on ENVELOPE_WET_YEARS ("2006 excluded")
 FELLING_1998_YEAR = 1998  # the 1998 felling/replant block north of the clearfell: data/geo/felling_1998_*.kml (config E8E_CANOPY_REGION "felling_1998_1"); 01_locations in_1998_replant / dist_1998_replant_m
+REPLANT_2002_YEAR = 2002  # the 1993-felled blocks north of the clearfell (data/geo/felling_1998_1/2/3) were replanted in 2002: NRW Newborough Forest Resource Plan Map 2 (2024), sub-compartments b CP 2002, e CP 2002, d SP 2002 (Martin 2026-12-15, N12b: "Follow the map for all three blocks"); CEH16 and NW10 keep FELLING_1998_YEAR
 FORECASTER_DOT_R = 10  # src/forecaster_template.html: const DOT_R = 10
 FORECASTER_DOT_R_SELECTED = 14  # src/forecaster_template.html: const DOT_R_SELECTED = 14
 FORECASTER_GUTTER_PX = 6  # src/forecaster_template.html: .resizer {flex:0 0 6px}

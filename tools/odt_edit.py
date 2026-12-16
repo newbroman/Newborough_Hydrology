@@ -52,7 +52,11 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.13.0"  # Hollingham (2026) — 2026-12-08 (T-174, Martin: "Approve; uncaptioned table of
+__version__ = "1.14.0"  # Hollingham (2026) — 2026-12-16 (Martin: "fix the report8 equation previews").
+#   replace_formula_previews(): an edited formula's ObjectReplacements metafile is what the PDF shows, and it
+#   is only redrawn where LibreOffice Math is installed; bring regenerated previews (and their frames' new
+#   sizes) back member by member, everything else byte for byte.
+# 1.13.0 — 2026-12-08 (T-174, Martin: "Approve; uncaptioned table of
 #   words"). insert_table() gains template_from= (style a table after one in ANOTHER document, copying exactly
 #   the automatic styles that template uses, refusing on a name that collides with a different definition) and
 #   caption=None (an uncaptioned table: no sequence field, so it is no numbered table and the table-provenance
@@ -997,6 +1001,94 @@ def replace_image(src, dst, member: str, image_path, aspect_tol: float = 0.005) 
     _journal(dst, _jb)          # 2026-11-24 (R47): the write journal
     tmp.unlink()
     print(f"  OK  {dst.name}  ({member} replaced, {w_px}x{h_px}; content.xml unchanged)")
+    return True
+
+
+def replace_formula_previews(src, dst, previews: dict, frame_sizes: dict | None = None) -> bool:
+    """Put regenerated preview metafiles under embedded formulas, writing dst (never src).
+
+    A formula object's `ObjectReplacements/Object N` is the picture LibreOffice prints and
+    exports to PDF; it is NOT redrawn from the formula unless LibreOffice Math is installed
+    and the object is re-laid out. When a formula's content.xml is edited (edit_entries) on a
+    machine without Math, the preview keeps showing the old formula (report8, 2026-12-16:
+    `D` in the PDF where the formula says `z`). Regenerate the previews in a scratch copy
+    with LibreOffice Math, then bring ONLY those members back with this.
+
+    previews: {"ObjectReplacements/Object N": bytes} - each must be an existing member, a
+    StarView metafile (VCLMTF), and referenced by exactly one frame's draw:image beside a
+    draw:object "./Object N". frame_sizes: optional {member: (svg_width, svg_height)} taken
+    from the regenerated copy, applied to that frame only - a re-laid-out formula can be
+    wider, and an unchanged frame would squash it. Nothing else in content.xml may change,
+    and every other member is copied byte for byte.
+    """
+    src, dst = pathlib.Path(src), pathlib.Path(dst)
+    frame_sizes = frame_sizes or {}
+    if src.resolve() == dst.resolve():
+        print("  ABORT: dst is src - write a new version"); return False
+    if set(frame_sizes) - set(previews):
+        print("  ABORT: frame_sizes names a member that previews does not"); return False
+    zin = zipfile.ZipFile(src)
+    names = zin.namelist()
+    if names[0] != "mimetype":
+        print(f"  ABORT {src.name}: mimetype is not the first archive entry"); zin.close(); return False
+    xml0 = zin.read("content.xml").decode("utf-8")
+    xml = xml0
+    for member, blob in previews.items():
+        m = re.fullmatch(r"ObjectReplacements/Object (\d+)", member)
+        if not m:
+            print(f"  ABORT: {member} is not an ObjectReplacements/Object N member"); zin.close(); return False
+        if member not in names:
+            print(f"  ABORT: {member} is not in {src.name}"); zin.close(); return False
+        if not blob.startswith(b"VCLMTF"):
+            print(f"  ABORT: the bytes for {member} are not a StarView metafile"); zin.close(); return False
+        pat = (r'(<draw:frame\b[^>]*>)\s*<draw:object\b[^>]*xlink:href="\./Object ' + m.group(1)
+               + r'"[^>]*/>\s*<draw:image\b[^>]*xlink:href="\./' + re.escape(member) + '"')
+        hits = list(re.finditer(pat, xml))
+        if len(hits) != 1:
+            print(f"  ABORT: {member} is the preview of {len(hits)} formula frame(s), expected 1")
+            zin.close(); return False
+        if member in frame_sizes:
+            w, h = frame_sizes[member]
+            if not all(re.fullmatch(r"[\d.]+(cm|in|mm|pt)", v) for v in (w, h)):
+                print(f"  ABORT: frame size {w} x {h} is not a length"); zin.close(); return False
+            tag = hits[0].group(1)
+            new = re.sub(r'svg:height="[^"]*"', f'svg:height="{h}"',
+                         re.sub(r'svg:width="[^"]*"', f'svg:width="{w}"', tag, count=1), count=1)
+            if new.count("svg:width=") != 1 or new.count("svg:height=") != 1:
+                print(f"  ABORT: the frame of {member} has no single svg:width/svg:height"); zin.close(); return False
+            xml = xml[:hits[0].start(1)] + new + xml[hits[0].end(1):]
+    # Only svg:width/svg:height on the named frames may differ.
+    strip = lambda s: re.sub(r'svg:(width|height)="[^"]*"', "", s)
+    if strip(xml) != strip(xml0):
+        print("  ABORT: content.xml changed beyond frame sizes"); zin.close(); return False
+    if not _tier_gate(dst, tag_change=False):
+        zin.close(); return False
+    data = xml.encode("utf-8")
+    tmp = pathlib.Path(tempfile.gettempdir()) / (dst.name + ".ziptmp")
+    with zipfile.ZipFile(tmp, "w") as zout:
+        for info in zin.infolist():
+            payload = (previews[info.filename] if info.filename in previews
+                       else data if info.filename == "content.xml" else zin.read(info.filename))
+            ni = zipfile.ZipInfo(info.filename, date_time=info.date_time)
+            ni.external_attr = info.external_attr
+            ni.compress_type = info.compress_type
+            zout.writestr(ni, payload)
+    with zipfile.ZipFile(tmp) as zo:
+        ok = (zo.namelist() == names
+              and zo.getinfo("mimetype").compress_type == zipfile.ZIP_STORED
+              and zo.testzip() is None
+              and all(zo.read(k) == v for k, v in previews.items())
+              and all(zo.read(n) == zin.read(n) for n in names
+                      if n not in previews and n != "content.xml"))
+    zin.close()
+    if not ok:
+        print(f"  ABORT {src.name}: archive verification failed"); tmp.unlink(); return False
+    _jb = _md5_of(dst)
+    shutil.copyfile(tmp, dst)
+    _journal(dst, _jb)          # 2026-11-24 (R47): the write journal
+    tmp.unlink()
+    print(f"  OK  {dst.name}  ({len(previews)} formula preview(s) replaced, "
+          f"{len(frame_sizes)} frame size(s) updated)")
     return True
 
 

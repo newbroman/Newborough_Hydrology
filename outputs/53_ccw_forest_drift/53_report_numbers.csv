@@ -19,29 +19,29 @@ e14_ci_lo_model_a,,,-0.006085532214233386,m/yr,"bootstrap 95% lower; comparison_
 e14_ci_hi_model_a,,,0.08127569441059233,m/yr,"bootstrap 95% upper; comparison_window; Model A at 3.7 m, sensitivity (D-332)"
 e14_full_rho,,,-0.6611119160302902,rho,"Spearman, distance to the forest edge against residual slope; full_record; Model B at the implied datum (D-332)"
 e14_full_p,,,0.03159722222222222,p,one-sided exact permutation; full_record; Model B at the implied datum (D-332)
-e14_full_near_median_slope,,,0.04650989679856429,m/yr,model - observed; full_record; Model B at the implied datum (D-332)
-e14_full_far_median_slope,,,0.002232268387393715,m/yr,model - observed; full_record; Model B at the implied datum (D-332)
-e14_full_diff,,,0.044277628411170576,m/yr,near minus far median slope; full_record; Model B at the implied datum (D-332)
-e14_full_ci_lo,,,0.015721415933377496,m/yr,bootstrap 95% lower; full_record; Model B at the implied datum (D-332)
-e14_full_ci_hi,,,0.0714996656389968,m/yr,bootstrap 95% upper; full_record; Model B at the implied datum (D-332)
+e14_full_near_median_slope,,,0.04477615389024288,m/yr,model - observed; full_record; Model B at the implied datum (D-332)
+e14_full_far_median_slope,,,0.0014623448355394373,m/yr,model - observed; full_record; Model B at the implied datum (D-332)
+e14_full_diff,,,0.04331380905470344,m/yr,near minus far median slope; full_record; Model B at the implied datum (D-332)
+e14_full_ci_lo,,,0.013619193223115767,m/yr,bootstrap 95% lower; full_record; Model B at the implied datum (D-332)
+e14_full_ci_hi,,,0.07226958919085108,m/yr,bootstrap 95% upper; full_record; Model B at the implied datum (D-332)
 e14_full_n_wells_model_a,,,9.0,wells,"full_record; Model A at 3.7 m, sensitivity (D-332)"
 e14_full_rho_model_a,,,-0.6611119160302902,rho,"Spearman, distance to the forest edge against residual slope; full_record; Model A at 3.7 m, sensitivity (D-332)"
 e14_full_p_model_a,,,0.03159722222222222,p,"one-sided exact permutation; full_record; Model A at 3.7 m, sensitivity (D-332)"
-e14_full_near_median_slope_model_a,,,0.045801090396845524,m/yr,"model - observed; full_record; Model A at 3.7 m, sensitivity (D-332)"
-e14_full_far_median_slope_model_a,,,-0.000644906132944233,m/yr,"model - observed; full_record; Model A at 3.7 m, sensitivity (D-332)"
-e14_full_diff_model_a,,,0.04644599652978976,m/yr,"near minus far median slope; full_record; Model A at 3.7 m, sensitivity (D-332)"
-e14_full_ci_lo_model_a,,,-0.0009238355187290576,m/yr,"bootstrap 95% lower; full_record; Model A at 3.7 m, sensitivity (D-332)"
-e14_full_ci_hi_model_a,,,0.07818252641179374,m/yr,"bootstrap 95% upper; full_record; Model A at 3.7 m, sensitivity (D-332)"
+e14_full_near_median_slope_model_a,,,0.046328427885425745,m/yr,"model - observed; full_record; Model A at 3.7 m, sensitivity (D-332)"
+e14_full_far_median_slope_model_a,,,-0.0013470033005475658,m/yr,"model - observed; full_record; Model A at 3.7 m, sensitivity (D-332)"
+e14_full_diff_model_a,,,0.04767543118597331,m/yr,"near minus far median slope; full_record; Model A at 3.7 m, sensitivity (D-332)"
+e14_full_ci_lo_model_a,,,6.74749583510284e-05,m/yr,"bootstrap 95% lower; full_record; Model A at 3.7 m, sensitivity (D-332)"
+e14_full_ci_hi_model_a,,,0.07876711559459286,m/yr,"bootstrap 95% upper; full_record; Model A at 3.7 m, sensitivity (D-332)"
 e14_n_wells_model_b_excluded_datum,,,0.0,wells,comparison_window: CCW wells left out because Model B's implied datum is not below ground (D-332)
 e14_full_n_wells_model_b_excluded_datum,,,0.0,wells,full_record: CCW wells left out because Model B's implied datum is not below ground (D-332)
 e14_loo_ci_clear_n,,,9.0,count,of 9 single-well drops
 e14_test3,,,pass,text,"E14, spec NRG_spec_E14_ccw_forest_side_drift_2026-10-25"
 e14_test4,,,pass,text,"E14, spec NRG_spec_E14_ccw_forest_side_drift_2026-10-25"
-e14_test4_model_a,,,fail,text,"tests 1 and 2 on the full record, Model A at 3.7 m, sensitivity (D-332); E14, spec NRG_spec_E14_ccw_forest_side_drift_2026-10-25"
+e14_test4_model_a,,,pass,text,"tests 1 and 2 on the full record, Model A at 3.7 m, sensitivity (D-332); E14, spec NRG_spec_E14_ccw_forest_side_drift_2026-10-25"
 e14_verdict,,,supported,text,"the rule fixed before the run; E14, spec NRG_spec_E14_ccw_forest_side_drift_2026-10-25"
 e14_check_vs39_max_abs_diff,,,1.9984014443252818e-15,m,headline basis (Model B) against 39_02 predicted_b_m_bg
 e14_step_start,,,1992-08,text,"relaxing step on near minus far; reported, never judged"
 e14_step_lo,,,1989-08,text,"95% profile interval, lower"
-e14_step_hi,,,1993-11,text,"95% profile interval, upper"
-e14_step_size,,,0.2232551682644139,m,full size of the relaxing step
+e14_step_hi,,,1993-09,text,"95% profile interval, upper"
+e14_step_size,,,0.22223455086306393,m,full size of the relaxing step
 e14_step_tau,,,1.0,months,e-fold time

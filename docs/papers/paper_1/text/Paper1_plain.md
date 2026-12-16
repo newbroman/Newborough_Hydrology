@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_plain_v1_11.odt — do not edit. source-sha256=9de1cb39256de741 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_plain_v1_11.odt — do not edit. source-sha256=9af59d833ae38e97 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Reading the water table: a plain-language guide to the dune-aquifer paper
@@ -111,11 +111,11 @@ At individual wells the leftover (the **water-balance residual**) is small. Its 
 
 ## []{#anchor-1}Drainage or evaporation?
 
-The fitted-floor model puts drainage at 38% of the water lost at the Lake Edge, 45% in the Dune, 56% in the Western Residual and 61% in the Coastal Forest. In the Main Forest the record is too short to pin it down. The split cannot be read from water levels alone. A separate water budget, which uses how much water the sand appears to release as the water table falls, gives about 31% at a typical well. What the record does show is that, in the open dune, drainage must take at least the surplus of rain over evaporative demand, about 237 mm a year.
+The fitted-floor model puts drainage at 40% of the water lost at the Lake Edge, 45% in the Dune, 56% in the Western Residual and 61% in the Coastal Forest. In the Main Forest the record is too short to pin it down. The split cannot be read from water levels alone. A separate water budget, which uses how much water the sand appears to release as the water table falls, gives about 31% at a typical well. What the record does show is that, in the open dune, drainage must take at least the surplus of rain over evaporative demand, about 237 mm a year.
 
 ## []{#anchor-1}How quickly does it recover?
 
-How quickly the water table settles back after a wet or dry spell is its **mean-reversion time**: the time a departure takes to shrink to about a third of its size. The model (the fitted-floor model of the sister paper) gives 2.0 months for the Lake Edge group, 4.4 for the Dune and 9.4 for the Western Residual; in the Main Forest it cannot say.
+How quickly the water table settles back after a wet or dry spell is its **mean-reversion time**: the time a departure takes to shrink to about a third of its size. The model (the fitted-floor model of the sister paper) gives 2.0 months for the Lake Edge group, 4.2 for the Dune and 9.4 for the Western Residual; in the Main Forest it cannot say.
 
 The sister paper (Hollingham, 2026c) shows that the readings give the same times with no model at all, so the drainage coefficient measures how fast the water table recovers, not drainage to a real floor.
 

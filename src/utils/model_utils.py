@@ -76,7 +76,7 @@ def _from(obj, t0):
 from utils.buckets import month_bucket                            # noqa: F401,E402
 
 
-__version__ = "1.18.0"  # 2026-12-10 (Martin 2026-12-10, audit A9b: "do both - model-free panel and lower bounds"): model_free_efold(), the model-free mean-reversion time (lag-1 autocorrelation of the calendar-month anomaly from RECORD_FIT_START; Delworth and Manabe 1988), moved here from Script 48 so Script 18's Figure 14 panel (a) and Script 48 compute it once; and efold_from_beta3(). Values unchanged. Was "1.17.0"  # 2026-11-28 (Martin: the canopy return divides by (1 - F): a beta_1 fitted under canopy on gross rain is the open-ground beta_1 times (1 - F), so a change of interception from I0 to Is moves recharge by beta_1 P sP (I0 - Is)/(1 - I0)). Was "1.16.0"  # 2026-11-27 (D-349 (1)): no default window - every fit_ssm / fit_ssm_censored / fit_ssm_intercept call states start=; start=None is passed on every inner path (the censored fit's OLS calls, the Model B bound refit); extra regressors are cut with the series. Was "1.15.0"  # Hollingham (2026) — 2026-11-26 (D-347: one record window). fit_ssm and fit_ssm_censored
+__version__ = "1.19.0"  # 2026-12-15 (D-374; Martin: "drop inferred dry months"): CENSORED_STATES is dry_recorded only. A dry_inferred month (a blank July-October month with no comment, assumed dry) is dropped from the fits, not censored: on the nearest neighbour's level 87 of the 98 sat above the dry bound (scratch study, working/updates/dry_sensitivity_2026-12-15). Recorded dry months stay censored (D-281). Was "1.18.0"  # 2026-12-10 (Martin 2026-12-10, audit A9b: "do both - model-free panel and lower bounds"): model_free_efold(), the model-free mean-reversion time (lag-1 autocorrelation of the calendar-month anomaly from RECORD_FIT_START; Delworth and Manabe 1988), moved here from Script 48 so Script 18's Figure 14 panel (a) and Script 48 compute it once; and efold_from_beta3(). Values unchanged. Was "1.17.0"  # 2026-11-28 (Martin: the canopy return divides by (1 - F): a beta_1 fitted under canopy on gross rain is the open-ground beta_1 times (1 - F), so a change of interception from I0 to Is moves recharge by beta_1 P sP (I0 - Is)/(1 - I0)). Was "1.16.0"  # 2026-11-27 (D-349 (1)): no default window - every fit_ssm / fit_ssm_censored / fit_ssm_intercept call states start=; start=None is passed on every inner path (the censored fit's OLS calls, the Model B bound refit); extra regressors are cut with the series. Was "1.15.0"  # Hollingham (2026) — 2026-11-26 (D-347: one record window). fit_ssm and fit_ssm_censored
 #   start at config.RECORD_FIT_START (January 2010) unless told otherwise: `start=None` fits the whole series, for the
 #   analyses whose subject is 2005-09 (D-347 (5): the coastal step tests), and any ISO date fits from there. A window
 #   (`window=`, months ending at the last reading) inside the record is unchanged; a pre-built frame is cut the same way.
@@ -673,7 +673,8 @@ def _psf(z):
     """Two-sided normal p-value for a z statistic."""
     return float(2.0 * np.exp(_log_ndtr(-abs(z))))
 
-CENSORED_STATES = ("dry_recorded", "dry_inferred")
+CENSORED_STATES = ("dry_recorded",)   # 1.19.0 (D-374): an inferred-dry month (a blank Jul-Oct month, no comment) is not a
+                                       # reading; it is dropped, not censored. 87 of 98 sat above the bound on a neighbour's level.
 CENSORED_GHK_DRAWS = 2048          # Sobol points (a power of two) for the GHK orthant
 CENSORED_GHK_SEED = 20261027       # fixed: the fit must be reproducible run to run
 _GHK_CACHE: dict = {}

@@ -12,72 +12,72 @@ under each UKCP18 scenario's perturbed climatology.
 Per-cluster results:
 ------------------------------------------------------------
 Cluster 1 (C1 (Lake Edge))  2050s:
-  Model B β₁ = 3.7765   β₂ = 3.1802   β₃ = 0.3654   identified: True
-  Sustained spring shift:       +0.024 m
+  Model B β₁ = 3.7912   β₂ = 3.0894   β₃ = 0.3597   identified: True
+  Sustained spring shift:       +0.025 m
   Observed window MSL5 mean:    -0.176 m
-  Perturbed window MSL5 mean:   -0.152 m
+  Perturbed window MSL5 mean:   -0.151 m
   Mean shift:                   +0.025 m  (over 15 common window-ends)
 
 Cluster 1 (C1 (Lake Edge))  2080s:
-  Model B β₁ = 3.7765   β₂ = 3.1802   β₃ = 0.3654   identified: True
-  Sustained spring shift:       +0.052 m
+  Model B β₁ = 3.7912   β₂ = 3.0894   β₃ = 0.3597   identified: True
+  Sustained spring shift:       +0.053 m
   Observed window MSL5 mean:    -0.176 m
-  Perturbed window MSL5 mean:   -0.123 m
-  Mean shift:                   +0.053 m  (over 15 common window-ends)
+  Perturbed window MSL5 mean:   -0.122 m
+  Mean shift:                   +0.054 m  (over 15 common window-ends)
 
 Cluster 2 (C2 (Dune))  2050s:
-  Model B β₁ = 3.5308   β₂ = 2.6012   β₃ = 0.1759   identified: True
-  Sustained spring shift:       -0.032 m
+  Model B β₁ = 3.5458   β₂ = 2.5725   β₃ = 0.1773   identified: True
+  Sustained spring shift:       -0.030 m
   Observed window MSL5 mean:    -0.270 m
-  Perturbed window MSL5 mean:   -0.302 m
-  Mean shift:                   -0.033 m  (over 16 common window-ends)
+  Perturbed window MSL5 mean:   -0.300 m
+  Mean shift:                   -0.030 m  (over 16 common window-ends)
 
 Cluster 2 (C2 (Dune))  2080s:
-  Model B β₁ = 3.5308   β₂ = 2.6012   β₃ = 0.1759   identified: True
-  Sustained spring shift:       -0.047 m
+  Model B β₁ = 3.5458   β₂ = 2.5725   β₃ = 0.1773   identified: True
+  Sustained spring shift:       -0.043 m
   Observed window MSL5 mean:    -0.270 m
-  Perturbed window MSL5 mean:   -0.318 m
-  Mean shift:                   -0.048 m  (over 16 common window-ends)
+  Perturbed window MSL5 mean:   -0.314 m
+  Mean shift:                   -0.044 m  (over 16 common window-ends)
 
 Cluster 3 (C3o (Western Dune, open))  2050s:
-  Model B β₁ = 3.1142   β₂ = 1.9453   β₃ = 0.0866   identified: True
-  Sustained spring shift:       -0.135 m
-  Observed window MSL5 mean:    -0.517 m
-  Perturbed window MSL5 mean:   -0.655 m
-  Mean shift:                   -0.137 m  (over 16 common window-ends)
+  Model B β₁ = 3.1413   β₂ = 1.9238   β₃ = 0.0863   identified: True
+  Sustained spring shift:       -0.134 m
+  Observed window MSL5 mean:    -0.516 m
+  Perturbed window MSL5 mean:   -0.652 m
+  Mean shift:                   -0.136 m  (over 16 common window-ends)
 
 Cluster 3 (C3o (Western Dune, open))  2080s:
-  Model B β₁ = 3.1142   β₂ = 1.9453   β₃ = 0.0866   identified: True
-  Sustained spring shift:       -0.234 m
-  Observed window MSL5 mean:    -0.517 m
-  Perturbed window MSL5 mean:   -0.756 m
-  Mean shift:                   -0.239 m  (over 16 common window-ends)
+  Model B β₁ = 3.1413   β₂ = 1.9238   β₃ = 0.0863   identified: True
+  Sustained spring shift:       -0.232 m
+  Observed window MSL5 mean:    -0.516 m
+  Perturbed window MSL5 mean:   -0.752 m
+  Mean shift:                   -0.237 m  (over 16 common window-ends)
 
 Cluster 4 (C4 (Main Forest))  2050s:
-  Model B β₁ = 2.4645   β₂ = 2.4887   β₃ = 0.0132   identified: False
+  Model B β₁ = 2.4676   β₂ = 2.4836   β₃ = 0.0131   identified: False
   Sustained spring shift:       +nan m
   Observed window MSL5 mean:    -1.127 m
   Perturbed window MSL5 mean:   +nan m
   Mean shift:                   +nan m  (over 15 common window-ends)
 
 Cluster 4 (C4 (Main Forest))  2080s:
-  Model B β₁ = 2.4645   β₂ = 2.4887   β₃ = 0.0132   identified: False
+  Model B β₁ = 2.4676   β₂ = 2.4836   β₃ = 0.0131   identified: False
   Sustained spring shift:       +nan m
   Observed window MSL5 mean:    -1.127 m
   Perturbed window MSL5 mean:   +nan m
   Mean shift:                   +nan m  (over 15 common window-ends)
 
 Cluster 5 (C3f (Western Dune, forest))  2050s:
-  Model B β₁ = 2.3357   β₂ = 1.3177   β₃ = 0.0805   identified: True
-  Sustained spring shift:       -0.102 m
+  Model B β₁ = 2.3519   β₂ = 1.2896   β₃ = 0.0806   identified: True
+  Sustained spring shift:       -0.099 m
   Observed window MSL5 mean:    -1.054 m
-  Perturbed window MSL5 mean:   -1.158 m
-  Mean shift:                   -0.104 m  (over 16 common window-ends)
+  Perturbed window MSL5 mean:   -1.155 m
+  Mean shift:                   -0.101 m  (over 16 common window-ends)
 
 Cluster 5 (C3f (Western Dune, forest))  2080s:
-  Model B β₁ = 2.3357   β₂ = 1.3177   β₃ = 0.0805   identified: True
-  Sustained spring shift:       -0.177 m
+  Model B β₁ = 2.3519   β₂ = 1.2896   β₃ = 0.0806   identified: True
+  Sustained spring shift:       -0.172 m
   Observed window MSL5 mean:    -1.054 m
-  Perturbed window MSL5 mean:   -1.235 m
-  Mean shift:                   -0.181 m  (over 16 common window-ends)
+  Perturbed window MSL5 mean:   -1.230 m
+  Mean shift:                   -0.176 m  (over 16 common window-ends)
 

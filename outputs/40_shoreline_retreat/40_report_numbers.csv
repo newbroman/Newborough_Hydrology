@@ -107,27 +107,27 @@ stormexcess_max_hs_m_rho,,,0.09184726522187822,rho,"40_13 (1.13.0): Spearman, wi
 stormexcess_max_hs_m_p,,,0.7170028416617739,p,"40_13 (1.13.0): Spearman, winter change in the near-minus-far residual against max_hs_m."
 stormexcess_days_hs_above_threshold_rho,,,0.11054842768642183,rho,"40_13 (1.13.0): Spearman, winter change in the near-minus-far residual against days_hs_above_threshold."
 stormexcess_days_hs_above_threshold_p,,,0.6623371298454278,p,"40_13 (1.13.0): Spearman, winter change in the near-minus-far residual against days_hs_above_threshold."
-stormexcess_change_m_2005_06,,2005/06,0.22236420409043411,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
-stormexcess_change_m_2006_07,,2006/07,0.16150849022585917,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
-stormexcess_change_m_2007_08,,2007/08,0.010209321589014969,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
-stormexcess_change_m_2008_09,,2008/09,-0.02223711583590396,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
-stormexcess_change_m_2009_10,,2009/10,-0.0645233647738491,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
-stormexcess_change_m_2010_11,,2010/11,0.01601658238146693,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
-stormexcess_change_m_2011_12,,2011/12,-0.10099998142949387,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
-stormexcess_change_m_2012_13,,2012/13,0.0557978197820113,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
-stormexcess_change_m_2013_14,,2013/14,0.12632807638799887,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
-stormexcess_change_m_2014_15,,2014/15,-0.11437227582549123,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
-stormexcess_change_m_2015_16,,2015/16,-0.07921952357338273,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
-stormexcess_change_m_2016_17,,2016/17,-0.0126816574314072,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
-stormexcess_change_m_2017_18,,2017/18,-0.004042085180940067,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
-stormexcess_change_m_2018_19,,2018/19,-0.14785241072682262,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
-stormexcess_change_m_2019_20,,2019/20,-0.046131048869115,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
-stormexcess_change_m_2020_21,,2020/21,0.19654951480640614,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
-stormexcess_change_m_2021_22,,2021/22,0.01704002775877697,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
-stormexcess_change_m_2022_23,,2022/23,-0.20499172014128839,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
-stormexcess_residual_peak_after_2012_m,,,0.20605107647272156,m,40_13 (1.13.0): quarterly near-minus-far residual; 'high' = at or above 0.15 m.
+stormexcess_change_m_2005_06,,2005/06,0.22224932016962828,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
+stormexcess_change_m_2006_07,,2006/07,0.15828790706415338,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
+stormexcess_change_m_2007_08,,2007/08,0.00908341346001404,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
+stormexcess_change_m_2008_09,,2008/09,-0.025539147745561874,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
+stormexcess_change_m_2009_10,,2009/10,-0.067636822104456,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
+stormexcess_change_m_2010_11,,2010/11,0.015715052706573307,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
+stormexcess_change_m_2011_12,,2011/12,-0.099962238613289,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
+stormexcess_change_m_2012_13,,2012/13,0.051081985066653235,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
+stormexcess_change_m_2013_14,,2013/14,0.12190111094276912,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
+stormexcess_change_m_2014_15,,2014/15,-0.11423950992231396,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
+stormexcess_change_m_2015_16,,2015/16,-0.08217006876253165,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
+stormexcess_change_m_2016_17,,2016/17,-0.011215653228547031,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
+stormexcess_change_m_2017_18,,2017/18,-0.004825578850411866,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
+stormexcess_change_m_2018_19,,2018/19,-0.14778923002445107,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
+stormexcess_change_m_2019_20,,2019/20,-0.04739650867093537,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
+stormexcess_change_m_2020_21,,2020/21,0.19421161123811792,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
+stormexcess_change_m_2021_22,,2021/22,0.017578476764834677,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
+stormexcess_change_m_2022_23,,2022/23,-0.20485520890327413,m,40_13 (1.13.0): autumn-to-spring change in the near-minus-far fall residual.
+stormexcess_residual_peak_after_2012_m,,,0.20943861176581444,m,40_13 (1.13.0): quarterly near-minus-far residual; 'high' = at or above 0.15 m.
 stormexcess_residual_peak_after_2012_quarter,,,2016.0,year,40_13 (1.13.0): quarterly near-minus-far residual; 'high' = at or above 0.15 m.
-stormexcess_residual_longest_high_run_before_2012_quarters,,,12.0,quarters,40_13 (1.13.0): quarterly near-minus-far residual; 'high' = at or above 0.15 m.
+stormexcess_residual_longest_high_run_before_2012_quarters,,,14.0,quarters,40_13 (1.13.0): quarterly near-minus-far residual; 'high' = at or above 0.15 m.
 stormexcess_residual_longest_high_run_after_2012_quarters,,,3.0,quarters,40_13 (1.13.0): quarterly near-minus-far residual; 'high' = at or above 0.15 m.
-stormexcess_residual_peak_m,,,0.44526529397727915,m,40_13 (1.13.0): quarterly near-minus-far residual.
+stormexcess_residual_peak_m,,,0.44893747092305464,m,40_13 (1.13.0): quarterly near-minus-far residual.
 stormexcess_residual_peak_quarter,,,2007.0,year,40_13 (1.13.0): quarterly near-minus-far residual.

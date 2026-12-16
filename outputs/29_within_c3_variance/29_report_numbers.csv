@@ -1,9 +1,9 @@
 Parameter,Well,Era,Value,Unit,Note
 C3_gradient_n,,,17.0,wells,C3 wells with Script 25 dist_coast (CEH36/WMC3 excluded upstream)
-C3_beta1_vs_inland_r,,,0.8406198300806654,,"Pearson r, beta_1_recharge vs dist_coast_m, n=17"
-C3_beta1_vs_inland_p,,,2.3848548995406186e-05,,"p-value, beta_1_recharge vs dist_coast_m, n=17"
-C3_beta3_vs_inland_r,,,0.17358043311030316,,"Pearson r, beta_3_drainage vs dist_coast_m, n=17"
-C3_beta3_vs_inland_p,,,0.5052430126003531,,"p-value, beta_3_drainage vs dist_coast_m, n=17"
+C3_beta1_vs_inland_r,,,0.8391574738238632,,"Pearson r, beta_1_recharge vs dist_coast_m, n=17"
+C3_beta1_vs_inland_p,,,2.5425208811167973e-05,,"p-value, beta_1_recharge vs dist_coast_m, n=17"
+C3_beta3_vs_inland_r,,,0.191315615598431,,"Pearson r, beta_3_drainage vs dist_coast_m, n=17"
+C3_beta3_vs_inland_p,,,0.46199419811940523,,"p-value, beta_3_drainage vs dist_coast_m, n=17"
 C3_Sy_vs_inland_r,,,-0.8431127944613842,,"Pearson r, Sy_wtf_median vs dist_coast_m, n=17"
 C3_Sy_vs_inland_p,,,2.1351457516284507e-05,,"p-value, Sy_wtf_median vs dist_coast_m, n=17"
 C3_Sy_max,ceh21,,0.3997776627272305,,"WTF event-median Sy, coastal/SW margin of C3"

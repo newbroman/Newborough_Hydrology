@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/source/odt/report9.odt — do not edit. source-sha256=0b9eaca8625835c4 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/source/odt/report9.odt — do not edit. source-sha256=c590d9c309e74e7c pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Results
@@ -839,11 +839,11 @@ Reading the table:
 
 ### []{#anchor-21}**ANCOVA-BACI Results**
 
-**Against the unfelled forest, the felled well rose by between +16 and +108 mm depending on how the drift before felling is modelled, and the Edge tier by +31 mm; neither step is significant on its own once autocorrelation is allowed for (Table 23; Figures 32 and 33).** The ANCOVA-BACI model (Section 3.5.4) was run three times, each with a different control centroid.
+**Against the unfelled forest, the felled well's step lies between +16 and +108 mm depending on how the drift before felling is modelled, and between −105 and +45 mm depending on how the climate is modelled; the record does not fix its sign (Table 23; Figures 32 and 33).** The ANCOVA-BACI model (Section 3.5.4) was run three times, each with a different control centroid.
 
 **Forest control** (the headline comparison):
 
--   **Impact:** +108 mm with the drift term fitted freely; 95% CI −21 to +237 mm (p = 0.10). With no drift term the step is +16 mm (p = 0.51). The drift term alone accounts for +92 mm of the headline.
+-   **Impact:** +108 mm with the drift term fitted freely; 95% CI −21 to +237 mm (p = 0.10). With no drift term the step is +16 mm (p = 0.51). The drift term alone accounts for +92 mm of the headline. With the climate entered as 3- and 12-month weighted means of rainfall less PET, which fit the difference series far better (AIC −377 against −261), the step is −90 mm (p = 0.004): the felled well below the forest (Section 4.6.8).
 -   **Edge:** +31 mm; 95% CI −59 to +121 mm (p = 0.50).
 -   These intervals use autocorrelation-robust (Newey--West) errors with 12 monthly lags, because the monthly residuals are strongly autocorrelated (lag-1 0.85).
 -   Ordinary least-squares errors ignore the autocorrelation and overstate significance. They give p = 0.003 (95% CI +37 to +180 mm) for Impact and p = 0.23 for Edge.
@@ -1183,19 +1183,21 @@ Across the seventeen-well BACI network the mean shift is Δβ₁ = −0.13, a 4.
 
 ### **Temporal decay of the clearfell step and the canopy setting**
 
-**The step against the forest is largest in the first three years and then fades (Table 31; Figure 40).** Split at January 2021:
+**The early rise is not robust to how the climate is modelled (Table 31; Figure 40).** Split at January 2021, with the cumulative water balance:
 
--   **Impact against the Forest control:** +120 mm in the early era (December 2017 to December 2020), −36 mm in the late era (January 2021 onward), no longer distinguishable from zero.
+-   **Impact against the Forest control:** +120 mm in the early era (December 2017 to December 2020), −36 mm in the late era (January 2021 onward; p = 0.35 with autocorrelation-robust errors).
 -   **Edge tier against the Forest control:** falls further, from +43 mm to −62 mm, a significant loss.
 -   **Impact against the Edge tier:** still significantly elevated in both eras (+79 mm early, +37 mm late).
 
-**The fading is not an artefact of the coastal-drift correction.** Each contrast was refitted under the four drift treatments of Section 3.5.5. The early step stays above the late step in every case:
+**The drop from the early to the late era does not depend on the drift treatment.** Each contrast was refitted under the four drift treatments of Section 3.5.5. The early step stays above the late step in every case:
 
 -   Impact +120 to −36 with the Script 25 field, which is the no-drift fit here because the coastal differential between these tiers is zero;
 -   +120 to −36 with no drift;
 -   +120 to −37 with a free per-era slope.
 
 The per-era treatment, the direct test of an accelerating retreat, leaves the gap unchanged rather than closing it.
+
+**It depends on the climate term.** With 12- or 24-month weighted means of rainfall less PET in place of the cumulative balance, the early step is +104 and +93 mm; with 3- and 12-month means together, which fit far better (AIC −377 against −261), it is +5 mm (p = 0.75) and the late step −129 mm. Given its own climate model fitted before felling, each side run forward leaves the felled well 52 mm below the forest in the early era and 100 mm below in the late one. The forest wells swing more with the weather than the felled well (357 against 303 mm, standard deviation of the climate-driven level before felling) and over a shorter memory; a single cumulative term cannot carry both, and the early 'rise' is what it leaves. The Edge tier, which was not felled, moves the same way and further (−61 and −160 mm).
 
 **The step does not depend on which forest wells form the control.**
 
@@ -2011,13 +2013,13 @@ The test uses each well\'s own coefficients from the modern per-well fit, driven
 
 The reduction can be checked against a published figure that the analysis did not use. The annual range of water-table elevation at Newborough over 1989--95 has been reported independently as 0.75 m, with a standard deviation of 0.27 m (Davy et al., 2010); the series reduced here returns 0.725 m with a standard deviation of 0.255 m across fifty-one well-years, an agreement to 0.025 m on a quantity neither study derived from the other.
 
-Across the nine wells the correlation between observed and predicted monthly levels has a median of 0.789 and runs from 0.522 to 0.924. Nash--Sutcliffe efficiency is negative at five of the nine wells while the bias-removed efficiency is −0.06 to 0.83 at eight wells and −0.18 at the well under forest in both epochs. The mean residual --- observed level less predicted --- is −0.222 m across the nine wells and −0.115 m across the six cleanest: the climate-only prediction lies consistently above the record. The fitted-floor model carries the dynamics but not the drier decade\'s level, which is its stated limit (fixed-floor model: −0.035 m and +0.109 m, either side of the record).
+Across the nine wells the correlation between observed and predicted monthly levels has a median of 0.789 and runs from 0.522 to 0.924. Nash--Sutcliffe efficiency is negative at five of the nine wells while the bias-removed efficiency is −0.06 to 0.83 at eight wells and −0.18 at the well under forest in both epochs. The mean residual --- observed level less predicted --- is −0.222 m across the nine wells and −0.049 m across the five cleanest: the climate-only prediction lies consistently above the record. The fitted-floor model carries the dynamics but not the drier decade\'s level, which is its stated limit (fixed-floor model: −0.035 m and +0.109 m, either side of the record).
 
 The same nine wells test whether a correction fitted on the modern record carries to the earlier decade. At each well a quantile map was fitted between the hindcast and the well\'s own 2005--2026 readings, then applied unchanged to 1989--96 (Script 50, E18). By a rule fixed before the run, the correction transfers if the median RMSE falls by at least 0.05 m, the map improves a majority of wells, and the median absolute bias does not grow. On each well\'s own coefficients the median RMSE falls from 0.34 to 0.26 m, but the map improves only 5 of the 9 wells: it helps where the hindcast is furthest off and hurts where it is already close. On cluster coefficients it improves 8 wells, but the median RMSE falls by only 0.05 m. By that rule the correction does not transfer. The months at the pipe base are left out, so the test does not reach the driest levels.
 
-The epoch shift compares each well\'s mean over 1989--96 with its mean over the modern record. All nine are negative, from −0.135 m to −0.835 m with a median of −0.589 m: the water table of the early 1990s stood lower than it stands today at every well. Six of the nine wells were open ground in 1989 and are open ground now, and they carry the cleanest signal: a median correlation of 0.809, a median bias-removed efficiency of 0.600, and a median epoch shift of −0.347 m. The remaining three have all changed canopy state or sat under canopy throughout, and both their fits and their shifts are worse; the well that has been forest across both epochs is simultaneously the poorest fit in the set and the largest shift.
+The epoch shift compares each well\'s mean over 1989--96 with its mean over the modern record. All nine are negative, from −0.135 m to −0.835 m with a median of −0.589 m: the water table of the early 1990s stood lower than it stands today at every well. Six of the nine wells were open ground in 1989 and are open ground now. Five of them, all 275 m or more from the forest edge, carry the cleanest signal: a median correlation of 0.814, a median bias-removed efficiency of 0.661, and a median epoch shift of −0.260 m. The sixth, NW13, 57 m from the edge, fits and shifts as the forest wells do (epoch shift −0.70 m), and across the six the fit improves with distance from the forest (Spearman ρ = 0.94, p = 0.017). The remaining three have all changed canopy state or sat under canopy throughout, and both their fits and their shifts are worse; the well that has been forest across both epochs is simultaneously the poorest fit in the set and the largest shift.
 
-The comparison window is the driest sustained stretch in the ninety-five-year RAF Valley record: rainfall averages 0.770 m yr⁻¹ over 1989--96 against 0.889 m yr⁻¹ over the modern record, and the surplus of rainfall over potential evapotranspiration is +0.127 m yr⁻¹ against +0.237 m yr⁻¹. What is left over at the six open-ground wells is −0.115 m (observed less predicted) against a contrast of −0.347 m: the hindcast, which knows nothing but the climate, produces about half of the contrast, and the rest is the model\'s wet bias in a drier climate. The reading of the epoch shift, and what it does not resolve, is in Section 5.7.8.
+The comparison window is the driest sustained stretch in the ninety-five-year RAF Valley record: rainfall averages 0.770 m yr⁻¹ over 1989--96 against 0.889 m yr⁻¹ over the modern record, and the surplus of rainfall over potential evapotranspiration is +0.127 m yr⁻¹ against +0.237 m yr⁻¹. What is left over at the five open-ground wells is −0.049 m (observed less predicted) against a contrast of −0.260 m: the hindcast, which knows nothing but the climate, produces most of the contrast, and the rest is the model\'s wet bias in a drier climate. The reading of the epoch shift, and what it does not resolve, is in Section 5.7.8.
 
 ### The 1951--53 record
 

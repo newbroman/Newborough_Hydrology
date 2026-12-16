@@ -222,7 +222,7 @@
 | `fig_scraping_summer_minima.jpg` | Paper 2 | Figure 2 | CEH36 vs CEH4 paired summer minima |
 | `fig_summer_minima_violin.jpg` | Paper 2 | Figure 4 | Summer-minimum distributions by tier |
 
-## Outputs no exhibit renders (652)
+## Outputs no exhibit renders (653)
 
 *Not a fault on its own — most outputs are intermediates. Listed so that an output which SHOULD be on a page is visible when it is not.*
 
@@ -370,6 +370,7 @@
 - `10a_16_control_step_2014_sensitivity.csv`
 - `10a_17_trial_detectable_step.csv`
 - `10a_18_trial_design_table.csv`
+- `10a_19_climate_timescale.csv`
 - `10a_S1_baci_timeseries_impact_3panel.png`
 - `10a_S2_baci_timeseries_edge_3panel.png`
 - `10a_S3_climate_sensitivity_3panel.png`
@@ -625,7 +626,6 @@
 - `29_report_numbers.csv`
 - `29_univariate_R2.csv`
 - `29_within_c3_variance.csv`
-- `29_within_c3_variance_panel.png`
 
 ## Cited values and symbols, by output file
 

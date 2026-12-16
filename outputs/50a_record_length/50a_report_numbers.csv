@@ -800,3 +800,54 @@ beta3_bound_B_n_reclen_full_record,,,0.0,count,"Model B fits with beta_3 held at
 beta3_bound_B_n_fitted_reclen_full_record,,,66.0,count,"Model B fits made (the denominator of beta3_bound_B_n_reclen_full_record): full-record fit per well (50_01 stability, full)"
 beta3_bound_B_n_ccw_by_length,,,0.0,count,"Model B fits with beta_3 held at its lower bound 0.0001, of 139 fitted: the CCW hindcast at every length (50_03)"
 beta3_bound_B_n_fitted_ccw_by_length,,,139.0,count,Model B fits made (the denominator of beta3_bound_B_n_ccw_by_length): the CCW hindcast at every length (50_03)
+reclen_ranwell_nse_B_median_L100_end,,,0.8565624443565217,,"Ranwell 1951-53 seasons, the fitted-floor model fitted on 100 months from the end of the modern record: median NSE after the mean offset is removed, headline pairings (n = 3); Figure 10, D-375 card paperM-static-warren-draft"
+reclen_ranwell_nse_B_median_L100_end_all_pairings,,,0.6875752118542016,,"as reclen_ranwell_nse_B_median_L100_end, over every same-basin pairing scored (n = 11)"
+reclen_ranwell_n_headline_L100_end,,,3.0,count,headline Ranwell pairings scored on 100 months from the end of the modern record
+reclen_ranwell_nse_B_median_L100_start,,,0.8711507016533809,,"Ranwell 1951-53 seasons, the fitted-floor model fitted on 100 months from the start of the modern record: median NSE after the mean offset is removed, headline pairings (n = 3); Figure 10, D-375 card paperM-static-warren-draft"
+reclen_ranwell_nse_B_median_L100_start_all_pairings,,,0.7289259216692495,,"as reclen_ranwell_nse_B_median_L100_start, over every same-basin pairing scored (n = 11)"
+reclen_ranwell_n_headline_L100_start,,,3.0,count,headline Ranwell pairings scored on 100 months from the start of the modern record
+reclen_ranwell_nse_B_median_L120_end,,,0.8612184798391427,,"Ranwell 1951-53 seasons, the fitted-floor model fitted on 120 months from the end of the modern record: median NSE after the mean offset is removed, headline pairings (n = 3); Figure 10, D-375 card paperM-static-warren-draft"
+reclen_ranwell_nse_B_median_L120_end_all_pairings,,,0.7195924733962655,,"as reclen_ranwell_nse_B_median_L120_end, over every same-basin pairing scored (n = 11)"
+reclen_ranwell_n_headline_L120_end,,,3.0,count,headline Ranwell pairings scored on 120 months from the end of the modern record
+reclen_ranwell_nse_B_median_L120_start,,,0.8657187189038882,,"Ranwell 1951-53 seasons, the fitted-floor model fitted on 120 months from the start of the modern record: median NSE after the mean offset is removed, headline pairings (n = 3); Figure 10, D-375 card paperM-static-warren-draft"
+reclen_ranwell_nse_B_median_L120_start_all_pairings,,,0.6950823769539928,,"as reclen_ranwell_nse_B_median_L120_start, over every same-basin pairing scored (n = 11)"
+reclen_ranwell_n_headline_L120_start,,,3.0,count,headline Ranwell pairings scored on 120 months from the start of the modern record
+reclen_ranwell_nse_B_median_L144_end,,,0.8682774921464826,,"Ranwell 1951-53 seasons, the fitted-floor model fitted on 144 months from the end of the modern record: median NSE after the mean offset is removed, headline pairings (n = 3); Figure 10, D-375 card paperM-static-warren-draft"
+reclen_ranwell_nse_B_median_L144_end_all_pairings,,,0.724151964592984,,"as reclen_ranwell_nse_B_median_L144_end, over every same-basin pairing scored (n = 11)"
+reclen_ranwell_n_headline_L144_end,,,3.0,count,headline Ranwell pairings scored on 144 months from the end of the modern record
+reclen_ranwell_nse_B_median_L144_start,,,0.8491696992075692,,"Ranwell 1951-53 seasons, the fitted-floor model fitted on 144 months from the start of the modern record: median NSE after the mean offset is removed, headline pairings (n = 3); Figure 10, D-375 card paperM-static-warren-draft"
+reclen_ranwell_nse_B_median_L144_start_all_pairings,,,0.6960406896903231,,"as reclen_ranwell_nse_B_median_L144_start, over every same-basin pairing scored (n = 11)"
+reclen_ranwell_n_headline_L144_start,,,3.0,count,headline Ranwell pairings scored on 144 months from the start of the modern record
+reclen_ranwell_nse_B_median_L24_end,,,0.7996674888379613,,"Ranwell 1951-53 seasons, the fitted-floor model fitted on 24 months from the end of the modern record: median NSE after the mean offset is removed, headline pairings (n = 3); Figure 10, D-375 card paperM-static-warren-draft"
+reclen_ranwell_nse_B_median_L24_end_all_pairings,,,0.8273055670644389,,"as reclen_ranwell_nse_B_median_L24_end, over every same-basin pairing scored (n = 11)"
+reclen_ranwell_n_headline_L24_end,,,3.0,count,headline Ranwell pairings scored on 24 months from the end of the modern record
+reclen_ranwell_nse_B_median_L24_start,,,,,"Ranwell 1951-53 seasons, the fitted-floor model fitted on 24 months from the start of the modern record: median NSE after the mean offset is removed, headline pairings (n = 0); Figure 10, D-375 card paperM-static-warren-draft"
+reclen_ranwell_nse_B_median_L24_start_all_pairings,,,,,"as reclen_ranwell_nse_B_median_L24_start, over every same-basin pairing scored (n = 0)"
+reclen_ranwell_n_headline_L24_start,,,0.0,count,headline Ranwell pairings scored on 24 months from the start of the modern record
+reclen_ranwell_nse_B_median_L36_end,,,0.777499325454857,,"Ranwell 1951-53 seasons, the fitted-floor model fitted on 36 months from the end of the modern record: median NSE after the mean offset is removed, headline pairings (n = 3); Figure 10, D-375 card paperM-static-warren-draft"
+reclen_ranwell_nse_B_median_L36_end_all_pairings,,,0.8269719986973091,,"as reclen_ranwell_nse_B_median_L36_end, over every same-basin pairing scored (n = 11)"
+reclen_ranwell_n_headline_L36_end,,,3.0,count,headline Ranwell pairings scored on 36 months from the end of the modern record
+reclen_ranwell_nse_B_median_L36_start,,,0.7441484067047957,,"Ranwell 1951-53 seasons, the fitted-floor model fitted on 36 months from the start of the modern record: median NSE after the mean offset is removed, headline pairings (n = 3); Figure 10, D-375 card paperM-static-warren-draft"
+reclen_ranwell_nse_B_median_L36_start_all_pairings,,,0.7223357981183065,,"as reclen_ranwell_nse_B_median_L36_start, over every same-basin pairing scored (n = 11)"
+reclen_ranwell_n_headline_L36_start,,,3.0,count,headline Ranwell pairings scored on 36 months from the start of the modern record
+reclen_ranwell_nse_B_median_L48_end,,,0.8601796846355605,,"Ranwell 1951-53 seasons, the fitted-floor model fitted on 48 months from the end of the modern record: median NSE after the mean offset is removed, headline pairings (n = 3); Figure 10, D-375 card paperM-static-warren-draft"
+reclen_ranwell_nse_B_median_L48_end_all_pairings,,,0.780260743423385,,"as reclen_ranwell_nse_B_median_L48_end, over every same-basin pairing scored (n = 11)"
+reclen_ranwell_n_headline_L48_end,,,3.0,count,headline Ranwell pairings scored on 48 months from the end of the modern record
+reclen_ranwell_nse_B_median_L48_start,,,0.8378107665702299,,"Ranwell 1951-53 seasons, the fitted-floor model fitted on 48 months from the start of the modern record: median NSE after the mean offset is removed, headline pairings (n = 3); Figure 10, D-375 card paperM-static-warren-draft"
+reclen_ranwell_nse_B_median_L48_start_all_pairings,,,0.7197886322415237,,"as reclen_ranwell_nse_B_median_L48_start, over every same-basin pairing scored (n = 11)"
+reclen_ranwell_n_headline_L48_start,,,3.0,count,headline Ranwell pairings scored on 48 months from the start of the modern record
+reclen_ranwell_nse_B_median_L60_end,,,0.8466771211057367,,"Ranwell 1951-53 seasons, the fitted-floor model fitted on 60 months from the end of the modern record: median NSE after the mean offset is removed, headline pairings (n = 3); Figure 10, D-375 card paperM-static-warren-draft"
+reclen_ranwell_nse_B_median_L60_end_all_pairings,,,0.7217087672691505,,"as reclen_ranwell_nse_B_median_L60_end, over every same-basin pairing scored (n = 11)"
+reclen_ranwell_n_headline_L60_end,,,3.0,count,headline Ranwell pairings scored on 60 months from the end of the modern record
+reclen_ranwell_nse_B_median_L60_start,,,0.8125351357601643,,"Ranwell 1951-53 seasons, the fitted-floor model fitted on 60 months from the start of the modern record: median NSE after the mean offset is removed, headline pairings (n = 3); Figure 10, D-375 card paperM-static-warren-draft"
+reclen_ranwell_nse_B_median_L60_start_all_pairings,,,0.7350891040411902,,"as reclen_ranwell_nse_B_median_L60_start, over every same-basin pairing scored (n = 11)"
+reclen_ranwell_n_headline_L60_start,,,3.0,count,headline Ranwell pairings scored on 60 months from the start of the modern record
+reclen_ranwell_nse_B_median_L80_end,,,0.8473141489675489,,"Ranwell 1951-53 seasons, the fitted-floor model fitted on 80 months from the end of the modern record: median NSE after the mean offset is removed, headline pairings (n = 3); Figure 10, D-375 card paperM-static-warren-draft"
+reclen_ranwell_nse_B_median_L80_end_all_pairings,,,0.7118122487239786,,"as reclen_ranwell_nse_B_median_L80_end, over every same-basin pairing scored (n = 11)"
+reclen_ranwell_n_headline_L80_end,,,3.0,count,headline Ranwell pairings scored on 80 months from the end of the modern record
+reclen_ranwell_nse_B_median_L80_start,,,0.8298562788045312,,"Ranwell 1951-53 seasons, the fitted-floor model fitted on 80 months from the start of the modern record: median NSE after the mean offset is removed, headline pairings (n = 3); Figure 10, D-375 card paperM-static-warren-draft"
+reclen_ranwell_nse_B_median_L80_start_all_pairings,,,0.75340413804249,,"as reclen_ranwell_nse_B_median_L80_start, over every same-basin pairing scored (n = 11)"
+reclen_ranwell_n_headline_L80_start,,,3.0,count,headline Ranwell pairings scored on 80 months from the start of the modern record
+reclen_ranwell_nse_B_median_cw,,,0.8274843418620724,,"Ranwell 1951-53 seasons, the fitted-floor model fitted on the comparison window (98 months; identity with 50b's ranwell_nse_median_model_b): median NSE after the mean offset is removed, headline pairings (n = 3); Figure 10, D-375 card paperM-static-warren-draft"
+reclen_ranwell_nse_B_median_cw_all_pairings,,,0.6711492920429689,,"as reclen_ranwell_nse_B_median_cw, over every same-basin pairing scored (n = 11)"
+reclen_ranwell_n_headline_cw,,,3.0,count,headline Ranwell pairings scored on the comparison window (98 months; identity with 50b's ranwell_nse_median_model_b)

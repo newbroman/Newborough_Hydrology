@@ -121,7 +121,7 @@ Outputs (outputs/39_ccw_hindcast/):
 
 from __future__ import annotations
 
-__version__ = "1.19.0"  # 2026-12-16 (D-375 amended; Martin: "yes, reword it in v1_82 and name nw9 separately"): report keys ccw_{1930,first}_{forest1989,canopygrown}_* (forest in 1989 and now: NW11, WMC3; open in 1989, under canopy now: NW9) and each forest well's own ccw_{1930,first}_well_<well>_{nse,bias_m}_{B,A37,AMHW,TLM}. Additive. Was "1.18.0"  # 2026-12-16 (D-375; Martin: "we should really be only counting non-forest influenced worlds for our comparison"; card paperM-1989-open-ground, option 1 "Open ground (6) as the headline; forest separate"): report keys ccw_{1930,first}_{open,forest}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_{open,forest}_n_wells. Additive: no existing key moves. Was "1.17.1"  # 2026-12-10 (the Paper M v1_71 ODT build, every number a field): report number ccw_dry_margin_m (CCW_DRY_MARGIN_M). Additive. Was "1.17.0"  # 2026-12-10 (D-373; Martin: "we need to make the coastal erosion check a proper test, but it's fine keeping it just as a simple sentence in the paper"): report numbers ccw_{1930,first}_coast_bias_{rho,p}_B (Spearman rho of the fitted-floor model's 1989-96 bias against dist_coast_m, exact permutation p) and ccw_coast_dist_{min,max}_m. Additive: no existing key moves. Was "1.16.1"  # 2026-12-09 (D-342, Martin: "Its the model A and b labels I thought we had dropped"): the fitting-window figure's panel titles and suptitle and the open-ground figure's title name the forms as D-342 does (FORM_NAME). Labels only. Was "1.16.0"  # 2026-12-09 (T-49, emit-first; Martin 2026-12-08 "starts T16 and T49"): ccw_datum_offset_n and ccw_datum_offset_max_abs_m, over the admitted wells of 39_01 (the Methods Supplement's "four of the admitted wells, at most 0.061 m"). Additive: no existing key or output moves. Was "1.15.0"  # 2026-12-09 (D-373, the approved Paper M mapping: "the dotted 2 m line is the pipe base and should say so"; the v1_71 draft's Figure 6): Figure 39_04 names the pipe base in its legend and marks each well that goes dry (dry_by_margin) in its panel title. Figure only; no number changes. Was "1.14.0"  # 2026-12-08 (D-373; Martin on cards question-2026-12-08-paperM-dry-wells, "1. Dry = any reading within 0.1 m of the pipe base (6 wells kept); report the flagged-only set too", and question-2026-12-08-paperM-tlm-hindcast, "2. Also add a 1989-96 run from the first reading, for all three models"): 39_10 gains a TLM row per well (Model B with beta_3 held at 0, tlm_fit; no 1930 run, the TLM has no equilibrium), every form run from the first reading not at the pipe base (nse_first_reading, bias_m_first_reading, n_read_first_reading), and the dry flags (min_reading_m, dry_by_margin at CCW_DRY_MARGIN_M = 0.10 m, dry_flagged); report keys ccw_{1930,first}_{all,notdry_margin,notdry_flag}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_*_n_wells. Additive: no existing column or key moves. Was "1.13.0"  # 2026-12-08 (D-373; Martin: "The legends on the graphs … mention model B. … Figure 5"): Figure 39_04 (Paper M Figure 5) and 39_09's bar legend name the models as Paper M does - "fitted-floor model" for Model B, "fixed-floor model at 3.7 m / at mean high water" for Model A (no longer "bound": in Paper M Model A is a compared model, D-373). Labels only; no number changes. Was "1.12.0"  # 2026-11-27 (D-349 (1)): every fit states its window - the fixed-floor fits and the "pre2018" /
+__version__ = "1.20.0"  # 2026-12-16 (D-375; Martin on the review page, Figure 7: "make it clear to which group the wells above belong and order them by group"): Figure 39_04 orders its panels by land-cover group (GROUP_ORDER) and names the group in each panel title. Figure only; no number moves. Was "1.19.0"  # 2026-12-16 (D-375 amended; Martin: "yes, reword it in v1_82 and name nw9 separately"): report keys ccw_{1930,first}_{forest1989,canopygrown}_* (forest in 1989 and now: NW11, WMC3; open in 1989, under canopy now: NW9) and each forest well's own ccw_{1930,first}_well_<well>_{nse,bias_m}_{B,A37,AMHW,TLM}. Additive. Was "1.18.0"  # 2026-12-16 (D-375; Martin: "we should really be only counting non-forest influenced worlds for our comparison"; card paperM-1989-open-ground, option 1 "Open ground (6) as the headline; forest separate"): report keys ccw_{1930,first}_{open,forest}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_{open,forest}_n_wells. Additive: no existing key moves. Was "1.17.1"  # 2026-12-10 (the Paper M v1_71 ODT build, every number a field): report number ccw_dry_margin_m (CCW_DRY_MARGIN_M). Additive. Was "1.17.0"  # 2026-12-10 (D-373; Martin: "we need to make the coastal erosion check a proper test, but it's fine keeping it just as a simple sentence in the paper"): report numbers ccw_{1930,first}_coast_bias_{rho,p}_B (Spearman rho of the fitted-floor model's 1989-96 bias against dist_coast_m, exact permutation p) and ccw_coast_dist_{min,max}_m. Additive: no existing key moves. Was "1.16.1"  # 2026-12-09 (D-342, Martin: "Its the model A and b labels I thought we had dropped"): the fitting-window figure's panel titles and suptitle and the open-ground figure's title name the forms as D-342 does (FORM_NAME). Labels only. Was "1.16.0"  # 2026-12-09 (T-49, emit-first; Martin 2026-12-08 "starts T16 and T49"): ccw_datum_offset_n and ccw_datum_offset_max_abs_m, over the admitted wells of 39_01 (the Methods Supplement's "four of the admitted wells, at most 0.061 m"). Additive: no existing key or output moves. Was "1.15.0"  # 2026-12-09 (D-373, the approved Paper M mapping: "the dotted 2 m line is the pipe base and should say so"; the v1_71 draft's Figure 6): Figure 39_04 names the pipe base in its legend and marks each well that goes dry (dry_by_margin) in its panel title. Figure only; no number changes. Was "1.14.0"  # 2026-12-08 (D-373; Martin on cards question-2026-12-08-paperM-dry-wells, "1. Dry = any reading within 0.1 m of the pipe base (6 wells kept); report the flagged-only set too", and question-2026-12-08-paperM-tlm-hindcast, "2. Also add a 1989-96 run from the first reading, for all three models"): 39_10 gains a TLM row per well (Model B with beta_3 held at 0, tlm_fit; no 1930 run, the TLM has no equilibrium), every form run from the first reading not at the pipe base (nse_first_reading, bias_m_first_reading, n_read_first_reading), and the dry flags (min_reading_m, dry_by_margin at CCW_DRY_MARGIN_M = 0.10 m, dry_flagged); report keys ccw_{1930,first}_{all,notdry_margin,notdry_flag}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_*_n_wells. Additive: no existing column or key moves. Was "1.13.0"  # 2026-12-08 (D-373; Martin: "The legends on the graphs … mention model B. … Figure 5"): Figure 39_04 (Paper M Figure 5) and 39_09's bar legend name the models as Paper M does - "fitted-floor model" for Model B, "fixed-floor model at 3.7 m / at mean high water" for Model A (no longer "bound": in Paper M Model A is a compared model, D-373). Labels only; no number changes. Was "1.12.0"  # 2026-11-27 (D-349 (1)): every fit states its window - the fixed-floor fits and the "pre2018" /
 #   "whole" window refits take start=config.RECORD_FIT_START (D-347 (6): the hindcasts run from the 2010 fits), so
 #   "pre2018" is 2010-17 and "whole" 2010-26, as they already were under model_utils 1.15.0's default; no number
 #   moves. The stale "every month available" comment, the docstring and the summary text's "fitted over 2005-2026"
@@ -261,6 +261,8 @@ from utils.report_numbers_utils import ReportNumbers
 
 SCRIPT_ID = "39"
 VERSION = __version__
+# 1.20.0: Figure 39_04's well groups, in panel order (D-375 amended)
+GROUP_ORDER = ("Open ground", "Forest in 1989 and now", "Open in 1989, under canopy now")
 
 PIPE_BASE_M = config.CCW_PIPE_BASE_M
 BETA1_SCALINGS = config.CCW_BETA1_SCALINGS
@@ -815,7 +817,7 @@ def from_first_reading(obs: pd.DataFrame, code: str, offset_m: float, cl: pd.Dat
 
 
 # ── figure ────────────────────────────────────────────────────────────────────
-def plot_hindcast(series: pd.DataFrame, adm: pd.DataFrame, fig_path, dry_wells=frozenset()) -> None:
+def plot_hindcast(series: pd.DataFrame, adm: pd.DataFrame, fig_path, dry_wells=frozenset(), groups=None) -> None:
     """The headline 1989-96 hindcast: Model B (the forecaster, D-332) with its beta_1 range.
 
     1.7.0 (D-332, brief Phase 2 "Legends off the data"): Model A's line leaves this figure -- it
@@ -834,6 +836,11 @@ def plot_hindcast(series: pd.DataFrame, adm: pd.DataFrame, fig_path, dry_wells=f
     wells = list(dict.fromkeys(series["well"]))
     if not wells:
         return
+    # 1.20.0 (D-375; Martin on the Paper M review page, Figure 7: "we should make it clear to which group the wells
+    # above belong and order them by group"): panels ordered by land-cover group, the group named in each title.
+    groups = groups or {}
+    _order = {g: i for i, g in enumerate(GROUP_ORDER)}
+    wells = sorted(wells, key=lambda w: (_order.get(groups.get(w), len(GROUP_ORDER)), wells.index(w)))
     ncol = 2
     nrow = int(np.ceil(len(wells) / ncol))
     fig, axes = plt.subplots(nrow, ncol, figsize=(9.0, 2.2 * nrow + 0.5), sharex=True)
@@ -859,7 +866,8 @@ def plot_hindcast(series: pd.DataFrame, adm: pd.DataFrame, fig_path, dry_wells=f
                     label="fixed-floor model at mean high water")
         row = adm[adm["well"] == w]
         code = row["code"].iloc[0] if len(row) else "?"
-        ax.set_title(f"{w} (CCW {code})" + ("" if has_b else " \u2014 fitted-floor model not defined here")
+        _grp = groups.get(w)
+        ax.set_title((f"{_grp}: " if _grp else "") + f"{w.upper()} (CCW {code})" + ("" if has_b else " \u2014 fitted-floor model not defined here")
                      + (" \u2014 goes dry" if w in dry_wells else ""),
                      fontsize=10, loc="left")
         ax.axhline(PIPE_BASE_M, color="#777777", lw=0.8, ls=":",
@@ -1565,7 +1573,9 @@ def main() -> int:
         sr_plot["month"] = pd.PeriodIndex(sr_plot["month"], freq="M").to_timestamp()
         _dry = (frozenset(tf.loc[tf["dry_by_margin"].astype(bool), "well"]) if isinstance(tf, pd.DataFrame)
                 and "dry_by_margin" in tf else frozenset())
-        plot_hindcast(sr_plot, admitted, OUT_FIG, dry_wells=_dry); saved(OUT_FIG.name)
+        _grp = {w: (GROUP_ORDER[0] if not bool(f) else GROUP_ORDER[1] if c == "forest" else GROUP_ORDER[2])
+                for w, f, c in zip(pw["well"], pw["in_forest"], pw["canopy_1989"]) if f is not None and not pd.isna(f)}
+        plot_hindcast(sr_plot, admitted, OUT_FIG, dry_wells=_dry, groups=_grp); saved(OUT_FIG.name)
         if not fw.empty:
             plot_fit_windows(sr_plot, admitted, fw, OUT_FIT_WINDOW_FIG)
             saved(OUT_FIT_WINDOW_FIG.name)

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_82.odt — do not edit. source-sha256=51608e9e7b2b7696 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_83.odt — do not edit. source-sha256=0bcf1ecef541f99d pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -170,7 +170,7 @@ Under forest the order reverses. At NW11, forest throughout, and WMC3, forest in
 
 ![](Pictures/NRG_v1_71_39_04_hindcast.png){width="420.78pt" height="540.00pt"}
 
-Figure 7. The per-well hindcast of 1989--96. Each well free-runs from 1930 on fitted-floor coefficients fitted to its last 98 months of record, which do not overlap the decade, and is compared with the Countryside Council for Wales readings. The grey lines are the fixed-floor model of Section 3.3, with the floor at 3.7 m (dashed) and at each well's depth to mean high water (dash-dot). They are the other candidate's answer in a drier climate (Section 5.3), not a second forecast.
+Figure 7. The per-well hindcast of 1989--96. Each well free-runs from 1930 on fitted-floor coefficients fitted to its last 98 months of record, which do not overlap the decade, and is compared with the Countryside Council for Wales readings. The panels are grouped by land cover: open ground, forest in 1989 and now, and NW9, open in 1989 and under canopy now (Section 4.4). The grey lines are the fixed-floor model of Section 3.3, with the floor at 3.7 m (dashed) and at each well's depth to mean high water (dash-dot). They are the other candidate's answer in a drier climate (Section 5.3), not a second forecast.
 
 Run from each well's first reading in 1989--96 rather than from 1930, the fitted-floor model's results barely move: it scores 0.41 on open ground. The fixed-floor model's score moves, from −0.23 to −0.06, close to zero but still below it. The TLM, run the same way, is 1.52 m too low, with NSE −33.
 

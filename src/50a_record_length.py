@@ -8,7 +8,7 @@ utils/reclen_common.py.
 """
 from __future__ import annotations
 
-__version__ = "1.4.0"  # 2026-12-08 (D-373): the TLM (form T, Model B with beta_3 held at 0; reclen_common 1.2.0) is scored on the forecast and within-record hindcast experiments at every length, with reclen_nse_{fwd,rev}_T_* keys; no stability rows (no beta_3). Additive: A, B and M unchanged. Was "1.3.0"  # 2026-12-03 (J-40, D-362): the stable-length report numbers also over land cover and the two named forest sets (utils/well_sets.py), reclen_stable_*_{open_dune,forest,main_forest,coastal_forest}, for Paper M's Table 4 without clusters. Additive. Was "1.2.0"  # 2026-11-27 (D-349 (1), A2): the record-length layout lies on D-347's window - load_inputs() cuts the levels and record_dry_bounds() the dry months at RECORD_FIT_START, so the forecast/hindcast sides, the stability blocks and the CCW start placement are laid out on 2010 onward (forecast lengths above the 96 months of 2010-17 no longer fit, so they are absent, not equal to the full fit); fit_start/fit_end come from the fit; every fit states its window. Was "1.1.0"  # 2026-11-27 (D-348): the per-cluster summary groups over cluster-level wells (boundary and set-aside out); the all-wells group unchanged. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
+__version__ = "1.5.0"  # 2026-12-16 (Martin, card paperM-static-warren-draft: "Approve 1–3; run the Figure 10 tests"): ranwell_by_length() scores Ranwell's 1951-53 seasons from each paired well's own fitted-floor (Model B) coefficients fitted on L calendar months from the start or the end of the record, as 50b's E9 scores them (NSE after the mean offset, headline pairings), with an identity row on the comparison window that reproduces 50b's ranwell_nse_median_model_b; report keys reclen_ranwell_nse_B_median_{L<L>_<end>,cw}[_all_pairings] and reclen_ranwell_n_headline_*. Additive: no existing key or file moves. Was "1.4.0"  # 2026-12-08 (D-373): the TLM (form T, Model B with beta_3 held at 0; reclen_common 1.2.0) is scored on the forecast and within-record hindcast experiments at every length, with reclen_nse_{fwd,rev}_T_* keys; no stability rows (no beta_3). Additive: A, B and M unchanged. Was "1.3.0"  # 2026-12-03 (J-40, D-362): the stable-length report numbers also over land cover and the two named forest sets (utils/well_sets.py), reclen_stable_*_{open_dune,forest,main_forest,coastal_forest}, for Paper M's Table 4 without clusters. Additive. Was "1.2.0"  # 2026-11-27 (D-349 (1), A2): the record-length layout lies on D-347's window - load_inputs() cuts the levels and record_dry_bounds() the dry months at RECORD_FIT_START, so the forecast/hindcast sides, the stability blocks and the CCW start placement are laid out on 2010 onward (forecast lengths above the 96 months of 2010-17 no longer fit, so they are absent, not equal to the full fit); fit_start/fit_end come from the fit; every fit states its window. Was "1.1.0"  # 2026-11-27 (D-348): the per-cluster summary groups over cluster-level wells (boundary and set-aside out); the all-wells group unchanged. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Script 50 (50_record_length.py) as it was at 1.30.0, carried over whole by J-15: its docstring, then its
@@ -591,6 +591,96 @@ def ccw_experiment(lev, lev_cols, cl, master):
     return pd.DataFrame(rows)
 
 
+
+def ranwell_by_length(lev, lev_cols, cl) -> pd.DataFrame:
+    """1.5.0 (Martin 2026-12-16, card paperM-static-warren-draft: "Approve 1–3; run the Figure 10 tests"): Ranwell's
+    1951-53 seasons hindcast from the well's OWN fitted-floor (Model B) coefficients fitted on a short record, the cell
+    Paper M's Figure 10 left "not tested". Every Script 44 pairing (44_04), scored exactly as 50b's E9 scores it
+    (ranwell_by_datum: equilibrium seed, run from the December before Ranwell's first month, mid-month level,
+    compare_offset_censored, NSE after the mean offset is removed). Placements as ccw_experiment() lays them: the
+    first L calendar months of the record ("start") or the last L ("end"), dry months censored. One identity row,
+    basis "comparison_window", repeats 50b's own fit (LCSC_DATA_LIMIT months) so the median reproduces
+    ranwell_nse_median_model_b."""
+    if not (paths.RANWELL_LEVELS.exists() and paths.OUT_44_METRICS.exists()):
+        warn("Ranwell readings or Script 44's pairings not present — the Ranwell-by-length test is skipped")
+        return pd.DataFrame()
+    lv = pd.read_csv(paths.RANWELL_LEVELS, parse_dates=["date"])
+    lv["month"] = lv["date"].dt.to_period("M")
+    obs_month = lv.groupby(["site_no", "month"])["level_m_od"].mean()
+    pairs = pd.read_csv(paths.OUT_44_METRICS)
+    clh = cl[["P_m", "PET"]].apply(pd.to_numeric, errors="coerce").dropna()
+    p_mean, pet_mean = float(clh["P_m"].mean()), float(clh["PET"].mean())
+    first = pd.Timestamp(f"{obs_month.index.get_level_values('month').min().year - 1}-12-01")
+    last = obs_month.index.get_level_values("month").max().to_timestamp()
+    rows = []
+    for pr in pairs.itertuples():
+        col = lev_cols.get(normalize_well_name(pr.well))
+        if col is None or int(pr.site_no) not in obs_month.index.get_level_values(0):
+            continue
+        om = obs_month.loc[int(pr.site_no)]
+        h = lev[col].dropna()
+        db = record_dry_bounds(col)
+        db = db if len(db) else None
+        t0 = min([h.index.min()] + ([db.index.min()] if db is not None else []))
+        t1 = max([h.index.max()] + ([db.index.max()] if db is not None else []))
+        span = (t1.year - t0.year) * 12 + (t1.month - t0.month) + 1
+        base = {"site_no": int(pr.site_no), "well": normalize_well_name(pr.well), "headline": bool(pr.headline)}
+        specs = [("comparison_window", "all", None)]
+        specs += [(L, end, None) for L in LENGTHS if L != FULL for end in ("start", "end") if span >= int(L)]
+        for L, end, _ in specs:
+            if L == "comparison_window":      # identity: 50b's E9 fit, verbatim
+                f = _censored_well_fit(h, cl, dry_bounds(col), LCSC_DATA_LIMIT, True, start=RECORD_FIT_START)
+            else:
+                if end == "end":
+                    hs, dbs = h, db
+                else:
+                    cut = t0 + pd.DateOffset(months=int(L))
+                    hs = h[h.index < cut]
+                    dbs = db[db.index < cut] if db is not None else None
+                    dbs = dbs if (dbs is not None and len(dbs)) else None
+                try:
+                    f = fit_ssm(hs, cl, lag=HEADLINE_LAG, window=int(L), drainage_datum=DRAINAGE_DATUM,
+                                min_obs=RECLEN_MIN_FIT_MONTHS, intercept=True, with_corr=True, dry_bound=dbs,
+                                start=None)
+                except Exception:
+                    f = None
+            row = dict(base, length=str(L), end=end)
+            if f is None or not (f["beta_3_drainage"] > 0):
+                rows.append(row)
+                continue
+            betas = (f["beta_1_recharge"], f["beta_2_atmospheric_draw"], f["beta_3_drainage"])
+            run_d = run_datum(f, True)
+            h0 = equilibrium_depth(betas, p_mean, pet_mean, drainage_datum=run_d)
+            sim, _spin = hindcast_well(clh, betas, h0, first, last, 1.0, drainage_datum=run_d)
+            mid = (sim + sim.shift(1)) / 2
+            mid.index = mid.index.to_period("M")
+            m = compare_offset_censored(om, mid.dropna(), float(pr.ground_m_od))
+            row.update(run_datum_m=run_d, n=m["n"], r=m["r"], nse_after_offset=m["nse_after_offset"])
+            rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def ranwell_length_report(rr, rw: pd.DataFrame) -> None:
+    """1.5.0: the Ranwell-by-length medians (headline pairings, as ranwell_nse_median_model_b) and the identity."""
+    if not len(rw):
+        return
+    for (L, end), g in rw.groupby(["length", "end"]):
+        hl = g[g["headline"] & g["nse_after_offset"].notna()]
+        al = g[g["nse_after_offset"].notna()]
+        tag = "cw" if L == "comparison_window" else f"L{L}_{end}"
+        what = (f"the comparison window ({LCSC_DATA_LIMIT} months; identity with 50b's ranwell_nse_median_model_b)"
+                if L == "comparison_window" else f"{L} months from the {end} of the modern record")
+        rr.add(f"reclen_ranwell_nse_B_median_{tag}", float(hl["nse_after_offset"].median()) if len(hl) else np.nan,
+               unit="", note=f"Ranwell 1951-53 seasons, the fitted-floor model fitted on {what}: median NSE after "
+                             f"the mean offset is removed, headline pairings (n = {len(hl)}); Figure 10, D-375 card "
+                             "paperM-static-warren-draft")
+        rr.add(f"reclen_ranwell_nse_B_median_{tag}_all_pairings",
+               float(al["nse_after_offset"].median()) if len(al) else np.nan, unit="",
+               note=f"as reclen_ranwell_nse_B_median_{tag}, over every same-basin pairing scored (n = {len(al)})")
+        rr.add(f"reclen_ranwell_n_headline_{tag}", float(len(hl)), unit="count",
+               note=f"headline Ranwell pairings scored on {what}")
+
+
 # ──────────────────────────────────────────────────────────────────────────────
 # Summaries
 # ──────────────────────────────────────────────────────────────────────────────
@@ -890,6 +980,13 @@ def main(no_fig: bool = False) -> int:
     if len(ccw):
         info(f"{ccw['well'].nunique()} admitted wells, {len(ccw)} hindcasts")
 
+    phase("3b", "Ranwell's 1951-53 seasons from short records (1.5.0)")
+    rwl = ranwell_by_length(lev, lev_cols, cl)
+    if len(rwl):
+        _h = rwl[rwl["headline"] & (rwl["length"] == str(RECLEN_MIN_FIT_MONTHS)) & (rwl["end"] == "start")]
+        info(f"{len(rwl)} Ranwell hindcasts; {RECLEN_MIN_FIT_MONTHS}-month start fits, headline median NSE after "
+             f"offset {_h['nse_after_offset'].median():.3f} (n {int(_h['nse_after_offset'].notna().sum())})")
+
     phase(4, "Stable lengths and the cluster summary")
     dev = relative_deviation(df)
     stab = stable_lengths(dev, df)
@@ -919,6 +1016,7 @@ def main(no_fig: bool = False) -> int:
                                "full-record fit per well (50_01 stability, full)"),
         "ccw_by_length": (ccw, "beta_3", "the CCW hindcast at every length (50_03)"),
     })
+    ranwell_length_report(rr, rwl)       # 1.5.0
     rr.save(OUT_50A_REPORT_NUMBERS); saved(f"{OUT_50A_REPORT_NUMBERS.name} ({len(rr.rows)} rows)")
     if not no_fig:
         plot(summ)

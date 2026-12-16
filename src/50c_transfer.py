@@ -8,7 +8,7 @@ utils/reclen_common.py.
 """
 from __future__ import annotations
 
-__version__ = "1.3.1"  # 2026-12-10 (Martin, Paper M Figure 9: "the brackets in that box are outside the drawn box, and also neighbours coefficients open dune, that's also outside the drawn box"): 50_55 boxes widened so every label sits inside its box (top box 38, choice boxes 32, leaves 25 wide), and the column headings raised a line clear of "the coming years" (Martin: "It needs another line above the coming years"); the footnote names the fitted-floor model (D-342), not Model B. Figure only. Was "1.3.0"  # 2026-12-03 (J-40, D-362): plot_decision_tree_wells() - Paper M Figure 5 without clusters: own coefficients (full record, 24 months) against a nearest neighbour's (the open-dune transfer test, marked by the same tolerances, TRANSFER_R2_TOL and TRANSFER_BIAS_TOL_M); the main forest named as a set, not as C4. 50_55_decision_tree_wells.png; 50_54 is unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3, D-348 leftovers): every fit states its window; the levels come cut at RECORD_FIT_START (reclen_common 1.1.0) and E12's centroid series is cut the same way, so the reverse split scores 2010-17 and E12's shift covers the months the fit saw (N7); T-173's centroids are medians over cluster-level wells (every well still a target), its per-cluster medians over cluster-level wells and its open-dune/forest medians without edge wells (D-349 (8)). Was "1.1.0"  # 2026-11-27 (D-348): E12b placement centroids from cluster-level members (every well still placed); diagram names C3o and C3f. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
+__version__ = "1.4.0"  # 2026-12-16 (Martin, card paperM-static-warren-draft: "Approve 1–3; run the Figure 10 tests"): ccw_neighbour_transfer() runs each of Script 39's admitted CCW wells from 1930 on its nearest other reference well's fitted-floor coefficients (03_16, intercept borrowed) beside its own (identity with 39_01's nse_model_b), report keys transfer_ccw_B_* over every admitted well and the open ground (D-375) with the transfer rule's level test; Figure 10 (50_55) fills the 24-month Ranwell cell from 50a's reclen_ranwell_nse_B_median_L24_end (the last 24 months; no start placement of 24 months fits) and the neighbour drier-shift cell (open ground, marked by TRANSFER_BIAS_TOL_M), and relabels the neighbour Ranwell cell ("the Ranwell test is itself a neighbour test"). Additive: no existing key moves. Was "1.3.1"  # 2026-12-10 (Martin, Paper M Figure 9: "the brackets in that box are outside the drawn box, and also neighbours coefficients open dune, that's also outside the drawn box"): 50_55 boxes widened so every label sits inside its box (top box 38, choice boxes 32, leaves 25 wide), and the column headings raised a line clear of "the coming years" (Martin: "It needs another line above the coming years"); the footnote names the fitted-floor model (D-342), not Model B. Figure only. Was "1.3.0"  # 2026-12-03 (J-40, D-362): plot_decision_tree_wells() - Paper M Figure 5 without clusters: own coefficients (full record, 24 months) against a nearest neighbour's (the open-dune transfer test, marked by the same tolerances, TRANSFER_R2_TOL and TRANSFER_BIAS_TOL_M); the main forest named as a set, not as C4. 50_55_decision_tree_wells.png; 50_54 is unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3, D-348 leftovers): every fit states its window; the levels come cut at RECORD_FIT_START (reclen_common 1.1.0) and E12's centroid series is cut the same way, so the reverse split scores 2010-17 and E12's shift covers the months the fit saw (N7); T-173's centroids are medians over cluster-level wells (every well still a target), its per-cluster medians over cluster-level wells and its open-dune/forest medians without edge wells (D-349 (8)). Was "1.1.0"  # 2026-11-27 (D-348): E12b placement centroids from cluster-level members (every well still placed); diagram names C3o and C3f. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
 
 import argparse
 import importlib.util
@@ -613,6 +613,99 @@ def neighbour_transfer(lev, lev_cols, cl, master, datum_of: dict | None = None,
     return pd.DataFrame(rows)
 
 
+def ccw_neighbour_transfer(cl, master) -> pd.DataFrame:
+    """1.4.0 (Martin 2026-12-16, card paperM-static-warren-draft: "Approve 1–3; run the Figure 10 tests"): a
+    neighbour's coefficients over 1989-96, the drier-shift cell Paper M's Figure 10 left "not tested". Each of Script
+    39's admitted CCW wells (39_01) is run from 1930 exactly as Script 39 runs its fitted-floor model (Script 03's
+    03_16 coefficients, equilibrium seed, run at DRAINAGE_DATUM - alpha/beta_3, scored with get_metrics on the
+    uncensored CCW months), once on its own coefficients and once on those of its nearest other reference well
+    with a defined fitted-floor model - the borrowed intercept travelling with the betas, as neighbour_transfer()
+    does for the post-2018 test (1.29.0, full transfer). The own run reproduces 39_01's nse_model_b (identity)."""
+    if not (paths.CCW_DEPTHS.exists() and paths.CCW_CODE_MAP.exists() and OUT_39_PER_WELL.exists()):
+        warn("CCW historic inputs or 39_01 not present — the neighbour 1989-96 test is skipped")
+        return pd.DataFrame()
+    obs, _cmap = load_ccw()
+    pw = pd.read_csv(OUT_39_PER_WELL)
+    pw = pw[pw["model_b_defined"].astype(str).str.lower().isin(("true", "1", "1.0"))]
+    mb = {}
+    t = pd.read_csv(OUT_03_MODEL_B_PERSISTENCE)
+    for _, r in t[t["level"] == "well"].iterrows():
+        b3 = float(r["beta_3_B"])
+        d = float(r["drainage_datum_m"]) - float(r["alpha_B"]) / b3 if np.isfinite(b3) and b3 > 0 else np.nan
+        if np.isfinite(d) and d > 0:          # Script 39's load_model_b(): a datum below ground
+            mb[normalize_well_name(r["well"])] = ((float(r["beta_1_B"]), float(r["beta_2_B"]), b3), d)
+    refs = set(master["_n"]) & set(mb)
+    loc = pd.read_csv(INT_LOCATIONS)
+    xy = {normalize_well_name(r.Name): (float(r.E), float(r.N)) for r in loc.itertuples()
+          if pd.notna(r.E) and pd.notna(r.N)}
+    clh = cl[["P_m", "PET"]].apply(pd.to_numeric, errors="coerce").dropna()
+    p_mean, pet_mean = float(clh["P_m"].mean()), float(clh["PET"].mean())
+    first_month, last_month = obs["month"].min(), obs["month"].max()
+    rows = []
+    for r in pw.itertuples():
+        k = normalize_well_name(r.well)
+        o, _n = observed_series(obs, r.code, r.datum_offset_m)
+        if o.empty or k not in mb or k not in xy:
+            continue
+        cand = [(float(np.hypot(xy[k][0] - xy[w][0], xy[k][1] - xy[w][1])), w) for w in refs if w != k and w in xy]
+        nb = min(cand) if cand else None
+        for source, entry, extra in (("own", mb[k], {}),
+                                     ("neighbour", mb[nb[1]] if nb else None,
+                                      {"neighbour": nb[1], "distance_m": nb[0]} if nb else {})):
+            if entry is None:
+                continue
+            betas, datum = entry
+            h0 = equilibrium_depth(betas, p_mean, pet_mean, drainage_datum=datum)
+            pred, _spin = hindcast_well(clh, betas, h0, first_month, last_month, 1.0, drainage_datum=datum)
+            common = o.index.intersection(pred.index)
+            nse, rmse, bias = get_metrics(o.loc[common], pred.loc[common])
+            rows.append({"well": k, "code": r.code, "in_forest": bool(r.in_forest), "source": source,
+                         "n": int(len(common)), "nse": float(nse), "rmse_m": float(rmse), "bias_m": float(bias),
+                         "nse_39": float(r.nse_model_b) if source == "own" else np.nan, **extra})
+    return pd.DataFrame(rows)
+
+
+def ccw_neighbour_report(rr, t: pd.DataFrame) -> None:
+    """1.4.0: medians, own and neighbour, over every admitted well and the open ground (D-375), and the transfer
+    rule's level test (the neighbour's median |bias| within TRANSFER_BIAS_TOL_M of the wells' own)."""
+    if not len(t):
+        return
+    t = t.assign(abs_bias_m=t["bias_m"].abs())
+    own = t[t["source"] == "own"]
+    d = (own["nse"] - own["nse_39"]).abs().dropna()
+    rr.add("transfer_ccw_check_vs39_max_abs_nse_diff", float(d.max()) if len(d) else np.nan, unit="",
+           note=f"identity check: own-coefficient 1989-96 NSE against 39_01's nse_model_b; largest |difference| over "
+                f"{len(d)} wells (expected 0)")
+    for g, sub in (("all", t), ("open", t[~t["in_forest"]])):
+        wells = sorted(set(sub.loc[sub["source"] == "neighbour", "well"]) & set(sub.loc[sub["source"] == "own", "well"]))
+        sub = sub[sub["well"].isin(wells)]
+        what = "every admitted CCW well" if g == "all" else "open-ground admitted CCW wells (in_forest False; D-375)"
+        rr.add(f"transfer_ccw_B_n_wells_{g}", float(len(wells)), unit="count",
+               note=f"wells in the neighbour 1989-96 test: {what}")
+        med = {}
+        for src in ("own", "neighbour"):
+            q = sub[sub["source"] == src]
+            for col, unit, lab in (("nse", "", "NSE"), ("bias_m", "m", "bias, predicted less observed"),
+                                   ("abs_bias_m", "m", "absolute bias")):
+                med[(src, col)] = float(q[col].median()) if len(q) else np.nan
+                rr.add(f"transfer_ccw_B_median_{col}_{src}_{g}", med[(src, col)], unit=unit,
+                       note=f"CCW 1989-96, the fitted-floor model run from 1930 on the "
+                            + ("well's own coefficients" if src == "own"
+                               else "nearest other reference well's coefficients (intercept borrowed with the betas)")
+                            + f": median {lab} over {what}, "
+                              f"n = {len(q)}; Figure 10")
+        nbd = sub.loc[sub["source"] == "neighbour", "distance_m"]
+        rr.add(f"transfer_ccw_B_neighbour_distance_median_m_{g}", float(nbd.median()) if len(nbd) else np.nan,
+               unit="m", note=f"median distance to the neighbour whose coefficients were borrowed, {what}")
+        dlt = med[("neighbour", "abs_bias_m")] - med[("own", "abs_bias_m")]
+        rr.add(f"transfer_ccw_B_abs_bias_excess_m_{g}", dlt, unit="m",
+               note=f"median |bias| on the neighbour's coefficients less on the well's own, {what}")
+        rr.add(f"transfer_ccw_B_level_holds_{g}", (np.nan if not np.isfinite(dlt) else float(dlt <= TRANSFER_BIAS_TOL_M)),
+               unit="code", note=f"1 where the neighbour's median |bias| is within TRANSFER_BIAS_TOL_M "
+                                 f"({TRANSFER_BIAS_TOL_M:g} m) of the wells' own (the transfer rule, Martin 2026-11-20), "
+                                 f"0 where not; {what}")
+
+
 # ──────────────────────────────────────────────────────────────────────────────
 # E12: per well or per cluster? (1.12.0, D-268)
 # ──────────────────────────────────────────────────────────────────────────────
@@ -1093,6 +1186,9 @@ def plot_decision_tree_wells() -> None:
     bn, bo = v("transfer_B_median_abs_bias_m_neighbour_open_dune"), v("transfer_B_median_abs_bias_m_own_open_dune")
     holds = None if not (np.isfinite(r2n) and np.isfinite(bn)) else bool(
         (r2o - r2n) <= TRANSFER_R2_TOL and (bn - bo) <= TRANSFER_BIAS_TOL_M)
+    cbn, cbo = v("transfer_ccw_B_median_abs_bias_m_neighbour_open"), v("transfer_ccw_B_median_abs_bias_m_own_open")
+    cnn, cno = v("transfer_ccw_B_median_nse_neighbour_open"), v("transfer_ccw_B_median_nse_own_open")
+    choles = None if not (np.isfinite(cbn) and np.isfinite(cbo)) else bool((cbn - cbo) <= TRANSFER_BIAS_TOL_M)
     ROWS = ("the coming years", "another climate's seasons", "a lasting drier shift")
     leaves = [
         ("Own coefficients,\nfull record",
@@ -1101,12 +1197,18 @@ def plot_decision_tree_wells() -> None:
           (high(v("reclen_ccw_bias_m_B_median_L100_start"), "(100-month fits)"), lvl(v("reclen_ccw_bias_m_B_median_L100_start")))]),
         (f"Own coefficients,\n{RECLEN_MIN_FIT_MONTHS} months",
          [(nse(v(f"reclen_nse_fwd_B_median_{L}_all")), None),
-          ("not tested", None),
+          # 1.4.0: Ranwell's seasons from the last RECLEN_MIN_FIT_MONTHS months of each paired well's record (50a);
+          # a placement at the record's start leaves fewer than RECLEN_MIN_FIT_MONTHS monthly changes and never fits
+          # (reclen_ranwell_n_headline_L24_start = 0), as the CCW row has no 24-month start fit
+          (nse(v(f"reclen_ranwell_nse_B_median_{L}_end")) + f"\n(last {RECLEN_MIN_FIT_MONTHS} months)", None),
           (high(v("reclen_ccw_bias_m_B_median_L36_start"), "(36-month fits)"), lvl(v("reclen_ccw_bias_m_B_median_L36_start")))]),
         ("Neighbour's coefficients,\nopen dune",
          [(f"r² {r2n:.2f} (own {r2o:.2f})\n|bias| {bn:.2f} m (own {bo:.2f})", holds),
-          ("not tested", None),
-          ("not tested", None)]),
+          # 1.4.0: not run - the Ranwell test already borrows a modern well's coefficients for a historic site
+          ("the Ranwell test is itself\na neighbour test (historic\nsites, modern wells)", None),
+          # 1.4.0: CCW 1989-96 on the nearest reference well's coefficients, open ground (the column's set), with
+          # the transfer rule's level test
+          (f"|bias| {cbn:.2f} m (own {cbo:.2f})\nNSE {cnn:.2f} (own {cno:.2f})", choles)]),
     ]
     INK, OK, NO, MUTED = "#1b1b1b", "#1a7f37", "#b42318", "#6b7280"
     fig, ax = plt.subplots(figsize=(7.5, 6.0), dpi=160)
@@ -1140,7 +1242,7 @@ def plot_decision_tree_wells() -> None:
     for k, name in enumerate(ROWS):
         ax.text(0.5, 52 - 15 * k + 6.4, name, ha="left", va="center", fontsize=7, color=MUTED, style="italic")
     ax.text(50, 9, f"✓ / ✗: the neighbour test against each well's own coefficients, on a rule fixed before the run\n"
-                   f"(r² within {TRANSFER_R2_TOL:g}; median absolute bias within {TRANSFER_BIAS_TOL_M:g} m). Own-coefficient "
+                   f"(r² within {TRANSFER_R2_TOL:g}; median absolute bias within {TRANSFER_BIAS_TOL_M:g} m; the drier shift on bias alone). Own-coefficient "
                    f"drier-shift rows are marked\nagainst a level tolerance of {BASIS_TOL_BIAS_M:g} m; unmarked rows are the reference. "
                    "The fitted-floor model throughout;\nmedians over the reference wells.",
             ha="center", va="center", fontsize=6.3, color=MUTED)
@@ -1359,6 +1461,12 @@ def main(no_fig: bool = False) -> int:
     phase(5, "Does a modern-record calibration transfer to CCW 1989-96? (E18, 1.21.0, D-290)")
     e18 = run_e18(lev, lev_cols, cl, master)
 
+    phase("5b", "A neighbour's coefficients over CCW 1989-96 (1.4.0)")
+    ccwn = ccw_neighbour_transfer(cl, master)
+    if len(ccwn):
+        _m = ccwn.pivot_table(index="well", columns="source", values="bias_m")
+        step(f"{len(_m)} wells; median bias own {_m['own'].median():+.3f} m, neighbour {_m['neighbour'].median():+.3f} m")
+
     phase(6, "Outputs")
     rr = ReportNumbers()
     transfer_report(rr, trule=trule, nbt_mhw=nbt_m, nbt_b=nbt_b)
@@ -1367,6 +1475,7 @@ def main(no_fig: bool = False) -> int:
     basis_report(rr, bs_tab, bs_ver, bs_chk)
     placement_report(rr, pl_plc, pl_ver)
     e18_report(rr, *e18)
+    ccw_neighbour_report(rr, ccwn)          # 1.4.0
     rr.save(OUT_50C_REPORT_NUMBERS); saved(f"{OUT_50C_REPORT_NUMBERS.name} ({len(rr.rows)} rows)")
     if not no_fig:
         plot_decision_tree()                   # J-25: reads the report numbers saved by 50a, 50b and this step

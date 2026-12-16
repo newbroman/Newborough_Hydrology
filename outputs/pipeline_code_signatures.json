@@ -644,8 +644,8 @@
    }
   },
   "25_coastal_gradient.py": {
-   "recorded": "2026-12-16T01:36:29Z",
-   "sig": "c3d93b86ceab7ed7",
+   "recorded": "2026-12-16T20:04:45Z",
+   "sig": "c48d5413050ae5b0",
    "utils": {
     "utils/clearfell_common.py": "a1c2f40569207913",
     "utils/cluster_series.py": "8533e8b31421be65",

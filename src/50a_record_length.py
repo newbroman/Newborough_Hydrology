@@ -8,7 +8,7 @@ utils/reclen_common.py.
 """
 from __future__ import annotations
 
-__version__ = "1.5.0"  # 2026-12-16 (Martin, card paperM-static-warren-draft: "Approve 1–3; run the Figure 10 tests"): ranwell_by_length() scores Ranwell's 1951-53 seasons from each paired well's own fitted-floor (Model B) coefficients fitted on L calendar months from the start or the end of the record, as 50b's E9 scores them (NSE after the mean offset, headline pairings), with an identity row on the comparison window that reproduces 50b's ranwell_nse_median_model_b; report keys reclen_ranwell_nse_B_median_{L<L>_<end>,cw}[_all_pairings] and reclen_ranwell_n_headline_*. Additive: no existing key or file moves. Was "1.4.0"  # 2026-12-08 (D-373): the TLM (form T, Model B with beta_3 held at 0; reclen_common 1.2.0) is scored on the forecast and within-record hindcast experiments at every length, with reclen_nse_{fwd,rev}_T_* keys; no stability rows (no beta_3). Additive: A, B and M unchanged. Was "1.3.0"  # 2026-12-03 (J-40, D-362): the stable-length report numbers also over land cover and the two named forest sets (utils/well_sets.py), reclen_stable_*_{open_dune,forest,main_forest,coastal_forest}, for Paper M's Table 4 without clusters. Additive. Was "1.2.0"  # 2026-11-27 (D-349 (1), A2): the record-length layout lies on D-347's window - load_inputs() cuts the levels and record_dry_bounds() the dry months at RECORD_FIT_START, so the forecast/hindcast sides, the stability blocks and the CCW start placement are laid out on 2010 onward (forecast lengths above the 96 months of 2010-17 no longer fit, so they are absent, not equal to the full fit); fit_start/fit_end come from the fit; every fit states its window. Was "1.1.0"  # 2026-11-27 (D-348): the per-cluster summary groups over cluster-level wells (boundary and set-aside out); the all-wells group unchanged. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
+__version__ = "1.6.0"  # 2026-12-16 (D-375; Martin: "scripts 50A and 50C should also move to open ground wells only"): the CCW record-length medians are also taken over the open-ground wells (Script 39 in_forest False), group "open" in 50_04 and report keys reclen_ccw_{nse,bias_m,pearson_r}_<form>_median_L<L>_<end>_open. Additive: the all-wells keys stay. Was "1.5.0"  # 2026-12-16 (Martin, card paperM-static-warren-draft: "Approve 1–3; run the Figure 10 tests"): ranwell_by_length() scores Ranwell's 1951-53 seasons from each paired well's own fitted-floor (Model B) coefficients fitted on L calendar months from the start or the end of the record, as 50b's E9 scores them (NSE after the mean offset, headline pairings), with an identity row on the comparison window that reproduces 50b's ranwell_nse_median_model_b; report keys reclen_ranwell_nse_B_median_{L<L>_<end>,cw}[_all_pairings] and reclen_ranwell_n_headline_*. Additive: no existing key or file moves. Was "1.4.0"  # 2026-12-08 (D-373): the TLM (form T, Model B with beta_3 held at 0; reclen_common 1.2.0) is scored on the forecast and within-record hindcast experiments at every length, with reclen_nse_{fwd,rev}_T_* keys; no stability rows (no beta_3). Additive: A, B and M unchanged. Was "1.3.0"  # 2026-12-03 (J-40, D-362): the stable-length report numbers also over land cover and the two named forest sets (utils/well_sets.py), reclen_stable_*_{open_dune,forest,main_forest,coastal_forest}, for Paper M's Table 4 without clusters. Additive. Was "1.2.0"  # 2026-11-27 (D-349 (1), A2): the record-length layout lies on D-347's window - load_inputs() cuts the levels and record_dry_bounds() the dry months at RECORD_FIT_START, so the forecast/hindcast sides, the stability blocks and the CCW start placement are laid out on 2010 onward (forecast lengths above the 96 months of 2010-17 no longer fit, so they are absent, not equal to the full fit); fit_start/fit_end come from the fit; every fit states its window. Was "1.1.0"  # 2026-11-27 (D-348): the per-cluster summary groups over cluster-level wells (boundary and set-aside out); the all-wells group unchanged. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Script 50 (50_record_length.py) as it was at 1.30.0, carried over whole by J-15: its docstring, then its
@@ -757,11 +757,18 @@ def by_cluster(df: pd.DataFrame, dev: pd.DataFrame, ccw: pd.DataFrame) -> pd.Dat
                 rows.append(dict(group=gname, experiment="stability", form=form, length=L, end="",
                                  metric=metric, median=m, p10=p10, p90=p90, n_wells=n))
     if len(ccw):
-        for (form, L, end), gg in ccw.groupby(["form", "length", "end"]):
-            for metric in ("nse", "bias_m", "pearson_r", "nse_bias_removed"):
-                m, p10, p90, n = stats_(gg[metric])
-                rows.append(dict(group="all", experiment="ccw_hindcast", form=form, length=L, end=end,
-                                 metric=metric, median=m, p10=p10, p90=p90, n_wells=n))
+        # 1.6.0 (D-375; Martin 2026-12-16: "scripts 50A and 50C should also move to open ground wells only"): the
+        # CCW medians also over the open-ground wells (Script 39's in_forest False), group "open"; "all" stays
+        _open = set()
+        if OUT_39_PER_WELL.exists():
+            _p39 = pd.read_csv(OUT_39_PER_WELL)
+            _open = set(_p39.loc[~_p39["in_forest"].astype(bool), "well"].astype(str).str.lower())
+        for gname, sub in (("all", ccw), ("open", ccw[ccw["well"].astype(str).str.lower().isin(_open)])):
+            for (form, L, end), gg in sub.groupby(["form", "length", "end"]):
+                for metric in ("nse", "bias_m", "pearson_r", "nse_bias_removed"):
+                    m, p10, p90, n = stats_(gg[metric])
+                    rows.append(dict(group=gname, experiment="ccw_hindcast", form=form, length=L, end=end,
+                                     metric=metric, median=m, p10=p10, p90=p90, n_wells=n))
     out = pd.DataFrame(rows)
     order = {L: i for i, L in enumerate(LENGTHS)}
     return out.sort_values(["experiment", "group", "form", "metric", "end"],
@@ -855,12 +862,33 @@ def report_numbers(df, dev, stab, ccw, summ, checks) -> ReportNumbers:
             for L in LENGTHS:
                 for end in (("all",) if L == FULL else ("start", "end")):
                     for metric in ("nse", "bias_m", "pearson_r"):
-                        v, n = get("ccw_hindcast", "all", form, L, metric, end)
-                        if n:
-                            rr.add(f"reclen_ccw_{metric}_{form}_median_L{L}_{end}", v,
-                                   unit="m" if metric == "bias_m" else "",
-                                   note=f"CCW 1989-96 hindcast, Model {form} fitted on {L} months from the "
-                                        f"{end} of the modern record; median over n = {n} wells")
+                        for grp, sfx, lab in (("all", "", "wells"), ("open", "_open", "open-ground wells (D-375)")):
+                            v, n = get("ccw_hindcast", grp, form, L, metric, end)
+                            if n:
+                                rr.add(f"reclen_ccw_{metric}_{form}_median_L{L}_{end}{sfx}", v,
+                                       unit="m" if metric == "bias_m" else "",
+                                       note=f"CCW 1989-96 hindcast, Model {form} fitted on {L} months from the "
+                                            f"{end} of the modern record; median over n = {n} {lab}")
+    # 1.6.0 (D-375, D-376): the open-ground short-record range on 1989-96 (every length below the full record, both
+    # placements), and how many of those medians lie within the model's ordinary error over a span that long (Script 39
+    # ccw_modern_window_oos_abs_bias_max_m) - the summary Paper M Section 5.3 quotes
+    if len(ccw):
+        sh = summ[(summ.experiment == "ccw_hindcast") & (summ.group == "open") & (summ.form == "B")
+                  & (summ.metric == "bias_m") & (summ.length != FULL)].dropna(subset=["median"])
+        if len(sh):
+            tol = np.nan
+            if paths.OUT_39_REPORT_NUMBERS.exists():
+                _t = pd.read_csv(paths.OUT_39_REPORT_NUMBERS)
+                _t = dict(zip(_t["Parameter"].astype(str), pd.to_numeric(_t["Value"], errors="coerce")))
+                tol = float(_t.get("ccw_modern_window_oos_abs_bias_max_m", np.nan))
+            _w = "Model B median bias on CCW 1989-96, open-ground wells, every length below the full record, both placements"
+            rr.add("reclen_ccw_bias_m_B_open_short_min", float(sh["median"].min()), unit="m", note=f"lowest {_w}")
+            rr.add("reclen_ccw_bias_m_B_open_short_max", float(sh["median"].max()), unit="m", note=f"highest {_w}")
+            rr.add("reclen_ccw_bias_m_B_open_short_n", float(len(sh)), unit="count", note=f"number of {_w}")
+            if np.isfinite(tol):
+                rr.add("reclen_ccw_bias_m_B_open_short_n_within_ordinary", float((sh["median"].abs() <= tol).sum()),
+                       unit="count", note=f"of the {len(sh)} {_w}, those within the model's ordinary 84-month error "
+                                          f"({tol:.3f} m, Script 39 ccw_modern_window_oos_abs_bias_max_m)")
     full = df[(df["experiment"] == "stability") & (df["length"] == FULL)]
     for g, gg in groups(full):
         for form, _ in REPORT_FORMS:

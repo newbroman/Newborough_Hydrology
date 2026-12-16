@@ -150,7 +150,7 @@ EPSG:27700. See data/COASTLINE_PROVENANCE.md.
 
 from __future__ import annotations
 
-__version__ = "1.53.0"  # 2026-12-10 (N31, Martin: "Fix labels, keep ids"): 25_32 panel (a) names the sources by fall_decomposition.SOURCE_LABEL ("1993 fellings", "plantation edge"), not by their ids. Figure text only. Was "1.52.1"  # 2026-12-03 (J-48; Martin: "Drop the sign reason; AIC alone carries it"): the Headline_DeltaAIC_lincap_vs_exp note no longer gives the far-field sign ground, false on the 2010 window (exp c +6.80 vs observed +4.19). Note text only; no value changes. Was "1.52.0"  # 2026-12-03 (Martin, coordinator page: "Approve the test"): the recharge shift within the Western Dune cluster, C3f against C3o (fdec.recharge_within_cluster; keys fall_recharge_within_*); 25_32 panel (a) on a sequential scale; 25_35 the distance bands as a graph (b0064). Was "1.51.0"  # 2026-12-01 (Martin: "the interception graphs don't look that much different between periods.... They need to be averaged"): 25_34 leads with the group averages (geometric mean ratio, 95% bootstrap over wells, forest over open), the wells behind them in panel (b). Was "1.50.0"  # 2026-11-30 (Martin: "Could it be increased interception"; "make it a pipeline test. The only things I can see is that the canopy started to close around those dates"): 25_33/25_34 the recharge shift (fdec.recharge_shift: beta_1 after the fall over before it, forest against open, rule RECHARGE_* fixed before the run). Was "1.49.0"  # 2026-11-30 (Martin: "start with CEH11 and the source fit"): 25_30 reference check (fdec.reference_check: is each inland reference coast-affected?); 25_31/25_31b/25_31c/25_32 the 2009 drawdown as a diffusive arrival from the shore, the plantation edge, the 1998 fellings or a free point, against one drop everywhere at once (fdec.source_fit). Was "1.48.0"  # 2026-11-30 (D-354, Martin: "yes move to the 2010 window"): the headline coastal fits (full, forest-free, C3-only, canopy-controlled) and everything built on them - delete-one-well errors, covariate range, seasonality, cluster partition, distance bands - start at COASTAL_FIT_START (= RECORD_FIT_START, D-347). The window sweep, rolling windows, before/after-2011 split and step tests keep the whole record (their subject is the window or the step). Was "1.47.0"  # 2026-11-30 (Martin: "Could we shorten the comparison window to only where all wells have water in them during the summer"): the fall window sensitivity, 25_29 (utils/fall_decomposition 1.4.0 window_sensitivity; keys fall_win_*, fall_dry_summer_wells_*, fall_smin_n_dry_*). Additive. Was "1.46.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall decomposition (25_23/25_24, utils/fall_decomposition 1.2.0) is on the mean spring level; distance_band_decomposition takes a metric, and the spring band table is written beside the summer one (25_17c; keys band_spring_*). The summer tables and keys are unchanged. Was "1.45.0"  # 2026-11-30 (Martin: "Add every number marked into the pipeline"; the replacement Paper C): the 2009 fall decomposed by each well's own Model B run forward from its first reading (utils/fall_decomposition.py): 25_23 per well, 25_24 by distance band, 25_25 the monthly residual and its near-minus-far series (Script 40 reads it), 25_26 the headline panel fit with a per-well memory covariate; report keys fall_* and memcov_*. Was "1.44.0"  # 2026-11-29 (Martin: Paper 2's coastal section, "we need to do option A and option B"): the cluster partition is also written on the D-347 window (25_03_cluster_partition_from_2010.csv and the spring twin): the forest-free headline refitted, and the per-well and balanced-mean trends recomputed, from RECORD_FIT_START; the 2005-2025 partition is unchanged. Additive. Was "1.43.0"  # 2026-11-27 (D-348; Martin: "report 'not estimable'"): a partition row needs PARTITION_MIN_WELLS = 3 panel wells; C3f has two (NW9, NW11: four of its six wells are in the BACI clearfell zone) and is written not estimable. Was "1.42.0"  # 2026-11-27 (D-348): cluster partition rows (25_03 and the record-length table) and the C3-only fit from cluster-level wells (boundary and set-aside reference wells out); per-well panels keep every well; C5 rows annotated as C3f. Was "1.41.1"  # Hollingham (2026) — 2026-11-26 (D-347 (5)): the before/after-step fits keep the
+__version__ = "1.54.0"  # 2026-12-16 (2026-12-16q, NRG coordinator): the Era of the rows built on the headline fits is read from the fit window (headline_era), not typed "2005-2026", which it has not been since 1.48.0 (D-354). Label only; no value changes. Was "1.53.0"  # 2026-12-10 (N31, Martin: "Fix labels, keep ids"): 25_32 panel (a) names the sources by fall_decomposition.SOURCE_LABEL ("1993 fellings", "plantation edge"), not by their ids. Figure text only. Was "1.52.1"  # 2026-12-03 (J-48; Martin: "Drop the sign reason; AIC alone carries it"): the Headline_DeltaAIC_lincap_vs_exp note no longer gives the far-field sign ground, false on the 2010 window (exp c +6.80 vs observed +4.19). Note text only; no value changes. Was "1.52.0"  # 2026-12-03 (Martin, coordinator page: "Approve the test"): the recharge shift within the Western Dune cluster, C3f against C3o (fdec.recharge_within_cluster; keys fall_recharge_within_*); 25_32 panel (a) on a sequential scale; 25_35 the distance bands as a graph (b0064). Was "1.51.0"  # 2026-12-01 (Martin: "the interception graphs don't look that much different between periods.... They need to be averaged"): 25_34 leads with the group averages (geometric mean ratio, 95% bootstrap over wells, forest over open), the wells behind them in panel (b). Was "1.50.0"  # 2026-11-30 (Martin: "Could it be increased interception"; "make it a pipeline test. The only things I can see is that the canopy started to close around those dates"): 25_33/25_34 the recharge shift (fdec.recharge_shift: beta_1 after the fall over before it, forest against open, rule RECHARGE_* fixed before the run). Was "1.49.0"  # 2026-11-30 (Martin: "start with CEH11 and the source fit"): 25_30 reference check (fdec.reference_check: is each inland reference coast-affected?); 25_31/25_31b/25_31c/25_32 the 2009 drawdown as a diffusive arrival from the shore, the plantation edge, the 1998 fellings or a free point, against one drop everywhere at once (fdec.source_fit). Was "1.48.0"  # 2026-11-30 (D-354, Martin: "yes move to the 2010 window"): the headline coastal fits (full, forest-free, C3-only, canopy-controlled) and everything built on them - delete-one-well errors, covariate range, seasonality, cluster partition, distance bands - start at COASTAL_FIT_START (= RECORD_FIT_START, D-347). The window sweep, rolling windows, before/after-2011 split and step tests keep the whole record (their subject is the window or the step). Was "1.47.0"  # 2026-11-30 (Martin: "Could we shorten the comparison window to only where all wells have water in them during the summer"): the fall window sensitivity, 25_29 (utils/fall_decomposition 1.4.0 window_sensitivity; keys fall_win_*, fall_dry_summer_wells_*, fall_smin_n_dry_*). Additive. Was "1.46.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall decomposition (25_23/25_24, utils/fall_decomposition 1.2.0) is on the mean spring level; distance_band_decomposition takes a metric, and the spring band table is written beside the summer one (25_17c; keys band_spring_*). The summer tables and keys are unchanged. Was "1.45.0"  # 2026-11-30 (Martin: "Add every number marked into the pipeline"; the replacement Paper C): the 2009 fall decomposed by each well's own Model B run forward from its first reading (utils/fall_decomposition.py): 25_23 per well, 25_24 by distance band, 25_25 the monthly residual and its near-minus-far series (Script 40 reads it), 25_26 the headline panel fit with a per-well memory covariate; report keys fall_* and memcov_*. Was "1.44.0"  # 2026-11-29 (Martin: Paper 2's coastal section, "we need to do option A and option B"): the cluster partition is also written on the D-347 window (25_03_cluster_partition_from_2010.csv and the spring twin): the forest-free headline refitted, and the per-well and balanced-mean trends recomputed, from RECORD_FIT_START; the 2005-2025 partition is unchanged. Additive. Was "1.43.0"  # 2026-11-27 (D-348; Martin: "report 'not estimable'"): a partition row needs PARTITION_MIN_WELLS = 3 panel wells; C3f has two (NW9, NW11: four of its six wells are in the BACI clearfell zone) and is written not estimable. Was "1.42.0"  # 2026-11-27 (D-348): cluster partition rows (25_03 and the record-length table) and the C3-only fit from cluster-level wells (boundary and set-aside reference wells out); per-well panels keep every well; C5 rows annotated as C3f. Was "1.41.1"  # Hollingham (2026) — 2026-11-26 (D-347 (5)): the before/after-step fits keep the
 #   whole record (start=None); their subject is the 2009 step. Nothing else changes.
 # 1.41.0  # Hollingham (2026) - 2026-11-25 (later; Martin, Paper C). (1) THE RIDGE BUFFER ("We do have a
 #   ridge outline - it's the 20 m contour. Use 200 m from the 20 m contour"): ridge_distances() takes the bedrock ridge as
@@ -3579,6 +3579,16 @@ def plot_delta0_leave_one_out(loo: pd.DataFrame, fig_path: Path) -> None:
     render_figure(fig, fig_path)
 
 
+def headline_era(fits: dict) -> str:
+    """The headline fit window as 'YYYY-YYYY', read from the forest-free linear-capped fit itself.
+
+    1.54.0: the rows built on the headline fits carried a typed "2005-2026" after 1.48.0 (D-354) moved
+    those fits to COASTAL_FIT_START; the label now follows the window the fit was run on.
+    """
+    f = fits[("forest_free", "linear_capped")]
+    return f"{pd.Timestamp(f['date_min']):%Y}-{pd.Timestamp(f['date_max']):%Y}"
+
+
 def build_report_numbers(fits: dict,
                           partition: pd.DataFrame,
                           baci_corr: pd.DataFrame,
@@ -3598,6 +3608,7 @@ def build_report_numbers(fits: dict,
     """
     rows = []
     decay_funcs = decay_funcs or {}
+    _era = headline_era(fits)   # 1.54.0
     # Headline fit (forest-free linear-capped)
     ff = fits[("forest_free", "linear_capped")]
 
@@ -3650,7 +3661,7 @@ def build_report_numbers(fits: dict,
         _se = (f"SE={_ref['se']:.2f}, 95% CI [{_ref['ci_lo']:.1f}, "
                f"{_ref['ci_hi']:.1f}], " if _ref["se"] is not None else "")
         rows.append({"Parameter": "Headline_coastal_rate_at_ref",
-                      "Well": "", "Era": "2005-2026",
+                      "Well": "", "Era": _era,
                       "Value": _ref["value"],
                       "Unit": "mm/yr",
                       "Note": (f"HEADLINE coast-edge trend, evaluated at "
@@ -3661,7 +3672,7 @@ def build_report_numbers(fits: dict,
                                f"delta-method SE over the full parameter "
                                f"covariance.{_spread}")})
         rows.append({"Parameter": "Headline_reference_distance",
-                      "Well": "", "Era": "2005-2026",
+                      "Well": "", "Era": _era,
                       "Value": float(COASTAL_REFERENCE_DISTANCE_M),
                       "Unit": "m",
                       "Note": ("config.COASTAL_REFERENCE_DISTANCE_M — the "
@@ -3671,7 +3682,7 @@ def build_report_numbers(fits: dict,
                                "outside the data")})
 
     rows.append({"Parameter": "Headline_fit_delta_0",
-                  "Well": "", "Era": "2005-2026",
+                  "Well": "", "Era": _era,
                   "Value": round(float(ff["popt"][0]), 2),
                   "Unit": "mm/yr",
                   "Note": (f"Fitted decay AMPLITUDE at d=0, not the headline "
@@ -3689,13 +3700,13 @@ def build_report_numbers(fits: dict,
                             f"which dropped three open-ground wells including "
                             f"ceh3 at 176 m")})
     rows.append({"Parameter": "Headline_fit_L",
-                  "Well": "", "Era": "2005-2026",
+                  "Well": "", "Era": _era,
                   "Value": round(float(ff["popt"][1]), 0),
                   "Unit": "m",
                   "Note": (f"Forest-free linear-capped, "
                             f"SE={ff['perr'][1]:.0f}")})
     rows.append({"Parameter": "Headline_fit_c",
-                  "Well": "", "Era": "2005-2026",
+                  "Well": "", "Era": _era,
                   "Value": round(float(ff["popt"][2]), 2),
                   "Unit": "mm/yr",
                   "Note": (f"Forest-free linear-capped far-field asymptote, "
@@ -3708,7 +3719,7 @@ def build_report_numbers(fits: dict,
     # AIC comparison
     fe = fits[("forest_free", "exponential")]
     rows.append({"Parameter": "Headline_DeltaAIC_lincap_vs_exp",
-                  "Well": "", "Era": "2005-2026",
+                  "Well": "", "Era": _era,
                   "Value": round(fe["aic"] - ff["aic"], 1),
                   "Unit": "",
                   "Note": (f"exp − lin-cap; positive favours lin-cap, negative "
@@ -3729,7 +3740,7 @@ def build_report_numbers(fits: dict,
     can = fits.get(("full_canopy", "linear_capped"))
     if can is not None:
         rows.append({"Parameter": "Canopy_controlled_delta_0",
-                      "Well": "", "Era": "2005-2026",
+                      "Well": "", "Era": _era,
                       "Value": float(can["popt"][0]),   # unrounded, D-035
                       "Unit": "mm/yr",
                       "Note": (f"Full network, linear-capped, canopy x time "
@@ -3739,7 +3750,7 @@ def build_report_numbers(fits: dict,
                                 f"forest-free headline, which drops the "
                                 f"forested wells instead of measuring them")})
         rows.append({"Parameter": "Canopy_extra_drift",
-                      "Well": "", "Era": "2005-2026",
+                      "Well": "", "Era": _era,
                       "Value": float(can["beta_forest_mm_yr"]),  # unrounded, D-035
                       "Unit": "mm/yr",
                       "Note": (f"Absorbed canopy x time coefficient: extra fall "
@@ -3756,7 +3767,7 @@ def build_report_numbers(fits: dict,
     if not c5.empty:
         r = c5.iloc[0]
         rows.append({"Parameter": "C5_gradient_pct_of_basis",
-                      "Well": "", "Era": "2005-2026",
+                      "Well": "", "Era": _era,
                       "Value": float(r["coastal_gradient_pct_of_basis"]),
                       "Unit": "%",
                       "Note": (f"basis = {r['decomposition_basis']} "
@@ -3773,7 +3784,7 @@ def build_report_numbers(fits: dict,
         # directly (current decomposition basis, and the per-well mean given
         # alongside it as a second, non-basis reading). Unrounded (D-035).
         rows.append({"Parameter": "C5_observed_balanced_annual_mean",
-                      "Well": "C5", "Era": "2005-2026",
+                      "Well": "C5", "Era": _era,
                       "Value": float(r["observed_balanced_annual_mean_mm_yr"]),
                       "Unit": "mm/yr",
                       "Note": ("C5 = C3f (Western Dune, forest; D-348) observed_balanced_annual_"
@@ -3783,7 +3794,7 @@ def build_report_numbers(fits: dict,
                                "the earlier k=5 partition; do not cite the "
                                "old figure.")})
         rows.append({"Parameter": "C5_observed_per_well_mean",
-                      "Well": "C5", "Era": "2005-2026",
+                      "Well": "C5", "Era": _era,
                       "Value": float(r["observed_per_well_mean_mm_yr"]),
                       "Unit": "mm/yr",
                       "Note": ("C5 = C3f (Western Dune, forest; D-348) observed_per_well_mean_"
@@ -3800,7 +3811,7 @@ def build_report_numbers(fits: dict,
     if _ff_exp_key in fits:
         _fe_c = fits[_ff_exp_key]
         rows.append({"Parameter": "ForestFree_exponential_c",
-                      "Well": "", "Era": "2005-2026",
+                      "Well": "", "Era": _era,
                       "Value": float(_fe_c["popt"][2]),
                       "Unit": "mm/yr",
                       "Note": (f"Forest-free EXPONENTIAL far-field asymptote "
@@ -3809,7 +3820,7 @@ def build_report_numbers(fits: dict,
                                f"non-quotable-as-a-rate caveat as "
                                f"Headline_fit_c.")})
         rows.append({"Parameter": "ForestFree_d0_disagreement_lincap_vs_exp",
-                      "Well": "", "Era": "2005-2026",
+                      "Well": "", "Era": _era,
                       "Value": abs(float(ff["popt"][0]) - float(_fe_c["popt"][0])),
                       "Unit": "mm/yr",
                       "Note": ("Absolute difference between the two decay "
@@ -3825,7 +3836,7 @@ def build_report_numbers(fits: dict,
             _ref_ex = delta_at_distance(_fe_c, decay_funcs[_ff_exp_key],
                                         COASTAL_REFERENCE_DISTANCE_M)["value"]
             rows.append({"Parameter": "ForestFree_ref_disagreement_lincap_vs_exp",
-                         "Well": "", "Era": "2005-2026",
+                         "Well": "", "Era": _era,
                          "Value": abs(float(_ref_lc) - float(_ref_ex)),
                          "Unit": "mm/yr",
                          "Note": (f"Absolute difference between the two decay "
@@ -3841,7 +3852,7 @@ def build_report_numbers(fits: dict,
         if _d0e < 0 < _ce:
             _x0 = -_Le * np.log(-_ce / _d0e)
             rows.append({"Parameter": "ForestFree_exponential_zero_crossing",
-                          "Well": "", "Era": "2005-2026",
+                          "Well": "", "Era": _era,
                           "Value": _x0,
                           "Unit": "m",
                           "Note": ("Distance at which the forest-free "
@@ -3863,7 +3874,7 @@ def build_report_numbers(fits: dict,
         if _lc_key in fits and _exp_key in fits:
             _delta = fits[_exp_key]["aic"] - fits[_lc_key]["aic"]
             rows.append({"Parameter": f"DeltaAIC_lincap_vs_exp_{_spec}",
-                          "Well": "", "Era": "2005-2026",
+                          "Well": "", "Era": _era,
                           "Value": float(_delta),
                           "Unit": "",
                           "Note": (f"exp − lin-cap AIC on the {_label} spec "
@@ -4145,7 +4156,7 @@ def t91_rolling_and_open_dune_rows(rolling: pd.DataFrame,
     return rows
 
 
-def correction_dispersion_rows(corr_diag: pd.DataFrame) -> list[dict]:
+def correction_dispersion_rows(corr_diag: pd.DataFrame, _era: str = "") -> list[dict]:
     """T-96 report-number rows, in build_report_numbers' schema: per donor fit
     in the 25_14 correction diagnostic, the share of the variance in per-well
     trend that the distance profile accounts for (r2_distance, as a percentage)
@@ -4161,13 +4172,13 @@ def correction_dispersion_rows(corr_diag: pd.DataFrame) -> list[dict]:
         base = (f"25_14 correction diagnostic, metric {r0['metric']}, donor fit "
                 f"{fit_label}, {int(r0['n_slopes_used'])} per-well slopes; ")
         rows.append({"Parameter": "CorrectionDiag_r2_distance_pct",
-                     "Well": fit_label, "Era": "2005-2026",
+                     "Well": fit_label, "Era": _era,
                      "Value": 100.0 * float(r0["r2_distance"]), "Unit": "%",
                      "Note": base + "share of the variance in per-well trend "
                                     "accounted for by the distance profile "
                                     "(r2_distance x 100)."})
         rows.append({"Parameter": "CorrectionDiag_resid_sd",
-                     "Well": fit_label, "Era": "2005-2026",
+                     "Well": fit_label, "Era": _era,
                      "Value": float(r0["resid_sd_mm_yr"]), "Unit": "mm/yr",
                      "Note": base + "SD (ddof=1) of per-well trend about the "
                                     "fitted profile (resid_sd_mm_yr)."})
@@ -6289,7 +6300,7 @@ def main() -> None:
         # T-96: distance-profile dispersion from 25_14 (report10 §5.7.7).
         report = pd.concat(
             [report, pd.DataFrame(correction_dispersion_rows(
-                corr_diags.get("summer_min")))],
+                corr_diags.get("summer_min"), headline_era(fits)))],
             ignore_index=True)
         # 1.40.0: Paper C distance bands, split-2011 and breach tests.
         report = pd.concat([report, pd.DataFrame(paper_c_rows)], ignore_index=True)

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_84.odt — do not edit. source-sha256=04cd64ee036e6358 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_85.odt — do not edit. source-sha256=b49f4d287b1116a4 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -226,6 +226,8 @@ The fixed-floor model's advantages are narrower than they look. It settles its d
 
 ## []{#anchor}5.2 Limits of the fitted-floor model
 
+The model describes the warren as it is now. Its coefficients are fitted to the modern record, so a hindcast asks how today's warren would have responded to an earlier climate, not how the warren of that time did. The warren has changed since: the forest has grown, been thinned and been felled, the coast has retreated, slacks have been scraped, and the climate is warmer. Those changes are examined in the companion paper (Hollingham, 2026a). Where a hindcast departs from the old readings, part of the departure may be the warren's change rather than the model's error. The forest wells of 1989--96 show it most clearly (Section 4.4): at NW9 the canopy closed over a well that was open, and WMC3 was felled after the decade it is scored on.
+
 The model puts the 1989--96 water table 0.13 m too high at the median open-ground well (Section 4.4). That is larger than the change the record was meant to measure. Any model that fits its own base level learns that level from the modern record, which includes the recent wet years. In the fitted-floor model the level returns quickly to that base, and the lasting response to a change in climate is smaller the faster the level returns, so a drier decade pulls the modelled level down less than the real one fell.
 
 The two epochs ask for two time scales, a fast return to the mean and a slow one that holds the level through a drier decade. A single linear store has one.
@@ -242,7 +244,7 @@ The split test's largest disagreement is in the main forest. Run back over 2010-
 
 ## []{#anchor}5.3 Using the chosen model
 
-There are two choices in using the fitted-floor model: whose coefficients, a well's own or its nearest neighbour's, and how much record, the full record or only a few years (Figure 10). On the coming years each serves: a well's own coefficients give 0.77 on the full record and 0.71 on 24 months, and a neighbour's forecast the open dune nearly as well as the well's own (r² 0.82 against 0.83). This is the result a manager with a new dipwell can use. On another climate's seasons a well's own coefficients serve (0.83). For a lasting drier shift none serves: every combination puts the 1989--96 water table too high, by 0.18 to 0.37 m on short records, because the error comes from the model, not from the wells or the record.
+There are two choices in using the fitted-floor model: whose coefficients, a well's own or its nearest neighbour's, and how much record, the full record or only a few years (Figure 10). On the coming years each serves: a well's own coefficients give 0.77 on the full record and 0.71 on 24 months, and a neighbour's forecast the open dune nearly as well as the well's own (r² 0.82 against 0.83). This is the result a manager with a new dipwell can use. On another climate's seasons a well's own coefficients serve (0.83). For a lasting drier shift none serves: every combination puts the 1989--96 water table too high, by 0.18 to 0.37 m on short records, because most of the error comes from the model, not from the wells or the record; part may be the warren's own change since (Section 5.2).
 
 ![](Pictures/NRG_v1_71_50_55_decision_tree_wells.png){width="468.00pt" height="424.13pt"}
 
@@ -275,7 +277,7 @@ Two questions remain, each with the measurement or test that would settle it. Wh
 
 Of three head-only models fitted to a monthly water-level record, the standard exponential-response model written month by month, with a fitted floor, is the one to use for forecasting. Within the recorded climate it forecasts from two years of record, and a new well can borrow its neighbour's coefficients. A model without drainage drifts and cannot forecast. A fixed floor forecasts worse on every within-record test, and its closer median on a drier decade comes from errors that cancel.
 
-Its main limitation is a lastingly drier climate. Against a drier decade that no fit had seen it puts the water table 0.13 m too high on open ground, so its projections of a falling water table are likely to be too small. At Newborough, under a high-emissions climate, it puts the median fall of the summer level at 0.20 m in the 2050s, within the range the hindcast has tested, and 0.37 m in the 2080s, beyond it. Because those falls are likely to be too small, the fixed floor's 0.48 m for the 2080s is quoted beside it, to show how much larger the fall could be; it is not a second forecast. The main forest is withheld, because its drainage coefficient is not identified on the record.
+The model describes a static warren: today's vegetation, coastline and scrapes. Run back against a drier decade that no fit had seen, it puts the water table 0.13 m too high on open ground. Part of that is the model, which returns too quickly to a base learned from the recent wet years. Part may be the warren, which has changed since. Where a hindcast departs from the old readings it points to what has changed. Its projections carry the same limit: they show how today's warren would respond to a drier climate, so they can be judged only alongside the changes the warren itself will go through, and the falls they give are likely to be too small. At Newborough, under a high-emissions climate, it puts the median fall of the summer level at 0.20 m in the 2050s, within the range the hindcast has tested, and 0.37 m in the 2080s, beyond it. Because those falls are likely to be too small, the fixed floor's 0.48 m for the 2080s is quoted beside it, to show how much larger the fall could be; it is not a second forecast. The main forest is withheld, because its drainage coefficient is not identified on the record.
 
 Each of these tests should be repeated at every site, with the fitting basis declared.
 

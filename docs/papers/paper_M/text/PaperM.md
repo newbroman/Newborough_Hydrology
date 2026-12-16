@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_81.odt — do not edit. source-sha256=6cc4064fb5eb787a pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_82.odt — do not edit. source-sha256=51608e9e7b2b7696 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -19,7 +19,7 @@ Draft --- 2026
 -   The fitted-floor model forecasts best. It scores 0.77 and 0.79 across the split, against the fixed-floor model's 0.60 and 0.69 with the floor at 3.7 m. From two years of record it scores 0.71, where the fixed-floor model falls to −0.12.
 -   At Ranwell's three headline sites, the fitted-floor model also reproduces the seasons of 1951--53 best (0.83, against 0.46 for a fixed floor).
 -   On the drier decade of 1989--96, at the 6 open-ground wells, the fitted-floor model puts the water table 0.13 m too high, with NSE 0.40; the fixed-floor model is 0.26 m too low, with NSE −0.23.
--   Forecasts fail under the main forest, where every model fails across the split (the fitted-floor model scores 0.12 forward), and at the 3 forest wells of 1989--96 (−3.65). The coastal forest forecasts as well as the open dune (0.78).
+-   Forecasts fail under the main forest, where every model fails across the split (the fitted-floor model scores 0.12 forward), and at the 2 wells of 1989--96 that were forest then and are under forest now (−3.78 and −3.65). The coastal forest forecasts as well as the open dune (0.78).
 -   The fitted-floor model serves new and broken records. One well's coefficients forecast its neighbour nearly as well as the neighbour's own (r² 0.82 against 0.83), and the nearest measured well fills a gap in a record (median miss 0.041 m).
 
 We recommend the fitted-floor model, and quote the fixed-floor model's larger summer fall beside its projections.
@@ -164,9 +164,9 @@ Figure 5. The open-dune rule run freely from 1930 on the RAF Valley weather (gre
 
 Figure 6. One month of the warren hindcast (December 2000). The open-dune rule, run from 1930 and quantile-mapped to the reference network's observed median over the well years, is shown through the two Sentinel-2 wet-area curves. It uses the model and is calibrated to the well record; it is not a test of skill.
 
-Over 1989--96, with each well's coefficients fitted to its last 98 months of record up to February 2026, the models are compared at the 6 wells on open ground; the 3 wells under forest are reported separately, because none of the three models carries a canopy and under forest all three fail. On open ground the fitted-floor model puts the water table 0.13 m too high at the median well, with NSE 0.40. The fixed-floor model at 3.7 m is 0.26 m too low, with NSE −0.23, and at mean high water 0.36 m too low, with NSE −0.58.
+Over 1989--96, with each well's coefficients fitted to its last 98 months of record up to February 2026, the models are compared at the 6 wells on open ground; the wells under forest are reported separately, because none of the three models carries a canopy and under forest all three fail. On open ground the fitted-floor model puts the water table 0.13 m too high at the median well, with NSE 0.40. The fixed-floor model at 3.7 m is 0.26 m too low, with NSE −0.23, and at mean high water 0.36 m too low, with NSE −0.58.
 
-Under forest (NW9, NW11 and WMC3) the order reverses: the fixed-floor model at mean high water scores −0.08, at 3.7 m −1.20, and the fitted-floor model −3.65, 0.44 m too high. NW9 is counted with the forest because it stands under canopy today, so its coefficients are fitted to a forested record, although it was open ground in 1989. Pooled over all 9 wells, the fixed-floor model at 3.7 m is only 0.02 m out at the median, but that is wells too dry on open ground balanced by wells too wet under forest. At two of the forest wells and one open-ground well, NW13, a reading lies within 0.1 m of the bottom of the dipwell: there the water fell below the pipe, the true level was lower still, and every model sits above those readings.
+Under forest the order reverses. At NW11, forest throughout, and WMC3, forest in 1989--96 and clear-felled in December 2017, the fixed-floor model at mean high water scores −0.08 and 0.11, at 3.7 m −2.61 and −1.20, and the fitted-floor model −3.78 and −3.65, 0.51 m and 0.44 m too high. WMC3's coefficients are fitted to its record after the felling, so its hindcast runs a felled well back over a forested one. NW9, in the coastal forest, is named on its own. It was open ground in 1989 and stands under canopy today, so its coefficients come from a forested record run back over an open one. There the fitted-floor model scores −2.57, 0.35 m too high, and the fixed-floor model at 3.7 m −0.25, although across the January 2018 split the coastal forest forecasts as well as the open dune (Section 4.2). Pooled over all 9 wells, the fixed-floor model at 3.7 m is only 0.02 m out at the median, but that is wells too dry on open ground balanced by wells too wet under forest. At NW11, WMC3 and one open-ground well, NW13, a reading lies within 0.1 m of the bottom of the dipwell: there the water fell below the pipe, the true level was lower still, and every model sits above those readings.
 
 ![](Pictures/NRG_v1_71_39_04_hindcast.png){width="420.78pt" height="540.00pt"}
 
@@ -210,7 +210,7 @@ It did not, however, deliver the physics it was built for. At one main-forest we
   Ranwell 1951--53 seasons, NSE                  0.83          0.46          0.58    ---     Fitted
   1989--96 NSE, 6 open-ground wells              0.40          −0.23         −0.58   −33     Fitted
   1989--96 level bias (m), 6 open-ground wells   +0.13         −0.26         −0.36   −1.52   Fitted
-  1989--96 NSE, 3 forest wells                   −3.65         −1.20         −0.08   −22     None forecasts; MHW least bad
+  1989--96 NSE, 2 forest wells (NW11, WMC3)      −3.71         −1.91         0.02    −22     None forecasts; MHW least bad
   CEH14 free-run NSE                             0.28          −3.53         −0.37   0.00    Fitted
   Record for a stable β₃ (months)                60            36            36      ---     Fixed
   Summer fall, 2050s / 2080s (m)                 0.20 / 0.37   0.27 / 0.48   ---     ---     quoted beside the fitted floor

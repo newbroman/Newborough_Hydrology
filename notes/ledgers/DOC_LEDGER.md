@@ -9,7 +9,7 @@
 
 | Published PDF | Source ODT (recorded) | Built (UTC) | State |
 |---|---|---|---|
-| `docs/academic_summaries/academic_summary.pdf` | `academic_Summary_v1_50.odt` | 2026-12-16T02:48:51Z | current |
+| `docs/academic_summaries/academic_summary.pdf` | `academic_Summary_v1_51.odt` | 2026-12-16T13:54:30Z | current |
 | `docs/academic_summaries/crynodeb_academaidd.pdf` | `crynodeb_academaidd_v1_38.odt` | 2026-12-16T02:48:53Z | current |
 | `docs/papers/paper_1/PAPER1_SI_methods.pdf` | `PAPER1_SI_methods_v1_59.odt` | 2026-12-16T02:49:00Z | current |
 | `docs/papers/paper_1/Paper1.pdf` | `Paper1_v1_180.odt` | 2026-12-16T02:48:58Z | current |
@@ -17,9 +17,9 @@
 | `docs/public_summaries/Newborough_Warren_Podsumowanie.pdf` | `public_summary_PL.odt` | 2026-12-16T02:48:54Z | unversioned |
 | `docs/public_summaries/Newborough_Warren_Public_Summary.pdf` | `public_summary_EN.odt` | 2026-12-16T02:48:54Z | unversioned |
 | `docs/public_summaries/Niwbwrch_Crynodeb_Cyhoeddus.pdf` | `public_summary_CY.odt` | 2026-12-16T02:48:54Z | unversioned |
-| `docs/report/Newborough_Methods_Supplement.pdf` | `Newborough_Methods_Supplement_v2_0_211.odt` | 2026-12-16T02:48:48Z | current |
-| `docs/report/Supplementary_Material.pdf` | `Supplementary_Material_v1_89.odt` | 2026-12-16T02:48:50Z | current |
-| `docs/report/report.pdf` | `report.odm+chapters sha256:1e9872e12f9bf84a` | 2026-12-16T11:22:23Z | current |
+| `docs/report/Newborough_Methods_Supplement.pdf` | `Newborough_Methods_Supplement_v2_0_212.odt` | 2026-12-16T13:54:26Z | current |
+| `docs/report/Supplementary_Material.pdf` | `Supplementary_Material_v1_91.odt` | 2026-12-16T13:54:28Z | current |
+| `docs/report/report.pdf` | `report.odm+chapters sha256:11ccbd50fe93cee4` | 2026-12-16T13:56:25Z | current |
 | `docs/web_tools/NRG_Web_Tools_Technical_Note.pdf` | `NRG_Web_Tools_Technical_Note.odt` | 2026-12-16T02:48:54Z | unversioned |
 | `docs/web_tools/NRG_Web_Tools_User_Manual.pdf` | `NRG_Web_Tools_User_Manual.odt` | 2026-11-29T22:25:17Z | unversioned |
 

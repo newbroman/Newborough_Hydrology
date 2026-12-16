@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_83.odt — do not edit. source-sha256=0bcf1ecef541f99d pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_84.odt — do not edit. source-sha256=04cd64ee036e6358 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -103,7 +103,7 @@ The obvious physical alternative fixes the floor in advance, so that drainage ru
 -   At 3.7 m below ground at every well. This is a uniform base set deliberately below the range the water table moves through, so the water table always stands above it and drainage only ever runs outward. It is not the depth that fits best; refitted at every depth from 0.5 to 8.0 m, the best-fitting floor matches the fitted-floor model's own zero-drainage level.
 -   At each well's depth to the sea at mean high water (1.88 m above Ordnance Datum). The sea is the one physical outlet that can be named. A well's depth to it is its ground level, from the 2 m LiDAR terrain model, less 1.88 m, and it ranges from 1.7 to 12.5 m below ground.
 
-These are the two lines drawn in Figure 4 and Figure 7.
+These are the two grey lines in the split-sample and hindcast figures of Sections 4.2 and 4.4.
 
 ## []{#anchor}3.4 How the models are tested
 
@@ -164,7 +164,7 @@ Figure 5. The open-dune rule run freely from 1930 on the RAF Valley weather (gre
 
 Figure 6. One month of the warren hindcast (December 2000). The open-dune rule, run from 1930 and quantile-mapped to the reference network's observed median over the well years, is shown through the two Sentinel-2 wet-area curves. It uses the model and is calibrated to the well record; it is not a test of skill.
 
-Over 1989--96, with each well's coefficients fitted to its last 98 months of record up to February 2026, the models are compared at the 6 wells on open ground; the wells under forest are reported separately, because none of the three models carries a canopy and under forest all three fail. On open ground the fitted-floor model puts the water table 0.13 m too high at the median well, with NSE 0.40. The fixed-floor model at 3.7 m is 0.26 m too low, with NSE −0.23, and at mean high water 0.36 m too low, with NSE −0.58.
+Over 1989--96, with each well's coefficients fitted to its last 98 months of record up to February 2026, the models are compared at the 6 wells on open ground (Figure 7); the wells under forest are reported separately, because none of the three models carries a canopy and under forest all three fail. On open ground the fitted-floor model puts the water table 0.13 m too high at the median well, with NSE 0.40. The fixed-floor model at 3.7 m is 0.26 m too low, with NSE −0.23, and at mean high water 0.36 m too low, with NSE −0.58.
 
 Under forest the order reverses. At NW11, forest throughout, and WMC3, forest in 1989--96 and clear-felled in December 2017, the fixed-floor model at mean high water scores −0.08 and 0.11, at 3.7 m −2.61 and −1.20, and the fitted-floor model −3.78 and −3.65, 0.51 m and 0.44 m too high. WMC3's coefficients are fitted to its record after the felling, so its hindcast runs a felled well back over a forested one. NW9, in the coastal forest, is named on its own. It was open ground in 1989 and stands under canopy today, so its coefficients come from a forested record run back over an open one. There the fitted-floor model scores −2.57, 0.35 m too high, and the fixed-floor model at 3.7 m −0.25, although across the January 2018 split the coastal forest forecasts as well as the open dune (Section 4.2). Pooled over all 9 wells, the fixed-floor model at 3.7 m is only 0.02 m out at the median, but that is wells too dry on open ground balanced by wells too wet under forest. At NW11, WMC3 and one open-ground well, NW13, a reading lies within 0.1 m of the bottom of the dipwell: there the water fell below the pipe, the true level was lower still, and every model sits above those readings.
 

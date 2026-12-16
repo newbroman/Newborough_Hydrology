@@ -136,9 +136,9 @@ equations sat outside the symbol register with neither side noticing.
 | Object 43 | — | `Δ {h} rsub {predicted} = Δ {β} rsub {1} ⋅ bar {{P} rsub {after}} − Δ {β} rsub {2} ⋅ bar {{PET} rsub {after}} − Δ {β} rsub {3} ⋅ bar {{h} rsub {disp , …` |
 | Object 44 | c | `{h} rsub {peak} = a ⋅ {P} rsub {winter} + b ⋅ {h} rsub {min} + c` |
 | Object 45 | c | `{h} rsub {min} = a ⋅ {P} rsub {summer} + b ⋅ {h} rsub {max , winter} + c` |
-| Object 46 | — | `{h} rsub {t} = left (1 − {β} rsub {3} right ) ⋅ {h} rsub {t − 1} + {β} rsub {1} ⋅ {P} rsub {t} − {β} rsub {2} ⋅ {E} rsub {t} − {β} rsub {3} ⋅ {z} rsub…` |
+| Object 46 | — | `{h} rsub {t} = left (1 − {β} rsub {3} right ) ⋅ {h} rsub {t − 1} + {β} rsub {1} ⋅ {P} rsub {t} − {β} rsub {2} ⋅ {E} rsub {t} − {β} rsub {3} ⋅ {z}` |
 | Object 47 | — | `{h} rsub {n} = {h} rsub {0} ⋅ {{ρ} rsub {h}} ^ {n} + {β} rsub {1} ⋅ sum from {i = 1} to {n} {{{ρ} rsub {h}} ^ {n − i}} ⋅ {m} rsub {P} ⋅ {bar {P}} rsub…` |
-| Object 48 | — | `{m} rsub {P} = {{h} rsub {target} − {h} rsub {0} ⋅ {{ρ} rsub {h}} ^ {n} + {β} rsub {2} ⋅ {S} rsub {E} + {z} rsub {0} ⋅ left (1 − {{ρ} rsub {h}} ^ {n} …` |
+| Object 48 | — | `{m} rsub {P} = {{h} rsub {target} − {h} rsub {0} ⋅ {{ρ} rsub {h}} ^ {n} + {β} rsub {2} ⋅ {S} rsub {E} + {z} ⋅ left (1 − {{ρ} rsub {h}} ^ {n} right )} …` |
 | Object 49 | — | `{P} rsub {flood} = {m} rsub {P} ⋅ sum from {i = 1} to {n} {bar {{P} rsub {i}}}` |
 | Object 50 | — | `Δ h = {β} rsub {1} ⋅ P − {β} rsub {2} ⋅ PET − {β} rsub {3} ⋅ {h} rsub {disp}` |
 | Object 51 | — | `{S} rsub {y} = {R} over {Δ} h` |

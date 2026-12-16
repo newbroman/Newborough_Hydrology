@@ -5,7 +5,7 @@
 
 *Derived live from the ODT captions, `tools/table_configs.py`, `tools/figure_map.csv` and the papers' own exhibit manifests. Keyed by OUTPUT FILE, so the question it answers is: this script's output changed — which exhibits, in which documents, have to be re-checked?*
 
-**168 exhibit(s)** across the corpus, drawing on **181 output file(s)**.
+**169 exhibit(s)** across the corpus, drawing on **181 output file(s)**.
 
 | Output file | Document | Exhibit | Caption |
 |---|---|---|---|
@@ -23,10 +23,10 @@
 |  | Paper 1 | Figure 5 | Cluster membership by consensus margin (D-348, D-352 boundary wells) |
 | `01_wells_clean.csv` | Paper 1 | Figure 7 | Every reference well by group, boundary wells dashed |
 | `01b_01_water_table_flow.png` | Paper 1 | Figure 15 | Kriged water table + flow arrows sized by gradient (the Delaunay `20_head_surfac |
-|  | report9.odt | Figure 56 | Figure 1.53: The water table of Newborough Warren kriged from the dipwells in (a |
-| `01b_02_transects.png` | report9.odt | Figure 58 | Figure 0: Water-table transects across Newborough Warren. (a) Four coast-normal |
+|  | report9.odt | Figure 57 | Figure 1.53: The water table of Newborough Warren kriged from the dipwells in (a |
+| `01b_02_transects.png` | report9.odt | Figure 59 | Figure 0: Water-table transects across Newborough Warren. (a) Four coast-normal |
 | `01b_04_unexplained_wetness.png` | report9.odt | Figure 52 | Figure 0: Sentinel-2 switching levels tested against the kriged water table. Eac |
-| `01b_06_head_vs_dem.png` | report9.odt | Figure 57 | Figure 1.54: Mean water table against the ground surface, by DEM smoothing width |
+| `01b_06_head_vs_dem.png` | report9.odt | Figure 58 | Figure 1.54: Mean water table against the ground surface, by DEM smoothing width |
 | `01b_report_numbers.csv` | Paper 1 | Figure 15 | Kriged water table + flow arrows sized by gradient (the Delaunay `20_head_surfac |
 | `02_01_dendrogram.png` | Paper 1 | Figure 4 | Ward's dendrogram (links coloured by Ward's cut, consensus placements starred) + |
 |  | report9.odt | Figure 8 | Figure 1.5: Clustering results: Ward&apos;s hierarchical clustering dendrogram f |
@@ -86,8 +86,8 @@
 | `09d_01_scenario_comparison.jpg` | report9.odt | Figure 28 | Figure 1.24: Scenario comparison at CEH36 (scraped site) — annual-mean forcing. |
 | `09d_02_summer_scenario_comparison.csv` | report9.odt | Table 1.22 | Equilibrium volumetric water-table change at CEH36 by scenario, mm water-equival |
 | `09d_02_summer_scenario_comparison.png` | report9.odt | Figure 29 | Figure 1.25: Scenario comparison at CEH36 (scraped site) — summer (June–Septembe |
-| `09f_management_effects.png` | report10.odt | Figure 83 | Figure 1.2: Spatial reach and development timescale of the management interventi |
-| `09g_mechanism_grid.png` | report10.odt | Figure 84 | Figure 1.3: Three drivers of water-table change and the undisturbed state — sche |
+| `09f_management_effects.png` | report10.odt | Figure 84 | Figure 1.2: Spatial reach and development timescale of the management interventi |
+| `09g_mechanism_grid.png` | report10.odt | Figure 85 | Figure 1.3: Three drivers of water-table change and the undisturbed state — sche |
 | `10_16_seasonal_step_table.csv` | report9.odt | Table 1.28 | The clearfell step by season, Impact tier (WMC3) against the Forest control (Scr |
 | `10_17_robustness_table.csv` | report9.odt | Table 1.30 | The clearfell step under each robustness method, against the Forest control. The |
 | `10a_01_ancova_comparison_table.csv` | report9.odt | Table 1.23 | Three-counterfactual ANCOVA-BACI results for the December 2017 clearfell. Each r |
@@ -123,7 +123,7 @@
 | `11b_06_pflood_cluster_summary.csv` | report9.odt | Table 1.35 | Per-cluster P_flood summary across the 88-well classified network. m_P = P_flood |
 | `11b_07_summer_bands_by_group.csv` | report9.odt | Table 1.34 | Wells by the band of their mean summer minimum (August–September), by group, ove |
 | `11b_report_numbers.csv` | report9.odt | Table 1.36 | Winter flooding frequency by group: wells whose winter maximum reached or exceed |
-| `11c_pflood_achievability.png` | report10.odt | Figure 85 | Figure 1.4: Per-well achievability categorization against the P_flood rainfall m |
+| `11c_pflood_achievability.png` | report10.odt | Figure 86 | Figure 1.4: Per-well achievability categorization against the P_flood rainfall m |
 | `12_01_dem_site_overview.png` | Paper 1 | Figure 1 | Site topography, geology & monitoring network |
 |  | report7.odt | Figure 1 | Figure 1.1: Site topography and hydrogeological features. Digital elevation mode |
 | `13_01_experimental_setup_map.png` | report7.odt | Figure 2 | Figure 1.2: Hierarchical experimental design. Spatial layout of the monitoring n |
@@ -147,34 +147,35 @@
 | `18_wtf_01_well_sy_estimates.csv` | Paper 1 | Figure 10 | Interpolated Sₐ surface |
 | `18_wtf_03_sy_contour.png` | Paper 1 | Figure 10 | Interpolated Sₐ surface |
 | `18_wtf_04_sy_contour_extended.png` | report9.odt | Figure 13 | Figure 1.10: Interpolated WTF Sₐ surface for the combined reference and extended |
-| `18_wtf_05_halflife_map.png` | report9.odt | Figure 55 | Figure 1.51: Model B drainage decay half-life (t½ = ln(2)/β₃, months) across the |
+| `18_wtf_05_halflife_map.png` | report9.odt | Figure 55 | Figure 1.51: the fitted-floor drainage decay half-life (t½ = ln(2)/β₃, months) a |
 | `18_wtf_05_storage_drainage_index.csv` | Paper 1 | Figure 14 | Mean-reversion time 1/β₃ under Model B, atlas style, C4 marked (2026-11-22) |
 | `18_wtf_06_mean_reversion_atlas.png` | Paper 1 | Figure 14 | Mean-reversion time 1/β₃ under Model B, atlas style, C4 marked (2026-11-22) |
+|  | report9.odt | Figure 56 | Figure 0: Mean-reversion time without the model (months, log scale) across the r |
 | `18_wtf_08_cluster_half_life_summary.csv` | report9.odt | Table 1.43 | Drainage decay half-life t½ = ln(2)/β₃ by group, per-well values on each well&ap |
-| `20_clearfell_baseline_drawdown.png` | report9.odt | Figure 68 | Figure 1.64: Combined drawdown imposed on the clearfell pre-fell baseline (Oct 2 |
-| `20_clearfell_gain.png` | report9.odt | Figure 69 | Figure 1.65: Clearfell step-change map — climate-corrected mean water-table shif |
-| `20_coastal_erosion.png` | report9.odt | Figure 63 | Figure 1.59: Coastal-erosion drawdown at the western dune margin, Newborough War |
-| `20_coastal_net_effect.png` | report9.odt | Figure 65 | Figure 1.61: Net coastal-margin change at the western dune margin: the cell-by-c |
+| `20_clearfell_baseline_drawdown.png` | report9.odt | Figure 69 | Figure 1.64: Combined drawdown imposed on the clearfell pre-fell baseline (Oct 2 |
+| `20_clearfell_gain.png` | report9.odt | Figure 70 | Figure 1.65: Clearfell step-change map — climate-corrected mean water-table shif |
+| `20_coastal_erosion.png` | report9.odt | Figure 64 | Figure 1.59: Coastal-erosion drawdown at the western dune margin, Newborough War |
+| `20_coastal_net_effect.png` | report9.odt | Figure 66 | Figure 1.61: Net coastal-margin change at the western dune margin: the cell-by-c |
 | `20_drawdown_propagation_nohead.png` | Paper 2 | Figure 7 | Plantation drawdown reach (SW propagation) |
-|  | report9.odt | Figure 66 | Figure 1.62: Forest drawdown propagation across the Newborough Warren dune aquif |
-| `20_driver_change_20yr.png` | report9.odt | Figure 71 | Figure 1.67: Modelled water-table change across Newborough Warren, 2005–2025 — f |
-| `20_msl5_change_2017_2023.png` | report9.odt | Figure 72 | Figure 1.68: Observed MSL5 change: window end 2017 (springs 2013–2017, pre-clear |
-| `20_net_state_map.png` | report9.odt | Figure 70 | Figure 1.66: Net water-table state — parametric combination of five simultaneous |
+|  | report9.odt | Figure 67 | Figure 1.62: Forest drawdown propagation across the Newborough Warren dune aquif |
+| `20_driver_change_20yr.png` | report9.odt | Figure 72 | Figure 1.67: Modelled water-table change across Newborough Warren, 2005–2025 — f |
+| `20_msl5_change_2017_2023.png` | report9.odt | Figure 73 | Figure 1.68: Observed MSL5 change: window end 2017 (springs 2013–2017, pre-clear |
+| `20_net_state_map.png` | report9.odt | Figure 71 | Figure 1.66: Net water-table state — parametric combination of five simultaneous |
 | `20_residual_perwell.csv` | Paper 1 | Figure 16 | SSM water-balance residual at the wells |
 | `20_residual_ssm.png` | Paper 1 | Figure 16 | SSM water-balance residual at the wells |
-|  | report9.odt | Figure 59 | Figure 1.55: SSM water balance residual across the Newborough Warren dune aquife |
+|  | report9.odt | Figure 60 | Figure 1.55: SSM water balance residual across the Newborough Warren dune aquife |
 | `20_scrape_drawdown_nohead.png` | Paper 2 | Figure 8 | Scrape-induced drawdown / cascade |
-|  | report9.odt | Figure 67 | Figure 1.63: Dune-scrape drawdown across all eight mapped cuts, Newborough Warre |
-| `20_slr_response.png` | report9.odt | Figure 64 | Figure 1.60: Sea-level-rise head response at the western dune margin, on the sam |
-| `21_forestry_01_hydrograph.png` | report10.odt | Figure 82 | Figure 1.1: Synthetic mean-year hydrograph for the C4 Forest cluster under four |
+|  | report9.odt | Figure 68 | Figure 1.63: Dune-scrape drawdown across all eight mapped cuts, Newborough Warre |
+| `20_slr_response.png` | report9.odt | Figure 65 | Figure 1.60: Sea-level-rise head response at the western dune margin, on the sam |
+| `21_forestry_01_hydrograph.png` | report10.odt | Figure 83 | Figure 1.1: Synthetic mean-year hydrograph for the C4 Forest cluster under four |
 | `21_forestry_03_scraping_eras.png` | report9.odt | Figure 23 | Figure 1.19: Annual summer minimum depth below ground surface at scraping treatm |
 | `21_forestry_04_baci_zone_violin.png` | Paper 2 | Figure 4 | Summer-minimum distributions by tier |
 |  | report9.odt | Figure 35 | Figure 1.31: Summer minimum depth distributions by BACI tier, Newborough Warren |
 | `21_forestry_05_scenario_comparison.jpg` | Paper 2 | Figure 6 | Forest-management & climate scenarios |
 | `25_03_cluster_partition.csv` | report9.odt | Table 1.45 | Per-cluster decomposition of the observed summer-minimum decline under the fores |
-| `25_04_baci_corroboration.csv` | report9.odt | Table 1.24 | The coastal-drift term fitted in each ANCOVA contrast. ξ is the amplitude of the |
-| `25_05_fit_diagnostic.jpg` | report9.odt | Figure 60 | Figure 1.56: Network-scale coastal-retreat gradient. (a) Per-well summer-minimum |
-| `25_13_rolling_window.png` | report9.odt | Figure 61 | Figure 1.57: Fixed-length rolling-window sensitivity of the cross-shore decay fi |
+| `25_04_baci_corroboration.csv` | report9.odt | Table 1.24 | The drift term fitted in each ANCOVA contrast. The term is easting × time, so fo |
+| `25_05_fit_diagnostic.jpg` | report9.odt | Figure 61 | Figure 1.56: Network-scale coastal-retreat gradient. (a) Per-well summer-minimum |
+| `25_13_rolling_window.png` | report9.odt | Figure 62 | Figure 1.57: Fixed-length rolling-window sensitivity of the cross-shore decay fi |
 | `26_curreli_min_cluster_threshold_summary.csv` | report9.odt | Table 1.39 | Cluster five-year mean spring water level (MSL5) and four-year mean annual minim |
 | `26_ebf_band_summary.csv` | report9.odt | Table 1.41 | Ellenberg-F prediction accuracy by match band, MSL5 versus the equilibrium wetne |
 | `26_ebf_prediction_scatter.png` | report9.odt | Figure 48 | Figure 1.45: Between-well prediction of mean Ellenberg-F moisture by three water |
@@ -194,17 +195,17 @@
 | `30_c4_centroid_sensitivity.csv` | report9.odt | Table 1.7 | C4 Main Forest centroid refitted without the ridge-flank wells (Script 30). The |
 | `30_c4_identifiability_by_cluster.csv` | report9.odt | Table 1.6 | Collinearity of the drainage predictor at each cluster centroid (Script 30). VIF |
 | `31b_separation_vs_recoverability.csv` | report9.odt | Table 1.14 | Separation against recoverability for single descriptors (Script 31b). η² (separ |
-| `32_differential_movement_2011_2025.png` | report9.odt | Figure 73 | Figure 1.69: Secular differential movement of the spring (March, April, May) wat |
-| `33_amplification_field.png` | report9.odt | Figure 75 | Figure 1.71: The climate-response envelope of the spring water table. Relative a |
-| `33_dry_spring_depth.png` | report9.odt | Figure 76 | Figure 1.72: The climate-response envelope of the spring water table: Dry-year s |
-| `36_absolute_climate_trend_2005_2025.png` | report9.odt | Figure 74 | Figure 1.70: Absolute climate-removed secular trend of the spring (March, April, |
-| `37_implied_delta0_trajectory.png` | report9.odt | Figure 77 | Figure 1.73: Independent test of the chronic coastal-drying assumption: implied |
+| `32_differential_movement_2011_2025.png` | report9.odt | Figure 74 | Figure 1.69: Secular differential movement of the spring (March, April, May) wat |
+| `33_amplification_field.png` | report9.odt | Figure 76 | Figure 1.71: The climate-response envelope of the spring water table. Relative a |
+| `33_dry_spring_depth.png` | report9.odt | Figure 77 | Figure 1.72: The climate-response envelope of the spring water table: Dry-year s |
+| `36_absolute_climate_trend_2005_2025.png` | report9.odt | Figure 75 | Figure 1.70: Absolute climate-removed secular trend of the spring (March, April, |
+| `37_implied_delta0_trajectory.png` | report9.odt | Figure 78 | Figure 1.73: Independent test of the chronic coastal-drying assumption: implied |
 | `37b_driver_footing.csv` | report9.odt | Table 1.46 | Site-wide footing of each water-table driver. Equivalent depth averaged over the |
-| `37b_driver_footing.png` | report9.odt | Figure 78 | Figure 1.74: Comparative footing of the drivers over the 2005–2025 horizon, on t |
-| `38_coast_inland_difference.jpg` | report9.odt | Figure 62 | Figure 1.58: Independent, model-free estimate of the coastal drawdown rate. The |
+| `37b_driver_footing.png` | report9.odt | Figure 79 | Figure 1.74: Comparative footing of the drivers over the 2005–2025 horizon, on t |
+| `38_coast_inland_difference.jpg` | report9.odt | Figure 63 | Figure 1.58: Independent, model-free estimate of the coastal drawdown rate. The |
 | `41_05_canopy_trajectory.png` | report9.odt | Figure 39 | Figure 1.35: Canopy-texture trajectories from the dated aerial series, 2006 to 2 |
-| `44_07b_hindcast_report.png` | report9.odt | Figure 80 | Figure 1.76: Ranwell&apos;s 1951–53 water-table readings against the SSM hindcas |
-| `44_09_slack_floor_datum.png` | report9.odt | Figure 81 | Figure 0: The slack floor against the water table, by distance from the eroding |
+| `44_07b_hindcast_report.png` | report9.odt | Figure 81 | Figure 1.76: Ranwell&apos;s 1951–53 water-table readings against the SSM hindcas |
+| `44_09_slack_floor_datum.png` | report9.odt | Figure 82 | Figure 0: The slack floor against the water table, by distance from the eroding |
 | `45_01_wet_area_model.png` | report9.odt | Figure 49 | Figure 1.46: Slack-floor wet area against the modelled water table. Near-infrare |
 | `45_02_ssm_through_nir_curves.png` | report9.odt | Figure 50 | Figure 1.47: Modelled versus satellite-observed slack-floor wet area — an out-of |
 | `45_03_switching_levels_map.png` | report9.odt | Figure 51 | Figure 1.48: Per-cell switching levels of the Newborough Warren slack floor from |
@@ -214,7 +215,7 @@
 | `fig_coeff_decomposition.jpg` | Paper 2 | Figure 5 | Before/after SSM coefficient dumbbells by tier; β₁/β₂ %-shift summary |
 | `fig_forest_drawdown_reach.jpg` | Paper 2 | Figure 7 | Plantation drawdown reach (SW propagation) |
 | `fig_msl5_trajectory_report.png` | report9.odt | Figure 45 | Figure 1.41: Cluster five-year mean spring water level (MSL5), window-ends 2014– |
-| `fig_msl5_vs_summer_min_projection.png` | report9.odt | Figure 79 | Figure 1.75: Projected sustained shift in the five-year mean spring water level |
+| `fig_msl5_vs_summer_min_projection.png` | report9.odt | Figure 80 | Figure 1.75: Projected sustained shift in the five-year mean spring water level |
 | `fig_scenario_comparison.jpg` | Paper 2 | Figure 6 | Forest-management & climate scenarios |
 | `fig_scrape_drawdown.jpg` | Paper 2 | Figure 8 | Scrape-induced drawdown / cascade |
 | `fig_scraping_robustness.jpg` | Paper 2 | Figure 1 | CEH36 three-method scraping robustness |
@@ -5178,7 +5179,7 @@
 | τ | `tau_storage` | storage-drainage index S_a/beta_3, a per-well aquifer-archit | `00_01_annual_climate_summary.csv`, `00_01_annual_climate_summary_short.csv`, `01_dist_coast_validation.csv`, `02_06_k_sweep_validation.csv`, `02_11_month_stability.csv`, `05_pear_membership_audit.csv` … |
 | φ | `phi_ar1` | lag-1 autocorrelation coefficient | `22_05_ssm_residual_autocorrelation.csv`, `22_06_ssm_cluster_mean_inference.csv`, `22_model_b_fits.csv` |
 | ψ | `psi_easting` | coefficient on the per-well Easting x Time interaction in th | `10a_01_ancova_comparison_table.csv`, `10a_02_ancova_full_coefficients.csv`, `10a_02b_drift_design_equivalence.csv`, `10a_03_baci_timeseries.csv`, `10a_09_coastal_scale_factor.csv`, `10a_09_control_well_spread.csv` … |
-| ψ | `psi_paired_easting` | coefficient on Easting(t) in the PAIRED BACI ANCOVA (Script  | `09c_01_summer_minima.csv`, `09c_05_spring_means.csv`, `09c_09_summer_minima_baci_table.csv`, `44_09_slack_floor_datum.csv` |
+| ψ | `psi_easting_drift` | coefficient on easting × time in the clearfell ANCOVA-BACI ( | `03_19_per_well_recession_full_record.csv`, `03_master_data.csv`, `07_05_clusters_vs_covariates.csv`, `10a_01_ancova_comparison_table.csv`, `10a_09_coastal_scale_factor.csv`, `10a_09_control_well_spread.csv` … |
 
 ### Symbols with no output column (23)
 

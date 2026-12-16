@@ -22,7 +22,7 @@ number,document,title
 21,report9.odt,"BACI shift in the annual summer minimum (positive = shallower), against the paired control"
 22,report9.odt,"Equilibrium volumetric water-table change at CEH36 by scenario, mm water-equivalent per mo"
 23,report9.odt,Three-counterfactual ANCOVA-BACI results for the December 2017 clearfell. Each row reports
-24,report9.odt,The coastal-drift term fitted in each ANCOVA contrast. ξ is the amplitude of the network-s
+24,report9.odt,"The drift term fitted in each ANCOVA contrast. The term is easting × time, so for each tar"
 25,report9.odt,Four-zone pooled-panel clearfell contrasts against the Forest control: one joint fit acros
 26,report9.odt,Per-well pre- vs post-felling shifts in annual summer minimum depth gap (well minus Forest
 27,report9.odt,"Mixed-effects model results: pooled clearfell step by tier against Forest control, with ra"

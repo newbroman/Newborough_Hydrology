@@ -209,7 +209,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | C1 · median_dNSE |  |  | `08_cluster_nse_medians.csv` | 1.01554 | volatile | report9 | ok |
 | C1 · median_dNSE_ModelB |  |  | `08_cluster_nse_medians.csv` | 1.01554 | volatile | report9 | ok |
 | C1 · p_value | p | significance probability | `14_spring_trend_stats.csv` | 0.2086 | volatile | Supplementary_Material | ok |
-| C1_halflife_max | τ | storage–drainage index S_y/β₃ (residence time) (def. MS §S.12) | `18_report_numbers.csv` | 2.36689 | volatile | report10, report9 | ok |
+| C1_halflife_max | τ | storage–drainage index S_y/β₃ (residence time) (def. MS §S.12) | `18_report_numbers.csv` | 2.36689 | volatile | report9 | ok |
 | C1_halflife_min | τ | storage–drainage index S_y/β₃ (residence time) (def. MS §S.12) | `18_report_numbers.csv` | 1.43257 | volatile | report9 | ok |
 | C1_median_dNSE |  |  | `08_report_numbers.csv` | 1.01554 | volatile | report9 | ok |
 | C2 (Dune) / 0 · R2 | R² | coefficient of determination | `03_04_lag_diagnostic.csv` | 0.819889 | volatile | Newborough_Methods_Supplement | ok |
@@ -338,7 +338,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | C4 (Main Forest) / comparison_window · pvalue_beta_3 | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_14_centroid_window_sensitivity.csv` | 0.672967 | volatile | report9 | ok |
 | C4 (Main Forest) / full_record · R2 | R² | coefficient of determination | `03_14_centroid_window_sensitivity.csv` | 0.731051 | volatile | Supplementary_Material | ok |
 | C4 (Main Forest) / full_record · beta_1_recharge | β₁ | recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_14_centroid_window_sensitivity.csv` | 2.46758 | volatile | Newborough_Methods_Supplement, report10, report9 | ok |
-| C4 (Main Forest) / full_record · beta_2_atmospheric_draw | β₂ | atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_14_centroid_window_sensitivity.csv` | 2.48361 | volatile | Newborough_Methods_Supplement, report10, report9 | ok |
+| C4 (Main Forest) / full_record · beta_2_atmospheric_draw | β₂ | atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_14_centroid_window_sensitivity.csv` | 2.48361 | volatile | Newborough_Methods_Supplement, report9 | ok |
 | C4 (Main Forest) · ET_draw_m_month |  |  | `16_water_bal_table.csv` | 0.136264 | volatile | Paper1, report9 | ok |
 | C4 (Main Forest) · MIN5_m_bg_mean |  |  | `26_msl5_vs_min5_per_cluster.csv` | -1.60644 | volatile | Newborough_Methods_Supplement | ok |
 | C4 (Main Forest) · R2 | R² | coefficient of determination | `03_03_cluster_mechanistic_coefficients.csv` | 0.731051 | volatile | Supplementary_Material | ok |
@@ -350,7 +350,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | C4 (Main Forest) · Total_loss_m_month |  |  | `16_water_bal_table.csv` | 0.178048 | volatile | Newborough_Methods_Supplement, report9 | ok |
 | C4 (Main Forest) · VIF |  |  | `30_c4_identifiability_by_cluster.csv` | 1.10596 | volatile | report9 | ok |
 | C4 (Main Forest) · beta_1_recharge | β₁ | recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_03_cluster_mechanistic_coefficients.csv` | 2.46758 | volatile | report10, report9 | ok |
-| C4 (Main Forest) · beta_2_atmospheric_draw | β₂ | atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_03_cluster_mechanistic_coefficients.csv` | 2.48361 | volatile | Newborough_Methods_Supplement, report10 | ok |
+| C4 (Main Forest) · beta_2_atmospheric_draw | β₂ | atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_03_cluster_mechanistic_coefficients.csv` | 2.48361 | volatile | Newborough_Methods_Supplement | ok |
 | C4 (Main Forest) · climate_plus_far_field_mm_yr |  |  | `25_03_cluster_partition.csv` | 10.61 | volatile | report9 | ok |
 | C4 (Main Forest) · corr_PET_hd |  |  | `30_c4_identifiability_by_cluster.csv` | -0.0524508 | volatile | report9 | ok |
 | C4 (Main Forest) · delta_AIC_datum_vs_optimum |  |  | `03_18_datum_invariance.csv` | 0.159629 | volatile | Supplementary_Material | ok |
@@ -904,7 +904,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | D9 · MSL5_obs_m_bg |  |  | `26_ewi_msl5_comparison.csv` | -0.13 | volatile | Supplementary_Material | ok |
 | D9 · Sy_median | S_y | specific yield — WTF storage coefficient | `18_wtf_01_well_sy_estimates.csv` | 0.272828 | volatile | Supplementary_Material | ok |
 | D9 · beta3 | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `30_c4_perwell_beta3.csv` | 0.113004 | volatile | Supplementary_Material | ok |
-| D9 · beta_2_atmospheric_draw | β₂ | atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `07_coeff_maps_data.csv` | 2.49842 | volatile | report10, report9 | ok |
+| D9 · beta_2_atmospheric_draw | β₂ | atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `07_coeff_maps_data.csv` | 2.49842 | volatile | report9 | ok |
 | D9 · beta_3_drainage | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `07_coeff_maps_data.csv` | 0.113004 | volatile | Supplementary_Material | ok |
 | Distance to coast (Caernarfon Bay) / dist_coast_m · ari_recoverability |  |  | `31b_separation_vs_recoverability.csv` | 0.272 | volatile | report9 | ok |
 | E13B_RESID_WINTER_MONTHS[2] |  |  | `config.py` | 2 | constant | Supplementary_Material | ok |
@@ -1197,7 +1197,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | all / Thornthwaite / ratio_to_thornthwaite · value |  |  | `50_36_pet_comparison.csv` | 1 | volatile | PaperM_plain | ok |
 | all clusters · flux_order_invariant_from_m |  |  | `03_18_datum_invariance.csv` | 1.2 | volatile | report8, report9 | ok |
 | all_members · beta_1_recharge | β₁ | recharge sensitivity coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `30_c4_centroid_sensitivity.csv` | 2.46758 | volatile | report10, report9 | ok |
-| all_members · beta_2_atmospheric_draw | β₂ | atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `30_c4_centroid_sensitivity.csv` | 2.48361 | volatile | report10, report9 | ok |
+| all_members · beta_2_atmospheric_draw | β₂ | atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `30_c4_centroid_sensitivity.csv` | 2.48361 | volatile | report9 | ok |
 | alpha_phi_pearson_r |  |  | `22_report_numbers.csv` | -0.130696 | volatile | Newborough_Methods_Supplement | ok |
 | ancova_forest_impact_summer_nocwb_p |  |  | `10_consolidated_report_numbers.csv` | 0.163036 | volatile | Newborough_Methods_Supplement | ok |
 | annual_all_month / 2011_2025 · p_ar | p | significance probability | `32_site_mean_trend.csv` | 0.251 | volatile | report9 | ok |
@@ -1615,7 +1615,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | depth_dependent_pet_L_E_m · C4 |  |  | `15_report_numbers.csv` | 5 | volatile | report9 | ok |
 | depth_dependent_pet_L_E_m · C5 |  |  | `15_report_numbers.csv` | 0.952381 | volatile | report9 | ok |
 | depth_dependent_pet_L_E_m_model_a · C3 |  |  | `15_report_numbers.csv` | 2 | volatile | Supplementary_Material | ok |
-| depth_dependent_pet_L_E_m_model_a · C5 |  |  | `15_report_numbers.csv` | 2.5 | volatile | Newborough_Methods_Supplement, report10, report9 | ok |
+| depth_dependent_pet_L_E_m_model_a · C5 |  |  | `15_report_numbers.csv` | 2.5 | volatile | Newborough_Methods_Supplement, report9 | ok |
 | depth_dependent_pet_best_inv_L_E · C5 |  |  | `15_report_numbers.csv` | 1.05 | volatile | Newborough_Methods_Supplement, report9 | ok |
 | depth_dependent_pet_best_inv_L_E_full · C3 |  |  | `15_report_numbers.csv` | 0.9 | volatile | Supplementary_Material, report9 | ok |
 | depth_dependent_pet_best_inv_L_E_full · C4 |  |  | `15_report_numbers.csv` | 0.4 | volatile | report9 | ok |
@@ -2476,5 +2476,5 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 
 *Was build_number_ledger.py's gate (T-82, 2026-12-08). Every committed `*report_numbers*.csv`, keyed by (Parameter, Well, Era). A key emitted with two materially different values by two files is a fault: `--check` fails on it.*
 
-**11526 row(s)** in **81 file(s)**, **9713 distinct key(s)**, **0 collision(s)**.
+**11530 row(s)** in **81 file(s)**, **9715 distinct key(s)**, **0 collision(s)**.
 

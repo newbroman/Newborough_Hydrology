@@ -102,7 +102,7 @@ Hollingham (2026), §4.6.7. D-050; report9 §4.6.7; Script 10f.
 ====================================================================================
 """
 
-__version__ = "1.3.0"  # 2026-11-27 (D-348): comments and docstring name group 5 C3f (was C5 Coastal Forest); no code change. Was "1.2.0"  # Hollingham (2026) — 2026-09-28. T-91: emit three more in-memory
+__version__ = "1.4.0"  # 2026-12-16 (report N28c; Martin, card report-N21-N28-draft: "Approve all as drafted"): report number SynthDiD_<treat>_pretrend_p_hac, the HAC p of the pre-trend as its own row (it was only in the note). Additive. Was "1.3.0"  # 2026-11-27 (D-348): comments and docstring name group 5 C3f (was C5 Coastal Forest); no code change. Was "1.2.0"  # Hollingham (2026) — 2026-09-28. T-91: emit three more in-memory
 #   quantities to 10n_report_numbers.csv -- per-zone gross_step_m (Sub-script 10j contrast,
 #   e.g. Forest Ctrl "+53.1 mm"), the Impact-Forest_Ctrl DiD 95% CI bounds (ci_lo_m/
 #   ci_hi_m), and the post-scrape-only pre-trend slope -- so the Methods Supplement's
@@ -434,6 +434,9 @@ def main():
                 rpt.add(f"SynthDiD_{treat.replace(' ', '')}_pretrend",
                         pt["slope_m_yr"], "m/yr",
                         note=f"HAC p={_p_fmt(pt['p_hac'])}; {verdict}")
+                # 1.4.0 (report N28c, card report-N21-N28-draft "Approve all as drafted"): the HAC p as its own row
+                rpt.add(f"SynthDiD_{treat.replace(' ', '')}_pretrend_p_hac", pt["p_hac"], "",
+                        note=f"HAC (Newey-West) p of SynthDiD_{treat.replace(' ', '')}_pretrend; {verdict}")
             elif span.startswith("pre-trend (post-scrape"):
                 rpt.add(f"SynthDiD_{treat.replace(' ', '')}_pretrend_postscrape",
                         pt["slope_m_yr"], "m/yr",

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/web_tools/NRG_Web_Tools_Technical_Note.odt — do not edit. source-sha256=2e31d881cc3a2e92 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/web_tools/NRG_Web_Tools_Technical_Note.odt — do not edit. source-sha256=5b6c179538bef219 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 **Newborough Warren**
@@ -49,7 +49,7 @@ Forecast 2 (summer minimum, Table 7):
 
 **h_min = a_P · P_summer + a_h · h_max(winter) + intercept**
 
-R² values range from 0.44 (Lake Edge summer) to 0.93 (Forest summer). When R² \< 0.50 the forecast card displays a low-explanatory-power caveat. P_winter is the climatological Oct--peak_month total scaled by m_P; P_summer is the climatological Apr--Sep total (always at m_P = 1.00).
+R² values range from 0.46 (Lake Edge summer) to 0.93 (Forest summer). When R² \< 0.50 the forecast card displays a low-explanatory-power caveat. P_winter is the climatological Oct--peak_month total scaled by m_P; P_summer is the climatological Apr--Sep total (always at m_P = 1.00).
 
 ## A3.2 P_flood linear form (Table 10)
 

@@ -10,7 +10,7 @@ Per well, Model B (the forecaster, D-332; beta_1 at its fitted value):
   nw9    (2B)  NSE -2.567  r +0.713  NSE with the level offset removed +0.403  bias +0.352 m  RMSE 0.385 m  n 82  censored dropped 0
   wmc3   (2C)  NSE -3.647  r +0.522  NSE with the level offset removed -0.056  bias +0.439 m  RMSE 0.500 m  n 67  censored dropped 15
   nw6    (2E)  NSE +0.081  r +0.805  NSE with the level offset removed +0.539  bias +0.182 m  RMSE 0.258 m  n 82  censored dropped 0
-  nw5    (2F)  NSE +0.741  r +0.908  NSE with the level offset removed +0.805  bias -0.075 m  RMSE 0.152 m  n 82  censored dropped 0
+  nw5    (2F)  NSE +0.638  r +0.922  NSE with the level offset removed +0.830  bias -0.131 m  RMSE 0.179 m  n 82  censored dropped 0
   wmc2   (2G)  NSE +0.801  r +0.924  NSE with the level offset removed +0.850  bias -0.063 m  RMSE 0.126 m  n 82  censored dropped 0
 
 Per well, Model A at the fixed 3.7 m floor (tested alternative):
@@ -21,7 +21,7 @@ Per well, Model A at the fixed 3.7 m floor (tested alternative):
   nw9    (2B)  NSE -0.249  r +0.822  NSE with the level offset removed +0.588  bias +0.187 m  RMSE 0.228 m  n 82  censored dropped 0
   wmc3   (2C)  NSE -1.200  r +0.652  NSE with the level offset removed +0.197  bias +0.274 m  RMSE 0.344 m  n 67  censored dropped 15
   nw6    (2E)  NSE +0.581  r +0.847  NSE with the level offset removed +0.587  bias +0.020 m  RMSE 0.174 m  n 82  censored dropped 0
-  nw5    (2F)  NSE -0.201  r +0.944  NSE with the level offset removed +0.862  bias -0.307 m  RMSE 0.327 m  n 82  censored dropped 0
+  nw5    (2F)  NSE -0.509  r +0.942  NSE with the level offset removed +0.860  bias -0.349 m  RMSE 0.366 m  n 82  censored dropped 0
   wmc2   (2G)  NSE -0.295  r +0.936  NSE with the level offset removed +0.864  bias -0.304 m  RMSE 0.322 m  n 82  censored dropped 0
 
 Three forms, typical monthly error counting dry months (a run above the pipe base in a dry month is wrong by the difference), m:
@@ -33,7 +33,7 @@ Three forms, typical monthly error counting dry months (a run above the pipe bas
   nw9     0.385   0.228    0.270   ( 3.27 m)    A_3.7
   wmc3    0.483   0.324    0.198   ( 6.73 m)    A_MHW
   nw6     0.258   0.174    0.185   ( 4.48 m)    A_3.7
-  nw5     0.152   0.327    0.342   ( 3.84 m)    B
+  nw5     0.179   0.366    0.384   ( 3.84 m)    B
   wmc2    0.126   0.322    0.202   ( 2.62 m)    B
 
 Read r against NSE. r is whether the hindcast reproduces the SHAPE
@@ -53,19 +53,19 @@ Epoch shift, each well's 1989-96 mean less its modern mean (network median -0.58
   nw5    (2F)  -0.251 m
   wmc2   (2G)  -0.135 m
 
-mean residual (observed minus hindcast) across wells: Model B -0.228 m, Model A -0.005 m
+mean residual (observed minus hindcast) across wells: Model B -0.222 m, Model A -0.001 m
   positive means the record sits SHALLOWER than the climate-only hindcast
 largest initial-condition sensitivity over the window: 5.33e-15 m — the spin-up has forgotten the starting value
 
 beta_1 sensitivity (the coefficients are fitted on the last 100 months of each well's record (2017-11 to 2026-02, n = 75-100 per well) and the site-wide beta_1 decline means 1989 values were plausibly higher):
-  scale 1.00:  Model B open ground (n=6) mean NSE +0.152, mean bias +0.124 m   |  under canopy (n=3) mean NSE -3.330, mean bias +0.435 m
-              Model A open ground (n=6) mean NSE -0.035, mean bias -0.140 m   |  under canopy (n=3) mean NSE -1.354, mean bias +0.297 m
-  scale 1.03:  Model B open ground (n=6) mean NSE -0.044, mean bias +0.182 m   |  under canopy (n=3) mean NSE -4.561, mean bias +0.507 m
-              Model A open ground (n=6) mean NSE +0.230, mean bias -0.018 m   |  under canopy (n=3) mean NSE -2.822, mean bias +0.412 m
-  scale 1.06:  Model B open ground (n=6) mean NSE -0.327, mean bias +0.240 m   |  under canopy (n=3) mean NSE -5.977, mean bias +0.578 m
-              Model A open ground (n=6) mean NSE +0.146, mean bias +0.104 m   |  under canopy (n=3) mean NSE -4.785, mean bias +0.527 m
-  scale 1.10:  Model B open ground (n=6) mean NSE -0.837, mean bias +0.317 m   |  under canopy (n=3) mean NSE -8.153, mean bias +0.674 m
-              Model A open ground (n=6) mean NSE -0.506, mean bias +0.267 m   |  under canopy (n=3) mean NSE -8.172, mean bias +0.680 m
+  scale 1.00:  Model B open ground (n=6) mean NSE +0.135, mean bias +0.115 m   |  under canopy (n=3) mean NSE -3.330, mean bias +0.435 m
+              Model A open ground (n=6) mean NSE -0.086, mean bias -0.147 m   |  under canopy (n=3) mean NSE -1.354, mean bias +0.297 m
+  scale 1.03:  Model B open ground (n=6) mean NSE -0.044, mean bias +0.175 m   |  under canopy (n=3) mean NSE -4.561, mean bias +0.507 m
+              Model A open ground (n=6) mean NSE +0.202, mean bias -0.025 m   |  under canopy (n=3) mean NSE -2.822, mean bias +0.412 m
+  scale 1.06:  Model B open ground (n=6) mean NSE -0.316, mean bias +0.234 m   |  under canopy (n=3) mean NSE -5.977, mean bias +0.578 m
+              Model A open ground (n=6) mean NSE +0.141, mean bias +0.098 m   |  under canopy (n=3) mean NSE -4.785, mean bias +0.527 m
+  scale 1.10:  Model B open ground (n=6) mean NSE -0.822, mean bias +0.314 m   |  under canopy (n=3) mean NSE -8.153, mean bias +0.674 m
+              Model A open ground (n=6) mean NSE -0.486, mean bias +0.261 m   |  under canopy (n=3) mean NSE -8.172, mean bias +0.680 m
 
 The two groups are reported apart because the canopy state of 1989 is not observed and the coefficients are fitted inside 2010-2026, which for the clearfell-zone wells spans the felling. Transfer of a canopy well's coefficients to 1989 is therefore an assumption the open-ground wells do not require.
 
@@ -82,12 +82,12 @@ Full-record hindcast, Model B (open-ground panel, modern coefficients applied to
 
   Decadal site anomaly (m):
     1930s  -0.015   (-0.077)
-    1940s  -0.104   (-0.233)
+    1940s  -0.105   (-0.233)
     1950s  +0.016   (-0.019)
     1960s  +0.083   (+0.168)
     1970s  -0.157   (-0.374)
     1980s  -0.010   (-0.042)
-    1990s  -0.193   (-0.465)
+    1990s  -0.194   (-0.465)
     2000s  +0.006   (-0.002)
     2010s  -0.005   (-0.009)
     2020s  +0.017   (+0.022)
@@ -97,7 +97,7 @@ Full-record hindcast, Model B (open-ground panel, modern coefficients applied to
     nw3    (1E)  observed -0.433 m   hindcast -0.196 m   (Model A -0.464 m)
     nw4    (1F)  observed -0.260 m   hindcast -0.103 m   (Model A -0.394 m)
     nw6    (2E)  observed -0.597 m   hindcast -0.296 m   (Model A -0.432 m)
-    nw5    (2F)  observed -0.251 m   hindcast -0.276 m   (Model A -0.477 m)
+    nw5    (2F)  observed -0.251 m   hindcast -0.310 m   (Model A -0.479 m)
     wmc2   (2G)  observed -0.135 m   hindcast -0.256 m   (Model A -0.487 m)
 
   The coefficients are fitted on the last 100 months of each well's record (2017-11 to 2026-02, n = 75-100 per well) and are applied unchanged across the whole record.

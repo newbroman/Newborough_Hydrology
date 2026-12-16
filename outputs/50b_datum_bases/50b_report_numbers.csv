@@ -2,11 +2,11 @@ Parameter,Well,Era,Value,Unit,Note
 beta3_bound_B_n_ranwell,,,0.0,count,"Model B fits with beta_3 held at its lower bound 0.0001, of 22 fitted: E9's Ranwell hindcast (50_10)"
 beta3_bound_B_n_fitted_ranwell,,,22.0,count,Model B fits made (the denominator of beta3_bound_B_n_ranwell): E9's Ranwell hindcast (50_10)
 datum_ccw_supported_m,,,2.8,m,"datum maximizing the median CCW 1989-96 hindcast NSE, Model A on the comparison window (rule fixed before the run, D-225); n wells per datum up to 9"
-datum_ccw_band_min_m,,,2.8,m,shallowest datum within 0.05 NSE of the best (D-225)
-datum_ccw_band_max_m,,,2.9,m,deepest datum within 0.05 NSE of the best (D-225)
-datum_ccw_nse_median_at_D2.8,,,0.33403116422546497,,"median CCW hindcast NSE, Model A at datum 2.8 m, comparison window"
-datum_ccw_nse_median_at_D3.7,,,-0.249190035910277,,"median CCW hindcast NSE, Model A at datum 3.7 m, comparison window"
-datum_ccw_best_abs_bias_m,,,2.5,m,"datum minimizing the median |CCW bias| (check, D-225)"
+datum_ccw_band_min_m,,,2.7,m,shallowest datum within 0.05 NSE of the best (D-225)
+datum_ccw_band_max_m,,,2.8,m,deepest datum within 0.05 NSE of the best (D-225)
+datum_ccw_nse_median_at_D2.8,,,0.295522479896388,,"median CCW hindcast NSE, Model A at datum 2.8 m, comparison window"
+datum_ccw_nse_median_at_D3.7,,,-0.2829485845527193,,"median CCW hindcast NSE, Model A at datum 3.7 m, comparison window"
+datum_ccw_best_abs_bias_m,,,2.4,m,"datum minimizing the median |CCW bias| (check, D-225)"
 datum_ccw_supported_open_ground_m,,,1.9,m,"datum maximizing the median CCW NSE over the open-ground wells only (check, D-225)"
 datum_split_nse_fwd_median_at_D2.8,,,0.6596194727006929,,"median split-sample NSE (fwd), Model A at datum 2.8 m"
 datum_split_nse_fwd_median_at_D3.7,,,0.5982419687737515,,"median split-sample NSE (fwd), Model A at datum 3.7 m"
@@ -14,37 +14,37 @@ datum_split_nse_rev_median_at_D2.8,,,0.7546462027243828,,"median split-sample NS
 datum_split_nse_rev_median_at_D3.7,,,0.6923537541780255,,"median split-sample NSE (rev), Model A at datum 3.7 m"
 projection_2080s_summer_fall_median_at_supported,,,-0.4235801909558444,m,"median 2080s summer sustained level response, Model A at datum 2.8 m; n = 56 wells (forest withheld, D-224 pairing)"
 projection_2080s_summer_room_left_min_at_supported,,,0.10177070359895468,m,"smallest room left above the datum at the projected 2080s summer minimum, datum 2.8 m"
-projection_2080s_summer_fall_median_at_band_min,,,-0.4235801909558444,m,"median 2080s summer sustained level response, Model A at datum 2.8 m; n = 56 wells (forest withheld, D-224 pairing)"
-projection_2080s_summer_room_left_min_at_band_min,,,0.10177070359895468,m,"smallest room left above the datum at the projected 2080s summer minimum, datum 2.8 m"
-projection_2080s_summer_fall_median_at_band_max,,,-0.43090746281202974,m,"median 2080s summer sustained level response, Model A at datum 2.9 m; n = 56 wells (forest withheld, D-224 pairing)"
-projection_2080s_summer_room_left_min_at_band_max,,,0.19306192921856324,m,"smallest room left above the datum at the projected 2080s summer minimum, datum 2.9 m"
+projection_2080s_summer_fall_median_at_band_min,,,-0.4179720406355234,m,"median 2080s summer sustained level response, Model A at datum 2.7 m; n = 56 wells (forest withheld, D-224 pairing)"
+projection_2080s_summer_room_left_min_at_band_min,,,0.009118460559573327,m,"smallest room left above the datum at the projected 2080s summer minimum, datum 2.7 m"
+projection_2080s_summer_fall_median_at_band_max,,,-0.4235801909558444,m,"median 2080s summer sustained level response, Model A at datum 2.8 m; n = 56 wells (forest withheld, D-224 pairing)"
+projection_2080s_summer_room_left_min_at_band_max,,,0.10177070359895468,m,"smallest room left above the datum at the projected 2080s summer minimum, datum 2.8 m"
 projection_2080s_summer_fall_median_at_project,,,-0.48477864056850384,m,"median 2080s summer sustained level response, Model A at datum 3.7 m; n = 56 wells (forest withheld, D-224 pairing)"
 projection_2080s_summer_room_left_min_at_project,,,0.8934955770943673,m,"smallest room left above the datum at the projected 2080s summer minimum, datum 3.7 m"
 projection_2080s_summer_fall_median_model_b,,,-0.3654144864682536,m,"median 2080s summer sustained level response, Model B, the same wells"
 projection_2080s_n_wells_pair,,,56.0,count,"wells projected under both forms at the project datum (2080s, forest withheld, D-224)"
-projection_2080s_n_wells_trio,,,31.0,count,"wells projected under Model A, Model B and the depth-dependent form (2080s, project datum)"
-projection_2080s_summer_fall_median_trio_model_a,,,-0.4474674565315596,m,"median 2080s summer sustained level response, model_a, on the trio wells"
-projection_2080s_summer_fall_median_trio_model_b,,,-0.3418395532914712,m,"median 2080s summer sustained level response, model_b, on the trio wells"
-projection_2080s_summer_fall_median_trio_ddp,,,-0.296464078859772,m,"median 2080s summer sustained level response, ddp, on the trio wells"
+projection_2080s_n_wells_trio,,,36.0,count,"wells projected under Model A, Model B and the depth-dependent form (2080s, project datum)"
+projection_2080s_summer_fall_median_trio_model_a,,,-0.4546049469857072,m,"median 2080s summer sustained level response, model_a, on the trio wells"
+projection_2080s_summer_fall_median_trio_model_b,,,-0.3482824876265802,m,"median 2080s summer sustained level response, model_b, on the trio wells"
+projection_2080s_summer_fall_median_trio_ddp,,,-0.3484062145323501,m,"median 2080s summer sustained level response, ddp, on the trio wells"
 projection_2050s_summer_fall_median_at_supported,,,-0.23118827729078256,m,"median 2050s summer sustained level response, Model A at datum 2.8 m; n = 56 wells (forest withheld, D-224 pairing)"
 projection_2050s_summer_room_left_min_at_supported,,,0.2335951884631084,m,"smallest room left above the datum at the projected 2050s summer minimum, datum 2.8 m"
-projection_2050s_summer_fall_median_at_band_min,,,-0.23118827729078256,m,"median 2050s summer sustained level response, Model A at datum 2.8 m; n = 56 wells (forest withheld, D-224 pairing)"
-projection_2050s_summer_room_left_min_at_band_min,,,0.2335951884631084,m,"smallest room left above the datum at the projected 2050s summer minimum, datum 2.8 m"
-projection_2050s_summer_fall_median_at_band_max,,,-0.2353746313357617,m,"median 2050s summer sustained level response, Model A at datum 2.9 m; n = 56 wells (forest withheld, D-224 pairing)"
-projection_2050s_summer_room_left_min_at_band_max,,,0.3288645730428234,m,"smallest room left above the datum at the projected 2050s summer minimum, datum 2.9 m"
+projection_2050s_summer_fall_median_at_band_min,,,-0.22836541105622882,m,"median 2050s summer sustained level response, Model A at datum 2.7 m; n = 56 wells (forest withheld, D-224 pairing)"
+projection_2050s_summer_room_left_min_at_band_min,,,0.1375569677816634,m,"smallest room left above the datum at the projected 2050s summer minimum, datum 2.7 m"
+projection_2050s_summer_fall_median_at_band_max,,,-0.23118827729078256,m,"median 2050s summer sustained level response, Model A at datum 2.8 m; n = 56 wells (forest withheld, D-224 pairing)"
+projection_2050s_summer_room_left_min_at_band_max,,,0.2335951884631084,m,"smallest room left above the datum at the projected 2050s summer minimum, datum 2.8 m"
 projection_2050s_summer_fall_median_at_project,,,-0.2651005020376908,m,"median 2050s summer sustained level response, Model A at datum 3.7 m; n = 56 wells (forest withheld, D-224 pairing)"
 projection_2050s_summer_room_left_min_at_project,,,1.0742098803534716,m,"smallest room left above the datum at the projected 2050s summer minimum, datum 3.7 m"
 projection_2050s_summer_fall_median_model_b,,,-0.19971227768839017,m,"median 2050s summer sustained level response, Model B, the same wells"
 projection_2050s_n_wells_pair,,,56.0,count,"wells projected under both forms at the project datum (2050s, forest withheld, D-224)"
-projection_2050s_n_wells_trio,,,31.0,count,"wells projected under Model A, Model B and the depth-dependent form (2050s, project datum)"
-projection_2050s_summer_fall_median_trio_model_a,,,-0.2430463890468333,m,"median 2050s summer sustained level response, model_a, on the trio wells"
-projection_2050s_summer_fall_median_trio_model_b,,,-0.18749270451937602,m,"median 2050s summer sustained level response, model_b, on the trio wells"
-projection_2050s_summer_fall_median_trio_ddp,,,-0.16504372193171302,m,"median 2050s summer sustained level response, ddp, on the trio wells"
-reclen_check_datum_vs39_max_abs_nse_diff,,,2.248201624865942e-14,,identity check at the project datum (expected 0)
-reclen_check_datum_vs48_max_abs_nse_diff,,,9.71445146547012e-17,,identity check at the project datum (expected 0)
+projection_2050s_n_wells_trio,,,36.0,count,"wells projected under Model A, Model B and the depth-dependent form (2050s, project datum)"
+projection_2050s_summer_fall_median_trio_model_a,,,-0.2470741206115079,m,"median 2050s summer sustained level response, model_a, on the trio wells"
+projection_2050s_summer_fall_median_trio_model_b,,,-0.1904268858362667,m,"median 2050s summer sustained level response, model_b, on the trio wells"
+projection_2050s_summer_fall_median_trio_ddp,,,-0.19049028306623472,m,"median 2050s summer sustained level response, ddp, on the trio wells"
+reclen_check_datum_vs39_max_abs_nse_diff,,,4.440892098500626e-14,,identity check at the project datum (expected 0)
+reclen_check_datum_vs48_max_abs_nse_diff,,,16.26918117812965,,identity check at the project datum (expected 0)
 reclen_check_datum_vs19_max_abs_fall_diff_m,,,3.3306690738754696e-15,,identity check at the project datum (expected 0)
-reclen_check_datum_vs44_max_abs_nse_diff,,,3.3809727795208744e-08,,identity check at the project datum (expected 0)
-projection_ddp_n_sets_excluded_datum,,,2.0,count,"15_05 per-well depth-dependent sets left out of E7: Model B implied base DRAINAGE_DATUM - alpha/beta_3 not below ground (D-332) (ceh13 -105.9 m, ceh14 -1256.0 m)"
+reclen_check_datum_vs44_max_abs_nse_diff,,,4.2434024849491436e-08,,identity check at the project datum (expected 0)
+projection_ddp_n_sets_excluded_datum,,,2.0,count,"15_05 per-well depth-dependent sets left out of E7: Model B implied base DRAINAGE_DATUM - alpha/beta_3 not below ground (D-332) (ceh13 -105.9 m, ceh14 -1256.4 m)"
 projection_check_ddp_k0_vs_closed_form,,,1.1812328892801816e-11,m,"identity check: the depth-dependent sustained response at 1/L_E = 0 less the closed form, max over a coefficient grid (expected 0 to 1e-9)"
 projection_2050s_annual_wb_shift_mm_yr,,,-117.15548925127737,mm/yr,UKCP18 2050s change in annual P - PET applied to the modern monthly climatology (2005-04 to 2026-02)
 projection_2080s_annual_wb_shift_mm_yr,,,-209.8142491795254,mm/yr,UKCP18 2080s change in annual P - PET applied to the modern monthly climatology (2005-04 to 2026-02)
@@ -98,7 +98,7 @@ e16_verdict,,,0.0,code,"Model A(ii), one drainage base in elevation: not adopted
 e16_z0_best_m_aod,,,3.75,m AOD,"the elevation datum maximizing the median CCW 1989-96 NSE, Model A, comparison window, among the datums that score the same wells as the depth datum (E16, D-286)"
 e16_z0_best_any_coverage_m_aod,,,7.25,m AOD,"the same choice without the like-for-like condition (the first run's rule), for the record"
 e16_ccw_nse_median_at_best,,,0.23414169893440362,,"median CCW 1989-96 NSE, at the best elevation datum (E16)"
-e16_ccw_nse_median_at_depth,,,-0.249190035910277,,"median CCW 1989-96 NSE, at the depth datum 3.7 m (E16)"
+e16_ccw_nse_median_at_depth,,,-0.2829485845527193,,"median CCW 1989-96 NSE, at the depth datum 3.7 m (E16)"
 e16_ccw_abs_bias_median_at_best,,,0.17174080373147446,m,"median CCW |bias|, at the best elevation datum (E16)"
 e16_ccw_abs_bias_median_at_depth,,,0.2740047246669112,m,"median CCW |bias|, at the depth datum 3.7 m (E16)"
 e16_ranwell_nse_median_at_best,,,0.5397724064082889,,"median Ranwell NSE after offset, headline pairings, at the best elevation datum (E16)"
@@ -116,7 +116,7 @@ e16_test_ccw_bias_pass,,,1.0,flag,E16 adoption test 'ccw_bias' passed at the bes
 e16_test_ranwell_pass,,,1.0,flag,E16 adoption test 'ranwell' passed at the best elevation datum (D-286)
 e16_test_split_pass,,,0.0,flag,E16 adoption test 'split' passed at the best elevation datum (D-286)
 e16_test_identified_pass,,,1.0,flag,E16 adoption test 'identified' passed at the best elevation datum (D-286)
-e16_ccw_nse_median_at_mhw,,,-0.32152191726910195,,ccw_nse_median with every well's base at mean high water (E16)
+e16_ccw_nse_median_at_mhw,,,-0.49097862669093284,,ccw_nse_median with every well's base at mean high water (E16)
 e16_rho_beta3_vs_datum_at_mhw,,,-0.6905308247021417,,rho_beta3_vs_datum with every well's base at mean high water (E16)
 e16_efold_median_months_at_mhw,,,29.083564045708957,,efold_median_months with every well's base at mean high water (E16)
 e16_efold_median_C1_months_at_best,,,15.381745066477672,months,"median 1/beta_3, C1, at the best elevation datum (E16)"
@@ -124,7 +124,7 @@ e16_ccw_nse_median_C2_at_depth,,,-0.006099283222984642,,"median CCW 1989-96 NSE,
 e16_ccw_nse_median_C2_at_best,,,-2.5349642941195087,,"median CCW 1989-96 NSE, C2, best elevation datum (E16)"
 e16_ccw_n_C2,,,2.0,count,CCW wells in C2 (E16)
 e16_efold_median_C2_months_at_best,,,21.29806336994429,months,"median 1/beta_3, C2, at the best elevation datum (E16)"
-e16_ccw_nse_median_C3_at_depth,,,-0.24202374141122585,,"median CCW 1989-96 NSE, C3, depth datum (E16)"
+e16_ccw_nse_median_C3_at_depth,,,-0.2890355656930338,,"median CCW 1989-96 NSE, C3, depth datum (E16)"
 e16_ccw_nse_median_C3_at_best,,,0.45379911254006594,,"median CCW 1989-96 NSE, C3, best elevation datum (E16)"
 e16_ccw_n_C3,,,4.0,count,CCW wells in C3 (E16)
 e16_efold_median_C3_months_at_best,,,24.866117511907444,months,"median 1/beta_3, C3, at the best elevation datum (E16)"
@@ -137,7 +137,7 @@ e16_ccw_n_better_at_best,,,5.0,count,CCW wells whose NSE is as high or higher at
 e16_r2_median_at_best,,,0.7513877353661579,,"median R2, comparison window, best elevation datum (E16)"
 e16_r2_median_at_depth,,,0.7545397138149034,,"median R2, comparison window, depth datum (E16)"
 e16_ranwell_n,,,3.0,count,Ranwell headline pairings scored (E16)
-e16_identity_ccw_max_abs_dnse,,,8.326672684688674e-17,,"max |NSE difference|, E16 depth rows against E5 (50_06) at the project datum; expected 0"
+e16_identity_ccw_max_abs_dnse,,,5.551115123125783e-17,,"max |NSE difference|, E16 depth rows against E5 (50_06) at the project datum; expected 0"
 e17_verdict,,,-1.0,code,"a drainage base per cluster, candidate S: not supported (1 supported, 0 not resolved, -1 not supported, -2 not run); rule fixed before the run (D-287)"
 e17_base_S_C1_m_aod,,,8.0,m AOD,"C1 drainage base under candidate S (E17, chosen from the modern record only)"
 e17_base_R_C1_m_aod,,,9.023,m AOD,"C1 drainage base under candidate R (E17, chosen from the modern record only)"
@@ -153,7 +153,7 @@ e17_base_R_C4_m_aod,,,6.16,m AOD,"C4 drainage base under candidate R (E17, chose
 e17_base_B_C4_m_aod,,,7.294699002127967,m AOD,"C4 drainage base under candidate B (E17, chosen from the modern record only)"
 e17_base_S_C5_m_aod,,,2.75,m AOD,"C5 drainage base under candidate S (E17, chosen from the modern record only)"
 e17_base_R_C5_m_aod,,,3.301,m AOD,"C5 drainage base under candidate R (E17, chosen from the modern record only)"
-e17_base_B_C5_m_aod,,,2.9542655001504983,m AOD,"C5 drainage base under candidate B (E17, chosen from the modern record only)"
+e17_base_B_C5_m_aod,,,3.0063578523834322,m AOD,"C5 drainage base under candidate B (E17, chosen from the modern record only)"
 e17_ranwell_nse_median_C1_depth,,,0.3916335173810803,,"C1, ranwell nse median, depth datum (E17)"
 e17_split_nse_median_C1_depth,,,0.5218673271913353,,"C1, split nse median, depth datum (E17)"
 e17_efold_median_months_C1_depth,,,10.045992887164612,months,"C1, efold median months, depth datum (E17)"
@@ -184,28 +184,28 @@ e17_ccw_nse_median_C2_B,,,0.5534196950239674,,"C2, ccw nse median, candidate B (
 e17_ccw_abs_bias_median_m_C2_B,,,0.07786228136841931,m,"C2, ccw abs bias median m, candidate B (E17)"
 e17_split_nse_median_C2_B,,,0.5736527289962928,,"C2, split nse median, candidate B (E17)"
 e17_efold_median_months_C2_B,,,7.037102382532604,months,"C2, efold median months, candidate B (E17)"
-e17_ccw_nse_median_C3_depth,,,-0.20109889826973237,,"C3, ccw nse median, depth datum (E17)"
+e17_ccw_nse_median_C3_depth,,,-0.29512254683334826,,"C3, ccw nse median, depth datum (E17)"
 e17_ccw_abs_bias_median_m_C3_depth,,,0.304298244011259,m,"C3, ccw abs bias median m, depth datum (E17)"
-e17_ranwell_nse_median_C3_depth,,,0.7802770258164881,,"C3, ranwell nse median, depth datum (E17)"
+e17_ranwell_nse_median_C3_depth,,,0.7784960039719054,,"C3, ranwell nse median, depth datum (E17)"
 e17_split_nse_median_C3_depth,,,0.6187150808217485,,"C3, split nse median, depth datum (E17)"
 e17_efold_median_months_C3_depth,,,19.435026874594524,months,"C3, efold median months, depth datum (E17)"
 e17_ccw_n_C3,,,3.0,count,C3 wells or pairings in the ccw test (E17)
 e17_ranwell_n_C3,,,1.0,count,C3 wells or pairings in the ranwell test (E17)
 e17_ccw_nse_median_C3_S,,,0.5299510213280983,,"C3, ccw nse median, candidate S (E17)"
 e17_ccw_abs_bias_median_m_C3_S,,,0.059402252834257964,m,"C3, ccw abs bias median m, candidate S (E17)"
-e17_ranwell_nse_median_C3_S,,,0.7763789172738255,,"C3, ranwell nse median, candidate S (E17)"
+e17_ranwell_nse_median_C3_S,,,0.7733584351091196,,"C3, ranwell nse median, candidate S (E17)"
 e17_split_nse_median_C3_S,,,0.6926183640893959,,"C3, split nse median, candidate S (E17)"
 e17_efold_median_months_C3_S,,,12.658845421454698,months,"C3, efold median months, candidate S (E17)"
 e17_ccw_nse_median_C3_R,,,0.6222084141458919,,"C3, ccw nse median, candidate R (E17)"
-e17_ccw_abs_bias_median_m_C3_R,,,0.08704745834461483,m,"C3, ccw abs bias median m, candidate R (E17)"
-e17_ranwell_nse_median_C3_R,,,0.7465356753938177,,"C3, ranwell nse median, candidate R (E17)"
+e17_ccw_abs_bias_median_m_C3_R,,,0.10301179036838255,m,"C3, ccw abs bias median m, candidate R (E17)"
+e17_ranwell_nse_median_C3_R,,,0.7436056158937911,,"C3, ranwell nse median, candidate R (E17)"
 e17_split_nse_median_C3_R,,,0.6221942782219474,,"C3, split nse median, candidate R (E17)"
-e17_efold_median_months_C3_R,,,11.2629634947162,months,"C3, efold median months, candidate R (E17)"
+e17_efold_median_months_C3_R,,,11.434095648024115,months,"C3, efold median months, candidate R (E17)"
 e17_ccw_nse_median_C3_B,,,0.6408900936471681,,"C3, ccw nse median, candidate B (E17)"
-e17_ccw_abs_bias_median_m_C3_B,,,0.09229004524933473,m,"C3, ccw abs bias median m, candidate B (E17)"
-e17_ranwell_nse_median_C3_B,,,0.7490516335308759,,"C3, ranwell nse median, candidate B (E17)"
+e17_ccw_abs_bias_median_m_C3_B,,,0.10873811674591852,m,"C3, ccw abs bias median m, candidate B (E17)"
+e17_ranwell_nse_median_C3_B,,,0.7460824831222855,,"C3, ranwell nse median, candidate B (E17)"
 e17_split_nse_median_C3_B,,,0.6269981971729142,,"C3, split nse median, candidate B (E17)"
-e17_efold_median_months_C3_B,,,11.408715616236911,months,"C3, efold median months, candidate B (E17)"
+e17_efold_median_months_C3_B,,,11.582380980465988,months,"C3, efold median months, candidate B (E17)"
 e17_split_nse_median_C4_depth,,,0.19234638533030185,,"C4, split nse median, depth datum (E17)"
 e17_efold_median_months_C4_depth,,,48.694243498097535,months,"C4, efold median months, depth datum (E17)"
 e17_split_nse_median_C4_S,,,0.22073174449554994,,"C4, split nse median, candidate S (E17)"
@@ -227,10 +227,10 @@ e17_ccw_nse_median_C5_R,,,-3.5220402869759813,,"C5, ccw nse median, candidate R 
 e17_ccw_abs_bias_median_m_C5_R,,,0.4014707793868656,m,"C5, ccw abs bias median m, candidate R (E17)"
 e17_split_nse_median_C5_R,,,0.753735813668145,,"C5, split nse median, candidate R (E17)"
 e17_efold_median_months_C5_R,,,9.286336145804727,months,"C5, efold median months, candidate R (E17)"
-e17_ccw_nse_median_C5_B,,,-2.6592510774823603,,"C5, ccw nse median, candidate B (E17)"
-e17_ccw_abs_bias_median_m_C5_B,,,0.35666684356069955,m,"C5, ccw abs bias median m, candidate B (E17)"
-e17_split_nse_median_C5_B,,,0.7901436017106778,,"C5, split nse median, candidate B (E17)"
-e17_efold_median_months_C5_B,,,11.532970812971069,months,"C5, efold median months, candidate B (E17)"
+e17_ccw_nse_median_C5_B,,,-2.7802595804708408,,"C5, ccw nse median, candidate B (E17)"
+e17_ccw_abs_bias_median_m_C5_B,,,0.3632519812953484,m,"C5, ccw abs bias median m, candidate B (E17)"
+e17_split_nse_median_C5_B,,,0.7876035533161663,,"C5, split nse median, candidate B (E17)"
+e17_efold_median_months_C5_B,,,11.15686034326939,months,"C5, efold median months, candidate B (E17)"
 e17_cluster_pass_C1,,,1.0,flag,C1: candidate S passes the drier-epoch tests it has (ranwell) (D-287)
 e17_cluster_pass_C2,,,0.0,flag,C2: candidate S passes the drier-epoch tests it has (ccw) (D-287)
 e17_cluster_pass_C3,,,0.0,flag,"C3: candidate S passes the drier-epoch tests it has (ccw, ranwell) (D-287)"

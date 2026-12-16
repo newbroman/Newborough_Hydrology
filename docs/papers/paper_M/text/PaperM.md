@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_75.odt — do not edit. source-sha256=b1f5d2fb621de4a5 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_76.odt — do not edit. source-sha256=7fb0664b80ef23ba pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -15,8 +15,8 @@ Draft --- 2026
 
 **New hydrological insights for the region:**
 
--   The TLM cannot forecast. Run freely across the January 2018 split, its median Nash--Sutcliffe efficiency is −0.69 forward and −0.15 in reverse, and it is below zero at 41 of 66 wells.
--   The fitted-floor model forecasts best. It scores 0.76 and 0.79 across the split, against the fixed-floor model's 0.60 and 0.69 with the floor at 3.7 m. From two years of record it scores 0.71, where the fixed-floor model falls to −0.12.
+-   The TLM cannot forecast. Run freely across the January 2018 split, its median Nash--Sutcliffe efficiency is −0.69 forward and −0.20 in reverse, and it is below zero at 41 of 66 wells.
+-   The fitted-floor model forecasts best. It scores 0.77 and 0.79 across the split, against the fixed-floor model's 0.60 and 0.69 with the floor at 3.7 m. From two years of record it scores 0.71, where the fixed-floor model falls to −0.12.
 -   At Ranwell's three headline sites, the fitted-floor model also reproduces the seasons of 1951--53 best (0.83, against 0.46).
 -   On the drier decade of 1989--96, the fitted-floor model puts the water table 0.18 m too high at the median well. At the 6 wells that never reach the bottom of the dipwell it is 0.13 m too high, with NSE 0.40. The fixed-floor model is close on all 9 wells only because its errors cancel.
 -   The fitted-floor model serves new and broken records. One well's coefficients forecast its neighbour nearly as well as the neighbour's own (r² 0.82 against 0.83), and the nearest measured well fills a gap in a record (median miss 0.041 m).
@@ -27,7 +27,7 @@ We recommend the fitted-floor model, and quote the fixed-floor model's larger su
 
 # []{#anchor}Highlights
 
--   On years it never saw, a monthly Pastas model forecasts at median NSE 0.76, against 0.60 for a fixed drainage floor
+-   On years it never saw, a monthly Pastas model forecasts at median NSE 0.77, against 0.60 for a fixed drainage floor
 -   Without a drainage term the model drifts: median NSE −0.69 across the same split
 -   Hindcast to 1989--96 it sets the water table 0.18 m high; a fixed floor's closer median comes from errors that cancel
 -   Two years of dipwell record already give a forecast with median NSE 0.71
@@ -86,7 +86,7 @@ Here P is the month's rainfall and PET its potential evapotranspiration, from Th
 
 β₃ = 1 − exp(−1/*a*), β₁ = *A*·(1 − exp(−1/*a*)), β₂ = −*f*·*A*·(1 − exp(−1/*a*)), *d* = −z_B.
 
-where z_B = z₀ − α_B/β₃ is the level at which the fitted drainage is zero. Because the intercept α_B absorbs any reference level, z₀ drops out of the fit: β₃ is the fraction of a departure from the water table's own equilibrium level that is recovered each month. Under steady weather a departure shrinks by a factor (1 − β₃) each month. Without a lower limit the fit would make β₃ negative at some wells, which would mean drainage grows as the water table falls; positive drainage is therefore imposed as a lower bound on β₃ of 0.0001 a month. Where the least-squares estimate falls below it, the well is refitted by least squares with β₃ held at the bound, which is the constrained least-squares solution, and β₃ is then given no standard error. On the common window, the full record and the 1989--96 hindcast no well reaches the bound; it is reached in 40 of the 2,222 short-record fits of Section 4.3 and in 1 of the 139 hindcast fits at shortened lengths. This is called the fitted-floor model below. Section 3.3 sets out a fixed-floor model and sets out why the floor is fitted. Pastas works in days; its parameters were converted to months with the mean month length, and the conversion was checked by fitting Pastas to synthetic wells generated from known coefficients. Fitted to the same wells on the full record, Pastas agrees with the fitted-floor model well by well (Figure 2): Spearman ρ is 1.00 for β₁, 0.97 for β₂ and 0.98 for β₃, on the 63 wells whose response time Pastas identifies. That agreement checks the code; it is not evidence for the model.
+where z_B = z₀ − α_B/β₃ is the level at which the fitted drainage is zero. Because the intercept α_B absorbs any reference level, z₀ drops out of the fit: β₃ is the fraction of a departure from the water table's own equilibrium level that is recovered each month. Under steady weather a departure shrinks by a factor (1 − β₃) each month. Without a lower limit the fit would make β₃ negative at some wells, which would mean drainage grows as the water table falls; positive drainage is therefore imposed as a lower bound on β₃ of 0.0001 a month. Where the least-squares estimate falls below it, the well is refitted by least squares with β₃ held at the bound, which is the constrained least-squares solution, and β₃ is then given no standard error. On the common window, the full record and the 1989--96 hindcast no well reaches the bound; it is reached in 40 of the 2,222 short-record fits of Section 4.3 and in 0 of the 139 hindcast fits at shortened lengths. This is called the fitted-floor model below. Section 3.3 sets out a fixed-floor model and sets out why the floor is fitted. Pastas works in days; its parameters were converted to months with the mean month length, and the conversion was checked by fitting Pastas to synthetic wells generated from known coefficients. Fitted to the same wells on the full record, Pastas agrees with the fitted-floor model well by well (Figure 2): Spearman ρ is 1.00 for β₁, 0.97 for β₂ and 0.98 for β₃, on the 63 wells whose response time Pastas identifies. That agreement checks the code; it is not evidence for the model.
 
 ![](Pictures/NRG_v1_71_48_01_pastas_vs_ssm.png){width="300.00pt" height="540.00pt"}
 
@@ -128,13 +128,13 @@ Figure 3. The split-sample forecast at two wells. The TLM, the fixed-floor model
 
 ## []{#anchor}4.2 Across the 2018 split
 
-Fitted before January 2018 and run freely over the years after, the fitted-floor model's median NSE is 0.76. Fitted after and run back over the years before, it is 0.79 (Figure 4; every well in Appendix A). The fixed-floor model scores 0.60 and 0.69 with the floor at 3.7 m, and 0.45 and 0.52 at mean high water; the fitted-floor model is the better of the two at 95 % of wells forward and 77 % in reverse. The TLM fails out of sample: −0.69 forward and −0.15 in reverse, and it is negative at 41 of 66 wells each way. Starting each run instead at the model's own equilibrium in 1930, as the hindcasts are run (Section 4.4), so that the model must find the level for itself, moves none of these medians by more than 0.03: the fitted-floor model scores 0.76 and 0.79, the fixed-floor model 0.56 and 0.66, and the fitted-floor model is the better of the two at 95 % of wells forward and 83 % in reverse. The split scores do not depend on starting each run from a known level.
+Fitted before January 2018 and run freely over the years after, the fitted-floor model's median NSE is 0.77. Fitted after and run back over the years before, it is 0.79 (Figure 4; every well in Appendix A). The fixed-floor model scores 0.60 and 0.69 with the floor at 3.7 m, and 0.45 and 0.51 at mean high water; the fitted-floor model is the better of the two at 94 % of wells forward and 79 % in reverse. The TLM fails out of sample: −0.69 forward and −0.20 in reverse, and it is negative at 41 of 66 wells each way. Starting each run instead at the model's own equilibrium in 1930, as the hindcasts are run (Section 4.4), so that the model must find the level for itself, moves none of these medians by more than 0.03: the fitted-floor model scores 0.77 and 0.78, the fixed-floor model 0.56 and 0.66, and the fitted-floor model is the better of the two at 92 % of wells forward and 83 % in reverse. The split scores do not depend on starting each run from a known level.
 
 ![](Pictures/NRG_50_56_split_model_b.png){width="468.00pt" height="378.58pt"}
 
 Figure 4. The split-sample test at January 2018. For the open dune, the coastal forest and the main forest, the well whose NSE is the median of its set, run forward over the years after the split on coefficients fitted to the years before (left), and back over the years before on coefficients fitted to the years after (right). Observed in black; the fitted-floor model in green; the fixed-floor model of Section 3.3 in grey, with the floor at 3.7 m (dashed) and at mean high water (dash-dot). Heads are relative to the ground surface (dotted).
 
-On the open dune the fitted-floor model scores 0.79 and 0.80, and in the coastal forest 0.78 and 0.80. Under the main forest every model fails: the fitted-floor model scores 0.12 forward and 0.20 in reverse, and the TLM −2.19 and 0.02. The split at January 2018 falls a month after the December 2017 clearfell beside the main forest, felled in winter when the trees draw little water, so at the felled well and the wells beside it the forecast runs across a change the model does not know about. That touches a handful of wells, not the main forest as a whole, and it cannot explain the main forest's failure, which is the same running back, from coefficients fitted after the felling.
+On the open dune the fitted-floor model scores 0.78 and 0.81, and in the coastal forest 0.78 and 0.77. Under the main forest every model fails: the fitted-floor model scores 0.12 forward and 0.20 in reverse, and the TLM −2.14 and −0.36. The split at January 2018 falls a month after the December 2017 clearfell beside the main forest, felled in winter when the trees draw little water, so at the felled well and the wells beside it the forecast runs across a change the model does not know about. That touches a handful of wells, not the main forest as a whole, and it cannot explain the main forest's failure, which is the same running back, from coefficients fitted after the felling.
 
 ## []{#anchor}4.3 How much record each model needs
 
@@ -160,15 +160,15 @@ Figure 5. The open-dune rule run freely from 1930 on the RAF Valley weather (gre
 
 Figure 6. One month of the warren hindcast (December 2000). The open-dune rule, run from 1930 and quantile-mapped to the reference network's observed median over the well years, is shown through the two Sentinel-2 wet-area curves. It uses the model and is calibrated to the well record; it is not a test of skill.
 
-Over 1989--96, with each well's coefficients fitted to its last 98 months of record up to February 2026, the fitted-floor model puts the water table 0.18 m too high at the median well, with NSE 0.08. The fixed-floor model at 3.7 m is closer at the median, +0.02 m, but its NSE is lower, −0.25. At mean high water it is 0.18 m too low.
+Over 1989--96, with each well's coefficients fitted to its last 98 months of record up to February 2026, the fitted-floor model puts the water table 0.18 m too high at the median well, with NSE 0.08. The fixed-floor model at 3.7 m is closer at the median, +0.02 m, but its NSE is lower, −0.28. At mean high water it is 0.18 m too low.
 
-The per-well runs (Figure 7) show why the medians mislead. At three of the 9 wells a reading lies within 0.1 m of the bottom of the dipwell. There the water fell below the pipe, so the reading is the pipe base and the true level was lower still. Every model sits above those readings. Against the true level the error would be at least as large, so these wells show where the drier decade bit hardest; they cannot score how far. At the 6 wells that never go dry, the fitted-floor model's NSE rises to 0.40 and its bias falls to +0.13 m, while the fixed-floor model at 3.7 m is 0.26 m too low, with NSE −0.19. The fixed-floor model's +0.02 m on all 9 is wells too dry where the readings record the water table, balanced by wells too wet where the water fell below the pipe.
+The per-well runs (Figure 7) show why the medians mislead. At three of the 9 wells a reading lies within 0.1 m of the bottom of the dipwell. There the water fell below the pipe, so the reading is the pipe base and the true level was lower still. Every model sits above those readings. Against the true level the error would be at least as large, so these wells show where the drier decade bit hardest; they cannot score how far. At the 6 wells that never go dry, the fitted-floor model's NSE rises to 0.40 and its bias falls to +0.13 m, while the fixed-floor model at 3.7 m is 0.26 m too low, with NSE −0.21. The fixed-floor model's +0.02 m on all 9 is wells too dry where the readings record the water table, balanced by wells too wet where the water fell below the pipe.
 
 ![](Pictures/NRG_v1_71_39_04_hindcast.png){width="420.78pt" height="540.00pt"}
 
 Figure 7. The per-well hindcast of 1989--96. Each well free-runs from 1930 on fitted-floor coefficients fitted to its last 98 months of record, which do not overlap the decade, and is compared with the Countryside Council for Wales readings. The grey lines are the fixed-floor model of Section 3.3, with the floor at 3.7 m (dashed) and at each well's depth to mean high water (dash-dot). They are the other candidate's answer in a drier climate (Section 5.3), not a second forecast.
 
-Run from each well's first reading in 1989--96 rather than from 1930, the fitted-floor model's results barely move: it scores 0.10 and 0.41 on all 9 wells and on the 6. The fixed-floor model's scores move, from −0.25 to −0.12 on all 9 and from −0.19 to 0.01 on the 6, the second crossing zero. The TLM, run the same way, is 1.38 m too low, with NSE −32. Counting as dry only the wells the field records flag as dry, 8 wells remain, and the fitted-floor model scores 0.22, +0.16 m.
+Run from each well's first reading in 1989--96 rather than from 1930, the fitted-floor model's results barely move: it scores 0.10 and 0.41 on all 9 wells and on the 6. The fixed-floor model's scores move, from −0.28 to −0.18 on all 9 and from −0.21 to −0.02 on the 6, the second crossing zero. The TLM, run the same way, is 1.38 m too low, with NSE −32. Counting as dry only the wells the field records flag as dry, 8 wells remain, and the fitted-floor model scores 0.22, +0.16 m.
 
 On Ranwell's seasons the fitted-floor model does well at the headline sites (Figure 8). With each hindcast's mean offset removed, its median NSE is 0.83 at the three headline pairings, against 0.46 for the fixed-floor model at 3.7 m and 0.58 at mean high water. The lead holds on those three pairings only: over all 11, the fitted-floor model scores 0.67, the fixed-floor model 0.57 at 3.7 m and 0.73 at mean high water. The seasonal timing is reproduced at all three sites. The 1951 summer draw-down is under-predicted at two of them, and the 1953 recession over-predicted.
 
@@ -200,13 +200,13 @@ It did not, however, deliver the physics it was built for. At one main-forest we
 
   -------------------------------------------- ------------- ------------- ------- ------- --------------------------------
   Free-run NSE, comparison window              0.83          0.76          0.70    0.38    Fitted
-  Split-sample NSE, forward                    0.76          0.60          0.45    −0.69   Fitted
-  Split-sample NSE, reverse                    0.79          0.69          0.52    −0.15   Fitted
+  Split-sample NSE, forward                    0.77          0.60          0.45    −0.69   Fitted
+  Split-sample NSE, reverse                    0.79          0.69          0.51    −0.20   Fitted
   Forward NSE from two years of record         0.71          −0.12         −1.00   −6.1    Fitted
   Ranwell 1951--53 seasons, NSE                0.83          0.46          0.58    ---     Fitted
-  1989--96 NSE, 6 wells never dry              0.40          −0.19         −0.53   −28     Fitted
+  1989--96 NSE, 6 wells never dry              0.40          −0.21         −0.71   −28     Fitted
   1989--96 level bias (m), all 9 wells         +0.18         +0.02         −0.18   −1.38   Fixed, by cancellation
-  1989--96 level bias (m), 6 wells never dry   +0.13         −0.26         −0.25   −1.37   Fitted
+  1989--96 level bias (m), 6 wells never dry   +0.13         −0.26         −0.27   −1.37   Fitted
   CEH14 free-run NSE                           0.28          −3.53         −0.37   0.00    Fitted
   Record for a stable β₃ (months)              60            36            36      ---     Fixed
   Summer fall, 2050s / 2080s (m)               0.20 / 0.37   0.27 / 0.48   ---     ---     quoted beside the fitted floor
@@ -230,7 +230,7 @@ Three other explanations were checked. The hindcast assumes the coefficients wer
 
 Under the main forest β₃ is not identified on the record using the fitted-floor model, and the split-sample forecast fails (Section 4.2). Those wells are therefore withheld from projection, no drainage coefficient is quoted there, and their coefficients are reported as a range, never as a median. Whether the forest's slow response is real, or a forcing that misrepresents the forest's evapotranspiration, the record does not resolve. The coastal forest is pine too and does not behave like the main forest, which points to the main forest's own ground rather than its canopy.
 
-The fitted-floor model pays for its fit. Its intercept and β₃ are almost interchangeable: their estimates correlate at 0.96 at the median well. The level its drainage refers to is therefore fitted rather than physical, and lies near each well's mean, a median 1.5 m below ground. It restates the water level rather than measuring a floor, and its drainage coefficient is not a conductivity: the model has one store per well, with no lateral flow between wells.
+The fitted-floor model pays for its fit. Its intercept and β₃ are almost interchangeable: their estimates correlate at 0.96 at the median well. The level its drainage refers to is therefore fitted rather than physical, and lies near each well's mean, a median 1.6 m below ground. It restates the water level rather than measuring a floor, and its drainage coefficient is not a conductivity: the model has one store per well, with no lateral flow between wells.
 
 The forcing comes from one climate station outside the site, at monthly resolution. Thornthwaite PET is an index of demand rather than a measured flux, so β₂ is an effective coefficient. The model is linear, one-dimensional and time-invariant; changes in land cover over the record are handled elsewhere, by before--after designs. The depths below ground rest on a 2 m LiDAR terrain model, whose stated vertical accuracy is about ±0.15 m on open ground. The projections scale the observed climate by seasonal factors and assume the coefficients hold under a climate the record has not seen. The independent tests of a lasting shift rest on 9 wells in one decade, of which 6 never go dry, and the seasons test on three approximately placed sites in another.
 
@@ -238,7 +238,7 @@ The split test's largest disagreement is in the main forest. Run back over 2010-
 
 ## []{#anchor}5.3 Using the chosen model
 
-There are two choices in using the fitted-floor model: whose coefficients, a well's own or its nearest neighbour's, and how much record, the full record or only a few years (Figure 10). On the coming years each serves: a well's own coefficients give 0.76 on the full record and 0.71 on 24 months, and a neighbour's forecast the open dune nearly as well as the well's own (r² 0.82 against 0.83). This is the result a manager with a new dipwell can use. On another climate's seasons a well's own coefficients serve (0.83). For a lasting drier shift none serves: every combination puts the 1989--96 water table too high, by 0.04 to 0.37 m on short records, because the error comes from the model, not from the wells or the record.
+There are two choices in using the fitted-floor model: whose coefficients, a well's own or its nearest neighbour's, and how much record, the full record or only a few years (Figure 10). On the coming years each serves: a well's own coefficients give 0.77 on the full record and 0.71 on 24 months, and a neighbour's forecast the open dune nearly as well as the well's own (r² 0.82 against 0.83). This is the result a manager with a new dipwell can use. On another climate's seasons a well's own coefficients serve (0.83). For a lasting drier shift none serves: every combination puts the 1989--96 water table too high, by 0.18 to 0.37 m on short records, because the error comes from the model, not from the wells or the record.
 
 ![](Pictures/NRG_v1_71_50_55_decision_tree_wells.png){width="468.00pt" height="424.13pt"}
 
@@ -251,8 +251,8 @@ Free-base transfer-function models, of which Pastas is the reference implementat
 **Table 3.** The three models' coefficients at Newborough, by well set (Section 2), each fitted per well on the comparison window. Each value is the median over the set's wells. β₁ and β₂ are dimensionless; β₃ is per month; α₀ is the TLM's constant monthly change in level, in mm. The fixed floor is at 3.7 m. Without a drainage term the TLM's constant must offset the mean of its rainfall and evaporation terms, so its α₀ is large and negative, and its β₁ and β₂ take different values from the drainage models'. L_B, record for a stable β₃: median, over the wells that reach it within the lengths tested, of the shortest record on which the median departure from the full-record β₃ is within 20 % (Section 4.3).
 
   ---------------------------- ------- ------- ------- -------
-  Fitted floor: β₁             3.594   2.031   2.292   3.349
-  Fitted floor: β₂             2.365   1.382   2.574   2.302
+  Fitted floor: β₁             3.594   2.031   2.292   3.365
+  Fitted floor: β₂             2.358   1.382   2.574   2.302
   Fitted floor: β₃             0.155   0.100   0.023   0.136
   Fitted floor: L_B (months)   60      60      144     60
   Fixed floor: β₁              4.262   2.209   2.306   3.924

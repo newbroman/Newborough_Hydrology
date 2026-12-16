@@ -1,9 +1,9 @@
 component,label,driver_group,mechanism_type,gain_or_loss,observed_or_modelled,peak_mm,area_mm_ha,volume_m3,n_wells_evaluated,sd15b_crossings_worsen,sd15b_crossings_relieve,sd16_crossings_worsen,sd16_crossings_relieve,equivalent_depth_site_mean_mm,pct_of_coast
 coast_erosion,Coastal erosion (chronic drawdown),Coast,progressive,loss,modelled,-664.8,-42256.5,-148477.5,66.0,0.0,0.0,0.0,0.0,-44.515670265999475,100.0
 slr,Sea-level rise (head gain),Coast,progressive,gain,modelled,20.0,3023.9,10625.2,66.0,0.0,0.0,0.0,1.0,3.1855675533315777,7.156058831185735
-clearfell,Clearfell (canopy removed),Forest management,step,gain,observed,108.2,4718.2,13152.8,66.0,0.0,0.0,0.0,2.0,4.97045035554385,11.165619490492587
-broadleaf,Broadleaf restock (canopy added),Forest management,progressive,loss,modelled,-56.2,-3221.5,-8980.5,66.0,0.0,0.0,1.0,0.0,-3.3937318936002105,7.623679197283257
+clearfell,Clearfell (canopy removed),Forest management,step,gain,observed,108.2,4730.0,13185.8,66.0,0.0,0.0,0.0,2.0,4.982881222017382,11.193544188468046
+broadleaf,Broadleaf restock (canopy added),Forest management,progressive,loss,modelled,-56.2,-3228.5,-9000.1,66.0,0.0,0.0,1.0,0.0,-3.401106136423492,7.6402446960822585
 scrape_onsite,Scrape on-site (slack rise),Dune scraping,step,gain,observed,128.1,606.7,2131.8,66.0,0.0,0.0,0.0,1.0,0.6391361601264156,1.4357554459077302
-scrape_offsite,Scrape off-site (drain cone),Dune scraping,redistributive,loss,modelled,-35.7,-17629.1,-61943.9,66.0,0.0,0.0,2.0,0.0,-18.571609165130365,41.71926212535349
+scrape_offsite,Scrape off-site (drain cone),Dune scraping,redistributive,loss,modelled,-35.7,-17675.9,-62108.1,66.0,0.0,0.0,2.0,0.0,-18.620911245720308,41.830014317323965
 climate,"Unexplained residual decline (central estimate, applied uniformly by assumption)",Unexplained (residual),assumed uniform,loss,modelled,-18.2,-17247.8,-60604.0,66.0,0.0,0.0,2.0,0.0,-18.169923623913615,40.81691574077361
-scrape_net,Scrape NET (on-site + off-site),Dune scraping,redistributive,net,observed+modelled,,-17022.4,-59812.1,,,,,,-17.932473005003953,40.28350667944577
+scrape_net,Scrape NET (on-site + off-site),Dune scraping,redistributive,net,observed+modelled,,-17069.2,-59976.3,,,,,,-17.981775085593892,40.394258871416234

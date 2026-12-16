@@ -7,7 +7,7 @@ LIVE PARAMETERS
   clearfell step (10a ANCOVA, Path B, observed): 108.2 mm
   scrape on-site (CEH36 Pure_Scraping, observed): 128.1 mm
   scrape off-site (modelled cone at the WMC3 distance): -35.7 mm
-  drain-cone / forest λ (20_report_numbers): 197.5 m
+  drain-cone / forest λ (20_report_numbers): 197.8 m
   representative Sy: coast/scrape (C3o) = 0.351; forest (C4/C3f weighted) = 0.279
   horizon: 2005→2025 (20 yr)
   well roster: 66 reference-network wells (five cluster-level groups, D-348)
@@ -23,11 +23,11 @@ COMPARISON TABLE
       SD15b (wet-slack, 610 mm): worsen=0  relieve=0   SD16 (dry-slack, 980 mm): worsen=0  relieve=1  (n=66)
 
   Clearfell (canopy removed)             [Forest management, step, gain, observed]
-      peak=+108.2 mm  area=+4718.2 mm·ha  volume=+13152.8 m³
+      peak=+108.2 mm  area=+4730.0 mm·ha  volume=+13185.8 m³
       SD15b (wet-slack, 610 mm): worsen=0  relieve=0   SD16 (dry-slack, 980 mm): worsen=0  relieve=2  (n=66)
 
   Broadleaf restock (canopy added)       [Forest management, progressive, loss, modelled]
-      peak=-56.2 mm  area=-3221.5 mm·ha  volume=-8980.5 m³
+      peak=-56.2 mm  area=-3228.5 mm·ha  volume=-9000.1 m³
       SD15b (wet-slack, 610 mm): worsen=0  relieve=0   SD16 (dry-slack, 980 mm): worsen=1  relieve=0  (n=66)
 
   Scrape on-site (slack rise)            [Dune scraping, step, gain, observed]
@@ -35,7 +35,7 @@ COMPARISON TABLE
       SD15b (wet-slack, 610 mm): worsen=0  relieve=0   SD16 (dry-slack, 980 mm): worsen=0  relieve=1  (n=66)
 
   Scrape off-site (drain cone)           [Dune scraping, redistributive, loss, modelled]
-      peak=-35.7 mm  area=-17629.1 mm·ha  volume=-61943.9 m³
+      peak=-35.7 mm  area=-17675.9 mm·ha  volume=-62108.1 m³
       SD15b (wet-slack, 610 mm): worsen=0  relieve=0   SD16 (dry-slack, 980 mm): worsen=2  relieve=0  (n=66)
 
   Unexplained residual decline (central estimate, applied uniformly by assumption) [Unexplained (residual), assumed uniform, loss, modelled]
@@ -43,15 +43,15 @@ COMPARISON TABLE
       SD15b (wet-slack, 610 mm): worsen=0  relieve=0   SD16 (dry-slack, 980 mm): worsen=2  relieve=0  (n=66)
 
   Scrape NET (on-site + off-site)        [Dune scraping, redistributive, net, observed+modelled]
-      peak=n/a  area=-17022.4 mm·ha  volume=-59812.1 m³
+      peak=n/a  area=-17069.2 mm·ha  volume=-59976.3 m³
 
 
 THE 'SCRAPING WORSENS SITE-WIDE DECLINE' CLAIM, IN CONTEXT
 --------------------------------------------------------------------------
   Scrape on-site (rise):  area=+606.7 mm·ha  volume=+2131.8 m³
-  Scrape off-site (drain): area=-17629.1 mm·ha  volume=-61943.9 m³
-  Scrape NET: area=-17022.4 mm·ha  volume=-59812.1 m³
-  The net sign (a net site-wide LOSS) is the quantitative basis for the claim. Set beside the coastal integral, the scrape net volume is 40% of the coastal volume in magnitude — smaller than coast, but not negligible beside it; a moderate secondary contributor, not a match for coastal retreat and not a headline driver on its own. This ratio inherits Script 20's own scrape-field construction (8 cuts superposed with λ≈197 m reach each, summed over the whole site extent — mean field ≈23 mm across the 949 ha site, not a tiny near-field patch), which is why the off-site total doesn't stay small despite each cut's own footprint being modest. Consistent with, not overriding, the coastal-dominance picture from Part A / Script 25.
+  Scrape off-site (drain): area=-17675.9 mm·ha  volume=-62108.1 m³
+  Scrape NET: area=-17069.2 mm·ha  volume=-59976.3 m³
+  The net sign (a net site-wide LOSS) is the quantitative basis for the claim. Set beside the coastal integral, the scrape net volume is 40% of the coastal volume in magnitude — smaller than coast, but not negligible beside it; a moderate secondary contributor, not a match for coastal retreat and not a headline driver on its own. This ratio inherits Script 20's own scrape-field construction (8 cuts superposed with λ≈198 m reach each, summed over the whole site extent — mean field ≈23 mm across the 949 ha site, not a tiny near-field patch), which is why the off-site total doesn't stay small despite each cut's own footprint being modest. Consistent with, not overriding, the coastal-dominance picture from Part A / Script 25.
 
 CAVEATS (even-handed framing, per working rules)
 --------------------------------------------------------------------------

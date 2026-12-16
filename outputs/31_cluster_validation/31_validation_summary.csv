@@ -14,7 +14,7 @@ tier,test,descriptor,statistic_name,statistic,p_value,independence
 2 metric-indep,ANOVA,summer minimum,eta2,0.458,0.0,metric-independent
 2 metric-indep,ANOVA,dry depth,eta2,0.318,0.0264,metric-independent
 3 convergent,ANOVA,SSM beta1,eta2,0.304,0.0,convergent
-3 convergent,ANOVA,SSM beta2,eta2,0.475,0.0,convergent
+3 convergent,ANOVA,SSM beta2,eta2,0.478,0.0,convergent
 3 convergent,ANOVA,SSM beta3,eta2,0.857,0.0,convergent
 3 convergent,ANOVA,WTF Sy,eta2,0.497,0.0,convergent
 3 convergent,ANOVA,LCSC,eta2,0.345,0.0,convergent

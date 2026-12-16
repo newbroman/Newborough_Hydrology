@@ -4266,6 +4266,6 @@ ccw_modern_window_months_dp0,outputs/39_ccw_hindcast/39_report_numbers.csv,ccw_m
 ccw_modern_window_oos_bias_min_m_abs_dp2,outputs/39_ccw_hindcast/39_report_numbers.csv,ccw_modern_window_oos_bias_min_m,1,1,2,,−,,born a field in PaperM v1_87 (D-376),,
 ccw_modern_window_oos_bias_max_m_dp2,outputs/39_ccw_hindcast/39_report_numbers.csv,ccw_modern_window_oos_bias_max_m,1,,2,,−,,born a field in PaperM v1_87 (D-376),,
 ccw_modern_window_oos_wb_rel_abs_max_mm_dp0,outputs/39_ccw_hindcast/39_report_numbers.csv,ccw_modern_window_oos_wb_rel_abs_max_mm,1,,0,,−,,born a field in PaperM v1_87 (D-376),,
-ccw_record_wb_rel_fit_mm_abs_dp0,outputs/39_ccw_hindcast/39_report_numbers.csv,ccw_record_wb_rel_fit_mm,1,1,0,,−,,born a field in PaperM v1_87 (D-376),,
 ccw_modern_window_driest2_bias_m_abs_dp2,outputs/39_ccw_hindcast/39_report_numbers.csv,ccw_modern_window_driest2_bias_m,1,1,2,,−,,born a field in PaperM v1_87 (D-376),,
 ccw_modern_window_driest1_bias_m_abs_dp2,outputs/39_ccw_hindcast/39_report_numbers.csv,ccw_modern_window_driest1_bias_m,1,1,2,,−,,born a field in PaperM v1_87 (D-376),,
+ccw_modern_window_oos_abs_bias_max_m_dp2,outputs/39_ccw_hindcast/39_report_numbers.csv,ccw_modern_window_oos_abs_bias_max_m,1,,2,,−,,born a field in PaperM v1_88 (D-376; Figure 10 tolerance),,

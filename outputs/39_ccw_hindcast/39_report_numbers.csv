@@ -58,33 +58,33 @@ n_wells_model_b_excluded_datum_whole,,,0.0,wells,admitted wells whose whole-wind
 tide_mhw_m_used,,,1.88,m OD,mean high water the MHW form is run at (Script 01b tide_mhw_m)
 mhw_route_identity_max_abs_diff_m,,,6.439293542825908e-15,m,"identity check: the MHW form's fitting route run at 3.7 m less the master-store Model A run, max over 9 wells and the comparison months (expected ~0)"
 ccw_modern_window_bias_m_2005,,,-0.21558700640132827,m,"window 2005-05..2012-04: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month); n wells 4; out of sample"
-ccw_modern_window_wb_rel_mm_2005,,,-53.80184652671363,mm/yr,window 2005-05..2012-04: rainfall less PET against the fit window's
+ccw_modern_window_wb_rel_mm_2005,,,-46.4599126360518,mm/yr,window 2005-05..2012-04: rainfall less PET against the modern record's mean
 ccw_modern_window_bias_m_2006,,,-0.10285116621027551,m,"window 2006-05..2013-04: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month); n wells 5; out of sample"
-ccw_modern_window_wb_rel_mm_2006,,,-6.945330733999867,mm/yr,window 2006-05..2013-04: rainfall less PET against the fit window's
+ccw_modern_window_wb_rel_mm_2006,,,0.39660315666196766,mm/yr,window 2006-05..2013-04: rainfall less PET against the modern record's mean
 ccw_modern_window_bias_m_2007,,,-0.06805102075931335,m,"window 2007-05..2014-04: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month); n wells 5; out of sample"
-ccw_modern_window_wb_rel_mm_2007,,,2.190325538308059,mm/yr,window 2007-05..2014-04: rainfall less PET against the fit window's
+ccw_modern_window_wb_rel_mm_2007,,,9.532259428969894,mm/yr,window 2007-05..2014-04: rainfall less PET against the modern record's mean
 ccw_modern_window_bias_m_2008,,,-0.008524230525638601,m,"window 2008-05..2015-04: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month); n wells 5; out of sample"
-ccw_modern_window_wb_rel_mm_2008,,,-14.42891250191829,mm/yr,window 2008-05..2015-04: rainfall less PET against the fit window's
+ccw_modern_window_wb_rel_mm_2008,,,-7.0869786112564555,mm/yr,window 2008-05..2015-04: rainfall less PET against the modern record's mean
 ccw_modern_window_bias_m_2009,,,0.035516480368183,m,"window 2009-05..2016-04: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month); n wells 6; out of sample"
-ccw_modern_window_wb_rel_mm_2009,,,14.844270455973515,mm/yr,window 2009-05..2016-04: rainfall less PET against the fit window's
+ccw_modern_window_wb_rel_mm_2009,,,22.18620434663535,mm/yr,window 2009-05..2016-04: rainfall less PET against the modern record's mean
 ccw_modern_window_bias_m_2010,,,0.05655399914567899,m,"window 2010-05..2017-04: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month); n wells 6; out of sample"
-ccw_modern_window_wb_rel_mm_2010,,,-7.167007296651775,mm/yr,window 2010-05..2017-04: rainfall less PET against the fit window's
+ccw_modern_window_wb_rel_mm_2010,,,0.17492659401005994,mm/yr,window 2010-05..2017-04: rainfall less PET against the modern record's mean
 ccw_modern_window_bias_m_2011,,,0.08113158418475236,m,"window 2011-05..2018-04: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month); n wells 6; overlaps the fit window"
-ccw_modern_window_wb_rel_mm_2011,,,22.992389005937355,mm/yr,window 2011-05..2018-04: rainfall less PET against the fit window's
+ccw_modern_window_wb_rel_mm_2011,,,30.33432289659919,mm/yr,window 2011-05..2018-04: rainfall less PET against the modern record's mean
 ccw_modern_window_bias_m_2012,,,0.08597372870906916,m,"window 2012-05..2019-04: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month); n wells 6; overlaps the fit window"
-ccw_modern_window_wb_rel_mm_2012,,,29.15935392636942,mm/yr,window 2012-05..2019-04: rainfall less PET against the fit window's
+ccw_modern_window_wb_rel_mm_2012,,,36.501287817031255,mm/yr,window 2012-05..2019-04: rainfall less PET against the modern record's mean
 ccw_modern_window_bias_m_2013,,,0.09010781000122536,m,"window 2013-05..2020-04: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month); n wells 6; overlaps the fit window"
-ccw_modern_window_wb_rel_mm_2013,,,-18.666920042121205,mm/yr,window 2013-05..2020-04: rainfall less PET against the fit window's
+ccw_modern_window_wb_rel_mm_2013,,,-11.32498615145937,mm/yr,window 2013-05..2020-04: rainfall less PET against the modern record's mean
 ccw_modern_window_bias_m_2014,,,0.06706397469002001,m,"window 2014-05..2021-04: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month); n wells 6; overlaps the fit window"
-ccw_modern_window_wb_rel_mm_2014,,,-6.8163950296924725,mm/yr,window 2014-05..2021-04: rainfall less PET against the fit window's
+ccw_modern_window_wb_rel_mm_2014,,,0.5255388609693625,mm/yr,window 2014-05..2021-04: rainfall less PET against the modern record's mean
 ccw_modern_window_bias_m_2015,,,0.01601340190548927,m,"window 2015-05..2022-04: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month); n wells 6; overlaps the fit window"
-ccw_modern_window_wb_rel_mm_2015,,,-7.107213976763177,mm/yr,window 2015-05..2022-04: rainfall less PET against the fit window's
+ccw_modern_window_wb_rel_mm_2015,,,0.2347199138986582,mm/yr,window 2015-05..2022-04: rainfall less PET against the modern record's mean
 ccw_modern_window_bias_m_2016,,,-0.0010075899876708372,m,"window 2016-05..2023-04: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month); n wells 6; overlaps the fit window"
-ccw_modern_window_wb_rel_mm_2016,,,-54.14354785304312,mm/yr,window 2016-05..2023-04: rainfall less PET against the fit window's
+ccw_modern_window_wb_rel_mm_2016,,,-46.80161396238128,mm/yr,window 2016-05..2023-04: rainfall less PET against the modern record's mean
 ccw_modern_window_bias_m_2017,,,-0.016689514262494393,m,"window 2017-05..2024-04: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month); n wells 6; overlaps the fit window"
-ccw_modern_window_wb_rel_mm_2017,,,-5.327122043533535,mm/yr,window 2017-05..2024-04: rainfall less PET against the fit window's
+ccw_modern_window_wb_rel_mm_2017,,,2.0148118471283,mm/yr,window 2017-05..2024-04: rainfall less PET against the modern record's mean
 ccw_modern_window_bias_m_2018,,,-0.029439586932091415,m,"window 2018-05..2025-04: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month); n wells 6; overlaps the fit window"
-ccw_modern_window_wb_rel_mm_2018,,,-30.798911562160498,mm/yr,window 2018-05..2025-04: rainfall less PET against the fit window's
+ccw_modern_window_wb_rel_mm_2018,,,-23.456977671498663,mm/yr,window 2018-05..2025-04: rainfall less PET against the modern record's mean
 ccw_modern_window_months,,,84.0,months,length of each modern window (the CCW record's)
 ccw_modern_window_n,,,14.0,windows,modern windows with >= 4 open-ground wells of >= 42 months each
 ccw_modern_window_n_oos,,,6.0,windows,modern windows ending before the fit window
@@ -93,15 +93,15 @@ ccw_modern_window_oos_last_year,,,2017,year,last year of the last out-of-sample 
 ccw_modern_window_oos_bias_min_m,,,-0.21558700640132827,m,"lowest out-of-sample window: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month)"
 ccw_modern_window_oos_bias_max_m,,,0.05655399914567899,m,"highest out-of-sample window: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month)"
 ccw_modern_window_oos_abs_bias_max_m,,,0.21558700640132827,m,"largest absolute out-of-sample window bias: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month)"
-ccw_modern_window_oos_wb_rel_abs_max_mm,,,53.80184652671363,mm/yr,largest departure of an out-of-sample window's rainfall less PET from the fit window's
+ccw_modern_window_oos_wb_rel_abs_max_mm,,,46.4599126360518,mm/yr,largest departure of an out-of-sample window's rainfall less PET from the modern record's mean
 ccw_modern_window_bias_min_m,,,-0.21558700640132827,m,"lowest window, all: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month)"
 ccw_modern_window_bias_max_m,,,0.09010781000122536,m,"highest window, all: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month)"
-ccw_modern_window_wb_rel_abs_max_mm,,,54.14354785304312,mm/yr,largest departure of any modern window's rainfall less PET from the fit window's
+ccw_modern_window_wb_rel_abs_max_mm,,,46.80161396238128,mm/yr,largest departure of any modern window's rainfall less PET from the modern record's mean
 ccw_modern_window_driest1_bias_m,,,-0.0010075899876708372,m,"window 2016-05..2023-04, the 1. driest modern window: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month)"
-ccw_modern_window_driest1_wb_rel_mm,,,-54.14354785304312,mm/yr,window 2016-05..2023-04: rainfall less PET against the fit window's
+ccw_modern_window_driest1_wb_rel_mm,,,-46.80161396238128,mm/yr,window 2016-05..2023-04: rainfall less PET against the modern record's mean
 ccw_modern_window_driest2_bias_m,,,-0.21558700640132827,m,"window 2005-05..2012-04, the 2. driest modern window: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month)"
-ccw_modern_window_driest2_wb_rel_mm,,,-53.80184652671363,mm/yr,window 2005-05..2012-04: rainfall less PET against the fit window's
-ccw_record_wb_rel_fit_mm,,,-117.32266752038038,mm/yr,1989-96 rainfall less PET against the fit window's (84 months)
+ccw_modern_window_driest2_wb_rel_mm,,,-46.4599126360518,mm/yr,window 2005-05..2012-04: rainfall less PET against the modern record's mean
+ccw_record_wb_rel_modern_mm,,,-109.98073362971854,mm/yr,1989-96 rainfall less PET against the modern record's mean (84 months); the same quantity as Script 50b's ccw_epoch_annual_wb_shift_mm_yr
 ccw_modern_window_ccw_exceeds_oos_abs,,,False,,is the 1989-96 open-ground median bias larger in size than every out-of-sample modern window's
 ccw_modern_window_ccw_above_all,,,True,,is the 1989-96 open-ground median bias above every modern window's
 rmse_with_dry_median_m,,,0.2582178814850392,m,"median typical monthly error, dry months counted only where the run sits above the pipe base (Addendum 2), Model B"

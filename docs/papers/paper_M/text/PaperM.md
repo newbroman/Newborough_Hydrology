@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_78.odt — do not edit. source-sha256=a37b9182fe3d0be1 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_79.odt — do not edit. source-sha256=80e872d6abfe9a5f pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -170,7 +170,7 @@ The per-well runs (Figure 7) show why the medians mislead. At three of the 9 wel
 
 Figure 7. The per-well hindcast of 1989--96. Each well free-runs from 1930 on fitted-floor coefficients fitted to its last 98 months of record, which do not overlap the decade, and is compared with the Countryside Council for Wales readings. The grey lines are the fixed-floor model of Section 3.3, with the floor at 3.7 m (dashed) and at each well's depth to mean high water (dash-dot). They are the other candidate's answer in a drier climate (Section 5.3), not a second forecast.
 
-Run from each well's first reading in 1989--96 rather than from 1930, the fitted-floor model's results barely move: it scores 0.10 and 0.41 on all 9 wells and on the 6. The fixed-floor model's scores move, from −0.28 to −0.18 on all 9 and from −0.21 to −0.02 on the 6, the second crossing zero. The TLM, run the same way, is 1.38 m too low, with NSE −32. Counting as dry only the wells the field records flag as dry, 8 wells remain, and the fitted-floor model scores 0.22, +0.16 m.
+Run from each well's first reading in 1989--96 rather than from 1930, the fitted-floor model's results barely move: it scores 0.10 and 0.41 on all 9 wells and on the 6. The fixed-floor model's scores move, from −0.28 to −0.18 on all 9 and from −0.21 to −0.02 on the 6, the second close to zero but still below it. The TLM, run the same way, is 1.38 m too low, with NSE −32. Counting as dry only the wells the field records flag as dry, 8 wells remain, and the fitted-floor model scores 0.22, +0.16 m.
 
 On Ranwell's seasons the fitted-floor model does well at the headline sites (Figure 8). With each hindcast's mean offset removed, its median NSE is 0.83 at the three headline pairings, against 0.46 for the fixed-floor model at 3.7 m and 0.58 at mean high water. The lead holds on those three pairings only: over all 11, the fitted-floor model scores 0.67, the fixed-floor model 0.57 at 3.7 m and 0.73 at mean high water. The seasonal timing is reproduced at all three sites. The 1951 summer draw-down is under-predicted at two of them, and the 1953 recession over-predicted.
 

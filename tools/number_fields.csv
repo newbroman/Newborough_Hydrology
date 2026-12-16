@@ -4269,3 +4269,7 @@ ccw_modern_window_oos_wb_rel_abs_max_mm_dp0,outputs/39_ccw_hindcast/39_report_nu
 ccw_modern_window_driest2_bias_m_abs_dp2,outputs/39_ccw_hindcast/39_report_numbers.csv,ccw_modern_window_driest2_bias_m,1,1,2,,−,,born a field in PaperM v1_87 (D-376),,
 ccw_modern_window_driest1_bias_m_abs_dp2,outputs/39_ccw_hindcast/39_report_numbers.csv,ccw_modern_window_driest1_bias_m,1,1,2,,−,,born a field in PaperM v1_87 (D-376),,
 ccw_modern_window_oos_abs_bias_max_m_dp2,outputs/39_ccw_hindcast/39_report_numbers.csv,ccw_modern_window_oos_abs_bias_max_m,1,,2,,−,,born a field in PaperM v1_88 (D-376; Figure 10 tolerance),,
+reclen_ccw_bias_m_B_open_short_min_abs_dp2,outputs/50a_record_length/50a_report_numbers.csv,reclen_ccw_bias_m_B_open_short_min,1,1,2,,−,,"born a field in PaperM v1_89 (D-375, 50a open ground)",,
+reclen_ccw_bias_m_B_open_short_max_dp2,outputs/50a_record_length/50a_report_numbers.csv,reclen_ccw_bias_m_B_open_short_max,1,,2,,−,,"born a field in PaperM v1_89 (D-375, 50a open ground)",,
+reclen_ccw_bias_m_B_open_short_n_within_ordinary_dp0,outputs/50a_record_length/50a_report_numbers.csv,reclen_ccw_bias_m_B_open_short_n_within_ordinary,1,,0,,−,,"born a field in PaperM v1_89 (D-375, 50a open ground)",,
+reclen_ccw_bias_m_B_open_short_n_dp0,outputs/50a_record_length/50a_report_numbers.csv,reclen_ccw_bias_m_B_open_short_n,1,,0,,−,,"born a field in PaperM v1_89 (D-375, 50a open ground)",,

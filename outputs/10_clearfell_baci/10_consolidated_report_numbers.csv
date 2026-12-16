@@ -281,10 +281,220 @@ Ctrl_step_2014_FarField_Edge_change,Edge,Post_felling,0.0130828059494186,m,10a_1
 Canopy_drop_in_block_step,Impact,Post_felling,0.0877636305001143,m,"Forest controls minus in-block (CEH32/CEH33); +87.8 mm, p=0.0167; ~+93 mm expected",10a
 Drift_term_cost_impact_step,Impact,Post_felling,0.0917636504997042,m,"all5 free_trend step +108.23 mm minus all5 no_trend step +16.47 mm (10a_12_control_subset_sensitivity.csv), n_controls=5",10a
 Canopy_n_controls_in_block,Forest,,2.0,wells,"forest controls inside a 1998 replant block (CEH32, CEH33)",10a
+Canopy_era_Impact_early_step_p_hac,WMC3-Forest5,,1.7957810347331837e-05,,"Newey-West (12 lags) p, early era step, drift mode fixed_s25 (10a_13)",10a
+Canopy_era_Impact_late_step_p_hac,WMC3-Forest5,,0.3467681984579183,,"Newey-West (12 lags) p, late era step, drift mode fixed_s25 (10a_13)",10a
+Canopy_era_Impact_none_early_step_p_hac,WMC3-Forest5,,1.795781034733187e-05,,"Newey-West (12 lags) p, early era step, drift mode none (10a_13)",10a
+Canopy_era_Impact_none_late_step_p_hac,WMC3-Forest5,,0.3467681984579175,,"Newey-West (12 lags) p, late era step, drift mode none (10a_13)",10a
+Canopy_era_Impact_free_global_early_step_p_hac,WMC3-Forest5,,0.1553236480248701,,"Newey-West (12 lags) p, early era step, drift mode free_global (10a_13)",10a
+Canopy_era_Impact_free_global_late_step_p_hac,WMC3-Forest5,,0.2006276111179171,,"Newey-West (12 lags) p, late era step, drift mode free_global (10a_13)",10a
+Canopy_era_Impact_free_global_slope,WMC3-Forest5,,16.367342094530063,mm/yr,the single free drift slope over the record in 10a_13 (= the easting x time term in a paired contrast),10a
+Canopy_era_Impact_free_per_era_early_step_p_hac,WMC3-Forest5,,8.634282353644248e-08,,"Newey-West (12 lags) p, early era step, drift mode free_per_era (10a_13)",10a
+Canopy_era_Impact_free_per_era_late_step_p_hac,WMC3-Forest5,,0.227764262168277,,"Newey-West (12 lags) p, late era step, drift mode free_per_era (10a_13)",10a
+Canopy_year_Impact_step_2018,WMC3-Forest5,2018,0.0776616635042761,m,"+78 mm against before felling, no drift term, 13 months; Newey-West p 0.000",10a
+Canopy_year_Impact_step_2019,WMC3-Forest5,2019,0.1605970353511472,m,"+161 mm against before felling, no drift term, 6 months; Newey-West p 0.000",10a
+Canopy_year_Impact_step_2020,WMC3-Forest5,2020,0.1425655255370217,m,"+143 mm against before felling, no drift term, 12 months; Newey-West p 0.000",10a
+Canopy_year_Impact_step_2021,WMC3-Forest5,2021,-0.1400658130418886,m,"-140 mm against before felling, no drift term, 12 months; Newey-West p 0.000",10a
+Canopy_year_Impact_step_2022,WMC3-Forest5,2022,-0.1059510339740334,m,"-106 mm against before felling, no drift term, 12 months; Newey-West p 0.007",10a
+Canopy_year_Impact_step_2023,WMC3-Forest5,2023,0.0752644418234175,m,"+75 mm against before felling, no drift term, 12 months; Newey-West p 0.000",10a
+Canopy_year_Impact_step_2024,WMC3-Forest5,2024,-0.0795196180056747,m,"-80 mm against before felling, no drift term, 12 months; Newey-West p 0.000",10a
+Canopy_year_Impact_step_2025,WMC3-Forest5,2025,0.0326205907078042,m,"+33 mm against before felling, no drift term, 12 months; Newey-West p 0.459",10a
+Canopy_year_Impact_step_2026,WMC3-Forest5,2026,0.1017218758453628,m,"+102 mm against before felling, no drift term, 2 months; Newey-West p 0.000",10a
+Canopy_clim_Impact_cumulative_cwb_with_interaction_early_step,WMC3-Forest5,,0.1203438722328752,m,"cumulative CWB + CWB x felling (the none mode); +120 mm, Newey-West p 0.000, 31 months (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_with_interaction_early_step_p_hac,WMC3-Forest5,,1.795781034734258e-05,,"Newey-West p, early step, cumulative_cwb_with_interaction (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_with_interaction_aic,WMC3-Forest5,,-260.5760999231047,,"AIC of the fit, cumulative CWB + CWB x felling (the none mode) (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_with_interaction_late_step,WMC3-Forest5,,-0.0364794220343595,m,"cumulative CWB + CWB x felling (the none mode); -36 mm, Newey-West p 0.347, 62 months (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_with_interaction_late_step_p_hac,WMC3-Forest5,,0.3467681984579227,,"Newey-West p, late step, cumulative_cwb_with_interaction (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_with_interaction_post_step,WMC3-Forest5,,0.0164666132842454,m,"cumulative CWB + CWB x felling (the none mode); +16 mm, Newey-West p 0.654, 93 months (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_with_interaction_post_step_p_hac,WMC3-Forest5,,0.6541181601330989,,"Newey-West p, post step, cumulative_cwb_with_interaction (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_with_interaction_post_winter_step,WMC3-Forest5,,0.0553170033495269,m,"cumulative CWB + CWB x felling (the none mode); +55 mm, Newey-West p 0.180, 49 months (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_with_interaction_post_winter_step_p_hac,WMC3-Forest5,,0.1804811591657765,,"Newey-West p, post_winter step, cumulative_cwb_with_interaction (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_early_step,WMC3-Forest5,,0.1197173650621852,m,"cumulative CWB; +120 mm, Newey-West p 0.000, 31 months (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_early_step_p_hac,WMC3-Forest5,,1.571750440703403e-05,,"Newey-West p, early step, cumulative_cwb (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_aic,WMC3-Forest5,,-262.5468636385714,,"AIC of the fit, cumulative CWB (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_late_step,WMC3-Forest5,,-0.0372079460956281,m,"cumulative CWB; -37 mm, Newey-West p 0.323, 62 months (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_late_step_p_hac,WMC3-Forest5,,0.3227258907085548,,"Newey-West p, late step, cumulative_cwb (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_post_step,WMC3-Forest5,,0.0150517347478564,m,"cumulative CWB; +15 mm, Newey-West p 0.683, 93 months (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_post_step_p_hac,WMC3-Forest5,,0.6832586498600901,,"Newey-West p, post step, cumulative_cwb (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_post_winter_step,WMC3-Forest5,,0.0424309157097941,m,"cumulative CWB; +42 mm, Newey-West p 0.285, 49 months (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_post_winter_step_p_hac,WMC3-Forest5,,0.2848019803805686,,"Newey-West p, post_winter step, cumulative_cwb (10a_19)",10a
+Canopy_clim_Impact_ewma_12_early_step,WMC3-Forest5,,0.1035719193905516,m,"P-PET weighted means, half-lives 12 months; +104 mm, Newey-West p 0.001, 31 months (10a_19)",10a
+Canopy_clim_Impact_ewma_12_early_step_p_hac,WMC3-Forest5,,0.0011732223165304,,"Newey-West p, early step, ewma_12 (10a_19)",10a
+Canopy_clim_Impact_ewma_12_aic,WMC3-Forest5,,-249.28260966574717,,"AIC of the fit, P-PET weighted means, half-lives 12 months (10a_19)",10a
+Canopy_clim_Impact_ewma_12_late_step,WMC3-Forest5,,-0.052650992258583,m,"P-PET weighted means, half-lives 12 months; -53 mm, Newey-West p 0.198, 62 months (10a_19)",10a
+Canopy_clim_Impact_ewma_12_late_step_p_hac,WMC3-Forest5,,0.198033335708938,,"Newey-West p, late step, ewma_12 (10a_19)",10a
+Canopy_clim_Impact_ewma_12_post_step,WMC3-Forest5,,-0.0016384058378944,m,"P-PET weighted means, half-lives 12 months; -2 mm, Newey-West p 0.967, 93 months (10a_19)",10a
+Canopy_clim_Impact_ewma_12_post_step_p_hac,WMC3-Forest5,,0.9673935442676078,,"Newey-West p, post step, ewma_12 (10a_19)",10a
+Canopy_clim_Impact_ewma_12_post_winter_step,WMC3-Forest5,,0.0156553961530626,m,"P-PET weighted means, half-lives 12 months; +16 mm, Newey-West p 0.739, 49 months (10a_19)",10a
+Canopy_clim_Impact_ewma_12_post_winter_step_p_hac,WMC3-Forest5,,0.7385026676796689,,"Newey-West p, post_winter step, ewma_12 (10a_19)",10a
+Canopy_clim_Impact_ewma_24_early_step,WMC3-Forest5,,0.0932161927934921,m,"P-PET weighted means, half-lives 24 months; +93 mm, Newey-West p 0.001, 31 months (10a_19)",10a
+Canopy_clim_Impact_ewma_24_early_step_p_hac,WMC3-Forest5,,0.0010924603536718,,"Newey-West p, early step, ewma_24 (10a_19)",10a
+Canopy_clim_Impact_ewma_24_aic,WMC3-Forest5,,-259.037445115128,,"AIC of the fit, P-PET weighted means, half-lives 24 months (10a_19)",10a
+Canopy_clim_Impact_ewma_24_late_step,WMC3-Forest5,,-0.0701356213728198,m,"P-PET weighted means, half-lives 24 months; -70 mm, Newey-West p 0.064, 62 months (10a_19)",10a
+Canopy_clim_Impact_ewma_24_late_step_p_hac,WMC3-Forest5,,0.0643825587537691,,"Newey-West p, late step, ewma_24 (10a_19)",10a
+Canopy_clim_Impact_ewma_24_post_step,WMC3-Forest5,,-0.0152422257877278,m,"P-PET weighted means, half-lives 24 months; -15 mm, Newey-West p 0.705, 93 months (10a_19)",10a
+Canopy_clim_Impact_ewma_24_post_step_p_hac,WMC3-Forest5,,0.7053489502963428,,"Newey-West p, post step, ewma_24 (10a_19)",10a
+Canopy_clim_Impact_ewma_24_post_winter_step,WMC3-Forest5,,-0.0043594389716699,m,"P-PET weighted means, half-lives 24 months; -4 mm, Newey-West p 0.923, 49 months (10a_19)",10a
+Canopy_clim_Impact_ewma_24_post_winter_step_p_hac,WMC3-Forest5,,0.9233533008644332,,"Newey-West p, post_winter step, ewma_24 (10a_19)",10a
+Canopy_clim_Impact_ewma_3_12_early_step,WMC3-Forest5,,0.005166873079184,m,"P-PET weighted means, half-lives 3, 12 months; +5 mm, Newey-West p 0.751, 31 months (10a_19)",10a
+Canopy_clim_Impact_ewma_3_12_early_step_p_hac,WMC3-Forest5,,0.7508840690616542,,"Newey-West p, early step, ewma_3_12 (10a_19)",10a
+Canopy_clim_Impact_ewma_3_12_aic,WMC3-Forest5,,-377.1452543631974,,"AIC of the fit, P-PET weighted means, half-lives 3, 12 months (10a_19)",10a
+Canopy_clim_Impact_ewma_3_12_late_step,WMC3-Forest5,,-0.1294439303691804,m,"P-PET weighted means, half-lives 3, 12 months; -129 mm, Newey-West p 0.000, 62 months (10a_19)",10a
+Canopy_clim_Impact_ewma_3_12_late_step_p_hac,WMC3-Forest5,,1.2323438501048417e-05,,"Newey-West p, late step, ewma_3_12 (10a_19)",10a
+Canopy_clim_Impact_ewma_3_12_post_step,WMC3-Forest5,,-0.0902116980220855,m,"P-PET weighted means, half-lives 3, 12 months; -90 mm, Newey-West p 0.004, 93 months (10a_19)",10a
+Canopy_clim_Impact_ewma_3_12_post_step_p_hac,WMC3-Forest5,,0.0042958236849247,,"Newey-West p, post step, ewma_3_12 (10a_19)",10a
+Canopy_clim_Impact_ewma_3_12_post_winter_step,WMC3-Forest5,,-0.0801071824652299,m,"P-PET weighted means, half-lives 3, 12 months; -80 mm, Newey-West p 0.051, 49 months (10a_19)",10a
+Canopy_clim_Impact_ewma_3_12_post_winter_step_p_hac,WMC3-Forest5,,0.0509437749178337,,"Newey-West p, post_winter step, ewma_3_12 (10a_19)",10a
+Canopy_clim_Impact_ewma_6_24_early_step,WMC3-Forest5,,0.0050124941754554,m,"P-PET weighted means, half-lives 6, 24 months; +5 mm, Newey-West p 0.823, 31 months (10a_19)",10a
+Canopy_clim_Impact_ewma_6_24_early_step_p_hac,WMC3-Forest5,,0.8234878805853145,,"Newey-West p, early step, ewma_6_24 (10a_19)",10a
+Canopy_clim_Impact_ewma_6_24_aic,WMC3-Forest5,,-335.54134920779984,,"AIC of the fit, P-PET weighted means, half-lives 6, 24 months (10a_19)",10a
+Canopy_clim_Impact_ewma_6_24_late_step,WMC3-Forest5,,-0.1897838857991507,m,"P-PET weighted means, half-lives 6, 24 months; -190 mm, Newey-West p 0.000, 62 months (10a_19)",10a
+Canopy_clim_Impact_ewma_6_24_late_step_p_hac,WMC3-Forest5,,3.973718639864872e-06,,"Newey-West p, late step, ewma_6_24 (10a_19)",10a
+Canopy_clim_Impact_ewma_6_24_post_step,WMC3-Forest5,,-0.1049475824451037,m,"P-PET weighted means, half-lives 6, 24 months; -105 mm, Newey-West p 0.047, 93 months (10a_19)",10a
+Canopy_clim_Impact_ewma_6_24_post_step_p_hac,WMC3-Forest5,,0.0470070813939585,,"Newey-West p, post step, ewma_6_24 (10a_19)",10a
+Canopy_clim_Impact_ewma_6_24_post_winter_step,WMC3-Forest5,,-0.0705938732601132,m,"P-PET weighted means, half-lives 6, 24 months; -71 mm, Newey-West p 0.209, 49 months (10a_19)",10a
+Canopy_clim_Impact_ewma_6_24_post_winter_step_p_hac,WMC3-Forest5,,0.2085023825037143,,"Newey-West p, post_winter step, ewma_6_24 (10a_19)",10a
+Canopy_clim_Impact_ewma_3_6_12_24_early_step,WMC3-Forest5,,0.0146721563872996,m,"P-PET weighted means, half-lives 3, 6, 12, 24 months; +15 mm, Newey-West p 0.680, 31 months (10a_19)",10a
+Canopy_clim_Impact_ewma_3_6_12_24_early_step_p_hac,WMC3-Forest5,,0.6796995513557733,,"Newey-West p, early step, ewma_3_6_12_24 (10a_19)",10a
+Canopy_clim_Impact_ewma_3_6_12_24_aic,WMC3-Forest5,,-373.8382800481289,,"AIC of the fit, P-PET weighted means, half-lives 3, 6, 12, 24 months (10a_19)",10a
+Canopy_clim_Impact_ewma_3_6_12_24_late_step,WMC3-Forest5,,-0.1358241580793786,m,"P-PET weighted means, half-lives 3, 6, 12, 24 months; -136 mm, Newey-West p 0.002, 62 months (10a_19)",10a
+Canopy_clim_Impact_ewma_3_6_12_24_late_step_p_hac,WMC3-Forest5,,0.0017904118807412,,"Newey-West p, late step, ewma_3_6_12_24 (10a_19)",10a
+Canopy_clim_Impact_ewma_3_6_12_24_post_step,WMC3-Forest5,,-0.0799691833403083,m,"P-PET weighted means, half-lives 3, 6, 12, 24 months; -80 mm, Newey-West p 0.055, 93 months (10a_19)",10a
+Canopy_clim_Impact_ewma_3_6_12_24_post_step_p_hac,WMC3-Forest5,,0.0552996488628551,,"Newey-West p, post step, ewma_3_6_12_24 (10a_19)",10a
+Canopy_clim_Impact_ewma_3_6_12_24_post_winter_step,WMC3-Forest5,,-0.0609379701992032,m,"P-PET weighted means, half-lives 3, 6, 12, 24 months; -61 mm, Newey-West p 0.165, 49 months (10a_19)",10a
+Canopy_clim_Impact_ewma_3_6_12_24_post_winter_step_p_hac,WMC3-Forest5,,0.1648356185336111,,"Newey-West p, post_winter step, ewma_3_6_12_24 (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_ewma_12_early_step,WMC3-Forest5,,0.1562611840070846,m,"cumulative CWB + 12-month weighted mean; +156 mm, Newey-West p 0.000, 31 months (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_ewma_12_early_step_p_hac,WMC3-Forest5,,7.891688804551698e-05,,"Newey-West p, early step, cumulative_cwb_ewma_12 (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_ewma_12_aic,WMC3-Forest5,,-271.01465985247944,,"AIC of the fit, cumulative CWB + 12-month weighted mean (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_ewma_12_late_step,WMC3-Forest5,,-0.0044741569242465,m,"cumulative CWB + 12-month weighted mean; -4 mm, Newey-West p 0.914, 62 months (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_ewma_12_late_step_p_hac,WMC3-Forest5,,0.9137448227002124,,"Newey-West p, late step, cumulative_cwb_ewma_12 (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_ewma_12_post_step,WMC3-Forest5,,0.0451693142076892,m,"cumulative CWB + 12-month weighted mean; +45 mm, Newey-West p 0.249, 93 months (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_ewma_12_post_step_p_hac,WMC3-Forest5,,0.2491405100716333,,"Newey-West p, post step, cumulative_cwb_ewma_12 (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_ewma_12_post_winter_step,WMC3-Forest5,,0.0627314016270847,m,"cumulative CWB + 12-month weighted mean; +63 mm, Newey-West p 0.062, 49 months (10a_19)",10a
+Canopy_clim_Impact_cumulative_cwb_ewma_12_post_winter_step_p_hac,WMC3-Forest5,,0.0624004589773034,,"Newey-West p, post_winter step, cumulative_cwb_ewma_12 (10a_19)",10a
+Canopy_clim_Impact_separate_pre_felling_models_swing_sd_target,WMC3-Forest5,,0.3031773008731024,m,target side: sd of the climate-driven level before felling (10a_19),10a
+Canopy_clim_Impact_separate_pre_felling_models_swing_sd_control,WMC3-Forest5,,0.3573404520429041,m,control side: sd of the climate-driven level before felling (10a_19),10a
+Canopy_clim_Impact_separate_pre_felling_models_early_step,WMC3-Forest5,,-0.0523228347837736,m,"each side its own pre-felling model, weighted means 3, 6, 12, 24; -52 mm, Newey-West p 0.017, 31 months (10a_19)",10a
+Canopy_clim_Impact_separate_pre_felling_models_early_step_p_hac,WMC3-Forest5,,0.0166679101932518,,"Newey-West p, early step, separate_pre_felling_models (10a_19)",10a
+Canopy_clim_Impact_separate_pre_felling_models_late_step,WMC3-Forest5,,-0.0998521576319689,m,"each side its own pre-felling model, weighted means 3, 6, 12, 24; -100 mm, Newey-West p 0.014, 62 months (10a_19)",10a
+Canopy_clim_Impact_separate_pre_felling_models_late_step_p_hac,WMC3-Forest5,,0.0142808094314574,,"Newey-West p, late step, separate_pre_felling_models (10a_19)",10a
+Canopy_clim_Impact_separate_gap_2018,WMC3-Forest5,2018,-0.0850428807118734,m,"residual gap against before felling (December of the felling year counted with the next), 13 months (10a_19)",10a
+Canopy_clim_Impact_separate_gap_2019,WMC3-Forest5,2019,-0.0505508329686673,m,"residual gap against before felling (December of the felling year counted with the next), 6 months (10a_19)",10a
+Canopy_clim_Impact_separate_gap_2020,WMC3-Forest5,2020,-0.0177621192692186,m,"residual gap against before felling (December of the felling year counted with the next), 12 months (10a_19)",10a
+Canopy_clim_Impact_separate_gap_2021,WMC3-Forest5,2021,-0.2007944989483792,m,"residual gap against before felling (December of the felling year counted with the next), 12 months (10a_19)",10a
+Canopy_clim_Impact_separate_gap_2022,WMC3-Forest5,2022,-0.2048130099850484,m,"residual gap against before felling (December of the felling year counted with the next), 12 months (10a_19)",10a
+Canopy_clim_Impact_separate_gap_2023,WMC3-Forest5,2023,-0.0747305276405777,m,"residual gap against before felling (December of the felling year counted with the next), 12 months (10a_19)",10a
+Canopy_clim_Impact_separate_gap_2024,WMC3-Forest5,2024,-0.0591648241219874,m,"residual gap against before felling (December of the felling year counted with the next), 12 months (10a_19)",10a
+Canopy_clim_Impact_separate_gap_2025,WMC3-Forest5,2025,0.0227398685292256,m,"residual gap against before felling (December of the felling year counted with the next), 12 months (10a_19)",10a
+Canopy_clim_Impact_separate_gap_2026,WMC3-Forest5,2026,0.0051610664095669,m,"residual gap against before felling (December of the felling year counted with the next), 2 months (10a_19)",10a
 Canopy_era_Impact_early_step,WMC3-Forest5,2017-12..2020-12,0.1203438722328755,m,+120.3 mm (early era),10a
 Canopy_era_Impact_late_step,WMC3-Forest5,2021-01..2026-02,-0.0364794220343584,m,-36.5 mm (late era),10a
 Canopy_era_Impact_early_step_p,WMC3-Forest5,2017-12..2020-12,1.6454350450973795e-05,,"p=<0.001 (early era step, fixed_s25, OLS; 10a_13)",10a
 Canopy_era_Impact_late_step_p,WMC3-Forest5,2021-01..2026-02,0.123324241112271,,"p=0.1233 (late era step, fixed_s25, OLS; 10a_13)",10a
+Canopy_era_Edge_early_step_p_hac,Edge-Forest5,,0.0247087494078095,,"Newey-West (12 lags) p, early era step, drift mode fixed_s25 (10a_13)",10a
+Canopy_era_Edge_late_step_p_hac,Edge-Forest5,,0.0397740568049008,,"Newey-West (12 lags) p, late era step, drift mode fixed_s25 (10a_13)",10a
+Canopy_era_Edge_none_early_step_p_hac,Edge-Forest5,,0.0408863517829112,,"Newey-West (12 lags) p, early era step, drift mode none (10a_13)",10a
+Canopy_era_Edge_none_late_step_p_hac,Edge-Forest5,,0.0124121034156985,,"Newey-West (12 lags) p, late era step, drift mode none (10a_13)",10a
+Canopy_era_Edge_free_global_early_step_p_hac,Edge-Forest5,,0.9541542410879428,,"Newey-West (12 lags) p, early era step, drift mode free_global (10a_13)",10a
+Canopy_era_Edge_free_global_late_step_p_hac,Edge-Forest5,,0.0771068853837604,,"Newey-West (12 lags) p, late era step, drift mode free_global (10a_13)",10a
+Canopy_era_Edge_free_global_slope,Edge-Forest5,,12.419453481284275,mm/yr,the single free drift slope over the record in 10a_13 (= the easting x time term in a paired contrast),10a
+Canopy_era_Edge_free_per_era_early_step_p_hac,Edge-Forest5,,0.047498828313522,,"Newey-West (12 lags) p, early era step, drift mode free_per_era (10a_13)",10a
+Canopy_era_Edge_free_per_era_late_step_p_hac,Edge-Forest5,,0.0005639786426365,,"Newey-West (12 lags) p, late era step, drift mode free_per_era (10a_13)",10a
+Canopy_year_Edge_step_2018,Edge-Forest5,2018,0.0254237996702193,m,"+25 mm against before felling, no drift term, 13 months; Newey-West p 0.125",10a
+Canopy_year_Edge_step_2019,Edge-Forest5,2019,0.0695917135630932,m,"+70 mm against before felling, no drift term, 7 months; Newey-West p 0.000",10a
+Canopy_year_Edge_step_2020,Edge-Forest5,2020,0.0308579287518612,m,"+31 mm against before felling, no drift term, 12 months; Newey-West p 0.116",10a
+Canopy_year_Edge_step_2021,Edge-Forest5,2021,-0.1733948474175121,m,"-173 mm against before felling, no drift term, 12 months; Newey-West p 0.000",10a
+Canopy_year_Edge_step_2022,Edge-Forest5,2022,-0.1121592980292439,m,"-112 mm against before felling, no drift term, 9 months; Newey-West p 0.000",10a
+Canopy_year_Edge_step_2023,Edge-Forest5,2023,-0.0057911989881284,m,"-6 mm against before felling, no drift term, 12 months; Newey-West p 0.710",10a
+Canopy_year_Edge_step_2024,Edge-Forest5,2024,-0.1005071245167556,m,"-101 mm against before felling, no drift term, 8 months; Newey-West p 0.000",10a
+Canopy_year_Edge_step_2025,Edge-Forest5,2025,-0.0260334213049558,m,"-26 mm against before felling, no drift term, 12 months; Newey-West p 0.170",10a
+Canopy_year_Edge_step_2026,Edge-Forest5,2026,0.0216072825619803,m,"+22 mm against before felling, no drift term, 2 months; Newey-West p 0.370",10a
+Canopy_clim_Edge_cumulative_cwb_with_interaction_early_step,Edge-Forest5,,0.0384362904013197,m,"cumulative CWB + CWB x felling (the none mode); +38 mm, Newey-West p 0.041, 32 months (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_with_interaction_early_step_p_hac,Edge-Forest5,,0.0408863517829064,,"Newey-West p, early step, cumulative_cwb_with_interaction (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_with_interaction_aic,Edge-Forest5,,-357.4583712975393,,"AIC of the fit, cumulative CWB + CWB x felling (the none mode) (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_with_interaction_late_step,Edge-Forest5,,-0.0733117262395935,m,"cumulative CWB + CWB x felling (the none mode); -73 mm, Newey-West p 0.012, 55 months (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_with_interaction_late_step_p_hac,Edge-Forest5,,0.0124121034156997,,"Newey-West p, late step, cumulative_cwb_with_interaction (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_with_interaction_post_step,Edge-Forest5,,-0.0306460374410856,m,"cumulative CWB + CWB x felling (the none mode); -31 mm, Newey-West p 0.235, 87 months (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_with_interaction_post_step_p_hac,Edge-Forest5,,0.2351907610160213,,"Newey-West p, post step, cumulative_cwb_with_interaction (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_with_interaction_post_winter_step,Edge-Forest5,,-0.0217168948935516,m,"cumulative CWB + CWB x felling (the none mode); -22 mm, Newey-West p 0.389, 47 months (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_with_interaction_post_winter_step_p_hac,Edge-Forest5,,0.3887461044882224,,"Newey-West p, post_winter step, cumulative_cwb_with_interaction (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_early_step,Edge-Forest5,,0.0370636186677293,m,"cumulative CWB; +37 mm, Newey-West p 0.042, 32 months (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_early_step_p_hac,Edge-Forest5,,0.0421465476137359,,"Newey-West p, early step, cumulative_cwb (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_aic,Edge-Forest5,,-359.0724173347643,,"AIC of the fit, cumulative CWB (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_late_step,Edge-Forest5,,-0.0754066953152019,m,"cumulative CWB; -75 mm, Newey-West p 0.010, 55 months (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_late_step_p_hac,Edge-Forest5,,0.0100754033005336,,"Newey-West p, late step, cumulative_cwb (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_post_step,Edge-Forest5,,-0.0338667640159284,m,"cumulative CWB; -34 mm, Newey-West p 0.211, 87 months (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_post_step_p_hac,Edge-Forest5,,0.2108448932631709,,"Newey-West p, post step, cumulative_cwb (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_post_winter_step,Edge-Forest5,,-0.0342660885792154,m,"cumulative CWB; -34 mm, Newey-West p 0.220, 47 months (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_post_winter_step_p_hac,Edge-Forest5,,0.2204640084418857,,"Newey-West p, post_winter step, cumulative_cwb (10a_19)",10a
+Canopy_clim_Edge_ewma_12_early_step,Edge-Forest5,,0.0123136082320987,m,"P-PET weighted means, half-lives 12 months; +12 mm, Newey-West p 0.571, 32 months (10a_19)",10a
+Canopy_clim_Edge_ewma_12_early_step_p_hac,Edge-Forest5,,0.5709841702497643,,"Newey-West p, early step, ewma_12 (10a_19)",10a
+Canopy_clim_Edge_ewma_12_aic,Edge-Forest5,,-340.80139205581474,,"AIC of the fit, P-PET weighted means, half-lives 12 months (10a_19)",10a
+Canopy_clim_Edge_ewma_12_late_step,Edge-Forest5,,-0.0984084157409404,m,"P-PET weighted means, half-lives 12 months; -98 mm, Newey-West p 0.003, 55 months (10a_19)",10a
+Canopy_clim_Edge_ewma_12_late_step_p_hac,Edge-Forest5,,0.0033395200563061,,"Newey-West p, late step, ewma_12 (10a_19)",10a
+Canopy_clim_Edge_ewma_12_post_step,Edge-Forest5,,-0.0590384320769349,m,"P-PET weighted means, half-lives 12 months; -59 mm, Newey-West p 0.058, 87 months (10a_19)",10a
+Canopy_clim_Edge_ewma_12_post_step_p_hac,Edge-Forest5,,0.0580460177326953,,"Newey-West p, post step, ewma_12 (10a_19)",10a
+Canopy_clim_Edge_ewma_12_post_winter_step,Edge-Forest5,,-0.064725537951268,m,"P-PET weighted means, half-lives 12 months; -65 mm, Newey-West p 0.076, 47 months (10a_19)",10a
+Canopy_clim_Edge_ewma_12_post_winter_step_p_hac,Edge-Forest5,,0.0758985835890036,,"Newey-West p, post_winter step, ewma_12 (10a_19)",10a
+Canopy_clim_Edge_ewma_24_early_step,Edge-Forest5,,0.0009337154628283,m,"P-PET weighted means, half-lives 24 months; +1 mm, Newey-West p 0.961, 32 months (10a_19)",10a
+Canopy_clim_Edge_ewma_24_early_step_p_hac,Edge-Forest5,,0.960671931511104,,"Newey-West p, early step, ewma_24 (10a_19)",10a
+Canopy_clim_Edge_ewma_24_aic,Edge-Forest5,,-357.0482877292558,,"AIC of the fit, P-PET weighted means, half-lives 24 months (10a_19)",10a
+Canopy_clim_Edge_ewma_24_late_step,Edge-Forest5,,-0.1196548849263352,m,"P-PET weighted means, half-lives 24 months; -120 mm, Newey-West p 0.000, 55 months (10a_19)",10a
+Canopy_clim_Edge_ewma_24_late_step_p_hac,Edge-Forest5,,8.123963285631248e-05,,"Newey-West p, late step, ewma_24 (10a_19)",10a
+Canopy_clim_Edge_ewma_24_post_step,Edge-Forest5,,-0.0762764017973187,m,"P-PET weighted means, half-lives 24 months; -76 mm, Newey-West p 0.016, 87 months (10a_19)",10a
+Canopy_clim_Edge_ewma_24_post_step_p_hac,Edge-Forest5,,0.0161169048610638,,"Newey-West p, post step, ewma_24 (10a_19)",10a
+Canopy_clim_Edge_ewma_24_post_winter_step,Edge-Forest5,,-0.0864353029464103,m,"P-PET weighted means, half-lives 24 months; -86 mm, Newey-West p 0.016, 47 months (10a_19)",10a
+Canopy_clim_Edge_ewma_24_post_winter_step_p_hac,Edge-Forest5,,0.0155673732639531,,"Newey-West p, post_winter step, ewma_24 (10a_19)",10a
+Canopy_clim_Edge_ewma_3_12_early_step,Edge-Forest5,,-0.0605089375990768,m,"P-PET weighted means, half-lives 3, 12 months; -61 mm, Newey-West p 0.000, 32 months (10a_19)",10a
+Canopy_clim_Edge_ewma_3_12_early_step_p_hac,Edge-Forest5,,3.313904476260831e-05,,"Newey-West p, early step, ewma_3_12 (10a_19)",10a
+Canopy_clim_Edge_ewma_3_12_aic,Edge-Forest5,,-469.0222921896262,,"AIC of the fit, P-PET weighted means, half-lives 3, 12 months (10a_19)",10a
+Canopy_clim_Edge_ewma_3_12_late_step,Edge-Forest5,,-0.1598324842397482,m,"P-PET weighted means, half-lives 3, 12 months; -160 mm, Newey-West p 0.000, 55 months (10a_19)",10a
+Canopy_clim_Edge_ewma_3_12_late_step_p_hac,Edge-Forest5,,2.0625719387111333e-09,,"Newey-West p, late step, ewma_3_12 (10a_19)",10a
+Canopy_clim_Edge_ewma_3_12_post_step,Edge-Forest5,,-0.1272234285527688,m,"P-PET weighted means, half-lives 3, 12 months; -127 mm, Newey-West p 0.000, 87 months (10a_19)",10a
+Canopy_clim_Edge_ewma_3_12_post_step_p_hac,Edge-Forest5,,3.2882625851772807e-06,,"Newey-West p, post step, ewma_3_12 (10a_19)",10a
+Canopy_clim_Edge_ewma_3_12_post_winter_step,Edge-Forest5,,-0.1392379902372512,m,"P-PET weighted means, half-lives 3, 12 months; -139 mm, Newey-West p 0.000, 47 months (10a_19)",10a
+Canopy_clim_Edge_ewma_3_12_post_winter_step_p_hac,Edge-Forest5,,1.554844166583365e-05,,"Newey-West p, post_winter step, ewma_3_12 (10a_19)",10a
+Canopy_clim_Edge_ewma_6_24_early_step,Edge-Forest5,,-0.0524122765544127,m,"P-PET weighted means, half-lives 6, 24 months; -52 mm, Newey-West p 0.008, 32 months (10a_19)",10a
+Canopy_clim_Edge_ewma_6_24_early_step_p_hac,Edge-Forest5,,0.0081936872415011,,"Newey-West p, early step, ewma_6_24 (10a_19)",10a
+Canopy_clim_Edge_ewma_6_24_aic,Edge-Forest5,,-408.3261934056224,,"AIC of the fit, P-PET weighted means, half-lives 6, 24 months (10a_19)",10a
+Canopy_clim_Edge_ewma_6_24_late_step,Edge-Forest5,,-0.1949752306350309,m,"P-PET weighted means, half-lives 6, 24 months; -195 mm, Newey-West p 0.000, 55 months (10a_19)",10a
+Canopy_clim_Edge_ewma_6_24_late_step_p_hac,Edge-Forest5,,6.496545162418449e-09,,"Newey-West p, late step, ewma_6_24 (10a_19)",10a
+Canopy_clim_Edge_ewma_6_24_post_step,Edge-Forest5,,-0.1273495254367295,m,"P-PET weighted means, half-lives 6, 24 months; -127 mm, Newey-West p 0.002, 87 months (10a_19)",10a
+Canopy_clim_Edge_ewma_6_24_post_step_p_hac,Edge-Forest5,,0.0024784068537296,,"Newey-West p, post step, ewma_6_24 (10a_19)",10a
+Canopy_clim_Edge_ewma_6_24_post_winter_step,Edge-Forest5,,-0.1208801955753755,m,"P-PET weighted means, half-lives 6, 24 months; -121 mm, Newey-West p 0.010, 47 months (10a_19)",10a
+Canopy_clim_Edge_ewma_6_24_post_winter_step_p_hac,Edge-Forest5,,0.0097401407887351,,"Newey-West p, post_winter step, ewma_6_24 (10a_19)",10a
+Canopy_clim_Edge_ewma_3_6_12_24_early_step,Edge-Forest5,,-0.043463492145573,m,"P-PET weighted means, half-lives 3, 6, 12, 24 months; -43 mm, Newey-West p 0.131, 32 months (10a_19)",10a
+Canopy_clim_Edge_ewma_3_6_12_24_early_step_p_hac,Edge-Forest5,,0.1306882685791768,,"Newey-West p, early step, ewma_3_6_12_24 (10a_19)",10a
+Canopy_clim_Edge_ewma_3_6_12_24_aic,Edge-Forest5,,-468.670675658351,,"AIC of the fit, P-PET weighted means, half-lives 3, 6, 12, 24 months (10a_19)",10a
+Canopy_clim_Edge_ewma_3_6_12_24_late_step,Edge-Forest5,,-0.1496664291199586,m,"P-PET weighted means, half-lives 3, 6, 12, 24 months; -150 mm, Newey-West p 0.000, 55 months (10a_19)",10a
+Canopy_clim_Edge_ewma_3_6_12_24_late_step_p_hac,Edge-Forest5,,2.274735719384741e-06,,"Newey-West p, late step, ewma_3_6_12_24 (10a_19)",10a
+Canopy_clim_Edge_ewma_3_6_12_24_post_step,Edge-Forest5,,-0.1107695326178038,m,"P-PET weighted means, half-lives 3, 6, 12, 24 months; -111 mm, Newey-West p 0.002, 87 months (10a_19)",10a
+Canopy_clim_Edge_ewma_3_6_12_24_post_step_p_hac,Edge-Forest5,,0.0016076811214384,,"Newey-West p, post step, ewma_3_6_12_24 (10a_19)",10a
+Canopy_clim_Edge_ewma_3_6_12_24_post_winter_step,Edge-Forest5,,-0.1144660043189772,m,"P-PET weighted means, half-lives 3, 6, 12, 24 months; -114 mm, Newey-West p 0.000, 47 months (10a_19)",10a
+Canopy_clim_Edge_ewma_3_6_12_24_post_winter_step_p_hac,Edge-Forest5,,0.0003597286194919,,"Newey-West p, post_winter step, ewma_3_6_12_24 (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_ewma_12_early_step,Edge-Forest5,,0.0476282168681458,m,"cumulative CWB + 12-month weighted mean; +48 mm, Newey-West p 0.063, 32 months (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_ewma_12_early_step_p_hac,Edge-Forest5,,0.0630798658751,,"Newey-West p, early step, cumulative_cwb_ewma_12 (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_ewma_12_aic,Edge-Forest5,,-358.7112929422427,,"AIC of the fit, cumulative CWB + 12-month weighted mean (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_ewma_12_late_step,Edge-Forest5,,-0.0663604989443149,m,"cumulative CWB + 12-month weighted mean; -66 mm, Newey-West p 0.035, 55 months (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_ewma_12_late_step_p_hac,Edge-Forest5,,0.0346196175100167,,"Newey-West p, late step, cumulative_cwb_ewma_12 (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_ewma_12_post_step,Edge-Forest5,,-0.027969119641102,m,"cumulative CWB + 12-month weighted mean; -28 mm, Newey-West p 0.305, 87 months (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_ewma_12_post_step_p_hac,Edge-Forest5,,0.3047034230819199,,"Newey-West p, post step, cumulative_cwb_ewma_12 (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_ewma_12_post_winter_step,Edge-Forest5,,-0.032958613337828,m,"cumulative CWB + 12-month weighted mean; -33 mm, Newey-West p 0.210, 47 months (10a_19)",10a
+Canopy_clim_Edge_cumulative_cwb_ewma_12_post_winter_step_p_hac,Edge-Forest5,,0.2102078325996501,,"Newey-West p, post_winter step, cumulative_cwb_ewma_12 (10a_19)",10a
+Canopy_clim_Edge_separate_pre_felling_models_swing_sd_target,Edge-Forest5,,0.2909837097400459,m,target side: sd of the climate-driven level before felling (10a_19),10a
+Canopy_clim_Edge_separate_pre_felling_models_swing_sd_control,Edge-Forest5,,0.3573404520429,m,control side: sd of the climate-driven level before felling (10a_19),10a
+Canopy_clim_Edge_separate_pre_felling_models_early_step,Edge-Forest5,,-0.0861695264986376,m,"each side its own pre-felling model, weighted means 3, 6, 12, 24; -86 mm, Newey-West p 0.000, 32 months (10a_19)",10a
+Canopy_clim_Edge_separate_pre_felling_models_early_step_p_hac,Edge-Forest5,,3.8140162327607725e-11,,"Newey-West p, early step, separate_pre_felling_models (10a_19)",10a
+Canopy_clim_Edge_separate_pre_felling_models_late_step,Edge-Forest5,,-0.1360982659420445,m,"each side its own pre-felling model, weighted means 3, 6, 12, 24; -136 mm, Newey-West p 0.000, 55 months (10a_19)",10a
+Canopy_clim_Edge_separate_pre_felling_models_late_step_p_hac,Edge-Forest5,,1.9248908119271875e-06,,"Newey-West p, late step, separate_pre_felling_models (10a_19)",10a
+Canopy_clim_Edge_separate_gap_2018,Edge-Forest5,2018,-0.0975378614125519,m,"residual gap against before felling (December of the felling year counted with the next), 13 months (10a_19)",10a
+Canopy_clim_Edge_separate_gap_2019,Edge-Forest5,2019,-0.0751626734602283,m,"residual gap against before felling (December of the felling year counted with the next), 7 months (10a_19)",10a
+Canopy_clim_Edge_separate_gap_2020,Edge-Forest5,2020,-0.0802744946143026,m,"residual gap against before felling (December of the felling year counted with the next), 12 months (10a_19)",10a
+Canopy_clim_Edge_separate_gap_2021,Edge-Forest5,2021,-0.2168168680188956,m,"residual gap against before felling (December of the felling year counted with the next), 12 months (10a_19)",10a
+Canopy_clim_Edge_separate_gap_2022,Edge-Forest5,2022,-0.1933598073896725,m,"residual gap against before felling (December of the felling year counted with the next), 9 months (10a_19)",10a
+Canopy_clim_Edge_separate_gap_2023,Edge-Forest5,2023,-0.1166278248125695,m,"residual gap against before felling (December of the felling year counted with the next), 12 months (10a_19)",10a
+Canopy_clim_Edge_separate_gap_2024,Edge-Forest5,2024,-0.1039787884051802,m,"residual gap against before felling (December of the felling year counted with the next), 8 months (10a_19)",10a
+Canopy_clim_Edge_separate_gap_2025,Edge-Forest5,2025,-0.0620668231002698,m,"residual gap against before felling (December of the felling year counted with the next), 12 months (10a_19)",10a
+Canopy_clim_Edge_separate_gap_2026,Edge-Forest5,2026,-0.0835989309415655,m,"residual gap against before felling (December of the felling year counted with the next), 2 months (10a_19)",10a
 Canopy_era_Edge_early_step,Edge-Forest5,2017-12..2020-12,0.0431066106527914,m,+43.1 mm (early era),10a
 Canopy_era_Edge_late_step,Edge-Forest5,2021-01..2026-02,-0.0619910460171401,m,-62.0 mm (late era),10a
 Canopy_era_Edge_early_step_p,Edge-Forest5,2017-12..2020-12,0.0256662179085644,,"p=0.0257 (early era step, fixed_s25, OLS; 10a_13)",10a

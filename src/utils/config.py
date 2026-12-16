@@ -1247,6 +1247,19 @@ MP_MARGINAL_MAX   = 2.5
 # seasonal cycle the residuals carry is inside the window. A seasonal subset uses one year of its own months.
 BACI_HAC_MAXLAGS_MONTHS = 12
 
+# Climate-timescale sensitivity of the clearfell era steps (Script 10a 1.35.0, 10a_19; Martin 2026-12-16,
+# card sep-climate-2026-12-16 option 1). Monthly P-PET enters as exponentially weighted means with these
+# half-lives (months), alone and in the combinations below, in place of the cumulative water balance,
+# which has no decay. The half-lives span a season to two years; they were chosen, not tuned.
+CLIMATE_EWMA_HALFLIVES_MONTHS = (3, 6, 12, 24)
+CLIMATE_EWMA_SPECS = ((12,), (24,), (3, 12), (6, 24), (3, 6, 12, 24))
+
+# Open wells beside the forest edge (Martin 2026-12-16: "Nw 13 is close to the forest similar to NW9"; card
+# nw13-forest-edge-2026-12-16, option 1). Not under canopy (in_forest False) but 57 m from the forest edge
+# (Script 20 dist_forest_m), and NW13 hindcasts 1989-96 like the forest wells. Scripts 39, 50a and 50c leave
+# these out of "open ground" and name them separately, as NW9 is named.
+FOREST_EDGE_OPEN_WELLS = ("nw13",)
+
 # Reduced field round (T-109; tools/survey_round.py, not a pipeline step). The experiment wells come
 # from clearfell_common / scraping_common; these are the extras Martin reads that no analysis lists.
 SURVEY_MUST_KEEP_EXTRA     = ("ceh40", "ceh41", "ceh42")   # scrapes read only since they were cut

@@ -1,4 +1,4 @@
-39_ccw_hindcast v1.21.1
+39_ccw_hindcast v1.22.0
 comparison window 1989-05 to 1996-04
 climate forcing from 1930-12
 
@@ -58,14 +58,14 @@ mean residual (observed minus hindcast) across wells: Model B -0.222 m, Model A 
 largest initial-condition sensitivity over the window: 5.33e-15 m — the spin-up has forgotten the starting value
 
 beta_1 sensitivity (the coefficients are fitted on the last 100 months of each well's record (2017-11 to 2026-02, n = 75-100 per well) and the site-wide beta_1 decline means 1989 values were plausibly higher):
-  scale 1.00:  Model B open ground (n=6) mean NSE +0.135, mean bias +0.115 m   |  under canopy (n=3) mean NSE -3.330, mean bias +0.435 m
-              Model A open ground (n=6) mean NSE -0.086, mean bias -0.147 m   |  under canopy (n=3) mean NSE -1.354, mean bias +0.297 m
-  scale 1.03:  Model B open ground (n=6) mean NSE -0.044, mean bias +0.175 m   |  under canopy (n=3) mean NSE -4.561, mean bias +0.507 m
-              Model A open ground (n=6) mean NSE +0.202, mean bias -0.025 m   |  under canopy (n=3) mean NSE -2.822, mean bias +0.412 m
-  scale 1.06:  Model B open ground (n=6) mean NSE -0.316, mean bias +0.234 m   |  under canopy (n=3) mean NSE -5.977, mean bias +0.578 m
-              Model A open ground (n=6) mean NSE +0.141, mean bias +0.098 m   |  under canopy (n=3) mean NSE -4.785, mean bias +0.527 m
-  scale 1.10:  Model B open ground (n=6) mean NSE -0.822, mean bias +0.314 m   |  under canopy (n=3) mean NSE -8.153, mean bias +0.674 m
-              Model A open ground (n=6) mean NSE -0.486, mean bias +0.261 m   |  under canopy (n=3) mean NSE -8.172, mean bias +0.680 m
+  scale 1.00:  Model B open ground (n=5) mean NSE +0.464, mean bias +0.049 m   |  under canopy (n=3) mean NSE -3.330, mean bias +0.435 m
+              Model A open ground (n=5) mean NSE -0.047, mean bias -0.231 m   |  under canopy (n=3) mean NSE -1.354, mean bias +0.297 m
+  scale 1.03:  Model B open ground (n=5) mean NSE +0.369, mean bias +0.108 m   |  under canopy (n=3) mean NSE -4.561, mean bias +0.507 m
+              Model A open ground (n=5) mean NSE +0.432, mean bias -0.105 m   |  under canopy (n=3) mean NSE -2.822, mean bias +0.412 m
+  scale 1.06:  Model B open ground (n=5) mean NSE +0.179, mean bias +0.167 m   |  under canopy (n=3) mean NSE -5.977, mean bias +0.578 m
+              Model A open ground (n=5) mean NSE +0.532, mean bias +0.021 m   |  under canopy (n=3) mean NSE -4.785, mean bias +0.527 m
+  scale 1.10:  Model B open ground (n=5) mean NSE -0.222, mean bias +0.245 m   |  under canopy (n=3) mean NSE -8.153, mean bias +0.674 m
+              Model A open ground (n=5) mean NSE +0.076, mean bias +0.189 m   |  under canopy (n=3) mean NSE -8.172, mean bias +0.680 m
 
 The two groups are reported apart because the canopy state of 1989 is not observed and the coefficients are fitted inside 2010-2026, which for the clearfell-zone wells spans the felling. Transfer of a canopy well's coefficients to 1989 is therefore an assumption the open-ground wells do not require.
 

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_77.odt — do not edit. source-sha256=c574d9d1c99d393c pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_78.odt — do not edit. source-sha256=a37b9182fe3d0be1 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -30,7 +30,7 @@ We recommend the fitted-floor model, and quote the fixed-floor model's larger su
 -   Monthly dipwell readings and one weather station are enough to forecast a water table
 -   Choose a model by how it forecasts held-back years, not by how well it fits
 -   Fitting the drainage floor forecasts better than fixing it, or than no drainage
--   Two years of record give a usable forecast; a neighbour's coefficients serve a new well
+-   Two years of record give a usable forecast; a neighbour's fit serves a new well
 
 # []{#anchor}1. Introduction
 

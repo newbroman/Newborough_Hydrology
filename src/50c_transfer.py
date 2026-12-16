@@ -8,7 +8,7 @@ utils/reclen_common.py.
 """
 from __future__ import annotations
 
-__version__ = "1.4.0"  # 2026-12-16 (Martin, card paperM-static-warren-draft: "Approve 1–3; run the Figure 10 tests"): ccw_neighbour_transfer() runs each of Script 39's admitted CCW wells from 1930 on its nearest other reference well's fitted-floor coefficients (03_16, intercept borrowed) beside its own (identity with 39_01's nse_model_b), report keys transfer_ccw_B_* over every admitted well and the open ground (D-375) with the transfer rule's level test; Figure 10 (50_55) fills the 24-month Ranwell cell from 50a's reclen_ranwell_nse_B_median_L24_end (the last 24 months; no start placement of 24 months fits) and the neighbour drier-shift cell (open ground, marked by TRANSFER_BIAS_TOL_M), and relabels the neighbour Ranwell cell ("the Ranwell test is itself a neighbour test"). Additive: no existing key moves. Was "1.3.1"  # 2026-12-10 (Martin, Paper M Figure 9: "the brackets in that box are outside the drawn box, and also neighbours coefficients open dune, that's also outside the drawn box"): 50_55 boxes widened so every label sits inside its box (top box 38, choice boxes 32, leaves 25 wide), and the column headings raised a line clear of "the coming years" (Martin: "It needs another line above the coming years"); the footnote names the fitted-floor model (D-342), not Model B. Figure only. Was "1.3.0"  # 2026-12-03 (J-40, D-362): plot_decision_tree_wells() - Paper M Figure 5 without clusters: own coefficients (full record, 24 months) against a nearest neighbour's (the open-dune transfer test, marked by the same tolerances, TRANSFER_R2_TOL and TRANSFER_BIAS_TOL_M); the main forest named as a set, not as C4. 50_55_decision_tree_wells.png; 50_54 is unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3, D-348 leftovers): every fit states its window; the levels come cut at RECORD_FIT_START (reclen_common 1.1.0) and E12's centroid series is cut the same way, so the reverse split scores 2010-17 and E12's shift covers the months the fit saw (N7); T-173's centroids are medians over cluster-level wells (every well still a target), its per-cluster medians over cluster-level wells and its open-dune/forest medians without edge wells (D-349 (8)). Was "1.1.0"  # 2026-11-27 (D-348): E12b placement centroids from cluster-level members (every well still placed); diagram names C3o and C3f. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
+__version__ = "1.5.0"  # 2026-12-16 (Martin, D-376: "Do you think figure 10 should use a looser tolerance ... I think it should"): Figure 50_55 marks the own-coefficient drier-shift rows against the model's ordinary error over an 84-month span of the modern record (Script 39 ccw_modern_window_oos_abs_bias_max_m), not BASIS_TOL_BIAS_M. Figure only. Was "1.4.0"  # 2026-12-16 (Martin, card paperM-static-warren-draft: "Approve 1–3; run the Figure 10 tests"): ccw_neighbour_transfer() runs each of Script 39's admitted CCW wells from 1930 on its nearest other reference well's fitted-floor coefficients (03_16, intercept borrowed) beside its own (identity with 39_01's nse_model_b), report keys transfer_ccw_B_* over every admitted well and the open ground (D-375) with the transfer rule's level test; Figure 10 (50_55) fills the 24-month Ranwell cell from 50a's reclen_ranwell_nse_B_median_L24_end (the last 24 months; no start placement of 24 months fits) and the neighbour drier-shift cell (open ground, marked by TRANSFER_BIAS_TOL_M), and relabels the neighbour Ranwell cell ("the Ranwell test is itself a neighbour test"). Additive: no existing key moves. Was "1.3.1"  # 2026-12-10 (Martin, Paper M Figure 9: "the brackets in that box are outside the drawn box, and also neighbours coefficients open dune, that's also outside the drawn box"): 50_55 boxes widened so every label sits inside its box (top box 38, choice boxes 32, leaves 25 wide), and the column headings raised a line clear of "the coming years" (Martin: "It needs another line above the coming years"); the footnote names the fitted-floor model (D-342), not Model B. Figure only. Was "1.3.0"  # 2026-12-03 (J-40, D-362): plot_decision_tree_wells() - Paper M Figure 5 without clusters: own coefficients (full record, 24 months) against a nearest neighbour's (the open-dune transfer test, marked by the same tolerances, TRANSFER_R2_TOL and TRANSFER_BIAS_TOL_M); the main forest named as a set, not as C4. 50_55_decision_tree_wells.png; 50_54 is unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3, D-348 leftovers): every fit states its window; the levels come cut at RECORD_FIT_START (reclen_common 1.1.0) and E12's centroid series is cut the same way, so the reverse split scores 2010-17 and E12's shift covers the months the fit saw (N7); T-173's centroids are medians over cluster-level wells (every well still a target), its per-cluster medians over cluster-level wells and its open-dune/forest medians without edge wells (D-349 (8)). Was "1.1.0"  # 2026-11-27 (D-348): E12b placement centroids from cluster-level members (every well still placed); diagram names C3o and C3f. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
 
 import argparse
 import importlib.util
@@ -1163,7 +1163,8 @@ def plot_decision_tree_wells() -> None:
     """1.3.0 (D-362): Paper M Section 4.6 as a tree with no cluster. The choices are the well's own coefficients (full
     record or RECLEN_MIN_FIT_MONTHS) or its nearest neighbour's (the transfer test of this step, open dune). Values are
     read back from the report numbers as in plot_decision_tree(); the neighbour leaf is marked by the transfer test's
-    own tolerances (r2 within TRANSFER_R2_TOL, median absolute bias within TRANSFER_BIAS_TOL_M of the well's own)."""
+    own tolerances (r2 within TRANSFER_R2_TOL, median absolute bias within TRANSFER_BIAS_TOL_M of the well's own).
+    1.5.0: the own-coefficient drier-shift rows are marked against the model's ordinary 84-month error (Script 39)."""
     import matplotlib.pyplot as plt
     from matplotlib.patches import FancyBboxPatch
     def table(path):
@@ -1180,8 +1181,13 @@ def plot_decision_tree_wells() -> None:
         return "—" if not np.isfinite(x) else f"NSE {x:.2f}"
     def high(x, basis):
         return "—" if not np.isfinite(x) else f"{abs(x):.2f} m too high\n{basis}"
+    # 1.5.0 (Martin 2026-12-16, D-376: "Do you think figure 10 should use a looser tolerance than 0.5 meters? I think it
+    # should"): an own-coefficient drier-shift row is marked against the model's ordinary error over a span the length
+    # of the 1989-96 record - the largest out-of-sample 84-month window bias at the same open-ground wells (Script 39
+    # 1.21.0, ccw_modern_window_oos_abs_bias_max_m) - not against BASIS_TOL_BIAS_M, which is a between-arms tolerance
+    tol_ord = v("ccw_modern_window_oos_abs_bias_max_m", table(paths.OUT_39_REPORT_NUMBERS))
     def lvl(x):
-        return None if not np.isfinite(x) else bool(abs(x) <= BASIS_TOL_BIAS_M)
+        return None if not (np.isfinite(x) and np.isfinite(tol_ord)) else bool(abs(x) <= tol_ord)
     r2n, r2o = v("transfer_B_median_r2_neighbour_open_dune"), v("transfer_B_median_r2_own_open_dune")
     bn, bo = v("transfer_B_median_abs_bias_m_neighbour_open_dune"), v("transfer_B_median_abs_bias_m_own_open_dune")
     holds = None if not (np.isfinite(r2n) and np.isfinite(bn)) else bool(
@@ -1243,7 +1249,8 @@ def plot_decision_tree_wells() -> None:
         ax.text(0.5, 52 - 15 * k + 6.4, name, ha="left", va="center", fontsize=7, color=MUTED, style="italic")
     ax.text(50, 9, f"✓ / ✗: the neighbour test against each well's own coefficients, on a rule fixed before the run\n"
                    f"(r² within {TRANSFER_R2_TOL:g}; median absolute bias within {TRANSFER_BIAS_TOL_M:g} m; the drier shift on bias alone). Own-coefficient "
-                   f"drier-shift rows are marked\nagainst a level tolerance of {BASIS_TOL_BIAS_M:g} m; unmarked rows are the reference. "
+                   f"drier-shift rows\nare marked against the model's ordinary error over a span that long in the modern record\n({tol_ord:.2f} m); "
+                   "unmarked rows are the reference. "
                    "The fitted-floor model throughout;\nmedians over the reference wells.",
             ha="center", va="center", fontsize=6.3, color=MUTED)
     fig.suptitle("What the model lets you predict", fontsize=10, weight="bold", y=0.985)

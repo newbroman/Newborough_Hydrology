@@ -33,7 +33,7 @@ Hollingham (2026), §4.6.  Part of the Script 10 clearfell analysis suite.
 ====================================================================================
 """
 
-__version__ = "1.33.0"  # 2026-12-10 (N07b, Martin: "option 1, and add the scaled sentence"): trial_2017_mds_m_base2_after3, trial_2017_full_effect_m_base2_after3, trial_total_area_ha_mds10_keep80, trial_2017_observed_full_effect_m[_lo/_hi]. Additive. Was "1.32.0"  # 2026-12-05 (J-51; Martin 23:11, review-2026-12-05-forest5-wording): Canopy_era_{Impact,Edge}_{early,late}_step_p, the OLS p of the fixed_s25 era steps already in 10a_13_era_split.csv. Additive, no new fit. Was "1.31.0"  # 2026-12-03 (J-39; Martin 08:30Z/08:31Z): the trial noise on the pre-scrape months too (trial_*_prescrape rows), and 10a_18_trial_design_table.csv -- blocks 1-8 x block size x baseline 2-15 yr x after 3/5/10 yr -> step detectable at the wells and full effect, both noise bases. Additive. Was "1.30.0"  # 2026-12-03 (J-39, D-357(2); methods approved by Martin 2026-12-02): 10a_17_trial_detectable_step.csv and the trial_* rows -- the smallest step a designed felling trial could detect, by baseline, wells per block and blocks. Additive. Was "1.29.0"  # 2026-11-27 (D-349 B3): ANCOVA_Forest_Impact_clearfell_step_winter_s_fixed1, the Oct-Mar step with s_coast fixed at 1 (the drift-fixed member of the clearfell anchor range that clearfell_common carries through every forest scenario). Additive. Was "1.28.0"  # Hollingham (2026) — 2026-11-26 (Martin: "Add the 2014–15 term inside Script 10a as a
+__version__ = "1.35.0"  # 2026-12-16 (Martin, option 1 on card sep-climate-2026-12-16): 10a_19_climate_timescale.csv -- the WMC3- and Edge-Forest5 era steps, the whole-period step and its October-March form, with the climate as P-PET weighted means (half-lives 3-24 months) instead of the cumulative water balance, and with a separate pre-felling climate model for each side; keys Canopy_clim_*. Additive. Was "1.34.0"  # 2026-12-16 (2026-12-16s; Martin approved card report-fading-qualified-draft): 10a_13 gains the Newey-West p of each era step (column p_hac; keys Canopy_era_*_p_hac per drift mode), the single free slope (Canopy_era_*_free_global_slope) and the steps year by year against before felling, no drift (Canopy_year_*_step_<year>). Additive. Was "1.33.0"  # 2026-12-10 (N07b, Martin: "option 1, and add the scaled sentence"): trial_2017_mds_m_base2_after3, trial_2017_full_effect_m_base2_after3, trial_total_area_ha_mds10_keep80, trial_2017_observed_full_effect_m[_lo/_hi]. Additive. Was "1.32.0"  # 2026-12-05 (J-51; Martin 23:11, review-2026-12-05-forest5-wording): Canopy_era_{Impact,Edge}_{early,late}_step_p, the OLS p of the fixed_s25 era steps already in 10a_13_era_split.csv. Additive, no new fit. Was "1.31.0"  # 2026-12-03 (J-39; Martin 08:30Z/08:31Z): the trial noise on the pre-scrape months too (trial_*_prescrape rows), and 10a_18_trial_design_table.csv -- blocks 1-8 x block size x baseline 2-15 yr x after 3/5/10 yr -> step detectable at the wells and full effect, both noise bases. Additive. Was "1.30.0"  # 2026-12-03 (J-39, D-357(2); methods approved by Martin 2026-12-02): 10a_17_trial_detectable_step.csv and the trial_* rows -- the smallest step a designed felling trial could detect, by baseline, wells per block and blocks. Additive. Was "1.29.0"  # 2026-11-27 (D-349 B3): ANCOVA_Forest_Impact_clearfell_step_winter_s_fixed1, the Oct-Mar step with s_coast fixed at 1 (the drift-fixed member of the clearfell anchor range that clearfell_common carries through every forest scenario). Additive. Was "1.28.0"  # Hollingham (2026) — 2026-11-26 (Martin: "Add the 2014–15 term inside Script 10a as a
 #   sensitivity"). 10a_16_control_step_2014_sensitivity.csv: every control tier x zone refitted with one extra
 #   regressor, a step 1[t >= t*] at the best-AIC month of 2014-06..2015-06 (the winter 2014-15 drop at CEH17/CEH19 and
 #   across the site, inside the clearfell BEFORE period); Ctrl_step_2014_* report rows. run_ancova() gains
@@ -292,6 +292,8 @@ from utils.render_utils import render_figure
 from utils.config import SUMMER_MINIMUM_MONTHS
 from utils.config import WINTER_RECHARGE_MONTHS
 from utils.config import BACI_HAC_MAXLAGS_MONTHS
+from utils.config import CLIMATE_EWMA_HALFLIVES_MONTHS, CLIMATE_EWMA_SPECS
+OUT_10A_CLIMATE_TIMESCALE = DIR_10 / "10a_19_climate_timescale.csv"
 import statsmodels.api as sm
 from utils.config import DAYS_PER_MONTH
 import pandas as pd
@@ -2066,6 +2068,9 @@ def main():
     _early_end = _split - pd.DateOffset(months=1)
     era_rows = []
     era_lookup = {}
+    era_extra = {}    # 1.34.0: robust p and the free slope, per contrast and drift mode
+    year_steps = {}   # 1.34.0: year-by-year steps against before felling, no drift
+    clim_rows = []    # 1.35.0: era steps under other climate terms (10a_19)
     for _c_name, _tgt, _ctl, _diff_mm_yr in era_contrasts:
         dfe = build_ancova_frame(
             wells, climate, _tgt, _ctl, well_locations,
@@ -2104,6 +2109,14 @@ def main():
             fe = ols_fit(_y, X)
             if not np.all(np.isfinite(fe['se'][:5])):
                 warn(f"era split {_c_name}/{_mode}: singular design, SE not finite")
+            # 1.34.0 (card report-fading-qualified-draft): Newey-West p beside the OLS p, as the
+            # headline ANCOVA reports (D-240); the residuals are strongly autocorrelated.
+            if not dfe.index.is_monotonic_increasing:
+                raise ValueError("era-split frame is not in time order; Newey-West lags would be meaningless")
+            _fh = sm.OLS(_y, X).fit(cov_type='HAC', cov_kwds={'maxlags': BACI_HAC_MAXLAGS_MONTHS})
+            era_extra.setdefault(_c_name, {})[_mode] = {
+                'p_hac_early': float(_fh.pvalues[3]), 'p_hac_late': float(_fh.pvalues[4]),
+                'slope_mm_yr': (float(fe['b'][6]) * 12000.0 if _mode == 'free_global' else float('nan'))}
             for _era_lbl, _j, _ndum in ((_lbl_early, 3, _d_early),
                                         (_lbl_late, 4, _d_late)):
                 era_rows.append({
@@ -2113,6 +2126,7 @@ def main():
                     'step_mm': float(fe['b'][_j]) * 1000.0,
                     'se_mm': float(fe['se'][_j]) * 1000.0,
                     'p': float(fe['p'][_j]),
+                    'p_hac': float(_fh.pvalues[_j]),
                     'n_months': int(_ndum.sum()),
                 })
             if _mode == 'fixed_s25':
@@ -2123,6 +2137,105 @@ def main():
                     'p_late': float(fe['p'][4]),
                     'lbl_early': _lbl_early, 'lbl_late': _lbl_late,
                 }
+        # 1.34.0: the steps year by year, against before felling, no drift term (the late era is not one
+        # level). December of the felling year is counted with the following year.
+        if _c_name in ('WMC3-Forest5', 'Edge-Forest5'):
+            _post = dfe.index >= CLEARFELL_DATE
+            _yr = np.where(dfe.index.year == CLEARFELL_DATE.year, CLEARFELL_DATE.year + 1, dfe.index.year)
+            _years = sorted(set(_yr[_post]))
+            _yd = np.column_stack([(_post & (_yr == _y0)).astype(float) for _y0 in _years])
+            _Xy = np.column_stack([_base, _fell, _yd])
+            _fy = ols_fit(dfe['baci_disp'].values, _Xy)
+            _fyh = sm.OLS(dfe['baci_disp'].values, _Xy).fit(cov_type='HAC', cov_kwds={'maxlags': BACI_HAC_MAXLAGS_MONTHS})
+            year_steps[_c_name] = [
+                {'year': int(_y0), 'step_mm': float(_fy['b'][4 + _i]) * 1000.0,
+                 'p_hac': float(_fyh.pvalues[4 + _i]), 'n_months': int(_yd[:, _i].sum())}
+                for _i, _y0 in enumerate(_years)]
+        # 1.35.0 (2026-12-16; Martin chose option 1 on card sep-climate-2026-12-16): the era steps under
+        # other climate terms. The cumulative water balance has no decay, so the two sides can differ only
+        # in the size of one slow response. Here the climate enters instead as exponentially weighted means
+        # of monthly P-PET with half-lives of 3-24 months, alone and together, and -- separately -- each side
+        # gets its own pre-felling climate model, run forward, and the gap between their residuals is the
+        # step. No drift term (as the 'none' mode above). Writes 10a_19_climate_timescale.csv.
+        if _c_name in ('WMC3-Forest5', 'Edge-Forest5'):
+            from utils.clearfell_common import compute_control_centroid
+            _wb = (pd.to_numeric(climate['P_m'], errors='coerce')
+                   - pd.to_numeric(climate['PET'], errors='coerce')).dropna()
+            _wb = _wb - _wb.mean()
+            _pre = dfe.index < CLEARFELL_DATE
+            _ew = {}
+            for _h in CLIMATE_EWMA_HALFLIVES_MONTHS:
+                _s = _wb.ewm(halflife=_h, adjust=False).mean().reindex(dfe.index)
+                _ew[_h] = (_s - _s[_pre].mean()).values
+            _specs = [('cumulative_cwb_with_interaction', 'cumulative CWB + CWB x felling (the none mode)',
+                       [dfe['cwb_c'].values, _fell])]
+            _specs.append(('cumulative_cwb', 'cumulative CWB', [dfe['cwb_c'].values]))
+            for _hs in CLIMATE_EWMA_SPECS:
+                _specs.append(('ewma_' + '_'.join(str(_h) for _h in _hs),
+                               'P-PET weighted means, half-lives ' + ', '.join(str(_h) for _h in _hs) + ' months',
+                               [_ew[_h] for _h in _hs]))
+            _specs.append(('cumulative_cwb_ewma_12', 'cumulative CWB + 12-month weighted mean',
+                           [dfe['cwb_c'].values, _ew[12]]))
+            _yb = dfe['baci_disp'].values
+            for _sk, _sd, _terms in _specs:
+                _Xc = np.column_stack([np.ones(len(dfe))] + _terms + [dfe['D_scrape'].values, _d_early, _d_late])
+                _j = 1 + len(_terms) + 1
+                _fc = sm.OLS(_yb, _Xc).fit(cov_type='HAC', cov_kwds={'maxlags': BACI_HAC_MAXLAGS_MONTHS})
+                for _per, _jj, _nd in (('early', _j, _d_early), ('late', _j + 1, _d_late)):
+                    clim_rows.append({'contrast': _c_name, 'spec': _sk, 'climate_terms': _sd, 'period': _per,
+                                      'step_mm': float(_fc.params[_jj]) * 1000.0,
+                                      'p_hac': float(_fc.pvalues[_jj]), 'aic': float(_fc.aic),
+                                      'n_months': int(_nd.sum())})
+                # one step over the whole period since felling (the published no-drift step is the first spec),
+                # on every month and on October-March only (a seasonal subset takes one year of its own months
+                # as its Newey-West window)
+                _dpost = (dfe.index >= CLEARFELL_DATE).astype(float)
+                _Xp = np.column_stack([np.ones(len(dfe))] + _terms + [dfe['D_scrape'].values, _dpost])
+                _wm = np.isin(dfe.index.month, WINTER_RECHARGE_MONTHS)
+                for _per, _msk, _lg in (('post', np.ones(len(dfe), bool), BACI_HAC_MAXLAGS_MONTHS),
+                                        ('post_winter', _wm, len(WINTER_RECHARGE_MONTHS))):
+                    _fp = sm.OLS(_yb[_msk], _Xp[_msk]).fit(cov_type='HAC', cov_kwds={'maxlags': _lg})
+                    clim_rows.append({'contrast': _c_name, 'spec': _sk, 'climate_terms': _sd, 'period': _per,
+                                      'step_mm': float(_fp.params[-1]) * 1000.0,
+                                      'p_hac': float(_fp.pvalues[-1]), 'aic': float(_fp.aic),
+                                      'n_months': int((_dpost.astype(bool) & _msk).sum())})
+            # separate climate model for each side, fitted before felling and run forward
+            _tc = compute_control_centroid(wells, _tgt).reindex(dfe.index)
+            _cc = compute_control_centroid(wells, _ctl).reindex(dfe.index)
+            _Xs = np.column_stack([np.ones(len(dfe))] + [_ew[_h] for _h in CLIMATE_EWMA_HALFLIVES_MONTHS]
+                                  + [dfe['D_scrape'].values])
+            _res = {}
+            for _side, _ser in (('target', _tc), ('control', _cc)):
+                _v = _ser.values.astype(float)
+                _ok = _pre & np.isfinite(_v)
+                _fs = sm.OLS(_v[_ok], _Xs[_ok]).fit()
+                _pred = _Xs @ _fs.params
+                _res[_side] = _v - _pred
+                clim_rows.append({'contrast': _c_name, 'spec': 'separate_pre_felling_models',
+                                  'climate_terms': f'{_side} side: sd of the climate-driven level before felling',
+                                  'period': f'swing_sd_{_side}', 'step_mm': float(np.std(_pred[_ok])) * 1000.0,
+                                  'p_hac': float('nan'), 'aic': float('nan'), 'n_months': int(_ok.sum())})
+            _gap = _res['target'] - _res['control']
+            _okg = np.isfinite(_gap)
+            _Xg = np.column_stack([np.ones(len(dfe)), _d_early, _d_late])[_okg]
+            _fg = sm.OLS(_gap[_okg], _Xg).fit(cov_type='HAC', cov_kwds={'maxlags': BACI_HAC_MAXLAGS_MONTHS})
+            for _per, _jj, _nd in (('early', 1, _d_early), ('late', 2, _d_late)):
+                clim_rows.append({'contrast': _c_name, 'spec': 'separate_pre_felling_models',
+                                  'climate_terms': 'each side its own pre-felling model, weighted means '
+                                                   + ', '.join(str(_h) for _h in CLIMATE_EWMA_HALFLIVES_MONTHS),
+                                  'period': _per, 'step_mm': float(_fg.params[_jj]) * 1000.0,
+                                  'p_hac': float(_fg.pvalues[_jj]), 'aic': float('nan'),
+                                  'n_months': int(_nd[_okg].sum())})
+            _gs = pd.Series(_gap, index=dfe.index)
+            _g0 = _gs[_pre].mean()
+            _gy = _gs[~_pre].groupby(np.where(dfe.index[~_pre].year == CLEARFELL_DATE.year,
+                                              CLEARFELL_DATE.year + 1, dfe.index[~_pre].year))
+            for _y0, _gv in _gy:
+                clim_rows.append({'contrast': _c_name, 'spec': 'separate_pre_felling_models',
+                                  'climate_terms': 'residual gap against before felling (December of the felling '
+                                                   'year counted with the next)',
+                                  'period': str(int(_y0)), 'step_mm': float(_gv.mean() - _g0) * 1000.0,
+                                  'p_hac': float('nan'), 'aic': float('nan'), 'n_months': int(_gv.notna().sum())})
         print(f"   {_c_name:<28} early -> late by drift mode:")
         for _m in _DRIFT_MODES:
             _rr = [r for r in era_rows
@@ -2133,6 +2246,9 @@ def main():
     era_df = pd.DataFrame(era_rows)
     era_df.to_csv(OUT_10A_ERA_SPLIT, index=False)
     saved(f"{OUT_10A_ERA_SPLIT.name} ({len(era_df)} rows)")
+    clim_df = pd.DataFrame(clim_rows)
+    clim_df.to_csv(OUT_10A_CLIMATE_TIMESCALE, index=False)
+    saved(f"{OUT_10A_CLIMATE_TIMESCALE.name} ({len(clim_df)} rows)")
 
     # ---- 10a_14: era-split decay figure (W96 / D-141) -------------------------
     try:
@@ -2690,6 +2806,43 @@ def main():
                  f"({', '.join(w.upper() for w in in_block_ctrls) or 'none'})")
     for _cn, _pfx in (('WMC3-Forest5', 'Canopy_era_Impact'),
                       ('Edge-Forest5', 'Canopy_era_Edge')):
+        # 1.34.0 (card report-fading-qualified-draft): Newey-West p of each era step, the single
+        # free slope and its late step, and the steps year by year (no drift).
+        for _m, _x in era_extra.get(_cn, {}).items():
+            _sfx = "" if _m == 'fixed_s25' else f"_{_m}"
+            rpt.add(f"{_pfx}{_sfx}_early_step_p_hac", _x['p_hac_early'], unit="", well=_cn,
+                    note=f"Newey-West ({BACI_HAC_MAXLAGS_MONTHS} lags) p, early era step, drift mode {_m} (10a_13)")
+            rpt.add(f"{_pfx}{_sfx}_late_step_p_hac", _x['p_hac_late'], unit="", well=_cn,
+                    note=f"Newey-West ({BACI_HAC_MAXLAGS_MONTHS} lags) p, late era step, drift mode {_m} (10a_13)")
+            if _m == 'free_global':
+                rpt.add(f"{_pfx}_free_global_slope", _x['slope_mm_yr'], unit="mm/yr", well=_cn,
+                        note="the single free drift slope over the record in 10a_13 (= the easting x time term "
+                             "in a paired contrast)")
+        for _r in year_steps.get(_cn, []):
+            rpt.add(f"{_pfx.replace('_era_', '_year_')}_step_{_r['year']}", _r['step_mm'] / 1000.0, well=_cn,
+                    era=str(_r['year']),
+                    note=f"{_r['step_mm']:+.0f} mm against before felling, no drift term, {_r['n_months']} "
+                         f"months; Newey-West p {_r['p_hac']:.3f}")
+        # 1.35.0: the era steps under other climate terms (10a_19).
+        for _r in clim_rows:
+            if _r['contrast'] != _cn:
+                continue
+            _k = f"{_pfx.replace('_era_', '_clim_')}_{_r['spec']}_{_r['period']}"
+            if _r['period'] in ('early', 'late', 'post', 'post_winter'):
+                rpt.add(f"{_k}_step", _r['step_mm'] / 1000.0, well=_cn,
+                        note=f"{_r['climate_terms']}; {_r['step_mm']:+.0f} mm, Newey-West p {_r['p_hac']:.3f}, "
+                             f"{_r['n_months']} months (10a_19)")
+                rpt.add(f"{_k}_step_p_hac", _r['p_hac'], unit="", well=_cn,
+                        note=f"Newey-West p, {_r['period']} step, {_r['spec']} (10a_19)")
+                if _r['period'] == 'early' and np.isfinite(_r['aic']):
+                    rpt.add(f"{_pfx.replace('_era_', '_clim_')}_{_r['spec']}_aic", _r['aic'], unit="", well=_cn,
+                            note=f"AIC of the fit, {_r['climate_terms']} (10a_19)")
+            elif _r['period'].startswith('swing_sd_'):
+                rpt.add(_k, _r['step_mm'] / 1000.0, well=_cn, note=f"{_r['climate_terms']} (10a_19)")
+            else:
+                rpt.add(f"{_pfx.replace('_era_', '_clim_')}_separate_gap_{_r['period']}", _r['step_mm'] / 1000.0,
+                        well=_cn, era=_r['period'],
+                        note=f"{_r['climate_terms']}, {_r['n_months']} months (10a_19)")
         _e = era_lookup.get(_cn)
         if _e is None:
             continue

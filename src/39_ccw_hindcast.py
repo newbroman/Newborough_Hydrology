@@ -121,7 +121,7 @@ Outputs (outputs/39_ccw_hindcast/):
 
 from __future__ import annotations
 
-__version__ = "1.21.1"  # 2026-12-16 (Martin: "let's sort out the 117mm a year and the 110mm"): the modern windows' rainfall less PET is measured against the modern record's mean (RECORD_START_DISPLAY..REFERENCE_CUTOFF_DATE, Script 50b's baseline), not the fit window's; ccw_record_wb_rel_fit_mm -> ccw_record_wb_rel_modern_mm. Was "1.21.0"  # 2026-12-16 (Martin: "being as the modern record error is similar to what would be seen in 1989 to 1996 ... are we making too much of the difference there?"; then "make it a pipeline step"): modern_window_bias() scores the open-ground wells' Model B free run over windows of the CCW record's length across the modern record, with each window's rainfall less PET against the fit window's; report numbers ccw_modern_window_* and ccw_record_wb_rel_fit_mm. Additive. Was "1.20.0"  # 2026-12-16 (D-375; Martin on the review page, Figure 7: "make it clear to which group the wells above belong and order them by group"): Figure 39_04 orders its panels by land-cover group (GROUP_ORDER) and names the group in each panel title. Figure only; no number moves. Was "1.19.0"  # 2026-12-16 (D-375 amended; Martin: "yes, reword it in v1_82 and name nw9 separately"): report keys ccw_{1930,first}_{forest1989,canopygrown}_* (forest in 1989 and now: NW11, WMC3; open in 1989, under canopy now: NW9) and each forest well's own ccw_{1930,first}_well_<well>_{nse,bias_m}_{B,A37,AMHW,TLM}. Additive. Was "1.18.0"  # 2026-12-16 (D-375; Martin: "we should really be only counting non-forest influenced worlds for our comparison"; card paperM-1989-open-ground, option 1 "Open ground (6) as the headline; forest separate"): report keys ccw_{1930,first}_{open,forest}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_{open,forest}_n_wells. Additive: no existing key moves. Was "1.17.1"  # 2026-12-10 (the Paper M v1_71 ODT build, every number a field): report number ccw_dry_margin_m (CCW_DRY_MARGIN_M). Additive. Was "1.17.0"  # 2026-12-10 (D-373; Martin: "we need to make the coastal erosion check a proper test, but it's fine keeping it just as a simple sentence in the paper"): report numbers ccw_{1930,first}_coast_bias_{rho,p}_B (Spearman rho of the fitted-floor model's 1989-96 bias against dist_coast_m, exact permutation p) and ccw_coast_dist_{min,max}_m. Additive: no existing key moves. Was "1.16.1"  # 2026-12-09 (D-342, Martin: "Its the model A and b labels I thought we had dropped"): the fitting-window figure's panel titles and suptitle and the open-ground figure's title name the forms as D-342 does (FORM_NAME). Labels only. Was "1.16.0"  # 2026-12-09 (T-49, emit-first; Martin 2026-12-08 "starts T16 and T49"): ccw_datum_offset_n and ccw_datum_offset_max_abs_m, over the admitted wells of 39_01 (the Methods Supplement's "four of the admitted wells, at most 0.061 m"). Additive: no existing key or output moves. Was "1.15.0"  # 2026-12-09 (D-373, the approved Paper M mapping: "the dotted 2 m line is the pipe base and should say so"; the v1_71 draft's Figure 6): Figure 39_04 names the pipe base in its legend and marks each well that goes dry (dry_by_margin) in its panel title. Figure only; no number changes. Was "1.14.0"  # 2026-12-08 (D-373; Martin on cards question-2026-12-08-paperM-dry-wells, "1. Dry = any reading within 0.1 m of the pipe base (6 wells kept); report the flagged-only set too", and question-2026-12-08-paperM-tlm-hindcast, "2. Also add a 1989-96 run from the first reading, for all three models"): 39_10 gains a TLM row per well (Model B with beta_3 held at 0, tlm_fit; no 1930 run, the TLM has no equilibrium), every form run from the first reading not at the pipe base (nse_first_reading, bias_m_first_reading, n_read_first_reading), and the dry flags (min_reading_m, dry_by_margin at CCW_DRY_MARGIN_M = 0.10 m, dry_flagged); report keys ccw_{1930,first}_{all,notdry_margin,notdry_flag}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_*_n_wells. Additive: no existing column or key moves. Was "1.13.0"  # 2026-12-08 (D-373; Martin: "The legends on the graphs … mention model B. … Figure 5"): Figure 39_04 (Paper M Figure 5) and 39_09's bar legend name the models as Paper M does - "fitted-floor model" for Model B, "fixed-floor model at 3.7 m / at mean high water" for Model A (no longer "bound": in Paper M Model A is a compared model, D-373). Labels only; no number changes. Was "1.12.0"  # 2026-11-27 (D-349 (1)): every fit states its window - the fixed-floor fits and the "pre2018" /
+__version__ = "1.22.0"  # 2026-12-16 (Martin, card nw13-forest-edge-2026-12-16, option 1: "Nw 13 is close to the forest similar to NW9"): open ground excludes config.FOREST_EDGE_OPEN_WELLS (NW13, 57 m from the forest edge) everywhere Script 39 takes it (_open); the edge wells get their own D-375 subset (ccw_{1930,first}_forestedge_*) and figure group; new keys ccw_{1930,first}_forestdist_{nse,bias}_{rho,p}_B (skill against distance from the forest edge, Script 20 dist_forest_m), ccw_forestedge_dist_<well>_m, ccw_open_forestdist_min_m. The open_* keys MOVE (6 -> 5 wells). Was "1.21.1"  # 2026-12-16 (Martin: "let's sort out the 117mm a year and the 110mm"): the modern windows' rainfall less PET is measured against the modern record's mean (RECORD_START_DISPLAY..REFERENCE_CUTOFF_DATE, Script 50b's baseline), not the fit window's; ccw_record_wb_rel_fit_mm -> ccw_record_wb_rel_modern_mm. Was "1.21.0"  # 2026-12-16 (Martin: "being as the modern record error is similar to what would be seen in 1989 to 1996 ... are we making too much of the difference there?"; then "make it a pipeline step"): modern_window_bias() scores the open-ground wells' Model B free run over windows of the CCW record's length across the modern record, with each window's rainfall less PET against the fit window's; report numbers ccw_modern_window_* and ccw_record_wb_rel_fit_mm. Additive. Was "1.20.0"  # 2026-12-16 (D-375; Martin on the review page, Figure 7: "make it clear to which group the wells above belong and order them by group"): Figure 39_04 orders its panels by land-cover group (GROUP_ORDER) and names the group in each panel title. Figure only; no number moves. Was "1.19.0"  # 2026-12-16 (D-375 amended; Martin: "yes, reword it in v1_82 and name nw9 separately"): report keys ccw_{1930,first}_{forest1989,canopygrown}_* (forest in 1989 and now: NW11, WMC3; open in 1989, under canopy now: NW9) and each forest well's own ccw_{1930,first}_well_<well>_{nse,bias_m}_{B,A37,AMHW,TLM}. Additive. Was "1.18.0"  # 2026-12-16 (D-375; Martin: "we should really be only counting non-forest influenced worlds for our comparison"; card paperM-1989-open-ground, option 1 "Open ground (6) as the headline; forest separate"): report keys ccw_{1930,first}_{open,forest}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_{open,forest}_n_wells. Additive: no existing key moves. Was "1.17.1"  # 2026-12-10 (the Paper M v1_71 ODT build, every number a field): report number ccw_dry_margin_m (CCW_DRY_MARGIN_M). Additive. Was "1.17.0"  # 2026-12-10 (D-373; Martin: "we need to make the coastal erosion check a proper test, but it's fine keeping it just as a simple sentence in the paper"): report numbers ccw_{1930,first}_coast_bias_{rho,p}_B (Spearman rho of the fitted-floor model's 1989-96 bias against dist_coast_m, exact permutation p) and ccw_coast_dist_{min,max}_m. Additive: no existing key moves. Was "1.16.1"  # 2026-12-09 (D-342, Martin: "Its the model A and b labels I thought we had dropped"): the fitting-window figure's panel titles and suptitle and the open-ground figure's title name the forms as D-342 does (FORM_NAME). Labels only. Was "1.16.0"  # 2026-12-09 (T-49, emit-first; Martin 2026-12-08 "starts T16 and T49"): ccw_datum_offset_n and ccw_datum_offset_max_abs_m, over the admitted wells of 39_01 (the Methods Supplement's "four of the admitted wells, at most 0.061 m"). Additive: no existing key or output moves. Was "1.15.0"  # 2026-12-09 (D-373, the approved Paper M mapping: "the dotted 2 m line is the pipe base and should say so"; the v1_71 draft's Figure 6): Figure 39_04 names the pipe base in its legend and marks each well that goes dry (dry_by_margin) in its panel title. Figure only; no number changes. Was "1.14.0"  # 2026-12-08 (D-373; Martin on cards question-2026-12-08-paperM-dry-wells, "1. Dry = any reading within 0.1 m of the pipe base (6 wells kept); report the flagged-only set too", and question-2026-12-08-paperM-tlm-hindcast, "2. Also add a 1989-96 run from the first reading, for all three models"): 39_10 gains a TLM row per well (Model B with beta_3 held at 0, tlm_fit; no 1930 run, the TLM has no equilibrium), every form run from the first reading not at the pipe base (nse_first_reading, bias_m_first_reading, n_read_first_reading), and the dry flags (min_reading_m, dry_by_margin at CCW_DRY_MARGIN_M = 0.10 m, dry_flagged); report keys ccw_{1930,first}_{all,notdry_margin,notdry_flag}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_*_n_wells. Additive: no existing column or key moves. Was "1.13.0"  # 2026-12-08 (D-373; Martin: "The legends on the graphs … mention model B. … Figure 5"): Figure 39_04 (Paper M Figure 5) and 39_09's bar legend name the models as Paper M does - "fitted-floor model" for Model B, "fixed-floor model at 3.7 m / at mean high water" for Model A (no longer "bound": in Paper M Model A is a compared model, D-373). Labels only; no number changes. Was "1.12.0"  # 2026-11-27 (D-349 (1)): every fit states its window - the fixed-floor fits and the "pre2018" /
 #   "whole" window refits take start=config.RECORD_FIT_START (D-347 (6): the hindcasts run from the 2010 fits), so
 #   "pre2018" is 2010-17 and "whole" 2010-26, as they already were under model_utils 1.15.0's default; no number
 #   moves. The stale "every month available" comment, the docstring and the summary text's "fitted over 2005-2026"
@@ -262,7 +262,21 @@ from utils.report_numbers_utils import ReportNumbers
 SCRIPT_ID = "39"
 VERSION = __version__
 # 1.20.0: Figure 39_04's well groups, in panel order (D-375 amended)
-GROUP_ORDER = ("Open ground", "Forest in 1989 and now", "Open in 1989, under canopy now")
+GROUP_ORDER = ("Open ground", "Open ground beside the forest edge", "Forest in 1989 and now",
+               "Open in 1989, under canopy now")
+
+
+def _open(df: pd.DataFrame) -> pd.Series:
+    """1.22.0 (Martin 2026-12-16, card nw13-forest-edge-2026-12-16, option 1): open ground is in_forest False AND
+    not one of config.FOREST_EDGE_OPEN_WELLS -- the open wells beside the forest edge (NW13, 57 m), which hindcast
+    like the forest wells, are named separately as NW9 is. None in in_forest must not match."""
+    edge = df["well"].astype(str).str.lower().isin(config.FOREST_EDGE_OPEN_WELLS)
+    return (df["in_forest"] == False) & ~edge                       # noqa: E712
+
+
+def _edge(df: pd.DataFrame) -> pd.Series:
+    """The open wells beside the forest edge (config.FOREST_EDGE_OPEN_WELLS)."""
+    return (df["in_forest"] == False) & df["well"].astype(str).str.lower().isin(config.FOREST_EDGE_OPEN_WELLS)  # noqa: E712
 
 PIPE_BASE_M = config.CCW_PIPE_BASE_M
 BETA1_SCALINGS = config.CCW_BETA1_SCALINGS
@@ -327,12 +341,12 @@ def model_view(pw: pd.DataFrame, form: str) -> pd.DataFrame:
 
 def _model_keys(rn, pw, sfx: str, label: str) -> None:
     """The model-dependent statistics §4.14.1 and §5.7.8 quote, for one form (sfx "" = Model B)."""
-    op = pw[pw["in_forest"] == False]                       # noqa: E712
+    op = pw[_open(pw)]
     pf = pw[(pw["in_forest"] == True) & (pw["canopy_1989"] == "forest")   # noqa: E712
             & (pw["canopy_changed_since_1989"] == False)]                   # noqa: E712
     rest = pw.drop(pf.index)
     rn.add(f"n_wells_admitted{sfx}", len(pw), unit="wells", note=f"wells hindcast against the CCW record, {label}")
-    rn.add(f"n_open{sfx}", len(op), unit="wells", note=f"open ground (in_forest False), {label}")
+    rn.add(f"n_open{sfx}", len(op), unit="wells", note=f"open ground (in_forest False, not beside the forest edge), {label}")
     rn.add(f"pearson_r_median{sfx}", pw["pearson_r"].median(), unit="", note=f"observed vs predicted, all wells, {label}")
     rn.add(f"pearson_r_min{sfx}", pw["pearson_r"].min(), unit="", note=f"all wells, {label}")
     rn.add(f"pearson_r_max{sfx}", pw["pearson_r"].max(), unit="", note=f"all wells, {label}")
@@ -394,7 +408,7 @@ def write_report_numbers(pw, sr, cl, wells_clean, first_month, last_month, sens,
     rn.add("epoch_shift_min", pw["epoch_shift_m"].max(), note="smallest shift (1989-96 mean less modern mean)")
     rn.add("epoch_shift_max", pw["epoch_shift_m"].min(), note="largest shift")
     rn.add("epoch_shift_median", pw["epoch_shift_m"].median(), note="all wells")
-    op = pw[pw["in_forest"] == False]                       # noqa: E712  (observation-only keys below)
+    op = pw[_open(pw)]                                       # (observation-only keys below)
     rn.add("open_epoch_shift_median", op["epoch_shift_m"].median(), note="open ground")
     # 1.16.0 (T-49): the datum offsets the CCW code map supplies, over the admitted wells
     if "datum_offset_m" in pw:
@@ -439,19 +453,23 @@ def write_report_numbers(pw, sr, cl, wells_clean, first_month, last_month, sens,
         # medians on open ground (in_forest False, the split 39_01 and the open_* keys use) and under forest.
         _inf = {w: f for w, f in zip(pw["well"], pw["in_forest"])}
         _f = tf["well"].map(_inf)
-        subsets = subsets + (("open", _f.eq(False)), ("forest", _f.eq(True)))
+        _e = tf["well"].astype(str).str.lower().isin(config.FOREST_EDGE_OPEN_WELLS)
+        subsets = subsets + (("open", _f.eq(False) & ~_e), ("forest", _f.eq(True)),
+                             ("forestedge", _f.eq(False) & _e))
         # 1.19.0 (D-375 amended; Martin 2026-12-16, "yes, reword it in v1_82 and name nw9 separately"): the forest
         # wells by their canopy in 1989 - forest then (NW11, WMC3) and open then, under canopy now (NW9).
         _c89 = tf["well"].map({w: c for w, c in zip(pw["well"], pw["canopy_1989"])})
         subsets = subsets + (("forest1989", _f.eq(True) & _c89.eq("forest")),
                              ("canopygrown", _f.eq(True) & _c89.eq("open")))
-        what = {"open": "open-ground wells (in_forest False)", "forest": "wells under forest (in_forest True)",
+        what = {"open": "open-ground wells (in_forest False, not beside the forest edge)",
+                "forestedge": "open wells beside the forest edge (config.FOREST_EDGE_OPEN_WELLS)", "forest": "wells under forest (in_forest True)",
                 "forest1989": "wells under forest now and in 1989 (in_forest True, canopy_1989 forest)",
                 "canopygrown": "wells under forest now but open in 1989 (in_forest True, canopy_1989 open)",
                 "all": "all admitted wells",
                 "notdry_margin": f"wells with no reading within {CCW_DRY_MARGIN_M:g} m of the pipe base",
                 "notdry_flag": "wells the CCW record never flags dry"}
-        _dn = {k: ("D-375" if k in ("open", "forest", "forest1989", "canopygrown") else "D-373") for k, _ in subsets}
+        _dn = {k: ("D-375" if k in ("open", "forest", "forest1989", "canopygrown", "forestedge") else "D-373")
+               for k, _ in subsets}
         for sub, mask in subsets:
             for form in ("B", "A_3.7", "A_MHW", "TLM"):
                 g = tf[mask & (tf["form"] == form)]
@@ -471,7 +489,7 @@ def write_report_numbers(pw, sr, cl, wells_clean, first_month, last_month, sens,
             rn.add(f"ccw_{sub}_n_wells", int(tf[mask]["well"].nunique()), unit="wells",
                    note=f"{what[sub]} (1989-96 CCW record); {_dn[sub]}")
         # 1.19.0: each forest well's own scores, so a paper can name them (D-375 amended)
-        for w in sorted(tf.loc[_f.eq(True), "well"].unique()):
+        for w in sorted(tf.loc[_f.eq(True) | (_f.eq(False) & _e), "well"].unique()):   # 1.22.0: + the edge wells
             for form in ("B", "A_3.7", "A_MHW", "TLM"):
                 g = tf[(tf["well"] == w) & (tf["form"] == form)]
                 for col, run in (("nse", "1930"), ("bias_m", "1930"),
@@ -483,7 +501,7 @@ def write_report_numbers(pw, sr, cl, wells_clean, first_month, last_month, sens,
                     rn.add(f"ccw_{run}_well_{w}_{q}_{slug[form]}", float(x), unit=("" if q == "nse" else "m"),
                            note=f"{w}: {'NSE' if q == 'nse' else 'bias, predicted less observed,'} over 1989-96, "
                                 f"{lab[form]}, " + ("run from 1930" if run == "1930" else "run from the first reading")
-                                + "; a forest well named in Paper M; D-375")
+                                + "; a forest or forest-edge well named in Paper M; D-375")
         # 1.17.0 (D-373; Martin 2026-12-10, "we need to make the coastal erosion check a proper test"): if the
         # coast's retreat since 1989-96 had lowered the water table near the shore, a model fitted to the modern
         # record would hindcast the near-shore wells too low, so the fitted-floor model's 1989-96 bias would
@@ -514,6 +532,48 @@ def write_report_numbers(pw, sr, cl, wells_clean, first_month, last_month, sens,
             rn.add(f"ccw_{run}_coast_bias_p_B", pval, unit="",
                    note=f"exact two-sided permutation p for ccw_{run}_coast_bias_rho_B (every ordering of the "
                         f"{len(g)} wells); D-373")
+        # 1.22.0 (Martin 2026-12-16, card nw13-forest-edge-2026-12-16): does hindcast skill on open ground rise with
+        # distance from the forest? Spearman rho of each open well's fitted-floor NSE and bias against its distance
+        # from the forest edge (Script 20's dist_forest_m), the wells beside the edge included, exact permutation p.
+        _df = {}
+        if paths.OUT_20_DRAWDOWN_PERWELL.exists():
+            _dd = pd.read_csv(paths.OUT_20_DRAWDOWN_PERWELL)
+            _df = {normalize_well_name(n): float(d) for n, d in zip(_dd["well"], _dd["dist_forest_m"])}
+        else:
+            warn("20_drawdown_perwell.csv missing: forest-distance test skipped")
+        for col, q, run in (("nse", "nse", "1930"), ("bias_m", "bias", "1930"),
+                            ("nse_first_reading", "nse", "first"), ("bias_m_first_reading", "bias", "first")):
+            g = tf[(tf["form"] == "B") & tf["well"].map(lambda w: _inf.get(w) is not None and not pd.isna(_inf.get(w)) and not bool(_inf.get(w)))][["well", col]].copy()
+            g["d"] = g["well"].map(lambda w: _df.get(normalize_well_name(w), np.nan))
+            g[col] = pd.to_numeric(g[col], errors="coerce")
+            g = g.dropna()
+            rho, pval = np.nan, np.nan
+            if 3 <= len(g) <= 10:
+                from itertools import permutations
+                rx = stats.rankdata(g[col].to_numpy())
+                ry = stats.rankdata(g["d"].to_numpy())
+                rho = float(np.corrcoef(rx, ry)[0, 1])
+                perm = np.array(list(permutations(ry)))
+                pr = ((perm - perm.mean(1, keepdims=True)) @ (rx - rx.mean())
+                      / (np.sqrt(((perm - perm.mean(1, keepdims=True)) ** 2).sum(1)) * np.sqrt(((rx - rx.mean()) ** 2).sum())))
+                pval = float((np.abs(pr) >= abs(rho) - 1e-12).mean())
+            how = ("run from 1930 at its equilibrium" if run == "1930"
+                   else "run from the first reading not at the pipe base")
+            rn.add(f"ccw_{run}_forestdist_{q}_rho_B", rho, unit="",
+                   note=f"Spearman rho, fitted-floor model's 1989-96 {'NSE' if q == 'nse' else 'bias'} against distance "
+                        f"from the forest edge (20_drawdown_perwell dist_forest_m), wells not under forest (the edge "
+                        f"wells included), {how}, n = {len(g)}")
+            rn.add(f"ccw_{run}_forestdist_{q}_p_B", pval, unit="",
+                   note=f"exact two-sided permutation p for ccw_{run}_forestdist_{q}_rho_B ({len(g)} wells)")
+        for w in config.FOREST_EDGE_OPEN_WELLS:
+            if normalize_well_name(w) in _df:
+                rn.add(f"ccw_forestedge_dist_{w}_m", _df[normalize_well_name(w)], unit="m", well=w.upper(),
+                       note="distance from the forest edge of an open well named beside it (20_drawdown_perwell dist_forest_m)")
+        _do = [_df.get(normalize_well_name(w), np.nan) for w, f in _inf.items()
+               if f is not None and not pd.isna(f) and not bool(f) and str(w).lower() not in config.FOREST_EDGE_OPEN_WELLS and w in set(tf["well"])]
+        if _do and np.isfinite(np.nanmin(_do)):
+            rn.add("ccw_open_forestdist_min_m", float(np.nanmin(_do)), unit="m",
+                   note="nearest open-ground hindcast well (edge wells excluded) to the forest edge (dist_forest_m)")
         _gB = tf[tf["form"] == "B"]
         _dB = _gB["well"].map(lambda w: _dc.get(normalize_well_name(w), np.nan))
         rn.add("ccw_dry_margin_m", CCW_DRY_MARGIN_M, unit="m",
@@ -580,7 +640,7 @@ def write_report_numbers(pw, sr, cl, wells_clean, first_month, last_month, sens,
         tag = f"{sc:.2f}"
         for sfx, csfx, lab in (("", "_model_b", "Model B"), ("_model_a", "", f"Model A at {DATUM:g} m")):
             s_f = ssub[ssub[f"nse{csfx}"].notna()]
-            op_s = s_f[s_f["in_forest"] == False]                        # noqa: E712
+            op_s = s_f[_open(s_f)]
             cf_s = s_f[s_f["in_forest"] == True]                         # noqa: E712
             rn.add(f"open_nse_mean_beta1_scale_{tag}{sfx}", op_s[f"nse{csfx}"].mean(), unit="",
                    era=f"beta1 scale {tag}",
@@ -1056,7 +1116,7 @@ def modern_window_bias(pw: pd.DataFrame, cl: pd.DataFrame, wells_clean: pd.DataF
     carries its rainfall less PET against the modern record's mean (1.21.1), so the climate of the windows can be compared with
     1989-96's. Returns `extra` entries for write_report_numbers: per-window keys and the summary the prose quotes."""
     out = {}
-    op = pw[(pw["in_forest"] == False) & pw["model_b_defined"].astype(bool)]   # noqa: E712
+    op = pw[_open(pw) & pw["model_b_defined"].astype(bool)]
     if op.empty:
         return out
     n_months = (last_month.year - first_month.year) * 12 + last_month.month - first_month.month + 1
@@ -1695,7 +1755,8 @@ def main() -> int:
         sr_plot["month"] = pd.PeriodIndex(sr_plot["month"], freq="M").to_timestamp()
         _dry = (frozenset(tf.loc[tf["dry_by_margin"].astype(bool), "well"]) if isinstance(tf, pd.DataFrame)
                 and "dry_by_margin" in tf else frozenset())
-        _grp = {w: (GROUP_ORDER[0] if not bool(f) else GROUP_ORDER[1] if c == "forest" else GROUP_ORDER[2])
+        _grp = {w: ((GROUP_ORDER[1] if str(w).lower() in config.FOREST_EDGE_OPEN_WELLS else GROUP_ORDER[0])
+                    if not bool(f) else GROUP_ORDER[2] if c == "forest" else GROUP_ORDER[3])
                 for w, f, c in zip(pw["well"], pw["in_forest"], pw["canopy_1989"]) if f is not None and not pd.isna(f)}
         plot_hindcast(sr_plot, admitted, OUT_FIG, dry_wells=_dry, groups=_grp); saved(OUT_FIG.name)
         if not fw.empty:
@@ -1862,7 +1923,7 @@ def main() -> int:
                   "the site-wide beta_1 decline means 1989 values were plausibly "
                   "higher):"]
         for sc, g in sens.groupby("beta1_scale"):
-            og = g[g["in_forest"] == False]          # noqa: E712 — None must not match
+            og = g[_open(g)]
             cg = g[g["in_forest"] == True]           # noqa: E712
             ogb, cgb = og[og.nse_model_b.notna()], cg[cg.nse_model_b.notna()]
             lines.append(

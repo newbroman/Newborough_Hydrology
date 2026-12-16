@@ -1,0 +1,91 @@
+contrast,spec,climate_terms,period,step_mm,p_hac,aic,n_months
+WMC3-Forest5,cumulative_cwb_with_interaction,cumulative CWB + CWB x felling (the none mode),early,120.34387223287524,1.795781034734258e-05,-260.5760999231047,31
+WMC3-Forest5,cumulative_cwb_with_interaction,cumulative CWB + CWB x felling (the none mode),late,-36.47942203435954,0.3467681984579227,-260.5760999231047,62
+WMC3-Forest5,cumulative_cwb_with_interaction,cumulative CWB + CWB x felling (the none mode),post,16.466613284245472,0.6541181601330989,-221.6071604151581,93
+WMC3-Forest5,cumulative_cwb_with_interaction,cumulative CWB + CWB x felling (the none mode),post_winter,55.31700334952694,0.18048115916577656,-117.69734238895683,49
+WMC3-Forest5,cumulative_cwb,cumulative CWB,early,119.71736506218522,1.571750440703403e-05,-262.5468636385714,31
+WMC3-Forest5,cumulative_cwb,cumulative CWB,late,-37.20794609562817,0.32272589070855484,-262.5468636385714,62
+WMC3-Forest5,cumulative_cwb,cumulative CWB,post,15.051734747856463,0.6832586498600901,-223.51290018926784,93
+WMC3-Forest5,cumulative_cwb,cumulative CWB,post_winter,42.43091570979416,0.2848019803805686,-118.91320320171434,49
+WMC3-Forest5,ewma_12,"P-PET weighted means, half-lives 12 months",early,103.57191939055166,0.0011732223165304729,-249.28260966574715,31
+WMC3-Forest5,ewma_12,"P-PET weighted means, half-lives 12 months",late,-52.65099225858305,0.198033335708938,-249.28260966574715,62
+WMC3-Forest5,ewma_12,"P-PET weighted means, half-lives 12 months",post,-1.6384058378944344,0.9673935442676078,-213.4649706922255,93
+WMC3-Forest5,ewma_12,"P-PET weighted means, half-lives 12 months",post_winter,15.655396153062675,0.7385026676796689,-110.14382812058494,49
+WMC3-Forest5,ewma_24,"P-PET weighted means, half-lives 24 months",early,93.21619279349213,0.001092460353671838,-259.037445115128,31
+WMC3-Forest5,ewma_24,"P-PET weighted means, half-lives 24 months",late,-70.1356213728198,0.06438255875376914,-259.037445115128,62
+WMC3-Forest5,ewma_24,"P-PET weighted means, half-lives 24 months",post,-15.24222578772784,0.7053489502963428,-217.7936469045527,93
+WMC3-Forest5,ewma_24,"P-PET weighted means, half-lives 24 months",post_winter,-4.359438971669923,0.9233533008644331,-113.5297621588104,49
+WMC3-Forest5,ewma_3_12,"P-PET weighted means, half-lives 3, 12 months",early,5.166873079184087,0.7508840690616542,-377.1452543631974,31
+WMC3-Forest5,ewma_3_12,"P-PET weighted means, half-lives 3, 12 months",late,-129.4439303691804,1.2323438501048415e-05,-377.1452543631974,62
+WMC3-Forest5,ewma_3_12,"P-PET weighted means, half-lives 3, 12 months",post,-90.21169802208554,0.0042958236849247305,-321.0613652326658,93
+WMC3-Forest5,ewma_3_12,"P-PET weighted means, half-lives 3, 12 months",post_winter,-80.1071824652299,0.05094377491783374,-149.80046424910222,49
+WMC3-Forest5,ewma_6_24,"P-PET weighted means, half-lives 6, 24 months",early,5.012494175455453,0.8234878805853145,-335.54134920779984,31
+WMC3-Forest5,ewma_6_24,"P-PET weighted means, half-lives 6, 24 months",late,-189.7838857991507,3.973718639864872e-06,-335.54134920779984,62
+WMC3-Forest5,ewma_6_24,"P-PET weighted means, half-lives 6, 24 months",post,-104.94758244510379,0.04700708139395852,-252.9081821062249,93
+WMC3-Forest5,ewma_6_24,"P-PET weighted means, half-lives 6, 24 months",post_winter,-70.59387326011323,0.20850238250371433,-122.29400735706906,49
+WMC3-Forest5,ewma_3_6_12_24,"P-PET weighted means, half-lives 3, 6, 12, 24 months",early,14.67215638729964,0.6796995513557733,-373.8382800481289,31
+WMC3-Forest5,ewma_3_6_12_24,"P-PET weighted means, half-lives 3, 6, 12, 24 months",late,-135.8241580793786,0.0017904118807412974,-373.8382800481289,62
+WMC3-Forest5,ewma_3_6_12_24,"P-PET weighted means, half-lives 3, 6, 12, 24 months",post,-79.96918334030833,0.05529964886285511,-343.0172082424873,93
+WMC3-Forest5,ewma_3_6_12_24,"P-PET weighted means, half-lives 3, 6, 12, 24 months",post_winter,-60.937970199203285,0.16483561853361117,-157.25401284086053,49
+WMC3-Forest5,cumulative_cwb_ewma_12,cumulative CWB + 12-month weighted mean,early,156.26118400708467,7.891688804551698e-05,-271.01465985247944,31
+WMC3-Forest5,cumulative_cwb_ewma_12,cumulative CWB + 12-month weighted mean,late,-4.47415692424653,0.9137448227002125,-271.01465985247944,62
+WMC3-Forest5,cumulative_cwb_ewma_12,cumulative CWB + 12-month weighted mean,post,45.16931420768927,0.2491405100716333,-227.82421935401157,93
+WMC3-Forest5,cumulative_cwb_ewma_12,cumulative CWB + 12-month weighted mean,post_winter,62.73140162708472,0.06240045897730342,-118.98433418536325,49
+WMC3-Forest5,separate_pre_felling_models,target side: sd of the climate-driven level before felling,swing_sd_target,303.1773008731024,,,69
+WMC3-Forest5,separate_pre_felling_models,control side: sd of the climate-driven level before felling,swing_sd_control,357.34045204290413,,,69
+WMC3-Forest5,separate_pre_felling_models,"each side its own pre-felling model, weighted means 3, 6, 12, 24",early,-52.32283478377363,0.016667910193251853,,31
+WMC3-Forest5,separate_pre_felling_models,"each side its own pre-felling model, weighted means 3, 6, 12, 24",late,-99.85215763196896,0.014280809431457417,,62
+WMC3-Forest5,separate_pre_felling_models,residual gap against before felling (December of the felling year counted with the next),2018,-85.04288071187347,,,13
+WMC3-Forest5,separate_pre_felling_models,residual gap against before felling (December of the felling year counted with the next),2019,-50.5508329686673,,,6
+WMC3-Forest5,separate_pre_felling_models,residual gap against before felling (December of the felling year counted with the next),2020,-17.762119269218623,,,12
+WMC3-Forest5,separate_pre_felling_models,residual gap against before felling (December of the felling year counted with the next),2021,-200.79449894837927,,,12
+WMC3-Forest5,separate_pre_felling_models,residual gap against before felling (December of the felling year counted with the next),2022,-204.8130099850484,,,12
+WMC3-Forest5,separate_pre_felling_models,residual gap against before felling (December of the felling year counted with the next),2023,-74.73052764057778,,,12
+WMC3-Forest5,separate_pre_felling_models,residual gap against before felling (December of the felling year counted with the next),2024,-59.164824121987486,,,12
+WMC3-Forest5,separate_pre_felling_models,residual gap against before felling (December of the felling year counted with the next),2025,22.73986852922563,,,12
+WMC3-Forest5,separate_pre_felling_models,residual gap against before felling (December of the felling year counted with the next),2026,5.161066409566946,,,2
+Edge-Forest5,cumulative_cwb_with_interaction,cumulative CWB + CWB x felling (the none mode),early,38.436290401319695,0.04088635178290641,-357.4583712975393,32
+Edge-Forest5,cumulative_cwb_with_interaction,cumulative CWB + CWB x felling (the none mode),late,-73.31172623959358,0.012412103415699795,-357.4583712975393,55
+Edge-Forest5,cumulative_cwb_with_interaction,cumulative CWB + CWB x felling (the none mode),post,-30.646037441085607,0.23519076101602132,-319.5029159395149,87
+Edge-Forest5,cumulative_cwb_with_interaction,cumulative CWB + CWB x felling (the none mode),post_winter,-21.71689489355164,0.38874610448822244,-166.99658343208148,47
+Edge-Forest5,cumulative_cwb,cumulative CWB,early,37.06361866772938,0.04214654761373597,-359.0724173347643,32
+Edge-Forest5,cumulative_cwb,cumulative CWB,late,-75.40669531520199,0.010075403300533697,-359.0724173347643,55
+Edge-Forest5,cumulative_cwb,cumulative CWB,post,-33.86676401592843,0.2108448932631709,-320.57277205099945,87
+Edge-Forest5,cumulative_cwb,cumulative CWB,post_winter,-34.26608857921547,0.22046400844188574,-167.68170281630523,47
+Edge-Forest5,ewma_12,"P-PET weighted means, half-lives 12 months",early,12.313608232098742,0.5709841702497643,-340.80139205581474,32
+Edge-Forest5,ewma_12,"P-PET weighted means, half-lives 12 months",late,-98.40841574094047,0.0033395200563061363,-340.80139205581474,55
+Edge-Forest5,ewma_12,"P-PET weighted means, half-lives 12 months",post,-59.038432076934896,0.058046017732695306,-307.4069190103953,87
+Edge-Forest5,ewma_12,"P-PET weighted means, half-lives 12 months",post_winter,-64.72553795126807,0.0758985835890036,-158.60134336333297,47
+Edge-Forest5,ewma_24,"P-PET weighted means, half-lives 24 months",early,0.9337154628283442,0.960671931511104,-357.0482877292558,32
+Edge-Forest5,ewma_24,"P-PET weighted means, half-lives 24 months",late,-119.65488492633521,8.123963285631248e-05,-357.0482877292558,55
+Edge-Forest5,ewma_24,"P-PET weighted means, half-lives 24 months",post,-76.27640179731875,0.016116904861063895,-313.6030335960038,87
+Edge-Forest5,ewma_24,"P-PET weighted means, half-lives 24 months",post_winter,-86.43530294641037,0.01556737326395319,-161.7982651507389,47
+Edge-Forest5,ewma_3_12,"P-PET weighted means, half-lives 3, 12 months",early,-60.50893759907684,3.313904476260831e-05,-469.0222921896262,32
+Edge-Forest5,ewma_3_12,"P-PET weighted means, half-lives 3, 12 months",late,-159.83248423974823,2.0625719387111337e-09,-469.0222921896262,55
+Edge-Forest5,ewma_3_12,"P-PET weighted means, half-lives 3, 12 months",post,-127.22342855276885,3.2882625851772807e-06,-410.9202704745351,87
+Edge-Forest5,ewma_3_12,"P-PET weighted means, half-lives 3, 12 months",post_winter,-139.2379902372512,1.554844166583365e-05,-199.10842132738833,47
+Edge-Forest5,ewma_6_24,"P-PET weighted means, half-lives 6, 24 months",early,-52.41227655441273,0.00819368724150114,-408.32619340562235,32
+Edge-Forest5,ewma_6_24,"P-PET weighted means, half-lives 6, 24 months",late,-194.97523063503093,6.496545162418449e-09,-408.32619340562235,55
+Edge-Forest5,ewma_6_24,"P-PET weighted means, half-lives 6, 24 months",post,-127.34952543672951,0.002478406853729607,-333.1308977706643,87
+Edge-Forest5,ewma_6_24,"P-PET weighted means, half-lives 6, 24 months",post_winter,-120.88019557537552,0.009740140788735122,-164.8833322296481,47
+Edge-Forest5,ewma_3_6_12_24,"P-PET weighted means, half-lives 3, 6, 12, 24 months",early,-43.463492145573,0.1306882685791768,-468.670675658351,32
+Edge-Forest5,ewma_3_6_12_24,"P-PET weighted means, half-lives 3, 6, 12, 24 months",late,-149.6664291199586,2.274735719384741e-06,-468.670675658351,55
+Edge-Forest5,ewma_3_6_12_24,"P-PET weighted means, half-lives 3, 6, 12, 24 months",post,-110.76953261780383,0.0016076811214384287,-438.69835792834317,87
+Edge-Forest5,ewma_3_6_12_24,"P-PET weighted means, half-lives 3, 6, 12, 24 months",post_winter,-114.46600431897723,0.0003597286194919817,-215.5070698752279,47
+Edge-Forest5,cumulative_cwb_ewma_12,cumulative CWB + 12-month weighted mean,early,47.628216868145806,0.06307986587510002,-358.7112929422427,32
+Edge-Forest5,cumulative_cwb_ewma_12,cumulative CWB + 12-month weighted mean,late,-66.360498944315,0.03461961751001675,-358.7112929422427,55
+Edge-Forest5,cumulative_cwb_ewma_12,cumulative CWB + 12-month weighted mean,post,-27.969119641102075,0.3047034230819199,-319.0498646641918,87
+Edge-Forest5,cumulative_cwb_ewma_12,cumulative CWB + 12-month weighted mean,post_winter,-32.958613337828034,0.21020783259965015,-165.69830840046075,47
+Edge-Forest5,separate_pre_felling_models,target side: sd of the climate-driven level before felling,swing_sd_target,290.98370974004587,,,69
+Edge-Forest5,separate_pre_felling_models,control side: sd of the climate-driven level before felling,swing_sd_control,357.34045204290004,,,69
+Edge-Forest5,separate_pre_felling_models,"each side its own pre-felling model, weighted means 3, 6, 12, 24",early,-86.16952649863764,3.814016232760773e-11,,32
+Edge-Forest5,separate_pre_felling_models,"each side its own pre-felling model, weighted means 3, 6, 12, 24",late,-136.0982659420445,1.9248908119271875e-06,,55
+Edge-Forest5,separate_pre_felling_models,residual gap against before felling (December of the felling year counted with the next),2018,-97.53786141255195,,,13
+Edge-Forest5,separate_pre_felling_models,residual gap against before felling (December of the felling year counted with the next),2019,-75.16267346022835,,,7
+Edge-Forest5,separate_pre_felling_models,residual gap against before felling (December of the felling year counted with the next),2020,-80.2744946143026,,,12
+Edge-Forest5,separate_pre_felling_models,residual gap against before felling (December of the felling year counted with the next),2021,-216.8168680188956,,,12
+Edge-Forest5,separate_pre_felling_models,residual gap against before felling (December of the felling year counted with the next),2022,-193.35980738967257,,,9
+Edge-Forest5,separate_pre_felling_models,residual gap against before felling (December of the felling year counted with the next),2023,-116.62782481256951,,,12
+Edge-Forest5,separate_pre_felling_models,residual gap against before felling (December of the felling year counted with the next),2024,-103.97878840518021,,,8
+Edge-Forest5,separate_pre_felling_models,residual gap against before felling (December of the felling year counted with the next),2025,-62.06682310026983,,,12
+Edge-Forest5,separate_pre_felling_models,residual gap against before felling (December of the felling year counted with the next),2026,-83.5989309415656,,,2

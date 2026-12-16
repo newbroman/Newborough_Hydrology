@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_76.odt — do not edit. source-sha256=7fb0664b80ef23ba pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_77.odt — do not edit. source-sha256=c574d9d1c99d393c pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -18,7 +18,7 @@ Draft --- 2026
 -   The TLM cannot forecast. Run freely across the January 2018 split, its median Nash--Sutcliffe efficiency is −0.69 forward and −0.20 in reverse, and it is below zero at 41 of 66 wells.
 -   The fitted-floor model forecasts best. It scores 0.77 and 0.79 across the split, against the fixed-floor model's 0.60 and 0.69 with the floor at 3.7 m. From two years of record it scores 0.71, where the fixed-floor model falls to −0.12.
 -   At Ranwell's three headline sites, the fitted-floor model also reproduces the seasons of 1951--53 best (0.83, against 0.46).
--   On the drier decade of 1989--96, the fitted-floor model puts the water table 0.18 m too high at the median well. At the 6 wells that never reach the bottom of the dipwell it is 0.13 m too high, with NSE 0.40. The fixed-floor model is close on all 9 wells only because its errors cancel.
+-   On the drier decade of 1989--96, the fitted-floor model puts the water table 0.18 m too high at the median well. At the 6 wells that never reach the bottom of the dipwell it is 0.13 m too high, with NSE 0.40. Across all 9 wells the fixed-floor model's median error is small, but only because its errors at different wells cancel.
 -   The fitted-floor model serves new and broken records. One well's coefficients forecast its neighbour nearly as well as the neighbour's own (r² 0.82 against 0.83), and the nearest measured well fills a gap in a record (median miss 0.041 m).
 
 We recommend the fitted-floor model, and quote the fixed-floor model's larger summer fall beside its projections.
@@ -27,16 +27,16 @@ We recommend the fitted-floor model, and quote the fixed-floor model's larger su
 
 # []{#anchor}Highlights
 
--   On years it never saw, a monthly Pastas model forecasts at median NSE 0.77, against 0.60 for a fixed drainage floor
--   Without a drainage term the model drifts: median NSE −0.69 across the same split
--   Hindcast to 1989--96 it sets the water table 0.18 m high; a fixed floor's closer median comes from errors that cancel
--   Two years of dipwell record already give a forecast with median NSE 0.71
+-   Monthly dipwell readings and one weather station are enough to forecast a water table
+-   Choose a model by how it forecasts held-back years, not by how well it fits
+-   Fitting the drainage floor forecasts better than fixing it, or than no drainage
+-   Two years of record give a usable forecast; a neighbour's coefficients serve a new well
 
 # []{#anchor}1. Introduction
 
 Shallow groundwater governs the condition of dune slacks, fens, wet heaths and other groundwater-dependent wetlands. In most places, the record on which their management rests is a network of dipwells read by hand about once a month. What managers most want from that record is a forecast: how the water table will respond to the coming years, and to a changing climate. Recharge, drainage and evapotranspiration are rarely measured at such sites, so the forecast comes from a model fitted to the levels themselves. This paper keeps to the data a site manager can readily obtain: monthly dipwell readings, and the rainfall and temperature recorded at a single weather station.
 
-Head-only models of this kind are in common use. Transfer-function-noise models represent the level as the convolution of each driver with an impulse response, the simplest being the exponential response of a single linear reservoir (von Asmuth et al., 2002; Knotters and Bierkens, 2000). They are implemented in open software, notably Pastas (Collenteur et al., 2019) and HydroSight (Peterson and Western, 2014), and have been applied to shallow unconfined aquifers in a range of settings (Obergfell et al., 2019; Bakker and Schaars, 2019). State-space or difference-equation forms write the same reservoir directly as a monthly balance, in which the change in level is driven by rainfall, by evaporative demand and by a drainage loss proportional to the head above a base (Knotters and van Walsum, 1997; Peters et al., 2003). Three forms are in common use, and they differ in one thing: how the water table drains between rain events. The simplest has no drainage at all. Others drain to a floor chosen in advance, or to a floor fitted with the rest of the model, which is the exponential response of Pastas.
+Head-only models of this kind are in common use. Transfer-function-noise models represent the level as the convolution of each driver with an impulse response, the simplest being the exponential response of a single linear reservoir (von Asmuth et al., 2002; Knotters and Bierkens, 2000). They are implemented in open software, notably Pastas (Collenteur et al., 2019) and HydroSight (Peterson and Western, 2014), and have been applied to shallow unconfined aquifers in a range of settings (Obergfell et al., 2019; Bakker and Schaars, 2019). State-space or difference-equation forms write the same reservoir directly as a monthly balance, in which the change in level is driven by rainfall, by evaporative demand and by a drainage loss proportional to the head above a base (Knotters and van Walsum, 1997; Peters et al., 2003). Three forms are in common use, and they differ in one thing: how the water table drains between rain events. The simplest, the traditional linear model, has no drainage at all. The second drains to a floor set in advance, at a level the modeller chooses: a drain, the sea, or a fixed depth below ground. The third fits the floor along with the rest of the model; this is the exponential response of Pastas.
 
 Such models are usually judged by how well they fit the record. A forecast cannot be checked until the future arrives. What can be checked, before it does, is how the model behaves on months it has not seen: recent years held back from the fit, and records from a past climate that differs from the one the model was fitted on. The second test is the nearer stand-in for a changed future, and it is rarely available.
 
@@ -54,9 +54,11 @@ The wells have been grouped by the shape of their records in a companion paper (
 
 Figure 1. The reference wells by well group: the open dune, the coastal forest, the main forest and the two other forest wells. Also shown are the forest boundary and the block clear-felled in December 2017. Ringed: the 9 wells read in 1989--96 (Section 4.4). Triangles: Ranwell's three headline sites of 1951--53. Labelled: the wells named in the text. Hillshade of the site's elevation model; Ordnance Survey grid.
 
-The coefficients a study reports belong to the record they were fitted on, and in a network installed progressively the record is not one thing. Every fit is per well, either on the well's full record or on a common comparison window, the same 98 calendar months at every well, January 2018 to February 2026, so that wells are compared under the same climate. A month in which a well was found dry stays in the window as a level at or below the deepest the dipwell can read, not as a gap. The split-sample tests fit each well on one side of January 2018 and test it on the other. A register lists, for every analysis, the wells, the record fitted and the record evaluated, and is checked automatically against the fitting call in each script before results are published; every coefficient here carries its basis in its source file.
+The coefficients a study reports belong to the record they were fitted on, and in a network installed progressively the record is not one thing. Every fit is per well, either on the well's full record or on a common comparison window, the same 98 calendar months at every well, January 2018 to February 2026, so that wells are compared under the same climate. A month in which a well was found dry is not filled: it enters the fit only as the fact that the level was below the bottom of the dipwell that month. The split-sample tests fit each well on one side of January 2018 and test it on the other. A register lists, for every analysis, the wells, the record fitted and the record evaluated, and is checked automatically against the fitting call in each script before results are published; every coefficient here carries its basis in its source file.
 
 # []{#anchor}3. Three models and how they are tested
+
+The three models differ only in drainage. The TLM (Section 3.1) has none. The fitted-floor model (Section 3.2) drains to a floor it fits. The fixed-floor model (Section 3.3) drains to a floor set in advance, at 3.7 m below ground or at the sea's mean high water; these are the two grey lines in the figures.
 
 ## []{#anchor}3.1 The traditional linear model (TLM)
 
@@ -76,13 +78,13 @@ where θ is the step response, the amount of response that has built up by month
 
 h(t) − *d* = exp(−1/*a*)·(h(t−1) − *d*) + *A*·(1 − exp(−1/*a*))·R(t).
 
-The base level is fitted along with the response, so the model never needs to know where the water drains to. The drainage rate is set by the response time alone, and the gain *A* scales the response to rainfall and evaporation.
+The base level is fitted along with the response, so the model never needs to know where the water drains to. The drainage acts in both directions: above the base level it removes water, and below it the same term returns water, so the level is drawn towards the base from either side. The drainage rate is set by the response time alone, and the gain *A* scales the response to rainfall and evaporation.
 
 Written for one month at a time, the same model predicts the change in level. Rain adds water, evaporation removes it, and drainage removes it at a rate that grows with how high the water table stands. For month *t*,
 
 Δh(t) = α_B + β₁·P(t) − β₂·PET(t) − β₃·(z₀ + h(t−1)).
 
-Here P is the month's rainfall and PET its potential evapotranspiration, from Thornthwaite's method. The coefficients α_B, β₁, β₂ and β₃ are fitted to the record by least squares, and z₀ is a fixed reference level, 3.7 m beneath the ground surface. The term uses the level at the end of the previous month, h(t−1), so that the month's change is not regressed on its own end-point. This is the exponential-response model above, with
+Here P is the month's rainfall and PET its potential evapotranspiration, from Thornthwaite's method. The coefficients α_B, β₁, β₂ and β₃ are fitted to the record by least squares. z₀ is a reference depth below the ground surface; its value does not matter here, because the intercept α_B absorbs it (below), and the fit is the same whatever z₀ is. Only the fixed-floor model (Section 3.3) sets the floor in advance. The term uses the level at the end of the previous month, h(t−1), so that the month's change is not regressed on its own end-point. This is the exponential-response model above, with
 
 β₃ = 1 − exp(−1/*a*), β₁ = *A*·(1 − exp(−1/*a*)), β₂ = −*f*·*A*·(1 − exp(−1/*a*)), *d* = −z_B.
 
@@ -94,7 +96,7 @@ Figure 2. Per-well coefficients of Pastas's exponential-response model against t
 
 ## []{#anchor}3.3 The fixed-floor model: drainage to a fixed floor
 
-The obvious physical alternative fixes the floor in advance, so that drainage runs to a real level and β₃ cannot come out negative. The fixed-floor model is the fitted-floor model without an intercept, with z₀ set beforehand. Two floors are tested:
+The obvious physical alternative fixes the floor in advance, so that drainage runs to a real level and β₃ cannot come out negative. The fixed-floor model is the fitted-floor model without an intercept, with z₀ set beforehand. It is not Pastas's model, which fits its base level; with the floor set in advance it is fitted here in the monthly form only, by least squares. Two floors are tested:
 
 -   At 3.7 m below ground at every well. This is a uniform base set deliberately below the range the water table moves through, so the water table always stands above it and drainage only ever runs outward. It is not the depth that fits best; refitted at every depth from 0.5 to 8.0 m, the best-fitting floor matches the fitted-floor model's own zero-drainage level.
 -   At each well's depth to the sea at mean high water (1.88 m above Ordnance Datum). The sea is the one physical outlet that can be named. A well's depth to it is its ground level, from the 2 m LiDAR terrain model, less 1.88 m, and it ranges from 1.7 to 12.5 m below ground.

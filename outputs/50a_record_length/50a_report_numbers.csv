@@ -263,6 +263,13 @@ reclen_nse_rev_T_median_L48_C5,,,-1.2584006486439936,,"median free-run NSE, the 
 reclen_nse_rev_T_median_L60_C5,,,-1.7280475805401458,,"median free-run NSE, the TLM, fitted on 60 months from 2018-01-01; n = 5 wells (C5)"
 reclen_nse_rev_T_median_L80_C5,,,0.009727892541057104,,"median free-run NSE, the TLM, fitted on 80 months from 2018-01-01; n = 5 wells (C5)"
 reclen_nse_rev_T_median_Lfull_C5,,,0.03673581455401698,,"median free-run NSE, the TLM, fitted on full months from 2018-01-01; n = 5 wells (C5)"
+reclen_nse_adequate,,,0.5,,median forward NSE taken as a usable forecast in reclen_first_len_nse_fwd_adequate_*
+reclen_first_len_nse_fwd_adequate_A_all,,,80.0,months,"shortest fitted length whose median forward NSE reaches 0.5, form A"
+reclen_nse_fwd_A_median_max_all,,,0.5982419687737515,,"largest median forward NSE over every length tested, the whole pre-split record included; form A"
+reclen_first_len_nse_fwd_adequate_B_all,,,24.0,months,"shortest fitted length whose median forward NSE reaches 0.5, form B"
+reclen_nse_fwd_B_median_max_all,,,0.7795597124153215,,"largest median forward NSE over every length tested, the whole pre-split record included; form B"
+reclen_nse_fwd_M_median_max_all,,,0.44868021676985037,,"largest median forward NSE over every length tested, the whole pre-split record included; form M"
+reclen_nse_fwd_T_median_max_all,,,-0.5898308065002881,,"largest median forward NSE over every length tested, the whole pre-split record included; form T"
 reclen_beta3_reldev_A_median_L24_all,,,0.18035887654493732,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 24; n = 65 wells (all)"
 reclen_identified_share_A_median_L24_all,,,0.875,fraction,median over wells of the share of placements of 24 months on which Model A's beta_3 is identified; n = 66 wells (all)
 reclen_beta3_reldev_A_median_L36_all,,,0.13633690166582224,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 36; n = 65 wells (all)"

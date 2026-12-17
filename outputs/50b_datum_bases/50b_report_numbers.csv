@@ -90,6 +90,13 @@ split_offset_n_wells_main_forest_forest_ctrl,,,5.0,wells,
 split_offset_n_wells_main_forest_rev_high_all_forms,,,8.0,wells,"of 9 main-forest wells, run back too high under all three forms"
 split_offset_n_wells_main_forest_fwd_low_all_forms,,,9.0,wells,"of 9 main-forest wells, run forward too low under all three forms"
 split_offset_n_wells_main_forest,,,9.0,wells,
+split_nse_median_fwd_A_main_forest_exmsl5,,,0.2108412432964223,,"median split NSE over the 7 main-forest wells other than CEH13 and CEH14, fwd, form A, Jan-2018 split (50_48)"
+split_nse_median_rev_A_main_forest_exmsl5,,,0.23374442963726905,,"median split NSE over the 7 main-forest wells other than CEH13 and CEH14, rev, form A, Jan-2018 split (50_48)"
+split_nse_median_fwd_B_main_forest_exmsl5,,,0.21528881699459013,,"median split NSE over the 7 main-forest wells other than CEH13 and CEH14, fwd, form B, Jan-2018 split (50_48)"
+split_nse_median_rev_B_main_forest_exmsl5,,,0.22675138989318866,,"median split NSE over the 7 main-forest wells other than CEH13 and CEH14, rev, form B, Jan-2018 split (50_48)"
+split_nse_median_fwd_M_main_forest_exmsl5,,,-0.525071422582075,,"median split NSE over the 7 main-forest wells other than CEH13 and CEH14, fwd, form M, Jan-2018 split (50_48)"
+split_nse_median_rev_M_main_forest_exmsl5,,,0.11386848916251613,,"median split NSE over the 7 main-forest wells other than CEH13 and CEH14, rev, form M, Jan-2018 split (50_48)"
+split_n_wells_main_forest_exmsl5,,,7.0,wells,
 split_offset_m_rev_B_main_forest_year_first,,,0.12457175887099246,m,"2010: median over main-forest wells of the year's mean reverse error, fitted floor"
 split_offset_rev_year_first,,,2010.0,year,
 split_offset_m_rev_B_main_forest_year_last,,,0.6723227806568355,m,"2017: median over main-forest wells of the year's mean reverse error, fitted floor"

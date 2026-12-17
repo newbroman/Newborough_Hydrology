@@ -570,6 +570,14 @@ section "── model form (does every split and timescale say Model A or Model 
 python3 tools/form_label_lint.py 2>&1 || rc=1
 
 echo
+section "── model equations (is Paper M 3.2's model the one the code fits?) ──"
+# 2026-12-17 (Martin: "How do I verify the content?" of Paper M 3.2; "save the check script"): the betas give
+# Script 48's gain, evaporation factor and response time; the exponential-response step and the monthly equation
+# run identically on the RAF Valley weather at every well; z0 drops out. Selftest plants a 0.01 m fault.
+selftest_gate tools/ssm_equivalence_check.py
+python3 tools/ssm_equivalence_check.py || rc=1
+
+echo
 section "── month bucketing (one implementation of Script 01's day<=15 rule?) ──"
 # T-32. The rule had five correct implementations and three written as
 # `d - pd.offsets.MonthBegin(1)`, which is a NO-OP for days 2-15: the day<=15

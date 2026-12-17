@@ -5,5 +5,5 @@ record. Journal of Hydrology: Regional Studies.
 Scraping raised the mean water table 0.12–0.16 m at the scraped slack.
 Its summer-minimum gain, 0.14 m, is suggestive: two summers before the scrape.
 Scraping works like coastal erosion; its off-site drawdown is modelled, not seen.
-The 4.2 ha clearfell is an inconclusive trial: +0.016 to +0.108 m by drift model.
+The 4.2 ha clearfell is inconclusive: −0.090 to +0.108 m by drift and climate model.
 Both interventions are second-order against site-wide and coastal decline.

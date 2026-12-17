@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_90.odt — do not edit. source-sha256=3a45cc25d7de53a3 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_91.odt — do not edit. source-sha256=465b55f8a82c68eb pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -244,7 +244,7 @@ The split test's largest disagreement is in the main forest. Run back over 2010-
 
 ## []{#anchor}5.3 Using the chosen model
 
-There are two choices in using the fitted-floor model: whose coefficients, a well's own or its nearest neighbour's, and how much record, the full record or only a few years (Figure 10). On the coming years each serves: a well's own coefficients give 0.77 on the full record and 0.71 on 24 months, and a neighbour's forecast the open dune nearly as well as the well's own (r² 0.82 against 0.83). This is the result a manager with a new dipwell can use. On another climate's seasons a well's own coefficients serve (0.83). Over a lasting drier shift, on open ground, a well's own coefficients put the 1989--96 water table 0.12 m too high on the full record, and between 0.08 m too low and 0.21 m too high when fitted on shorter records; 15 of those 15 lie within the model's ordinary error over a span that long (Section 5.2). A shorter record adds little, and part of the error may be the warren's own change since.
+There are two choices in using the fitted-floor model: whose coefficients, a well's own or its nearest neighbour's, and how much record, the full record or only a few years (Figure 10). On the coming years each serves: a well's own coefficients give 0.77 on the full record and 0.71 on 24 months, and a neighbour's forecast the open dune nearly as well as the well's own (r² 0.82 against 0.83). This is the result a manager with a new dipwell can use. On another climate's seasons a well's own coefficients serve (0.83). Over a lasting drier shift, on open ground, a well's own coefficients put the 1989--96 water table 0.12 m too high on the full record, and between 0.08 m too low and 0.21 m too high when fitted on shorter records; all 15 lie within the model's ordinary error over a span that long (Section 5.2). A shorter record adds little, and part of the error may be the warren's own change since.
 
 ![](Pictures/NRG_v1_71_50_55_decision_tree_wells.png){width="468.00pt" height="424.13pt"}
 

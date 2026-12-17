@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_2/Hollingham_2026_Paper2_amended_v72.odt — do not edit. source-sha256=f943d857b0eacfac pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_2/Hollingham_2026_Paper2_amended_v73.odt — do not edit. source-sha256=bc015b822d6e46c7 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Hydrological response of a coastal dune aquifer to plantation clearfell and dune scraping: a BACI analysis of a 21-year manual record
@@ -13,14 +13,14 @@ M. Hollingham
 
 **Study focus:** Two restoration interventions are evaluated in a Before--After--Control--Impact design: a 2015 dune scraping at one slack and an experimental \~4.2 ha clearfell in December 2017. An ANCOVA with a cumulative-water-balance covariate, a distance-weighted scraping term and a coastal-drift control is run against five control tiers, including unfelled forest. Effects on the mean water table and on summer minimum depth, which governs slack viability, are set against the site's background drivers on a common site-integrated footing.
 
-**New hydrological insights for the region:** Scraping raised the mean water table at the scraped slack by 0.12 to 0.16 m against its control, on comparisons started after a mid-2012 step the two wells share. The summer-minimum gain, 0.14 m, is suggestive: it rests on two summers before the scrape (p = 0.03). Scraping works through the same mechanism as coastal erosion: its predicted drawdown on the surroundings is modelled, not resolved in the record, and its chase-inland cascade risk makes siting decisive. The 4.2 ha clearfell was a trial the record cannot decide. The annual step at the one felled well lies between +0.016 and +0.108 m depending on how the drift before felling is modelled, and summer minima changed at no tier. The paper sets out what a designed trial would need. Both interventions are second-order against the site's background drivers: a coastal term, the largest integrated over the site but modelled and not separable from the scrapes after 2011, and an unexplained site-wide decline about 41% of it.
+**New hydrological insights for the region:** Scraping raised the mean water table at the scraped slack by 0.12 to 0.16 m against its control, on comparisons started after a mid-2012 step the two wells share. The summer-minimum gain, 0.14 m, is suggestive: it rests on two summers before the scrape (p = 0.03). Scraping works through the same mechanism as coastal erosion: its predicted drawdown on the surroundings is modelled, not resolved in the record, and its chase-inland cascade risk makes siting decisive. The 4.2 ha clearfell was a trial the record cannot decide. The annual step at the one felled well lies between −0.090 and +0.108 m depending on how the drift before felling and the climate are modelled, and summer minima changed at no tier. The paper sets out what a designed trial would need. Both interventions are second-order against the site's background drivers: a coastal term, the largest integrated over the site but modelled and not separable from the scrapes after 2011, and an unexplained site-wide decline about 41% of it.
 
 **Highlights**
 
 -   Scraping raised the mean water table 0.12--0.16 m at the scraped slack.
 -   Its summer-minimum gain, 0.14 m, is suggestive: two summers before the scrape.
 -   Scraping works like coastal erosion; its off-site drawdown is modelled, not seen.
--   The 4.2 ha clearfell is an inconclusive trial: +0.016 to +0.108 m by drift model.
+-   The 4.2 ha clearfell is inconclusive: −0.090 to +0.108 m by drift and climate model.
 -   Both interventions are second-order against coastal and site-wide decline.
 
 **Keywords:** dune slack; groundwater; clearfell; BACI; restoration; coastal dune hydrology

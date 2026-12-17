@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_91.odt — do not edit. source-sha256=465b55f8a82c68eb pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_93.odt — do not edit. source-sha256=278ec9e67cb0af4e pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -254,20 +254,20 @@ Take the UKCP18 high-emissions scenario (RCP8.5; Met Office, 2018), applied as s
 
 Free-base transfer-function models, of which Pastas is the reference implementation, are the right form for forecasting within the recorded climate, and the comparison here supports that use. What transfer-function practice does not usually do is test a forecast against a different climate. At this site that test finds the model's main limitation, and it needed records older than the network. The two practices are complementary: the fit says what the record supports, and the old records say how far it carries.
 
-**Table 3.** The three models' coefficients at Newborough, by well set (Section 2), each fitted per well on the comparison window. Each value is the median over the set's wells. β₁ and β₂ are dimensionless; β₃ is per month; α₀ is the TLM's constant monthly change in level, in mm. The fixed floor is at 3.7 m. Without a drainage term the TLM's constant must offset the mean of its rainfall and evaporation terms, so its α₀ is large and negative, and its β₁ and β₂ take different values from the drainage models'. L_B, record for a stable β₃: median, over the wells that reach it within the lengths tested, of the shortest record on which the median departure from the full-record β₃ is within 20 % (Section 4.3).
+**Table 3.** The three models' coefficients at Newborough, by well set (Section 2), each fitted per well on the comparison window. Each value is the median over the set's wells, except under the main forest, where it is the range over the wells and the fitted floor's β₃ and L_B are not quoted (Section 5.2). β₁ and β₂ are dimensionless; β₃ is per month; α₀ is the TLM's constant monthly change in level, in mm. The fixed floor is at 3.7 m. Without a drainage term the TLM's constant must offset the mean of its rainfall and evaporation terms, so its α₀ is large and negative, and its β₁ and β₂ take different values from the drainage models'. L_B, record for a stable β₃: median, over the wells that reach it within the lengths tested, of the shortest record on which the median departure from the full-record β₃ is within 20 % (Section 4.3).
 
-  ---------------------------- ------- ------- ------- -------
-  Fitted floor: β₁             3.594   2.031   2.292   3.365
-  Fitted floor: β₂             2.358   1.382   2.574   2.302
-  Fitted floor: β₃             0.155   0.100   0.023   0.136
-  Fitted floor: L_B (months)   60      60      144     60
-  Fixed floor: β₁              4.262   2.209   2.306   3.924
-  Fixed floor: β₂              1.509   1.155   2.560   1.567
-  Fixed floor: β₃              0.071   0.045   0.019   0.065
-  TLM: β₁                      4.421   2.265   2.343   3.900
-  TLM: β₂                      1.075   1.030   2.409   1.226
-  TLM: α₀ (mm)                 −250    −122    −45     −229
-  ---------------------------- ------- ------- ------- -------
+  ---------------------------- ------- ------- ----------------- -------
+  Fitted floor: β₁             3.594   2.031   1.661 to 3.581    3.365
+  Fitted floor: β₂             2.358   1.382   2.099 to 4.210    2.302
+  Fitted floor: β₃             0.155   0.100   ---               0.136
+  Fitted floor: L_B (months)   60      60      ---               60
+  Fixed floor: β₁              4.262   2.209   2.103 to 3.448    3.924
+  Fixed floor: β₂              1.509   1.155   2.076 to 3.882    1.567
+  Fixed floor: β₃              0.071   0.045   −0.024 to 0.039   0.065
+  TLM: β₁                      4.421   2.265   1.834 to 3.761    3.900
+  TLM: β₂                      1.075   1.030   1.961 to 4.183    1.226
+  TLM: α₀ (mm)                 −250    −122    −146 to 107       −229
+  ---------------------------- ------- ------- ----------------- -------
 
 ## []{#anchor}5.4 Open questions
 

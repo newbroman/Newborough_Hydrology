@@ -143,7 +143,7 @@
    }
   },
   "09a_paired_baci.py": {
-   "recorded": "2026-12-16T21:48:26Z",
+   "recorded": "2026-12-17T21:52:11Z",
    "sig": "aa293704e05bd7e2",
    "utils": {
     "utils/config.py": "2168b961579f0f9d",
@@ -156,8 +156,8 @@
    }
   },
   "09b_scraping_propagation.py": {
-   "recorded": "2026-12-16T21:48:26Z",
-   "sig": "f70764ba24326e05",
+   "recorded": "2026-12-17T21:52:11Z",
+   "sig": "24fb6565e490c302",
    "utils": {
     "utils/clearfell_common.py": "5010c8e6d36a6f5c",
     "utils/cluster_series.py": "62753e5ed90ccd73",
@@ -172,7 +172,7 @@
    }
   },
   "09c_summer_minima.py": {
-   "recorded": "2026-12-16T21:48:26Z",
+   "recorded": "2026-12-17T21:52:11Z",
    "sig": "ebe857895e2c65bc",
    "utils": {
     "utils/clearfell_common.py": "708747a3e869128e",
@@ -184,7 +184,7 @@
    }
   },
   "09d_scenario_comparison.py": {
-   "recorded": "2026-12-16T21:48:26Z",
+   "recorded": "2026-12-17T21:52:11Z",
    "sig": "b647bad5b86d0ca7",
    "utils": {
     "utils/clearfell_common.py": "695b4f938ccfda52",
@@ -200,7 +200,7 @@
    }
   },
   "09e_robustness.py": {
-   "recorded": "2026-12-16T21:48:26Z",
+   "recorded": "2026-12-17T21:52:11Z",
    "sig": "d71aa3dce33a6404",
    "utils": {
     "utils/config.py": "91c38e0ea4352db8",
@@ -1103,8 +1103,8 @@
    }
   },
   "50e_drier_epochs.py": {
-   "recorded": "2026-12-16T02:46:12Z",
-   "sig": "68cec326905ab37b",
+   "recorded": "2026-12-17T21:52:51Z",
+   "sig": "2d0c422ed2dfe55d",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -1150,7 +1150,7 @@
    }
   },
   "54_dry_year_hysteresis.py": {
-   "recorded": "2026-12-16T02:47:07Z",
+   "recorded": "2026-12-17T21:52:56Z",
    "sig": "6462419d07a4575b",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -1193,7 +1193,7 @@
    }
   },
   "run_09_scraping.py": {
-   "recorded": "2026-12-16T21:48:26Z",
+   "recorded": "2026-12-17T21:52:11Z",
    "sig": "6f348ee1900c82fc",
    "utils": {
     "utils/console_utils.py": "2cc1cbf79808083c"

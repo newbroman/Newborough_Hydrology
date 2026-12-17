@@ -145,6 +145,12 @@ e16_r2_median_at_best,,,0.7513877353661579,,"median R2, comparison window, best 
 e16_r2_median_at_depth,,,0.7545397138149034,,"median R2, comparison window, depth datum (E16)"
 e16_ranwell_n,,,3.0,count,Ranwell headline pairings scored (E16)
 e16_identity_ccw_max_abs_dnse,,,5.551115123125783e-17,,"max |NSE difference|, E16 depth rows against E5 (50_06) at the project datum; expected 0"
+ground_src_n_wells,,,66.0,wells,wells of E16's depth-datum fits (the reference wells)
+ground_src_n_dgps,,,59.0,wells,"of those wells, ground elevation from the DGPS survey (01_locations ground_source)"
+ground_src_n_lidar,,,7.0,wells,"of those wells, ground elevation from the LiDAR terrain model (01_locations ground_source)"
+floor_shift_step_m,,,0.25,m,E16 grid step across mean high water (1.88 m AOD): 1.75 to 2 m AOD
+floor_shift_split_nse_change,,,0.011908683865928416,,|change| in the fixed floor's median split NSE over that step (50_42 split_nse_median)
+floor_shift_efold_change_months,,,1.080918556442711,months,|change| in the fixed floor's median response time over that step (50_42 efold_median_months)
 e17_verdict,,,-1.0,code,"a drainage base per cluster, candidate S: not supported (1 supported, 0 not resolved, -1 not supported, -2 not run); rule fixed before the run (D-287)"
 e17_base_S_C1_m_aod,,,8.0,m AOD,"C1 drainage base under candidate S (E17, chosen from the modern record only)"
 e17_base_R_C1_m_aod,,,9.023,m AOD,"C1 drainage base under candidate R (E17, chosen from the modern record only)"

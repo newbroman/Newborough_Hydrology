@@ -984,8 +984,8 @@
    }
   },
   "48_pastas_crosscheck.py": {
-   "recorded": "2026-12-16T11:08:52Z",
-   "sig": "c71a7cff29a83513",
+   "recorded": "2026-12-17T09:54:40Z",
+   "sig": "9bd4580d15e8dcf6",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "3bbf1882c8862c47",
@@ -1063,7 +1063,7 @@
    }
   },
   "50c_transfer.py": {
-   "recorded": "2026-12-16T21:33:17Z",
+   "recorded": "2026-12-17T09:55:05Z",
    "sig": "f809ecff2ff9c171",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",

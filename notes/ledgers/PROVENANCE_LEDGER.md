@@ -5,7 +5,7 @@
 
 *Derived live from the ODT captions, `tools/table_configs.py`, `tools/figure_map.csv` and the papers' own exhibit manifests. Keyed by OUTPUT FILE, so the question it answers is: this script's output changed — which exhibits, in which documents, have to be re-checked?*
 
-**169 exhibit(s)** across the corpus, drawing on **181 output file(s)**.
+**171 exhibit(s)** across the corpus, drawing on **186 output file(s)**.
 
 | Output file | Document | Exhibit | Caption |
 |---|---|---|---|
@@ -183,9 +183,9 @@
 | `26_index_precision_by_cluster.csv` | report9.odt | Table 1.42 | Precision of the two wetness indices by group, reference network: the median int |
 | `26_msl_5yr_map.png` | report9.odt | Figure 46 | Figure 1.42: Spatial pattern of the latest available 5-year mean spring water le |
 | `26d_fall_2005_09_by_year.csv` | Paper 1 | Figure 18 | The fall year by year, each well against its 2006–2009 mean |
-| `26d_fall_2005_09_climate.csv` | Paper 1 | Figure 21 | The drop (spring 2012, dry wells by their bound), what remains, the excess over  |
+| `26d_fall_2005_09_climate.csv` | Paper 1 | Figure 23 | The drop (spring 2012, dry wells by their bound), what remains, the excess over  |
 | `26d_fall_2005_09_map.png` | Paper 1 | Figure 17 | Change in the mean spring level, 2010–2025 against 2006–2009 |
-| `26d_fall_2005_09_panels.png` | Paper 1 | Figure 21 | The drop (spring 2012, dry wells by their bound), what remains, the excess over  |
+| `26d_fall_2005_09_panels.png` | Paper 1 | Figure 23 | The drop (spring 2012, dry wells by their bound), what remains, the excess over  |
 | `26d_fall_2005_09_per_well.csv` | Paper 1 | Figure 17 | Change in the mean spring level, 2010–2025 against 2006–2009 |
 | `26d_fall_2005_09_timeline.png` | Paper 1 | Figure 18 | The fall year by year, each well against its 2006–2009 mean |
 | `26d_fall_2009_step_map.png` | Paper 1 | Figure 20 | The month of a single fitted break, 2008–2010 |
@@ -211,6 +211,11 @@
 | `45_03_switching_levels_map.png` | report9.odt | Figure 51 | Figure 1.48: Per-cell switching levels of the Newborough Warren slack floor from |
 | `51_04_gapfill_scores.csv` | report9.odt | Table 1.15 | Median error (m) in the held-out spring level by donor rule (Script 51), twin we |
 | `51_07_cluster_gap_fill.png` | report9.odt | Figure 16 | Figure 0: Filling gaps from cluster-mates. (a) The error in the held-out spring |
+| `55_02_drainage_law.png` | Paper 1 | Figure 21 | The residual drainage law: k above the threshold against h₀, and the share of we |
+| `55_02_drainage_law_per_well.csv` | Paper 1 | Figure 21 | The residual drainage law: k above the threshold against h₀, and the share of we |
+| `55_03_drainage_law_by_cluster.csv` | Paper 1 | Figure 21 | The residual drainage law: k above the threshold against h₀, and the share of we |
+| `55_05_et_vs_pet.png` | Paper 1 | Figure 22 | Evapotranspiration from the winter drainage law as a fraction of PET, summer aga |
+| `55_05_winter_law_et.csv` | Paper 1 | Figure 22 | Evapotranspiration from the winter drainage law as a fraction of PET, summer aga |
 | `fig_clearfell_baci_cusum.jpg` | Paper 2 | Figure 3 | Forest-control BACI + CUSUM (Impact) |
 | `fig_coeff_decomposition.jpg` | Paper 2 | Figure 5 | Before/after SSM coefficient dumbbells by tier; β₁/β₂ %-shift summary |
 | `fig_forest_drawdown_reach.jpg` | Paper 2 | Figure 7 | Plantation drawdown reach (SW propagation) |
@@ -222,7 +227,7 @@
 | `fig_scraping_summer_minima.jpg` | Paper 2 | Figure 2 | CEH36 vs CEH4 paired summer minima |
 | `fig_summer_minima_violin.jpg` | Paper 2 | Figure 4 | Summer-minimum distributions by tier |
 
-## Outputs no exhibit renders (653)
+## Outputs no exhibit renders (648)
 
 *Not a fault on its own — most outputs are intermediates. Listed so that an output which SHOULD be on a page is visible when it is not.*
 

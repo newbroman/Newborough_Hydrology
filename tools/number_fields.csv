@@ -4322,3 +4322,4 @@ wellset_beta_2_T_min_main_forest_dp2,outputs/48_pastas_crosscheck/48_report_numb
 wellset_beta_2_T_max_main_forest_dp2,outputs/48_pastas_crosscheck/48_report_numbers.csv,wellset_beta_2_T_max_main_forest,1,,2,,−,,"born a field in PaperM_plain 2026-12-17e (audit A7(a), Table 2 main forest as a range)",,
 wellset_alpha_T_mm_min_main_forest_xneg1_dp0,outputs/48_pastas_crosscheck/48_report_numbers.csv,wellset_alpha_T_mm_min_main_forest,-1,,0,,−,,"born a field in PaperM_plain 2026-12-17e (audit A7(a), Table 2 main forest as a range)",,
 wellset_alpha_T_mm_max_main_forest_xneg1_dp0,outputs/48_pastas_crosscheck/48_report_numbers.csv,wellset_alpha_T_mm_max_main_forest,-1,,0,,−,,"born a field in PaperM_plain 2026-12-17e (audit A7(a), Table 2 main forest as a range)",,
+fall_winter_2012_n_dry_dp0,outputs/26d_spring_summer_gap/26d_report_numbers.csv,fall_winter_2012_n_dry,1,,0,,−,,T-217 2026-12-17: Paper 1 Figure 19 caption (wells found dry in winter 2011/12),,

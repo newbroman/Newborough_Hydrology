@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_2/Paper2_plain_v1_11.odt — do not edit. source-sha256=0e6d0127047ee4d9 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_2/Paper2_plain_v1_12.odt — do not edit. source-sha256=eb4093ef464162e9 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 What felling and scraping did to the water table: a plain-language guide to the dune-restoration paper
@@ -65,7 +65,7 @@ Monthly levels vary a great deal, and one month is close to the next, so a run o
 
 ## []{#anchor}A trial the record cannot decide
 
-Against the unfelled forest, the felled well's step averaged over the year lies between 0.016 m and 0.108 m, depending on how the drift between the wells before the felling is handled. Even the larger figure is not significant once the month-to-month carry-over is allowed for. Before the felling, the felled well was already falling against the forest wells by about 13 mm a year, and the record cannot say which way of handling that drift is right.
+Against the unfelled forest, the felled well's step averaged over the year lies between −0.090 m and +0.108 m. Where it falls depends on two choices: how the drift between the wells before the felling is handled, and how the weather is allowed for. The record cannot say whether the felled well rose or fell against the forest. Even the largest rise is not significant once the month-to-month carry-over is allowed for. Before the felling, the felled well was already falling against the forest wells by about 13 mm a year, and the record cannot say which way of handling that drift is right.
 
 Over October to March the felled well rose by 0.128 m, and over June to September not at all. The winter rise only just passes the usual test, and it is one of more than a dozen ways the felling has been tested, so the paper calls it suggestive, not established.
 
@@ -73,7 +73,7 @@ The edge wells showed a small rise that was not significant. No felling response
 
 ## []{#anchor-1}A gain that faded
 
-The rise did not last. It came mostly in the first few years and was not sustained after 2020: split at January 2021, the step against the unfelled forest falls to a value no longer distinguishable from zero. The felled block has been kept clear by grazing, so returning trees do not explain this. The 0.108 m is the average of a front-loaded recovery.
+Under the main test the rise did not last. It came mostly in the first few years and was not sustained after 2020: split at January 2021, the step against the unfelled forest falls to a value no longer distinguishable from zero. The felled block has been kept clear by grazing, so returning trees do not explain this. With the shorter weather memory there was no early rise at all: +0.005 m in the first three years and −0.129 m after. So even the early rise depends on how the weather is allowed for.
 
 ## []{#anchor-1}The summer low did not move
 
@@ -84,6 +84,8 @@ The summer minimum showed no significant change at any tier; felled and unfelled
 Four further methods, none like-for-like with the main test, do not all point the same way, and the paper reports the disagreement rather than smoothing it over. The one direct check, using the wells inside the felled block, returns a step of similar size, though not significant on its own. Two others give a positive step at the felled well, but once the unfelled forest wells' own drift is removed (about two-thirds of the step, in one of them), neither leaves a felling-specific part that can be told apart from zero.
 
 The step also rests on the drift allowance: without it, the felled well's step is 0.016 m and not significant.
+
+The step depends just as much on how the weather is allowed for. The main test lets each well respond to rain less evaporative demand added up over the whole record, which gives the weather a very long memory. Giving the recent months more weight, over memories of about three months and a year, fits the record far better, and then the felled well's step is −0.090 m: below the unfelled forest, not above it, and this time clearly so. Across the other ways of allowing for the weather that were tried, the step runs from −0.105 m to +0.045 m.
 
 ## []{#anchor-1}Rereading the old verdict on the forest
 
@@ -190,7 +192,7 @@ Set against the coastal term, the modelled net loss from scraping is about 40% a
 
 ## []{#anchor-1}Should we fell more forest?
 
-Felling at this scale may have been followed by a winter rise at the felled well, but there was no change in the summer low, and any gain faded. A wider felling might keep a gain this one did not, but the record cannot test that; the paper sets out what a trial that could would need. The paper concludes that the hydrological case for felling rests on objectives within the forest, not on benefits to the wider slacks.
+Felling at this scale may have been followed by a winter rise at the felled well, but there was no change in the summer low, and the record cannot say whether, over the year, the felled well gained or lost against the forest. A wider felling might keep a gain this one did not, but the record cannot test that; the paper sets out what a trial that could would need. The paper concludes that the hydrological case for felling rests on objectives within the forest, not on benefits to the wider slacks.
 
 ## []{#anchor-1}Will felling help the eastern slacks?
 

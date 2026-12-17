@@ -13,13 +13,13 @@
 | `docs/academic_summaries/crynodeb_academaidd.pdf` | `crynodeb_academaidd_v1_38.odt` | 2026-12-16T02:48:53Z | current |
 | `docs/papers/paper_1/PAPER1_SI_methods.pdf` | `PAPER1_SI_methods_v1_59.odt` | 2026-12-16T02:49:00Z | current |
 | `docs/papers/paper_1/Paper1.pdf` | `Paper1_v1_180.odt` | 2026-12-16T02:48:58Z | current |
-| `docs/papers/paper_2/Hollingham_2026_Paper2_amended.pdf` | `Hollingham_2026_Paper2_amended_v72.odt` | 2026-12-16T02:48:59Z | current |
+| `docs/papers/paper_2/Hollingham_2026_Paper2_amended.pdf` | `Hollingham_2026_Paper2_amended_v73.odt` | 2026-12-17T07:59:27Z | current |
 | `docs/public_summaries/Newborough_Warren_Podsumowanie.pdf` | `public_summary_PL.odt` | 2026-12-16T02:48:54Z | unversioned |
 | `docs/public_summaries/Newborough_Warren_Public_Summary.pdf` | `public_summary_EN.odt` | 2026-12-16T02:48:54Z | unversioned |
 | `docs/public_summaries/Niwbwrch_Crynodeb_Cyhoeddus.pdf` | `public_summary_CY.odt` | 2026-12-16T02:48:54Z | unversioned |
-| `docs/report/Newborough_Methods_Supplement.pdf` | `Newborough_Methods_Supplement_v2_0_212.odt` | 2026-12-16T22:19:39Z | current |
+| `docs/report/Newborough_Methods_Supplement.pdf` | `Newborough_Methods_Supplement_v2_0_213.odt` | 2026-12-17T07:59:26Z | current |
 | `docs/report/Supplementary_Material.pdf` | `Supplementary_Material_v1_91.odt` | 2026-12-16T13:54:28Z | current |
-| `docs/report/report.pdf` | `report.odm+chapters sha256:53a5aa0c6b1d6d73` | 2026-12-16T22:21:13Z | current |
+| `docs/report/report.pdf` | `report.odm+chapters sha256:53a5aa0c6b1d6d73` | 2026-12-17T08:01:11Z | current |
 | `docs/web_tools/NRG_Web_Tools_Technical_Note.pdf` | `NRG_Web_Tools_Technical_Note.odt` | 2026-12-16T02:48:54Z | unversioned |
 | `docs/web_tools/NRG_Web_Tools_User_Manual.pdf` | `NRG_Web_Tools_User_Manual.odt` | 2026-11-29T22:25:17Z | unversioned |
 
@@ -33,4 +33,4 @@
 
 > `report.pdf` is deliberately **absent** from `PDF_MANIFEST.txt` and from this ledger: it is built from the `report.odm` master via `tools/export_master_pdf.py`, not `build_pdfs.sh`. See the project working rules.
 
-*Generated 2026-12-16 by `tools/build_doc_ledger.py` v1.3.1.*
+*Generated 2026-12-17 by `tools/build_doc_ledger.py` v1.3.1.*

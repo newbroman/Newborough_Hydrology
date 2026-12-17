@@ -4300,3 +4300,4 @@ ccw_open_forestdist_min_m_dp0,outputs/39_ccw_hindcast/39_report_numbers.csv,ccw_
 ccw_1930_well_nw13_nse_B_dp2,outputs/39_ccw_hindcast/39_report_numbers.csv,ccw_1930_well_nw13_nse_B,1,,2,,−,,"born a field in report/PaperM 2026-12-16t (cards draft-felling-not-robust, draft-nw13-forest-edge)",,
 ccw_1930_well_nw13_bias_m_B_dp2,outputs/39_ccw_hindcast/39_report_numbers.csv,ccw_1930_well_nw13_bias_m_B,1,,2,,−,,"born a field in report/PaperM 2026-12-16t (cards draft-felling-not-robust, draft-nw13-forest-edge)",,
 hindcast_nw13_epoch_shift_m_dp2,outputs/39_ccw_hindcast/39_01_hindcast_per_well.csv,nw13 · epoch_shift_m,1,,2,,−,,"born a field in report/PaperM 2026-12-16t (cards draft-felling-not-robust, draft-nw13-forest-edge)",,
+Canopy_clim_Impact_ewma_3_12_post_step_dp3_plus,outputs/10_clearfell_baci/10a_report_numbers.csv,Canopy_clim_Impact_ewma_3_12_post_step,1,,3,1,−,,born a field in Paper 2 2026-12-17a (highlight range by drift and climate model),,

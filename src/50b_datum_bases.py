@@ -8,7 +8,7 @@ utils/reclen_common.py.
 """
 from __future__ import annotations
 
-__version__ = "1.5.0"  # 2026-12-17 (Martin, Paper M v1_91 review, point 6): report keys split_nse_median_<dir>_<form>_main_forest_exmsl5 and split_n_wells_main_forest_exmsl5. Additive. Was "1.4.0"  # 2026-12-10 (D-373; Martin: "Add the main forest offset to a script so they can be quoted, and draft a sentence for 5.2"): split_offset_report() - the Jan-2018 split test's level offset (model less observed) by direction, form and well set from 50_48, the main forest's reverse offset at the wells beside the clearfell and at the unfelled forest controls, the counts of main-forest wells too high / too low under every form, and the reverse offset's first and last test year. Report numbers only; no existing key or file moves. Was "1.3.1"  # 2026-12-07 (coordinator; D-362, Paper M is cluster-free): 50_56 and 50_57 group the wells by land cover and named location (utils/well_sets.py: open dune, coastal forest, main forest, other pine forest), not by cluster; 50_57 files are named by set; forward is the left column (Paper M 4.2 order); lines break at missing months (_gapped). 50_49 keeps its clusters. Was "1.3.0"  # 2026-12-07 (coordinator; Martin, Paper M fit figures: "Option 1"): plot_split_model_b() draws 50_56 (the Jan-2018 split for Paper M, Model B in front, the fixed-floor forms grey) and plot_split_every_well() draws 50_57_split_every_well_<group>[_partN].png (every well, both directions, for the SM; drawn by hand for the note to Laurence until now). Additive: 50_48 and 50_49 unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3): every fit states its window; the levels come cut at RECORD_FIT_START from reclen_common.load_inputs() 1.1.0, so E6's and the split series' reverse tests score 2010-17, not 2005-17 (forward train 2010-17); the full-record bases are D-347's; the split figure's panel titles say so. Was "1.1.0"  # 2026-11-27 (D-348): the E17 cluster bases, cluster table and per-cluster verdict tests, and the per-cluster e-fold medians from cluster-level wells (site-wide counts keep every well); cluster loop over CLUSTER_LABELS, not range(1, 6). Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
+__version__ = "1.6.0"  # 2026-12-17 (Martin: "keep the DGPS with the offset sentence"): report keys ground_src_n_{wells,dgps,lidar} over the reference wells and floor_shift_{step_m,split_nse_change,efold_change_months} across mean high water. Additive. Was "1.5.0"  # 2026-12-17 (Martin, Paper M v1_91 review, point 6): report keys split_nse_median_<dir>_<form>_main_forest_exmsl5 and split_n_wells_main_forest_exmsl5. Additive. Was "1.4.0"  # 2026-12-10 (D-373; Martin: "Add the main forest offset to a script so they can be quoted, and draft a sentence for 5.2"): split_offset_report() - the Jan-2018 split test's level offset (model less observed) by direction, form and well set from 50_48, the main forest's reverse offset at the wells beside the clearfell and at the unfelled forest controls, the counts of main-forest wells too high / too low under every form, and the reverse offset's first and last test year. Report numbers only; no existing key or file moves. Was "1.3.1"  # 2026-12-07 (coordinator; D-362, Paper M is cluster-free): 50_56 and 50_57 group the wells by land cover and named location (utils/well_sets.py: open dune, coastal forest, main forest, other pine forest), not by cluster; 50_57 files are named by set; forward is the left column (Paper M 4.2 order); lines break at missing months (_gapped). 50_49 keeps its clusters. Was "1.3.0"  # 2026-12-07 (coordinator; Martin, Paper M fit figures: "Option 1"): plot_split_model_b() draws 50_56 (the Jan-2018 split for Paper M, Model B in front, the fixed-floor forms grey) and plot_split_every_well() draws 50_57_split_every_well_<group>[_partN].png (every well, both directions, for the SM; drawn by hand for the note to Laurence until now). Additive: 50_48 and 50_49 unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3): every fit states its window; the levels come cut at RECORD_FIT_START from reclen_common.load_inputs() 1.1.0, so E6's and the split series' reverse tests score 2010-17, not 2005-17 (forward train 2010-17); the full-record bases are D-347's; the split figure's panel titles say so. Was "1.1.0"  # 2026-11-27 (D-348): the E17 cluster bases, cluster table and per-cluster verdict tests, and the per-cluster e-fold medians from cluster-level wells (site-wide counts keep every well); cluster loop over CLUSTER_LABELS, not range(1, 6). Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
 
 import argparse
 import importlib.util
@@ -1296,6 +1296,35 @@ def e16_report(rr, s: pd.DataFrame, v: dict, ident: float, t: pd.DataFrame | Non
            note="max |NSE difference|, E16 depth rows against E5 (50_06) at the project datum; expected 0")
 
 
+def ground_source_report(rr, s: pd.DataFrame, t: pd.DataFrame) -> None:
+    """1.6.0 (Martin, 2026-12-17: "keep the DGPS with the offset sentence"): where the ground levels of the wells E16
+    fits come from (01_locations ground_source: DGPS survey or LiDAR terrain model), and how far the fixed floor's
+    results move when the floor moves by one step of E16's elevation grid across mean high water."""
+    from utils.reclen_common import _e16_mhw
+    loc = pd.read_csv(INT_LOCATIONS)
+    src_of = {normalize_well_name(n).lower(): str(g).strip().lower() for n, g in zip(loc["Name"], loc["ground_source"])}
+    wells = {normalize_well_name(w).lower() for w in t.loc[(t["test"] == "fit") & (t["datum_kind"] == "depth")
+                                                            & t["beta_3"].notna(), "well"]}
+    srcs = pd.Series([src_of.get(w, "unknown") for w in sorted(wells)])
+    rr.add("ground_src_n_wells", float(len(srcs)), unit="wells", note="wells of E16's depth-datum fits (the reference wells)")
+    for k in ("dgps", "lidar"):
+        rr.add(f"ground_src_n_{k}", float((srcs == k).sum()), unit="wells",
+               note=f"of those wells, ground elevation from {'the DGPS survey' if k == 'dgps' else 'the LiDAR terrain model'} "
+                    f"(01_locations ground_source)")
+    mhw = _e16_mhw()
+    el = s[(s["datum_kind"] == "elevation")].copy()
+    el["z"] = el["z0_m_aod"].astype(float)
+    lo, hi = el[el["z"] <= mhw], el[el["z"] > mhw]
+    if np.isfinite(mhw) and len(lo) and len(hi):
+        a, b = lo.loc[lo["z"].idxmax()], hi.loc[hi["z"].idxmin()]
+        rr.add("floor_shift_step_m", float(b["z"] - a["z"]), unit="m",
+               note=f"E16 grid step across mean high water ({mhw:g} m AOD): {a['z']:g} to {b['z']:g} m AOD")
+        rr.add("floor_shift_split_nse_change", float(abs(b["split_nse_median"] - a["split_nse_median"])), unit="",
+               note="|change| in the fixed floor's median split NSE over that step (50_42 split_nse_median)")
+        rr.add("floor_shift_efold_change_months", float(abs(b["efold_median_months"] - a["efold_median_months"])),
+               unit="months", note="|change| in the fixed floor's median response time over that step (50_42 efold_median_months)")
+
+
 def run_e16(lev, lev_cols, cl, master):
     """E16's tests, summary, verdict and identity check; writes 50_41 and 50_42. The report numbers are added
     by the caller (main's Outputs phase, or --only-e16, which replaces only the e16_* rows)."""
@@ -1560,6 +1589,7 @@ def main(no_fig: bool = False) -> int:
         ranwell_report(rr, rw, lo, hi)
     split_offset_report(rr, split_s)   # 1.4.0 (D-373)
     e16_report(rr, e16[1], e16[2], e16[3], e16[0])
+    ground_source_report(rr, e16[1], e16[0])   # 1.6.0
     if e17 is not None:
         e17_report(rr, *e17)
     rr.save(OUT_50B_REPORT_NUMBERS); saved(f"{OUT_50B_REPORT_NUMBERS.name} ({len(rr.rows)} rows)")

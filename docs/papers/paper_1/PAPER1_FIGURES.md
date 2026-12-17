@@ -34,7 +34,9 @@ committed tree.*
 | 18 | `26d_spring_summer_gap/26d_fall_2005_09_timeline.png` | `26d_spring_summer_gap/26d_fall_2005_09_by_year.csv` | 26d | The fall year by year, each well against its 2006–2009 mean | measured |
 | 19 | `26d_spring_summer_gap/26d_fall_winter_shortfall_map.png` | `26d_spring_summer_gap/26d_fall_winter_peaks.csv` | 26d | The fall winter by winter (dry wells by their bound, hatched) | measured |
 | 20 | `26d_spring_summer_gap/26d_fall_2009_step_map.png` | `26d_spring_summer_gap/26d_fall_2009_step_window.csv` | 26d | The month of a single fitted break, 2008–2010 | modelled |
-| 21 | `26d_spring_summer_gap/26d_fall_2005_09_panels.png` | `26d_spring_summer_gap/26d_fall_2005_09_climate.csv` | 26d | The drop (spring 2012, dry wells by their bound), what remains, the excess over the rain | measured |
+| 21 | `55_water_balance_drainage/55_02_drainage_law.png` | `55_water_balance_drainage/55_02_drainage_law_per_well.csv`, `55_03_drainage_law_by_cluster.csv` | 55 | The residual drainage law: k above the threshold against h₀, and the share of wells where the threshold form wins (row corrected 2026-12-17, T-217: the register still named the 26d panels, which moved to Figure 23) | modelled |
+| 22 | `55_water_balance_drainage/55_05_et_vs_pet.png` | `55_water_balance_drainage/55_05_winter_law_et.csv` | 55 | Evapotranspiration from the winter drainage law as a fraction of PET, summer against annual (row added 2026-12-17, T-217) | modelled |
+| 23 | `26d_spring_summer_gap/26d_fall_2005_09_panels.png` | `26d_spring_summer_gap/26d_fall_2005_09_climate.csv` | 26d | The drop (spring 2012, dry wells by their bound), what remains, the excess over the rain (was row 21 until 2026-12-17, T-217) | measured |
 
 ## Reading the sources
 

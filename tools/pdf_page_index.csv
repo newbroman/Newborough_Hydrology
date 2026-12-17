@@ -277,262 +277,262 @@ PAPER1_SI_methods,para,crosbiersbinningpandkalm,28,docs/papers/paper_1/PAPER1_SI
 PAPER1_SI_methods,para,liaotw2005clusteringofti,28,docs/papers/paper_1/PAPER1_SI_methods.pdf,2026-12-16T02:49Z,1
 PAPER1_SI_methods,para,milligangwandcoopermc198,28,docs/papers/paper_1/PAPER1_SI_methods.pdf,2026-12-16T02:49Z,1
 PAPER1_SI_methods,para,allotherreferencesakaike,28,docs/papers/paper_1/PAPER1_SI_methods.pdf,2026-12-16T02:49Z,1
-Paper1,para,duneaquiferarchitecturef,1,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,studyregionnewboroughwar,1,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,Abstract,1,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,studyfocusduneslackveget,1,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,newhydrologicalinsightsf,1,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,keywordscoastalduneaquif,1,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,hydrographanalysisresolv,1,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,coastalduneslacksareamon,2,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,1. Introduction,2,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,conventionalhydrogeologi,2,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,yetmanydunesitesaremonit,2,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thispaperdevelopssuchafr,2,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,aroundthiscorewebuildsev,2,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,nextawaterbalancedecompo,3,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,longtermtrendsnearthecoa,3,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thesiteisnewboroughwarre,3,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theobjectivesofthispaper,3,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,twomanagementinterventio,3,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,newboroughwarrenoccupies,3,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,2. Study site,3,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,weaklypermeableglacialti,4,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thesubstratedividestheaq,4,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theaquiferdischargesprin,4,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thenorthofthestudyareais,4,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure1sitetopographygeo,5,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,themaindatasetisanetwork,5,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,3. Data and methods,5,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,3.1 Groundwater and climate records,5,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,climateforcingcomesfromt,6,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,agglomerativehierarchica,6,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,3.2 Hierarchical clustering of hydrograph dynamics,6,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,threemeasuresarecomputed,6,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,membershipisthencheckedb,6,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theclustersdescribehydro,7,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,eachclusteristhendescrib,7,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,pearsonaffinityanalysise,7,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,3.3 Network extension by Pearson affinity analysis,7,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,threetestsaskwhetherthec,7,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,3.4 Tests of the clusters,7,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,firsttherecordwassplitat,7,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,secondweaskedwhetherthec,7,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thirdeachwellsfittedcoef,8,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,themodelisthefittedfloor,8,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,3.5 The fitted-floor model,8,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,herehtisthechangeinwater,8,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thelumpedcatchmentstorag,8,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,andthemodelgivesthesamer,9,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thetwoagrees1lcsc100when,9,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,aforminwhichatmosphericd,9,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,themodelisfittedattwosca,9,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,withintheforestedzonethe,31,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,2
-Paper1,heading,3.6 Within-forest regression of the coefficients,31,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,2
-Paper1,para,thefittedcoefficientsofe,9,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,3.7 Mean monthly water-balance decomposition,9,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,alongsidetheheadspacedec,10,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thewaterbalanceresiduali,10,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,3.8 Per-well water-balance residual,10,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,anindependentestimateofs,10,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,3.9 Apparent specific yield by the water-table-fluctuation method,10,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,attheforestgroupsrainfal,11,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,threemethodsdrawthemapse,11,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,"3.10 Maps of the coefficients, the water table and the residual",11,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,fivemapsaresurfacesofaqu,11,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,threemapsarethewatertabl,11,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theflowfielddrawnoneachh,12,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theremainingmapsarepoint,12,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,allpreprocessingstatisti,12,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,3.11 Computational implementation,12,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,therafvalleyrecordshowst,12,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,4. Results,12,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,4.1 Climate and well-network characterization,12,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,themodelisforcedwiththor,13,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thereferencenetworkcompr,13,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure2climateforcingove,14,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure3summertemperature,15,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,clusteringthestandardize,15,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,4.2 Network clustering and spatial architecture,15,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thefirstdivisionofthetre,15,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure4hierarchicalclust,16,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure5clustermembership,17,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure6athelevelledcumul,18,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure7waterlevelatevery,19,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,ofthe66referencewells52a,19,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,4.3 Membership and coefficient checks of the cluster structure,19,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thefittedcoefficientsgiv,20,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theclustersalsoservetofi,20,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,twoofthethreetestsofsect,20,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,4.4 Stability of the clusters in time,20,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theclustersholdeithersid,20,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,everywellthatchangesclus,20,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure8theclustersfitted,21,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theclustersdidnotholdin1,21,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,cutliketodayspartitionin,21,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,table1theelevenccwwellst,21,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thedifferencelieswiththe,21,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,manyearlyreadingssitatth,22,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,themodelwasfittedtotheme,22,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,4.5 Cluster mechanistic coefficients,22,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,table2clustermechanistic,22,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,rechargesensitivityishig,22,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,atmosphericdrawishighest,22,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thedrainagedecayshowsthe,22,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theheadspacewaterbalance,23,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,4.6 Water balance and apparent specific yield,23,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,howthelossdividesbetween,23,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theopendunegivesacheckon,23,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,table3meanmonthlyheadspa,23,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thevolumetricconversiont,24,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,table4indicativeannualvo,24,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,clusterpppnetaetpaetdrai,24,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure9waterbalancedecom,25,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thewtfestimatesofstable5,25,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thesharpertestiswithinth,25,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thecorrectionusesonelite,26,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,acrosstheopendunewellsth,26,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theattenuatedwatertabler,26,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,table5apparentspecificyi,26,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure10apparentspecific,27,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,interpolatingtheperwellc,27,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,4.7 Spatial coefficient structure and drainage timescales,27,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,table6perwellssmcoeffici,28,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure11spatialssmcoeffi,28,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure12asfigure11atmosp,29,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure13asfigure11draina,30,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thespatialpatternofdrain,30,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thedrainagecoefficientse,30,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure14meanreversiontim,31,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,withintheforestedzonethe,31,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,2
-Paper1,heading,4.8 Substrate control within the forested zone,31,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,2
-Paper1,para,doesvarysubstantiallybet,32,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,table7withinforestspatia,32,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thewatertableisasinglemo,32,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,4.9 Mean water-table surface and flow field,32,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure15thewatertablekri,33,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thewaterbalanceresiduali,33,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,4.10 Water-balance residual at the wells,33,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,residualsexceed002mmonth,34,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure16ssmwaterbalancer,34,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thesummerminimumofayeari,35,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,4.11 Change in the mean spring level and the summer minimum since 2010,35,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,since2010neitherthesprin,35,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,therecordbefore2010isthi,35,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thefallwasnotuniformacro,35,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,yearbyyearthefallisadrop,35,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,winterbywinterthefallcam,36,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thefallcentresontherockr,36,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure17changeinthemeans,37,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure18thespringlevelof,38,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure19thefallwinterbyw,39,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure20themonthofasingl,40,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,table8trendinthespringle,40,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thefourclustersmapontoth,42,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,5. Discussion,42,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,"5.1 Geology, land cover and the cluster structure",42,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,themechanisticcoefficien,42,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,aslowrateindeepsanddoesn,42,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theforestwellsdifferfrom,42,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thegradientalsobearsonho,42,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thesimplestmechanismcons,43,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thegradientwithinc3iscon,43,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theclusteringfigures4and,43,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theplantationstandsontwo,44,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,5.2 Substrate versus surface control: interpreting the coefficients,44,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,withintheforestzoneeleva,53,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,2
-Paper1,para,independentmeasurementsa,44,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thesubstrateexplanationi,44,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,onthatbasisthemainforest,45,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thisfindingguardsagainst,45,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thewesternduneteststhisd,45,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theapparentspecificyield,45,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,aforminwhichatmosphericd,45,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,decomposedunderidentical,45,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,"5.3 Recharge, loss and the water balance",45,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,awaterbalancereadsthespl,46,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure21theresidualdrain,47,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure22evapotranspirati,47,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thesuppressionofrecharge,47,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,twocautionsapplytothecoe,48,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thewaterbalanceresiduali,48,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,5.4 Boundary conditions and the water-balance residual field,48,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,twofurtherindependentdia,48,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theseasonalphaseoftheres,48,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,agroupbygroupversionofth,49,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theresidualpatternisreal,49,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thelevelof20062009isthea,49,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,5.5 Long-term decline,49,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,itisnotanerrorofmeasurem,49,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,whatraiseditisnotknownea,49,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theclimateneithertheamou,49,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,aresponseprimedbythedry2,49,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theforestthe1993fellinga,50,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,shorelineretreatthefront,50,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,lakelevelandthenetworkth,50,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,laterworksthedunescrapin,50,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,twocausesfittherecordand,50,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,adatedchangeinlevelfitst,51,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,figure23thefallwellbywel,51,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,since2010notrendinthesum,51,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theframeworkrequiresonly,52,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,5.6 Transferability,52,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thefittedflooriswhatmake,52,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theframeworksstrengthsan,52,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,5.7 Framework limitations,52,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thecriticalunknownsforsu,52,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thesamecampaignwouldtest,52,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,severalfurtherlimitation,53,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,themagnitudeofthewaterba,53,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theclustersdescribethemo,53,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,finallythewatertablefoll,53,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thisstudysetsoutaparamet,53,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,6. Conclusions,53,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,1fourhydrogeologicalclus,53,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,thecompanionpaperholling,55,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,forreviewonlyeveryfigure,56,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,Source data,56,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,itemcommittedsourcetable,56,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,duringthepreparationofth,57,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,Declaration of generative AI and AI-assisted technologies in the manuscript preparation process,57,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,theauthorthanksthecentre,58,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,Acknowledgements,58,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,bearj1972dynamicsoffluid,58,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,heading,References,58,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,betsonmconnelllandbristo,58,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,bloomfieldjpandmarchantb,58,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,curreliawallacehfreemanc,58,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,davyajgrootjansaphiscock,58,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,delworthtlandmanabes1988,58,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,desbaratsajlogancehinton,58,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,fettercw2001appliedhydro,58,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,freemans2008thehydrologi,58,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,freezeraandcherryja1979g,58,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,hartjk1995drumlinformati,58,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,healyrwandcookpg2002usin,59,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,hollinghamm2026bhydrolog,59,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,hollinghamm2026conemodel,59,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,hollinghamm2026dhydrogeo,59,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,hollinghamm2026fawetperi,59,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,jonesaandcherryj2021sand,59,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,knottersmandvanwalsumpev,59,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,nisbett2005waterusebytre,59,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,nrw2022coremanagementpla,59,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,ranwellds1958movementofv,59,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,ranwellds1959newboroughw,59,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,raoarandsrinivasvv2006re,59,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,raopwangyliuywangxhouypa,59,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,rhindpmblackstockthhardy,59,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,rousseeuwpj1987silhouett,59,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,scanlonbrhealyrwandcookp,60,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,stewartjb1977evaporation,60,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,stratfordcratcliffejhugh,60,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,ukho2026admiraltytidetab,60,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,vandijkaijmgashjhvangors,60,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,vanwillegenlwallacehcurr,60,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,varouchakiseaandhristopu,60,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,wardjh1963hierarchicalgr,60,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
-Paper1,para,youngpc2011recursiveesti,60,docs/papers/paper_1/Paper1.pdf,2026-12-16T02:48Z,1
+Paper1,para,duneaquiferarchitecturef,1,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,studyregionnewboroughwar,1,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,Abstract,1,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,studyfocusduneslackveget,1,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,newhydrologicalinsightsf,1,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,keywordscoastalduneaquif,1,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,hydrographanalysisresolv,1,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,coastalduneslacksareamon,2,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,1. Introduction,2,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,conventionalhydrogeologi,2,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,yetmanydunesitesaremonit,2,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thispaperdevelopssuchafr,2,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,aroundthiscorewebuildsev,2,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,nextawaterbalancedecompo,3,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,longtermtrendsnearthecoa,3,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thesiteisnewboroughwarre,3,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theobjectivesofthispaper,3,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,twomanagementinterventio,3,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,newboroughwarrenoccupies,3,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,2. Study site,3,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,weaklypermeableglacialti,4,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thesubstratedividestheaq,4,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theaquiferdischargesprin,4,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thenorthofthestudyareais,4,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure1sitetopographygeo,5,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,themaindatasetisanetwork,5,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,3. Data and methods,5,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,3.1 Groundwater and climate records,5,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,climateforcingcomesfromt,6,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,agglomerativehierarchica,6,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,3.2 Hierarchical clustering of hydrograph dynamics,6,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,threemeasuresarecomputed,6,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,membershipisthencheckedb,6,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theclustersdescribehydro,7,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,eachclusteristhendescrib,7,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,pearsonaffinityanalysise,7,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,3.3 Network extension by Pearson affinity analysis,7,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,threetestsaskwhetherthec,7,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,3.4 Tests of the clusters,7,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,firsttherecordwassplitat,7,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,secondweaskedwhetherthec,7,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thirdeachwellsfittedcoef,8,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,themodelisthefittedfloor,8,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,3.5 The fitted-floor model,8,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,herehtisthechangeinwater,8,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thelumpedcatchmentstorag,8,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,andthemodelgivesthesamer,9,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thetwoagrees1lcsc100when,9,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,aforminwhichatmosphericd,9,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,themodelisfittedattwosca,9,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,withintheforestedzonethe,31,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,2
+Paper1,heading,3.6 Within-forest regression of the coefficients,31,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,2
+Paper1,para,thefittedcoefficientsofe,9,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,3.7 Mean monthly water-balance decomposition,9,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,alongsidetheheadspacedec,10,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thewaterbalanceresiduali,10,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,3.8 Per-well water-balance residual,10,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,anindependentestimateofs,10,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,3.9 Apparent specific yield by the water-table-fluctuation method,10,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,attheforestgroupsrainfal,11,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,threemethodsdrawthemapse,11,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,"3.10 Maps of the coefficients, the water table and the residual",11,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,fivemapsaresurfacesofaqu,11,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,threemapsarethewatertabl,11,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theflowfielddrawnoneachh,12,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theremainingmapsarepoint,12,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,allpreprocessingstatisti,12,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,3.11 Computational implementation,12,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,therafvalleyrecordshowst,12,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,4. Results,12,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,4.1 Climate and well-network characterization,12,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,themodelisforcedwiththor,13,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thereferencenetworkcompr,13,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure2climateforcingove,14,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure3summertemperature,15,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,clusteringthestandardize,15,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,4.2 Network clustering and spatial architecture,15,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thefirstdivisionofthetre,15,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure4hierarchicalclust,16,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure5clustermembership,17,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure6athelevelledcumul,18,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure7waterlevelatevery,19,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,ofthe66referencewells52a,19,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,4.3 Membership and coefficient checks of the cluster structure,19,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thefittedcoefficientsgiv,20,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theclustersalsoservetofi,20,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,twoofthethreetestsofsect,20,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,4.4 Stability of the clusters in time,20,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theclustersholdeithersid,20,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,everywellthatchangesclus,20,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure8theclustersfitted,21,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theclustersdidnotholdin1,21,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,cutliketodayspartitionin,21,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,table1theelevenccwwellst,21,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thedifferencelieswiththe,21,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,manyearlyreadingssitatth,22,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,themodelwasfittedtotheme,22,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,4.5 Cluster mechanistic coefficients,22,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,table2clustermechanistic,22,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,rechargesensitivityishig,22,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,atmosphericdrawishighest,22,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thedrainagedecayshowsthe,22,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theheadspacewaterbalance,23,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,4.6 Water balance and apparent specific yield,23,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,howthelossdividesbetween,23,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theopendunegivesacheckon,23,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,table3meanmonthlyheadspa,23,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thevolumetricconversiont,24,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,table4indicativeannualvo,24,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,clusterpppnetaetpaetdrai,24,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure9waterbalancedecom,25,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thewtfestimatesofstable5,25,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thesharpertestiswithinth,25,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thecorrectionusesonelite,26,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,acrosstheopendunewellsth,26,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theattenuatedwatertabler,26,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,table5apparentspecificyi,26,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure10apparentspecific,27,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,interpolatingtheperwellc,27,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,4.7 Spatial coefficient structure and drainage timescales,27,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,table6perwellssmcoeffici,28,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure11spatialssmcoeffi,28,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure12asfigure11atmosp,29,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure13asfigure11draina,30,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thespatialpatternofdrain,30,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thedrainagecoefficientse,30,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure14meanreversiontim,31,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,withintheforestedzonethe,31,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,2
+Paper1,heading,4.8 Substrate control within the forested zone,31,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,2
+Paper1,para,doesvarysubstantiallybet,32,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,table7withinforestspatia,32,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thewatertableisasinglemo,32,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,4.9 Mean water-table surface and flow field,32,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure15thewatertablekri,33,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thewaterbalanceresiduali,33,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,4.10 Water-balance residual at the wells,33,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,residualsexceed002mmonth,34,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure16ssmwaterbalancer,34,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thesummerminimumofayeari,35,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,4.11 Change in the mean spring level and the summer minimum since 2010,35,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,since2010neitherthesprin,35,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,therecordbefore2010isthi,35,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thefallwasnotuniformacro,35,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,yearbyyearthefallisadrop,35,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,winterbywinterthefallcam,36,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thefallcentresontherockr,36,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure17changeinthemeans,37,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure18thespringlevelof,38,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure19thefallwinterbyw,39,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure20themonthofasingl,40,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,table8trendinthespringle,40,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thefourclustersmapontoth,42,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,5. Discussion,42,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,"5.1 Geology, land cover and the cluster structure",42,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,themechanisticcoefficien,42,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,aslowrateindeepsanddoesn,42,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theforestwellsdifferfrom,42,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thegradientalsobearsonho,42,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thesimplestmechanismcons,43,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thegradientwithinc3iscon,43,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theclusteringfigures4and,43,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theplantationstandsontwo,44,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,5.2 Substrate versus surface control: interpreting the coefficients,44,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,withintheforestzoneeleva,53,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,2
+Paper1,para,independentmeasurementsa,44,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thesubstrateexplanationi,44,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,onthatbasisthemainforest,45,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thisfindingguardsagainst,45,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thewesternduneteststhisd,45,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theapparentspecificyield,45,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,aforminwhichatmosphericd,45,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,decomposedunderidentical,45,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,"5.3 Recharge, loss and the water balance",45,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,awaterbalancereadsthespl,46,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure21theresidualdrain,47,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure22evapotranspirati,47,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thesuppressionofrecharge,47,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,twocautionsapplytothecoe,48,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thewaterbalanceresiduali,48,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,5.4 Boundary conditions and the water-balance residual field,48,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,twofurtherindependentdia,48,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theseasonalphaseoftheres,48,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,agroupbygroupversionofth,49,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theresidualpatternisreal,49,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thelevelof20062009isthea,49,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,5.5 Long-term decline,49,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,itisnotanerrorofmeasurem,49,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,whatraiseditisnotknownea,49,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theclimateneithertheamou,49,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,aresponseprimedbythedry2,49,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theforestthe1993fellinga,50,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,shorelineretreatthefront,50,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,lakelevelandthenetworkth,50,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,laterworksthedunescrapin,50,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,twocausesfittherecordand,50,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,adatedchangeinlevelfitst,51,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,figure23thefallwellbywel,51,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,since2010notrendinthesum,51,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theframeworkrequiresonly,52,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,5.6 Transferability,52,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thefittedflooriswhatmake,52,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theframeworksstrengthsan,52,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,5.7 Framework limitations,52,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thecriticalunknownsforsu,52,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thesamecampaignwouldtest,52,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,severalfurtherlimitation,53,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,themagnitudeofthewaterba,53,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theclustersdescribethemo,53,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,finallythewatertablefoll,53,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thisstudysetsoutaparamet,53,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,6. Conclusions,53,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,1fourhydrogeologicalclus,53,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,thecompanionpaperholling,55,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,forreviewonlyeveryfigure,56,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,Source data,56,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,itemcommittedsourcetable,56,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,duringthepreparationofth,57,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,Declaration of generative AI and AI-assisted technologies in the manuscript preparation process,57,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,theauthorthanksthecentre,58,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,Acknowledgements,58,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,bearj1972dynamicsoffluid,58,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,heading,References,58,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,betsonmconnelllandbristo,58,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,bloomfieldjpandmarchantb,58,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,curreliawallacehfreemanc,58,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,davyajgrootjansaphiscock,58,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,delworthtlandmanabes1988,58,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,desbaratsajlogancehinton,58,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,fettercw2001appliedhydro,58,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,freemans2008thehydrologi,58,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,freezeraandcherryja1979g,58,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,hartjk1995drumlinformati,58,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,healyrwandcookpg2002usin,59,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,hollinghamm2026bhydrolog,59,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,hollinghamm2026conemodel,59,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,hollinghamm2026dhydrogeo,59,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,hollinghamm2026fawetperi,59,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,jonesaandcherryj2021sand,59,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,knottersmandvanwalsumpev,59,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,nisbett2005waterusebytre,59,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,nrw2022coremanagementpla,59,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,ranwellds1958movementofv,59,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,ranwellds1959newboroughw,59,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,raoarandsrinivasvv2006re,59,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,raopwangyliuywangxhouypa,59,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,rhindpmblackstockthhardy,59,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,rousseeuwpj1987silhouett,59,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,scanlonbrhealyrwandcookp,60,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,stewartjb1977evaporation,60,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,stratfordcratcliffejhugh,60,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,ukho2026admiraltytidetab,60,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,vandijkaijmgashjhvangors,60,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,vanwillegenlwallacehcurr,60,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,varouchakiseaandhristopu,60,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,wardjh1963hierarchicalgr,60,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
+Paper1,para,youngpc2011recursiveesti,60,docs/papers/paper_1/Paper1.pdf,2026-12-17T11:44Z,1
 Hollingham_2026_Paper2_amended,para,hydrologicalresponseofac,1,docs/papers/paper_2/Hollingham_2026_Paper2_amended.pdf,2026-12-17T08:43Z,1
 Hollingham_2026_Paper2_amended,para,studyregionnewboroughwar,1,docs/papers/paper_2/Hollingham_2026_Paper2_amended.pdf,2026-12-17T08:43Z,1
 Hollingham_2026_Paper2_amended,para,studyfocustworestoration,1,docs/papers/paper_2/Hollingham_2026_Paper2_amended.pdf,2026-12-17T08:43Z,1

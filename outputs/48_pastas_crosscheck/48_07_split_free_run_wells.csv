@@ -1,7 +1,7 @@
-well_set,well,model,label,fitted_before,nse_out_of_sample,n_test_months,n_train_months
-open_dune,wmc1,T,TLM,2018-01-01,-0.517974,97,92
-open_dune,wmc1,A,"fixed-floor model, 3.7 m",2018-01-01,0.555191,97,92
-open_dune,wmc1,B,fitted-floor model,2018-01-01,0.79027,97,92
-main_forest,ceh34,T,TLM,2018-01-01,-1.23643,97,87
-main_forest,ceh34,A,"fixed-floor model, 3.7 m",2018-01-01,0.0641249,97,87
-main_forest,ceh34,B,fitted-floor model,2018-01-01,0.381728,97,87
+well_set,well,model,label,fitted_before,nse_out_of_sample,n_test_months,n_train_months,n_in_set,set_median_nse_fwd_B,rule
+open_dune,ceh18,T,TLM,2018-01-01,0.577661,95,96,50,0.784667,nearest the set median of forward fitted-floor split NSE
+open_dune,ceh18,A,"fixed-floor model, 3.7 m",2018-01-01,0.681549,95,96,50,0.784667,nearest the set median of forward fitted-floor split NSE
+open_dune,ceh18,B,fitted-floor model,2018-01-01,0.784933,95,96,50,0.784667,nearest the set median of forward fitted-floor split NSE
+main_forest,ceh20,T,TLM,2018-01-01,-2.19237,93,96,9,0.11724,nearest the set median of forward fitted-floor split NSE
+main_forest,ceh20,A,"fixed-floor model, 3.7 m",2018-01-01,0.159041,93,96,9,0.11724,nearest the set median of forward fitted-floor split NSE
+main_forest,ceh20,B,fitted-floor model,2018-01-01,0.11724,93,96,9,0.11724,nearest the set median of forward fitted-floor split NSE

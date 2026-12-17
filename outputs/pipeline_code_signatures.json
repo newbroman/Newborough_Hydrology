@@ -700,8 +700,8 @@
    }
   },
   "26d_spring_summer_gap.py": {
-   "recorded": "2026-12-16T01:40:25Z",
-   "sig": "0500cee7d902eb20",
+   "recorded": "2026-12-17T19:43:40Z",
+   "sig": "ea81bb5a2ad19727",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "ac03525cda876a54",

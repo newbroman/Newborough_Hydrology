@@ -61,7 +61,7 @@ USAGE
   python3 src/48_pastas_crosscheck.py --no-fig
 """
 from __future__ import annotations
-__version__ = "1.24.0"  # 2026-12-17 (Martin, Paper M v1_98: "approve, add the fields"): report keys pastas_a_max_days, pastas_beta3_min_implied and pastas_n_at_a_cap_/pastas_wells_at_a_cap_<basis> - Pastas's own cap on the response time and the beta_3 floor it implies. Additive: no existing key moves. Was "1.23.0"  # 2026-12-17 (audit A7(a); Martin 2026-12-17: "update the paper M keys"): the well-set summary 48_06 gains the min and max over each set's wells of every coefficient it gives as a median (Model B, Model A and the TLM, comparison window), with wellset_{coef}_{min,max}_{set} keys, so Paper M's Table 3 gives the main forest as a range (its Section 5.2: "reported as a range, never as a median"). Additive: no existing key moves. Was "1.22.0"  # 2026-12-16 (Martin, Paper M card paperM-v176-wording, "Approve all (B, C, D)"; D: "green is close to grey"): the well-group palette of the site map (48_08) and 48_01 gives the coastal forest blue #2c7fb8 (was light green #7fb07f) and the other forest purple #8e44ad (was grey-green #9aa58f); open dune and main forest unchanged. Figure only; no number moves. Was "1.21.0"  # 2026-12-15 (D-374; Martin: "fix Script 48's interpolated values"): load_inputs() blanks every dry-state cell of 01_wells_all (the interpolated values in dry_recorded cells were read as levels by the split fits and their scores, against D-281). The split stays on read months only. Was "1.20.0"  # 2026-12-10 (Martin, audit A9b: "do both - model-free panel and lower bounds"; Paper 1 Figure 14): the model-free e-folding time comes from utils/model_utils.model_free_efold (moved there, unchanged, so Script 18 draws Figure 14 panel (a) from the same function), and the Pastas recession e-fold is summarised by cluster on the full record - pastas_efold_full_median/min/max_C{1..5} over cluster-level wells, and pastas_efold_full_c4_min_minus_open_max (the Main Forest's fastest well less the open dune's slowest; positive = every Main Forest well is slower). Additive: no existing key moves. Was "1.19.0"  # 2026-12-10 (D-362; Martin: "build the map as v1_73"): site_map() draws 48_08_site_map.png, Paper M's site map - the reference wells by well group, the 2017 clearfell, the forest boundary, the 1989-96 wells ringed (39_01) and Ranwell's three headline sites (44_04 headline, placed by 43_01). Figure only; no number moves. Was "1.18.0"  # 2026-12-10 (D-362; Martin: "please fix figure 1's legend"): 48_01_pastas_vs_ssm.png colours the wells by Paper M's well groups (utils/well_sets.py: open dune, coastal forest, main forest, other forest), not by cluster, and names the form as D-342 does (fitted-floor model, not "SSM - Model B"); the panel titles, which ran into each other, are shortened and the median ratio given its own line. Figure only; no number moves. Was "1.17.0"  # 2026-12-10 (D-373; Martin: "Add the coefficients for the fixed floor and the TLM"): the well-set summary 48_06 gains the per-set medians of Model A's coefficients (03_master_data *_model_a) and the TLM's (Script 08 2.7.0, 08_perwell_nse TLM_*), all on the comparison window, with wellset_{beta_1,beta_2,beta_3}_A_*, wellset_{beta_1,beta_2}_T_* and wellset_alpha_T_mm_* keys, for Paper M Table 4. Additive. Was "1.16.0"  # 2026-12-09 (D-373; Martin 2026-12-09 in chat, "yes, add it to Script 48 and the paper", on his question "when we do the split ... shouldn't we also spin that from 1930 to test it?"): the split test is scored a second way beside the published one, which does not move. Each form fitted on one side (the same fit) is also run from the first month of the climate record at its own equilibrium - utils/hindcast_utils.hindcast_well and equilibrium_depth, exactly as Script 39 spins up the 1989-96 hindcast, the climate's one missing month dropped as Script 39 drops it - and scored on the same test months. Columns nse1930_{fwd,rev}_{A,B,M}; keys modelab_nse1930_{fwd,rev}_{A,B}_median_all, modelab_nse1930_{fwd,rev}_share_B_better_all and modelab_nse1930_max_median_shift_all (the largest change, either direction, either form, of the median against the published start-from-first-reading median). The TLM has no equilibrium and is not spun up. Additive. Was "1.15.0"  # 2026-12-09 (D-373; Martin 10:08Z on card question-2026-12-09-paperM-fig2, option 1: "Redraw Figure 2 as the split-sample forecast (fitted before 2018, run free from 2018), same two wells: it shows the drift the paper argues from"): 48_07_split_free_run.png and 48_07_split_free_run_wells.csv - at the wells 08_lcsc_06_free_run_wells.csv names, the TLM, Model A and Model B fitted before MODEL_AB_SPLIT_DATE exactly as the split test fits them and run free after it. _free_run_series() is the free run _free_run_nse() always made, returned; the NSE is computed from it unchanged. The figures' labels name the forms as D-342 does (fixed-floor, fitted-floor; Martin 2026-12-09: "Its the model A and b labels I thought we had dropped"). Additive: no number moves. Was "1.14.0"  # 2026-12-08 (D-373; Martin: Paper M compares "the Pastor's SSM model B ... the old model A, or the TLM, and how good their forecasting abilities are"): the split-sample test scores the TLM too - form T, Model B with beta_3 held at 0 (fit_ssm fixed_beta_3=0, as Script 08 defines the TLM), free-run with its alpha as drift; columns nse_{fwd,rev}_T; the well-set summary (48_wellset_summary) adds the A and T split medians and the T negative counts, with wellset_* keys. Additive: no A, B or M value moves. Was "1.13.0"  # 2026-12-03 (J-40, D-362; Martin: "Have paper M cluster free"): wellset_summary() - per-well medians (Model B coefficients, drainage share, mean-reversion times, split-sample NSE, beta_3 identified count) over all wells, land cover and the two named forest sets of utils/well_sets.py; 48_06_wellset_summary.csv and wellset_* report numbers, Paper M's Tables 1/4 and its main- and coastal-forest numbers. Additive: no existing key moves. Was "1.12.0"  # 2026-11-27 (D-349 (1), A3; D-348): every fit states its window. The full_record basis is
+__version__ = "1.25.0"  # 2026-12-17 (Martin, Paper M v1_99 review, item 1.2: "use CEH20 for Figure 3"): split_free_run() picks its wells from this script's own split test - in the open dune and the main forest, the well whose forward fitted-floor NSE lies nearest its set's median (main forest: CEH20, the median of 9; open dune: WMC1) - not from Script 08's in-sample free-run pick (which chose CEH34, the main forest's in-sample median but 0.38 forward). 48_07 gains n_in_set, set_median_nse_fwd_B and the rule. The figure takes Figure 4's (50_56) styling: observed black, the fitted-floor model green #1f7a4d solid, the fixed floor grey dashed, the TLM orange dotted; true minus signs; "main forest" lower case. Figure and 48_07 only; no report key moves. Was "1.24.0"  # 2026-12-17 (Martin, Paper M v1_98: "approve, add the fields"): report keys pastas_a_max_days, pastas_beta3_min_implied and pastas_n_at_a_cap_/pastas_wells_at_a_cap_<basis> - Pastas's own cap on the response time and the beta_3 floor it implies. Additive: no existing key moves. Was "1.23.0"  # 2026-12-17 (audit A7(a); Martin 2026-12-17: "update the paper M keys"): the well-set summary 48_06 gains the min and max over each set's wells of every coefficient it gives as a median (Model B, Model A and the TLM, comparison window), with wellset_{coef}_{min,max}_{set} keys, so Paper M's Table 3 gives the main forest as a range (its Section 5.2: "reported as a range, never as a median"). Additive: no existing key moves. Was "1.22.0"  # 2026-12-16 (Martin, Paper M card paperM-v176-wording, "Approve all (B, C, D)"; D: "green is close to grey"): the well-group palette of the site map (48_08) and 48_01 gives the coastal forest blue #2c7fb8 (was light green #7fb07f) and the other forest purple #8e44ad (was grey-green #9aa58f); open dune and main forest unchanged. Figure only; no number moves. Was "1.21.0"  # 2026-12-15 (D-374; Martin: "fix Script 48's interpolated values"): load_inputs() blanks every dry-state cell of 01_wells_all (the interpolated values in dry_recorded cells were read as levels by the split fits and their scores, against D-281). The split stays on read months only. Was "1.20.0"  # 2026-12-10 (Martin, audit A9b: "do both - model-free panel and lower bounds"; Paper 1 Figure 14): the model-free e-folding time comes from utils/model_utils.model_free_efold (moved there, unchanged, so Script 18 draws Figure 14 panel (a) from the same function), and the Pastas recession e-fold is summarised by cluster on the full record - pastas_efold_full_median/min/max_C{1..5} over cluster-level wells, and pastas_efold_full_c4_min_minus_open_max (the Main Forest's fastest well less the open dune's slowest; positive = every Main Forest well is slower). Additive: no existing key moves. Was "1.19.0"  # 2026-12-10 (D-362; Martin: "build the map as v1_73"): site_map() draws 48_08_site_map.png, Paper M's site map - the reference wells by well group, the 2017 clearfell, the forest boundary, the 1989-96 wells ringed (39_01) and Ranwell's three headline sites (44_04 headline, placed by 43_01). Figure only; no number moves. Was "1.18.0"  # 2026-12-10 (D-362; Martin: "please fix figure 1's legend"): 48_01_pastas_vs_ssm.png colours the wells by Paper M's well groups (utils/well_sets.py: open dune, coastal forest, main forest, other forest), not by cluster, and names the form as D-342 does (fitted-floor model, not "SSM - Model B"); the panel titles, which ran into each other, are shortened and the median ratio given its own line. Figure only; no number moves. Was "1.17.0"  # 2026-12-10 (D-373; Martin: "Add the coefficients for the fixed floor and the TLM"): the well-set summary 48_06 gains the per-set medians of Model A's coefficients (03_master_data *_model_a) and the TLM's (Script 08 2.7.0, 08_perwell_nse TLM_*), all on the comparison window, with wellset_{beta_1,beta_2,beta_3}_A_*, wellset_{beta_1,beta_2}_T_* and wellset_alpha_T_mm_* keys, for Paper M Table 4. Additive. Was "1.16.0"  # 2026-12-09 (D-373; Martin 2026-12-09 in chat, "yes, add it to Script 48 and the paper", on his question "when we do the split ... shouldn't we also spin that from 1930 to test it?"): the split test is scored a second way beside the published one, which does not move. Each form fitted on one side (the same fit) is also run from the first month of the climate record at its own equilibrium - utils/hindcast_utils.hindcast_well and equilibrium_depth, exactly as Script 39 spins up the 1989-96 hindcast, the climate's one missing month dropped as Script 39 drops it - and scored on the same test months. Columns nse1930_{fwd,rev}_{A,B,M}; keys modelab_nse1930_{fwd,rev}_{A,B}_median_all, modelab_nse1930_{fwd,rev}_share_B_better_all and modelab_nse1930_max_median_shift_all (the largest change, either direction, either form, of the median against the published start-from-first-reading median). The TLM has no equilibrium and is not spun up. Additive. Was "1.15.0"  # 2026-12-09 (D-373; Martin 10:08Z on card question-2026-12-09-paperM-fig2, option 1: "Redraw Figure 2 as the split-sample forecast (fitted before 2018, run free from 2018), same two wells: it shows the drift the paper argues from"): 48_07_split_free_run.png and 48_07_split_free_run_wells.csv - at the wells 08_lcsc_06_free_run_wells.csv names, the TLM, Model A and Model B fitted before MODEL_AB_SPLIT_DATE exactly as the split test fits them and run free after it. _free_run_series() is the free run _free_run_nse() always made, returned; the NSE is computed from it unchanged. The figures' labels name the forms as D-342 does (fixed-floor, fitted-floor; Martin 2026-12-09: "Its the model A and b labels I thought we had dropped"). Additive: no number moves. Was "1.14.0"  # 2026-12-08 (D-373; Martin: Paper M compares "the Pastor's SSM model B ... the old model A, or the TLM, and how good their forecasting abilities are"): the split-sample test scores the TLM too - form T, Model B with beta_3 held at 0 (fit_ssm fixed_beta_3=0, as Script 08 defines the TLM), free-run with its alpha as drift; columns nse_{fwd,rev}_T; the well-set summary (48_wellset_summary) adds the A and T split medians and the T negative counts, with wellset_* keys. Additive: no A, B or M value moves. Was "1.13.0"  # 2026-12-03 (J-40, D-362; Martin: "Have paper M cluster free"): wellset_summary() - per-well medians (Model B coefficients, drainage share, mean-reversion times, split-sample NSE, beta_3 identified count) over all wells, land cover and the two named forest sets of utils/well_sets.py; 48_06_wellset_summary.csv and wellset_* report numbers, Paper M's Tables 1/4 and its main- and coastal-forest numbers. Additive: no existing key moves. Was "1.12.0"  # 2026-11-27 (D-349 (1), A3; D-348): every fit states its window. The full_record basis is
 #   D-347's record: Pastas is solved from tmin = RECORD_FIT_START and Model B refitted with start=RECORD_FIT_START, so
 #   the two codes see the same 2010-26 months, and fit_start says so. The A/B/M diagnostics, the lag-1 memory statistic
 #   and the split tests run on the record cut at RECORD_FIT_START: forward trains 2010-17, the reverse test scores
@@ -157,7 +157,7 @@ from scipy import stats as scipy_stats                        # noqa: E402
 from utils.pastas_utils import spread_daily  # noqa: E402
 from utils.paths import (                                     # noqa: E402
     DIR_48, OUT_48_PER_WELL, OUT_48_AGREEMENT, OUT_48_SYNTHETIC, OUT_48_FIG, OUT_48_REPORT_NUMBERS,
-    OUT_48_MODEL_AB, OUT_48_WELLSETS, OUT_48_SPLIT_FREE_RUN_FIG, OUT_48_SPLIT_FREE_RUN, OUT_08_FREE_RUN_WELLS, OUT_08_PERWELL_NSE,
+    OUT_48_MODEL_AB, OUT_48_WELLSETS, OUT_48_SPLIT_FREE_RUN_FIG, OUT_48_SPLIT_FREE_RUN, OUT_08_PERWELL_NSE,
     OUT_48_SITE_MAP, DATA_WELL_METADATA, DATA_KML_FEATURES, DATA_CLEARFELL, OUT_39_PER_WELL, OUT_39_SERIES, OUT_44_METRICS, OUT_43_SITES,
     INT_WELLS_ALL, INT_CLIMATE, INT_MASTER_DATA, INT_OBSERVATION_STATES, OUT_03_MODEL_B_PERSISTENCE,
     OUT_03_PER_WELL_WINDOW_SENS, INT_WELL_ELEVATIONS, OUT_01B_REPORT_NUMBERS,
@@ -562,19 +562,40 @@ def _spun_run_nse(h: pd.Series, cl: pd.DataFrame, fit: dict, intercept: bool,
     return 1.0 - float(((o - m) ** 2).sum()) / den if den > 0 else np.nan
 
 
-SPLIT_FIG_FORMS = (("T", True, "TLM", "#D55E00", ":"),
-                   ("A", False, f"fixed-floor model, {DRAINAGE_DATUM:g} m", "#009E73", "-."),
-                   ("B", True, "fitted-floor model", "#0072B2", "--"))
+SPLIT_FIG_FORMS = (("T", True, "TLM", "#D55E00", ":"),      # 1.25.0: Figure 4's (50_56) colours - fitted floor green, fixed grey
+                   ("A", False, f"fixed-floor model, {DRAINAGE_DATUM:g} m", "#8a8a8a", "--"),
+                   ("B", True, "fitted-floor model", "#1f7a4d", "-"))
+SPLIT_FIG_SETS = ("open_dune", "main_forest")                # 1.25.0: Paper M Figure 3's two panels
 
 
-def split_free_run(lev: pd.DataFrame, lev_cols: dict, cl: pd.DataFrame, no_fig: bool = False) -> pd.DataFrame:
-    """1.15.0 (D-373): Paper M v1_71 Figure 2. At each well 08_lcsc_06_free_run_wells.csv names (the open-dune and
-    Main Forest wells whose three free-run NSEs lie nearest their set's medians), the TLM, Model A and Model B are
+def _mn(x: float) -> str:
+    """1.25.0: a two-decimal number with a true minus sign (U+2212), for figure labels."""
+    return f"{x:.2f}".replace("-", "\u2212")
+
+
+def split_free_run(lev: pd.DataFrame, lev_cols: dict, cl: pd.DataFrame, ab: pd.DataFrame, no_fig: bool = False) -> pd.DataFrame:
+    """1.15.0 (D-373): Paper M Figure 3. At the open-dune and main-forest wells whose forward fitted-floor split NSE
+    lies nearest their set's median (1.25.0; until then Script 08's in-sample pick), the TLM, Model A and Model B are
     fitted before MODEL_AB_SPLIT_DATE exactly as model_ab_diagnostics fits the forward split, and run free after it."""
-    if not OUT_08_FREE_RUN_WELLS.exists():
-        warn(f"{OUT_08_FREE_RUN_WELLS.name} not found - run Script 08 first; split free-run figure skipped")
+    # 1.25.0 (Martin, Paper M v1_99 review 1.2): the wells come from THIS split test (ab, model_ab_diagnostics): in each
+    # set, the well whose forward fitted-floor NSE lies nearest the set's median. Was Script 08's in-sample pick.
+    from utils.well_sets import well_sets
+    sel_rows = []
+    for name, rows_ in well_sets(ab, name_col="well"):
+        if name not in SPLIT_FIG_SETS:
+            continue
+        v = rows_[["well", "nse_fwd_B"]].dropna()
+        if v.empty:
+            continue
+        med = float(v["nse_fwd_B"].median())
+        best = v.iloc[(v["nse_fwd_B"] - med).abs().argsort().iloc[0]]
+        sel_rows.append(dict(well_set=name, well=str(best["well"]), n_in_set=int(len(v)), set_median_nse_fwd_B=med))
+    sel = pd.DataFrame(sel_rows)
+    if sel.empty:
+        warn("split free run: no well set to draw")
         return pd.DataFrame()
-    sel = pd.read_csv(OUT_08_FREE_RUN_WELLS)
+    sel["_o"] = sel["well_set"].map({k: i for i, k in enumerate(SPLIT_FIG_SETS)})
+    sel = sel.sort_values("_o").drop(columns="_o")
     split = pd.Timestamp(MODEL_AB_SPLIT_DATE)
     rows, panels = [], []
     for _, w in sel.iterrows():
@@ -596,7 +617,9 @@ def split_free_run(lev: pd.DataFrame, lev_cols: dict, cl: pd.DataFrame, no_fig: 
             runs[tag] = _free_run_series(te, cl, ft, icpt, DRAINAGE_DATUM)
             rows.append(dict(well_set=w["well_set"], well=w["well"], model=tag, label=label,
                              fitted_before=MODEL_AB_SPLIT_DATE, nse_out_of_sample=nse, n_test_months=n_,
-                             n_train_months=int(len(tr))))
+                             n_train_months=int(len(tr)), n_in_set=w["n_in_set"],
+                             set_median_nse_fwd_B=w["set_median_nse_fwd_B"],
+                             rule="nearest the set median of forward fitted-floor split NSE"))
         panels.append((w, h, runs))
     out = pd.DataFrame(rows)
     out.to_csv(OUT_48_SPLIT_FREE_RUN, index=False, float_format="%.6g")
@@ -609,7 +632,7 @@ def split_free_run(lev: pd.DataFrame, lev_cols: dict, cl: pd.DataFrame, no_fig: 
     import matplotlib.dates as mdates
     from utils.render_utils import render_figure
     plt.rcParams.update(MPL_DEFAULTS)
-    set_label = {"open_dune": "open dune", "main_forest": "Main Forest"}
+    set_label = {"open_dune": "open dune", "main_forest": "main forest"}   # 1.25.0: lower case, as Paper M
     fig, axes = plt.subplots(len(panels), 1, figsize=(7.2, 3.0 * len(panels)), dpi=300, sharex=True)
     axes = np.atleast_1d(axes)
     for ax, (w, h, runs) in zip(axes, panels):
@@ -621,7 +644,7 @@ def split_free_run(lev: pd.DataFrame, lev_cols: dict, cl: pd.DataFrame, no_fig: 
             if s_ is None:
                 continue
             nse = out.loc[(out.well == w["well"]) & (out.model == tag), "nse_out_of_sample"].iloc[0]
-            ax.plot(s_.index, s_.values, color=c, lw=1.4, ls=ls, label=f"{label} (NSE {nse:.2f})")
+            ax.plot(s_.index, s_.values, color=c, lw=1.4, ls=ls, label=f"{label} (NSE {_mn(nse)})")
         ax.set_title(f"{str(w['well']).upper()} ({set_label.get(w['well_set'], w['well_set'])})", fontsize=10, loc="left")
         ax.text(0.01, 0.04, f"fitted before {split:%Y}", transform=ax.transAxes, fontsize=8, color="0.35")
         ax.text(split, 1.01, f" run free from {split:%Y}", transform=ax.get_xaxis_transform(), fontsize=8, color="0.35")
@@ -1303,7 +1326,7 @@ def main(no_fig: bool = False) -> int:
     if not no_fig:
         phase(6, "Figure")
         plot(df, agree)
-    split_free_run(lev, lev_cols, cl, no_fig=no_fig)          # 1.15.0 (D-373): Paper M v1_71 Figure 2
+    split_free_run(lev, lev_cols, cl, ab, no_fig=no_fig)      # 1.15.0 (D-373): Paper M Figure 3; 1.25.0 wells from ab
     site_map(no_fig=no_fig)                                   # 1.19.0 (D-362): Paper M v1_73 Figure 1
     result("Pastas cross-check", f"{len(df)} wells; see {OUT_48_AGREEMENT.name}")
     done("48")

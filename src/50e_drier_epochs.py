@@ -8,7 +8,7 @@ utils/reclen_common.py.
 """
 from __future__ import annotations
 
-__version__ = "1.2.0"  # 2026-11-27 (D-349 (1), A3, A4): every fit states its window; the levels come cut at RECORD_FIT_START (reclen_common 1.1.0), so E10's full, pre and post frames lie on 2010 onward and its reverse split scores 2010-17; E10's BIC (and F3's own fit) is scored on the frame the fit used; F1 is F0 under BIC (a constant scaling of P that beta_1 absorbs), so the best forcing is chosen by the strict rule - a variant counts only if its summed BIC is below F0's, else the best is F0; E13 keeps its own uncut wells (D-347 (5)). Was "1.1.0"  # 2026-11-27 (D-348): E13 member-mean centroids and the E11 open-ground coefficient medians from cluster-level wells; FOREST_FORCING_CLUSTERS (4, 5) = C4, C3f per well, unchanged. Was "1.0.1"  # Hollingham (2026) — 2026-11-26 (D-347 (5)): the E13 fits (_e13_run, e13_break) keep
+__version__ = "1.3.0"  # 2026-12-17 (Martin: "approve the bound draft"): E13 flags a fitted-floor fit held at the beta_3 bound as not stable (column beta_3_at_bound in 50_32); the rule and every e13_ key are fixed-floor, so no report key moves. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3, A4): every fit states its window; the levels come cut at RECORD_FIT_START (reclen_common 1.1.0), so E10's full, pre and post frames lie on 2010 onward and its reverse split scores 2010-17; E10's BIC (and F3's own fit) is scored on the frame the fit used; F1 is F0 under BIC (a constant scaling of P that beta_1 absorbs), so the best forcing is chosen by the strict rule - a variant counts only if its summed BIC is below F0's, else the best is F0; E13 keeps its own uncut wells (D-347 (5)). Was "1.1.0"  # 2026-11-27 (D-348): E13 member-mean centroids and the E11 open-ground coefficient medians from cluster-level wells; FOREST_FORCING_CLUSTERS (4, 5) = C4, C3f per well, unchanged. Was "1.0.1"  # Hollingham (2026) — 2026-11-26 (D-347 (5)): the E13 fits (_e13_run, e13_break) keep
 #   the whole record (start=None); their subject is the 2006-08 excess. Nothing else changes.
 # 1.0.0  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
 
@@ -720,7 +720,10 @@ def _e13_table(cent: dict, clim: pd.DataFrame, pets: dict, ccw: pd.DataFrame, se
     t["ccw_abs_bias_change_m"] = [abs(x) - abs(base.loc[k_, "ccw_bias_m"]) for x, k_ in zip(t["ccw_bias_m"], key)]
     # a fit with beta_3 <= 0 has no restoring drainage: its free run drifts without bound, so it is flagged and
     # never read (the recursion's own stability condition, not a threshold)
-    t["stable"] = t["beta_3"] > 0
+    # 1.3.0 (Martin 2026-12-17, the beta_3 bound): a fitted-floor fit held at MODEL_B_BETA3_MIN cannot reach 0, but the
+    # record does not identify its drainage either, so it is flagged the same way and not read (beta_3_at_bound)
+    t["beta_3_at_bound"] = (t["form"] == "B") & (t["beta_3"] <= MODEL_B_BETA3_MIN * (1 + 1e-9))
+    t["stable"] = (t["beta_3"] > 0) & ~t["beta_3_at_bound"]
     t["passes"] = (t["stable"] & (t["excess_share_removed"] >= E13_EXCESS_SHARE)
                    & (t["fwd_rmse_change"] <= E13_RMSE_TOL) & ~(t["ccw_abs_bias_change_m"] > 0))
     return t

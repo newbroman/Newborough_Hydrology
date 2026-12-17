@@ -827,6 +827,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | CoeffShift_WMC3_b2_before |  |  | `10_consolidated_report_numbers.csv` | 2.1097 | volatile | report9 | ok |
 | CoeffShift_WMC3_b3_before |  |  | `10_consolidated_report_numbers.csv` | 0.0788 | volatile | report9 | ok |
 | CoeffShift_WMC3_db1 |  |  | `10_consolidated_report_numbers.csv` | -0.1957 | volatile | report9 | ok |
+| Combined / Edge · Clearfell_p |  |  | `10a_01_ancova_comparison_table.csv` | 0.145948 | volatile | Hollingham_2026_Paper2_amended | ok |
 | Combined / Impact · Scraping_p |  |  | `10a_01_ancova_comparison_table.csv` | 0.376429 | volatile | Hollingham_2026_Paper2_amended, report9 | ok |
 | Combined / Impact · s_coast | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `10a_09_coastal_scale_factor.csv` | -1.69767 | volatile | Newborough_Methods_Supplement | ok |
 | Combined / Impact · s_coast_fitted | δ(d) | coastal-gradient decline rate at distance d (def. report8 §3.6) | `10a_10_coastal_fixed1_sensitivity.csv` | -1.69767 | volatile | Newborough_Methods_Supplement | ok |

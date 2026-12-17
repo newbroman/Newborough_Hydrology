@@ -8,7 +8,7 @@ utils/reclen_common.py.
 """
 from __future__ import annotations
 
-__version__ = "1.7.0"  # 2026-12-16 (Martin, card nw13-forest-edge-2026-12-16): the "open" CCW group leaves out config.FOREST_EDGE_OPEN_WELLS (NW13), as Script 39 1.22.0 does; the _open keys move. Was "1.6.0"  # 2026-12-16 (D-375; Martin: "scripts 50A and 50C should also move to open ground wells only"): the CCW record-length medians are also taken over the open-ground wells (Script 39 in_forest False), group "open" in 50_04 and report keys reclen_ccw_{nse,bias_m,pearson_r}_<form>_median_L<L>_<end>_open. Additive: the all-wells keys stay. Was "1.5.0"  # 2026-12-16 (Martin, card paperM-static-warren-draft: "Approve 1–3; run the Figure 10 tests"): ranwell_by_length() scores Ranwell's 1951-53 seasons from each paired well's own fitted-floor (Model B) coefficients fitted on L calendar months from the start or the end of the record, as 50b's E9 scores them (NSE after the mean offset, headline pairings), with an identity row on the comparison window that reproduces 50b's ranwell_nse_median_model_b; report keys reclen_ranwell_nse_B_median_{L<L>_<end>,cw}[_all_pairings] and reclen_ranwell_n_headline_*. Additive: no existing key or file moves. Was "1.4.0"  # 2026-12-08 (D-373): the TLM (form T, Model B with beta_3 held at 0; reclen_common 1.2.0) is scored on the forecast and within-record hindcast experiments at every length, with reclen_nse_{fwd,rev}_T_* keys; no stability rows (no beta_3). Additive: A, B and M unchanged. Was "1.3.0"  # 2026-12-03 (J-40, D-362): the stable-length report numbers also over land cover and the two named forest sets (utils/well_sets.py), reclen_stable_*_{open_dune,forest,main_forest,coastal_forest}, for Paper M's Table 4 without clusters. Additive. Was "1.2.0"  # 2026-11-27 (D-349 (1), A2): the record-length layout lies on D-347's window - load_inputs() cuts the levels and record_dry_bounds() the dry months at RECORD_FIT_START, so the forecast/hindcast sides, the stability blocks and the CCW start placement are laid out on 2010 onward (forecast lengths above the 96 months of 2010-17 no longer fit, so they are absent, not equal to the full fit); fit_start/fit_end come from the fit; every fit states its window. Was "1.1.0"  # 2026-11-27 (D-348): the per-cluster summary groups over cluster-level wells (boundary and set-aside out); the all-wells group unchanged. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
+__version__ = "1.8.0"  # 2026-12-17 (Martin, Paper M v1_91 review note b0073): report keys reclen_nse_adequate, reclen_first_len_nse_fwd_adequate_<form>_all, reclen_nse_fwd_<form>_median_max_all. Additive. Was "1.7.0"  # 2026-12-16 (Martin, card nw13-forest-edge-2026-12-16): the "open" CCW group leaves out config.FOREST_EDGE_OPEN_WELLS (NW13), as Script 39 1.22.0 does; the _open keys move. Was "1.6.0"  # 2026-12-16 (D-375; Martin: "scripts 50A and 50C should also move to open ground wells only"): the CCW record-length medians are also taken over the open-ground wells (Script 39 in_forest False), group "open" in 50_04 and report keys reclen_ccw_{nse,bias_m,pearson_r}_<form>_median_L<L>_<end>_open. Additive: the all-wells keys stay. Was "1.5.0"  # 2026-12-16 (Martin, card paperM-static-warren-draft: "Approve 1–3; run the Figure 10 tests"): ranwell_by_length() scores Ranwell's 1951-53 seasons from each paired well's own fitted-floor (Model B) coefficients fitted on L calendar months from the start or the end of the record, as 50b's E9 scores them (NSE after the mean offset, headline pairings), with an identity row on the comparison window that reproduces 50b's ranwell_nse_median_model_b; report keys reclen_ranwell_nse_B_median_{L<L>_<end>,cw}[_all_pairings] and reclen_ranwell_n_headline_*. Additive: no existing key or file moves. Was "1.4.0"  # 2026-12-08 (D-373): the TLM (form T, Model B with beta_3 held at 0; reclen_common 1.2.0) is scored on the forecast and within-record hindcast experiments at every length, with reclen_nse_{fwd,rev}_T_* keys; no stability rows (no beta_3). Additive: A, B and M unchanged. Was "1.3.0"  # 2026-12-03 (J-40, D-362): the stable-length report numbers also over land cover and the two named forest sets (utils/well_sets.py), reclen_stable_*_{open_dune,forest,main_forest,coastal_forest}, for Paper M's Table 4 without clusters. Additive. Was "1.2.0"  # 2026-11-27 (D-349 (1), A2): the record-length layout lies on D-347's window - load_inputs() cuts the levels and record_dry_bounds() the dry months at RECORD_FIT_START, so the forecast/hindcast sides, the stability blocks and the CCW start placement are laid out on 2010 onward (forecast lengths above the 96 months of 2010-17 no longer fit, so they are absent, not equal to the full fit); fit_start/fit_end come from the fit; every fit states its window. Was "1.1.0"  # 2026-11-27 (D-348): the per-cluster summary groups over cluster-level wells (boundary and set-aside out); the all-wells group unchanged. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Script 50 (50_record_length.py) as it was at 1.30.0, carried over whole by J-15: its docstring, then its
@@ -813,6 +813,9 @@ def identity_checks(df: pd.DataFrame, ccw: pd.DataFrame) -> dict:
 # ──────────────────────────────────────────────────────────────────────────────
 # Report numbers
 # ──────────────────────────────────────────────────────────────────────────────
+RECLEN_NSE_ADEQUATE = 0.5   # 1.8.0: a median forward NSE taken as a usable forecast (Paper M 4.3)
+
+
 def report_numbers(df, dev, stab, ccw, summ, checks) -> ReportNumbers:
     # J-15 (Script 50 suite 1.0.0): the transfer keys moved to 50c's transfer_report(); the record-length
     # keys below are unchanged.
@@ -832,6 +835,23 @@ def report_numbers(df, dev, stab, ccw, summ, checks) -> ReportNumbers:
                                note=f"median free-run NSE, {'the TLM' if form == FORM_TLM else 'Model ' + form}, fitted on {L} months "
                                     + ("before" if tag == "fwd" else "from")
                                     + f" {MODEL_AB_SPLIT_DATE}; n = {n} wells ({g})")
+    # 1.8.0 (Martin, Paper M v1_91 review, 2026-12-17: "how long it takes to get a reasonable NSE for the fixed
+    # models"): per form, the shortest fitted length whose median forward NSE reaches RECLEN_NSE_ADEQUATE, and the
+    # largest median forward NSE over every length tested (the whole pre-split record included).
+    rr.add("reclen_nse_adequate", RECLEN_NSE_ADEQUATE, unit="",
+           note="median forward NSE taken as a usable forecast in reclen_first_len_nse_fwd_adequate_*")
+    for form, _ in REPORT_FORMS + ((FORM_TLM, True),):
+        _vals = [(L, get("forecast", "all", form, L, "nse")[0]) for L in LENGTHS]
+        _vals = [(L, v) for L, v in _vals if np.isfinite(v)]
+        if not _vals:
+            continue
+        _first = next((L for L, v in _vals if v >= RECLEN_NSE_ADEQUATE and L != FULL), None)
+        if _first is not None:
+            rr.add(f"reclen_first_len_nse_fwd_adequate_{form}_all", float(_first), unit="months",
+                   note=f"shortest fitted length whose median forward NSE reaches {RECLEN_NSE_ADEQUATE}, form {form}")
+        rr.add(f"reclen_nse_fwd_{form}_median_max_all", float(max(v for _, v in _vals)), unit="",
+               note=f"largest median forward NSE over every length tested, the whole pre-split record included; "
+                    f"form {form}")
     for g in gnames:
         for form, _ in REPORT_FORMS:
             for L in LENGTHS[:-1]:

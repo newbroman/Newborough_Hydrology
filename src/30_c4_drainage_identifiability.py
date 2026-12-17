@@ -78,7 +78,7 @@ This is a supplementary diagnostic (Phase 14, opt-in). It does NOT revise the
 canonical C4 coefficients; nothing downstream reads its outputs.
 """
 from __future__ import annotations
-__version__ = "2.13.0"  # 2026-12-10 (Martin, audit A9b: "get script 30 to do the difference tests"): the Main Forest's drainage is not identified as a value (C4 centroid beta_3 p 0.37) but can be identified as the SLOWEST - each other cluster centroid's Model B beta_3 minus C4's, SE = sqrt(se_k^2 + se_C4^2) (the two fits treated as independent; the centroids share the climate and their residuals correlate positively, so this SE is conservative), z and the one-sided p that the other cluster drains faster: c4_beta3_diff_{C1,C2,C3o,C3f}{,_se,_z,_p}; c4_beta3_upper95 (C4 beta_3 + 1.96 SE) and its e-folding time c4_efold_lower95_months (-1/ln(1 - upper)); c4_beta3_n_faster_sig (clusters whose beta_3 exceeds C4's at one-sided p < 0.05). Additive. Was "2.12.0"  # 2026-11-27 (D-349 (1), A5 / N5): every fit states start=RECORD_FIT_START (D-347), and the centroid frames for tests A-D (VIF, corr, cond, hd_sd, the recession test, the closure means) and the per-well panel's frame are cut at RECORD_FIT_START with the fit, so diagnostics and fit share one sample. Was "2.11.0"  # 2026-11-27 (D-348): the centroids and the C4 exclusion sensitivity from cluster-level members (In_Cluster_Level), as Script 03 1.34.0 builds them. Was "2.10.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
+__version__ = "2.14.0"  # 2026-12-17 (Martin, Paper M v1_91 review): report keys c4_exmsl5_* - per-well β₃ range and significant count under both floors over the C4 wells other than CEH13/CEH14. Additive. Was "2.13.0"  # 2026-12-10 (Martin, audit A9b: "get script 30 to do the difference tests"): the Main Forest's drainage is not identified as a value (C4 centroid beta_3 p 0.37) but can be identified as the SLOWEST - each other cluster centroid's Model B beta_3 minus C4's, SE = sqrt(se_k^2 + se_C4^2) (the two fits treated as independent; the centroids share the climate and their residuals correlate positively, so this SE is conservative), z and the one-sided p that the other cluster drains faster: c4_beta3_diff_{C1,C2,C3o,C3f}{,_se,_z,_p}; c4_beta3_upper95 (C4 beta_3 + 1.96 SE) and its e-folding time c4_efold_lower95_months (-1/ln(1 - upper)); c4_beta3_n_faster_sig (clusters whose beta_3 exceeds C4's at one-sided p < 0.05). Additive. Was "2.12.0"  # 2026-11-27 (D-349 (1), A5 / N5): every fit states start=RECORD_FIT_START (D-347), and the centroid frames for tests A-D (VIF, corr, cond, hd_sd, the recession test, the closure means) and the per-well panel's frame are cut at RECORD_FIT_START with the fit, so diagnostics and fit share one sample. Was "2.11.0"  # 2026-11-27 (D-348): the centroids and the C4 exclusion sensitivity from cluster-level members (In_Cluster_Level), as Script 03 1.34.0 builds them. Was "2.10.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
 #   replaces this script's inline rcParams dict, so MPL_DEFAULTS (fonts, T-176's hinting pins) reaches its figures;
 #   only the keys where it departs from the house are set after it. Figures move on the next run.
 # "2.9.0"  # Hollingham (2026) - 2026-11-18 (J-16). The canonical fits reproduce Script 03 again. Since
@@ -159,6 +159,7 @@ from utils.model_utils import fit_ssm, build_ssm_frame, dry_bounds, LCSC_DATA_LI
 from utils.data_utils import normalize_well_name
 from utils.config import (HEADLINE_LAG, DRAINAGE_DATUM, CLUSTER_LABELS,
                           CLUSTER_COLOURS, MSL5_EXCLUDED_WELLS, SSM_MIN_OBS)
+from utils import config   # 2.14.0: MSL5_EXCLUDED_WELLS
 from utils.config import RECORD_FIT_START   # 2.12.0 (D-349 (1)): the D-347 record window
 from utils.paths import (
     INT_CLUSTER_STATS, INT_CLIMATE, INT_WELLS_CLEAN, INT_LOCATIONS,
@@ -587,6 +588,23 @@ def main():
             rpt.add(f"c4_perwell_sig_window100_beta3_{_tag}_model_a", float(_v), unit="per month",
                     era=f"{LCSC_DATA_LIMIT}-month window",
                     note=f"as c4_perwell_sig_window100_beta3_{_tag}; {_MA}")
+    # 2.14.0 (Martin, Paper M v1_91 review, 2026-12-17: "we've already discounted CH13 and CH14, but under the
+    # other wells, would the B3 be better to use?"): the range of per-well β₃ under both floors over the C4
+    # wells other than MSL5_EXCLUDED_WELLS (CEH13, CEH14), window and full record, and how many are significant.
+    _ex_set = {_norm(w) for w in config.MSL5_EXCLUDED_WELLS}
+    _c4x = c4pw[~c4pw["well"].map(_norm).isin(_ex_set)]
+    rpt.add("c4_exmsl5_n_wells", float(len(_c4x)), unit="wells",
+            note="C4 per-well fits other than MSL5_EXCLUDED_WELLS (CEH13, CEH14)")
+    for _col, _sfx, _what in (("beta3", "", "Model B"), ("beta3_model_a", "_model_a", _MA),
+                              ("beta3_full", "_full", "Model B, full record"),
+                              ("beta3_full_model_a", "_full_model_a", f"full record; {_MA}")):
+        for _tag, _v in (("min", _c4x[_col].min()), ("max", _c4x[_col].max())):
+            rpt.add(f"c4_exmsl5_beta3_{_tag}{_sfx}", float(_v), unit="per month",
+                    note=f"{'smallest' if _tag == 'min' else 'largest'} per-well β₃ over the C4 wells other than "
+                         f"CEH13 and CEH14; {_what}")
+        _pc = _col.replace("beta3", "p3")
+        rpt.add(f"c4_exmsl5_n_sig{_sfx}", float(((_c4x[_col] > 0) & (_c4x[_pc] < 0.05)).sum()), unit="wells",
+                note=f"C4 wells other than CEH13 and CEH14 with significant positive β₃ (p < 0.05); {_what}")
     rpt.add("c4_perwell_sig_fullrecord", float(sig_full), unit="wells",
             note="C4 wells with significant positive β₃, full record, Model B")
     rpt.add("c4_perwell_sig_fullrecord_model_a", float(sig_full_a), unit="wells",

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_21.odt — do not edit. source-sha256=355f8e5f9547b24d pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_22.odt — do not edit. source-sha256=b390b87793f2562a pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table: a plain-language guide to the methods paper
@@ -87,45 +87,41 @@ For a forecast, less than you might expect. Fitted on only 24 months before 2018
 
 The drainage coefficient itself takes longer to settle. The fitted-floor model's settles, to within 20 % of its full-record value, after 60 months at a typical well. The fixed-floor model's settles after 36, because a floor set in advance cannot trade off against the model's own resting level. Under the main forest the fitted-floor model's drainage coefficient settles at only 7 wells, and only after 144 months. So a short record gives the fitted-floor model a forecast before it gives a settled drainage coefficient; the fixed-floor model is the other way round.
 
-## []{#anchor-1}4.4 The two hindcasts
+## []{#anchor-1}4.4 The hindcasts
 
-A **hindcast** runs a model over past years, using today's numbers. The paper uses two kinds, and they do different jobs: the well-by-well hindcasts test the models; the hindcast of the whole warren uses the fitted-floor model.
+A **hindcast** runs a model over past years, using today's numbers.
 
-In the well-by-well hindcasts each well is run from 1930 on the RAF Valley weather with its own present-day numbers, and its levels are compared with the old readings, which no fit has seen. The early start just lets the model forget where it began. The question is whether today's ground, given that era's weather, reproduces the levels then recorded.
+Here each well is run from 1930 on the RAF Valley weather with its own present-day numbers, and its levels are compared with the old readings, which no fit has seen. The early start just lets the model forget where it began. The question is whether today's ground, given that era's weather, reproduces the levels then recorded.
 
-The warren hindcast shows how wet the open dune as a whole would have been under the weather of every month since 1930. One rule for the open dune is run from 1930, matched to the measured median of the wells over the years they were read, and turned into areas of open water and wet slack floor with two curves fitted to 43 Sentinel-2 satellite images. Because it is matched to the well record, it is a picture of the past, not evidence that the model is right.
+One run of the fitted-floor model for the whole open dune, with a single set of numbers learned from the open-dune wells together (the open-dune rule), follows the typical level of the wells over the years they were read (Figure 4). Because it learned from those wells, that shows how well it fits, not a test it could fail.
 
 ![](Pictures/NRG_plain_v1_20_47_06b_free_run_vs_wells_paper.png){width="468.00pt" height="209.37pt"}
 
 **Figure 4.** The open-dune rule, run on the weather alone from 1930 (green), against the typical level of the measured wells in months when at least 20 were read (black), over the years they were read. The rule learned its numbers from these wells, so this shows how well it fits, not a test it could fail.
 
-![](Pictures/NRG_plain_v1_20_47_04_hindcast_still_2000-12.png){width="468.00pt" height="263.25pt"}
-
-**Figure 5.** One month of the warren hindcast, December 2000. Blue is open water and yellow is wet slack floor, worked out from the model's water level; pale orange is slack floor wetter than anything measured. The strip below gives the modelled water level for every month since 1930. It pictures today's warren under that month's weather; it is not a record of what happened.
-
 For the dry decade of 1989--96 the models are compared first at the 5 wells on open ground, all at least 275 metres from the forest. There the fitted-floor model puts the water table 0.12 metres too high at the median well, with a skill of 0.44. The fixed-floor model is too low: 0.30 metres with its floor at 3.7 metres (a skill of −0.17), and 0.37 metres with its floor at the sea (−0.66). The traditional linear model, which cannot be run from 1930, is 1.47 metres too low when started from the first reading. The wells under the trees are reported separately, because none of the three models knows about a canopy, and under the trees all three fail. One open well, NW13, only 57 metres from the forest edge, behaves like the forest wells: the fitted-floor model scores −1.51 there and is 0.44 metres too high. Across the six open wells, the further a well is from the forest, the better the fit. Taken over all 9 wells together, the fixed-floor model with its floor at 3.7 metres looks closest, only 0.02 metres out, but that is wells too dry on open ground balanced by wells too wet under the trees. At NW11, WMC3 and NW13 the water fell below the bottom of the pipe; the true level was lower still, and every model sits above those readings.
 
 ![](Pictures/NRG_plain_v1_20_39_04_hindcast.png){width="420.78pt" height="491.07pt"}
 
-**Figure 6.** The dry decade, 1989--96, at the 9 wells read then, grouped by what covers the ground: open ground; NW13, open ground beside the forest edge; forest then and now; and NW9, open then and under trees now. Black dots are the readings; the blue line is the fitted-floor model, run from 1930 with today's numbers, and the blue band shows how far it moves with the uncertainty in its rain number; the grey lines are the fixed-floor model with its floor at 3.7 metres (dashed) and at the sea (dash-dot). The dotted line is the bottom of the pipe: at the wells marked \"goes dry\", readings resting on it mean the water had fallen below the pipe. On open ground away from the forest the blue line follows the readings closely; beside and under the trees every model is too wet.
+**Figure 5.** The dry decade, 1989--96, at the 9 wells read then, grouped by what covers the ground: open ground; NW13, open ground beside the forest edge; forest then and now; and NW9, open then and under trees now. Black dots are the readings; the blue line is the fitted-floor model, run from 1930 with today's numbers, and the blue band shows how far it moves with the uncertainty in its rain number; the grey lines are the fixed-floor model with its floor at 3.7 metres (dashed) and at the sea (dash-dot). The dotted line is the bottom of the pipe: at the wells marked \"goes dry\", readings resting on it mean the water had fallen below the pipe. On open ground away from the forest the blue line follows the readings closely; beside and under the trees every model is too wet.
 
 For Ranwell's seasons the fitted-floor model does well, with a median skill of 0.83 at the three main sites, against 0.46 for the fixed-floor model with its floor at 3.7 metres. The two results do not conflict: the seasons test scores the swing about the average, and the dry decade scores the average itself.
 
 ![](Pictures/NRG_plain_v1_20_44_07c_hindcast_paper.png){width="468.00pt" height="407.68pt"}
 
-**Figure 7.** Ranwell's seasons, 1951--53, at three sites. Black: the monthly average of Ranwell's readings. Green: the fitted-floor model at the nearby modern well, run from 1930, with its average difference from the readings removed. The model follows the seasonal rise and fall.
+**Figure 6.** Ranwell's seasons, 1951--53, at three sites. Black: the monthly average of Ranwell's readings. Green: the fitted-floor model at the nearby modern well, run from 1930, with its average difference from the readings removed. The model follows the seasonal rise and fall.
 
-## []{#anchor-1}4.5 Neighbouring wells
+## []{#anchor-2}4.5 Neighbouring wells
 
 Where a well's own record has a gap, it is better filled from a measured neighbour than from any model. With stretches of 54 months hidden in turn, each well's average spring level was put back from its nearest measured neighbour with a typical miss of 0.041 metres, against 0.091 metres from the fitted-floor model run on the weather.
 
 ![](Pictures/NRG_plain_v1_20_51_10_gap_fill_nearest.png){width="468.00pt" height="224.64pt"}
 
-**Figure 8.** Filling a gap from a neighbour. (a) How far each method missed the hidden spring level, in a stretch before 2018 (red: March 2006 to August 2010) and one after it (blue: September 2021 to February 2026), with neighbours closer than 50 metres left out; bars are medians on a log scale, and the model bar is the fitted-floor model run on the weather. (b) The same misses against the distance to the neighbour; the dashed line is the 50-metre cut-off.
+**Figure 7.** Filling a gap from a neighbour. (a) How far each method missed the hidden spring level, in a stretch before 2018 (red: March 2006 to August 2010) and one after it (blue: September 2021 to February 2026), with neighbours closer than 50 metres left out; bars are medians on a log scale, and the model bar is the fitted-floor model run on the weather. (b) The same misses against the distance to the neighbour; the dashed line is the 50-metre cut-off.
 
 Can a new well borrow a neighbour's numbers? Each well's fitted-floor numbers, fitted on the years before 2018, were run at its nearest neighbour (typically 123 metres away) and scored month by month on the neighbour's readings since 2018, against limits set before the test. On the open dune both hold: r² 0.82 against 0.83 with the well's own numbers, and a typical miss of 0.10 metres against 0.07. In the forest the rises and falls carry over (r² 0.68 against 0.70) and the level holds, narrowly.
 
-## []{#anchor-1}4.6 Where the fixed floor does better
+## []{#anchor-2}4.6 Where the fixed floor does better
 
 The fixed-floor model wins on two things. Its drainage coefficient settles on a shorter record, 36 months against 60. And it can be worked out under the main forest, where the fitted-floor model's cannot. Both come from fixing the floor, which nothing measured fixes.
 
@@ -143,13 +139,13 @@ It did not deliver the physics it was built for. At one main-forest well, CEH14,
   Level error (m), 1989--96, the same 5 wells          +0.12   −0.30   −1.47
   ---------------------------------------------------- ------- ------- -------
 
-# []{#anchor-1}5. Discussion
+# []{#anchor-2}5. Discussion
 
-## []{#anchor-1}5.1 Which model to use, and why
+## []{#anchor-2}5.1 Which model to use, and why
 
 The fitted-floor model is the one to use. It forecasts best on every test within the recorded climate: on the months it was fitted to, across the 2018 split both ways, and from two years of record. It reproduces the seasons of another climate. On the dry decade it is closest on open ground. The traditional linear model drifts on every free run, so a forecast needs a leak that responds to the water level. The fixed-floor model's advantages are narrower than they look, and its one remaining use is as the other candidate's answer in a drier climate.
 
-## []{#anchor-1}5.2 Limits of the fitted-floor model
+## []{#anchor-2}5.2 Limits of the fitted-floor model
 
 For the dry decade of 1989--96 it puts the water table on open ground 0.12 metres too high. That is within the model's ordinary error over a stretch that long. Run the same way at the same wells over every 84-month stretch of the modern record before the years it was fitted on, it is between 0.22 metres too low and 0.06 metres too high. 1989--96 was 110 millimetres a year drier than the modern average, and the model runs higher there than over any modern stretch; but the two driest modern stretches put it 0.22 metres too low and 0.01 metres out. One dry decade cannot show whether a drier climate pulls the model too high. If it does, the reason would be that the model returns quickly to a resting level learned from the modern record, so a lasting drier shift would pull its level down less than the real one fell. Part of any miss may also be the warren's own change since: the forest has grown and been felled, and the coast has retreated. Three other explanations were checked and ruled out: the model's numbers held from then to now away from the felled ground; a different way of calculating evaporation would make the model wetter still, not drier; and the coast's retreat since then has left no mark, because the model's miss shows no trend with distance from the sea across the 9 wells, which lie 0.4 to 1.5 kilometres from it.
 
@@ -157,13 +153,13 @@ Under the main forest its drainage coefficient cannot be worked out from the rec
 
 Its resting level is fitted, not physical. The model's constant and its drainage coefficient are almost interchangeable: their estimates correlate at 0.96 at the median well. The level its drainage refers to lies about 1.6 metres below ground at the median well. It describes the water level, not the bottom of the aquifer.
 
-## []{#anchor-1}5.3 Using the chosen model
+## []{#anchor-2}5.3 Using the chosen model
 
 For the coming years, a well's own numbers or a neighbour's will do, from its whole record or from two years of it. For another climate's seasons, a well's own numbers will do. For a lasting drier spell, on open ground, a well's own numbers put the 1989--96 water table 0.12 metres too high from its whole record, and between 0.08 metres too low and 0.21 metres too high from shorter records; all 15 are within the model's ordinary error over a stretch that long. A shorter record adds little.
 
 ![](Pictures/NRG_plain_v1_20_50_55_decision_tree_wells.png){width="468.00pt" height="424.13pt"}
 
-**Figure 9.** What the model lets you predict. Each path starts from a well's record and ends in the fitted-floor model's skill on the coming years (after 2018), on another climate's seasons (Ranwell's 1951--53 readings) and over a lasting drier spell (the 1989--96 levels, on open ground). Ticks and crosses show whether a neighbour's numbers pass the test against the well's own, on a rule set before the test, and, on the drier spell, whether a well's own numbers fall within the model's ordinary error over a stretch that long (0.22 metres). The main forest is not predicted.
+**Figure 8.** What the model lets you predict. Each path starts from a well's record and ends in the fitted-floor model's skill on the coming years (after 2018), on another climate's seasons (Ranwell's 1951--53 readings) and over a lasting drier spell (the 1989--96 levels, on open ground). Ticks and crosses show whether a neighbour's numbers pass the test against the well's own, on a rule set before the test, and, on the drier spell, whether a well's own numbers fall within the model's ordinary error over a stretch that long (0.22 metres). The main forest is not predicted.
 
 Under the Met Office's high-emissions climate scenario (UKCP18), the fitted-floor model puts the typical lasting fall of the summer water level at 0.20 metres in the 2050s, a climate about as much drier as the 1989--96 decade, so within what the hindcast has tested. In the 2080s it is 0.37 metres, under a climate drier than anything in the record. The record cannot say whether these falls are too small: the one dry decade puts the model too high, but by no more than its ordinary error. The fixed-floor model, the other candidate, puts them at 0.27 and 0.48 metres, because its slower return carries a summer deficit forward. That is quoted beside every projection as the other candidate's answer, not as a second forecast. The main forest is not projected.
 
@@ -183,17 +179,17 @@ Models like Pastas's are the right kind for forecasting within the recorded clim
   Traditional linear model: constant leak (mm a month)   250     122     −107 to 146       229
   ------------------------------------------------------ ------- ------- ----------------- -------
 
-## []{#anchor-1}5.4 Open questions
+## []{#anchor-2}5.4 Open questions
 
 Two questions remain open. Where is the bottom of the aquifer that the water drains to? A mapped clay surface or an outlet level would fix the fixed-floor model's floor from outside the fit, and would bring it back as a physical model. And what matters for the plants: the level each month, or how long the water stays above some depth, or when the spring peak comes? The model should be scored on whatever that is.
 
-# []{#anchor-1}6. Conclusions
+# []{#anchor-2}6. Conclusions
 
 Of three simple models fitted to a monthly water-level record, the standard Pastas model written one month at a time, with a floor it works out for itself, is the one to use for forecasting. Within the recorded climate it forecasts from two years of readings, and a new well can borrow a neighbour's numbers. A model whose leak does not change with the water level drifts and cannot forecast. A floor fixed in advance forecasts worse on every test within the record, and its closer average on a drier decade comes from misses that cancel.
 
 Its untested ground is a lastingly drier climate: for the one dry decade on record it puts the water table on open ground 0.12 metres too high, within its ordinary error. At Newborough, under a high-emissions climate, it puts the typical fall of the summer water level at 0.20 metres in the 2050s and 0.37 metres in the 2080s. The record cannot say whether those falls are too small, so the fixed-floor model's 0.48 metres for the 2080s is quoted beside them, to show how much larger the fall could be under the other model; it is not a second forecast. The main forest is left out, because its drainage coefficient cannot be worked out from the record.
 
-# []{#anchor-1}Glossary
+# []{#anchor-2}Glossary
 
 **Dipwell.** A shallow perforated pipe in which the water level is measured by hand.
 
@@ -213,6 +209,6 @@ Its untested ground is a lastingly drier climate: for the one dry decade on reco
 
 **Traditional linear model.** Rain in, evaporation out and a constant leak, the same every month whatever the level; nothing pulls the level back.
 
-# []{#anchor-1}Further reading
+# []{#anchor-2}Further reading
 
 Hollingham, M. (2026) Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted. In preparation.

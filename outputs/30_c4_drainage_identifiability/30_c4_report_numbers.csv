@@ -17,6 +17,19 @@ c4_perwell_sig_window100,,,0.0,wells,"C4 wells with significant positive β₃, 
 c4_perwell_sig_window100_model_a,,,3.0,wells,"C4 wells with significant positive β₃, 98-month window; Model A at 3.7 m, sensitivity (D-332)"
 c4_perwell_sig_window100_beta3_min_model_a,,98-month window,0.02539022129885978,per month,"as c4_perwell_sig_window100_beta3_min; Model A at 3.7 m, sensitivity (D-332)"
 c4_perwell_sig_window100_beta3_max_model_a,,98-month window,0.038961460851607205,per month,"as c4_perwell_sig_window100_beta3_max; Model A at 3.7 m, sensitivity (D-332)"
+c4_exmsl5_n_wells,,,7.0,wells,"C4 per-well fits other than MSL5_EXCLUDED_WELLS (CEH13, CEH14)"
+c4_exmsl5_beta3_min,,,0.010641814249491037,per month,smallest per-well β₃ over the C4 wells other than CEH13 and CEH14; Model B
+c4_exmsl5_beta3_max,,,0.036340070925845236,per month,largest per-well β₃ over the C4 wells other than CEH13 and CEH14; Model B
+c4_exmsl5_n_sig,,,0.0,wells,C4 wells other than CEH13 and CEH14 with significant positive β₃ (p < 0.05); Model B
+c4_exmsl5_beta3_min_model_a,,,0.009560954405185233,per month,"smallest per-well β₃ over the C4 wells other than CEH13 and CEH14; Model A at 3.7 m, sensitivity (D-332)"
+c4_exmsl5_beta3_max_model_a,,,0.038961460851607205,per month,"largest per-well β₃ over the C4 wells other than CEH13 and CEH14; Model A at 3.7 m, sensitivity (D-332)"
+c4_exmsl5_n_sig_model_a,,,3.0,wells,"C4 wells other than CEH13 and CEH14 with significant positive β₃ (p < 0.05); Model A at 3.7 m, sensitivity (D-332)"
+c4_exmsl5_beta3_min_full,,,0.015925670069887807,per month,"smallest per-well β₃ over the C4 wells other than CEH13 and CEH14; Model B, full record"
+c4_exmsl5_beta3_max_full,,,0.0365305961177702,per month,"largest per-well β₃ over the C4 wells other than CEH13 and CEH14; Model B, full record"
+c4_exmsl5_n_sig_full,,,1.0,wells,"C4 wells other than CEH13 and CEH14 with significant positive β₃ (p < 0.05); Model B, full record"
+c4_exmsl5_beta3_min_full_model_a,,,0.016670120433341984,per month,"smallest per-well β₃ over the C4 wells other than CEH13 and CEH14; full record; Model A at 3.7 m, sensitivity (D-332)"
+c4_exmsl5_beta3_max_full_model_a,,,0.03995048616378236,per month,"largest per-well β₃ over the C4 wells other than CEH13 and CEH14; full record; Model A at 3.7 m, sensitivity (D-332)"
+c4_exmsl5_n_sig_full_model_a,,,7.0,wells,"C4 wells other than CEH13 and CEH14 with significant positive β₃ (p < 0.05); full record; Model A at 3.7 m, sensitivity (D-332)"
 c4_perwell_sig_fullrecord,,,1.0,wells,"C4 wells with significant positive β₃, full record, Model B"
 c4_perwell_sig_fullrecord_model_a,,,7.0,wells,"C4 wells with significant positive β₃, full record; Model A at 3.7 m, sensitivity (D-332)"
 c4_centroid_beta3_excl,,,0.022159177920268777,per month,"C4 centroid β₃ excluding MSL5_EXCLUDED_WELLS — sensitivity, not the headline"

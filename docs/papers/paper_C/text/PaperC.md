@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_C/PaperC_v1_12.odt — do not edit. source-sha256=0e482c4d85ad23b8 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_C/PaperC_v1_13.odt — do not edit. source-sha256=4e8869e235c2b702 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 A wet period drained and a canopy closed: what lowered a coastal dune water table in 2009--10
@@ -83,7 +83,7 @@ The coastal panel regression fits monthly levels with a fixed effect per well an
 
 ## []{#anchor}4.1 The fall, and how much of it was memory
 
-The fall followed how fast each well drained before it. The winter 2009/10 shortfall, each well's winter peak against its own peaks of the three winters before, follows its drainage coefficient β₃ fitted on 2005 to June 2009 (Spearman ρ 0.83, 25 wells; Figure 2a). The slowest-draining wells fell most.
+The fall followed how fast each well drained before it. The winter 2009/10 shortfall, each well's winter peak against its own peaks of the three winters before, follows its drainage coefficient β₃ fitted on 2005 to June 2009 (Spearman ρ 0.83, 25 wells; Figure 2a). 3 of the slowest, NW10, CEH2 and CEH14, drained too slowly for the fit to resolve: their β₃ sits at the model's lower bound, a limit, not a measurement. They rank slowest whatever their true values, so ρ is 0.82 to 0.83 in any order among them, and 0.78 without them. The slowest-draining wells fell most.
 
 -   **It holds with the plantation edge held fixed** (partial ρ 0.70, p = 0.001 allowing for spatial autocorrelation). The edge adds little once β₃ is known (0.36, p = 0.11).
 -   **It is not a broad east-west trend.** It survives the removal of one (0.74).
@@ -176,7 +176,7 @@ The windows before the fall are short (at most 51 months), and the β₁ ratios 
 
 ![](Pictures/2.png){width="6.3in" height="5.064640591966174in"}
 
-**Figure 2.** (a) Each well's drainage coefficient β₃ before the fall (2005 to June 2009), beside the winter 2009/10 shortfall. (b) The fall in the mean spring level, 2006--09 to 2010--25, interpolated between the wells. (Sources: 26d_fall_prefall_beta3_map.png; 26d_fall_2005_09_map.png.)
+**Figure 2.** (a) Each well's drainage coefficient β₃ before the fall (2005 to June 2009), beside the winter 2009/10 shortfall. Wells marked "at bound" sit at the model's lower bound on β₃. (b) The fall in the mean spring level, 2006--09 to 2010--25, interpolated between the wells. (Sources: 26d_fall_prefall_beta3_map.png; 26d_fall_2005_09_map.png.)
 
 ![](Pictures/3.png){width="6.3in" height="2.73in"}
 

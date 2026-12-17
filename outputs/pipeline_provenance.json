@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T17:23:57",
+ "generated": "2026-12-17T19:43:39",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -1084,8 +1084,8 @@
     "outputs/26d_spring_summer_gap/26d_group_summary.csv": "ee38a6ef7549ebd8ea62b11c0f163dbed488b0efdc82c02070e30e3f1309cf8b",
     "outputs/26d_spring_summer_gap/26d_long_record.csv": "9abbff6ca53a5042ecee1f535968f4e520c1da5393960f831f91104a3c344ac8",
     "outputs/26d_spring_summer_gap/26d_per_well.csv": "70d2d9d6a78ad5753154be23996d329a234ae26394bfd26627f4e33965ca59cf",
-    "outputs/26d_spring_summer_gap/26d_report_numbers.csv": "8c0ecc995578a0b2667877c94d94af783adf5aff6bff484b9c5fce66f8103426",
-    "outputs/26d_spring_summer_gap/26d_results.txt": "5d118e8b544b7b0b62c199e381a0b49db7ef6a539f79f7e18273c641bc7c22ab",
+    "outputs/26d_spring_summer_gap/26d_report_numbers.csv": "d41ae8f55ed8582552629d2e624eceac6e6b83a296739ee5b0a2efe0265b2e87",
+    "outputs/26d_spring_summer_gap/26d_results.txt": "b7061f0566855708d622e27314c711162aaa1d20a3df4688bf35bf2365aa84d6",
     "outputs/26d_spring_summer_gap/26d_robustness.csv": "5eebf30840e1bb5c952a791495d0ac29384ce1b4f9e88f23136dc8d565946815",
     "outputs/26d_spring_summer_gap/26d_spring_summer_gap.png": "2631f3db924e34219f239e9b3bed204b100e7c03bdc07fafbede16a2c8b882e5",
     "outputs/26d_spring_summer_gap/26d_table.csv": "e11507914634dced512e7fda7e86c1d4214776e240ca26dd24c2c815ea392959"
@@ -1107,12 +1107,13 @@
     "outputs/25_coastal_gradient/25_21_step_vs_trend.csv": "e2ac48c293b277fead8298f5775a2c925a5f13f5e84b5fc6376a74ec81a24b05",
     "outputs/25_coastal_gradient/25_23_fall_decomposition.csv": "da955bfd2e217fddb828e6df90b42284b51fa3945fcfb21f2d6d51260918f33c",
     "outputs/25_coastal_gradient/25_24_fall_by_distance_band.csv": "a02571f97bb49278e415b9fddbe9a8879d1f2f05e2344fc2b7378746eb7bb8b7",
+    "outputs/25_coastal_gradient/25_31c_drawdown_source_wells.csv": "4e3124c08e97f954de99cb50d9d0cfe0df187d60e3893fb658ed93292c458cae",
     "outputs/26_van_willegen_msl/26_msl_annual_per_well.csv": "b66e8c4d4d210c68c49c0aff0ebe1090a33f4ae719034d815a1e2c7f138c59dc"
    },
    "inputs_unresolved": [],
-   "seconds": 180.2,
-   "started": "2026-12-16T01:37:25",
-   "version": "1.12.0"
+   "seconds": 178.7,
+   "started": "2026-12-17T19:40:41",
+   "version": "1.13.0"
   },
   "28_c3_detrend_check.py": {
    "emitted": {

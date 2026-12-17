@@ -253,6 +253,12 @@ pastas_n_not_identified_C2_full_record,,,0.0,wells,"full_record, C2 (Dune): well
 pastas_n_not_identified_C5_full_record,,,0.0,wells,"full_record, C3f (Western Dune, forest): wells not identified (of 7)"
 pastas_n_not_identified_C3_full_record,,,0.0,wells,"full_record, C3o (Western Dune, open): wells not identified (of 17)"
 pastas_n_not_identified_C4_full_record,,,3.0,wells,"full_record, C4 (Main Forest): wells not identified (of 9)"
+pastas_a_max_days,,,10000.0,days,"upper bound on the Pastas Exponential response time a (rfunc default pmax, unchanged here)"
+pastas_beta3_min_implied,,,0.003039122489154722,per month,the monthly-form beta_3 Pastas's cap on a implies: 1 - exp(-DAYS_PER_MONTH / a_max); Pastas cannot go below it
+pastas_n_at_a_cap_comparison_window,,,1.0,wells,comparison_window: wells whose Pastas AR(1) response time sits on its cap of 10000 days
+pastas_wells_at_a_cap_comparison_window,,,CEH13,,comparison_window: the wells counted in pastas_n_at_a_cap_comparison_window
+pastas_n_at_a_cap_full_record,,,1.0,wells,full_record: wells whose Pastas AR(1) response time sits on its cap of 10000 days
+pastas_wells_at_a_cap_full_record,,,CEH13,,full_record: the wells counted in pastas_n_at_a_cap_full_record
 pastas_vs_ssmB_beta_1_recharge_r,,,0.9934905488553805,,"Pearson r, Pastas (AR1 noise) beta_1_recharge against SSM ssmB at n = 66 wells (all, comparison_window)"
 pastas_vs_ssmB_beta_1_recharge_rho,,,0.9914831437219499,,"Spearman rho, Pastas (AR1 noise) beta_1_recharge against SSM ssmB at n = 66 wells (all, comparison_window)"
 pastas_vs_ssmB_beta_1_recharge_median_ratio,,,1.025812611846143,,"median Pastas:ssmB ratio of beta_1_recharge (p16 1.009, p84 1.066; all, comparison_window)"

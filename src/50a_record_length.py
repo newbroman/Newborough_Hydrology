@@ -8,7 +8,7 @@ utils/reclen_common.py.
 """
 from __future__ import annotations
 
-__version__ = "1.8.0"  # 2026-12-17 (Martin, Paper M v1_91 review note b0073): report keys reclen_nse_adequate, reclen_first_len_nse_fwd_adequate_<form>_all, reclen_nse_fwd_<form>_median_max_all. Additive. Was "1.7.0"  # 2026-12-16 (Martin, card nw13-forest-edge-2026-12-16): the "open" CCW group leaves out config.FOREST_EDGE_OPEN_WELLS (NW13), as Script 39 1.22.0 does; the _open keys move. Was "1.6.0"  # 2026-12-16 (D-375; Martin: "scripts 50A and 50C should also move to open ground wells only"): the CCW record-length medians are also taken over the open-ground wells (Script 39 in_forest False), group "open" in 50_04 and report keys reclen_ccw_{nse,bias_m,pearson_r}_<form>_median_L<L>_<end>_open. Additive: the all-wells keys stay. Was "1.5.0"  # 2026-12-16 (Martin, card paperM-static-warren-draft: "Approve 1–3; run the Figure 10 tests"): ranwell_by_length() scores Ranwell's 1951-53 seasons from each paired well's own fitted-floor (Model B) coefficients fitted on L calendar months from the start or the end of the record, as 50b's E9 scores them (NSE after the mean offset, headline pairings), with an identity row on the comparison window that reproduces 50b's ranwell_nse_median_model_b; report keys reclen_ranwell_nse_B_median_{L<L>_<end>,cw}[_all_pairings] and reclen_ranwell_n_headline_*. Additive: no existing key or file moves. Was "1.4.0"  # 2026-12-08 (D-373): the TLM (form T, Model B with beta_3 held at 0; reclen_common 1.2.0) is scored on the forecast and within-record hindcast experiments at every length, with reclen_nse_{fwd,rev}_T_* keys; no stability rows (no beta_3). Additive: A, B and M unchanged. Was "1.3.0"  # 2026-12-03 (J-40, D-362): the stable-length report numbers also over land cover and the two named forest sets (utils/well_sets.py), reclen_stable_*_{open_dune,forest,main_forest,coastal_forest}, for Paper M's Table 4 without clusters. Additive. Was "1.2.0"  # 2026-11-27 (D-349 (1), A2): the record-length layout lies on D-347's window - load_inputs() cuts the levels and record_dry_bounds() the dry months at RECORD_FIT_START, so the forecast/hindcast sides, the stability blocks and the CCW start placement are laid out on 2010 onward (forecast lengths above the 96 months of 2010-17 no longer fit, so they are absent, not equal to the full fit); fit_start/fit_end come from the fit; every fit states its window. Was "1.1.0"  # 2026-11-27 (D-348): the per-cluster summary groups over cluster-level wells (boundary and set-aside out); the all-wells group unchanged. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
+__version__ = "1.9.0"  # 2026-12-17 (Martin, Paper M v1_98: "approve, add the fields"): bound_fit_report() - report keys beta3_bound_B_max_length_reclen_fits, beta3_bound_B_n_reclen_fits_main_forest, beta3_bound_B_n_wells_reclen_fits_main_forest, beta3_bound_B_nse_max_reclen_fits. Additive: no existing key moves. Was "1.8.0"  # 2026-12-17 (Martin, Paper M v1_91 review note b0073): report keys reclen_nse_adequate, reclen_first_len_nse_fwd_adequate_<form>_all, reclen_nse_fwd_<form>_median_max_all. Additive. Was "1.7.0"  # 2026-12-16 (Martin, card nw13-forest-edge-2026-12-16): the "open" CCW group leaves out config.FOREST_EDGE_OPEN_WELLS (NW13), as Script 39 1.22.0 does; the _open keys move. Was "1.6.0"  # 2026-12-16 (D-375; Martin: "scripts 50A and 50C should also move to open ground wells only"): the CCW record-length medians are also taken over the open-ground wells (Script 39 in_forest False), group "open" in 50_04 and report keys reclen_ccw_{nse,bias_m,pearson_r}_<form>_median_L<L>_<end>_open. Additive: the all-wells keys stay. Was "1.5.0"  # 2026-12-16 (Martin, card paperM-static-warren-draft: "Approve 1–3; run the Figure 10 tests"): ranwell_by_length() scores Ranwell's 1951-53 seasons from each paired well's own fitted-floor (Model B) coefficients fitted on L calendar months from the start or the end of the record, as 50b's E9 scores them (NSE after the mean offset, headline pairings), with an identity row on the comparison window that reproduces 50b's ranwell_nse_median_model_b; report keys reclen_ranwell_nse_B_median_{L<L>_<end>,cw}[_all_pairings] and reclen_ranwell_n_headline_*. Additive: no existing key or file moves. Was "1.4.0"  # 2026-12-08 (D-373): the TLM (form T, Model B with beta_3 held at 0; reclen_common 1.2.0) is scored on the forecast and within-record hindcast experiments at every length, with reclen_nse_{fwd,rev}_T_* keys; no stability rows (no beta_3). Additive: A, B and M unchanged. Was "1.3.0"  # 2026-12-03 (J-40, D-362): the stable-length report numbers also over land cover and the two named forest sets (utils/well_sets.py), reclen_stable_*_{open_dune,forest,main_forest,coastal_forest}, for Paper M's Table 4 without clusters. Additive. Was "1.2.0"  # 2026-11-27 (D-349 (1), A2): the record-length layout lies on D-347's window - load_inputs() cuts the levels and record_dry_bounds() the dry months at RECORD_FIT_START, so the forecast/hindcast sides, the stability blocks and the CCW start placement are laid out on 2010 onward (forecast lengths above the 96 months of 2010-17 no longer fit, so they are absent, not equal to the full fit); fit_start/fit_end come from the fit; every fit states its window. Was "1.1.0"  # 2026-11-27 (D-348): the per-cluster summary groups over cluster-level wells (boundary and set-aside out); the all-wells group unchanged. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Script 50 (50_record_length.py) as it was at 1.30.0, carried over whole by J-15: its docstring, then its
@@ -1002,6 +1002,25 @@ def plot(summ: pd.DataFrame) -> None:
 
 
 # ──────────────────────────────────────────────────────────────────────────────
+def bound_fit_report(rr, df: pd.DataFrame) -> None:
+    """1.9.0 (Martin 2026-12-17, Paper M v1_98): where the record-length fits that hold beta_3 at its lower bound
+    fall - the longest record on which any does, how many are at main-forest wells (utils/well_sets.py) and at how
+    many of them, and the best NSE any of them scores, so Paper M can say a bound fit is a limit, not a measurement,
+    and that none forecasts usefully."""
+    from utils.config import WELLSET_MAIN_FOREST
+    b = df[(df["form"] == "B") & (pd.to_numeric(df["beta_3"], errors="coerce") == MODEL_B_BETA3_MIN)]
+    lens = pd.to_numeric(b["length"], errors="coerce")        # "full" never binds; non-numeric would read NaN
+    mf = b[b["well"].astype(str).str.lower().isin(set(WELLSET_MAIN_FOREST))]
+    what = f"Model B record-length fits (50_01) with beta_3 held at its lower bound {MODEL_B_BETA3_MIN:g}"
+    rr.add("beta3_bound_B_max_length_reclen_fits", float(lens.max()) if len(b) else float("nan"), unit="months",
+           note=f"{what}: the longest fitted record on which any binds")
+    rr.add("beta3_bound_B_n_reclen_fits_main_forest", float(len(mf)), unit="count", note=f"{what}: at main-forest wells")
+    rr.add("beta3_bound_B_n_wells_reclen_fits_main_forest", float(mf["well"].nunique()), unit="wells",
+           note=f"{what}: main-forest wells with at least one")
+    rr.add("beta3_bound_B_nse_max_reclen_fits", float(pd.to_numeric(b["nse"], errors="coerce").max()), unit="",
+           note=f"{what}: the highest NSE any of them scores (forecast and within-record hindcast; stability fits are not scored)")
+
+
 def main(no_fig: bool = False) -> int:
     banner("50a", "What the record length decides (D-222)", version=__version__)
     DIR_50A.mkdir(parents=True, exist_ok=True)
@@ -1066,6 +1085,7 @@ def main(no_fig: bool = False) -> int:
                                "full-record fit per well (50_01 stability, full)"),
         "ccw_by_length": (ccw, "beta_3", "the CCW hindcast at every length (50_03)"),
     })
+    bound_fit_report(rr, df)             # 1.9.0
     ranwell_length_report(rr, rwl)       # 1.5.0
     rr.save(OUT_50A_REPORT_NUMBERS); saved(f"{OUT_50A_REPORT_NUMBERS.name} ({len(rr.rows)} rows)")
     if not no_fig:

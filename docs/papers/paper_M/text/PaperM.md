@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_93.odt — do not edit. source-sha256=278ec9e67cb0af4e pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_94.odt — do not edit. source-sha256=88c1859b8e970736 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -20,7 +20,7 @@ Draft --- 2026
 -   At Ranwell's three headline sites, the fitted-floor model also reproduces the seasons of 1951--53 best (0.83, against 0.46 for a fixed floor).
 -   On the drier decade of 1989--96, at the 5 open-ground wells, the fitted-floor model puts the water table 0.12 m too high, with NSE 0.44; the fixed-floor model is 0.30 m too low, with NSE −0.17.
 -   Forecasts fail under the main forest, where every model fails across the split (the fitted-floor model scores 0.12 forward), and at the 2 wells of 1989--96 that were forest then and are under forest now (−3.78 and −3.65). The coastal forest forecasts as well as the open dune (0.78).
--   The fitted-floor model serves new and broken records. One well's coefficients forecast its neighbour nearly as well as the neighbour's own (r² 0.82 against 0.83), and the nearest measured well fills a gap in a record (median miss 0.041 m).
+-   The fitted-floor model serves new and broken records. On the open dune one well's coefficients forecast its neighbour nearly as well as the neighbour's own (r² 0.82 against 0.83), and in the forest the level holds, narrowly; the nearest measured well fills a gap in a record (median miss 0.041 m).
 
 We recommend the fitted-floor model, and quote the fixed-floor model's larger summer fall beside its projections.
 

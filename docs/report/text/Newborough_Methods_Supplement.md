@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_225.odt — do not edit. source-sha256=f59214db4ff4fb60 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_226.odt — do not edit. source-sha256=2ae9a4cc5a1f6d97 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -7,7 +7,7 @@ Hollingham (2026) --- Hydrogeological Dynamics, Behavioural Clustering and Manag
 
 This document accompanies report.pdf and Supplementary_Material.pdf. It is the per-script methodological record of the analytical pipeline.
 
-Document version: 2.0.225 (December 2026).
+Document version: 2.0.226 (December 2026).
 
 ## []{#anchor-2}[]{#anchor-3}[]{#anchor-4}Pipeline at a glance
 
@@ -251,7 +251,7 @@ The reference network is partitioned by Ward's linkage on the correlation distan
   5    C3f Western Dune, forest (C3)   --- (land cover)   Coastal_Forest      Corsican pine on the Western Dune
   ---- ------------------------------- ------------------ ------------------- ---------------------------------------------
 
-*02_clustering.py* carries a *CLUSTER_ID_ANCHORS* dict that pins Ward's raw (arbitrary) output to the four cluster ids; group 5 has no anchor because it is defined by land cover, not by the clustering. A guard at module load asserts that *CLUSTER_ID_ANCHORS* and *CLUSTER_LABELS* agree. The block names are Script 03's legacy keys, attached to the ids: Western_Block is C3o and Coastal_Forest is C3f. A well's membership is set by bootstrap consensus over the clustering window (D-348 (3)); one well, D9, is placed by consensus in a different cluster from Ward's cut. Wells whose consensus margin falls below the largest gap in the sorted margins are boundary wells (14 wells, D-352), and they are left out of every cluster-level quantity, as is the set-aside clearfell well. Membership of the 66-well reference network: C1 = 7, C2 = 26, C3o = 17, C4 = 9, C3f = 7; at the cluster level, C1 = 6, C2 = 19, C3o = 12, C4 = 9, C3f = 5. FOREST_CIDS = (4, 5) names the two forest groups, C4 and C3f.
+*02_clustering.py* carries a *CLUSTER_ID_ANCHORS* dict that pins Ward's raw (arbitrary) output to the four cluster ids; group 5 has no anchor because it is defined by land cover, not by the clustering. A guard at module load asserts that *CLUSTER_ID_ANCHORS* and *CLUSTER_LABELS* agree. The block names are Script 03's legacy keys, attached to the ids: Western_Block is C3o and Coastal_Forest is C3f. A well's membership is set by bootstrap consensus over the clustering window (D-348 (3)); one well, D9, is placed by consensus in a different cluster from Ward's cut. A well\'s consensus margin is given a standard error by a leave-one-year-out jackknife (1,000 year-block resamples for each year left out); wells whose margin is no more than 1.645 standard errors above zero, the one-sided 95% level, are boundary wells (14 wells, D-379), and they are left out of every cluster-level quantity, as is the set-aside clearfell well. Membership of the 66-well reference network: C1 = 7, C2 = 26, C3o = 17, C4 = 9, C3f = 7; at the cluster level, C1 = 6, C2 = 19, C3o = 12, C4 = 9, C3f = 5. FOREST_CIDS = (4, 5) names the two forest groups, C4 and C3f.
 
 ### []{#anchor-45}[]{#anchor-46}[]{#anchor-47}Partition history
 

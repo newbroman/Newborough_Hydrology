@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_189.odt — do not edit. source-sha256=f4b3dc61bf77dbfb pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_190.odt — do not edit. source-sha256=f627d397cbd25a62 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Dune-aquifer architecture from manual dipwell records: clusters, coefficients and storage at Newborough Warren
@@ -77,7 +77,7 @@ Climate forcing comes from the Royal Air Force Valley station. Monthly precipita
 
 Three measures are computed for every number of clusters k from 2 to 10: the mean silhouette coefficient (Rousseeuw, 1987), the Calinski--Harabasz index, and the height at which Ward\'s linkage makes each merge. The first two fall steadily from k = 2 and select no k: the wells form a continuum, not separate groups. The number of clusters is therefore taken where the merge height falls most, in proportion, from one division to the next (Figure 4). Stability is then measured by resampling the wells, and by resampling the record in whole years.
 
-Membership is then checked by resampling. The clustering is repeated on 10,000 resamples of the record, drawn in whole years, and each well\'s margin is the share of resamples in which it sits with its own cluster, less the share in which it sits with the nearest other cluster. A well with a negative margin is placed in the other cluster. A well whose margin lies below the largest gap in the sorted margins is a boundary well. The gap is searched among the lower half of the network\'s margins and found afresh on every run; on this record it lies between 0.104 and 0.201, so no well sits near the line. Boundary wells are kept on every map and in every per-well analysis, but cluster-level quantities --- the mean hydrographs, the coefficients, the water balance and the cluster storage estimates --- are computed without them.
+Membership is then checked by resampling. The clustering is repeated on 10,000 resamples of the record, drawn in whole years, and each well\'s margin is the share of resamples in which it sits with its own cluster, less the share in which it sits with the nearest other cluster. A well with a negative margin is placed in the other cluster. A margin is only as firm as the years behind it, so each is given a standard error by leaving out one year at a time and repeating the resampling. A well is a boundary well when its margin is not significantly above zero: when it is no more than 1.645 standard errors, the one-sided 95% level. On this record the boundary wells\' margins lie at most 0.95 standard errors above zero and the members\' at least 2.09, so no well sits near the line. Boundary wells are kept on every map and in every per-well analysis, but cluster-level quantities --- the mean hydrographs, the coefficients, the water balance and the cluster storage estimates --- are computed without them.
 
 The clusters describe hydrogeology. Land cover is a second level, set from the plantation boundary and not by the clustering. Only one cluster holds both covers, and its cluster-level quantities are given for its open wells and its forest wells separately. A well inside the December 2017 clearfell or the 1995 broadleaf restock, or within 50 m of either, is an edge well and is left out of that open--forest comparison.
 
@@ -185,7 +185,7 @@ The first division of the tree (linkage distance 2.42) separates the east, C1 an
 
 ![](Pictures/NRG_02_17_membership_margin_map.jpg){width="15.84cm" height="12.494cm"}
 
-**Figure 5.** Cluster membership by consensus margin, reference network (66 wells). Colour is the hydrogeological cluster. A well\'s margin is the share of year-block resamples in which it falls with its own cluster, less the share in which it falls with the nearest other cluster (Section 3.2). Filled circles: members. Hollow circles: boundary wells (margin below the largest gap in the margins, 0.405--0.520, or placed in their cluster by the resampling), named with their margin. Black rings: edge wells, within 50 m of the clearfell or the broadleaf restock.
+**Figure 5.** Cluster membership by consensus margin, reference network (66 wells). Colour is the hydrogeological cluster. A well\'s margin is the share of year-block resamples in which it falls with its own cluster, less the share in which it falls with the nearest other cluster (Section 3.2). Filled circles: members. Hollow circles: boundary wells (margin not significantly above zero, no more than 1.645 standard errors, or placed in their cluster by the resampling), named with their margin. Black rings: edge wells, within 50 m of the clearfell or the broadleaf restock.
 
 ![](Pictures/NRG_02_03_cluster_hydrographs_wb.jpg){width="15.96cm" height="10.001cm"}
 

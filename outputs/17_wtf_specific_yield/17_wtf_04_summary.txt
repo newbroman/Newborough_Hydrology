@@ -11,19 +11,19 @@ Method: Healy and Cook (2002)
 APPROACH A — OLS Regression (winter months, origin-forced)
 ----------------------------------------------------------------------
   C1 (Lake Edge)                    S_a = 0.224  ±0.0117 (SE)  R² = 0.879  n = 51
-  C2 (Dune)                         S_a = 0.250  ±0.0111 (SE)  R² = 0.912  n = 50
+  C2 (Dune)                         S_a = 0.251  ±0.0112 (SE)  R² = 0.912  n = 50
   C3o (Western Dune, open)          S_a = 0.254  ±0.0095 (SE)  R² = 0.936  n = 50
-  C4 (Main Forest)                  S_a = 0.282  ±0.0183 (SE)  R² = 0.844  n = 45
+  C4 (Main Forest)                  S_a = 0.285  ±0.0187 (SE)  R² = 0.840  n = 45
   C3f (Western Dune, forest)        S_a = 0.332  ±0.0153 (SE)  R² = 0.906  n = 50
 
 APPROACH B — Event Median (rising limb months)
 ----------------------------------------------------------------------
   C1 (Lake Edge)                    S_a = 0.207  IQR [0.124, 0.261]  n = 50
-  C2 (Dune)                         S_a = 0.254  IQR [0.202, 0.344]  n = 51
+  C2 (Dune)                         S_a = 0.254  IQR [0.202, 0.350]  n = 51
   C3o (Western Dune, open)          S_a = 0.369  IQR [0.310, 0.438]  n = 51
-  C4 (Main Forest)                  S_a = 0.329  IQR [0.263, 0.403]  n = 42
+  C4 (Main Forest)                  S_a = 0.339  IQR [0.263, 0.404]  n = 42
   C3f (Western Dune, forest)        S_a = 0.364  IQR [0.340, 0.434]  n = 28
-  C4 (Main Forest) (corrected)      S_a = 0.253  IQR [0.185, 0.333]  n = 51   [Freeman 2008; R_eff = (1 − 0.24)·P − PET]
+  C4 (Main Forest) (corrected)      S_a = 0.261  IQR [0.186, 0.343]  n = 53   [Freeman 2008; R_eff = (1 − 0.24)·P − PET]
   C3f (Western Dune, forest) (corrected)  S_a = 0.326  IQR [0.250, 0.396]  n = 40   [Freeman 2008; R_eff = (1 − 0.24)·P − PET]
 
 APPROACH C — Rapid Recharge Events (Crosbie et al., 2005)
@@ -33,20 +33,20 @@ APPROACH C — Rapid Recharge Events (Crosbie et al., 2005)
   Cluster S_a = median of episode Sy_i, 95% CI from 1000 bootstraps.
 
   C1 (Lake Edge)                    S_a = 0.179  95% CI [0.100, 0.228]  n = 16
-  C2 (Dune)                         S_a = 0.269  95% CI [0.141, 0.336]  n = 15
+  C2 (Dune)                         S_a = 0.269  95% CI [0.141, 0.353]  n = 15
   C3o (Western Dune, open)          S_a = 0.350  95% CI [0.215, 0.422]  n = 10
-  C4 (Main Forest)                  S_a = 0.306  95% CI [0.236, 0.366]  n = 11   [interception-corrected]
+  C4 (Main Forest)                  S_a = 0.306  95% CI [0.236, 0.368]  n = 11   [interception-corrected]
   C3f (Western Dune, forest)        S_a = 0.315  95% CI [0.281, 0.376]  n = 12   [interception-corrected]
 
 COMPARISON WITH ASSUMED VALUES
 ----------------------------------------------------------------------
   Cluster                            Assumed       OLS     Event     Rapid
   C1 (Lake Edge)                       0.080     0.224     0.207     0.179
-  C2 (Dune)                            0.120     0.250     0.254     0.269
+  C2 (Dune)                            0.120     0.251     0.254     0.269
   C3o (Western Dune, open)             0.120     0.254     0.369     0.350
-  C4 (Main Forest)                     0.120     0.282     0.329         -
+  C4 (Main Forest)                     0.120     0.285     0.339         -
   C3f (Western Dune, forest)           0.120     0.332     0.364         -
-  C4 (Main Forest) (corrected)         0.120       n/a     0.253     0.306
+  C4 (Main Forest) (corrected)         0.120       n/a     0.261     0.306
   C3f (Western Dune, forest) (corrected)    0.120       n/a     0.326     0.315
 
 INTERCEPTION — ROBUSTNESS CHECK AND EVIDENCE (D-349 (7))

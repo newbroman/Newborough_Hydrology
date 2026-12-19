@@ -38,8 +38,8 @@ ceh11,4,2025,-0.9925,1,C1 (Lake Edge),Reference
 ceh13,4,2010,-1.2325,4,C4 (Main Forest),Reference
 ceh13,4,2011,-1.4124999999999999,4,C4 (Main Forest),Reference
 ceh13,4,2017,-1.4075,4,C4 (Main Forest),Reference
-ceh13,4,2018,-1.5675,4,C4 (Main Forest),Reference
-ceh13,4,2019,-1.6949999999999998,4,C4 (Main Forest),Reference
+ceh13,4,2018,-1.595,4,C4 (Main Forest),Reference
+ceh13,4,2019,-1.7225000000000001,4,C4 (Main Forest),Reference
 ceh13,4,2024,-1.4899999999999998,4,C4 (Main Forest),Reference
 ceh13,4,2025,-1.3375,4,C4 (Main Forest),Reference
 ceh14,4,2010,-1.35,4,C4 (Main Forest),Reference
@@ -76,7 +76,7 @@ ceh17,4,2015,-2.4175,5,"C3f (Western Dune, forest)",Reference
 ceh17,4,2016,-2.3925,5,"C3f (Western Dune, forest)",Reference
 ceh17,4,2017,-2.3175,5,"C3f (Western Dune, forest)",Reference
 ceh17,4,2018,-2.3725,5,"C3f (Western Dune, forest)",Reference
-ceh17,4,2019,-2.4425,5,"C3f (Western Dune, forest)",Reference
+ceh17,4,2019,-2.445,5,"C3f (Western Dune, forest)",Reference
 ceh17,4,2024,-2.44,5,"C3f (Western Dune, forest)",Reference
 ceh17,4,2025,-2.3600000000000003,5,"C3f (Western Dune, forest)",Reference
 ceh18,4,2012,-1.05,3,"C3o (Western Dune, open)",Reference
@@ -109,9 +109,9 @@ ceh19,4,2024,-1.2575,5,"C3f (Western Dune, forest)",Reference
 ceh19,4,2025,-1.185,5,"C3f (Western Dune, forest)",Reference
 ceh2,4,2010,-1.39,4,C4 (Main Forest),Reference
 ceh2,4,2011,-1.5,4,C4 (Main Forest),Reference
-ceh2,4,2017,-1.6075,4,C4 (Main Forest),Reference
-ceh2,4,2018,-1.7125,4,C4 (Main Forest),Reference
-ceh2,4,2019,-1.8074999999999999,4,C4 (Main Forest),Reference
+ceh2,4,2017,-1.6225,4,C4 (Main Forest),Reference
+ceh2,4,2018,-1.7275,4,C4 (Main Forest),Reference
+ceh2,4,2019,-1.8224999999999998,4,C4 (Main Forest),Reference
 ceh2,4,2020,-1.8224999999999998,4,C4 (Main Forest),Reference
 ceh2,4,2021,-1.915,4,C4 (Main Forest),Reference
 ceh2,4,2022,-1.7675,4,C4 (Main Forest),Reference
@@ -147,10 +147,10 @@ ceh22,4,2015,-0.8250000000000001,3,"C3o (Western Dune, open)",Extended
 ceh22,4,2016,-0.83,3,"C3o (Western Dune, open)",Extended
 ceh22,4,2017,-0.7925,3,"C3o (Western Dune, open)",Extended
 ceh22,4,2018,-0.785,3,"C3o (Western Dune, open)",Extended
-ceh22,4,2019,-0.8125,3,"C3o (Western Dune, open)",Extended
-ceh22,4,2020,-0.8325,3,"C3o (Western Dune, open)",Extended
-ceh22,4,2021,-0.8674999999999999,3,"C3o (Western Dune, open)",Extended
-ceh22,4,2022,-0.8849999999999999,3,"C3o (Western Dune, open)",Extended
+ceh22,4,2019,-0.8175,3,"C3o (Western Dune, open)",Extended
+ceh22,4,2020,-0.8375,3,"C3o (Western Dune, open)",Extended
+ceh22,4,2021,-0.8724999999999999,3,"C3o (Western Dune, open)",Extended
+ceh22,4,2022,-0.8899999999999999,3,"C3o (Western Dune, open)",Extended
 ceh23,4,2014,-0.8025,1,C1 (Lake Edge),Reference
 ceh23,4,2015,-0.86,1,C1 (Lake Edge),Reference
 ceh23,4,2016,-0.8425,1,C1 (Lake Edge),Reference
@@ -204,8 +204,8 @@ ceh27,4,2022,-0.8775,1,C1 (Lake Edge),Reference
 ceh27,4,2023,-0.8775,1,C1 (Lake Edge),Reference
 ceh27,4,2024,-0.845,1,C1 (Lake Edge),Reference
 ceh27,4,2025,-0.8374999999999999,1,C1 (Lake Edge),Reference
-ceh28,4,2016,-1.0225,2,C2 (Dune),Reference
-ceh28,4,2017,-0.985,2,C2 (Dune),Reference
+ceh28,4,2016,-1.0375,2,C2 (Dune),Reference
+ceh28,4,2017,-1.0,2,C2 (Dune),Reference
 ceh3,4,2010,-0.7875,3,"C3o (Western Dune, open)",Extended
 ceh3,4,2011,-0.8975,3,"C3o (Western Dune, open)",Extended
 ceh3,4,2012,-1.075,3,"C3o (Western Dune, open)",Extended
@@ -231,9 +231,9 @@ ceh30,4,2019,-2.1825,4,C4 (Main Forest),Reference
 ceh30,4,2020,-2.2175,4,C4 (Main Forest),Reference
 ceh30,4,2021,-2.2924999999999995,4,C4 (Main Forest),Reference
 ceh30,4,2022,-2.17,4,C4 (Main Forest),Reference
-ceh30,4,2023,-2.13,4,C4 (Main Forest),Reference
-ceh30,4,2024,-2.0375,4,C4 (Main Forest),Reference
-ceh30,4,2025,-1.94,4,C4 (Main Forest),Reference
+ceh30,4,2023,-2.135,4,C4 (Main Forest),Reference
+ceh30,4,2024,-2.0425,4,C4 (Main Forest),Reference
+ceh30,4,2025,-1.9449999999999998,4,C4 (Main Forest),Reference
 ceh31,4,2016,-1.9275,5,"C3f (Western Dune, forest)",Reference
 ceh31,4,2017,-1.8275000000000001,5,"C3f (Western Dune, forest)",Reference
 ceh31,4,2018,-1.8900000000000001,5,"C3f (Western Dune, forest)",Reference
@@ -575,9 +575,9 @@ nw1,4,2023,-2.13,3,"C3o (Western Dune, open)",Reference
 nw1,4,2024,-2.0324999999999998,3,"C3o (Western Dune, open)",Reference
 nw1,4,2025,-1.9625,3,"C3o (Western Dune, open)",Reference
 nw10,4,2011,-1.3825,4,C4 (Main Forest),Reference
-nw10,4,2017,-1.42,4,C4 (Main Forest),Reference
-nw10,4,2018,-1.5625,4,C4 (Main Forest),Reference
-nw10,4,2019,-1.6400000000000001,4,C4 (Main Forest),Reference
+nw10,4,2017,-1.4249999999999998,4,C4 (Main Forest),Reference
+nw10,4,2018,-1.5675,4,C4 (Main Forest),Reference
+nw10,4,2019,-1.6475,4,C4 (Main Forest),Reference
 nw10,4,2024,-1.51,4,C4 (Main Forest),Reference
 nw10,4,2025,-1.38,4,C4 (Main Forest),Reference
 nw11,4,2011,-1.0775,5,"C3f (Western Dune, forest)",Reference
@@ -742,9 +742,9 @@ t41d,4,2019,-1.0799999999999998,2,C2 (Dune),Reference
 t41d,4,2020,-1.0675000000000001,2,C2 (Dune),Reference
 t41d,4,2021,-1.085,2,C2 (Dune),Reference
 t41d,4,2022,-1.0474999999999999,2,C2 (Dune),Reference
-t41d,4,2023,-1.065,2,C2 (Dune),Reference
-t41d,4,2024,-1.0225,2,C2 (Dune),Reference
-t41d,4,2025,-1.0025,2,C2 (Dune),Reference
+t41d,4,2023,-1.0675,2,C2 (Dune),Reference
+t41d,4,2024,-1.025,2,C2 (Dune),Reference
+t41d,4,2025,-1.0050000000000001,2,C2 (Dune),Reference
 wmc1,4,2016,-1.0175,2,C2 (Dune),Reference
 wmc1,4,2017,-0.9475,2,C2 (Dune),Reference
 wmc1,4,2018,-1.0025,2,C2 (Dune),Reference
@@ -765,9 +765,9 @@ wmc2,4,2022,-1.045,3,"C3o (Western Dune, open)",Reference
 wmc2,4,2023,-1.0675,3,"C3o (Western Dune, open)",Reference
 wmc2,4,2024,-1.0075,3,"C3o (Western Dune, open)",Reference
 wmc2,4,2025,-0.9674999999999999,3,"C3o (Western Dune, open)",Reference
-wmc3,4,2017,-1.53,5,"C3f (Western Dune, forest)",Reference
-wmc3,4,2018,-1.6075,5,"C3f (Western Dune, forest)",Reference
-wmc3,4,2019,-1.6900000000000002,5,"C3f (Western Dune, forest)",Reference
+wmc3,4,2017,-1.5525,5,"C3f (Western Dune, forest)",Reference
+wmc3,4,2018,-1.6300000000000001,5,"C3f (Western Dune, forest)",Reference
+wmc3,4,2019,-1.7125000000000001,5,"C3f (Western Dune, forest)",Reference
 wmc3,4,2024,-1.6275,5,"C3f (Western Dune, forest)",Reference
 wmc3,4,2025,-1.5350000000000001,5,"C3f (Western Dune, forest)",Reference
 wmc4,4,2016,-1.3175,3,"C3o (Western Dune, open)",Reference
@@ -812,8 +812,8 @@ ceh11,5,2023,-1.0459999999999998,1,C1 (Lake Edge),Reference
 ceh11,5,2024,-1.0100000000000002,1,C1 (Lake Edge),Reference
 ceh11,5,2025,-0.97,1,C1 (Lake Edge),Reference
 ceh13,5,2011,-1.3279999999999998,4,C4 (Main Forest),Reference
-ceh13,5,2018,-1.486,4,C4 (Main Forest),Reference
-ceh13,5,2019,-1.6079999999999999,4,C4 (Main Forest),Reference
+ceh13,5,2018,-1.508,4,C4 (Main Forest),Reference
+ceh13,5,2019,-1.6300000000000001,4,C4 (Main Forest),Reference
 ceh13,5,2025,-1.4179999999999997,4,C4 (Main Forest),Reference
 ceh14,5,2011,-1.4600000000000002,4,C4 (Main Forest),Reference
 ceh14,5,2018,-1.5699999999999998,4,C4 (Main Forest),Reference
@@ -843,7 +843,7 @@ ceh17,5,2015,-2.386,5,"C3f (Western Dune, forest)",Reference
 ceh17,5,2016,-2.43,5,"C3f (Western Dune, forest)",Reference
 ceh17,5,2017,-2.37,5,"C3f (Western Dune, forest)",Reference
 ceh17,5,2018,-2.352,5,"C3f (Western Dune, forest)",Reference
-ceh17,5,2019,-2.402,5,"C3f (Western Dune, forest)",Reference
+ceh17,5,2019,-2.404,5,"C3f (Western Dune, forest)",Reference
 ceh17,5,2025,-2.3920000000000003,5,"C3f (Western Dune, forest)",Reference
 ceh18,5,2013,-1.114,3,"C3o (Western Dune, open)",Reference
 ceh18,5,2014,-1.202,3,"C3o (Western Dune, open)",Reference
@@ -872,9 +872,9 @@ ceh19,5,2023,-1.3080000000000003,5,"C3f (Western Dune, forest)",Reference
 ceh19,5,2024,-1.2839999999999998,5,"C3f (Western Dune, forest)",Reference
 ceh19,5,2025,-1.214,5,"C3f (Western Dune, forest)",Reference
 ceh2,5,2011,-1.456,4,C4 (Main Forest),Reference
-ceh2,5,2018,-1.672,4,C4 (Main Forest),Reference
-ceh2,5,2019,-1.7559999999999998,4,C4 (Main Forest),Reference
-ceh2,5,2020,-1.834,4,C4 (Main Forest),Reference
+ceh2,5,2018,-1.684,4,C4 (Main Forest),Reference
+ceh2,5,2019,-1.768,4,C4 (Main Forest),Reference
+ceh2,5,2020,-1.8459999999999996,4,C4 (Main Forest),Reference
 ceh2,5,2021,-1.8299999999999996,4,C4 (Main Forest),Reference
 ceh2,5,2022,-1.8,4,C4 (Main Forest),Reference
 ceh2,5,2023,-1.7920000000000003,4,C4 (Main Forest),Reference
@@ -906,10 +906,10 @@ ceh22,5,2015,-0.784,3,"C3o (Western Dune, open)",Extended
 ceh22,5,2016,-0.8320000000000001,3,"C3o (Western Dune, open)",Extended
 ceh22,5,2017,-0.8119999999999999,3,"C3o (Western Dune, open)",Extended
 ceh22,5,2018,-0.788,3,"C3o (Western Dune, open)",Extended
-ceh22,5,2019,-0.804,3,"C3o (Western Dune, open)",Extended
-ceh22,5,2020,-0.8379999999999999,3,"C3o (Western Dune, open)",Extended
-ceh22,5,2021,-0.842,3,"C3o (Western Dune, open)",Extended
-ceh22,5,2022,-0.8619999999999999,3,"C3o (Western Dune, open)",Extended
+ceh22,5,2019,-0.808,3,"C3o (Western Dune, open)",Extended
+ceh22,5,2020,-0.842,3,"C3o (Western Dune, open)",Extended
+ceh22,5,2021,-0.8460000000000001,3,"C3o (Western Dune, open)",Extended
+ceh22,5,2022,-0.866,3,"C3o (Western Dune, open)",Extended
 ceh23,5,2015,-0.828,1,C1 (Lake Edge),Reference
 ceh23,5,2016,-0.8779999999999999,1,C1 (Lake Edge),Reference
 ceh23,5,2023,-0.924,1,C1 (Lake Edge),Reference
@@ -957,7 +957,7 @@ ceh27,5,2022,-0.8700000000000001,1,C1 (Lake Edge),Reference
 ceh27,5,2023,-0.9039999999999999,1,C1 (Lake Edge),Reference
 ceh27,5,2024,-0.8619999999999999,1,C1 (Lake Edge),Reference
 ceh27,5,2025,-0.828,1,C1 (Lake Edge),Reference
-ceh28,5,2017,-0.9879999999999999,2,C2 (Dune),Reference
+ceh28,5,2017,-1.0,2,C2 (Dune),Reference
 ceh3,5,2011,-0.8559999999999999,3,"C3o (Western Dune, open)",Extended
 ceh3,5,2012,-0.992,3,"C3o (Western Dune, open)",Extended
 ceh3,5,2013,-1.138,3,"C3o (Western Dune, open)",Extended
@@ -981,9 +981,9 @@ ceh30,5,2019,-2.124,4,C4 (Main Forest),Reference
 ceh30,5,2020,-2.234,4,C4 (Main Forest),Reference
 ceh30,5,2021,-2.2159999999999997,4,C4 (Main Forest),Reference
 ceh30,5,2022,-2.194,4,C4 (Main Forest),Reference
-ceh30,5,2023,-2.15,4,C4 (Main Forest),Reference
-ceh30,5,2024,-2.118,4,C4 (Main Forest),Reference
-ceh30,5,2025,-1.9940000000000002,4,C4 (Main Forest),Reference
+ceh30,5,2023,-2.154,4,C4 (Main Forest),Reference
+ceh30,5,2024,-2.122,4,C4 (Main Forest),Reference
+ceh30,5,2025,-1.998,4,C4 (Main Forest),Reference
 ceh31,5,2017,-1.8920000000000001,5,"C3f (Western Dune, forest)",Reference
 ceh31,5,2018,-1.866,5,"C3f (Western Dune, forest)",Reference
 ceh31,5,2019,-1.918,5,"C3f (Western Dune, forest)",Reference
@@ -1284,8 +1284,8 @@ nw1,5,2022,-2.1260000000000003,3,"C3o (Western Dune, open)",Reference
 nw1,5,2023,-2.1540000000000004,3,"C3o (Western Dune, open)",Reference
 nw1,5,2024,-2.104,3,"C3o (Western Dune, open)",Reference
 nw1,5,2025,-1.9839999999999995,3,"C3o (Western Dune, open)",Reference
-nw10,5,2018,-1.502,4,C4 (Main Forest),Reference
-nw10,5,2019,-1.5879999999999999,4,C4 (Main Forest),Reference
+nw10,5,2018,-1.5059999999999998,4,C4 (Main Forest),Reference
+nw10,5,2019,-1.5939999999999999,4,C4 (Main Forest),Reference
 nw10,5,2025,-1.434,4,C4 (Main Forest),Reference
 nw11,5,2012,-1.196,5,"C3f (Western Dune, forest)",Reference
 nw11,5,2013,-1.3399999999999999,5,"C3f (Western Dune, forest)",Reference
@@ -1428,9 +1428,9 @@ t41d,5,2019,-1.0919999999999999,2,C2 (Dune),Reference
 t41d,5,2020,-1.0959999999999999,2,C2 (Dune),Reference
 t41d,5,2021,-1.044,2,C2 (Dune),Reference
 t41d,5,2022,-1.0559999999999998,2,C2 (Dune),Reference
-t41d,5,2023,-1.0799999999999998,2,C2 (Dune),Reference
-t41d,5,2024,-1.05,2,C2 (Dune),Reference
-t41d,5,2025,-0.992,2,C2 (Dune),Reference
+t41d,5,2023,-1.0819999999999999,2,C2 (Dune),Reference
+t41d,5,2024,-1.052,2,C2 (Dune),Reference
+t41d,5,2025,-0.994,2,C2 (Dune),Reference
 wmc1,5,2017,-0.974,2,C2 (Dune),Reference
 wmc1,5,2018,-0.968,2,C2 (Dune),Reference
 wmc1,5,2019,-1.0299999999999998,2,C2 (Dune),Reference
@@ -1449,8 +1449,8 @@ wmc2,5,2022,-1.0739999999999998,3,"C3o (Western Dune, open)",Reference
 wmc2,5,2023,-1.092,3,"C3o (Western Dune, open)",Reference
 wmc2,5,2024,-1.0479999999999998,3,"C3o (Western Dune, open)",Reference
 wmc2,5,2025,-0.968,3,"C3o (Western Dune, open)",Reference
-wmc3,5,2018,-1.582,5,"C3f (Western Dune, forest)",Reference
-wmc3,5,2019,-1.642,5,"C3f (Western Dune, forest)",Reference
+wmc3,5,2018,-1.6,5,"C3f (Western Dune, forest)",Reference
+wmc3,5,2019,-1.6600000000000001,5,"C3f (Western Dune, forest)",Reference
 wmc3,5,2025,-1.5719999999999998,5,"C3f (Western Dune, forest)",Reference
 wmc4,5,2017,-1.268,3,"C3o (Western Dune, open)",Reference
 wmc4,5,2018,-1.222,3,"C3o (Western Dune, open)",Reference

@@ -1,8 +1,8 @@
 Scenario,Delta_storage_sustained_mm,anchor_drift_free,anchor_no_drift
 Scraping (observed),46.9,,
 Scraping (off-site 100 m),-29.7,,
-Clearfell (hypothetical),22.9,22.9,
-Thinning 50% (hypothetical),11.5,11.5,
+Clearfell (hypothetical),25.4,25.4,
+Thinning 50% (hypothetical),12.7,12.7,
 Broadleaf (hypothetical),-14.1,,
 Climate dry,-99.4,,
 Climate wet,54.6,,

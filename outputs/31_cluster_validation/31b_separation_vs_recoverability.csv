@@ -1,8 +1,8 @@
 descriptor,column,binary,eta2_separation,ari_recoverability
 Ground elevation,ground_elev_m,False,0.166,0.06
-Seasonal amplitude,amplitude,False,0.186,-0.009
+Seasonal amplitude,amplitude,False,0.184,-0.009
 Dry depth,dry_depth,False,0.318,0.07
-Summer minimum,summer_min,False,0.458,0.243
+Summer minimum,summer_min,False,0.457,0.243
 Mean depth to water,mean_depth,False,0.479,0.236
 Distance to coast (Caernarfon Bay),dist_coast_m,False,0.588,0.272
 Forest (canopy flag),forest,True,0.591,0.188

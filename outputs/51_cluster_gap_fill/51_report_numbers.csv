@@ -9,7 +9,7 @@ gapfill_ccw_ari,,,0.05921052631578947,,"CCW wells, 1989-05 to 1996-04, clustered
 gapfill_ccw_p,,,0.30056994300569945,p,"CCW wells, 1989-05 to 1996-04, clustered as Script 02 and compared with the modern clusters (D-275)"
 gapfill_ccw_pair_share,,,0.4827586206896552,,"CCW wells, 1989-05 to 1996-04, clustered as Script 02 and compared with the modern clusters (D-275)"
 gapfill_ccw_n_pairs,,,29.0,count,"CCW wells, 1989-05 to 1996-04, clustered as Script 02 and compared with the modern clusters (D-275)"
-gapfill_ccw_control_ari,,,0.7116644823066841,,"CCW wells, 1989-05 to 1996-04, clustered as Script 02 and compared with the modern clusters (D-275)"
+gapfill_ccw_control_ari,,,0.4255874673629243,,"CCW wells, 1989-05 to 1996-04, clustered as Script 02 and compared with the modern clusters (D-275)"
 gapfill_ccw_sens_ari_censored_kept,,,-0.031027795733678087,,"CCW wells, 1989-05 to 1996-04, clustered as Script 02 and compared with the modern clusters (D-275)"
 gapfill_ccw_sens_ari_low_censored,,,-0.14084507042253522,,"CCW wells, 1989-05 to 1996-04, clustered as Script 02 and compared with the modern clusters (D-275)"
 gapfill_ccw_sens_n_low_censored,,,9.0,count,"CCW wells, 1989-05 to 1996-04, clustered as Script 02 and compared with the modern clusters (D-275)"
@@ -18,24 +18,24 @@ gapfill_ccw_martin_similar_n,,,3.0,count,"CCW wells, 1989-05 to 1996-04, cluster
 gapfill_ccw_pair_share_threshold,,,0.6666666666666666,fraction,GAPFILL_DURABLE_PAIR_SHARE: the pair share the durability rule requires (D-275)
 gapfill_ccw_durable,,,not shown,text,the rule fixed before the run: p < E8E_P and pair share >= GAPFILL_DURABLE_PAIR_SHARE (D-275)
 gapfill_early_best_r_allowed_msl_abs_err_median,,,0.07709831062763672,m,"median |MSL error|, 23 targets (D-275)"
-gapfill_early_best_r_allowed_msl_ci_hi,,,0.10718568317156753,m,bootstrap 95% upper (D-275)
+gapfill_early_best_r_allowed_msl_ci_hi,,,0.10700262541025161,m,bootstrap 95% upper (D-275)
 gapfill_early_best_r_allowed_msl_ci_lo,,,0.04656361756313979,m,bootstrap 95% lower (D-275)
 gapfill_early_best_r_allowed_rmse_median,,,0.10413443815637383,m,median monthly RMSE (D-275)
 gapfill_early_best_r_allowed_bias_median,,,-0.004498915387118289,m,median monthly bias (D-275)
 gapfill_early_best_r_allowed_n,,,23.0,wells,targets scored (D-275)
 gapfill_early_best_r_allowed_same_cluster_share,,,0.782608695652174,fraction,share of chosen donors in the target's cluster (D-275)
 gapfill_early_best_r_excluded_msl_abs_err_median,,,0.08264255753026785,m,"median |MSL error|, 23 targets (D-275)"
-gapfill_early_best_r_excluded_msl_ci_hi,,,0.11637094713961121,m,bootstrap 95% upper (D-275)
+gapfill_early_best_r_excluded_msl_ci_hi,,,0.11567607083678949,m,bootstrap 95% upper (D-275)
 gapfill_early_best_r_excluded_msl_ci_lo,,,0.061418128589789824,m,bootstrap 95% lower (D-275)
 gapfill_early_best_r_excluded_rmse_median,,,0.11475422825411183,m,median monthly RMSE (D-275)
-gapfill_early_best_r_excluded_bias_median,,,-0.025499108302954147,m,median monthly bias (D-275)
+gapfill_early_best_r_excluded_bias_median,,,-0.025937037348344582,m,median monthly bias (D-275)
 gapfill_early_best_r_excluded_n,,,23.0,wells,targets scored (D-275)
 gapfill_early_best_r_excluded_same_cluster_share,,,0.7391304347826086,fraction,share of chosen donors in the target's cluster (D-275)
 gapfill_early_cluster_median_excluded_msl_abs_err_median,,,0.07179926219561832,m,"median |MSL error|, 23 targets (D-275)"
 gapfill_early_cluster_median_excluded_msl_ci_hi,,,0.11807119329833626,m,bootstrap 95% upper (D-275)
-gapfill_early_cluster_median_excluded_msl_ci_lo,,,0.05584366757795913,m,bootstrap 95% lower (D-275)
+gapfill_early_cluster_median_excluded_msl_ci_lo,,,0.05742791337144843,m,bootstrap 95% lower (D-275)
 gapfill_early_cluster_median_excluded_rmse_median,,,0.12484770828550562,m,median monthly RMSE (D-275)
-gapfill_early_cluster_median_excluded_bias_median,,,0.012005637352119753,m,median monthly bias (D-275)
+gapfill_early_cluster_median_excluded_bias_median,,,0.012203785338358827,m,median monthly bias (D-275)
 gapfill_early_cluster_median_excluded_n,,,23.0,wells,targets scored (D-275)
 gapfill_early_nearest_allowed_msl_abs_err_median,,,0.06511352149436492,m,"median |MSL error|, 19 targets (D-275)"
 gapfill_early_nearest_allowed_msl_ci_hi,,,0.09606837614745173,m,bootstrap 95% upper (D-275)
@@ -44,7 +44,7 @@ gapfill_early_nearest_allowed_rmse_median,,,0.09944504013190554,m,median monthly
 gapfill_early_nearest_allowed_bias_median,,,-0.00043594502573988204,m,median monthly bias (D-275)
 gapfill_early_nearest_allowed_n,,,19.0,wells,targets scored (D-275)
 gapfill_early_nearest_allowed_same_cluster_share,,,0.6086956521739131,fraction,share of chosen donors in the target's cluster (D-275)
-gapfill_early_nearest_excluded_msl_abs_err_median,,,0.07524169697463264,m,"median |MSL error|, 19 targets (D-275)"
+gapfill_early_nearest_excluded_msl_abs_err_median,,,0.07452008057864627,m,"median |MSL error|, 19 targets (D-275)"
 gapfill_early_nearest_excluded_msl_ci_hi,,,0.09606837614745173,m,bootstrap 95% upper (D-275)
 gapfill_early_nearest_excluded_msl_ci_lo,,,0.05652484269566476,m,bootstrap 95% lower (D-275)
 gapfill_early_nearest_excluded_rmse_median,,,0.10756327033533615,m,median monthly RMSE (D-275)
@@ -52,143 +52,143 @@ gapfill_early_nearest_excluded_bias_median,,,-0.00043594502573988204,m,median mo
 gapfill_early_nearest_excluded_n,,,19.0,wells,targets scored (D-275)
 gapfill_early_nearest_excluded_same_cluster_share,,,0.6086956521739131,fraction,share of chosen donors in the target's cluster (D-275)
 gapfill_early_nearest_cluster_allowed_msl_abs_err_median,,,0.05154423012940228,m,"median |MSL error|, 16 targets (D-275)"
-gapfill_early_nearest_cluster_allowed_msl_ci_hi,,,0.08344496674790738,m,bootstrap 95% upper (D-275)
-gapfill_early_nearest_cluster_allowed_msl_ci_lo,,,0.019497067521830697,m,bootstrap 95% lower (D-275)
+gapfill_early_nearest_cluster_allowed_msl_ci_hi,,,0.08302392433755182,m,bootstrap 95% upper (D-275)
+gapfill_early_nearest_cluster_allowed_msl_ci_lo,,,0.019520253454916495,m,bootstrap 95% lower (D-275)
 gapfill_early_nearest_cluster_allowed_rmse_median,,,0.08867058653083643,m,median monthly RMSE (D-275)
 gapfill_early_nearest_cluster_allowed_bias_median,,,-0.008346733316331364,m,median monthly bias (D-275)
 gapfill_early_nearest_cluster_allowed_n,,,16.0,wells,targets scored (D-275)
 gapfill_early_nearest_cluster_allowed_same_cluster_share,,,0.6956521739130435,fraction,share of chosen donors in the target's cluster (D-275)
-gapfill_early_nearest_cluster_excluded_msl_abs_err_median,,,0.06288984424929461,m,"median |MSL error|, 16 targets (D-275)"
+gapfill_early_nearest_cluster_excluded_msl_abs_err_median,,,0.0620701049861648,m,"median |MSL error|, 16 targets (D-275)"
 gapfill_early_nearest_cluster_excluded_msl_ci_hi,,,0.08621823570320158,m,bootstrap 95% upper (D-275)
 gapfill_early_nearest_cluster_excluded_msl_ci_lo,,,0.04067017770416227,m,bootstrap 95% lower (D-275)
 gapfill_early_nearest_cluster_excluded_rmse_median,,,0.10645587515118776,m,median monthly RMSE (D-275)
 gapfill_early_nearest_cluster_excluded_bias_median,,,-0.006224151839065826,m,median monthly bias (D-275)
 gapfill_early_nearest_cluster_excluded_n,,,16.0,wells,targets scored (D-275)
 gapfill_early_nearest_cluster_excluded_same_cluster_share,,,0.6956521739130435,fraction,share of chosen donors in the target's cluster (D-275)
-gapfill_early_ssm_model_a_excluded_msl_abs_err_median,,,0.1825434283153387,m,"median |MSL error|, 10 targets (D-275)"
+gapfill_early_ssm_model_a_excluded_msl_abs_err_median,,,0.18234858384320696,m,"median |MSL error|, 10 targets (D-275)"
 gapfill_early_ssm_model_a_excluded_msl_ci_hi,,,0.21551038813177356,m,bootstrap 95% upper (D-275)
 gapfill_early_ssm_model_a_excluded_msl_ci_lo,,,0.1601317218455561,m,bootstrap 95% lower (D-275)
 gapfill_early_ssm_model_a_excluded_rmse_median,,,0.17540520752871214,m,median monthly RMSE (D-275)
-gapfill_early_ssm_model_a_excluded_bias_median,,,-0.11956972191940529,m,median monthly bias (D-275)
+gapfill_early_ssm_model_a_excluded_bias_median,,,-0.12001904074000444,m,median monthly bias (D-275)
 gapfill_early_ssm_model_a_excluded_n,,,10.0,wells,targets scored (D-275)
-gapfill_late_best_r_allowed_msl_abs_err_median,,,0.033595949651758716,m,"median |MSL error|, 71 targets (D-275)"
-gapfill_late_best_r_allowed_msl_ci_hi,,,0.03876759094761455,m,bootstrap 95% upper (D-275)
-gapfill_late_best_r_allowed_msl_ci_lo,,,0.026176805013145704,m,bootstrap 95% lower (D-275)
-gapfill_late_best_r_allowed_rmse_median,,,0.07032662247334051,m,median monthly RMSE (D-275)
-gapfill_late_best_r_allowed_bias_median,,,0.0021696935959189573,m,median monthly bias (D-275)
+gapfill_late_best_r_allowed_msl_abs_err_median,,,0.03096207445355864,m,"median |MSL error|, 71 targets (D-275)"
+gapfill_late_best_r_allowed_msl_ci_hi,,,0.037392550957149356,m,bootstrap 95% upper (D-275)
+gapfill_late_best_r_allowed_msl_ci_lo,,,0.02577923785739202,m,bootstrap 95% lower (D-275)
+gapfill_late_best_r_allowed_rmse_median,,,0.0693809704954965,m,median monthly RMSE (D-275)
+gapfill_late_best_r_allowed_bias_median,,,0.0031327810407092683,m,median monthly bias (D-275)
 gapfill_late_best_r_allowed_n,,,71.0,wells,targets scored (D-275)
-gapfill_late_best_r_allowed_same_cluster_share,,,0.8450704225352113,fraction,share of chosen donors in the target's cluster (D-275)
+gapfill_late_best_r_allowed_same_cluster_share,,,0.8309859154929577,fraction,share of chosen donors in the target's cluster (D-275)
 gapfill_late_best_r_excluded_msl_abs_err_median,,,0.03611134399137189,m,"median |MSL error|, 71 targets (D-275)"
-gapfill_late_best_r_excluded_msl_ci_hi,,,0.04307718300668775,m,bootstrap 95% upper (D-275)
-gapfill_late_best_r_excluded_msl_ci_lo,,,0.02822006015637857,m,bootstrap 95% lower (D-275)
-gapfill_late_best_r_excluded_rmse_median,,,0.0727977739821867,m,median monthly RMSE (D-275)
-gapfill_late_best_r_excluded_bias_median,,,0.0016453196756772376,m,median monthly bias (D-275)
+gapfill_late_best_r_excluded_msl_ci_hi,,,0.04101880227860736,m,bootstrap 95% upper (D-275)
+gapfill_late_best_r_excluded_msl_ci_lo,,,0.02780093943334551,m,bootstrap 95% lower (D-275)
+gapfill_late_best_r_excluded_rmse_median,,,0.07259246334815635,m,median monthly RMSE (D-275)
+gapfill_late_best_r_excluded_bias_median,,,0.0021696935959189573,m,median monthly bias (D-275)
 gapfill_late_best_r_excluded_n,,,71.0,wells,targets scored (D-275)
-gapfill_late_best_r_excluded_same_cluster_share,,,0.8450704225352113,fraction,share of chosen donors in the target's cluster (D-275)
-gapfill_late_cluster_median_excluded_msl_abs_err_median,,,0.05603250559518036,m,"median |MSL error|, 71 targets (D-275)"
+gapfill_late_best_r_excluded_same_cluster_share,,,0.8309859154929577,fraction,share of chosen donors in the target's cluster (D-275)
+gapfill_late_cluster_median_excluded_msl_abs_err_median,,,0.056175017909876404,m,"median |MSL error|, 71 targets (D-275)"
 gapfill_late_cluster_median_excluded_msl_ci_hi,,,0.06809142648552394,m,bootstrap 95% upper (D-275)
-gapfill_late_cluster_median_excluded_msl_ci_lo,,,0.044555091032120187,m,bootstrap 95% lower (D-275)
-gapfill_late_cluster_median_excluded_rmse_median,,,0.08280326839516501,m,median monthly RMSE (D-275)
-gapfill_late_cluster_median_excluded_bias_median,,,-0.004815659986859859,m,median monthly bias (D-275)
+gapfill_late_cluster_median_excluded_msl_ci_lo,,,0.04463585059371422,m,bootstrap 95% lower (D-275)
+gapfill_late_cluster_median_excluded_rmse_median,,,0.08203212893423246,m,median monthly RMSE (D-275)
+gapfill_late_cluster_median_excluded_bias_median,,,-0.005059034067054368,m,median monthly bias (D-275)
 gapfill_late_cluster_median_excluded_n,,,71.0,wells,targets scored (D-275)
 gapfill_late_nearest_allowed_msl_abs_err_median,,,0.03382492598726674,m,"median |MSL error|, 69 targets (D-275)"
 gapfill_late_nearest_allowed_msl_ci_hi,,,0.03930678075581645,m,bootstrap 95% upper (D-275)
 gapfill_late_nearest_allowed_msl_ci_lo,,,0.030195854977144408,m,bootstrap 95% lower (D-275)
-gapfill_late_nearest_allowed_rmse_median,,,0.06896302711641578,m,median monthly RMSE (D-275)
-gapfill_late_nearest_allowed_bias_median,,,-0.0014311443542840542,m,median monthly bias (D-275)
+gapfill_late_nearest_allowed_rmse_median,,,0.0660037852413211,m,median monthly RMSE (D-275)
+gapfill_late_nearest_allowed_bias_median,,,-0.0015622458371068212,m,median monthly bias (D-275)
 gapfill_late_nearest_allowed_n,,,69.0,wells,targets scored (D-275)
 gapfill_late_nearest_allowed_same_cluster_share,,,0.8873239436619719,fraction,share of chosen donors in the target's cluster (D-275)
 gapfill_late_nearest_excluded_msl_abs_err_median,,,0.03675675609551435,m,"median |MSL error|, 69 targets (D-275)"
-gapfill_late_nearest_excluded_msl_ci_hi,,,0.04188736572559936,m,bootstrap 95% upper (D-275)
+gapfill_late_nearest_excluded_msl_ci_hi,,,0.041165469428638794,m,bootstrap 95% upper (D-275)
 gapfill_late_nearest_excluded_msl_ci_lo,,,0.0336278181978214,m,bootstrap 95% lower (D-275)
-gapfill_late_nearest_excluded_rmse_median,,,0.07587107653515525,m,median monthly RMSE (D-275)
+gapfill_late_nearest_excluded_rmse_median,,,0.07480325067319714,m,median monthly RMSE (D-275)
 gapfill_late_nearest_excluded_bias_median,,,-0.00031452422454594835,m,median monthly bias (D-275)
 gapfill_late_nearest_excluded_n,,,69.0,wells,targets scored (D-275)
 gapfill_late_nearest_excluded_same_cluster_share,,,0.8591549295774648,fraction,share of chosen donors in the target's cluster (D-275)
 gapfill_late_nearest_cluster_allowed_msl_abs_err_median,,,0.03382492598726674,m,"median |MSL error|, 69 targets (D-275)"
 gapfill_late_nearest_cluster_allowed_msl_ci_hi,,,0.03930678075581645,m,bootstrap 95% upper (D-275)
 gapfill_late_nearest_cluster_allowed_msl_ci_lo,,,0.030195854977144408,m,bootstrap 95% lower (D-275)
-gapfill_late_nearest_cluster_allowed_rmse_median,,,0.06896302711641578,m,median monthly RMSE (D-275)
-gapfill_late_nearest_cluster_allowed_bias_median,,,-0.0017031099933176488,m,median monthly bias (D-275)
+gapfill_late_nearest_cluster_allowed_rmse_median,,,0.0664391559327599,m,median monthly RMSE (D-275)
+gapfill_late_nearest_cluster_allowed_bias_median,,,-0.0017841616672455106,m,median monthly bias (D-275)
 gapfill_late_nearest_cluster_allowed_n,,,69.0,wells,targets scored (D-275)
 gapfill_late_nearest_cluster_allowed_same_cluster_share,,,0.971830985915493,fraction,share of chosen donors in the target's cluster (D-275)
 gapfill_late_nearest_cluster_excluded_msl_abs_err_median,,,0.03748502628611073,m,"median |MSL error|, 69 targets (D-275)"
-gapfill_late_nearest_cluster_excluded_msl_ci_hi,,,0.041918983010022934,m,bootstrap 95% upper (D-275)
+gapfill_late_nearest_cluster_excluded_msl_ci_hi,,,0.041464862059661156,m,bootstrap 95% upper (D-275)
 gapfill_late_nearest_cluster_excluded_msl_ci_lo,,,0.03377478779980012,m,bootstrap 95% lower (D-275)
-gapfill_late_nearest_cluster_excluded_rmse_median,,,0.07848449518986224,m,median monthly RMSE (D-275)
-gapfill_late_nearest_cluster_excluded_bias_median,,,-0.0014311443542840542,m,median monthly bias (D-275)
+gapfill_late_nearest_cluster_excluded_rmse_median,,,0.07652139812694997,m,median monthly RMSE (D-275)
+gapfill_late_nearest_cluster_excluded_bias_median,,,-0.0015622458371068212,m,median monthly bias (D-275)
 gapfill_late_nearest_cluster_excluded_n,,,69.0,wells,targets scored (D-275)
 gapfill_late_nearest_cluster_excluded_same_cluster_share,,,0.971830985915493,fraction,share of chosen donors in the target's cluster (D-275)
 gapfill_late_ssm_model_a_excluded_msl_abs_err_median,,,0.13531100598491716,m,"median |MSL error|, 71 targets (D-275)"
 gapfill_late_ssm_model_a_excluded_msl_ci_hi,,,0.14742516109829754,m,bootstrap 95% upper (D-275)
-gapfill_late_ssm_model_a_excluded_msl_ci_lo,,,0.1100671878318876,m,bootstrap 95% lower (D-275)
-gapfill_late_ssm_model_a_excluded_rmse_median,,,0.17291146339371408,m,median monthly RMSE (D-275)
+gapfill_late_ssm_model_a_excluded_msl_ci_lo,,,0.11103554360586741,m,bootstrap 95% lower (D-275)
+gapfill_late_ssm_model_a_excluded_rmse_median,,,0.17306328202662094,m,median monthly RMSE (D-275)
 gapfill_late_ssm_model_a_excluded_bias_median,,,-0.052153487226293906,m,median monthly bias (D-275)
 gapfill_late_ssm_model_a_excluded_n,,,71.0,wells,targets scored (D-275)
-gapfill_pooled_best_r_allowed_msl_abs_err_median,,,0.03750176324449002,m,"median |MSL error|, 94 targets (D-275)"
-gapfill_pooled_best_r_allowed_msl_ci_hi,,,0.04656361756313979,m,bootstrap 95% upper (D-275)
-gapfill_pooled_best_r_allowed_msl_ci_lo,,,0.030182129457289635,m,bootstrap 95% lower (D-275)
-gapfill_pooled_best_r_allowed_rmse_median,,,0.07817832000205271,m,median monthly RMSE (D-275)
-gapfill_pooled_best_r_allowed_bias_median,,,0.0019075066357980975,m,median monthly bias (D-275)
+gapfill_pooled_best_r_allowed_msl_abs_err_median,,,0.036678773137926536,m,"median |MSL error|, 94 targets (D-275)"
+gapfill_pooled_best_r_allowed_msl_ci_hi,,,0.045287189200417285,m,bootstrap 95% upper (D-275)
+gapfill_pooled_best_r_allowed_msl_ci_lo,,,0.02913483389705944,m,bootstrap 95% lower (D-275)
+gapfill_pooled_best_r_allowed_rmse_median,,,0.07726767867475245,m,median monthly RMSE (D-275)
+gapfill_pooled_best_r_allowed_bias_median,,,0.0027148037904424142,m,median monthly bias (D-275)
 gapfill_pooled_best_r_allowed_n,,,94.0,wells,targets scored (D-275)
-gapfill_pooled_best_r_allowed_same_cluster_share,,,0.8297872340425532,fraction,share of chosen donors in the target's cluster (D-275)
-gapfill_pooled_best_r_excluded_msl_abs_err_median,,,0.042878230559799085,m,"median |MSL error|, 94 targets (D-275)"
-gapfill_pooled_best_r_excluded_msl_ci_hi,,,0.04864571247883587,m,bootstrap 95% upper (D-275)
-gapfill_pooled_best_r_excluded_msl_ci_lo,,,0.03717905719241879,m,bootstrap 95% lower (D-275)
-gapfill_pooled_best_r_excluded_rmse_median,,,0.08321648877939467,m,median monthly RMSE (D-275)
+gapfill_pooled_best_r_allowed_same_cluster_share,,,0.8191489361702128,fraction,share of chosen donors in the target's cluster (D-275)
+gapfill_pooled_best_r_excluded_msl_abs_err_median,,,0.041854534787849215,m,"median |MSL error|, 94 targets (D-275)"
+gapfill_pooled_best_r_excluded_msl_ci_hi,,,0.04829128685949824,m,bootstrap 95% upper (D-275)
+gapfill_pooled_best_r_excluded_msl_ci_lo,,,0.03667682356398684,m,bootstrap 95% lower (D-275)
+gapfill_pooled_best_r_excluded_rmse_median,,,0.0824226285186256,m,median monthly RMSE (D-275)
 gapfill_pooled_best_r_excluded_bias_median,,,0.0008704440098215682,m,median monthly bias (D-275)
 gapfill_pooled_best_r_excluded_n,,,94.0,wells,targets scored (D-275)
-gapfill_pooled_best_r_excluded_same_cluster_share,,,0.8191489361702128,fraction,share of chosen donors in the target's cluster (D-275)
-gapfill_pooled_cluster_median_excluded_msl_abs_err_median,,,0.05993346076789555,m,"median |MSL error|, 94 targets (D-275)"
-gapfill_pooled_cluster_median_excluded_msl_ci_hi,,,0.07602509278434835,m,bootstrap 95% upper (D-275)
-gapfill_pooled_cluster_median_excluded_msl_ci_lo,,,0.053839326165582235,m,bootstrap 95% lower (D-275)
+gapfill_pooled_best_r_excluded_same_cluster_share,,,0.8085106382978723,fraction,share of chosen donors in the target's cluster (D-275)
+gapfill_pooled_cluster_median_excluded_msl_abs_err_median,,,0.05984081134811328,m,"median |MSL error|, 94 targets (D-275)"
+gapfill_pooled_cluster_median_excluded_msl_ci_hi,,,0.0761514667148025,m,bootstrap 95% upper (D-275)
+gapfill_pooled_cluster_median_excluded_msl_ci_lo,,,0.05381917927044854,m,bootstrap 95% lower (D-275)
 gapfill_pooled_cluster_median_excluded_rmse_median,,,0.09503508672272977,m,median monthly RMSE (D-275)
-gapfill_pooled_cluster_median_excluded_bias_median,,,-0.004045978143508073,m,median monthly bias (D-275)
+gapfill_pooled_cluster_median_excluded_bias_median,,,-0.004125217992159363,m,median monthly bias (D-275)
 gapfill_pooled_cluster_median_excluded_n,,,94.0,wells,targets scored (D-275)
-gapfill_pooled_nearest_allowed_msl_abs_err_median,,,0.035901116146367915,m,"median |MSL error|, 88 targets (D-275)"
-gapfill_pooled_nearest_allowed_msl_ci_hi,,,0.04188736572559936,m,bootstrap 95% upper (D-275)
+gapfill_pooled_nearest_allowed_msl_abs_err_median,,,0.03628646326415386,m,"median |MSL error|, 88 targets (D-275)"
+gapfill_pooled_nearest_allowed_msl_ci_hi,,,0.041165469428638794,m,bootstrap 95% upper (D-275)
 gapfill_pooled_nearest_allowed_msl_ci_lo,,,0.03226778223882054,m,bootstrap 95% lower (D-275)
-gapfill_pooled_nearest_allowed_rmse_median,,,0.07668537714351327,m,median monthly RMSE (D-275)
-gapfill_pooled_nearest_allowed_bias_median,,,-0.0009335446900119682,m,median monthly bias (D-275)
+gapfill_pooled_nearest_allowed_rmse_median,,,0.07459505642359288,m,median monthly RMSE (D-275)
+gapfill_pooled_nearest_allowed_bias_median,,,-0.0009990954314233517,m,median monthly bias (D-275)
 gapfill_pooled_nearest_allowed_n,,,88.0,wells,targets scored (D-275)
 gapfill_pooled_nearest_allowed_same_cluster_share,,,0.8191489361702128,fraction,share of chosen donors in the target's cluster (D-275)
-gapfill_pooled_nearest_excluded_msl_abs_err_median,,,0.04109213585362308,m,"median |MSL error|, 88 targets (D-275)"
-gapfill_pooled_nearest_excluded_msl_ci_hi,,,0.04432333010714431,m,bootstrap 95% upper (D-275)
-gapfill_pooled_nearest_excluded_msl_ci_lo,,,0.035901116146367915,m,bootstrap 95% lower (D-275)
-gapfill_pooled_nearest_excluded_rmse_median,,,0.08568369289573116,m,median monthly RMSE (D-275)
+gapfill_pooled_nearest_excluded_msl_abs_err_median,,,0.04076924346216222,m,"median |MSL error|, 88 targets (D-275)"
+gapfill_pooled_nearest_excluded_msl_ci_hi,,,0.043971310503804074,m,bootstrap 95% upper (D-275)
+gapfill_pooled_nearest_excluded_msl_ci_lo,,,0.03625359065420167,m,bootstrap 95% lower (D-275)
+gapfill_pooled_nearest_excluded_rmse_median,,,0.08560034084807999,m,median monthly RMSE (D-275)
 gapfill_pooled_nearest_excluded_bias_median,,,-0.0003752346251429152,m,median monthly bias (D-275)
 gapfill_pooled_nearest_excluded_n,,,88.0,wells,targets scored (D-275)
 gapfill_pooled_nearest_excluded_same_cluster_share,,,0.7978723404255319,fraction,share of chosen donors in the target's cluster (D-275)
 gapfill_pooled_nearest_cluster_allowed_msl_abs_err_median,,,0.03491015613523443,m,"median |MSL error|, 85 targets (D-275)"
-gapfill_pooled_nearest_cluster_allowed_msl_ci_hi,,,0.041165469428638794,m,bootstrap 95% upper (D-275)
+gapfill_pooled_nearest_cluster_allowed_msl_ci_hi,,,0.04067017770416227,m,bootstrap 95% upper (D-275)
 gapfill_pooled_nearest_cluster_allowed_msl_ci_lo,,,0.03096207445355864,m,bootstrap 95% lower (D-275)
-gapfill_pooled_nearest_cluster_allowed_rmse_median,,,0.07643069327235805,m,median monthly RMSE (D-275)
-gapfill_pooled_nearest_cluster_allowed_bias_median,,,-0.0017841616672455106,m,median monthly bias (D-275)
+gapfill_pooled_nearest_cluster_allowed_rmse_median,,,0.07217125072591568,m,median monthly RMSE (D-275)
+gapfill_pooled_nearest_cluster_allowed_bias_median,,,-0.002259248310975108,m,median monthly bias (D-275)
 gapfill_pooled_nearest_cluster_allowed_n,,,85.0,wells,targets scored (D-275)
 gapfill_pooled_nearest_cluster_allowed_same_cluster_share,,,0.9042553191489362,fraction,share of chosen donors in the target's cluster (D-275)
-gapfill_pooled_nearest_cluster_excluded_msl_abs_err_median,,,0.04067017770416227,m,"median |MSL error|, 85 targets (D-275)"
+gapfill_pooled_nearest_cluster_excluded_msl_abs_err_median,,,0.04061576283102618,m,"median |MSL error|, 85 targets (D-275)"
 gapfill_pooled_nearest_cluster_excluded_msl_ci_hi,,,0.04370668243457955,m,bootstrap 95% upper (D-275)
-gapfill_pooled_nearest_cluster_excluded_msl_ci_lo,,,0.035313034114177445,m,bootstrap 95% lower (D-275)
+gapfill_pooled_nearest_cluster_excluded_msl_ci_lo,,,0.035972136347969,m,bootstrap 95% lower (D-275)
 gapfill_pooled_nearest_cluster_excluded_rmse_median,,,0.08523324520414294,m,median monthly RMSE (D-275)
 gapfill_pooled_nearest_cluster_excluded_bias_median,,,-0.002259248310975108,m,median monthly bias (D-275)
 gapfill_pooled_nearest_cluster_excluded_n,,,85.0,wells,targets scored (D-275)
 gapfill_pooled_nearest_cluster_excluded_same_cluster_share,,,0.9042553191489362,fraction,share of chosen donors in the target's cluster (D-275)
-gapfill_pooled_ssm_model_a_excluded_msl_abs_err_median,,,0.1431084024443593,m,"median |MSL error|, 81 targets (D-275)"
+gapfill_pooled_ssm_model_a_excluded_msl_abs_err_median,,,0.14309020268915892,m,"median |MSL error|, 81 targets (D-275)"
 gapfill_pooled_ssm_model_a_excluded_msl_ci_hi,,,0.15875284922664745,m,bootstrap 95% upper (D-275)
 gapfill_pooled_ssm_model_a_excluded_msl_ci_lo,,,0.13195176113104692,m,bootstrap 95% lower (D-275)
-gapfill_pooled_ssm_model_a_excluded_rmse_median,,,0.17291146339371408,m,median monthly RMSE (D-275)
+gapfill_pooled_ssm_model_a_excluded_rmse_median,,,0.17306328202662094,m,median monthly RMSE (D-275)
 gapfill_pooled_ssm_model_a_excluded_bias_median,,,-0.07068406177938667,m,median monthly bias (D-275)
 gapfill_pooled_ssm_model_a_excluded_n,,,81.0,wells,targets scored (D-275)
-gapfill_early_ssm_model_b_excluded_msl_abs_err_median,,,0.20677493987705323,m,"median |MSL error|, 10 targets (D-275)"
+gapfill_early_ssm_model_b_excluded_msl_abs_err_median,,,0.2067139770283962,m,"median |MSL error|, 10 targets (D-275)"
 gapfill_early_ssm_model_b_excluded_msl_ci_hi,,,0.2680103627856663,m,bootstrap 95% upper (D-275)
 gapfill_early_ssm_model_b_excluded_msl_ci_lo,,,0.1641619466931399,m,bootstrap 95% lower (D-275)
 gapfill_early_ssm_model_b_excluded_rmse_median,,,0.2057412697037721,m,median monthly RMSE (D-275)
-gapfill_early_ssm_model_b_excluded_bias_median,,,-0.15821001146125205,m,median monthly bias (D-275)
+gapfill_early_ssm_model_b_excluded_bias_median,,,-0.15779078326428142,m,median monthly bias (D-275)
 gapfill_early_ssm_model_b_excluded_n,,,10.0,wells,targets scored (D-275)
 gapfill_late_ssm_model_b_excluded_msl_abs_err_median,,,0.08179036766163285,m,"median |MSL error|, 71 targets (D-275)"
 gapfill_late_ssm_model_b_excluded_msl_ci_hi,,,0.1008487116736966,m,bootstrap 95% upper (D-275)
 gapfill_late_ssm_model_b_excluded_msl_ci_lo,,,0.07087257517516052,m,bootstrap 95% lower (D-275)
-gapfill_late_ssm_model_b_excluded_rmse_median,,,0.12505812265365068,m,median monthly RMSE (D-275)
+gapfill_late_ssm_model_b_excluded_rmse_median,,,0.12520042118521363,m,median monthly RMSE (D-275)
 gapfill_late_ssm_model_b_excluded_bias_median,,,-0.027798552951778462,m,median monthly bias (D-275)
 gapfill_late_ssm_model_b_excluded_n,,,71.0,wells,targets scored (D-275)
 gapfill_pooled_ssm_model_b_excluded_msl_abs_err_median,,,0.09134939084987001,m,"median |MSL error|, 81 targets (D-275)"
@@ -198,21 +198,21 @@ gapfill_pooled_ssm_model_b_excluded_rmse_median,,,0.12936651101343258,m,median m
 gapfill_pooled_ssm_model_b_excluded_bias_median,,,-0.03353261531978804,m,median monthly bias (D-275)
 gapfill_pooled_ssm_model_b_excluded_n,,,81.0,wells,targets scored (D-275)
 gapfill_adopted_rule,,,nearest_cluster,text,adopted by the rule fixed before the run (D-275)
-gapfill_pooled_adopted_to_model_b_msl_err_ratio,,,0.4452156421163497,ratio,"median |MSL error|, nearest_cluster over ssm_model_b, twins excluded (D-275)"
-gapfill_pooled_adopted_to_model_a_msl_err_ratio,,,0.2841914032264799,ratio,"median |MSL error|, nearest_cluster over ssm_model_a, twins excluded (D-275)"
-gapfill_early_adopted_to_model_b_msl_err_ratio,,,0.3041463549049436,ratio,"median |MSL error|, nearest_cluster over ssm_model_b, twins excluded (D-275)"
-gapfill_early_adopted_to_model_a_msl_err_ratio,,,0.3445199031797198,ratio,"median |MSL error|, nearest_cluster over ssm_model_a, twins excluded (D-275)"
+gapfill_pooled_adopted_to_model_b_msl_err_ratio,,,0.4446199635614097,ratio,"median |MSL error|, nearest_cluster over ssm_model_b, twins excluded (D-275)"
+gapfill_pooled_adopted_to_model_a_msl_err_ratio,,,0.2838472660441859,ratio,"median |MSL error|, nearest_cluster over ssm_model_a, twins excluded (D-275)"
+gapfill_early_adopted_to_model_b_msl_err_ratio,,,0.3002704794249992,ratio,"median |MSL error|, nearest_cluster over ssm_model_b, twins excluded (D-275)"
+gapfill_early_adopted_to_model_a_msl_err_ratio,,,0.3403925803972022,ratio,"median |MSL error|, nearest_cluster over ssm_model_a, twins excluded (D-275)"
 gapfill_late_adopted_to_model_b_msl_err_ratio,,,0.4583061228088186,ratio,"median |MSL error|, nearest_cluster over ssm_model_b, twins excluded (D-275)"
 gapfill_late_adopted_to_model_a_msl_err_ratio,,,0.2770286571536473,ratio,"median |MSL error|, nearest_cluster over ssm_model_a, twins excluded (D-275)"
 gapfill_best_rule,,,nearest_cluster,text,lowest pooled median |MSL error| (D-275)
-gapfill_distance_rho,,,0.6068917977388052,rho,"Spearman, |MSL error| against donor distance, n 182 (D-275)"
-gapfill_distance_p,,,1.0751634734674824e-19,p,(D-275)
+gapfill_distance_rho,,,0.6007576285918679,rho,"Spearman, |MSL error| against donor distance, n 182 (D-275)"
+gapfill_distance_p,,,3.1007834058368144e-19,p,(D-275)
 gapfill_wells_filled,,,68.0,wells,wells with at least one month filled (D-275)
-gapfill_gaps_unfilled,,,40.0,gaps,"gaps with no qualifying donor, left empty (D-275)"
-gapfill_months_filled,,,4231.0,months,(D-275)
+gapfill_gaps_unfilled,,,39.0,gaps,"gaps with no qualifying donor, left empty (D-275)"
+gapfill_months_filled,,,4271.0,months,(D-275)
 gapfill_partial_wells_filled,,,74.0,wells,partial product: donor read in at least GAPFILL_PRODUCT_PARTIAL_COVER of the gap; untested (D-275)
-gapfill_partial_months_filled,,,4836.0,months,partial product (D-275)
-gapfill_partial_gaps_unfilled,,,24.0,gaps,partial product (D-275)
+gapfill_partial_months_filled,,,4876.0,months,partial product (D-275)
+gapfill_partial_gaps_unfilled,,,23.0,gaps,partial product (D-275)
 gapfill_share_extrapolated_median,,,0.0,fraction,median over filled wells of the share of filled months outside the fitted range (D-275)
 gapfill_nearest_wells_filled,,,72.0,wells,the tested product with the nearest-well rule (no cluster): wells with a month filled (D-362)
 gapfill_nearest_months_filled,,,4721.0,months,the tested product with the nearest-well rule (D-362)

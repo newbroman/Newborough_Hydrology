@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_plain_v1_11.odt — do not edit. source-sha256=9af59d833ae38e97 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_plain_v1_11.odt — do not edit. source-sha256=1d4936d26956716f pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Reading the water table: a plain-language guide to the dune-aquifer paper
@@ -115,7 +115,7 @@ The fitted-floor model puts drainage at 40% of the water lost at the Lake Edge, 
 
 ## []{#anchor-1}How quickly does it recover?
 
-How quickly the water table settles back after a wet or dry spell is its **mean-reversion time**: the time a departure takes to shrink to about a third of its size. The model (the fitted-floor model of the sister paper) gives 2.0 months for the Lake Edge group, 4.2 for the Dune and 9.4 for the Western Residual; in the Main Forest it cannot say.
+How quickly the water table settles back after a wet or dry spell is its **mean-reversion time**: the time a departure takes to shrink to about a third of its size. The model (the fitted-floor model of the sister paper) gives 2.0 months for the Lake Edge group, 4.5 for the Dune and 9.4 for the Western Residual; in the Main Forest it cannot say.
 
 The sister paper (Hollingham, 2026c) shows that the readings give the same times with no model at all, so the drainage coefficient measures how fast the water table recovers, not drainage to a real floor.
 

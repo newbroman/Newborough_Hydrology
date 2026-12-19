@@ -11,6 +11,6 @@ CEH18,Impact (boundary),After Scraping,0.15732928970638976,"[0.026, 0.289]",0.02
 CEH21,Impact (coastal),Baseline,0.11387690118662833,"[0.063, 0.164]",<0.001,***
 CEH21,Impact (coastal),Coastal Drawdown,0.07367348166953819,"[0.016, 0.132]",0.0136,*
 CEH21,Impact (coastal),After Scraping,0.1084144267970334,"[-0.002, 0.219]",0.0550,ns
-CEH22,Control (coastal),Baseline,0.16806744611406027,"[0.119, 0.218]",<0.001,***
-CEH22,Control (coastal),Coastal Drawdown,0.19780417343024861,"[0.120, 0.276]",<0.001,***
-CEH22,Control (coastal),After Scraping,0.1916473391667203,"[0.056, 0.327]",0.0076,**
+CEH22,Control (coastal),Baseline,0.16816327520538665,"[0.119, 0.218]",<0.001,***
+CEH22,Control (coastal),Coastal Drawdown,0.19659745911072027,"[0.120, 0.273]",<0.001,***
+CEH22,Control (coastal),After Scraping,0.19240269654919406,"[0.057, 0.328]",0.0075,**

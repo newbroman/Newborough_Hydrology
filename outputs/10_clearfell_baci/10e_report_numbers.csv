@@ -1,13 +1,13 @@
 Parameter,Well,Era,Value,Unit,Note
-CoeffShift_WMC3_b1_before,WMC3,Before,2.408,m,SE=0.2527
-CoeffShift_WMC3_b1_after,WMC3,After,2.2123,m,SE=0.2780
-CoeffShift_WMC3_db1,WMC3,Delta,-0.1957,m,
-CoeffShift_WMC3_b2_before,WMC3,Before,2.1097,m,SE=0.3329
-CoeffShift_WMC3_b2_after,WMC3,After,2.0475,m,SE=0.3498
-CoeffShift_WMC3_db2,WMC3,Delta,-0.0621,m,
-CoeffShift_WMC3_b3_before,WMC3,Before,0.0788,m,SE=0.0319
-CoeffShift_WMC3_b3_after,WMC3,After,0.0986,m,SE=0.0347
-CoeffShift_WMC3_db3,WMC3,Delta,0.0198,m,
+CoeffShift_WMC3_b1_before,WMC3,Before,2.4763,m,SE=0.2479
+CoeffShift_WMC3_b1_after,WMC3,After,2.4237,m,SE=0.2745
+CoeffShift_WMC3_db1,WMC3,Delta,-0.0526,m,
+CoeffShift_WMC3_b2_before,WMC3,Before,2.1093,m,SE=0.3260
+CoeffShift_WMC3_b2_after,WMC3,After,1.9729,m,SE=0.3427
+CoeffShift_WMC3_db2,WMC3,Delta,-0.1364,m,
+CoeffShift_WMC3_b3_before,WMC3,Before,0.0752,m,SE=0.0310
+CoeffShift_WMC3_b3_after,WMC3,After,0.0856,m,SE=0.0340
+CoeffShift_WMC3_db3,WMC3,Delta,0.0104,m,
 CoeffShift_CEH31_b1_before,CEH31,Before,2.5216,m,SE=0.2184
 CoeffShift_CEH31_b1_after,CEH31,After,1.756,m,SE=0.2822
 CoeffShift_CEH31_db1,CEH31,Delta,-0.7656,m,
@@ -27,14 +27,14 @@ CoeffShift_CEH20_b3_before,CEH20,Before,0.0333,m,SE=0.0234
 CoeffShift_CEH20_b3_after,CEH20,After,0.0204,m,SE=0.0272
 CoeffShift_CEH20_db3,CEH20,Delta,-0.0128,m,
 CoeffShift_CEH30_b1_before,CEH30,Before,2.4769,m,SE=0.2533
-CoeffShift_CEH30_b1_after,CEH30,After,2.1823,m,SE=0.2459
-CoeffShift_CEH30_db1,CEH30,Delta,-0.2946,m,
+CoeffShift_CEH30_b1_after,CEH30,After,2.1838,m,SE=0.2468
+CoeffShift_CEH30_db1,CEH30,Delta,-0.2931,m,
 CoeffShift_CEH30_b2_before,CEH30,Before,2.1349,m,SE=0.3253
-CoeffShift_CEH30_b2_after,CEH30,After,2.1172,m,SE=0.2931
-CoeffShift_CEH30_db2,CEH30,Delta,-0.0177,m,
+CoeffShift_CEH30_b2_after,CEH30,After,2.1327,m,SE=0.2938
+CoeffShift_CEH30_db2,CEH30,Delta,-0.0022,m,
 CoeffShift_CEH30_b3_before,CEH30,Before,0.0464,m,SE=0.0256
-CoeffShift_CEH30_b3_after,CEH30,After,0.0362,m,SE=0.0273
-CoeffShift_CEH30_db3,CEH30,Delta,-0.0102,m,
+CoeffShift_CEH30_b3_after,CEH30,After,0.0356,m,SE=0.0273
+CoeffShift_CEH30_db3,CEH30,Delta,-0.0108,m,
 CoeffShift_CEH16_b1_before,CEH16,Before,2.553,m,SE=0.2329
 CoeffShift_CEH16_b1_after,CEH16,After,2.3961,m,SE=0.2111
 CoeffShift_CEH16_db1,CEH16,Delta,-0.157,m,
@@ -71,24 +71,24 @@ CoeffShift_CEH33_db2,CEH33,Delta,0.0598,m,
 CoeffShift_CEH33_b3_before,CEH33,Before,0.0329,m,SE=0.0229
 CoeffShift_CEH33_b3_after,CEH33,After,0.0226,m,SE=0.0269
 CoeffShift_CEH33_db3,CEH33,Delta,-0.0102,m,
-CoeffShift_NW10_b1_before,NW10,Before,3.0825,m,SE=0.2969
-CoeffShift_NW10_b1_after,NW10,After,3.6353,m,SE=0.2979
-CoeffShift_NW10_db1,NW10,Delta,0.5529,m,
-CoeffShift_NW10_b2_before,NW10,Before,2.8363,m,SE=0.3899
-CoeffShift_NW10_b2_after,NW10,After,2.4573,m,SE=0.3622
-CoeffShift_NW10_db2,NW10,Delta,-0.3791,m,
-CoeffShift_NW10_b3_before,NW10,Before,0.0694,m,SE=0.0309
-CoeffShift_NW10_b3_after,NW10,After,0.0258,m,SE=0.0259
-CoeffShift_NW10_db3,NW10,Delta,-0.0436,m,
-CoeffShift_CEH2_b1_before,CEH2,Before,2.4409,m,SE=0.2877
+CoeffShift_NW10_b1_before,NW10,Before,3.1296,m,SE=0.2905
+CoeffShift_NW10_b1_after,NW10,After,3.6359,m,SE=0.2975
+CoeffShift_NW10_db1,NW10,Delta,0.5063,m,
+CoeffShift_NW10_b2_before,NW10,Before,2.8327,m,SE=0.3810
+CoeffShift_NW10_b2_after,NW10,After,2.4601,m,SE=0.3617
+CoeffShift_NW10_db2,NW10,Delta,-0.3726,m,
+CoeffShift_NW10_b3_before,NW10,Before,0.0667,m,SE=0.0302
+CoeffShift_NW10_b3_after,NW10,After,0.0257,m,SE=0.0259
+CoeffShift_NW10_db3,NW10,Delta,-0.0409,m,
+CoeffShift_CEH2_b1_before,CEH2,Before,2.4954,m,SE=0.2823
 CoeffShift_CEH2_b1_after,CEH2,After,2.5423,m,SE=0.3197
-CoeffShift_CEH2_db1,CEH2,Delta,0.1014,m,
-CoeffShift_CEH2_b2_before,CEH2,Before,2.777,m,SE=0.3722
+CoeffShift_CEH2_db1,CEH2,Delta,0.0469,m,
+CoeffShift_CEH2_b2_before,CEH2,Before,2.7727,m,SE=0.3648
 CoeffShift_CEH2_b2_after,CEH2,After,2.9225,m,SE=0.3799
-CoeffShift_CEH2_db2,CEH2,Delta,0.1455,m,
-CoeffShift_CEH2_b3_before,CEH2,Before,0.0646,m,SE=0.0323
+CoeffShift_CEH2_db2,CEH2,Delta,0.1499,m,
+CoeffShift_CEH2_b3_before,CEH2,Before,0.0614,m,SE=0.0316
 CoeffShift_CEH2_b3_after,CEH2,After,0.0373,m,SE=0.0271
-CoeffShift_CEH2_db3,CEH2,Delta,-0.0273,m,
+CoeffShift_CEH2_db3,CEH2,Delta,-0.0241,m,
 CoeffShift_CEH19_b1_before,CEH19,Before,2.2225,m,SE=0.1745
 CoeffShift_CEH19_b1_after,CEH19,After,2.0302,m,SE=0.1792
 CoeffShift_CEH19_db1,CEH19,Delta,-0.1923,m,
@@ -99,14 +99,14 @@ CoeffShift_CEH19_b3_before,CEH19,Before,0.1233,m,SE=0.0286
 CoeffShift_CEH19_b3_after,CEH19,After,0.1039,m,SE=0.0335
 CoeffShift_CEH19_db3,CEH19,Delta,-0.0194,m,
 CoeffShift_CEH17_b1_before,CEH17,Before,2.366,m,SE=0.1967
-CoeffShift_CEH17_b1_after,CEH17,After,1.9499,m,SE=0.2157
-CoeffShift_CEH17_db1,CEH17,Delta,-0.4162,m,
+CoeffShift_CEH17_b1_after,CEH17,After,1.9506,m,SE=0.2155
+CoeffShift_CEH17_db1,CEH17,Delta,-0.4154,m,
 CoeffShift_CEH17_b2_before,CEH17,Before,1.3137,m,SE=0.2607
-CoeffShift_CEH17_b2_after,CEH17,After,1.3378,m,SE=0.2754
-CoeffShift_CEH17_db2,CEH17,Delta,0.0241,m,
+CoeffShift_CEH17_b2_after,CEH17,After,1.3408,m,SE=0.2750
+CoeffShift_CEH17_db2,CEH17,Delta,0.0271,m,
 CoeffShift_CEH17_b3_before,CEH17,Before,0.0983,m,SE=0.0289
-CoeffShift_CEH17_b3_after,CEH17,After,0.0987,m,SE=0.0371
-CoeffShift_CEH17_db3,CEH17,Delta,0.0004,m,
+CoeffShift_CEH17_b3_after,CEH17,After,0.0983,m,SE=0.0370
+CoeffShift_CEH17_db3,CEH17,Delta,0.0,m,
 CoeffShift_CEH9_b1_before,CEH9,Before,3.2137,m,SE=0.2757
 CoeffShift_CEH9_b1_after,CEH9,After,2.8407,m,SE=0.2484
 CoeffShift_CEH9_db1,CEH9,Delta,-0.373,m,
@@ -116,24 +116,24 @@ CoeffShift_CEH9_db2,CEH9,Delta,0.0573,m,
 CoeffShift_CEH9_b3_before,CEH9,Before,0.0763,m,SE=0.0278
 CoeffShift_CEH9_b3_after,CEH9,After,0.0637,m,SE=0.0267
 CoeffShift_CEH9_db3,CEH9,Delta,-0.0126,m,
-CoeffShift_NW7_b1_before,NW7,Before,3.0381,m,SE=0.2815
+CoeffShift_NW7_b1_before,NW7,Before,3.0891,m,SE=0.2773
 CoeffShift_NW7_b1_after,NW7,After,3.1855,m,SE=0.2615
-CoeffShift_NW7_db1,NW7,Delta,0.1474,m,
-CoeffShift_NW7_b2_before,NW7,Before,2.4079,m,SE=0.3770
+CoeffShift_NW7_db1,NW7,Delta,0.0964,m,
+CoeffShift_NW7_b2_before,NW7,Before,2.459,m,SE=0.3705
 CoeffShift_NW7_b2_after,NW7,After,2.1708,m,SE=0.3210
-CoeffShift_NW7_db2,NW7,Delta,-0.2372,m,
-CoeffShift_NW7_b3_before,NW7,Before,0.0973,m,SE=0.0360
+CoeffShift_NW7_db2,NW7,Delta,-0.2882,m,
+CoeffShift_NW7_b3_before,NW7,Before,0.0948,m,SE=0.0351
 CoeffShift_NW7_b3_after,NW7,After,0.0587,m,SE=0.0299
-CoeffShift_NW7_db3,NW7,Delta,-0.0386,m,
+CoeffShift_NW7_db3,NW7,Delta,-0.0361,m,
 CoeffShift_NW6_b1_before,NW6,Before,3.1171,m,SE=0.2647
-CoeffShift_NW6_b1_after,NW6,After,3.4089,m,SE=0.2882
-CoeffShift_NW6_db1,NW6,Delta,0.2918,m,
+CoeffShift_NW6_b1_after,NW6,After,3.5974,m,SE=0.2765
+CoeffShift_NW6_db1,NW6,Delta,0.4803,m,
 CoeffShift_NW6_b2_before,NW6,Before,2.1826,m,SE=0.3822
-CoeffShift_NW6_b2_after,NW6,After,1.8819,m,SE=0.3793
-CoeffShift_NW6_db2,NW6,Delta,-0.3007,m,
+CoeffShift_NW6_b2_after,NW6,After,1.7924,m,SE=0.3610
+CoeffShift_NW6_db2,NW6,Delta,-0.3901,m,
 CoeffShift_NW6_b3_before,NW6,Before,0.144,m,SE=0.0372
-CoeffShift_NW6_b3_after,NW6,After,0.1668,m,SE=0.0394
-CoeffShift_NW6_db3,NW6,Delta,0.0228,m,
+CoeffShift_NW6_b3_after,NW6,After,0.1497,m,SE=0.0373
+CoeffShift_NW6_db3,NW6,Delta,0.0057,m,
 CoeffShift_NW5_b1_before,NW5,Before,3.3624,m,SE=0.2688
 CoeffShift_NW5_b1_after,NW5,After,3.3353,m,SE=0.3161
 CoeffShift_NW5_db1,NW5,Delta,-0.027,m,
@@ -197,122 +197,122 @@ CoeffShift_CEH6_db2,CEH6,Delta,-1.325,m,
 CoeffShift_CEH6_b3_before,CEH6,Before,0.5223,m,SE=0.0533
 CoeffShift_CEH6_b3_after,CEH6,After,0.4152,m,SE=0.0480
 CoeffShift_CEH6_db3,CEH6,Delta,-0.1071,m,
-CoeffShift_Impact_mean_db1,Impact,,-0.1957,m,n_wells=1
-CoeffShift_Impact_mean_db1_p,Impact,,0.6024285583145843,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=1"
-CoeffShift_Impact_mean_db2,Impact,,-0.0621,m,n_wells=1
-CoeffShift_Impact_mean_db2_p,Impact,,0.89767353339689,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=1"
-CoeffShift_Impact_mean_db3,Impact,,0.0198,m,n_wells=1
-CoeffShift_Impact_mean_db3_p,Impact,,0.674433741129338,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=1"
-CoeffShift_Impact_mean_db1_pct_of_before,Impact,,-8.127076411960132,m,"mean of per-well pct change in b1 (After-Before)/Before*100, n_wells=1, n_decline=1"
-CoeffShift_Edge_mean_db1,Edge,,-0.32635,m,n_wells=4
-CoeffShift_Edge_mean_db1_p,Edge,,0.059754917376992456,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=4"
-CoeffShift_Edge_mean_db2,Edge,,-0.03275,m,n_wells=4
-CoeffShift_Edge_mean_db2_p,Edge,,0.8812655358747756,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=4"
-CoeffShift_Edge_mean_db3,Edge,,-0.004775,m,n_wells=4
-CoeffShift_Edge_mean_db3_p,Edge,,0.8185846369766414,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=4"
-CoeffShift_Edge_mean_db1_pct_of_before,Edge,,-12.963909221647413,m,"mean of per-well pct change in b1 (After-Before)/Before*100, n_wells=4, n_decline=4"
-CoeffShift_Forest Ctrl_mean_db1,Forest Ctrl,,0.0014799999999999841,m,n_wells=5
-CoeffShift_Forest Ctrl_mean_db1_p,Forest Ctrl,,0.9932748667984612,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=5"
-CoeffShift_Forest Ctrl_mean_db2,Forest Ctrl,,0.018960000000000005,m,n_wells=5
-CoeffShift_Forest Ctrl_mean_db2_p,Forest Ctrl,,0.9306013250542851,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=5"
-CoeffShift_Forest Ctrl_mean_db3,Forest Ctrl,,-0.02558,m,n_wells=5
-CoeffShift_Forest Ctrl_mean_db3_p,Forest Ctrl,,0.12455120293747736,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=5"
-CoeffShift_Forest Ctrl_mean_db1_pct_of_before,Forest Ctrl,,-0.7899778749784552,m,"mean of per-well pct change in b1 (After-Before)/Before*100, n_wells=5, n_decline=3"
-CoeffShift_Coastal Ctrl_mean_db1,Coastal Ctrl,,-0.30425,m,n_wells=2
-CoeffShift_Coastal Ctrl_mean_db1_p,Coastal Ctrl,,0.11344519296562645,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=2"
-CoeffShift_Coastal Ctrl_mean_db2,Coastal Ctrl,,-0.10515,m,n_wells=2
-CoeffShift_Coastal Ctrl_mean_db2_p,Coastal Ctrl,,0.6778180493575888,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=2"
-CoeffShift_Coastal Ctrl_mean_db3,Coastal Ctrl,,-0.0095,m,n_wells=2
-CoeffShift_Coastal Ctrl_mean_db3_p,Coastal Ctrl,,0.7680915147762233,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=2"
-CoeffShift_Coastal Ctrl_mean_db1_pct_of_before,Coastal Ctrl,,-13.121644557743892,m,"mean of per-well pct change in b1 (After-Before)/Before*100, n_wells=2, n_decline=2"
-CoeffShift_Climate Ctrl_mean_db1,Climate Ctrl,,-0.012159999999999999,m,n_wells=5
-CoeffShift_Climate Ctrl_mean_db1_p,Climate Ctrl,,0.9434391672263208,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=5"
-CoeffShift_Climate Ctrl_mean_db2,Climate Ctrl,,-0.22418,m,n_wells=5
-CoeffShift_Climate Ctrl_mean_db2_p,Climate Ctrl,,0.31469909508229865,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=5"
-CoeffShift_Climate Ctrl_mean_db3,Climate Ctrl,,-0.01302,m,n_wells=5
-CoeffShift_Climate Ctrl_mean_db3_p,Climate Ctrl,,0.5126982209343219,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=5"
-CoeffShift_Climate Ctrl_mean_db1_pct_of_before,Climate Ctrl,,-0.28003269655260266,m,"mean of per-well pct change in b1 (After-Before)/Before*100, n_wells=5, n_decline=3"
-CoeffShift_Network_mean_b1_before,Network,Before,2.7027705882352935,m,mean b1_before across n=17 BACI-network wells (excl. Far-field Ctrl)
-CoeffShift_Network_mean_b1_after,Network,After,2.5755411764705887,m,mean b1_after across n=17 BACI-network wells (excl. Far-field Ctrl)
-CoeffShift_Network_mean_db1,Network,Delta,-0.12723529411764706,m,"mean db1 across n=17 BACI-network wells (excl. Far-field Ctrl), n_decline=13"
+CoeffShift_Impact_mean_db1,Impact,,-0.0526,m,n_wells=1
+CoeffShift_Impact_mean_db1_p,Impact,,0.8869127980604091,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=1"
+CoeffShift_Impact_mean_db2,Impact,,-0.1364,m,n_wells=1
+CoeffShift_Impact_mean_db2_p,Impact,,0.7730571375575442,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=1"
+CoeffShift_Impact_mean_db3,Impact,,0.0104,m,n_wells=1
+CoeffShift_Impact_mean_db3_p,Impact,,0.8211753246173886,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=1"
+CoeffShift_Impact_mean_db1_pct_of_before,Impact,,-2.1241368170254007,m,"mean of per-well pct change in b1 (After-Before)/Before*100, n_wells=1, n_decline=1"
+CoeffShift_Edge_mean_db1,Edge,,-0.325975,m,n_wells=4
+CoeffShift_Edge_mean_db1_p,Edge,,0.06016699607440123,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=4"
+CoeffShift_Edge_mean_db2,Edge,,-0.028874999999999998,m,n_wells=4
+CoeffShift_Edge_mean_db2_p,Edge,,0.8952556056592673,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=4"
+CoeffShift_Edge_mean_db3,Edge,,-0.0049250000000000006,m,n_wells=4
+CoeffShift_Edge_mean_db3_p,Edge,,0.8129896361021324,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=4"
+CoeffShift_Edge_mean_db1_pct_of_before,Edge,,-12.948769329039719,m,"mean of per-well pct change in b1 (After-Before)/Before*100, n_wells=4, n_decline=4"
+CoeffShift_Forest Ctrl_mean_db1,Forest Ctrl,,-0.018740000000000014,m,n_wells=5
+CoeffShift_Forest Ctrl_mean_db1_p,Forest Ctrl,,0.9146143347411907,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=5"
+CoeffShift_Forest Ctrl_mean_db2,Forest Ctrl,,0.02114000000000001,m,n_wells=5
+CoeffShift_Forest Ctrl_mean_db2_p,Forest Ctrl,,0.9222298899871757,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=5"
+CoeffShift_Forest Ctrl_mean_db3,Forest Ctrl,,-0.024399999999999998,m,n_wells=5
+CoeffShift_Forest Ctrl_mean_db3_p,Forest Ctrl,,0.14036663265285618,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=5"
+CoeffShift_Forest Ctrl_mean_db1_pct_of_before,Forest Ctrl,,-1.596717989726508,m,"mean of per-well pct change in b1 (After-Before)/Before*100, n_wells=5, n_decline=3"
+CoeffShift_Coastal Ctrl_mean_db1,Coastal Ctrl,,-0.30385,m,n_wells=2
+CoeffShift_Coastal Ctrl_mean_db1_p,Coastal Ctrl,,0.11381487270759554,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=2"
+CoeffShift_Coastal Ctrl_mean_db2,Coastal Ctrl,,-0.10364999999999999,m,n_wells=2
+CoeffShift_Coastal Ctrl_mean_db2_p,Coastal Ctrl,,0.6820318675860039,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=2"
+CoeffShift_Coastal Ctrl_mean_db3,Coastal Ctrl,,-0.0097,m,n_wells=2
+CoeffShift_Coastal Ctrl_mean_db3_p,Coastal Ctrl,,0.7631483296017358,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=2"
+CoeffShift_Coastal Ctrl_mean_db1_pct_of_before,Coastal Ctrl,,-13.104738386991567,m,"mean of per-well pct change in b1 (After-Before)/Before*100, n_wells=2, n_decline=2"
+CoeffShift_Climate Ctrl_mean_db1,Climate Ctrl,,0.015339999999999998,m,n_wells=5
+CoeffShift_Climate Ctrl_mean_db1_p,Climate Ctrl,,0.9282455324332561,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=5"
+CoeffShift_Climate Ctrl_mean_db2,Climate Ctrl,,-0.25226000000000004,m,n_wells=5
+CoeffShift_Climate Ctrl_mean_db2_p,Climate Ctrl,,0.2543629242980353,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=5"
+CoeffShift_Climate Ctrl_mean_db3,Climate Ctrl,,-0.01594,m,n_wells=5
+CoeffShift_Climate Ctrl_mean_db3_p,Climate Ctrl,,0.417516380981247,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=5"
+CoeffShift_Climate Ctrl_mean_db1_pct_of_before,Climate Ctrl,,0.5832115108603796,m,"mean of per-well pct change in b1 (After-Before)/Before*100, n_wells=5, n_decline=3"
+CoeffShift_Network_mean_b1_before,Network,Before,2.715764705882353,m,mean b1_before across n=17 BACI-network wells (excl. Far-field Ctrl)
+CoeffShift_Network_mean_b1_after,Network,After,2.5992294117647066,m,mean b1_after across n=17 BACI-network wells (excl. Far-field Ctrl)
+CoeffShift_Network_mean_db1,Network,Delta,-0.11654117647058826,m,"mean db1 across n=17 BACI-network wells (excl. Far-field Ctrl), n_decline=13"
 CoeffShift_Network_n_wells,Network,,17.0,wells,"BACI-network wells in 10e_01_coefficient_shifts.csv, excl. Far-field Ctrl: Impact 1, Edge 4, Forest Ctrl 5, Coastal Ctrl 2, Climate Ctrl 5"
-CoeffShift_Network_mean_db1_pct_of_before,Network,,-4.707587638828131,m,"ratio of network mean db1 to network mean b1_before, x100"
-wmc3_b2_fall_beyond_climate_control_pct,WMC3,Delta,-6.52263487559247,percentage points,"WMC3 proportional fall in b2 (-db2/b2_before) minus the Climate Ctrl tier's (-mean db2/mean b2_before, n_wells=5), x100; positive = fell further than the climate controls"
-CoeffShift_corr_db1_db2,Forest,,-0.8537817912745229,,"Pearson r of the beta1 shift against the beta2 shift, absolute shifts, n=5 wells (Forest: CEH2, CEH32, CEH33, CEH34, NW10)"
-CoeffShift_corr_db1_db2_pct,Forest,,-0.8364831445934355,,"Pearson r of the beta1 shift against the beta2 shift, percentage shifts (d/before x 100), n=5 wells (Forest: CEH2, CEH32, CEH33, CEH34, NW10)"
-CoeffShift_corr_db1_db2_ci_lo,Forest,,-0.9901817811914218,,"lower end of the Fisher-z 95% CI on the absolute-shift r, n=5 wells (Forest); an interval spanning 0 cannot resolve the sign of the beta1/beta2 relationship at this set size"
-CoeffShift_corr_db1_db2_ci_hi,Forest,,0.11547046187516437,,"upper end of the Fisher-z 95% CI on the absolute-shift r, n=5 wells (Forest); an interval spanning 0 cannot resolve the sign of the beta1/beta2 relationship at this set size"
-CoeffShift_corr_db1_db2,Climate Ctrl,,-0.6612573447964715,,"Pearson r of the beta1 shift against the beta2 shift, absolute shifts, n=5 wells (Climate Ctrl: CEH9, NW5, NW6, NW7, WMC2)"
-CoeffShift_corr_db1_db2_pct,Climate Ctrl,,-0.7134779284571879,,"Pearson r of the beta1 shift against the beta2 shift, percentage shifts (d/before x 100), n=5 wells (Climate Ctrl: CEH9, NW5, NW6, NW7, WMC2)"
-CoeffShift_corr_db1_db2_ci_lo,Climate Ctrl,,-0.9748141669317821,,"lower end of the Fisher-z 95% CI on the absolute-shift r, n=5 wells (Climate Ctrl); an interval spanning 0 cannot resolve the sign of the beta1/beta2 relationship at this set size"
-CoeffShift_corr_db1_db2_ci_hi,Climate Ctrl,,0.5305315377060056,,"upper end of the Fisher-z 95% CI on the absolute-shift r, n=5 wells (Climate Ctrl); an interval spanning 0 cannot resolve the sign of the beta1/beta2 relationship at this set size"
-CoeffShift_corr_db1_db2,Controls,,-0.5906244822473343,,"Pearson r of the beta1 shift against the beta2 shift, absolute shifts, n=12 wells (Controls: CEH17, CEH19, CEH2, CEH32, CEH33, CEH34, CEH9, NW10, NW5, NW6, NW7, WMC2)"
-CoeffShift_corr_db1_db2_pct,Controls,,-0.47780972580248354,,"Pearson r of the beta1 shift against the beta2 shift, percentage shifts (d/before x 100), n=12 wells (Controls: CEH17, CEH19, CEH2, CEH32, CEH33, CEH34, CEH9, NW10, NW5, NW6, NW7, WMC2)"
-CoeffShift_corr_db1_db2_ci_lo,Controls,,-0.8697270375624394,,"lower end of the Fisher-z 95% CI on the absolute-shift r, n=12 wells (Controls); an interval spanning 0 cannot resolve the sign of the beta1/beta2 relationship at this set size"
-CoeffShift_corr_db1_db2_ci_hi,Controls,,-0.025285827126925238,,"upper end of the Fisher-z 95% CI on the absolute-shift r, n=12 wells (Controls); an interval spanning 0 cannot resolve the sign of the beta1/beta2 relationship at this set size"
-CoeffShift_corr_db1_db2,Network,,-0.595108805595273,,"Pearson r of the beta1 shift against the beta2 shift, absolute shifts, n=17 wells (Network: CEH16, CEH17, CEH19, CEH2, CEH20, CEH30, CEH31, CEH32, CEH33, CEH34, CEH9, NW10, NW5, NW6, NW7, WMC2, WMC3)"
-CoeffShift_corr_db1_db2_pct,Network,,-0.5170513353250827,,"Pearson r of the beta1 shift against the beta2 shift, percentage shifts (d/before x 100), n=17 wells (Network: CEH16, CEH17, CEH19, CEH2, CEH20, CEH30, CEH31, CEH32, CEH33, CEH34, CEH9, NW10, NW5, NW6, NW7, WMC2, WMC3)"
-CoeffShift_corr_db1_db2_ci_lo,Network,,-0.836490848764635,,"lower end of the Fisher-z 95% CI on the absolute-shift r, n=17 wells (Network); an interval spanning 0 cannot resolve the sign of the beta1/beta2 relationship at this set size"
-CoeffShift_corr_db1_db2_ci_hi,Network,,-0.16031247100816862,,"upper end of the Fisher-z 95% CI on the absolute-shift r, n=17 wells (Network); an interval spanning 0 cannot resolve the sign of the beta1/beta2 relationship at this set size"
-CoeffShift_corr_db1_db2,All,,-0.7538161494071606,,"Pearson r of the beta1 shift against the beta2 shift, absolute shifts, n=22 wells (All: CEH16, CEH17, CEH19, CEH2, CEH20, CEH30, CEH31, CEH32, CEH33, CEH34, CEH5, CEH6, CEH9, L7, NW10, NW4B, NW5, NW6, NW7, WMC1, WMC2, WMC3)"
-CoeffShift_corr_db1_db2_pct,All,,-0.6776598367850291,,"Pearson r of the beta1 shift against the beta2 shift, percentage shifts (d/before x 100), n=22 wells (All: CEH16, CEH17, CEH19, CEH2, CEH20, CEH30, CEH31, CEH32, CEH33, CEH34, CEH5, CEH6, CEH9, L7, NW10, NW4B, NW5, NW6, NW7, WMC1, WMC2, WMC3)"
-CoeffShift_corr_db1_db2_ci_lo,All,,-0.8919511417226693,,"lower end of the Fisher-z 95% CI on the absolute-shift r, n=22 wells (All); an interval spanning 0 cannot resolve the sign of the beta1/beta2 relationship at this set size"
-CoeffShift_corr_db1_db2_ci_hi,All,,-0.48696985025879097,,"upper end of the Fisher-z 95% CI on the absolute-shift r, n=22 wells (All); an interval spanning 0 cannot resolve the sign of the beta1/beta2 relationship at this set size"
-CoeffShift_corr_db1_db2,Forest Ctrl pine,,0.579734908411794,,"Pearson r of the beta1 shift against the beta2 shift, absolute shifts, n=4 Forest Ctrl wells outside the broadleaf restock block (CEH2, CEH32, CEH33, CEH34); excluded: NW10"
-CoeffShift_corr_db1_db2_pct,Forest Ctrl pine,,0.37304233398442443,,"Pearson r of the beta1 shift against the beta2 shift, percentage shifts (d/before x 100), n=4 Forest Ctrl wells outside the broadleaf restock block (CEH2, CEH32, CEH33, CEH34); excluded: NW10"
-CoeffShift_corr_db1_db2_ci_lo,Forest Ctrl pine,,-0.8611910456327857,,"lower end of the Fisher-z 95% CI on the absolute-shift r, n=4 Forest Ctrl wells outside the broadleaf restock block; an interval spanning 0 cannot resolve the sign"
-CoeffShift_corr_db1_db2_ci_hi,Forest Ctrl pine,,0.9894985718501469,,"upper end of the Fisher-z 95% CI on the absolute-shift r, n=4 Forest Ctrl wells outside the broadleaf restock block; an interval spanning 0 cannot resolve the sign"
-CoeffShift_Forest Ctrl_pine_mean_db2,Forest Ctrl,Delta,0.118475,m,"mean db2 over Forest Ctrl wells outside the broadleaf restock block (CEH32, CEH34, CEH33, CEH2), n_wells=4; excluded: NW10"
+CoeffShift_Network_mean_db1_pct_of_before,Network,,-4.2912840062380875,m,"ratio of network mean db1 to network mean b1_before, x100"
+wmc3_b2_fall_beyond_climate_control_pct,WMC3,Delta,-4.139511274991158,percentage points,"WMC3 proportional fall in b2 (-db2/b2_before) minus the Climate Ctrl tier's (-mean db2/mean b2_before, n_wells=5), x100; positive = fell further than the climate controls"
+CoeffShift_corr_db1_db2,Forest,,-0.8693974460584746,,"Pearson r of the beta1 shift against the beta2 shift, absolute shifts, n=5 wells (Forest: CEH2, CEH32, CEH33, CEH34, NW10)"
+CoeffShift_corr_db1_db2_pct,Forest,,-0.8554250926364627,,"Pearson r of the beta1 shift against the beta2 shift, percentage shifts (d/before x 100), n=5 wells (Forest: CEH2, CEH32, CEH33, CEH34, NW10)"
+CoeffShift_corr_db1_db2_ci_lo,Forest,,-0.9912987118565867,,"lower end of the Fisher-z 95% CI on the absolute-shift r, n=5 wells (Forest); an interval spanning 0 cannot resolve the sign of the beta1/beta2 relationship at this set size"
+CoeffShift_corr_db1_db2_ci_hi,Forest,,0.05526658687342343,,"upper end of the Fisher-z 95% CI on the absolute-shift r, n=5 wells (Forest); an interval spanning 0 cannot resolve the sign of the beta1/beta2 relationship at this set size"
+CoeffShift_corr_db1_db2,Climate Ctrl,,-0.7518390293236631,,"Pearson r of the beta1 shift against the beta2 shift, absolute shifts, n=5 wells (Climate Ctrl: CEH9, NW5, NW6, NW7, WMC2)"
+CoeffShift_corr_db1_db2_pct,Climate Ctrl,,-0.8071610854348104,,"Pearson r of the beta1 shift against the beta2 shift, percentage shifts (d/before x 100), n=5 wells (Climate Ctrl: CEH9, NW5, NW6, NW7, WMC2)"
+CoeffShift_corr_db1_db2_ci_lo,Climate Ctrl,,-0.9824355132611099,,"lower end of the Fisher-z 95% CI on the absolute-shift r, n=5 wells (Climate Ctrl); an interval spanning 0 cannot resolve the sign of the beta1/beta2 relationship at this set size"
+CoeffShift_corr_db1_db2_ci_hi,Climate Ctrl,,0.3874170950032406,,"upper end of the Fisher-z 95% CI on the absolute-shift r, n=5 wells (Climate Ctrl); an interval spanning 0 cannot resolve the sign of the beta1/beta2 relationship at this set size"
+CoeffShift_corr_db1_db2,Controls,,-0.6491482827359703,,"Pearson r of the beta1 shift against the beta2 shift, absolute shifts, n=12 wells (Controls: CEH17, CEH19, CEH2, CEH32, CEH33, CEH34, CEH9, NW10, NW5, NW6, NW7, WMC2)"
+CoeffShift_corr_db1_db2_pct,Controls,,-0.5592080079384623,,"Pearson r of the beta1 shift against the beta2 shift, percentage shifts (d/before x 100), n=12 wells (Controls: CEH17, CEH19, CEH2, CEH32, CEH33, CEH34, CEH9, NW10, NW5, NW6, NW7, WMC2)"
+CoeffShift_corr_db1_db2_ci_lo,Controls,,-0.8910828348314955,,"lower end of the Fisher-z 95% CI on the absolute-shift r, n=12 wells (Controls); an interval spanning 0 cannot resolve the sign of the beta1/beta2 relationship at this set size"
+CoeffShift_corr_db1_db2_ci_hi,Controls,,-0.11991220259658678,,"upper end of the Fisher-z 95% CI on the absolute-shift r, n=12 wells (Controls); an interval spanning 0 cannot resolve the sign of the beta1/beta2 relationship at this set size"
+CoeffShift_corr_db1_db2,Network,,-0.6475206416177797,,"Pearson r of the beta1 shift against the beta2 shift, absolute shifts, n=17 wells (Network: CEH16, CEH17, CEH19, CEH2, CEH20, CEH30, CEH31, CEH32, CEH33, CEH34, CEH9, NW10, NW5, NW6, NW7, WMC2, WMC3)"
+CoeffShift_corr_db1_db2_pct,Network,,-0.5829800638760424,,"Pearson r of the beta1 shift against the beta2 shift, percentage shifts (d/before x 100), n=17 wells (Network: CEH16, CEH17, CEH19, CEH2, CEH20, CEH30, CEH31, CEH32, CEH33, CEH34, CEH9, NW10, NW5, NW6, NW7, WMC2, WMC3)"
+CoeffShift_corr_db1_db2_ci_lo,Network,,-0.8603913245793536,,"lower end of the Fisher-z 95% CI on the absolute-shift r, n=17 wells (Network); an interval spanning 0 cannot resolve the sign of the beta1/beta2 relationship at this set size"
+CoeffShift_corr_db1_db2_ci_hi,Network,,-0.24227101462698417,,"upper end of the Fisher-z 95% CI on the absolute-shift r, n=17 wells (Network); an interval spanning 0 cannot resolve the sign of the beta1/beta2 relationship at this set size"
+CoeffShift_corr_db1_db2,All,,-0.7680179092047291,,"Pearson r of the beta1 shift against the beta2 shift, absolute shifts, n=22 wells (All: CEH16, CEH17, CEH19, CEH2, CEH20, CEH30, CEH31, CEH32, CEH33, CEH34, CEH5, CEH6, CEH9, L7, NW10, NW4B, NW5, NW6, NW7, WMC1, WMC2, WMC3)"
+CoeffShift_corr_db1_db2_pct,All,,-0.7071431402580798,,"Pearson r of the beta1 shift against the beta2 shift, percentage shifts (d/before x 100), n=22 wells (All: CEH16, CEH17, CEH19, CEH2, CEH20, CEH30, CEH31, CEH32, CEH33, CEH34, CEH5, CEH6, CEH9, L7, NW10, NW4B, NW5, NW6, NW7, WMC1, WMC2, WMC3)"
+CoeffShift_corr_db1_db2_ci_lo,All,,-0.8986447429566969,,"lower end of the Fisher-z 95% CI on the absolute-shift r, n=22 wells (All); an interval spanning 0 cannot resolve the sign of the beta1/beta2 relationship at this set size"
+CoeffShift_corr_db1_db2_ci_hi,All,,-0.512284524267631,,"upper end of the Fisher-z 95% CI on the absolute-shift r, n=22 wells (All); an interval spanning 0 cannot resolve the sign of the beta1/beta2 relationship at this set size"
+CoeffShift_corr_db1_db2,Forest Ctrl pine,,0.6403723003148147,,"Pearson r of the beta1 shift against the beta2 shift, absolute shifts, n=4 Forest Ctrl wells outside the broadleaf restock block (CEH2, CEH32, CEH33, CEH34); excluded: NW10"
+CoeffShift_corr_db1_db2_pct,Forest Ctrl pine,,0.45689667882135043,,"Pearson r of the beta1 shift against the beta2 shift, percentage shifts (d/before x 100), n=4 Forest Ctrl wells outside the broadleaf restock block (CEH2, CEH32, CEH33, CEH34); excluded: NW10"
+CoeffShift_corr_db1_db2_ci_lo,Forest Ctrl pine,,-0.8340188679899425,,"lower end of the Fisher-z 95% CI on the absolute-shift r, n=4 Forest Ctrl wells outside the broadleaf restock block; an interval spanning 0 cannot resolve the sign"
+CoeffShift_corr_db1_db2_ci_hi,Forest Ctrl pine,,0.9913379376262246,,"upper end of the Fisher-z 95% CI on the absolute-shift r, n=4 Forest Ctrl wells outside the broadleaf restock block; an interval spanning 0 cannot resolve the sign"
+CoeffShift_Forest Ctrl_pine_mean_db2,Forest Ctrl,Delta,0.11957500000000001,m,"mean db2 over Forest Ctrl wells outside the broadleaf restock block (CEH32, CEH34, CEH33, CEH2), n_wells=4; excluded: NW10"
 NW10_CEH2_separation_m,NW10,,346.30810072104305,m,"straight-line distance NW10 to CEH2 (its nearest pine neighbour), 01_locations.csv E/N"
 NW10_minus_CEH2_ground_m,NW10,,0.33999999999999986,m,"ground elevation NW10 minus CEH2, 01_locations.csv ground_elev_m"
-B2_tier_ratio_after_over_before,Impact,,0.9705171351376972,,tier-mean b2_after / tier-mean b2_before from 10e_01_coefficient_shifts.csv
-B2_tier_ratio_after_over_before,Edge,,0.9824863738377684,,tier-mean b2_after / tier-mean b2_before from 10e_01_coefficient_shifts.csv
-B2_tier_ratio_after_over_before,Forest Ctrl,,1.0076432916036426,,tier-mean b2_after / tier-mean b2_before from 10e_01_coefficient_shifts.csv
-B2_tier_ratio_after_over_before,Coastal Ctrl,,0.9183554623806196,,tier-mean b2_after / tier-mean b2_before from 10e_01_coefficient_shifts.csv
-B2_tier_ratio_after_over_before,Climate Ctrl,,0.9053466316473977,,tier-mean b2_after / tier-mean b2_before from 10e_01_coefficient_shifts.csv
-B2_multiplier_clearfell,,,1.0771397421903708,,Edge ratio − Climate Ctrl ratio + 1.0 (BACI-corrected); used by Script 09d (the scraping suite); the forestry scenarios use B2_multiplier_clearfell_impact (D-239)
-B2_multiplier_thinning,,,1.0385698710951854,,1 + (clearfell multiplier − 1)/2
-B2_multiplier_clearfell_impact,,,1.0651705034902994,,"Impact ratio (WMC3) − Climate Ctrl ratio + 1.0; used by the forestry scenarios of Scripts 19 and 21 and the shared forestry bars, with no interception recharge term (D-239)"
-B2_multiplier_thinning_impact,,,1.0325852517451497,,1 + (B2_multiplier_clearfell_impact − 1)/2
-shield_ratio_canopy_on,Climate Ctrl,,0.9063225188430669,,"tier-mean beta_2_canopy_on after / before the felling, beta_3 fixed (10e_04)"
-shield_ratio_canopy_off,Climate Ctrl,,1.0144331059076943,,"tier-mean beta_2_canopy_off after / before the felling, beta_3 fixed (10e_04)"
-shield_ratio_canopy_on,Edge,,0.8632290379375327,,"tier-mean beta_2_canopy_on after / before the felling, beta_3 fixed (10e_04)"
-shield_ratio_canopy_off,Edge,,0.7454426979071045,,"tier-mean beta_2_canopy_off after / before the felling, beta_3 fixed (10e_04)"
-shield_ratio_canopy_on,Impact,,0.9082861946429446,,"tier-mean beta_2_canopy_on after / before the felling, beta_3 fixed (10e_04)"
-shield_ratio_canopy_off,Impact,,1.0759265972088097,,"tier-mean beta_2_canopy_off after / before the felling, beta_3 fixed (10e_04)"
-shield_ratio_canopy_on_net,Impact,,1.0019636757998778,,ratio − Climate Ctrl ratio + 1 (10e_04)
-wmc3_b2_fall_canopy_on_pct,WMC3,,-0.19636757998777732,percentage points,(1 - shield_ratio_canopy_on_net at Impact) x 100: the canopy-on beta2 fall net of the Climate controls; positive = fell
-shield_ratio_canopy_off_net,Impact,,1.0614934913011154,,ratio − Climate Ctrl ratio + 1 (10e_04)
-shield_ratio_canopy_on_net,Edge,,0.9569065190944658,,ratio − Climate Ctrl ratio + 1 (10e_04)
-shield_ratio_canopy_off_net,Edge,,0.7310095919994102,,ratio − Climate Ctrl ratio + 1 (10e_04)
-shield_ratio_canopy_on_model_a,Climate Ctrl,,0.905111814036034,,"tier-mean beta_2_canopy_on after / before the felling, beta_3 fixed (10e_04)"
-shield_ratio_canopy_off_model_a,Climate Ctrl,,1.1015603166252204,,"tier-mean beta_2_canopy_off after / before the felling, beta_3 fixed (10e_04)"
-shield_ratio_canopy_on_model_a,Edge,,0.8581458339033478,,"tier-mean beta_2_canopy_on after / before the felling, beta_3 fixed (10e_04)"
-shield_ratio_canopy_off_model_a,Edge,,0.7503393939356046,,"tier-mean beta_2_canopy_off after / before the felling, beta_3 fixed (10e_04)"
-shield_ratio_canopy_on_model_a,Impact,,0.8902818530430537,,"tier-mean beta_2_canopy_on after / before the felling, beta_3 fixed (10e_04)"
-shield_ratio_canopy_off_model_a,Impact,,1.2075470787780738,,"tier-mean beta_2_canopy_off after / before the felling, beta_3 fixed (10e_04)"
-shield_ratio_canopy_on_net_model_a,Impact,,0.9851700390070197,,ratio − Climate Ctrl ratio + 1 (10e_04)
-wmc3_b2_fall_canopy_on_pct_model_a,WMC3,,1.4829960992980284,percentage points,(1 - shield_ratio_canopy_on_net at Impact) x 100: the canopy-on beta2 fall net of the Climate controls; positive = fell
-shield_ratio_canopy_off_net_model_a,Impact,,1.1059867621528534,,ratio − Climate Ctrl ratio + 1 (10e_04)
-shield_ratio_canopy_on_net_model_a,Edge,,0.9530340198673137,,ratio − Climate Ctrl ratio + 1 (10e_04)
-shield_ratio_canopy_off_net_model_a,Edge,,0.6487790773103842,,ratio − Climate Ctrl ratio + 1 (10e_04)
-CoeffShift_Impact_mean_db1_model_a,Impact,,-0.0467,m,"n_wells=1; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-CoeffShift_Impact_mean_db2_model_a,Impact,,-0.2696,m,"n_wells=1; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-CoeffShift_Impact_mean_db3_model_a,Impact,,0.002,m,"n_wells=1; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-CoeffShift_Edge_mean_db1_model_a,Edge,,-0.28659999999999997,m,"n_wells=4; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-CoeffShift_Edge_mean_db2_model_a,Edge,,-0.074625,m,"n_wells=4; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-CoeffShift_Edge_mean_db3_model_a,Edge,,-0.010599999999999998,m,"n_wells=4; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-CoeffShift_Forest Ctrl_mean_db1_model_a,Forest Ctrl,,-0.08993999999999999,m,"n_wells=5; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-CoeffShift_Forest Ctrl_mean_db2_model_a,Forest Ctrl,,0.11162000000000001,m,"n_wells=5; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-CoeffShift_Forest Ctrl_mean_db3_model_a,Forest Ctrl,,-0.00728,m,"n_wells=5; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-CoeffShift_Coastal Ctrl_mean_db1_model_a,Coastal Ctrl,,-0.25705,m,"n_wells=2; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-CoeffShift_Coastal Ctrl_mean_db2_model_a,Coastal Ctrl,,-0.13565,m,"n_wells=2; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-CoeffShift_Coastal Ctrl_mean_db3_model_a,Coastal Ctrl,,-0.009600000000000001,m,"n_wells=2; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-CoeffShift_Climate Ctrl_mean_db1_model_a,Climate Ctrl,,-0.009579999999999998,m,"n_wells=5; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-CoeffShift_Climate Ctrl_mean_db2_model_a,Climate Ctrl,,-0.18352,m,"n_wells=5; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-CoeffShift_Climate Ctrl_mean_db3_model_a,Climate Ctrl,,-0.0012399999999999996,m,"n_wells=5; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-CoeffShift_Network_mean_db1_model_a,Network,,-0.12969411764705882,m,"n_wells=17; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-B2_multiplier_clearfell_model_a,,,1.0474710140473464,,"Edge ratio − Climate Ctrl ratio + 1.0; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-B2_multiplier_thinning_model_a,,,1.023735507023673,,"1 + (B2_multiplier_clearfell_model_a − 1)/2; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-B2_multiplier_clearfell_impact_model_a,,,0.9519811767100492,,"Impact ratio − Climate Ctrl ratio + 1.0; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-B2_multiplier_thinning_impact_model_a,,,0.9759905883550246,,"1 + (B2_multiplier_clearfell_impact_model_a − 1)/2; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+B2_tier_ratio_after_over_before,Impact,,0.9353339970606362,,tier-mean b2_after / tier-mean b2_before from 10e_01_coefficient_shifts.csv
+B2_tier_ratio_after_over_before,Edge,,0.9845570161376509,,tier-mean b2_after / tier-mean b2_before from 10e_01_coefficient_shifts.csv
+B2_tier_ratio_after_over_before,Forest Ctrl,,1.0085095762923364,,tier-mean b2_after / tier-mean b2_before from 10e_01_coefficient_shifts.csv
+B2_tier_ratio_after_over_before,Coastal Ctrl,,0.9195201490798975,,tier-mean b2_after / tier-mean b2_before from 10e_01_coefficient_shifts.csv
+B2_tier_ratio_after_over_before,Climate Ctrl,,0.8939304754376817,,tier-mean b2_after / tier-mean b2_before from 10e_01_coefficient_shifts.csv
+B2_multiplier_clearfell,,,1.0906265406999691,,Edge ratio − Climate Ctrl ratio + 1.0 (BACI-corrected); used by Script 09d (the scraping suite); the forestry scenarios use B2_multiplier_clearfell_impact (D-239)
+B2_multiplier_thinning,,,1.0453132703499846,,1 + (clearfell multiplier − 1)/2
+B2_multiplier_clearfell_impact,,,1.0414035216229545,,"Impact ratio (WMC3) − Climate Ctrl ratio + 1.0; used by the forestry scenarios of Scripts 19 and 21 and the shared forestry bars, with no interception recharge term (D-239)"
+B2_multiplier_thinning_impact,,,1.0207017608114772,,1 + (B2_multiplier_clearfell_impact − 1)/2
+shield_ratio_canopy_on,Climate Ctrl,,0.9081641566827424,,"tier-mean beta_2_canopy_on after / before the felling, beta_3 fixed (10e_04)"
+shield_ratio_canopy_off,Climate Ctrl,,1.0234805165835164,,"tier-mean beta_2_canopy_off after / before the felling, beta_3 fixed (10e_04)"
+shield_ratio_canopy_on,Edge,,0.864283949303026,,"tier-mean beta_2_canopy_on after / before the felling, beta_3 fixed (10e_04)"
+shield_ratio_canopy_off,Edge,,0.7366360266945116,,"tier-mean beta_2_canopy_off after / before the felling, beta_3 fixed (10e_04)"
+shield_ratio_canopy_on,Impact,,0.9320469353911849,,"tier-mean beta_2_canopy_on after / before the felling, beta_3 fixed (10e_04)"
+shield_ratio_canopy_off,Impact,,1.1655469130571028,,"tier-mean beta_2_canopy_off after / before the felling, beta_3 fixed (10e_04)"
+shield_ratio_canopy_on_net,Impact,,1.0238827787084426,,ratio − Climate Ctrl ratio + 1 (10e_04)
+wmc3_b2_fall_canopy_on_pct,WMC3,,-2.3882778708442576,percentage points,(1 - shield_ratio_canopy_on_net at Impact) x 100: the canopy-on beta2 fall net of the Climate controls; positive = fell
+shield_ratio_canopy_off_net,Impact,,1.1420663964735864,,ratio − Climate Ctrl ratio + 1 (10e_04)
+shield_ratio_canopy_on_net,Edge,,0.9561197926202836,,ratio − Climate Ctrl ratio + 1 (10e_04)
+shield_ratio_canopy_off_net,Edge,,0.7131555101109952,,ratio − Climate Ctrl ratio + 1 (10e_04)
+shield_ratio_canopy_on_model_a,Climate Ctrl,,0.9078734236111256,,"tier-mean beta_2_canopy_on after / before the felling, beta_3 fixed (10e_04)"
+shield_ratio_canopy_off_model_a,Climate Ctrl,,1.1144162548890186,,"tier-mean beta_2_canopy_off after / before the felling, beta_3 fixed (10e_04)"
+shield_ratio_canopy_on_model_a,Edge,,0.8592611629744779,,"tier-mean beta_2_canopy_on after / before the felling, beta_3 fixed (10e_04)"
+shield_ratio_canopy_off_model_a,Edge,,0.7407778859888716,,"tier-mean beta_2_canopy_off after / before the felling, beta_3 fixed (10e_04)"
+shield_ratio_canopy_on_model_a,Impact,,0.9202863230448937,,"tier-mean beta_2_canopy_on after / before the felling, beta_3 fixed (10e_04)"
+shield_ratio_canopy_off_model_a,Impact,,1.3147984118909752,,"tier-mean beta_2_canopy_off after / before the felling, beta_3 fixed (10e_04)"
+shield_ratio_canopy_on_net_model_a,Impact,,1.0124128994337682,,ratio − Climate Ctrl ratio + 1 (10e_04)
+wmc3_b2_fall_canopy_on_pct_model_a,WMC3,,-1.241289943376822,percentage points,(1 - shield_ratio_canopy_on_net at Impact) x 100: the canopy-on beta2 fall net of the Climate controls; positive = fell
+shield_ratio_canopy_off_net_model_a,Impact,,1.2003821570019566,,ratio − Climate Ctrl ratio + 1 (10e_04)
+shield_ratio_canopy_on_net_model_a,Edge,,0.9513877393633523,,ratio − Climate Ctrl ratio + 1 (10e_04)
+shield_ratio_canopy_off_net_model_a,Edge,,0.626361631099853,,ratio − Climate Ctrl ratio + 1 (10e_04)
+CoeffShift_Impact_mean_db1_model_a,Impact,,0.0367,m,"n_wells=1; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+CoeffShift_Impact_mean_db2_model_a,Impact,,-0.2638,m,"n_wells=1; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+CoeffShift_Impact_mean_db3_model_a,Impact,,0.0044,m,"n_wells=1; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+CoeffShift_Edge_mean_db1_model_a,Edge,,-0.28645,m,"n_wells=4; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+CoeffShift_Edge_mean_db2_model_a,Edge,,-0.070475,m,"n_wells=4; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+CoeffShift_Edge_mean_db3_model_a,Edge,,-0.010724999999999998,m,"n_wells=4; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+CoeffShift_Forest Ctrl_mean_db1_model_a,Forest Ctrl,,-0.10376,m,"n_wells=5; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+CoeffShift_Forest Ctrl_mean_db2_model_a,Forest Ctrl,,0.10684,m,"n_wells=5; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+CoeffShift_Forest Ctrl_mean_db3_model_a,Forest Ctrl,,-0.00754,m,"n_wells=5; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+CoeffShift_Coastal Ctrl_mean_db1_model_a,Coastal Ctrl,,-0.25695,m,"n_wells=2; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+CoeffShift_Coastal Ctrl_mean_db2_model_a,Coastal Ctrl,,-0.13365,m,"n_wells=2; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+CoeffShift_Coastal Ctrl_mean_db3_model_a,Coastal Ctrl,,-0.0097,m,"n_wells=2; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+CoeffShift_Climate Ctrl_mean_db1_model_a,Climate Ctrl,,0.007939999999999994,m,"n_wells=5; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+CoeffShift_Climate Ctrl_mean_db2_model_a,Climate Ctrl,,-0.19262,m,"n_wells=5; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+CoeffShift_Climate Ctrl_mean_db3_model_a,Climate Ctrl,,-0.0006999999999999998,m,"n_wells=5; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+CoeffShift_Network_mean_db1_model_a,Network,,-0.12365294117647059,m,"n_wells=17; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+B2_multiplier_clearfell_model_a,,,1.0537051665140524,,"Edge ratio − Climate Ctrl ratio + 1.0; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+B2_multiplier_thinning_model_a,,,1.026852583257026,,"1 + (B2_multiplier_clearfell_model_a − 1)/2; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+B2_multiplier_clearfell_impact_model_a,,,0.9599457120457565,,"Impact ratio − Climate Ctrl ratio + 1.0; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+B2_multiplier_thinning_impact_model_a,,,0.9799728560228782,,"1 + (B2_multiplier_clearfell_impact_model_a − 1)/2; Model A at DRAINAGE_DATUM, sensitivity (D-332)"

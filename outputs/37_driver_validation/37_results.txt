@@ -3,32 +3,32 @@
 
 LIVE PARAMETERS
 ----------------------------------------------------------------------
-  δ₀ (Script 25, forest-free linear-capped): 33.24 mm/yr
-  clearfell step (10a ANCOVA, Path B, observed BACI): 108.2 mm
+  δ₀ (Script 25, forest-free linear-capped): 33.21 mm/yr
+  clearfell step (10a ANCOVA, Path B, observed BACI): 117.1 mm
 
 SCALE-FACTOR TABLE (HC3 robust SEs, 95% CI)
 ----------------------------------------------------------------------
   window=2006_2012    variant=primary                n=40
-    s_coast =   3.795  95%CI [-1.462, 9.051]
-    c       =  -532.8 mm  95%CI [-597.6, -468.0]
-    R²      = 0.052
+    s_coast =   3.804  95%CI [-1.482, 9.090]
+    c       =  -532.9 mm  95%CI [-597.7, -468.1]
+    R²      = 0.051
 
   window=2018_2025    variant=primary                n=40
-    s_coast =   1.252  95%CI [0.079, 2.425]
-    s_cf    =   1.632  95%CI [0.445, 2.818]
+    s_coast =   1.254  95%CI [0.077, 2.432]
+    s_cf    =   1.506  95%CI [0.410, 2.603]
     c       =   270.4 mm  95%CI [224.6, 316.2]
     R²      = 0.098
 
   window=2005_2025    variant=primary                n=20
-    s_coast =   0.461  95%CI [-0.520, 1.441]
-    s_cf    =  -1.497  95%CI [-4.410, 1.417]
-    c       =   -12.6 mm  95%CI [-75.1, 49.9]
-    R²      = 0.233
+    s_coast =   0.461  95%CI [-0.525, 1.447]
+    s_cf    =  -1.387  95%CI [-4.075, 1.301]
+    c       =   -12.6 mm  95%CI [-75.1, 49.8]
+    R²      = 0.232
 
   window=2018_2025    variant=with_broadleaf_covariate n=40
-    s_coast =   0.830  95%CI [-0.561, 2.220]
-    s_cf    =   1.611  95%CI [0.826, 2.396]
-    s_bl    =  -3.648  95%CI [-6.475, -0.822]  (robustness only — NOT headline)
+    s_coast =   0.832  95%CI [-0.565, 2.229]
+    s_cf    =   1.488  95%CI [0.762, 2.214]
+    s_bl    =  -3.648  95%CI [-6.474, -0.822]  (robustness only — NOT headline)
     c       =   245.1 mm  95%CI [196.3, 293.9]
     R²      = 0.245
 
@@ -42,19 +42,19 @@ NEGATIVE CONTROL — C2 (Dune) (included in fit, ADDENDUM 1 2026-07-06)
 EXCLUDED FROM FIT — sluice (C1, Lake Edge; ADDENDUM 1)
 ----------------------------------------------------------------------
   reason: management-controlled lake level (sluice)
-  2006_2012    n=7  mean coast_i=+0.0  mean clearfell_i=n/a (no clearfell regressor this window)  mean dh_corr=-236.8  mean residual=-296.0
+  2006_2012    n=7  mean coast_i=+0.0  mean clearfell_i=n/a (no clearfell regressor this window)  mean dh_corr=-236.8  mean residual=-296.1
   2018_2025    n=7  mean coast_i=+0.0  mean clearfell_i=+0.3  mean dh_corr=+139.6  mean residual=+131.2
   2005_2025    n=3  mean coast_i=+0.0  mean clearfell_i=+0.0  mean dh_corr=+20.9  mean residual=-33.6
   C1's level is management-set (sluice on Llyn Rhos-Ddu), not a read on natural hydrology — shown here for transparency (e.g. 2006–2012: held near a −269 mm mean against a uniform background well below it), not because C1 is anomalous. Excluding it from the fit moves every coefficient by ≲0.15 of its SE (see ADDENDUM 1).
 
 INDEPENDENT TEST — implied δ₀(t) expanding-window trajectory
 ----------------------------------------------------------------------
-  2005–2010  n=18  implied δ₀ = -97.4 mm/yr  95%CI [-380.5, +185.7]
-  2005–2013  n=40  implied δ₀ = +143.4 mm/yr  95%CI [+48.3, +238.4]
-  2005–2016  n=40  implied δ₀ = +22.8 mm/yr  95%CI [-19.2, +64.9]
-  2005–2019  n=40  implied δ₀ = +21.0 mm/yr  95%CI [-12.5, +54.5] †
-  2005–2022  n=40  implied δ₀ = +64.2 mm/yr  95%CI [-6.3, +134.8] †
-  2005–2025  n=20  implied δ₀ = +19.8 mm/yr  95%CI [-13.0, +52.5] †
+  2005–2010  n=18  implied δ₀ = -97.4 mm/yr  95%CI [-381.4, +186.5]
+  2005–2013  n=40  implied δ₀ = +143.8 mm/yr  95%CI [+48.2, +239.4]
+  2005–2016  n=40  implied δ₀ = +22.9 mm/yr  95%CI [-19.1, +65.0]
+  2005–2019  n=40  implied δ₀ = +21.0 mm/yr  95%CI [-12.6, +54.5] †
+  2005–2022  n=40  implied δ₀ = +64.3 mm/yr  95%CI [-6.9, +135.5] †
+  2005–2025  n=20  implied δ₀ = +19.8 mm/yr  95%CI [-13.2, +52.8] †
   Assumed δ₀ = 33.2 mm/yr. A flat trajectory near this value supports the chronic-linear coastal-drying assumption; a rising or falling trajectory would not.
   † Per spec this test is COAST-ONLY (no clearfell regressor). Windows whose end year is >= 2019 span the Dec-2017 clearfell without a term to absorb its wetting signal, so their implied δ₀ may be inflated upward by un-modelled clearfell recovery, not genuine coastal-drying acceleration. Only 2005–2010/2013/2016 (fully pre-clearfell) are clean coast-only reads; treat 2005–2019/2022/2025 as upper bounds on the coastal signal alone.
 

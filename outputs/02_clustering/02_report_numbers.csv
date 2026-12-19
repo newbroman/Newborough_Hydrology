@@ -1,38 +1,38 @@
 Parameter,Well,Era,Value,Unit,Note
 cluster_hydro_window_start,,,2010-01-01,date,first month of the cluster-mean hydrographs (config.CLUSTER_HYDRO_WINDOW_START)
 cluster_hydro_window_end,,,2025-12-01,date,last month of the cluster-mean hydrographs (config.CLUSTER_HYDRO_WINDOW_END)
-silhouette_k4,,k=4,0.27626749908991705,,silhouette at chosen k on the 66-well reference network
-calinski_harabasz_k5,,k=4,17.482937618482026,,Calinski-Harabasz at chosen k
-merge_distance_k5,,k=4,0.7289045536866876,,Ward merge distance at chosen k
-silhouette_peak_k,,,2.0,,k maximising silhouette (=0.300)
-calinski_harabasz_peak_k,,,2.0,,k maximising Calinski-Harabasz (=30.81)
-silhouette_k2,,k=2,0.30029896463080297,,per-k silhouette (Fig 6 series)
-silhouette_k3,,k=3,0.28543724133508536,,per-k silhouette (Fig 6 series)
-silhouette_k5,,k=5,0.23278895558024298,,per-k silhouette (Fig 6 series)
-silhouette_k6,,k=6,0.2128337619631074,,per-k silhouette (Fig 6 series)
-silhouette_k7,,k=7,0.22959078733683422,,per-k silhouette (Fig 6 series)
-silhouette_k8,,k=8,0.22424699700242534,,per-k silhouette (Fig 6 series)
-silhouette_k9,,k=9,0.2250560718136017,,per-k silhouette (Fig 6 series)
-silhouette_k10,,k=10,0.19715000554044793,,per-k silhouette (Fig 6 series)
-height_ratio_k2,,k=2,1.4613920240346667,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
-height_ratio_k3,,k=3,1.463402260411921,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
-height_ratio_k4,,k=4,1.5467972227078255,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
-height_ratio_k5,,k=5,1.0768019609540787,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
-height_ratio_k6,,k=6,1.0089698415169894,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
-height_ratio_k7,,k=7,1.28268029804082,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
-height_ratio_k8,,k=8,1.008959454700796,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
-height_ratio_k9,,k=9,1.124332476032822,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
-height_ratio_k10,,k=10,1.0080991560845383,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
+silhouette_k4,,k=4,0.27849206075232463,,silhouette at chosen k on the 66-well reference network
+calinski_harabasz_k5,,k=4,17.404317986000173,,Calinski-Harabasz at chosen k
+merge_distance_k5,,k=4,0.7334692746737631,,Ward merge distance at chosen k
+silhouette_peak_k,,,2.0,,k maximising silhouette (=0.302)
+calinski_harabasz_peak_k,,,2.0,,k maximising Calinski-Harabasz (=30.76)
+silhouette_k2,,k=2,0.3018728391465047,,per-k silhouette (Fig 6 series)
+silhouette_k3,,k=3,0.28749081761258816,,per-k silhouette (Fig 6 series)
+silhouette_k5,,k=5,0.23512901646401352,,per-k silhouette (Fig 6 series)
+silhouette_k6,,k=6,0.2138616403541579,,per-k silhouette (Fig 6 series)
+silhouette_k7,,k=7,0.23131094448771827,,per-k silhouette (Fig 6 series)
+silhouette_k8,,k=8,0.2257861807198108,,per-k silhouette (Fig 6 series)
+silhouette_k9,,k=9,0.226956781534272,,per-k silhouette (Fig 6 series)
+silhouette_k10,,k=10,0.2000519101410979,,per-k silhouette (Fig 6 series)
+height_ratio_k2,,k=2,1.46121081688427,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
+height_ratio_k3,,k=3,1.4662490603630522,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
+height_ratio_k4,,k=4,1.5401299594215376,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
+height_ratio_k5,,k=5,1.0907043114196857,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
+height_ratio_k6,,k=6,1.0027790809511206,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
+height_ratio_k7,,k=7,1.2734821836487564,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
+height_ratio_k8,,k=8,1.009802904877842,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
+height_ratio_k9,,k=9,1.1258435125303947,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
+height_ratio_k10,,k=10,1.0127345259217617,,Ward merge height that ends the k-partition (k to k-1 clusters) over the one that starts it (k+1 to k); 02_06 height_ratio; D-348 chooses k by the largest
 mojena_k_c1p25,,c=1.25,4.0,,"Mojena's upper-tail rule on the reference tree (clustering window, sample sd of all merge heights): k at c = 1.25"
 mojena_k_c2p75,,c=2.75,3.0,,"Mojena's upper-tail rule on the reference tree (clustering window, sample sd of all merge heights): k at c = 2.75"
 cluster_min_size,,k=4,7.0,wells,smallest Ward cluster at the chosen k (02_06 min_cluster_size)
-cluster_stability_wells_median,,k=4,0.8704494060383061,,"median per-well co-assignment, bootstrap over wells"
+cluster_stability_wells_median,,k=4,0.8755738276519645,,"median per-well co-assignment, bootstrap over wells"
 cluster_stability_months_median,,k=4,0.89,,"median per-well co-assignment, 12-month moving-block bootstrap over months"
-cluster_splithalf_ari_mean,,k=4,0.5466663465201271,,ARI between partitions from two disjoint block samples of the record
-cluster_splithalf_ari_p05,,k=4,0.3660318865109156,,5th percentile of the split-half ARI
-cluster_splithalf_ari_p95,,k=4,0.7689225540204092,,95th percentile of the split-half ARI
-cluster_month_merge_rate,,k=4,0.997,,fraction of month-bootstrap replicates in which two or more reference clusters collapsed into one; median co-assignment is blind to this
-cluster_month_clusters_surviving_mean,,k=4,1.601,,mean count of reference clusters surviving a month-bootstrap replicate both intact and unmerged
+cluster_splithalf_ari_mean,,k=4,0.5392432143785083,,ARI between partitions from two disjoint block samples of the record
+cluster_splithalf_ari_p05,,k=4,0.37133035879821175,,5th percentile of the split-half ARI
+cluster_splithalf_ari_p95,,k=4,0.7189229976744884,,95th percentile of the split-half ARI
+cluster_month_merge_rate,,k=4,0.999,,fraction of month-bootstrap replicates in which two or more reference clusters collapsed into one; median co-assignment is blind to this
+cluster_month_clusters_surviving_mean,,k=4,1.602,,mean count of reference clusters surviving a month-bootstrap replicate both intact and unmerged
 C1_k5_n_subgroups,,k=5,1.0,count,number of k=5 raw clusters that C1 (Lake Edge)'s 7 k=4 members fall into (1 = stays intact); split sizes 7
 C1_k5_subgroup_size_1,,k=5,7.0,wells,size of the 1. largest k=5 raw cluster among C1 (Lake Edge)'s k=4 members
 C2_k5_n_subgroups,,k=5,1.0,count,number of k=5 raw clusters that C2 (Dune)'s 25 k=4 members fall into (1 = stays intact); split sizes 25
@@ -42,11 +42,11 @@ C3_k5_subgroup_size_1,,k=5,15.0,wells,size of the 1. largest k=5 raw cluster amo
 C3_k5_subgroup_size_2,,k=5,10.0,wells,size of the 2. largest k=5 raw cluster among C3 (Western Dune)'s k=4 members
 C4_k5_n_subgroups,,k=5,1.0,count,number of k=5 raw clusters that C4 (Main Forest)'s 9 k=4 members fall into (1 = stays intact); split sizes 9
 C4_k5_subgroup_size_1,,k=5,9.0,wells,size of the 1. largest k=5 raw cluster among C4 (Main Forest)'s k=4 members
-cluster_stability_median,C1 (Lake Edge),k=4,0.9686234106187703,,median per-well co-assignment over 1000 well resamples; n = 7
-cluster_stability_median,C2 (Dune),k=4,0.9886965524642841,,median per-well co-assignment over 1000 well resamples; n = 25
+cluster_stability_median,C1 (Lake Edge),k=4,0.9779203781523966,,median per-well co-assignment over 1000 well resamples; n = 7
+cluster_stability_median,C2 (Dune),k=4,0.9887854897460207,,median per-well co-assignment over 1000 well resamples; n = 25
 cluster_stability_median,C4 (Main Forest),k=4,1.0,,median per-well co-assignment over 1000 well resamples; n = 9
-cluster_stability_median,C3 (Western Dune),k=4,0.7642823834849899,,median per-well co-assignment over 1000 well resamples; n = 25
-cluster_stability_median_min_stable_k4,,k=4,0.9686234106187703,,"lowest per-cluster median co-assignment among the 3 most stable of the 4 k=4 clusters (least stable set aside), 1000 resamples. report9 §4.2 stability bound"
+cluster_stability_median,C3 (Western Dune),k=4,0.7639606829573935,,median per-well co-assignment over 1000 well resamples; n = 25
+cluster_stability_median_min_stable_k4,,k=4,0.9779203781523966,,"lowest per-cluster median co-assignment among the 3 most stable of the 4 k=4 clusters (least stable set aside), 1000 resamples. report9 §4.2 stability bound"
 bootstrap_n_resamples,,,1000.0,count,config.CLUSTER_BOOT_N
 bootstrap_k_min,,,4.0,,config.CLUSTER_BOOT_K_RANGE
 bootstrap_k_max,,,7.0,,config.CLUSTER_BOOT_K_RANGE
@@ -111,7 +111,7 @@ cluster_n_wells,C2 (Dune),,26.0,wells,members of the canonical cluster (02_clust
 cluster_n_wells,C3 (Western Dune),,24.0,wells,members of the canonical cluster (02_cluster_stats.csv)
 cluster_n_wells,C4 (Main Forest),,9.0,wells,members of the canonical cluster (02_cluster_stats.csv)
 forest_clusters_n_wells,"C4 (Main Forest) + C3f (Western Dune, forest)",,16.0,wells,"wells of the forest groups (config.FOREST_CIDS: C4 and C3f, D-348) of the 66-well reference network, boundary wells included"
-ward_top_merge_distance,,,2.4112070305360507,,"height of the final (top) Ward merge of the reference dendrogram, sqrt(2(1 - r)) correlation distance (02_01_dendrogram.png); the primary binary division"
+ward_top_merge_distance,,,2.420248280042586,,"height of the final (top) Ward merge of the reference dendrogram, sqrt(2(1 - r)) correlation distance (02_01_dendrogram.png); the primary binary division"
 group_n_wells,C1 (Lake Edge),,7.0,wells,"wells of the cluster-level group (cluster x land cover, D-348 Note), boundary wells included"
 group_n_wells_cluster_level,C1 (Lake Edge),,6.0,wells,wells the group's cluster-level quantities use: boundary and set-aside wells left out (D-348)
 group_n_wells,C2 (Dune),,26.0,wells,"wells of the cluster-level group (cluster x land cover, D-348 Note), boundary wells included"
@@ -122,39 +122,43 @@ group_n_wells,C4 (Main Forest),,9.0,wells,"wells of the cluster-level group (clu
 group_n_wells_cluster_level,C4 (Main Forest),,9.0,wells,wells the group's cluster-level quantities use: boundary and set-aside wells left out (D-348)
 group_n_wells,"C3f (Western Dune, forest)",,7.0,wells,"wells of the cluster-level group (cluster x land cover, D-348 Note), boundary wells included"
 group_n_wells_cluster_level,"C3f (Western Dune, forest)",,5.0,wells,wells the group's cluster-level quantities use: boundary and set-aside wells left out (D-348)
-boundary_n_wells,,,14.0,wells,"wells whose consensus margin lies below the largest gap in the margins (D-352), or placed by consensus"
+boundary_n_wells,,,14.0,wells,"wells whose consensus margin is not significantly above zero (D-379), or placed by consensus"
 consensus_placed_n_wells,,,1.0,wells,wells placed by consensus in another cluster than Ward's (D-348 (3)): D9
-boundary_gap_lo,,,0.4049076923076923,,D-352: lower end of the largest gap in the sorted consensus margins at or below their 0.5 quantile; a well at or below it is a boundary well
-boundary_gap_hi,,,0.5199222408026757,,D-352: upper end of that gap (the lowest member's margin)
+boundary_gap_lo,,,0.10404063545150502,,information since D-379 (was D-352's line): lower end of the largest gap in the sorted consensus margins at or below their 0.5 quantile
+boundary_gap_hi,,,0.2007738333333334,,information since D-379: upper end of that gap
+boundary_z_line,,,1.6448536269514722,,D-379: one-sided 0.95 normal quantile; a well whose margin / jackknife SE is at or below it is a boundary well
+boundary_z_max,,,0.9483927266805855,,D-379: highest margin / SE among wells the rule makes boundary wells
+member_z_min,,,2.0888848394104405,,D-379: lowest margin / SE among members (the separation is boundary_z_max to member_z_min)
+consensus_jack_n_boot,,,1000.0,replicates,D-379: year-block replicates per left-out year in the margin's jackknife
 consensus_n_boot,,,10000.0,replicates,year-block bootstrap replicates of the consensus (5 seeds x 2000)
 amplitude_min_obs_per_window,,,24.0,count,months a well needs in a window for its p90-p10 amplitude: two annual cycles
 cluster_mean_level_m,C1 (Lake Edge),2010-01 to 2025-12,-0.37105392774034457,m,"mean of the cluster-mean hydrograph (member wells averaged each month), 02_03_cluster_hydrographs_wb.png panel (b), 192 months; negative = below ground"
-cluster_mean_level_m,C2 (Dune),2010-01 to 2025-12,-0.5389171141648798,m,"mean of the cluster-mean hydrograph (member wells averaged each month), 02_03_cluster_hydrographs_wb.png panel (b), 192 months; negative = below ground"
-cluster_mean_level_m,"C3o (Western Dune, open)",2010-01 to 2025-12,-0.7758907024695384,m,"mean of the cluster-mean hydrograph (member wells averaged each month), 02_03_cluster_hydrographs_wb.png panel (b), 192 months; negative = below ground"
-cluster_mean_level_m,C4 (Main Forest),2010-01 to 2025-12,-1.4255318846089213,m,"mean of the cluster-mean hydrograph (member wells averaged each month), 02_03_cluster_hydrographs_wb.png panel (b), 192 months; negative = below ground"
-cluster_mean_level_m,"C3f (Western Dune, forest)",2010-01 to 2025-12,-1.3013691470286883,m,"mean of the cluster-mean hydrograph (member wells averaged each month), 02_03_cluster_hydrographs_wb.png panel (b), 192 months; negative = below ground"
-cluster_mean_level_offset_m,C2 minus C1,2010-01 to 2025-12,-0.16786318642453518,m,cluster_mean_level_m of C2 (Dune) minus that of C1 (Lake Edge); negative = C2 deeper
-cluster_mean_level_offset_m,C3o minus C1,2010-01 to 2025-12,-0.4048367747291938,m,"cluster_mean_level_m of C3o (Western Dune, open) minus that of C1 (Lake Edge); negative = C3o deeper"
-cluster_mean_level_offset_m,C4 minus C1,2010-01 to 2025-12,-1.0544779568685767,m,cluster_mean_level_m of C4 (Main Forest) minus that of C1 (Lake Edge); negative = C4 deeper
-cluster_mean_level_offset_m,C3f minus C1,2010-01 to 2025-12,-0.9303152192883437,m,"cluster_mean_level_m of C3f (Western Dune, forest) minus that of C1 (Lake Edge); negative = C3f deeper"
-cluster_mean_level_offset_m,C3o minus C2,2010-01 to 2025-12,-0.23697358830465864,m,"cluster_mean_level_m of C3o (Western Dune, open) minus that of C2 (Dune); negative = C3o deeper"
-cluster_mean_level_offset_m,C4 minus C2,2010-01 to 2025-12,-0.8866147704440416,m,cluster_mean_level_m of C4 (Main Forest) minus that of C2 (Dune); negative = C4 deeper
-cluster_mean_level_offset_m,C3f minus C2,2010-01 to 2025-12,-0.7624520328638086,m,"cluster_mean_level_m of C3f (Western Dune, forest) minus that of C2 (Dune); negative = C3f deeper"
-cluster_mean_level_offset_m,C4 minus C3o,2010-01 to 2025-12,-0.6496411821393829,m,"cluster_mean_level_m of C4 (Main Forest) minus that of C3o (Western Dune, open); negative = C4 deeper"
-cluster_mean_level_offset_m,C3f minus C3o,2010-01 to 2025-12,-0.5254784445591499,m,"cluster_mean_level_m of C3f (Western Dune, forest) minus that of C3o (Western Dune, open); negative = C3f deeper"
-cluster_mean_level_offset_m,C3f minus C4,2010-01 to 2025-12,0.124162737580233,m,"cluster_mean_level_m of C3f (Western Dune, forest) minus that of C4 (Main Forest); negative = C3f deeper"
+cluster_mean_level_m,C2 (Dune),2010-01 to 2025-12,-0.5391536896480443,m,"mean of the cluster-mean hydrograph (member wells averaged each month), 02_03_cluster_hydrographs_wb.png panel (b), 192 months; negative = below ground"
+cluster_mean_level_m,"C3o (Western Dune, open)",2010-01 to 2025-12,-0.7760687120737774,m,"mean of the cluster-mean hydrograph (member wells averaged each month), 02_03_cluster_hydrographs_wb.png panel (b), 192 months; negative = below ground"
+cluster_mean_level_m,C4 (Main Forest),2010-01 to 2025-12,-1.4257704812998744,m,"mean of the cluster-mean hydrograph (member wells averaged each month), 02_03_cluster_hydrographs_wb.png panel (b), 192 months; negative = below ground"
+cluster_mean_level_m,"C3f (Western Dune, forest)",2010-01 to 2025-12,-1.3013901511270491,m,"mean of the cluster-mean hydrograph (member wells averaged each month), 02_03_cluster_hydrographs_wb.png panel (b), 192 months; negative = below ground"
+cluster_mean_level_offset_m,C2 minus C1,2010-01 to 2025-12,-0.16809976190769976,m,cluster_mean_level_m of C2 (Dune) minus that of C1 (Lake Edge); negative = C2 deeper
+cluster_mean_level_offset_m,C3o minus C1,2010-01 to 2025-12,-0.4050147843334328,m,"cluster_mean_level_m of C3o (Western Dune, open) minus that of C1 (Lake Edge); negative = C3o deeper"
+cluster_mean_level_offset_m,C4 minus C1,2010-01 to 2025-12,-1.0547165535595298,m,cluster_mean_level_m of C4 (Main Forest) minus that of C1 (Lake Edge); negative = C4 deeper
+cluster_mean_level_offset_m,C3f minus C1,2010-01 to 2025-12,-0.9303362233867045,m,"cluster_mean_level_m of C3f (Western Dune, forest) minus that of C1 (Lake Edge); negative = C3f deeper"
+cluster_mean_level_offset_m,C3o minus C2,2010-01 to 2025-12,-0.23691502242573304,m,"cluster_mean_level_m of C3o (Western Dune, open) minus that of C2 (Dune); negative = C3o deeper"
+cluster_mean_level_offset_m,C4 minus C2,2010-01 to 2025-12,-0.88661679165183,m,cluster_mean_level_m of C4 (Main Forest) minus that of C2 (Dune); negative = C4 deeper
+cluster_mean_level_offset_m,C3f minus C2,2010-01 to 2025-12,-0.7622364614790048,m,"cluster_mean_level_m of C3f (Western Dune, forest) minus that of C2 (Dune); negative = C3f deeper"
+cluster_mean_level_offset_m,C4 minus C3o,2010-01 to 2025-12,-0.649701769226097,m,"cluster_mean_level_m of C4 (Main Forest) minus that of C3o (Western Dune, open); negative = C4 deeper"
+cluster_mean_level_offset_m,C3f minus C3o,2010-01 to 2025-12,-0.5253214390532718,m,"cluster_mean_level_m of C3f (Western Dune, forest) minus that of C3o (Western Dune, open); negative = C3f deeper"
+cluster_mean_level_offset_m,C3f minus C4,2010-01 to 2025-12,0.12438033017282524,m,"cluster_mean_level_m of C3f (Western Dune, forest) minus that of C4 (Main Forest); negative = C3f deeper"
 post2018_p90_p10_max_min_ratio,C1 (Lake Edge),,1.433763188745604,,"largest / smallest member post-2018 p90-p10 amplitude, n=7 wells (02_08_cluster_amplitude_per_well.csv)"
 post2018_p90_p10_max_min_ratio,C2 (Dune),,1.7490445859872608,,"largest / smallest member post-2018 p90-p10 amplitude, n=26 wells (02_08_cluster_amplitude_per_well.csv)"
 post2018_p90_p10_max_min_ratio,"C3o (Western Dune, open)",,1.9828926905132198,,"largest / smallest member post-2018 p90-p10 amplitude, n=17 wells (02_08_cluster_amplitude_per_well.csv)"
-post2018_p90_p10_max_min_ratio,C4 (Main Forest),,1.5739514348785875,,"largest / smallest member post-2018 p90-p10 amplitude, n=9 wells (02_08_cluster_amplitude_per_well.csv)"
+post2018_p90_p10_max_min_ratio,C4 (Main Forest),,1.5704845814977975,,"largest / smallest member post-2018 p90-p10 amplitude, n=9 wells (02_08_cluster_amplitude_per_well.csv)"
 post2018_p90_p10_max_min_ratio,"C3f (Western Dune, forest)",,2.043103448275862,,"largest / smallest member post-2018 p90-p10 amplitude, n=7 wells (02_08_cluster_amplitude_per_well.csv)"
 c1_amp_change_pct,C1 (Lake Edge),,-18.70929544108939,%,"C1 (Lake Edge): fall in cluster-median post-2018 p90-p10 amplitude against pre-2018, % of pre-2018 (positive = damping), raw levels, n=6 wells (02_09 amplitude_damping_pct)"
 c1_amp_change_climnorm_pct,C1 (Lake Edge),,-13.854351687388998,%,"C1 (Lake Edge): the same amplitude change with drought summers climate-normalised, % of pre-2018 (positive = damping) (02_09 amplitude_damping_pct_climnorm)"
-c2_amp_change_pct,C2 (Dune),,2.515090543259571,%,"C2 (Dune): fall in cluster-median post-2018 p90-p10 amplitude against pre-2018, % of pre-2018 (positive = damping), raw levels, n=19 wells (02_09 amplitude_damping_pct)"
-c2_amp_change_climnorm_pct,C2 (Dune),,8.350100603621705,%,"C2 (Dune): the same amplitude change with drought summers climate-normalised, % of pre-2018 (positive = damping) (02_09 amplitude_damping_pct_climnorm)"
-c3_amp_change_pct,"C3o (Western Dune, open)",,1.9094380796508053,%,"C3o (Western Dune, open): fall in cluster-median post-2018 p90-p10 amplitude against pre-2018, % of pre-2018 (positive = damping), raw levels, n=12 wells (02_09 amplitude_damping_pct)"
+c2_amp_change_pct,C2 (Dune),,2.808425275827496,%,"C2 (Dune): fall in cluster-median post-2018 p90-p10 amplitude against pre-2018, % of pre-2018 (positive = damping), raw levels, n=19 wells (02_09 amplitude_damping_pct)"
+c2_amp_change_climnorm_pct,C2 (Dune),,8.726178535606817,%,"C2 (Dune): the same amplitude change with drought summers climate-normalised, % of pre-2018 (positive = damping) (02_09 amplitude_damping_pct_climnorm)"
+c3_amp_change_pct,"C3o (Western Dune, open)",,1.6912165848335896,%,"C3o (Western Dune, open): fall in cluster-median post-2018 p90-p10 amplitude against pre-2018, % of pre-2018 (positive = damping), raw levels, n=12 wells (02_09 amplitude_damping_pct)"
 c3_amp_change_climnorm_pct,"C3o (Western Dune, open)",,2.8368794326240923,%,"C3o (Western Dune, open): the same amplitude change with drought summers climate-normalised, % of pre-2018 (positive = damping) (02_09 amplitude_damping_pct_climnorm)"
-c4_amp_change_pct,C4 (Main Forest),,4.736842105263163,%,"C4 (Main Forest): fall in cluster-median post-2018 p90-p10 amplitude against pre-2018, % of pre-2018 (positive = damping), raw levels, n=9 wells (02_09 amplitude_damping_pct)"
-c4_amp_change_climnorm_pct,C4 (Main Forest),,4.912280701754332,%,"C4 (Main Forest): the same amplitude change with drought summers climate-normalised, % of pre-2018 (positive = damping) (02_09 amplitude_damping_pct_climnorm)"
+c4_amp_change_pct,C4 (Main Forest),,5.565217391304353,%,"C4 (Main Forest): fall in cluster-median post-2018 p90-p10 amplitude against pre-2018, % of pre-2018 (positive = damping), raw levels, n=9 wells (02_09 amplitude_damping_pct)"
+c4_amp_change_climnorm_pct,C4 (Main Forest),,5.739130434782556,%,"C4 (Main Forest): the same amplitude change with drought summers climate-normalised, % of pre-2018 (positive = damping) (02_09 amplitude_damping_pct_climnorm)"
 c5_amp_change_pct,"C3f (Western Dune, forest)",,10.920245398773028,%,"C3f (Western Dune, forest): fall in cluster-median post-2018 p90-p10 amplitude against pre-2018, % of pre-2018 (positive = damping), raw levels, n=5 wells (02_09 amplitude_damping_pct)"
 c5_amp_change_climnorm_pct,"C3f (Western Dune, forest)",,13.987730061349717,%,"C3f (Western Dune, forest): the same amplitude change with drought summers climate-normalised, % of pre-2018 (positive = damping) (02_09 amplitude_damping_pct_climnorm)"

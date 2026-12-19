@@ -1,22 +1,22 @@
 Parameter,Well,Era,Value,Unit,Note
-FourZone_C3Warren_clearfell_step,C3/Warren,Post_felling,0.007932191199729164,m,"vs Forest; p=0.5261, CI=[-0.0166,0.0325]"
-FourZone_C3Warren_clearfell_step_se,C3/Warren,Post_felling,0.012510790465190982,m,
-FourZone_C3Warren_scraping_step,C3/Warren,Post_scraping,-0.035029940717846195,m,vs Forest; p=0.1610
-FourZone_Edge_clearfell_step,Edge,Post_felling,-0.03975028654738072,m,"vs Forest; p=0.0548, CI=[-0.0803,0.0008]"
-FourZone_Edge_clearfell_step_se,Edge,Post_felling,0.020694462403444202,m,
-FourZone_Edge_scraping_step,Edge,Post_scraping,0.07329952476378074,m,vs Forest; p=0.0061
-FourZone_Impact_clearfell_step,Impact,Post_felling,0.02700818503551601,m,"vs Forest; p=0.0248, CI=[0.0034,0.0506]"
-FourZone_Impact_clearfell_step_se,Impact,Post_felling,0.012034556407560678,m,
-FourZone_Impact_scraping_step,Impact,Post_scraping,0.045468586632820274,m,vs Forest; p=0.0440
-FourZone_R2,all_zones,,0.8477510247287864,,Joint model R²
+FourZone_C3Warren_clearfell_step,C3/Warren,Post_felling,0.0070095259529561246,m,"vs Forest; p=0.5883, CI=[-0.0184,0.0324]"
+FourZone_C3Warren_clearfell_step_se,C3/Warren,Post_felling,0.012950360788496599,m,
+FourZone_C3Warren_scraping_step,C3/Warren,Post_scraping,-0.03363495262381766,m,vs Forest; p=0.1896
+FourZone_Edge_clearfell_step,Edge,Post_felling,-0.04088117289143728,m,"vs Forest; p=0.0504, CI=[-0.0818,0.0001]"
+FourZone_Edge_clearfell_step_se,Edge,Post_felling,0.02089046220064839,m,
+FourZone_Edge_scraping_step,Edge,Post_scraping,0.07440517471018537,m,vs Forest; p=0.0066
+FourZone_Impact_clearfell_step,Impact,Post_felling,0.027133456104116688,m,"vs Forest; p=0.0298, CI=[0.0027,0.0516]"
+FourZone_Impact_clearfell_step_se,Impact,Post_felling,0.012488920851746875,m,
+FourZone_Impact_scraping_step,Impact,Post_scraping,0.039615494109165705,m,vs Forest; p=0.0890
+FourZone_R2,all_zones,,0.8479264491176888,,Joint model R²
 FourZone_N,all_zones,,2492.0,well-months,Pooled-panel sample size
 FourZone_C3Warren_min_dist_felled_edge_m,ceh1,,373.7381483627701,m,shortest distance of the 4 C3/Warren control wells to the felled compartment's edge (01_locations.csv dist_clearfell_m); report9 SS4.6.3
-FourZone_contrast_C3Warren_vs_Forest,C3/Warren - Forest,Post_felling,0.0079,m,"primary; p=0.5261, CI=[-0.0166,0.0325]"
-FourZone_contrast_Edge_vs_Forest,Edge - Forest,Post_felling,-0.0398,m,"primary; p=0.0548, CI=[-0.0803,0.0008]"
-FourZone_contrast_Impact_vs_Forest,Impact - Forest,Post_felling,0.027,m,"primary; p=0.0248, CI=[0.0034,0.0506]"
-FourZone_contrast_Impact_vs_Edge,Impact - Edge,Post_felling,0.0668,m,"DERIVED contrast — point estimate exact, but SE/p are covariance-dependent and not comparable to primary contrasts; do not cite as significance (p_derived=0.0001)"
-FourZone_contrast_Impact_vs_C3Warren,Impact - C3/Warren,Post_felling,0.0191,m,"DERIVED contrast — point estimate exact, but SE/p are covariance-dependent and not comparable to primary contrasts; do not cite as significance (p_derived=0.0000)"
-FourZone_contrast_Edge_vs_C3Warren,Edge - C3/Warren,Post_felling,-0.0477,m,"DERIVED contrast — point estimate exact, but SE/p are covariance-dependent and not comparable to primary contrasts; do not cite as significance (p_derived=0.0052)"
-FourZone_C3Warren_easting_sensitivity_step_delta_mm,C3/Warren,Post_felling,-0.2697612938795269,m,"without-easting minus with-easting clearfell step (mm), unrounded; robustness diagnostic, NOT an erosion decomposition (see Script 25)"
-FourZone_Edge_easting_sensitivity_step_delta_mm,Edge,Post_felling,-1.7437869317886712,m,"without-easting minus with-easting clearfell step (mm), unrounded; robustness diagnostic, NOT an erosion decomposition (see Script 25)"
-FourZone_Impact_easting_sensitivity_step_delta_mm,Impact,Post_felling,1.985231349417596,m,"without-easting minus with-easting clearfell step (mm), unrounded; robustness diagnostic, NOT an erosion decomposition (see Script 25)"
+FourZone_contrast_C3Warren_vs_Forest,C3/Warren - Forest,Post_felling,0.007,m,"primary; p=0.5883, CI=[-0.0184,0.0324]"
+FourZone_contrast_Edge_vs_Forest,Edge - Forest,Post_felling,-0.0409,m,"primary; p=0.0504, CI=[-0.0818,0.0001]"
+FourZone_contrast_Impact_vs_Forest,Impact - Forest,Post_felling,0.0271,m,"primary; p=0.0298, CI=[0.0027,0.0516]"
+FourZone_contrast_Impact_vs_Edge,Impact - Edge,Post_felling,0.068,m,"DERIVED contrast — point estimate exact, but SE/p are covariance-dependent and not comparable to primary contrasts; do not cite as significance (p_derived=0.0000)"
+FourZone_contrast_Impact_vs_C3Warren,Impact - C3/Warren,Post_felling,0.0201,m,"DERIVED contrast — point estimate exact, but SE/p are covariance-dependent and not comparable to primary contrasts; do not cite as significance (p_derived=0.0000)"
+FourZone_contrast_Edge_vs_C3Warren,Edge - C3/Warren,Post_felling,-0.0479,m,"DERIVED contrast — point estimate exact, but SE/p are covariance-dependent and not comparable to primary contrasts; do not cite as significance (p_derived=0.0048)"
+FourZone_C3Warren_easting_sensitivity_step_delta_mm,C3/Warren,Post_felling,-0.2687563272424538,m,"without-easting minus with-easting clearfell step (mm), unrounded; robustness diagnostic, NOT an erosion decomposition (see Script 25)"
+FourZone_Edge_easting_sensitivity_step_delta_mm,Edge,Post_felling,-1.7372906414455658,m,"without-easting minus with-easting clearfell step (mm), unrounded; robustness diagnostic, NOT an erosion decomposition (see Script 25)"
+FourZone_Impact_easting_sensitivity_step_delta_mm,Impact,Post_felling,1.977835583909321,m,"without-easting minus with-easting clearfell step (mm), unrounded; robustness diagnostic, NOT an erosion decomposition (see Script 25)"

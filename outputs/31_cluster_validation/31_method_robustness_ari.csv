@@ -1,6 +1,6 @@
 distance,linkage,note,k,n_wells,ARI_vs_canonical
-Pearson,ward,reproduction,4,66,0.946
-Pearson,average,alt linkage,4,66,0.757
+Pearson,ward,reproduction,4,66,0.714
+Pearson,average,alt linkage,4,66,0.714
 Pearson,complete,alt linkage,4,66,0.716
 Spearman,ward,alt distance,4,66,0.813
 DTW,ward,alt distance,4,66,0.499

@@ -5,7 +5,7 @@ climate forcing from 1930-12
 Per well, Model B (the forecaster, D-332; beta_1 at its fitted value):
   nw11   (1C)  NSE -3.776  r +0.616  NSE with the level offset removed -0.131  bias +0.515 m  RMSE 0.589 m  n 82  censored dropped 0
   nw13   (1D)  NSE -1.511  r +0.685  NSE with the level offset removed +0.338  bias +0.443 m  RMSE 0.517 m  n 82  censored dropped 0
-  nw3    (1E)  NSE +0.359  r +0.789  NSE with the level offset removed +0.499  bias +0.119 m  RMSE 0.255 m  n 82  censored dropped 0
+  nw3    (1E)  NSE +0.192  r +0.765  NSE with the level offset removed +0.478  bias +0.170 m  RMSE 0.286 m  n 82  censored dropped 0
   nw4    (1F)  NSE +0.443  r +0.814  NSE with the level offset removed +0.661  bias +0.139 m  RMSE 0.222 m  n 82  censored dropped 0
   nw9    (2B)  NSE -2.567  r +0.713  NSE with the level offset removed +0.403  bias +0.352 m  RMSE 0.385 m  n 82  censored dropped 0
   wmc3   (2C)  NSE -3.647  r +0.522  NSE with the level offset removed -0.056  bias +0.439 m  RMSE 0.500 m  n 67  censored dropped 15
@@ -16,7 +16,7 @@ Per well, Model B (the forecaster, D-332; beta_1 at its fitted value):
 Per well, Model A at the fixed 3.7 m floor (tested alternative):
   nw11   (1C)  NSE -2.613  r +0.656  NSE with the level offset removed -0.079  bias +0.429 m  RMSE 0.512 m  n 82  censored dropped 0
   nw13   (1D)  NSE -0.283  r +0.746  NSE with the level offset removed +0.416  bias +0.273 m  RMSE 0.369 m  n 82  censored dropped 0
-  nw3    (1E)  NSE +0.162  r +0.891  NSE with the level offset removed +0.665  bias -0.226 m  RMSE 0.291 m  n 82  censored dropped 0
+  nw3    (1E)  NSE +0.195  r +0.898  NSE with the level offset removed +0.719  bias -0.230 m  RMSE 0.285 m  n 82  censored dropped 0
   nw4    (1F)  NSE -0.175  r +0.913  NSE with the level offset removed +0.832  bias -0.298 m  RMSE 0.322 m  n 82  censored dropped 0
   nw9    (2B)  NSE -0.249  r +0.822  NSE with the level offset removed +0.588  bias +0.187 m  RMSE 0.228 m  n 82  censored dropped 0
   wmc3   (2C)  NSE -1.200  r +0.652  NSE with the level offset removed +0.197  bias +0.274 m  RMSE 0.344 m  n 67  censored dropped 15
@@ -28,7 +28,7 @@ Three forms, typical monthly error counting dry months (a run above the pipe bas
   well    B       A 3.7 m  A MHW   (MHW floor)  best
   nw11    0.589   0.512    0.280   (10.07 m)    A_MHW
   nw13    0.517   0.369    0.398   (10.21 m)    A_3.7
-  nw3     0.255   0.291    0.808   ( 8.78 m)    B
+  nw3     0.286   0.285    0.798   ( 8.78 m)    A_3.7
   nw4     0.222   0.322    0.732   ( 7.28 m)    B
   nw9     0.385   0.228    0.270   ( 3.27 m)    A_3.7
   wmc3    0.483   0.324    0.198   ( 6.73 m)    A_MHW
@@ -42,30 +42,30 @@ swing. NSE additionally penalises the LEVEL. A well with high r and
 poor NSE has the dynamics right and the datum wrong, which is a
 statement about the record rather than about the model.
 
-Epoch shift, each well's 1989-96 mean less its modern mean (network median -0.589 m):
+Epoch shift, each well's 1989-96 mean less its modern mean (network median -0.587 m):
   nw11   (1C)  -0.835 m
   nw13   (1D)  -0.696 m
   nw3    (1E)  -0.433 m
   nw4    (1F)  -0.260 m
   nw9    (2B)  -0.683 m
-  wmc3   (2C)  -0.589 m
-  nw6    (2E)  -0.597 m
+  wmc3   (2C)  -0.587 m
+  nw6    (2E)  -0.596 m
   nw5    (2F)  -0.251 m
   wmc2   (2G)  -0.135 m
 
-mean residual (observed minus hindcast) across wells: Model B -0.222 m, Model A -0.001 m
+mean residual (observed minus hindcast) across wells: Model B -0.227 m, Model A -0.000 m
   positive means the record sits SHALLOWER than the climate-only hindcast
 largest initial-condition sensitivity over the window: 5.33e-15 m — the spin-up has forgotten the starting value
 
 beta_1 sensitivity (the coefficients are fitted on the last 100 months of each well's record (2017-11 to 2026-02, n = 75-100 per well) and the site-wide beta_1 decline means 1989 values were plausibly higher):
-  scale 1.00:  Model B open ground (n=5) mean NSE +0.464, mean bias +0.049 m   |  under canopy (n=3) mean NSE -3.330, mean bias +0.435 m
-              Model A open ground (n=5) mean NSE -0.047, mean bias -0.231 m   |  under canopy (n=3) mean NSE -1.354, mean bias +0.297 m
-  scale 1.03:  Model B open ground (n=5) mean NSE +0.369, mean bias +0.108 m   |  under canopy (n=3) mean NSE -4.561, mean bias +0.507 m
-              Model A open ground (n=5) mean NSE +0.432, mean bias -0.105 m   |  under canopy (n=3) mean NSE -2.822, mean bias +0.412 m
-  scale 1.06:  Model B open ground (n=5) mean NSE +0.179, mean bias +0.167 m   |  under canopy (n=3) mean NSE -5.977, mean bias +0.578 m
-              Model A open ground (n=5) mean NSE +0.532, mean bias +0.021 m   |  under canopy (n=3) mean NSE -4.785, mean bias +0.527 m
-  scale 1.10:  Model B open ground (n=5) mean NSE -0.222, mean bias +0.245 m   |  under canopy (n=3) mean NSE -8.153, mean bias +0.674 m
-              Model A open ground (n=5) mean NSE +0.076, mean bias +0.189 m   |  under canopy (n=3) mean NSE -8.172, mean bias +0.680 m
+  scale 1.00:  Model B open ground (n=5) mean NSE +0.431, mean bias +0.060 m   |  under canopy (n=3) mean NSE -3.330, mean bias +0.435 m
+              Model A open ground (n=5) mean NSE -0.041, mean bias -0.232 m   |  under canopy (n=3) mean NSE -1.354, mean bias +0.297 m
+  scale 1.03:  Model B open ground (n=5) mean NSE +0.335, mean bias +0.116 m   |  under canopy (n=3) mean NSE -4.561, mean bias +0.507 m
+              Model A open ground (n=5) mean NSE +0.442, mean bias -0.106 m   |  under canopy (n=3) mean NSE -2.822, mean bias +0.412 m
+  scale 1.06:  Model B open ground (n=5) mean NSE +0.147, mean bias +0.173 m   |  under canopy (n=3) mean NSE -5.977, mean bias +0.578 m
+              Model A open ground (n=5) mean NSE +0.544, mean bias +0.021 m   |  under canopy (n=3) mean NSE -4.785, mean bias +0.527 m
+  scale 1.10:  Model B open ground (n=5) mean NSE -0.246, mean bias +0.249 m   |  under canopy (n=3) mean NSE -8.153, mean bias +0.674 m
+              Model A open ground (n=5) mean NSE +0.089, mean bias +0.189 m   |  under canopy (n=3) mean NSE -8.172, mean bias +0.680 m
 
 The two groups are reported apart because the canopy state of 1989 is not observed and the coefficients are fitted inside 2010-2026, which for the clearfell-zone wells spans the felling. Transfer of a canopy well's coefficients to 1989 is therefore an assumption the open-ground wells do not require.
 
@@ -82,21 +82,21 @@ Full-record hindcast, Model B (open-ground panel, modern coefficients applied to
 
   Decadal site anomaly (m):
     1930s  -0.015   (-0.077)
-    1940s  -0.105   (-0.233)
+    1940s  -0.104   (-0.233)
     1950s  +0.016   (-0.019)
     1960s  +0.083   (+0.168)
-    1970s  -0.157   (-0.374)
+    1970s  -0.156   (-0.374)
     1980s  -0.010   (-0.042)
-    1990s  -0.194   (-0.465)
+    1990s  -0.193   (-0.465)
     2000s  +0.006   (-0.002)
     2010s  -0.005   (-0.009)
-    2020s  +0.017   (+0.022)
+    2020s  +0.016   (+0.022)
 
   Epoch check over the CCW window, each series against its own modern mean:
     nw13   (1D)  observed -0.696 m   hindcast -0.311 m   (Model A -0.472 m)
-    nw3    (1E)  observed -0.433 m   hindcast -0.196 m   (Model A -0.464 m)
+    nw3    (1E)  observed -0.433 m   hindcast -0.157 m   (Model A -0.462 m)
     nw4    (1F)  observed -0.260 m   hindcast -0.103 m   (Model A -0.394 m)
-    nw6    (2E)  observed -0.597 m   hindcast -0.296 m   (Model A -0.432 m)
+    nw6    (2E)  observed -0.596 m   hindcast -0.296 m   (Model A -0.432 m)
     nw5    (2F)  observed -0.251 m   hindcast -0.310 m   (Model A -0.479 m)
     wmc2   (2G)  observed -0.135 m   hindcast -0.256 m   (Model A -0.487 m)
 

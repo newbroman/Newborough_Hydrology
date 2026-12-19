@@ -40,7 +40,7 @@ The cluster pattern reflects the underlying mechanism. The open dune groups
 deep-sponge aquifer parcels where summer minima respond to winter recharge
 with high efficiency (group-centroid β₁ 3.14–3.79). The forest groups (C4 Main
 Forest, C3f Western Dune forest) carry canopy interception losses and lower β₁
-(2.35–2.47), and C3f additionally carries the coastal-retreat gradient (Script
+(2.35–2.43), and C3f additionally carries the coastal-retreat gradient (Script
 25), pushing its summer-minimum baseline progressively further below the
 Curreli thresholds and increasing the rainfall multiplier required to recover.
 

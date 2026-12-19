@@ -1,20 +1,20 @@
 Parameter,Well,Era,Value,Unit,Note
-Tier1_CUSUM_terminal,CEH4,,-10.611465226702117,m,Final cumulative CUSUM vs Regional Mean
-Tier1_CUSUM_terminal,CEH22,,-19.462482786885246,m,Final cumulative CUSUM vs Regional Mean
+Tier1_CUSUM_terminal,CEH4,,-10.523452931620149,m,Final cumulative CUSUM vs Regional Mean
+Tier1_CUSUM_terminal,CEH22,,-19.559511475409828,m,Final cumulative CUSUM vs Regional Mean
 Tier2_BACI_shift,CEH36,Pure_Scraping,0.1280873724489796,m,vs CEH4
 Tier2_BACI_shift,CEH36,Felling_Pulse,0.02291141434840205,m,vs CEH4
-Tier2_BACI_shift,CEH4,Pure_Scraping,-0.011931613452591944,m,vs Regional Mean
-Tier2_BACI_shift,CEH4,Felling_Pulse,-0.09139822085265223,m,vs Regional Mean
+Tier2_BACI_shift,CEH4,Pure_Scraping,-0.01046196693619851,m,vs Regional Mean
+Tier2_BACI_shift,CEH4,Felling_Pulse,-0.09245389154523377,m,vs Regional Mean
 Tier2_BACI_shift,CEH18,Felling_Pulse,0.029315875953766043,m,vs CEH4
 Tier2_BACI_shift,CEH18,After_Scraping,0.006411570821406837,m,vs CEH4
-Tier2_BACI_shift,CEH21,Coastal_Drawdown,0.04434720659000074,m,vs CEH22
-Tier2_BACI_shift,CEH21,After_Scraping,0.08066872447347123,m,vs CEH22
-Tier2_BACI_shift,CEH22,Coastal_Drawdown,-0.16891808930843752,m,vs Regional Mean
-Tier2_BACI_shift,CEH22,After_Scraping,-0.14435001850771365,m,vs Regional Mean
+Tier2_BACI_shift,CEH21,Coastal_Drawdown,0.045093475246717196,m,vs CEH22
+Tier2_BACI_shift,CEH21,After_Scraping,0.07992245581675478,m,vs CEH22
+Tier2_BACI_shift,CEH22,Coastal_Drawdown,-0.17017004278799897,m,vs Regional Mean
+Tier2_BACI_shift,CEH22,After_Scraping,-0.14360374985099722,m,vs Regional Mean
 Net_benefit,CEH36,Pure_Scraping,0.1441530612244898,m,vs CEH21 coastal benchmark
-Net_benefit,CEH36,Felling_Pulse,-0.05490278512251001,m,vs CEH21 coastal benchmark
-Net_benefit,CEH18,Felling_Pulse,-0.010812353532881958,m,vs CEH21 coastal benchmark
-Net_benefit,CEH18,After_Scraping,-0.07525030584781023,m,vs CEH21 coastal benchmark
+Net_benefit,CEH36,Felling_Pulse,-0.05544041953111212,m,vs CEH21 coastal benchmark
+Net_benefit,CEH18,Felling_Pulse,-0.011558622189598411,m,vs CEH21 coastal benchmark
+Net_benefit,CEH18,After_Scraping,-0.07450403719109377,m,vs CEH21 coastal benchmark
 beta3_era,CEH36,1_Baseline,0.10494021313893274,m,"CI=[0.0260,0.1838] p=0.0103"
 beta3_era,CEH36,2_Pure_Scraping,0.15093069535442766,m,"CI=[0.0710,0.2309] p=<0.001"
 beta3_era,CEH36,3_Felling_Pulse,0.13865922619847562,m,"CI=[0.0821,0.1952] p=<0.001"
@@ -27,22 +27,22 @@ beta3_era,CEH18,3_After_Scraping,0.15732928970638976,m,"CI=[0.0258,0.2888] p=0.0
 beta3_era,CEH21,1_Baseline,0.11387690118662833,m,"CI=[0.0633,0.1645] p=<0.001"
 beta3_era,CEH21,2_Coastal_Drawdown,0.07367348166953819,m,"CI=[0.0157,0.1317] p=0.0136"
 beta3_era,CEH21,3_After_Scraping,0.1084144267970334,m,"CI=[-0.0025,0.2193] p=0.0550"
-beta3_era,CEH22,1_Baseline,0.16806744611406027,m,"CI=[0.1185,0.2176] p=<0.001"
-beta3_era,CEH22,2_Coastal_Drawdown,0.19780417343024861,m,"CI=[0.1196,0.2760] p=<0.001"
-beta3_era,CEH22,3_After_Scraping,0.1916473391667203,m,"CI=[0.0561,0.3272] p=0.0076"
+beta3_era,CEH22,1_Baseline,0.16816327520538665,m,"CI=[0.1186,0.2177] p=<0.001"
+beta3_era,CEH22,2_Coastal_Drawdown,0.19659745911072027,m,"CI=[0.1202,0.2730] p=<0.001"
+beta3_era,CEH22,3_After_Scraping,0.19240269654919406,m,"CI=[0.0566,0.3282] p=0.0075"
 Summer_minimum_depth,CEH4,1_Baseline,-1.16,m,Deepest single Jun-Sep reading in the era (era means of the annual minima: 09c Summer_min_era_mean)
 Summer_minimum_depth,CEH4,2_Pure_Scraping,-1.18,m,Deepest single Jun-Sep reading in the era (era means of the annual minima: 09c Summer_min_era_mean)
 Summer_minimum_depth,CEH4,3_Felling_Pulse,-1.4,m,Deepest single Jun-Sep reading in the era (era means of the annual minima: 09c Summer_min_era_mean)
 Summer_minimum_depth,CEH36,1_Baseline,-1.23,m,Deepest single Jun-Sep reading in the era (era means of the annual minima: 09c Summer_min_era_mean)
 Summer_minimum_depth,CEH36,2_Pure_Scraping,-1.11,m,Deepest single Jun-Sep reading in the era (era means of the annual minima: 09c Summer_min_era_mean)
 Summer_minimum_depth,CEH36,3_Felling_Pulse,-1.1,m,Deepest single Jun-Sep reading in the era (era means of the annual minima: 09c Summer_min_era_mean)
-BACI_step_with_trend,CEH21,"CEH21 vs CEH22, 2023 re-scrape",0.025052027806559195,m,"step once a linear trend is allowed for; HAC se=0.039412 m, p=0.5250; step-only was 0.080669 m (p=0.0035)"
-BACI_pre_window_trend,CEH21,"CEH21 vs CEH22, 2023 re-scrape",0.017257169172340277,m/yr,"trend fitted on the PRE-intervention window ALONE, p=0.0061 — this is the evidence on which the step+trend model is admitted, not a preference for it"
+BACI_step_with_trend,CEH21,"CEH21 vs CEH22, 2023 re-scrape",0.026500308087500795,m,"step once a linear trend is allowed for; HAC se=0.039220 m, p=0.4992; step-only was 0.079922 m (p=0.0038)"
+BACI_pre_window_trend,CEH21,"CEH21 vs CEH22, 2023 re-scrape",0.01669022834989272,m/yr,"trend fitted on the PRE-intervention window ALONE, p=0.0077 — this is the evidence on which the step+trend model is admitted, not a preference for it"
 BACI_step_with_trend,CEH18,"CEH18 vs CEH4, 2023 re-scrape",0.021732856149029964,m,"step once a linear trend is allowed for; HAC se=0.028641 m, p=0.4480; step-only was 0.006412 m (p=0.6999)"
 BACI_pre_window_trend,CEH18,"CEH18 vs CEH4, 2023 re-scrape",-0.004197876221854095,m/yr,"trend fitted on the PRE-intervention window ALONE, p=0.5734 — this is the evidence on which the step+trend model is admitted, not a preference for it"
 BACI_step_with_trend,CEH36,"CEH36 vs CEH4, 2015 scrape (positive control)",0.09919882126193946,m,"step once a linear trend is allowed for; HAC se=0.026918 m, p=<0.001; step-only was 0.145402 m (p=<0.001)"
 BACI_pre_window_trend,CEH36,"CEH36 vs CEH4, 2015 scrape (positive control)",0.014449719226717936,m/yr,"trend fitted on the PRE-intervention window ALONE, p=0.1335 — this is the evidence on which the step+trend model is admitted, not a preference for it"
-BACI_min_detectable_step,CEH21,"CEH21 vs CEH22, 2023 re-scrape",110.41539684755169,mm,"smallest step this record could distinguish from zero at alpha=0.05, power=0.8; the observed step+trend estimate +25.1 mm lies BELOW it"
+BACI_min_detectable_step,CEH21,"CEH21 vs CEH22, 2023 re-scrape",109.8795228808544,mm,"smallest step this record could distinguish from zero at alpha=0.05, power=0.8; the observed step+trend estimate +26.5 mm lies BELOW it"
 BACI_step_below_floor,CEH21,"CEH21 vs CEH22, 2023 re-scrape",1.0,flag,1 = the observed step is smaller than the smallest step this record could reliably detect
 BACI_min_detectable_step,CEH18,"CEH18 vs CEH4, 2023 re-scrape",80.24151435395353,mm,"smallest step this record could distinguish from zero at alpha=0.05, power=0.8; the observed step+trend estimate +21.7 mm lies BELOW it"
 BACI_step_below_floor,CEH18,"CEH18 vs CEH4, 2023 re-scrape",1.0,flag,1 = the observed step is smaller than the smallest step this record could reliably detect

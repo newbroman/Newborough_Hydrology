@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_2/Paper2_plain_v1_12.odt — do not edit. source-sha256=f9c7725e62bb74fc pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_2/Paper2_plain_v1_13.odt — do not edit. source-sha256=16012058eea67e5c pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 What felling and scraping did to the water table: a plain-language guide to the dune-restoration paper
@@ -67,7 +67,7 @@ Monthly levels vary a great deal, and one month is close to the next, so a run o
 
 Against the unfelled forest, the felled well's step averaged over the year lies between −0.088 m and +0.117 m. Where it falls depends on two choices: how the drift between the wells before the felling is handled, and how the weather is allowed for. The record cannot say whether the felled well rose or fell against the forest. Even the largest rise is not significant once the month-to-month carry-over is allowed for. Before the felling, the felled well was already falling against the forest wells by about 13 mm a year, and the record cannot say which way of handling that drift is right.
 
-Over October to March the felled well rose by 0.141 m, and over June to September not at all. The winter rise only just passes the usual test, and it is one of more than a dozen ways the felling has been tested, so the paper calls it suggestive, not established.
+Over October to March the felled well rose by 0.141 m, and over June to September not at all. The winter rise passes the usual test, but it is one of more than a dozen ways the felling has been tested, so the paper calls it suggestive, not established.
 
 The edge wells showed a small rise that was not significant. No felling response was detected outside the forest zone.
 

@@ -108,7 +108,7 @@ Ridge reference point: config.RIDGE_REF_E / config.RIDGE_REF_N (OSGB36)
 ====================================================================================
 """
 
-__version__ = "1.8.0"  # 2026-11-27 (D-349 (1), A5): the extended Model B (its own OLS) is fitted on D-347's window, from RECORD_FIT_START; the h_prev of January 2010 is December 2009's head, as fit_ssm keeps it. Was "1.7.0"  # 2026-11-27 (D-348): the C4 vs C2+C3o peak-lag test, cluster-mean and cluster-median b11 keys and the cluster-mean ratio bars from cluster-level wells; per-well fits, maps and the network Spearman test keep every well; C5 notes read C3f. Was "1.6.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
+__version__ = "1.9.0"  # 2026-12-19 (changelog 2026-12-19g): the peak-lag distribution and per-cluster mean lag and mean |peak r| over every significant-peak well with a cluster, for SM S5.4. Was "1.8.0"  # 2026-11-27 (D-349 (1), A5): the extended Model B (its own OLS) is fitted on D-347's window, from RECORD_FIT_START; the h_prev of January 2010 is December 2009's head, as fit_ssm keeps it. Was "1.7.0"  # 2026-11-27 (D-348): the C4 vs C2+C3o peak-lag test, cluster-mean and cluster-median b11 keys and the cluster-mean ratio bars from cluster-level wells; per-well fits, maps and the network Spearman test keep every well; C5 notes read C3f. Was "1.6.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
 #   replaces this script's inline rcParams dict, so MPL_DEFAULTS (fonts, T-176's hinting pins) reaches its figures;
 #   only the keys where it departs from the house are set after it. Figures move on the next run.
 # "1.5.0"  # Hollingham (2026) — 2026-09-29. T-96: 23_report_numbers.csv also carries
@@ -631,6 +631,32 @@ def write_test_summary(ccf_df, fits_df, trend_stats, output_path, rpt=None, coll
         rpt.add("ridge_lag_n_significant_peak_wells", int(trend_stats['n']), unit="wells",
                 note="wells with a Bartlett-significant peak cross-correlation lag, the "
                      "population of the Spearman test above")
+
+        # 1.9.0 (changelog 2026-12-19g): the peak-lag distribution and the per-cluster means over
+        # every significant-peak well with a cluster (SM S5.4 quotes them; until now typed there)
+        _lags = sig['peak_lag'].astype(float)
+        rpt.add("ridge_lag_peak_lag_mean", float(_lags.mean()), unit="months",
+                note="Mean peak cross-correlation lag over the significant-peak wells.")
+        rpt.add("ridge_lag_peak_lag_median", float(_lags.median()), unit="months",
+                note="Median peak lag over the significant-peak wells.")
+        rpt.add("ridge_lag_peak_lag_sd", float(_lags.std()), unit="months",
+                note="Sample standard deviation of the peak lag over the significant-peak wells.")
+        for _lag, _n in _lags.value_counts().sort_index().items():
+            rpt.add("ridge_lag_n_wells_at_peak_lag", int(_n), unit="wells", well=f"lag {int(_lag)}",
+                    note="Significant-peak wells whose peak cross-correlation falls at this lag (months).")
+        _sig_c = sig[sig['Cluster'].notna()]
+        rpt.add("ridge_lag_n_significant_with_cluster", int(len(_sig_c)), unit="wells",
+                note="Significant-peak wells carrying a cluster assignment (any membership level).")
+        for cid, grp in _sig_c.groupby('Cluster'):
+            label = CLUSTER_LABELS.get(int(cid), f'C{int(cid)}')
+            rpt.add("ridge_lag_cluster_n_significant", int(len(grp)), unit="wells", well=label,
+                    note="Significant-peak wells assigned to the cluster (any membership level).")
+            rpt.add("ridge_lag_cluster_mean_peak_lag", float(grp['peak_lag'].mean()), unit="months",
+                    well=label, note="Mean peak lag over the cluster's significant-peak wells "
+                                     "(any membership level).")
+            rpt.add("ridge_lag_cluster_mean_abs_peak_r", float(grp['peak_r'].abs().mean()), unit="",
+                    well=label, note="Mean |peak r| over the cluster's significant-peak wells "
+                                     "(any membership level).")
 
         # D-348: the cluster test and cluster means below use cluster-level wells only
         _sig_l = sig[sig['In_Cluster_Level'].astype(bool)] if 'In_Cluster_Level' in sig else sig

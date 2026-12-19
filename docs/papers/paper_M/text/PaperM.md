@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_104.odt — do not edit. source-sha256=69750deb54f82e5f pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_105.odt — do not edit. source-sha256=54a5dcd565ae702a pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -50,7 +50,7 @@ Newborough Warren (Anglesey, Wales) is a coastal dune system of 865 ha. Its moni
 
 A reference network of 66 wells is admitted on record length. To be admitted, a well needs at least 100 months of record and must still be reporting at the end of the record. Admitted records are longer than this minimum, with a median of 192 months (range 140--252).
 
-The wells have been grouped by the shape of their records in a companion paper (Hollingham, 2026a); this paper uses none of those groups. Every result is a per-well fit, reported as the median and range over wells. Where results need grouping they are grouped by land cover, open dune or pine forest, or for a set of wells named by location: the main forest (NW10, CEH2, CEH13, CEH14, CEH20, CEH30, CEH32, CEH33 and CEH34) and the coastal forest (NW9, CEH16, CEH17, CEH19 and CEH31). Figure 1 maps the wells by group.
+The wells have been grouped by the shape of their records in a companion paper (Hollingham, 2026g); this paper uses none of those groups. Every result is a per-well fit, reported as the median and range over wells. Where results need grouping they are grouped by land cover, open dune or pine forest, or for a set of wells named by location: the main forest (NW10, CEH2, CEH13, CEH14, CEH20, CEH30, CEH32, CEH33 and CEH34) and the coastal forest (NW9, CEH16, CEH17, CEH19 and CEH31). Figure 1 maps the wells by group.
 
 ![](Pictures/NRG_v1_73_48_08_site_map.png){width="468.00pt" height="430.56pt"}
 
@@ -283,13 +283,13 @@ Bakker, M. and Schaars, F. (2019) Solving groundwater flow problems with time se
 
 Collenteur, R.A., Bakker, M., Caljé, R., Klop, S.A. and Schaars, F. (2019) Pastas: open source software for the analysis of groundwater time series. *Groundwater* 57(6), 877--885. doi:10.1111/gwat.12925
 
-Hollingham, M. (2026a) Recharge, interception and storage in a dune aquifer from manual dipwell records at Newborough Warren. Companion paper.
-
 Hollingham, M. (2026b) Hydrological response of a coastal dune aquifer to plantation clearfell and dune scraping: a BACI analysis of a 21-year manual record. Companion paper.
 
 Hollingham, M. (2026d) Hydrogeological Dynamics, Behavioural Clustering and Management Intervention Analysis at Newborough Warren Coastal Sand Dune Aquifer, Wales. Technical report. doi:10.5281/zenodo.19567643
 
 Hollingham, M. (2026f) A wet period drained and a canopy closed: what lowered a coastal dune water table in 2009--10. Companion paper.
+
+Hollingham, M. (2026g) Mapping a sand-dune aquifer with hydrographs: units of water-table behaviour at Newborough Warren. Companion paper.
 
 Knotters, M. and Bierkens, M.F.P. (2000) Physical basis of time series models for water table depths. *Water Resources Research* 36(1), 181--188. doi:10.1029/1999WR900288
 

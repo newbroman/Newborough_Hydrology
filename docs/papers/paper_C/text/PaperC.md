@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_C/PaperC_v1_15.odt — do not edit. source-sha256=0859f8bc683bc279 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_C/PaperC_v1_16.odt — do not edit. source-sha256=1181055d730fe300 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 A wet period drained and a canopy closed: what lowered a coastal dune water table in 2009--10
@@ -33,7 +33,7 @@ The first is climate acting through storage in the aquifer. Storage delays and l
 
 The three are rarely weighed against each other on one record. A step in a long monitoring record is more often read as part of a trend, or credited to whichever driver a study set out to find. Each driver, however, predicts something different. Memory acts everywhere, in the order in which wells drain. A shoreline acts from the shore, and its effect should arrive later the further a well is from it. A canopy acts under and beside the trees, and should change how much of the rain reaches the water table.
 
-Newborough Warren has all three. Its dipwell network has been read monthly since 2005. Its Caernarfon Bay frontage is retreating, chronically at the southern Twyni Penrhos frontage and in storms (Pye and Blott, 2024). A Corsican pine plantation, planted from the late 1940s, runs along its ridge to the shore, and its canopy interception was measured on site in 2007 (Freeman, 2008). And its water table fell across the network in 2009--10. The aquifer's behavioural clusters and their state-space coefficients are characterized in Hollingham (2026a); the management interventions are assessed in Hollingham (2026b); and what the state-space model can forecast is set out in Hollingham (2026c).
+Newborough Warren has all three. Its dipwell network has been read monthly since 2005. Its Caernarfon Bay frontage is retreating, chronically at the southern Twyni Penrhos frontage and in storms (Pye and Blott, 2024). A Corsican pine plantation, planted from the late 1940s, runs along its ridge to the shore, and its canopy interception was measured on site in 2007 (Freeman, 2008). And its water table fell across the network in 2009--10. The aquifer's units of water-table behaviour are mapped in Hollingham (2026g) and their state-space coefficients characterized in Hollingham (2026a); the management interventions are assessed in Hollingham (2026b); and what the state-space model can forecast is set out in Hollingham (2026c).
 
 Models fitted to observation-well records are an established way of separating climate from another driver of groundwater level (von Asmuth et al., 2008; Shapoori et al., 2015; Obergfell et al., 2019). Here each well's own model is fitted on the years after the fall, so the fall cannot inform it, and run forward over the fall on the weather. What it reproduces is what the weather and that well's own drainage would have done. What it cannot reproduce is tested against the predictions of the three drivers.
 
@@ -219,6 +219,8 @@ Hollingham, M. (2026a) Recharge, interception and storage in a dune aquifer from
 Hollingham, M. (2026b) Hydrological response of a coastal dune aquifer to plantation clearfell and dune scraping: a BACI analysis of a 21-year manual record. *In preparation.*
 
 Hollingham, M. (2026c) One model for a dune water table: what a monthly linear-reservoir model fitted to dipwell levels can forecast, and how far to trust it. *In preparation.*
+
+Hollingham, M. (2026g) Mapping a sand-dune aquifer with hydrographs: units of water-table behaviour at Newborough Warren. *In preparation.*
 
 Natural Resources Wales (2024) *Newborough Forest Resource Plan, Map 2: Forest Management and Felling Strategy* (1:10,000). Bangor: Natural Resources Wales.
 

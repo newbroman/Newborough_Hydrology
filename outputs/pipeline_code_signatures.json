@@ -115,8 +115,8 @@
    }
   },
   "07_spatial_coefficients.py": {
-   "recorded": "2026-12-19T06:06:33Z",
-   "sig": "bd8f5748d45ca2c8",
+   "recorded": "2026-12-19T22:42:25Z",
+   "sig": "e29a0d3530b61da3",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "268b830b75464de0",

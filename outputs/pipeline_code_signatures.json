@@ -645,8 +645,8 @@
    }
   },
   "25_coastal_gradient.py": {
-   "recorded": "2026-12-19T06:21:01Z",
-   "sig": "c48d5413050ae5b0",
+   "recorded": "2026-12-19T16:43:27Z",
+   "sig": "fb05e80e2371d937",
    "utils": {
     "utils/clearfell_common.py": "a1c2f40569207913",
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -855,8 +855,8 @@
    }
   },
   "37b_driver_footing.py": {
-   "recorded": "2026-12-19T06:28:30Z",
-   "sig": "7deb18ead0d51b70",
+   "recorded": "2026-12-19T16:48:06Z",
+   "sig": "d1811f5e342c9bab",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "f9b15bf84badc3bd",

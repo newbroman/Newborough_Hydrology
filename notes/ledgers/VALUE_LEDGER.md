@@ -293,7 +293,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | C4 · median_dNSE |  |  | `08_cluster_nse_medians.csv` | 0.268809 | volatile | report10 | ok |
 | C4 · median_dNSE_ModelB |  |  | `08_cluster_nse_medians.csv` | 0.268809 | volatile | report10 | ok |
 | C4 · p_value | p | significance probability | `14_spring_trend_stats.csv` | 0.8703 | volatile | report9 | ok |
-| C4 · p_value_robust | p | significance probability | `14_summer_trend_stats.csv` | 0.298013 | volatile | Newborough_Methods_Supplement, Supplementary_Material | ok |
+| C4 · p_value_robust | p | significance probability | `14_summer_trend_stats.csv` | 0.298013 | volatile | Supplementary_Material | ok |
 | C4 · slope_A |  |  | `11_forecast_pflood_summary.csv` | 395.93 | volatile | report9 | ok |
 | C4_halflife_mean | τ | storage–drainage index S_y/β₃ (residence time) (def. MS §S.12) | `18_report_numbers.csv` | 27.0384 | volatile | report9 | ok |
 | C4_halflife_min | τ | storage–drainage index S_y/β₃ (residence time) (def. MS §S.12) | `18_report_numbers.csv` | 18.9744 | volatile | report9 | ok |
@@ -1481,7 +1481,6 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | modelab_nse_rev_B_median_C4 |  |  | `48_report_numbers.csv` | 0.202393 | volatile | wtf_interception_methodology | ok |
 | modelab_nse_rev_share_B_better_C1 |  |  | `48_report_numbers.csv` | 1 | volatile | Newborough_Methods_Supplement, PAPER1_SI_methods, PaperM, report8, report9 | ok |
 | modelab_nse_rev_share_M_better_C5 |  |  | `48_report_numbers.csv` | 0.4 | volatile | Supplementary_Material | ok |
-| modelab_nse_rev_share_M_better_all |  |  | `48_report_numbers.csv` | 0.181818 | volatile | Newborough_Methods_Supplement | ok |
 | msl5_change_c4_mean |  |  | `20_msl5_report_numbers.csv` | -137.81 | volatile | report10 | ok |
 | msl5_change_ceh18 |  |  | `20_msl5_report_numbers.csv` | -144.667 | volatile | report10, report9 | ok |
 | msl5_change_ceh21 |  |  | `20_msl5_report_numbers.csv` | -212.667 | volatile | report9 | ok |
@@ -1906,5 +1905,5 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 
 *Was build_number_ledger.py's gate (T-82, 2026-12-08). Every committed `*report_numbers*.csv`, keyed by (Parameter, Well, Era). A key emitted with two materially different values by two files is a fault: `--check` fails on it.*
 
-**12604 row(s)** in **81 file(s)**, **10579 distinct key(s)**, **0 collision(s)**.
+**12608 row(s)** in **81 file(s)**, **10583 distinct key(s)**, **0 collision(s)**.
 

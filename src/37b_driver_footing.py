@@ -89,7 +89,7 @@ Runs after Script 37 (Part A) in the driver-validation phase; the canonical
 step index is in outputs/pipeline_manifest.json.
 """
 
-__version__ = "1.12.0"  # 2026-11-27 (D-349 rule 6): load_cluster_sy() maps pipeline_scenario_params' Cluster keys to group ids through the "C<id>" key of each config.CLUSTER_LABELS id, not by stripping the label (a "C3o" key would have raised and sent every cluster to the default Sy); an unknown key is warned and skipped; no number moves. Was "1.11.0"  # 2026-11-27 (D-348): forest Sy weights count each forest group's cluster-level wells (C4, C3f); text names C3o and C3f; the open-dune residual reads Script 25's cluster-level partition. Was "1.10.1"  # Hollingham (2026) - 2026-11-11. Docstring only: its first line now says what the script does, for pipeline_index.html (T-197 follow-up). No code change.
+__version__ = "1.13.0"  # 2026-12-19 (changelog 2026-12-19h): emits representative_sy_coast_scrape and representative_sy_forest. Was "1.12.0"  # 2026-11-27 (D-349 rule 6): load_cluster_sy() maps pipeline_scenario_params' Cluster keys to group ids through the "C<id>" key of each config.CLUSTER_LABELS id, not by stripping the label (a "C3o" key would have raised and sent every cluster to the default Sy); an unknown key is warned and skipped; no number moves. Was "1.11.0"  # 2026-11-27 (D-348): forest Sy weights count each forest group's cluster-level wells (C4, C3f); text names C3o and C3f; the open-dune residual reads Script 25's cluster-level partition. Was "1.10.1"  # Hollingham (2026) - 2026-11-11. Docstring only: its first line now says what the script does, for pipeline_index.html (T-197 follow-up). No code change.
 # 1.10.0  # Hollingham (2026) - 2026-10-07. The residual row is named for what the
 #   decomposition now shows. Script 25 1.33.0 averages the capped coastal profile over each
 #   cluster's wells, so the open-dune residuals are C1 -10.4, C2 -14.6, C3 -0.5 mm/yr: the
@@ -1057,6 +1057,15 @@ def main() -> int:
             note="observed clearfell step (10a ANCOVA_Forest_Impact_clearfell_step, "
                  "first-pass default if absent) as a percentage of the modelled "
                  "forest equilibrium drawdown config.DRAWDOWN_H0_MM")
+    # 1.13.0 (changelog 2026-12-19h): the two representative specific yields the
+    # Methods Supplement quotes (S.20.6 Inputs); Martin, 2026-12-19: "Make every number a
+    # traceable field."
+    rpt.add("representative_sy_coast_scrape", float(sy["coast"]), unit="",
+            note="representative Sy for the coast and scrape fields: the C3o cluster median "
+                 "of Script 18's per-well Sy (representative_sy())")
+    rpt.add("representative_sy_forest", float(sy["forest"]), unit="",
+            note="representative Sy for the forest fields: the C4/C3f cluster medians, "
+                 "weighted by cluster-level well counts (representative_sy())")
     rpt.save(paths.OUT_37B_REPORT_NUMBERS)
     saved(paths.OUT_37B_REPORT_NUMBERS)
 

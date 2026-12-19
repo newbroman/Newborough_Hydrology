@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T07:42:32",
+ "generated": "2026-12-19T14:40:05",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -818,7 +818,7 @@
     "outputs/23_ridge_recharge_lag_test/23_03_peak_lag_spatial_map.png": "1ace78a0921c3793266a005ca13d8f48deed5934102039951412c1962f8c4974",
     "outputs/23_ridge_recharge_lag_test/23_04_b10_b11_by_cluster.png": "aac0e7cd0094243349e43fa4f7ea3cd7f56e8cca027ab11315a294ee2ba80a80",
     "outputs/23_ridge_recharge_lag_test/23_05_hypothesis_test_summary.txt": "745ad529c8fb10be406e0c82233729091a58ae34c362496eb54019269f32f8a8",
-    "outputs/23_ridge_recharge_lag_test/23_report_numbers.csv": "41256092626149525f613084bfc178b02dc1249d869e8e1261fa79c470400d15"
+    "outputs/23_ridge_recharge_lag_test/23_report_numbers.csv": "eb8765f38b8f8ece86da66f5014375d845b4c9fd15f3c0c03ffe7d2c121822d6"
    },
    "fallbacks": [],
    "inputs": {
@@ -828,9 +828,9 @@
     "outputs/02_cluster_stats.csv": "4b3384ca3bf7e18d6f907c5c9ec214d526a036e907809cdb731805ae531cc6f1"
    },
    "inputs_unresolved": [],
-   "seconds": 6.5,
-   "started": "2026-12-19T06:21:08",
-   "version": "1.8.0"
+   "seconds": 13.3,
+   "started": "2026-12-19T14:39:52",
+   "version": "1.9.0"
   },
   "24_residual_seasonality.py": {
    "emitted": {

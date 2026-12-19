@@ -603,8 +603,8 @@
    }
   },
   "23_ridge_recharge_lag_test.py": {
-   "recorded": "2026-12-19T06:21:15Z",
-   "sig": "e9bf3dac1f16541f",
+   "recorded": "2026-12-19T14:40:05Z",
+   "sig": "a13a65b24c972847",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "9e4f91fdba06b556",

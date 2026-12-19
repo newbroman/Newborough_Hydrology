@@ -564,7 +564,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | CoeffShift_CEH19_db1 |  |  | `10_consolidated_report_numbers.csv` | -0.1923 | volatile | report9 | ok |
 | CoeffShift_CEH19_db2 |  |  | `10_consolidated_report_numbers.csv` | -0.2344 | volatile | report9 | ok |
 | CoeffShift_CEH20_b1_after |  |  | `10_consolidated_report_numbers.csv` | 2.4679 | volatile | report9 | ok |
-| CoeffShift_CEH20_b1_before |  |  | `10_consolidated_report_numbers.csv` | 2.5562 | volatile | report9 | ok |
+| CoeffShift_CEH20_b1_before |  |  | `10_consolidated_report_numbers.csv` | 2.5562 | volatile | Newborough_Methods_Supplement, report9 | ok |
 | CoeffShift_CEH20_b2_after |  |  | `10_consolidated_report_numbers.csv` | 2.0343 | volatile | report9 | ok |
 | CoeffShift_CEH20_b2_before |  |  | `10_consolidated_report_numbers.csv` | 2.1735 | volatile | report9 | ok |
 | CoeffShift_CEH20_b3_before |  |  | `10_consolidated_report_numbers.csv` | 0.0333 | volatile | report9 | ok |
@@ -996,7 +996,6 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | broadleaf_restock / 2018-06-28 / aerial28-6-2018.png · ratio_to_conifer |  |  | `41_01_canopy_index.csv` | 1.1262 | volatile | Supplementary_Material | ok |
 | c3_n_moves_to_c2_forest_free |  |  | `28_report_numbers.csv` | 0 | volatile | Newborough_Methods_Supplement | ok |
 | c3_n_testable |  |  | `28_report_numbers.csv` | 10 | volatile | Newborough_Methods_Supplement | ok |
-| c3_only / linear_capped_cfix · delta_ref_mm_yr |  |  | `25_01_panel_fit_parameters.csv` | -16.4861 | volatile | Newborough_Methods_Supplement | ok |
 | c4_closure_flat |  |  | `30_c4_report_numbers.csv` | 1 | volatile | NRG_Web_Tools_Technical_Note, PAPER1_SI_methods, report9 | ok |
 | c4_mean_amplification_excl_msl5_excluded |  |  | `33_report_numbers.csv` | 1.55907 | volatile | report10, report9 | ok |
 | c4_perwell_sig_fullrecord_model_a |  |  | `30_c4_report_numbers.csv` | 7 | volatile | Supplementary_Material | ok |
@@ -1272,6 +1271,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | d5 / 2025 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.168 | volatile | Supplementary_Material | ok |
 | d5 · obs_years |  |  | `28_c3_detrend.csv` | 15.9233 | volatile | report10 | ok |
 | d6 / 2025 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.138 | volatile | Supplementary_Material | ok |
+| d6 · beta_3_at_max | β₃ | head-dependent drainage coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `03_09_well_optimal_datums.csv` | 0.175915 | volatile | Supplementary_Material | ok |
 | d6 · obs_years |  |  | `28_c3_detrend.csv` | 15.9233 | volatile | report10 | ok |
 | d7 / 2025 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.108 | volatile | Supplementary_Material | ok |
 | d7 · obs_years |  |  | `28_c3_detrend.csv` | 15.9233 | volatile | report10 | ok |
@@ -1281,8 +1281,6 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | d9 · obs_years |  |  | `28_c3_detrend.csv` | 15.9233 | volatile | report10 | ok |
 | dNSE_vs_beta2_p | β₂ | atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `08_report_numbers.csv` | 0.128672 | volatile | report9 | ok |
 | datum_vs_elevation · ground_elev_range_m |  |  | `03_11_datum_confound_diagnostics.csv` | 10.886 | volatile | report8 | ok |
-| delta_ref_well_basis_ci_hi_mm_yr |  |  | `25_report_numbers.csv` | -9.26575 | volatile | Newborough_Methods_Supplement | ok |
-| delta_ref_well_basis_ci_lo_mm_yr |  |  | `25_report_numbers.csv` | -22.9634 | volatile | Newborough_Methods_Supplement | ok |
 | delta_ref_well_basis_se_mm_yr |  |  | `25_report_numbers.csv` | 3.49431 | volatile | Newborough_Methods_Supplement | ok |
 | depth_dependent_pet_L_E_m · C2 |  |  | `15_report_numbers.csv` | 1.11111 | volatile | report9 | ok |
 | depth_dependent_pet_L_E_m · C3 |  |  | `15_report_numbers.csv` | 1.11111 | volatile | report9 | ok |
@@ -1353,8 +1351,6 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | ewi_msl5_intercept_a |  |  | `26_report_numbers.csv` | 0.308619 | volatile | Newborough_Methods_Supplement, report9 | ok |
 | ewi_msl5_n_calibration |  |  | `26_report_numbers.csv` | 60 | volatile | Newborough_Methods_Supplement, report9 | ok |
 | ewi_msl5_slope_b |  |  | `26_report_numbers.csv` | 0.961027 | volatile | Newborough_Methods_Supplement, report9 | ok |
-| exponential · gamma_spring_modulation |  |  | `25_09_season_interaction_test.csv` | 1.108 | volatile | Newborough_Methods_Supplement, Supplementary_Material | ok |
-| exponential · gamma_t |  |  | `25_09_season_interaction_test.csv` | 5.72 | volatile | Newborough_Methods_Supplement, Supplementary_Material | ok |
 | fe1 / 2025 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.354667 | volatile | Supplementary_Material | ok |
 | fe1 · amplification |  |  | `33_envelope_per_well.csv` | 1.53608 | volatile | report9 | ok |
 | fe1_r_C4 |  |  | `06_report_numbers.csv` | 0.989453 | volatile | Paper1 | ok |
@@ -1444,7 +1440,6 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | hysteresis_ratio_open_water |  |  | `45_report_numbers.csv` | 2.21275 | volatile | report9 | ok |
 | hysteresis_ratio_wet_floor |  |  | `45_report_numbers.csv` | 1.15319 | volatile | report9 | ok |
 | linear_capped · gamma_spring_modulation |  |  | `25_09_season_interaction_test.csv` | 1.068 | volatile | Newborough_Methods_Supplement, Supplementary_Material | ok |
-| linear_capped · gamma_t |  |  | `25_09_season_interaction_test.csv` | 5.81 | volatile | Newborough_Methods_Supplement, Supplementary_Material | ok |
 | lis1 / 2025 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.318667 | volatile | Supplementary_Material | ok |
 | lis1 · Best_r |  |  | `06_pear_membership_audit_sitewide.csv` | 0.9737 | volatile | report9 | ok |
 | lis1 · p_ar_2011_2025 | p | significance probability | `32_differential_movement_per_well.csv` | 0.355384 | volatile | Supplementary_Material | ok |
@@ -1756,6 +1751,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | scrape_propagation_near_db3_t |  |  | `09b_report_numbers.csv` | -5.87104 | volatile | report9 | ok |
 | scrape_sy_c3_median |  |  | `20_scrape_report_numbers.csv` | 0.351372 | volatile | Newborough_Methods_Supplement, report8 | ok |
 | seasonal_amplitude_m · strongest_unique_delta_R2 | R² | coefficient of determination | `29_headline_models.csv` | 0.0488656 | volatile | Newborough_Methods_Supplement | ok |
+| shield_ratio_canopy_off_net_model_a · Impact |  |  | `10_consolidated_report_numbers.csv` | 1.20038 | volatile | Supplementary_Material | ok |
 | site_mean_spring_n_years |  |  | `26_report_numbers.csv` | 20 | volatile | report9 | ok |
 | site_mean_spring_rho_lag1 |  |  | `26_report_numbers.csv` | -0.0257009 | volatile | report9 | ok |
 | slack_floor_baseline_depth_mean_m |  |  | `44_report_numbers.csv` | 0.415036 | volatile | report9 | ok |
@@ -1765,7 +1761,6 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | slack_floor_baseline_n |  |  | `44_report_numbers.csv` | 31 | volatile | report9 | ok |
 | slack_floor_depth_min_median_C4_m |  |  | `44_report_numbers.csv` | 1.59 | volatile | report9 | ok |
 | slack_floor_depth_min_median_C5_m |  |  | `44_report_numbers.csv` | 1.22 | volatile | report9 | ok |
-| slack_floor_depth_spring_median_C2_m |  |  | `44_report_numbers.csv` | 0.19 | volatile | Supplementary_Material | ok |
 | slack_floor_depth_spring_median_C4_m |  |  | `44_report_numbers.csv` | 0.943333 | volatile | report9 | ok |
 | slack_floor_depth_spring_median_C5_m |  |  | `44_report_numbers.csv` | 0.866667 | volatile | report9 | ok |
 | slack_floor_excess_min_median_C4_m |  |  | `44_report_numbers.csv` | 0.7 | volatile | report9 | ok |
@@ -1881,7 +1876,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | wt_mean_elev_aod_network_mean |  |  | `01_report_numbers.csv` | 7.44847 | volatile | report9 | ok |
 | β₁_recharge · C4_max |  |  | `10c_forest_zone_cluster_summary.csv` | 3.581 | volatile | Hollingham_2026_Paper2_amended, Paper1, report10, report9 | ok |
 | β₁_recharge · C4_min |  |  | `10c_forest_zone_cluster_summary.csv` | 1.661 | volatile | Newborough_Methods_Supplement, Paper1, academic_Summary, crynodeb_academaidd, report, report12, report9 | ok |
-| β₁_recharge · C5_max |  |  | `10c_forest_zone_cluster_summary.csv` | 2.565 | volatile | Paper1, report9 | ok |
+| β₁_recharge · C5_max |  |  | `10c_forest_zone_cluster_summary.csv` | 2.565 | volatile | Newborough_Methods_Supplement, Paper1, report9 | ok |
 | β₁_recharge · C5_min |  |  | `10c_forest_zone_cluster_summary.csv` | 1.743 | volatile | Paper1, report9 | ok |
 | β₁_recharge · C5_sd |  |  | `10c_forest_zone_cluster_summary.csv` | 0.337 | volatile | Newborough_Methods_Supplement, report9 | ok |
 | β₁_recharge · p_vs_Dist_from_ridge | p | significance probability | `10c_forest_zone_correlations.csv` | 0.1198 | volatile | Paper1, report9 | ok |
@@ -1911,5 +1906,5 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 
 *Was build_number_ledger.py's gate (T-82, 2026-12-08). Every committed `*report_numbers*.csv`, keyed by (Parameter, Well, Era). A key emitted with two materially different values by two files is a fault: `--check` fails on it.*
 
-**12581 row(s)** in **81 file(s)**, **10556 distinct key(s)**, **0 collision(s)**.
+**12604 row(s)** in **81 file(s)**, **10579 distinct key(s)**, **0 collision(s)**.
 

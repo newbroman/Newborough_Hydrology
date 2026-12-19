@@ -1,14 +1,14 @@
 Parameter,Well,Era,Value,Unit,Note
-c4_centroid_beta3,,,0.013240068047910268,per month,"C4 centroid β₃, Model B (Script 03's centroid construction, full record from 2010-01, D-347)"
-c4_centroid_beta3_p,,,0.3684919523473559,,"C4 centroid β₃ p-value, Model B"
-c4_centroid_beta3_model_a,,,0.018554527387312,per month,"C4 centroid β₃; Model A at 3.7 m, sensitivity (D-332)"
-c4_centroid_beta3_p_model_a,,,0.00451918951874483,,"C4 centroid β₃ p-value; Model A at 3.7 m, sensitivity (D-332)"
-c4_vif,,,1.1059559330877546,,"C4 VIF of h_disp_prev on {P,PET} — lowest of 5 clusters (no collinearity)"
-c4_corr_pet_hdisp,,,-0.0524508066055913,,"C4 corr(PET, h_disp_prev) — lowest of 5 clusters BY MAGNITUDE (signed value is the largest)"
-c4_hd_sd,,,0.4479936920372731,m,C4 SD of displacement — largest of 5 clusters (adequate leverage)
+c4_centroid_beta3,,,0.014236813419718901,per month,"C4 centroid β₃, Model B (Script 03's centroid construction, full record from 2010-01, D-347)"
+c4_centroid_beta3_p,,,0.3272378751321032,,"C4 centroid β₃ p-value, Model B"
+c4_centroid_beta3_model_a,,,0.017816495875394092,per month,"C4 centroid β₃; Model A at 3.7 m, sensitivity (D-332)"
+c4_centroid_beta3_p_model_a,,,0.005742042284975402,,"C4 centroid β₃ p-value; Model A at 3.7 m, sensitivity (D-332)"
+c4_vif,,,1.1030270776970204,,"C4 VIF of h_disp_prev on {P,PET} — lowest of 5 clusters (no collinearity)"
+c4_corr_pet_hdisp,,,-0.05325870263375612,,"C4 corr(PET, h_disp_prev) — lowest of 5 clusters BY MAGNITUDE (signed value is the largest)"
+c4_hd_sd,,,0.4473680698985182,m,C4 SD of displacement — largest of 5 clusters (adequate leverage)
 c4_closure_min_beta3,,,,per month,"β₃ minimising the C4 water-balance closure residual, Model B (α refitted at each β₃); NaN where the residual does not vary with β₃ (c4_closure_flat)"
 c4_closure_flat,,,1.0,flag,"1 = the C4 closure residual is the same at every trial β₃ under Model B, so the closure does not locate β₃"
-c4_closure_min_beta3_model_a,,,0.023000000000000003,per month,"β₃ minimising the C4 water-balance closure residual; Model A at 3.7 m, sensitivity (D-332)"
+c4_closure_min_beta3_model_a,,,0.022000000000000002,per month,"β₃ minimising the C4 water-balance closure residual; Model A at 3.7 m, sensitivity (D-332)"
 c4_perwell_n_nonsig,,,9.0,wells,"C4 per-well fits with β₃ not significant (p > 0.05, or held at the lower bound), Model B"
 c4_perwell_n_nonsig_model_a,,,6.0,wells,"C4 per-well fits with β₃ not significant (p > 0.05); Model A at 3.7 m, sensitivity (D-332)"
 c4_perwell_n_bound_binds,,,0.0,wells,"C4 per-well Model B fits with β₃ held at MODEL_B_BETA3_MIN, 98-month window"
@@ -38,37 +38,37 @@ c4_centroid_beta3_excl_model_a,,,0.026927262560007856,per month,"as c4_centroid_
 c4_centroid_halflife_excl_model_a,,,25.741464770704233,months,"as c4_centroid_halflife_excl; Model A at 3.7 m, sensitivity (D-332)"
 centroid_recession_time_months,C1 (Lake Edge),,2.774220338461181,months,"t_R = 1/β₃ at the cluster centroid (canonical Model B fit, 30_c4_identifiability_by_cluster.csv beta3)"
 centroid_recession_time_months_model_a,C1 (Lake Edge),,11.002809726273144,months,"t_R = 1/β₃ at the cluster centroid (beta3_model_a); Model A at 3.7 m, sensitivity (D-332)"
-centroid_recession_time_months,C2 (Dune),,5.634410954730016,months,"t_R = 1/β₃ at the cluster centroid (canonical Model B fit, 30_c4_identifiability_by_cluster.csv beta3)"
-centroid_recession_time_months_model_a,C2 (Dune),,15.343998764541759,months,"t_R = 1/β₃ at the cluster centroid (beta3_model_a); Model A at 3.7 m, sensitivity (D-332)"
+centroid_recession_time_months,C2 (Dune),,5.625897575712768,months,"t_R = 1/β₃ at the cluster centroid (canonical Model B fit, 30_c4_identifiability_by_cluster.csv beta3)"
+centroid_recession_time_months_model_a,C2 (Dune),,15.43224423832713,months,"t_R = 1/β₃ at the cluster centroid (beta3_model_a); Model A at 3.7 m, sensitivity (D-332)"
 centroid_recession_time_months,"C3o (Western Dune, open)",,11.602670954660237,months,"t_R = 1/β₃ at the cluster centroid (canonical Model B fit, 30_c4_identifiability_by_cluster.csv beta3)"
 centroid_recession_time_months_model_a,"C3o (Western Dune, open)",,19.285903666351253,months,"t_R = 1/β₃ at the cluster centroid (beta3_model_a); Model A at 3.7 m, sensitivity (D-332)"
-centroid_recession_time_months,C4 (Main Forest),,75.5283127232744,months,"t_R = 1/β₃ at the cluster centroid (canonical Model B fit, 30_c4_identifiability_by_cluster.csv beta3)"
-centroid_recession_time_months_model_a,C4 (Main Forest),,53.89520191626235,months,"t_R = 1/β₃ at the cluster centroid (beta3_model_a); Model A at 3.7 m, sensitivity (D-332)"
+centroid_recession_time_months,C4 (Main Forest),,70.24043727474407,months,"t_R = 1/β₃ at the cluster centroid (canonical Model B fit, 30_c4_identifiability_by_cluster.csv beta3)"
+centroid_recession_time_months_model_a,C4 (Main Forest),,56.12775974545446,months,"t_R = 1/β₃ at the cluster centroid (beta3_model_a); Model A at 3.7 m, sensitivity (D-332)"
 centroid_recession_time_months,"C3f (Western Dune, forest)",,12.37485432326891,months,"t_R = 1/β₃ at the cluster centroid (canonical Model B fit, 30_c4_identifiability_by_cluster.csv beta3)"
 centroid_recession_time_months_model_a,"C3f (Western Dune, forest)",,19.82486946185808,months,"t_R = 1/β₃ at the cluster centroid (beta3_model_a); Model A at 3.7 m, sensitivity (D-332)"
 perwell_vif_median_window,C1 (Lake Edge),98-month window,2.206233396351218,,"median over the cluster's per-well fits of the VIF of h_disp_prev on {P,PET} (30_c4_perwell_beta3.csv VIF), n = 7 wells; not the centroid VIF"
-perwell_vif_median_window,C2 (Dune),98-month window,1.682795788175787,,"median over the cluster's per-well fits of the VIF of h_disp_prev on {P,PET} (30_c4_perwell_beta3.csv VIF), n = 26 wells; not the centroid VIF"
+perwell_vif_median_window,C2 (Dune),98-month window,1.6866453461987694,,"median over the cluster's per-well fits of the VIF of h_disp_prev on {P,PET} (30_c4_perwell_beta3.csv VIF), n = 26 wells; not the centroid VIF"
 perwell_vif_median_window,"C3o (Western Dune, open)",98-month window,1.432274465356656,,"median over the cluster's per-well fits of the VIF of h_disp_prev on {P,PET} (30_c4_perwell_beta3.csv VIF), n = 17 wells; not the centroid VIF"
 perwell_vif_median_window,C4 (Main Forest),98-month window,1.2117746575229043,,"median over the cluster's per-well fits of the VIF of h_disp_prev on {P,PET} (30_c4_perwell_beta3.csv VIF), n = 9 wells; not the centroid VIF"
 perwell_vif_median_window,"C3f (Western Dune, forest)",98-month window,1.3237398632002626,,"median over the cluster's per-well fits of the VIF of h_disp_prev on {P,PET} (30_c4_perwell_beta3.csv VIF), n = 7 wells; not the centroid VIF"
 c4_centroid_recession_time_excl,,,45.128027925860465,months,"C4 t_R = 1/β₃ excluding MSL5_EXCLUDED_WELLS — sensitivity, not the headline"
 c4_centroid_recession_time_excl_model_a,,,37.13708356991295,months,"as c4_centroid_recession_time_excl; Model A at 3.7 m, sensitivity (D-332)"
-c4_beta3_diff_C1,,,0.3472215672938179,per month,"C1 centroid beta_3 minus the C4 (Main Forest) centroid's, Model B, full record from 2010-01 (D-347)"
-c4_beta3_diff_C1_se,,,0.03141738300186575,per month,"SE of c4_beta3_diff_C1: sqrt(se^2 + se^2), the fits treated as independent (conservative)"
-c4_beta3_diff_C1_z,,,11.05189338250095,,z of c4_beta3_diff_C1
-c4_beta3_diff_C1_p,,,1.073197786033926e-28,,one-sided p that C1 drains faster than C4 (normal approximation)
-c4_beta3_diff_C2,,,0.16424077387763525,per month,"C2 centroid beta_3 minus the C4 (Main Forest) centroid's, Model B, full record from 2010-01 (D-347)"
-c4_beta3_diff_C2_se,,,0.02545978013104497,per month,"SE of c4_beta3_diff_C2: sqrt(se^2 + se^2), the fits treated as independent (conservative)"
-c4_beta3_diff_C2_z,,,6.450989483501645,,z of c4_beta3_diff_C2
-c4_beta3_diff_C2_p,,,5.556110597834803e-11,,one-sided p that C2 drains faster than C4 (normal approximation)
-c4_beta3_diff_C3o,,,0.07294698352906719,per month,"C3o centroid beta_3 minus the C4 (Main Forest) centroid's, Model B, full record from 2010-01 (D-347)"
-c4_beta3_diff_C3o_se,,,0.021641145990480417,per month,"SE of c4_beta3_diff_C3o: sqrt(se^2 + se^2), the fits treated as independent (conservative)"
-c4_beta3_diff_C3o_z,,,3.370754190242761,,z of c4_beta3_diff_C3o
-c4_beta3_diff_C3o_p,,,0.000374813565516449,,one-sided p that C3o drains faster than C4 (normal approximation)
-c4_beta3_diff_C3f,,,0.06756896403254517,per month,"C3f centroid beta_3 minus the C4 (Main Forest) centroid's, Model B, full record from 2010-01 (D-347)"
-c4_beta3_diff_C3f_se,,,0.023579762210512167,per month,"SE of c4_beta3_diff_C3f: sqrt(se^2 + se^2), the fits treated as independent (conservative)"
-c4_beta3_diff_C3f_z,,,2.865549000423,,z of c4_beta3_diff_C3f
-c4_beta3_diff_C3f_p,,,0.0020814342104928597,,one-sided p that C3f drains faster than C4 (normal approximation)
-c4_beta3_upper95,,,0.042027709354824076,per month,"C4 centroid beta_3 + 1.96 SE, Model B: the upper bound the record sets on the Main Forest's drainage"
-c4_efold_lower95_months,,,23.290247989587193,months,-1/ln(1 - c4_beta3_upper95): the shortest e-folding time the record allows the Main Forest
+c4_beta3_diff_C1,,,0.3462248219220093,per month,"C1 centroid beta_3 minus the C4 (Main Forest) centroid's, Model B, full record from 2010-01 (D-347)"
+c4_beta3_diff_C1_se,,,0.031327562098199625,per month,"SE of c4_beta3_diff_C1: sqrt(se^2 + se^2), the fits treated as independent (conservative)"
+c4_beta3_diff_C1_z,,,11.051763965441365,,z of c4_beta3_diff_C1
+c4_beta3_diff_C1_p,,,1.0747462610193115e-28,,one-sided p that C1 drains faster than C4 (normal approximation)
+c4_beta3_diff_C2,,,0.16351260105896645,per month,"C2 centroid beta_3 minus the C4 (Main Forest) centroid's, Model B, full record from 2010-01 (D-347)"
+c4_beta3_diff_C2_se,,,0.025309706569001313,per month,"SE of c4_beta3_diff_C2: sqrt(se^2 + se^2), the fits treated as independent (conservative)"
+c4_beta3_diff_C2_z,,,6.460470041925833,,z of c4_beta3_diff_C2
+c4_beta3_diff_C2_p,,,5.218912813676865e-11,,one-sided p that C2 drains faster than C4 (normal approximation)
+c4_beta3_diff_C3o,,,0.07195023815725855,per month,"C3o centroid beta_3 minus the C4 (Main Forest) centroid's, Model B, full record from 2010-01 (D-347)"
+c4_beta3_diff_C3o_se,,,0.02151054141838176,per month,"SE of c4_beta3_diff_C3o: sqrt(se^2 + se^2), the fits treated as independent (conservative)"
+c4_beta3_diff_C3o_z,,,3.3448827139131754,,z of c4_beta3_diff_C3o
+c4_beta3_diff_C3o_p,,,0.0004115868626101538,,one-sided p that C3o drains faster than C4 (normal approximation)
+c4_beta3_diff_C3f,,,0.06657221866073654,per month,"C3f centroid beta_3 minus the C4 (Main Forest) centroid's, Model B, full record from 2010-01 (D-347)"
+c4_beta3_diff_C3f_se,,,0.023459952647755456,per month,"SE of c4_beta3_diff_C3f: sqrt(se^2 + se^2), the fits treated as independent (conservative)"
+c4_beta3_diff_C3f_z,,,2.8376962076735426,,z of c4_beta3_diff_C3f
+c4_beta3_diff_C3f_p,,,0.002272020442685351,,one-sided p that C3f drains faster than C4 (normal approximation)
+c4_beta3_upper95,,,0.04264592768385746,per month,"C4 centroid beta_3 + 1.96 SE, Model B: the upper bound the record sets on the Main Forest's drainage"
+c4_efold_lower95_months,,,22.945266087398366,months,-1/ln(1 - c4_beta3_upper95): the shortest e-folding time the record allows the Main Forest
 c4_beta3_n_faster_sig,,,4.0,clusters,clusters whose centroid beta_3 exceeds C4's at one-sided p < 0.05 (c4_beta3_diff_*_p)

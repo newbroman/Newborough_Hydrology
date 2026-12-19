@@ -1,97 +1,97 @@
 Parameter,Well,Era,Value,Unit,Note
-synth_FE1_R2_cal,,,0.9978373633624881,m,
-synth_FE1_RMSE_mm,,,18.16889836779735,mm,
+synth_FE1_R2_cal,,,0.9982251769433383,m,
+synth_FE1_RMSE_mm,,,16.459413220085853,mm,
 synth_FE1_hindcast_months,,,47.0,m,
 synth_FE1_pre_scraping_months,,,44.0,m,
-synth_FE1_postfell_divergence_mm,,,9.873871381511348,mm,
-synth_FE1_postfell_divergence_p,,,0.11850090460215923,m,
-synth_FE2_R2_cal,,,0.9943780185237052,m,
-synth_FE2_RMSE_mm,,,24.63422626136565,mm,
+synth_FE1_postfell_divergence_mm,,,1.4064063577229762,mm,
+synth_FE1_postfell_divergence_p,,,0.8408843966788975,m,
+synth_FE2_R2_cal,,,0.9954536962572217,m,
+synth_FE2_RMSE_mm,,,22.152535686515847,mm,
 synth_FE2_hindcast_months,,,47.0,m,
 synth_FE2_pre_scraping_months,,,44.0,m,
-synth_FE2_postfell_divergence_mm,,,28.75283606738303,mm,
-synth_FE2_postfell_divergence_p,,,0.0005693227372796095,m,
-synth_fe_r2_cal_min,,,0.9943780185237052,,"minimum calibration R2 of the donor regressions over the synthetic-extension FE wells (FE1, FE2); the floor quoted as 'R2 above' in the text"
+synth_FE2_postfell_divergence_mm,,,17.40919983718752,mm,
+synth_FE2_postfell_divergence_p,,,0.05056219714353194,m,
+synth_fe_r2_cal_min,,,0.9954536962572217,,"minimum calibration R2 of the donor regressions over the synthetic-extension FE wells (FE1, FE2); the floor quoted as 'R2 above' in the text"
 synth_pre_felling_months,FE1,,29.0,months,"observed monthly readings before CLEARFELL_DATE, 2015-07 to 2017-11"
 synth_pre_felling_months,FE2,,29.0,months,"observed monthly readings before CLEARFELL_DATE, 2015-07 to 2017-11"
-ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_step,,,0.07800840150917744,m,
-ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_p,,,0.0013657317399145322,m,
-ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_se_hac,,,0.04792028489133343,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_p_hac,,,0.10355065100921843,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_ci_lo_hac,,,-0.015915356877836087,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_ci_hi_hac,,,0.17193215989619098,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_A_WMC3+FE1+FE2_Forest_R2,,,0.27840255531727265,m,
+ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_step,,,0.08260756301942979,m,
+ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_p,,,0.0007316646643669883,m,
+ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_se_hac,,,0.04754883599013831,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_p_hac,,,0.08233063173854806,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_ci_lo_hac,,,-0.010588155521241302,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_ci_hi_hac,,,0.1758032815601009,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_A_WMC3+FE1+FE2_Forest_R2,,,0.28229795451940276,m,
 ANCOVA_A_WMC3+FE1+FE2_Forest_N,,,162.0,m,
-ANCOVA_A_WMC3+FE1+FE2_Forest_net_clearfell,,,0.13651965697533155,m,Forest/Combined step minus Climate background
-ANCOVA_A_WMC3+FE1+FE2_Climate_clearfell_step,,,-0.058511255466154106,m,
-ANCOVA_A_WMC3+FE1+FE2_Climate_clearfell_p,,,0.07649939391729185,m,
-ANCOVA_A_WMC3+FE1+FE2_Climate_clearfell_se_hac,,,0.04485612283914567,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_A_WMC3+FE1+FE2_Climate_clearfell_p_hac,,,0.19209017879066814,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_A_WMC3+FE1+FE2_Climate_clearfell_ci_lo_hac,,,-0.1464292562308796,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_A_WMC3+FE1+FE2_Climate_clearfell_ci_hi_hac,,,0.029406745298571395,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_A_WMC3+FE1+FE2_Climate_R2,,,0.1033689845863569,m,
+ANCOVA_A_WMC3+FE1+FE2_Forest_net_clearfell,,,0.13761940735486528,m,Forest/Combined step minus Climate background
+ANCOVA_A_WMC3+FE1+FE2_Climate_clearfell_step,,,-0.055011844335435496,m,
+ANCOVA_A_WMC3+FE1+FE2_Climate_clearfell_p,,,0.09078107835319284,m,
+ANCOVA_A_WMC3+FE1+FE2_Climate_clearfell_se_hac,,,0.04429966895472461,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_A_WMC3+FE1+FE2_Climate_clearfell_p_hac,,,0.21430606888353376,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_A_WMC3+FE1+FE2_Climate_clearfell_ci_lo_hac,,,-0.14183919548669574,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_A_WMC3+FE1+FE2_Climate_clearfell_ci_hi_hac,,,0.03181550681582474,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_A_WMC3+FE1+FE2_Climate_R2,,,0.10058169273346873,m,
 ANCOVA_A_WMC3+FE1+FE2_Climate_N,,,140.0,m,
 ANCOVA_A_WMC3+FE1+FE2_Climate_net_clearfell,,,0.0,m,Forest/Combined step minus Climate background
-ANCOVA_A_WMC3+FE1+FE2_Combined_clearfell_step,,,0.031600866434749346,m,
-ANCOVA_A_WMC3+FE1+FE2_Combined_clearfell_p,,,0.022850713020598663,m,
-ANCOVA_A_WMC3+FE1+FE2_Combined_clearfell_se_hac,,,0.015796162384053354,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_A_WMC3+FE1+FE2_Combined_clearfell_p_hac,,,0.045441904971218826,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_A_WMC3+FE1+FE2_Combined_clearfell_ci_lo_hac,,,0.0006403881620047729,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_A_WMC3+FE1+FE2_Combined_clearfell_ci_hi_hac,,,0.06256134470749392,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_A_WMC3+FE1+FE2_Combined_R2,,,0.2028004445107784,m,
+ANCOVA_A_WMC3+FE1+FE2_Combined_clearfell_step,,,0.03575311940621762,m,
+ANCOVA_A_WMC3+FE1+FE2_Combined_clearfell_p,,,0.00724736280348605,m,
+ANCOVA_A_WMC3+FE1+FE2_Combined_clearfell_se_hac,,,0.01463903765698567,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_A_WMC3+FE1+FE2_Combined_clearfell_p_hac,,,0.014593467370424145,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_A_WMC3+FE1+FE2_Combined_clearfell_ci_lo_hac,,,0.007060605598525709,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_A_WMC3+FE1+FE2_Combined_clearfell_ci_hi_hac,,,0.06444563321390953,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_A_WMC3+FE1+FE2_Combined_R2,,,0.22167389377964475,m,
 ANCOVA_A_WMC3+FE1+FE2_Combined_N,,,138.0,m,
-ANCOVA_A_WMC3+FE1+FE2_Combined_net_clearfell,,,0.09011212190090345,m,Forest/Combined step minus Climate background
-ANCOVA_B_WMC3+FE2_Forest_clearfell_step,,,0.0941365338915583,m,
-ANCOVA_B_WMC3+FE2_Forest_clearfell_p,,,0.002450082948154835,m,
-ANCOVA_B_WMC3+FE2_Forest_clearfell_se_hac,,,0.06008768333839762,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_B_WMC3+FE2_Forest_clearfell_p_hac,,,0.1171958824881131,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_B_WMC3+FE2_Forest_clearfell_ci_lo_hac,,,-0.023635325451701036,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_B_WMC3+FE2_Forest_clearfell_ci_hi_hac,,,0.21190839323481764,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_B_WMC3+FE2_Forest_R2,,,0.3022560025869324,m,
+ANCOVA_A_WMC3+FE1+FE2_Combined_net_clearfell,,,0.09076496374165312,m,Forest/Combined step minus Climate background
+ANCOVA_B_WMC3+FE2_Forest_clearfell_step,,,0.1000549547779794,m,
+ANCOVA_B_WMC3+FE2_Forest_clearfell_p,,,0.0012366768418033854,m,
+ANCOVA_B_WMC3+FE2_Forest_clearfell_se_hac,,,0.059521725745954615,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_B_WMC3+FE2_Forest_clearfell_p_hac,,,0.0927663939606483,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_B_WMC3+FE2_Forest_clearfell_ci_lo_hac,,,-0.016607627684091644,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_B_WMC3+FE2_Forest_clearfell_ci_hi_hac,,,0.21671753724005044,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_B_WMC3+FE2_Forest_R2,,,0.30494486242285845,m,
 ANCOVA_B_WMC3+FE2_Forest_N,,,162.0,m,
-ANCOVA_B_WMC3+FE2_Forest_net_clearfell,,,0.13154446731551495,m,Forest/Combined step minus Climate background
-ANCOVA_B_WMC3+FE2_Climate_clearfell_step,,,-0.03740793342395665,m,
-ANCOVA_B_WMC3+FE2_Climate_clearfell_p,,,0.2027699265720709,m,
-ANCOVA_B_WMC3+FE2_Climate_clearfell_se_hac,,,0.04396747506166049,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_B_WMC3+FE2_Climate_clearfell_p_hac,,,0.3948753358266254,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_B_WMC3+FE2_Climate_clearfell_ci_lo_hac,,,-0.12358418454481121,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_B_WMC3+FE2_Climate_clearfell_ci_hi_hac,,,0.048768317696897906,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_B_WMC3+FE2_Climate_R2,,,0.17517328971664115,m,
+ANCOVA_B_WMC3+FE2_Forest_net_clearfell,,,0.13332732264950925,m,Forest/Combined step minus Climate background
+ANCOVA_B_WMC3+FE2_Climate_clearfell_step,,,-0.03327236787152986,m,
+ANCOVA_B_WMC3+FE2_Climate_clearfell_p,,,0.2479897914851548,m,
+ANCOVA_B_WMC3+FE2_Climate_clearfell_se_hac,,,0.04323206316753055,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_B_WMC3+FE2_Climate_clearfell_p_hac,,,0.44152386337669614,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_B_WMC3+FE2_Climate_clearfell_ci_lo_hac,,,-0.11800721167988974,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_B_WMC3+FE2_Climate_clearfell_ci_hi_hac,,,0.051462475936830024,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_B_WMC3+FE2_Climate_R2,,,0.1697300459649952,m,
 ANCOVA_B_WMC3+FE2_Climate_N,,,140.0,m,
 ANCOVA_B_WMC3+FE2_Climate_net_clearfell,,,0.0,m,Forest/Combined step minus Climate background
-ANCOVA_B_WMC3+FE2_Combined_clearfell_step,,,0.04906993034735461,m,
-ANCOVA_B_WMC3+FE2_Combined_clearfell_p,,,0.0016120336460646594,m,
-ANCOVA_B_WMC3+FE2_Combined_clearfell_se_hac,,,0.025007446122689257,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_B_WMC3+FE2_Combined_clearfell_p_hac,,,0.049737716783645546,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_B_WMC3+FE2_Combined_clearfell_ci_lo_hac,,,5.533594688366533e-05,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_B_WMC3+FE2_Combined_clearfell_ci_hi_hac,,,0.09808452474782556,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_B_WMC3+FE2_Combined_R2,,,0.3494052513193673,m,
+ANCOVA_B_WMC3+FE2_Combined_clearfell_step,,,0.05383220058303207,m,
+ANCOVA_B_WMC3+FE2_Combined_clearfell_p,,,0.00027814576426013753,m,
+ANCOVA_B_WMC3+FE2_Combined_clearfell_se_hac,,,0.02360516812387225,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_B_WMC3+FE2_Combined_clearfell_p_hac,,,0.02257650819013873,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_B_WMC3+FE2_Combined_clearfell_ci_lo_hac,,,0.007566071060242464,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_B_WMC3+FE2_Combined_clearfell_ci_hi_hac,,,0.10009833010582167,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_B_WMC3+FE2_Combined_R2,,,0.3673433715715583,m,
 ANCOVA_B_WMC3+FE2_Combined_N,,,138.0,m,
-ANCOVA_B_WMC3+FE2_Combined_net_clearfell,,,0.08647786377131125,m,Forest/Combined step minus Climate background
-ANCOVA_C_WMC3_only_Forest_clearfell_step,,,0.10823026378394887,m,
-ANCOVA_C_WMC3_only_Forest_clearfell_p,,,0.003423016629000233,m,
-ANCOVA_C_WMC3_only_Forest_clearfell_se_hac,,,0.06571452852380504,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_C_WMC3_only_Forest_clearfell_p_hac,,,0.09956294002861903,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_C_WMC3_only_Forest_clearfell_ci_lo_hac,,,-0.020570212122708986,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_C_WMC3_only_Forest_clearfell_ci_hi_hac,,,0.23703073969060673,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_C_WMC3_only_Forest_R2,,,0.23151932242398543,m,
+ANCOVA_B_WMC3+FE2_Combined_net_clearfell,,,0.08710456845456194,m,Forest/Combined step minus Climate background
+ANCOVA_C_WMC3_only_Forest_clearfell_step,,,0.11705318397613004,m,
+ANCOVA_C_WMC3_only_Forest_clearfell_p,,,0.0011011639670531217,m,
+ANCOVA_C_WMC3_only_Forest_clearfell_se_hac,,,0.06440891531687952,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_C_WMC3_only_Forest_clearfell_p_hac,,,0.06916438970975132,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_C_WMC3_only_Forest_clearfell_ci_lo_hac,,,-0.009188290044953806,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_C_WMC3_only_Forest_clearfell_ci_hi_hac,,,0.2432946579972139,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_C_WMC3_only_Forest_R2,,,0.23860660418658897,m,
 ANCOVA_C_WMC3_only_Forest_N,,,162.0,m,
-ANCOVA_C_WMC3_only_Forest_net_clearfell,,,0.12753223895608323,m,Forest/Combined step minus Climate background
-ANCOVA_C_WMC3_only_Climate_clearfell_step,,,-0.019301975172134354,m,
-ANCOVA_C_WMC3_only_Climate_clearfell_p,,,0.4626042509000125,m,
-ANCOVA_C_WMC3_only_Climate_clearfell_se_hac,,,0.03940993624051905,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_C_WMC3_only_Climate_clearfell_p_hac,,,0.6242935963578358,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_C_WMC3_only_Climate_clearfell_ci_lo_hac,,,-0.09654545020355168,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_C_WMC3_only_Climate_clearfell_ci_hi_hac,,,0.05794149985928298,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_C_WMC3_only_Climate_R2,,,0.1887599012571306,m,
+ANCOVA_C_WMC3_only_Forest_net_clearfell,,,0.13150199647967528,m,Forest/Combined step minus Climate background
+ANCOVA_C_WMC3_only_Climate_clearfell_step,,,-0.014448812503545235,m,
+ANCOVA_C_WMC3_only_Climate_clearfell_p,,,0.5662763593674706,m,
+ANCOVA_C_WMC3_only_Climate_clearfell_se_hac,,,0.038555811816986814,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_C_WMC3_only_Climate_clearfell_p_hac,,,0.7078459780286069,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_C_WMC3_only_Climate_clearfell_ci_lo_hac,,,-0.0900182036648394,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_C_WMC3_only_Climate_clearfell_ci_hi_hac,,,0.06112057865774892,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_C_WMC3_only_Climate_R2,,,0.17713463783257444,m,
 ANCOVA_C_WMC3_only_Climate_N,,,140.0,m,
 ANCOVA_C_WMC3_only_Climate_net_clearfell,,,0.0,m,Forest/Combined step minus Climate background
-ANCOVA_C_WMC3_only_Combined_clearfell_step,,,0.0656004116094338,m,
-ANCOVA_C_WMC3_only_Combined_clearfell_p,,,0.0006887415927796343,m,
-ANCOVA_C_WMC3_only_Combined_clearfell_se_hac,,,0.027164939717535214,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_C_WMC3_only_Combined_clearfell_p_hac,,,0.015739850489295437,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_C_WMC3_only_Combined_clearfell_ci_lo_hac,,,0.012357129763064786,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_C_WMC3_only_Combined_clearfell_ci_hi_hac,,,0.11884369345580283,m,"Newey-West (Bartlett), 12 lags (D-240)"
-ANCOVA_C_WMC3_only_Combined_R2,,,0.25922614052192827,m,
+ANCOVA_C_WMC3_only_Combined_clearfell_step,,,0.07097243887777323,m,
+ANCOVA_C_WMC3_only_Combined_clearfell_p,,,3.999854371910458e-05,m,
+ANCOVA_C_WMC3_only_Combined_clearfell_se_hac,,,0.025064337282907998,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_C_WMC3_only_Combined_clearfell_p_hac,,,0.004631423779259695,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_C_WMC3_only_Combined_clearfell_ci_lo_hac,,,0.021846337803273552,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_C_WMC3_only_Combined_clearfell_ci_hi_hac,,,0.1200985399522729,m,"Newey-West (Bartlett), 12 lags (D-240)"
+ANCOVA_C_WMC3_only_Combined_R2,,,0.2889771922996963,m,
 ANCOVA_C_WMC3_only_Combined_N,,,138.0,m,
-ANCOVA_C_WMC3_only_Combined_net_clearfell,,,0.08490238678156817,m,Forest/Combined step minus Climate background
+ANCOVA_C_WMC3_only_Combined_net_clearfell,,,0.08542125138131847,m,Forest/Combined step minus Climate background

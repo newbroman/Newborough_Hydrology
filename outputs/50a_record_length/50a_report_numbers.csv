@@ -1,25 +1,25 @@
 Parameter,Well,Era,Value,Unit,Note
-reclen_nse_fwd_A_median_L24_all,,,-0.12095272223658149,,"median free-run NSE, Model A, fitted on 24 months before 2018-01-01; n = 62 wells (all)"
-reclen_nse_fwd_A_median_L36_all,,,0.2847257323111574,,"median free-run NSE, Model A, fitted on 36 months before 2018-01-01; n = 65 wells (all)"
+reclen_nse_fwd_A_median_L24_all,,,-0.1085526807949494,,"median free-run NSE, Model A, fitted on 24 months before 2018-01-01; n = 62 wells (all)"
+reclen_nse_fwd_A_median_L36_all,,,0.3011495239859301,,"median free-run NSE, Model A, fitted on 36 months before 2018-01-01; n = 65 wells (all)"
 reclen_nse_fwd_A_median_L48_all,,,0.12013504028209632,,"median free-run NSE, Model A, fitted on 48 months before 2018-01-01; n = 61 wells (all)"
 reclen_nse_fwd_A_median_L60_all,,,0.31906220356106196,,"median free-run NSE, Model A, fitted on 60 months before 2018-01-01; n = 61 wells (all)"
 reclen_nse_fwd_A_median_L80_all,,,0.511849085143455,,"median free-run NSE, Model A, fitted on 80 months before 2018-01-01; n = 60 wells (all)"
-reclen_nse_fwd_A_median_Lfull_all,,,0.5982419687737515,,"median free-run NSE, Model A, fitted on full months before 2018-01-01; n = 66 wells (all)"
+reclen_nse_fwd_A_median_Lfull_all,,,0.601084478969583,,"median free-run NSE, Model A, fitted on full months before 2018-01-01; n = 66 wells (all)"
 reclen_nse_fwd_B_median_L24_all,,,0.7066949401710525,,"median free-run NSE, Model B, fitted on 24 months before 2018-01-01; n = 62 wells (all)"
 reclen_nse_fwd_B_median_L36_all,,,0.7160710436022426,,"median free-run NSE, Model B, fitted on 36 months before 2018-01-01; n = 65 wells (all)"
-reclen_nse_fwd_B_median_L48_all,,,0.7648952288664637,,"median free-run NSE, Model B, fitted on 48 months before 2018-01-01; n = 61 wells (all)"
+reclen_nse_fwd_B_median_L48_all,,,0.7657487107136628,,"median free-run NSE, Model B, fitted on 48 months before 2018-01-01; n = 61 wells (all)"
 reclen_nse_fwd_B_median_L60_all,,,0.7795597124153215,,"median free-run NSE, Model B, fitted on 60 months before 2018-01-01; n = 61 wells (all)"
-reclen_nse_fwd_B_median_L80_all,,,0.7538142996833868,,"median free-run NSE, Model B, fitted on 80 months before 2018-01-01; n = 60 wells (all)"
-reclen_nse_fwd_B_median_Lfull_all,,,0.7626495468991876,,"median free-run NSE, Model B, fitted on full months before 2018-01-01; n = 66 wells (all)"
+reclen_nse_fwd_B_median_L80_all,,,0.7563716928998189,,"median free-run NSE, Model B, fitted on 80 months before 2018-01-01; n = 60 wells (all)"
+reclen_nse_fwd_B_median_Lfull_all,,,0.7656175175093123,,"median free-run NSE, Model B, fitted on full months before 2018-01-01; n = 66 wells (all)"
 reclen_nse_fwd_M_median_L24_all,,,-1.00371103366223,,"median free-run NSE, Model M, fitted on 24 months before 2018-01-01; n = 62 wells (all)"
 reclen_nse_fwd_M_median_L36_all,,,-0.07084688464973743,,"median free-run NSE, Model M, fitted on 36 months before 2018-01-01; n = 65 wells (all)"
 reclen_nse_fwd_M_median_L48_all,,,-0.6959468646763369,,"median free-run NSE, Model M, fitted on 48 months before 2018-01-01; n = 61 wells (all)"
 reclen_nse_fwd_M_median_L60_all,,,-0.14224591469735848,,"median free-run NSE, Model M, fitted on 60 months before 2018-01-01; n = 61 wells (all)"
-reclen_nse_fwd_M_median_L80_all,,,0.3719236888323077,,"median free-run NSE, Model M, fitted on 80 months before 2018-01-01; n = 60 wells (all)"
+reclen_nse_fwd_M_median_L80_all,,,0.37426097985692747,,"median free-run NSE, Model M, fitted on 80 months before 2018-01-01; n = 60 wells (all)"
 reclen_nse_fwd_M_median_Lfull_all,,,0.44868021676985037,,"median free-run NSE, Model M, fitted on full months before 2018-01-01; n = 66 wells (all)"
 reclen_nse_fwd_T_median_L24_all,,,-6.126024166382359,,"median free-run NSE, the TLM, fitted on 24 months before 2018-01-01; n = 62 wells (all)"
 reclen_nse_fwd_T_median_L36_all,,,-2.732517595735438,,"median free-run NSE, the TLM, fitted on 36 months before 2018-01-01; n = 65 wells (all)"
-reclen_nse_fwd_T_median_L48_all,,,-4.78924037162686,,"median free-run NSE, the TLM, fitted on 48 months before 2018-01-01; n = 61 wells (all)"
+reclen_nse_fwd_T_median_L48_all,,,-4.813277089833915,,"median free-run NSE, the TLM, fitted on 48 months before 2018-01-01; n = 61 wells (all)"
 reclen_nse_fwd_T_median_L60_all,,,-4.860629874217811,,"median free-run NSE, the TLM, fitted on 60 months before 2018-01-01; n = 61 wells (all)"
 reclen_nse_fwd_T_median_L80_all,,,-0.5898308065002881,,"median free-run NSE, the TLM, fitted on 80 months before 2018-01-01; n = 60 wells (all)"
 reclen_nse_fwd_T_median_Lfull_all,,,-0.6867013964767462,,"median free-run NSE, the TLM, fitted on full months before 2018-01-01; n = 66 wells (all)"
@@ -48,41 +48,41 @@ reclen_nse_fwd_T_median_L60_C1,,,-0.4057107154506636,,"median free-run NSE, the 
 reclen_nse_fwd_T_median_L80_C1,,,0.42336558745243247,,"median free-run NSE, the TLM, fitted on 80 months before 2018-01-01; n = 5 wells (C1)"
 reclen_nse_fwd_T_median_Lfull_C1,,,0.03619326869074374,,"median free-run NSE, the TLM, fitted on full months before 2018-01-01; n = 6 wells (C1)"
 reclen_nse_fwd_A_median_L24_C2,,,0.2894994840274844,,"median free-run NSE, Model A, fitted on 24 months before 2018-01-01; n = 17 wells (C2)"
-reclen_nse_fwd_A_median_L36_C2,,,0.2847257323111574,,"median free-run NSE, Model A, fitted on 36 months before 2018-01-01; n = 19 wells (C2)"
+reclen_nse_fwd_A_median_L36_C2,,,0.3011495239859301,,"median free-run NSE, Model A, fitted on 36 months before 2018-01-01; n = 19 wells (C2)"
 reclen_nse_fwd_A_median_L48_C2,,,-0.06325159319285123,,"median free-run NSE, Model A, fitted on 48 months before 2018-01-01; n = 19 wells (C2)"
 reclen_nse_fwd_A_median_L60_C2,,,0.32315423568166746,,"median free-run NSE, Model A, fitted on 60 months before 2018-01-01; n = 19 wells (C2)"
-reclen_nse_fwd_A_median_L80_C2,,,0.47487800461771656,,"median free-run NSE, Model A, fitted on 80 months before 2018-01-01; n = 19 wells (C2)"
+reclen_nse_fwd_A_median_L80_C2,,,0.47640483349831364,,"median free-run NSE, Model A, fitted on 80 months before 2018-01-01; n = 19 wells (C2)"
 reclen_nse_fwd_A_median_Lfull_C2,,,0.5768160451443662,,"median free-run NSE, Model A, fitted on full months before 2018-01-01; n = 19 wells (C2)"
-reclen_nse_fwd_B_median_L24_C2,,,0.7983140280317279,,"median free-run NSE, Model B, fitted on 24 months before 2018-01-01; n = 17 wells (C2)"
-reclen_nse_fwd_B_median_L36_C2,,,0.7447104609169377,,"median free-run NSE, Model B, fitted on 36 months before 2018-01-01; n = 19 wells (C2)"
-reclen_nse_fwd_B_median_L48_C2,,,0.7771846959901246,,"median free-run NSE, Model B, fitted on 48 months before 2018-01-01; n = 19 wells (C2)"
-reclen_nse_fwd_B_median_L60_C2,,,0.813621279061608,,"median free-run NSE, Model B, fitted on 60 months before 2018-01-01; n = 19 wells (C2)"
+reclen_nse_fwd_B_median_L24_C2,,,0.7994278247958346,,"median free-run NSE, Model B, fitted on 24 months before 2018-01-01; n = 17 wells (C2)"
+reclen_nse_fwd_B_median_L36_C2,,,0.7463244868349255,,"median free-run NSE, Model B, fitted on 36 months before 2018-01-01; n = 19 wells (C2)"
+reclen_nse_fwd_B_median_L48_C2,,,0.7734719146192979,,"median free-run NSE, Model B, fitted on 48 months before 2018-01-01; n = 19 wells (C2)"
+reclen_nse_fwd_B_median_L60_C2,,,0.813533082160264,,"median free-run NSE, Model B, fitted on 60 months before 2018-01-01; n = 19 wells (C2)"
 reclen_nse_fwd_B_median_L80_C2,,,0.7852477453828726,,"median free-run NSE, Model B, fitted on 80 months before 2018-01-01; n = 19 wells (C2)"
-reclen_nse_fwd_B_median_Lfull_C2,,,0.7902695706158455,,"median free-run NSE, Model B, fitted on full months before 2018-01-01; n = 19 wells (C2)"
+reclen_nse_fwd_B_median_Lfull_C2,,,0.792011565833431,,"median free-run NSE, Model B, fitted on full months before 2018-01-01; n = 19 wells (C2)"
 reclen_nse_fwd_M_median_L24_C2,,,-0.010672188835910923,,"median free-run NSE, Model M, fitted on 24 months before 2018-01-01; n = 17 wells (C2)"
 reclen_nse_fwd_M_median_L36_C2,,,0.03758171531426646,,"median free-run NSE, Model M, fitted on 36 months before 2018-01-01; n = 19 wells (C2)"
 reclen_nse_fwd_M_median_L48_C2,,,-0.670498644405292,,"median free-run NSE, Model M, fitted on 48 months before 2018-01-01; n = 19 wells (C2)"
 reclen_nse_fwd_M_median_L60_C2,,,-0.07119071519406539,,"median free-run NSE, Model M, fitted on 60 months before 2018-01-01; n = 19 wells (C2)"
 reclen_nse_fwd_M_median_L80_C2,,,0.3703943490045354,,"median free-run NSE, Model M, fitted on 80 months before 2018-01-01; n = 19 wells (C2)"
-reclen_nse_fwd_M_median_Lfull_C2,,,0.491293364419205,,"median free-run NSE, Model M, fitted on full months before 2018-01-01; n = 19 wells (C2)"
+reclen_nse_fwd_M_median_Lfull_C2,,,0.4979384143295362,,"median free-run NSE, Model M, fitted on full months before 2018-01-01; n = 19 wells (C2)"
 reclen_nse_fwd_T_median_L24_C2,,,-1.0240530336507163,,"median free-run NSE, the TLM, fitted on 24 months before 2018-01-01; n = 17 wells (C2)"
 reclen_nse_fwd_T_median_L36_C2,,,-0.7639472104486642,,"median free-run NSE, the TLM, fitted on 36 months before 2018-01-01; n = 19 wells (C2)"
-reclen_nse_fwd_T_median_L48_C2,,,-3.3219083191491805,,"median free-run NSE, the TLM, fitted on 48 months before 2018-01-01; n = 19 wells (C2)"
-reclen_nse_fwd_T_median_L60_C2,,,-2.7758730204375057,,"median free-run NSE, the TLM, fitted on 60 months before 2018-01-01; n = 19 wells (C2)"
+reclen_nse_fwd_T_median_L48_C2,,,-3.298470019555089,,"median free-run NSE, the TLM, fitted on 48 months before 2018-01-01; n = 19 wells (C2)"
+reclen_nse_fwd_T_median_L60_C2,,,-2.737025487768622,,"median free-run NSE, the TLM, fitted on 60 months before 2018-01-01; n = 19 wells (C2)"
 reclen_nse_fwd_T_median_L80_C2,,,0.04570151119081933,,"median free-run NSE, the TLM, fitted on 80 months before 2018-01-01; n = 19 wells (C2)"
-reclen_nse_fwd_T_median_Lfull_C2,,,0.24853884307135254,,"median free-run NSE, the TLM, fitted on full months before 2018-01-01; n = 19 wells (C2)"
+reclen_nse_fwd_T_median_Lfull_C2,,,0.2555236868817349,,"median free-run NSE, the TLM, fitted on full months before 2018-01-01; n = 19 wells (C2)"
 reclen_nse_fwd_A_median_L24_C3,,,-0.5473944164296243,,"median free-run NSE, Model A, fitted on 24 months before 2018-01-01; n = 11 wells (C3)"
 reclen_nse_fwd_A_median_L36_C3,,,0.2957266803035104,,"median free-run NSE, Model A, fitted on 36 months before 2018-01-01; n = 12 wells (C3)"
-reclen_nse_fwd_A_median_L48_C3,,,0.25528880198785375,,"median free-run NSE, Model A, fitted on 48 months before 2018-01-01; n = 10 wells (C3)"
+reclen_nse_fwd_A_median_L48_C3,,,0.24391885334796437,,"median free-run NSE, Model A, fitted on 48 months before 2018-01-01; n = 10 wells (C3)"
 reclen_nse_fwd_A_median_L60_C3,,,0.25403517647734225,,"median free-run NSE, Model A, fitted on 60 months before 2018-01-01; n = 10 wells (C3)"
 reclen_nse_fwd_A_median_L80_C3,,,0.5129902662712731,,"median free-run NSE, Model A, fitted on 80 months before 2018-01-01; n = 11 wells (C3)"
 reclen_nse_fwd_A_median_Lfull_C3,,,0.5453694158502516,,"median free-run NSE, Model A, fitted on full months before 2018-01-01; n = 12 wells (C3)"
 reclen_nse_fwd_B_median_L24_C3,,,0.6485866350032332,,"median free-run NSE, Model B, fitted on 24 months before 2018-01-01; n = 11 wells (C3)"
-reclen_nse_fwd_B_median_L36_C3,,,0.6551163685741375,,"median free-run NSE, Model B, fitted on 36 months before 2018-01-01; n = 12 wells (C3)"
+reclen_nse_fwd_B_median_L36_C3,,,0.6602742446966674,,"median free-run NSE, Model B, fitted on 36 months before 2018-01-01; n = 12 wells (C3)"
 reclen_nse_fwd_B_median_L48_C3,,,0.7360905098996133,,"median free-run NSE, Model B, fitted on 48 months before 2018-01-01; n = 10 wells (C3)"
 reclen_nse_fwd_B_median_L60_C3,,,0.7322802432740968,,"median free-run NSE, Model B, fitted on 60 months before 2018-01-01; n = 10 wells (C3)"
-reclen_nse_fwd_B_median_L80_C3,,,0.7066317144237456,,"median free-run NSE, Model B, fitted on 80 months before 2018-01-01; n = 11 wells (C3)"
-reclen_nse_fwd_B_median_Lfull_C3,,,0.7012402008105345,,"median free-run NSE, Model B, fitted on full months before 2018-01-01; n = 12 wells (C3)"
+reclen_nse_fwd_B_median_L80_C3,,,0.7125585898570832,,"median free-run NSE, Model B, fitted on 80 months before 2018-01-01; n = 11 wells (C3)"
+reclen_nse_fwd_B_median_Lfull_C3,,,0.7026300956624117,,"median free-run NSE, Model B, fitted on full months before 2018-01-01; n = 12 wells (C3)"
 reclen_nse_fwd_M_median_L24_C3,,,0.09562211542166277,,"median free-run NSE, Model M, fitted on 24 months before 2018-01-01; n = 11 wells (C3)"
 reclen_nse_fwd_M_median_L36_C3,,,0.39848559559196467,,"median free-run NSE, Model M, fitted on 36 months before 2018-01-01; n = 12 wells (C3)"
 reclen_nse_fwd_M_median_L48_C3,,,0.29869014950987444,,"median free-run NSE, Model M, fitted on 48 months before 2018-01-01; n = 10 wells (C3)"
@@ -96,26 +96,26 @@ reclen_nse_fwd_T_median_L60_C3,,,-7.998873518180715,,"median free-run NSE, the T
 reclen_nse_fwd_T_median_L80_C3,,,-1.104233896685515,,"median free-run NSE, the TLM, fitted on 80 months before 2018-01-01; n = 11 wells (C3)"
 reclen_nse_fwd_T_median_Lfull_C3,,,-0.9816401425834647,,"median free-run NSE, the TLM, fitted on full months before 2018-01-01; n = 12 wells (C3)"
 reclen_nse_fwd_A_median_L24_C4,,,-1.5232741346493608,,"median free-run NSE, Model A, fitted on 24 months before 2018-01-01; n = 9 wells (C4)"
-reclen_nse_fwd_A_median_L36_C4,,,-0.35363207650550343,,"median free-run NSE, Model A, fitted on 36 months before 2018-01-01; n = 9 wells (C4)"
-reclen_nse_fwd_A_median_L48_C4,,,-0.3689970620303966,,"median free-run NSE, Model A, fitted on 48 months before 2018-01-01; n = 9 wells (C4)"
-reclen_nse_fwd_A_median_L60_C4,,,-0.10473712875228336,,"median free-run NSE, Model A, fitted on 60 months before 2018-01-01; n = 9 wells (C4)"
-reclen_nse_fwd_A_median_L80_C4,,,0.2354930129859918,,"median free-run NSE, Model A, fitted on 80 months before 2018-01-01; n = 9 wells (C4)"
-reclen_nse_fwd_A_median_Lfull_C4,,,0.2010357492558319,,"median free-run NSE, Model A, fitted on full months before 2018-01-01; n = 9 wells (C4)"
+reclen_nse_fwd_A_median_L36_C4,,,-0.3126986083834218,,"median free-run NSE, Model A, fitted on 36 months before 2018-01-01; n = 9 wells (C4)"
+reclen_nse_fwd_A_median_L48_C4,,,-0.3326411513501635,,"median free-run NSE, Model A, fitted on 48 months before 2018-01-01; n = 9 wells (C4)"
+reclen_nse_fwd_A_median_L60_C4,,,-0.0731155035530957,,"median free-run NSE, Model A, fitted on 60 months before 2018-01-01; n = 9 wells (C4)"
+reclen_nse_fwd_A_median_L80_C4,,,0.24387278338302731,,"median free-run NSE, Model A, fitted on 80 months before 2018-01-01; n = 9 wells (C4)"
+reclen_nse_fwd_A_median_Lfull_C4,,,0.215865475745592,,"median free-run NSE, Model A, fitted on full months before 2018-01-01; n = 9 wells (C4)"
 reclen_nse_fwd_B_median_L24_C4,,,-0.48102632082752694,,"median free-run NSE, Model B, fitted on 24 months before 2018-01-01; n = 9 wells (C4)"
 reclen_nse_fwd_B_median_L36_C4,,,-1.8538081207318884,,"median free-run NSE, Model B, fitted on 36 months before 2018-01-01; n = 9 wells (C4)"
 reclen_nse_fwd_B_median_L48_C4,,,-0.8300075704117755,,"median free-run NSE, Model B, fitted on 48 months before 2018-01-01; n = 9 wells (C4)"
 reclen_nse_fwd_B_median_L60_C4,,,0.0813894684098152,,"median free-run NSE, Model B, fitted on 60 months before 2018-01-01; n = 9 wells (C4)"
-reclen_nse_fwd_B_median_L80_C4,,,0.2950039112032997,,"median free-run NSE, Model B, fitted on 80 months before 2018-01-01; n = 9 wells (C4)"
+reclen_nse_fwd_B_median_L80_C4,,,0.3028413244060588,,"median free-run NSE, Model B, fitted on 80 months before 2018-01-01; n = 9 wells (C4)"
 reclen_nse_fwd_B_median_Lfull_C4,,,0.11724039404805053,,"median free-run NSE, Model B, fitted on full months before 2018-01-01; n = 9 wells (C4)"
 reclen_nse_fwd_M_median_L24_C4,,,-3.8456118533135593,,"median free-run NSE, Model M, fitted on 24 months before 2018-01-01; n = 9 wells (C4)"
-reclen_nse_fwd_M_median_L36_C4,,,-2.7110060393586966,,"median free-run NSE, Model M, fitted on 36 months before 2018-01-01; n = 9 wells (C4)"
+reclen_nse_fwd_M_median_L36_C4,,,-2.6495674439424612,,"median free-run NSE, Model M, fitted on 36 months before 2018-01-01; n = 9 wells (C4)"
 reclen_nse_fwd_M_median_L48_C4,,,-2.986567713378123,,"median free-run NSE, Model M, fitted on 48 months before 2018-01-01; n = 9 wells (C4)"
 reclen_nse_fwd_M_median_L60_C4,,,-2.2988542367157208,,"median free-run NSE, Model M, fitted on 60 months before 2018-01-01; n = 9 wells (C4)"
-reclen_nse_fwd_M_median_L80_C4,,,-0.48616880130806317,,"median free-run NSE, Model M, fitted on 80 months before 2018-01-01; n = 9 wells (C4)"
+reclen_nse_fwd_M_median_L80_C4,,,-0.47224007446337146,,"median free-run NSE, Model M, fitted on 80 months before 2018-01-01; n = 9 wells (C4)"
 reclen_nse_fwd_M_median_Lfull_C4,,,-0.5281310236296315,,"median free-run NSE, Model M, fitted on full months before 2018-01-01; n = 9 wells (C4)"
-reclen_nse_fwd_T_median_L24_C4,,,-6.371701767290878,,"median free-run NSE, the TLM, fitted on 24 months before 2018-01-01; n = 9 wells (C4)"
+reclen_nse_fwd_T_median_L24_C4,,,-6.363951374943062,,"median free-run NSE, the TLM, fitted on 24 months before 2018-01-01; n = 9 wells (C4)"
 reclen_nse_fwd_T_median_L36_C4,,,-8.268760762994521,,"median free-run NSE, the TLM, fitted on 36 months before 2018-01-01; n = 9 wells (C4)"
-reclen_nse_fwd_T_median_L48_C4,,,-8.021125686234587,,"median free-run NSE, the TLM, fitted on 48 months before 2018-01-01; n = 9 wells (C4)"
+reclen_nse_fwd_T_median_L48_C4,,,-8.170744177079625,,"median free-run NSE, the TLM, fitted on 48 months before 2018-01-01; n = 9 wells (C4)"
 reclen_nse_fwd_T_median_L60_C4,,,-5.719276908783766,,"median free-run NSE, the TLM, fitted on 60 months before 2018-01-01; n = 9 wells (C4)"
 reclen_nse_fwd_T_median_L80_C4,,,-1.5676041972368937,,"median free-run NSE, the TLM, fitted on 80 months before 2018-01-01; n = 9 wells (C4)"
 reclen_nse_fwd_T_median_Lfull_C4,,,-2.1923702990973846,,"median free-run NSE, the TLM, fitted on full months before 2018-01-01; n = 9 wells (C4)"
@@ -128,15 +128,15 @@ reclen_nse_fwd_A_median_Lfull_C5,,,0.7335204307000651,,"median free-run NSE, Mod
 reclen_nse_fwd_B_median_L24_C5,,,0.5254180804143472,,"median free-run NSE, Model B, fitted on 24 months before 2018-01-01; n = 5 wells (C5)"
 reclen_nse_fwd_B_median_L36_C5,,,0.6698475290736212,,"median free-run NSE, Model B, fitted on 36 months before 2018-01-01; n = 5 wells (C5)"
 reclen_nse_fwd_B_median_L48_C5,,,0.7435204543180632,,"median free-run NSE, Model B, fitted on 48 months before 2018-01-01; n = 5 wells (C5)"
-reclen_nse_fwd_B_median_L60_C5,,,0.7709729103646427,,"median free-run NSE, Model B, fitted on 60 months before 2018-01-01; n = 5 wells (C5)"
-reclen_nse_fwd_B_median_L80_C5,,,0.7270166449700783,,"median free-run NSE, Model B, fitted on 80 months before 2018-01-01; n = 5 wells (C5)"
-reclen_nse_fwd_B_median_Lfull_C5,,,0.7807765383550772,,"median free-run NSE, Model B, fitted on full months before 2018-01-01; n = 5 wells (C5)"
-reclen_nse_fwd_M_median_L24_C5,,,-1.65418747033255,,"median free-run NSE, Model M, fitted on 24 months before 2018-01-01; n = 5 wells (C5)"
-reclen_nse_fwd_M_median_L36_C5,,,0.30462352852873087,,"median free-run NSE, Model M, fitted on 36 months before 2018-01-01; n = 5 wells (C5)"
+reclen_nse_fwd_B_median_L60_C5,,,0.7718169450168395,,"median free-run NSE, Model B, fitted on 60 months before 2018-01-01; n = 5 wells (C5)"
+reclen_nse_fwd_B_median_L80_C5,,,0.7282312349452458,,"median free-run NSE, Model B, fitted on 80 months before 2018-01-01; n = 5 wells (C5)"
+reclen_nse_fwd_B_median_Lfull_C5,,,0.7817011947315393,,"median free-run NSE, Model B, fitted on full months before 2018-01-01; n = 5 wells (C5)"
+reclen_nse_fwd_M_median_L24_C5,,,-1.645740024235054,,"median free-run NSE, Model M, fitted on 24 months before 2018-01-01; n = 5 wells (C5)"
+reclen_nse_fwd_M_median_L36_C5,,,0.30772129531392933,,"median free-run NSE, Model M, fitted on 36 months before 2018-01-01; n = 5 wells (C5)"
 reclen_nse_fwd_M_median_L48_C5,,,0.42109031832588717,,"median free-run NSE, Model M, fitted on 48 months before 2018-01-01; n = 5 wells (C5)"
-reclen_nse_fwd_M_median_L60_C5,,,0.4493766987552732,,"median free-run NSE, Model M, fitted on 60 months before 2018-01-01; n = 5 wells (C5)"
-reclen_nse_fwd_M_median_L80_C5,,,0.5703197019883063,,"median free-run NSE, Model M, fitted on 80 months before 2018-01-01; n = 5 wells (C5)"
-reclen_nse_fwd_M_median_Lfull_C5,,,0.6904861042994512,,"median free-run NSE, Model M, fitted on full months before 2018-01-01; n = 5 wells (C5)"
+reclen_nse_fwd_M_median_L60_C5,,,0.45163356363655394,,"median free-run NSE, Model M, fitted on 60 months before 2018-01-01; n = 5 wells (C5)"
+reclen_nse_fwd_M_median_L80_C5,,,0.5722140073872917,,"median free-run NSE, Model M, fitted on 80 months before 2018-01-01; n = 5 wells (C5)"
+reclen_nse_fwd_M_median_Lfull_C5,,,0.6919113942065226,,"median free-run NSE, Model M, fitted on full months before 2018-01-01; n = 5 wells (C5)"
 reclen_nse_fwd_T_median_L24_C5,,,-15.760335536817081,,"median free-run NSE, the TLM, fitted on 24 months before 2018-01-01; n = 5 wells (C5)"
 reclen_nse_fwd_T_median_L36_C5,,,-5.9758667046713745,,"median free-run NSE, the TLM, fitted on 36 months before 2018-01-01; n = 5 wells (C5)"
 reclen_nse_fwd_T_median_L48_C5,,,-8.308176272475,,"median free-run NSE, the TLM, fitted on 48 months before 2018-01-01; n = 5 wells (C5)"
@@ -146,21 +146,21 @@ reclen_nse_fwd_T_median_Lfull_C5,,,-1.6840867060767217,,"median free-run NSE, th
 reclen_nse_rev_A_median_L36_all,,,0.5085707889375611,,"median free-run NSE, Model A, fitted on 36 months from 2018-01-01; n = 64 wells (all)"
 reclen_nse_rev_A_median_L48_all,,,0.5113127312848251,,"median free-run NSE, Model A, fitted on 48 months from 2018-01-01; n = 64 wells (all)"
 reclen_nse_rev_A_median_L60_all,,,0.5284202669915776,,"median free-run NSE, Model A, fitted on 60 months from 2018-01-01; n = 64 wells (all)"
-reclen_nse_rev_A_median_L80_all,,,0.7007437275258868,,"median free-run NSE, Model A, fitted on 80 months from 2018-01-01; n = 63 wells (all)"
+reclen_nse_rev_A_median_L80_all,,,0.7000983457987857,,"median free-run NSE, Model A, fitted on 80 months from 2018-01-01; n = 63 wells (all)"
 reclen_nse_rev_A_median_Lfull_all,,,0.6923537541780255,,"median free-run NSE, Model A, fitted on full months from 2018-01-01; n = 66 wells (all)"
 reclen_nse_rev_B_median_L36_all,,,0.6973268090354818,,"median free-run NSE, Model B, fitted on 36 months from 2018-01-01; n = 64 wells (all)"
 reclen_nse_rev_B_median_L48_all,,,0.6527314651862816,,"median free-run NSE, Model B, fitted on 48 months from 2018-01-01; n = 64 wells (all)"
 reclen_nse_rev_B_median_L60_all,,,0.6650860473989028,,"median free-run NSE, Model B, fitted on 60 months from 2018-01-01; n = 64 wells (all)"
 reclen_nse_rev_B_median_L80_all,,,0.7991435409547745,,"median free-run NSE, Model B, fitted on 80 months from 2018-01-01; n = 63 wells (all)"
-reclen_nse_rev_B_median_Lfull_all,,,0.7916685597168265,,"median free-run NSE, Model B, fitted on full months from 2018-01-01; n = 66 wells (all)"
+reclen_nse_rev_B_median_Lfull_all,,,0.7923356435198732,,"median free-run NSE, Model B, fitted on full months from 2018-01-01; n = 66 wells (all)"
 reclen_nse_rev_M_median_L36_all,,,-0.1925517538075402,,"median free-run NSE, Model M, fitted on 36 months from 2018-01-01; n = 64 wells (all)"
 reclen_nse_rev_M_median_L48_all,,,0.021286361699244805,,"median free-run NSE, Model M, fitted on 48 months from 2018-01-01; n = 64 wells (all)"
 reclen_nse_rev_M_median_L60_all,,,0.2270932785705762,,"median free-run NSE, Model M, fitted on 60 months from 2018-01-01; n = 64 wells (all)"
 reclen_nse_rev_M_median_L80_all,,,0.5389627704461584,,"median free-run NSE, Model M, fitted on 80 months from 2018-01-01; n = 63 wells (all)"
-reclen_nse_rev_M_median_Lfull_all,,,0.5181061675624022,,"median free-run NSE, Model M, fitted on full months from 2018-01-01; n = 66 wells (all)"
+reclen_nse_rev_M_median_Lfull_all,,,0.5148412812612251,,"median free-run NSE, Model M, fitted on full months from 2018-01-01; n = 66 wells (all)"
 reclen_nse_rev_T_median_L36_all,,,-3.725953878686049,,"median free-run NSE, the TLM, fitted on 36 months from 2018-01-01; n = 64 wells (all)"
 reclen_nse_rev_T_median_L48_all,,,-1.6780202668352178,,"median free-run NSE, the TLM, fitted on 48 months from 2018-01-01; n = 64 wells (all)"
-reclen_nse_rev_T_median_L60_all,,,-1.4371762270457733,,"median free-run NSE, the TLM, fitted on 60 months from 2018-01-01; n = 64 wells (all)"
+reclen_nse_rev_T_median_L60_all,,,-1.4264840126166192,,"median free-run NSE, the TLM, fitted on 60 months from 2018-01-01; n = 64 wells (all)"
 reclen_nse_rev_T_median_L80_all,,,-0.3269233479257363,,"median free-run NSE, the TLM, fitted on 80 months from 2018-01-01; n = 63 wells (all)"
 reclen_nse_rev_T_median_Lfull_all,,,-0.14981227820049825,,"median free-run NSE, the TLM, fitted on full months from 2018-01-01; n = 66 wells (all)"
 reclen_nse_rev_A_median_L36_C1,,,0.35339080141467594,,"median free-run NSE, Model A, fitted on 36 months from 2018-01-01; n = 5 wells (C1)"
@@ -185,9 +185,9 @@ reclen_nse_rev_T_median_L80_C1,,,-4.356406324729311,,"median free-run NSE, the T
 reclen_nse_rev_T_median_Lfull_C1,,,-2.4355660453219707,,"median free-run NSE, the TLM, fitted on full months from 2018-01-01; n = 6 wells (C1)"
 reclen_nse_rev_A_median_L36_C2,,,0.5488699631038301,,"median free-run NSE, Model A, fitted on 36 months from 2018-01-01; n = 18 wells (C2)"
 reclen_nse_rev_A_median_L48_C2,,,0.5719777617659874,,"median free-run NSE, Model A, fitted on 48 months from 2018-01-01; n = 18 wells (C2)"
-reclen_nse_rev_A_median_L60_C2,,,0.5606149795380593,,"median free-run NSE, Model A, fitted on 60 months from 2018-01-01; n = 18 wells (C2)"
+reclen_nse_rev_A_median_L60_C2,,,0.5602244233730131,,"median free-run NSE, Model A, fitted on 60 months from 2018-01-01; n = 18 wells (C2)"
 reclen_nse_rev_A_median_L80_C2,,,0.7114956808723661,,"median free-run NSE, Model A, fitted on 80 months from 2018-01-01; n = 19 wells (C2)"
-reclen_nse_rev_A_median_Lfull_C2,,,0.7046292489929494,,"median free-run NSE, Model A, fitted on full months from 2018-01-01; n = 19 wells (C2)"
+reclen_nse_rev_A_median_Lfull_C2,,,0.7045085320201409,,"median free-run NSE, Model A, fitted on full months from 2018-01-01; n = 19 wells (C2)"
 reclen_nse_rev_B_median_L36_C2,,,0.7953932311827723,,"median free-run NSE, Model B, fitted on 36 months from 2018-01-01; n = 18 wells (C2)"
 reclen_nse_rev_B_median_L48_C2,,,0.7261877611920527,,"median free-run NSE, Model B, fitted on 48 months from 2018-01-01; n = 18 wells (C2)"
 reclen_nse_rev_B_median_L60_C2,,,0.7400046766702892,,"median free-run NSE, Model B, fitted on 60 months from 2018-01-01; n = 18 wells (C2)"
@@ -197,7 +197,7 @@ reclen_nse_rev_M_median_L36_C2,,,0.0620394621041262,,"median free-run NSE, Model
 reclen_nse_rev_M_median_L48_C2,,,0.3002101272706091,,"median free-run NSE, Model M, fitted on 48 months from 2018-01-01; n = 18 wells (C2)"
 reclen_nse_rev_M_median_L60_C2,,,0.33010673286054765,,"median free-run NSE, Model M, fitted on 60 months from 2018-01-01; n = 18 wells (C2)"
 reclen_nse_rev_M_median_L80_C2,,,0.5538823106619697,,"median free-run NSE, Model M, fitted on 80 months from 2018-01-01; n = 19 wells (C2)"
-reclen_nse_rev_M_median_Lfull_C2,,,0.5298470788747067,,"median free-run NSE, Model M, fitted on full months from 2018-01-01; n = 19 wells (C2)"
+reclen_nse_rev_M_median_Lfull_C2,,,0.5176471625409528,,"median free-run NSE, Model M, fitted on full months from 2018-01-01; n = 19 wells (C2)"
 reclen_nse_rev_T_median_L36_C2,,,-3.229804635842486,,"median free-run NSE, the TLM, fitted on 36 months from 2018-01-01; n = 18 wells (C2)"
 reclen_nse_rev_T_median_L48_C2,,,-0.7554879100604377,,"median free-run NSE, the TLM, fitted on 48 months from 2018-01-01; n = 18 wells (C2)"
 reclen_nse_rev_T_median_L60_C2,,,-1.2007092674375364,,"median free-run NSE, the TLM, fitted on 60 months from 2018-01-01; n = 18 wells (C2)"
@@ -207,27 +207,27 @@ reclen_nse_rev_A_median_L36_C3,,,0.5577454818510206,,"median free-run NSE, Model
 reclen_nse_rev_A_median_L48_C3,,,0.4261827817759735,,"median free-run NSE, Model A, fitted on 48 months from 2018-01-01; n = 12 wells (C3)"
 reclen_nse_rev_A_median_L60_C3,,,0.54667524045012,,"median free-run NSE, Model A, fitted on 60 months from 2018-01-01; n = 12 wells (C3)"
 reclen_nse_rev_A_median_L80_C3,,,0.6821320870125038,,"median free-run NSE, Model A, fitted on 80 months from 2018-01-01; n = 12 wells (C3)"
-reclen_nse_rev_A_median_Lfull_C3,,,0.6982417180743077,,"median free-run NSE, Model A, fitted on full months from 2018-01-01; n = 12 wells (C3)"
+reclen_nse_rev_A_median_Lfull_C3,,,0.6924215134157405,,"median free-run NSE, Model A, fitted on full months from 2018-01-01; n = 12 wells (C3)"
 reclen_nse_rev_B_median_L36_C3,,,0.538642528885841,,"median free-run NSE, Model B, fitted on 36 months from 2018-01-01; n = 12 wells (C3)"
 reclen_nse_rev_B_median_L48_C3,,,0.3090596359222529,,"median free-run NSE, Model B, fitted on 48 months from 2018-01-01; n = 12 wells (C3)"
 reclen_nse_rev_B_median_L60_C3,,,0.6080872884910966,,"median free-run NSE, Model B, fitted on 60 months from 2018-01-01; n = 12 wells (C3)"
 reclen_nse_rev_B_median_L80_C3,,,0.7255497253106454,,"median free-run NSE, Model B, fitted on 80 months from 2018-01-01; n = 12 wells (C3)"
-reclen_nse_rev_B_median_Lfull_C3,,,0.7459000554676685,,"median free-run NSE, Model B, fitted on full months from 2018-01-01; n = 12 wells (C3)"
+reclen_nse_rev_B_median_Lfull_C3,,,0.7479915110818933,,"median free-run NSE, Model B, fitted on full months from 2018-01-01; n = 12 wells (C3)"
 reclen_nse_rev_M_median_L36_C3,,,0.33044839380265717,,"median free-run NSE, Model M, fitted on 36 months from 2018-01-01; n = 12 wells (C3)"
 reclen_nse_rev_M_median_L48_C3,,,0.17748666703783422,,"median free-run NSE, Model M, fitted on 48 months from 2018-01-01; n = 12 wells (C3)"
 reclen_nse_rev_M_median_L60_C3,,,0.6120729234408468,,"median free-run NSE, Model M, fitted on 60 months from 2018-01-01; n = 12 wells (C3)"
 reclen_nse_rev_M_median_L80_C3,,,0.7127437406405885,,"median free-run NSE, Model M, fitted on 80 months from 2018-01-01; n = 12 wells (C3)"
 reclen_nse_rev_M_median_Lfull_C3,,,0.7155216024454418,,"median free-run NSE, Model M, fitted on full months from 2018-01-01; n = 12 wells (C3)"
-reclen_nse_rev_T_median_L36_C3,,,-4.282237165264126,,"median free-run NSE, the TLM, fitted on 36 months from 2018-01-01; n = 12 wells (C3)"
-reclen_nse_rev_T_median_L48_C3,,,-1.8824259026213448,,"median free-run NSE, the TLM, fitted on 48 months from 2018-01-01; n = 12 wells (C3)"
+reclen_nse_rev_T_median_L36_C3,,,-4.260510313617268,,"median free-run NSE, the TLM, fitted on 36 months from 2018-01-01; n = 12 wells (C3)"
+reclen_nse_rev_T_median_L48_C3,,,-1.8695559336754193,,"median free-run NSE, the TLM, fitted on 48 months from 2018-01-01; n = 12 wells (C3)"
 reclen_nse_rev_T_median_L60_C3,,,-1.0106883587993334,,"median free-run NSE, the TLM, fitted on 60 months from 2018-01-01; n = 12 wells (C3)"
 reclen_nse_rev_T_median_L80_C3,,,0.06852782734026319,,"median free-run NSE, the TLM, fitted on 80 months from 2018-01-01; n = 12 wells (C3)"
-reclen_nse_rev_T_median_Lfull_C3,,,0.1272791193704509,,"median free-run NSE, the TLM, fitted on full months from 2018-01-01; n = 12 wells (C3)"
+reclen_nse_rev_T_median_Lfull_C3,,,0.12006511118221846,,"median free-run NSE, the TLM, fitted on full months from 2018-01-01; n = 12 wells (C3)"
 reclen_nse_rev_A_median_L36_C4,,,-0.518185016452009,,"median free-run NSE, Model A, fitted on 36 months from 2018-01-01; n = 9 wells (C4)"
-reclen_nse_rev_A_median_L48_C4,,,-3.2589967143899363,,"median free-run NSE, Model A, fitted on 48 months from 2018-01-01; n = 9 wells (C4)"
+reclen_nse_rev_A_median_L48_C4,,,-3.2368817077676377,,"median free-run NSE, Model A, fitted on 48 months from 2018-01-01; n = 9 wells (C4)"
 reclen_nse_rev_A_median_L60_C4,,,-0.21222628153215362,,"median free-run NSE, Model A, fitted on 60 months from 2018-01-01; n = 9 wells (C4)"
-reclen_nse_rev_A_median_L80_C4,,,-0.49630161575515486,,"median free-run NSE, Model A, fitted on 80 months from 2018-01-01; n = 8 wells (C4)"
-reclen_nse_rev_A_median_Lfull_C4,,,0.1836570214047718,,"median free-run NSE, Model A, fitted on full months from 2018-01-01; n = 9 wells (C4)"
+reclen_nse_rev_A_median_L80_C4,,,-0.49369484433969957,,"median free-run NSE, Model A, fitted on 80 months from 2018-01-01; n = 8 wells (C4)"
+reclen_nse_rev_A_median_Lfull_C4,,,0.18392054714942851,,"median free-run NSE, Model A, fitted on full months from 2018-01-01; n = 9 wells (C4)"
 reclen_nse_rev_B_median_L36_C4,,,-1.432429405184228,,"median free-run NSE, Model B, fitted on 36 months from 2018-01-01; n = 9 wells (C4)"
 reclen_nse_rev_B_median_L48_C4,,,-4.581253955113176,,"median free-run NSE, Model B, fitted on 48 months from 2018-01-01; n = 9 wells (C4)"
 reclen_nse_rev_B_median_L60_C4,,,-0.5244534153234821,,"median free-run NSE, Model B, fitted on 60 months from 2018-01-01; n = 9 wells (C4)"
@@ -237,10 +237,10 @@ reclen_nse_rev_M_median_L36_C4,,,-1.1715085668549654,,"median free-run NSE, Mode
 reclen_nse_rev_M_median_L48_C4,,,-4.565097289404151,,"median free-run NSE, Model M, fitted on 48 months from 2018-01-01; n = 9 wells (C4)"
 reclen_nse_rev_M_median_L60_C4,,,-0.6080818047696743,,"median free-run NSE, Model M, fitted on 60 months from 2018-01-01; n = 9 wells (C4)"
 reclen_nse_rev_M_median_L80_C4,,,-0.7767777031035868,,"median free-run NSE, Model M, fitted on 80 months from 2018-01-01; n = 8 wells (C4)"
-reclen_nse_rev_M_median_Lfull_C4,,,0.04479717773270875,,"median free-run NSE, Model M, fitted on full months from 2018-01-01; n = 9 wells (C4)"
+reclen_nse_rev_M_median_Lfull_C4,,,0.04731993317710559,,"median free-run NSE, Model M, fitted on full months from 2018-01-01; n = 9 wells (C4)"
 reclen_nse_rev_T_median_L36_C4,,,-4.016632744100809,,"median free-run NSE, the TLM, fitted on 36 months from 2018-01-01; n = 9 wells (C4)"
 reclen_nse_rev_T_median_L48_C4,,,-4.747998055969178,,"median free-run NSE, the TLM, fitted on 48 months from 2018-01-01; n = 9 wells (C4)"
-reclen_nse_rev_T_median_L60_C4,,,-1.4456575734556312,,"median free-run NSE, the TLM, fitted on 60 months from 2018-01-01; n = 9 wells (C4)"
+reclen_nse_rev_T_median_L60_C4,,,-1.4375205949683392,,"median free-run NSE, the TLM, fitted on 60 months from 2018-01-01; n = 9 wells (C4)"
 reclen_nse_rev_T_median_L80_C4,,,-1.150440291364004,,"median free-run NSE, the TLM, fitted on 80 months from 2018-01-01; n = 8 wells (C4)"
 reclen_nse_rev_T_median_Lfull_C4,,,0.020199534048441103,,"median free-run NSE, the TLM, fitted on full months from 2018-01-01; n = 9 wells (C4)"
 reclen_nse_rev_A_median_L36_C5,,,0.8025989472369803,,"median free-run NSE, Model A, fitted on 36 months from 2018-01-01; n = 5 wells (C5)"
@@ -248,15 +248,15 @@ reclen_nse_rev_A_median_L48_C5,,,0.7143313534136977,,"median free-run NSE, Model
 reclen_nse_rev_A_median_L60_C5,,,0.6341109200022184,,"median free-run NSE, Model A, fitted on 60 months from 2018-01-01; n = 5 wells (C5)"
 reclen_nse_rev_A_median_L80_C5,,,0.7133859043965274,,"median free-run NSE, Model A, fitted on 80 months from 2018-01-01; n = 5 wells (C5)"
 reclen_nse_rev_A_median_Lfull_C5,,,0.7060119771247909,,"median free-run NSE, Model A, fitted on full months from 2018-01-01; n = 5 wells (C5)"
-reclen_nse_rev_B_median_L36_C5,,,0.7164388644952316,,"median free-run NSE, Model B, fitted on 36 months from 2018-01-01; n = 5 wells (C5)"
+reclen_nse_rev_B_median_L36_C5,,,0.7219386220344068,,"median free-run NSE, Model B, fitted on 36 months from 2018-01-01; n = 5 wells (C5)"
 reclen_nse_rev_B_median_L48_C5,,,0.7252292014127191,,"median free-run NSE, Model B, fitted on 48 months from 2018-01-01; n = 5 wells (C5)"
 reclen_nse_rev_B_median_L60_C5,,,0.6555389246919556,,"median free-run NSE, Model B, fitted on 60 months from 2018-01-01; n = 5 wells (C5)"
-reclen_nse_rev_B_median_L80_C5,,,0.7992031001248866,,"median free-run NSE, Model B, fitted on 80 months from 2018-01-01; n = 5 wells (C5)"
-reclen_nse_rev_B_median_Lfull_C5,,,0.7950485834136597,,"median free-run NSE, Model B, fitted on full months from 2018-01-01; n = 5 wells (C5)"
+reclen_nse_rev_B_median_L80_C5,,,0.799683239629986,,"median free-run NSE, Model B, fitted on 80 months from 2018-01-01; n = 5 wells (C5)"
+reclen_nse_rev_B_median_Lfull_C5,,,0.7956660476609871,,"median free-run NSE, Model B, fitted on full months from 2018-01-01; n = 5 wells (C5)"
 reclen_nse_rev_M_median_L36_C5,,,0.7478458161407944,,"median free-run NSE, Model M, fitted on 36 months from 2018-01-01; n = 5 wells (C5)"
-reclen_nse_rev_M_median_L48_C5,,,0.7525937787991667,,"median free-run NSE, Model M, fitted on 48 months from 2018-01-01; n = 5 wells (C5)"
-reclen_nse_rev_M_median_L60_C5,,,0.6611056173999492,,"median free-run NSE, Model M, fitted on 60 months from 2018-01-01; n = 5 wells (C5)"
-reclen_nse_rev_M_median_L80_C5,,,0.7706122809299996,,"median free-run NSE, Model M, fitted on 80 months from 2018-01-01; n = 5 wells (C5)"
+reclen_nse_rev_M_median_L48_C5,,,0.752541331483246,,"median free-run NSE, Model M, fitted on 48 months from 2018-01-01; n = 5 wells (C5)"
+reclen_nse_rev_M_median_L60_C5,,,0.6604521192582811,,"median free-run NSE, Model M, fitted on 60 months from 2018-01-01; n = 5 wells (C5)"
+reclen_nse_rev_M_median_L80_C5,,,0.7705879443225976,,"median free-run NSE, Model M, fitted on 80 months from 2018-01-01; n = 5 wells (C5)"
 reclen_nse_rev_M_median_Lfull_C5,,,0.7854598369730826,,"median free-run NSE, Model M, fitted on full months from 2018-01-01; n = 5 wells (C5)"
 reclen_nse_rev_T_median_L36_C5,,,-2.10532986899283,,"median free-run NSE, the TLM, fitted on 36 months from 2018-01-01; n = 5 wells (C5)"
 reclen_nse_rev_T_median_L48_C5,,,-1.2584006486439936,,"median free-run NSE, the TLM, fitted on 48 months from 2018-01-01; n = 5 wells (C5)"
@@ -265,7 +265,7 @@ reclen_nse_rev_T_median_L80_C5,,,0.009727892541057104,,"median free-run NSE, the
 reclen_nse_rev_T_median_Lfull_C5,,,0.03673581455401698,,"median free-run NSE, the TLM, fitted on full months from 2018-01-01; n = 5 wells (C5)"
 reclen_nse_adequate,,,0.5,,median forward NSE taken as a usable forecast in reclen_first_len_nse_fwd_adequate_*
 reclen_first_len_nse_fwd_adequate_A_all,,,80.0,months,"shortest fitted length whose median forward NSE reaches 0.5, form A"
-reclen_nse_fwd_A_median_max_all,,,0.5982419687737515,,"largest median forward NSE over every length tested, the whole pre-split record included; form A"
+reclen_nse_fwd_A_median_max_all,,,0.601084478969583,,"largest median forward NSE over every length tested, the whole pre-split record included; form A"
 reclen_first_len_nse_fwd_adequate_B_all,,,24.0,months,"shortest fitted length whose median forward NSE reaches 0.5, form B"
 reclen_nse_fwd_B_median_max_all,,,0.7795597124153215,,"largest median forward NSE over every length tested, the whole pre-split record included; form B"
 reclen_nse_fwd_M_median_max_all,,,0.44868021676985037,,"largest median forward NSE over every length tested, the whole pre-split record included; form M"
@@ -274,49 +274,49 @@ reclen_beta3_reldev_A_median_L24_all,,,0.18035887654493732,fraction,"median over
 reclen_identified_share_A_median_L24_all,,,0.875,fraction,median over wells of the share of placements of 24 months on which Model A's beta_3 is identified; n = 66 wells (all)
 reclen_beta3_reldev_A_median_L36_all,,,0.13633690166582224,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 36; n = 65 wells (all)"
 reclen_identified_share_A_median_L36_all,,,1.0,fraction,median over wells of the share of placements of 36 months on which Model A's beta_3 is identified; n = 66 wells (all)
-reclen_beta3_reldev_A_median_L48_all,,,0.11064365622573269,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 48; n = 65 wells (all)"
+reclen_beta3_reldev_A_median_L48_all,,,0.10955334015992868,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 48; n = 65 wells (all)"
 reclen_identified_share_A_median_L48_all,,,1.0,fraction,median over wells of the share of placements of 48 months on which Model A's beta_3 is identified; n = 66 wells (all)
-reclen_beta3_reldev_A_median_L60_all,,,0.0956795921298248,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 60; n = 65 wells (all)"
+reclen_beta3_reldev_A_median_L60_all,,,0.10768228957894499,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 60; n = 65 wells (all)"
 reclen_identified_share_A_median_L60_all,,,1.0,fraction,median over wells of the share of placements of 60 months on which Model A's beta_3 is identified; n = 66 wells (all)
-reclen_beta3_reldev_A_median_L80_all,,,0.07469215143560415,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 80; n = 65 wells (all)"
+reclen_beta3_reldev_A_median_L80_all,,,0.07444521117282987,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 80; n = 65 wells (all)"
 reclen_identified_share_A_median_L80_all,,,1.0,fraction,median over wells of the share of placements of 80 months on which Model A's beta_3 is identified; n = 66 wells (all)
-reclen_beta3_reldev_A_median_L100_all,,,0.06030031756855925,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 100; n = 65 wells (all)"
+reclen_beta3_reldev_A_median_L100_all,,,0.06296062285070225,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 100; n = 65 wells (all)"
 reclen_identified_share_A_median_L100_all,,,1.0,fraction,median over wells of the share of placements of 100 months on which Model A's beta_3 is identified; n = 66 wells (all)
-reclen_beta3_reldev_A_median_L120_all,,,0.08064504021461705,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 120; n = 65 wells (all)"
+reclen_beta3_reldev_A_median_L120_all,,,0.07512613296002102,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 120; n = 65 wells (all)"
 reclen_identified_share_A_median_L120_all,,,1.0,fraction,median over wells of the share of placements of 120 months on which Model A's beta_3 is identified; n = 66 wells (all)
-reclen_beta3_reldev_A_median_L144_all,,,0.025272250886820335,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 144; n = 62 wells (all)"
+reclen_beta3_reldev_A_median_L144_all,,,0.025349145250365135,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 144; n = 62 wells (all)"
 reclen_identified_share_A_median_L144_all,,,1.0,fraction,median over wells of the share of placements of 144 months on which Model A's beta_3 is identified; n = 63 wells (all)
-reclen_beta3_reldev_B_median_L24_all,,,0.29883796159479864,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 24; n = 66 wells (all)"
+reclen_beta3_reldev_B_median_L24_all,,,0.2987990570872482,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 24; n = 66 wells (all)"
 reclen_identified_share_B_median_L24_all,,,0.5,fraction,median over wells of the share of placements of 24 months on which Model B's beta_3 is identified; n = 66 wells (all)
-reclen_beta3_reldev_B_median_L36_all,,,0.18750917392472977,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 36; n = 66 wells (all)"
+reclen_beta3_reldev_B_median_L36_all,,,0.1793768896904107,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 36; n = 66 wells (all)"
 reclen_identified_share_B_median_L36_all,,,0.8,fraction,median over wells of the share of placements of 36 months on which Model B's beta_3 is identified; n = 66 wells (all)
-reclen_beta3_reldev_B_median_L48_all,,,0.2240518726783055,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 48; n = 66 wells (all)"
+reclen_beta3_reldev_B_median_L48_all,,,0.2218163719597886,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 48; n = 66 wells (all)"
 reclen_identified_share_B_median_L48_all,,,1.0,fraction,median over wells of the share of placements of 48 months on which Model B's beta_3 is identified; n = 66 wells (all)
-reclen_beta3_reldev_B_median_L60_all,,,0.1000006606364735,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 60; n = 66 wells (all)"
+reclen_beta3_reldev_B_median_L60_all,,,0.09565771418759855,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 60; n = 66 wells (all)"
 reclen_identified_share_B_median_L60_all,,,1.0,fraction,median over wells of the share of placements of 60 months on which Model B's beta_3 is identified; n = 66 wells (all)
 reclen_beta3_reldev_B_median_L80_all,,,0.12625059574325054,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 80; n = 66 wells (all)"
 reclen_identified_share_B_median_L80_all,,,1.0,fraction,median over wells of the share of placements of 80 months on which Model B's beta_3 is identified; n = 66 wells (all)
-reclen_beta3_reldev_B_median_L100_all,,,0.08840497246890933,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 100; n = 66 wells (all)"
+reclen_beta3_reldev_B_median_L100_all,,,0.09185014153706883,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 100; n = 66 wells (all)"
 reclen_identified_share_B_median_L100_all,,,1.0,fraction,median over wells of the share of placements of 100 months on which Model B's beta_3 is identified; n = 66 wells (all)
-reclen_beta3_reldev_B_median_L120_all,,,0.044930690996414224,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 120; n = 66 wells (all)"
+reclen_beta3_reldev_B_median_L120_all,,,0.046593814210823536,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 120; n = 66 wells (all)"
 reclen_identified_share_B_median_L120_all,,,1.0,fraction,median over wells of the share of placements of 120 months on which Model B's beta_3 is identified; n = 66 wells (all)
 reclen_beta3_reldev_B_median_L144_all,,,0.05936735603375598,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 144; n = 63 wells (all)"
 reclen_identified_share_B_median_L144_all,,,1.0,fraction,median over wells of the share of placements of 144 months on which Model B's beta_3 is identified; n = 63 wells (all)
-reclen_beta3_reldev_M_median_L24_all,,,0.20181958025872082,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 24; n = 65 wells (all)"
+reclen_beta3_reldev_M_median_L24_all,,,0.20001929071476193,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 24; n = 65 wells (all)"
 reclen_identified_share_M_median_L24_all,,,0.8571428571428571,fraction,median over wells of the share of placements of 24 months on which Model M's beta_3 is identified; n = 66 wells (all)
 reclen_beta3_reldev_M_median_L36_all,,,0.13865315456516947,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 36; n = 65 wells (all)"
 reclen_identified_share_M_median_L36_all,,,1.0,fraction,median over wells of the share of placements of 36 months on which Model M's beta_3 is identified; n = 66 wells (all)
 reclen_beta3_reldev_M_median_L48_all,,,0.13171999305353443,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 48; n = 65 wells (all)"
 reclen_identified_share_M_median_L48_all,,,1.0,fraction,median over wells of the share of placements of 48 months on which Model M's beta_3 is identified; n = 66 wells (all)
-reclen_beta3_reldev_M_median_L60_all,,,0.10780827103413615,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 60; n = 65 wells (all)"
+reclen_beta3_reldev_M_median_L60_all,,,0.11032149234808508,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 60; n = 65 wells (all)"
 reclen_identified_share_M_median_L60_all,,,1.0,fraction,median over wells of the share of placements of 60 months on which Model M's beta_3 is identified; n = 66 wells (all)
-reclen_beta3_reldev_M_median_L80_all,,,0.07811284902880189,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 80; n = 65 wells (all)"
+reclen_beta3_reldev_M_median_L80_all,,,0.07717061398179964,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 80; n = 65 wells (all)"
 reclen_identified_share_M_median_L80_all,,,1.0,fraction,median over wells of the share of placements of 80 months on which Model M's beta_3 is identified; n = 66 wells (all)
 reclen_beta3_reldev_M_median_L100_all,,,0.07992930840829204,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 100; n = 65 wells (all)"
 reclen_identified_share_M_median_L100_all,,,1.0,fraction,median over wells of the share of placements of 100 months on which Model M's beta_3 is identified; n = 66 wells (all)
-reclen_beta3_reldev_M_median_L120_all,,,0.08645573498887238,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 120; n = 65 wells (all)"
+reclen_beta3_reldev_M_median_L120_all,,,0.08382190255046651,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 120; n = 65 wells (all)"
 reclen_identified_share_M_median_L120_all,,,1.0,fraction,median over wells of the share of placements of 120 months on which Model M's beta_3 is identified; n = 66 wells (all)
-reclen_beta3_reldev_M_median_L144_all,,,0.025238185631395627,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 144; n = 62 wells (all)"
+reclen_beta3_reldev_M_median_L144_all,,,0.026215768587589283,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 144; n = 62 wells (all)"
 reclen_identified_share_M_median_L144_all,,,1.0,fraction,median over wells of the share of placements of 144 months on which Model M's beta_3 is identified; n = 63 wells (all)
 reclen_beta3_reldev_A_median_L24_C1,,,0.11215705619161717,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 24; n = 6 wells (C1)"
 reclen_identified_share_A_median_L24_C1,,,1.0,fraction,median over wells of the share of placements of 24 months on which Model A's beta_3 is identified; n = 6 wells (C1)
@@ -366,25 +366,25 @@ reclen_beta3_reldev_M_median_L120_C1,,,0.150286886876556,fraction,"median over w
 reclen_identified_share_M_median_L120_C1,,,1.0,fraction,median over wells of the share of placements of 120 months on which Model M's beta_3 is identified; n = 6 wells (C1)
 reclen_beta3_reldev_M_median_L144_C1,,,0.025590424388892863,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 144; n = 6 wells (C1)"
 reclen_identified_share_M_median_L144_C1,,,1.0,fraction,median over wells of the share of placements of 144 months on which Model M's beta_3 is identified; n = 6 wells (C1)
-reclen_beta3_reldev_A_median_L24_C2,,,0.1700567165564133,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 24; n = 19 wells (C2)"
+reclen_beta3_reldev_A_median_L24_C2,,,0.17070159771344406,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 24; n = 19 wells (C2)"
 reclen_identified_share_A_median_L24_C2,,,1.0,fraction,median over wells of the share of placements of 24 months on which Model A's beta_3 is identified; n = 19 wells (C2)
-reclen_beta3_reldev_A_median_L36_C2,,,0.10781621163340516,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 36; n = 19 wells (C2)"
+reclen_beta3_reldev_A_median_L36_C2,,,0.11021960636946715,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 36; n = 19 wells (C2)"
 reclen_identified_share_A_median_L36_C2,,,1.0,fraction,median over wells of the share of placements of 36 months on which Model A's beta_3 is identified; n = 19 wells (C2)
 reclen_beta3_reldev_A_median_L48_C2,,,0.10955334015992868,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 48; n = 19 wells (C2)"
 reclen_identified_share_A_median_L48_C2,,,1.0,fraction,median over wells of the share of placements of 48 months on which Model A's beta_3 is identified; n = 19 wells (C2)
-reclen_beta3_reldev_A_median_L60_C2,,,0.10148941201169115,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 60; n = 19 wells (C2)"
+reclen_beta3_reldev_A_median_L60_C2,,,0.10768228957894499,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 60; n = 19 wells (C2)"
 reclen_identified_share_A_median_L60_C2,,,1.0,fraction,median over wells of the share of placements of 60 months on which Model A's beta_3 is identified; n = 19 wells (C2)
-reclen_beta3_reldev_A_median_L80_C2,,,0.04398079541890981,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 80; n = 19 wells (C2)"
+reclen_beta3_reldev_A_median_L80_C2,,,0.04775479604338889,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 80; n = 19 wells (C2)"
 reclen_identified_share_A_median_L80_C2,,,1.0,fraction,median over wells of the share of placements of 80 months on which Model A's beta_3 is identified; n = 19 wells (C2)
 reclen_beta3_reldev_A_median_L100_C2,,,0.04953780990196255,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 100; n = 19 wells (C2)"
 reclen_identified_share_A_median_L100_C2,,,1.0,fraction,median over wells of the share of placements of 100 months on which Model A's beta_3 is identified; n = 19 wells (C2)
-reclen_beta3_reldev_A_median_L120_C2,,,0.08818066302256145,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 120; n = 19 wells (C2)"
+reclen_beta3_reldev_A_median_L120_C2,,,0.08935855872964682,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 120; n = 19 wells (C2)"
 reclen_identified_share_A_median_L120_C2,,,1.0,fraction,median over wells of the share of placements of 120 months on which Model A's beta_3 is identified; n = 19 wells (C2)
-reclen_beta3_reldev_A_median_L144_C2,,,0.0227372395454587,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 144; n = 19 wells (C2)"
+reclen_beta3_reldev_A_median_L144_C2,,,0.023191950698832953,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 144; n = 19 wells (C2)"
 reclen_identified_share_A_median_L144_C2,,,1.0,fraction,median over wells of the share of placements of 144 months on which Model A's beta_3 is identified; n = 19 wells (C2)
-reclen_beta3_reldev_B_median_L24_C2,,,0.23739487501132828,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 24; n = 19 wells (C2)"
+reclen_beta3_reldev_B_median_L24_C2,,,0.23092392251898186,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 24; n = 19 wells (C2)"
 reclen_identified_share_B_median_L24_C2,,,0.8333333333333334,fraction,median over wells of the share of placements of 24 months on which Model B's beta_3 is identified; n = 19 wells (C2)
-reclen_beta3_reldev_B_median_L36_C2,,,0.0846199760548142,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 36; n = 19 wells (C2)"
+reclen_beta3_reldev_B_median_L36_C2,,,0.08808539600257981,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 36; n = 19 wells (C2)"
 reclen_identified_share_B_median_L36_C2,,,1.0,fraction,median over wells of the share of placements of 36 months on which Model B's beta_3 is identified; n = 19 wells (C2)
 reclen_beta3_reldev_B_median_L48_C2,,,0.17736847457014648,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 48; n = 19 wells (C2)"
 reclen_identified_share_B_median_L48_C2,,,1.0,fraction,median over wells of the share of placements of 48 months on which Model B's beta_3 is identified; n = 19 wells (C2)
@@ -394,13 +394,13 @@ reclen_beta3_reldev_B_median_L80_C2,,,0.10083695168355411,fraction,"median over 
 reclen_identified_share_B_median_L80_C2,,,1.0,fraction,median over wells of the share of placements of 80 months on which Model B's beta_3 is identified; n = 19 wells (C2)
 reclen_beta3_reldev_B_median_L100_C2,,,0.06533235159954609,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 100; n = 19 wells (C2)"
 reclen_identified_share_B_median_L100_C2,,,1.0,fraction,median over wells of the share of placements of 100 months on which Model B's beta_3 is identified; n = 19 wells (C2)
-reclen_beta3_reldev_B_median_L120_C2,,,0.029527140475585134,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 120; n = 19 wells (C2)"
+reclen_beta3_reldev_B_median_L120_C2,,,0.03329868315810325,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 120; n = 19 wells (C2)"
 reclen_identified_share_B_median_L120_C2,,,1.0,fraction,median over wells of the share of placements of 120 months on which Model B's beta_3 is identified; n = 19 wells (C2)
-reclen_beta3_reldev_B_median_L144_C2,,,0.04385562537037824,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 144; n = 19 wells (C2)"
+reclen_beta3_reldev_B_median_L144_C2,,,0.043230336831210914,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 144; n = 19 wells (C2)"
 reclen_identified_share_B_median_L144_C2,,,1.0,fraction,median over wells of the share of placements of 144 months on which Model B's beta_3 is identified; n = 19 wells (C2)
 reclen_beta3_reldev_M_median_L24_C2,,,0.18167721688174931,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 24; n = 19 wells (C2)"
 reclen_identified_share_M_median_L24_C2,,,0.8571428571428571,fraction,median over wells of the share of placements of 24 months on which Model M's beta_3 is identified; n = 19 wells (C2)
-reclen_beta3_reldev_M_median_L36_C2,,,0.12696759084778775,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 36; n = 19 wells (C2)"
+reclen_beta3_reldev_M_median_L36_C2,,,0.122315229760388,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 36; n = 19 wells (C2)"
 reclen_identified_share_M_median_L36_C2,,,1.0,fraction,median over wells of the share of placements of 36 months on which Model M's beta_3 is identified; n = 19 wells (C2)
 reclen_beta3_reldev_M_median_L48_C2,,,0.13171999305353443,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 48; n = 19 wells (C2)"
 reclen_identified_share_M_median_L48_C2,,,1.0,fraction,median over wells of the share of placements of 48 months on which Model M's beta_3 is identified; n = 19 wells (C2)
@@ -408,33 +408,33 @@ reclen_beta3_reldev_M_median_L60_C2,,,0.12484292391909357,fraction,"median over 
 reclen_identified_share_M_median_L60_C2,,,1.0,fraction,median over wells of the share of placements of 60 months on which Model M's beta_3 is identified; n = 19 wells (C2)
 reclen_beta3_reldev_M_median_L80_C2,,,0.046881585649322544,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 80; n = 19 wells (C2)"
 reclen_identified_share_M_median_L80_C2,,,1.0,fraction,median over wells of the share of placements of 80 months on which Model M's beta_3 is identified; n = 19 wells (C2)
-reclen_beta3_reldev_M_median_L100_C2,,,0.07089966567302008,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 100; n = 19 wells (C2)"
+reclen_beta3_reldev_M_median_L100_C2,,,0.07128843160692588,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 100; n = 19 wells (C2)"
 reclen_identified_share_M_median_L100_C2,,,1.0,fraction,median over wells of the share of placements of 100 months on which Model M's beta_3 is identified; n = 19 wells (C2)
-reclen_beta3_reldev_M_median_L120_C2,,,0.1069925295542915,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 120; n = 19 wells (C2)"
+reclen_beta3_reldev_M_median_L120_C2,,,0.10200598189280896,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 120; n = 19 wells (C2)"
 reclen_identified_share_M_median_L120_C2,,,1.0,fraction,median over wells of the share of placements of 120 months on which Model M's beta_3 is identified; n = 19 wells (C2)
-reclen_beta3_reldev_M_median_L144_C2,,,0.020619084862738446,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 144; n = 19 wells (C2)"
+reclen_beta3_reldev_M_median_L144_C2,,,0.02313359305257956,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 144; n = 19 wells (C2)"
 reclen_identified_share_M_median_L144_C2,,,1.0,fraction,median over wells of the share of placements of 144 months on which Model M's beta_3 is identified; n = 19 wells (C2)
-reclen_beta3_reldev_A_median_L24_C3,,,0.16727821213432126,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 24; n = 12 wells (C3)"
+reclen_beta3_reldev_A_median_L24_C3,,,0.16641469647954138,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 24; n = 12 wells (C3)"
 reclen_identified_share_A_median_L24_C3,,,0.8571428571428571,fraction,median over wells of the share of placements of 24 months on which Model A's beta_3 is identified; n = 12 wells (C3)
-reclen_beta3_reldev_A_median_L36_C3,,,0.1377567091149513,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 36; n = 12 wells (C3)"
+reclen_beta3_reldev_A_median_L36_C3,,,0.13773168116018378,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 36; n = 12 wells (C3)"
 reclen_identified_share_A_median_L36_C3,,,1.0,fraction,median over wells of the share of placements of 36 months on which Model A's beta_3 is identified; n = 12 wells (C3)
 reclen_beta3_reldev_A_median_L48_C3,,,0.09451646564319433,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 48; n = 12 wells (C3)"
 reclen_identified_share_A_median_L48_C3,,,1.0,fraction,median over wells of the share of placements of 48 months on which Model A's beta_3 is identified; n = 12 wells (C3)
-reclen_beta3_reldev_A_median_L60_C3,,,0.09235990642256886,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 60; n = 12 wells (C3)"
+reclen_beta3_reldev_A_median_L60_C3,,,0.09289497727490525,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 60; n = 12 wells (C3)"
 reclen_identified_share_A_median_L60_C3,,,1.0,fraction,median over wells of the share of placements of 60 months on which Model A's beta_3 is identified; n = 12 wells (C3)
 reclen_beta3_reldev_A_median_L80_C3,,,0.09760750605250815,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 80; n = 12 wells (C3)"
 reclen_identified_share_A_median_L80_C3,,,1.0,fraction,median over wells of the share of placements of 80 months on which Model A's beta_3 is identified; n = 12 wells (C3)
-reclen_beta3_reldev_A_median_L100_C3,,,0.04392485377756716,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 100; n = 12 wells (C3)"
+reclen_beta3_reldev_A_median_L100_C3,,,0.04823015664684438,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 100; n = 12 wells (C3)"
 reclen_identified_share_A_median_L100_C3,,,1.0,fraction,median over wells of the share of placements of 100 months on which Model A's beta_3 is identified; n = 12 wells (C3)
 reclen_beta3_reldev_A_median_L120_C3,,,0.029759272774781187,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 120; n = 12 wells (C3)"
 reclen_identified_share_A_median_L120_C3,,,1.0,fraction,median over wells of the share of placements of 120 months on which Model A's beta_3 is identified; n = 12 wells (C3)
-reclen_beta3_reldev_A_median_L144_C3,,,0.025567827364390006,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 144; n = 11 wells (C3)"
+reclen_beta3_reldev_A_median_L144_C3,,,0.020720508392418235,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 144; n = 11 wells (C3)"
 reclen_identified_share_A_median_L144_C3,,,1.0,fraction,median over wells of the share of placements of 144 months on which Model A's beta_3 is identified; n = 11 wells (C3)
 reclen_beta3_reldev_B_median_L24_C3,,,0.2338069239348961,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 24; n = 12 wells (C3)"
 reclen_identified_share_B_median_L24_C3,,,0.35416666666666663,fraction,median over wells of the share of placements of 24 months on which Model B's beta_3 is identified; n = 12 wells (C3)
-reclen_beta3_reldev_B_median_L36_C3,,,0.27529227382959465,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 36; n = 12 wells (C3)"
+reclen_beta3_reldev_B_median_L36_C3,,,0.288329421138984,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 36; n = 12 wells (C3)"
 reclen_identified_share_B_median_L36_C3,,,0.6,fraction,median over wells of the share of placements of 36 months on which Model B's beta_3 is identified; n = 12 wells (C3)
-reclen_beta3_reldev_B_median_L48_C3,,,0.2933736938108472,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 48; n = 12 wells (C3)"
+reclen_beta3_reldev_B_median_L48_C3,,,0.2794749572466647,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 48; n = 12 wells (C3)"
 reclen_identified_share_B_median_L48_C3,,,0.5833333333333333,fraction,median over wells of the share of placements of 48 months on which Model B's beta_3 is identified; n = 12 wells (C3)
 reclen_beta3_reldev_B_median_L60_C3,,,0.08759525266029539,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 60; n = 12 wells (C3)"
 reclen_identified_share_B_median_L60_C3,,,1.0,fraction,median over wells of the share of placements of 60 months on which Model B's beta_3 is identified; n = 12 wells (C3)
@@ -450,35 +450,35 @@ reclen_beta3_reldev_M_median_L24_C3,,,0.1474626343089781,fraction,"median over w
 reclen_identified_share_M_median_L24_C3,,,0.8660714285714286,fraction,median over wells of the share of placements of 24 months on which Model M's beta_3 is identified; n = 12 wells (C3)
 reclen_beta3_reldev_M_median_L36_C3,,,0.13516061026649207,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 36; n = 12 wells (C3)"
 reclen_identified_share_M_median_L36_C3,,,1.0,fraction,median over wells of the share of placements of 36 months on which Model M's beta_3 is identified; n = 12 wells (C3)
-reclen_beta3_reldev_M_median_L48_C3,,,0.119234450522473,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 48; n = 12 wells (C3)"
+reclen_beta3_reldev_M_median_L48_C3,,,0.11793823096186537,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 48; n = 12 wells (C3)"
 reclen_identified_share_M_median_L48_C3,,,1.0,fraction,median over wells of the share of placements of 48 months on which Model M's beta_3 is identified; n = 12 wells (C3)
 reclen_beta3_reldev_M_median_L60_C3,,,0.08955661138108112,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 60; n = 12 wells (C3)"
 reclen_identified_share_M_median_L60_C3,,,1.0,fraction,median over wells of the share of placements of 60 months on which Model M's beta_3 is identified; n = 12 wells (C3)
 reclen_beta3_reldev_M_median_L80_C3,,,0.09983977462349553,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 80; n = 12 wells (C3)"
 reclen_identified_share_M_median_L80_C3,,,1.0,fraction,median over wells of the share of placements of 80 months on which Model M's beta_3 is identified; n = 12 wells (C3)
-reclen_beta3_reldev_M_median_L100_C3,,,0.04383976030755665,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 100; n = 12 wells (C3)"
+reclen_beta3_reldev_M_median_L100_C3,,,0.04537359852271461,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 100; n = 12 wells (C3)"
 reclen_identified_share_M_median_L100_C3,,,1.0,fraction,median over wells of the share of placements of 100 months on which Model M's beta_3 is identified; n = 12 wells (C3)
-reclen_beta3_reldev_M_median_L120_C3,,,0.034874183783216994,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 120; n = 12 wells (C3)"
+reclen_beta3_reldev_M_median_L120_C3,,,0.03525431168062104,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 120; n = 12 wells (C3)"
 reclen_identified_share_M_median_L120_C3,,,1.0,fraction,median over wells of the share of placements of 120 months on which Model M's beta_3 is identified; n = 12 wells (C3)
-reclen_beta3_reldev_M_median_L144_C3,,,0.022559747106605244,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 144; n = 11 wells (C3)"
+reclen_beta3_reldev_M_median_L144_C3,,,0.0161352809921258,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 144; n = 11 wells (C3)"
 reclen_identified_share_M_median_L144_C3,,,1.0,fraction,median over wells of the share of placements of 144 months on which Model M's beta_3 is identified; n = 11 wells (C3)
-reclen_beta3_reldev_A_median_L24_C4,,,0.5104125066886731,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 24; n = 8 wells (C4)"
+reclen_beta3_reldev_A_median_L24_C4,,,0.512267995070584,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 24; n = 8 wells (C4)"
 reclen_identified_share_A_median_L24_C4,,,0.0,fraction,median over wells of the share of placements of 24 months on which Model A's beta_3 is identified; n = 9 wells (C4)
-reclen_beta3_reldev_A_median_L36_C4,,,0.28427034611895385,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 36; n = 8 wells (C4)"
+reclen_beta3_reldev_A_median_L36_C4,,,0.2884109803690379,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 36; n = 8 wells (C4)"
 reclen_identified_share_A_median_L36_C4,,,0.2,fraction,median over wells of the share of placements of 36 months on which Model A's beta_3 is identified; n = 9 wells (C4)
-reclen_beta3_reldev_A_median_L48_C4,,,0.265318775867864,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 48; n = 8 wells (C4)"
+reclen_beta3_reldev_A_median_L48_C4,,,0.2692684417984592,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 48; n = 8 wells (C4)"
 reclen_identified_share_A_median_L48_C4,,,0.3333333333333333,fraction,median over wells of the share of placements of 48 months on which Model A's beta_3 is identified; n = 9 wells (C4)
-reclen_beta3_reldev_A_median_L60_C4,,,0.16833696209369092,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 60; n = 8 wells (C4)"
+reclen_beta3_reldev_A_median_L60_C4,,,0.1720945931434597,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 60; n = 8 wells (C4)"
 reclen_identified_share_A_median_L60_C4,,,0.3333333333333333,fraction,median over wells of the share of placements of 60 months on which Model A's beta_3 is identified; n = 9 wells (C4)
-reclen_beta3_reldev_A_median_L80_C4,,,0.448308235713259,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 80; n = 8 wells (C4)"
+reclen_beta3_reldev_A_median_L80_C4,,,0.4535552067978358,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 80; n = 8 wells (C4)"
 reclen_identified_share_A_median_L80_C4,,,0.5,fraction,median over wells of the share of placements of 80 months on which Model A's beta_3 is identified; n = 9 wells (C4)
-reclen_beta3_reldev_A_median_L100_C4,,,0.22220861014792803,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 100; n = 8 wells (C4)"
+reclen_beta3_reldev_A_median_L100_C4,,,0.2258772260195352,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 100; n = 8 wells (C4)"
 reclen_identified_share_A_median_L100_C4,,,1.0,fraction,median over wells of the share of placements of 100 months on which Model A's beta_3 is identified; n = 9 wells (C4)
-reclen_beta3_reldev_A_median_L120_C4,,,0.14321191516922382,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 120; n = 8 wells (C4)"
+reclen_beta3_reldev_A_median_L120_C4,,,0.12610043671729065,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 120; n = 8 wells (C4)"
 reclen_identified_share_A_median_L120_C4,,,1.0,fraction,median over wells of the share of placements of 120 months on which Model A's beta_3 is identified; n = 9 wells (C4)
-reclen_beta3_reldev_A_median_L144_C4,,,0.02523893885478229,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 144; n = 8 wells (C4)"
+reclen_beta3_reldev_A_median_L144_C4,,,0.024461262747681234,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 144; n = 8 wells (C4)"
 reclen_identified_share_A_median_L144_C4,,,1.0,fraction,median over wells of the share of placements of 144 months on which Model A's beta_3 is identified; n = 9 wells (C4)
-reclen_beta3_reldev_B_median_L24_C4,,,0.9905553240182706,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 24; n = 9 wells (C4)"
+reclen_beta3_reldev_B_median_L24_C4,,,0.9899930881349875,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 24; n = 9 wells (C4)"
 reclen_identified_share_B_median_L24_C4,,,0.0,fraction,median over wells of the share of placements of 24 months on which Model B's beta_3 is identified; n = 9 wells (C4)
 reclen_beta3_reldev_B_median_L36_C4,,,0.4111289919622386,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 36; n = 9 wells (C4)"
 reclen_identified_share_B_median_L36_C4,,,0.0,fraction,median over wells of the share of placements of 36 months on which Model B's beta_3 is identified; n = 9 wells (C4)
@@ -492,49 +492,49 @@ reclen_beta3_reldev_B_median_L100_C4,,,0.38854752104451773,fraction,"median over
 reclen_identified_share_B_median_L100_C4,,,0.0,fraction,median over wells of the share of placements of 100 months on which Model B's beta_3 is identified; n = 9 wells (C4)
 reclen_beta3_reldev_B_median_L120_C4,,,0.3024791037187282,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 120; n = 9 wells (C4)"
 reclen_identified_share_B_median_L120_C4,,,0.0,fraction,median over wells of the share of placements of 120 months on which Model B's beta_3 is identified; n = 9 wells (C4)
-reclen_beta3_reldev_B_median_L144_C4,,,0.09448937128626589,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 144; n = 9 wells (C4)"
+reclen_beta3_reldev_B_median_L144_C4,,,0.1054707118527588,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 144; n = 9 wells (C4)"
 reclen_identified_share_B_median_L144_C4,,,0.0,fraction,median over wells of the share of placements of 144 months on which Model B's beta_3 is identified; n = 9 wells (C4)
-reclen_beta3_reldev_M_median_L24_C4,,,0.4606704914115969,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 24; n = 8 wells (C4)"
+reclen_beta3_reldev_M_median_L24_C4,,,0.45906999669073706,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 24; n = 8 wells (C4)"
 reclen_identified_share_M_median_L24_C4,,,0.14285714285714285,fraction,median over wells of the share of placements of 24 months on which Model M's beta_3 is identified; n = 9 wells (C4)
-reclen_beta3_reldev_M_median_L36_C4,,,0.3601651407048803,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 36; n = 8 wells (C4)"
+reclen_beta3_reldev_M_median_L36_C4,,,0.3588250635138155,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 36; n = 8 wells (C4)"
 reclen_identified_share_M_median_L36_C4,,,0.2,fraction,median over wells of the share of placements of 36 months on which Model M's beta_3 is identified; n = 9 wells (C4)
-reclen_beta3_reldev_M_median_L48_C4,,,0.23431655242679672,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 48; n = 8 wells (C4)"
+reclen_beta3_reldev_M_median_L48_C4,,,0.2380205384415881,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 48; n = 8 wells (C4)"
 reclen_identified_share_M_median_L48_C4,,,0.3333333333333333,fraction,median over wells of the share of placements of 48 months on which Model M's beta_3 is identified; n = 9 wells (C4)
-reclen_beta3_reldev_M_median_L60_C4,,,0.12427520425665828,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 60; n = 8 wells (C4)"
-reclen_identified_share_M_median_L60_C4,,,0.0,fraction,median over wells of the share of placements of 60 months on which Model M's beta_3 is identified; n = 9 wells (C4)
-reclen_beta3_reldev_M_median_L80_C4,,,0.46484556758816326,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 80; n = 8 wells (C4)"
+reclen_beta3_reldev_M_median_L60_C4,,,0.12333027627756865,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 60; n = 8 wells (C4)"
+reclen_identified_share_M_median_L60_C4,,,0.3333333333333333,fraction,median over wells of the share of placements of 60 months on which Model M's beta_3 is identified; n = 9 wells (C4)
+reclen_beta3_reldev_M_median_L80_C4,,,0.4699066615732147,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 80; n = 8 wells (C4)"
 reclen_identified_share_M_median_L80_C4,,,0.5,fraction,median over wells of the share of placements of 80 months on which Model M's beta_3 is identified; n = 9 wells (C4)
 reclen_beta3_reldev_M_median_L100_C4,,,0.1714870648075274,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 100; n = 8 wells (C4)"
 reclen_identified_share_M_median_L100_C4,,,1.0,fraction,median over wells of the share of placements of 100 months on which Model M's beta_3 is identified; n = 9 wells (C4)
-reclen_beta3_reldev_M_median_L120_C4,,,0.11511568071444223,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 120; n = 8 wells (C4)"
+reclen_beta3_reldev_M_median_L120_C4,,,0.11325903815427274,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 120; n = 8 wells (C4)"
 reclen_identified_share_M_median_L120_C4,,,1.0,fraction,median over wells of the share of placements of 120 months on which Model M's beta_3 is identified; n = 9 wells (C4)
 reclen_beta3_reldev_M_median_L144_C4,,,0.03655365099035157,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 144; n = 8 wells (C4)"
 reclen_identified_share_M_median_L144_C4,,,1.0,fraction,median over wells of the share of placements of 144 months on which Model M's beta_3 is identified; n = 9 wells (C4)
-reclen_beta3_reldev_A_median_L24_C5,,,0.18736447957901414,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 24; n = 5 wells (C5)"
+reclen_beta3_reldev_A_median_L24_C5,,,0.18840061248436357,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 24; n = 5 wells (C5)"
 reclen_identified_share_A_median_L24_C5,,,0.875,fraction,median over wells of the share of placements of 24 months on which Model A's beta_3 is identified; n = 5 wells (C5)
 reclen_beta3_reldev_A_median_L36_C5,,,0.16441564827234967,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 36; n = 5 wells (C5)"
 reclen_identified_share_A_median_L36_C5,,,1.0,fraction,median over wells of the share of placements of 36 months on which Model A's beta_3 is identified; n = 5 wells (C5)
 reclen_beta3_reldev_A_median_L48_C5,,,0.08547988307005128,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 48; n = 5 wells (C5)"
 reclen_identified_share_A_median_L48_C5,,,1.0,fraction,median over wells of the share of placements of 48 months on which Model A's beta_3 is identified; n = 5 wells (C5)
-reclen_beta3_reldev_A_median_L60_C5,,,0.1922984929972108,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 60; n = 5 wells (C5)"
+reclen_beta3_reldev_A_median_L60_C5,,,0.19159366636351993,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 60; n = 5 wells (C5)"
 reclen_identified_share_A_median_L60_C5,,,1.0,fraction,median over wells of the share of placements of 60 months on which Model A's beta_3 is identified; n = 5 wells (C5)
 reclen_beta3_reldev_A_median_L80_C5,,,0.18215161066047736,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 80; n = 5 wells (C5)"
 reclen_identified_share_A_median_L80_C5,,,1.0,fraction,median over wells of the share of placements of 80 months on which Model A's beta_3 is identified; n = 5 wells (C5)
-reclen_beta3_reldev_A_median_L100_C5,,,0.08268490634677117,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 100; n = 5 wells (C5)"
+reclen_beta3_reldev_A_median_L100_C5,,,0.08362969244816165,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 100; n = 5 wells (C5)"
 reclen_identified_share_A_median_L100_C5,,,1.0,fraction,median over wells of the share of placements of 100 months on which Model A's beta_3 is identified; n = 5 wells (C5)
-reclen_beta3_reldev_A_median_L120_C5,,,0.08488343583243596,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 120; n = 5 wells (C5)"
+reclen_beta3_reldev_A_median_L120_C5,,,0.08440350513453176,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 120; n = 5 wells (C5)"
 reclen_identified_share_A_median_L120_C5,,,1.0,fraction,median over wells of the share of placements of 120 months on which Model A's beta_3 is identified; n = 5 wells (C5)
 reclen_beta3_reldev_A_median_L144_C5,,,0.0458596254933219,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model A, L = 144; n = 5 wells (C5)"
 reclen_identified_share_A_median_L144_C5,,,1.0,fraction,median over wells of the share of placements of 144 months on which Model A's beta_3 is identified; n = 5 wells (C5)
 reclen_beta3_reldev_B_median_L24_C5,,,0.532124106886621,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 24; n = 5 wells (C5)"
 reclen_identified_share_B_median_L24_C5,,,0.25,fraction,median over wells of the share of placements of 24 months on which Model B's beta_3 is identified; n = 5 wells (C5)
-reclen_beta3_reldev_B_median_L36_C5,,,0.4092820473570289,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 36; n = 5 wells (C5)"
+reclen_beta3_reldev_B_median_L36_C5,,,0.4115333969887507,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 36; n = 5 wells (C5)"
 reclen_identified_share_B_median_L36_C5,,,0.4,fraction,median over wells of the share of placements of 36 months on which Model B's beta_3 is identified; n = 5 wells (C5)
-reclen_beta3_reldev_B_median_L48_C5,,,0.4362435134762103,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 48; n = 5 wells (C5)"
+reclen_beta3_reldev_B_median_L48_C5,,,0.43779522243597563,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 48; n = 5 wells (C5)"
 reclen_identified_share_B_median_L48_C5,,,0.5,fraction,median over wells of the share of placements of 48 months on which Model B's beta_3 is identified; n = 5 wells (C5)
 reclen_beta3_reldev_B_median_L60_C5,,,0.14754041081326053,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 60; n = 5 wells (C5)"
 reclen_identified_share_B_median_L60_C5,,,1.0,fraction,median over wells of the share of placements of 60 months on which Model B's beta_3 is identified; n = 5 wells (C5)
-reclen_beta3_reldev_B_median_L80_C5,,,0.13077183842256485,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 80; n = 5 wells (C5)"
+reclen_beta3_reldev_B_median_L80_C5,,,0.13179428956408612,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 80; n = 5 wells (C5)"
 reclen_identified_share_B_median_L80_C5,,,0.5,fraction,median over wells of the share of placements of 80 months on which Model B's beta_3 is identified; n = 5 wells (C5)
 reclen_beta3_reldev_B_median_L100_C5,,,0.08613935435679165,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 100; n = 5 wells (C5)"
 reclen_identified_share_B_median_L100_C5,,,1.0,fraction,median over wells of the share of placements of 100 months on which Model B's beta_3 is identified; n = 5 wells (C5)
@@ -542,30 +542,30 @@ reclen_beta3_reldev_B_median_L120_C5,,,0.044814834829219885,fraction,"median ove
 reclen_identified_share_B_median_L120_C5,,,1.0,fraction,median over wells of the share of placements of 120 months on which Model B's beta_3 is identified; n = 5 wells (C5)
 reclen_beta3_reldev_B_median_L144_C5,,,0.121857520392462,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model B, L = 144; n = 5 wells (C5)"
 reclen_identified_share_B_median_L144_C5,,,1.0,fraction,median over wells of the share of placements of 144 months on which Model B's beta_3 is identified; n = 5 wells (C5)
-reclen_beta3_reldev_M_median_L24_C5,,,0.1925705769591024,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 24; n = 5 wells (C5)"
+reclen_beta3_reldev_M_median_L24_C5,,,0.1935696581540507,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 24; n = 5 wells (C5)"
 reclen_identified_share_M_median_L24_C5,,,0.875,fraction,median over wells of the share of placements of 24 months on which Model M's beta_3 is identified; n = 5 wells (C5)
 reclen_beta3_reldev_M_median_L36_C5,,,0.15592529648490927,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 36; n = 5 wells (C5)"
 reclen_identified_share_M_median_L36_C5,,,1.0,fraction,median over wells of the share of placements of 36 months on which Model M's beta_3 is identified; n = 5 wells (C5)
 reclen_beta3_reldev_M_median_L48_C5,,,0.08196439693325674,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 48; n = 5 wells (C5)"
 reclen_identified_share_M_median_L48_C5,,,1.0,fraction,median over wells of the share of placements of 48 months on which Model M's beta_3 is identified; n = 5 wells (C5)
-reclen_beta3_reldev_M_median_L60_C5,,,0.19594210600202455,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 60; n = 5 wells (C5)"
+reclen_beta3_reldev_M_median_L60_C5,,,0.19526850299934817,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 60; n = 5 wells (C5)"
 reclen_identified_share_M_median_L60_C5,,,1.0,fraction,median over wells of the share of placements of 60 months on which Model M's beta_3 is identified; n = 5 wells (C5)
 reclen_beta3_reldev_M_median_L80_C5,,,0.18186380707017508,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 80; n = 5 wells (C5)"
 reclen_identified_share_M_median_L80_C5,,,1.0,fraction,median over wells of the share of placements of 80 months on which Model M's beta_3 is identified; n = 5 wells (C5)
-reclen_beta3_reldev_M_median_L100_C5,,,0.08126787888772591,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 100; n = 5 wells (C5)"
+reclen_beta3_reldev_M_median_L100_C5,,,0.08217371576259902,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 100; n = 5 wells (C5)"
 reclen_identified_share_M_median_L100_C5,,,1.0,fraction,median over wells of the share of placements of 100 months on which Model M's beta_3 is identified; n = 5 wells (C5)
-reclen_beta3_reldev_M_median_L120_C5,,,0.08425749435956442,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 120; n = 5 wells (C5)"
+reclen_beta3_reldev_M_median_L120_C5,,,0.08382190255046651,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 120; n = 5 wells (C5)"
 reclen_identified_share_M_median_L120_C5,,,1.0,fraction,median over wells of the share of placements of 120 months on which Model M's beta_3 is identified; n = 5 wells (C5)
 reclen_beta3_reldev_M_median_L144_C5,,,0.0465376545554963,fraction,"median over wells of the median over placements of |beta_3(L)/beta_3(full) - 1|, Model M, L = 144; n = 5 wells (C5)"
 reclen_identified_share_M_median_L144_C5,,,1.0,fraction,median over wells of the share of placements of 144 months on which Model M's beta_3 is identified; n = 5 wells (C5)
-reclen_stable_length_months_A_median_all,,,36.0,months,"median stable length, Model A (tolerance 0.2); 64 of 66 wells reach it within the lengths tested (all)"
+reclen_stable_length_months_A_median_all,,,30.0,months,"median stable length, Model A (tolerance 0.2); 64 of 66 wells reach it within the lengths tested (all)"
 reclen_stable_length_in_efolds_A_median_all,,,5.241592631017378,,"median stable length in full-record Model B mean-reversion times, Model A (tolerance 0.2); 64 of 66 wells reach it within the lengths tested (all)"
 reclen_stable_n_wells_reached_A_all,,,64.0,count,wells whose Model A beta_3 becomes stable within the lengths tested (all)
-reclen_stable_length_months_B_median_all,,,60.0,months,"median stable length, Model B (tolerance 0.2); 63 of 66 wells reach it within the lengths tested (all)"
-reclen_stable_length_in_efolds_B_median_all,,,7.851451227756355,,"median stable length in full-record Model B mean-reversion times, Model B (tolerance 0.2); 63 of 66 wells reach it within the lengths tested (all)"
-reclen_stable_n_wells_reached_B_all,,,63.0,count,wells whose Model B beta_3 becomes stable within the lengths tested (all)
+reclen_stable_length_months_B_median_all,,,60.0,months,"median stable length, Model B (tolerance 0.2); 64 of 66 wells reach it within the lengths tested (all)"
+reclen_stable_length_in_efolds_B_median_all,,,7.962579184690331,,"median stable length in full-record Model B mean-reversion times, Model B (tolerance 0.2); 64 of 66 wells reach it within the lengths tested (all)"
+reclen_stable_n_wells_reached_B_all,,,64.0,count,wells whose Model B beta_3 becomes stable within the lengths tested (all)
 reclen_stable_length_months_M_median_all,,,36.0,months,"median stable length, Model M (tolerance 0.2); 64 of 66 wells reach it within the lengths tested (all)"
-reclen_stable_length_in_efolds_M_median_all,,,5.986526853865637,,"median stable length in full-record Model B mean-reversion times, Model M (tolerance 0.2); 64 of 66 wells reach it within the lengths tested (all)"
+reclen_stable_length_in_efolds_M_median_all,,,5.93487605699252,,"median stable length in full-record Model B mean-reversion times, Model M (tolerance 0.2); 64 of 66 wells reach it within the lengths tested (all)"
 reclen_stable_n_wells_reached_M_all,,,64.0,count,wells whose Model M beta_3 becomes stable within the lengths tested (all)
 reclen_stable_length_months_A_median_C1,,,42.0,months,"median stable length, Model A (tolerance 0.2); 6 of 6 wells reach it within the lengths tested (C1)"
 reclen_stable_length_in_efolds_A_median_C1,,,16.516734575844083,,"median stable length in full-record Model B mean-reversion times, Model A (tolerance 0.2); 6 of 6 wells reach it within the lengths tested (C1)"
@@ -577,7 +577,7 @@ reclen_stable_length_months_M_median_C1,,,80.0,months,"median stable length, Mod
 reclen_stable_length_in_efolds_M_median_C1,,,33.01495474180785,,"median stable length in full-record Model B mean-reversion times, Model M (tolerance 0.2); 6 of 6 wells reach it within the lengths tested (C1)"
 reclen_stable_n_wells_reached_M_C1,,,6.0,count,wells whose Model M beta_3 becomes stable within the lengths tested (C1)
 reclen_stable_length_months_A_median_C2,,,24.0,months,"median stable length, Model A (tolerance 0.2); 19 of 19 wells reach it within the lengths tested (C2)"
-reclen_stable_length_in_efolds_A_median_C2,,,5.802101481531617,,"median stable length in full-record Model B mean-reversion times, Model A (tolerance 0.2); 19 of 19 wells reach it within the lengths tested (C2)"
+reclen_stable_length_in_efolds_A_median_C2,,,5.764731341296832,,"median stable length in full-record Model B mean-reversion times, Model A (tolerance 0.2); 19 of 19 wells reach it within the lengths tested (C2)"
 reclen_stable_n_wells_reached_A_C2,,,19.0,count,wells whose Model A beta_3 becomes stable within the lengths tested (C2)
 reclen_stable_length_months_B_median_C2,,,36.0,months,"median stable length, Model B (tolerance 0.2); 19 of 19 wells reach it within the lengths tested (C2)"
 reclen_stable_length_in_efolds_B_median_C2,,,8.51695620830002,,"median stable length in full-record Model B mean-reversion times, Model B (tolerance 0.2); 19 of 19 wells reach it within the lengths tested (C2)"
@@ -613,22 +613,22 @@ reclen_stable_length_months_M_median_C5,,,80.0,months,"median stable length, Mod
 reclen_stable_length_in_efolds_M_median_C5,,,5.452609053359139,,"median stable length in full-record Model B mean-reversion times, Model M (tolerance 0.2); 5 of 5 wells reach it within the lengths tested (C5)"
 reclen_stable_n_wells_reached_M_C5,,,5.0,count,wells whose Model M beta_3 becomes stable within the lengths tested (C5)
 reclen_stable_length_months_A_median_open_dune,,,24.0,months,"median stable length, Model A (tolerance 0.2); 50 of 50 wells reach it within the lengths tested (open_dune)"
-reclen_stable_length_in_efolds_A_median_open_dune,,,5.747355198714279,,"median stable length in full-record Model B mean-reversion times, Model A (tolerance 0.2); 50 of 50 wells reach it within the lengths tested (open_dune)"
+reclen_stable_length_in_efolds_A_median_open_dune,,,5.728670128596886,,"median stable length in full-record Model B mean-reversion times, Model A (tolerance 0.2); 50 of 50 wells reach it within the lengths tested (open_dune)"
 reclen_stable_n_wells_reached_A_open_dune,,,50.0,count,wells whose Model A beta_3 becomes stable within the lengths tested (open_dune)
 reclen_stable_length_months_B_median_open_dune,,,60.0,months,"median stable length, Model B (tolerance 0.2); 50 of 50 wells reach it within the lengths tested (open_dune)"
-reclen_stable_length_in_efolds_B_median_open_dune,,,8.691145040753081,,"median stable length in full-record Model B mean-reversion times, Model B (tolerance 0.2); 50 of 50 wells reach it within the lengths tested (open_dune)"
+reclen_stable_length_in_efolds_B_median_open_dune,,,8.606261715749348,,"median stable length in full-record Model B mean-reversion times, Model B (tolerance 0.2); 50 of 50 wells reach it within the lengths tested (open_dune)"
 reclen_stable_n_wells_reached_B_open_dune,,,50.0,count,wells whose Model B beta_3 becomes stable within the lengths tested (open_dune)
 reclen_stable_length_months_M_median_open_dune,,,36.0,months,"median stable length, Model M (tolerance 0.2); 50 of 50 wells reach it within the lengths tested (open_dune)"
 reclen_stable_length_in_efolds_M_median_open_dune,,,6.204656647269662,,"median stable length in full-record Model B mean-reversion times, Model M (tolerance 0.2); 50 of 50 wells reach it within the lengths tested (open_dune)"
 reclen_stable_n_wells_reached_M_open_dune,,,50.0,count,wells whose Model M beta_3 becomes stable within the lengths tested (open_dune)
 reclen_stable_length_months_A_median_forest,,,100.0,months,"median stable length, Model A (tolerance 0.2); 14 of 16 wells reach it within the lengths tested (forest)"
-reclen_stable_length_in_efolds_A_median_forest,,,4.002080958031123,,"median stable length in full-record Model B mean-reversion times, Model A (tolerance 0.2); 14 of 16 wells reach it within the lengths tested (forest)"
+reclen_stable_length_in_efolds_A_median_forest,,,4.085509099098406,,"median stable length in full-record Model B mean-reversion times, Model A (tolerance 0.2); 14 of 16 wells reach it within the lengths tested (forest)"
 reclen_stable_n_wells_reached_A_forest,,,14.0,count,wells whose Model A beta_3 becomes stable within the lengths tested (forest)
-reclen_stable_length_months_B_median_forest,,,120.0,months,"median stable length, Model B (tolerance 0.2); 13 of 16 wells reach it within the lengths tested (forest)"
-reclen_stable_length_in_efolds_B_median_forest,,,5.146237394543099,,"median stable length in full-record Model B mean-reversion times, Model B (tolerance 0.2); 13 of 16 wells reach it within the lengths tested (forest)"
-reclen_stable_n_wells_reached_B_forest,,,13.0,count,wells whose Model B beta_3 becomes stable within the lengths tested (forest)
+reclen_stable_length_months_B_median_forest,,,110.0,months,"median stable length, Model B (tolerance 0.2); 14 of 16 wells reach it within the lengths tested (forest)"
+reclen_stable_length_in_efolds_B_median_forest,,,5.169275022834881,,"median stable length in full-record Model B mean-reversion times, Model B (tolerance 0.2); 14 of 16 wells reach it within the lengths tested (forest)"
+reclen_stable_n_wells_reached_B_forest,,,14.0,count,wells whose Model B beta_3 becomes stable within the lengths tested (forest)
 reclen_stable_length_months_M_median_forest,,,90.0,months,"median stable length, Model M (tolerance 0.2); 14 of 16 wells reach it within the lengths tested (forest)"
-reclen_stable_length_in_efolds_M_median_forest,,,3.7303051543341716,,"median stable length in full-record Model B mean-reversion times, Model M (tolerance 0.2); 14 of 16 wells reach it within the lengths tested (forest)"
+reclen_stable_length_in_efolds_M_median_forest,,,3.7142268120772552,,"median stable length in full-record Model B mean-reversion times, Model M (tolerance 0.2); 14 of 16 wells reach it within the lengths tested (forest)"
 reclen_stable_n_wells_reached_M_forest,,,14.0,count,wells whose Model M beta_3 becomes stable within the lengths tested (forest)
 reclen_stable_length_months_A_median_main_forest,,,120.0,months,"median stable length, Model A (tolerance 0.2); 7 of 9 wells reach it within the lengths tested (main_forest)"
 reclen_stable_length_in_efolds_A_median_main_forest,,,3.0148298570329564,,"median stable length in full-record Model B mean-reversion times, Model A (tolerance 0.2); 7 of 9 wells reach it within the lengths tested (main_forest)"
@@ -660,7 +660,7 @@ reclen_ccw_bias_m_A_median_L36_start,,,0.100253635554026,m,"CCW 1989-96 hindcast
 reclen_ccw_bias_m_A_median_L36_start_open,,,-0.1597970644025563,m,"CCW 1989-96 hindcast, Model A fitted on 36 months from the start of the modern record; median over n = 3 open-ground wells (D-375)"
 reclen_ccw_pearson_r_A_median_L36_start,,,0.8143400684932857,,"CCW 1989-96 hindcast, Model A fitted on 36 months from the start of the modern record; median over n = 7 wells"
 reclen_ccw_pearson_r_A_median_L36_start_open,,,0.947573785417651,,"CCW 1989-96 hindcast, Model A fitted on 36 months from the start of the modern record; median over n = 3 open-ground wells (D-375)"
-reclen_ccw_nse_A_median_L36_end,,,-0.6179425803455585,,"CCW 1989-96 hindcast, Model A fitted on 36 months from the end of the modern record; median over n = 9 wells"
+reclen_ccw_nse_A_median_L36_end,,,-0.506343062593533,,"CCW 1989-96 hindcast, Model A fitted on 36 months from the end of the modern record; median over n = 9 wells"
 reclen_ccw_nse_A_median_L36_end_open,,,-1.114909335414041,,"CCW 1989-96 hindcast, Model A fitted on 36 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
 reclen_ccw_bias_m_A_median_L36_end,,,-0.1392031399868201,m,"CCW 1989-96 hindcast, Model A fitted on 36 months from the end of the modern record; median over n = 9 wells"
 reclen_ccw_bias_m_A_median_L36_end_open,,,-0.41367623382609103,m,"CCW 1989-96 hindcast, Model A fitted on 36 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
@@ -741,7 +741,7 @@ reclen_ccw_pearson_r_A_median_L144_end_open,,,0.9139342030622731,,"CCW 1989-96 h
 reclen_ccw_nse_A_median_Lfull_all,,,-0.2676270173509494,,"CCW 1989-96 hindcast, Model A fitted on full months from the all of the modern record; median over n = 9 wells"
 reclen_ccw_nse_A_median_Lfull_all_open,,,-0.2775493394627069,,"CCW 1989-96 hindcast, Model A fitted on full months from the all of the modern record; median over n = 5 open-ground wells (D-375)"
 reclen_ccw_bias_m_A_median_Lfull_all,,,-0.06953585625460075,m,"CCW 1989-96 hindcast, Model A fitted on full months from the all of the modern record; median over n = 9 wells"
-reclen_ccw_bias_m_A_median_Lfull_all_open,,,-0.31309380374381574,m,"CCW 1989-96 hindcast, Model A fitted on full months from the all of the modern record; median over n = 5 open-ground wells (D-375)"
+reclen_ccw_bias_m_A_median_Lfull_all_open,,,-0.3137365422756861,m,"CCW 1989-96 hindcast, Model A fitted on full months from the all of the modern record; median over n = 5 open-ground wells (D-375)"
 reclen_ccw_pearson_r_A_median_Lfull_all,,,0.8517335876344652,,"CCW 1989-96 hindcast, Model A fitted on full months from the all of the modern record; median over n = 9 wells"
 reclen_ccw_pearson_r_A_median_Lfull_all_open,,,0.9140360917890182,,"CCW 1989-96 hindcast, Model A fitted on full months from the all of the modern record; median over n = 5 open-ground wells (D-375)"
 reclen_ccw_nse_B_median_L24_end,,,-1.5783061087871388,,"CCW 1989-96 hindcast, Model B fitted on 24 months from the end of the modern record; median over n = 6 wells"
@@ -760,7 +760,7 @@ reclen_ccw_nse_B_median_L36_end,,,-1.5254632153837795,,"CCW 1989-96 hindcast, Mo
 reclen_ccw_nse_B_median_L36_end_open,,,-0.04952788588421675,,"CCW 1989-96 hindcast, Model B fitted on 36 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
 reclen_ccw_bias_m_B_median_L36_end,,,0.3725521211536379,m,"CCW 1989-96 hindcast, Model B fitted on 36 months from the end of the modern record; median over n = 9 wells"
 reclen_ccw_bias_m_B_median_L36_end_open,,,0.2110170212056689,m,"CCW 1989-96 hindcast, Model B fitted on 36 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
-reclen_ccw_pearson_r_B_median_L36_end,,,0.6922440200233042,,"CCW 1989-96 hindcast, Model B fitted on 36 months from the end of the modern record; median over n = 9 wells"
+reclen_ccw_pearson_r_B_median_L36_end,,,0.6272917232655302,,"CCW 1989-96 hindcast, Model B fitted on 36 months from the end of the modern record; median over n = 9 wells"
 reclen_ccw_pearson_r_B_median_L36_end_open,,,0.7254172062839404,,"CCW 1989-96 hindcast, Model B fitted on 36 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
 reclen_ccw_nse_B_median_L48_start,,,0.1567345415790804,,"CCW 1989-96 hindcast, Model B fitted on 48 months from the start of the modern record; median over n = 9 wells"
 reclen_ccw_nse_B_median_L48_start_open,,,0.5043169985837614,,"CCW 1989-96 hindcast, Model B fitted on 48 months from the start of the modern record; median over n = 5 open-ground wells (D-375)"
@@ -772,7 +772,7 @@ reclen_ccw_nse_B_median_L48_end,,,-0.6118295006457031,,"CCW 1989-96 hindcast, Mo
 reclen_ccw_nse_B_median_L48_end_open,,,0.4380960395709881,,"CCW 1989-96 hindcast, Model B fitted on 48 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
 reclen_ccw_bias_m_B_median_L48_end,,,0.27712938599475756,m,"CCW 1989-96 hindcast, Model B fitted on 48 months from the end of the modern record; median over n = 9 wells"
 reclen_ccw_bias_m_B_median_L48_end_open,,,0.12490222646459595,m,"CCW 1989-96 hindcast, Model B fitted on 48 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
-reclen_ccw_pearson_r_B_median_L48_end,,,0.7425012381344184,,"CCW 1989-96 hindcast, Model B fitted on 48 months from the end of the modern record; median over n = 9 wells"
+reclen_ccw_pearson_r_B_median_L48_end,,,0.6927282362632742,,"CCW 1989-96 hindcast, Model B fitted on 48 months from the end of the modern record; median over n = 9 wells"
 reclen_ccw_pearson_r_B_median_L48_end_open,,,0.7862544775804483,,"CCW 1989-96 hindcast, Model B fitted on 48 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
 reclen_ccw_nse_B_median_L60_start,,,-0.36540620989483164,,"CCW 1989-96 hindcast, Model B fitted on 60 months from the start of the modern record; median over n = 9 wells"
 reclen_ccw_nse_B_median_L60_start_open,,,0.6195250404884147,,"CCW 1989-96 hindcast, Model B fitted on 60 months from the start of the modern record; median over n = 5 open-ground wells (D-375)"
@@ -782,9 +782,9 @@ reclen_ccw_pearson_r_B_median_L60_start,,,0.7700550576320925,,"CCW 1989-96 hindc
 reclen_ccw_pearson_r_B_median_L60_start_open,,,0.8279547146743792,,"CCW 1989-96 hindcast, Model B fitted on 60 months from the start of the modern record; median over n = 5 open-ground wells (D-375)"
 reclen_ccw_nse_B_median_L60_end,,,-0.4123799053035966,,"CCW 1989-96 hindcast, Model B fitted on 60 months from the end of the modern record; median over n = 9 wells"
 reclen_ccw_nse_B_median_L60_end_open,,,0.33205709955148244,,"CCW 1989-96 hindcast, Model B fitted on 60 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
-reclen_ccw_bias_m_B_median_L60_end,,,0.2559447498431583,m,"CCW 1989-96 hindcast, Model B fitted on 60 months from the end of the modern record; median over n = 9 wells"
+reclen_ccw_bias_m_B_median_L60_end,,,0.2716090719310909,m,"CCW 1989-96 hindcast, Model B fitted on 60 months from the end of the modern record; median over n = 9 wells"
 reclen_ccw_bias_m_B_median_L60_end_open,,,0.167217699605158,m,"CCW 1989-96 hindcast, Model B fitted on 60 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
-reclen_ccw_pearson_r_B_median_L60_end,,,0.782252168482215,,"CCW 1989-96 hindcast, Model B fitted on 60 months from the end of the modern record; median over n = 9 wells"
+reclen_ccw_pearson_r_B_median_L60_end,,,0.7410005482335965,,"CCW 1989-96 hindcast, Model B fitted on 60 months from the end of the modern record; median over n = 9 wells"
 reclen_ccw_pearson_r_B_median_L60_end_open,,,0.8065815315641381,,"CCW 1989-96 hindcast, Model B fitted on 60 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
 reclen_ccw_nse_B_median_L80_start,,,-0.22770404492520324,,"CCW 1989-96 hindcast, Model B fitted on 80 months from the start of the modern record; median over n = 9 wells"
 reclen_ccw_nse_B_median_L80_start_open,,,0.5357190769659956,,"CCW 1989-96 hindcast, Model B fitted on 80 months from the start of the modern record; median over n = 5 open-ground wells (D-375)"
@@ -796,7 +796,7 @@ reclen_ccw_nse_B_median_L80_end,,,-0.6947350808513661,,"CCW 1989-96 hindcast, Mo
 reclen_ccw_nse_B_median_L80_end_open,,,0.22140850620347696,,"CCW 1989-96 hindcast, Model B fitted on 80 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
 reclen_ccw_bias_m_B_median_L80_end,,,0.29198095195541357,m,"CCW 1989-96 hindcast, Model B fitted on 80 months from the end of the modern record; median over n = 9 wells"
 reclen_ccw_bias_m_B_median_L80_end_open,,,0.18917822149326652,m,"CCW 1989-96 hindcast, Model B fitted on 80 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
-reclen_ccw_pearson_r_B_median_L80_end,,,0.7582548578299726,,"CCW 1989-96 hindcast, Model B fitted on 80 months from the end of the modern record; median over n = 9 wells"
+reclen_ccw_pearson_r_B_median_L80_end,,,0.7256446145486295,,"CCW 1989-96 hindcast, Model B fitted on 80 months from the end of the modern record; median over n = 9 wells"
 reclen_ccw_pearson_r_B_median_L80_end_open,,,0.7921753862004448,,"CCW 1989-96 hindcast, Model B fitted on 80 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
 reclen_ccw_nse_B_median_L100_start,,,-0.31532894436503,,"CCW 1989-96 hindcast, Model B fitted on 100 months from the start of the modern record; median over n = 9 wells"
 reclen_ccw_nse_B_median_L100_start_open,,,0.4921973067904223,,"CCW 1989-96 hindcast, Model B fitted on 100 months from the start of the modern record; median over n = 5 open-ground wells (D-375)"
@@ -807,8 +807,8 @@ reclen_ccw_pearson_r_B_median_L100_start_open,,,0.8010861212603281,,"CCW 1989-96
 reclen_ccw_nse_B_median_L100_end,,,-0.06013750392974293,,"CCW 1989-96 hindcast, Model B fitted on 100 months from the end of the modern record; median over n = 9 wells"
 reclen_ccw_nse_B_median_L100_end_open,,,0.27288743103302904,,"CCW 1989-96 hindcast, Model B fitted on 100 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
 reclen_ccw_bias_m_B_median_L100_end,,,0.20659769488336754,m,"CCW 1989-96 hindcast, Model B fitted on 100 months from the end of the modern record; median over n = 9 wells"
-reclen_ccw_bias_m_B_median_L100_end_open,,,0.147013697744625,m,"CCW 1989-96 hindcast, Model B fitted on 100 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
-reclen_ccw_pearson_r_B_median_L100_end,,,0.7792222986547402,,"CCW 1989-96 hindcast, Model B fitted on 100 months from the end of the modern record; median over n = 9 wells"
+reclen_ccw_bias_m_B_median_L100_end_open,,,0.17494608409749463,m,"CCW 1989-96 hindcast, Model B fitted on 100 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
+reclen_ccw_pearson_r_B_median_L100_end,,,0.7554543296936349,,"CCW 1989-96 hindcast, Model B fitted on 100 months from the end of the modern record; median over n = 9 wells"
 reclen_ccw_pearson_r_B_median_L100_end_open,,,0.8004212161783707,,"CCW 1989-96 hindcast, Model B fitted on 100 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
 reclen_ccw_nse_B_median_L120_start,,,-0.019062515362677335,,"CCW 1989-96 hindcast, Model B fitted on 120 months from the start of the modern record; median over n = 9 wells"
 reclen_ccw_nse_B_median_L120_start_open,,,0.46020383661615516,,"CCW 1989-96 hindcast, Model B fitted on 120 months from the start of the modern record; median over n = 5 open-ground wells (D-375)"
@@ -819,8 +819,8 @@ reclen_ccw_pearson_r_B_median_L120_start_open,,,0.8079656009500857,,"CCW 1989-96
 reclen_ccw_nse_B_median_L120_end,,,-0.28393617180371344,,"CCW 1989-96 hindcast, Model B fitted on 120 months from the end of the modern record; median over n = 9 wells"
 reclen_ccw_nse_B_median_L120_end_open,,,0.3193329295814047,,"CCW 1989-96 hindcast, Model B fitted on 120 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
 reclen_ccw_bias_m_B_median_L120_end,,,0.2363792085092532,m,"CCW 1989-96 hindcast, Model B fitted on 120 months from the end of the modern record; median over n = 9 wells"
-reclen_ccw_bias_m_B_median_L120_end_open,,,0.13266127760644025,m,"CCW 1989-96 hindcast, Model B fitted on 120 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
-reclen_ccw_pearson_r_B_median_L120_end,,,0.7790879628250701,,"CCW 1989-96 hindcast, Model B fitted on 120 months from the end of the modern record; median over n = 9 wells"
+reclen_ccw_bias_m_B_median_L120_end_open,,,0.16251922062593707,m,"CCW 1989-96 hindcast, Model B fitted on 120 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
+reclen_ccw_pearson_r_B_median_L120_end,,,0.7635652904624235,,"CCW 1989-96 hindcast, Model B fitted on 120 months from the end of the modern record; median over n = 9 wells"
 reclen_ccw_pearson_r_B_median_L120_end_open,,,0.7877502920179288,,"CCW 1989-96 hindcast, Model B fitted on 120 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
 reclen_ccw_nse_B_median_L144_start,,,-0.1819155059721922,,"CCW 1989-96 hindcast, Model B fitted on 144 months from the start of the modern record; median over n = 9 wells"
 reclen_ccw_nse_B_median_L144_start_open,,,0.5338233626191853,,"CCW 1989-96 hindcast, Model B fitted on 144 months from the start of the modern record; median over n = 5 open-ground wells (D-375)"
@@ -831,84 +831,84 @@ reclen_ccw_pearson_r_B_median_L144_start_open,,,0.8160371695857263,,"CCW 1989-96
 reclen_ccw_nse_B_median_L144_end,,,-0.3029460394016481,,"CCW 1989-96 hindcast, Model B fitted on 144 months from the end of the modern record; median over n = 9 wells"
 reclen_ccw_nse_B_median_L144_end_open,,,0.35314309928442367,,"CCW 1989-96 hindcast, Model B fitted on 144 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
 reclen_ccw_bias_m_B_median_L144_end,,,0.2360780047098799,m,"CCW 1989-96 hindcast, Model B fitted on 144 months from the end of the modern record; median over n = 9 wells"
-reclen_ccw_bias_m_B_median_L144_end_open,,,0.13648504317008164,m,"CCW 1989-96 hindcast, Model B fitted on 144 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
-reclen_ccw_pearson_r_B_median_L144_end,,,0.7729694662281142,,"CCW 1989-96 hindcast, Model B fitted on 144 months from the end of the modern record; median over n = 9 wells"
+reclen_ccw_bias_m_B_median_L144_end_open,,,0.15220416058283273,m,"CCW 1989-96 hindcast, Model B fitted on 144 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
+reclen_ccw_pearson_r_B_median_L144_end,,,0.761277630093416,,"CCW 1989-96 hindcast, Model B fitted on 144 months from the end of the modern record; median over n = 9 wells"
 reclen_ccw_pearson_r_B_median_L144_end_open,,,0.7871256498107043,,"CCW 1989-96 hindcast, Model B fitted on 144 months from the end of the modern record; median over n = 5 open-ground wells (D-375)"
 reclen_ccw_nse_B_median_Lfull_all,,,-0.2425588356701549,,"CCW 1989-96 hindcast, Model B fitted on full months from the all of the modern record; median over n = 9 wells"
 reclen_ccw_nse_B_median_Lfull_all_open,,,0.5064665651468184,,"CCW 1989-96 hindcast, Model B fitted on full months from the all of the modern record; median over n = 5 open-ground wells (D-375)"
 reclen_ccw_bias_m_B_median_Lfull_all,,,0.23096252920614035,m,"CCW 1989-96 hindcast, Model B fitted on full months from the all of the modern record; median over n = 9 wells"
-reclen_ccw_bias_m_B_median_Lfull_all_open,,,0.08751788803442173,m,"CCW 1989-96 hindcast, Model B fitted on full months from the all of the modern record; median over n = 5 open-ground wells (D-375)"
+reclen_ccw_bias_m_B_median_Lfull_all_open,,,0.10704408787917707,m,"CCW 1989-96 hindcast, Model B fitted on full months from the all of the modern record; median over n = 5 open-ground wells (D-375)"
 reclen_ccw_pearson_r_B_median_Lfull_all,,,0.774399322881403,,"CCW 1989-96 hindcast, Model B fitted on full months from the all of the modern record; median over n = 9 wells"
 reclen_ccw_pearson_r_B_median_Lfull_all_open,,,0.8101871556253005,,"CCW 1989-96 hindcast, Model B fitted on full months from the all of the modern record; median over n = 5 open-ground wells (D-375)"
 reclen_ccw_bias_m_B_open_short_min,,,-0.07785021587821998,m,"lowest Model B median bias on CCW 1989-96, open-ground wells, every length below the full record, both placements"
 reclen_ccw_bias_m_B_open_short_max,,,0.2110170212056689,m,"highest Model B median bias on CCW 1989-96, open-ground wells, every length below the full record, both placements"
 reclen_ccw_bias_m_B_open_short_n,,,15.0,count,"number of Model B median bias on CCW 1989-96, open-ground wells, every length below the full record, both placements"
-reclen_ccw_bias_m_B_open_short_n_within_ordinary,,,15.0,count,"of the 15 Model B median bias on CCW 1989-96, open-ground wells, every length below the full record, both placements, those within the model's ordinary 84-month error (0.216 m, Script 39 ccw_modern_window_oos_abs_bias_max_m)"
-reclen_rho_ar1_expected_full_A_median_all,,,0.4567328886430404,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model A, full record; n = 66 wells (all)"
-reclen_efold_months_full_A_median_all,,,15.278971834733245,months,"median mean-reversion time -1/ln(1 - beta_3), Model A, full record; n = 65 wells (all)"
+reclen_ccw_bias_m_B_open_short_n_within_ordinary,,,14.0,count,"of the 15 Model B median bias on CCW 1989-96, open-ground wells, every length below the full record, both placements, those within the model's ordinary 84-month error (0.206 m, Script 39 ccw_modern_window_oos_abs_bias_max_m)"
+reclen_rho_ar1_expected_full_A_median_all,,,0.45683483632474,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model A, full record; n = 66 wells (all)"
+reclen_efold_months_full_A_median_all,,,15.287674584388254,months,"median mean-reversion time -1/ln(1 - beta_3), Model A, full record; n = 65 wells (all)"
 reclen_rho_ar1_expected_full_B_median_all,,,0.15375672509741725,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model B, full record; n = 66 wells (all)"
 reclen_efold_months_full_B_median_all,,,6.408957456720152,months,"median mean-reversion time -1/ln(1 - beta_3), Model B, full record; n = 66 wells (all)"
-reclen_rho_ar1_expected_full_M_median_all,,,0.6672795289562345,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model M, full record; n = 66 wells (all)"
-reclen_efold_months_full_M_median_all,,,29.184547509828214,months,"median mean-reversion time -1/ln(1 - beta_3), Model M, full record; n = 65 wells (all)"
+reclen_rho_ar1_expected_full_M_median_all,,,0.6672742081114482,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model M, full record; n = 66 wells (all)"
+reclen_efold_months_full_M_median_all,,,29.183408064527416,months,"median mean-reversion time -1/ln(1 - beta_3), Model M, full record; n = 65 wells (all)"
 reclen_rho_ar1_expected_full_A_median_C1,,,0.3339719666083699,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model A, full record; n = 6 wells (C1)"
 reclen_efold_months_full_A_median_C1,,,10.941968944456622,months,"median mean-reversion time -1/ln(1 - beta_3), Model A, full record; n = 6 wells (C1)"
 reclen_rho_ar1_expected_full_B_median_C1,,,0.0027340522493987463,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model B, full record; n = 6 wells (C1)"
 reclen_efold_months_full_B_median_C1,,,2.0299509701852987,months,"median mean-reversion time -1/ln(1 - beta_3), Model B, full record; n = 6 wells (C1)"
 reclen_rho_ar1_expected_full_M_median_C1,,,0.6168025219958098,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model M, full record; n = 6 wells (C1)"
 reclen_efold_months_full_M_median_C1,,,24.85080434268402,months,"median mean-reversion time -1/ln(1 - beta_3), Model M, full record; n = 6 wells (C1)"
-reclen_rho_ar1_expected_full_A_median_C2,,,0.44657273598740316,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model A, full record; n = 19 wells (C2)"
-reclen_efold_months_full_A_median_C2,,,14.885512003309481,months,"median mean-reversion time -1/ln(1 - beta_3), Model A, full record; n = 19 wells (C2)"
-reclen_rho_ar1_expected_full_B_median_C2,,,0.0666316985738879,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model B, full record; n = 19 wells (C2)"
-reclen_efold_months_full_B_median_C2,,,4.430374133924467,months,"median mean-reversion time -1/ln(1 - beta_3), Model B, full record; n = 19 wells (C2)"
-reclen_rho_ar1_expected_full_M_median_C2,,,0.6628699269860231,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model M, full record; n = 19 wells (C2)"
-reclen_efold_months_full_M_median_C2,,,29.184547509828214,months,"median mean-reversion time -1/ln(1 - beta_3), Model M, full record; n = 19 wells (C2)"
+reclen_rho_ar1_expected_full_A_median_C2,,,0.44426278670945657,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model A, full record; n = 19 wells (C2)"
+reclen_efold_months_full_A_median_C2,,,14.790364522261587,months,"median mean-reversion time -1/ln(1 - beta_3), Model A, full record; n = 19 wells (C2)"
+reclen_rho_ar1_expected_full_B_median_C2,,,0.06766277681746183,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model B, full record; n = 19 wells (C2)"
+reclen_efold_months_full_B_median_C2,,,4.455634563187226,months,"median mean-reversion time -1/ln(1 - beta_3), Model B, full record; n = 19 wells (C2)"
+reclen_rho_ar1_expected_full_M_median_C2,,,0.6628592852964504,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model M, full record; n = 19 wells (C2)"
+reclen_efold_months_full_M_median_C2,,,29.183408064527416,months,"median mean-reversion time -1/ln(1 - beta_3), Model M, full record; n = 19 wells (C2)"
 reclen_rho_ar1_expected_full_A_median_C3,,,0.5226945607431039,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model A, full record; n = 12 wells (C3)"
 reclen_efold_months_full_A_median_C3,,,18.497006566028286,months,"median mean-reversion time -1/ln(1 - beta_3), Model A, full record; n = 12 wells (C3)"
 reclen_rho_ar1_expected_full_B_median_C3,,,0.2786370044265192,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model B, full record; n = 12 wells (C3)"
 reclen_efold_months_full_B_median_C3,,,9.390900131400103,months,"median mean-reversion time -1/ln(1 - beta_3), Model B, full record; n = 12 wells (C3)"
-reclen_rho_ar1_expected_full_M_median_C3,,,0.5161934802724677,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model M, full record; n = 12 wells (C3)"
-reclen_efold_months_full_M_median_C3,,,18.19836099572393,months,"median mean-reversion time -1/ln(1 - beta_3), Model M, full record; n = 12 wells (C3)"
-reclen_rho_ar1_expected_full_A_median_C4,,,0.7525807273918661,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model A, full record; n = 9 wells (C4)"
-reclen_efold_months_full_A_median_C4,,,37.505967703326085,months,"median mean-reversion time -1/ln(1 - beta_3), Model A, full record; n = 8 wells (C4)"
+reclen_rho_ar1_expected_full_M_median_C3,,,0.5127458402974341,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model M, full record; n = 12 wells (C3)"
+reclen_efold_months_full_M_median_C3,,,18.00072526445723,months,"median mean-reversion time -1/ln(1 - beta_3), Model M, full record; n = 12 wells (C3)"
+reclen_rho_ar1_expected_full_A_median_C4,,,0.7500806759937882,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model A, full record; n = 9 wells (C4)"
+reclen_efold_months_full_A_median_C4,,,37.26172412164328,months,"median mean-reversion time -1/ln(1 - beta_3), Model A, full record; n = 8 wells (C4)"
 reclen_rho_ar1_expected_full_B_median_C4,,,0.7389314588409994,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model B, full record; n = 9 wells (C4)"
 reclen_efold_months_full_B_median_C4,,,39.662851108956936,months,"median mean-reversion time -1/ln(1 - beta_3), Model B, full record; n = 9 wells (C4)"
 reclen_rho_ar1_expected_full_M_median_C4,,,0.9128549375163292,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model M, full record; n = 9 wells (C4)"
 reclen_efold_months_full_M_median_C4,,,102.6836299484571,months,"median mean-reversion time -1/ln(1 - beta_3), Model M, full record; n = 8 wells (C4)"
 reclen_rho_ar1_expected_full_A_median_C5,,,0.5350665137041466,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model A, full record; n = 5 wells (C5)"
 reclen_efold_months_full_A_median_C5,,,19.188817827455807,months,"median mean-reversion time -1/ln(1 - beta_3), Model A, full record; n = 5 wells (C5)"
-reclen_rho_ar1_expected_full_B_median_C5,,,0.30334927396429356,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model B, full record; n = 5 wells (C5)"
-reclen_efold_months_full_B_median_C5,,,10.059768285833764,months,"median mean-reversion time -1/ln(1 - beta_3), Model B, full record; n = 5 wells (C5)"
-reclen_rho_ar1_expected_full_M_median_C5,,,0.5158166727894562,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model M, full record; n = 5 wells (C5)"
-reclen_efold_months_full_M_median_C5,,,18.12678247099144,months,"median mean-reversion time -1/ln(1 - beta_3), Model M, full record; n = 5 wells (C5)"
+reclen_rho_ar1_expected_full_B_median_C5,,,0.3039566403303522,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model B, full record; n = 5 wells (C5)"
+reclen_efold_months_full_B_median_C5,,,10.076664792009094,months,"median mean-reversion time -1/ln(1 - beta_3), Model B, full record; n = 5 wells (C5)"
+reclen_rho_ar1_expected_full_M_median_C5,,,0.5161106114742936,,"median expected spring persistence (1 - beta_3)^12 (D-221), Model M, full record; n = 5 wells (C5)"
+reclen_efold_months_full_M_median_C5,,,18.142394945873942,months,"median mean-reversion time -1/ln(1 - beta_3), Model M, full record; n = 5 wells (C5)"
 window_full_beta3_ratio_median_all,,,1.039608244816357,,"per-well beta_3 on the comparison window (98 months) over beta_3 on the full record, Model A (03_15); median over n = 65 wells (all); T-103"
 window_full_beta3_ratio_p10_all,,,0.8159347508164777,,"per-well beta_3 on the comparison window (98 months) over beta_3 on the full record, Model A (03_15); p10 over n = 65 wells (all); T-103"
-window_full_beta3_ratio_p90_all,,,1.1323607419416024,,"per-well beta_3 on the comparison window (98 months) over beta_3 on the full record, Model A (03_15); p90 over n = 65 wells (all); T-103"
+window_full_beta3_ratio_p90_all,,,1.1281631761508306,,"per-well beta_3 on the comparison window (98 months) over beta_3 on the full record, Model A (03_15); p90 over n = 65 wells (all); T-103"
 window_full_beta3_ratio_median_C1,,,1.1433066655146402,,"per-well beta_3 on the comparison window (98 months) over beta_3 on the full record, Model A (03_15); median over n = 6 wells (C1); T-103"
 window_full_beta3_ratio_p10_C1,,,1.1079289662315457,,"per-well beta_3 on the comparison window (98 months) over beta_3 on the full record, Model A (03_15); p10 over n = 6 wells (C1); T-103"
 window_full_beta3_ratio_p90_C1,,,1.1776585716897154,,"per-well beta_3 on the comparison window (98 months) over beta_3 on the full record, Model A (03_15); p90 over n = 6 wells (C1); T-103"
-window_full_beta3_ratio_median_C2,,,1.0783666503834133,,"per-well beta_3 on the comparison window (98 months) over beta_3 on the full record, Model A (03_15); median over n = 19 wells (C2); T-103"
+window_full_beta3_ratio_median_C2,,,1.077784609456076,,"per-well beta_3 on the comparison window (98 months) over beta_3 on the full record, Model A (03_15); median over n = 19 wells (C2); T-103"
 window_full_beta3_ratio_p10_C2,,,1.0353952226324168,,"per-well beta_3 on the comparison window (98 months) over beta_3 on the full record, Model A (03_15); p10 over n = 19 wells (C2); T-103"
-window_full_beta3_ratio_p90_C2,,,1.1072471946774354,,"per-well beta_3 on the comparison window (98 months) over beta_3 on the full record, Model A (03_15); p90 over n = 19 wells (C2); T-103"
+window_full_beta3_ratio_p90_C2,,,1.1035524464090813,,"per-well beta_3 on the comparison window (98 months) over beta_3 on the full record, Model A (03_15); p90 over n = 19 wells (C2); T-103"
 window_full_beta3_ratio_median_C3,,,0.9863712538350538,,"per-well beta_3 on the comparison window (98 months) over beta_3 on the full record, Model A (03_15); median over n = 12 wells (C3); T-103"
 window_full_beta3_ratio_p10_C3,,,0.9412547083147088,,"per-well beta_3 on the comparison window (98 months) over beta_3 on the full record, Model A (03_15); p10 over n = 12 wells (C3); T-103"
 window_full_beta3_ratio_p90_C3,,,1.0736850950297192,,"per-well beta_3 on the comparison window (98 months) over beta_3 on the full record, Model A (03_15); p90 over n = 12 wells (C3); T-103"
 window_full_beta3_ratio_median_C4,,,0.7353838047037843,,"per-well beta_3 on the comparison window (98 months) over beta_3 on the full record, Model A (03_15); median over n = 8 wells (C4); T-103"
-window_full_beta3_ratio_p10_C4,,,0.4782443199139975,,"per-well beta_3 on the comparison window (98 months) over beta_3 on the full record, Model A (03_15); p10 over n = 8 wells (C4); T-103"
+window_full_beta3_ratio_p10_C4,,,0.6245660477253289,,"per-well beta_3 on the comparison window (98 months) over beta_3 on the full record, Model A (03_15); p10 over n = 8 wells (C4); T-103"
 window_full_beta3_ratio_p90_C4,,,0.8906529623590972,,"per-well beta_3 on the comparison window (98 months) over beta_3 on the full record, Model A (03_15); p90 over n = 8 wells (C4); T-103"
 window_full_beta3_ratio_median_C5,,,0.9134153359611015,,"per-well beta_3 on the comparison window (98 months) over beta_3 on the full record, Model A (03_15); median over n = 5 wells (C5); T-103"
 window_full_beta3_ratio_p10_C5,,,0.8369378015676965,,"per-well beta_3 on the comparison window (98 months) over beta_3 on the full record, Model A (03_15); p10 over n = 5 wells (C5); T-103"
 window_full_beta3_ratio_p90_C5,,,0.974796286196626,,"per-well beta_3 on the comparison window (98 months) over beta_3 on the full record, Model A (03_15); p90 over n = 5 wells (C5); T-103"
-reclen_check_vs48_max_abs_nse_diff,,,16.26918117812965,,identity check: full-length forecast / hindcast_within NSE against Script 48's split-sample NSE; largest absolute difference over 264 well-form-direction pairs (expected 0)
-reclen_check_vs48_M_max_abs_nse_diff,,,2.8049817024948096,,identity check: full-length forecast / hindcast_within NSE of the MHW form against Script 48's form M (nse_fwd_M / nse_rev_M); largest absolute difference over 132 well-direction pairs (expected 0)
+reclen_check_vs48_max_abs_nse_diff,,,9.71445146547012e-17,,identity check: full-length forecast / hindcast_within NSE against Script 48's split-sample NSE; largest absolute difference over 264 well-form-direction pairs (expected 0)
+reclen_check_vs48_M_max_abs_nse_diff,,,2.220446049250313e-16,,identity check: full-length forecast / hindcast_within NSE of the MHW form against Script 48's form M (nse_fwd_M / nse_rev_M); largest absolute difference over 132 well-direction pairs (expected 0)
 reclen_check_vs39_max_abs_nse_diff,,,,,"identity check: CCW hindcast NSE, Model A on the last 98 months, against Script 39; largest absolute difference over 0 wells (expected 0)"
-beta3_bound_B_n_reclen_fits,,,40.0,count,"Model B fits with beta_3 held at its lower bound 0.0001, of 2222 fitted: every record-length fit (50_01: forecast, within-record hindcast, stability)"
+beta3_bound_B_n_reclen_fits,,,41.0,count,"Model B fits with beta_3 held at its lower bound 0.0001, of 2222 fitted: every record-length fit (50_01: forecast, within-record hindcast, stability)"
 beta3_bound_B_n_fitted_reclen_fits,,,2222.0,count,"Model B fits made (the denominator of beta3_bound_B_n_reclen_fits): every record-length fit (50_01: forecast, within-record hindcast, stability)"
 beta3_bound_B_n_reclen_full_record,,,0.0,count,"Model B fits with beta_3 held at its lower bound 0.0001, of 66 fitted: full-record fit per well (50_01 stability, full)"
 beta3_bound_B_n_fitted_reclen_full_record,,,66.0,count,"Model B fits made (the denominator of beta3_bound_B_n_reclen_full_record): full-record fit per well (50_01 stability, full)"
 beta3_bound_B_n_ccw_by_length,,,0.0,count,"Model B fits with beta_3 held at its lower bound 0.0001, of 139 fitted: the CCW hindcast at every length (50_03)"
 beta3_bound_B_n_fitted_ccw_by_length,,,139.0,count,Model B fits made (the denominator of beta3_bound_B_n_ccw_by_length): the CCW hindcast at every length (50_03)
 beta3_bound_B_max_length_reclen_fits,,,80.0,months,Model B record-length fits (50_01) with beta_3 held at its lower bound 0.0001: the longest fitted record on which any binds
-beta3_bound_B_n_reclen_fits_main_forest,,,36.0,count,Model B record-length fits (50_01) with beta_3 held at its lower bound 0.0001: at main-forest wells
+beta3_bound_B_n_reclen_fits_main_forest,,,37.0,count,Model B record-length fits (50_01) with beta_3 held at its lower bound 0.0001: at main-forest wells
 beta3_bound_B_n_wells_reclen_fits_main_forest,,,6.0,wells,Model B record-length fits (50_01) with beta_3 held at its lower bound 0.0001: main-forest wells with at least one
 beta3_bound_B_nse_max_reclen_fits,,,-0.5244534153234821,,Model B record-length fits (50_01) with beta_3 held at its lower bound 0.0001: the highest NSE any of them scores (forecast and within-record hindcast; stability fits are not scored)
 reclen_ranwell_nse_B_median_L100_end,,,0.8565624443565217,,"Ranwell 1951-53 seasons, the fitted-floor model fitted on 100 months from the end of the modern record: median NSE after the mean offset is removed, headline pairings (n = 3); Figure 10, D-375 card paperM-static-warren-draft"

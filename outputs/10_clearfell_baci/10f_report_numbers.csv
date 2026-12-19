@@ -1,27 +1,27 @@
 Parameter,Well,Era,Value,Unit,Note
-SSM_Resid_WMC3_step_p_hac,,,0.8486075162931117,,"Newey-West (12 lags) p of the Impact well's normalised-residual step; Welch p = 0.727 (D-240, T-106)"
-SSM_Resid_CEH31_step_p_hac,,,0.8163169962405594,,"Newey-West (12 lags) p of the Edge well's normalised-residual step; Welch p = 0.635 (D-240, T-106)"
-SSM_Resid_CEH20_step_p_hac,,,0.0005166127590154426,,"Newey-West (12 lags) p of the Edge well's normalised-residual step; Welch p = <0.001 (D-240, T-106)"
-SSM_Resid_CEH30_step_p_hac,,,2.623324414701639e-09,,"Newey-West (12 lags) p of the Edge well's normalised-residual step; Welch p = <0.001 (D-240, T-106)"
-SSM_Resid_CEH16_step_p_hac,,,0.2901369862589338,,"Newey-West (12 lags) p of the Edge well's normalised-residual step; Welch p = 0.053 (D-240, T-106)"
-SSM_Resid_Impact_mean_step,,,0.0004,m,n=1
-SSM_Resid_Edge_mean_step,,,0.0313,m,n=4
-SSM_Resid_Forest_Ctrl_mean_step,,,0.0511,m,n=5
-SSM_Resid_Coastal_Ctrl_mean_step,,,-0.0816,m,n=2
-SSM_Resid_Climate_Ctrl_mean_step,,,-0.0185,m,n=5
-SSM_Resid_Impact_minus_Forest_Ctrl_step,,,-0.05068,m,SSM_Resid_Impact_mean_step (n=1) minus SSM_Resid_Forest_Ctrl_mean_step (n=5)
-SSM_Resid_WMC3_step_p_hac_model_a,,,0.28970384497023904,,"Newey-West (12 lags) p of the Impact well's normalised-residual step; Welch p = 0.047 (D-240, T-106)"
-SSM_Resid_CEH31_step_p_hac_model_a,,,0.8172239287916524,,"Newey-West (12 lags) p of the Edge well's normalised-residual step; Welch p = 0.634 (D-240, T-106)"
-SSM_Resid_CEH20_step_p_hac_model_a,,,0.12453742561067879,,"Newey-West (12 lags) p of the Edge well's normalised-residual step; Welch p = 0.001 (D-240, T-106)"
-SSM_Resid_CEH30_step_p_hac_model_a,,,0.031972503528466686,,"Newey-West (12 lags) p of the Edge well's normalised-residual step; Welch p = <0.001 (D-240, T-106)"
-SSM_Resid_CEH16_step_p_hac_model_a,,,0.037346162454441036,,"Newey-West (12 lags) p of the Edge well's normalised-residual step; Welch p = <0.001 (D-240, T-106)"
-SSM_Resid_Impact_mean_step_model_a,,,0.0277,m,"n=1; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-SSM_Resid_Edge_mean_step_model_a,,,-0.0011,m,"n=4; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-SSM_Resid_Forest_Ctrl_mean_step_model_a,,,0.0323,m,"n=5; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-SSM_Resid_Coastal_Ctrl_mean_step_model_a,,,-0.1122,m,"n=2; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-SSM_Resid_Climate_Ctrl_mean_step_model_a,,,0.0125,m,"n=5; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
-SSM_Resid_Impact_minus_Forest_Ctrl_step_model_a,,,-0.004600000000000003,m,SSM_Resid_Impact_mean_step (n=1) minus SSM_Resid_Forest_Ctrl_mean_step (n=5)
-Synth_Impact_step,,,0.1013,m,"p=<0.001, n_donors=6"
-Synth_Impact_step_p_hac,,,0.0021891288985293857,,"Newey-West (12 lags) p of the synthetic-control step; Welch p = <0.001 (D-240, T-106)"
-Synth_Edge_step,,,0.0441,m,"p=0.189, n_donors=6"
-Synth_Edge_step_p_hac,,,0.2726108171958115,,"Newey-West (12 lags) p of the synthetic-control step; Welch p = 0.189 (D-240, T-106)"
+SSM_Resid_WMC3_step_p_hac,,,0.8494646270629567,,"Newey-West (12 lags) p of the Impact well's normalised-residual step; Welch p = 0.737 (D-240, T-106)"
+SSM_Resid_CEH31_step_p_hac,,,0.7958218124961142,,"Newey-West (12 lags) p of the Edge well's normalised-residual step; Welch p = 0.597 (D-240, T-106)"
+SSM_Resid_CEH20_step_p_hac,,,0.0005538178774108113,,"Newey-West (12 lags) p of the Edge well's normalised-residual step; Welch p = <0.001 (D-240, T-106)"
+SSM_Resid_CEH30_step_p_hac,,,2.796367210304968e-09,,"Newey-West (12 lags) p of the Edge well's normalised-residual step; Welch p = <0.001 (D-240, T-106)"
+SSM_Resid_CEH16_step_p_hac,,,0.2841419775416708,,"Newey-West (12 lags) p of the Edge well's normalised-residual step; Welch p = 0.051 (D-240, T-106)"
+SSM_Resid_Impact_mean_step,,,0.0006,m,n=1
+SSM_Resid_Edge_mean_step,,,0.0304,m,n=4
+SSM_Resid_Forest_Ctrl_mean_step,,,0.0513,m,n=5
+SSM_Resid_Coastal_Ctrl_mean_step,,,-0.0823,m,n=2
+SSM_Resid_Climate_Ctrl_mean_step,,,-0.0184,m,n=5
+SSM_Resid_Impact_minus_Forest_Ctrl_step,,,-0.05067999999999999,m,SSM_Resid_Impact_mean_step (n=1) minus SSM_Resid_Forest_Ctrl_mean_step (n=5)
+SSM_Resid_WMC3_step_p_hac_model_a,,,0.2551882405185374,,"Newey-West (12 lags) p of the Impact well's normalised-residual step; Welch p = 0.037 (D-240, T-106)"
+SSM_Resid_CEH31_step_p_hac_model_a,,,0.7971780230089738,,"Newey-West (12 lags) p of the Edge well's normalised-residual step; Welch p = 0.597 (D-240, T-106)"
+SSM_Resid_CEH20_step_p_hac_model_a,,,0.12931390999062997,,"Newey-West (12 lags) p of the Edge well's normalised-residual step; Welch p = 0.001 (D-240, T-106)"
+SSM_Resid_CEH30_step_p_hac_model_a,,,0.038375224340773915,,"Newey-West (12 lags) p of the Edge well's normalised-residual step; Welch p = <0.001 (D-240, T-106)"
+SSM_Resid_CEH16_step_p_hac_model_a,,,0.03666839061762975,,"Newey-West (12 lags) p of the Edge well's normalised-residual step; Welch p = <0.001 (D-240, T-106)"
+SSM_Resid_Impact_mean_step_model_a,,,0.0279,m,"n=1; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+SSM_Resid_Edge_mean_step_model_a,,,-0.002,m,"n=4; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+SSM_Resid_Forest_Ctrl_mean_step_model_a,,,0.0325,m,"n=5; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+SSM_Resid_Coastal_Ctrl_mean_step_model_a,,,-0.113,m,"n=2; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+SSM_Resid_Climate_Ctrl_mean_step_model_a,,,0.0127,m,"n=5; Model A at DRAINAGE_DATUM, sensitivity (D-332)"
+SSM_Resid_Impact_minus_Forest_Ctrl_step_model_a,,,-0.004599999999999993,m,SSM_Resid_Impact_mean_step (n=1) minus SSM_Resid_Forest_Ctrl_mean_step (n=5)
+Synth_Impact_step,,,0.1047,m,"p=<0.001, n_donors=6"
+Synth_Impact_step_p_hac,,,0.0025001612139698656,,"Newey-West (12 lags) p of the synthetic-control step; Welch p = <0.001 (D-240, T-106)"
+Synth_Edge_step,,,0.046,m,"p=0.171, n_donors=6"
+Synth_Edge_step_p_hac,,,0.2484304763885521,,"Newey-West (12 lags) p of the synthetic-control step; Welch p = 0.171 (D-240, T-106)"

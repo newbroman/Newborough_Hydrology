@@ -2,10 +2,10 @@ Parameter,Well,Era,Value,Unit,Note
 fig14_n_lower_bound,,,7.0,wells,"Figure 14(b): wells whose full-record beta_3 is not significantly positive, drawn at -1/ln(1 - (beta_3 + 1.96 SE)), the shortest e-folding time the record allows"
 fig14_c4_lower_bound_min,,,14.884205969851177,months,min over C4 (Main Forest) wells of Figure 14(b)'s lower bound on the e-folding time
 fig14_c4_lower_bound_median,,,16.874542842757222,months,median over C4 (Main Forest) wells of Figure 14(b)'s lower bound on the e-folding time
-fig14_c4_lower_bound_max,,,21.51767248131094,months,max over C4 (Main Forest) wells of Figure 14(b)'s lower bound on the e-folding time
+fig14_c4_lower_bound_max,,,20.20438469358829,months,max over C4 (Main Forest) wells of Figure 14(b)'s lower bound on the e-folding time
 fig14_c4_n_lower_bound,,,7.0,wells,C4 (Main Forest) wells drawn as lower bounds in Figure 14(b)
-fig14_mf_c4_median,,,15.549093599277501,months,"Figure 14(a): median model-free mean-reversion time over C4 (Main Forest) wells (all wells of the cluster, not only cluster-level)"
-fig14_mf_open_median,,,4.558992016514312,months,"Figure 14(a): median model-free mean-reversion time over the open-dune wells (C1, C2, C3o)"
+fig14_mf_c4_median,,,15.56786932216581,months,"Figure 14(a): median model-free mean-reversion time over C4 (Main Forest) wells (all wells of the cluster, not only cluster-level)"
+fig14_mf_open_median,,,4.548971161880212,months,"Figure 14(a): median model-free mean-reversion time over the open-dune wells (C1, C2, C3o)"
 fig14_mf_n_wells,,,66.0,wells,Figure 14(a): wells with a model-free time (0 < lag-1 autocorrelation < 1)
 recip_b3_ceh13,CEH13,excluded,,months,near-zero β₃ outlier (excluded from half-life map)
 recip_b3_ceh14,CEH14,excluded,,months,"Model B not defined, implied base above ground (excluded from half-life map; negative β₃ under Model A)"
@@ -23,8 +23,8 @@ C1_halflife_mean,,,1.9101610417853256,months,"mean t½, C1, cluster-level refere
 C1_recip_b3_mean,,,2.755779862282985,months,"mean 1/β₃, C1, cluster-level reference wells, n=6, basis full_record (D-192)"
 C2_halflife_min,,,2.834659755832563,months,"min t½, C2, cluster-level reference wells, n=19, basis full_record (D-192)"
 C2_halflife_max,,,4.263267483116857,months,"max t½, C2, cluster-level reference wells, n=19, basis full_record (D-192)"
-C2_halflife_mean,,,3.6507887918881696,months,"mean t½, C2, cluster-level reference wells, n=19, basis full_record (D-192)"
-C2_recip_b3_mean,,,5.266974885390073,months,"mean 1/β₃, C2, cluster-level reference wells, n=19, basis full_record (D-192)"
+C2_halflife_mean,,,3.6408610890002797,months,"mean t½, C2, cluster-level reference wells, n=19, basis full_record (D-192)"
+C2_recip_b3_mean,,,5.252652237666295,months,"mean 1/β₃, C2, cluster-level reference wells, n=19, basis full_record (D-192)"
 C3_halflife_min,,,4.771583837640907,months,"min t½, C3, cluster-level reference wells, n=12, basis full_record (D-192)"
 C3_halflife_max,,,11.581069492298843,months,"max t½, C3, cluster-level reference wells, n=12, basis full_record (D-192)"
 C3_halflife_mean,,,7.285397485569669,months,"mean t½, C3, cluster-level reference wells, n=12, basis full_record (D-192)"
@@ -41,17 +41,17 @@ C4_halflife_min_window,,,19.07390830288601,months,"min t½ = ln(2)/β₃, C4, ba
 C4_halflife_max_window,,,65.1343055149735,months,"max t½ = ln(2)/β₃, C4, basis comparison_window (03_master_data.csv), n=7, CEH13, CEH14 excluded"
 C4_halflife_mean_window,,,35.25835234500288,months,"mean t½ = ln(2)/β₃, C4, basis comparison_window (03_master_data.csv), n=7, CEH13, CEH14 excluded"
 halflife_ceh13_window,CEH13,excluded,69.72170204049613,months,"t½ = ln(2)/β₃, basis comparison_window (03_master_data.csv); excluded from the map"
-halflife_ceh13_full_record,CEH13,excluded,175.91879900137644,months,"t½ = ln(2)/β₃, basis full_record (03_19); excluded from the map"
-beta3_pvalue_ceh13_full_record,CEH13,excluded,0.8522689589833927,m,p-value of β₃ on the full record (03_19): whether CEH13's drainage term is identified
-sy_recip_beta3_correlation_r,,,0.017681431187346688,,"Pearson r(Sy_median, 1/β₃) over the reference network, non-excluded wells (n=64), basis full_record (D-192); from sdi_df (compute_storage_drainage_index)"
-sy_recip_beta3_correlation_p,,,0.8897074870516974,,p-value for sy_recip_beta3_correlation_r
+halflife_ceh13_full_record,CEH13,excluded,71.70213974627691,months,"t½ = ln(2)/β₃, basis full_record (03_19); excluded from the map"
+beta3_pvalue_ceh13_full_record,CEH13,excluded,0.6421943483460364,m,p-value of β₃ on the full record (03_19): whether CEH13's drainage term is identified
+sy_recip_beta3_correlation_r,,,0.019121080354317366,,"Pearson r(Sy_median, 1/β₃) over the reference network, non-excluded wells (n=64), basis full_record (D-192); from sdi_df (compute_storage_drainage_index)"
+sy_recip_beta3_correlation_p,,,0.8807903207366736,,p-value for sy_recip_beta3_correlation_r
 sy_recip_beta3_correlation_n,,,64.0,wells,wells behind sy_recip_beta3_correlation_r
-sdi_vs_halflife_correlation_r,,,0.9864193016630255,,"Pearson r between the per-well storage-drainage index τ = S_a/β₃ and t½ = ln(2)/β₃, same wells (n=64), basis full_record"
+sdi_vs_halflife_correlation_r,,,0.9863282079336597,,"Pearson r between the per-well storage-drainage index τ = S_a/β₃ and t½ = ln(2)/β₃, same wells (n=64), basis full_record"
 wtf_n_events_per_well_min,,,27.0,events,min of n_events over the 66 reference wells of 18_wtf_01_well_sy_estimates.csv
 wtf_n_events_per_well_max,,,62.0,events,max of n_events over the 66 reference wells of 18_wtf_01_well_sy_estimates.csv
-wtf_n_events_per_well_mean,,,47.77272727272727,events,mean of n_events over the 66 reference wells of 18_wtf_01_well_sy_estimates.csv
+wtf_n_events_per_well_mean,,,47.81818181818182,events,mean of n_events over the 66 reference wells of 18_wtf_01_well_sy_estimates.csv
 well_sy_cluster_mean_c1,C1 (Lake Edge),,0.2062097520127776,,mean of the per-well WTF Sy_median over the 6 cluster-level reference wells of C1 in 18_wtf_01_well_sy_estimates.csv (interception-corrected at forest wells)
-well_sy_cluster_mean_c2,C2 (Dune),,0.2631151013833167,,mean of the per-well WTF Sy_median over the 19 cluster-level reference wells of C2 in 18_wtf_01_well_sy_estimates.csv (interception-corrected at forest wells)
-well_sy_cluster_mean_c3,"C3o (Western Dune, open)",,0.34223754316281224,,mean of the per-well WTF Sy_median over the 12 cluster-level reference wells of C3 in 18_wtf_01_well_sy_estimates.csv (interception-corrected at forest wells)
-well_sy_cluster_mean_c4,C4 (Main Forest),,0.24502542230056207,,mean of the per-well WTF Sy_median over the 9 cluster-level reference wells of C4 in 18_wtf_01_well_sy_estimates.csv (interception-corrected at forest wells)
+well_sy_cluster_mean_c2,C2 (Dune),,0.263144871076795,,mean of the per-well WTF Sy_median over the 19 cluster-level reference wells of C2 in 18_wtf_01_well_sy_estimates.csv (interception-corrected at forest wells)
+well_sy_cluster_mean_c3,"C3o (Western Dune, open)",,0.3422698844648964,,mean of the per-well WTF Sy_median over the 12 cluster-level reference wells of C3 in 18_wtf_01_well_sy_estimates.csv (interception-corrected at forest wells)
+well_sy_cluster_mean_c4,C4 (Main Forest),,0.24547681161096602,,mean of the per-well WTF Sy_median over the 9 cluster-level reference wells of C4 in 18_wtf_01_well_sy_estimates.csv (interception-corrected at forest wells)
 well_sy_cluster_mean_c5,"C3f (Western Dune, forest)",,0.31722475359907765,,mean of the per-well WTF Sy_median over the 5 cluster-level reference wells of C5 in 18_wtf_01_well_sy_estimates.csv (interception-corrected at forest wells)

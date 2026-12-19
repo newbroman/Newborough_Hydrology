@@ -10,7 +10,7 @@ what explains the variation BETWEEN C3 wells?*
 
 | Source | Value |
 |---|---|
-| Script 25 forest-free exponential δ₀ | -79.35 mm/yr |
+| Script 25 forest-free exponential δ₀ | -79.03 mm/yr |
 | Script 25 forest-free exponential L  | 133 m |
 | Coastal predictor form  | δ_coast(d) = δ₀ · exp(−d / L) ÷ 1000  (m/yr) |
 | Forest geometry  | `data/Features.kml`, feature "Forest" (area 7.22 km²) |
@@ -48,11 +48,11 @@ Nine per-well metrics describing different facets of C3 well behaviour:
 |---|---|---|---|---|
 | slope_m_yr | 17 | 0.737 | 0.617 | delta_coast_exp_m_yr (Δ=+0.094) |
 | beta_1_recharge | 17 | 0.775 | 0.672 | depth_to_water_m (Δ=+0.072) |
-| beta_2_atmospheric_draw | 17 | 0.840 | 0.767 | dist_forest_m (Δ=+0.284) |
-| beta_3_drainage | 17 | 0.337 | 0.036 | delta_coast_exp_m_yr (Δ=+0.258) |
+| beta_2_atmospheric_draw | 17 | 0.840 | 0.767 | dist_forest_m (Δ=+0.283) |
+| beta_3_drainage | 17 | 0.337 | 0.036 | delta_coast_exp_m_yr (Δ=+0.257) |
 | recession_time_months | 17 | 0.378 | 0.095 | delta_coast_exp_m_yr (Δ=+0.266) |
 | mean_head_maod | 17 | 1.000 | 1.000 | ground_elev_m (Δ=+0.074) |
-| summer_min_depth_m | 17 | 0.992 | 0.988 | depth_to_water_m (Δ=+0.661) |
+| summer_min_depth_m | 17 | 0.992 | 0.988 | depth_to_water_m (Δ=+0.662) |
 | winter_max_depth_m | 17 | 0.974 | 0.962 | depth_to_water_m (Δ=+0.817) |
 | seasonal_amplitude_m | 17 | 0.814 | 0.729 | depth_to_water_m (Δ=+0.049) |
 
@@ -63,15 +63,15 @@ Values ≥ 0.30 are bold-readable on inspection.)
 
 ```
                          delta_coast_exp_m_yr  dist_ceh36_m  dist_forest_m  ground_elev_m  depth_to_water_m
-slope_m_yr                              0.535         0.419          0.144          0.104             0.049
+slope_m_yr                              0.535         0.418          0.143          0.104             0.049
 beta_1_recharge                         0.306         0.421          0.003          0.575             0.138
 beta_2_atmospheric_draw                 0.548         0.257          0.076          0.296             0.024
 beta_3_drainage                         0.052         0.017          0.003          0.002             0.001
 recession_time_months                   0.070         0.018          0.006          0.007             0.002
 mean_head_maod                          0.438         0.315          0.159          0.981             0.000
-summer_min_depth_m                      0.019         0.001          0.195          0.081             0.959
+summer_min_depth_m                      0.019         0.001          0.195          0.080             0.959
 winter_max_depth_m                      0.043         0.106          0.190          0.001             0.962
-seasonal_amplitude_m                    0.411         0.587          0.024          0.485             0.148
+seasonal_amplitude_m                    0.412         0.587          0.024          0.486             0.147
 ```
 
 ## Unique contribution (drop-one) — predictor × metric
@@ -82,14 +82,14 @@ the full 5-predictor model. Predictors with ≥ 0.05 loss are uniquely informati
 ```
                          delta_coast_exp_m_yr  dist_ceh36_m  dist_forest_m  ground_elev_m  depth_to_water_m
 slope_m_yr                              0.094         0.005          0.030          0.002             0.010
-beta_1_recharge                        -0.044         0.012          0.002          0.039             0.072
-beta_2_atmospheric_draw                -0.003         0.184          0.284          0.218             0.005
-beta_3_drainage                         0.258         0.123          0.034          0.008             0.004
+beta_1_recharge                        -0.045         0.012          0.002          0.039             0.072
+beta_2_atmospheric_draw                -0.003         0.184          0.283          0.218             0.005
+beta_3_drainage                         0.257         0.123          0.034          0.008             0.004
 recession_time_months                   0.266         0.197          0.061          0.037             0.007
 mean_head_maod                          0.000         0.000          0.000          0.074             0.006
-summer_min_depth_m                     -0.003         0.000          0.002          0.004             0.661
+summer_min_depth_m                     -0.003         0.000          0.002          0.004             0.662
 winter_max_depth_m                     -0.015         0.008          0.000          0.001             0.817
-seasonal_amplitude_m                   -0.030         0.036          0.002          0.028             0.049
+seasonal_amplitude_m                   -0.031         0.036          0.002          0.028             0.049
 ```
 
 ## Caveats

@@ -12,8 +12,8 @@ Baseline (Corsican pine),scenario,5,May,1.3518
 Baseline (Corsican pine),scenario,6,Jun,1.524
 Baseline (Corsican pine),scenario,7,Jul,1.6637
 Baseline (Corsican pine),scenario,8,Aug,1.8213
-Baseline (Corsican pine),scenario,9,Sep,1.9963
-Baseline (Corsican pine),scenario,10,Oct,1.9056
+Baseline (Corsican pine),scenario,9,Sep,1.9964
+Baseline (Corsican pine),scenario,10,Oct,1.9083
 Baseline (Corsican pine),scenario,11,Nov,1.6224
 Baseline (Corsican pine),scenario,12,Dec,1.4492
 Observed C4 baseline,observed,1,Jan,1.2312
@@ -24,34 +24,34 @@ Observed C4 baseline,observed,5,May,1.3518
 Observed C4 baseline,observed,6,Jun,1.524
 Observed C4 baseline,observed,7,Jul,1.6637
 Observed C4 baseline,observed,8,Aug,1.8213
-Observed C4 baseline,observed,9,Sep,1.9963
-Observed C4 baseline,observed,10,Oct,1.9056
+Observed C4 baseline,observed,9,Sep,1.9964
+Observed C4 baseline,observed,10,Oct,1.9083
 Observed C4 baseline,observed,11,Nov,1.6224
 Observed C4 baseline,observed,12,Dec,1.4492
-"Clearfell observed step, annual",benchmark,1,Jan,1.123
-"Clearfell observed step, annual",benchmark,2,Feb,1.0219
-"Clearfell observed step, annual",benchmark,3,Mar,1.0258
-"Clearfell observed step, annual",benchmark,4,Apr,1.1211
-"Clearfell observed step, annual",benchmark,5,May,1.2436
-"Clearfell observed step, annual",benchmark,6,Jun,1.4157
-"Clearfell observed step, annual",benchmark,7,Jul,1.5555
-"Clearfell observed step, annual",benchmark,8,Aug,1.7131
-"Clearfell observed step, annual",benchmark,9,Sep,1.8881
-"Clearfell observed step, annual",benchmark,10,Oct,1.7973
-"Clearfell observed step, annual",benchmark,11,Nov,1.5141
-"Clearfell observed step, annual",benchmark,12,Dec,1.3409
-"Clearfell observed step, by season",benchmark,1,Jan,1.1037
-"Clearfell observed step, by season",benchmark,2,Feb,1.0026
-"Clearfell observed step, by season",benchmark,3,Mar,1.0065
-"Clearfell observed step, by season",benchmark,4,Apr,1.1211
-"Clearfell observed step, by season",benchmark,5,May,1.2436
-"Clearfell observed step, by season",benchmark,6,Jun,1.5249
-"Clearfell observed step, by season",benchmark,7,Jul,1.6647
-"Clearfell observed step, by season",benchmark,8,Aug,1.8223
-"Clearfell observed step, by season",benchmark,9,Sep,1.9973
-"Clearfell observed step, by season",benchmark,10,Oct,1.778
-"Clearfell observed step, by season",benchmark,11,Nov,1.4948
-"Clearfell observed step, by season",benchmark,12,Dec,1.3216
+"Clearfell observed step, annual",benchmark,1,Jan,1.1142
+"Clearfell observed step, annual",benchmark,2,Feb,1.0131
+"Clearfell observed step, annual",benchmark,3,Mar,1.017
+"Clearfell observed step, annual",benchmark,4,Apr,1.1123
+"Clearfell observed step, annual",benchmark,5,May,1.2348
+"Clearfell observed step, annual",benchmark,6,Jun,1.4069
+"Clearfell observed step, annual",benchmark,7,Jul,1.5466
+"Clearfell observed step, annual",benchmark,8,Aug,1.7042
+"Clearfell observed step, annual",benchmark,9,Sep,1.8794
+"Clearfell observed step, annual",benchmark,10,Oct,1.7913
+"Clearfell observed step, annual",benchmark,11,Nov,1.5053
+"Clearfell observed step, annual",benchmark,12,Dec,1.3321
+"Clearfell observed step, by season",benchmark,1,Jan,1.0899
+"Clearfell observed step, by season",benchmark,2,Feb,0.9889
+"Clearfell observed step, by season",benchmark,3,Mar,0.9928
+"Clearfell observed step, by season",benchmark,4,Apr,1.1123
+"Clearfell observed step, by season",benchmark,5,May,1.2348
+"Clearfell observed step, by season",benchmark,6,Jun,1.5219
+"Clearfell observed step, by season",benchmark,7,Jul,1.6616
+"Clearfell observed step, by season",benchmark,8,Aug,1.8192
+"Clearfell observed step, by season",benchmark,9,Sep,1.9944
+"Clearfell observed step, by season",benchmark,10,Oct,1.767
+"Clearfell observed step, by season",benchmark,11,Nov,1.4811
+"Clearfell observed step, by season",benchmark,12,Dec,1.3079
 C1 Eastern lake-buffer (observed),observed,1,Jan,0.0419
 C1 Eastern lake-buffer (observed),observed,2,Feb,0.0614
 C1 Eastern lake-buffer (observed),observed,3,Mar,0.1325
@@ -71,17 +71,17 @@ C2 Eastern mature dune (observed),observed,4,Apr,0.4379
 C2 Eastern mature dune (observed),observed,5,May,0.5836
 C2 Eastern mature dune (observed),observed,6,Jun,0.7891
 C2 Eastern mature dune (observed),observed,7,Jul,0.9348
-C2 Eastern mature dune (observed),observed,8,Aug,1.0391
-C2 Eastern mature dune (observed),observed,9,Sep,0.9837
-C2 Eastern mature dune (observed),observed,10,Oct,0.7559
+C2 Eastern mature dune (observed),observed,8,Aug,1.0406
+C2 Eastern mature dune (observed),observed,9,Sep,0.9842
+C2 Eastern mature dune (observed),observed,10,Oct,0.7568
 C2 Eastern mature dune (observed),observed,11,Nov,0.5066
 C2 Eastern mature dune (observed),observed,12,Dec,0.282
 
 # BLOCK 2 — trough / separation summary. Sep_vs_baseline_at_baseline_trough_m anchors all series at the baseline trough month; Max_summer_separation_m is the largest Jun-Sep departure from baseline.
 Series,Series_type,Trough_month,Trough_month_num,Trough_depth_m,Sep_vs_baseline_at_baseline_trough_m,Max_summer_separation_m,Max_summer_separation_month
-Baseline (Corsican pine),scenario,Sep,9,1.9963,0.0,0.0,Jun
-Observed C4 baseline,observed,Sep,9,1.9963,0.0,0.0,Jun
-"Clearfell observed step, annual",benchmark,Sep,9,1.8881,0.1082,0.1082,Jun
-"Clearfell observed step, by season",benchmark,Sep,9,1.9973,-0.001,-0.001,Jun
-C1 Eastern lake-buffer (observed),observed,Aug,8,0.7734,1.3463,1.3463,Sep
-C2 Eastern mature dune (observed),observed,Aug,8,1.0391,1.0126,1.0126,Sep
+Baseline (Corsican pine),scenario,Sep,9,1.9964,0.0,0.0,Jun
+Observed C4 baseline,observed,Sep,9,1.9964,0.0,0.0,Jun
+"Clearfell observed step, annual",benchmark,Sep,9,1.8794,0.1171,0.1171,Jun
+"Clearfell observed step, by season",benchmark,Sep,9,1.9944,0.002,0.002,Jun
+C1 Eastern lake-buffer (observed),observed,Aug,8,0.7734,1.3464,1.3464,Sep
+C2 Eastern mature dune (observed),observed,Aug,8,1.0406,1.0122,1.0122,Sep

@@ -3,12 +3,12 @@ Clearfell,C1,0.0
 Clearfell,C2,0.0
 Clearfell,C3,0.0
 Clearfell,C4,
-Clearfell,C5,15.4
+Clearfell,C5,17.0
 Thinning 50%,C1,0.0
 Thinning 50%,C2,0.0
 Thinning 50%,C3,0.0
 Thinning 50%,C4,
-Thinning 50%,C5,7.7
+Thinning 50%,C5,8.5
 Broadleaf,C1,0.0
 Broadleaf,C2,0.0
 Broadleaf,C3,0.0
@@ -20,12 +20,12 @@ Scraping (CEH36-type),C3,52.5
 Scraping (CEH36-type),C4,0.0
 Scraping (CEH36-type),C5,0.0
 Climate dry,C1,-27.7
-Climate dry,C2,-45.6
+Climate dry,C2,-45.2
 Climate dry,C3,-85.0
 Climate dry,C4,
 Climate dry,C5,-60.3
 Climate wet,C1,14.2
-Climate wet,C2,23.6
+Climate wet,C2,23.3
 Climate wet,C3,44.5
 Climate wet,C4,
 Climate wet,C5,31.8

@@ -61,8 +61,8 @@ rain_peak_mm,,month 12,108.59999999999998,mm,rainfall climatology peak
 rain_trough_mm,,month 4,45.66,mm,rainfall climatology trough
 pet_peak_mm,,month 7,106.92819617625867,mm,PET climatology peak
 centring_constant,,,19.50950509661819,mm/month,"cumulative-balance centring = mean monthly net (P-PET), Dec2004-Dec2025"
-cumbal_wl_r2,,,0.52831901111223,,"R^2, network-mean WL vs cumulative balance, lag 0, n=252"
-cumbal_wl_slope,,,0.00217023082712362,m/mm,regression slope (well level per mm cumulative balance)
+cumbal_wl_r2,,,0.5283794056695568,,"R^2, network-mean WL vs cumulative balance, lag 0, n=252"
+cumbal_wl_slope,,,0.002171733960107736,m/mm,regression slope (well level per mm cumulative balance)
 reference_n_wells,,,66.0,count,reference-network wells in 00_02_well_network_summary.csv (full record)
 raf_valley_distance_km,,,16.271449904664305,km,straight-line distance from the centre of the canonical site map extent (config SITE_MAP_*) to RAF Valley (config RAF_VALLEY_OSGB_*)
 raf_valley_bearing_deg,,,315.9711063222463,deg,"bearing from the site centre to RAF Valley, degrees clockwise from grid north"
@@ -70,14 +70,14 @@ reference_record_months_median,,,192.0,months,median record length of the refere
 reference_record_years_median,,,15.9233401779603,years,"median calendar span (Record_end - Record_start) of the reference network, 00_02_well_network_summary.csv (full record); distinct from reference_record_months_median, which counts valid readings"
 reference_record_months_min,,,140.0,months,shortest admitted record
 reference_record_months_max,,,252.0,months,longest record
-reference_summer_min_mean,,,-1.181673941939666,m,"mean of per-well mean annual summer minima, reference network n=66 (00_02)"
+reference_summer_min_mean,,,-1.1820078179807787,m,"mean of per-well mean annual summer minima, reference network n=66 (00_02)"
 reference_summer_min_shallowest,,,-0.714,m,shallowest per-well mean annual summer minimum (00_02)
-reference_summer_min_deepest,,,-2.315263157894737,m,deepest per-well mean annual summer minimum (00_02)
+reference_summer_min_deepest,,,-2.315789473684211,m,deepest per-well mean annual summer minimum (00_02)
 reference_summer_min_zone_count,shallower than SD15b,,0.0,wells,"reference network n=66, per-well mean annual summer minimum (00_02)"
 reference_summer_min_zone_count,SD15b to SD16 (dry slack zone),,27.0,wells,"reference network n=66, per-well mean annual summer minimum (00_02)"
 reference_summer_min_zone_count,at or deeper than SD16,,39.0,wells,"reference network n=66, per-well mean annual summer minimum (00_02)"
 reference_summer_min_zone_count,at or deeper than SD16_REC,,21.0,wells,"reference network n=66, per-well mean annual summer minimum (00_02)"
-reference_network_mean_wl_m,,,-0.7681143683660907,m,"pooled mean over every valid well-month of the reference network (n=16632 well-months, 66 wells; = the N_months-weighted mean of Mean_WL_m in 00_02); negative = below ground. report9 §4.1.2"
+reference_network_mean_wl_m,,,-0.7682877101823408,m,"pooled mean over every valid well-month of the reference network (n=16632 well-months, 66 wells; = the N_months-weighted mean of Mean_WL_m in 00_02); negative = below ground. report9 §4.1.2"
 reference_seasonal_amplitude_median_m,,,-0.6828361928104574,m,"median of Seasonal_amplitude_m (mean August minus mean February, signed; negative = deeper in August), reference network n=66 (00_02). report9 §4.1.2"
 reference_winter_max_above_ground_n,,,11.0,wells,"reference wells whose mean annual winter maximum (Oct-Mar) is above ground (Mean_Winter_Max_m > 0), of n=66 (00_02). report9 §4.1.2"
 reference_summer_min_zone_count_by_source,shallower than SD15b,curreli,0.0,wells,"reference network n=66, per-well mean annual summer minimum (00_02); levels 0.61 / 0.98 m below ground (curreli; D-242)"
@@ -92,7 +92,7 @@ reference_winter_max_reaching_n,SD15b winter level,handbook,5.0,wells,"reference
 reference_winter_max_reaching_n,SD16 winter level,handbook,43.0,wells,"reference wells whose mean annual winter maximum (Oct-Mar) reaches -0.34 m (handbook; D-242), of n=66 (00_02). report9 §4.1.2"
 reference_record_years_from_months_median,,,16.0,years,median count of valid monthly readings per reference well (reference_record_months_median) divided by 12: the record length in years quoted in report9; not the calendar span
 reference_mean_wl_shallowest_m,,,0.26210622584996685,m,"shallowest per-well mean water level of the reference network, as depth below ground (positive down; = -max Mean_WL_m), n=66 (00_02). report9 §4.1.2"
-reference_mean_wl_deepest_m,,,2.0727616645649434,m,"deepest per-well mean water level of the reference network, as depth below ground (positive down; = -min Mean_WL_m), n=66 (00_02). report9 §4.1.2"
+reference_mean_wl_deepest_m,,,2.072852904087234,m,"deepest per-well mean water level of the reference network, as depth below ground (positive down; = -min Mean_WL_m), n=66 (00_02). report9 §4.1.2"
 reference_winter_max_highest_m,,,0.19849999999999998,m,"highest per-well mean annual winter maximum (Oct-Mar), signed, positive = above ground (max Mean_Winter_Max_m), n=66 (00_02). report9 §4.1.2"
 pet_rolling12_min_mm,,2006-03 to 2026-02,49.06972273341416,mm/month,min of the 12-month rolling mean of monthly PET as drawn in 00_01_climate_timeseries_short.png panel (b) (n=240 plotted months). report9 §4.1.1
 pet_rolling12_median_mm,,2006-03 to 2026-02,54.4005291563743,mm/month,median of the 12-month rolling mean of monthly PET as drawn in 00_01_climate_timeseries_short.png panel (b) (n=240 plotted months). report9 §4.1.1

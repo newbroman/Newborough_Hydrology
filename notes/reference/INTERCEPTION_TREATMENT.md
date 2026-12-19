@@ -137,7 +137,7 @@ df["net_R_forest_corr"] = df["P_m"] * (1 - FOREST_INTERCEPTION) - df["PET"]
 No β is involved, so nothing here knows about the canopy and the correction must
 be explicit. Uncorrected, the method attributes intercepted rainfall to recharge
 and inflates apparent Sy — the observed artefact exactly: raw forest medians
-(C4 0.329, C3f 0.365) sit at or above the open-dune range and fall inside it once
+(C4 0.339, C3f 0.364) sit at or above the open-dune range and fall inside it once
 corrected (C4 0.256, C3f 0.326).
 
 **PET stays gross.** §S.12 gives the reason: Thornthwaite PET is an energy-based
@@ -181,10 +181,10 @@ event pool is filtered to 0.01 < Sy < 0.50 on plausibility grounds, and under
 gross rainfall a forest month with strongly suppressed Δh returns an
 implausibly high Sy and is thrown out. The correction pulls those months back
 inside the filter. So the corrected pool is *larger* than the uncorrected one —
-today 52 events against 42 at C4, 40 against 27 at C3f — and the median moves by
+today 53 events against 42 at C4, 40 against 28 at C3f — and the median moves by
 a competition between two effects: downward from the smaller numerator, upward
 from the recovered events. In April the recovery won at C4 (0.215 → 0.227);
-under the current partition the numerator wins (0.329 → 0.256). Both are the
+under the current partition the numerator wins (0.339 → 0.261). Both are the
 same mechanism. Which way it resolves depends on how many events sit near the
 0.50 clip, which is exactly why C3f — where a majority of rising limbs are
 clip-constrained — is reported as only weakly corroborative.
@@ -198,6 +198,10 @@ clip-constrained — is reported as only weakly corroborative.
 > uncorrected and corrected rows): C4 0.321 → 0.329 raw (0.256 corrected, unchanged); the former C5 is C3f, 0.364 →
 > 0.365 raw and 0.316 → 0.326 corrected; events 63/51 → 52/42 at C4 and 51/36 → 40/27 at C3f. The April figures
 > (0.215 → 0.227) are a dated measurement and are left as they were.
+>
+> **Note, 2026-12-19 (D-378, one-month dry spells).** Re-read from `17_wtf_01_sy_estimates.csv` after the D-378
+> record change: C4 0.329 → 0.339 raw and 0.256 → 0.261 corrected (events 52/42 → 53/42); C3f 0.365 → 0.364 raw,
+> 0.326 corrected unchanged (events 40/27 → 40/28). The subsection's figures above are these.
 
 ### (d) The Script 16 figure — two panels, two different treatments
 

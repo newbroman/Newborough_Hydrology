@@ -5,8 +5,8 @@ holds up (mm/yr): LIS1 +32.66, FE4 +27.78, Ceh32 +18.86, ceh34 +15.82, FE1 +15.3
 sinks    (mm/yr): ceh22 -27.82*, ceh3 -20.00, ceh21 -16.96*, ceh19 -14.00*, ceh11 -11.68*
 site-mean level trend [spring_mam]: +19.77 mm/yr (AR-corrected p=0.284; OLS p=0.284; bootstrap CI [-3.43, +43.19]; panel n=66, 15 years)  — not significant
     interannual residual sd 296.4 mm; smallest slope distinguishable from zero +/-49.6 mm/yr (alpha 0.05, power 80%) — trend falls inside it, so the record does not resolve a rate of this size either way
-site-mean level trend [annual_all_month]: +13.18 mm/yr (AR-corrected p=0.251; OLS p=0.251; bootstrap CI [-3.84, +30.16]; panel n=66, 15 years)  — not significant
-    interannual residual sd 183.6 mm; smallest slope distinguishable from zero +/-30.7 mm/yr (alpha 0.05, power 80%) — trend falls inside it, so the record does not resolve a rate of this size either way
+site-mean level trend [annual_all_month]: +13.15 mm/yr (AR-corrected p=0.252; OLS p=0.252; bootstrap CI [-3.88, +30.15]; panel n=66, 15 years)  — not significant
+    interannual residual sd 183.8 mm; smallest slope distinguishable from zero +/-30.8 mm/yr (alpha 0.05, power 80%) — trend falls inside it, so the record does not resolve a rate of this size either way
 
 === 2005_2025  (2005-2025) ===
 site-mean panel: 18 wells; mapped: 77; significant: 12; bootstrap agreement: 65/77
@@ -14,5 +14,5 @@ holds up (mm/yr): LIS1 +30.99, FE4 +26.11, Ceh32 +20.46, ceh8 +17.58, ceh34 +17.
 sinks    (mm/yr): nw8 -30.34*, ceh22 -26.77*, ceh3 -24.88*, nw9 -18.49*, ceh17 -16.30*
 site-mean level trend [spring_mam]: -4.77 mm/yr (AR-corrected p=0.629; OLS p=0.629; bootstrap CI [-23.12, +12.83]; panel n=18, 21 years)  — not significant
     interannual residual sd 269.9 mm; smallest slope distinguishable from zero +/-27.2 mm/yr (alpha 0.05, power 80%) — trend falls inside it, so the record does not resolve a rate of this size either way
-site-mean level trend [annual_all_month]: -12.97 mm/yr (AR-corrected p=0.233; OLS p=0.104; bootstrap CI [-29.73, +3.42]; panel n=25, 21 years)  — not significant
-    interannual residual sd 210.8 mm; smallest slope distinguishable from zero +/-28.5 mm/yr (alpha 0.05, power 80%) — trend falls inside it, so the record does not resolve a rate of this size either way
+site-mean level trend [annual_all_month]: -13.00 mm/yr (AR-corrected p=0.231; OLS p=0.103; bootstrap CI [-29.77, +3.38]; panel n=25, 21 years)  — not significant
+    interannual residual sd 210.9 mm; smallest slope distinguishable from zero +/-28.5 mm/yr (alpha 0.05, power 80%) — trend falls inside it, so the record does not resolve a rate of this size either way

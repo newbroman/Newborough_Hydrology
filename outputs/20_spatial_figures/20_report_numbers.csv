@@ -34,8 +34,8 @@ clearfell_gain_retained_wmc3,WMC3,,0.17087956967138374,-,"share of a full local 
 clearfell_gain_retained_wmc3_at_K_min,WMC3,,0.31049881204916885,-,"as clearfell_gain_retained_wmc3, λ at K = 2 m/day"
 clearfell_gain_retained_wmc3_at_K_max,WMC3,,0.07767915262512437,-,"as clearfell_gain_retained_wmc3, λ at K = 20 m/day"
 clearfell_gain_retained_edge_median,WMC3,,0.08487055207968022,-,"median share of a full local recharge gain reaching the Edge-tier wells (n=4), at drawdown_lambda, treating the compartment as its equal-area disc"
-clearfell_wmc3_b1_ratio_net_climate,WMC3,,0.9225708285328009,-,"WMC3 beta_1 after/before felling, net of the Climate-control tier mean ratio (10e_01)"
-clearfell_wmc3_b1_ratio_se,WMC3,,0.15601650996218144,-,approximate standard error of WMC3's beta_1 ratio (before and after SEs in quadrature)
+clearfell_wmc3_b1_ratio_net_climate,WMC3,,0.9739421728702521,-,"WMC3 beta_1 after/before felling, net of the Climate-control tier mean ratio (10e_01)"
+clearfell_wmc3_b1_ratio_se,WMC3,,0.14936443069216662,-,approximate standard error of WMC3's beta_1 ratio (before and after SEs in quadrature)
 clearfell_local_gain_b1_ratio,WMC3,,1.3157894736842106,-,beta_1 ratio a full local return of FOREST_INTERCEPTION would give (fitted on gross rainfall)
 trial_block_radius_m_keep50,,,248.67620085866005,m,"radius of the smallest felled disc keeping 50% of a full local recharge gain at its centre, at drawdown_lambda"
 trial_block_area_ha_keep50,,,19.427562748645073,ha,"area of that disc (keep50), at drawdown_lambda"
@@ -81,19 +81,19 @@ slr_diffusive_length_2sqrtDt_m,,5 yr,900.1396473212203,m,"SLR diffusive length-s
 broadleaf_restock_H0_incr_mm,,,56.25,mm,broadleaf-restock source magnitude on the 2005→2025 driver-change map: (BL_CANOPY_FRACTION_2025 − _2005) × DRAWDOWN_H0_MM × BROADLEAF_INTERCEPTION / FOREST_INTERCEPTION
 ceh11_to_lake_edge_group_dist_min_m,CEH11,,1732.4409528711114,m,"shortest distance from CEH11 to the other C1 reference wells (CEH5;CEH6;CEH25;CEH26;CEH23;CEH27), n=6"
 ceh11_to_lake_edge_group_dist_max_m,CEH11,,2036.6272972996312,m,"longest distance from CEH11 to the other C1 reference wells (CEH5;CEH6;CEH25;CEH26;CEH23;CEH27), n=6"
-net_state_forest_interior_min_mm,,,-309.7505780891988,mm,"minimum (largest net loss) of the net water-table state (20_net_state_map.png: SLR gain + clearfell gain + scrape rise - remaining forest - erosion - scrape drawdown; positive = gain) over the forest interior = grid cells inside the KML forest polygon and the site outline, outside the felling polygon; n=814 cells"
-net_state_forest_interior_max_mm,,,-28.74019254200809,mm,"maximum (smallest net loss) of the net water-table state (20_net_state_map.png: SLR gain + clearfell gain + scrape rise - remaining forest - erosion - scrape drawdown; positive = gain) over the forest interior = grid cells inside the KML forest polygon and the site outline, outside the felling polygon; n=814 cells"
-net_state_forest_interior_median_mm,,,-146.58891476798132,mm,"median of the net water-table state (20_net_state_map.png: SLR gain + clearfell gain + scrape rise - remaining forest - erosion - scrape drawdown; positive = gain) over the forest interior = grid cells inside the KML forest polygon and the site outline, outside the felling polygon; n=814 cells"
+net_state_forest_interior_min_mm,,,-309.56587901326236,mm,"minimum (largest net loss) of the net water-table state (20_net_state_map.png: SLR gain + clearfell gain + scrape rise - remaining forest - erosion - scrape drawdown; positive = gain) over the forest interior = grid cells inside the KML forest polygon and the site outline, outside the felling polygon; n=814 cells"
+net_state_forest_interior_max_mm,,,-28.733103690856264,mm,"maximum (smallest net loss) of the net water-table state (20_net_state_map.png: SLR gain + clearfell gain + scrape rise - remaining forest - erosion - scrape drawdown; positive = gain) over the forest interior = grid cells inside the KML forest polygon and the site outline, outside the felling polygon; n=814 cells"
+net_state_forest_interior_median_mm,,,-146.58430039008266,mm,"median of the net water-table state (20_net_state_map.png: SLR gain + clearfell gain + scrape rise - remaining forest - erosion - scrape drawdown; positive = gain) over the forest interior = grid cells inside the KML forest polygon and the site outline, outside the felling polygon; n=814 cells"
 drawdown_ceh23,CEH23,,19.16562194491816,mm,modelled steady-state forest drawdown
 drawdown_ceh6,CEH6,,5.438624032020721,mm,modelled steady-state forest drawdown
 drawdown_d15,D15,,28.100319559018352,mm,modelled steady-state forest drawdown
 drawdown_ceh24,CEH24,,0.2861087296179987,mm,modelled steady-state forest drawdown
 drawdown_ceh10,CEH10,,0.7157462456661915,mm,modelled steady-state forest drawdown
 drawdown_ceh11,CEH11,,0.1516509592695767,mm,modelled steady-state forest drawdown
-coastal_h0,,,128.16885668339006,mm,"single-event edge drawdown, 8.9 m retreat × (δ₀/measured retreat rate); δ₀=33.24 mm/yr [Script 25 forest-free linear_capped, fitted from 2010-01 (D-354)], rate=2.3207 m/yr [Script 40 measured 2006-2026 (20.2 yr)] — windows matched to 99 %, D-090"
-coastal_h0_per_metre,,,14.32318493451413,mm/m,δ₀/measured retreat rate — head per metre of shoreline retreat; the quantity Scripts 20 and 09f divide by
-coastal_delta0,,,33.24,mm/yr,live Script 25 forest-free linear_capped δ₀ (absolute); fitted from 2010-01 (D-354)
-coastal_drawdown_20yr_mm,,20 yr,664.8000000000001,mm,chronic coastal drawdown at the dune toe over the full-window horizon: MECHANISM_HORIZON_YEARS x coastal_delta0 (20_driver_change_20yr.png coastal field)
-coastal_drawdown_5yr_mm,,5 yr,166.20000000000002,mm,chronic coastal drawdown at the dune toe over the near-term horizon: COAST_CHRONIC_YEARS x coastal_delta0 (20_driver_change_2005_2025.png coastal field)
+coastal_h0,,,128.05318081995736,mm,"single-event edge drawdown, 8.9 m retreat × (δ₀/measured retreat rate); δ₀=33.21 mm/yr [Script 25 forest-free linear_capped, fitted from 2010-01 (D-354)], rate=2.3207 m/yr [Script 40 measured 2006-2026 (20.2 yr)] — windows matched to 99 %, D-090"
+coastal_h0_per_metre,,,14.310257872298862,mm/m,δ₀/measured retreat rate — head per metre of shoreline retreat; the quantity Scripts 20 and 09f divide by
+coastal_delta0,,,33.21,mm/yr,live Script 25 forest-free linear_capped δ₀ (absolute); fitted from 2010-01 (D-354)
+coastal_drawdown_20yr_mm,,20 yr,664.2,mm,chronic coastal drawdown at the dune toe over the full-window horizon: MECHANISM_HORIZON_YEARS x coastal_delta0 (20_driver_change_20yr.png coastal field)
+coastal_drawdown_5yr_mm,,5 yr,166.05,mm,chronic coastal drawdown at the dune toe over the near-term horizon: COAST_CHRONIC_YEARS x coastal_delta0 (20_driver_change_2005_2025.png coastal field)
 coastal_retreat_rate,,,2.3207128967456545,m/yr,"MEASURED, Script 40 measured 2006-2026 (20.2 yr). Supersedes config.COAST_RETREAT_RATE = 8.3 (a 2014-2020 window divided into a whole-record δ₀ — D-090)"
-coastal_reach_L,,,483.0,m,live Script 25 forest-free linear_capped reach L_cg
+coastal_reach_L,,,482.0,m,live Script 25 forest-free linear_capped reach L_cg

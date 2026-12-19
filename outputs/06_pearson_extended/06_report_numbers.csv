@@ -1,6 +1,6 @@
 Parameter,Well,Era,Value,Unit,Note
-lis1_r_C4,LIS1,,0.9736298351710087,,"Pearson r of LIS1 (Extended network) against the C4 (Main Forest) reference-well centroid template, unrounded"
-fe1_r_C4,FE1,,0.9893424481137784,,"Pearson r of FE1 (Extended network) against the C4 (Main Forest) reference-well centroid template, unrounded"
+lis1_r_C4,LIS1,,0.9737050416000936,,"Pearson r of LIS1 (Extended network) against the C4 (Main Forest) reference-well centroid template, unrounded"
+fe1_r_C4,FE1,,0.9894532574602293,,"Pearson r of FE1 (Extended network) against the C4 (Main Forest) reference-well centroid template, unrounded"
 n_ref_core,,,31.0,wells,"reference wells classed Core (best match = assigned cluster, dr >= 0.05), of n=66"
 n_ref_fuzzy,,,32.0,wells,"reference wells classed Fuzzy (best match = assigned cluster, dr < 0.05), of n=66"
 n_ref_spy,,,3.0,wells,"reference wells classed Spy (best match differs from assigned cluster), of n=66"

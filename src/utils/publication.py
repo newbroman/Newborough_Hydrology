@@ -25,9 +25,11 @@ WHAT IS AND IS NOT HERE
            (the Methods Supplement and the Supplementary Material carry the report's year on their title lines)
     2026e  the interactive modelling suite / scenario viewer (project page)
     2026f  Paper C  — Coastal retreat draws down a dune aquifer …
+    2026g  Paper U  — Mapping a sand-dune aquifer with hydrographs … (split from Paper 1, D-380)
 """
 
-__version__ = "1.0.0"  # Hollingham (2026) — 2026-11-24. New (D-341 draft; Martin: "draft the decision and do the 68").
+__version__ = "1.1.0"  # 2026-12-19 (D-380, changelog 2026-12-19i): PUB_YEAR_PAPERU added for Paper U (2026g).
+# 1.0.0  # Hollingham (2026) — 2026-11-24. New (D-341 draft; Martin: "draft the decision and do the 68").
 
 PUB_YEAR_PAPER1 = 2026
 PUB_YEAR_PAPER2 = 2026
@@ -35,3 +37,4 @@ PUB_YEAR_PAPERM = 2026
 PUB_YEAR_REPORT = 2026
 PUB_YEAR_VIEWER = 2026
 PUB_YEAR_PAPERC = 2026
+PUB_YEAR_PAPERU = 2026

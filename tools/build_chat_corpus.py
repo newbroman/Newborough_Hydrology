@@ -36,7 +36,7 @@ See claude/NRG_spec_chatbot_2026-10-08.md and the decision recorded with it.
 """
 from __future__ import annotations
 
-__version__ = "1.1.3"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: the report title test and the selftest's must_allow.
+__version__ = "1.2.0"  # 2026-12-19 (D-380, changelog 2026-12-19i): the Paper U family (Hollingham 2026g, the mapping paper) is registered. Was "1.1.3"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: the report title test and the selftest's must_allow.
 # 1.1.2  # Hollingham (2026) - 2026-10-09. The page settings carry issues_url (D-248:
 #   anonymous feedback; replies through GitHub issues).
 # 1.1.1  # Hollingham (2026) - 2026-10-09. The page settings carry claude_url and
@@ -439,6 +439,7 @@ def selftest() -> int:
         "docs/papers/paper_2/text/Hollingham_2026_Paper2_amended.md",
         "docs/papers/paper_M/text/PaperM.md",
         "docs/papers/paper_C/text/PaperC.md",
+        "docs/papers/paper_U/text/PaperU.md",
         "DECISION_LOG.md", "working/updates/HANDOVER_NOTE.md",
         "literature/ranwell_1959_dune_slack_habitat.pdf",
         "literature/stratford_robins_hollingham_nd_hydrology_land_use_two_welsh_dunes.pdf",

@@ -78,7 +78,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.39.1"  # 2026-12-08 (T-16, 2026-12-08: the report chapters now live under docs/, so the docs/** sweep also finds them - each once). Was "1.39.0"  # 2026-12-08 (T-82, Martin answer D): ledger_of() reads tools/number_fields.csv; NUMBER_LEDGER.md retired. Was "1.38.3"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: resolve_doc().
+__version__ = "1.40.0"  # 2026-12-19 (D-380, changelog 2026-12-19i): the Paper U family (Hollingham 2026g, the mapping paper) is registered. Was "1.39.1"  # 2026-12-08 (T-16, 2026-12-08: the report chapters now live under docs/, so the docs/** sweep also finds them - each once). Was "1.39.0"  # 2026-12-08 (T-82, Martin answer D): ledger_of() reads tools/number_fields.csv; NUMBER_LEDGER.md retired. Was "1.38.3"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: resolve_doc().
 # 1.38.2  # Hollingham (2026) — 2026-12-03. PaperC_SI out of BUNDLE_ORDER (D-354 retired it; no mirror). Was "1.38.1"  # Hollingham (2026) — 2026-11-23 (J-32 remainder). BUNDLE_ORDER/LABEL gain PaperC_SI (the 1.33.0 rule: every mirrored document).
 # 1.38.0  # Hollingham (2026) — 2026-11-11 (J-12, T-196; Martin 2026-11-09 on the J-10
 #   review's Q9: "move to the hq daily pass"). bundle_sha256 is now a function of WHAT THE BUNDLE IS
@@ -362,7 +362,7 @@ BUNDLE_ORDER = ["report", "report6", "report7", "report8", "report9", "report10"
                # 1.33.0 (Martin 2026-10-04: "please ensure that all docs have a proof reading doc tool too"):
                # every mirrored document, not the report alone. A stem resolves through resolve_doc().
                "Newborough_Methods_Supplement", "Supplementary_Material",
-               "Paper1", "PAPER1_SI_methods", "Hollingham_2026_Paper2_amended", "PaperM", "PaperC",
+               "Paper1", "PAPER1_SI_methods", "Hollingham_2026_Paper2_amended", "PaperM", "PaperC", "PaperU",
                # 1.38.2: PaperC_SI left the bundle - D-354 retired it and it has no mirror, so resolve_doc() exited
                # "cannot resolve" and the whole refresh failed (daily HQ pass 2026-12-03). J-42's new SI is still markdown;
                # it comes back here when it is an ODT with a mirror.
@@ -373,7 +373,7 @@ BUNDLE_ORDER = ["report", "report6", "report7", "report8", "report9", "report10"
 BUNDLE_LABEL = {"report": "Front matter", "Newborough_Methods_Supplement": "Methods Supplement",
                 "Supplementary_Material": "Supplementary Material", "Paper1": "Paper 1",
                 "PAPER1_SI_methods": "Paper 1 SI", "Hollingham_2026_Paper2_amended": "Paper 2",
-                "PaperM": "Paper M", "PaperC": "Paper C", "PaperC_SI": "Paper C SI", "academic_Summary": "Academic summary",
+                "PaperM": "Paper M", "PaperC": "Paper C", "PaperU": "Paper U", "PaperC_SI": "Paper C SI", "academic_Summary": "Academic summary",
                 "crynodeb_academaidd": "Crynodeb academaidd", "public_summary_EN": "Public summary EN",
                 "public_summary_CY": "Public summary CY", "public_summary_PL": "Public summary PL",
                 "NRG_Web_Tools_User_Manual": "Web tools manual",

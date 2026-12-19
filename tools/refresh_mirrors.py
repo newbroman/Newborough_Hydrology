@@ -24,7 +24,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.12.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: declared inputs.
+__version__ = "1.13.0"  # 2026-12-19 (D-380, changelog 2026-12-19i): the Paper U family (Hollingham 2026g, the mapping paper) is registered. Was "1.12.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: declared inputs.
 # 1.12.0  # 2026-11-30 (D-354): PaperC_SI retired - no longer a mirror source, so field_sync no longer checks it. Was "1.11.0"  # Hollingham (2026) — 2026-11-26 (the Fable gate review; D-327): declares the ODTs as an input - SKIP without them
 #   (a session without the Drive secret) instead of a crash or a false "STALE, regenerate"; a WRITE without them is
 #   refused, because it rebuilt the committed file from nothing (87 provenance-ledger lines deleted in the review).
@@ -116,6 +116,8 @@ SOURCES = [
     # Paper M's plain-language companion (D-258): born with number fields, the same fields as the paper.
     ("docs/papers/paper_M/PaperM_plain_v*.odt", "docs/papers/paper_M/text", True),
     ("docs/papers/paper_C/PaperC_v*.odt", "docs/papers/paper_C/text", True),   # 1.9.0
+    # Paper U, the mapping paper (D-380, Hollingham 2026g): split from Paper 1 with its fields (1.13.0).
+    ("docs/papers/paper_U/PaperU_v*.odt", "docs/papers/paper_U/text", True),
     # 1.10.0 added PaperC_SI_v*.odt here; retired 2026-11-30 (D-354, Martin: "retire the SI"): it backed Paper C v1_1
     # (the coastal-gradient paper), its decomposition does not survive the 2010 headline window, and v1_4 cites none of it.
     # Reader-facing documents. They quote the same pipeline numbers as the

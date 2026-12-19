@@ -2,34 +2,29 @@ family,kind,number,title
 paper1,figure,1,"Site topography, geology and monitoring network at Newboroug"
 paper1,figure,2,Climate forcing over the monitoring period (2005–2026) from 
 paper1,figure,3,Summer-temperature record showing the post-2013 warming rela
-paper1,figure,4,Hierarchical clustering of hydrograph dynamics: Ward's dendr
-paper1,figure,5,"Cluster membership by consensus margin, reference network (6"
-paper1,figure,6,"(a) The levelled cumulative water balance, P − PET, and its "
-paper1,figure,7,"Water level at every reference well by group, January 2010 –"
-paper1,figure,8,The clusters fitted on each half of the record: (a) the reco
-paper1,figure,9,Water-balance decomposition by cluster: (a) the mean monthly
-paper1,figure,10,"Apparent specific yield Sₐ, water-table-fluctuation method, "
-paper1,figure,11,Spatial SSM coefficient atlas for the 66-well reference netw
-paper1,figure,12,As Figure 11: β₂ atmospheric draw (mm water-table decline pe
-paper1,figure,13,As Figure 11: β₃ drainage coefficient (% of a departure from
-paper1,figure,14,"Mean-reversion time without the model (months, log scale) ac"
-paper1,figure,15,The water table kriged from the dipwells in (a) the wet stat
-paper1,figure,16,SSM water-balance residual at the 65 reference wells carryin
-paper1,figure,17,"Change in the mean spring level, the mean of 2010–2025 minus"
-paper1,figure,18,"The spring level of each of the 21 wells of Figure 17, as it"
-paper1,figure,19,The fall winter by winter: each well's winter peak (its high
-paper1,figure,20,"The month of a single fitted break, July 2008 – June 2010, a"
-paper1,figure,21,The residual drainage law. Left: each reference well’s drain
-paper1,figure,22,"Evapotranspiration inferred from the winter drainage law, as"
-paper1,figure,23,"The fall well by well, each spring level (MSL) as its depart"
-paper1,table,1,"The eleven CCW wells that have a cluster today, grouped on t"
-paper1,table,2,"Cluster mechanistic characterization, January 2010 – Februar"
-paper1,table,3,"Mean monthly head-space water balance (m/month), SSM, Januar"
-paper1,table,4,Indicative annual volumetric water balance (mm/yr). P is the
-paper1,table,5,"Apparent specific yield Sₐ by cluster, water-table-fluctuati"
-paper1,table,6,"Per-well SSM coefficient ranges by cluster, cluster-level we"
-paper1,table,7,Within-forest spatial predictors of per-well SSM coefficient
-paper1,table,8,"Trend in the spring level, the summer minimum that follows i"
+paper1,figure,4,"Cluster membership by consensus margin, reference network (6"
+paper1,figure,5,Water-balance decomposition by cluster: (a) the mean monthly
+paper1,figure,6,"Apparent specific yield Sₐ, water-table-fluctuation method, "
+paper1,figure,7,Spatial SSM coefficient atlas for the 66-well reference netw
+paper1,figure,8,As Figure 7: β₂ atmospheric draw (mm water-table decline per
+paper1,figure,9,As Figure 7: β₃ drainage coefficient (% of a departure from 
+paper1,figure,10,"Mean-reversion time without the model (months, log scale) ac"
+paper1,figure,11,The water table kriged from the dipwells in (a) the wet stat
+paper1,figure,12,SSM water-balance residual at the 65 reference wells carryin
+paper1,figure,13,"Change in the mean spring level, the mean of 2010–2025 minus"
+paper1,figure,14,"The spring level of each of the 21 wells of Figure 13, as it"
+paper1,figure,15,The fall winter by winter: each well's winter peak (its high
+paper1,figure,16,"The month of a single fitted break, July 2008 – June 2010, a"
+paper1,figure,17,The residual drainage law. Left: each reference well’s drain
+paper1,figure,18,"Evapotranspiration inferred from the winter drainage law, as"
+paper1,figure,19,"The fall well by well, each spring level (MSL) as its depart"
+paper1,table,1,"Cluster mechanistic characterization, January 2010 – Februar"
+paper1,table,2,"Mean monthly head-space water balance (m/month), SSM, Januar"
+paper1,table,3,Indicative annual volumetric water balance (mm/yr). P is the
+paper1,table,4,"Apparent specific yield Sₐ by cluster, water-table-fluctuati"
+paper1,table,5,"Per-well SSM coefficient ranges by cluster, cluster-level we"
+paper1,table,6,Within-forest spatial predictors of per-well SSM coefficient
+paper1,table,7,"Trend in the spring level, the summer minimum that follows i"
 paper2,figure,1,Three-method robustness assessment of the scraping signal at
 paper2,figure,2,"Paired BACI summer-minimum analysis, CEH36 (scraped) versus "
 paper2,figure,3,Forest-control BACI time series and CUSUM for the Impact tie
@@ -52,6 +47,13 @@ paperM,figure,9,What the model lets you predict (Section 5.3). Each path fro
 paperM,table,1,"Free-running skill of the three models, each fitted per well"
 paperM,table,2,The three models on every test in this paper. Medians over t
 paperM,table,3,"The three models’ coefficients at Newborough, by well set (S"
+paperU,figure,1,"Site topography, geology and monitoring network at Newboroug"
+paperU,figure,2,Hierarchical clustering of hydrograph dynamics: Ward's dendr
+paperU,figure,3,"Cluster membership by consensus margin, reference network (6"
+paperU,figure,4,"(a) The levelled cumulative water balance, P − PET, and its "
+paperU,figure,5,"Water level at every reference well by group, January 2010 –"
+paperU,figure,6,The clusters fitted on each half of the record: (a) the reco
+paperU,table,1,"The eleven CCW wells that have a cluster today, grouped on t"
 paperC,figure,1,"The wells, the pine plantation, the 1993 and 2017 fellings, "
 paperC,figure,2,(a) Each well’s drainage coefficient β₃ before the fall (200
 paperC,figure,3,The 2009–10 fall by distance from the shore: (a) the mean sp

@@ -91,7 +91,7 @@ STALENESS IS MEASURED FROM ACTIVITY, NOT FROM WHEN THE CLAIM WAS TAKEN (1.4.0)
 """
 from __future__ import annotations
 
-__version__ = "1.12.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: family_of_path() and selftests 4/5.
+__version__ = "1.13.0"  # 2026-12-19 (D-380, changelog 2026-12-19i): the Paper U family (Hollingham 2026g, the mapping paper) is registered. Was "1.12.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: family_of_path() and selftests 4/5.
 # 1.12.0  # Hollingham (2026) - 2026-12-06 (T-237, J-54). The documents lock records the taking
 #   chat as "holder_chat" beside holder (USER@host). holds() compares chat as well as host in take, status/check and
 #   release: every cloud container is '?@vm', so two chats were each told "you hold it" (J-41/J-49, 2026-12-05). A
@@ -800,6 +800,7 @@ ALIASES = {
     "doc:PaperC": ("PaperC", "PaperC_SI"),   # the paper and its SI (J-32, Martin 2026-11-23)
     "doc:PaperM": ("PaperM", "PaperM_plain"),   # the paper and its plain-language companion (D-258)
     "doc:Paper1": ("Paper1", "Paper1_plain"),   # the paper and its plain-language companion (D-265)
+    "doc:PaperU": ("PaperU",),   # the mapping paper, split from Paper 1 (D-380)
     "doc:MS": ("Newborough_Methods_Supplement",),
     "doc:SM": ("Supplementary_Material",),
     "doc:summaries": ("public_summary_EN", "public_summary_CY", "public_summary_PL"),

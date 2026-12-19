@@ -1368,6 +1368,7 @@ PUB_YEAR_PAPER1_dp0,src/utils/publication.py,PUB_YEAR_PAPER1,1,,0,,−,,bound by
 PUB_YEAR_PAPER2_dp0,src/utils/publication.py,PUB_YEAR_PAPER2,1,,0,,−,,bound by Paper2_plain.csv (docs/papers/paper_2/text/Paper2_plain.md),,
 PUB_YEAR_PAPERC_dp0,src/utils/publication.py,PUB_YEAR_PAPERC,1,,0,,−,,bound by bind_paper2.csv (docs/papers/paper_2/text/Hollingham_2026_Paper2_amended.md),,
 PUB_YEAR_PAPERM_dp0,src/utils/publication.py,PUB_YEAR_PAPERM,1,,0,,−,,bound by Paper2_plain.csv (docs/papers/paper_2/text/Paper2_plain.md),,
+PUB_YEAR_PAPERU_dp0,src/utils/publication.py,PUB_YEAR_PAPERU,1,,0,,−,,bound by Paper1_v1_191 (docs/papers/paper_1/text/Paper1.md) — Paper U (2026g) citations (D-380),,
 PUB_YEAR_REPORT_dp0,src/utils/publication.py,PUB_YEAR_REPORT,1,,0,,−,,bound by Paper2_plain.csv (docs/papers/paper_2/text/Paper2_plain.md),,
 PUB_YEAR_VIEWER_dp0,src/utils/publication.py,PUB_YEAR_VIEWER,1,,0,,−,,bound by report9.csv (docs/report/source/text/report9.md),,
 Pair_dist_coast_diff_CEH21_CEH21_CEH22_dp0,outputs/09_scraping_intervention/09_scrape_report_numbers.csv,Pair_dist_coast_diff · CEH21 · CEH21-CEH22,1,,0,,−,,bound by report8_apply_bind.csv (docs/report/source/text/report8.md),,

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_102.odt — do not edit. source-sha256=b24eaebde42d2c71 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_103.odt — do not edit. source-sha256=d2af3f096f6ec117 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -214,7 +214,7 @@ The fixed-floor model's advantages are narrower than they look. It settles its d
 
 ## []{#anchor-1}5.2 Limits of the fitted-floor model
 
-The model describes the warren as it is now. Its coefficients are fitted to the modern record, so a hindcast asks how today's warren would have responded to an earlier climate, not how the warren of that time did. The warren has changed since: the forest has grown, been thinned and been felled, the coast has retreated, slacks have been scraped, and the climate is warmer. Those changes are examined in the companion paper (Hollingham, 2026a). Where a hindcast departs from the old readings, part of the departure may be the warren's change rather than the model's error. The forest wells of 1989--96 show it most clearly (Section 4.4): at NW9 the canopy closed over a well that was open, and WMC3 was felled after the decade it is scored on. The model's own error shows within the modern record, where the warren changed little. Run freely from 1930, the open-dune rule sits above the network's median level by a mean 0.10 m over 2007--26, but by 0.25 m over 2012 and 0.26 m over 2019 (Figure 5), years in which neither the vegetation nor the coast changed enough to account for it. The departure tends to be larger after a drier year (Spearman ρ = −0.27 against the preceding twelve months' rainfall less PET), though not every dry year shows it, and over spans the length of the 1989--96 record the driest modern spans do not.
+The model describes the warren as it is now. Its coefficients are fitted to the modern record, so a hindcast asks how today's warren would have responded to an earlier climate, not how the warren of that time did. The warren has changed since: the forest has grown, been thinned and been felled, the coast has retreated, slacks have been scraped, and the climate is warmer. Those changes are examined in the companion papers (Hollingham, 2026b; Hollingham, 2026f). Where a hindcast departs from the old readings, part of the departure may be the warren's change rather than the model's error. The forest wells of 1989--96 show it most clearly (Section 4.4): at NW9 the canopy closed over a well that was open, and WMC3 was felled after the decade it is scored on. The model's own error shows within the modern record, where the warren changed little. Run freely from 1930, the open-dune rule sits above the network's median level by a mean 0.10 m over 2007--26, but by 0.25 m over 2012 and 0.26 m over 2019 (Figure 5), years in which neither the vegetation nor the coast changed enough to account for it. The departure tends to be larger after a drier year (Spearman ρ = −0.27 against the preceding twelve months' rainfall less PET), though not every dry year shows it, and over spans the length of the 1989--96 record the driest modern spans do not.
 
 The model puts the 1989--96 water table 0.14 m too high at the median open-ground well (Section 4.4). That is within the model's ordinary error over a span of that length. Run the same way at the same wells over each 84-month span of the modern record that ends before the fit window, it is between 0.21 m too low and 0.06 m too high at the median well, in spans whose rainfall less PET was within 46 mm a year of the modern record's mean. 1989--96 was 110 mm a year drier, and the model runs higher there than over any modern span; but the two driest modern spans put it 0.21 m too low and 0.01 m out. One drier decade cannot show whether a drier climate pulls the model too high.
 
@@ -285,7 +285,11 @@ Collenteur, R.A., Bakker, M., Caljé, R., Klop, S.A. and Schaars, F. (2019) Past
 
 Hollingham, M. (2026a) Dune-aquifer architecture from manual dipwell records: clusters, coefficients and storage at Newborough Warren. Companion paper.
 
+Hollingham, M. (2026b) Hydrological response of a coastal dune aquifer to plantation clearfell and dune scraping: a BACI analysis of a 21-year manual record. Companion paper.
+
 Hollingham, M. (2026d) Hydrogeological Dynamics, Behavioural Clustering and Management Intervention Analysis at Newborough Warren Coastal Sand Dune Aquifer, Wales. Technical report. doi:10.5281/zenodo.19567643
+
+Hollingham, M. (2026f) A wet period drained and a canopy closed: what lowered a coastal dune water table in 2009--10. Companion paper.
 
 Knotters, M. and Bierkens, M.F.P. (2000) Physical basis of time series models for water table depths. *Water Resources Research* 36(1), 181--188. doi:10.1029/1999WR900288
 

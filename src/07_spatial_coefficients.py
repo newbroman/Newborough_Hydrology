@@ -44,7 +44,7 @@ Outputs:
 ====================================================================================
 """
 
-__version__ = "1.13.0"  # 2026-12-03 (J-48, finding 6; Martin: "Add B to Script 7 and write the sentence as proposed"): 07_05 gains three rows, panel all_landuse_label - land use as a label beside the clusters, tested against the five continuous covariates; the six existing rows are unchanged. Was "1.12.0"  # 2026-11-29 (D-352): 07_07_coeff_cluster_sweep.csv, the coefficient test and the group coefficient means at every boundary cutoff (every distinct margin from 0 to the network median); coeff_cluster_{loo,ari}_sweep_min/_max and the sweep's extent as keys. Additive. Was "1.11.0"  # 2026-11-27 (D-349 A7, B9): the cluster summary, ranges and means on In_Cluster_Level wells;
+__version__ = "1.14.0"  # 2026-12-19 (J-63, Paper U editor; D-380 split): new keys coeff_cluster_<test>[_all_wells]_n_wells (07_06 n_wells) and cluster_n_members (here, not in Script 02, so the change does not reach Script 03), so Paper U's "52 of the 66" and "51 cluster-level wells" are fields ("31 cutoffs" already has coeff_cluster_sweep_n_cutoffs). Additive. Was "1.13.0"  # 2026-12-03 (J-48, finding 6; Martin: "Add B to Script 7 and write the sentence as proposed"): 07_05 gains three rows, panel all_landuse_label - land use as a label beside the clusters, tested against the five continuous covariates; the six existing rows are unchanged. Was "1.12.0"  # 2026-11-29 (D-352): 07_07_coeff_cluster_sweep.csv, the coefficient test and the group coefficient means at every boundary cutoff (every distinct margin from 0 to the network median); coeff_cluster_{loo,ari}_sweep_min/_max and the sweep's extent as keys. Additive. Was "1.11.0"  # 2026-11-27 (D-349 A7, B9): the cluster summary, ranges and means on In_Cluster_Level wells;
 #   the coefficient test and the F-test against Hydro_Cluster (the four clusters); the test's headline on the
 #   cluster-level wells, the every-well value beside it (07_06 basis column; coeff_cluster_*_all_wells).
 # 1.10.0  # Hollingham (2026) — 2026-11-26 (D-347 (3)). coeff_cluster_test(): the wells grouped
@@ -887,12 +887,16 @@ if __name__ == "__main__":
                     note="permutation p of that value (07_06 perm_p)")
             rpt.add(f"coeff_cluster_{_r['test']}{_sfx}_chance", float(_r["chance_mean"]), unit="",
                     note="its mean under shuffled labels (07_06 chance_mean)")
+            rpt.add(f"coeff_cluster_{_r['test']}{_sfx}_n_wells", int(_r["n_wells"]), unit="wells",
+                    note="wells the test is run on (07_06 n_wells); 1.14.0, J-63")
     _ns = (f"D-352 sweep (07_07_coeff_cluster_sweep.csv): {len(sweep)} boundary cutoffs, every distinct consensus margin "
            f"from 0 to the network median ({sweep['cutoff'].max():.3f}); wells kept {int(sweep['n_wells'].min())}-"
            f"{int(sweep['n_wells'].max())}")
     for _t in ("loo", "ari"):
         rpt.add(f"coeff_cluster_{_t}_sweep_min", float(sweep[_t].min()), unit="", note=f"lowest {_t}; " + _ns)
         rpt.add(f"coeff_cluster_{_t}_sweep_max", float(sweep[_t].max()), unit="", note=f"highest {_t}; " + _ns)
+    rpt.add("cluster_n_members", int((~df["Boundary"].astype(bool)).sum()), unit="wells",
+            note=f"reference wells that are members of their cluster, not boundary wells (D-379), of {len(df)}; J-63")
     rpt.add("coeff_cluster_sweep_n_cutoffs", len(sweep), unit="cutoffs", note=_ns)
     rpt.add("coeff_cluster_sweep_n_wells_min", int(sweep["n_wells"].min()), unit="wells", note=_ns)
     rpt.add("coeff_cluster_sweep_n_wells_max", int(sweep["n_wells"].max()), unit="wells", note=_ns)

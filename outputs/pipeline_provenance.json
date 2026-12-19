@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T16:48:06",
+ "generated": "2026-12-19T22:42:25",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -291,7 +291,7 @@
     "outputs/07_spatial_coefficients/07_coeff_04_r2_quality.png": "9101c1b8e2e797842a904efd2033945ea8510320d54898b33df8de584fcd2b38",
     "outputs/07_spatial_coefficients/07_coeff_05_cluster_ranges.csv": "0291cd00295d6a6561ed380303693d28c9d41543df1791f8458f070c7be0536b",
     "outputs/07_spatial_coefficients/07_coeff_maps_data.csv": "a073f62ffc81b069b4fa2ea5748d7c838b32c718cedef0eea39376d13c3f3020",
-    "outputs/07_spatial_coefficients/07_report_numbers.csv": "d5e2abf5cb4f99b333027e760420bb9998cf99a3e40d05327497fe41bdc2d4ee"
+    "outputs/07_spatial_coefficients/07_report_numbers.csv": "2b87a2b21d7a0f3b7bc0dae7dc81c1a9d93160a1c13a8837e0379b6d94eca851"
    },
    "fallbacks": [],
    "inputs": {
@@ -301,9 +301,9 @@
     "outputs/03_master_data.csv": "c1d9e0ead22486c57612dc3435d1b914b17c8a77280ae42b924ef47ad3facc4b"
    },
    "inputs_unresolved": [],
-   "seconds": 87.3,
-   "started": "2026-12-19T06:05:05",
-   "version": "1.13.0"
+   "seconds": 74.8,
+   "started": "2026-12-19T22:41:10",
+   "version": "1.14.0"
   },
   "08_model_benchmarking.py": {
    "emitted": {

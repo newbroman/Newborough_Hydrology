@@ -227,7 +227,7 @@
 | `fig_scraping_summer_minima.jpg` | Paper 2 | Figure 2 | CEH36 vs CEH4 paired summer minima |
 | `fig_summer_minima_violin.jpg` | Paper 2 | Figure 4 | Summer-minimum distributions by tier |
 
-## Outputs no exhibit renders (648)
+## Outputs no exhibit renders (649)
 
 *Not a fault on its own — most outputs are intermediates. Listed so that an output which SHOULD be on a page is visible when it is not.*
 
@@ -244,6 +244,7 @@
 - `01_coverage_states_extended.png`
 - `01_dist_coast_validation.csv`
 - `01_dry_depths.csv`
+- `01_dry_one_month.csv`
 - `01_observation_state_conflicts.csv`
 - `01_observation_states.csv`
 - `01_report_numbers.csv`
@@ -630,7 +631,6 @@
 - `29_headline_models.csv`
 - `29_report_numbers.csv`
 - `29_univariate_R2.csv`
-- `29_within_c3_variance.csv`
 
 ## Cited values and symbols, by output file
 

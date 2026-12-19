@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/source/odt/report9.odt — do not edit. source-sha256=bd20dbdd969481d1 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/source/odt/report9.odt — do not edit. source-sha256=0a64d7bf86d10b75 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Results
@@ -1174,7 +1174,7 @@ Across the seventeen-well BACI network the mean shift is Δβ₁ = −0.12, a 4.
 **Synthetic FE-well extension: adding the FE wells shrinks the step, and none is significant.** FE1 and FE2 sit inside or at the immediate edge of the clearfell compartment but lack pre-scraping baselines. They were extended backwards by OLS donor regression calibrated on Forest Control wells (calibration R² \> 1.00, RMSE 16--22 mm; Section 3.5.4). Against the Forest control:
 
 -   **WMC3 + FE2:** +100 mm (95% CI \[−17, +217\], p = 0.09, R² = 0.30), consistent with the WMC3-only ANCOVA estimate of +117 mm (Section 4.6.3).
--   **FE2 against its own donor counterfactual:** a post-felling divergence of +17 mm (p \< 0.051, ordinary errors), consistent with a within-compartment response.
+-   **FE2 against its own donor counterfactual:** a post-felling divergence of +17 mm (p = 0.051, ordinary errors), consistent with a within-compartment response.
 -   **WMC3 + FE1 + FE2:** +83 mm (95% CI \[−11, +176\], p = 0.08).
 -   FE1 sits approximately 46 m outside the felling boundary, in standing forest, so including it attenuates the step: +117 mm (WMC3 alone) → +100 mm (WMC3 + FE2) → +83 mm.
 -   None of the three centroids resolves a step that is significant on its own once autocorrelation is allowed for.

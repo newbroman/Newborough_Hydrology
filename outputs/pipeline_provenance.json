@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T14:40:05",
+ "generated": "2026-12-19T16:48:06",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -927,7 +927,7 @@
     "outputs/25_coastal_gradient/25_33_recharge_shift.csv": "a3579025ceb8f98be981dbfb5389aa1e01b0a7149702ebe0bb87ffa6d8da8efe",
     "outputs/25_coastal_gradient/25_34_recharge_shift.png": "b2688e65c74542135983a8ce8c2c884f32f251a77692ee67589c3eeae14036f9",
     "outputs/25_coastal_gradient/25_35_distance_bands.png": "07a700bf7eb41f10fd436e1d33dc10eae55575b0a8c240adf34eb59507dabb41",
-    "outputs/25_coastal_gradient/25_report_numbers.csv": "b7b640463b09223ccf8310b50a33e2275840aee3f76edcb420c962b0045766d6"
+    "outputs/25_coastal_gradient/25_report_numbers.csv": "63c38af22de508ce5395c878d42f21a54d1aa7e804e94d5a61e7207a8a6e440e"
    },
    "fallbacks": [],
    "inputs": {
@@ -960,9 +960,9 @@
     "2015.kml",
     "3.geojson"
    ],
-   "seconds": 350.6,
-   "started": "2026-12-19T06:15:10",
-   "version": "1.54.0"
+   "seconds": 452.2,
+   "started": "2026-12-19T16:35:55",
+   "version": "1.55.0"
   },
   "26_van_willegen_msl.py": {
    "emitted": {
@@ -1347,8 +1347,8 @@
    "emitted": {
     "outputs/37b_driver_footing/37b_driver_footing.csv": "a2fe31c5313ca731d33b00aeea83808777a1f424cb863604134a3cb937c2f7a0",
     "outputs/37b_driver_footing/37b_driver_footing.png": "b62ac6ffa475f012691ff9b5789288ee856c6afc5a872b0dc1d8464ba66333cc",
-    "outputs/37b_driver_footing/37b_report_numbers.csv": "a3b020f65cdf16a924a2e06f2f0c04fe9839b7cc28daa64dad310899361cd618",
-    "outputs/37b_driver_footing/37b_results.txt": "1b83475b19ce29f6cd123f97b6e491f177cb84119db953747a2b7f657d44eba1"
+    "outputs/37b_driver_footing/37b_report_numbers.csv": "e1f352ecf0b914e0aa78722ad5ae2041b5cbc942d0c5c05425bf616f8334f4c6",
+    "outputs/37b_driver_footing/37b_results.txt": "a539604053798858f4d56450d455b8b6675afcc13b93b884fe19615c788ce707"
    },
    "fallbacks": [],
    "inputs": {
@@ -1362,9 +1362,9 @@
     "outputs/25_coastal_gradient/25_01_panel_fit_parameters.csv": "b96d40dcca56498b1682860c971bb287558b10252f3ea82b2ad7f90faccd69dd"
    },
    "inputs_unresolved": [],
-   "seconds": 8.1,
-   "started": "2026-12-19T06:28:22",
-   "version": "1.12.0"
+   "seconds": 8.8,
+   "started": "2026-12-19T16:47:57",
+   "version": "1.13.0"
   },
   "38_coastal_transect.py": {
    "emitted": {

@@ -4,3 +4,5 @@ coast_erosion_area_mm_ha,,,-42121.9,mm*ha,"Coastal erosion area-integrated chang
 coast_erosion_volume_m3,,,-148004.9,m3,"Coastal erosion volume-integrated change (37b_driver_footing.csv, volume_m3)."
 site_area_ha,,,949.25,ha,"site-mask area on the 50 m grid (3797 cells); the divisor of equivalent_depth_site_mean_mm. The mapped site outline, not the study area of section 2"
 clearfell_step_pct_of_drawdown_h0,,,78.03545598408667,%,"observed clearfell step (10a ANCOVA_Forest_Impact_clearfell_step, first-pass default if absent) as a percentage of the modelled forest equilibrium drawdown config.DRAWDOWN_H0_MM"
+representative_sy_coast_scrape,,,0.35137243253535444,,representative Sy for the coast and scrape fields: the C3o cluster median of Script 18's per-well Sy (representative_sy())
+representative_sy_forest,,,0.2787667973990997,,"representative Sy for the forest fields: the C4/C3f cluster medians, weighted by cluster-level well counts (representative_sy())"

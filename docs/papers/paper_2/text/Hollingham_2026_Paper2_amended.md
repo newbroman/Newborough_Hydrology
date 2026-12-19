@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_2/Hollingham_2026_Paper2_amended_v78.odt — do not edit. source-sha256=c99e0b5bb59b3de5 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_2/Hollingham_2026_Paper2_amended_v79.odt — do not edit. source-sha256=70048f9c3551b500 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Hydrological response of a coastal dune aquifer to plantation clearfell and dune scraping: a BACI analysis of a 21-year manual record
@@ -392,7 +392,7 @@ Grootjans, A.P., Geelen, H.W.T., Jansen, A.J.M., Lammerts, E.J., 2002. Restorati
 
 Healy, R.W., Cook, P.G., 2002. Using groundwater levels to estimate recharge. Hydrogeol. J. 10, 91--109. https://doi.org/10.1007/s10040-001-0178-0
 
-Hollingham, M., 2026a. Dune-aquifer architecture from manual dipwell records: clusters, coefficients and storage at Newborough Warren. Companion paper, in preparation.
+Hollingham, M., 2026a. Recharge, interception and storage in a dune aquifer from manual dipwell records at Newborough Warren. Companion paper, in preparation.
 
 Hollingham, M., 2026c. One model for a dune water table: what a monthly linear-reservoir model fitted to dipwell levels can forecast, and how far to trust it. In preparation.
 

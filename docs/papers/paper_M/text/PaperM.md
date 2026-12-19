@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_103.odt — do not edit. source-sha256=d2af3f096f6ec117 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_104.odt — do not edit. source-sha256=69750deb54f82e5f pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -283,7 +283,7 @@ Bakker, M. and Schaars, F. (2019) Solving groundwater flow problems with time se
 
 Collenteur, R.A., Bakker, M., Caljé, R., Klop, S.A. and Schaars, F. (2019) Pastas: open source software for the analysis of groundwater time series. *Groundwater* 57(6), 877--885. doi:10.1111/gwat.12925
 
-Hollingham, M. (2026a) Dune-aquifer architecture from manual dipwell records: clusters, coefficients and storage at Newborough Warren. Companion paper.
+Hollingham, M. (2026a) Recharge, interception and storage in a dune aquifer from manual dipwell records at Newborough Warren. Companion paper.
 
 Hollingham, M. (2026b) Hydrological response of a coastal dune aquifer to plantation clearfell and dune scraping: a BACI analysis of a 21-year manual record. Companion paper.
 

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_C/PaperC_v1_14.odt — do not edit. source-sha256=ca75df73dc3f2062 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_C/PaperC_v1_15.odt — do not edit. source-sha256=0859f8bc683bc279 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 A wet period drained and a canopy closed: what lowered a coastal dune water table in 2009--10
@@ -214,7 +214,7 @@ Freeman, S. (2008) The hydrological impact of Corsican pine plantation on the du
 
 Grootjans, A.P., Geelen, H.W.T., Jansen, A.J.M. and Lammerts, E.J. (2002) Restoration of coastal dune slacks in the Netherlands. *Hydrobiologia* 478, 181--203. doi:10.1023/A:1021086832201
 
-Hollingham, M. (2026a) Dune-aquifer architecture from manual dipwell records: clusters, coefficients and storage at Newborough Warren. *In preparation.*
+Hollingham, M. (2026a) Recharge, interception and storage in a dune aquifer from manual dipwell records at Newborough Warren. *In preparation.*
 
 Hollingham, M. (2026b) Hydrological response of a coastal dune aquifer to plantation clearfell and dune scraping: a BACI analysis of a 21-year manual record. *In preparation.*
 

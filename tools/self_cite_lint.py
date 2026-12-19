@@ -22,7 +22,7 @@ Usage:  python3 tools/self_cite_lint.py [--selftest]
 """
 from __future__ import annotations
 
-__version__ = "1.3.1"  # 2026-11-30: OWN_LABEL drops the retired Paper C SI's label (docref_lint). Was "1.3.0"  # 2026-11-30 (D-354): PaperC_SI retired, out of DOCS. Was "1.2.0"  # Hollingham (2026) — 2026-11-23 (J-32 remainder). PaperC_SI joins DOCS; it cites 2026a, and
+__version__ = "1.4.0"  # 2026-12-19 (D-380, changelog 2026-12-19i): the Paper U family (Hollingham 2026g, the mapping paper) is registered. Was "1.3.1"  # 2026-11-30: OWN_LABEL drops the retired Paper C SI's label (docref_lint). Was "1.3.0"  # 2026-11-30 (D-354): PaperC_SI retired, out of DOCS. Was "1.2.0"  # Hollingham (2026) — 2026-11-23 (J-32 remainder). PaperC_SI joins DOCS; it cites 2026a, and
 #   names its own work (2026f) in its title block, which OWN_LABEL exempts from needing an entry.
 # 1.1.0  # Hollingham (2026) — 2026-11-23 (J-32). Paper C joins DOCS: it cites Hollingham 2026a-c and is itself 2026f.
 # 1.0.0  # 2026-10-06. First issue.
@@ -38,7 +38,8 @@ DOCS = ["docs/papers/paper_1/text/Paper1.md",
         "docs/papers/paper_1/text/PAPER1_SI_methods.md",
         "docs/papers/paper_2/text/Hollingham_2026_Paper2_amended.md",
         "docs/papers/paper_M/text/PaperM.md",
-        "docs/papers/paper_C/text/PaperC.md"]   # 1.3.0: PaperC_SI retired (D-354), its mirror removed
+        "docs/papers/paper_C/text/PaperC.md",
+        "docs/papers/paper_U/text/PaperU.md"]   # D-380   # 1.3.0: PaperC_SI retired (D-354), its mirror removed
 # A document naming the work it belongs to (the SI's title block: "Hollingham (2026f), Paper C") is not
 # citing it, so its own label needs no reference entry (1.2.0).
 OWN_LABEL: dict[str, str] = {}   # 1.3.1: the retired Paper C SI's own label removed (D-354); a new SI adds its own

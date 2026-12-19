@@ -1,7 +1,8 @@
 label,work,title,note
-2026a,Paper 1,"Dune-aquifer architecture from manual dipwell records: clusters, coefficients and storage at Newborough Warren",companion paper (title changed 2026-11-25 under D-343 (8); Paper 1 v1_115)
+2026a,Paper 1,"Recharge, interception and storage in a dune aquifer from manual dipwell records at Newborough Warren","companion paper (title changed 2026-11-25 under D-343 (8); Paper 1 v1_115); title changed 2026-12-19 with the D-380 split (Martin: ""the second title""; was ""Dune-aquifer architecture from manual dipwell records: clusters, coefficients and storage at Newborough Warren"")"
 2026b,Paper 2,Hydrological response of a coastal dune aquifer to plantation clearfell and dune scraping: a BACI analysis of a 21-year manual record,companion paper
 2026c,Paper M,"One model for a dune water table: what a monthly linear-reservoir model fitted to dipwell levels can forecast, and how far to trust it",methods paper
 2026d,Technical report,"Hydrogeological Dynamics, Behavioural Clustering and Management Intervention Analysis at Newborough Warren Coastal Sand Dune Aquifer, Wales",the report (report.odm)
 2026e,Web tools,Newborough Warren Groundwater Research,interactive modelling suite at newbroman.github.io
-2026f,Paper C,"A wet period drained and a canopy closed: what lowered a coastal dune water table in 2009–10",companion paper (title is Paper C option A's since v1_9; register follows it 2026-12-11b; was "Coastal retreat draws down a dune aquifer: separating shoreline erosion from climate in a 21-year dipwell record")
+2026f,Paper C,A wet period drained and a canopy closed: what lowered a coastal dune water table in 2009–10,"companion paper (title is Paper C option A's since v1_9; register follows it 2026-12-11b; was ""Coastal retreat draws down a dune aquifer: separating shoreline erosion from climate in a 21-year dipwell record"")"
+2026g,Paper U,Mapping a sand-dune aquifer with hydrographs: units of water-table behaviour at Newborough Warren,"the mapping paper, split from Paper 1 (D-380); title chosen by Martin 2026-12-19 (option 3, supervisor chat)"

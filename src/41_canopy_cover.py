@@ -150,11 +150,11 @@ THE IMAGERY IS NOT IN THE REPOSITORY BY DEFAULT
   frames are the test of the marker change, and a recovered frame with a poor
   residual is a false-positive match, not a recovery.
 
-__version__ : 2.17.0
+__version__ : 2.18.0
 """
 from __future__ import annotations
 
-__version__ = "2.17.0"  # 2026-11-27 (D-348): the forest-well canopy test labels name C3f (group 5; per well, every group-4 and group-5 well); canopy_c5 / mw_p_c4_vs_c5 keys kept. Was "2.16.0"  # Hollingham (2026) - 2026-10-15. Canopy at the forest wells (D-263; spec
+__version__ = "2.18.0"  # 2026-12-15 (N12b; Martin: "Follow the map for all three blocks"): the three felling_1998_* regions are labelled "2002 replant block N" from document_register.REPLANT_2002_YEAR (NRW FRP Map 2, 2024); region ids unchanged. Was "2.17.0"  # 2026-11-27 (D-348): the forest-well canopy test labels name C3f (group 5; per well, every group-4 and group-5 well); canopy_c5 / mw_p_c4_vs_c5 keys kept. Was "2.16.0"  # Hollingham (2026) - 2026-10-15. Canopy at the forest wells (D-263; spec
 #   NRG_spec_canopy_at_wells_2026-10-15, signed off by Martin 06:38: 30 m, pre-felling test, rule fixed before the run).
 #   Phase 5 reads the texture index in a CANOPY_WELL_BUFFER_M disc around each C4/C5 well (marker pixels masked, the
 #   compartment gates), and tests beta_2 against canopy and elevation by partial correlation (41_06, 41_07, 41_08,
@@ -360,6 +360,7 @@ from utils.config import (                                   # noqa: E402
 )
 from utils.console_utils import banner, phase, step, info, warn, saved, track  # noqa: E402
 from utils.render_utils import render_figure                 # noqa: E402
+from utils.document_register import REPLANT_2002_YEAR       # noqa: E402  (2.18.0, N12b)
 from utils.kml_io import read_kml                            # noqa: E402
 from utils.map_utils import load_site_outline                # noqa: E402
 
@@ -1543,9 +1544,9 @@ def main() -> int:
         ("forest_control",    "untouched forest control (4 patches)", "#1a9850", "o"),
         ("broadleaf_restock", "broadleaf restock",                   "#8c6bb1", "v"),
         ("warren_control",    "vegetated warren (open dune)",         "#d8b365", "*"),
-        ("felling_1998_1",    "1998 replant block 1",                "#2166ac", "s"),
-        ("felling_1998_2",    "1998 replant block 2",                "#4393c3", "^"),
-        ("felling_1998_3",    "1998 replant block 3",                "#92c5de", "D"),
+        ("felling_1998_1",    f"{REPLANT_2002_YEAR} replant block 1",                "#2166ac", "s"),
+        ("felling_1998_2",    f"{REPLANT_2002_YEAR} replant block 2",                "#4393c3", "^"),
+        ("felling_1998_3",    f"{REPLANT_2002_YEAR} replant block 3",                "#92c5de", "D"),
     ]
     for reg, lab, col, mk in series:
         s2 = traj[traj["region"] == reg].sort_values("yr")

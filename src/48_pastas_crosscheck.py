@@ -61,7 +61,7 @@ USAGE
   python3 src/48_pastas_crosscheck.py --no-fig
 """
 from __future__ import annotations
-__version__ = "1.29.0"  # 2026-12-20 (Gemini review of v1_108; Martin: "please address"): the site map (48_08) labels the wells Paper M names (CEH13, CEH14, CEH20, NW6, NW9, NW11, NW13, WMC3, D8), no longer WMC1 and CEH34, and its legend gains the site boundary. Figure only; no number moves. Was "1.28.0"  # 2026-12-20 (Martin: "keep the 66, describe them on the 2010 record"): data_sources() also counts each reference well's months read from config.RECORD_FIT_START to config.REFERENCE_CUTOFF_DATE (the levels as load_inputs gives them, so the months the fits read); report keys refnet_record_first_month, refnet_record_last_month, refnet_record_months_total, refnet_record_months_min, refnet_record_months_median and refnet_record_months_max. Additive: no existing key or file moves. Was "1.27.0"  # 2026-12-20 (Martin: "approve the restructure"): data_sources() writes 48_09_data_sources.csv, Paper M's data-sources table (Table 1): each record's period and well count, from the report keys of the scripts that load it (01, 39, 44, 01b), the MIDAS Open hourly files' years and well_metadata's ground-level source at the reference wells; report keys midas_weather_first_year and midas_weather_last_year. Additive: no existing key or file moves. Was "1.26.0"  # 2026-12-18 (D-378; Martin: "treat the 5 as missed and cap the 24"): load_inputs() blanks only dry_inferred cells; a recorded one-month dry spell is read as Script 01 1.33.0 writes it (bridged and capped at the pipe bottom, or a missed visit), so this split test and Script 50b's read the same levels. Was "1.25.0"  # 2026-12-17 (Martin, Paper M v1_99 review, item 1.2: "use CEH20 for Figure 3"): split_free_run() picks its wells from this script's own split test - in the open dune and the main forest, the well whose forward fitted-floor NSE lies nearest its set's median (main forest: CEH20, the median of 9; open dune: WMC1) - not from Script 08's in-sample free-run pick (which chose CEH34, the main forest's in-sample median but 0.38 forward). 48_07 gains n_in_set, set_median_nse_fwd_B and the rule. The figure takes Figure 4's (50_56) styling: observed black, the fitted-floor model green #1f7a4d solid, the fixed floor grey dashed, the TLM orange dotted; true minus signs; "main forest" lower case. Figure and 48_07 only; no report key moves. Was "1.24.0"  # 2026-12-17 (Martin, Paper M v1_98: "approve, add the fields"): report keys pastas_a_max_days, pastas_beta3_min_implied and pastas_n_at_a_cap_/pastas_wells_at_a_cap_<basis> - Pastas's own cap on the response time and the beta_3 floor it implies. Additive: no existing key moves. Was "1.23.0"  # 2026-12-17 (audit A7(a); Martin 2026-12-17: "update the paper M keys"): the well-set summary 48_06 gains the min and max over each set's wells of every coefficient it gives as a median (Model B, Model A and the TLM, comparison window), with wellset_{coef}_{min,max}_{set} keys, so Paper M's Table 3 gives the main forest as a range (its Section 5.2: "reported as a range, never as a median"). Additive: no existing key moves. Was "1.22.0"  # 2026-12-16 (Martin, Paper M card paperM-v176-wording, "Approve all (B, C, D)"; D: "green is close to grey"): the well-group palette of the site map (48_08) and 48_01 gives the coastal forest blue #2c7fb8 (was light green #7fb07f) and the other forest purple #8e44ad (was grey-green #9aa58f); open dune and main forest unchanged. Figure only; no number moves. Was "1.21.0"  # 2026-12-15 (D-374; Martin: "fix Script 48's interpolated values"): load_inputs() blanks every dry-state cell of 01_wells_all (the interpolated values in dry_recorded cells were read as levels by the split fits and their scores, against D-281). The split stays on read months only. Was "1.20.0"  # 2026-12-10 (Martin, audit A9b: "do both - model-free panel and lower bounds"; Paper 1 Figure 14): the model-free e-folding time comes from utils/model_utils.model_free_efold (moved there, unchanged, so Script 18 draws Figure 14 panel (a) from the same function), and the Pastas recession e-fold is summarised by cluster on the full record - pastas_efold_full_median/min/max_C{1..5} over cluster-level wells, and pastas_efold_full_c4_min_minus_open_max (the Main Forest's fastest well less the open dune's slowest; positive = every Main Forest well is slower). Additive: no existing key moves. Was "1.19.0"  # 2026-12-10 (D-362; Martin: "build the map as v1_73"): site_map() draws 48_08_site_map.png, Paper M's site map - the reference wells by well group, the 2017 clearfell, the forest boundary, the 1989-96 wells ringed (39_01) and Ranwell's three headline sites (44_04 headline, placed by 43_01). Figure only; no number moves. Was "1.18.0"  # 2026-12-10 (D-362; Martin: "please fix figure 1's legend"): 48_01_pastas_vs_ssm.png colours the wells by Paper M's well groups (utils/well_sets.py: open dune, coastal forest, main forest, other forest), not by cluster, and names the form as D-342 does (fitted-floor model, not "SSM - Model B"); the panel titles, which ran into each other, are shortened and the median ratio given its own line. Figure only; no number moves. Was "1.17.0"  # 2026-12-10 (D-373; Martin: "Add the coefficients for the fixed floor and the TLM"): the well-set summary 48_06 gains the per-set medians of Model A's coefficients (03_master_data *_model_a) and the TLM's (Script 08 2.7.0, 08_perwell_nse TLM_*), all on the comparison window, with wellset_{beta_1,beta_2,beta_3}_A_*, wellset_{beta_1,beta_2}_T_* and wellset_alpha_T_mm_* keys, for Paper M Table 4. Additive. Was "1.16.0"  # 2026-12-09 (D-373; Martin 2026-12-09 in chat, "yes, add it to Script 48 and the paper", on his question "when we do the split ... shouldn't we also spin that from 1930 to test it?"): the split test is scored a second way beside the published one, which does not move. Each form fitted on one side (the same fit) is also run from the first month of the climate record at its own equilibrium - utils/hindcast_utils.hindcast_well and equilibrium_depth, exactly as Script 39 spins up the 1989-96 hindcast, the climate's one missing month dropped as Script 39 drops it - and scored on the same test months. Columns nse1930_{fwd,rev}_{A,B,M}; keys modelab_nse1930_{fwd,rev}_{A,B}_median_all, modelab_nse1930_{fwd,rev}_share_B_better_all and modelab_nse1930_max_median_shift_all (the largest change, either direction, either form, of the median against the published start-from-first-reading median). The TLM has no equilibrium and is not spun up. Additive. Was "1.15.0"  # 2026-12-09 (D-373; Martin 10:08Z on card question-2026-12-09-paperM-fig2, option 1: "Redraw Figure 2 as the split-sample forecast (fitted before 2018, run free from 2018), same two wells: it shows the drift the paper argues from"): 48_07_split_free_run.png and 48_07_split_free_run_wells.csv - at the wells 08_lcsc_06_free_run_wells.csv names, the TLM, Model A and Model B fitted before MODEL_AB_SPLIT_DATE exactly as the split test fits them and run free after it. _free_run_series() is the free run _free_run_nse() always made, returned; the NSE is computed from it unchanged. The figures' labels name the forms as D-342 does (fixed-floor, fitted-floor; Martin 2026-12-09: "Its the model A and b labels I thought we had dropped"). Additive: no number moves. Was "1.14.0"  # 2026-12-08 (D-373; Martin: Paper M compares "the Pastor's SSM model B ... the old model A, or the TLM, and how good their forecasting abilities are"): the split-sample test scores the TLM too - form T, Model B with beta_3 held at 0 (fit_ssm fixed_beta_3=0, as Script 08 defines the TLM), free-run with its alpha as drift; columns nse_{fwd,rev}_T; the well-set summary (48_wellset_summary) adds the A and T split medians and the T negative counts, with wellset_* keys. Additive: no A, B or M value moves. Was "1.13.0"  # 2026-12-03 (J-40, D-362; Martin: "Have paper M cluster free"): wellset_summary() - per-well medians (Model B coefficients, drainage share, mean-reversion times, split-sample NSE, beta_3 identified count) over all wells, land cover and the two named forest sets of utils/well_sets.py; 48_06_wellset_summary.csv and wellset_* report numbers, Paper M's Tables 1/4 and its main- and coastal-forest numbers. Additive: no existing key moves. Was "1.12.0"  # 2026-11-27 (D-349 (1), A3; D-348): every fit states its window. The full_record basis is
+__version__ = "1.31.0"  # 2026-12-20 (Martin, Paper M v1_109: "make Oudin a pipe line step and show me how Oudin calcs Et"): oudin_check() runs Paper M's split test and the UKCP18 summer fall under Oudin et al. (2005) PET beside Thornthwaite (48_10_pet_oudin.csv, _monthly.csv, .png; keys pet_oudin_*, pet_thorn_*). No existing key moves. Was "1.30.0"  # 2026-12-20 (Martin, Paper M v1_109: "use identified"): wellset_n_beta3_identified_A_<set>, the fixed floor's count of beta_3 p < 0.05 (Paper M §4.6 "3 of the 9", until now typed). Additive. Was "1.29.0"  # 2026-12-20 (Gemini review of v1_108; Martin: "please address"): the site map (48_08) labels the wells Paper M names (CEH13, CEH14, CEH20, NW6, NW9, NW11, NW13, WMC3, D8), no longer WMC1 and CEH34, and its legend gains the site boundary. Figure only; no number moves. Was "1.28.0"  # 2026-12-20 (Martin: "keep the 66, describe them on the 2010 record"): data_sources() also counts each reference well's months read from config.RECORD_FIT_START to config.REFERENCE_CUTOFF_DATE (the levels as load_inputs gives them, so the months the fits read); report keys refnet_record_first_month, refnet_record_last_month, refnet_record_months_total, refnet_record_months_min, refnet_record_months_median and refnet_record_months_max. Additive: no existing key or file moves. Was "1.27.0"  # 2026-12-20 (Martin: "approve the restructure"): data_sources() writes 48_09_data_sources.csv, Paper M's data-sources table (Table 1): each record's period and well count, from the report keys of the scripts that load it (01, 39, 44, 01b), the MIDAS Open hourly files' years and well_metadata's ground-level source at the reference wells; report keys midas_weather_first_year and midas_weather_last_year. Additive: no existing key or file moves. Was "1.26.0"  # 2026-12-18 (D-378; Martin: "treat the 5 as missed and cap the 24"): load_inputs() blanks only dry_inferred cells; a recorded one-month dry spell is read as Script 01 1.33.0 writes it (bridged and capped at the pipe bottom, or a missed visit), so this split test and Script 50b's read the same levels. Was "1.25.0"  # 2026-12-17 (Martin, Paper M v1_99 review, item 1.2: "use CEH20 for Figure 3"): split_free_run() picks its wells from this script's own split test - in the open dune and the main forest, the well whose forward fitted-floor NSE lies nearest its set's median (main forest: CEH20, the median of 9; open dune: WMC1) - not from Script 08's in-sample free-run pick (which chose CEH34, the main forest's in-sample median but 0.38 forward). 48_07 gains n_in_set, set_median_nse_fwd_B and the rule. The figure takes Figure 4's (50_56) styling: observed black, the fitted-floor model green #1f7a4d solid, the fixed floor grey dashed, the TLM orange dotted; true minus signs; "main forest" lower case. Figure and 48_07 only; no report key moves. Was "1.24.0"  # 2026-12-17 (Martin, Paper M v1_98: "approve, add the fields"): report keys pastas_a_max_days, pastas_beta3_min_implied and pastas_n_at_a_cap_/pastas_wells_at_a_cap_<basis> - Pastas's own cap on the response time and the beta_3 floor it implies. Additive: no existing key moves. Was "1.23.0"  # 2026-12-17 (audit A7(a); Martin 2026-12-17: "update the paper M keys"): the well-set summary 48_06 gains the min and max over each set's wells of every coefficient it gives as a median (Model B, Model A and the TLM, comparison window), with wellset_{coef}_{min,max}_{set} keys, so Paper M's Table 3 gives the main forest as a range (its Section 5.2: "reported as a range, never as a median"). Additive: no existing key moves. Was "1.22.0"  # 2026-12-16 (Martin, Paper M card paperM-v176-wording, "Approve all (B, C, D)"; D: "green is close to grey"): the well-group palette of the site map (48_08) and 48_01 gives the coastal forest blue #2c7fb8 (was light green #7fb07f) and the other forest purple #8e44ad (was grey-green #9aa58f); open dune and main forest unchanged. Figure only; no number moves. Was "1.21.0"  # 2026-12-15 (D-374; Martin: "fix Script 48's interpolated values"): load_inputs() blanks every dry-state cell of 01_wells_all (the interpolated values in dry_recorded cells were read as levels by the split fits and their scores, against D-281). The split stays on read months only. Was "1.20.0"  # 2026-12-10 (Martin, audit A9b: "do both - model-free panel and lower bounds"; Paper 1 Figure 14): the model-free e-folding time comes from utils/model_utils.model_free_efold (moved there, unchanged, so Script 18 draws Figure 14 panel (a) from the same function), and the Pastas recession e-fold is summarised by cluster on the full record - pastas_efold_full_median/min/max_C{1..5} over cluster-level wells, and pastas_efold_full_c4_min_minus_open_max (the Main Forest's fastest well less the open dune's slowest; positive = every Main Forest well is slower). Additive: no existing key moves. Was "1.19.0"  # 2026-12-10 (D-362; Martin: "build the map as v1_73"): site_map() draws 48_08_site_map.png, Paper M's site map - the reference wells by well group, the 2017 clearfell, the forest boundary, the 1989-96 wells ringed (39_01) and Ranwell's three headline sites (44_04 headline, placed by 43_01). Figure only; no number moves. Was "1.18.0"  # 2026-12-10 (D-362; Martin: "please fix figure 1's legend"): 48_01_pastas_vs_ssm.png colours the wells by Paper M's well groups (utils/well_sets.py: open dune, coastal forest, main forest, other forest), not by cluster, and names the form as D-342 does (fitted-floor model, not "SSM - Model B"); the panel titles, which ran into each other, are shortened and the median ratio given its own line. Figure only; no number moves. Was "1.17.0"  # 2026-12-10 (D-373; Martin: "Add the coefficients for the fixed floor and the TLM"): the well-set summary 48_06 gains the per-set medians of Model A's coefficients (03_master_data *_model_a) and the TLM's (Script 08 2.7.0, 08_perwell_nse TLM_*), all on the comparison window, with wellset_{beta_1,beta_2,beta_3}_A_*, wellset_{beta_1,beta_2}_T_* and wellset_alpha_T_mm_* keys, for Paper M Table 4. Additive. Was "1.16.0"  # 2026-12-09 (D-373; Martin 2026-12-09 in chat, "yes, add it to Script 48 and the paper", on his question "when we do the split ... shouldn't we also spin that from 1930 to test it?"): the split test is scored a second way beside the published one, which does not move. Each form fitted on one side (the same fit) is also run from the first month of the climate record at its own equilibrium - utils/hindcast_utils.hindcast_well and equilibrium_depth, exactly as Script 39 spins up the 1989-96 hindcast, the climate's one missing month dropped as Script 39 drops it - and scored on the same test months. Columns nse1930_{fwd,rev}_{A,B,M}; keys modelab_nse1930_{fwd,rev}_{A,B}_median_all, modelab_nse1930_{fwd,rev}_share_B_better_all and modelab_nse1930_max_median_shift_all (the largest change, either direction, either form, of the median against the published start-from-first-reading median). The TLM has no equilibrium and is not spun up. Additive. Was "1.15.0"  # 2026-12-09 (D-373; Martin 10:08Z on card question-2026-12-09-paperM-fig2, option 1: "Redraw Figure 2 as the split-sample forecast (fitted before 2018, run free from 2018), same two wells: it shows the drift the paper argues from"): 48_07_split_free_run.png and 48_07_split_free_run_wells.csv - at the wells 08_lcsc_06_free_run_wells.csv names, the TLM, Model A and Model B fitted before MODEL_AB_SPLIT_DATE exactly as the split test fits them and run free after it. _free_run_series() is the free run _free_run_nse() always made, returned; the NSE is computed from it unchanged. The figures' labels name the forms as D-342 does (fixed-floor, fitted-floor; Martin 2026-12-09: "Its the model A and b labels I thought we had dropped"). Additive: no number moves. Was "1.14.0"  # 2026-12-08 (D-373; Martin: Paper M compares "the Pastor's SSM model B ... the old model A, or the TLM, and how good their forecasting abilities are"): the split-sample test scores the TLM too - form T, Model B with beta_3 held at 0 (fit_ssm fixed_beta_3=0, as Script 08 defines the TLM), free-run with its alpha as drift; columns nse_{fwd,rev}_T; the well-set summary (48_wellset_summary) adds the A and T split medians and the T negative counts, with wellset_* keys. Additive: no A, B or M value moves. Was "1.13.0"  # 2026-12-03 (J-40, D-362; Martin: "Have paper M cluster free"): wellset_summary() - per-well medians (Model B coefficients, drainage share, mean-reversion times, split-sample NSE, beta_3 identified count) over all wells, land cover and the two named forest sets of utils/well_sets.py; 48_06_wellset_summary.csv and wellset_* report numbers, Paper M's Tables 1/4 and its main- and coastal-forest numbers. Additive: no existing key moves. Was "1.12.0"  # 2026-11-27 (D-349 (1), A3; D-348): every fit states its window. The full_record basis is
 #   D-347's record: Pastas is solved from tmin = RECORD_FIT_START and Model B refitted with start=RECORD_FIT_START, so
 #   the two codes see the same 2010-26 months, and fit_start says so. The A/B/M diagnostics, the lag-1 memory statistic
 #   and the split tests run on the record cut at RECORD_FIT_START: forward trains 2010-17, the reverse test scores
@@ -162,6 +162,7 @@ from utils.paths import (                                     # noqa: E402
     INT_WELLS_ALL, INT_CLIMATE, INT_MASTER_DATA, INT_OBSERVATION_STATES, OUT_03_MODEL_B_PERSISTENCE,
     OUT_03_PER_WELL_WINDOW_SENS, INT_WELL_ELEVATIONS, OUT_01B_REPORT_NUMBERS,
     OUT_01_REPORT_NUMBERS, OUT_39_REPORT_NUMBERS, OUT_44_REPORT_NUMBERS, MIDAS_WEATHER_DIR, OUT_48_DATA_SOURCES,
+    OUT_48_OUDIN, OUT_48_OUDIN_MONTHLY, OUT_48_OUDIN_FIG,
 )
 from utils.config import (                                    # noqa: E402
     DRAINAGE_DATUM, DAYS_PER_MONTH, PASTAS_RESPONSE, PASTAS_WARMUP_YEARS,
@@ -170,6 +171,7 @@ from utils.config import (                                    # noqa: E402
     MODEL_AB_SPLIT_DATE, MODEL_AB_MIN_TEST_MONTHS,
     ASYM_MIN_PAIRS, ASYM_ALPHA, MONTHS_PER_YEAR,
     RECORD_FIT_START, UKCP18_SCENARIOS, REFERENCE_CUTOFF_DATE,
+    RECORD_START_DISPLAY, LCSC_DATA_LIMIT, SUMMER_DRY_CLIMATE_MONTHS, RAF_VALLEY_LAT_DEG,
 )
 from utils.render_utils import MPL_DEFAULTS                   # noqa: E402
 from utils.data_utils import normalize_well_name              # noqa: E402
@@ -1059,7 +1061,7 @@ def wellset_summary(ab: pd.DataFrame, master: pd.DataFrame) -> pd.DataFrame:
     from utils.well_sets import well_sets
     m = master.assign(well=master["Name_Original"].astype(str).str.lower())[
         ["well", "beta_1_recharge", "beta_2_atmospheric_draw", "beta_3_drainage", "pvalue_beta_3",
-         "beta_1_recharge_model_a", "beta_2_atmospheric_draw_model_a", "beta_3_drainage_model_a"]]
+         "pvalue_beta_3_model_a", "beta_1_recharge_model_a", "beta_2_atmospheric_draw_model_a", "beta_3_drainage_model_a"]]
     d = ab.assign(well=ab["well"].astype(str).str.lower()).merge(m, on="well", how="left")
     # 1.17.0 (D-373): the TLM's coefficients on the same comparison window, from Script 08 (08_perwell_nse)
     _t = pd.read_csv(OUT_08_PERWELL_NSE)
@@ -1079,6 +1081,8 @@ def wellset_summary(ab: pd.DataFrame, master: pd.DataFrame) -> pd.DataFrame:
             beta_2_T=g["TLM_beta_2_atmospheric_draw"].median(),
             alpha_T_mm=1000.0 * g["TLM_alpha"].median(),
             n_beta3_identified=int((g["pvalue_beta_3"] < 0.05).sum()),
+            # 1.30.0 (Martin 2026-12-20, "use identified"): the fixed floor's count, Paper M §4.6's "3 of the 9"
+            n_beta3_identified_A=int((g["pvalue_beta_3_model_a"] < 0.05).sum()),
             drainage_share_B=g["drainage_share_B"].median(),
             efold_B_months=g["efold_B_months"].median(), efold_obs_months=g["efold_obs_months"].median(),
             nse_fwd_B=g["nse_fwd_B"].median(), nse_rev_B=g["nse_rev_B"].median(),
@@ -1092,6 +1096,114 @@ def wellset_summary(ab: pd.DataFrame, master: pd.DataFrame) -> pd.DataFrame:
             nse_rev_B_min=g["nse_rev_B"].min(), nse_rev_B_max=g["nse_rev_B"].max(),
             wells=" ".join(sorted(g["well"]))))
     return pd.DataFrame(rows)
+
+OUDIN_CCW_SPAN = ("1989-05-01", "1996-12-01")   # the CCW record's span, for the epoch ratio (Paper M Section 4.4)
+OUDIN_EARLY_SPAN = ("1931-01-01", "1960-12-01")
+
+
+def oudin_check(lev, lev_cols, cl, master, mhw_datum, no_fig=False):
+    """1.31.0 (Martin 2026-12-20: "make Oudin a pipe line step"): Paper M's forcing, Thornthwaite, against the
+    temperature-only formula of Oudin et al. (2005) that Kay and Davies (2008) used (utils.pet_alternatives.oudin_pet).
+    Three comparisons, each run identically under both: (1) the two series - annual mean, summer share, monthly
+    correlation, and the CCW epoch and 1931-60 means against the modern record; (2) the split test of
+    model_ab_diagnostics, every well, fitted-floor and fixed-floor medians by well set; (3) the UKCP18 summer sustained
+    response of the fitted-floor model on comparison-window fits, at the wells where beta_3 is identified (Script 48's
+    p < 0.05 rule, beta_3 > 0) under both. The UKCP18 multipliers scale either PET the same way. Returns (table, keys)."""
+    from utils.pet_alternatives import oudin_pet
+    from utils.model_utils import sustained_monthly_response, climate_forcing_change_12, scenario_scales_12
+    from utils.well_sets import well_sets
+    oud = oudin_pet(cl.index, RAF_VALLEY_LAT_DEG)
+    co = cl.copy()
+    co["PET"] = oud
+    mon = pd.DataFrame({"thornthwaite": cl["PET"], "oudin": oud}).dropna()
+    mon.to_csv(OUT_48_OUDIN_MONTHLY, float_format="%.6g")
+    saved(f"{OUT_48_OUDIN_MONTHLY.name} ({len(mon)} months)")
+    keys = {}
+    summer = mon.index.month.isin(list(SUMMER_DRY_CLIMATE_MONTHS))
+    modern = mon.loc[RECORD_FIT_START:REFERENCE_CUTOFF_DATE].mean()
+    for c_, tag in (("thornthwaite", "thorn"), ("oudin", "oudin")):
+        keys[f"pet_{tag}_annual_mm"] = float(mon[c_].mean() * MONTHS_PER_YEAR * 1000.0)
+        keys[f"pet_{tag}_summer_share"] = float(mon.loc[summer, c_].sum() / mon[c_].sum())
+        keys[f"pet_{tag}_ccw_over_modern"] = float(mon.loc[OUDIN_CCW_SPAN[0]:OUDIN_CCW_SPAN[1], c_].mean() / modern[c_])
+        keys[f"pet_{tag}_early_over_modern"] = float(mon.loc[OUDIN_EARLY_SPAN[0]:OUDIN_EARLY_SPAN[1], c_].mean() / modern[c_])
+    keys["pet_oudin_thorn_monthly_r"] = float(mon.corr().iloc[0, 1])
+    keys["pet_oudin_first_year"] = float(mon.index[0].year)
+    rows = []
+    abs_ = {"thornthwaite": None, "oudin": None}
+    for name, c in (("thornthwaite", cl), ("oudin", co)):
+        abs_[name] = model_ab_diagnostics(lev, lev_cols, c, master, mhw_datum)
+    clim_rng = (RECORD_START_DISPLAY, REFERENCE_CUTOFF_DATE)
+    proj = []
+    for name, c in (("thornthwaite", cl), ("oudin", co)):
+        cc = c.loc[clim_rng[0]:clim_rng[1]]
+        P12 = cc.groupby(cc.index.month)["P_m"].mean().reindex(range(1, 13)).values
+        E12 = cc.groupby(cc.index.month)["PET"].mean().reindex(range(1, 13)).values
+        for _, r in master.iterrows():
+            col = lev_cols.get(r["_n"])
+            if col is None:
+                continue
+            try:
+                f = fit_ssm(lev[col].dropna(), c, intercept=True, lag=HEADLINE_LAG, window=LCSC_DATA_LIMIT,
+                            start=RECORD_FIT_START)
+            except Exception:
+                f = None
+            if f is None or not (f["beta_3_drainage"] > 0 and f["pvalue_beta_3"] < 0.05):
+                continue
+            for scen in UKCP18_SCENARIOS:
+                sP, sE = scenario_scales_12(UKCP18_SCENARIOS[scen])
+                ss = sustained_monthly_response(f["beta_3_drainage"], climate_forcing_change_12(
+                    f["beta_1_recharge"], f["beta_2_atmospheric_draw"], P12, E12, sP, sE, interception=0.0))
+                proj.append(dict(pet=name, well=r["_n"], scenario=scen,
+                                 summer_fall_m=float(np.mean(ss[[m - 1 for m in SUMMER_DRY_CLIMATE_MONTHS]]))))
+    proj = pd.DataFrame(proj)
+    pw = proj.pivot_table(index=["well", "scenario"], columns="pet", values="summer_fall_m").dropna().reset_index()
+    both = abs_["thornthwaite"].merge(abs_["oudin"], on="well", suffixes=("_thorn", "_oudin"))
+    for set_name, g in [("all", both)] + list(well_sets(both, name_col="well")):
+        row = dict(well_set=set_name, n=len(g))
+        for d_ in ("fwd", "rev"):
+            for form in ("B", "A"):
+                for pet in ("thorn", "oudin"):
+                    row[f"nse_{d_}_{form}_{pet}"] = float(g[f"nse_{d_}_{form}_{pet}"].median())
+            row[f"n_oudin_better_{d_}_B"] = int((g[f"nse_{d_}_B_oudin"] > g[f"nse_{d_}_B_thorn"]).sum())
+        row["efold_B_thorn"] = float(g["efold_B_months_thorn"].median())
+        row["efold_B_oudin"] = float(g["efold_B_months_oudin"].median())
+        for scen in UKCP18_SCENARIOS:
+            q = pw[(pw["scenario"] == scen) & pw["well"].isin(set(g["well"]))]
+            row[f"n_proj_{scen}"] = len(q)
+            for pet in ("thornthwaite", "oudin"):
+                row[f"summer_fall_{scen}_{pet}"] = float(q[pet].median()) if len(q) else np.nan
+        rows.append(row)
+    tab = pd.DataFrame(rows)
+    tab.to_csv(OUT_48_OUDIN, index=False, float_format="%.6g")
+    saved(f"{OUT_48_OUDIN.name} ({len(tab)} sets)")
+    for _, r in tab.iterrows():
+        for col in tab.columns:
+            if col in ("well_set",):
+                continue
+            keys[f"pet_oudin_{col}_{r['well_set']}"] = float(r[col])
+    if not no_fig:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        from utils.render_utils import render_figure
+        plt.rcParams.update(MPL_DEFAULTS)
+        clm = mon.groupby(mon.index.month).mean() * 1000.0
+        fig, ax = plt.subplots(figsize=(6.5, 3.2), dpi=300)
+        ax.plot(clm.index, clm["thornthwaite"], color="#1f7a4d", lw=1.6, marker="o", ms=3,
+                label=f"Thornthwaite ({keys['pet_thorn_annual_mm']:.0f} mm a year)")
+        ax.plot(clm.index, clm["oudin"], color="#d9822b", lw=1.6, marker="s", ms=3, ls="--",
+                label=f"Oudin et al. (2005) ({keys['pet_oudin_annual_mm']:.0f} mm a year)")
+        ax.set_xticks(range(1, 13))
+        ax.set_xticklabels(list("JFMAMJJASOND"))
+        ax.set_ylabel("PET (mm per month)")
+        ax.set_title(f"RAF Valley, monthly mean {mon.index[0].year}-{mon.index[-1].year}", fontsize=10, loc="left")
+        ax.grid(True, ls="--", alpha=0.4, lw=0.5)
+        ax.legend(frameon=False, fontsize=8)
+        plt.tight_layout()
+        render_figure(fig, OUT_48_OUDIN_FIG)
+        plt.close(fig)
+    return tab, keys
+
 
 def main(no_fig: bool = False) -> int:
     banner("48", "Pastas cross-check of the per-well SSM", version=__version__)
@@ -1154,12 +1266,21 @@ def main(no_fig: bool = False) -> int:
     ws_sum = wellset_summary(ab, master)                     # 1.13.0 (D-362)
     ws_sum.to_csv(OUT_48_WELLSETS, index=False, float_format="%.6g")
     saved(f"{OUT_48_WELLSETS.name} ({len(ws_sum)} sets)")
+    phase(5, "Oudin et al. (2005) PET against Thornthwaite (1.31.0)")
+    _oud_tab, oud_keys = oudin_check(lev, lev_cols, cl, master, mhw_datum, no_fig=no_fig)
+    for _, r in _oud_tab.iterrows():
+        step(f"{r['well_set']:15s} split B fwd/rev: Thornthwaite {r['nse_fwd_B_thorn']:.3f}/{r['nse_rev_B_thorn']:.3f}, "
+             f"Oudin {r['nse_fwd_B_oudin']:.3f}/{r['nse_rev_B_oudin']:.3f}")
     dsrc, dsrc_keys = data_sources(master, lev, lev_cols)                  # 1.27.0: Paper M Table 1
     dsrc.to_csv(OUT_48_DATA_SOURCES, index=False)
     saved(f"{OUT_48_DATA_SOURCES.name} ({len(dsrc)} sources)")
 
     phase(6, "Report numbers")
     rr = ReportNumbers()
+    for k, v in oud_keys.items():                         # 1.31.0: the Oudin pass
+        rr.add(k, v, unit="mm/yr" if k.endswith("_mm") else ("m" if "summer_fall" in k else ""),
+               note="Oudin et al. (2005) PET against Thornthwaite (oudin_check, 48_10_pet_oudin.csv); "
+                    "thorn = Thornthwaite, the forcing of every fit")
     # 1.27.0: the MIDAS Open hourly record's span (Paper M Table 1 and Section 2)
     rr.add("midas_weather_first_year", float(dsrc_keys["midas_weather_first_year"]), unit="year",
            note="first year of the MIDAS Open hourly weather files for RAF Valley (data/midas_weather), the Penman-Monteith inputs")
@@ -1398,7 +1519,9 @@ def main(no_fig: bool = False) -> int:
                                 ("beta_1_T", "", "TLM beta_1, comparison window (Script 08)"),
                                 ("beta_2_T", "", "TLM beta_2, comparison window (Script 08)"),
                                 ("alpha_T_mm", "mm/month", "TLM constant, comparison window (Script 08)"),
-                                ("n_beta3_identified", "count", "wells with Model B beta_3 p < 0.05")):
+                                ("n_beta3_identified", "count", "wells with Model B beta_3 p < 0.05"),
+                                ("n_beta3_identified_A", "count", "wells with Model A (fixed floor at DRAINAGE_DATUM) "
+                                                                  "beta_3 p < 0.05, comparison window")):
             rr.add(f"wellset_{col}_{r.well_set}", getattr(r, col), unit=unit,
                    note=f"{'median over wells of ' if not col.startswith('n') else ''}{what}; set {r.well_set} "
                         f"(utils/well_sets.py), n = {r.n}; D-362")

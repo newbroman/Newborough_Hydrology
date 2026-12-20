@@ -1734,7 +1734,7 @@ TABLES = [
             {"col": "period", "fmt": "text"},
             {"col": "count", "fmt": "text"},
             {"col": "source_id", "fmt": "map", "map": {
-                "dipwells": "Every fit and test (Sections 3 and 4)",
+                "dipwells": "Every fit, from January 2010, and every test; the 2005–09 readings serve only the gap-fill test (Section 3.6)",  # Martin, Paper M v1_109 edit (2026-12-20)
                 "raf_valley_monthly": "The forcing of every model and both hindcasts",
                 "midas_hourly": "The check on the PET method (Section 4.7)",
                 "ccw": "The drier-decade hindcast (Sections 3.5 and 4.4)",

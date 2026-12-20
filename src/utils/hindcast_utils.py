@@ -21,7 +21,7 @@ the ground, so readings there are censored and the model is capped at the ground
 """
 from __future__ import annotations
 
-__version__ = "1.3.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Model B can be run directly: alpha
+__version__ = "1.4.0"  # 2026-12-20 (Martin, Paper M v1_109: "correct the WMC3 reading"): load_ccw corrects config.CCW_CORRECTED_READINGS (WMC3 and NW8, 1995-05: 1 m transcription errors). Was "1.3.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Model B can be run directly: alpha
 #   (default 0.0) on hindcast_well() and equilibrium_depth(), and an optional datum_col on usable_codes() that leaves
 #   out a well whose Model B implied datum (03 implied_datum_m = DRAINAGE_DATUM - alpha/beta_3) is not below ground.
 #   Every default is unchanged, so no existing caller changes behaviour.
@@ -47,6 +47,11 @@ BETA_COLS = ("beta_1_recharge", "beta_2_atmospheric_draw", "beta_3_drainage")
 def load_ccw():
     """The CCW historic depths (month-bucketed) and the code map."""
     obs = pd.read_csv(paths.CCW_DEPTHS)
+    # 1.4.0: transcription errors (config.CCW_CORRECTED_READINGS) are corrected here, once, for every reader
+    for (code, month), (depth, _why) in config.CCW_CORRECTED_READINGS.items():
+        hit = (obs["code"].astype(str) == code) & (obs["month"].astype(str) == month)
+        assert hit.sum() == 1, (code, month, int(hit.sum()))
+        obs.loc[hit, "depth_m_bg"] = depth
     obs["month"] = pd.PeriodIndex(obs["month"], freq="M").to_timestamp()
     cmap = pd.read_csv(paths.CCW_CODE_MAP)
     cmap["well"] = cmap["well"].fillna("").astype(str).str.lower().str.strip()

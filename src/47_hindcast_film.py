@@ -60,7 +60,7 @@ USAGE
 """
 from __future__ import annotations
 
-__version__ = "1.14.0"  # 2026-12-20 (Martin, Gemini on Paper M v1_108): 47_06b states the mean bias in metres at two decimals, as Paper M Section 4.7 quotes it. Figure only. Was "1.13.0"  # 2026-12-16 (Martin on Paper M Figure 5: "in 2012 and 2019 there is a big deviation from the model from the observed"; wording approved in chat): report numbers free_run_resid_* (mean, each year's mean, the largest month, rho against the preceding 12 months' P - PET). Additive. Was "1.12.0"  # 2026-12-07 (coordinator; Martin: "1. Restyle 44_07; add a paper-style copy of 47_06"): plot_free_run_paper() writes 47_06b_free_run_vs_wells_paper.png (English only, white ground, 50_56 colours) for Paper M; 47_06 and the film unchanged. Was "1.11.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2a). The one rule is now Model B on the
+__version__ = "1.15.1"  # 2026-12-20: the open-dune median takes only the cluster-level members of FILM_WARREN_CLUSTERS (in_cluster_level, D-348), the 37 wells 03_22 is fitted on; 1.15.0 took all 50 wells of those clusters. Was "1.15.0"  # 2026-12-20 (Martin: "open dune median redraw"): observed_median() adds the median of the open-dune wells the rule is fitted on (config.FILM_WARREN_CLUSTERS; columns median_level_observed_open_m, n_wells_observed_open, appended); 47_06b is drawn against it, with its own R2 and bias; report keys free_run_resid_open_* beside the unchanged network keys. The calibration, the quantile map and the film are unchanged. Was "1.14.0"  # 2026-12-20 (Martin, Gemini on Paper M v1_108): 47_06b states the mean bias in metres at two decimals, as Paper M Section 4.7 quotes it. Figure only. Was "1.13.0"  # 2026-12-16 (Martin on Paper M Figure 5: "in 2012 and 2019 there is a big deviation from the model from the observed"; wording approved in chat): report numbers free_run_resid_* (mean, each year's mean, the largest month, rho against the preceding 12 months' P - PET). Additive. Was "1.12.0"  # 2026-12-07 (coordinator; Martin: "1. Restyle 44_07; add a paper-style copy of 47_06"): plot_free_run_paper() writes 47_06b_free_run_vs_wells_paper.png (English only, white ground, 50_56 colours) for Paper M; 47_06 and the film unchanged. Was "1.11.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2a). The one rule is now Model B on the
 #   warren's MEDIAN hydrograph (Script 03 1.30.0, 03_22; Martin 2026-11-12): load_warren() reads alpha and the run passes it
 #   to simulate_ssm (Model B is Model A at the datum DRAINAGE_DATUM - alpha/beta_3). Every film number moves with it.
 #   Slide 1 (47_06): the legend below the axes, off the data.
@@ -260,7 +260,7 @@ from utils.paths import (                                     # noqa: E402
 from utils.config import (                                    # noqa: E402
     WET_AREA_CELL_NEVER,
     DRAINAGE_DATUM, HINDCAST_SEED_MONTHS, HINDCAST_SPIN_UP_YEARS,
-    FILM_DECADE_MONTHS, FILM_WET_DECADE,
+    FILM_DECADE_MONTHS, FILM_WET_DECADE, FILM_WARREN_CLUSTERS,
     QMAP_MIN_WELLS, QMAP_MIN_MONTHS,
     FILM_FPS, FILM_FRAMES_PER_MONTH, FILM_WORDS_PER_MINUTE, FILM_SLIDE_LEAD_S,
     FILM_QUALITY_PRESENTATION, FILM_QUALITY_FULL, FILM_FIGURE_VIEW_S,
@@ -406,6 +406,17 @@ def observed_median(wells: pd.DataFrame) -> pd.DataFrame:
                       float_precision="round_trip")[list(wells["well"])]
     g = pd.DataFrame({"median_level_observed_m": obs.median(axis=1),
                       "n_wells_observed": obs.notna().sum(axis=1)})
+    # 1.15.0 (Martin 2026-12-20: "open dune median redraw"): beside the network median (the calibration target,
+    # unchanged), the median of the wells the rule is fitted on - the reference wells of config.FILM_WARREN_CLUSTERS,
+    # as Script 03 builds 03_22 - on their read months, for Figure 47_06b and the free_run_resid_open_* keys
+    # 1.15.1: and only the cluster-level members (D-348, In_Cluster_Level), as Script 03 fits 03_22 on (37 wells):
+    # 1.15.0 took every reference well of those clusters (50)
+    from utils.cluster_series import in_cluster_level
+    _md = pd.read_csv(INT_MASTER_DATA, float_precision="round_trip")
+    _lvl = set(_md.loc[in_cluster_level(_md), "Name_Original"].astype(str))
+    _open = [w for w, c in zip(wells["well"], wells["cluster"]) if int(c) in FILM_WARREN_CLUSTERS and str(w) in _lvl]
+    g["median_level_observed_open_m"] = obs[_open].median(axis=1)
+    g["n_wells_observed_open"] = obs[_open].notna().sum(axis=1)
     g["month"] = g.index.to_period("M").astype(str)
     return g.reset_index(drop=True)
 
@@ -543,38 +554,45 @@ def write_report_numbers(ratio: float, level: pd.DataFrame = None, clim: pd.Data
     # departure from the network median in the months Figure 5 draws (n_wells_observed >= QMAP_MIN_WELLS), before
     # the quantile map - its mean, each calendar year's mean, the largest month, and Spearman's rho against the
     # preceding twelve months' rainfall less PET (no p: the months are autocorrelated).
+    # 1.15.0 (Martin 2026-12-20: "open dune median redraw"): the same keys against the median of the wells the rule
+    # was fitted on (config.FILM_WARREN_CLUSTERS, their read months), with suffix _open; the network keys unchanged
     if level is not None:
-        ok = level["median_level_observed_m"].notna() & (level["n_wells_observed"] >= QMAP_MIN_WELLS)
-        d = level.loc[ok, ["month", "median_level_modelled_m", "median_level_observed_m"]].copy()
-        d["r"] = d["median_level_modelled_m"] - d["median_level_observed_m"]
-        d["y"] = d["month"].str[:4].astype(int)
-        _what = (f"free run of the open-dune rule from 1930 less the median of the reference wells, months with "
-                 f"{QMAP_MIN_WELLS}+ wells, before the quantile map (Figure 47_06b)")
-        rpt.add("free_run_resid_mean_m", float(d["r"].mean()), unit="m", note=f"mean of the {_what}")
-        rpt.add("free_run_resid_first_year", str(int(d["y"].min())), unit="year", note=f"first year of the {_what}")
-        rpt.add("free_run_resid_last_year", str(int(d["y"].max())), unit="year", note=f"last year of the {_what}")
-        for y, v in d.groupby("y")["r"].mean().items():
-            rpt.add(f"free_run_resid_mean_m_{y}", float(v), unit="m", note=f"{y} mean of the {_what}")
-        # the two calendar years with the largest mean departure, in date order (peak_a the earlier), so prose can
-        # name them as fields rather than as typed years
-        _yr = d.groupby("y")["r"].mean()
-        for tag, (y, v) in zip(("a", "b"), sorted(_yr.nlargest(2).items())):
-            rpt.add(f"free_run_resid_peak_{tag}_year", str(int(y)), unit="year",
-                    note=f"{'earlier' if tag == 'a' else 'later'} of the two years with the largest mean {_what}")
-            rpt.add(f"free_run_resid_peak_{tag}_mean_m", float(v), unit="m",
-                    note=f"mean in free_run_resid_peak_{tag}_year of the {_what}")
-        top =d.loc[d["r"].idxmax()]
-        rpt.add("free_run_resid_max_m", float(top["r"]), unit="m", note=f"largest month of the {_what}")
-        rpt.add("free_run_resid_max_month", str(top["month"]), unit="month", note=f"month of free_run_resid_max_m")
-        if clim is not None:
-            from scipy.stats import spearmanr  # noqa: PLC0415
-            c = clim.set_index("month")
-            wb12 = ((c["P_m"] - c["PET"]) * 1000).rolling(12).sum()
-            j = d.set_index("month").join(wb12.rename("wb12"), how="inner").dropna(subset=["wb12"])
-            rho = spearmanr(j["r"], j["wb12"]).statistic if len(j) > 2 else np.nan
-            rpt.add("free_run_resid_rho_wb12", float(rho), unit="",
-                    note=f"Spearman rho of the {_what} against the preceding 12 months' P less PET (mm); "
-                         f"n = {len(j)}; no p quoted, the months are autocorrelated")
+        for _sfx, _obs, _n, _whose in (("", "median_level_observed_m", "n_wells_observed", "the reference wells"),
+                                       ("_open", "median_level_observed_open_m", "n_wells_observed_open",
+                                        "the open-dune wells the rule is fitted on")):
+            if _obs not in level.columns:
+                continue
+            ok = level[_obs].notna() & (level[_n] >= QMAP_MIN_WELLS)
+            d = level.loc[ok, ["month", "median_level_modelled_m", _obs]].copy()
+            d["r"] = d["median_level_modelled_m"] - d[_obs]
+            d["y"] = d["month"].str[:4].astype(int)
+            _what = (f"free run of the open-dune rule from 1930 less the median of " + _whose + ", months with "
+                     f"{QMAP_MIN_WELLS}+ wells, before the quantile map (Figure 47_06b)")
+            rpt.add(f"free_run_resid{_sfx}_mean_m", float(d["r"].mean()), unit="m", note=f"mean of the {_what}")
+            rpt.add(f"free_run_resid{_sfx}_first_year", str(int(d["y"].min())), unit="year", note=f"first year of the {_what}")
+            rpt.add(f"free_run_resid{_sfx}_last_year", str(int(d["y"].max())), unit="year", note=f"last year of the {_what}")
+            for y, v in d.groupby("y")["r"].mean().items():
+                rpt.add(f"free_run_resid{_sfx}_mean_m_{y}", float(v), unit="m", note=f"{y} mean of the {_what}")
+            # the two calendar years with the largest mean departure, in date order (peak_a the earlier), so prose can
+            # name them as fields rather than as typed years
+            _yr = d.groupby("y")["r"].mean()
+            for tag, (y, v) in zip(("a", "b"), sorted(_yr.nlargest(2).items())):
+                rpt.add(f"free_run_resid{_sfx}_peak_{tag}_year", str(int(y)), unit="year",
+                        note=f"{'earlier' if tag == 'a' else 'later'} of the two years with the largest mean {_what}")
+                rpt.add(f"free_run_resid{_sfx}_peak_{tag}_mean_m", float(v), unit="m",
+                        note=f"mean in free_run_resid{_sfx}_peak_{tag}_year of the {_what}")
+            top =d.loc[d["r"].idxmax()]
+            rpt.add(f"free_run_resid{_sfx}_max_m", float(top["r"]), unit="m", note=f"largest month of the {_what}")
+            rpt.add(f"free_run_resid{_sfx}_max_month", str(top["month"]), unit="month", note=f"month of free_run_resid{_sfx}_max_m")
+            if clim is not None:
+                from scipy.stats import spearmanr  # noqa: PLC0415
+                c = clim.set_index("month")
+                wb12 = ((c["P_m"] - c["PET"]) * 1000).rolling(12).sum()
+                j = d.set_index("month").join(wb12.rename("wb12"), how="inner").dropna(subset=["wb12"])
+                rho = spearmanr(j["r"], j["wb12"]).statistic if len(j) > 2 else np.nan
+                rpt.add(f"free_run_resid{_sfx}_rho_wb12", float(rho), unit="",
+                        note=f"Spearman rho of the {_what} against the preceding 12 months' P less PET (mm); "
+                             f"n = {len(j)}; no p quoted, the months are autocorrelated")
     mths = "/".join(str(k) for k in FILM_DECADE_MONTHS)
     rpt.add("film_wet_decade_ratio", ratio, unit="x",
             note=f"mean winter (months {mths}) open water of the {FILM_WET_DECADE}s over the median "
@@ -796,18 +814,27 @@ def plot_free_run_paper(level: pd.DataFrame, stats: dict | None) -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt                           # noqa: PLC0415
     from utils.render_utils import apply_house_style, render_figure   # noqa: PLC0415
-    ok = (level["median_level_observed_m"].notna()
-          & (level["n_wells_observed"] >= QMAP_MIN_WELLS)).to_numpy()
+    # 1.15.0 (Martin 2026-12-20: "open dune median redraw"): drawn against the median of the open-dune wells the rule
+    # is fitted on, not the whole network (the calibration target), so the figure compares like with like
+    _oc, _nc = (("median_level_observed_open_m", "n_wells_observed_open") if "median_level_observed_open_m" in level
+                else ("median_level_observed_m", "n_wells_observed"))
+    ok = (level[_oc].notna() & (level[_nc] >= QMAP_MIN_WELLS)).to_numpy()
     if not ok.any():
         return
     apply_house_style()
     t = pd.PeriodIndex(level["month"], freq="M").to_timestamp()
     span = (t >= t[ok].min()) & (t <= t[ok].max())
     fig, ax = plt.subplots(figsize=(7.2, 3.3))
-    obs = level["median_level_observed_m"].where(ok)
+    obs = level[_oc].where(ok)
+    _nw = int(level[_nc].max())
     ax.plot(t[span], obs[span], color="black", lw=1.4, zorder=3,
-            label=f"observed: median of the reference wells (months with {QMAP_MIN_WELLS}+ wells)")
+            label=(f"observed: median of the {_nw} open-dune wells the rule is fitted on (months with {QMAP_MIN_WELLS}+ read)"
+                   if _oc.endswith("_open_m") else
+                   f"observed: median of the reference wells (months with {QMAP_MIN_WELLS}+ wells)"))
     _lab = "fitted-floor model, open-dune rule, free run from 1930"
+    if _oc.endswith("_open_m"):
+        _m, _o = level.loc[ok, "median_level_modelled_m"], level.loc[ok, _oc]
+        stats = {"bias_raw": float((_m - _o).mean()), "r2_raw": float(np.corrcoef(_m, _o)[0, 1] ** 2)}
     if stats:
         # 1.14.0 (Martin 2026-12-20, Gemini on Paper M v1_108: "+9 cm" in the figure against "0.10 m" in Section 4.7):
         # in metres at two decimals, as the text quotes free_run_resid_mean_m (the same months and the same mean)

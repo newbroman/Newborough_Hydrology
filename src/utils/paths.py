@@ -1554,6 +1554,9 @@ OUT_48_SPLIT_FREE_RUN_FIG = DIR_48 / "48_07_split_free_run.png"        # D-373: 
 OUT_48_SPLIT_FREE_RUN     = DIR_48 / "48_07_split_free_run_wells.csv"  # D-373: the figure's wells, models and out-of-sample NSE
 OUT_48_SITE_MAP           = DIR_48 / "48_08_site_map.png"   # D-362: Paper M v1_73 Figure 1 - the wells by group, the 2017 clearfell, the 1989-96 wells, Ranwell's three sites
 OUT_48_DATA_SOURCES       = DIR_48 / "48_09_data_sources.csv"   # Paper M Table 1: each record's period and well count (Script 48 1.27.0)
+OUT_48_OUDIN              = DIR_48 / "48_10_pet_oudin.csv"   # Oudin et al. (2005) PET against Thornthwaite: the split test and the UKCP18 summer fall under each, by well set (Script 48 1.31.0)
+OUT_48_OUDIN_MONTHLY      = DIR_48 / "48_10_pet_oudin_monthly.csv"   # the two PET series month by month, 1930 on (Script 48 1.31.0)
+OUT_48_OUDIN_FIG          = DIR_48 / "48_10_pet_oudin.png"   # their monthly climatology (Script 48 1.31.0)
 
 # Script 50 — what the record length decides (D-222)
 # J-15 (T-208, 2026-11-24): Script 50 split into the suite 50a-50e, one output folder per step. Every OUT_50_*

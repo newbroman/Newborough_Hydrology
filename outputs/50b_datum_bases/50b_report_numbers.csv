@@ -22,6 +22,10 @@ projection_2080s_summer_fall_median_at_project,,,-0.48477864056850384,m,"median 
 projection_2080s_summer_room_left_min_at_project,,,0.892870577094367,m,"smallest room left above the datum at the projected 2080s summer minimum, datum 3.7 m"
 projection_2080s_summer_fall_median_model_b,,,-0.3654144864682536,m,"median 2080s summer sustained level response, Model B, the same wells"
 projection_2080s_n_wells_pair,,,56.0,count,"wells projected under both forms at the project datum (2080s, forest withheld, D-224)"
+projection_2080s_n_wells_pair_mhw,,,56.0,count,pair wells where the fixed floor at mean high water also projects (2080s)
+projection_2080s_summer_fall_median_mhwset_mhw,,,-0.6228296863050498,m,"median 2080s summer sustained level response, mhw, on the wells where the MHW floor projects"
+projection_2080s_summer_fall_median_mhwset_model_a,,,-0.48477864056850384,m,"median 2080s summer sustained level response, model_a, on the wells where the MHW floor projects"
+projection_2080s_summer_fall_median_mhwset_model_b,,,-0.3654144864682536,m,"median 2080s summer sustained level response, model_b, on the wells where the MHW floor projects"
 projection_2080s_n_wells_trio,,,25.0,count,"wells projected under Model A, Model B and the depth-dependent form (2080s, project datum)"
 projection_2080s_summer_fall_median_trio_model_a,,,-0.4073589132831472,m,"median 2080s summer sustained level response, model_a, on the trio wells"
 projection_2080s_summer_fall_median_trio_model_b,,,-0.32885869624682335,m,"median 2080s summer sustained level response, model_b, on the trio wells"
@@ -36,6 +40,10 @@ projection_2050s_summer_fall_median_at_project,,,-0.2651005020376908,m,"median 2
 projection_2050s_summer_room_left_min_at_project,,,1.0735848803534713,m,"smallest room left above the datum at the projected 2050s summer minimum, datum 3.7 m"
 projection_2050s_summer_fall_median_model_b,,,-0.19971227768839017,m,"median 2050s summer sustained level response, Model B, the same wells"
 projection_2050s_n_wells_pair,,,56.0,count,"wells projected under both forms at the project datum (2050s, forest withheld, D-224)"
+projection_2050s_n_wells_pair_mhw,,,56.0,count,pair wells where the fixed floor at mean high water also projects (2050s)
+projection_2050s_summer_fall_median_mhwset_mhw,,,-0.3374395550273258,m,"median 2050s summer sustained level response, mhw, on the wells where the MHW floor projects"
+projection_2050s_summer_fall_median_mhwset_model_a,,,-0.2651005020376908,m,"median 2050s summer sustained level response, model_a, on the wells where the MHW floor projects"
+projection_2050s_summer_fall_median_mhwset_model_b,,,-0.19971227768839017,m,"median 2050s summer sustained level response, model_b, on the wells where the MHW floor projects"
 projection_2050s_n_wells_trio,,,25.0,count,"wells projected under Model A, Model B and the depth-dependent form (2050s, project datum)"
 projection_2050s_summer_fall_median_trio_model_a,,,-0.2203034518305534,m,"median 2050s summer sustained level response, model_a, on the trio wells"
 projection_2050s_summer_fall_median_trio_model_b,,,-0.18072465084815348,m,"median 2050s summer sustained level response, model_b, on the trio wells"
@@ -114,8 +122,8 @@ e16_z0_best_m_aod,,,3.75,m AOD,"the elevation datum maximizing the median CCW 19
 e16_z0_best_any_coverage_m_aod,,,7.25,m AOD,"the same choice without the like-for-like condition (the first run's rule), for the record"
 e16_ccw_nse_median_at_best,,,0.23414169893440362,,"median CCW 1989-96 NSE, at the best elevation datum (E16)"
 e16_ccw_nse_median_at_depth,,,-0.2829485845527193,,"median CCW 1989-96 NSE, at the depth datum 3.7 m (E16)"
-e16_ccw_abs_bias_median_at_best,,,0.17174080373147446,m,"median CCW |bias|, at the best elevation datum (E16)"
-e16_ccw_abs_bias_median_at_depth,,,0.2740047246669112,m,"median CCW |bias|, at the depth datum 3.7 m (E16)"
+e16_ccw_abs_bias_median_at_best,,,0.18666617686580284,m,"median CCW |bias|, at the best elevation datum (E16)"
+e16_ccw_abs_bias_median_at_depth,,,0.2889300978012396,m,"median CCW |bias|, at the depth datum 3.7 m (E16)"
 e16_ranwell_nse_median_at_best,,,0.5397724064082889,,"median Ranwell NSE after offset, headline pairings, at the best elevation datum (E16)"
 e16_ranwell_nse_median_at_depth,,,0.4604974762940526,,"median Ranwell NSE after offset, headline pairings, at the depth datum 3.7 m (E16)"
 e16_split_nse_median_at_best,,,0.5435207271151017,,"median split-sample NSE, both directions, at the best elevation datum (E16)"
@@ -144,15 +152,15 @@ e16_ccw_nse_median_C3_at_best,,,0.45379911254006594,,"median CCW 1989-96 NSE, C3
 e16_ccw_n_C3,,,4.0,count,CCW wells in C3 (E16)
 e16_efold_median_C3_months_at_best,,,24.866117511907444,months,"median 1/beta_3, C3, at the best elevation datum (E16)"
 e16_efold_median_C4_months_at_best,,,96.34745047555703,months,"median 1/beta_3, C4, at the best elevation datum (E16)"
-e16_ccw_nse_median_C5_at_depth,,,-1.2003022160263428,,"median CCW 1989-96 NSE, C5, depth datum (E16)"
-e16_ccw_nse_median_C5_at_best,,,-0.28848949388425793,,"median CCW 1989-96 NSE, C5, best elevation datum (E16)"
+e16_ccw_nse_median_C5_at_depth,,,-2.613448203744455,,"median CCW 1989-96 NSE, C5, depth datum (E16)"
+e16_ccw_nse_median_C5_at_best,,,-0.9566276911542284,,"median CCW 1989-96 NSE, C5, best elevation datum (E16)"
 e16_ccw_n_C5,,,3.0,count,CCW wells in C5 (E16)
 e16_efold_median_C5_months_at_best,,,13.56800125260715,months,"median 1/beta_3, C5, at the best elevation datum (E16)"
 e16_ccw_n_better_at_best,,,5.0,count,CCW wells whose NSE is as high or higher at the best elevation datum than at the depth datum (E16)
 e16_r2_median_at_best,,,0.7492232317566019,,"median R2, comparison window, best elevation datum (E16)"
 e16_r2_median_at_depth,,,0.7503493936280904,,"median R2, comparison window, depth datum (E16)"
 e16_ranwell_n,,,3.0,count,Ranwell headline pairings scored (E16)
-e16_identity_ccw_max_abs_dnse,,,5.551115123125783e-17,,"max |NSE difference|, E16 depth rows against E5 (50_06) at the project datum; expected 0"
+e16_identity_ccw_max_abs_dnse,,,4.440892098500626e-16,,"max |NSE difference|, E16 depth rows against E5 (50_06) at the project datum; expected 0"
 ground_src_n_wells,,,66.0,wells,wells of E16's depth-datum fits (the reference wells)
 ground_src_n_dgps,,,59.0,wells,"of those wells, ground elevation from the DGPS survey (01_locations ground_source)"
 ground_src_n_lidar,,,7.0,wells,"of those wells, ground elevation from the LiDAR terrain model (01_locations ground_source)"

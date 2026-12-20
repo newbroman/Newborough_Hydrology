@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_228.odt — do not edit. source-sha256=21f8e17a5a744345 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_228.odt — do not edit. source-sha256=924e0291a151dc41 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -4210,7 +4210,7 @@ Codes are mapped to wells through the committed code map, which carries a status
 
 ### []{#anchor-611}[]{#anchor-612}Sensitivity to β₁
 
-The coefficients are fitted over 2005--2026 and the corpus establishes a site-wide β₁ decline, so the 1989 value was plausibly higher than the fitted one. On that reasoning, run at the fitted value alone, the hindcast would under-predict recharge and place the table too deep; under Model B it does the opposite. The direction is knowable, so the script reports metrics across *config.CCW_BETA1_SCALINGS* rather than a single number, and keeps the two canopy groups apart. Over the five open-ground wells away from the forest edge the mean NSE is +0.431 at the fitted value and falls with every scaling (+0.335 at 3 %, +0.147 at 6 % and −0.246 at 10 %), and the mean bias is already 0.060 m (too wet) at the fitted value and grows with it (+0.116 m at 3 %). Over the three canopy wells the mean NSE is negative at every scaling and falls monotonically, from −3.330 to −8.153. Under Model B a higher 1989 β₁ is therefore not supported: the model is too wet in that decade before any scaling, which is its stated limit in a drier climate (D-332).
+The coefficients are fitted over 2005--2026 and the corpus establishes a site-wide β₁ decline, so the 1989 value was plausibly higher than the fitted one. On that reasoning, run at the fitted value alone, the hindcast would under-predict recharge and place the table too deep; under Model B it does the opposite. The direction is knowable, so the script reports metrics across *config.CCW_BETA1_SCALINGS* rather than a single number, and keeps the two canopy groups apart. Over the five open-ground wells away from the forest edge the mean NSE is +0.431 at the fitted value and falls with every scaling (+0.335 at 3 %, +0.147 at 6 % and −0.246 at 10 %), and the mean bias is already 0.060 m (too wet) at the fitted value and grows with it (+0.116 m at 3 %). Over the three canopy wells the mean NSE is negative at every scaling and falls monotonically, from −4.438 to −10.437. Under Model B a higher 1989 β₁ is therefore not supported: the model is too wet in that decade before any scaling, which is its stated limit in a drier climate (D-332).
 
 ### []{#anchor-613}[]{#anchor-614}Outputs
 
@@ -4218,7 +4218,7 @@ The coefficients are fitted over 2005--2026 and the corpus establishes a site-wi
 
 ### []{#anchor-615}[]{#anchor-616}Headline results
 
-The model reproduces the shape of the historic record. Across the nine admitted wells the observed-to-predicted correlation has a median of 0.765 and runs from 0.522 to 0.924. NSE is negative at five of the nine, while the bias-removed NSE ranges from −0.13 (NW11) to 0.85. The mean residual (observed less predicted) is −0.227 m across the nine wells and −0.060 m across the five cleanest: the prediction lies consistently above the record. Model B carries the dynamics but not the drier decade's level, which is its stated limit (D-332).
+The model reproduces the shape of the historic record. Across the nine admitted wells the observed-to-predicted correlation has a median of 0.765 and runs from 0.606 to 0.924. NSE is negative at five of the nine, while the bias-removed NSE ranges from −0.13 (NW11) to 0.85. The mean residual (observed less predicted) is −0.229 m across the nine wells and −0.060 m across the five cleanest: the prediction lies consistently above the record. Model B carries the dynamics but not the drier decade's level, which is its stated limit (D-332).
 
 The epoch shift is the level contrast between the two records: each well's 1989--96 mean less its modern mean. All nine are negative, from −0.135 m at WMC2 to −0.835 m at NW11, with a network median of −0.589 m. The direction is the same at every well --- the water table of the early 1990s stood lower than it stands today.
 

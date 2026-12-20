@@ -17,7 +17,7 @@
 | `docs/public_summaries/Newborough_Warren_Podsumowanie.pdf` | `public_summary_PL.odt` | 2026-12-16T02:48:54Z | unversioned |
 | `docs/public_summaries/Newborough_Warren_Public_Summary.pdf` | `public_summary_EN.odt` | 2026-12-16T02:48:54Z | unversioned |
 | `docs/public_summaries/Niwbwrch_Crynodeb_Cyhoeddus.pdf` | `public_summary_CY.odt` | 2026-12-16T02:48:54Z | unversioned |
-| `docs/report/Newborough_Methods_Supplement.pdf` | `Newborough_Methods_Supplement_v2_0_228.odt` | 2026-12-19T14:49:29Z | current |
+| `docs/report/Newborough_Methods_Supplement.pdf` | `Newborough_Methods_Supplement_v2_0_228.odt` | 2026-12-20T17:38:00Z | current |
 | `docs/report/Supplementary_Material.pdf` | `Supplementary_Material_v1_99.odt` | 2026-12-19T14:49:30Z | current |
 | `docs/report/report.pdf` | `report.odm+chapters sha256:d4923f2b8936be0c` | 2026-12-17T11:00:12Z | **STALE** |
 | `docs/web_tools/NRG_Web_Tools_Technical_Note.pdf` | `NRG_Web_Tools_Technical_Note.odt` | 2026-12-16T02:48:54Z | unversioned |

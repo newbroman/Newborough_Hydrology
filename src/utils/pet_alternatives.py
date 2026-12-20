@@ -33,7 +33,7 @@ Reproduces, exactly, the scratch runs working/nvc_laurence/scripts/26_e13_scratc
 """
 from __future__ import annotations
 
-__version__ = "1.3.0"  # 2026-11-28 (Martin: "penman for the cap only"; D-022 Note): pm_ratio_climatology(), each calendar month's Penman-Monteith / Thornthwaite ratio over RECORD_FIT_START onward, and evaporation_cap(), the forest cap on I + ET (PM-scaled PET plus the November-February interception). No PET value used to force a fit changes. Was "1.2.0"  # Hollingham (2026) - 2026-11-25 (Martin, the storm table of Script 40 1.10.0):
+__version__ = "1.4.0"  # 2026-12-20 (Martin, Paper M v1_109: "make Oudin a pipe line step and show me how Oudin calcs Et"): oudin_pet(), the temperature-only formula of Oudin et al. (2005) that Kay and Davies (2008) used, from the same RAF Valley temperatures as Thornthwaite, so it spans the climate record from 1930. No PET value used to force a fit changes. Was "1.3.0"  # 2026-11-28 (Martin: "penman for the cap only"; D-022 Note): pm_ratio_climatology(), each calendar month's Penman-Monteith / Thornthwaite ratio over RECORD_FIT_START onward, and evaporation_cap(), the forest cap on I + ET (PM-scaled PET plus the November-February interception). No PET value used to force a fit changes. Was "1.2.0"  # Hollingham (2026) - 2026-11-25 (Martin, the storm table of Script 40 1.10.0):
 #   midas_hourly_wind() returns the hourly wind speed and direction, the 10-minute maximum gust and MSL pressure
 #   from the same hourly files, deduplicated per hour as midas_daily_pm does. It REFUSES any wind_speed_unit_id
 #   other than 4: each data file's own header defines 4 = "wind speed from anemometer, knots" (the capability file
@@ -106,6 +106,33 @@ def extraterrestrial(doy, lat_deg):
     ws = np.arccos(-np.tan(phi) * np.tan(de))
     ra = MIN_PER_DAY / np.pi * GSC * dr * (ws * np.sin(phi) * np.sin(de) + np.cos(phi) * np.cos(de) * np.sin(ws))
     return ra, 24 / np.pi * ws
+
+
+OUDIN_K1 = 100.0               # Oudin et al. (2005) eq. 3: PE = Re/(lambda rho) * (Ta + K2)/K1 when Ta + K2 > 0
+OUDIN_K2 = 5.0                 # degrees C
+RHO_WATER = 1000.0             # kg m-3
+LAMBDA_MJ_KG = 2.45            # latent heat of vaporisation, MJ kg-1 (FAO-56)
+
+
+def oudin_pet(index: pd.DatetimeIndex, lat_deg: float) -> pd.Series:
+    """1.4.0: Oudin et al. (2005) potential evapotranspiration, m/month, on the monthly `index` (first of month).
+
+    Each day of the month: PE = Re / (lambda * rho) * (Ta + 5) / 100 when Ta + 5 > 0, else 0, with Re the
+    extraterrestrial radiation (MJ m-2 day-1) for that day of year at `lat_deg` (FAO-56 eqs. 21-25), lambda
+    2.45 MJ kg-1, rho 1000 kg m-3, and Ta the month's mean of RAF Valley's Tmax and Tmin (the station's monthly
+    record, the temperature Thornthwaite uses). Summed over the month's days. Needs temperature only, so it
+    spans the climate record as Thornthwaite does."""
+    d = read_raf_monthly().reindex(index)
+    ta = ((d["tx"] + d["tn"]) / 2.0).values
+    out = np.full(len(index), np.nan)
+    for i, (t0, t) in enumerate(zip(index, ta)):
+        if not np.isfinite(t):
+            continue
+        days = pd.date_range(t0, t0 + pd.offsets.MonthEnd(0), freq="D")
+        re_, _ = extraterrestrial(days.dayofyear.values.astype(float), lat_deg)
+        f = (t + OUDIN_K2) / OUDIN_K1
+        out[i] = float(np.sum(re_ / (LAMBDA_MJ_KG * RHO_WATER) * f)) if f > 0 else 0.0
+    return pd.Series(out, index=index, name="oudin")
 
 
 def read_raf_monthly() -> pd.DataFrame:

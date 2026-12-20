@@ -3253,6 +3253,17 @@ CCW_ANNUAL_RANGE_DAVY_2010_M    = 0.75
 CCW_ANNUAL_RANGE_DAVY_2010_SD_M = 0.27
 CCW_ANNUAL_RANGE_MIN_MONTHS = 10
 CCW_MAX_CENSORED_FRACTION = 0.25             # a code censored more often is not admitted
+# Readings of the CCW record corrected as transcription errors, keyed (code, month): (corrected depth_m_bg, reason).
+# Applied in utils.hindcast_utils.load_ccw, so every script that reads the record takes the corrected value; the raw
+# file data/ccw_1989_1996_depths.csv is left as transcribed.
+CCW_CORRECTED_READINGS = {
+    ("2C", "1995-05"): (-1.58, "WMC3, read 1995-06-06 as -0.58 m between -1.47 m (May) and -1.70 m (July), while every "
+                               "first-row well fell: a 1 m transcription error, corrected to -1.58 m (Martin 2026-12-20, "
+                               "Paper M v1_109: 'its an obvious error we should correct the raw figure is 1m out')"),
+    ("2D", "1995-05"): (-1.74, "NW8, read on the same visit as -0.74 m between -1.66 m (May) and -1.86 m (July): the "
+                               "same 1 m fault as WMC3, corrected to -1.74 m (Martin 2026-12-20: 'I reckon there is the "
+                               "same fault in nw8')"),
+}
 
 # The hindcast applies coefficients fitted 2005-2026 to 1989-96. The site-wide
 # beta_1 decline means the historic value was plausibly higher, so the result is

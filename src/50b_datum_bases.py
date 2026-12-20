@@ -8,7 +8,7 @@ utils/reclen_common.py.
 """
 from __future__ import annotations
 
-__version__ = "1.9.0"  # 2026-12-20: scenario_scales_12 moved unchanged to utils.model_utils (Script 48's Oudin pass uses it too). No number moves. Was "1.8.0"  # 2026-12-20 (Martin, Paper M v1_109: "can we add MHW in table 4 projection?"): E7 projects the fixed floor at each well's depth to mean high water too (fall_mhw_m on the project-datum rows, beta_3 identified by the same rule); keys projection_<epoch>_n_wells_pair_mhw and projection_<epoch>_summer_fall_median_mhwset_{mhw,model_a,model_b}. Additive. Was "1.7.0"  # 2026-12-20 (Martin: "Open-dune backward median, 0.81 in §4.2 against 0.80 in Figure 4 lets round up script 50's result"): 50_56's panel titles print Script 48's set median and set size (wellset_nse_<dir>_B_<set>, wellset_n_<set>), the values Paper M §4.2 quotes; own median only as a fallback. Report keys projection_<epoch>_{p,pet}_{winter,summer}_change_pct (the UKCP18 multipliers) and floor_shift_wide_* (two grid steps across mean high water, wider than the LiDAR bias). Additive. Was "1.6.0"  # 2026-12-17 (Martin: "keep the DGPS with the offset sentence"): report keys ground_src_n_{wells,dgps,lidar} over the reference wells and floor_shift_{step_m,split_nse_change,efold_change_months} across mean high water. Additive. Was "1.5.0"  # 2026-12-17 (Martin, Paper M v1_91 review, point 6): report keys split_nse_median_<dir>_<form>_main_forest_exmsl5 and split_n_wells_main_forest_exmsl5. Additive. Was "1.4.0"  # 2026-12-10 (D-373; Martin: "Add the main forest offset to a script so they can be quoted, and draft a sentence for 5.2"): split_offset_report() - the Jan-2018 split test's level offset (model less observed) by direction, form and well set from 50_48, the main forest's reverse offset at the wells beside the clearfell and at the unfelled forest controls, the counts of main-forest wells too high / too low under every form, and the reverse offset's first and last test year. Report numbers only; no existing key or file moves. Was "1.3.1"  # 2026-12-07 (coordinator; D-362, Paper M is cluster-free): 50_56 and 50_57 group the wells by land cover and named location (utils/well_sets.py: open dune, coastal forest, main forest, other pine forest), not by cluster; 50_57 files are named by set; forward is the left column (Paper M 4.2 order); lines break at missing months (_gapped). 50_49 keeps its clusters. Was "1.3.0"  # 2026-12-07 (coordinator; Martin, Paper M fit figures: "Option 1"): plot_split_model_b() draws 50_56 (the Jan-2018 split for Paper M, Model B in front, the fixed-floor forms grey) and plot_split_every_well() draws 50_57_split_every_well_<group>[_partN].png (every well, both directions, for the SM; drawn by hand for the note to Laurence until now). Additive: 50_48 and 50_49 unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3): every fit states its window; the levels come cut at RECORD_FIT_START from reclen_common.load_inputs() 1.1.0, so E6's and the split series' reverse tests score 2010-17, not 2005-17 (forward train 2010-17); the full-record bases are D-347's; the split figure's panel titles say so. Was "1.1.0"  # 2026-11-27 (D-348): the E17 cluster bases, cluster table and per-cluster verdict tests, and the per-cluster e-fold medians from cluster-level wells (site-wide counts keep every well); cluster loop over CLUSTER_LABELS, not range(1, 6). Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
+__version__ = "1.10.0"  # 2026-12-20 (D-382; Martin: "we can see what effect using thornthwaite or oudin would have on future projections"; "the 10 to 90% range should be quoted"): method_pass() - the summer fall on E7's pair wells under each PET method of config.UKCP18_PET_METHODS, p10/p50/p90 over the 3,000 UKCP18 b8110 joint samples (paths.UKCP18_SAMPLE_FACTORS, private), written to 50_60 and as keys projection_<epoch>_summer_fall_<method>_<form>_p<pc>, with the factor percentiles; checked against E7 (projection_check_method_linear_vs_e7). Additive. Was "1.9.0"  # 2026-12-20: scenario_scales_12 moved unchanged to utils.model_utils (Script 48's Oudin pass uses it too). No number moves. Was "1.8.0"  # 2026-12-20 (Martin, Paper M v1_109: "can we add MHW in table 4 projection?"): E7 projects the fixed floor at each well's depth to mean high water too (fall_mhw_m on the project-datum rows, beta_3 identified by the same rule); keys projection_<epoch>_n_wells_pair_mhw and projection_<epoch>_summer_fall_median_mhwset_{mhw,model_a,model_b}. Additive. Was "1.7.0"  # 2026-12-20 (Martin: "Open-dune backward median, 0.81 in §4.2 against 0.80 in Figure 4 lets round up script 50's result"): 50_56's panel titles print Script 48's set median and set size (wellset_nse_<dir>_B_<set>, wellset_n_<set>), the values Paper M §4.2 quotes; own median only as a fallback. Report keys projection_<epoch>_{p,pet}_{winter,summer}_change_pct (the UKCP18 multipliers) and floor_shift_wide_* (two grid steps across mean high water, wider than the LiDAR bias). Additive. Was "1.6.0"  # 2026-12-17 (Martin: "keep the DGPS with the offset sentence"): report keys ground_src_n_{wells,dgps,lidar} over the reference wells and floor_shift_{step_m,split_nse_change,efold_change_months} across mean high water. Additive. Was "1.5.0"  # 2026-12-17 (Martin, Paper M v1_91 review, point 6): report keys split_nse_median_<dir>_<form>_main_forest_exmsl5 and split_n_wells_main_forest_exmsl5. Additive. Was "1.4.0"  # 2026-12-10 (D-373; Martin: "Add the main forest offset to a script so they can be quoted, and draft a sentence for 5.2"): split_offset_report() - the Jan-2018 split test's level offset (model less observed) by direction, form and well set from 50_48, the main forest's reverse offset at the wells beside the clearfell and at the unfelled forest controls, the counts of main-forest wells too high / too low under every form, and the reverse offset's first and last test year. Report numbers only; no existing key or file moves. Was "1.3.1"  # 2026-12-07 (coordinator; D-362, Paper M is cluster-free): 50_56 and 50_57 group the wells by land cover and named location (utils/well_sets.py: open dune, coastal forest, main forest, other pine forest), not by cluster; 50_57 files are named by set; forward is the left column (Paper M 4.2 order); lines break at missing months (_gapped). 50_49 keeps its clusters. Was "1.3.0"  # 2026-12-07 (coordinator; Martin, Paper M fit figures: "Option 1"): plot_split_model_b() draws 50_56 (the Jan-2018 split for Paper M, Model B in front, the fixed-floor forms grey) and plot_split_every_well() draws 50_57_split_every_well_<group>[_partN].png (every well, both directions, for the SM; drawn by hand for the note to Laurence until now). Additive: 50_48 and 50_49 unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3): every fit states its window; the levels come cut at RECORD_FIT_START from reclen_common.load_inputs() 1.1.0, so E6's and the split series' reverse tests score 2010-17, not 2005-17 (forward train 2010-17); the full-record bases are D-347's; the split figure's panel titles say so. Was "1.1.0"  # 2026-11-27 (D-348): the E17 cluster bases, cluster table and per-cluster verdict tests, and the per-cluster e-fold medians from cluster-level wells (site-wide counts keep every well); cluster loop over CLUSTER_LABELS, not range(1, 6). Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
 
 import argparse
 import importlib.util
@@ -31,7 +31,7 @@ from utils.paths import (                                     # noqa: E402
     OUT_03_MODEL_B_PERSISTENCE, OUT_19_SCENARIO_PERWELL_MODEL_A, INT_LOCATIONS, OUT_15_DDP_PER_WELL,
     OUT_50_CCW_DATUM, OUT_50_SPLIT_DATUM, OUT_50_SPLIT_SERIES, OUT_50_SPLIT_FIG, OUT_50_SPLIT_FIG_B, OUT_50_SPLIT_EVERY_WELL,
     OUT_50_NEIGHBOUR, OUT_50_NEIGHBOUR_FIG, OUT_50_TRANSFER_RULE, OUT_50_TRANSFER_FIG, OUT_50_DECISION_FIG,
-    OUT_50_PROJ_DATUM, OUT_50_DATUM_FIG,
+    OUT_50_PROJ_DATUM, OUT_50_PROJ_METHODS, OUT_50_DATUM_FIG,
     OUT_50_RANWELL_DATUM, OUT_44_METRICS, RANWELL_LEVELS,
     OUT_50_TWO_STORE, OUT_50_TWO_STORE_WELL, OUT_50_TWO_STORE_FIG, INT_REGIONAL_AVG,
     OUT_50_CHANGE, OUT_50_SURFACE, OUT_50_CHANGE_SURFACE_FIG,
@@ -50,7 +50,7 @@ from utils.config import (                                    # noqa: E402
     RECLEN_DATUM_NSE_TOL, DATUM_SWEEP_MIN_M, DATUM_SWEEP_MAX_M, DATUM_SWEEP_STEP_M,
     DATUM_AOD_SWEEP_MIN_M, DATUM_AOD_SWEEP_MAX_M, DATUM_AOD_SWEEP_STEP_M, E17_CANDIDATES, E17_PRIMARY_CANDIDATE,
     E18_RMSE_CUT_M, E18_BASES, E18_PRIMARY_BASIS, QMAP_MIN_MONTHS, QMAP_MIN_WELLS, E19_MIN_MONTHS_PER_YEAR,
-    FOREST_INTERCEPTION, UKCP18_SCENARIOS, WINTER_WET_CLIMATE_MONTHS, SUMMER_DRY_CLIMATE_MONTHS,
+    FOREST_INTERCEPTION, UKCP18_SCENARIOS, UKCP18_PET_METHODS, WINTER_WET_CLIMATE_MONTHS, SUMMER_DRY_CLIMATE_MONTHS,
     RECORD_START_DISPLAY, REFERENCE_CUTOFF_DATE, RECORD_FIT_START,
     TWO_STORE_FAST_INIT_DAYS, TWO_STORE_FAST_BOUNDS_DAYS, TWO_STORE_SLOW_INIT_DAYS,
     TWO_STORE_SLOW_BOUNDS_DAYS, TWO_STORE_SLOW_SHARE_INIT, TWO_STORE_EARLY_YEARS,
@@ -664,6 +664,83 @@ def ddp_sets():
     return sets, excluded
 
 
+_PAIR_COEFS: dict = {}   # 1.10.0 (D-382): {well: {"I", "model_a", "model_b", "mhw"}} at the project datum, filled by E7
+
+
+def _summer_basis(b1, b2, b3, P12, PET12, I_) -> np.ndarray:
+    """1.10.0 (D-382): the summer sustained level response is linear in the four seasonal factors less one
+    (climate_forcing_change_12 with I = I_s is beta_1*P*(sP - 1) - beta_2*PET*(sPET - 1); the shoulder months
+    take the mean of the two seasons; the steady state is a linear filter). Returns the four coefficients
+    (sP_w, sP_s, sPET_w, sPET_s), each the response to that factor at 2 with the others at 1."""
+    idx = [m - 1 for m in SUMMER_DRY_CLIMATE_MONTHS]
+    out = []
+    for k in ("sP_w", "sP_s", "sPET_w", "sPET_s"):
+        s = {"sP_w": 1.0, "sP_s": 1.0, "sPET_w": 1.0, "sPET_s": 1.0, k: 2.0}
+        sP, sPET = scenario_scales_12(s)
+        out.append(float(np.mean(sustained_monthly_response(b3, climate_forcing_change_12(
+            b1, b2, P12, PET12, sP, sPET, interception=I_))[idx])))
+    return np.array(out)
+
+
+def method_pass(rr, cl, proj_d) -> pd.DataFrame:
+    """1.10.0 (D-382; Martin 2026-12-20: "the idea is that we can see what effect using thornthwaite or oudin would
+    have on future projections"; "the 10 to 90% range should be quoted"). The summer fall on E7's pair wells at the
+    project datum under each PET method of config.UKCP18_PET_METHODS, over the 3,000 UKCP18 b8110 joint samples
+    of paths.UKCP18_SAMPLE_FACTORS (private; written by the UKCP18 re-derivation, 2026-12-20): per sample, the
+    median over the wells; then the 10th, 50th and 90th percentiles over the samples. Checked against E7: the
+    linear form at config.UKCP18_SCENARIOS reproduces E7's per-well fall (reported as a check, expected 0)."""
+    if not paths.UKCP18_SAMPLE_FACTORS.exists():
+        warn(f"method pass skipped: {paths.UKCP18_SAMPLE_FACTORS} not found (private repository)")
+        return pd.DataFrame()
+    sf = pd.read_csv(paths.UKCP18_SAMPLE_FACTORS)
+    clim = cl.loc[RECORD_START_DISPLAY:REFERENCE_CUTOFF_DATE]
+    P12 = clim.groupby(clim.index.month)["P_m"].mean().reindex(range(1, 13)).values
+    PET12 = clim.groupby(clim.index.month)["PET"].mean().reindex(range(1, 13)).values
+    wells = sorted(_PAIR_COEFS)
+    forms = ("model_a", "model_b", "mhw")
+    basis = {fm: {w: _summer_basis(*_PAIR_COEFS[w][fm], P12, PET12, _PAIR_COEFS[w]["I"])
+                  for w in wells if _PAIR_COEFS[w][fm] is not None} for fm in forms}
+    worst = 0.0                                      # the linear form against E7 at the headline factors
+    for scen, s in UKCP18_SCENARIOS.items():
+        x = np.array([s["sP_w"], s["sP_s"], s["sPET_w"], s["sPET_s"]]) - 1.0
+        q = proj_d[(proj_d["scenario"] == scen) & (proj_d["season"] == "summer") & np.isclose(proj_d["datum_m"], DRAINAGE_DATUM)]
+        for fm, col in (("model_a", "fall_model_a_m"), ("model_b", "fall_model_b_m"), ("mhw", "fall_mhw_m")):
+            for w, v in zip(q["well"], q[col]):
+                if w in basis[fm] and np.isfinite(v):
+                    worst = max(worst, abs(float(basis[fm][w] @ x) - float(v)))
+    rr.add("projection_check_method_linear_vs_e7", worst, unit="m",
+           note="largest |linear-form fall - E7 fall| over the pair wells, forms and epochs at config.UKCP18_SCENARIOS (expected 0)")
+    rows = []
+    for scen in UKCP18_SCENARIOS:
+        e = sf[sf["epoch"] == scen]
+        rr.add(f"projection_{scen}_n_samples", float(len(e)), unit="count",
+               note=f"UKCP18 b8110 joint samples, {scen} (Wales, RCP8.5)")
+        for meth in UKCP18_PET_METHODS:
+            X = np.column_stack([e["sP_w"], e["sP_s"], e[f"sPET_w_{meth}"], e[f"sPET_s_{meth}"]]) - 1.0
+            for _k, _lab, _c in (("sPET_w", "pet_winter", f"sPET_w_{meth}"), ("sPET_s", "pet_summer", f"sPET_s_{meth}")):
+                for pc in (10, 50, 90):
+                    rr.add(f"projection_{scen}_{_lab}_change_pct_{meth}_p{pc}", (float(np.percentile(e[_c], pc)) - 1.0) * 100.0,
+                           unit="%", note=f"UKCP18 {scen} {_lab.replace('_', ' ')} change, {meth}, {pc}th percentile of the samples")
+            for fm in forms:
+                B = np.array([basis[fm][w] for w in wells if w in basis[fm]])
+                if not len(B):
+                    continue
+                med = np.median(X @ B.T, axis=1)         # per sample: the median over the wells
+                for pc in (10, 50, 90):
+                    v = float(np.percentile(med, pc))
+                    rr.add(f"projection_{scen}_summer_fall_{meth}_{fm}_p{pc}", v, unit="m",
+                           note=f"{scen} summer sustained level response, {meth} PET, {fm} at the project datum: "
+                                f"{pc}th percentile over the samples of the median over {len(B)} pair wells")
+                    rows.append({"scenario": scen, "pet_method": meth, "form": fm, "pct": pc, "n_wells": len(B),
+                                 "summer_fall_m": v})
+        for _lab in ("p_winter", "p_summer"):
+            _c = "sP_w" if _lab == "p_winter" else "sP_s"
+            for pc in (10, 50, 90):
+                rr.add(f"projection_{scen}_{_lab}_change_pct_p{pc}", (float(np.percentile(e[_c], pc)) - 1.0) * 100.0,
+                       unit="%", note=f"UKCP18 {scen} {_lab.replace('_', ' ')} change, {pc}th percentile of the samples")
+    return pd.DataFrame(rows)
+
+
 def projection_by_datum(lev, lev_cols, cl, master, loc_forest, mhw=None) -> pd.DataFrame:
     """E7: the UKCP18 sustained level response (Script 19's functions, climatology, seasons and
     forest interception) on Model A's comparison-window fit at every datum, where Model B also
@@ -682,6 +759,7 @@ def projection_by_datum(lev, lev_cols, cl, master, loc_forest, mhw=None) -> pd.D
     # projected at the project datum only -- the form is fitted on the network datum, not swept.
     dd, _ = ddp_sets()                                  # 1.27.0 (D-332): each set at its implied base
     mhw = mhw or {}
+    _PAIR_COEFS.clear()
     rows = []
     for _, r in track(list(master.iterrows()), "projection by datum", min_seconds=5.0):
         col = lev_cols.get(r["_n"])
@@ -718,6 +796,12 @@ def projection_by_datum(lev, lev_cols, cl, master, loc_forest, mhw=None) -> pd.D
                 f = None
             if f is None or not response_identified(f["beta_3_drainage"], f["pvalue_beta_3"], f["n"], 3)[0]:
                 continue
+            if np.isclose(D, DRAINAGE_DATUM):           # 1.10.0 (D-382): the pair's coefficients for method_pass()
+                _PAIR_COEFS[r["_n"]] = {"I": I_,
+                    "model_a": (f["beta_1_recharge"], f["beta_2_atmospheric_draw"], f["beta_3_drainage"]),
+                    "model_b": (b["beta_1_B"], b["beta_2_B"], b["beta_3_B"]),
+                    "mhw": ((fM["beta_1_recharge"], fM["beta_2_atmospheric_draw"], fM["beta_3_drainage"])
+                            if fM is not None else None)}
             for scen in UKCP18_SCENARIOS:
                 sP, sPET = scenario_scales_12(UKCP18_SCENARIOS[scen])
                 ssA = sustained_monthly_response(f["beta_3_drainage"], climate_forcing_change_12(
@@ -1640,6 +1724,9 @@ def main(no_fig: bool = False) -> int:
     if len(rw):
         ranwell_report(rr, rw, lo, hi)
     split_offset_report(rr, split_s)   # 1.4.0 (D-373)
+    meth = method_pass(rr, cl, proj_d)   # 1.10.0 (D-382)
+    if len(meth):
+        meth.to_csv(OUT_50_PROJ_METHODS, index=False); saved(f"{OUT_50_PROJ_METHODS.name} ({len(meth)} rows)")
     e16_report(rr, e16[1], e16[2], e16[3], e16[0])
     ground_source_report(rr, e16[1], e16[0])   # 1.6.0
     if e17 is not None:

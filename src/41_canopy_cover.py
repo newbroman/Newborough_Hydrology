@@ -150,11 +150,11 @@ THE IMAGERY IS NOT IN THE REPOSITORY BY DEFAULT
   frames are the test of the marker change, and a recovered frame with a poor
   residual is a false-positive match, not a recovery.
 
-__version__ : 2.18.0
+__version__ : 2.19.0
 """
 from __future__ import annotations
 
-__version__ = "2.18.0"  # 2026-12-15 (N12b; Martin: "Follow the map for all three blocks"): the three felling_1998_* regions are labelled "2002 replant block N" from document_register.REPLANT_2002_YEAR (NRW FRP Map 2, 2024); region ids unchanged. Was "2.17.0"  # 2026-11-27 (D-348): the forest-well canopy test labels name C3f (group 5; per well, every group-4 and group-5 well); canopy_c5 / mw_p_c4_vs_c5 keys kept. Was "2.16.0"  # Hollingham (2026) - 2026-10-15. Canopy at the forest wells (D-263; spec
+__version__ = "2.19.0"  # 2026-12-20 (J-62 follow-up, Paper 1 editor): emits well_canopy_p_canopy_elevation and well_canopy_canopy_min/max so Paper 1's canopy paragraph can be fields (Martin: "Make every number a traceable field"). Additive. Was "2.18.0"  # 2026-12-15 (N12b; Martin: "Follow the map for all three blocks"): the three felling_1998_* regions are labelled "2002 replant block N" from document_register.REPLANT_2002_YEAR (NRW FRP Map 2, 2024); region ids unchanged. Was "2.17.0"  # 2026-11-27 (D-348): the forest-well canopy test labels name C3f (group 5; per well, every group-4 and group-5 well); canopy_c5 / mw_p_c4_vs_c5 keys kept. Was "2.16.0"  # Hollingham (2026) - 2026-10-15. Canopy at the forest wells (D-263; spec
 #   NRG_spec_canopy_at_wells_2026-10-15, signed off by Martin 06:38: 30 m, pre-felling test, rule fixed before the run).
 #   Phase 5 reads the texture index in a CANOPY_WELL_BUFFER_M disc around each C4/C5 well (marker pixels masked, the
 #   compartment gates), and tests beta_2 against canopy and elevation by partial correlation (41_06, 41_07, 41_08,
@@ -1129,6 +1129,7 @@ def _canopy_at_wells(paths, cache, ref_stats, rasterise, regions) -> list:
     add("well_canopy_n_wells", float(t0["n_wells"]), "wells",
         f"forest wells (C4, C3f) with a pre-felling canopy value at {CANOPY_WELL_BUFFER_M:g} m, of {t0['n_forest_wells']}")
     for k, unit in [("r_beta2_canopy", "r"), ("p_beta2_canopy", "p"), ("r_canopy_elevation", "r"),
+                    ("p_canopy_elevation", "p"),  # 2.19.0: Paper 1's "p = 0.39" (J-62 follow-up)
                     ("partial_r_beta2_canopy_given_elev", "r"), ("partial_p_beta2_canopy_given_elev", "p"),
                     ("partial_r_beta2_elev_given_canopy", "r"), ("partial_p_beta2_elev_given_canopy", "p"),
                     ("canopy_c4_median", "index"), ("canopy_c5_median", "index"), ("mw_p_c4_vs_c5", "p")]:
@@ -1136,6 +1137,11 @@ def _canopy_at_wells(paths, cache, ref_stats, rasterise, regions) -> list:
             add(f"well_canopy_{k}", float(t0[k]), unit,
                 f"radius {CANOPY_WELL_BUFFER_M:g} m; beta_2 on the Table 7 basis (07_coeff_maps_data.csv); "
                 f"texture index (canopy and understorey), not canopy fraction")
+    if t0["n_wells"] >= 5:  # 2.19.0: the range of the per-well index Paper 1 quotes ("0.15 to 1.47")
+        for k, fn in [("canopy_min", "min"), ("canopy_max", "max")]:
+            add(f"well_canopy_{k}", float(getattr(prim["canopy_pre"], fn)()), "index",
+                f"{fn} over the {t0['n_wells']} forest wells of the per-well pre-felling median index, radius "
+                f"{CANOPY_WELL_BUFFER_M:g} m; texture index (canopy and understorey), not canopy fraction")
     code = {"elevation stands": 1.0, "canopy contributes": 2.0, "not separable": 0.0}.get(t0["verdict"], float("nan"))
     add("well_canopy_verdict", code, "code",
         f"{t0['verdict']} (1 elevation stands, 2 canopy contributes, 0 not separable); rule fixed before the run "

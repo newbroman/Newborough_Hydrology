@@ -1835,7 +1835,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | well / C1 (Lake Edge) / ceh5 · t_half_B_months |  |  | `03_16_model_b_persistence.csv` | 2.57754 | volatile | report9 | ok |
 | well / C1 (Lake Edge) / ceh6 · t_efold_B_months | λ | drawdown e-folding reach √(Kb/(S_y·β₃)) (def. report9 §4.9.3) | `03_16_model_b_persistence.csv` | 2.41237 | volatile | site_geography | ok |
 | well / C2 (Dune) / D7 · alpha_B |  |  | `03_16_model_b_persistence.csv` | 0.298639 | volatile | Supplementary_Material | ok |
-| well_canopy_partial_r_beta2_elev_given_canopy | β₂ | atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `41_report_numbers.csv` | 0.988516 | volatile | Paper1 | ok |
+| well_canopy_partial_r_beta2_elev_given_canopy | β₂ | atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `41_report_numbers.csv` | 0.91397 | volatile | Paper1 | ok |
 | well_median_max_R2_datum_network |  |  | `03_report_numbers.csv` | 1.75 | volatile | report9 | ok |
 | well_record / 3 · p_value | p | significance probability | `00_06_pet_monthly_trends.csv` | 0.191712 | volatile | report9 | ok |
 | well_spacing_median_m |  |  | `01b_report_numbers.csv` | 122.557 | volatile | report9 | ok |

@@ -372,7 +372,7 @@
 - **C1 (Lake Edge) · R2_at_optimum**  — quoted 0.817 vs committed 0.817247  ·  `03_18_datum_invariance.csv`
 - **trend_annual_pet**  — quoted 1.96 vs committed 1.95646  ·  `00_report_numbers.csv`
 - **fe1_r_C4**  — quoted 0.989 vs committed 0.989453  ·  `06_report_numbers.csv`
-- **well_canopy_partial_r_beta2_elev_given_canopy** [β₂] — quoted 0.989 vs committed 0.988516  ·  `41_report_numbers.csv`  — _atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
+- **well_canopy_partial_r_beta2_elev_given_canopy** [β₂] — quoted 0.989 vs committed 0.91397 ⚠  ·  `41_report_numbers.csv`  — _atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm)_
 - **β₁_recharge · p_vs_Dist_from_ridge** [p] — quoted 0.120 vs committed 0.1198  ·  `10c_forest_zone_correlations.csv`  — _significance probability_
 - **β₂_atm_draw · r_vs_Elevation**  — quoted 0.964 vs committed 0.964  ·  `10c_forest_zone_correlations.csv`
 - **C4 (Main Forest) / 2018 · MSL5_m_bg_std**  — quoted 0.364 vs committed 0.363894  ·  `26_msl_5yr_per_cluster.csv`

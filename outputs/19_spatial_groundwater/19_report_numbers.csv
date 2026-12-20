@@ -3,9 +3,9 @@ scenario_n_wells_forest_clusters,C4+C5,,16.0,wells,"SSM-fitted reference wells i
 scenario_model_b_n_wells_beta3_bound,,,0.0,wells,"03_16 reference wells whose Model B beta_3 sits at the lower bound 0.0001 (model_utils 1.14.0, D-332); of 66 wells"
 scenario_model_b_n_wells_not_identified,,,10.0,wells,"03_16 reference wells whose Model B beta_3 fails Script 48's identifiability rule (response_identified, 0 < beta_3 < 1 and a finite p-value) and are not projected on their own fit; of 66 wells. Not identified at centroid level: C4"
 scenario_ddp_n_sets_excluded_datum,,,2.0,sets,"15_05 depth-dependent sets (reference wells and full-record centroids) left out: Model B implied base DRAINAGE_DATUM - alpha/beta_3 not below ground (D-332) (ceh13 -106.5 m, ceh14 -1257.3 m)"
-scenario_dh_mean_ukcp18_2080s_summer_C2,C2,ukcp18_2080s summer,-0.3662438508479668,m,"cluster-mean sustained level response, Model B (D-216, D-332), unrounded, n=19 wells"
-scenario_dh_mean_ukcp18_2080s_summer_C2_model_a,C2,ukcp18_2080s summer,-0.5106901994008467,m,"cluster-mean sustained level response, Model A (D-224), unrounded, n=19 wells"
-scenario_dh_mean_ukcp18_2080s_summer_C2_ddp,C2,ukcp18_2080s summer,-0.27939214542373264,m,"cluster-mean sustained level response, depth-dependent form (D-280), unrounded, n=13 wells"
+scenario_dh_mean_ukcp18_2080s_summer_C2,C2,ukcp18_2080s summer,-0.37254404486273707,m,"cluster-mean sustained level response, Model B (D-216, D-332), unrounded, n=19 wells"
+scenario_dh_mean_ukcp18_2080s_summer_C2_model_a,C2,ukcp18_2080s summer,-0.48941622991607714,m,"cluster-mean sustained level response, Model A (D-224), unrounded, n=19 wells"
+scenario_dh_mean_ukcp18_2080s_summer_C2_ddp,C2,ukcp18_2080s summer,-0.27500420845601536,m,"cluster-mean sustained level response, depth-dependent form (D-280), unrounded, n=13 wells"
 scenario_dh_mean_broadleaf_annual_C5,C5,broadleaf annual,-0.018887066084891508,m,"cluster-mean sustained level response, Model B (D-216, D-332), unrounded, n=4 wells"
 scenario_dh_mean_broadleaf_winter_C5,C5,broadleaf winter,-0.01373615627228004,m,"cluster-mean sustained level response, Model B (D-216, D-332), unrounded, n=4 wells"
 scenario_end_state_open_dune_C4,C4,end_state_open_dune annual,0.8188367651633044,m,"change in the equilibrium level when C4 takes the C2 centroid coefficients, Model B (a bound: carries position and topography as well as canopy; D-239); A BOUND RESTING ON AN UNIDENTIFIED DRAINAGE COEFFICIENT: C4's Model B beta_3 fails Script 48's rule (p = 0.33), so this is not an estimate and is never quoted as one (D-333, D-349)"
@@ -29,8 +29,8 @@ scenario_dh_mean_broadleaf_interception_bound_summer_C5_model_a,C5,broadleaf_int
 scenario_clearfell_full_return_wmc3,WMC3,"clearfell, all interception returned, annual",0.7649181298056517,m,"sustained annual level response, Model B, to returning all the canopy interception as recharge with the draw unchanged (f = 1 of the flux sensitivity); not a scenario"
 scenario_clearfell_C5_dh_min_m,C5,clearfell annual,0.07515974272754898,m,"min over the 4 cluster-level C3f wells (key C5) of the sustained annual level response, Model B (the spread beside the cluster mean)"
 scenario_clearfell_C5_dh_max_m,C5,clearfell annual,0.15838536811191817,m,"max over the 4 cluster-level C3f wells (key C5) of the sustained annual level response, Model B (the spread beside the cluster mean)"
-msl5_crosscheck_worst_diff_mm,,ukcp18_2050s C1,0.02892942915780003,mm,max abs diff vs 26b per-well ΔMSL5 CSV across (cluster x UKCP18 scenario); tolerance 0.5 mm
-msl5_crosscheck_worst_diff_mm_model_a,,ukcp18_2080s C2,1.1102230246251565e-13,mm,max abs diff vs 26b per-well Model A ΔMSL5 CSV across (cluster x UKCP18 scenario); tolerance 0.5 mm (D-224)
+msl5_crosscheck_worst_diff_mm,,ukcp18_2050s C3,0.04698393505359055,mm,max abs diff vs 26b per-well ΔMSL5 CSV across (cluster x UKCP18 scenario); tolerance 0.5 mm
+msl5_crosscheck_worst_diff_mm_model_a,,ukcp18_2050s C3,8.326672684688674e-14,mm,max abs diff vs 26b per-well Model A ΔMSL5 CSV across (cluster x UKCP18 scenario); tolerance 0.5 mm (D-224)
 scenario_clearfell_anchor_step_m,WMC3,annual,0.11705318397613,m,the clearfell scenario's headline: observed BACI step at the felled well vs the Forest controls (HAC 95% CI -0.009 to +0.243 m); not mapped (10a)
 scenario_clearfell_anchor_step_m,WMC3,winter,0.1413063264633022,m,the clearfell scenario's headline: observed BACI step at the felled well vs the Forest controls (HAC 95% CI +0.017 to +0.265 m); not mapped (10a)
 scenario_clearfell_anchor_step_m,WMC3,summer,0.0020484475194117,m,the clearfell scenario's headline: observed BACI step at the felled well vs the Forest controls (HAC 95% CI -0.113 to +0.118 m); not mapped (10a)

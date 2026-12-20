@@ -1,9 +1,9 @@
 source_id,first_year,last_year,n,n_of,period,count
 dipwells,2005,2026,88,66,2005–26,88 wells; 66 in the reference network
-raf_valley_monthly,1930,2026,,,1930–2026,—
-midas_hourly,1957,2023,,,1957–2023,—
+raf_valley_monthly,1930,2026,,,1930–2026,one station
+midas_hourly,1957,2023,,,1957–2023,one station
 ccw,1989,1996,9,,1989–96,9 wells
 ranwell,1951,1953,3,,1951–53,3 sites
 dgps,2010,,59,66,2010,59 of the 66 reference wells
-lidar,,,7,66,—,7 of the 66 reference wells
-ukcp18,,,,,"2050s, 2080s",—
+lidar,2021,2022,7,66,2021–22,7 of the 66 reference wells
+ukcp18,,,,,"2050s, 2080s",Wales

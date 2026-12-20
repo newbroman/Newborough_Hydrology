@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T16:31:59",
+ "generated": "2026-12-20T21:53:00",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -641,13 +641,13 @@
   },
   "19_spatial_groundwater.py": {
    "emitted": {
-    "outputs/19_spatial_groundwater/19_report_numbers.csv": "368f2e32e2d13565a58fdf7d056566fcac2a72a579b4094284a43a72f29b5802",
-    "outputs/19_spatial_groundwater/19_scenario_perwell.csv": "37e3129b047b8c86af08e9e655f90579b09534c5eb0f2c9e5727b7fed37f7aff",
-    "outputs/19_spatial_groundwater/19_scenario_perwell_ddp.csv": "08bdf83d89c35a5a385cb08f1ceb8c2f9d3fa8a86dbad06acd847724c862ac02",
-    "outputs/19_spatial_groundwater/19_scenario_perwell_model_a.csv": "536ccb8b33305e15872857331ea32bd3abc6ca8b1727d730be295ff3369a4d77",
-    "outputs/19_spatial_groundwater/19_scenario_summary.csv": "234f645f68757e352c3c6befc4fa59f370eab9b1842ec6e10a8486b798f269e9",
-    "outputs/19_spatial_groundwater/19_scenario_summary_ddp.csv": "980703f7dce01b235dba6f29aa965bfd204cf5ca8f704b7eadd6fa490613c5ee",
-    "outputs/19_spatial_groundwater/19_scenario_summary_model_a.csv": "8f0233c504fc2ba16d953d2f72be2b5417e198ff04155e9ba701102a2f7184d4",
+    "outputs/19_spatial_groundwater/19_report_numbers.csv": "74b7f6e5992c4871927da4bf8345c6bcbaf179ebee2ec5d51112c2e329350372",
+    "outputs/19_spatial_groundwater/19_scenario_perwell.csv": "388180eb7b5fc1e629b7ca9b5e6b5f4d4714a81295c3f5a86c6d99844d024f41",
+    "outputs/19_spatial_groundwater/19_scenario_perwell_ddp.csv": "2889b4fbf4d774c40c76f508d1e3d25b72d2eb19fc7652bf48ab5653351c6b3a",
+    "outputs/19_spatial_groundwater/19_scenario_perwell_model_a.csv": "65e5c8aa83b37c5b26fdb379e5a419f86afe37ad3dee29db9d2cf3eaddd6f353",
+    "outputs/19_spatial_groundwater/19_scenario_summary.csv": "19e45145e2c5268eeecc1328766d3cd008aea2620c32f076631ed0a18cbae1a7",
+    "outputs/19_spatial_groundwater/19_scenario_summary_ddp.csv": "587a8df5a1ec3d5e9d76203db0e4caab8cef59f8f55fb54845ec920fc3d3b269",
+    "outputs/19_spatial_groundwater/19_scenario_summary_model_a.csv": "6210bab4ba03ba16c5237f78b4ab70e74d79c27eb134fb03f0024c2e527e8dad",
     "outputs/19_spatial_groundwater/scenario_viewer.html": "fc8cfecbd9241ab645a15ea9165bee877198adb021b8ffea375670fbe2113806"
    },
    "fallbacks": [],
@@ -675,14 +675,14 @@
     "outputs/10_clearfell_baci/10a_report_numbers.csv": "e371532806f9d0e09e40b333df86e13b8b99d0ccf5f4f5b36187a37f27baf4d8",
     "outputs/15_depth_dependent_pet/15_05_ddp_per_well.csv": "22fd974a3ad543f7f70353351ce98b70d0769582a9ea2a86444ae6641a6b07a3",
     "outputs/18_wtf_spatial/18_wtf_01_well_sy_estimates.csv": "f79ca8b04c96aafe8921991e62a2963742284c65e108fbcfd62a99edb338b07a",
-    "outputs/26b_van_willegen_msl_projections/26b_msl5_ukcp18_projection_summary_perwell.csv": "d7bd6ded47ea6f3007d181f50488a3f1c5a26d59bf43da5abfa27592ecee6d66",
-    "outputs/26b_van_willegen_msl_projections/26b_msl5_ukcp18_projection_summary_perwell_model_a.csv": "94866baaad9dad7b1d0b54fa745afbde98d06e46b33897d6d1fbd628fbd59859"
+    "outputs/26b_van_willegen_msl_projections/26b_msl5_ukcp18_projection_summary_perwell.csv": "5b632ec2975fb172669294901306191dd55a446a992f1132c7d814eb67a09ce0",
+    "outputs/26b_van_willegen_msl_projections/26b_msl5_ukcp18_projection_summary_perwell_model_a.csv": "66757040ac69ec8ebd1afc088a0f81d4f03dcee57d01debda430434af0b75a84"
    },
    "inputs_unresolved": [
     "wet_area_model.json"
    ],
-   "seconds": 5.0,
-   "started": "2026-12-19T06:13:31",
+   "seconds": 4.0,
+   "started": "2026-12-20T21:49:25",
    "version": "2.42.0"
   },
   "20_spatial_figures.py": {
@@ -1022,14 +1022,14 @@
   },
   "26b_van_willegen_msl_projections.py": {
    "emitted": {
-    "outputs/26b_van_willegen_msl_projections/26b_monthly_delta_h_per_cluster.csv": "b0466a6ebcbd43dfbe709572bfe80b717a20657e164e748340796f82fde28e4c",
-    "outputs/26b_van_willegen_msl_projections/26b_msl5_ukcp18_projection.png": "dc06208e3c2edf656ed347c5ce62b2982ff2196c935529b5535db6b49e293942",
-    "outputs/26b_van_willegen_msl_projections/26b_msl5_ukcp18_projection_summary.csv": "1ccafb71fa07ed86173e8384d822d580cc374a108cc80f801c5c2934a5474b0a",
-    "outputs/26b_van_willegen_msl_projections/26b_msl5_ukcp18_projection_summary_model_a.csv": "2896ec036ff8a360f68a3e55cc796dbcee6a9aac97c2fcadec772341db1b1149",
-    "outputs/26b_van_willegen_msl_projections/26b_msl5_ukcp18_projection_summary_perwell.csv": "d7bd6ded47ea6f3007d181f50488a3f1c5a26d59bf43da5abfa27592ecee6d66",
-    "outputs/26b_van_willegen_msl_projections/26b_msl5_ukcp18_projection_summary_perwell_model_a.csv": "94866baaad9dad7b1d0b54fa745afbde98d06e46b33897d6d1fbd628fbd59859",
-    "outputs/26b_van_willegen_msl_projections/26b_msl5_ukcp18_results.txt": "08dc3cd336d4c96090d05bac869fa85a43b146182da54df0f2d299f26ea75e99",
-    "outputs/26b_van_willegen_msl_projections/26b_report_numbers.csv": "9d20fc93beb705285d7803aebda834940fe52c4bddbe6392bfc712315e2dd8c2"
+    "outputs/26b_van_willegen_msl_projections/26b_monthly_delta_h_per_cluster.csv": "8a4fa7caa76b68c2979df4620ab8cc4a77fcb34f82fe9e78dab17c1b630e6152",
+    "outputs/26b_van_willegen_msl_projections/26b_msl5_ukcp18_projection.png": "dc3b396e27eda9167b93da174a59d702742a8f7c395282f57f0b02b20fd805f8",
+    "outputs/26b_van_willegen_msl_projections/26b_msl5_ukcp18_projection_summary.csv": "80f4d281f02a189683fee36a88cd4e8dc92be4fac5636e0145ba2eb522abd288",
+    "outputs/26b_van_willegen_msl_projections/26b_msl5_ukcp18_projection_summary_model_a.csv": "a407e370decff99ad8d4a275435919fbe7c247bbe5b13b23862e0022f4517969",
+    "outputs/26b_van_willegen_msl_projections/26b_msl5_ukcp18_projection_summary_perwell.csv": "5b632ec2975fb172669294901306191dd55a446a992f1132c7d814eb67a09ce0",
+    "outputs/26b_van_willegen_msl_projections/26b_msl5_ukcp18_projection_summary_perwell_model_a.csv": "66757040ac69ec8ebd1afc088a0f81d4f03dcee57d01debda430434af0b75a84",
+    "outputs/26b_van_willegen_msl_projections/26b_msl5_ukcp18_results.txt": "3af194e77326469f9716b357fb1a7e54760d15249dac734756d80d50ea0e30e3",
+    "outputs/26b_van_willegen_msl_projections/26b_report_numbers.csv": "03711b980c7f95db6148e738c979c6e5df0debd028a922f63edeb3a7e921bb37"
    },
    "fallbacks": [],
    "inputs": {
@@ -1040,27 +1040,27 @@
     "outputs/26_van_willegen_msl/26_msl_5yr_per_cluster_centroid.csv": "058a96a0b80109c9e88685eb5d12c951f217220156e06b629df92f268c408e5d"
    },
    "inputs_unresolved": [],
-   "seconds": 3.1,
-   "started": "2026-12-19T06:21:51",
+   "seconds": 2.7,
+   "started": "2026-12-20T20:56:13",
    "version": "2.5.0"
   },
   "26c_msl5_report_figures.py": {
    "emitted": {
-    "outputs/26c_msl5_report_figures/26c_results.txt": "cc629c8258d5b2cc2079e8247fbda8414212ea3ed05b3f9fe8665fa958c20a1c",
+    "outputs/26c_msl5_report_figures/26c_results.txt": "656df459537f191c076f0da272c5b6f5c3b8bc43cdfa29ae53dd1f9b7f1ee3f4",
     "outputs/26c_msl5_report_figures/fig_msl5_trajectory_report.png": "aaea6f40bdeb264e7bb7d3eef085c03e8c9d5d0d5c15452e87b72206434713b7",
-    "outputs/26c_msl5_report_figures/fig_msl5_vs_summer_min_projection.png": "f1768f15b2281e9c7c950938de93a5c78b4fffdd99aae525425f3f14a63aba3e"
+    "outputs/26c_msl5_report_figures/fig_msl5_vs_summer_min_projection.png": "89929065c8543551982ace2a88d90e137cfab169cf28112fe20082e014bc27c5"
    },
    "fallbacks": [],
    "inputs": {
-    "outputs/19_spatial_groundwater/19_scenario_summary.csv": "234f645f68757e352c3c6befc4fa59f370eab9b1842ec6e10a8486b798f269e9",
-    "outputs/19_spatial_groundwater/19_scenario_summary_model_a.csv": "8f0233c504fc2ba16d953d2f72be2b5417e198ff04155e9ba701102a2f7184d4",
+    "outputs/19_spatial_groundwater/19_scenario_summary.csv": "19e45145e2c5268eeecc1328766d3cd008aea2620c32f076631ed0a18cbae1a7",
+    "outputs/19_spatial_groundwater/19_scenario_summary_model_a.csv": "6210bab4ba03ba16c5237f78b4ab70e74d79c27eb134fb03f0024c2e527e8dad",
     "outputs/26_van_willegen_msl/26_curreli_min_per_cluster.csv": "2441ce35b3e011303f3af459869d9baee617dbd53eb9e3b48c2a82db2f2d5f9f",
     "outputs/26_van_willegen_msl/26_msl_5yr_per_cluster.csv": "e8e88fd41db8012a3acd3e3b403fa743822c3bf09b2e5be5958868c36bfa2ac4",
-    "outputs/26b_van_willegen_msl_projections/26b_msl5_ukcp18_projection_summary.csv": "1ccafb71fa07ed86173e8384d822d580cc374a108cc80f801c5c2934a5474b0a"
+    "outputs/26b_van_willegen_msl_projections/26b_msl5_ukcp18_projection_summary.csv": "80f4d281f02a189683fee36a88cd4e8dc92be4fac5636e0145ba2eb522abd288"
    },
    "inputs_unresolved": [],
-   "seconds": 2.3,
-   "started": "2026-12-19T06:21:54",
+   "seconds": 1.6,
+   "started": "2026-12-20T20:56:18",
    "version": "1.10.0"
   },
   "26d_spring_summer_gap.py": {
@@ -1256,7 +1256,7 @@
    },
    "inputs_unresolved": [],
    "seconds": 35.1,
-   "started": "2026-12-20T15:34:56",
+   "started": "2026-12-20T21:51:01",
    "version": "1.10.0"
   },
   "34_window_sensitivity.py": {
@@ -1666,11 +1666,11 @@
     "outputs/48_pastas_crosscheck/48_07_split_free_run.png": "8ce799b12b0b4f8994098ae26f208e43c00e95ebea7ca6f473cdea9d6306af77",
     "outputs/48_pastas_crosscheck/48_07_split_free_run_wells.csv": "9e019d77ef581f0b8dc6d35d31b929687d505af2a04bfd51d8cd878d1083bee9",
     "outputs/48_pastas_crosscheck/48_08_site_map.png": "20d6337394b03b2af67e30dba91a0a15792bc0390f37e59b85789bc264352c54",
-    "outputs/48_pastas_crosscheck/48_09_data_sources.csv": "9751fb4c277f0aef161cfa1d6810abe839cce27b4c1ec38cd173b309a718aa18",
-    "outputs/48_pastas_crosscheck/48_10_pet_oudin.csv": "9266bd4a1fd8422e446f9f6c19e238c566c8e2ecfe63a7335aa47adb09a23014",
+    "outputs/48_pastas_crosscheck/48_09_data_sources.csv": "9dc6cb44e82429ed23c3ddfad74ee5057c6efe858b18abc41c77d64ff51c7a95",
+    "outputs/48_pastas_crosscheck/48_10_pet_oudin.csv": "47910e2c96dd409c5af8cf1425aad9fcf2fb85814bac95f094bf66cc74056d4d",
     "outputs/48_pastas_crosscheck/48_10_pet_oudin.png": "06f401899d691d5b6c4fdb654a1d15a5a6126d78cf133ef7fef3594bf0447e54",
     "outputs/48_pastas_crosscheck/48_10_pet_oudin_monthly.csv": "d55038a744060e3ce9b89f87b7b79160b0de24175abd2d41d8c52a48238e653c",
-    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "fef76a94fe053aff1cc93f7217358ff89dd0bb20b37766a89be01069694dbb9e"
+    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "1d0b6c356b43478e16ad7292c0531e8311df3d68872c716ef0d2a3e29878789f"
    },
    "fallbacks": [],
    "inputs": {
@@ -1685,9 +1685,9 @@
     "outputs/08_model_benchmarking/08_perwell_nse.csv": "255bb3dd71db3e2b0adc1062c5f2be968f21475922dc8771f8767c794c4cfacf"
    },
    "inputs_unresolved": [],
-   "seconds": 66.6,
-   "started": "2026-12-20T15:35:55",
-   "version": "1.31.0"
+   "seconds": 58.1,
+   "started": "2026-12-20T21:51:38",
+   "version": "1.32.0"
   },
   "50a_record_length.py": {
    "emitted": {
@@ -1717,16 +1717,16 @@
     "outputs/48_pastas_crosscheck/48_04_model_a_b_diagnostics.csv": "511316ea3006753e29abd4d039629ded00d85d1413e2b5eaca976708409b5cf4"
    },
    "inputs_unresolved": [],
-   "seconds": 56.0,
-   "started": "2026-12-20T15:37:04",
+   "seconds": 57.9,
+   "started": "2026-12-20T20:58:02",
    "version": "1.9.0"
   },
   "50b_datum_bases.py": {
    "emitted": {
     "outputs/50b_datum_bases/50_06_ccw_hindcast_by_datum.csv": "0e4db51b6786a64a7dda7ab6ddac28ec3e509918a38b0c697d787fc0f85c4a01",
     "outputs/50b_datum_bases/50_07_split_by_datum.csv": "0ed07c5da8992e1296297380995a9ce18e7c02ad5f9fbc6ae4a4e3bbfab5732e",
-    "outputs/50b_datum_bases/50_08_projection_by_datum.csv": "a58e2cb0f62260c9f9b2bfd39c92199e64c4614b0d3d9006f3aaf4930e63d168",
-    "outputs/50b_datum_bases/50_09_datum_against_the_drier_past.png": "572d3fc7ba4c0006e62c0e2b1bdc3f2101e21bbe6af5074d695ce922321e8314",
+    "outputs/50b_datum_bases/50_08_projection_by_datum.csv": "c8168ea07a52a13effe006409dc6e71b8ac57671e5bed0a243a0846a4ef8dd06",
+    "outputs/50b_datum_bases/50_09_datum_against_the_drier_past.png": "82839ac09cab939ee8d5bb3b872138a01fa3f698da66d3a2f647b04302944064",
     "outputs/50b_datum_bases/50_10_ranwell_hindcast_by_datum.csv": "45b67c0d38a8605d6963fb95d3214daff55f040ef2ef9552af657f282f37b231",
     "outputs/50b_datum_bases/50_41_elevation_datum_by_test.csv": "f9c2c8d52b4c093c6638b377cb8e7021bbda78b0b9d6673c6e02d15801d0f39b",
     "outputs/50b_datum_bases/50_42_elevation_datum_summary.csv": "c028502e42f689c1fb86593230b622ee108e72be9df56f46147c02680bd08eeb",
@@ -1744,7 +1744,8 @@
     "outputs/50b_datum_bases/50_57_split_every_well_open_dune_part5.png": "207e4d199eeed9110c08193951b6cc4122ce8d2a426ad9a7c51cd58905926c00",
     "outputs/50b_datum_bases/50_57_split_every_well_open_dune_part6.png": "9941dec5cb361d8a456a272c5924bf6d5aa187bd26d480eb196b4169f6481616",
     "outputs/50b_datum_bases/50_57_split_every_well_pine_forest_other.png": "ed75a8ead4eb36afa22c8bdbb295aadeea23deffe7cf4e9d2e6c8213ede4a667",
-    "outputs/50b_datum_bases/50b_report_numbers.csv": "56ef524c04ca14395d308dbd83d519d0b0a0339f0918a2fbd020ca8067df0640"
+    "outputs/50b_datum_bases/50_60_projection_by_pet_method.csv": "1cb02da1f941bfa2d41e9f910b430e1ad58f64f3f894a8623a79ef5f3125eaf5",
+    "outputs/50b_datum_bases/50b_report_numbers.csv": "3280591a05f22928d1d8bff07e1f2f489ee3d85e414f26aa1f555f2a5864118a"
    },
    "fallbacks": [],
    "inputs": {
@@ -1753,9 +1754,9 @@
     "outputs/03_state_space_model/03_09_well_optimal_datums.csv": "90b79eaa0525d03baa1801710b2ec34a42db0a3fd39db0b363b6fa4ebc66e770"
    },
    "inputs_unresolved": [],
-   "seconds": 626.0,
-   "started": "2026-12-20T15:38:03",
-   "version": "1.9.0"
+   "seconds": 623.5,
+   "started": "2026-12-20T20:59:02",
+   "version": "1.10.0"
   },
   "50c_transfer.py": {
    "emitted": {
@@ -1782,13 +1783,13 @@
     "outputs/03_regional_averages.csv": "73b7b41dca6936e194dc898df3ee66b6a08b13d7117626bd987a08f3e7175698",
     "outputs/44_ranwell_hindcast/44_04_hindcast_metrics.csv": "76d49c8ca9e9ab5c71abde31afd5c3d8c5eeee74a129a69ccbc0ad9c79d110f3",
     "outputs/48_pastas_crosscheck/48_04_model_a_b_diagnostics.csv": "511316ea3006753e29abd4d039629ded00d85d1413e2b5eaca976708409b5cf4",
-    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "fef76a94fe053aff1cc93f7217358ff89dd0bb20b37766a89be01069694dbb9e",
+    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "1d0b6c356b43478e16ad7292c0531e8311df3d68872c716ef0d2a3e29878789f",
     "outputs/50a_record_length/50a_report_numbers.csv": "9a6a1297ca9f6fedd36f54e3365a1081a94ec81e9db04a0bb44633306ad345f0",
-    "outputs/50b_datum_bases/50b_report_numbers.csv": "56ef524c04ca14395d308dbd83d519d0b0a0339f0918a2fbd020ca8067df0640"
+    "outputs/50b_datum_bases/50b_report_numbers.csv": "3280591a05f22928d1d8bff07e1f2f489ee3d85e414f26aa1f555f2a5864118a"
    },
    "inputs_unresolved": [],
-   "seconds": 20.7,
-   "started": "2026-12-20T15:48:32",
+   "seconds": 20.8,
+   "started": "2026-12-20T21:52:39",
    "version": "1.8.0"
   },
   "50d_two_stores.py": {
@@ -1813,8 +1814,8 @@
    "fallbacks": [],
    "inputs": {},
    "inputs_unresolved": [],
-   "seconds": 2460.6,
-   "started": "2026-12-20T15:48:55",
+   "seconds": 2328.0,
+   "started": "2026-12-20T21:09:51",
    "version": "1.4.0"
   },
   "50e_drier_epochs.py": {
@@ -1838,8 +1839,8 @@
    "fallbacks": [],
    "inputs": {},
    "inputs_unresolved": [],
-   "seconds": 37.9,
-   "started": "2026-12-20T16:29:59",
+   "seconds": 39.0,
+   "started": "2026-12-20T21:48:43",
    "version": "1.3.0"
   },
   "51_cluster_gap_fill.py": {

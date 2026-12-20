@@ -909,11 +909,12 @@
    }
   },
   "41_canopy_cover.py": {
-   "recorded": "2026-12-19T06:29:31Z",
-   "sig": "45280636ad523c38",
+   "recorded": "2026-12-20T00:05:04Z",
+   "sig": "a5fa09cf755ff68a",
    "utils": {
     "utils/config.py": "7ef16c8e6463da4c",
     "utils/console_utils.py": "5173c8a29dad0e37",
+    "utils/document_register.py": "6fd9bed32883be69",
     "utils/kml_io.py": "847160926d675cb0",
     "utils/map_utils.py": "906eb4b54b948e9d",
     "utils/paths.py": "f382069fa1fa6bec",

@@ -1,6 +1,7 @@
 well,cluster,radius_m,imagery_date,frame,viewpoint,pre_felling,n_px,index,withheld_reason
 NW9,5,30.0,2006-01-01,aerial 1-1-2006.png,vp1,True,1566,0.4485783837837255,
 NW10,4,30.0,2006-01-01,aerial 1-1-2006.png,vp1,True,895,0.6801207544342958,
+NW11,5,30.0,2006-01-01,aerial 1-1-2006.png,vp1,True,1168,1.0330688568246151,
 CEH2,4,30.0,2006-01-01,aerial 1-1-2006.png,vp1,True,1287,1.97126315917268,
 CEH13,4,30.0,2006-01-01,aerial 1-1-2006.png,vp1,True,1100,1.1720566139190156,
 CEH14,4,30.0,2006-01-01,aerial 1-1-2006.png,vp1,True,1186,0.9724256920824211,
@@ -13,8 +14,10 @@ CEH31,5,30.0,2006-01-01,aerial 1-1-2006.png,vp1,True,1545,-0.07038900519954074,
 CEH32,4,30.0,2006-01-01,aerial 1-1-2006.png,vp1,True,1193,-0.16812060196639914,
 CEH33,4,30.0,2006-01-01,aerial 1-1-2006.png,vp1,True,1164,-0.13880512312890642,
 CEH34,4,30.0,2006-01-01,aerial 1-1-2006.png,vp1,True,1652,1.6744529608913643,
+WMC3,5,30.0,2006-01-01,aerial 1-1-2006.png,vp1,True,1519,1.4458163762613478,
 NW9,5,20.0,2006-01-01,aerial 1-1-2006.png,vp1,True,692,0.4271289847549808,
 NW10,4,20.0,2006-01-01,aerial 1-1-2006.png,vp1,True,348,,disc 348 px after marker mask < 400
+NW11,5,20.0,2006-01-01,aerial 1-1-2006.png,vp1,True,541,0.982218363213793,
 CEH2,4,20.0,2006-01-01,aerial 1-1-2006.png,vp1,True,589,2.025438753966541,
 CEH13,4,20.0,2006-01-01,aerial 1-1-2006.png,vp1,True,467,1.0648167931649124,
 CEH14,4,20.0,2006-01-01,aerial 1-1-2006.png,vp1,True,542,0.8444107364002172,
@@ -27,8 +30,10 @@ CEH31,5,20.0,2006-01-01,aerial 1-1-2006.png,vp1,True,726,-0.15971222457465215,
 CEH32,4,20.0,2006-01-01,aerial 1-1-2006.png,vp1,True,515,-0.185226440968439,
 CEH33,4,20.0,2006-01-01,aerial 1-1-2006.png,vp1,True,340,,disc 340 px after marker mask < 400
 CEH34,4,20.0,2006-01-01,aerial 1-1-2006.png,vp1,True,747,1.9590116620918405,
+WMC3,5,20.0,2006-01-01,aerial 1-1-2006.png,vp1,True,650,1.4596738917304457,
 NW9,5,50.0,2006-01-01,aerial 1-1-2006.png,vp1,True,4833,0.4663354260174213,
 NW10,4,50.0,2006-01-01,aerial 1-1-2006.png,vp1,True,2992,0.7908141271362871,
+NW11,5,50.0,2006-01-01,aerial 1-1-2006.png,vp1,True,3194,0.8407713343095635,
 CEH2,4,50.0,2006-01-01,aerial 1-1-2006.png,vp1,True,3701,1.9299777138352923,
 CEH13,4,50.0,2006-01-01,aerial 1-1-2006.png,vp1,True,3505,1.1419798593776254,
 CEH14,4,50.0,2006-01-01,aerial 1-1-2006.png,vp1,True,3060,1.0777059713601969,
@@ -41,8 +46,10 @@ CEH31,5,50.0,2006-01-01,aerial 1-1-2006.png,vp1,True,4431,0.06787062483986596,
 CEH32,4,50.0,2006-01-01,aerial 1-1-2006.png,vp1,True,3658,-0.07561252821817135,
 CEH33,4,50.0,2006-01-01,aerial 1-1-2006.png,vp1,True,4119,-0.06942976069271596,
 CEH34,4,50.0,2006-01-01,aerial 1-1-2006.png,vp1,True,4150,1.6748317340624763,
+WMC3,5,50.0,2006-01-01,aerial 1-1-2006.png,vp1,True,4864,1.4273933504447678,
 NW9,5,30.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 NW10,4,30.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
+NW11,5,30.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH2,4,30.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH13,4,30.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH14,4,30.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
@@ -55,8 +62,10 @@ CEH31,5,30.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling dista
 CEH32,4,30.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH33,4,30.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH34,4,30.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
+WMC3,5,30.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 NW9,5,20.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 NW10,4,20.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
+NW11,5,20.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH2,4,20.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH13,4,20.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH14,4,20.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
@@ -69,8 +78,10 @@ CEH31,5,20.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling dista
 CEH32,4,20.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH33,4,20.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH34,4,20.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
+WMC3,5,20.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 NW9,5,50.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 NW10,4,50.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
+NW11,5,50.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH2,4,50.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH13,4,50.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH14,4,50.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
@@ -83,8 +94,10 @@ CEH31,5,50.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling dista
 CEH32,4,50.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH33,4,50.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH34,4,50.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
+WMC3,5,50.0,2006-01-01,site1-1-2006m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 NW9,5,30.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 NW10,4,30.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
+NW11,5,30.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH2,4,30.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH13,4,30.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH14,4,30.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
@@ -97,8 +110,10 @@ CEH31,5,30.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 
 CEH32,4,30.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH33,4,30.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH34,4,30.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
+WMC3,5,30.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 NW9,5,20.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 NW10,4,20.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
+NW11,5,20.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH2,4,20.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH13,4,20.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH14,4,20.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
@@ -111,8 +126,10 @@ CEH31,5,20.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 
 CEH32,4,20.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH33,4,20.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH34,4,20.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
+WMC3,5,20.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 NW9,5,50.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 NW10,4,50.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
+NW11,5,50.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH2,4,50.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH13,4,50.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH14,4,50.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
@@ -125,8 +142,10 @@ CEH31,5,50.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 
 CEH32,4,50.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH33,4,50.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH34,4,50.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
+WMC3,5,50.0,2006-01-01,seabed1-1-2006.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 NW9,5,30.0,2009-04-20,aerial20-4-2009.png,vp1,True,1566,0.743843222940746,
 NW10,4,30.0,2009-04-20,aerial20-4-2009.png,vp1,True,895,0.9203261278303735,
+NW11,5,30.0,2009-04-20,aerial20-4-2009.png,vp1,True,1168,1.0586167695170152,
 CEH2,4,30.0,2009-04-20,aerial20-4-2009.png,vp1,True,1287,1.4756220140971554,
 CEH13,4,30.0,2009-04-20,aerial20-4-2009.png,vp1,True,1100,1.364611650476026,
 CEH14,4,30.0,2009-04-20,aerial20-4-2009.png,vp1,True,1186,1.1733282167567927,
@@ -139,8 +158,10 @@ CEH31,5,30.0,2009-04-20,aerial20-4-2009.png,vp1,True,1545,0.04008031998596684,
 CEH32,4,30.0,2009-04-20,aerial20-4-2009.png,vp1,True,1193,0.3643281863728402,
 CEH33,4,30.0,2009-04-20,aerial20-4-2009.png,vp1,True,1164,-0.0016269319831628604,
 CEH34,4,30.0,2009-04-20,aerial20-4-2009.png,vp1,True,1652,1.2590207069725905,
+WMC3,5,30.0,2009-04-20,aerial20-4-2009.png,vp1,True,1519,1.2327068151941616,
 NW9,5,20.0,2009-04-20,aerial20-4-2009.png,vp1,True,692,0.8417279012161448,
 NW10,4,20.0,2009-04-20,aerial20-4-2009.png,vp1,True,348,,disc 348 px after marker mask < 400
+NW11,5,20.0,2009-04-20,aerial20-4-2009.png,vp1,True,541,1.0170748331944326,
 CEH2,4,20.0,2009-04-20,aerial20-4-2009.png,vp1,True,589,1.5942817516116787,
 CEH13,4,20.0,2009-04-20,aerial20-4-2009.png,vp1,True,467,1.2773975475418922,
 CEH14,4,20.0,2009-04-20,aerial20-4-2009.png,vp1,True,542,1.069447256799688,
@@ -153,8 +174,10 @@ CEH31,5,20.0,2009-04-20,aerial20-4-2009.png,vp1,True,726,-0.020827241124590026,
 CEH32,4,20.0,2009-04-20,aerial20-4-2009.png,vp1,True,515,0.43078390641440206,
 CEH33,4,20.0,2009-04-20,aerial20-4-2009.png,vp1,True,340,,disc 340 px after marker mask < 400
 CEH34,4,20.0,2009-04-20,aerial20-4-2009.png,vp1,True,747,1.444069233434405,
+WMC3,5,20.0,2009-04-20,aerial20-4-2009.png,vp1,True,650,1.2839991905688761,
 NW9,5,50.0,2009-04-20,aerial20-4-2009.png,vp1,True,4833,0.7089784546352501,
 NW10,4,50.0,2009-04-20,aerial20-4-2009.png,vp1,True,2992,1.1092573598359607,
+NW11,5,50.0,2009-04-20,aerial20-4-2009.png,vp1,True,3194,0.9439168089060157,
 CEH2,4,50.0,2009-04-20,aerial20-4-2009.png,vp1,True,3701,1.388159644296126,
 CEH13,4,50.0,2009-04-20,aerial20-4-2009.png,vp1,True,3505,1.3078015999264319,
 CEH14,4,50.0,2009-04-20,aerial20-4-2009.png,vp1,True,3060,1.2518685935363483,
@@ -167,8 +190,10 @@ CEH31,5,50.0,2009-04-20,aerial20-4-2009.png,vp1,True,4431,0.1699157814039073,
 CEH32,4,50.0,2009-04-20,aerial20-4-2009.png,vp1,True,3658,0.3976500207568126,
 CEH33,4,50.0,2009-04-20,aerial20-4-2009.png,vp1,True,4119,0.08670750023859046,
 CEH34,4,50.0,2009-04-20,aerial20-4-2009.png,vp1,True,4150,1.3332377395671196,
+WMC3,5,50.0,2009-04-20,aerial20-4-2009.png,vp1,True,4864,1.2128203092061405,
 NW9,5,30.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,30.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,30.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,30.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,30.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,30.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
@@ -181,8 +206,10 @@ CEH31,5,30.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance
 CEH32,4,30.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,30.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,30.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,30.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,20.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,20.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,20.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,20.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,20.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,20.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
@@ -195,8 +222,10 @@ CEH31,5,20.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance
 CEH32,4,20.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,20.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,20.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,20.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,50.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,50.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,50.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,50.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,50.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,50.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
@@ -209,8 +238,10 @@ CEH31,5,50.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance
 CEH32,4,50.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,50.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,50.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,50.0,2009-04-20,site 20-4-2009m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,30.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 NW10,4,30.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
+NW11,5,30.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH2,4,30.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH13,4,30.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH14,4,30.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
@@ -223,8 +254,10 @@ CEH31,5,30.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling dist
 CEH32,4,30.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH33,4,30.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH34,4,30.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
+WMC3,5,30.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 NW9,5,20.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 NW10,4,20.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
+NW11,5,20.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH2,4,20.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH13,4,20.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH14,4,20.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
@@ -237,8 +270,10 @@ CEH31,5,20.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling dist
 CEH32,4,20.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH33,4,20.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH34,4,20.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
+WMC3,5,20.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 NW9,5,50.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 NW10,4,50.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
+NW11,5,50.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH2,4,50.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH13,4,50.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH14,4,50.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
@@ -251,8 +286,10 @@ CEH31,5,50.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling dist
 CEH32,4,50.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH33,4,50.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 CEH34,4,50.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
+WMC3,5,50.0,2011-06-19,site27-5-2010m.png,vp2_2006,True,0,,ground sampling distance 2.95 m/px > 2.0
 NW9,5,30.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,30.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,30.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,30.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,30.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,30.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
@@ -265,8 +302,10 @@ CEH31,5,30.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 
 CEH32,4,30.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,30.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,30.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,30.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,20.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,20.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,20.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,20.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,20.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,20.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
@@ -279,8 +318,10 @@ CEH31,5,20.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 
 CEH32,4,20.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,20.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,20.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,20.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,50.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,50.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,50.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,50.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,50.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,50.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
@@ -293,8 +334,10 @@ CEH31,5,50.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 
 CEH32,4,50.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,50.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,50.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,50.0,2011-06-19,site19-6-2011m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,30.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,30.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,30.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,30.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,30.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,30.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
@@ -307,8 +350,10 @@ CEH31,5,30.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 
 CEH32,4,30.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,30.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,30.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,30.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,20.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,20.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,20.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,20.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,20.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,20.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
@@ -321,8 +366,10 @@ CEH31,5,20.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 
 CEH32,4,20.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,20.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,20.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,20.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,50.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,50.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,50.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,50.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,50.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,50.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
@@ -335,8 +382,10 @@ CEH31,5,50.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 
 CEH32,4,50.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,50.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,50.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,50.0,2012-05-26,site26-5-2012m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,30.0,2012-05-26,aerial26-5-2012.png,vp1,True,1566,0.8876901078369203,
 NW10,4,30.0,2012-05-26,aerial26-5-2012.png,vp1,True,895,1.4868375861580891,
+NW11,5,30.0,2012-05-26,aerial26-5-2012.png,vp1,True,1168,1.2873855703205919,
 CEH2,4,30.0,2012-05-26,aerial26-5-2012.png,vp1,True,1287,1.4076320541922351,
 CEH13,4,30.0,2012-05-26,aerial26-5-2012.png,vp1,True,1100,1.3055688726243475,
 CEH14,4,30.0,2012-05-26,aerial26-5-2012.png,vp1,True,1186,1.55346744222848,
@@ -349,8 +398,10 @@ CEH31,5,30.0,2012-05-26,aerial26-5-2012.png,vp1,True,1545,0.15041538154042774,
 CEH32,4,30.0,2012-05-26,aerial26-5-2012.png,vp1,True,1193,0.5115049213996473,
 CEH33,4,30.0,2012-05-26,aerial26-5-2012.png,vp1,True,1164,0.19594073054501637,
 CEH34,4,30.0,2012-05-26,aerial26-5-2012.png,vp1,True,1652,1.4689586767883358,
+WMC3,5,30.0,2012-05-26,aerial26-5-2012.png,vp1,True,1519,0.9026440063000675,
 NW9,5,20.0,2012-05-26,aerial26-5-2012.png,vp1,True,692,0.9585417230727232,
 NW10,4,20.0,2012-05-26,aerial26-5-2012.png,vp1,True,348,,disc 348 px after marker mask < 400
+NW11,5,20.0,2012-05-26,aerial26-5-2012.png,vp1,True,541,1.2177347441047193,
 CEH2,4,20.0,2012-05-26,aerial26-5-2012.png,vp1,True,589,1.5405872394031452,
 CEH13,4,20.0,2012-05-26,aerial26-5-2012.png,vp1,True,467,1.3221090202399615,
 CEH14,4,20.0,2012-05-26,aerial26-5-2012.png,vp1,True,542,1.581506672533787,
@@ -363,8 +414,10 @@ CEH31,5,20.0,2012-05-26,aerial26-5-2012.png,vp1,True,726,0.12891322936491378,
 CEH32,4,20.0,2012-05-26,aerial26-5-2012.png,vp1,True,515,0.4610537145612403,
 CEH33,4,20.0,2012-05-26,aerial26-5-2012.png,vp1,True,340,,disc 340 px after marker mask < 400
 CEH34,4,20.0,2012-05-26,aerial26-5-2012.png,vp1,True,747,1.6985533754268463,
+WMC3,5,20.0,2012-05-26,aerial26-5-2012.png,vp1,True,650,0.9365034558536891,
 NW9,5,50.0,2012-05-26,aerial26-5-2012.png,vp1,True,4833,0.7453952647270604,
 NW10,4,50.0,2012-05-26,aerial26-5-2012.png,vp1,True,2992,1.6277316698931028,
+NW11,5,50.0,2012-05-26,aerial26-5-2012.png,vp1,True,3194,1.1985748574386612,
 CEH2,4,50.0,2012-05-26,aerial26-5-2012.png,vp1,True,3701,1.3034225814491536,
 CEH13,4,50.0,2012-05-26,aerial26-5-2012.png,vp1,True,3505,1.267227981851742,
 CEH14,4,50.0,2012-05-26,aerial26-5-2012.png,vp1,True,3060,1.5613325243720502,
@@ -377,8 +430,10 @@ CEH31,5,50.0,2012-05-26,aerial26-5-2012.png,vp1,True,4431,0.2677521590688145,
 CEH32,4,50.0,2012-05-26,aerial26-5-2012.png,vp1,True,3658,0.6483579549733863,
 CEH33,4,50.0,2012-05-26,aerial26-5-2012.png,vp1,True,4119,0.2757088894870682,
 CEH34,4,50.0,2012-05-26,aerial26-5-2012.png,vp1,True,4150,1.4128808588037887,
+WMC3,5,50.0,2012-05-26,aerial26-5-2012.png,vp1,True,4864,0.9701048304945272,
 NW9,5,30.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,30.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,30.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,30.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,30.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,30.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
@@ -391,8 +446,10 @@ CEH31,5,30.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 
 CEH32,4,30.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,30.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,30.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,30.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,20.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,20.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,20.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,20.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,20.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,20.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
@@ -405,8 +462,10 @@ CEH31,5,20.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 
 CEH32,4,20.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,20.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,20.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,20.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,50.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,50.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,50.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,50.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,50.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,50.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
@@ -419,8 +478,10 @@ CEH31,5,50.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 
 CEH32,4,50.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,50.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,50.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,50.0,2017-03-24,site24-3-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,30.0,2017-03-24,aerial24-3-2017.png,vp1,True,1566,0.8171656413934049,
 NW10,4,30.0,2017-03-24,aerial24-3-2017.png,vp1,True,895,0.9752802283374534,
+NW11,5,30.0,2017-03-24,aerial24-3-2017.png,vp1,True,1168,0.9096444198298281,
 CEH2,4,30.0,2017-03-24,aerial24-3-2017.png,vp1,True,1287,1.2465373055045155,
 CEH13,4,30.0,2017-03-24,aerial24-3-2017.png,vp1,True,1100,1.2730687332478583,
 CEH14,4,30.0,2017-03-24,aerial24-3-2017.png,vp1,True,1186,1.2179385766594995,
@@ -433,8 +494,10 @@ CEH31,5,30.0,2017-03-24,aerial24-3-2017.png,vp1,True,1545,0.5438037532927432,
 CEH32,4,30.0,2017-03-24,aerial24-3-2017.png,vp1,True,1193,0.9187269635374381,
 CEH33,4,30.0,2017-03-24,aerial24-3-2017.png,vp1,True,1164,0.7099200162054042,
 CEH34,4,30.0,2017-03-24,aerial24-3-2017.png,vp1,True,1652,1.7220468144819454,
+WMC3,5,30.0,2017-03-24,aerial24-3-2017.png,vp1,True,1519,1.2485162850027618,
 NW9,5,20.0,2017-03-24,aerial24-3-2017.png,vp1,True,692,0.861277393947192,
 NW10,4,20.0,2017-03-24,aerial24-3-2017.png,vp1,True,348,,disc 348 px after marker mask < 400
+NW11,5,20.0,2017-03-24,aerial24-3-2017.png,vp1,True,541,0.8200154419641213,
 CEH2,4,20.0,2017-03-24,aerial24-3-2017.png,vp1,True,589,1.448459149564474,
 CEH13,4,20.0,2017-03-24,aerial24-3-2017.png,vp1,True,467,1.2692179003365947,
 CEH14,4,20.0,2017-03-24,aerial24-3-2017.png,vp1,True,542,1.182329655303029,
@@ -447,8 +510,10 @@ CEH31,5,20.0,2017-03-24,aerial24-3-2017.png,vp1,True,726,0.5147663413344533,
 CEH32,4,20.0,2017-03-24,aerial24-3-2017.png,vp1,True,515,0.7571649909770105,
 CEH33,4,20.0,2017-03-24,aerial24-3-2017.png,vp1,True,340,,disc 340 px after marker mask < 400
 CEH34,4,20.0,2017-03-24,aerial24-3-2017.png,vp1,True,747,1.894315586616874,
+WMC3,5,20.0,2017-03-24,aerial24-3-2017.png,vp1,True,650,1.3598498896880624,
 NW9,5,50.0,2017-03-24,aerial24-3-2017.png,vp1,True,4833,0.7772492245508198,
 NW10,4,50.0,2017-03-24,aerial24-3-2017.png,vp1,True,2992,1.1032099338422219,
+NW11,5,50.0,2017-03-24,aerial24-3-2017.png,vp1,True,3194,0.8671910368525112,
 CEH2,4,50.0,2017-03-24,aerial24-3-2017.png,vp1,True,3701,1.349085129854521,
 CEH13,4,50.0,2017-03-24,aerial24-3-2017.png,vp1,True,3505,1.2906292957879177,
 CEH14,4,50.0,2017-03-24,aerial24-3-2017.png,vp1,True,3060,1.1875047750896262,
@@ -461,8 +526,10 @@ CEH31,5,50.0,2017-03-24,aerial24-3-2017.png,vp1,True,4431,0.7365992369543803,
 CEH32,4,50.0,2017-03-24,aerial24-3-2017.png,vp1,True,3658,0.9773864607969949,
 CEH33,4,50.0,2017-03-24,aerial24-3-2017.png,vp1,True,4119,0.7261475032968824,
 CEH34,4,50.0,2017-03-24,aerial24-3-2017.png,vp1,True,4150,1.6871718449698334,
+WMC3,5,50.0,2017-03-24,aerial24-3-2017.png,vp1,True,4864,1.0591262649881656,
 NW9,5,30.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 NW10,4,30.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
+NW11,5,30.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH2,4,30.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH13,4,30.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH14,4,30.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
@@ -475,8 +542,10 @@ CEH31,5,30.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (
 CEH32,4,30.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH33,4,30.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH34,4,30.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
+WMC3,5,30.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 NW9,5,20.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 NW10,4,20.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
+NW11,5,20.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH2,4,20.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH13,4,20.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH14,4,20.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
@@ -489,8 +558,10 @@ CEH31,5,20.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (
 CEH32,4,20.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH33,4,20.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH34,4,20.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
+WMC3,5,20.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 NW9,5,50.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 NW10,4,50.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
+NW11,5,50.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH2,4,50.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH13,4,50.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH14,4,50.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
@@ -503,8 +574,10 @@ CEH31,5,50.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (
 CEH32,4,50.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH33,4,50.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH34,4,50.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
+WMC3,5,50.0,2017-04-22,seabed22-4-2017-4.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 NW9,5,30.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
 NW10,4,30.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
+NW11,5,30.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
 CEH2,4,30.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
 CEH13,4,30.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
 CEH14,4,30.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
@@ -517,8 +590,10 @@ CEH31,5,30.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distan
 CEH32,4,30.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
 CEH33,4,30.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
 CEH34,4,30.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
+WMC3,5,30.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
 NW9,5,20.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
 NW10,4,20.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
+NW11,5,20.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
 CEH2,4,20.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
 CEH13,4,20.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
 CEH14,4,20.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
@@ -531,8 +606,10 @@ CEH31,5,20.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distan
 CEH32,4,20.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
 CEH33,4,20.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
 CEH34,4,20.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
+WMC3,5,20.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
 NW9,5,50.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
 NW10,4,50.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
+NW11,5,50.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
 CEH2,4,50.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
 CEH13,4,50.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
 CEH14,4,50.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
@@ -545,8 +622,10 @@ CEH31,5,50.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distan
 CEH32,4,50.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
 CEH33,4,50.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
 CEH34,4,50.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
+WMC3,5,50.0,2017-04-22,seabed22-4-2017-3.png,vp4,True,0,,ground sampling distance 2.04 m/px > 2.0
 NW9,5,30.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 NW10,4,30.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
+NW11,5,30.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH2,4,30.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH13,4,30.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH14,4,30.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
@@ -559,8 +638,10 @@ CEH31,5,30.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (
 CEH32,4,30.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH33,4,30.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH34,4,30.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
+WMC3,5,30.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 NW9,5,20.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 NW10,4,20.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
+NW11,5,20.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH2,4,20.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH13,4,20.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH14,4,20.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
@@ -573,8 +654,10 @@ CEH31,5,20.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (
 CEH32,4,20.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH33,4,20.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH34,4,20.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
+WMC3,5,20.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 NW9,5,50.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 NW10,4,50.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
+NW11,5,50.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH2,4,50.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH13,4,50.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH14,4,50.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
@@ -587,8 +670,10 @@ CEH31,5,50.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (
 CEH32,4,50.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH33,4,50.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 CEH34,4,50.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
+WMC3,5,50.0,2017-04-22,seabed22-4-2017-2.png,vp4,True,0,,frame not registered (or residual over CANOPY_MAX_RESIDUAL_M)
 NW9,5,30.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,998,,reference separation 0.0051 < 0.02
 NW10,4,30.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,1421,,reference separation 0.0051 < 0.02
+NW11,5,30.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,1024,,reference separation 0.0051 < 0.02
 CEH2,4,30.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,816,,reference separation 0.0051 < 0.02
 CEH13,4,30.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,1208,,reference separation 0.0051 < 0.02
 CEH14,4,30.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,1490,,reference separation 0.0051 < 0.02
@@ -601,8 +686,10 @@ CEH31,5,30.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,963,,reference separation
 CEH32,4,30.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,1205,,reference separation 0.0051 < 0.02
 CEH33,4,30.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,783,,reference separation 0.0051 < 0.02
 CEH34,4,30.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,1183,,reference separation 0.0051 < 0.02
+WMC3,5,30.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,1038,,reference separation 0.0051 < 0.02
 NW9,5,20.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,458,,reference separation 0.0051 < 0.02
 NW10,4,20.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,646,,reference separation 0.0051 < 0.02
+NW11,5,20.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,416,,reference separation 0.0051 < 0.02
 CEH2,4,20.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,303,,disc 303 px after marker mask < 400
 CEH13,4,20.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,552,,reference separation 0.0051 < 0.02
 CEH14,4,20.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,684,,reference separation 0.0051 < 0.02
@@ -615,8 +702,10 @@ CEH31,5,20.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,463,,reference separation
 CEH32,4,20.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,556,,reference separation 0.0051 < 0.02
 CEH33,4,20.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,356,,disc 356 px after marker mask < 400
 CEH34,4,20.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,547,,reference separation 0.0051 < 0.02
+WMC3,5,20.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,475,,reference separation 0.0051 < 0.02
 NW9,5,50.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,2700,,reference separation 0.0051 < 0.02
 NW10,4,50.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,3849,,reference separation 0.0051 < 0.02
+NW11,5,50.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,3296,,reference separation 0.0051 < 0.02
 CEH2,4,50.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,2786,,reference separation 0.0051 < 0.02
 CEH13,4,50.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,3260,,reference separation 0.0051 < 0.02
 CEH14,4,50.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,4049,,reference separation 0.0051 < 0.02
@@ -629,8 +718,10 @@ CEH31,5,50.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,2353,,reference separatio
 CEH32,4,50.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,3261,,reference separation 0.0051 < 0.02
 CEH33,4,50.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,2404,,reference separation 0.0051 < 0.02
 CEH34,4,50.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,3197,,reference separation 0.0051 < 0.02
+WMC3,5,50.0,2017-04-22,seabed22-4-2017-1.png,vp4,True,2776,,reference separation 0.0051 < 0.02
 NW9,5,30.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,30.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,30.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,30.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,30.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,30.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
@@ -643,8 +734,10 @@ CEH31,5,30.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 
 CEH32,4,30.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,30.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,30.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,30.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,20.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,20.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,20.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,20.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,20.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,20.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
@@ -657,8 +750,10 @@ CEH31,5,20.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 
 CEH32,4,20.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,20.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,20.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,20.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,50.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,50.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,50.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,50.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,50.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,50.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
@@ -671,8 +766,10 @@ CEH31,5,50.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 
 CEH32,4,50.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,50.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,50.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,50.0,2017-04-22,site22-4-2017m.png,vp2,True,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,30.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,1077,,reference separation -0.0160 < 0.02
 NW10,4,30.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,1585,,reference separation -0.0160 < 0.02
+NW11,5,30.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,1142,,reference separation -0.0160 < 0.02
 CEH2,4,30.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,1300,,reference separation -0.0160 < 0.02
 CEH13,4,30.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,1412,,reference separation -0.0160 < 0.02
 CEH14,4,30.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,1777,,reference separation -0.0160 < 0.02
@@ -685,8 +782,10 @@ CEH31,5,30.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,1008,,reference separatio
 CEH32,4,30.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,1348,,reference separation -0.0160 < 0.02
 CEH33,4,30.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,763,,reference separation -0.0160 < 0.02
 CEH34,4,30.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,1217,,reference separation -0.0160 < 0.02
+WMC3,5,30.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,1059,,reference separation -0.0160 < 0.02
 NW9,5,20.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,495,,reference separation -0.0160 < 0.02
 NW10,4,20.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,729,,reference separation -0.0160 < 0.02
+NW11,5,20.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,508,,reference separation -0.0160 < 0.02
 CEH2,4,20.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,603,,reference separation -0.0160 < 0.02
 CEH13,4,20.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,646,,reference separation -0.0160 < 0.02
 CEH14,4,20.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,810,,reference separation -0.0160 < 0.02
@@ -699,8 +798,10 @@ CEH31,5,20.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,482,,reference separation
 CEH32,4,20.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,610,,reference separation -0.0160 < 0.02
 CEH33,4,20.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,247,,disc 247 px after marker mask < 400
 CEH34,4,20.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,572,,reference separation -0.0160 < 0.02
+WMC3,5,20.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,491,,reference separation -0.0160 < 0.02
 NW9,5,50.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,2903,,reference separation -0.0160 < 0.02
 NW10,4,50.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,4172,,reference separation -0.0160 < 0.02
+NW11,5,50.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,3465,,reference separation -0.0160 < 0.02
 CEH2,4,50.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,3524,,reference separation -0.0160 < 0.02
 CEH13,4,50.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,3823,,reference separation -0.0160 < 0.02
 CEH14,4,50.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,4814,,reference separation -0.0160 < 0.02
@@ -713,8 +814,10 @@ CEH31,5,50.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,2620,,reference separatio
 CEH32,4,50.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,3528,,reference separation -0.0160 < 0.02
 CEH33,4,50.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,2736,,reference separation -0.0160 < 0.02
 CEH34,4,50.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,3074,,reference separation -0.0160 < 0.02
+WMC3,5,50.0,2017-04-22,seabed22-4-2017-o.png,vp6,True,2847,,reference separation -0.0160 < 0.02
 NW9,5,30.0,2017-04-22,aerial22-4-2017.png,vp1,True,1566,0.9512288691796347,
 NW10,4,30.0,2017-04-22,aerial22-4-2017.png,vp1,True,895,1.0683984579010113,
+NW11,5,30.0,2017-04-22,aerial22-4-2017.png,vp1,True,1168,1.0591508478932756,
 CEH2,4,30.0,2017-04-22,aerial22-4-2017.png,vp1,True,1287,1.0937660578558388,
 CEH13,4,30.0,2017-04-22,aerial22-4-2017.png,vp1,True,1100,1.3642682102251276,
 CEH14,4,30.0,2017-04-22,aerial22-4-2017.png,vp1,True,1186,1.5927505923748675,
@@ -727,8 +830,10 @@ CEH31,5,30.0,2017-04-22,aerial22-4-2017.png,vp1,True,1545,0.4675495922825586,
 CEH32,4,30.0,2017-04-22,aerial22-4-2017.png,vp1,True,1193,0.9540528754076539,
 CEH33,4,30.0,2017-04-22,aerial22-4-2017.png,vp1,True,1164,0.6881658971761682,
 CEH34,4,30.0,2017-04-22,aerial22-4-2017.png,vp1,True,1652,1.4338067397872993,
+WMC3,5,30.0,2017-04-22,aerial22-4-2017.png,vp1,True,1519,1.1246626210013737,
 NW9,5,20.0,2017-04-22,aerial22-4-2017.png,vp1,True,692,1.0371920217409965,
 NW10,4,20.0,2017-04-22,aerial22-4-2017.png,vp1,True,348,,disc 348 px after marker mask < 400
+NW11,5,20.0,2017-04-22,aerial22-4-2017.png,vp1,True,541,1.0227006475792588,
 CEH2,4,20.0,2017-04-22,aerial22-4-2017.png,vp1,True,589,1.1766419357108309,
 CEH13,4,20.0,2017-04-22,aerial22-4-2017.png,vp1,True,467,1.3652979251995851,
 CEH14,4,20.0,2017-04-22,aerial22-4-2017.png,vp1,True,542,1.5323524754091618,
@@ -741,8 +846,10 @@ CEH31,5,20.0,2017-04-22,aerial22-4-2017.png,vp1,True,726,0.49731458636339465,
 CEH32,4,20.0,2017-04-22,aerial22-4-2017.png,vp1,True,515,0.790510636815472,
 CEH33,4,20.0,2017-04-22,aerial22-4-2017.png,vp1,True,340,,disc 340 px after marker mask < 400
 CEH34,4,20.0,2017-04-22,aerial22-4-2017.png,vp1,True,747,1.5407921228448076,
+WMC3,5,20.0,2017-04-22,aerial22-4-2017.png,vp1,True,650,1.1545455317656355,
 NW9,5,50.0,2017-04-22,aerial22-4-2017.png,vp1,True,4833,0.8467861522827144,
 NW10,4,50.0,2017-04-22,aerial22-4-2017.png,vp1,True,2992,1.2482750505374212,
+NW11,5,50.0,2017-04-22,aerial22-4-2017.png,vp1,True,3194,1.0141281963742808,
 CEH2,4,50.0,2017-04-22,aerial22-4-2017.png,vp1,True,3701,1.090628403114501,
 CEH13,4,50.0,2017-04-22,aerial22-4-2017.png,vp1,True,3505,1.303248890456195,
 CEH14,4,50.0,2017-04-22,aerial22-4-2017.png,vp1,True,3060,1.4832507650387903,
@@ -755,8 +862,10 @@ CEH31,5,50.0,2017-04-22,aerial22-4-2017.png,vp1,True,4431,0.6371182473552262,
 CEH32,4,50.0,2017-04-22,aerial22-4-2017.png,vp1,True,3658,1.023779810617141,
 CEH33,4,50.0,2017-04-22,aerial22-4-2017.png,vp1,True,4119,0.759127043173658,
 CEH34,4,50.0,2017-04-22,aerial22-4-2017.png,vp1,True,4150,1.3468168278039934,
+WMC3,5,50.0,2017-04-22,aerial22-4-2017.png,vp1,True,4864,1.0518709306841127,
 NW9,5,30.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 NW10,4,30.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
+NW11,5,30.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH2,4,30.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH13,4,30.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH14,4,30.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
@@ -769,8 +878,10 @@ CEH31,5,30.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance
 CEH32,4,30.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH33,4,30.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH34,4,30.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
+WMC3,5,30.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 NW9,5,20.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 NW10,4,20.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
+NW11,5,20.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH2,4,20.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH13,4,20.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH14,4,20.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
@@ -783,8 +894,10 @@ CEH31,5,20.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance
 CEH32,4,20.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH33,4,20.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH34,4,20.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
+WMC3,5,20.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 NW9,5,50.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 NW10,4,50.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
+NW11,5,50.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH2,4,50.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH13,4,50.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH14,4,50.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
@@ -797,8 +910,10 @@ CEH31,5,50.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance
 CEH32,4,50.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH33,4,50.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 CEH34,4,50.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
+WMC3,5,50.0,2017-04-22,seabed22-4-2017.png,vp3,True,0,,ground sampling distance 4.77 m/px > 2.0
 NW9,5,30.0,2018-06-28,aerial28-6-2018.png,vp1,False,1566,0.8969486504804923,
 NW10,4,30.0,2018-06-28,aerial28-6-2018.png,vp1,False,895,1.1081956368080963,
+NW11,5,30.0,2018-06-28,aerial28-6-2018.png,vp1,False,1168,1.2916811926561105,
 CEH2,4,30.0,2018-06-28,aerial28-6-2018.png,vp1,False,1287,1.2951138496352441,
 CEH13,4,30.0,2018-06-28,aerial28-6-2018.png,vp1,False,1100,1.3944432016904653,
 CEH14,4,30.0,2018-06-28,aerial28-6-2018.png,vp1,False,1186,1.254214152324422,
@@ -811,8 +926,10 @@ CEH31,5,30.0,2018-06-28,aerial28-6-2018.png,vp1,False,1545,0.48482518227969335,
 CEH32,4,30.0,2018-06-28,aerial28-6-2018.png,vp1,False,1193,0.5528081397029255,
 CEH33,4,30.0,2018-06-28,aerial28-6-2018.png,vp1,False,1164,0.5521931286237651,
 CEH34,4,30.0,2018-06-28,aerial28-6-2018.png,vp1,False,1652,1.1990148529495759,
+WMC3,5,30.0,2018-06-28,aerial28-6-2018.png,vp1,False,1519,0.03286166049963595,
 NW9,5,20.0,2018-06-28,aerial28-6-2018.png,vp1,False,692,1.0400193807640687,
 NW10,4,20.0,2018-06-28,aerial28-6-2018.png,vp1,False,348,,disc 348 px after marker mask < 400
+NW11,5,20.0,2018-06-28,aerial28-6-2018.png,vp1,False,541,1.075925235499474,
 CEH2,4,20.0,2018-06-28,aerial28-6-2018.png,vp1,False,589,1.4819955421390179,
 CEH13,4,20.0,2018-06-28,aerial28-6-2018.png,vp1,False,467,1.3323600146496666,
 CEH14,4,20.0,2018-06-28,aerial28-6-2018.png,vp1,False,542,1.1412197039024983,
@@ -825,8 +942,10 @@ CEH31,5,20.0,2018-06-28,aerial28-6-2018.png,vp1,False,726,0.4130900713161523,
 CEH32,4,20.0,2018-06-28,aerial28-6-2018.png,vp1,False,515,0.45408948934154175,
 CEH33,4,20.0,2018-06-28,aerial28-6-2018.png,vp1,False,340,,disc 340 px after marker mask < 400
 CEH34,4,20.0,2018-06-28,aerial28-6-2018.png,vp1,False,747,1.2820437036560226,
+WMC3,5,20.0,2018-06-28,aerial28-6-2018.png,vp1,False,650,0.043769011963523355,
 NW9,5,50.0,2018-06-28,aerial28-6-2018.png,vp1,False,4833,0.9260801797605628,
 NW10,4,50.0,2018-06-28,aerial28-6-2018.png,vp1,False,2992,1.3034035772609982,
+NW11,5,50.0,2018-06-28,aerial28-6-2018.png,vp1,False,3194,1.174921807958971,
 CEH2,4,50.0,2018-06-28,aerial28-6-2018.png,vp1,False,3701,1.1992383444342363,
 CEH13,4,50.0,2018-06-28,aerial28-6-2018.png,vp1,False,3505,1.2841523241386466,
 CEH14,4,50.0,2018-06-28,aerial28-6-2018.png,vp1,False,3060,1.3067769920204353,
@@ -839,8 +958,10 @@ CEH31,5,50.0,2018-06-28,aerial28-6-2018.png,vp1,False,4431,0.6299353181857863,
 CEH32,4,50.0,2018-06-28,aerial28-6-2018.png,vp1,False,3658,0.632590326038721,
 CEH33,4,50.0,2018-06-28,aerial28-6-2018.png,vp1,False,4119,0.606129985321984,
 CEH34,4,50.0,2018-06-28,aerial28-6-2018.png,vp1,False,4150,1.265019703989972,
+WMC3,5,50.0,2018-06-28,aerial28-6-2018.png,vp1,False,4864,0.08486995838502108,
 NW9,5,30.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,30.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,30.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,30.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,30.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,30.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -853,8 +974,10 @@ CEH31,5,30.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance
 CEH32,4,30.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,30.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,30.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,30.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,20.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,20.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,20.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,20.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,20.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,20.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -867,8 +990,10 @@ CEH31,5,20.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance
 CEH32,4,20.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,20.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,20.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,20.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,50.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,50.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,50.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,50.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,50.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,50.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -881,8 +1006,10 @@ CEH31,5,50.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance
 CEH32,4,50.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,50.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,50.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,50.0,2018-06-28,site28-6-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,30.0,2018-07-08,aerial8-7-2018.png,vp1,False,1565,1.0070878026392232,
 NW10,4,30.0,2018-07-08,aerial8-7-2018.png,vp1,False,895,1.0685948162949173,
+NW11,5,30.0,2018-07-08,aerial8-7-2018.png,vp1,False,1168,1.1821543395759155,
 CEH2,4,30.0,2018-07-08,aerial8-7-2018.png,vp1,False,1287,1.0988831712096603,
 CEH13,4,30.0,2018-07-08,aerial8-7-2018.png,vp1,False,1100,1.3446749741701358,
 CEH14,4,30.0,2018-07-08,aerial8-7-2018.png,vp1,False,1186,1.2626561162998344,
@@ -895,8 +1022,10 @@ CEH31,5,30.0,2018-07-08,aerial8-7-2018.png,vp1,False,1546,0.5577520801116218,
 CEH32,4,30.0,2018-07-08,aerial8-7-2018.png,vp1,False,1193,0.8491883359306253,
 CEH33,4,30.0,2018-07-08,aerial8-7-2018.png,vp1,False,1164,0.7460788109094991,
 CEH34,4,30.0,2018-07-08,aerial8-7-2018.png,vp1,False,1652,1.27467829931475,
+WMC3,5,30.0,2018-07-08,aerial8-7-2018.png,vp1,False,1519,0.11026609250296109,
 NW9,5,20.0,2018-07-08,aerial8-7-2018.png,vp1,False,692,1.1302088531540553,
 NW10,4,20.0,2018-07-08,aerial8-7-2018.png,vp1,False,348,,disc 348 px after marker mask < 400
+NW11,5,20.0,2018-07-08,aerial8-7-2018.png,vp1,False,541,1.0794110883233978,
 CEH2,4,20.0,2018-07-08,aerial8-7-2018.png,vp1,False,589,1.280074488870612,
 CEH13,4,20.0,2018-07-08,aerial8-7-2018.png,vp1,False,467,1.3494064884289985,
 CEH14,4,20.0,2018-07-08,aerial8-7-2018.png,vp1,False,542,1.1533481640543812,
@@ -909,8 +1038,10 @@ CEH31,5,20.0,2018-07-08,aerial8-7-2018.png,vp1,False,727,0.5900196701823621,
 CEH32,4,20.0,2018-07-08,aerial8-7-2018.png,vp1,False,515,0.6749887420399765,
 CEH33,4,20.0,2018-07-08,aerial8-7-2018.png,vp1,False,340,,disc 340 px after marker mask < 400
 CEH34,4,20.0,2018-07-08,aerial8-7-2018.png,vp1,False,747,1.368725536117034,
+WMC3,5,20.0,2018-07-08,aerial8-7-2018.png,vp1,False,650,0.1607818636027293,
 NW9,5,50.0,2018-07-08,aerial8-7-2018.png,vp1,False,4832,0.931999693036804,
 NW10,4,50.0,2018-07-08,aerial8-7-2018.png,vp1,False,2992,1.33283332839249,
+NW11,5,50.0,2018-07-08,aerial8-7-2018.png,vp1,False,3194,1.1105668861429325,
 CEH2,4,50.0,2018-07-08,aerial8-7-2018.png,vp1,False,3702,1.0843343299150923,
 CEH13,4,50.0,2018-07-08,aerial8-7-2018.png,vp1,False,3511,1.245095235978444,
 CEH14,4,50.0,2018-07-08,aerial8-7-2018.png,vp1,False,3060,1.322945796400748,
@@ -923,8 +1054,10 @@ CEH31,5,50.0,2018-07-08,aerial8-7-2018.png,vp1,False,4432,0.6351390989944106,
 CEH32,4,50.0,2018-07-08,aerial8-7-2018.png,vp1,False,3658,0.8680354069556857,
 CEH33,4,50.0,2018-07-08,aerial8-7-2018.png,vp1,False,4119,0.7979620305106941,
 CEH34,4,50.0,2018-07-08,aerial8-7-2018.png,vp1,False,4150,1.2885516847102678,
+WMC3,5,50.0,2018-07-08,aerial8-7-2018.png,vp1,False,4864,0.13384541342147388,
 NW9,5,30.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,30.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,30.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,30.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,30.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,30.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -937,8 +1070,10 @@ CEH31,5,30.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 
 CEH32,4,30.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,30.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,30.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,30.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,20.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,20.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,20.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,20.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,20.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,20.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -951,8 +1086,10 @@ CEH31,5,20.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 
 CEH32,4,20.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,20.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,20.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,20.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,50.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,50.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,50.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,50.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,50.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,50.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -965,8 +1102,10 @@ CEH31,5,50.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 
 CEH32,4,50.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,50.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,50.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,50.0,2018-07-08,site8-7-2018m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,30.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
 NW10,4,30.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
+NW11,5,30.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
 CEH2,4,30.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
 CEH13,4,30.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
 CEH14,4,30.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
@@ -979,8 +1118,10 @@ CEH31,5,30.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling dista
 CEH32,4,30.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
 CEH33,4,30.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
 CEH34,4,30.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
+WMC3,5,30.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
 NW9,5,20.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
 NW10,4,20.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
+NW11,5,20.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
 CEH2,4,20.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
 CEH13,4,20.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
 CEH14,4,20.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
@@ -993,8 +1134,10 @@ CEH31,5,20.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling dista
 CEH32,4,20.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
 CEH33,4,20.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
 CEH34,4,20.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
+WMC3,5,20.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
 NW9,5,50.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
 NW10,4,50.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
+NW11,5,50.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
 CEH2,4,50.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
 CEH13,4,50.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
 CEH14,4,50.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
@@ -1007,8 +1150,10 @@ CEH31,5,50.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling dista
 CEH32,4,50.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
 CEH33,4,50.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
 CEH34,4,50.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
+WMC3,5,50.0,2019-07-29,seabed29-7-2019-a.png,vp5,False,0,,ground sampling distance 2.96 m/px > 2.0
 NW9,5,30.0,2019-07-29,aerial29-7-2019.png,vp1,False,1565,1.0526859907422081,
 NW10,4,30.0,2019-07-29,aerial29-7-2019.png,vp1,False,895,1.0672716614221682,
+NW11,5,30.0,2019-07-29,aerial29-7-2019.png,vp1,False,1168,1.1536384743293622,
 CEH2,4,30.0,2019-07-29,aerial29-7-2019.png,vp1,False,1287,1.3103726211347235,
 CEH13,4,30.0,2019-07-29,aerial29-7-2019.png,vp1,False,1100,1.2401439773930112,
 CEH14,4,30.0,2019-07-29,aerial29-7-2019.png,vp1,False,1186,1.2184821371104377,
@@ -1021,8 +1166,10 @@ CEH31,5,30.0,2019-07-29,aerial29-7-2019.png,vp1,False,1546,0.5970513065665988,
 CEH32,4,30.0,2019-07-29,aerial29-7-2019.png,vp1,False,1193,0.7219584050270631,
 CEH33,4,30.0,2019-07-29,aerial29-7-2019.png,vp1,False,1164,0.6824762086788617,
 CEH34,4,30.0,2019-07-29,aerial29-7-2019.png,vp1,False,1652,1.4304356605328714,
+WMC3,5,30.0,2019-07-29,aerial29-7-2019.png,vp1,False,1519,0.002816994376603899,
 NW9,5,20.0,2019-07-29,aerial29-7-2019.png,vp1,False,692,1.171805205189372,
 NW10,4,20.0,2019-07-29,aerial29-7-2019.png,vp1,False,348,,disc 348 px after marker mask < 400
+NW11,5,20.0,2019-07-29,aerial29-7-2019.png,vp1,False,541,1.0818898446814758,
 CEH2,4,20.0,2019-07-29,aerial29-7-2019.png,vp1,False,589,1.440441113864299,
 CEH13,4,20.0,2019-07-29,aerial29-7-2019.png,vp1,False,467,1.2351663497438425,
 CEH14,4,20.0,2019-07-29,aerial29-7-2019.png,vp1,False,542,1.1727671095638739,
@@ -1035,8 +1182,10 @@ CEH31,5,20.0,2019-07-29,aerial29-7-2019.png,vp1,False,727,0.5669447483420261,
 CEH32,4,20.0,2019-07-29,aerial29-7-2019.png,vp1,False,515,0.550463139986287,
 CEH33,4,20.0,2019-07-29,aerial29-7-2019.png,vp1,False,340,,disc 340 px after marker mask < 400
 CEH34,4,20.0,2019-07-29,aerial29-7-2019.png,vp1,False,747,1.5932779684346905,
+WMC3,5,20.0,2019-07-29,aerial29-7-2019.png,vp1,False,650,0.03063980641752843,
 NW9,5,50.0,2019-07-29,aerial29-7-2019.png,vp1,False,4832,1.0053518027068857,
 NW10,4,50.0,2019-07-29,aerial29-7-2019.png,vp1,False,2992,1.2934591121216703,
+NW11,5,50.0,2019-07-29,aerial29-7-2019.png,vp1,False,3194,1.07241798594112,
 CEH2,4,50.0,2019-07-29,aerial29-7-2019.png,vp1,False,3702,1.221482736436193,
 CEH13,4,50.0,2019-07-29,aerial29-7-2019.png,vp1,False,3511,1.2319109921066405,
 CEH14,4,50.0,2019-07-29,aerial29-7-2019.png,vp1,False,3060,1.280859188555422,
@@ -1049,8 +1198,10 @@ CEH31,5,50.0,2019-07-29,aerial29-7-2019.png,vp1,False,4432,0.6531348224600914,
 CEH32,4,50.0,2019-07-29,aerial29-7-2019.png,vp1,False,3658,0.7762083741751074,
 CEH33,4,50.0,2019-07-29,aerial29-7-2019.png,vp1,False,4119,0.7946143712019242,
 CEH34,4,50.0,2019-07-29,aerial29-7-2019.png,vp1,False,4150,1.397961570250513,
+WMC3,5,50.0,2019-07-29,aerial29-7-2019.png,vp1,False,4864,0.05006852081364961,
 NW9,5,30.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
 NW10,4,30.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
+NW11,5,30.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
 CEH2,4,30.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
 CEH13,4,30.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
 CEH14,4,30.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
@@ -1063,8 +1214,10 @@ CEH31,5,30.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling dista
 CEH32,4,30.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
 CEH33,4,30.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
 CEH34,4,30.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
+WMC3,5,30.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
 NW9,5,20.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
 NW10,4,20.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
+NW11,5,20.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
 CEH2,4,20.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
 CEH13,4,20.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
 CEH14,4,20.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
@@ -1077,8 +1230,10 @@ CEH31,5,20.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling dista
 CEH32,4,20.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
 CEH33,4,20.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
 CEH34,4,20.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
+WMC3,5,20.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
 NW9,5,50.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
 NW10,4,50.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
+NW11,5,50.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
 CEH2,4,50.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
 CEH13,4,50.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
 CEH14,4,50.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
@@ -1091,8 +1246,10 @@ CEH31,5,50.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling dista
 CEH32,4,50.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
 CEH33,4,50.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
 CEH34,4,50.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
+WMC3,5,50.0,2019-07-29,seabed29-7-2019-b.png,vp5,False,0,,ground sampling distance 2.63 m/px > 2.0
 NW9,5,30.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,30.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,30.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,30.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,30.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,30.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -1105,8 +1262,10 @@ CEH31,5,30.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance
 CEH32,4,30.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,30.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,30.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,30.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,20.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,20.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,20.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,20.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,20.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,20.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -1119,8 +1278,10 @@ CEH31,5,20.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance
 CEH32,4,20.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,20.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,20.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,20.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,50.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,50.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,50.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,50.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,50.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,50.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -1133,8 +1294,10 @@ CEH31,5,50.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance
 CEH32,4,50.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,50.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,50.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,50.0,2019-07-29,site29-7-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,30.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,30.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,30.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,30.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,30.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,30.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -1147,8 +1310,10 @@ CEH31,5,30.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance
 CEH32,4,30.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,30.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,30.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,30.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,20.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,20.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,20.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,20.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,20.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,20.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -1161,8 +1326,10 @@ CEH31,5,20.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance
 CEH32,4,20.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,20.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,20.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,20.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,50.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,50.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,50.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,50.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,50.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,50.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -1175,8 +1342,10 @@ CEH31,5,50.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance
 CEH32,4,50.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,50.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,50.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,50.0,2019-09-11,site11-9-2019m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,30.0,2019-09-11,aerial11-9-2019.png,vp1,False,1565,1.030373540172839,
 NW10,4,30.0,2019-09-11,aerial11-9-2019.png,vp1,False,895,1.1164087188085914,
+NW11,5,30.0,2019-09-11,aerial11-9-2019.png,vp1,False,1168,1.0009380379933683,
 CEH2,4,30.0,2019-09-11,aerial11-9-2019.png,vp1,False,1287,1.1492476402964038,
 CEH13,4,30.0,2019-09-11,aerial11-9-2019.png,vp1,False,1100,1.3484447123266425,
 CEH14,4,30.0,2019-09-11,aerial11-9-2019.png,vp1,False,1186,1.2172448457198508,
@@ -1189,8 +1358,10 @@ CEH31,5,30.0,2019-09-11,aerial11-9-2019.png,vp1,False,1546,0.6616258642794752,
 CEH32,4,30.0,2019-09-11,aerial11-9-2019.png,vp1,False,1193,0.6792266237335174,
 CEH33,4,30.0,2019-09-11,aerial11-9-2019.png,vp1,False,1164,0.7851984646183497,
 CEH34,4,30.0,2019-09-11,aerial11-9-2019.png,vp1,False,1652,1.422342886681321,
+WMC3,5,30.0,2019-09-11,aerial11-9-2019.png,vp1,False,1519,0.07444807260812189,
 NW9,5,20.0,2019-09-11,aerial11-9-2019.png,vp1,False,692,1.1139845914549356,
 NW10,4,20.0,2019-09-11,aerial11-9-2019.png,vp1,False,348,,disc 348 px after marker mask < 400
+NW11,5,20.0,2019-09-11,aerial11-9-2019.png,vp1,False,541,0.9414831521948407,
 CEH2,4,20.0,2019-09-11,aerial11-9-2019.png,vp1,False,589,1.3254577742668605,
 CEH13,4,20.0,2019-09-11,aerial11-9-2019.png,vp1,False,467,1.1521749441511913,
 CEH14,4,20.0,2019-09-11,aerial11-9-2019.png,vp1,False,542,1.1802728221927592,
@@ -1203,8 +1374,10 @@ CEH31,5,20.0,2019-09-11,aerial11-9-2019.png,vp1,False,727,0.5876358636842961,
 CEH32,4,20.0,2019-09-11,aerial11-9-2019.png,vp1,False,515,0.6359294340601289,
 CEH33,4,20.0,2019-09-11,aerial11-9-2019.png,vp1,False,340,,disc 340 px after marker mask < 400
 CEH34,4,20.0,2019-09-11,aerial11-9-2019.png,vp1,False,747,1.545867666617331,
+WMC3,5,20.0,2019-09-11,aerial11-9-2019.png,vp1,False,650,0.06574110601788415,
 NW9,5,50.0,2019-09-11,aerial11-9-2019.png,vp1,False,4832,0.981060854104292,
 NW10,4,50.0,2019-09-11,aerial11-9-2019.png,vp1,False,2992,1.237157238686233,
+NW11,5,50.0,2019-09-11,aerial11-9-2019.png,vp1,False,3194,0.9342216482005501,
 CEH2,4,50.0,2019-09-11,aerial11-9-2019.png,vp1,False,3702,1.155484907249048,
 CEH13,4,50.0,2019-09-11,aerial11-9-2019.png,vp1,False,3511,1.286531783866601,
 CEH14,4,50.0,2019-09-11,aerial11-9-2019.png,vp1,False,3060,1.2225235329800679,
@@ -1217,8 +1390,10 @@ CEH31,5,50.0,2019-09-11,aerial11-9-2019.png,vp1,False,4432,0.7252448024659924,
 CEH32,4,50.0,2019-09-11,aerial11-9-2019.png,vp1,False,3658,0.7750509583039351,
 CEH33,4,50.0,2019-09-11,aerial11-9-2019.png,vp1,False,4119,0.837102942152646,
 CEH34,4,50.0,2019-09-11,aerial11-9-2019.png,vp1,False,4150,1.3922036211806088,
+WMC3,5,50.0,2019-09-11,aerial11-9-2019.png,vp1,False,4864,0.07796731477769482,
 NW9,5,30.0,2020-03-31,aerial31-3-2020.png,vp1,False,1566,1.0075635422971565,
 NW10,4,30.0,2020-03-31,aerial31-3-2020.png,vp1,False,895,1.0953508506745828,
+NW11,5,30.0,2020-03-31,aerial31-3-2020.png,vp1,False,1168,1.276961901520875,
 CEH2,4,30.0,2020-03-31,aerial31-3-2020.png,vp1,False,1287,1.0261769378629544,
 CEH13,4,30.0,2020-03-31,aerial31-3-2020.png,vp1,False,1100,1.024096131306724,
 CEH14,4,30.0,2020-03-31,aerial31-3-2020.png,vp1,False,1186,1.5056592891218867,
@@ -1231,8 +1406,10 @@ CEH31,5,30.0,2020-03-31,aerial31-3-2020.png,vp1,False,1545,0.8432999629495702,
 CEH32,4,30.0,2020-03-31,aerial31-3-2020.png,vp1,False,1193,0.7036164625766337,
 CEH33,4,30.0,2020-03-31,aerial31-3-2020.png,vp1,False,1164,0.9801440021848212,
 CEH34,4,30.0,2020-03-31,aerial31-3-2020.png,vp1,False,1652,1.1142394202126602,
+WMC3,5,30.0,2020-03-31,aerial31-3-2020.png,vp1,False,1519,-0.11425452009082365,
 NW9,5,20.0,2020-03-31,aerial31-3-2020.png,vp1,False,692,1.0940237701887705,
 NW10,4,20.0,2020-03-31,aerial31-3-2020.png,vp1,False,348,,disc 348 px after marker mask < 400
+NW11,5,20.0,2020-03-31,aerial31-3-2020.png,vp1,False,541,1.117701694723728,
 CEH2,4,20.0,2020-03-31,aerial31-3-2020.png,vp1,False,589,1.100596100787353,
 CEH13,4,20.0,2020-03-31,aerial31-3-2020.png,vp1,False,467,1.0324594396870321,
 CEH14,4,20.0,2020-03-31,aerial31-3-2020.png,vp1,False,542,1.5631843141646826,
@@ -1245,8 +1422,10 @@ CEH31,5,20.0,2020-03-31,aerial31-3-2020.png,vp1,False,726,0.7880231757052203,
 CEH32,4,20.0,2020-03-31,aerial31-3-2020.png,vp1,False,515,0.6182024464437437,
 CEH33,4,20.0,2020-03-31,aerial31-3-2020.png,vp1,False,340,,disc 340 px after marker mask < 400
 CEH34,4,20.0,2020-03-31,aerial31-3-2020.png,vp1,False,747,1.164100683723724,
+WMC3,5,20.0,2020-03-31,aerial31-3-2020.png,vp1,False,650,-0.09254832418019387,
 NW9,5,50.0,2020-03-31,aerial31-3-2020.png,vp1,False,4833,0.9804909898869828,
 NW10,4,50.0,2020-03-31,aerial31-3-2020.png,vp1,False,2992,1.366171544653302,
+NW11,5,50.0,2020-03-31,aerial31-3-2020.png,vp1,False,3194,1.139170863323911,
 CEH2,4,50.0,2020-03-31,aerial31-3-2020.png,vp1,False,3701,1.013013673573708,
 CEH13,4,50.0,2020-03-31,aerial31-3-2020.png,vp1,False,3505,1.0527969796312844,
 CEH14,4,50.0,2020-03-31,aerial31-3-2020.png,vp1,False,3060,1.3896251419675876,
@@ -1259,8 +1438,10 @@ CEH31,5,50.0,2020-03-31,aerial31-3-2020.png,vp1,False,4431,0.9148929113541122,
 CEH32,4,50.0,2020-03-31,aerial31-3-2020.png,vp1,False,3658,0.722961743464629,
 CEH33,4,50.0,2020-03-31,aerial31-3-2020.png,vp1,False,4119,1.0091551362491984,
 CEH34,4,50.0,2020-03-31,aerial31-3-2020.png,vp1,False,4150,1.1296274792338976,
+WMC3,5,50.0,2020-03-31,aerial31-3-2020.png,vp1,False,4864,0.1382935781063717,
 NW9,5,30.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,30.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,30.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,30.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,30.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,30.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -1273,8 +1454,10 @@ CEH31,5,30.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance
 CEH32,4,30.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,30.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,30.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,30.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,20.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,20.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,20.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,20.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,20.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,20.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -1287,8 +1470,10 @@ CEH31,5,20.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance
 CEH32,4,20.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,20.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,20.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,20.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,50.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,50.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,50.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,50.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,50.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,50.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -1301,8 +1486,10 @@ CEH31,5,50.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance
 CEH32,4,50.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,50.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,50.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,50.0,2020-03-31,site31-3-2020m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,30.0,2020-04-24,aerial24-4-2020.png,vp1,False,1566,1.1199976417986661,
 NW10,4,30.0,2020-04-24,aerial24-4-2020.png,vp1,False,895,1.156975514866106,
+NW11,5,30.0,2020-04-24,aerial24-4-2020.png,vp1,False,1168,1.1722579047082902,
 CEH2,4,30.0,2020-04-24,aerial24-4-2020.png,vp1,False,1287,0.9947602360572383,
 CEH13,4,30.0,2020-04-24,aerial24-4-2020.png,vp1,False,1100,0.8657788556234979,
 CEH14,4,30.0,2020-04-24,aerial24-4-2020.png,vp1,False,1186,1.4057326108913697,
@@ -1315,8 +1502,10 @@ CEH31,5,30.0,2020-04-24,aerial24-4-2020.png,vp1,False,1545,0.7903701284573691,
 CEH32,4,30.0,2020-04-24,aerial24-4-2020.png,vp1,False,1193,0.5808575008917677,
 CEH33,4,30.0,2020-04-24,aerial24-4-2020.png,vp1,False,1164,0.8436056741427955,
 CEH34,4,30.0,2020-04-24,aerial24-4-2020.png,vp1,False,1652,1.276119047293634,
+WMC3,5,30.0,2020-04-24,aerial24-4-2020.png,vp1,False,1519,0.14370730869009515,
 NW9,5,20.0,2020-04-24,aerial24-4-2020.png,vp1,False,692,1.1656893301719475,
 NW10,4,20.0,2020-04-24,aerial24-4-2020.png,vp1,False,348,,disc 348 px after marker mask < 400
+NW11,5,20.0,2020-04-24,aerial24-4-2020.png,vp1,False,541,1.164206062144817,
 CEH2,4,20.0,2020-04-24,aerial24-4-2020.png,vp1,False,589,1.122366725433212,
 CEH13,4,20.0,2020-04-24,aerial24-4-2020.png,vp1,False,467,0.7950105810488,
 CEH14,4,20.0,2020-04-24,aerial24-4-2020.png,vp1,False,542,1.3185773917151669,
@@ -1329,8 +1518,10 @@ CEH31,5,20.0,2020-04-24,aerial24-4-2020.png,vp1,False,726,0.7878874995104396,
 CEH32,4,20.0,2020-04-24,aerial24-4-2020.png,vp1,False,515,0.5425651404255475,
 CEH33,4,20.0,2020-04-24,aerial24-4-2020.png,vp1,False,340,,disc 340 px after marker mask < 400
 CEH34,4,20.0,2020-04-24,aerial24-4-2020.png,vp1,False,747,1.3488868942896715,
+WMC3,5,20.0,2020-04-24,aerial24-4-2020.png,vp1,False,650,0.20489452506155018,
 NW9,5,50.0,2020-04-24,aerial24-4-2020.png,vp1,False,4833,1.0845525332761972,
 NW10,4,50.0,2020-04-24,aerial24-4-2020.png,vp1,False,2992,1.3122612197360553,
+NW11,5,50.0,2020-04-24,aerial24-4-2020.png,vp1,False,3194,1.0352636490432898,
 CEH2,4,50.0,2020-04-24,aerial24-4-2020.png,vp1,False,3701,1.00117351961982,
 CEH13,4,50.0,2020-04-24,aerial24-4-2020.png,vp1,False,3505,0.9207650328010355,
 CEH14,4,50.0,2020-04-24,aerial24-4-2020.png,vp1,False,3060,1.3312456541641806,
@@ -1343,8 +1534,10 @@ CEH31,5,50.0,2020-04-24,aerial24-4-2020.png,vp1,False,4431,0.8381589490793784,
 CEH32,4,50.0,2020-04-24,aerial24-4-2020.png,vp1,False,3658,0.49577816135908315,
 CEH33,4,50.0,2020-04-24,aerial24-4-2020.png,vp1,False,4119,0.9289193601997405,
 CEH34,4,50.0,2020-04-24,aerial24-4-2020.png,vp1,False,4150,1.2399588128283277,
+WMC3,5,50.0,2020-04-24,aerial24-4-2020.png,vp1,False,4864,0.14701020188447864,
 NW9,5,30.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,30.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,30.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,30.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,30.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,30.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -1357,8 +1550,10 @@ CEH31,5,30.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance
 CEH32,4,30.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,30.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,30.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,30.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,20.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,20.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,20.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,20.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,20.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,20.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -1371,8 +1566,10 @@ CEH31,5,20.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance
 CEH32,4,20.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,20.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,20.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,20.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,50.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,50.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,50.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,50.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,50.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,50.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -1385,8 +1582,10 @@ CEH31,5,50.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance
 CEH32,4,50.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,50.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,50.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,50.0,2021-03-24,site24-3-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,30.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,30.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,30.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,30.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,30.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,30.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -1399,8 +1598,10 @@ CEH31,5,30.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 
 CEH32,4,30.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,30.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,30.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,30.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,20.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,20.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,20.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,20.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,20.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,20.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -1413,8 +1614,10 @@ CEH31,5,20.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 
 CEH32,4,20.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,20.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,20.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,20.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,50.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,50.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,50.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,50.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,50.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,50.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -1427,8 +1630,10 @@ CEH31,5,50.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 
 CEH32,4,50.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,50.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,50.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,50.0,2021-04-04,site4-4-2021m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,30.0,2026-03-31,aerial31-3-2026.png,vp1,False,1291,1.3748797888438977,
 NW10,4,30.0,2026-03-31,aerial31-3-2026.png,vp1,False,771,0.6034040221051116,
+NW11,5,30.0,2026-03-31,aerial31-3-2026.png,vp1,False,964,1.0340560479403622,
 CEH2,4,30.0,2026-03-31,aerial31-3-2026.png,vp1,False,1049,0.7819668871222631,
 CEH13,4,30.0,2026-03-31,aerial31-3-2026.png,vp1,False,941,1.1680130154973345,
 CEH14,4,30.0,2026-03-31,aerial31-3-2026.png,vp1,False,1007,0.8227993556154749,
@@ -1441,8 +1646,10 @@ CEH31,5,30.0,2026-03-31,aerial31-3-2026.png,vp1,False,1193,1.3612129451905517,
 CEH32,4,30.0,2026-03-31,aerial31-3-2026.png,vp1,False,994,0.9910000535150902,
 CEH33,4,30.0,2026-03-31,aerial31-3-2026.png,vp1,False,914,1.274035144343681,
 CEH34,4,30.0,2026-03-31,aerial31-3-2026.png,vp1,False,1375,1.4566158846666897,
+WMC3,5,30.0,2026-03-31,aerial31-3-2026.png,vp1,False,1229,-0.046402842829955285,
 NW9,5,20.0,2026-03-31,aerial31-3-2026.png,vp1,False,574,1.2874446386521123,
 NW10,4,20.0,2026-03-31,aerial31-3-2026.png,vp1,False,314,,disc 314 px after marker mask < 400
+NW11,5,20.0,2026-03-31,aerial31-3-2026.png,vp1,False,431,0.9723188312183979,
 CEH2,4,20.0,2026-03-31,aerial31-3-2026.png,vp1,False,472,0.6998591049624029,
 CEH13,4,20.0,2026-03-31,aerial31-3-2026.png,vp1,False,410,1.1688615825083213,
 CEH14,4,20.0,2026-03-31,aerial31-3-2026.png,vp1,False,468,0.9128058075626954,
@@ -1455,8 +1662,10 @@ CEH31,5,20.0,2026-03-31,aerial31-3-2026.png,vp1,False,558,1.256428359060866,
 CEH32,4,20.0,2026-03-31,aerial31-3-2026.png,vp1,False,433,0.9084378691610854,
 CEH33,4,20.0,2026-03-31,aerial31-3-2026.png,vp1,False,308,,disc 308 px after marker mask < 400
 CEH34,4,20.0,2026-03-31,aerial31-3-2026.png,vp1,False,633,1.528804131132128,
+WMC3,5,20.0,2026-03-31,aerial31-3-2026.png,vp1,False,522,-0.0378437588478883,
 NW9,5,50.0,2026-03-31,aerial31-3-2026.png,vp1,False,3854,1.3546963199739432,
 NW10,4,50.0,2026-03-31,aerial31-3-2026.png,vp1,False,2476,0.8969822655104712,
+NW11,5,50.0,2026-03-31,aerial31-3-2026.png,vp1,False,2651,0.9046759216787887,
 CEH2,4,50.0,2026-03-31,aerial31-3-2026.png,vp1,False,3015,0.9367668898010726,
 CEH13,4,50.0,2026-03-31,aerial31-3-2026.png,vp1,False,2869,1.1691439748928971,
 CEH14,4,50.0,2026-03-31,aerial31-3-2026.png,vp1,False,2641,0.6787894590060348,
@@ -1469,8 +1678,10 @@ CEH31,5,50.0,2026-03-31,aerial31-3-2026.png,vp1,False,3475,1.4033623028979312,
 CEH32,4,50.0,2026-03-31,aerial31-3-2026.png,vp1,False,2964,1.0368268220008665,
 CEH33,4,50.0,2026-03-31,aerial31-3-2026.png,vp1,False,3319,1.364363276143128,
 CEH34,4,50.0,2026-03-31,aerial31-3-2026.png,vp1,False,3440,1.408136167195952,
+WMC3,5,50.0,2026-03-31,aerial31-3-2026.png,vp1,False,3885,-0.017098685319680083,
 NW9,5,30.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,30.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,30.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,30.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,30.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,30.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -1483,8 +1694,10 @@ CEH31,5,30.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance
 CEH32,4,30.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,30.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,30.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,30.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,20.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,20.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,20.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,20.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,20.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,20.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -1497,8 +1710,10 @@ CEH31,5,20.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance
 CEH32,4,20.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,20.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,20.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,20.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW9,5,50.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 NW10,4,50.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+NW11,5,50.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH2,4,50.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH13,4,50.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH14,4,50.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
@@ -1511,3 +1726,4 @@ CEH31,5,50.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance
 CEH32,4,50.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH33,4,50.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
 CEH34,4,50.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0
+WMC3,5,50.0,2026-03-31,site31-3-2026m.png,vp2,False,0,,ground sampling distance 2.88 m/px > 2.0

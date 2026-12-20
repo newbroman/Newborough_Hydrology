@@ -24,11 +24,11 @@ WHAT IS AND IS NOT HERE
     2026d  the technical report — Hydrogeological Dynamics, Behavioural Clustering and Management Intervention …
            (the Methods Supplement and the Supplementary Material carry the report's year on their title lines)
     2026e  the interactive modelling suite / scenario viewer (project page)
-    2026f  Paper C  — Coastal retreat draws down a dune aquifer …
+    2026f  Paper C  — A wet period drained and a canopy closed: what lowered a coastal dune water table in 2009–10
     2026g  Paper U  — Mapping a sand-dune aquifer with hydrographs … (split from Paper 1, D-380)
 """
 
-__version__ = "1.1.0"  # 2026-12-19 (D-380, changelog 2026-12-19i): PUB_YEAR_PAPERU added for Paper U (2026g).
+__version__ = "1.1.1"  # 2026-12-20 (Martin: "fix the publication.py title too"): the lettering note gives Paper C (2026f) its current title; docstring only, no year moves. Was "1.1.0"  # 2026-12-19 (D-380, changelog 2026-12-19i): PUB_YEAR_PAPERU added for Paper U (2026g).
 # 1.0.0  # Hollingham (2026) — 2026-11-24. New (D-341 draft; Martin: "draft the decision and do the 68").
 
 PUB_YEAR_PAPER1 = 2026

@@ -1356,6 +1356,8 @@ OpenDune_balanced_less_coastal_C3_Western_Residual_dp1,outputs/25_coastal_gradie
 OpenDune_balanced_less_coastal_C3_Western_Residual_dp1_plus,outputs/25_coastal_gradient/25_report_numbers.csv,"OpenDune_balanced_less_coastal · C3o (Western Dune, open)",1,,1,1,−,,"born a field in report9 (J-48, D-354 wording)",,
 OpenDune_balanced_less_coastal_mean_dp1,outputs/25_coastal_gradient/25_report_numbers.csv,OpenDune_balanced_less_coastal_mean,1,,1,,−,,bound by r9_bulk.csv (docs/report/source/text/report9.md),,
 OpenDune_balanced_less_coastal_spread_dp1,outputs/25_coastal_gradient/25_report_numbers.csv,OpenDune_balanced_less_coastal_spread,1,,1,,−,,bound by r9_emits.csv (docs/report/source/text/report9.md),,
+PASTAS_IDENT_EFOLD_WINDOW_FRAC_dp1,src/utils/config.py,PASTAS_IDENT_EFOLD_WINDOW_FRAC,1,,1,,−,,bound by bind_v113.csv (docs/papers/paper_M/text/PaperM.md),,
+PASTAS_IDENT_MAX_REL_SE_dp1,src/utils/config.py,PASTAS_IDENT_MAX_REL_SE,1,,1,,−,,bound by bind_v113.csv (docs/papers/paper_M/text/PaperM.md),,
 PEARSON_DELTA_SENS_0_dp2,src/utils/config.py,PEARSON_DELTA_SENS[0],1,,2,,−,,bound by report8_apply_bind.csv (docs/report/source/text/report8.md),,
 PEARSON_DELTA_SENS_1_dp2,src/utils/config.py,PEARSON_DELTA_SENS[1],1,,2,,−,,bound by report8_apply_bind.csv (docs/report/source/text/report8.md),,
 PEARSON_DELTA_THRESH_dp2,src/utils/config.py,PEARSON_DELTA_THRESH,1,,2,,−,,bound by PAPER1_SI_methods_apply_bind.csv (docs/papers/paper_1/text/PAPER1_SI_methods.md),,

@@ -18,7 +18,9 @@
 # mirrors regenerated before it would be stale the moment it ran.
 #
 # ============================================================================
-# VERSION 1.51.0 - 2026-12-08   T-161 (Martin 2026-12-08: "1. Build it in that order"): the document net section
+# VERSION 1.52.0 - 2026-12-20   the mirrors section gates `refresh_mirrors.py --selftest` (1.14.0: --check takes the
+#                               content stamp as the authority, so a fresh pull's mtimes no longer read STALE).
+# 1.51.0 - 2026-12-08   T-161 (Martin 2026-12-08: "1. Build it in that order"): the document net section
 #                               gates `round_reconcile.py --selftest`, the monthly round check's synthetic 03 Nov case
 #                               (R22: a check joins check_all the day it is written).
 # 1.50.0 - 2026-12-08   T-16 Step 0 (Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the document
@@ -509,6 +511,7 @@ fi
 
 echo
 section "── mirrors ──────────────────────────────────────────────────────────"
+selftest_gate tools/refresh_mirrors.py --selftest
 if [ "$FIX" = "1" ]; then
     python3 tools/refresh_mirrors.py || rc=1
 else
@@ -519,6 +522,8 @@ else
 fi
 # --check compares CONTENT against the ODT on this disk (refresh_mirrors 1.3.0, 2026-09-08; this comment said
 # "modification times" until check_all 1.49.0). It is instant.
+# Since refresh_mirrors 1.14.0 the stamp is the AUTHORITY: a matching stamp is current whatever the mtimes (a pull or
+# checkout resets them); mtime decides only for an unstamped (legacy) mirror.
 # It cannot tell you whether a mirror is what its source PRODUCES. When that is
 # the question — a mirror that keeps coming back changed, a suspicion that two
 # pandocs disagree — `--verify` regenerates every mirror and compares bytes. It

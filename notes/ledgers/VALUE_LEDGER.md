@@ -1353,7 +1353,6 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | ewi_msl5_slope_b |  |  | `26_report_numbers.csv` | 0.961027 | volatile | Newborough_Methods_Supplement, report9 | ok |
 | fe1 / 2025 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.354667 | volatile | Supplementary_Material | ok |
 | fe1 · amplification |  |  | `33_envelope_per_well.csv` | 1.53608 | volatile | report9 | ok |
-| fe1_r_C4 |  |  | `06_report_numbers.csv` | 0.989453 | volatile | Paper1 | ok |
 | fe2 / 2025 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -1.26867 | volatile | Supplementary_Material | ok |
 | fe2 · amplification |  |  | `33_envelope_per_well.csv` | 1.21158 | volatile | report9 | ok |
 | fe2 · dry_m |  |  | `33_envelope_per_well.csv` | -1.76667 | volatile | report9 | ok |
@@ -1835,7 +1834,6 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | well / C1 (Lake Edge) / ceh5 · t_half_B_months |  |  | `03_16_model_b_persistence.csv` | 2.57754 | volatile | report9 | ok |
 | well / C1 (Lake Edge) / ceh6 · t_efold_B_months | λ | drawdown e-folding reach √(Kb/(S_y·β₃)) (def. report9 §4.9.3) | `03_16_model_b_persistence.csv` | 2.41237 | volatile | site_geography | ok |
 | well / C2 (Dune) / D7 · alpha_B |  |  | `03_16_model_b_persistence.csv` | 0.298639 | volatile | Supplementary_Material | ok |
-| well_canopy_partial_r_beta2_elev_given_canopy | β₂ | atmospheric-draw coefficient (SSM) (def. config.py / model_utils.fit_ssm) | `41_report_numbers.csv` | 0.91397 | volatile | Paper1 | ok |
 | well_median_max_R2_datum_network |  |  | `03_report_numbers.csv` | 1.75 | volatile | report9 | ok |
 | well_record / 3 · p_value | p | significance probability | `00_06_pet_monthly_trends.csv` | 0.191712 | volatile | report9 | ok |
 | well_spacing_median_m |  |  | `01b_report_numbers.csv` | 122.557 | volatile | report9 | ok |
@@ -1905,5 +1903,5 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 
 *Was build_number_ledger.py's gate (T-82, 2026-12-08). Every committed `*report_numbers*.csv`, keyed by (Parameter, Well, Era). A key emitted with two materially different values by two files is a fault: `--check` fails on it.*
 
-**12624 row(s)** in **81 file(s)**, **10599 distinct key(s)**, **0 collision(s)**.
+**12630 row(s)** in **81 file(s)**, **10605 distinct key(s)**, **0 collision(s)**.
 

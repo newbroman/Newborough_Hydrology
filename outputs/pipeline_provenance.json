@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T10:27:24",
+ "generated": "2026-12-20T11:33:02",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -1667,7 +1667,7 @@
     "outputs/48_pastas_crosscheck/48_07_split_free_run_wells.csv": "9e019d77ef581f0b8dc6d35d31b929687d505af2a04bfd51d8cd878d1083bee9",
     "outputs/48_pastas_crosscheck/48_08_site_map.png": "70915ce8b69c0da5bf610309b6d1b917d15e2073debd1b2e2e274a8fcbe8c972",
     "outputs/48_pastas_crosscheck/48_09_data_sources.csv": "9751fb4c277f0aef161cfa1d6810abe839cce27b4c1ec38cd173b309a718aa18",
-    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "ca159cc3f2bcf2610adc87e0d77b011e74a25a43d19ea5f60b93130b6c6c3b2b"
+    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "d1a89a76890034e82cfbb60d210007b09e3bd480d13f64850bde7ab280c8934a"
    },
    "fallbacks": [],
    "inputs": {
@@ -1682,9 +1682,9 @@
     "outputs/08_model_benchmarking/08_perwell_nse.csv": "255bb3dd71db3e2b0adc1062c5f2be968f21475922dc8771f8767c794c4cfacf"
    },
    "inputs_unresolved": [],
-   "seconds": 64.2,
-   "started": "2026-12-20T10:25:56",
-   "version": "1.27.0"
+   "seconds": 47.9,
+   "started": "2026-12-20T11:31:50",
+   "version": "1.28.0"
   },
   "50a_record_length.py": {
    "emitted": {
@@ -1779,13 +1779,13 @@
     "outputs/03_regional_averages.csv": "73b7b41dca6936e194dc898df3ee66b6a08b13d7117626bd987a08f3e7175698",
     "outputs/44_ranwell_hindcast/44_04_hindcast_metrics.csv": "76d49c8ca9e9ab5c71abde31afd5c3d8c5eeee74a129a69ccbc0ad9c79d110f3",
     "outputs/48_pastas_crosscheck/48_04_model_a_b_diagnostics.csv": "511316ea3006753e29abd4d039629ded00d85d1413e2b5eaca976708409b5cf4",
-    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "ca159cc3f2bcf2610adc87e0d77b011e74a25a43d19ea5f60b93130b6c6c3b2b",
+    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "d1a89a76890034e82cfbb60d210007b09e3bd480d13f64850bde7ab280c8934a",
     "outputs/50a_record_length/50a_report_numbers.csv": "689f4a8c75f906f52b2fff3e9c845f70ccfa7fe686f4a4b072e20e3449f4ffcf",
     "outputs/50b_datum_bases/50b_report_numbers.csv": "a93da0f10e71d2b8cd741cc9f9152fc953fe22676da5190efd74dc34cdedca36"
    },
    "inputs_unresolved": [],
-   "seconds": 20.4,
-   "started": "2026-12-20T10:27:03",
+   "seconds": 20.8,
+   "started": "2026-12-20T11:32:41",
    "version": "1.7.0"
   },
   "50d_two_stores.py": {

@@ -1,6 +1,12 @@
 Parameter,Well,Era,Value,Unit,Note
 midas_weather_first_year,,,1957.0,year,"first year of the MIDAS Open hourly weather files for RAF Valley (data/midas_weather), the Penman-Monteith inputs"
 midas_weather_last_year,,,2023.0,year,last year of the MIDAS Open hourly weather files for RAF Valley (data/midas_weather)
+refnet_record_months_total,,,194.0,months,calendar months from RECORD_FIT_START to REFERENCE_CUTOFF_DATE inclusive (January 2010 to February 2026)
+refnet_record_first_month,,,2010-01-01,date,"first month of the record every full-record fit uses (config.RECORD_FIT_START, D-347)"
+refnet_record_last_month,,,2026-02-01,date,last month of the record (config.REFERENCE_CUTOFF_DATE)
+refnet_record_months_min,,,140.0,months,"fewest months read per reference well from RECORD_FIT_START to REFERENCE_CUTOFF_DATE (dry_inferred months blanked, as the fits read the levels)"
+refnet_record_months_median,,,189.0,months,"median months read per reference well from RECORD_FIT_START to REFERENCE_CUTOFF_DATE (dry_inferred months blanked, as the fits read the levels)"
+refnet_record_months_max,,,194.0,months,"most months read per reference well from RECORD_FIT_START to REFERENCE_CUTOFF_DATE (dry_inferred months blanked, as the fits read the levels)"
 modelab_split_date,,,2018-01-01,date,the split-sample tests fit before / from this month (config.MODEL_AB_SPLIT_DATE)
 modelab_nse_fwd_A_median_all,,,0.601084478969583,,"median out-of-sample NSE, Model A, fitted before 2018-01-01, free-run over the other side; n = 66 wells (all)"
 modelab_nse_fwd_B_median_all,,,0.7656175175093123,,"median out-of-sample NSE, Model B, fitted before 2018-01-01, free-run over the other side; n = 66 wells (all)"

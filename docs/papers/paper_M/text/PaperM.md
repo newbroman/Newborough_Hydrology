@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_107.odt — do not edit. source-sha256=da15356b3bc0492c pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_108.odt — do not edit. source-sha256=15664a946c7f1807 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -19,7 +19,7 @@ Draft --- 2026
 -   The fitted-floor model forecasts best. It scores 0.77 and 0.79 across the split, against the fixed-floor model's 0.60 and 0.69 with the floor at 3.7 m. From two years of record it scores 0.71, where the fixed-floor model falls to −0.11.
 -   At Ranwell's three headline sites, the fitted-floor model also reproduces the seasons of 1951--53 best (0.83, against 0.46 for a fixed floor).
 -   On the drier decade of 1989--96, at the 5 open-ground wells, the fitted-floor model puts the water table 0.14 m too high, with NSE 0.44; the fixed-floor model is 0.30 m too low, with NSE −0.17.
--   Forecasts fail under the main forest, where every model fails across the split (the fitted-floor model scores 0.12 forward), and at the 2 wells of 1989--96 that were forest then and are under forest now (−3.78 and −3.65). The coastal forest forecasts as well as the open dune (0.78).
+-   Forecasts fail under the main forest. Every model fails there across the split: at the main-forest wells the fitted-floor model's median forward NSE is 0.12. They fail too at the 2 wells of 1989--96 that were forest then and are under forest now, where the fitted-floor model's hindcast scores −3.78 and −3.65. The coastal forest, also pine, forecasts as well as the open dune (median forward NSE 0.78).
 -   The fitted-floor model serves new and broken records. On the open dune one well's coefficients forecast its neighbour nearly as well as the neighbour's own (r² 0.82 against 0.83), and in the forest the level holds, narrowly; the nearest measured well fills a gap in a record (median miss 0.041 m).
 
 We recommend the fitted-floor model, and quote the fixed-floor model's larger summer fall beside its projections.
@@ -48,15 +48,15 @@ This paper uses both tests to choose among the three forms at a coastal dune aqu
 
 Newborough Warren (Anglesey, Wales) is a coastal dune system of 865 ha. Its monitoring network has 88 dipwells, read at the end of each month. Monthly rainfall and Thornthwaite PET come from a single station, RAF Valley, 16 km away. Thornthwaite's method is used because it needs temperature alone, which the station records from 1930, when the hindcasts begin. The other methods compared can be computed only from 1941 (Hargreaves, Priestley--Taylor and Makkink) or from 1957 (Penman--Monteith, which needs wind and humidity), so none could drive the hindcasts, and Penman--Monteith could not score Ranwell's 1951--53 readings; Section 4.7 compares it with Thornthwaite over 1989--96. Each reading is bucketed to the month it describes, and rainfall and PET enter for the same month, with no lag. The records used, their periods and where each enters the paper are listed in Table 1.
 
-A reference network of 66 wells is admitted on record length. To be admitted, a well needs at least 100 months of record and must still be reporting at the end of the record. Admitted records are longer than this minimum, with a median of 192 months (range 140--252).
+A reference network of 66 wells is used: wells with at least 100 months of record that were still being read in February 2026. Each well's record here runs from January 2010 to February 2026, the 194 months on which every full-record fit is made; the wells were read in a median of 189 of those months (range 140--194).
 
-The wells have been grouped by the shape of their records in a companion paper (Hollingham, 2026g); this paper uses none of those groups. Every result is a per-well fit, reported as the median and range over wells. Where results need grouping they are grouped by land cover, open dune or pine forest, or for a set of wells named by location: the main forest (NW10, CEH2, CEH13, CEH14, CEH20, CEH30, CEH32, CEH33 and CEH34) and the coastal forest (NW9, CEH16, CEH17, CEH19 and CEH31). Figure 1 maps the wells by group.
+Every result is a per-well fit, reported as the median and range over wells. Where results need grouping they are grouped by land cover, open dune or pine forest, or for a set of wells named by location: the main forest (NW10, CEH2, CEH13, CEH14, CEH20, CEH30, CEH32, CEH33 and CEH34) and the coastal forest (NW9, CEH16, CEH17, CEH19 and CEH31). Figure 1 maps the wells by group.
 
 ![](Pictures/NRG_v1_73_48_08_site_map.png){width="468.00pt" height="430.56pt"}
 
 Figure 1. The reference wells by well group: the open dune, the coastal forest, the main forest and the two other forest wells. Also shown are the forest boundary and the block clear-felled in December 2017. Ringed: the 9 wells read in 1989--96 (Section 4.4). Triangles: Ranwell's three headline sites of 1951--53. Labelled: the wells named in the text. Hillshade of the site's elevation model; Ordnance Survey grid.
 
-The coefficients a study reports belong to the record they were fitted on, and in a network installed progressively the record is not one thing. Every fit is per well, either on the well's full record or on a common comparison window, the same 98 calendar months at every well, January 2018 to February 2026, so that wells are compared under the same climate. A month in which a well was found dry is not filled: it enters the fit only as the fact that the level was below the bottom of the dipwell that month. The split-sample tests fit each well on one side of January 2018 and test it on the other. A register lists, for every analysis, the wells, the record fitted and the record evaluated, and is checked automatically against the fitting call in each script before results are published; every coefficient here carries its basis in its source file.
+The coefficients a study reports belong to the record they were fitted on, and in a network installed progressively the record is not one thing. Every fit is per well, either on the well's full record, from January 2010, or on a common comparison window, the same 98 calendar months at every well, January 2018 to February 2026, so that wells are compared under the same climate. A month in which a well was found dry is not filled: it enters the fit only as the fact that the level was below the bottom of the dipwell that month. The split-sample tests fit each well on one side of January 2018 and test it on the other.
 
 **Table 1.** The records used in this paper. Periods are calendar years. Wells: the wells or sites each record covers; the ground elevations are counted among the reference wells. ---: not applicable.
 
@@ -274,7 +274,7 @@ The fixed-floor model's advantages are narrower than they look. It settles its d
 
 ## []{#anchor-3}5.2 Limits of the fitted-floor model
 
-The model describes the warren as it is now. Its coefficients are fitted to the modern record, so a hindcast asks how today's warren would have responded to an earlier climate, not how the warren of that time did. The warren has changed since: the forest has grown, been thinned and been felled, the coast has retreated, slacks have been scraped, and the climate is warmer. Those changes are examined in the companion papers (Hollingham, 2026b; Hollingham, 2026f). Where a hindcast departs from the old readings, part of the departure may be the warren's change rather than the model's error. The forest wells of 1989--96 show it most clearly (Section 4.4): at NW9 the canopy closed over a well that was open, and WMC3 was felled after the decade it is scored on. Within the modern record, where the warren changed little, the model's own error is of the same order (Section 4.7).
+The model describes the warren as it is now. Its coefficients are fitted to the modern record, so a hindcast asks how today's warren would have responded to an earlier climate, not how the warren of that time did. The warren has changed since: the forest has grown, been thinned and been felled, the coast has retreated, slacks have been scraped, and the climate is warmer. Where a hindcast departs from the old readings, part of the departure may be the warren's change rather than the model's error. The forest wells of 1989--96 show it most clearly (Section 4.4): at NW9 the canopy closed over a well that was open, and WMC3 was felled after the decade it is scored on. Within the modern record, where the warren changed little, the model's own error is of the same order (Section 4.7).
 
 If a drier climate does pull the model too high (Section 4.7), the cause would be its single time scale. The fitted-floor model returns quickly to a base learned from the modern record, so a lasting drier shift would pull its level down less than the real one fell. Testing that needs a drier span than the modern record holds.
 
@@ -342,67 +342,61 @@ During the preparation of this work the author used Anthropic's Claude (successi
 
 # []{#anchor-3}References
 
-Bakker, M. and Schaars, F. (2019) Solving groundwater flow problems with time series analysis: you may not even need another model. *Groundwater* 57(6), 826--833. doi:10.1111/gwat.12927
+Bakker, M. and Schaars, F., 2019. Solving groundwater flow problems with time series analysis: you may not even need another model. *Groundwater* 57 (6), 826--833. https://doi.org/10.1111/gwat.12927.
 
-Beven, K. (2006) A manifesto for the equifinality thesis. *Journal of Hydrology* 320(1--2), 18--36. doi:10.1016/j.jhydrol.2005.07.007
+Beven, K., 2006. A manifesto for the equifinality thesis. *Journal of Hydrology* 320 (1--2), 18--36. https://doi.org/10.1016/j.jhydrol.2005.07.007.
 
-Brakkee, E., van Huijgevoort, M.H.J. and Bartholomeus, R.P. (2022) Improved understanding of regional groundwater drought development through time series modelling: the 2018--2019 drought in the Netherlands. *Hydrology and Earth System Sciences* 26(3), 551--569. doi:10.5194/hess-26-551-2022
+Brakkee, E., van Huijgevoort, M.H.J. and Bartholomeus, R.P., 2022. Improved understanding of regional groundwater drought development through time series modelling: the 2018--2019 drought in the Netherlands. *Hydrology and Earth System Sciences* 26 (3), 551--569. https://doi.org/10.5194/hess-26-551-2022.
 
-Collenteur, R.A., Bakker, M., Caljé, R., Klop, S.A. and Schaars, F. (2019) Pastas: open source software for the analysis of groundwater time series. *Groundwater* 57(6), 877--885. doi:10.1111/gwat.12925
+Collenteur, R.A., Bakker, M., Caljé, R., Klop, S.A. and Schaars, F., 2019. Pastas: open source software for the analysis of groundwater time series. *Groundwater* 57 (6), 877--885. https://doi.org/10.1111/gwat.12925.
 
-Collenteur, R.A., Haaf, E., Bakker, M., Liesch, T., Wunsch, A., Soonthornrangsan, J., White, J., Martin, N., et al. (2024) Data-driven modelling of hydraulic-head time series: results and lessons learned from the 2022 Groundwater Time Series Modelling Challenge. *Hydrology and Earth System Sciences* 28(23), 5193--5208. doi:10.5194/hess-28-5193-2024
+Collenteur, R.A., Haaf, E., Bakker, M., Liesch, T., Wunsch, A., Soonthornrangsan, J., White, J., Martin, N., Hugman, R., de Sousa, E., Vanden Berghe, D., Fan, X., Peterson, T.J., Bikše, J., Di Ciacca, A., Wang, X., Zheng, Y., Nölscher, M., Koch, J., Schneider, R., Benavides Höglund, N., Krishna Reddy Chidepudi, S., Henriot, A., Massei, N., Jardani, A., Rudolph, M.G., Rouhani, A., Gómez-Hernández, J.J., Jomaa, S., Pölz, A., Franken, T., Behbooei, M., Lin, J. and Meysami, R., 2024. Data-driven modelling of hydraulic-head time series: results and lessons learned from the 2022 Groundwater Time Series Modelling Challenge. *Hydrology and Earth System Sciences* 28 (23), 5193--5208. https://doi.org/10.5194/hess-28-5193-2024.
 
-Coron, L., Andréassian, V., Perrin, C., Lerat, J., Vaze, J., Bourqui, M. and Hendrickx, F. (2012) Crash testing hydrological models in contrasted climate conditions: an experiment on 216 Australian catchments. *Water Resources Research* 48(5), W05552. doi:10.1029/2011WR011721
+Coron, L., Andréassian, V., Perrin, C., Lerat, J., Vaze, J., Bourqui, M. and Hendrickx, F., 2012. Crash testing hydrological models in contrasted climate conditions: an experiment on 216 Australian catchments. *Water Resources Research* 48 (5), W05552. https://doi.org/10.1029/2011WR011721.
 
-Curreli, A., Wallace, H., Freeman, C., Hollingham, M., Stratford, C., Johnson, H. and Jones, L. (2013) Eco-hydrological requirements of dune slack vegetation and the implications of climate change. *Science of the Total Environment* 443, 910--919. doi:10.1016/j.scitotenv.2012.11.035
+Curreli, A., Wallace, H., Freeman, C., Hollingham, M., Stratford, C., Johnson, H. and Jones, L., 2013. Eco-hydrological requirements of dune slack vegetation and the implications of climate change. *Science of the Total Environment* 443, 910--919. https://doi.org/10.1016/j.scitotenv.2012.11.035.
 
-Fowler, K., Knoben, W., Peel, M., Peterson, T., Ryu, D., Saft, M., Seo, K.-W. and Western, A. (2020) Many commonly used rainfall-runoff models lack long, slow dynamics: implications for runoff projections. *Water Resources Research* 56(5), e2019WR025286. doi:10.1029/2019WR025286
+Fowler, K., Knoben, W., Peel, M., Peterson, T., Ryu, D., Saft, M., Seo, K.-W. and Western, A., 2020. Many commonly used rainfall-runoff models lack long, slow dynamics: implications for runoff projections. *Water Resources Research* 56 (5), e2019WR025286. https://doi.org/10.1029/2019WR025286.
 
-Hannaford, J., Mackay, J.D., Ascott, M., Bell, V.A., Chitson, T., Cole, S., Counsell, C., Durant, M., Jackson, C.R., Kay, A.L., et al. (2023) The enhanced future Flows and Groundwater dataset: development and evaluation of nationally consistent hydrological projections based on UKCP18. *Earth System Science Data* 15(6), 2391--2415. doi:10.5194/essd-15-2391-2023
+Hannaford, J., Mackay, J.D., Ascott, M., Bell, V.A., Chitson, T., Cole, S., Counsell, C., Durant, M., Jackson, C.R., Kay, A.L., Lane, R.A., Mansour, M., Moore, R., Parry, S., Rudd, A.C., Simpson, M., Facer-Childs, K., Turner, S., Wallbank, J.R., Wells, S. and Wilcox, A., 2023. The enhanced future Flows and Groundwater dataset: development and evaluation of nationally consistent hydrological projections based on UKCP18. *Earth System Science Data* 15 (6), 2391--2415. https://doi.org/10.5194/essd-15-2391-2023.
 
-Hollingham, M. (2026b) Hydrological response of a coastal dune aquifer to plantation clearfell and dune scraping: a BACI analysis of a 21-year manual record. Companion paper.
+Hollingham, M., 2026d. Hydrogeological Dynamics, Behavioural Clustering and Management Intervention Analysis at Newborough Warren Coastal Sand Dune Aquifer, Wales. Technical report. https://doi.org/10.5281/zenodo.19567643.
 
-Hollingham, M. (2026d) Hydrogeological Dynamics, Behavioural Clustering and Management Intervention Analysis at Newborough Warren Coastal Sand Dune Aquifer, Wales. Technical report. doi:10.5281/zenodo.19567643
+Kay, A.L. and Davies, H.N., 2008. Calculating potential evaporation from climate model data: a source of uncertainty for hydrological climate change impacts. *Journal of Hydrology* 358 (3--4), 221--239. https://doi.org/10.1016/j.jhydrol.2008.06.005.
 
-Hollingham, M. (2026f) A wet period drained and a canopy closed: what lowered a coastal dune water table in 2009--10. Companion paper.
+Klemeš, V., 1986. Operational testing of hydrological simulation models. *Hydrological Sciences Journal* 31 (1), 13--24. https://doi.org/10.1080/02626668609491024.
 
-Hollingham, M. (2026g) Mapping a sand-dune aquifer with hydrographs: units of water-table behaviour at Newborough Warren. Companion paper.
+Knotters, M. and Bierkens, M.F.P., 2000. Physical basis of time series models for water table depths. *Water Resources Research* 36 (1), 181--188. https://doi.org/10.1029/1999WR900288.
 
-Kay, A.L. and Davies, H.N. (2008) Calculating potential evaporation from climate model data: a source of uncertainty for hydrological climate change impacts. *Journal of Hydrology* 358(3--4), 221--239. doi:10.1016/j.jhydrol.2008.06.005
+Knotters, M. and van Walsum, P.E.V., 1997. Estimating fluctuation quantities from time series of water-table depths using models with a stochastic component. *Journal of Hydrology* 197 (1--4), 25--46. https://doi.org/10.1016/S0022-1694(96)03278-7.
 
-Klemeš, V. (1986) Operational testing of hydrological simulation models. *Hydrological Sciences Journal* 31(1), 13--24. doi:10.1080/02626668609491024
+Marchant, B.P., Cuba, D., Brauns, B. and Bloomfield, J.P., 2022. Temporal interpolation of groundwater level hydrographs for regional drought analysis using mixed models. *Hydrogeology Journal* 30 (6), 1801--1817. https://doi.org/10.1007/s10040-022-02528-y.
 
-Knotters, M. and Bierkens, M.F.P. (2000) Physical basis of time series models for water table depths. *Water Resources Research* 36(1), 181--188. doi:10.1029/1999WR900288
+Met Office, 2018. UKCP18 Regional Projections on a 12 km grid over the UK for 1980--2080. Centre for Environmental Data Analysis. Met Office Hadley Centre. Available at: https://catalogue.ceda.ac.uk/uuid/b4d24b3df3754b9d9028447eb3cbd878
 
-Knotters, M. and van Walsum, P.E.V. (1997) Estimating fluctuation quantities from time series of water-table depths using models with a stochastic component. *Journal of Hydrology* 197(1--4), 25--46. doi:10.1016/S0022-1694(96)03278-7
+Milly, P.C.D. and Dunne, K.A., 2016. Potential evapotranspiration and continental drying. *Nature Climate Change* 6 (10), 946--949. https://doi.org/10.1038/nclimate3046.
 
-Marchant, B.P., Cuba, D., Brauns, B. and Bloomfield, J.P. (2022) Temporal interpolation of groundwater level hydrographs for regional drought analysis using mixed models. *Hydrogeology Journal* 30(6), 1801--1817. doi:10.1007/s10040-022-02528-y
+Nash, J.E. and Sutcliffe, J.V., 1970. River flow forecasting through conceptual models. Part I --- A discussion of principles. *Journal of Hydrology* 10 (3), 282--290. https://doi.org/10.1016/0022-1694(70)90255-6.
 
-Met Office (2018) UKCP18 Regional Projections on a 12 km grid over the UK for 1980--2080. Centre for Environmental Data Analysis. Met Office Hadley Centre. Available at: https://catalogue.ceda.ac.uk/uuid/b4d24b3df3754b9d9028447eb3cbd878
+Obergfell, C., Bakker, M. and Maas, K., 2019. Identification and explanation of a change in the groundwater regime using time series analysis. *Groundwater* 57 (6), 886--894. https://doi.org/10.1111/gwat.12891.
 
-Milly, P.C.D. and Dunne, K.A. (2016) Potential evapotranspiration and continental drying. *Nature Climate Change* 6(10), 946--949. doi:10.1038/nclimate3046
+Peters, E., Torfs, P.J.J.F., van Lanen, H.A.J. and Bier, G., 2003. Propagation of drought through groundwater --- a new approach using linear reservoir theory. *Hydrological Processes* 17 (15), 3023--3040. https://doi.org/10.1002/hyp.1274.
 
-Nash, J.E. and Sutcliffe, J.V. (1970) River flow forecasting through conceptual models. Part I --- A discussion of principles. *Journal of Hydrology* 10(3), 282--290.
+Peterson, T.J. and Western, A.W., 2014. Nonlinear time-series modeling of unconfined groundwater head. *Water Resources Research* 50 (10), 8330--8355. https://doi.org/10.1002/2013WR014800.
 
-Obergfell, C., Bakker, M. and Maas, K. (2019) Identification and explanation of a change in the groundwater regime using time series analysis. *Groundwater* 57(6), 886--894. doi:10.1111/gwat.12891
+Peterson, T.J. and Western, A.W., 2018. Statistical interpolation of groundwater hydrographs. *Water Resources Research* 54 (7), 4663--4680. https://doi.org/10.1029/2017WR021838.
 
-Peters, E., Torfs, P.J.J.F., van Lanen, H.A.J. and Bier, G. (2003) Propagation of drought through groundwater --- a new approach using linear reservoir theory. *Hydrological Processes* 17(15), 3023--3040.
+Peterson, T.J., Saft, M., Peel, M.C. and John, A., 2021. Watersheds may not recover from drought. *Science* 372 (6543), 745--749. https://doi.org/10.1126/science.abd5085.
 
-Peterson, T.J. and Western, A.W. (2014) Nonlinear time-series modeling of unconfined groundwater head. *Water Resources Research* 50(10), 8330--8355. doi:10.1002/2013WR014800
+Ranwell, D.S., 1959. Newborough Warren, Anglesey. I. The dune system and dune slack habitat. *Journal of Ecology* 47 (3), 571--601. https://doi.org/10.2307/2257291.
 
-Peterson, T.J. and Western, A.W. (2018) Statistical interpolation of groundwater hydrographs. *Water Resources Research* 54(7), 4663--4680. doi:10.1029/2017WR021838
+Seidenfaden, I.K., Mansour, M., Bessiere, H., Pulido-Velazquez, D., Højberg, A., Atanaskovic Samolov, K., Baena-Ruiz, L., Bishop, H., Dessì, B., Hinsby, K., Hunter Williams, N.H., Larva, O., Martarelli, L., Mowbray, R., Nielsen, A.J., Öhman, J., Petrovic Pantic, T., Stroj, A., van der Keur, P. and Zaadnoordijk, W.J., 2023. Evaluating recharge estimates based on groundwater head from different lumped models in Europe. *Journal of Hydrology: Regional Studies* 47, 101399. https://doi.org/10.1016/j.ejrh.2023.101399.
 
-Peterson, T.J., Saft, M., Peel, M.C. and John, A. (2021) Watersheds may not recover from drought. *Science* 372(6543), 745--749. doi:10.1126/science.abd5085
+van der Spek, J.E. and Bakker, M., 2017. The influence of the length of the calibration period and observation frequency on predictive uncertainty in time series modeling of groundwater dynamics. *Water Resources Research* 53 (3), 2294--2311. https://doi.org/10.1002/2016WR019704.
 
-Ranwell, D.S. (1959) Newborough Warren, Anglesey. I. The dune system and dune slack habitat. *Journal of Ecology* 47(3), 571--601.
+van Willegen, L., Wallace, H.L., Curreli, A., Dwyer, C., Ratcliffe, J., Jones, D.L., Williams, G. and Hollingham, M., 2025. Five-year carry-over effects in dune slack vegetation response to hydrology. *Ecological Indicators* 170, 113016. https://doi.org/10.1016/j.ecolind.2024.113016.
 
-Seidenfaden, I.K., Mansour, M.M., Bessiere, H., Pulido-Velazquez, D., Højberg, A.L., Atanasković Samolov, K., Baena-Ruiz, L., Bishop, H., et al. (2023) Evaluating recharge estimates based on groundwater head from different lumped models in Europe. *Journal of Hydrology: Regional Studies* 47, 101399. doi:10.1016/j.ejrh.2023.101399
-
-van der Spek, J.E. and Bakker, M. (2017) The influence of the length of the calibration period and observation frequency on predictive uncertainty in time series modeling of groundwater dynamics. *Water Resources Research* 53(3), 2294--2311. doi:10.1002/2016WR019704
-
-van Willegen, L., Wallace, H.L., Curreli, A., Dwyer, C., Ratcliffe, J., Jones, D.L., Williams, G. and Hollingham, M. (2025) Five-year carry-over effects in dune slack vegetation response to hydrology. *Ecological Indicators* 170, 113016. doi:10.1016/j.ecolind.2024.113016
-
-von Asmuth, J.R., Bierkens, M.F.P. and Maas, K. (2002) Transfer function-noise modelling in continuous time using predefined impulse response functions. *Water Resources Research* 38(12), 1287. doi:10.1029/2001WR001136
+von Asmuth, J.R., Bierkens, M.F.P. and Maas, K., 2002. Transfer function-noise modelling in continuous time using predefined impulse response functions. *Water Resources Research* 38 (12), 1287. https://doi.org/10.1029/2001WR001136.
 
 # []{#anchor-3}Appendix A. Every well either side of January 2018
 

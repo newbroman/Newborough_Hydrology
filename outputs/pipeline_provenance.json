@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T11:33:02",
+ "generated": "2026-12-20T12:26:41",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -1398,7 +1398,7 @@
     "outputs/39_ccw_hindcast/39_01_hindcast_per_well.csv": "2309f486098efef61f8ebd344a0aec70a3d97a44e63f3937f1b004b52ea0a404",
     "outputs/39_ccw_hindcast/39_02_hindcast_series.csv": "dd4d60bbd628ce7e4bfe2d0f5849b4e891d498178cf269dad5ae25314a899406",
     "outputs/39_ccw_hindcast/39_03_beta1_sensitivity.csv": "c3471f21a4f161b4ca73792d5c134f2ede464ecd54875921262a72529ddbe3f3",
-    "outputs/39_ccw_hindcast/39_04_hindcast.png": "fa539716a0caa2db575aaca3cdadcff4c7fc78faf4c33885ff314af4e5a12e98",
+    "outputs/39_ccw_hindcast/39_04_hindcast.png": "810f155d8213026ead17e7d84bb697ebae5fe268efb47ffe3028e044f045c7b9",
     "outputs/39_ccw_hindcast/39_05_full_hindcast_site.csv": "fc226c7a0fbba72b9c0168b9aa4696e3bc5570475274ea9afd02da0f983590b9",
     "outputs/39_ccw_hindcast/39_06_full_hindcast_decadal.csv": "08cee60328d380da9ffb2755c85b181c73334bdfa858d41a5d27fbace038493c",
     "outputs/39_ccw_hindcast/39_07_full_hindcast.png": "30665311b7fe5fa79cc26c5d936bfbd3f1346187188a12c263f76882e94cd7bf",
@@ -1406,7 +1406,7 @@
     "outputs/39_ccw_hindcast/39_09_fit_windows.png": "f9207dbb95ffe90f87cec3c35e0fd4a83208be90cf8d8eab8a6ebb0f8a2f7ebf",
     "outputs/39_ccw_hindcast/39_10_three_forms_per_well.csv": "0914cb68a6f903c82fef703104f36edb72bc55d3869858dbe385efcc02b39c6b",
     "outputs/39_ccw_hindcast/39_report_numbers.csv": "4e667fcc31fa0efa6da9ce6b14fe1bd240935fb42cf65c603d2983b31713b1a8",
-    "outputs/39_ccw_hindcast/39_results.txt": "15fdf7607b7d7b66dc3e10de3323ecdff50e661590c72f13d2e3e39a412ac101"
+    "outputs/39_ccw_hindcast/39_results.txt": "eaacff2f69dc6f9df69652f2350043a5deac00ac6fdfe078bdf8e3f010d1b7f3"
    },
    "fallbacks": [],
    "inputs": {
@@ -1416,9 +1416,9 @@
     "outputs/03_master_data.csv": "c1d9e0ead22486c57612dc3435d1b914b17c8a77280ae42b924ef47ad3facc4b"
    },
    "inputs_unresolved": [],
-   "seconds": 22.8,
-   "started": "2026-12-19T06:28:56",
-   "version": "1.23.0"
+   "seconds": 18.5,
+   "started": "2026-12-20T12:23:15",
+   "version": "1.24.0"
   },
   "40_shoreline_retreat.py": {
    "emitted": {
@@ -1665,7 +1665,7 @@
     "outputs/48_pastas_crosscheck/48_06_wellset_summary.csv": "3189a61385ae05c4c3b6c350e1d91747d8cd03b22ed093744249b8e3436593d8",
     "outputs/48_pastas_crosscheck/48_07_split_free_run.png": "8ce799b12b0b4f8994098ae26f208e43c00e95ebea7ca6f473cdea9d6306af77",
     "outputs/48_pastas_crosscheck/48_07_split_free_run_wells.csv": "9e019d77ef581f0b8dc6d35d31b929687d505af2a04bfd51d8cd878d1083bee9",
-    "outputs/48_pastas_crosscheck/48_08_site_map.png": "70915ce8b69c0da5bf610309b6d1b917d15e2073debd1b2e2e274a8fcbe8c972",
+    "outputs/48_pastas_crosscheck/48_08_site_map.png": "20d6337394b03b2af67e30dba91a0a15792bc0390f37e59b85789bc264352c54",
     "outputs/48_pastas_crosscheck/48_09_data_sources.csv": "9751fb4c277f0aef161cfa1d6810abe839cce27b4c1ec38cd173b309a718aa18",
     "outputs/48_pastas_crosscheck/48_report_numbers.csv": "d1a89a76890034e82cfbb60d210007b09e3bd480d13f64850bde7ab280c8934a"
    },
@@ -1682,9 +1682,9 @@
     "outputs/08_model_benchmarking/08_perwell_nse.csv": "255bb3dd71db3e2b0adc1062c5f2be968f21475922dc8771f8767c794c4cfacf"
    },
    "inputs_unresolved": [],
-   "seconds": 47.9,
-   "started": "2026-12-20T11:31:50",
-   "version": "1.28.0"
+   "seconds": 44.5,
+   "started": "2026-12-20T12:25:57",
+   "version": "1.29.0"
   },
   "50a_record_length.py": {
    "emitted": {

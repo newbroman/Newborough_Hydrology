@@ -883,8 +883,8 @@
    }
   },
   "39_ccw_hindcast.py": {
-   "recorded": "2026-12-19T06:29:19Z",
-   "sig": "565d4dc709457660",
+   "recorded": "2026-12-20T12:23:34Z",
+   "sig": "cb4d0e426dd61125",
    "utils": {
     "utils/config.py": "bb0d1eb11ded51e6",
     "utils/console_utils.py": "d72037dc511ba6fa",
@@ -986,8 +986,8 @@
    }
   },
   "48_pastas_crosscheck.py": {
-   "recorded": "2026-12-20T11:32:38Z",
-   "sig": "97637f14f70b169e",
+   "recorded": "2026-12-20T12:26:42Z",
+   "sig": "706a3d3cc348ce36",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "7de306e98f30a516",

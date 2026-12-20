@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_U/PaperU_v1_1.odt — do not edit. source-sha256=d41fceaa3bfcc6fb pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_U/PaperU_v1_1.odt — do not edit. source-sha256=1f05a1867690b19b pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Mapping a sand-dune aquifer with hydrographs: units of water-table behaviour at Newborough Warren
@@ -158,7 +158,7 @@ Cut, like today\'s partition, into as many groups as the clusters these wells sp
 
 The difference lies with the three warren wells nearest the sea, NW5, NW6 and WMC2. In 1989--96 they moved with NW3 and NW4, which are in the Dune today. Today they move with the rest of the Western Dune. NW10, the one Main Forest well, did not stand apart from the western group in 1989--96.
 
-Many early readings sit at the bottom of the pipe, below which the water table cannot be read, and the test leaves them out. With those readings kept, the adjusted Rand index is −0.03. With only the 9 least-affected wells it is −0.14. Neither passes the rule. The test therefore does not show that the clusters held. With eleven wells over seven years it cannot show that they changed either.
+Many early readings sit at the bottom of the pipe, below which the water table cannot be read, and the test leaves them out. With those readings kept, the adjusted Rand index is −0.04. With only the 9 least-affected wells it is 0.02. Neither passes the rule. The test therefore does not show that the clusters held. With eleven wells over seven years it cannot show that they changed either.
 
 # 5. Discussion
 

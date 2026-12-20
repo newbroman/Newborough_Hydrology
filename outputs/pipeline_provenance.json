@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T00:05:04",
+ "generated": "2026-12-20T00:23:42",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -1481,7 +1481,7 @@
     "outputs/41_canopy_cover/41_06_canopy_at_wells.csv": "26bb1ed9edb3998b58a06163512ebcc75bdcc69e306f8ba65ea59e9040d9b6d0",
     "outputs/41_canopy_cover/41_07_canopy_vs_coefficients.csv": "889c5c8b5f6d4d256a55e10a3fb2d70c2d57e8eddfcd3e1401695d56a18b0839",
     "outputs/41_canopy_cover/41_08_beta2_elevation_canopy.png": "23f519f21e965122472e106b306cb4e7d68ed4d54fbf197657f82094b805c7ed",
-    "outputs/41_canopy_cover/41_report_numbers.csv": "aaa439bf198c2c45567536d3b9b03e11badc7a31c99cf1a1e72edef96aaadab1"
+    "outputs/41_canopy_cover/41_report_numbers.csv": "191ccc094c707e7cfc8d5fde9dc2c17385a871ce396c5a784dc322b0b74cbb85"
    },
    "fallbacks": [],
    "inputs": {
@@ -1499,9 +1499,9 @@
     "outputs/07_spatial_coefficients/07_coeff_maps_data.csv": "a073f62ffc81b069b4fa2ea5748d7c838b32c718cedef0eea39376d13c3f3020"
    },
    "inputs_unresolved": [],
-   "seconds": 131.4,
-   "started": "2026-12-20T00:02:52",
-   "version": "2.18.0"
+   "seconds": 131.8,
+   "started": "2026-12-20T00:21:30",
+   "version": "2.19.0"
   },
   "43_ranwell_sites.py": {
    "emitted": {

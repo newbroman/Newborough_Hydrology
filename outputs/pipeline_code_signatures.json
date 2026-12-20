@@ -909,8 +909,8 @@
    }
   },
   "41_canopy_cover.py": {
-   "recorded": "2026-12-20T00:05:04Z",
-   "sig": "a5fa09cf755ff68a",
+   "recorded": "2026-12-20T00:23:42Z",
+   "sig": "a1462cebd8eb4ed5",
    "utils": {
     "utils/config.py": "7ef16c8e6463da4c",
     "utils/console_utils.py": "5173c8a29dad0e37",

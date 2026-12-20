@@ -60,7 +60,7 @@ USAGE
 """
 from __future__ import annotations
 
-__version__ = "1.13.0"  # 2026-12-16 (Martin on Paper M Figure 5: "in 2012 and 2019 there is a big deviation from the model from the observed"; wording approved in chat): report numbers free_run_resid_* (mean, each year's mean, the largest month, rho against the preceding 12 months' P - PET). Additive. Was "1.12.0"  # 2026-12-07 (coordinator; Martin: "1. Restyle 44_07; add a paper-style copy of 47_06"): plot_free_run_paper() writes 47_06b_free_run_vs_wells_paper.png (English only, white ground, 50_56 colours) for Paper M; 47_06 and the film unchanged. Was "1.11.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2a). The one rule is now Model B on the
+__version__ = "1.14.0"  # 2026-12-20 (Martin, Gemini on Paper M v1_108): 47_06b states the mean bias in metres at two decimals, as Paper M Section 4.7 quotes it. Figure only. Was "1.13.0"  # 2026-12-16 (Martin on Paper M Figure 5: "in 2012 and 2019 there is a big deviation from the model from the observed"; wording approved in chat): report numbers free_run_resid_* (mean, each year's mean, the largest month, rho against the preceding 12 months' P - PET). Additive. Was "1.12.0"  # 2026-12-07 (coordinator; Martin: "1. Restyle 44_07; add a paper-style copy of 47_06"): plot_free_run_paper() writes 47_06b_free_run_vs_wells_paper.png (English only, white ground, 50_56 colours) for Paper M; 47_06 and the film unchanged. Was "1.11.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2a). The one rule is now Model B on the
 #   warren's MEDIAN hydrograph (Script 03 1.30.0, 03_22; Martin 2026-11-12): load_warren() reads alpha and the run passes it
 #   to simulate_ssm (Model B is Model A at the datum DRAINAGE_DATUM - alpha/beta_3). Every film number moves with it.
 #   Slide 1 (47_06): the legend below the axes, off the data.
@@ -809,8 +809,10 @@ def plot_free_run_paper(level: pd.DataFrame, stats: dict | None) -> None:
             label=f"observed: median of the reference wells (months with {QMAP_MIN_WELLS}+ wells)")
     _lab = "fitted-floor model, open-dune rule, free run from 1930"
     if stats:
-        _b = _minus(f"{stats['bias_raw'] * 100:+.0f}")
-        _lab += f" (R\u00b2 {stats['r2_raw']:.2f}, mean bias {_b} cm)"
+        # 1.14.0 (Martin 2026-12-20, Gemini on Paper M v1_108: "+9 cm" in the figure against "0.10 m" in Section 4.7):
+        # in metres at two decimals, as the text quotes free_run_resid_mean_m (the same months and the same mean)
+        _b = _minus(f"{stats['bias_raw']:+.2f}")
+        _lab += f" (R\u00b2 {stats['r2_raw']:.2f}, mean bias {_b} m)"
     ax.plot(t[span], level.loc[span, "median_level_modelled_m"], color="#1f7a4d", lw=1.3, zorder=2, label=_lab)
     ax.axhline(0, color="#888888", lw=0.7, ls=":", zorder=0)
     ax.set_ylabel("water table (m; 0 = ground)", fontsize=8)

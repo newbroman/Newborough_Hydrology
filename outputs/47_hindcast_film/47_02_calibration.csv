@@ -1,2 +1,2 @@
 n_months,bias_raw,bias_mapped,rmse_raw,rmse_mapped,r2_raw,wet_end_bias_raw,wet_end_bias_mapped,level_max_raw,level_max_mapped
-226,0.096,-0.0,0.166,0.138,0.845,0.021,-0.037,0.524,0.189
+226,0.097,-0.0,0.166,0.138,0.845,0.02,-0.037,0.522,0.189

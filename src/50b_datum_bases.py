@@ -8,7 +8,7 @@ utils/reclen_common.py.
 """
 from __future__ import annotations
 
-__version__ = "1.6.0"  # 2026-12-17 (Martin: "keep the DGPS with the offset sentence"): report keys ground_src_n_{wells,dgps,lidar} over the reference wells and floor_shift_{step_m,split_nse_change,efold_change_months} across mean high water. Additive. Was "1.5.0"  # 2026-12-17 (Martin, Paper M v1_91 review, point 6): report keys split_nse_median_<dir>_<form>_main_forest_exmsl5 and split_n_wells_main_forest_exmsl5. Additive. Was "1.4.0"  # 2026-12-10 (D-373; Martin: "Add the main forest offset to a script so they can be quoted, and draft a sentence for 5.2"): split_offset_report() - the Jan-2018 split test's level offset (model less observed) by direction, form and well set from 50_48, the main forest's reverse offset at the wells beside the clearfell and at the unfelled forest controls, the counts of main-forest wells too high / too low under every form, and the reverse offset's first and last test year. Report numbers only; no existing key or file moves. Was "1.3.1"  # 2026-12-07 (coordinator; D-362, Paper M is cluster-free): 50_56 and 50_57 group the wells by land cover and named location (utils/well_sets.py: open dune, coastal forest, main forest, other pine forest), not by cluster; 50_57 files are named by set; forward is the left column (Paper M 4.2 order); lines break at missing months (_gapped). 50_49 keeps its clusters. Was "1.3.0"  # 2026-12-07 (coordinator; Martin, Paper M fit figures: "Option 1"): plot_split_model_b() draws 50_56 (the Jan-2018 split for Paper M, Model B in front, the fixed-floor forms grey) and plot_split_every_well() draws 50_57_split_every_well_<group>[_partN].png (every well, both directions, for the SM; drawn by hand for the note to Laurence until now). Additive: 50_48 and 50_49 unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3): every fit states its window; the levels come cut at RECORD_FIT_START from reclen_common.load_inputs() 1.1.0, so E6's and the split series' reverse tests score 2010-17, not 2005-17 (forward train 2010-17); the full-record bases are D-347's; the split figure's panel titles say so. Was "1.1.0"  # 2026-11-27 (D-348): the E17 cluster bases, cluster table and per-cluster verdict tests, and the per-cluster e-fold medians from cluster-level wells (site-wide counts keep every well); cluster loop over CLUSTER_LABELS, not range(1, 6). Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
+__version__ = "1.7.0"  # 2026-12-20 (Martin: "Open-dune backward median, 0.81 in §4.2 against 0.80 in Figure 4 lets round up script 50's result"): 50_56's panel titles print Script 48's set median and set size (wellset_nse_<dir>_B_<set>, wellset_n_<set>), the values Paper M §4.2 quotes; own median only as a fallback. Report keys projection_<epoch>_{p,pet}_{winter,summer}_change_pct (the UKCP18 multipliers) and floor_shift_wide_* (two grid steps across mean high water, wider than the LiDAR bias). Additive. Was "1.6.0"  # 2026-12-17 (Martin: "keep the DGPS with the offset sentence"): report keys ground_src_n_{wells,dgps,lidar} over the reference wells and floor_shift_{step_m,split_nse_change,efold_change_months} across mean high water. Additive. Was "1.5.0"  # 2026-12-17 (Martin, Paper M v1_91 review, point 6): report keys split_nse_median_<dir>_<form>_main_forest_exmsl5 and split_n_wells_main_forest_exmsl5. Additive. Was "1.4.0"  # 2026-12-10 (D-373; Martin: "Add the main forest offset to a script so they can be quoted, and draft a sentence for 5.2"): split_offset_report() - the Jan-2018 split test's level offset (model less observed) by direction, form and well set from 50_48, the main forest's reverse offset at the wells beside the clearfell and at the unfelled forest controls, the counts of main-forest wells too high / too low under every form, and the reverse offset's first and last test year. Report numbers only; no existing key or file moves. Was "1.3.1"  # 2026-12-07 (coordinator; D-362, Paper M is cluster-free): 50_56 and 50_57 group the wells by land cover and named location (utils/well_sets.py: open dune, coastal forest, main forest, other pine forest), not by cluster; 50_57 files are named by set; forward is the left column (Paper M 4.2 order); lines break at missing months (_gapped). 50_49 keeps its clusters. Was "1.3.0"  # 2026-12-07 (coordinator; Martin, Paper M fit figures: "Option 1"): plot_split_model_b() draws 50_56 (the Jan-2018 split for Paper M, Model B in front, the fixed-floor forms grey) and plot_split_every_well() draws 50_57_split_every_well_<group>[_partN].png (every well, both directions, for the SM; drawn by hand for the note to Laurence until now). Additive: 50_48 and 50_49 unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3): every fit states its window; the levels come cut at RECORD_FIT_START from reclen_common.load_inputs() 1.1.0, so E6's and the split series' reverse tests score 2010-17, not 2005-17 (forward train 2010-17); the full-record bases are D-347's; the split figure's panel titles say so. Was "1.1.0"  # 2026-11-27 (D-348): the E17 cluster bases, cluster table and per-cluster verdict tests, and the per-cluster e-fold medians from cluster-level wells (site-wide counts keep every well); cluster loop over CLUSTER_LABELS, not range(1, 6). Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
 
 import argparse
 import importlib.util
@@ -27,7 +27,7 @@ from utils import paths                                       # noqa: E402
 from utils.paths import (                                     # noqa: E402
     DIR_50B, OUT_50B_REPORT_NUMBERS, OUT_50_PER_WELL, OUT_50_BY_CLUSTER, OUT_50_CCW, OUT_50_STABLE, OUT_50_FIG,
     INT_WELLS_CLEAN, INT_CLIMATE, INT_MASTER_DATA,
-    OUT_03_PER_WELL_WINDOW_SENS, OUT_48_MODEL_AB, OUT_39_PER_WELL,
+    OUT_03_PER_WELL_WINDOW_SENS, OUT_48_MODEL_AB, OUT_48_REPORT_NUMBERS, OUT_39_PER_WELL,
     OUT_03_MODEL_B_PERSISTENCE, OUT_19_SCENARIO_PERWELL_MODEL_A, INT_LOCATIONS, OUT_15_DDP_PER_WELL,
     OUT_50_CCW_DATUM, OUT_50_SPLIT_DATUM, OUT_50_SPLIT_SERIES, OUT_50_SPLIT_FIG, OUT_50_SPLIT_FIG_B, OUT_50_SPLIT_EVERY_WELL,
     OUT_50_NEIGHBOUR, OUT_50_NEIGHBOUR_FIG, OUT_50_TRANSFER_RULE, OUT_50_TRANSFER_FIG, OUT_50_DECISION_FIG,
@@ -469,6 +469,15 @@ def plot_split_model_b(series: pd.DataFrame) -> None:
     apply_house_style()
     groups = [(lab, ws) for lab, ws in _split_well_sets(series) if lab != "Pine forest, other"]   # as §4.2 reports
     fig, axes = plt.subplots(len(groups), 2, figsize=(7.2, 1.75 * len(groups) + 0.5), squeeze=False)
+    # 1.7.0 (Martin 2026-12-20: "lets round up script 50's result"): the group median printed in each title is
+    # Script 48's wellset_nse_<dir>_B_<set> -- the value Paper M's Section 4.2 quotes -- with Script 48's set size,
+    # so the figure and the text cannot disagree in the last digit (they read 0.80 and 0.81). This script's own
+    # median, from its own split series, is used only when Script 48's numbers are absent.
+    _k48 = {"Open dune": "open_dune", "Coastal forest": "coastal_forest", "Main forest": "main_forest"}
+    _n48 = {}
+    if OUT_48_REPORT_NUMBERS.exists():
+        _r = pd.read_csv(OUT_48_REPORT_NUMBERS)
+        _n48 = dict(zip(_r.iloc[:, 0].astype(str), pd.to_numeric(_r.iloc[:, 3], errors="coerce")))
     picked, vals = {}, []
     for direction, _ in _SPLIT_PANELS:
         d = series[(series["direction"] == direction)]
@@ -478,8 +487,14 @@ def plot_split_model_b(series: pd.DataFrame) -> None:
             if not per:
                 continue
             med = float(np.median(list(per.values())))
+            _sk = _k48.get(cid)
+            _m48 = _n48.get(f"wellset_nse_{direction}_B_{_sk}")
+            _c48 = _n48.get(f"wellset_n_{_sk}")
+            if _sk and _m48 is not None and np.isfinite(_m48):
+                med = float(_m48)
             w = min(per, key=lambda k: abs(per[k] - med))
-            picked[(direction, cid)] = (w, per[w], med, len(per))
+            picked[(direction, cid)] = (w, per[w], med,
+                                        int(_c48) if _sk and _c48 is not None and np.isfinite(_c48) else len(per))
             g = dc[dc["well"] == w]
             vals += [g["observed_m"].min(), g["observed_m"].max(), g["predicted_m"].min(), g["predicted_m"].max()]
     ylo, yhi = np.floor(min(vals) * 2) / 2, np.ceil(max(vals) * 2) / 2
@@ -607,6 +622,13 @@ def water_balance_report(rr, cl) -> None:
         rr.add(f"projection_{scen}_annual_wb_shift_mm_yr", float(np.sum(P12 * sP - PET12 * sPET)) * 1000.0 - base,
                unit="mm/yr", note=f"UKCP18 {scen} change in annual P - PET applied to the modern monthly climatology "
                                   f"({RECORD_START_DISPLAY[:7]} to {REFERENCE_CUTOFF_DATE[:7]})")
+        # 1.7.0 (Martin 2026-12-20, Gemini on Paper M v1_108: state the scenario's factors): each seasonal multiplier
+        # of config.UKCP18_SCENARIOS as a percentage change (winter = WINTER_WET_CLIMATE_MONTHS, summer =
+        # SUMMER_DRY_CLIMATE_MONTHS; UKCP18 RCP8.5, Wales, 50th percentile), so the text can quote them as fields
+        for _k, _lab in (("sP_w", "p_winter"), ("sP_s", "p_summer"), ("sPET_w", "pet_winter"), ("sPET_s", "pet_summer")):
+            rr.add(f"projection_{scen}_{_lab}_change_pct", (float(UKCP18_SCENARIOS[scen][_k]) - 1.0) * 100.0, unit="%",
+                   note=f"UKCP18 {scen}: {_lab.replace('_', ' ')} multiplier {UKCP18_SCENARIOS[scen][_k]:g}, as a percent "
+                        "change (config.UKCP18_SCENARIOS)")
     if paths.CCW_DEPTHS.exists():
         months = pd.read_csv(paths.CCW_DEPTHS)["month"].dropna()
         ep = cl.loc[f"{months.min()}-01":f"{months.max()}-01"]
@@ -1323,6 +1345,18 @@ def ground_source_report(rr, s: pd.DataFrame, t: pd.DataFrame) -> None:
                note="|change| in the fixed floor's median split NSE over that step (50_42 split_nse_median)")
         rr.add("floor_shift_efold_change_months", float(abs(b["efold_median_months"] - a["efold_median_months"])),
                unit="months", note="|change| in the fixed floor's median response time over that step (50_42 efold_median_months)")
+        # 1.7.0 (Martin 2026-12-20, Gemini on Paper M v1_108: a 0.25 m shift is smaller than the LiDAR model's 0.37 m
+        # bias): the same over two grid steps either side of mean high water, a shift larger than that bias
+        lo2 = lo[lo["z"] < a["z"]]
+        if len(lo2):
+            a2 = lo2.loc[lo2["z"].idxmax()]
+            rr.add("floor_shift_wide_step_m", float(b["z"] - a2["z"]), unit="m",
+                   note=f"two E16 grid steps across mean high water: {a2['z']:g} to {b['z']:g} m AOD")
+            rr.add("floor_shift_wide_split_nse_change", float(abs(b["split_nse_median"] - a2["split_nse_median"])), unit="",
+                   note="|change| in the fixed floor's median split NSE over the two steps (50_42 split_nse_median)")
+            rr.add("floor_shift_wide_efold_change_months",
+                   float(abs(b["efold_median_months"] - a2["efold_median_months"])), unit="months",
+                   note="|change| in the fixed floor's median response time over the two steps (50_42 efold_median_months)")
 
 
 def run_e16(lev, lev_cols, cl, master):

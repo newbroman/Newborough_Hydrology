@@ -47,7 +47,15 @@ reclen_check_datum_vs44_max_abs_nse_diff,,,4.2434024849491436e-08,,identity chec
 projection_ddp_n_sets_excluded_datum,,,2.0,count,"15_05 per-well depth-dependent sets left out of E7: Model B implied base DRAINAGE_DATUM - alpha/beta_3 not below ground (D-332) (ceh13 -106.5 m, ceh14 -1257.3 m)"
 projection_check_ddp_k0_vs_closed_form,,,1.1812328892801816e-11,m,"identity check: the depth-dependent sustained response at 1/L_E = 0 less the closed form, max over a coefficient grid (expected 0 to 1e-9)"
 projection_2050s_annual_wb_shift_mm_yr,,,-117.15548925127737,mm/yr,UKCP18 2050s change in annual P - PET applied to the modern monthly climatology (2005-04 to 2026-02)
+projection_2050s_p_winter_change_pct,,,10.000000000000009,%,"UKCP18 2050s: p winter multiplier 1.1, as a percent change (config.UKCP18_SCENARIOS)"
+projection_2050s_p_summer_change_pct,,,-15.000000000000002,%,"UKCP18 2050s: p summer multiplier 0.85, as a percent change (config.UKCP18_SCENARIOS)"
+projection_2050s_pet_winter_change_pct,,,5.000000000000004,%,"UKCP18 2050s: pet winter multiplier 1.05, as a percent change (config.UKCP18_SCENARIOS)"
+projection_2050s_pet_summer_change_pct,,,19.999999999999996,%,"UKCP18 2050s: pet summer multiplier 1.2, as a percent change (config.UKCP18_SCENARIOS)"
 projection_2080s_annual_wb_shift_mm_yr,,,-209.8142491795254,mm/yr,UKCP18 2080s change in annual P - PET applied to the modern monthly climatology (2005-04 to 2026-02)
+projection_2080s_p_winter_change_pct,,,19.999999999999996,%,"UKCP18 2080s: p winter multiplier 1.2, as a percent change (config.UKCP18_SCENARIOS)"
+projection_2080s_p_summer_change_pct,,,-30.000000000000004,%,"UKCP18 2080s: p summer multiplier 0.7, as a percent change (config.UKCP18_SCENARIOS)"
+projection_2080s_pet_winter_change_pct,,,10.000000000000009,%,"UKCP18 2080s: pet winter multiplier 1.1, as a percent change (config.UKCP18_SCENARIOS)"
+projection_2080s_pet_summer_change_pct,,,35.00000000000001,%,"UKCP18 2080s: pet summer multiplier 1.35, as a percent change (config.UKCP18_SCENARIOS)"
 ccw_epoch_annual_wb_shift_mm_yr,,,-109.98073362971856,mm/yr,"annual P - PET over the CCW epoch (1989-05 to 1996-04, n = 84 months) less the modern mean, as 12 x the monthly mean difference"
 datum_ranwell_supported_m,,,0.7,m,"datum maximizing the median Ranwell 1951-53 NSE after offset over the 3 headline pairings, Model A on the comparison window (rule fixed before the run, D-229); empty when the curve is flat"
 datum_ranwell_band_min_m,,,0.5,m,shallowest datum within 0.05 NSE of the best (D-229)
@@ -151,6 +159,9 @@ ground_src_n_lidar,,,7.0,wells,"of those wells, ground elevation from the LiDAR 
 floor_shift_step_m,,,0.25,m,E16 grid step across mean high water (1.88 m AOD): 1.75 to 2 m AOD
 floor_shift_split_nse_change,,,0.008531203236829488,,|change| in the fixed floor's median split NSE over that step (50_42 split_nse_median)
 floor_shift_efold_change_months,,,1.080918556442711,months,|change| in the fixed floor's median response time over that step (50_42 efold_median_months)
+floor_shift_wide_step_m,,,0.5,m,two E16 grid steps across mean high water: 1.5 to 2 m AOD
+floor_shift_wide_split_nse_change,,,0.021297907514458703,,|change| in the fixed floor's median split NSE over the two steps (50_42 split_nse_median)
+floor_shift_wide_efold_change_months,,,1.9285527506211757,months,|change| in the fixed floor's median response time over the two steps (50_42 efold_median_months)
 e17_verdict,,,-1.0,code,"a drainage base per cluster, candidate S: not supported (1 supported, 0 not resolved, -1 not supported, -2 not run); rule fixed before the run (D-287)"
 e17_base_S_C1_m_aod,,,8.0,m AOD,"C1 drainage base under candidate S (E17, chosen from the modern record only)"
 e17_base_R_C1_m_aod,,,9.023,m AOD,"C1 drainage base under candidate R (E17, chosen from the modern record only)"

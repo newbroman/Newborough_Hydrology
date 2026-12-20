@@ -112,7 +112,7 @@ Outputs (outputs/44_ranwell_hindcast/):
 
 from __future__ import annotations
 
-__version__ = "1.20.0"  # 2026-12-15 (N12b; Martin: "Follow the map for all three blocks"): the replant_1998 group is labelled "2002 replant outline" from document_register.REPLANT_2002_YEAR (NRW FRP Map 2, 2024); group id unchanged. Was "1.19.0"  # 2026-12-07 (coordinator; Martin: "1. Restyle 44_07; add a paper-style copy of 47_06"): plot_hindcast_paper() writes 44_07c_hindcast_paper.png for Paper M in Script 50b's 50_56 style (observed black, fitted-floor model green, no suptitle, 7.2 in wide). Additive: 44_07 and 44_07b, which the MS and report10 embed, unchanged. Was "1.18.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the 44_09 and 44_10 legends name the groups by config.CLUSTER_SHORT (C3o, C3f; D-348). No number moves; report keys unchanged. Was "1.17.0"  # 2026-11-27 (D-349 (1), (8)): every fit states its window - the fixed-floor fits and the "pre2018" / "whole" refits take start=config.RECORD_FIT_START (D-347 (6); no number moves); the open-dune count within the coastal reach is by land cover (01_locations.in_forest, not the group id) with the edge wells out (cluster_series.is_edge: WMC3 left it); the per-cluster slack-floor medians are over cluster-level wells. Was "1.16.0"  # 2026-11-27 (D-348): the inland slack-floor baseline and the per-forest-group summaries (residuals, pre-planting changes) from cluster-level wells; forest groups from FOREST_CIDS; notes name C3o and C3f, C5 keys kept. Was "1.15.0"  # Hollingham (2026) - 2026-11-23 (J-31). Emit-only: 44_report_numbers.csv gains
+__version__ = "1.21.0"  # 2026-12-20 (Martin, Gemini on Paper M v1_108): 44_07c breaks its lines at months with no reading (the 1952 gap at Sites 1 and 4); report keys ranwell_n_readings_site<N>, ranwell_n_months_site<N>, ranwell_last_month_site<N> per headline site. Additive. Was "1.20.0"  # 2026-12-15 (N12b; Martin: "Follow the map for all three blocks"): the replant_1998 group is labelled "2002 replant outline" from document_register.REPLANT_2002_YEAR (NRW FRP Map 2, 2024); group id unchanged. Was "1.19.0"  # 2026-12-07 (coordinator; Martin: "1. Restyle 44_07; add a paper-style copy of 47_06"): plot_hindcast_paper() writes 44_07c_hindcast_paper.png for Paper M in Script 50b's 50_56 style (observed black, fitted-floor model green, no suptitle, 7.2 in wide). Additive: 44_07 and 44_07b, which the MS and report10 embed, unchanged. Was "1.18.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the 44_09 and 44_10 legends name the groups by config.CLUSTER_SHORT (C3o, C3f; D-348). No number moves; report keys unchanged. Was "1.17.0"  # 2026-11-27 (D-349 (1), (8)): every fit states its window - the fixed-floor fits and the "pre2018" / "whole" refits take start=config.RECORD_FIT_START (D-347 (6); no number moves); the open-dune count within the coastal reach is by land cover (01_locations.in_forest, not the group id) with the edge wells out (cluster_series.is_edge: WMC3 left it); the per-cluster slack-floor medians are over cluster-level wells. Was "1.16.0"  # 2026-11-27 (D-348): the inland slack-floor baseline and the per-forest-group summaries (residuals, pre-planting changes) from cluster-level wells; forest groups from FOREST_CIDS; notes name C3o and C3f, C5 keys kept. Was "1.15.0"  # Hollingham (2026) - 2026-11-23 (J-31). Emit-only: 44_report_numbers.csv gains
 #   ranwell_span_first_month and ranwell_span_last_month, ISO dates (config.RANWELL_HINDCAST_SPAN), so the
 #   documents' "1951–53" are date fields (field_sync 1.3.0). No other output moves.
 # 1.14.0  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Script 03 1.31.0 puts Model B in
@@ -533,6 +533,10 @@ def plot_hindcast_paper(series: pd.DataFrame, metrics: pd.DataFrame, fig_path) -
     for ax, s in zip(axes, sites):
         sub = series[(series["site_no"] == s) & series["headline"]]
         m = metrics[(metrics["site_no"] == s) & metrics["headline"]].iloc[0]
+        # 1.21.0 (Martin 2026-12-20, Gemini on Paper M v1_108: the line bridged the 1952 gap at Sites 1 and 4):
+        # reindexed to every month between the first and last, so a month with no reading breaks the line
+        sub = sub.sort_values("month").drop_duplicates("month").set_index("month")
+        sub = sub.reindex(pd.period_range(sub.index.min(), sub.index.max(), freq="M")).rename_axis("month").reset_index()
         t = sub["month"].dt.to_timestamp()
         ax.plot(t, sub["obs_level_m_od"], "o-", ms=3, lw=1.4, color="black",
                 label="Ranwell 1951\u201353, monthly mean of readings", zorder=3)
@@ -1552,6 +1556,19 @@ def main() -> int:
         ("ranwell_span_last_month", SPAN[1].start_time.strftime("%Y-%m-%d"), "date",
          "last month of Ranwell's readings (config.RANWELL_HINDCAST_SPAN)"),
     ]
+    # 1.21.0 (Martin 2026-12-20, Gemini on Paper M v1_108: Figure 7's caption should say Site 8 has few readings):
+    # per headline site, the readings digitised (44_01), the months they make (the hindcast's n) and the last month
+    _lv = lv_out.assign(_m=pd.to_datetime(lv_out["date"]).dt.to_period("M"))
+    for s_ in sorted(hlm["site_no"].unique()):
+        _g = _lv[_lv["site_no"] == s_]
+        rn += [
+            (f"ranwell_n_readings_site{int(s_)}", float(len(_g)), "count",
+             f"site {int(s_)}: Ranwell's readings digitised from his Fig. 4 (44_01)"),
+            (f"ranwell_n_months_site{int(s_)}", float(_g["_m"].nunique()), "months",
+             f"site {int(s_)}: months with at least one reading (the monthly means the hindcast scores)"),
+            (f"ranwell_last_month_site{int(s_)}", _g["_m"].max().start_time.strftime("%Y-%m-%d"), "date",
+             f"site {int(s_)}: month of the last reading"),
+        ]
     # 1.13.0 (D-332): the hindcast keys keep their names and carry Model B (the forecaster); Model A at
     # the fixed floor follows as <key>_model_a and Model A at mean high water as <key>_mhw (Scenario 3).
     for sfx, csfx, lab in (("", "_modelB", "Model B"), ("_model_a", "", f"Model A at {DATUM:g} m"),

@@ -448,6 +448,7 @@ epoch_midpoint_gap_yr,,,22.833675564681723,yr,years between the two records' mid
 ccw_record_first_month,,,1989-05-01,date,first month of the CCW readings
 ccw_record_last_month,,,1996-04-01,date,last month of the CCW readings
 epoch_rate_if_linear_mm_yr,,,11.387165440841203,mm/yr,"NOT a rate: the open-ground median shift divided by the midpoint gap, quoted in the text only to be disclaimed"
+ccw_beta1_scaling_max_pct,,,10.000000000000009,%,"largest beta_1 scaling in config.CCW_BETA1_SCALINGS, percent above the fitted value (the upper edge of the shaded band in 39_04)"
 open_nse_mean_beta1_scale_1.00,,beta1 scale 1.00,0.4309703896590763,,"Model B: open-ground (in_forest False, n=5) mean NSE with beta_1 scaled by 1.00 (fitted value at scale 1.00)"
 open_bias_mean_beta1_scale_1.00,,beta1 scale 1.00,0.059581477337337804,m,"Model B: open-ground mean bias (predicted less observed, per get_metrics) with beta_1 scaled by 1.00"
 canopy_nse_mean_beta1_scale_1.00,,beta1 scale 1.00,-3.330074973282563,,"Model B: under-canopy (in_forest True, n=3) mean NSE with beta_1 scaled by 1.00"

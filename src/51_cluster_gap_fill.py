@@ -78,7 +78,7 @@ Run directly:  python3 src/51_cluster_gap_fill.py [--no-fig]
 """
 from __future__ import annotations
 
-__version__ = "1.8.1"  # 2026-12-10 (Martin, Paper M Figure 8: "I think it would be better in centimeters"): 51_10 in cm on plain-number log axes, its windows named before / after 2018 with their dates, the model rule named "fitted-floor model" (D-342). 51_07 and every number unchanged. Was "1.8.0"  # 2026-12-10 (D-373; Martin on the plain guide's Figure 8: "shouldn't you say stretch from March 2006, and then for the second one ... from January 2018? That would be clearer"): report numbers gapfill_window_{early,late}_{first,last}_month, the two hold-out stretches as dates, so the captions can name both. Additive. Was "1.7.0"  # 2026-12-03 (J-40, D-362; Martin: "just to adopt the nearest well anyway"): the tested product is also built with the nearest-well rule (no cluster), keys gapfill_nearest_wells_filled / _months_filled / _gaps_unfilled; 51_10_gap_fill_nearest.png is panels (a) and (b) without the cluster rules, for Paper M. The adopted rule, its product and every existing key are unchanged. Was "1.6.0"  # 2026-11-27 (D-349 A10): the CCW test and its control scored against Hydro_Cluster; the control on the modern record from RECORD_FIT_START; extended wells matched to the cluster centroids and given the group of that cluster and their land cover; the SSM rule fits from RECORD_FIT_START. Was "1.5.0"  # 2026-11-27 (D-348): the reference centroids the extended wells are matched to, and the cluster-median donor series, from cluster-level members; every well keeps its membership and is still filled. Was "1.4.1"  # 2026-11-27: Ward on sqrt(2(1 - r)), as Script 02 1.21.0. Was "1.4.0"  # Hollingham (2026) - 2026-11-24 (Paper 1 review). Figure 51_07 panel (c) names the wells in its
+__version__ = "1.9.0"  # 2026-12-20 (Martin, Gemini on Paper M v1_108 Figure 8): 51_10 adds the fixed-floor bar (ssm_model_a, which Section 4.5 quotes), the number of wells under each bar, "absolute miss" on both axes, and panel (b) shades the neighbours under DONOR_TWIN_EXCLUDE_M as context only; report keys gapfill_n_dist_over_1km_<rule> and _window. Figure 51_07 and every existing number unchanged. Was "1.8.1"  # 2026-12-10 (Martin, Paper M Figure 8: "I think it would be better in centimeters"): 51_10 in cm on plain-number log axes, its windows named before / after 2018 with their dates, the model rule named "fitted-floor model" (D-342). 51_07 and every number unchanged. Was "1.8.0"  # 2026-12-10 (D-373; Martin on the plain guide's Figure 8: "shouldn't you say stretch from March 2006, and then for the second one ... from January 2018? That would be clearer"): report numbers gapfill_window_{early,late}_{first,last}_month, the two hold-out stretches as dates, so the captions can name both. Additive. Was "1.7.0"  # 2026-12-03 (J-40, D-362; Martin: "just to adopt the nearest well anyway"): the tested product is also built with the nearest-well rule (no cluster), keys gapfill_nearest_wells_filled / _months_filled / _gaps_unfilled; 51_10_gap_fill_nearest.png is panels (a) and (b) without the cluster rules, for Paper M. The adopted rule, its product and every existing key are unchanged. Was "1.6.0"  # 2026-11-27 (D-349 A10): the CCW test and its control scored against Hydro_Cluster; the control on the modern record from RECORD_FIT_START; extended wells matched to the cluster centroids and given the group of that cluster and their land cover; the SSM rule fits from RECORD_FIT_START. Was "1.5.0"  # 2026-11-27 (D-348): the reference centroids the extended wells are matched to, and the cluster-median donor series, from cluster-level members; every well keeps its membership and is still filled. Was "1.4.1"  # 2026-11-27: Ward on sqrt(2(1 - r)), as Script 02 1.21.0. Was "1.4.0"  # Hollingham (2026) - 2026-11-24 (Paper 1 review). Figure 51_07 panel (c) names the wells in its
 #   cells (Martin: "might be better to put the well names in the table cells"); the grey still carries the count.
 # "1.3.0"  # Hollingham (2026) - 2026-11-24 (T-220, D-334). Figure 51_07 panel (a) draws the Model B
 #   SSM run and no longer the Model A fixed-floor column; Model A stays in the CSV and report numbers as reference.
@@ -122,7 +122,7 @@ from utils.config import (                                    # noqa: E402
     GAPFILL_N_PERM, GAPFILL_SEED, GAPFILL_DURABLE_PAIR_SHARE, GAPFILL_CCW_MAX_CENSORED_SHARE, GAPFILL_RULE_ORDER, GAPFILL_PRODUCT_PARTIAL_COVER, E8E_P,
     REFERENCE_CUTOFF_DATE, RECORD_START_DISPLAY, MSL_SPRING_MONTHS, MSL_MIN_MONTHS_PER_SPRING,
     SUMMER_MINIMUM_MONTHS, WINTER_RECHARGE_MONTHS, CLUSTER_LABELS, CLUSTER_COLOURS,
-    HYDRO_CLUSTER_LABELS, RECORD_FIT_START,
+    HYDRO_CLUSTER_LABELS, RECORD_FIT_START, DRAINAGE_DATUM,
 )
 from utils.data_utils import normalize_well_name              # noqa: E402
 from utils.model_utils import fit_ssm, simulate_ssm           # noqa: E402
@@ -579,7 +579,7 @@ def reconstruct(W, ref_cols, ext_cols, aud, xy, rule: str, cover: float, product
 # ──────────────────────────────────────────────────────────────────────────────
 # Report and figure
 # ──────────────────────────────────────────────────────────────────────────────
-def report_numbers(cd, sc, adopted, best_rule, dr, pairs, recon, pairs_p, recon_p) -> ReportNumbers:
+def report_numbers(cd, sc, adopted, best_rule, dr, pairs, recon, pairs_p, recon_p, ho=None) -> ReportNumbers:
     rr = ReportNumbers()
     for wname, win in windows().items():    # 1.8.0 (D-373): the two hidden stretches, for Paper M's Figure 8 caption
         rr.add(f"gapfill_window_{wname}_first_month", f"{win[0]:%Y-%m-%d}", unit="date",
@@ -621,6 +621,15 @@ def report_numbers(cd, sc, adopted, best_rule, dr, pairs, recon, pairs_p, recon_
     rr.add("gapfill_best_rule", best_rule, unit="text", note="lowest pooled median |MSL error| (D-275)")
     rr.add("gapfill_distance_rho", dr["rho"], unit="rho", note=f"Spearman, |MSL error| against donor distance, n {dr['n']} (D-275)")
     rr.add("gapfill_distance_p", dr["p"], unit="p", note="(D-275)")
+    # 1.9.0 (Martin 2026-12-20, Gemini on Paper M Figure 8b): the far donors -- more than 1 km from their target --
+    # per rule, and how many of them fall in the early window, for the caption
+    _far = pd.DataFrame(columns=["rule", "window"]) if ho is None else ho[ho["rule"].isin(["nearest", "best_r"]) & (ho["twins"] == "allowed") & (ho["dist_m"] > 1000.0)]
+    for _rule in ("nearest", "best_r"):
+        _f = _far[_far["rule"] == _rule]
+        rr.add(f"gapfill_n_dist_over_1km_{_rule}", float(len(_f)), unit="targets",
+               note=f"{_rule}, neighbours allowed: targets whose donor is more than 1 km away (Figure 51_10b)")
+        rr.add(f"gapfill_n_dist_over_1km_{_rule}_early", float((_f["window"] == "early").sum()), unit="targets",
+               note=f"{_rule}: of those, in the early window")
     rr.add("gapfill_wells_filled", int(pairs[pairs["n_filled"] > 0]["well"].nunique()) if len(pairs) else 0, unit="wells",
            note="wells with at least one month filled (D-275)")
     rr.add("gapfill_gaps_unfilled", int((pairs["n_filled"] == 0).sum()) if len(pairs) else 0, unit="gaps",
@@ -660,7 +669,9 @@ def plot(ho, cdt, cd, rules=None, out=None, panel_c=True, paper=False) -> None:
         wlab[wname] = (f"{'before' if win[-1] < pd.Timestamp(MODEL_AB_SPLIT_DATE) else 'after'} "
                        f"{pd.Timestamp(MODEL_AB_SPLIT_DATE):%Y} ({win[0]:%b %Y} to {win[-1]:%b %Y})") if paper else f"{wname} window"
     rlab = (lambda r: {"ssm_model_b": "fitted-floor model", "best_r": "best-correlated well",
-                       "nearest": "nearest well"}.get(r, r.replace("_", " "))) if paper else (lambda r: r.replace("_", " "))
+                       "nearest": "nearest well",
+                       "ssm_model_a": f"fixed-floor model ({DRAINAGE_DATUM:g} m)"}.get(r, r.replace("_", " "))) \
+        if paper else (lambda r: r.replace("_", " "))
 
     def _plain(axis, log=True):
         if paper:
@@ -678,13 +689,17 @@ def plot(ho, cdt, cd, rules=None, out=None, panel_c=True, paper=False) -> None:
             if len(v):
                 a.plot([x - 0.12, x + 0.12], [v.median()] * 2, color=col, lw=2,
                        label=wlab[wname] if i == 0 else None)
+            if paper:   # 1.9.0: the number of wells scored under each bar
+                a.text(x, 0.02, f"{len(v)}", transform=a.get_xaxis_transform(), ha="center", va="bottom",
+                       fontsize=6.5, color=col)
     a.set_xticks(range(len(rules)))
     a.set_xticklabels([rlab(r) for r in rules], rotation=20, ha="right", fontsize=7)
-    a.set_ylabel(f"held-out spring level (MSL) error, |{u_}|" if not paper else f"miss in the spring level ({u_})")
+    a.set_ylabel(f"held-out spring level (MSL) error, |{u_}|" if not paper else f"absolute miss in the spring level ({u_})")
     a.set_yscale("log")
     _plain(a.yaxis)
     a.set_title("(a) each rule, both windows, twins excluded; bars are medians" if not paper else
-                f"(a) each method; bars are medians; neighbours under {DONOR_TWIN_EXCLUDE_M:g} m left out", loc="left", fontsize=8)
+                f"(a) each method; bars are medians, n under each; neighbours under {DONOR_TWIN_EXCLUDE_M:g} m left out",
+                loc="left", fontsize=8)
     a.legend(fontsize=7)
     a = ax[1]
     g = ho[ho["rule"].isin(["nearest", "best_r"]) & (ho["twins"] == "allowed")].dropna(subset=["dist_m", "msl_abs_err"])
@@ -692,9 +707,13 @@ def plot(ho, cdt, cd, rules=None, out=None, panel_c=True, paper=False) -> None:
         s = g[g["rule"] == rule]
         a.plot(s["dist_m"], s["msl_abs_err"] * k_, mk, ms=3, alpha=0.6, label=rlab(rule))
     a.axvline(DONOR_TWIN_EXCLUDE_M, color="0.6", lw=0.7, ls="--")
+    if paper:   # 1.9.0: the neighbours (a) leaves out, shown for context only
+        a.axvspan(max(float(g["dist_m"].min()) * 0.8, 0.1), DONOR_TWIN_EXCLUDE_M, color="0.92", zorder=0, lw=0)
+        a.text(0.02, 0.97, f"under {DONOR_TWIN_EXCLUDE_M:g} m: context only,\nleft out of (a)", transform=a.transAxes,
+               ha="left", va="top", fontsize=6.5, color="0.35")
     a.set_xscale("log")
     a.set_xlabel("donor distance (m)" if not paper else "distance to the neighbour (m)")
-    a.set_ylabel(f"|MSL error| ({u_})" if not paper else f"miss in the spring level ({u_})")
+    a.set_ylabel(f"|MSL error| ({u_})" if not paper else f"absolute miss in the spring level ({u_})")
     if paper:
         a.xaxis.set_major_locator(mticker.FixedLocator([1, 10, 100, 1000]))
     _plain(a.xaxis, log=False); _plain(a.yaxis, log=False)
@@ -796,7 +815,7 @@ def main(no_fig: bool = False) -> int:
          f"{int((recon_n['source'] == 'reconstructed').sum())} months filled, {int((pairs_n['n_filled'] == 0).sum())} gaps left empty")
 
     phase(5, "Outputs")
-    rr = report_numbers(cd, sc, adopted, best_rule, dr, pairs, recon, pairs_p, recon_p)
+    rr = report_numbers(cd, sc, adopted, best_rule, dr, pairs, recon, pairs_p, recon_p, ho=ho)
     rr.add("gapfill_nearest_wells_filled", int(pairs_n[pairs_n["n_filled"] > 0]["well"].nunique()) if len(pairs_n) else 0,
            unit="wells", note="the tested product with the nearest-well rule (no cluster): wells with a month filled (D-362)")
     rr.add("gapfill_nearest_months_filled", int((recon_n["source"] == "reconstructed").sum()) if len(recon_n) else 0,
@@ -806,7 +825,8 @@ def main(no_fig: bool = False) -> int:
     rr.save(OUT_51_REPORT_NUMBERS); saved(f"{OUT_51_REPORT_NUMBERS.name} ({len(rr.rows)} rows)")
     if not no_fig:
         plot(ho, cdt, cd)
-        plot(ho, cdt, cd, rules=("nearest", "best_r", "ssm_model_b"), out=OUT_51_FIG_NEAREST, panel_c=False, paper=True)   # 1.7.0
+        plot(ho, cdt, cd, rules=("nearest", "best_r", "ssm_model_b", "ssm_model_a"), out=OUT_51_FIG_NEAREST,
+             panel_c=False, paper=True)   # 1.7.0; 1.9.0 the fixed-floor bar, which Paper M's Section 4.5 quotes
     done("51")
     return 0
 

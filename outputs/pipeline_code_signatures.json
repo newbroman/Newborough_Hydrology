@@ -883,8 +883,8 @@
    }
   },
   "39_ccw_hindcast.py": {
-   "recorded": "2026-12-20T12:23:34Z",
-   "sig": "cb4d0e426dd61125",
+   "recorded": "2026-12-20T13:10:39Z",
+   "sig": "e5c9107370b2a414",
    "utils": {
     "utils/config.py": "bb0d1eb11ded51e6",
     "utils/console_utils.py": "d72037dc511ba6fa",
@@ -933,8 +933,8 @@
    }
   },
   "44_ranwell_hindcast.py": {
-   "recorded": "2026-12-19T06:30:02Z",
-   "sig": "07d6a186c5d03514",
+   "recorded": "2026-12-20T13:10:55Z",
+   "sig": "3c17fdca371c7f74",
    "utils": {
     "utils/cluster_series.py": "66ce2df0eddbf1c8",
     "utils/config.py": "46cb97c26d650d28",
@@ -972,8 +972,8 @@
    }
   },
   "47_hindcast_film.py": {
-   "recorded": "2026-12-16T16:11:04Z",
-   "sig": "d4d43f0bdbf8952d",
+   "recorded": "2026-12-20T13:40:07Z",
+   "sig": "bdd971a893cd686d",
    "utils": {
     "utils/config.py": "649f9aa8ec715fb0",
     "utils/console_utils.py": "694d25a880187ac1",
@@ -1044,8 +1044,8 @@
    }
   },
   "50b_datum_bases.py": {
-   "recorded": "2026-12-19T06:45:26Z",
-   "sig": "cd26fb462702de41",
+   "recorded": "2026-12-20T13:35:01Z",
+   "sig": "6abe18a6fa0ad6d3",
    "utils": {
     "utils/clearfell_common.py": "34a57794e4373b82",
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -1065,8 +1065,8 @@
    }
   },
   "50c_transfer.py": {
-   "recorded": "2026-12-20T11:33:02Z",
-   "sig": "f809ecff2ff9c171",
+   "recorded": "2026-12-20T13:35:24Z",
+   "sig": "77d2e3ae29f64a34",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",
     "utils/cluster_series.py": "30124698716afc6d",
@@ -1125,11 +1125,11 @@
    }
   },
   "51_cluster_gap_fill.py": {
-   "recorded": "2026-12-19T07:36:43Z",
-   "sig": "1097bfbb3847c2e9",
+   "recorded": "2026-12-20T13:23:00Z",
+   "sig": "8eb307b716886ea6",
    "utils": {
     "utils/cluster_series.py": "9b7ea41a7f4f8af7",
-    "utils/config.py": "54a8534e8449012f",
+    "utils/config.py": "4304c94cfe9c1a97",
     "utils/console_utils.py": "b821f3863b17364f",
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/hindcast_utils.py": "844cdf2bdab7873e",

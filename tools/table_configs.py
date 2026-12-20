@@ -1699,6 +1699,51 @@ TABLES = [
              "template": "{positive_TLM_NSE:.0f} / {positive_ModelA_NSE:.0f} / {positive_MHW_NSE:.0f} / {positive_ModelB_NSE:.0f}"},
         ],
     },
+    # 2026-12-20 (Paper M v1_107; Martin: "approve the restructure"): Paper M's data-sources table, Table 1 of the
+    # paper. The periods and counts are Script 48 1.27.0's 48_09 (read from the scripts that load each record); the
+    # labels and roles are fixed here, by source_id.
+    {
+        "id": "paperM/TableSources",
+        "doc": "docs/papers/paper_M/PaperM_v*.odt",
+        "table_name": "TableSources",
+        "caption": "Paper M - the records used: period and wells, by source (Script 48 48_09)",
+        "sources": {"ds": "outputs/48_pastas_crosscheck/48_09_data_sources.csv"},
+        "rows": {"source": "ds",
+                 "order": {"col": "source_id", "values": ["dipwells", "raf_valley_monthly", "midas_hourly", "ccw",
+                                                          "ranwell", "dgps", "lidar", "ukcp18"]}},
+        "header": ["Source", "Record", "Period", "Wells", "Used for"],
+        "columns": [
+            {"col": "source_id", "fmt": "map", "map": {
+                "dipwells": "Dipwell network",
+                "raf_valley_monthly": "RAF Valley (Met Office)",
+                "midas_hourly": "RAF Valley, MIDAS Open hourly weather (Met Office)",
+                "ccw": "Countryside Council for Wales",
+                "ranwell": "Ranwell (1959)",
+                "dgps": "Differential-GPS survey",
+                "lidar": "Welsh Government LiDAR terrain model",
+                "ukcp18": "UKCP18 regional projections (Met Office, 2018)"}},
+            {"col": "source_id", "fmt": "map", "map": {
+                "dipwells": "Water levels, read at the end of each month",
+                "raf_valley_monthly": "Monthly rainfall and temperature; Thornthwaite PET",
+                "midas_hourly": "Wind, humidity and radiation; Penman–Monteith PET",
+                "ccw": "Monthly water levels at wells the network still reads",
+                "ranwell": "Monthly water levels at slack sites, positions approximate",
+                "dgps": "Ground elevation at the wells",
+                "lidar": "Ground elevation at the other wells; the site hillshade",
+                "ukcp18": "Seasonal changes in rainfall and PET, RCP8.5"}},
+            {"col": "period", "fmt": "text"},
+            {"col": "count", "fmt": "text"},
+            {"col": "source_id", "fmt": "map", "map": {
+                "dipwells": "Every fit and test (Sections 3 and 4)",
+                "raf_valley_monthly": "The forcing of every model and both hindcasts",
+                "midas_hourly": "The check on the PET method (Section 4.7)",
+                "ccw": "The drier-decade hindcast (Sections 3.5 and 4.4)",
+                "ranwell": "The seasons hindcast (Sections 3.5 and 4.4)",
+                "dgps": "The floor at mean high water (Section 3.3)",
+                "lidar": "The floor at mean high water, Figure 1 and the LiDAR check (Sections 3.3 and 4.7)",
+                "ukcp18": "The projections (Sections 3.7 and 4.8)"}},
+        ],
+    },
     {
         "id": "paperM/Table3",
         "doc": "docs/papers/paper_M/PaperM_v*.odt",

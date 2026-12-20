@@ -1,4 +1,6 @@
 Parameter,Well,Era,Value,Unit,Note
+midas_weather_first_year,,,1957.0,year,"first year of the MIDAS Open hourly weather files for RAF Valley (data/midas_weather), the Penman-Monteith inputs"
+midas_weather_last_year,,,2023.0,year,last year of the MIDAS Open hourly weather files for RAF Valley (data/midas_weather)
 modelab_split_date,,,2018-01-01,date,the split-sample tests fit before / from this month (config.MODEL_AB_SPLIT_DATE)
 modelab_nse_fwd_A_median_all,,,0.601084478969583,,"median out-of-sample NSE, Model A, fitted before 2018-01-01, free-run over the other side; n = 66 wells (all)"
 modelab_nse_fwd_B_median_all,,,0.7656175175093123,,"median out-of-sample NSE, Model B, fitted before 2018-01-01, free-run over the other side; n = 66 wells (all)"

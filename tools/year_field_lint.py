@@ -22,7 +22,7 @@ WHY
 """
 from __future__ import annotations
 
-__version__ = "1.0.2"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: MIRRORS.
+__version__ = "1.0.3"  # 2026-12-20 (Paper M v1_107 cites van Willegen et al. (2025), co-authored by Martin): a year after "and Hollingham" - a later co-author in a published reference - is not a self-citation year. Was "1.0.2"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: MIRRORS.
 # 1.0.1  # Hollingham (2026) — 2026-11-24. Martin: "we should only be changing 2026 in references with
 #   Hollingham, written before hand" and "the two by lines will need updating too": a year after "Hollingham" in a
 #   reference or citation, and the year under "M. Hollingham" in a byline, count; a record date ("by early 2026") never.
@@ -46,7 +46,9 @@ FIELD = re.compile(r"<text:user-field-get\b.*?</text:user-field-get>", re.S)
 PARA = re.compile(r"<text:(p|h)\b[^>]*?(?<!/)>(.*?)</text:\1>", re.S)
 # A year after "Hollingham" in any citation style the corpus uses: (Hollingham, 2026a), Hollingham (2026d),
 # Hollingham, M. (2026c), Hollingham, M., 2026e. — and a byline: "M. Hollingham" then the year, or "Draft — 2026".
-CITE = re.compile(r"Hollingham(?:,? M\.,?)?\s*[(,]?\s*(?:\d{4}[a-h]?,\s*)*(20\d\d)(?![\d-])")
+# 1.0.3: a reference where Hollingham is a later co-author ("Williams, G. and Hollingham, M. (2025)") is a published
+# work by others with a fixed year, not one of Martin's own forthcoming papers; "and " before the name excludes it.
+CITE = re.compile(r"(?<!and )Hollingham(?:,? M\.,?)?\s*[(,]?\s*(?:\d{4}[a-h]?,\s*)*(20\d\d)(?![\d-])")
 BYLINE = re.compile(r"^(?:Draft\s*[—-]\s*)?(20\d\d)$")
 # The report's issue line in a reference entry: "Technical report, October 2026." (the month stays typed text).
 ISSUE = re.compile(r"Technical report, (?:January|February|March|April|May|June|July|August|September|October|November|December) (20\d\d)(?!\d)")
@@ -101,6 +103,7 @@ def selftest() -> int:
     f = '<text:user-field-get text:name="PUB_YEAR_REPORT_dp0">2026</text:user-field-get>'
     check("a bare citation counts", bare_years(p("as shown (Hollingham, 2026d).")) == 1)
     check("each citation style counts", bare_years(p("Hollingham (2026a); Hollingham, M. (2026b) T; Hollingham, M., 2026c. T")) == 3)
+    check("a later co-author's published year does not count", bare_years(p("Williams, G. and Hollingham, M. (2025) T")) == 0)
     check("a field does not count", bare_years(p(f"as shown (Hollingham, {f}d).")) == 0)
     check("another author's year does not count", bare_years(p("tide levels (UKHO, 2026).")) == 0)
     check("a date does not count", bare_years(p("Added 2026-07-18; Hollingham 2026-08-01 note")) == 0)

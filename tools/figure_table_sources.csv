@@ -96,6 +96,7 @@ PaperM_v*.odt,Table,Table1,08_wellset_nse_medians.csv
 PaperM_v*.odt,Table,Table2,48_06_wellset_summary.csv
 PaperM_v*.odt,Table,Table3,48_06_wellset_summary.csv
 PaperM_v*.odt,Table,TableFloors,48_report_numbers.csv
+PaperM_v*.odt,Table,TableSources,48_09_data_sources.csv
 PAPER1_SI_methods_v*.odt,Table,Table6,25_01_panel_fit_parameters.csv
 report9.odt,Table,1.20,09c_report_numbers.csv
 report9.odt,Table,1.21,09c_09_summer_minima_baci_table.csv

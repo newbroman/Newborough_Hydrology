@@ -3233,6 +3233,7 @@ memcov_forest_free_own_ssm_response_delta_0_mm_yr_dp1,outputs/25_coastal_gradien
 memcov_forest_free_own_ssm_response_delta_0_se_dp1,outputs/25_coastal_gradient/25_report_numbers.csv,memcov_forest_free_own_ssm_response_delta_0_se,1,,1,,−,,born a field in PaperC,,
 memcov_forest_free_own_ssm_response_rss_dp0,outputs/25_coastal_gradient/25_report_numbers.csv,memcov_forest_free_own_ssm_response_rss,1,,0,,−,,born a field in PaperC,,
 merge_distance_k5_dp2,outputs/02_clustering/02_report_numbers.csv,merge_distance_k5,1,,2,,−,,bound by Paper1_apply_bind.csv (docs/papers/paper_1/text/Paper1.md),,
+midas_weather_first_year_dp0,outputs/48_pastas_crosscheck/48_report_numbers.csv,midas_weather_first_year,1,,0,,−,,bound by bind.csv (docs/papers/paper_M/text/PaperM.md),,
 model_b_beta3_min_dp4,outputs/03_state_space_model/03_report_numbers.csv,model_b_beta3_min,1,,4,,−,,born a field in PaperM v1_71 (2026-12-10),,
 modelab_base_depth_B_m_median_all_dp1,outputs/48_pastas_crosscheck/48_report_numbers.csv,modelab_base_depth_B_m_median_all,1,,1,,−,,born a field in PaperM,,
 modelab_corr_alpha_beta_3_B_median_all_dp2,outputs/48_pastas_crosscheck/48_report_numbers.csv,modelab_corr_alpha_beta_3_B_median_all,1,,2,,−,,born a field in PaperM,,

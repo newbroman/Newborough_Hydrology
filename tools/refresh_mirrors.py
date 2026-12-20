@@ -19,12 +19,19 @@ suffix, so a bumped filename is picked up without editing this script.
 
 Usage:
     python3 tools/refresh_mirrors.py            # refresh everything
-    python3 tools/refresh_mirrors.py --check    # fail if any mirror is stale
+    python3 tools/refresh_mirrors.py --check    # fail if any mirror is stale (content stamp; mtime for legacy)
+    python3 tools/refresh_mirrors.py --selftest # the --check classification on synthetic ODTs
     python3 tools/refresh_mirrors.py --only report10
 """
 from __future__ import annotations
 
-__version__ = "1.13.0"  # 2026-12-19 (D-380, changelog 2026-12-19i): the Paper U family (Hollingham 2026g, the mapping paper) is registered. Was "1.12.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: declared inputs.
+__version__ = "1.14.0"  # 2026-12-20: --check takes the CONTENT STAMP as the authority. A stamped mirror whose
+#   source-sha256 matches its live source is current whatever the mtimes say; an older mirror mtime is printed as
+#   advisory. Measured 2026-12-20: every fresh drive_pull (or git checkout) left the ODTs newer than their mirrors,
+#   so report9 read STALE while `--verify --only report9` gave MATCH byte for byte. mtime still decides for a legacy
+#   (unstamped) mirror, which carries no content evidence. The section-4b guard is unchanged: a stamp that disagrees
+#   with the ODT on disk is STALE (content) whatever the mtimes, and a touched mirror cannot clear it. --selftest.
+# 1.13.0  # 2026-12-19 (D-380, changelog 2026-12-19i): the Paper U family (Hollingham 2026g, the mapping paper) is registered. Was "1.12.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: declared inputs.
 # 1.12.0  # 2026-11-30 (D-354): PaperC_SI retired - no longer a mirror source, so field_sync no longer checks it. Was "1.11.0"  # Hollingham (2026) — 2026-11-26 (the Fable gate review; D-327): declares the ODTs as an input - SKIP without them
 #   (a session without the Drive secret) instead of a crash or a false "STALE, regenerate"; a WRITE without them is
 #   refused, because it rebuilt the committed file from nothing (87 provenance-ledger lines deleted in the review).
@@ -228,10 +235,10 @@ def require_supported_pandoc(writing: bool) -> None:
             f"{'.'.join(str(n) for n in MIN_PANDOC)} (the cloud container has "
             f"3.1.3); do not commit mirrors written here.")
     print(f"  WARN   {msg}")
-    print("         --check compares MODIFICATION TIMES ONLY — it never reads the "
-          "content — so")
-    print("         a mirror written here will read as current while missing its "
-          "equations.")
+    print("         --check compares the source's content hash with the mirror's stamp; it "
+          "does not")
+    print("         re-run pandoc, so a mirror written here can read as current while "
+          "missing its equations.")
 
 
 _ATX_FLAG = "--markdown-headings=atx"
@@ -299,6 +306,100 @@ def convert(src: Path, dst: Path) -> None:
     dst.write_text(banner + text, encoding="utf8")
 
 
+def classify(src: Path, dst: Path) -> tuple[str, list[str]]:
+    """--check's verdict on one mirror: (status, advisory notes). 1.14.0.
+
+    status is one of
+      OK        stamped, and the stamp's source-sha256 equals the live source's content hash
+      LEGACY    unstamped and not older than its source (mtime is all there is to go on)
+      STALE     missing; stamp disagrees with the live source; or unstamped and older than its source
+      FOREIGN   stamped by a pandoc below MIN_PANDOC (wins over OK: the content may be short)
+
+    The content stamp is the authority. mtime is consulted only for an unstamped mirror, because the
+    mtimes carry no content evidence: drive_pull (rclone) and a git checkout each reset them, so a fresh
+    tree reads every ODT as newer than its mirror. A stamp that disagrees with the ODT on disk is STALE
+    whatever the mtimes say - touching the mirror cannot clear it (CLAUDE.md section 4b). What the stamp
+    cannot see is an ODT that is itself stale (an old copy on this disk): that is the Drive comparison's
+    job (nrg_git.sh mirror source guard, cloud_ship --verify), not this check's.
+    """
+    if not dst.exists():
+        return "STALE", ["missing"]
+    sha, pandoc = _read_stamp(dst)
+    older = dst.stat().st_mtime < src.stat().st_mtime
+    notes: list[str] = []
+    if pandoc is not None and pandoc < MIN_PANDOC:
+        return "FOREIGN", [f"pandoc {'.'.join(str(n) for n in pandoc)}"]
+    if sha is None:
+        return ("STALE", ["legacy, no stamp; mirror older than source"]) if older \
+            else ("LEGACY", ["legacy, mtime only"])
+    if sha != _source_content_hash(src):
+        return "STALE", ["content: stamp " + sha + " != source " + _source_content_hash(src)]
+    if older:
+        notes.append("mtime older than source; content stamp matches (advisory - a pull or checkout resets mtimes)")
+    return "OK", notes
+
+
+def _selftest() -> int:
+    """Synthetic ODTs and mirrors with forced mtimes; no pandoc run, no repository file touched.
+
+    The fixture mirrors are named *.mirror, not *.md: docref_lint reads a quoted *.md as a citation.
+    """
+    import os                                                 # noqa: PLC0415
+    fails = 0
+
+    def odt(path: Path, body: str) -> Path:
+        with zipfile.ZipFile(path, "w") as z:
+            z.writestr("mimetype", "application/vnd.oasis.opendocument.text")
+            z.writestr("content.xml", f"<office:document-content>{body}</office:document-content>")
+        return path
+
+    def mirror(path: Path, src: Path | None, pandoc: str = "3.1.3") -> Path:
+        stamp = f" source-sha256={_source_content_hash(src)} pandoc={pandoc}" if src else ""
+        path.write_text(f"<!-- GENERATED MIRROR of x.odt — do not edit.{stamp} -->\n<!-- r -->\n\nbody\n",
+                        encoding="utf8")
+        return path
+
+    def age(path: Path, t: float) -> None:
+        os.utime(path, (t, t))
+
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp)
+        T = 1_700_000_000.0
+        a = odt(d / "a.odt", "<p>the text</p>")
+        b = odt(d / "b.odt", "<p>the text, edited</p>")
+        cases = []
+        # 1. the 2026-12-20 case: a fresh pull leaves the ODT newer; the stamp matches -> current, advisory
+        m = mirror(d / "pulled.mirror", a); age(m, T); age(a, T + 3600)
+        cases.append(("fresh pull, stamp matches, mirror older", *classify(a, m), "OK", True))
+        # 2. section 4b: the ODT was edited after the mirror was written -> STALE although the mirror is newer
+        m = mirror(d / "edited.mirror", a); age(b, T); age(m, T + 3600)
+        cases.append(("ODT edited, mirror touched newer", *classify(b, m), "STALE", False))
+        # 3. the same edit with honest mtimes
+        m = mirror(d / "edited2.mirror", a); age(m, T); age(b, T + 3600)
+        cases.append(("ODT edited, mirror older", *classify(b, m), "STALE", False))
+        # 4. stamp matches and mtimes agree -> plain OK, no note
+        m = mirror(d / "plain.mirror", a); age(a, T); age(m, T + 3600)
+        cases.append(("stamp matches, mirror newer", *classify(a, m), "OK", False))
+        # 5/6. legacy: mtime is all there is
+        m = mirror(d / "leg_old.mirror", None); age(m, T); age(a, T + 3600)
+        cases.append(("legacy, mirror older", *classify(a, m), "STALE", False))
+        m = mirror(d / "leg_new.mirror", None); age(a, T); age(m, T + 3600)
+        cases.append(("legacy, mirror newer", *classify(a, m), "LEGACY", False))
+        # 7. foreign pandoc, even with a matching stamp and a newer mirror
+        m = mirror(d / "foreign.mirror", a, pandoc="2.9.2"); age(a, T); age(m, T + 3600)
+        cases.append(("foreign pandoc, stamp matches", *classify(a, m), "FOREIGN", False))
+        # 8. missing mirror
+        cases.append(("mirror missing", *classify(a, d / "absent.mirror"), "STALE", False))
+        for label, got, notes, want, want_note in cases:     # each classified as it was set up: a.odt is re-aged
+            noted = any("advisory" in n for n in notes)
+            ok = got == want and noted == want_note
+            fails += not ok
+            print(f"  {'PASS' if ok else 'FAIL'}  {label}: {got}"
+                  f"{' (advisory note)' if noted else ''}  (want {want}{' + note' if want_note else ''})")
+    print(f"refresh_mirrors selftest: {'OK' if not fails else f'{fails} FAILED'}")
+    return 1 if fails else 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true",
@@ -322,7 +423,11 @@ def main() -> int:
     ap.add_argument("--verify", action="store_true",
                     help="regenerate each mirror in a temp dir and byte-compare; "
                          "reads content, not timestamps")
+    ap.add_argument("--selftest", action="store_true",
+                    help="run --check's classification on synthetic ODTs and exit")
     args = ap.parse_args()
+    if args.selftest:
+        return _selftest()
     # 2026-11-26 (the Fable gate review; D-327): the ODTs are an input. Without them (a session without the
     # Drive secret, CLAUDE.md 4g) this gate said STALE or crashed; it now says SKIP and names what is missing.
     sys.path.insert(0, str(REPO / "tools"))
@@ -379,33 +484,21 @@ def main() -> int:
     stale = []
     foreign = []
     legacy = 0
+    advisory = 0
     for src, dst in jobs:
-        fresh = dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime
         if args.check:
-            print(f"{'OK   ' if fresh else 'STALE'}  {dst.relative_to(REPO)}"
-                  f"   <- {src.relative_to(REPO)}")
-            if not fresh:
+            status, notes = classify(src, dst)
+            label = {"OK": "OK   ", "LEGACY": "OK   "}.get(status, status)
+            print(f"{label}  {dst.relative_to(REPO)}   <- {src.relative_to(REPO)}")
+            for n in notes:
+                print(f"       {n}")
+            if status == "STALE":
                 stale.append(dst)
-            # Content stamp check, independent of the mtime comparison above:
-            # a mirror can be newer than its source (mtime "OK") while its
-            # stamped hash no longer matches, or while it was written by a
-            # pandoc below MIN_PANDOC. Neither of those is visible to mtime.
-            if dst.exists():
-                sha, pandoc = _read_stamp(dst)
-                if sha is not None:
-                    live_hash = _source_content_hash(src)
-                    if sha != live_hash:
-                        print(f"       STALE (content)  {dst.relative_to(REPO)}")
-                        if dst not in stale:
-                            stale.append(dst)
-                if pandoc is not None and pandoc < MIN_PANDOC:
-                    v = ".".join(str(n) for n in pandoc)
-                    print(f"       FOREIGN (pandoc {v})  {dst.relative_to(REPO)}")
-                    if dst not in foreign:
-                        foreign.append(dst)
-                if sha is None and pandoc is None:
-                    print(f"       OK (legacy, mtime only)  {dst.relative_to(REPO)}")
-                    legacy += 1
+            elif status == "FOREIGN":
+                foreign.append(dst)
+            elif status == "LEGACY":
+                legacy += 1
+            advisory += any("advisory" in n for n in notes)
             continue
         convert(src, dst)
         print(f"  wrote {dst.relative_to(REPO)}  <- {src.relative_to(REPO)}")
@@ -418,6 +511,9 @@ def main() -> int:
     if args.check:
         print(f"\nAll mirrors current. {legacy} mirror(s) still legacy "
               f"(no content stamp; advisory only).")
+        if advisory:
+            print(f"{advisory} mirror(s) older than their source by mtime with a matching content stamp "
+                  f"(advisory: a pull or checkout resets mtimes; --verify settles it).")
         return 0
     # The section map is read from the same ODTs the mirrors are: regenerate it
     # whenever a report chapter or the master was mirrored, so map and mirror

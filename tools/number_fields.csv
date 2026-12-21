@@ -4534,3 +4534,6 @@ msl5_shift_mean_m_c3o_2050s_dp3,outputs/26b_van_willegen_msl_projections/26b_rep
 msl5_shift_mean_m_c3o_2080s_dp3,outputs/26b_van_willegen_msl_projections/26b_report_numbers.csv,"msl5_shift_mean_m_c3o_western_dune,_open_2080s",1,,3,,−,,"D-382 MS card r8 (centroid, 2026-12-21)",,
 msl5_shift_mean_m_c3f_2050s_dp3,outputs/26b_van_willegen_msl_projections/26b_report_numbers.csv,"msl5_shift_mean_m_c3f_western_dune,_forest_2050s",1,,3,,−,,"D-382 MS card r8 (centroid, 2026-12-21)",,
 msl5_shift_mean_m_c3f_2080s_dp3,outputs/26b_van_willegen_msl_projections/26b_report_numbers.csv,"msl5_shift_mean_m_c3f_western_dune,_forest_2080s",1,,3,,−,,"D-382 MS card r8 (centroid, 2026-12-21)",,
+ukcp18_2080s_msl5_C2_dh_mean_m_x-1_dp3,outputs/19_spatial_groundwater/19_scenario_summary.csv,ukcp18_2080s / msl5 / C2 · dh_mean_m,-1,,3,,−,,D-382 MS card r9 (2026-12-21),,
+ukcp18_2080s_msl5_C3_dh_mean_m_x-1_dp3,outputs/19_spatial_groundwater/19_scenario_summary.csv,ukcp18_2080s / msl5 / C3 · dh_mean_m,-1,,3,,−,,D-382 MS card r9 (2026-12-21),,
+ukcp18_2080s_msl5_C5_dh_mean_m_x-1_dp3,outputs/19_spatial_groundwater/19_scenario_summary.csv,ukcp18_2080s / msl5 / C5 · dh_mean_m,-1,,3,,−,,D-382 MS card r9 (2026-12-21),,

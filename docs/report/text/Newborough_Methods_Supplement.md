@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_233.odt — do not edit. source-sha256=6cd28288419010ef pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_234.odt — do not edit. source-sha256=a660454fd48d4b2f pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -7,7 +7,7 @@ Hollingham (2026) --- Hydrogeological Dynamics, Behavioural Clustering and Manag
 
 This document accompanies report.pdf and Supplementary_Material.pdf. It is the per-script methodological record of the analytical pipeline.
 
-Document version: 2.0.233 (December 2026).
+Document version: 2.0.234 (December 2026).
 
 ## []{#anchor-2}[]{#anchor-3}[]{#anchor-4}Pipeline at a glance
 
@@ -2586,7 +2586,7 @@ The β₃·\|h\| terms cancel exactly, leaving a monthly perturbation in the rec
 
 > Δh = β₁ · \[P_eff(scenario) − P_eff(baseline)\] − \[β₂(scenario) · PET(scenario) − β₂ · PET(baseline)\]
 
-For non-forest clusters P_eff equals raw P and β₂ is unscaled. For the forest groups (C4 Main Forest and C3f, the Western Dune's forest wells; identified in the viewer by group, *c === 4 \|\| c === 5*, and in the Python by each well's *in_forest* land cover), three transformations apply: (1) baseline P is reduced by the Freeman (2008) canopy interception *(1 − 0.24)*; (2) under a scenario the canopy interception fraction may be replaced (clearfell → 0, broadleaf → 0.15, thinning → 0.12); (3) β₂ may be scaled by a season-specific multiplier *sB2_w* (winter) or *sB2_s* (summer). Under a climate scenario the canopy stays, and the change in rainfall passes through β₁ unreduced: β₁ was fitted on gross rainfall, so the canopy is already inside it, and reducing the change by (1 − 0.24) as well would subtract it twice (D-238). A change of canopy adds β₁·P_sc·(0.24 − I_sc), where P_sc is the scenario rainfall and I_sc the scenario interception, so at baseline climate the clearfell, thinning and broadleaf presets are as before. The forest scaling is identical for C4 and C3f --- the BACI analysis (S.7) does not separate them. The annual response is the unweighted mean of the winter and summer responses, with winter defined as November--April and summer as May--October --- the canopy-state phenological windows (β₂ \< 1 in winter months, β₂ ≥ \~1 in summer months) that the broadleaf β₂ derivation uses.
+For non-forest clusters P_eff equals raw P and β₂ is unscaled. For the forest groups (C4 Main Forest and C3f, the Western Dune's forest wells; identified in the viewer by group, *c === 4 \|\| c === 5*, and in the Python by each well's *in_forest* land cover), three transformations apply: (1) baseline P is reduced by the Freeman (2008) canopy interception *(1 − 0.24)*; (2) under a forest scenario a share of the canopy interception returns as recharge: the clearfell returns a share f = 0.23 of it, calibrated so that WMC3's own fit reproduces the observed October--March step at the felled well (Script 10a), and thinning half of that; broadleaf conversion keeps the interception (D-239); (3) β₂ may be scaled by a season-specific multiplier *sB2_w* (winter) or *sB2_s* (summer), which only broadleaf conversion uses. Under a climate scenario the canopy stays, and the change in rainfall passes through β₁ unreduced: β₁ was fitted on gross rainfall, so the canopy is already inside it, and reducing the change by (1 − 0.24) as well would subtract it twice (D-238). A change of canopy adds β₁·P_sc·(0.24 − I_sc), where P_sc is the scenario rainfall and I_sc the scenario interception, so at baseline climate the clearfell, thinning and broadleaf presets are as before. The clearfell and thinning act at C3f wells only: C4's drainage coefficient is not identified, so no level is projected there. The annual response is the unweighted mean of the winter and summer responses, with winter defined as November--April and summer as May--October --- the canopy-state phenological windows (β₂ \< 1 in winter months, β₂ ≥ \~1 in summer months) that the broadleaf β₂ derivation uses.
 
 The Python function *\_well_dh()* and its JavaScript twin *dhOne()* implement this identically. Python-side values (well coordinates, β coefficients, seasonal climate means, cluster-mean heads, KML polygons, the DEM hillshade as a base64-encoded PNG, a coarse DEM grid for ridge masking) are interpolated into a static HTML template at generation time. The duplication is deliberate: JavaScript drives the interactive sliders, and the Python mirror writes *19_scenario_summary.csv* so the same numerical result is available as a citeable file.
 
@@ -2602,7 +2602,7 @@ The Python function *\_well_dh()* and its JavaScript twin *dhOne()* implement th
   Forest thinning (50 %)       1.00, 1.00           1.00, 1.00             0.24, 0.21               1.00, 1.00
   ---------------------------- -------------------- ---------------------- ------------------------ ---------------------
 
-The clearfell and thinning forest-β₂ multipliers (shown as "dyn." above) are not literals --- they are loaded at script startup through *clearfell_common.load_clearfell_b2_multiplier()*, which reads the BACI-corrected Edge-tier ratio derived in S.7's Script 10e. Version 2.5.0 of Script 19 (April 2026) replaced an earlier hardcoded 1.20 with this dynamic load. The thinning multiplier is the same load with the BACI shift halved. This is the closest the viewer comes to the project's no-hardcoded-values discipline: the values flow from the upstream pipeline through *pipeline_params.py* to both the Python summary CSV and the embedded JavaScript at HTML-generation time.
+The clearfell and thinning presets change no β₂. Since Script 19 2.37.0 (T-209, D-333) they are built on the observed step at the felled well rather than on a β₂ ratio: the return fraction comes from *clearfell_common.clearfell_return_fraction()*, and Script 19 writes the presets it uses to *19_scenario_presets.csv*, from which the table above is generated. The values flow from the upstream pipeline to both the Python summary CSV and the embedded JavaScript at HTML-generation time.
 
 **Sliders.** Beneath the preset buttons, six climate sliders (Winter P, Summer P, Winter PET, Summer PET, and the C4 and C3f canopy interception controls) and two β₂ scaling sliders (Winter β₂ × C4+C3f, Summer β₂ × C4+C3f) expose every input to the engine. Each takes a 0.5--1.5× multiplicative range except the interception sliders, which span 0.0--0.4 in absolute units (so a "0.00" position means "no canopy", as in the clearfell preset, rather than "no perturbation"). The 0.5--1.5× range brackets the UKCP18 end-century probabilistic envelope for Wales under RCP8.5 while staying inside the linear steady-state domain of the fitted SSM.
 
@@ -3686,13 +3686,13 @@ Per-cluster projected ΔMSL5 values are reproduced below (full numerical values 
 
 The table gives the centroid pathway on Model B: each cluster's β₁ and β₂ as fitted, and ΔMSL5 as the mean over the windows. C1's spring level barely moves (−0.001 m by the 2050s, −0.003 m by the 2080s); the other groups fall, most at C3o (−0.143 and −0.295 m). C3f's centroid drains slightly slower (β₃ 0.081 against 0.087) but falls less (−0.102 and −0.211 m); a likely reading is that its atmospheric draw is the smallest of the groups (β₂ 1.32 against 1.95), so it has less summer deficit to carry. C4 is withheld: its Model B β₃ is not identified. These are the responses of a cluster-mean water table; the report quotes the per-well aggregation, which at C3f is smaller, for the reasons given in S.18b.3.8.
 
-#### []{#anchor-541}[]{#anchor-542}S.18b.3.5 The spring-window structural cancellation
+#### []{#anchor-541}[]{#anchor-542}S.18b.3.5 What the spring window carries
 
-A feature of the projection is the partial cancellation between the winter and summer climate signals in the spring window. With spring in February to April (D-189), February and March lie in the winter partition, where rainfall is projected to rise (P × 1.10 to 1.20) more than potential evapotranspiration (PET × 1.05 to 1.10), and April is a shoulder month taking the mean of the two seasons. The forcing change within the spring months is therefore wetting. What lowers the spring level at the slow-draining clusters is the summer deficit carried forward through the drainage memory, which the sustained response includes and a one-month perturbation did not; the faster a cluster drains, the less of the preceding summer it carries, which is consistent with C1 rising while C3o falls furthest.
+The spring window (February to April, D-189) straddles the seasonal partition. February and March lie in the winter partition, where rainfall rises by +10 to +20 % and PET by +23 to +44 %. Winter PET is small against winter rainfall, so the forcing change is still wetting from November to February and about neutral in March. April is a shoulder month taking the mean of the two seasons, and there the fall in rainfall and the rise in a larger PET make the forcing change drying at every cluster. The spring level therefore carries three things: the wetter winter before it, the drying of April, and the summer deficit carried forward through the drainage memory, which the sustained response includes and a one-month perturbation did not. The faster a cluster drains, the less of the preceding summer it carries and the more of the winter: C1's spring level barely moves (+0.003 m by the 2080s, per well), while C3o's falls furthest (−0.311 m).
 
-This structural cancellation is specific to the spring window. The same UKCP18 multipliers applied to summer minima would produce much larger shifts, because the summer-minimum window (June through September) sits entirely within the summer partition and the +20--35% PET increase has no compensating winter-rainfall offset. The existing Script 11 Section 4 summer transfer function captures the summer signal explicitly. The implication for managers using MSL5 as a monitoring metric is that the metric is relatively climate-resilient compared to the summer minimum, which is a feature for monitoring stability but is *not* a finding that the site is insensitive to climate change overall.
+The summer level responds more, because June to September lie wholly in the summer partition, where rainfall changes by −13 to −24 % and PET by +16 to +34 %, with no wet month inside the window. The existing Script 11 Section 4 summer transfer function captures the summer signal explicitly. For managers using MSL5 as a monitoring metric, the spring metric moves less than the summer minimum, but where drainage is slow it is not small: by the 2080s it falls by 0.102 m at C2, 0.311 m at C3o and 0.154 m at C3f, per well. It is the steadier of the two metrics to track, not one the projected climate leaves alone.
 
-#### []{#anchor-542}[]{#anchor-543}S.18b.3.6 Climate signal in context
+#### []{#anchor-543}[]{#anchor-544}S.18b.3.6 Climate signal in context
 
 The projected ΔMSL5 magnitudes can be set beside three other quantities that bear on the report's interpretation:
 
@@ -3704,19 +3704,19 @@ The aggregation-method difference between Method A and Method B (S.18b.4 below) 
 
 These three quantities --- management signal, interannual variability, aggregation choice --- are of the same order as the central-estimate climate signal, not an order of magnitude above it as the one-month form suggested. Tool B's results are therefore reported as the scale of the climate signal on the spring baseline, beside the summer-level projections, rather than as a foregrounded prediction.
 
-#### []{#anchor-543}[]{#anchor-544}S.18b.3.7 Relationship to the Curreli summer-minimum predictions
+#### []{#anchor-544}[]{#anchor-545}S.18b.3.7 Relationship to the Curreli summer-minimum predictions
 
 The report's principal climate-vulnerability framing (§4.13.1 and the discussion in §5) uses summer minima and the Curreli SD15b and SD16 ecological thresholds. Under UKCP18 RCP8.5 50th-percentile central estimates, summer minima at most clusters are projected to cross those thresholds during the 2040s and beyond. Tool B finds smaller shifts in spring MSL5 under the same scenarios. The two findings can appear contradictory: how can summer levels fall so far while the spring baseline moves less?
 
-The two findings are not contradictory. They are the same UKCP18 climate signal projected onto two different observation windows, and the difference arises from the seasonal asymmetry of the climate signal itself. UKCP18 RCP8.5 projects winter (Nov--Mar) wetter (P × 1.10 to 1.20) and slightly elevated PET (× 1.05 to 1.10), while it projects summer (May--Sep) drier (P × 0.85 to 0.70) and substantially elevated PET (× 1.20 to 1.35). The spring window (Mar--May) straddles the boundary: March and parts of April sample winter conditions, while May samples summer conditions. Within the spring window the wet-winter and dry-summer signals partially offset (S.18b.3.5). The summer-minimum window (Jun--Sep), by contrast, sits entirely inside the dry-summer signal with no offsetting winter-rainfall contribution.
+The two findings are not contradictory. They are the same UKCP18 climate signal projected onto two different observation windows, and the difference arises from the seasonal asymmetry of the climate signal itself. UKCP18 RCP8.5 projects winter (November--March) wetter, rainfall rising by +10 to +20 % and PET by +23 to +44 % from a small base, and summer (May--September) drier, rainfall changing by −13 to −24 % and PET by +16 to +34 %. The spring window (February to April since D-189) straddles the boundary: February and March sample winter conditions and April is the shoulder month. Within the spring window the wetter winter offsets part of the drying April and the carried summer deficit (S.18b.3.5). The summer-minimum window (Jun--Sep), by contrast, sits entirely inside the dry-summer signal with no offsetting winter-rainfall contribution.
 
 For direct comparison, on the same wells and the same Model B coefficients (Script 19's *19_scenario_summary.csv*, its msl5 and summer rows, drawn as the report's ΔMSL5-against-summer figure by Script 26c): by the 2080s the spring shift is −0.102 m at C2, −0.311 m at C3o and −0.154 m at C3f, against summer shifts of −0.372, −0.516 and −0.297 m, and C1's spring level barely moves (+0.003 m) while its summer level falls (−0.298 m). The summer response is the larger in every projected cluster, by a factor that runs from under two at C3o and C3f to nearly four at C2. The ratio depends on how much of the summer deficit each cluster carries into the following spring, which its drainage memory sets; it is a structural feature of the seasonally asymmetric signal at this site, not a discrepancy between methods.
 
-The implication for monitoring practice is that the two metrics measure different aspects of ecological stress. Summer minima measure the annual depth-of-drying peak --- the seasonal stress maximum that pushes vegetation toward the dry end of its tolerance band --- and are the appropriate metric for the Curreli SD15b and SD16 thresholds, which were calibrated against summer-stress responses. The 5-year mean spring water level (MSL5) measures the integrated water availability during the spring growing window --- the conditions for active vegetative growth --- and is the appropriate metric for the van Willegen 2025 Ellenberg-EbF framework, which was calibrated against per-piezometer spring conditions across multiple sites. Both metrics are ecologically valid; they characterize distinct stresses; and they respond differently to a seasonally-structured climate signal. The MSL5 metric is structurally climate-resilient because the spring window straddles the seasonal partition; the summer-minimum metric is structurally climate-sensitive because it samples only the side of the year that is drying. Neither finding overturns the other.
+The implication for monitoring practice is that the two metrics measure different aspects of ecological stress. Summer minima measure the annual depth-of-drying peak --- the seasonal stress maximum that pushes vegetation toward the dry end of its tolerance band --- and are the appropriate metric for the Curreli SD15b and SD16 thresholds, which were calibrated against summer-stress responses. The 5-year mean spring water level (MSL5) measures the integrated water availability during the spring growing window --- the conditions for active vegetative growth --- and is the appropriate metric for the van Willegen 2025 Ellenberg-EbF framework, which was calibrated against per-piezometer spring conditions across multiple sites. Both metrics are ecologically valid; they characterize distinct stresses; and they respond differently to a seasonally-structured climate signal. The MSL5 metric moves less because the spring window straddles the seasonal partition and carries the wetter winter; the summer-minimum metric moves more because it samples only the side of the year that is drying. Neither finding overturns the other.
 
-For the report's main-text discussion this means three things. First, the Curreli summer-minimum threshold-crossing projections stand: they are the correct climate-vulnerability framing for the SD15b and SD16 thresholds, and the projected 2040s+ crossings are real. Second, the modest MSL5 shifts in Tool B are also correct: they are the spring-window response to the same climate signal, and they characterize the climate resilience of the spring monitoring metric specifically. Third, the right reading is that **MSL5 is a stable monitoring backbone while the summer-minimum framework captures the climate-vulnerability dimension**, and both belong in the report's monitoring recommendations. Managers using MSL5 for routine annual tracking should also continue to track summer minima as the climate-stress indicator; the two together give a more complete picture of dune-slack water-table dynamics under change than either gives alone.
+For the report's main-text discussion this means three things. First, the Curreli summer-minimum threshold-crossing projections stand: they are the correct climate-vulnerability framing for the SD15b and SD16 thresholds, and the projected 2040s+ crossings are real. Second, the smaller MSL5 shifts in Tool B are also correct: they are the spring-window response to the same climate signal, close to nothing at C1 and about three-fifths of the summer response at C3o. Third, the right reading is that **MSL5 is the steadier monitoring backbone, and where drainage is slow it carries the climate signal too, while the summer-minimum framework captures the climate-vulnerability dimension**, and both belong in the report's monitoring recommendations. Managers using MSL5 for routine annual tracking should also continue to track summer minima as the climate-stress indicator; the two together give a more complete picture of dune-slack water-table dynamics under change than either gives alone.
 
-#### []{#anchor-544}[]{#anchor-545}S.18b.3.8 A parallel per-well aggregation pathway
+#### []{#anchor-545}[]{#anchor-546}S.18b.3.8 A parallel per-well aggregation pathway
 
 Tool B runs two aggregations. The centroid pathway fits the cluster-centroid hydrograph (the centroid rows of *03_16_model_b_persistence.csv*) and writes *26b_msl5_ukcp18_projection_summary.csv*, the table in S.18b.3.4. The per-well pathway projects each reference well on its own Model B coefficients, withholding a well whose β₃ is not identified, and averages the per-well sustained spring responses within each cluster (*26b_msl5_ukcp18_projection_summary_perwell.csv*, with the mean, the median and the count withheld). Script 19 computes the same per-well quantity in its msl5 rows and checks it against that file (*msl5_crosscheck_worst_diff_mm* in *19_report_numbers.csv*, tolerance 0.5 mm; the Model A twin likewise).
 
@@ -3724,7 +3724,7 @@ The two aggregations differ where the centroid drains more slowly than its wells
 
 The report quotes the per-well aggregation (its ΔMSL5-against-summer figure and §4.13.1), because it is the mean of the responses the wells themselves would show, on the same wells as the summer-level projection set beside it. The centroid values are given in S.18b.3.4 as the response of a cluster-mean water table, and the difference between the two is part of the uncertainty the projection carries.
 
-### []{#anchor-545}[]{#anchor-546}[]{#anchor-547}S.18b.4 Tool C: Equilibrium Wetness Index (EWI) MSL5 prediction
+### []{#anchor-546}[]{#anchor-547}[]{#anchor-548}S.18b.4 Tool C: Equilibrium Wetness Index (EWI) MSL5 prediction
 
 The EWI is documented in full in chapter S.18 (§*Equilibrium wetness index and vegetation cross-validation*). This sub-section records only its position in the tool hierarchy and its relationship to Tools A and B.
 
@@ -3734,7 +3734,7 @@ Tool C is complementary, not a replacement: where both MSL5 and EWI are availabl
 
 Cross-reference: §S.18 (full EWI methodology, calibration statistics, vegetation cross-validation); §4.8.4 of the main report (EWI results and comparison table); §5.7.6 (monitoring complement framing).
 
-### []{#anchor-547}[]{#anchor-548}[]{#anchor-549}S.18b.5 Method A and Method B aggregation
+### []{#anchor-548}[]{#anchor-549}[]{#anchor-550}S.18b.5 Method A and Method B aggregation
 
 A consequence of paired Tools A and B both operating on Script 03's cluster-centroid monthly series is that the report carries two MSL5 aggregations side by side. Script 26 produces both as parallel CSV outputs:
 
@@ -3746,7 +3746,7 @@ The two methods are both valid; they answer different questions and describe dif
 
 The chapter S.18 of this supplement covers the Method A side as the headline monitoring metric. This chapter (S.18b) uses Method B because it is the SSM-consistent baseline for the predictive tools, and Tools A and B both read from *03_regional_averages.csv* (Method B's underlying monthly series) for that reason. Each cluster MSL5 number quoted in the report should be qualified with the method that produced it; the main-report convention is that §4.8.3 figures cite Method A and any number from Tool A or Tool B carries the implicit "Method B" provenance.
 
-### []{#anchor-549}[]{#anchor-550}[]{#anchor-551}S.18b.6 Pipeline integration
+### []{#anchor-550}[]{#anchor-551}[]{#anchor-552}S.18b.6 Pipeline integration
 
 Tool A and Tool B are integrated into the analytical pipeline managed by *run_analysis.py* as follows:
 
@@ -3758,7 +3758,7 @@ Script *26c_msl5_report_figures.py* (step 33 of the pipeline, Phase 13) follows 
 
 The greyscale figure-conversion utility (*27_greyscale_figures.py*) is step 54 of the pipeline and sits in Phase 17 as part of the post-analytical phase alongside Script 09f.
 
-### []{#anchor-551}[]{#anchor-552}[]{#anchor-553}S.18b.7 Data sources and reproducibility
+### []{#anchor-552}[]{#anchor-553}[]{#anchor-554}S.18b.7 Data sources and reproducibility
 
 UKCP18 RCP8.5 multipliers used by Tool B are the 50th percentile of the UKCP18 probabilistic projections for Wales for the 2050s and 2080s time horizons (D-382). An older dry/wet bracket also exists in *utils.config* as *UKCP18_DRY\_\** / *UKCP18_WET\_\** pairs, read by Script 09d and utils/scraping_common; they are not the D-382 factors. Both epochs of the D-382 factors live in *utils.config* as *UKCP18_SCENARIOS*, imported by Script 26b since v1.2.1 (2026-08-18); Scripts 19 and 26b share that single source.
 
@@ -3766,7 +3766,7 @@ Source: van Willegen et al. (2025), *Ecological Indicators* 170, 113016 --- met
 
 End of chapter S.18b.
 
-## []{#anchor-553}[]{#anchor-554}[]{#anchor-555}S.18c Script 26c --- Report-format MSL5 figures
+## []{#anchor-554}[]{#anchor-555}[]{#anchor-556}S.18c Script 26c --- Report-format MSL5 figures
 
 **Step 32 / 35. Phase 13 --- Van Willegen MSL Analyses in ***run_analysis.py***; display-only companion to S.18 and S.18b.**
 
@@ -3794,7 +3794,7 @@ Outputs: *26d_per_well.csv*, *26d_group_summary.csv*, *26d_by_year.csv* (network
 
 End of chapter S.18d.
 
-## []{#anchor-555}[]{#anchor-556}[]{#anchor-557}S.19 Scripts 28, 29, 30 --- Cluster framework diagnostics (Phase 14)
+## []{#anchor-556}[]{#anchor-557}[]{#anchor-558}S.19 Scripts 28, 29, 30 --- Cluster framework diagnostics (Phase 14)
 
 Steps 33, 34 and 35 / 36. Phase 14 --- Cluster framework diagnostics.
 
@@ -3802,7 +3802,7 @@ The two scripts in this chapter were added on 2026-05-29 following the post-revi
 
 The methodological motivation for both diagnostics is the same. §5.1 of the main report frames C2 and C3 as eastern and western positions on a substrate-thickness gradient --- shallow sand over till in the east, deeper sand in the west as the basal till sheet dips and merges with the Menai Strait estuarine clays. The Ward's clustering on (1 − Pearson r) distance imposes a discrete cluster boundary on what is, on this substrate-architecture picture, a continuous behavioural gradient. The framing rests on Stratford et al. (2007) and Grootjans et al. (2004) but is not, in the published version of the report, validated against the project's own data. Two questions follow naturally. First: is the C2/C3 behavioural distinction reproducible by adding a coastal-erosion drift onto C2 hydrographs --- i.e., can the distinction be folded back into C2 by a single reductive operation acting on the level signal? Second: given that C3 is internally heterogeneous in spatial coefficients (visible in Script 07's per-well β maps), what is the structure of that heterogeneity, and does it resolve a smooth gradient or warrant a finer cluster partition? Script 28 addresses the first question; Script 29 addresses the second. Together they form a diagnostic dyad: Script 28 rules out one reductive alternative, Script 29 provides a spatial-gradient signature that the substrate-architecture picture predicts.
 
-### []{#anchor-557}[]{#anchor-558}[]{#anchor-559}S.19.1 Script 28 --- C3 detrend check
+### []{#anchor-558}[]{#anchor-559}[]{#anchor-560}S.19.1 Script 28 --- C3 detrend check
 
 **Motivation.** Test whether the C3 cluster is mechanistically C2 with a western-margin coastal-erosion drift superimposed (H1) or whether it is a behaviourally coherent cluster on a westward-thickening substrate gradient (H0). Under H1, removing the predicted coastal drift from each C3 well's hydrograph should cause the de-trended series to migrate to a C2 best-match against the un-de-trended cluster centroids; under H0, C3 wells should remain best-matched to C3 regardless of de-trending. The test rules out the simplest reductive explanation (a linear-in-time drift on level, added to otherwise C2-like behaviour); it does not by itself distinguish a discrete-architecture C3 from a continuous-substrate-gradient C3, which Script 29 addresses.
 
@@ -3840,7 +3840,7 @@ Outputs.
 
 **Limitations.** The de-trending is linear in time, applying the steady-state δ(d) over the full observation window. Any transient coastal-erosion signal (episodic retreat events such as Storm Brendan 2020) is not separately resolved. The drift correction operates only on the western-margin coastal-erosion mechanism on the level signal; if other site-wide mechanisms contribute to the C2/C3 distinction --- most notably an east-to-west substrate-thickness gradient as the basal till dips and merges with the Menai Strait estuarine clays, producing a continuous shift in the SSM coefficient field rather than a drift in level --- they are not represented in the test. The procedure tests a specific H1 (C3 = C2 + coastal drift on the level signal); it does not falsify a continuous-substrate-gradient explanation, which Script 29 is better positioned to address through the within-C3 spatial-structure analysis.
 
-### []{#anchor-559}[]{#anchor-560}[]{#anchor-561}S.19.2 Script 29 --- Within-C3 variance attribution
+### []{#anchor-560}[]{#anchor-561}[]{#anchor-562}S.19.2 Script 29 --- Within-C3 variance attribution
 
 **Motivation.** Given that Script 28 rejects the reductive "C3 = C2 + coastal drift" hypothesis, what is the structure of variation *between* C3 wells, and does it favour a discrete-architecture or continuous-substrate-gradient interpretation? The per-well β maps from Script 07 visibly show within-cluster heterogeneity in β₁, β₂, β₃, and τ across the C3 wells. The question is whether this within-cluster variance follows a spatial or hydrogeological axis that the cluster framework treats as noise but that warrants explicit treatment in the report's discussion of the §5.1 cluster boundaries, and --- if it does --- whether the axis location is geometrically consistent with the dipping-till / Menai-estuarine-clays substrate-gradient picture.
 
@@ -3899,7 +3899,7 @@ A methodological aside emerges from the regression: the Script 25 exponential co
 
 **Limitations.** The regression uses n = 17 wells (the Western Dune wells with a Script 25 coastal distance; CEH36 and WMC3, which carry direct intervention signals, are excluded upstream), so degrees of freedom are limited and the unique contributions of correlated predictors are not always cleanly separable. The dist_CEH36 axis is operationally defined by the 2015 scrape-site location, which is a hydrogeological anchor of opportunity rather than a parameter fitted to the data --- its physical interpretation (proximity to a topographic and hydrogeological transition within C3) is a candidate explanation rather than a tested one, and in the current fit it is not a leading predictor. The analysis is C3-specific by motivation; analogous within-cluster diagnostics for C1, C2 and C4 are not produced, on the grounds that the original motivating question (the C3 cluster's distinctness and internal structure) is the §5.1-relevant one.
 
-### []{#anchor-561}[]{#anchor-562}[]{#anchor-563}Cross-references
+### []{#anchor-562}[]{#anchor-563}[]{#anchor-564}Cross-references
 
 -   **F.4** --- Cluster partition constants, anchor wells, partition history.
 -   **S.2** --- Ward's hierarchical clustering on (1 − Pearson r) distance; the metric used for the re-classification step in Script 28.
@@ -3908,7 +3908,7 @@ A methodological aside emerges from the regression: the Script 25 exponential co
 -   **S.15** --- Script 25 coastal-retreat gradient parameters (δ₀, L_cg, c_far) feeding both scripts' coastal predictors.
 -   §5.1.1 of the main report --- primary destination for both scripts' headline findings (gap D in the 2026-05-29 post-review cascade).
 
-### []{#anchor-563}[]{#anchor-564}[]{#anchor-565}S.19.3 Script 30 --- C4 drainage identifiability diagnostic and reported sensitivities
+### []{#anchor-564}[]{#anchor-565}[]{#anchor-566}S.19.3 Script 30 --- C4 drainage identifiability diagnostic and reported sensitivities
 
 Step 36/68, Phase 14; tier X, but executed by default --- the committed *pipeline_manifest.json* gives *exec=\"default\"* at index 35 (cite the manifest rather than these counts). Added 2026-06-23 as a constrained-β₃ triangulation sensitivity (v1.0.0--v1.1.0); replaced 2026-07-24 (v2.1.0) by the direct identifiability diagnostic documented here, after the degeneracy premise the earlier script rested on was tested and not supported; per-well two-basis panel and centroid exclusion sensitivity added 2026-08-16 (v2.2.0); results removed from the script's own docstring, comments and console strings in favour of run-time derivation 2026-08-16 (v2.2.1). The retired script's archived outputs remain committed under *outputs/30_c4_constrained_fit/* but are produced by no live script.
 
@@ -3954,11 +3954,11 @@ Cross-references.
 
 End of chapter S.19.
 
-## []{#anchor-566}[]{#anchor-567}[]{#anchor-568}S.20 Scripts 32, 33, 35, 36, 37, 37b --- Observed differential change and the climate-response envelope
+## []{#anchor-567}[]{#anchor-568}[]{#anchor-569}S.20 Scripts 32, 33, 35, 36, 37, 37b --- Observed differential change and the climate-response envelope
 
 Phase 15 (steps 36--41/68; 32/33/35 analytical-default, 36/37/37b also analytical-default --- the committed *pipeline_manifest.json* gives all six *exec=\"default\"*). Six analyses that characterize observed network change and driver attribution directly, independently of (and, for 37/37b, in comparison against) the single-mechanism driver model of §S.13--§S.14: where the spring water table is moving relative to the site (Script 32, Figure 74), how far it swings between climate extremes (Script 33, Figure 76), how deep it sits in dry years against the ecological thresholds (Script 33, Figure 77), a per-well frame-independent coefficient extending the amplification metric to short-record wells (Script 35), an absolute climate-removed secular trend map placing the coastal and forest drying on one figure without mean-referencing or residual-construction artefacts (Script 36), a predicted-versus-observed validation of the modelled driver-change map (Script 37), and a comparative footing of forest/scrape/coastal effects on common currencies (Script 37b, Part B). All six read committed pipeline outputs and re-fit nothing in the SSM; their value layers are observational.
 
-### []{#anchor-568}[]{#anchor-569}[]{#anchor-570}S.20.1 Script 32 --- Secular differential water-table movement (Figure 74)
+### []{#anchor-569}[]{#anchor-570}[]{#anchor-571}S.20.1 Script 32 --- Secular differential water-table movement (Figure 74)
 
 **Motivation.** The two-window MSL5 comparison (Figure 73) cannot separate secular change from window choice (Script 34, §S.21.4). The differential-movement map isolates the secular component by fitting, for each well, the trend of its spring level relative to the site mean. Subtracting the site mean removes the common climate signal, leaving the relative drift --- the slow inland mound holding its position while the fast-draining lake and coastal margins decline. The map is explicitly a differential-recession field, not an absolute-drying map and not a management-signature map.
 
@@ -3974,7 +3974,7 @@ Phase 15 (steps 36--41/68; 32/33/35 analytical-default, 36/37/37b also analytica
 
 **Report location.** Figure 74; main-report §4.12 (description) and §5.7.5 (interpretation).
 
-### []{#anchor-571}[]{#anchor-572}[]{#anchor-573}S.20.2 Script 33 --- Climate-swing amplification and dry-year spring floor (Figures 76 and 77)
+### []{#anchor-572}[]{#anchor-573}[]{#anchor-574}S.20.2 Script 33 --- Climate-swing amplification and dry-year spring floor (Figures 76 and 77)
 
 **Motivation.** A window-independent companion to the window-sensitivity caution (Script 34) and to Script 32's secular drift: rather than differencing two marginal windows, it compares genuine dry and wet end-members. From the envelope it derives two products --- a relative amplification field (how much each area magnifies or damps the shared climate swing) and an absolute drought-floor surface (how deep the dry-year spring table sits against the ecological thresholds).
 
@@ -3990,7 +3990,7 @@ Phase 15 (steps 36--41/68; 32/33/35 analytical-default, 36/37/37b also analytica
 
 **Report location.** Figures 76 and 77; main-report §4.12 and §5.7.5.
 
-### []{#anchor-574}[]{#anchor-575}[]{#anchor-576}S.20.3 Script 35 --- Per-well climate-sensitivity coefficient
+### []{#anchor-575}[]{#anchor-576}[]{#anchor-577}S.20.3 Script 35 --- Per-well climate-sensitivity coefficient
 
 **Motivation.** A discrete, frame-independent per-well companion to Script 33's interpolated amplification field, extended to wells with short or inconsistent records that the matched surface and the SSM cannot reach. It produces no surface --- a coefficient table, an SSM-calibration figure, and a discrete marker map --- so it does not duplicate Script 33.
 
@@ -4004,7 +4004,7 @@ Phase 15 (steps 36--41/68; 32/33/35 analytical-default, 36/37/37b also analytica
 
 **Report location.** Main-report §5.7.5 (and Paper 1).
 
-### []{#anchor-576}[]{#anchor-577}[]{#anchor-578}S.20.4 Script 36 --- Absolute climate-removed secular trend (Phase 15)
+### []{#anchor-577}[]{#anchor-578}[]{#anchor-579}S.20.4 Script 36 --- Absolute climate-removed secular trend (Phase 15)
 
 **Step 40/68, Phase 15. Added 2026-07-05 (v1.0.4); promoted to analytical tier (***exec=\"default\"***) 2026-07-13 per the Task E signed-off audit. Analytical tier. See the Pipeline-at-a-glance table and ***outputs/pipeline_manifest.json***.**
 
@@ -4038,7 +4038,7 @@ All at *outputs/36_absolute_climate_trend/*.
 
 **Report location.** Figure number TBC with Martin. Main-report §4.12 / §5.7.5, as the absolute companion to Figure 74 (Script 32 differential map). Pairs with the Script 20 modelled 2005→2025 driver-change map (*20_driver_change_2005_2025.png*) --- modelled versus observed over the same window. The per-well climate-sensitivity coefficient b̂ fitted here is the term that Script 37 (§S.20.5) removes when constructing its climate-corrected endpoint differences; Script 38 (§S.21.5) provides the one observational handle on δ₀ that triangulates with this figure's absolute-trend result.
 
-### []{#anchor-578}[]{#anchor-579}[]{#anchor-580}S.20.5 Script 37 --- Driver validation (per-driver scale-factor regression)
+### []{#anchor-579}[]{#anchor-580}[]{#anchor-581}S.20.5 Script 37 --- Driver validation (per-driver scale-factor regression)
 
 **Step 41/68, Phase 15. Analytical tier (***exec=\"default\"***), promoted 2026-07-13 per the Task E signed-off audit.**
 
@@ -4070,7 +4070,7 @@ Each field is β₃-corrected per well so a scale factor is dimensionless --- s 
 
 **Where it appears in the report.** ⟨§5.7 --- coastal driver subsection⟩: the modelled coastal field is carried as modelled-and-unconfirmed on the strength of this result; the common-mode dominance supports the site-wide recharge-decline reading.
 
-### []{#anchor-580}[]{#anchor-581}[]{#anchor-582}S.20.6 Script 37b --- Comparative driver footing (Part B)
+### []{#anchor-581}[]{#anchor-582}[]{#anchor-583}S.20.6 Script 37b --- Comparative driver footing (Part B)
 
 **Step 42/68, Phase 15. v1.0.1 (2026-07-07); promoted to analytical tier (***exec=\"default\"***) 2026-07-13 per the Task E signed-off audit. Analytical tier.**
 
@@ -4090,11 +4090,11 @@ Each field is β₃-corrected per well so a scale factor is dimensionless --- s 
 
 End of chapter S.20.
 
-## []{#anchor-582}[]{#anchor-583}[]{#anchor-584}S.21 Scripts 24b, 31, 31b, 34, 38 --- Supplementary standalone diagnostics
+## []{#anchor-583}[]{#anchor-584}[]{#anchor-585}S.21 Scripts 24b, 31, 31b, 34, 38 --- Supplementary standalone diagnostics
 
 Phase 16 (steps 42--46/68; the first three opt-in --- *\--with-supplementary* --- the last two running by default). Five standalone diagnostics wired into the orchestrator so they regenerate whenever upstream data change, each addressing a specific robustness question raised elsewhere in the analysis: the mechanism behind the seasonal SSM residual (Script 24b), whether the k=5 partition is corroborated by evidence the clustering never used (Scripts 31 and 31b), whether the two-window MSL5 method can resolve absolute site-wide change (Script 34), and whether the coast-to-inland MAM head gradient is growing (erosion-consistent) or static (substrate-geometry) as a model-free corroboration of the coastal-retreat rate δ₀ (Script 38). None re-fits the SSM; all read committed pipeline outputs.
 
-### []{#anchor-584}[]{#anchor-585}[]{#anchor-586}S.21.1 Script 24b --- Cluster-stratified residual climatology
+### []{#anchor-585}[]{#anchor-586}[]{#anchor-587}S.21.1 Script 24b --- Cluster-stratified residual climatology
 
 **Motivation.** Script 24 reports a seasonal structure in the SSM residual field. Three mechanisms could produce it, each with a distinct spatial signature: (1) winter-phased nonlinear recharge that the linear β₁·P term under-represents in heavy-rainfall months --- site-wide, including the open dune; (2) ridge-derived lateral input from the metamorphic bedrock ridge to the north --- ridge-proximal, concentrated at C4 and forest-margin wells; (3) over-estimation of the F = 0.24 canopy-interception correction in winter --- forest-confined, at both C4 and C3f. Script 24b discriminates among them; it does not pre-judge.
 
@@ -4106,7 +4106,7 @@ Phase 16 (steps 42--46/68; the first three opt-in --- *\--with-supplementary* --
 
 **Report location.** Supports the discussion of the SSM residual field and the ridge-recharge hypothesis in the main report; supplementary diagnostic, not a headline result.
 
-### []{#anchor-586}[]{#anchor-587}[]{#anchor-588}S.21.2 Script 31 --- Independent validation of the D-348 clusters
+### []{#anchor-587}[]{#anchor-588}[]{#anchor-589}S.21.2 Script 31 --- Independent validation of the D-348 clusters
 
 **Motivation.** The canonical clusters are formed in Script 02 by Ward's linkage on the correlation distance √(2(1 − r)) between well hydrographs, at k = 4 (D-348); every Script 31 test is scored against those four clusters. Script 31 asks whether that partition is corroborated by evidence the clustering never used, organized by how independent each line of evidence actually is.
 
@@ -4116,7 +4116,7 @@ Phase 16 (steps 42--46/68; the first three opt-in --- *\--with-supplementary* --
 
 **Report location.** Supports the D-348 cluster-framework justification in the main report (§4.2 / §5.1); supplementary diagnostic.
 
-### []{#anchor-589}[]{#anchor-590}[]{#anchor-591}S.21.3 Script 31b --- Cluster separation versus recoverability
+### []{#anchor-590}[]{#anchor-591}[]{#anchor-592}S.21.3 Script 31b --- Cluster separation versus recoverability
 
 **Motivation.** A standalone companion to Script 31 making one point with one figure: the clusters differ on the independent variables (so they are real), but those variables do not by themselves reconstruct the clusters (because the hydrograph timing carries information no static attribute holds). High separation does not imply high recoverability.
 
@@ -4126,7 +4126,7 @@ Phase 16 (steps 42--46/68; the first three opt-in --- *\--with-supplementary* --
 
 **Report location.** Companion to Script 31; supplementary diagnostic.
 
-### []{#anchor-591}[]{#anchor-592}[]{#anchor-593}S.21.4 Script 34 --- MSL5 two-window sensitivity demonstration
+### []{#anchor-592}[]{#anchor-593}[]{#anchor-594}S.21.4 Script 34 --- MSL5 two-window sensitivity demonstration
 
 **Step 46/68, Phase 16. Analytical tier (***exec=\"default\"***), promoted 2026-07-13 per the Task E signed-off audit.**
 
@@ -4144,7 +4144,7 @@ Phase 16 (steps 42--46/68; the first three opt-in --- *\--with-supplementary* --
 
 **Report location.** Main-report §5.7.5 (window-sensitivity figure).
 
-### []{#anchor-593}[]{#anchor-594}[]{#anchor-595}S.21.5 Script 38 --- Coast-to-inland MAM transect (observational δ₀)
+### []{#anchor-594}[]{#anchor-595}[]{#anchor-596}S.21.5 Script 38 --- Coast-to-inland MAM transect (observational δ₀)
 
 **Step 47/68, Phase 16. v1.3.0 (2026-07-08, wired into ***run_analysis.py*\*\* --- previously standalone); promoted to analytical tier (***exec=\"default\"***) 2026-07-13 per the Task E signed-off audit. Analytical tier.\*\*
 
@@ -4164,39 +4164,39 @@ Phase 16 (steps 42--46/68; the first three opt-in --- *\--with-supplementary* --
 
 End of chapter S.21.
 
-## []{#anchor-595}[]{#anchor-596}S.22 Script 39 --- SSM hindcast against the 1989--96 CCW record
+## []{#anchor-596}[]{#anchor-597}S.22 Script 39 --- SSM hindcast against the 1989--96 CCW record
 
 **Step 48/68, Phase 16 in ***run_analysis.py***. Analytical tier (***exec=\"default\"***). The step skips cleanly when the historic inputs are absent, so a default full run cannot fail over an optional raw input.**
 
-### []{#anchor-597}[]{#anchor-598}Motivation
+### []{#anchor-598}[]{#anchor-599}Motivation
 
 Every other test of the state-space model in this corpus lies inside the window the model was fitted on. Script 39 is the one that does not. It predicts monthly water-table levels over May 1989 to April 1996 from RAF Valley climate alone, using per-well coefficients fitted over 2005--2026 by Script 03, and compares the prediction with the dipwell record of the Countryside Council for Wales (CCW) monitoring block. The comparison is against levels rather than against a rate, so unlike a trend comparison it does not depend on the network resolving a rate --- which, as §5.7.7 of the main report sets out, it does not.
 
 A second question is older than the model. The water table of the early 1990s was recorded as depressed, and that depression has been read since as a forest signal, a drought signal, or a compound of the two that the data of the day could not separate. The hindcast supplies the climate-only expectation directly, and the residual between it and the observation is the part climate does not explain. The script computes and emits that residual per month. It does not attribute it: attribution needs the canopy state of 1989, which is not observed.
 
-### []{#anchor-599}[]{#anchor-600}Data provenance and permission
+### []{#anchor-600}[]{#anchor-601}Data provenance and permission
 
 The 1989--96 dipwell records are held by Natural Resources Wales and were supplied for this study. Access is covered by the Environmental Information Regulations 2004; re-use and republication are governed by the Open Government Licence v3.0, under which Natural Resources Wales has confirmed these records may be reproduced with the attribution "Contains Natural Resources Wales information © Natural Resources Wales and database right. All rights reserved." The derived results below are this study's own; the underlying records are not.
 
-### []{#anchor-601}[]{#anchor-602}Inputs
+### []{#anchor-602}[]{#anchor-603}Inputs
 
 Read via *utils.paths*: *data/ccw_1989_1996_depths.csv* (the CCW Wells block as tidy rows --- month, reading date, code, depth, censoring flag); *data/ccw_1989_1996_code_map.csv* (code, well, status, datum offset and the evidence for each assignment); *01_climate.csv* (monthly P and PET in m/month); *03_master_data.csv* (per-well β₁, β₂, β₃); *01_locations.csv* (ground elevation); and *01_wells_clean.csv* (modern levels, for the epoch contrast). The committed canopy history is an optional input: absent, the canopy columns come back blank and nothing else changes.
 
 **The raw-input exception.** The two historic files are raw inputs that no pipeline step produces. Scripts other than Script 01 do not read raw CSVs without a documented exception, and this one is recorded as D-051 in the Decision Log. The record basis is RB-14 in *tools/record_basis.csv*, which records the evaluation basis only: this step fits nothing. The coefficients are read from Script 03's committed output and applied forward, so the basis of the coefficients is Script 03's and the basis recorded here is the window over which they are evaluated.
 
-### []{#anchor-603}[]{#anchor-604}Datum
+### []{#anchor-604}[]{#anchor-605}Datum
 
 Historic depths are carried onto the modern ground datum by a per-well offset held in the code map. Where it is derivable, the offset is the 1989 ground elevation implied by the workbook's own derived level columns, less the committed DGPS value; it is derivable at four of the admitted wells and is at most 0.061 m. This is equivalent to reducing the original dip against today's measured upstand provided the pipe has not moved --- a construction the size of the offsets supports and nothing available here can prove. The raw dips are not in the workbook, so the implied-ground route is the only one open. Wells with no derivable offset are carried unadjusted and the fact travels with the result.
 
-### []{#anchor-605}[]{#anchor-606}Censoring
+### []{#anchor-606}[]{#anchor-607}Censoring
 
 Readings at the pipe base (*config.CCW_PIPE_BASE_M* = −2.000 m) are left-censored rather than missing: the water table was at or below the bottom of the pipe, and the reading records the pipe rather than the aquifer. Including them would bias the comparison toward the model, so they are dropped from every metric and counted in the output. A code is admitted only when fewer than *config.CCW_MAX_CENSORED_FRACTION* (0.25) of its months are censored. One admitted well, WMC3, has fifteen of its eighty-two months at the pipe base and is compared on the remaining sixty-seven.
 
-### []{#anchor-607}[]{#anchor-608}The admission gate
+### []{#anchor-608}[]{#anchor-609}The admission gate
 
 Codes are mapped to wells through the committed code map, which carries a status per code, so a mapping question is settled in a committed file rather than in code. Of the thirteen historic codes, twelve are mapped to present wells and one (2A) was never identified. Nine are admitted, and the four exclusions are written into *39_results.txt* with a reason each: 1A (NW12) and 2D (NW8) have no committed coefficient triple, 1B (NW10) is censored in sixty-three of its eighty-two months, and 2A has no mapping. Wells NW8 and NW12 have historic records but no modern fit --- NW8's modern record ends in 2015 and NW8b succeeds it, and NW12 has no modern record at all.
 
-### []{#anchor-609}[]{#anchor-610}Methodology
+### []{#anchor-610}[]{#anchor-611}Methodology
 
 **Forcing and spin-up.** The recurrence is driven from the start of the committed RAF Valley record, December 1930, so the initial condition is forgotten long before the comparison window opens. The spin-up runs 701 months. This is reported rather than assumed: restarting from the equilibrium head displaced across the probed range (*config.CCW_H0_PROBE_OFFSETS_M*) changes the comparison window by at most 3 × 10⁻¹¹ m, and by exactly zero at four of the nine wells.
 
@@ -4208,15 +4208,15 @@ Codes are mapped to wells through the committed code map, which carries a status
 
 **Reading r against NSE.** The correlation r asks whether the hindcast reproduces the shape of the record --- the timing and size of the seasonal and interannual swing. Nash--Sutcliffe efficiency additionally penalises the level. A well with high r and poor NSE has the dynamics right and the datum wrong, which is a statement about the record rather than about the model, so the script emits the bias-removed NSE alongside the NSE and the two are read together.
 
-### []{#anchor-611}[]{#anchor-612}Sensitivity to β₁
+### []{#anchor-612}[]{#anchor-613}Sensitivity to β₁
 
 The coefficients are fitted over 2005--2026 and the corpus establishes a site-wide β₁ decline, so the 1989 value was plausibly higher than the fitted one. On that reasoning, run at the fitted value alone, the hindcast would under-predict recharge and place the table too deep; under Model B it does the opposite. The direction is knowable, so the script reports metrics across *config.CCW_BETA1_SCALINGS* rather than a single number, and keeps the two canopy groups apart. Over the five open-ground wells away from the forest edge the mean NSE is +0.431 at the fitted value and falls with every scaling (+0.335 at 3 %, +0.147 at 6 % and −0.246 at 10 %), and the mean bias is already 0.060 m (too wet) at the fitted value and grows with it (+0.116 m at 3 %). Over the three canopy wells the mean NSE is negative at every scaling and falls monotonically, from −4.438 to −10.437. Under Model B a higher 1989 β₁ is therefore not supported: the model is too wet in that decade before any scaling, which is its stated limit in a drier climate (D-332).
 
-### []{#anchor-613}[]{#anchor-614}Outputs
+### []{#anchor-614}[]{#anchor-615}Outputs
 
 *outputs/39_ccw_hindcast/*: *39_01_hindcast_per_well.csv* (per well --- months compared, censored count, canopy state, coefficients, datum offset, spin-up length, initial-condition sensitivity, observed and predicted means, NSE, RMSE, bias, r, bias-removed NSE, modern mean and epoch shift); *39_02_hindcast_series.csv* (observed, predicted and residual, monthly, per well); *39_03_beta1_sensitivity.csv* (metrics across the scaling range, grouped by canopy state); *39_04_hindcast.png* (observed against predicted, one panel per well); and *39_results.txt* (the console summary, including the exclusions and their reasons).
 
-### []{#anchor-615}[]{#anchor-616}Headline results
+### []{#anchor-616}[]{#anchor-617}Headline results
 
 The model reproduces the shape of the historic record. Across the nine admitted wells the observed-to-predicted correlation has a median of 0.765 and runs from 0.606 to 0.924. NSE is negative at five of the nine, while the bias-removed NSE ranges from −0.13 (NW11) to 0.85. The mean residual (observed less predicted) is −0.229 m across the nine wells and −0.060 m across the five cleanest: the prediction lies consistently above the record. Model B carries the dynamics but not the drier decade's level, which is its stated limit (D-332).
 
@@ -4226,17 +4226,17 @@ Six of the nine wells were open ground in 1989 and are open ground now. Five of 
 
 That contrast is very largely climate, and the forcing says so before the model is consulted. The comparison window is the driest sustained stretch in the ninety-five-year RAF Valley record: rainfall averages 0.770 m yr⁻¹ over 1989--96 against 0.886 m yr⁻¹ over the modern record, and the surplus of rainfall over potential evapotranspiration is +0.127 m yr⁻¹ against +0.237 m yr⁻¹. A lower table in those years is what climate alone predicts, and the hindcast, which knows nothing but the climate, produces most of it. What is left over at the five open-ground wells away from the forest edge is −0.060 m (observed less predicted) against a contrast of −0.260 m; the rest is the model's wet bias in a drier climate. The shift is therefore a contrast between the drought epoch of the early 1990s and a wetter one; its direction is a recovery rather than a decline, and it neither contradicts nor corroborates the declines reported inside the modern record.
 
-### []{#anchor-617}[]{#anchor-618}Limitations
+### []{#anchor-618}[]{#anchor-619}Limitations
 
 Coefficient stationarity is assumed and the corpus contradicts it; the β₁ scan above is the response, and it bounds the effect rather than removing it. The 1989 canopy state is not observed, so the under-canopy group rests on an assumption the open-ground group does not require, and the two are never pooled. The epoch shift is a level contrast and should be read as one: dividing it by the twenty-three years separating the midpoints of the two records assumes a straight line across years that hold no observations, and two windows cannot say what happened between them. The quotient is not a rate and must not be reported as one, in either direction. The residual is emitted per month and is not attributed. Two historic records, NW8 and NW12, cannot be used at all for want of a modern fit.
 
-### []{#anchor-619}[]{#anchor-620}Report location
+### []{#anchor-620}[]{#anchor-621}Report location
 
 Main-report §5.7.8 (out-of-sample test against the 1989--96 record), which reports the result and the provenance note; §5.7.7 sets out the record-length argument the test sits inside.
 
 End of chapter S.22.
 
-## []{#anchor-621}S.22b Script 40 --- Shoreline retreat from the digitised coastline epochs
+## []{#anchor-622}S.22b Script 40 --- Shoreline retreat from the digitised coastline epochs
 
 **Step 49/68, Phase 16 in ***run_analysis.py***. Analytical tier (***exec=\"default\"***). Added 2026-08-29; D-085, D-086, D-098. The step withholds its rate rather than the pipeline, so a default full run cannot fail over it.**
 
@@ -4254,25 +4254,25 @@ End of chapter S.22.
 
 **Where it appears. **The measured rate E_c enters §3.8.2 and the Script 20 coastal-erosion driver field (§S.15); the published rates it is distinguished from are discussed in §5. The provenance rulings are D-085, D-086 and D-098.
 
-## []{#anchor-622}[]{#anchor-623}S.23 Script 41 --- canopy and forest cover from the dated aerial series
+## []{#anchor-623}[]{#anchor-624}S.23 Script 41 --- canopy and forest cover from the dated aerial series
 
 **Step 50/68, Phase 16 in ***run_analysis.py***. Analytical tier (***exec=\"default\"***). The step skips cleanly when the imagery is absent, so a default full run in a clone cannot fail over an optional raw input.**
 
-### []{#anchor-624}[]{#anchor-625}Motivation
+### []{#anchor-625}[]{#anchor-626}Motivation
 
 Every other line of evidence in this corpus about the forest --- the clearfell step, the interception correction, the growing canopy of the broadleaf restock --- is inferred from the dipwell record itself. Script 41 is the one that is not. It measures canopy structure directly from dated aerial imagery, so the December 2017 clearfell can be dated and bounded by evidence the state-space model never sees.
 
 It also addresses a question the hydrological record cannot. *BL_CANOPY_FRACTION_2025* is an input to the interception scenarios, and until this script there was no measurement behind it.
 
-### []{#anchor-626}[]{#anchor-627}Data provenance and permission
+### []{#anchor-627}[]{#anchor-628}Data provenance and permission
 
 The frames are screen captures of a licensed basemap (Bluesky, Infoterra and COWI, via Google Earth Pro). **The imagery is not in the repository and does not become part of it.** D-081 settled the shape of this for the historic Ordnance Survey scan: the source stays out and the attribution travels with the derived product. *data/geo/aerial_manifest.csv* names each frame and its imagery date; the frames themselves are held on the author's machine. A clone therefore runs the pipeline without them, and Script 41 skips with a notice rather than failing.
 
-### []{#anchor-628}[]{#anchor-629}Inputs
+### []{#anchor-629}[]{#anchor-630}Inputs
 
 *data/geo/aerial_manifest.csv* and the frames it names (role *registration*: 29 frames across 15 imagery dates, 2006-01-01 to 2026-03-31); *broadleaf_restock.kml*, *clearfell.kml*, *site_boundary.kml*, and the *Forest* and *Felling experiment* layers of *Features.kml*; and *01_locations.csv* for the 88 surveyed well positions, which serve as the registration control points.
 
-### []{#anchor-630}[]{#anchor-631}Methodology
+### []{#anchor-631}[]{#anchor-632}Methodology
 
 **The measure is a texture index, not a canopy fraction.** For each region and frame: the local standard deviation of luminance in a *CANOPY_TEXTURE_WINDOW* (5 px) window, averaged over the region and divided by that region's mean luminance, then placed between two references taken inside the same frame --- index = (region − open) / (conifer − open). Zero is the texture of open ground and one that of mature conifer.
 
@@ -4284,7 +4284,7 @@ The in-frame normalisation carries the method. Frame luminance runs 28.7 to 81.4
 
 The 2026 group sits 49 px from its aerial siblings and the *site* groups 91 px from the aerial viewpoint, so seeding every frame from one frame's transform cannot register them however well their markers are found. Each group is seeded in its own right: from its own control outline where it has one; from an already-solved group where the two constellations genuinely coincide, at fifteen or more shared markers --- the two *site* groups share twenty and chain, *site* to *aerial* shares three and does not; and otherwise from a scan over pixels-per-metre in which the implied translation is taken as the peak of a vote over every well-and-marker pair. Matching and refitting then iterate to convergence rather than for a fixed two passes. The seed each group used is written into *41_03_registration.csv*, so the choice is auditable. The main aerial group registers on 30 control points at 5.73 m median residual and the 2026 frame on 32 at 5.36 m.
 
-### []{#anchor-632}[]{#anchor-633}Site-specific choices and rationale
+### []{#anchor-633}[]{#anchor-634}Site-specific choices and rationale
 
 **The comparison basis is full leaf, and it has to be.** For a deciduous region the index is comparable only between frames in the same phenological state: on the in-frame ratio to the conifer control the full-leaf class is stable to 4.1 per cent while the emerging class scatters five times as widely. The four classes live in *config.py* as *LEAF_OFF_MONTHS* (Nov--Feb), *LEAF_EMERGING_MONTHS* (Mar--Apr), *LEAF_FULL_MONTHS* (May--Jul) and *LEAF_SENESCING_MONTHS* (Aug--Oct), named for leaf state rather than season under D-100, and every report number is computed on full-leaf frames alone.
 
@@ -4296,13 +4296,13 @@ The 2026 group sits 49 px from its aerial siblings and the *site* groups 91 px f
 
 **Canopy at the forest wells (2.16.0, D-263).** Paper 1 had read the C4--C3f split in atmospheric draw as substrate and elevation beneath a uniform canopy, which had not been measured. Phase 5 reads the index in a *CANOPY_WELL_BUFFER_M* (30 m) disc around each of the fourteen C4 and C3f wells with a pre-felling canopy value on the aerial viewpoint, with the rendered marker pixels masked (dilated by the texture window) and the region gates applied. The test uses each well's median over the pre-felling frames (before *CLEARFELL_DATE_ISO*), because β₂ is fitted mostly on pre-felling months; β₂ is taken as fitted on the comparison window, the basis of Paper 1's coefficient maps (*07_coeff_maps_data.csv*). The rule was fixed before the run: elevation stands if the partial correlation of β₂ with elevation given canopy is significant at *WELL_CANOPY_TEST_P* and the partial correlation with canopy given elevation is not; canopy contributes if the latter is significant; not separable otherwise, or if canopy and elevation correlate beyond *WELL_CANOPY_COLLINEAR_R*. Result: elevation stands at 30 m, and at the 20 m and 50 m sensitivity radii (*41_07_canopy_vs_coefficients.csv*). Containment in the frame is tested on each disc's projected outline rather than its pixel count, because the perspective of the captures shrinks the far side of the frame.
 
-### []{#anchor-634}[]{#anchor-635}Outputs
+### []{#anchor-635}[]{#anchor-636}Outputs
 
 *outputs/41_canopy_cover/*: *41_01_canopy_index.csv* (region × frame, carrying *leaf_state*, *viewpoint*, *ratio_to_conifer* and a *withheld_reason*); *41_02_change_events.csv*; *41_03_registration.csv* (per frame: constellation group, seed used, control points, residuals and ground sampling distance); *41_04_canopy_series.png*; and *41_report_numbers.csv*.
 
 Report numbers are computed on the aerial viewpoint and full-leaf frames only, spanning 2012-05 to 2019-07: restock-to-conifer ratio median 1.177, standard deviation 0.049, on four frames; clearfell index median 0.131.
 
-### []{#anchor-636}[]{#anchor-637}Limitations and known caveats
+### []{#anchor-637}[]{#anchor-638}Limitations and known caveats
 
 **The index measures canopy and understorey together.** A young open broadleaf block has structure at two levels where a closed conifer stand has a bare, shaded floor, so the restock reads above the conifer anchor. The expected signature of a maturing block is therefore a rise and then a fall, as its own closing canopy suppresses the understorey that was contributing the roughness. The index is not bounded above by one and is not a canopy fraction.
 
@@ -4314,7 +4314,7 @@ Report numbers are computed on the aerial viewpoint and full-leaf frames only, s
 
 **Absolute areas carry the perspective; changes do not.** The frames of one viewpoint share their distortion, so it cancels between them. The script reports change fractions and never an area in hectares.
 
-### []{#anchor-638}[]{#anchor-639}Where it appears in the report
+### []{#anchor-639}[]{#anchor-640}Where it appears in the report
 
 Main-report §5.5, in the clearfell discussion, for two statements. The first is that the December 2017 clearfell is dated and bounded by imagery: across it the clearfell region moves from 1.243 (2017-04-22) to 0.130 (2018-06-28) and the felling experiment from 1.248 to 0.123, while the conifer control holds at 1.007. That is independent confirmation of the intervention's date and extent from a source the state-space model never sees.
 
@@ -4324,7 +4324,7 @@ The restock series is reported here and not in the main report. On the aerial vi
 
 End of chapter S.23.
 
-## []{#anchor-640}S.23b Script 43 --- Ranwell (1959) water-table sites: hand placement over a georeferenced sketch, height-checked and basin-tested
+## []{#anchor-641}S.23b Script 43 --- Ranwell (1959) water-table sites: hand placement over a georeferenced sketch, height-checked and basin-tested
 
 **Step 54/68, Phase 17 in *****run_analysis.py*****. Display/utility tier (*****tier=***"***D***"**, *****exec=***"***default***"**). Added 2026-09-06 (D-140); rebuilt 2026-09-08 as v2.0.0 when D-140's Revisit-if was met. Skips cleanly when its placement input is absent. Script 44 reads its basins and positions.**
 
@@ -4342,7 +4342,7 @@ End of chapter S.23.
 
 **Where it appears.** Through Script 44 (§S.23c) and its report paragraph; the placement itself is not quoted in the report. The provenance ruling is D-140, amended 2026-09-08.
 
-## []{#anchor-640}S.23c Script 44 --- Ranwell's 1951--53 readings against the SSM hindcast and the modern water-table surface
+## []{#anchor-641}S.23c Script 44 --- Ranwell's 1951--53 readings against the SSM hindcast and the modern water-table surface
 
 **Step 55/68, Phase 17 in *****run_analysis.py*****. Analytical tier (*****tier=***"***A***"**, *****exec=***"***default***"**). Added 2026-09-08; D-145 (W140). Reads three raw inputs no pipeline step produces --- the digitised Ranwell tables, the exception D-145 records as D-051 did for Script 39 --- and skips cleanly when they are absent. Reads Script 43's basins and positions.**
 
@@ -4360,7 +4360,7 @@ End of chapter S.23.
 
 **Where it appears.** Report §1 (the historical paragraph, rewritten from *44_05*) and the validation discussion beside Script 39; Paper 1 by one sentence in the out-of-sample paragraph, under D-144's reason requirement. The provenance rulings are D-145 and D-140.
 
-## []{#anchor-640}S.23d Script 48 --- The Pastas cross-check of the per-well SSM
+## []{#anchor-641}S.23d Script 48 --- The Pastas cross-check of the per-well SSM
 
 **Step 59/68, Phase 19 in *****run_analysis.py*****. Analytical tier (*****tier=***"***A***"**, *****exec=***"***default***"**). Added 2026-09-24. Needs the ***pastas*** package (requirements.txt); the step reports and skips if it is not importable.**
 
@@ -4378,7 +4378,7 @@ End of chapter S.23.
 
 **Where it appears.** Report §3.4.1 (the SSM as a transfer-function model, and the datum) and Paper 1's transferability paragraph on the T-49 pass; the numbers are read from *48_report_numbers.csv* and *48_02_pastas_agreement.csv*.
 
-## []{#anchor-640}S.23e Script 01b --- The water table and groundwater flow between the slacks
+## []{#anchor-641}S.23e Script 01b --- The water table and groundwater flow between the slacks
 
 **Step 2/68, Phase 1 in *****run_analysis.py*****. Analytical tier (*****tier="A"*****, *****exec="default"*****). Added 2026-09-27 (D-205).**
 
@@ -4396,7 +4396,7 @@ End of chapter S.23.
 
 **Where it appears.** Report §4.9.5 (Figures 57--59) and §4.8.5 (Figure 52), and report8 "Baseline Fields"; numbers from *01b_report_numbers.csv*.
 
-## []{#anchor-641}S.23f Script 50 suite (a--e) --- What the record length decides, and the model experiments that grew from it
+## []{#anchor-642}S.23f Script 50 suite (a--e) --- What the record length decides, and the model experiments that grew from it
 
 **Steps 60--64/68, Phase 19 in *****run_analysis.py*****. Opt-in diagnostic tier (*****tier=***"***X***"**, *****exec=***"***optin***"**). Added 2026-10-01 (D-222). Runs with ***\--with-supplementary***, or directly.**
 
@@ -4416,7 +4416,7 @@ End of chapter S.23.
 
 **Where it appears.** Paper M, Sections 4 (the datum) and 6 (the record), and the climate-projection passages (D-226, D-230); E13 and E13b in the report's climate results (4.1.1) and Thornthwaite limitation (6.4) and in Paper 2's limitations (D-273, D-274); the numbers are read from the suite's report-number files, *50a_report_numbers.csv* to *50e_report_numbers.csv*.
 
-## []{#anchor-642}S.23g Script 51 --- Filling gaps in the record from cluster-mates
+## []{#anchor-643}S.23g Script 51 --- Filling gaps in the record from cluster-mates
 
 **Step 65/68, Phase 20 in *****run_analysis.py*****. Opt-in diagnostic tier (*****tier=***"***X***"**, *****exec=***"***optin***"**). Added 2026-10-24 (D-275). Runs with ***\--with-supplementary***, or directly.**
 
@@ -4434,7 +4434,7 @@ End of chapter S.23.
 
 **Where it appears.** The report's Methods, Results, Discussion and Limitations, and Papers 1 and M (D-275); the numbers are read from *51_report_numbers.csv*.
 
-## []{#anchor-642}S.23h Script 53 --- The forest-side drift in the CCW epoch
+## []{#anchor-643}S.23h Script 53 --- The forest-side drift in the CCW epoch
 
 **Step 66/68, Phase 21 in *****run_analysis.py*****. Opt-in diagnostic tier (*****tier=***"***X***"**, *****exec=***"***optin***"**). Added 2026-10-25 (D-276). Runs with ***\--with-supplementary***, or directly.**
 
@@ -4452,7 +4452,7 @@ End of chapter S.23.
 
 **Where it appears.** D-276; the numbers are read from *53_report_numbers.csv*.
 
-## []{#anchor-642}S.23i Script 54 --- Does a dry year prime the warren? (the 2006--08 excess)
+## []{#anchor-643}S.23i Script 54 --- Does a dry year prime the warren? (the 2006--08 excess)
 
 **Step 67/68, Phase 21 in *****run_analysis.py*****. Opt-in diagnostic tier (*****tier=***"***X***"**, *****exec=***"***optin***"**). Added 2026-10-25 (D-277). Runs with ***\--with-supplementary***, or directly. Moves into Script 52 when Script 50 is split.**
 
@@ -4470,7 +4470,7 @@ End of chapter S.23.
 
 **Where it appears.** D-277; the numbers are read from *54_report_numbers.csv*.
 
-## []{#anchor-643}S.23j Script 55 --- The water-balance residual analysis: a fourth reading of the loss split
+## []{#anchor-644}S.23j Script 55 --- The water-balance residual analysis: a fourth reading of the loss split
 
 **Step 68/68, Phase 22 in *****run_analysis.py*****. Opt-in diagnostic tier (*****tier=***"***X***"**, *****exec=***"***optin***"**). Added 2026-11-05 (D-303). Runs with ***\--with-supplementary***, or directly. Two-pass: it reads Scripts 18, 48 and 39.**
 
@@ -4490,7 +4490,7 @@ End of chapter S.23.
 
 **Where it appears.** D-303 to D-306; §5.3 and §7.1 of the methods paper. Every number is read from *55_report_numbers.csv*.
 
-## []{#anchor-644}S.23k Script 56 --- Forest against warren: when did one respond and the other not?
+## []{#anchor-645}S.23k Script 56 --- Forest against warren: when did one respond and the other not?
 
 **Step 69/70, Phase 21 in *****run_analysis.py*****. Opt-in diagnostic tier (*****tier=***"***X***"**, *****exec=***"***optin***"**). Added 2026-12-02 (D-359). Runs with ***\--with-supplementary***, or directly. It reads Script 22's Model B residuals.**
 
@@ -4508,13 +4508,13 @@ End of chapter S.23.
 
 **Where it appears.** D-359; job J-36. Every number is read from *56_report_numbers.csv*.
 
-## []{#anchor-645}[]{#anchor-646}[]{#anchor-647}S.24 Appendices
+## []{#anchor-646}[]{#anchor-647}[]{#anchor-648}S.24 Appendices
 
 Reference and post-pipeline material. Final chapter of the supplement.
 
 This chapter closes the Methods Supplement. It covers two pieces of material that belong with the document but sit outside the main script-by-script chapter sequence (S.1--S.18b). Appendix A documents the one remaining pipeline script not yet given a chapter --- the post-pipeline greyscale figure utility. Appendix B is the canonical-sources index: a reference table mapping each recurring concept across the supplement to the place where it is authoritatively defined.
 
-### []{#anchor-648}[]{#anchor-649}[]{#anchor-650}A. Greyscale figure post-processing --- Script 27
+### []{#anchor-649}[]{#anchor-650}[]{#anchor-651}A. Greyscale figure post-processing --- Script 27
 
 *27_greyscale_figures.py* is a post-pipeline rendering utility, not an analytical step. It exists to produce a journal-ready black-and-white bundle of the pipeline's colour figures without re-running any analytical script. Reviewers, journal proofs, and print compatibility occasionally require this; the conversion runs once and produces a parallel *outputs_bw/* tree alongside the canonical *outputs/* tree, preserving the directory structure so that any figure has the same relative path in both.
 
@@ -4532,13 +4532,13 @@ with *\--dpi* overriding the source DPI, *\--skip-maps* excluding the spatial-ma
 
 Script 27's filename prefix (*27\_*) and orchestrator step number (52/68) deliberately do not match --- the same convention applied to Script 26 (*26_van_willegen_msl.py* at step 31/70), Script 26b (*26b_van_willegen_msl_projections.py* at step 32/70), Script 26c (*26c_msl5_report_figures.py* at step 33/70), Script 09f (*09f_management_effects.py* at step 52/70), and Script 09g (*09g_mechanism_diagrams.py* at step 53/70). The filename groups Script 27 alphabetically with the other *2x\_* scripts; the orchestrator number reflects its position in the run order at the end of Phase 17. Script 27 carries no analytical-step number of its own --- it is the post-analysis utility documented in this appendix. Script 26c, the MSL5 report-format figure-rendering companion, is similarly display/utility and is documented in §S.18c. Script 09f, the spatial-reach synthesis figure, is also excluded and is documented in §S.15c. Script 09g, the mechanism-diagram companion to 09f, is likewise excluded and is documented in §S.15d.
 
-### []{#anchor-650}[]{#anchor-651}[]{#anchor-652}B. Canonical sources of truth --- reference table
+### []{#anchor-651}[]{#anchor-652}[]{#anchor-653}B. Canonical sources of truth --- reference table
 
 The supplement is long enough that a reader who has read it once and needs to find where a particular concept, parameter, or function is defined will not always remember which chapter to open. This table is the navigational index. For each recurring concept, it points to the single canonical source --- a chapter, a front-matter section, or a specific file in the repository --- where the concept is defined and explained. Where a constant is read from *config.py*, the table names the constant; where a function is the canonical implementation, it names the module.
 
 The convention throughout the supplement is that there is one place to change a value and one place to look it up. The table reflects that. Entries are organized into thematic groups --- model formulation, partition and cluster constants, intervention machinery, scenario engine, ecological thresholds, spatial machinery, MSL aggregation, and provenance and orchestration.
 
-#### []{#anchor-652}[]{#anchor-653}Model formulation
+#### []{#anchor-653}[]{#anchor-654}Model formulation
 
   ------------------------------------- ----------------------------------- --------------------------------------------------------------------------------------------------------------------------------------------------------------
   Concept                               Reference                           Definition / value
@@ -4557,7 +4557,7 @@ The convention throughout the supplement is that there is one place to change a 
   Two regimes (A / B)                   F.3 / S.5                           Model B is the headline (D-332); Model A, the tested alternative, as \*\_model_a
   ------------------------------------- ----------------------------------- --------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-#### []{#anchor-653}[]{#anchor-654}Partition and cluster constants
+#### []{#anchor-654}[]{#anchor-655}Partition and cluster constants
 
   ------------------------------------------------------------ ---------------------------------------------------- --------------------------------------------------------------------------------------
   Constant / concept                                           Reference                                            Value / meaning
@@ -4573,7 +4573,7 @@ The convention throughout the supplement is that there is one place to change a 
   *BW_MODE* rendering                                          F.4 / *config.py*                                    Toggled by *NRG_BW_MODE* environment variable
   ------------------------------------------------------------ ---------------------------------------------------- --------------------------------------------------------------------------------------
 
-#### []{#anchor-654}[]{#anchor-655}Specific yield
+#### []{#anchor-655}[]{#anchor-656}Specific yield
 
   --------------------------------------- ----------------------------------------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   Constant / concept                      Reference                                       Value / meaning
@@ -4584,7 +4584,7 @@ The convention throughout the supplement is that there is one place to change a 
   Interception correction for forest Sy   S.12                                            Cluster vs well-level reconciliation
   --------------------------------------- ----------------------------------------------- ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-#### []{#anchor-655}[]{#anchor-656}Forest and forest scenarios
+#### []{#anchor-656}[]{#anchor-657}Forest and forest scenarios
 
   ---------------------------------------------- ----------------------------- ---------------------------------------------------------------------------------------
   Constant / concept                             Reference                     Value / meaning
@@ -4597,7 +4597,7 @@ The convention throughout the supplement is that there is one place to change a 
   Thinning β₂ multiplier                         F.5 / *clearfell_common.py*   Derived as half-perturbation from clearfell multiplier
   ---------------------------------------------- ----------------------------- ---------------------------------------------------------------------------------------
 
-#### []{#anchor-656}[]{#anchor-657}Intervention machinery
+#### []{#anchor-657}[]{#anchor-658}Intervention machinery
 
   --------------------------------------------------------------- ---------------------------------- ----------------------------------------------------------------------------------------------------------------------------------------
   Constant / concept                                              Reference                          Value / meaning
@@ -4611,9 +4611,9 @@ The convention throughout the supplement is that there is one place to change a 
   *INTERVENTION_COLOUR_SCRAPE*, *INTERVENTION_COLOUR_CLEARFELL*   F.4 / *config.py* / S.18           Purple *#7b3294* for scraping (2015 CEH36, 2023 CEH18/21), orange *#e66101* for the 2017 clearfell; used by Script 26 trajectory plots
   --------------------------------------------------------------- ---------------------------------- ----------------------------------------------------------------------------------------------------------------------------------------
 
-#### []{#anchor-657}[]{#anchor-658}Scenario engine
+#### []{#anchor-658}[]{#anchor-659}Scenario engine
 
-  -------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------ ---------------------------------------------------------------------------------------------------------------------------------------
+  -------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------ ------------------------------------------------------------------------------------------------------------------------------------------------------------
   Constant / concept                                                                                                   Reference                                                                                        Value / meaning
   monthly_perturbation()                                                                                               F.5 / *model_utils.py* / S.14                                                                    Option 3 single-step forcing-change response; replaces equilibrium *Δh / β₃*
   compute_scenario_bars()                                                                                              F.5 / *scraping_common.py*                                                                       Per-cluster scenario engine consumed by Scripts 09d, 19, 21
@@ -4624,11 +4624,11 @@ The convention throughout the supplement is that there is one place to change a 
   pipeline_scenario_params.csv                                                                                         F.4 / *pipeline_params.py* / S.1                                                                 Producer-consumer architecture for cross-script parameters
   load_params()                                                                                                        F.5 / *pipeline_params.py*                                                                       Read by Scripts 09b, 09d, 19, 21
   Tool A --- spring MSL transfer function                                                                              S.9 (§Sub-script 11 Methodology) / S.18b (§S.18b.2) / *11_forecasting_thresholds.py* Section 5   *MSL_y = α_W·h_max_winter + a_P·P_win_to_spr + a_E·PET_win_to_spr + intercept*; R² 0.73--0.96; previous-MSL variant dropped at v1.1.1
-  Tool B --- UKCP18 MSL5 perturbation overlay                                                                          S.18b (§S.18b.3) / *26b_van_willegen_msl_projections.py*                                         Single-step *Δh(m) = β₁·ΔP − β₂·ΔPET*; drift-free by construction; ΔMSL5 1--4 cm
-  Spring-window structural cancellation                                                                                S.18b §S.18b.3.5                                                                                 Why ΔMSL5 modest at 1--4 cm despite +20--35 % summer PET; the spring window straddles the UKCP18 seasonal partition
-  -------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------ ---------------------------------------------------------------------------------------------------------------------------------------
+  Tool B --- UKCP18 MSL5 perturbation overlay                                                                          S.18b (§S.18b.3) / *26b_van_willegen_msl_projections.py*                                         Sustained level response to *Δf = β₁·ΔP − β₂·ΔPET* (D-216); drift-free by construction; per-well ΔMSL5 by the 2080s from +0.003 m at C1 to −0.311 m at C3o
+  What the spring window carries                                                                                       S.18b §S.18b.3.5                                                                                 Why ΔMSL5 is smaller than the summer response: the spring window carries the wetter winter as well as the drying April and the carried summer deficit
+  -------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------ ------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-#### []{#anchor-658}[]{#anchor-659}Ecological thresholds
+#### []{#anchor-659}[]{#anchor-660}Ecological thresholds
 
   --------------------------------------- -------------------------------------------- -------------------------------------------------------
   Constant / concept                      Reference                                    Value / meaning
@@ -4638,7 +4638,7 @@ The convention throughout the supplement is that there is one place to change a 
   Ecological zone categorisation          S.9 / *11b_spatial_thresholds.py*            Native rendering of zone maps
   --------------------------------------- -------------------------------------------- -------------------------------------------------------
 
-#### []{#anchor-659}[]{#anchor-660}Coastal and spatial
+#### []{#anchor-660}[]{#anchor-661}Coastal and spatial
 
   -------------------------------------------- --------------------------------- ----------------------------------------------------------------------------------------------------------------------------------------------
   Constant / concept                           Reference                         Value / meaning
@@ -4652,7 +4652,7 @@ The convention throughout the supplement is that there is one place to change a 
   plot_metric_map()                            F.5 / *map_utils.py*              High-level publication map wrapper
   -------------------------------------------- --------------------------------- ----------------------------------------------------------------------------------------------------------------------------------------------
 
-#### []{#anchor-660}[]{#anchor-661}MSL aggregation
+#### []{#anchor-661}[]{#anchor-662}MSL aggregation
 
   ---------------------------------------------------------------------------- ------------------------------------------------------------------------------ ---------------------------------------------------------------------------------------------------------------------------------
   Constant / concept                                                           Reference                                                                      Value / meaning
@@ -4668,7 +4668,7 @@ The convention throughout the supplement is that there is one place to change a 
   Curreli SD15b/SD16 on MSL5 plots                                             S.18 §Site-specific choices                                                    Reference lines retained for visual familiarity; calibrated against summer minima, not MSL5 --- figure captions flag the offset
   ---------------------------------------------------------------------------- ------------------------------------------------------------------------------ ---------------------------------------------------------------------------------------------------------------------------------
 
-#### []{#anchor-661}[]{#anchor-662}Residuals and diagnostics
+#### []{#anchor-662}[]{#anchor-663}Residuals and diagnostics
 
   ---------------------------------- ------------------ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   Constant / concept                 Reference          Value / meaning
@@ -4678,7 +4678,7 @@ The convention throughout the supplement is that there is one place to change a 
   LCSC vs TLM benchmarking           S.5 / Script 08    SSM (Model B) against a traditional linear model with its own constant term, Model A beside it
   ---------------------------------- ------------------ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-#### []{#anchor-662}[]{#anchor-663}Climate and field data
+#### []{#anchor-663}[]{#anchor-664}Climate and field data
 
   ---------------------------- ------------------------------------ --------------------------------------------------------------------
   Constant / concept           Reference                            Value / meaning
@@ -4690,7 +4690,7 @@ The convention throughout the supplement is that there is one place to change a 
   normalize_well_name()        F.5 / *data_utils.py*                Used wherever well names join across sources
   ---------------------------- ------------------------------------ --------------------------------------------------------------------
 
-#### []{#anchor-663}[]{#anchor-664}Orchestration and rendering
+#### []{#anchor-664}[]{#anchor-665}Orchestration and rendering
 
   ------------------------------------------------------------------------- ------------------------------------------------------- --------------------------------------------------------------------------------------------------------------------------------------
   Constant / concept                                                        Reference                                               Value / meaning
@@ -4713,7 +4713,7 @@ The convention throughout the supplement is that there is one place to change a 
   paths.OUT_25_CLUSTER_DECOMP_FIG                                           F.5 / *utils/paths.py* / S.15                           Script 25 v1.1.0 fold-in: per-cluster decomposition stacked-bar figure (§4.10.2 of the main report)
   ------------------------------------------------------------------------- ------------------------------------------------------- --------------------------------------------------------------------------------------------------------------------------------------
 
-### []{#anchor-664}C. Notation and abbreviations
+### []{#anchor-665}C. Notation and abbreviations
 
 This appendix gives the complete set of mathematical symbols, abbreviations, identifier conventions and statistics used across the report and this supplement; the report's own Notation chapter carries the reader-facing subset. Symbol forms are as implemented in the pipeline symbol register after the W20 disambiguation (Decision Log D-136).
 
@@ -4873,7 +4873,7 @@ This appendix gives the complete set of mathematical symbols, abbreviations, ide
   **Cohen's κ**                                         Agreement between two categorical labellings, corrected for chance                                                                                                         ≤ 1                                                                    A value of 1 indicates perfect agreement; a value near 0 indicates chance agreement                                                                                                         Used once, for the cluster-against-forest-polygon crosstab, to ask whether the partition is simply recovering the mapped canopy
   ----------------------------------------------------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ---------------------------------------------------------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-### []{#anchor-664}D. The Sentinel wet-area model, its feed, and the century hindcast film --- Scripts 45, 46, 47
+### []{#anchor-665}D. The Sentinel wet-area model, its feed, and the century hindcast film --- Scripts 45, 46, 47
 
 The Sentinel wet-area line runs as three display-tier steps (T-40, D-178). 45_wet_area_model.py fits the two D-178 area curves --- open water and wet floor, each area_ha = a\*exp(b\*h) against the median well level --- from the committed 43-scene series in data/sentinel/, and passes phase 27\'s monthly recurrence level through them. 46_wet_area_feed.py assembles those curves, the per-cell switching levels and the level history into the public feed living/wet_area_model.json (schema nw-wet-area-1) that the scenario viewer and the film read, fitting nothing. 47_hindcast_film.py is a display-tier rendering utility, not an analytical step. It runs on demand only (run_analysis.py \--hindcast-film), never under \--full or \--with-supplementary, because it renders one frame per month of the climate record and requires an ffmpeg binary. It fits nothing: every coefficient it uses is read from a committed pipeline output, and the one estimated object it builds is an empirical quantile map, which is a monotone relabelling of the modelled level rather than a regression (record_basis RB-24, verified mechanically under the no_fit mode).
 
@@ -4897,7 +4897,7 @@ The Sentinel wet-area inputs under data/sentinel/ are regenerated by tools/senti
 
 On the slack-floor mask inside the warren --- 30,697 cells of 10 m (306.97 ha), the planted forest excluded --- each scene\'s Band 8 (near-infrared) is normalised by that scene\'s own clear-floor median and classified at two fixed fractions of it: at or below 0.50 (NIR_BLACK_RATIO), open water; above 0.50 and at or below 0.80 (NIR_DARK_RATIO), wet floor; the two together are the dark total. A per-cell switching level --- the level at which a cell first enters a class --- is fitted only where the cell is seen in at least ten scenes (CELL_MIN_SCENES); sparser cells are marked never-in-class. Each class\'s whole-mask area is regressed on the reference-network median water level as area = a·exp(b·h) (Script 45), and the coefficients, the per-cell switching levels and the level history are assembled into the public feed living/wet_area_model.json (Script 46). No manual classification enters at any stage; the two fractions and the mask are the only parameters.
 
-### []{#anchor-665}[]{#anchor-666}[]{#anchor-667}Closing remarks
+### []{#anchor-666}[]{#anchor-667}[]{#anchor-668}Closing remarks
 
 The Methods Supplement closes here. The chapters S.1--S.23 together document the Newborough Warren analytical pipeline as registered in the committed *pipeline_manifest.json*, the design choices behind each step, the rationale for site-specific parameters, and the verification chain by which pipeline outputs feed the main report. Script 26c (*26c_msl5_report_figures.py*, Phase 13 in *run_analysis.py*) is a display-only figure-rendering companion to Scripts 26 and 26b, display/utility rather than analytical, covered in §S.18c; Script 09f (*09f_management_effects.py*, Phase 17 in *run_analysis.py*) is the spatial-reach synthesis figure, display/utility rather than analytical, covered in §S.15c; Script 09g (*09g_mechanism_diagrams.py*, Phase 17 in *run_analysis.py*) is the mechanism-diagram companion to 09f, display/utility rather than analytical, covered in §S.15d; and Script 27 (*27_greyscale_figures.py*, Phase 17 in *run_analysis.py*) is a post-analysis figure-conversion utility, also display/utility rather than analytical, covered in Appendix A. Readers needing a specific topic should consult the canonical-sources table in Appendix B; readers needing the canonical implementation of any function or constant should consult the live *main* branch of <https://github.com/newbroman/Newborough_Hydrology>, which remains the source of truth. The supplement is a guide to what the repository contains and why each choice was made; the repository itself is the deliverable.
 

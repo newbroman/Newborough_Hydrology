@@ -39,7 +39,7 @@ Purpose:
 #     here they clutter the well markers, so they are suppressed. Figures only;
 #     model formulations and metrics unchanged.
 
-__version__ = "2.7.0"  # 2026-12-10 (D-373; Martin: "Add the coefficients for the fixed floor and the TLM"): 08_perwell_nse.csv gains TLM_beta_1_recharge, TLM_beta_2_atmospheric_draw and TLM_alpha (the OLS TLM fitted on the comparison window, as always; now written out), appended after every existing column. Additive: no NSE moves. Was "2.6.1"  # 2026-12-09 (D-342, Martin 10:2xZ: "Its the model A and b labels I thought we had dropped"): every label this script draws names the forms "fixed-floor model" and "fitted-floor model" (D-342: figure labels follow when a script is next changed; 2.5.0/2.6.0 should have). Labels only. Was "2.6.0"  # 2026-12-09 (D-373; Paper M v1_71 Figure 2, approved mapping: "the TLM, Model A and Model B free-running at one or two wells"): 08_lcsc_06_three_model_free_run.png and 08_lcsc_06_free_run_wells.csv - in each of the open dune and the Main Forest, the well whose free-running NSE under all three models lies nearest the set medians (Euclidean, TLM/Model A at 3.7 m/Model B) is drawn, free run only. The showdown payload carries Model A's free run. Additive: no number moves. Was "2.5.0"  # 2026-12-09 (D-373; Martin 2026-12-08 approved the Paper M mapping, Table 1 "gains Model A's columns"): 08_wellset_nse_medians.csv adds Model A's free-running NSE medians and positive counts at 3.7 m and at mean high water (n_MHW: wells with a ground level). Additive. Was "2.4.0"  # 2026-12-03 (J-40, D-362): 08_wellset_nse_medians.csv - the free-running TLM and Model B NSE medians and positive counts of 08_perwell_nse.csv over all wells, land cover and the two named forest sets (utils/well_sets.py), Paper M's Table 1 without clusters. Additive. Was "2.3.0"  # 2026-11-27 (D-349 A16): the one-step and free-run series (SSM forms and TLM) restart at every
+__version__ = "2.8.0"  # 2026-12-21 (Martin, Paper M Section 3: "fit the pure water budget model as well"): the water budget, the TLM without its constant (dh = beta_1*P - beta_2*PET, OLS through the origin), is fitted on the same rows and run freely as the TLM is; 08_perwell_nse.csv gains WB_NSE, WB_beta_1_recharge and WB_beta_2_atmospheric_draw and 08_wellset_nse_medians.csv median_WB_NSE and positive_WB_NSE, appended last; report keys benchmark_median_NSE_WB, benchmark_positive_NSE_WB and benchmark_negative_NSE_WB. Additive: no existing value moves. Was "2.7.0"  # 2026-12-10 (D-373; Martin: "Add the coefficients for the fixed floor and the TLM"): 08_perwell_nse.csv gains TLM_beta_1_recharge, TLM_beta_2_atmospheric_draw and TLM_alpha (the OLS TLM fitted on the comparison window, as always; now written out), appended after every existing column. Additive: no NSE moves. Was "2.6.1"  # 2026-12-09 (D-342, Martin 10:2xZ: "Its the model A and b labels I thought we had dropped"): every label this script draws names the forms "fixed-floor model" and "fitted-floor model" (D-342: figure labels follow when a script is next changed; 2.5.0/2.6.0 should have). Labels only. Was "2.6.0"  # 2026-12-09 (D-373; Paper M v1_71 Figure 2, approved mapping: "the TLM, Model A and Model B free-running at one or two wells"): 08_lcsc_06_three_model_free_run.png and 08_lcsc_06_free_run_wells.csv - in each of the open dune and the Main Forest, the well whose free-running NSE under all three models lies nearest the set medians (Euclidean, TLM/Model A at 3.7 m/Model B) is drawn, free run only. The showdown payload carries Model A's free run. Additive: no number moves. Was "2.5.0"  # 2026-12-09 (D-373; Martin 2026-12-08 approved the Paper M mapping, Table 1 "gains Model A's columns"): 08_wellset_nse_medians.csv adds Model A's free-running NSE medians and positive counts at 3.7 m and at mean high water (n_MHW: wells with a ground level). Additive. Was "2.4.0"  # 2026-12-03 (J-40, D-362): 08_wellset_nse_medians.csv - the free-running TLM and Model B NSE medians and positive counts of 08_perwell_nse.csv over all wells, land cover and the two named forest sets (utils/well_sets.py), Paper M's Table 1 without clusters. Additive. Was "2.3.0"  # 2026-11-27 (D-349 A16): the one-step and free-run series (SSM forms and TLM) restart at every
 #   calendar break in the window's rows, so no run steps across a gap; Free_Run_Segments records the runs. The fits
 #   state start=None (the 98-month window is this script's own, inside D-347's).
 # "2.2.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
@@ -324,6 +324,8 @@ def compute_showdown_metrics(target_well_name, df_clean, df_climate, mhw_datum=N
     x_trad = sm.add_constant(pd.DataFrame({'P': df['P'], 'PET': -df['PET']}), has_constant='add')
     y_fit = df['Delta_h']
     model_trad = sm.OLS(y_fit, x_trad).fit()
+    # 2.8.0: the water budget - the TLM without its constant, so nothing drains (Paper M Section 3.1)
+    model_wb = sm.OLS(y_fit, pd.DataFrame({'P': df['P'], 'PET': -df['PET']})).fit()
 
     # State-space model: the CANONICAL fitter, not a local copy (v1.4.0). The frame is already built (and
     # windowed) above, so pre_built_frame is passed through and fit_ssm does no realignment of its own.
@@ -400,6 +402,12 @@ def compute_showdown_metrics(target_well_name, df_clean, df_climate, mhw_datum=N
     r2_trad_one = get_r2(h_obs, h_trad_one)
     nse_trad, rmse_trad, _ = get_metrics(h_obs, h_trad_iter)
     r2_trad_iter = get_r2(h_obs, h_trad_iter)
+    # 2.8.0: the water budget, run freely the same way (restarting at each calendar break)
+    h_wb_iter = np.full(len(h_obs), np.nan)
+    for t in range(len(h_obs)):
+        h_wb_iter[t] = h_obs[t] if seg_start[t] else (
+            h_wb_iter[t - 1] + model_wb.params['P'] * p_arr[t] - model_wb.params['PET'] * pet_arr[t])
+    nse_wb, _, _ = get_metrics(h_obs, h_wb_iter)
 
     def _g(r, k):
         return r[k] if r is not None else np.nan
@@ -410,6 +418,9 @@ def compute_showdown_metrics(target_well_name, df_clean, df_climate, mhw_datum=N
         'TLM_beta_1_recharge': float(model_trad.params['P']),
         'TLM_beta_2_atmospheric_draw': float(model_trad.params['PET']),
         'TLM_alpha': float(model_trad.params['const']),
+        'WB_NSE': nse_wb,                                                   # 2.8.0
+        'WB_beta_1_recharge': float(model_wb.params['P']),
+        'WB_beta_2_atmospheric_draw': float(model_wb.params['PET']),
         'Months_Used': len(df),
         'Free_Run_Segments': len(seg_bounds) - 1,   # 2.3.0 (D-349 A16): calendar-contiguous runs; 1 = no gap
         'OneStep_R2_Traditional': r2_trad_one,
@@ -782,7 +793,8 @@ def export_nse_diagnostics(ok_df: pd.DataFrame, master_path: Path,
                 "Datum_MHW_m",
                 "Iterative_NSE_StateSpace_model_a",
                 "Iterative_NSE_Improvement_model_a",
-                "TLM_beta_1_recharge", "TLM_beta_2_atmospheric_draw", "TLM_alpha"]].merge(
+                "TLM_beta_1_recharge", "TLM_beta_2_atmospheric_draw", "TLM_alpha",
+                "WB_NSE", "WB_beta_1_recharge", "WB_beta_2_atmospheric_draw"]].merge(
         master[keep], on="Well_Normalized", how="left")
     pw = pw.rename(columns={
         "Iterative_NSE_Traditional": "TLM_NSE",
@@ -798,7 +810,8 @@ def export_nse_diagnostics(ok_df: pd.DataFrame, master_path: Path,
     # 1.9.0: the MHW columns go after every existing column, so positional readers are undisturbed;
     # 2.0.0 (D-332): SSM_NSE / dNSE now carry Model B (= ModelB_NSE / dNSE_ModelB); Model A appended last
     _new = ["MHW_NSE", "dNSE_MHW", "Datum_MHW_m", "SSM_NSE_model_a", "dNSE_model_a",
-            "TLM_beta_1_recharge", "TLM_beta_2_atmospheric_draw", "TLM_alpha"]     # 2.7.0: appended last
+            "TLM_beta_1_recharge", "TLM_beta_2_atmospheric_draw", "TLM_alpha",     # 2.7.0: appended last
+            "WB_NSE", "WB_beta_1_recharge", "WB_beta_2_atmospheric_draw"]          # 2.8.0: appended last
     pw = pw[[c for c in pw.columns if c not in _new] + _new]
     pw.to_csv(perwell_path, index=False)
     saved(f"{perwell_path.name} ({len(pw)} wells)")
@@ -845,6 +858,13 @@ def export_nse_diagnostics(ok_df: pd.DataFrame, master_path: Path,
             note=f"median iterative NSE, state-space model (Model B, free intercept), n={len(pw)}")
     rpt.add("benchmark_median_NSE_TLM", pw["TLM_NSE"].median(), unit="",
             note=f"median iterative NSE, traditional linear model, n={len(pw)}")
+    # 2.8.0 (Martin 2026-12-21): the water budget, the TLM without its constant
+    rpt.add("benchmark_median_NSE_WB", pw["WB_NSE"].median(), unit="",
+            note=f"median iterative NSE, water budget (TLM without its constant), n={len(pw)}")
+    rpt.add("benchmark_positive_NSE_WB", int((pw["WB_NSE"] > 0).sum()), unit="wells",
+            note=f"wells with positive iterative NSE under the water budget, of {len(pw)}")
+    rpt.add("benchmark_negative_NSE_WB", int((pw["WB_NSE"] < 0).sum()), unit="wells",
+            note=f"wells with negative iterative NSE under the water budget, of {len(pw)}")
     rpt.add("benchmark_median_dNSE", pw["dNSE"].median(), unit="",
             note=f"median gain in iterative NSE, SSM (Model B) over TLM, n={len(pw)}")
     rpt.add("benchmark_positive_NSE_SSM", int((pw["SSM_NSE"] > 0).sum()), unit="wells",
@@ -980,7 +1000,10 @@ def export_wellset_nse(perwell_path: Path, output_path: Path) -> None:
                          median_MHW_NSE=g["MHW_NSE"].median(),
                          positive_ModelA_NSE=int((g["SSM_NSE_model_a"] > 0).sum()),
                          positive_MHW_NSE=int((g["MHW_NSE"] > 0).sum()),
-                         n_MHW=int(g["MHW_NSE"].notna().sum())))
+                         n_MHW=int(g["MHW_NSE"].notna().sum()),
+                         # 2.8.0: the water budget (the TLM without its constant), appended last
+                         median_WB_NSE=g["WB_NSE"].median(),
+                         positive_WB_NSE=int((g["WB_NSE"] > 0).sum())))
     pd.DataFrame(rows).to_csv(output_path, index=False, float_format="%.6g")
     print(f" -> Exported {output_path.name} ({len(rows)} well sets, D-362)")
 

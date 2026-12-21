@@ -121,7 +121,7 @@ Outputs (outputs/39_ccw_hindcast/):
 
 from __future__ import annotations
 
-__version__ = "1.26.0"  # 2026-12-21 (Martin, Paper M v1_118 review: "Tlm can be run it just needs a constant slope factor ... run the TLM from 1930"): the TLM, with its fitted constant alpha_0, is run from 1930 like the other forms. It has no equilibrium, so it starts at the well's mean observed level over the window it is fitted on (COMPARISON_WINDOW_START..REFERENCE_CUTOFF_DATE); 39_10's TLM row gains nse/bias_m, and report keys ccw_1930_*_TLM appear beside the B/A37/AMHW ones. Additive: no existing key moves. Was "1.25.0"  # 2026-12-20 (Martin, Gemini on Paper M v1_108: Figure 6's beta_1 shading undefined): report key ccw_beta1_scaling_max_pct. Additive. Was "1.24.0"  # 2026-12-20 (Gemini review of Paper M v1_108; Martin: "please address"): Figure 39_04 names the fitted-floor model in the house green (#1f7a4d, as Figures 3 and 4), its title drops "SSM", and the forest-in-1989 group says per well whether it is forest now or was clear-felled in December 2017 (inside data/geo clearfell.geojson): WMC3 no longer reads "forest in 1989 and now". Figure only; no number moves. Was "1.23.0"  # 2026-12-17 (Martin, Paper M v1_91 review note b0085: WMC3 by the pre-2018 fit "should at least be reported"): report keys ccw_fitwin_<well>_<window>_{nse,bias_m}_<form>, one per 39_08 well row. Additive. Was "1.22.0"  # 2026-12-16 (Martin, card nw13-forest-edge-2026-12-16, option 1: "Nw 13 is close to the forest similar to NW9"): open ground excludes config.FOREST_EDGE_OPEN_WELLS (NW13, 57 m from the forest edge) everywhere Script 39 takes it (_open); the edge wells get their own D-375 subset (ccw_{1930,first}_forestedge_*) and figure group; new keys ccw_{1930,first}_forestdist_{nse,bias}_{rho,p}_B (skill against distance from the forest edge, Script 20 dist_forest_m), ccw_forestedge_dist_<well>_m, ccw_open_forestdist_min_m. The open_* keys MOVE (6 -> 5 wells). Was "1.21.1"  # 2026-12-16 (Martin: "let's sort out the 117mm a year and the 110mm"): the modern windows' rainfall less PET is measured against the modern record's mean (RECORD_START_DISPLAY..REFERENCE_CUTOFF_DATE, Script 50b's baseline), not the fit window's; ccw_record_wb_rel_fit_mm -> ccw_record_wb_rel_modern_mm. Was "1.21.0"  # 2026-12-16 (Martin: "being as the modern record error is similar to what would be seen in 1989 to 1996 ... are we making too much of the difference there?"; then "make it a pipeline step"): modern_window_bias() scores the open-ground wells' Model B free run over windows of the CCW record's length across the modern record, with each window's rainfall less PET against the fit window's; report numbers ccw_modern_window_* and ccw_record_wb_rel_fit_mm. Additive. Was "1.20.0"  # 2026-12-16 (D-375; Martin on the review page, Figure 7: "make it clear to which group the wells above belong and order them by group"): Figure 39_04 orders its panels by land-cover group (GROUP_ORDER) and names the group in each panel title. Figure only; no number moves. Was "1.19.0"  # 2026-12-16 (D-375 amended; Martin: "yes, reword it in v1_82 and name nw9 separately"): report keys ccw_{1930,first}_{forest1989,canopygrown}_* (forest in 1989 and now: NW11, WMC3; open in 1989, under canopy now: NW9) and each forest well's own ccw_{1930,first}_well_<well>_{nse,bias_m}_{B,A37,AMHW,TLM}. Additive. Was "1.18.0"  # 2026-12-16 (D-375; Martin: "we should really be only counting non-forest influenced worlds for our comparison"; card paperM-1989-open-ground, option 1 "Open ground (6) as the headline; forest separate"): report keys ccw_{1930,first}_{open,forest}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_{open,forest}_n_wells. Additive: no existing key moves. Was "1.17.1"  # 2026-12-10 (the Paper M v1_71 ODT build, every number a field): report number ccw_dry_margin_m (CCW_DRY_MARGIN_M). Additive. Was "1.17.0"  # 2026-12-10 (D-373; Martin: "we need to make the coastal erosion check a proper test, but it's fine keeping it just as a simple sentence in the paper"): report numbers ccw_{1930,first}_coast_bias_{rho,p}_B (Spearman rho of the fitted-floor model's 1989-96 bias against dist_coast_m, exact permutation p) and ccw_coast_dist_{min,max}_m. Additive: no existing key moves. Was "1.16.1"  # 2026-12-09 (D-342, Martin: "Its the model A and b labels I thought we had dropped"): the fitting-window figure's panel titles and suptitle and the open-ground figure's title name the forms as D-342 does (FORM_NAME). Labels only. Was "1.16.0"  # 2026-12-09 (T-49, emit-first; Martin 2026-12-08 "starts T16 and T49"): ccw_datum_offset_n and ccw_datum_offset_max_abs_m, over the admitted wells of 39_01 (the Methods Supplement's "four of the admitted wells, at most 0.061 m"). Additive: no existing key or output moves. Was "1.15.0"  # 2026-12-09 (D-373, the approved Paper M mapping: "the dotted 2 m line is the pipe base and should say so"; the v1_71 draft's Figure 6): Figure 39_04 names the pipe base in its legend and marks each well that goes dry (dry_by_margin) in its panel title. Figure only; no number changes. Was "1.14.0"  # 2026-12-08 (D-373; Martin on cards question-2026-12-08-paperM-dry-wells, "1. Dry = any reading within 0.1 m of the pipe base (6 wells kept); report the flagged-only set too", and question-2026-12-08-paperM-tlm-hindcast, "2. Also add a 1989-96 run from the first reading, for all three models"): 39_10 gains a TLM row per well (Model B with beta_3 held at 0, tlm_fit; no 1930 run, the TLM has no equilibrium), every form run from the first reading not at the pipe base (nse_first_reading, bias_m_first_reading, n_read_first_reading), and the dry flags (min_reading_m, dry_by_margin at CCW_DRY_MARGIN_M = 0.10 m, dry_flagged); report keys ccw_{1930,first}_{all,notdry_margin,notdry_flag}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_*_n_wells. Additive: no existing column or key moves. Was "1.13.0"  # 2026-12-08 (D-373; Martin: "The legends on the graphs … mention model B. … Figure 5"): Figure 39_04 (Paper M Figure 5) and 39_09's bar legend name the models as Paper M does - "fitted-floor model" for Model B, "fixed-floor model at 3.7 m / at mean high water" for Model A (no longer "bound": in Paper M Model A is a compared model, D-373). Labels only; no number changes. Was "1.12.0"  # 2026-11-27 (D-349 (1)): every fit states its window - the fixed-floor fits and the "pre2018" /
+__version__ = "1.27.0"  # 2026-12-21 (Martin, Paper M Section 3: "fit the pure water budget model as well"): form WB, the water budget - the TLM without its constant (fit_ssm intercept=False, fixed_beta_3=0, on the TLM's window) - is run beside the TLM: from 1930 from its fit window's mean level, and from the first reading; rows form "WB" in 39_10 (not counted for best_form_with_dry), keys ccw_{1930,first}_*_median_WB and ccw_*_well_*_WB. Additive: no existing value moves. Was "1.26.0"  # 2026-12-21 (Martin, Paper M v1_118 review: "Tlm can be run it just needs a constant slope factor ... run the TLM from 1930"): the TLM, with its fitted constant alpha_0, is run from 1930 like the other forms. It has no equilibrium, so it starts at the well's mean observed level over the window it is fitted on (COMPARISON_WINDOW_START..REFERENCE_CUTOFF_DATE); 39_10's TLM row gains nse/bias_m, and report keys ccw_1930_*_TLM appear beside the B/A37/AMHW ones. Additive: no existing key moves. Was "1.25.0"  # 2026-12-20 (Martin, Gemini on Paper M v1_108: Figure 6's beta_1 shading undefined): report key ccw_beta1_scaling_max_pct. Additive. Was "1.24.0"  # 2026-12-20 (Gemini review of Paper M v1_108; Martin: "please address"): Figure 39_04 names the fitted-floor model in the house green (#1f7a4d, as Figures 3 and 4), its title drops "SSM", and the forest-in-1989 group says per well whether it is forest now or was clear-felled in December 2017 (inside data/geo clearfell.geojson): WMC3 no longer reads "forest in 1989 and now". Figure only; no number moves. Was "1.23.0"  # 2026-12-17 (Martin, Paper M v1_91 review note b0085: WMC3 by the pre-2018 fit "should at least be reported"): report keys ccw_fitwin_<well>_<window>_{nse,bias_m}_<form>, one per 39_08 well row. Additive. Was "1.22.0"  # 2026-12-16 (Martin, card nw13-forest-edge-2026-12-16, option 1: "Nw 13 is close to the forest similar to NW9"): open ground excludes config.FOREST_EDGE_OPEN_WELLS (NW13, 57 m from the forest edge) everywhere Script 39 takes it (_open); the edge wells get their own D-375 subset (ccw_{1930,first}_forestedge_*) and figure group; new keys ccw_{1930,first}_forestdist_{nse,bias}_{rho,p}_B (skill against distance from the forest edge, Script 20 dist_forest_m), ccw_forestedge_dist_<well>_m, ccw_open_forestdist_min_m. The open_* keys MOVE (6 -> 5 wells). Was "1.21.1"  # 2026-12-16 (Martin: "let's sort out the 117mm a year and the 110mm"): the modern windows' rainfall less PET is measured against the modern record's mean (RECORD_START_DISPLAY..REFERENCE_CUTOFF_DATE, Script 50b's baseline), not the fit window's; ccw_record_wb_rel_fit_mm -> ccw_record_wb_rel_modern_mm. Was "1.21.0"  # 2026-12-16 (Martin: "being as the modern record error is similar to what would be seen in 1989 to 1996 ... are we making too much of the difference there?"; then "make it a pipeline step"): modern_window_bias() scores the open-ground wells' Model B free run over windows of the CCW record's length across the modern record, with each window's rainfall less PET against the fit window's; report numbers ccw_modern_window_* and ccw_record_wb_rel_fit_mm. Additive. Was "1.20.0"  # 2026-12-16 (D-375; Martin on the review page, Figure 7: "make it clear to which group the wells above belong and order them by group"): Figure 39_04 orders its panels by land-cover group (GROUP_ORDER) and names the group in each panel title. Figure only; no number moves. Was "1.19.0"  # 2026-12-16 (D-375 amended; Martin: "yes, reword it in v1_82 and name nw9 separately"): report keys ccw_{1930,first}_{forest1989,canopygrown}_* (forest in 1989 and now: NW11, WMC3; open in 1989, under canopy now: NW9) and each forest well's own ccw_{1930,first}_well_<well>_{nse,bias_m}_{B,A37,AMHW,TLM}. Additive. Was "1.18.0"  # 2026-12-16 (D-375; Martin: "we should really be only counting non-forest influenced worlds for our comparison"; card paperM-1989-open-ground, option 1 "Open ground (6) as the headline; forest separate"): report keys ccw_{1930,first}_{open,forest}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_{open,forest}_n_wells. Additive: no existing key moves. Was "1.17.1"  # 2026-12-10 (the Paper M v1_71 ODT build, every number a field): report number ccw_dry_margin_m (CCW_DRY_MARGIN_M). Additive. Was "1.17.0"  # 2026-12-10 (D-373; Martin: "we need to make the coastal erosion check a proper test, but it's fine keeping it just as a simple sentence in the paper"): report numbers ccw_{1930,first}_coast_bias_{rho,p}_B (Spearman rho of the fitted-floor model's 1989-96 bias against dist_coast_m, exact permutation p) and ccw_coast_dist_{min,max}_m. Additive: no existing key moves. Was "1.16.1"  # 2026-12-09 (D-342, Martin: "Its the model A and b labels I thought we had dropped"): the fitting-window figure's panel titles and suptitle and the open-ground figure's title name the forms as D-342 does (FORM_NAME). Labels only. Was "1.16.0"  # 2026-12-09 (T-49, emit-first; Martin 2026-12-08 "starts T16 and T49"): ccw_datum_offset_n and ccw_datum_offset_max_abs_m, over the admitted wells of 39_01 (the Methods Supplement's "four of the admitted wells, at most 0.061 m"). Additive: no existing key or output moves. Was "1.15.0"  # 2026-12-09 (D-373, the approved Paper M mapping: "the dotted 2 m line is the pipe base and should say so"; the v1_71 draft's Figure 6): Figure 39_04 names the pipe base in its legend and marks each well that goes dry (dry_by_margin) in its panel title. Figure only; no number changes. Was "1.14.0"  # 2026-12-08 (D-373; Martin on cards question-2026-12-08-paperM-dry-wells, "1. Dry = any reading within 0.1 m of the pipe base (6 wells kept); report the flagged-only set too", and question-2026-12-08-paperM-tlm-hindcast, "2. Also add a 1989-96 run from the first reading, for all three models"): 39_10 gains a TLM row per well (Model B with beta_3 held at 0, tlm_fit; no 1930 run, the TLM has no equilibrium), every form run from the first reading not at the pipe base (nse_first_reading, bias_m_first_reading, n_read_first_reading), and the dry flags (min_reading_m, dry_by_margin at CCW_DRY_MARGIN_M = 0.10 m, dry_flagged); report keys ccw_{1930,first}_{all,notdry_margin,notdry_flag}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_*_n_wells. Additive: no existing column or key moves. Was "1.13.0"  # 2026-12-08 (D-373; Martin: "The legends on the graphs … mention model B. … Figure 5"): Figure 39_04 (Paper M Figure 5) and 39_09's bar legend name the models as Paper M does - "fitted-floor model" for Model B, "fixed-floor model at 3.7 m / at mean high water" for Model A (no longer "bound": in Paper M Model A is a compared model, D-373). Labels only; no number changes. Was "1.12.0"  # 2026-11-27 (D-349 (1)): every fit states its window - the fixed-floor fits and the "pre2018" /
 #   "whole" window refits take start=config.RECORD_FIT_START (D-347 (6): the hindcasts run from the 2010 fits), so
 #   "pre2018" is 2010-17 and "whole" 2010-26, as they already were under model_utils 1.15.0's default; no number
 #   moves. The stale "every month available" comment, the docstring and the summary text's "fitted over 2005-2026"
@@ -445,7 +445,8 @@ def write_report_numbers(pw, sr, cl, wells_clean, first_month, last_month, sens,
         # the TLM included, run from the first reading (nse_first_reading, bias_m_first_reading), on all and the
         # margin set.
         lab["TLM"] = "the TLM (Model B with beta_3 = 0)"
-        slug = {"B": "B", "A_3.7": "A37", "A_MHW": "AMHW", "TLM": "TLM"}
+        slug = {"B": "B", "A_3.7": "A37", "A_MHW": "AMHW", "TLM": "TLM", "WB": "WB"}
+        lab["WB"] = "the water budget (the TLM without its constant)"   # 1.27.0
         subsets = (("all", tf["well"].notna()), ("notdry_margin", ~tf["dry_by_margin"].astype(bool)),
                    ("notdry_flag", ~tf["dry_flagged"].astype(bool)))
         # 1.18.0 (D-375; Martin 2026-12-16, "we should really be only counting non-forest influenced worlds for our
@@ -471,7 +472,7 @@ def write_report_numbers(pw, sr, cl, wells_clean, first_month, last_month, sens,
         _dn = {k: ("D-375" if k in ("open", "forest", "forest1989", "canopygrown", "forestedge") else "D-373")
                for k, _ in subsets}
         for sub, mask in subsets:
-            for form in ("B", "A_3.7", "A_MHW", "TLM"):
+            for form in ("B", "A_3.7", "A_MHW", "TLM", "WB"):
                 g = tf[mask & (tf["form"] == form)]
                 for col, run in (("nse", "1930"), ("bias_m", "1930"),
                                  ("nse_first_reading", "first"), ("bias_m_first_reading", "first")):
@@ -481,7 +482,7 @@ def write_report_numbers(pw, sr, cl, wells_clean, first_month, last_month, sens,
                            unit=("" if q == "nse" else "m"),
                            note=(f"median per-well {'NSE' if q == 'nse' else 'bias, predicted less observed,'} over "
                                  f"1989-96, {lab[form]}, "
-                                 + (("run from 1930 from its fit window's mean level" if form == "TLM"
+                                 + (("run from 1930 from its fit window's mean level" if form in ("TLM", "WB")
                                      else "run from 1930 at its equilibrium") if run == "1930"
                                     else "run from the first reading not at the pipe base")
                                  + f"; {what[sub]}, n = {len(v)}; {_dn[sub]}"))
@@ -489,7 +490,7 @@ def write_report_numbers(pw, sr, cl, wells_clean, first_month, last_month, sens,
                    note=f"{what[sub]} (1989-96 CCW record); {_dn[sub]}")
         # 1.19.0: each forest well's own scores, so a paper can name them (D-375 amended)
         for w in sorted(tf.loc[_f.eq(True) | (_f.eq(False) & _e), "well"].unique()):   # 1.22.0: + the edge wells
-            for form in ("B", "A_3.7", "A_MHW", "TLM"):
+            for form in ("B", "A_3.7", "A_MHW", "TLM", "WB"):
                 g = tf[(tf["well"] == w) & (tf["form"] == form)]
                 for col, run in (("nse", "1930"), ("bias_m", "1930"),
                                  ("nse_first_reading", "first"), ("bias_m_first_reading", "first")):
@@ -860,6 +861,16 @@ def tlm_fit(h: pd.Series, cl: pd.DataFrame):
                        fixed_beta_3=0.0, min_obs=config.RECLEN_MIN_FIT_MONTHS, start=config.RECORD_FIT_START)
     except Exception as e:                                       # noqa: BLE001
         warn(f"TLM fit failed ({type(e).__name__}: {e})")
+        return None
+
+
+def wb_fit(h: pd.Series, cl: pd.DataFrame):
+    """1.27.0: the water budget - the TLM without its constant, so nothing drains - fitted on the TLM's window."""
+    try:
+        return fit_ssm(h, cl, lag=config.HEADLINE_LAG, window=config.LCSC_DATA_LIMIT, intercept=False,
+                       fixed_beta_3=0.0, min_obs=config.RECLEN_MIN_FIT_MONTHS, start=config.RECORD_FIT_START)
+    except Exception as e:                                       # noqa: BLE001
+        warn(f"water budget fit failed ({type(e).__name__}: {e})")
         return None
 
 
@@ -1600,13 +1611,20 @@ def main() -> int:
         _bet["TLM"] = ((_ft["beta_1_recharge"], _ft["beta_2_atmospheric_draw"], 0.0) if _ft is not None
                        else (np.nan,) * 3)
         _dat["TLM"] = np.nan
+        _fw = (wb_fit(pd.to_numeric(wells_clean[_col], errors="coerce").dropna(), cl)   # 1.27.0: water budget
+               if _col is not None else None)
+        _bet["WB"] = ((_fw["beta_1_recharge"], _fw["beta_2_atmospheric_draw"], 0.0) if _fw is not None
+                      else (np.nan,) * 3)
+        _dat["WB"] = np.nan
         _first = from_first_reading(obs, r.code, r.datum_offset_m, cl, last_month, {
             "B": ((*b_entry[0], b_entry[1], 0.0) if b_entry is not None else None),
             "A_3.7": ((*betas, DATUM, 0.0) if a_ok else None),
             "A_MHW": ((fit_m["beta_1_recharge"], fit_m["beta_2_atmospheric_draw"], fit_m["beta_3_drainage"],
                        d_mhw, 0.0) if (fit_m is not None and fit_m["beta_3_drainage"] > 0) else None),
             "TLM": ((_ft["beta_1_recharge"], _ft["beta_2_atmospheric_draw"], 0.0, DATUM, float(_ft["alpha"]))
-                    if _ft is not None else None)})
+                    if _ft is not None else None),
+            "WB": ((_fw["beta_1_recharge"], _fw["beta_2_atmospheric_draw"], 0.0, DATUM, 0.0)
+                   if _fw is not None else None)})
         _tf1 = {t["form"]: t for t in three_form_scores(obs, r.code, r.datum_offset_m, _first)}
         _gr = obs[obs["code"] == r.code]
         _off = r.datum_offset_m if np.isfinite(r.datum_offset_m) else 0.0
@@ -1622,7 +1640,15 @@ def main() -> int:
             if np.isfinite(_h0t):
                 _pt, _ = hindcast_well(cl, (_ft["beta_1_recharge"], _ft["beta_2_atmospheric_draw"], 0.0), _h0t,
                                        first_month, last_month, 1.0, drainage_datum=DATUM, alpha=float(_ft["alpha"]))
-        _tf.extend(three_form_scores(obs, r.code, r.datum_offset_m, {"TLM": _pt}))
+        # 1.27.0: the water budget from the same start, with no constant
+        _pw_ = None
+        if _fw is not None and _col is not None:
+            _hs = pd.to_numeric(wells_clean[_col], errors="coerce")
+            _h0w = float(_hs.loc[config.COMPARISON_WINDOW_START:config.REFERENCE_CUTOFF_DATE].mean())
+            if np.isfinite(_h0w):
+                _pw_, _ = hindcast_well(cl, (_fw["beta_1_recharge"], _fw["beta_2_atmospheric_draw"], 0.0), _h0w,
+                                        first_month, last_month, 1.0, drainage_datum=DATUM, alpha=0.0)
+        _tf.extend(three_form_scores(obs, r.code, r.datum_offset_m, {"TLM": _pt, "WB": _pw_}))
         for t_ in _tf:
             f_ = t_["form"]
             _t1 = _tf1.get(f_, {})
@@ -1665,7 +1691,7 @@ def main() -> int:
     sens = pd.DataFrame(sens_rows)
     tf = pd.DataFrame(tf_rows)
     if not tf.empty:
-        _best = (tf.dropna(subset=["rmse_with_dry_m"]).sort_values("rmse_with_dry_m")
+        _best = (tf[tf["form"] != "WB"].dropna(subset=["rmse_with_dry_m"]).sort_values("rmse_with_dry_m")
                  .drop_duplicates("well").set_index("well")["form"])
         tf["best_form_with_dry"] = tf["well"].map(_best)
         for _w, _f in _best.items():

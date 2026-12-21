@@ -1,6 +1,9 @@
 Parameter,Well,Era,Value,Unit,Note
 benchmark_median_NSE_SSM,,,0.8289084494620533,,"median iterative NSE, state-space model (Model B, free intercept), n=64"
 benchmark_median_NSE_TLM,,,0.38455689993662356,,"median iterative NSE, traditional linear model, n=64"
+benchmark_median_NSE_WB,,,-7.946982944895529,,"median iterative NSE, water budget (TLM without its constant), n=64"
+benchmark_positive_NSE_WB,,,9.0,wells,"wells with positive iterative NSE under the water budget, of 64"
+benchmark_negative_NSE_WB,,,55.0,wells,"wells with negative iterative NSE under the water budget, of 64"
 benchmark_median_dNSE,,,0.43275751406360663,,"median gain in iterative NSE, SSM (Model B) over TLM, n=64"
 benchmark_positive_NSE_SSM,,,63.0,wells,"wells with positive iterative NSE under the SSM (Model B), of 64"
 benchmark_positive_NSE_TLM,,,58.0,wells,"wells with positive iterative NSE under the TLM, of 64"

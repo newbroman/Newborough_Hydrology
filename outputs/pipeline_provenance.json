@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T22:07:39",
+ "generated": "2026-12-21T22:42:27",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -1406,8 +1406,8 @@
     "outputs/39_ccw_hindcast/39_08_fit_window_scorecard.csv": "ce64ae0c8bbe6824141a97a63d62a944c3659eebf89ba7e858c7f6ad6ad53fd0",
     "outputs/39_ccw_hindcast/39_09_fit_windows.png": "b20eb4b1111b00812aed2855ec57c3ba2c55a853af5be5b3ced8de0a1c55b3dc",
     "outputs/39_ccw_hindcast/39_10_three_forms_per_well.csv": "1cb40f6ee5c522d1741821b6c2f13a88505f87cca06c70d0119a0c9322279334",
-    "outputs/39_ccw_hindcast/39_report_numbers.csv": "fc607c60f0b8a8df4a1e995c03861de761027e87ad801ebe82f1bc131250814b",
-    "outputs/39_ccw_hindcast/39_results.txt": "9fdfa902f323572cb1d8e996e77cb8ba1f5a31ac06ed5e0fde877d2c209ce5c6"
+    "outputs/39_ccw_hindcast/39_report_numbers.csv": "b45cab1ed320e025f61b17bc7e583baeabc533aab360e4136dd9082351c8f806",
+    "outputs/39_ccw_hindcast/39_results.txt": "29c04769391471a408cf37f5e379f41cdc11fa1c604cd332f9155837934171cc"
    },
    "fallbacks": [],
    "inputs": {
@@ -1417,9 +1417,9 @@
     "outputs/03_master_data.csv": "c1d9e0ead22486c57612dc3435d1b914b17c8a77280ae42b924ef47ad3facc4b"
    },
    "inputs_unresolved": [],
-   "seconds": 17.6,
-   "started": "2026-12-21T22:04:40",
-   "version": "1.27.0"
+   "seconds": 19.2,
+   "started": "2026-12-21T22:32:49",
+   "version": "1.28.0"
   },
   "40_shoreline_retreat.py": {
    "emitted": {
@@ -1671,7 +1671,11 @@
     "outputs/48_pastas_crosscheck/48_10_pet_oudin.csv": "47910e2c96dd409c5af8cf1425aad9fcf2fb85814bac95f094bf66cc74056d4d",
     "outputs/48_pastas_crosscheck/48_10_pet_oudin.png": "06f401899d691d5b6c4fdb654a1d15a5a6126d78cf133ef7fef3594bf0447e54",
     "outputs/48_pastas_crosscheck/48_10_pet_oudin_monthly.csv": "d55038a744060e3ce9b89f87b7b79160b0de24175abd2d41d8c52a48238e653c",
-    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "507587721bf0590f024fa71ff8d59aff369cad9d9376bf1fe892fe691bcded75"
+    "outputs/48_pastas_crosscheck/48_11_well_records.csv": "0973df972cb60090e1bd8ad1e4a04cde64dabf5f7ae305b1e5f4fc51d3034695",
+    "outputs/48_pastas_crosscheck/48_11_well_records.png": "a49404f329d40aca97c59e7d7d9eebe3e813112a1ae1a6db49705cd9fc4a5c94",
+    "outputs/48_pastas_crosscheck/48_12_water_budget.csv": "22bfefc68ddb358d5b1d836b40e93a36fbbdea8a953bb2cc4e09513c66d434ce",
+    "outputs/48_pastas_crosscheck/48_12_water_budget.png": "e0c59932bc5d70971f7208451e5aa185abd3577a419f34b1f030333fc5975dd1",
+    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "eb2a7f90adcee69563a812b47fc3814f86bc8c2fabdaacc2081828d3bea1087c"
    },
    "fallbacks": [],
    "inputs": {
@@ -1686,9 +1690,9 @@
     "outputs/08_model_benchmarking/08_perwell_nse.csv": "fb2230fac145ad6209e95805c893ae931fbc1fca65d599e71cc44231aeed9a8d"
    },
    "inputs_unresolved": [],
-   "seconds": 58.3,
-   "started": "2026-12-21T22:05:01",
-   "version": "1.34.0"
+   "seconds": 63.3,
+   "started": "2026-12-21T22:41:24",
+   "version": "1.36.0"
   },
   "50a_record_length.py": {
    "emitted": {
@@ -1784,13 +1788,13 @@
     "outputs/03_regional_averages.csv": "73b7b41dca6936e194dc898df3ee66b6a08b13d7117626bd987a08f3e7175698",
     "outputs/44_ranwell_hindcast/44_04_hindcast_metrics.csv": "76d49c8ca9e9ab5c71abde31afd5c3d8c5eeee74a129a69ccbc0ad9c79d110f3",
     "outputs/48_pastas_crosscheck/48_04_model_a_b_diagnostics.csv": "bee36c58e44bf0cf5972bfedcf6af82e151e1fee1121c5a7cd210e4a1501ef86",
-    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "507587721bf0590f024fa71ff8d59aff369cad9d9376bf1fe892fe691bcded75",
+    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "eb2a7f90adcee69563a812b47fc3814f86bc8c2fabdaacc2081828d3bea1087c",
     "outputs/50a_record_length/50a_report_numbers.csv": "9a6a1297ca9f6fedd36f54e3365a1081a94ec81e9db04a0bb44633306ad345f0",
     "outputs/50b_datum_bases/50b_report_numbers.csv": "3280591a05f22928d1d8bff07e1f2f489ee3d85e414f26aa1f555f2a5864118a"
    },
    "inputs_unresolved": [],
-   "seconds": 20.7,
-   "started": "2026-12-21T22:07:01",
+   "seconds": 20.3,
+   "started": "2026-12-21T22:35:43",
    "version": "1.8.0"
   },
   "50d_two_stores.py": {

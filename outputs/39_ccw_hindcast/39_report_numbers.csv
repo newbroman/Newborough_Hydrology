@@ -230,6 +230,13 @@ ccw_modern_window_driest2_wb_rel_mm,,,-46.4599126360518,mm/yr,window 2005-05..20
 ccw_record_wb_rel_modern_mm,,,-109.98073362971854,mm/yr,1989-96 rainfall less PET against the modern record's mean (84 months); the same quantity as Script 50b's ccw_epoch_annual_wb_shift_mm_yr
 ccw_modern_window_ccw_exceeds_oos_abs,,,False,,is the 1989-96 open-ground median bias larger in size than every out-of-sample modern window's
 ccw_modern_window_ccw_above_all,,,True,,is the 1989-96 open-ground median bias above every modern window's
+ccw_climate_mean_p_mm_month,,,71.46462346760069,mm/month,"mean monthly rainfall over the climate record, equilibrium_depth's P"
+ccw_climate_mean_pet_mm_month,,,52.98646048626259,mm/month,"mean monthly Thornthwaite PET over the climate record, equilibrium_depth's PET"
+ccw_climate_first_month,,,1930-12-01,,first month of the climate record the means span
+ccw_climate_last_month,,,2026-02-01,,last month of the climate record the means span
+ccw_beta_3_median_model_b,,,0.0938466712807997,per month,median Model B beta_3 at the admitted 1989-96 wells
+ccw_h0_sensitivity_max_m_model_b,,,0.0,m,largest change in the 1989-96 Model B run when its 1930 start moves by the probe offsets
+ccw_h0_probe_offset_m,,,1.0,m,the start probe: the 1930 level moved by this much either way
 rmse_with_dry_median_m,,,0.2858423418302985,m,"median typical monthly error, dry months counted only where the run sits above the pipe base (Addendum 2), Model B"
 n_wells_best_with_dry,,,3.0,wells,wells at which Model B has the lowest error counting dry months
 rmse_with_dry_median_m_model_a,,,0.321719001621674,m,"median typical monthly error, dry months counted only where the run sits above the pipe base (Addendum 2), Model A at 3.7 m"

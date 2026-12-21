@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_232.odt — do not edit. source-sha256=278a625479b31a7b pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_233.odt — do not edit. source-sha256=6cd28288419010ef pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -7,7 +7,7 @@ Hollingham (2026) --- Hydrogeological Dynamics, Behavioural Clustering and Manag
 
 This document accompanies report.pdf and Supplementary_Material.pdf. It is the per-script methodological record of the analytical pipeline.
 
-Document version: 2.0.232 (December 2026).
+Document version: 2.0.233 (December 2026).
 
 ## []{#anchor-2}[]{#anchor-3}[]{#anchor-4}Pipeline at a glance
 
@@ -215,7 +215,7 @@ All values that are constant across the pipeline live in *src/utils/config.py*. 
 
 The principal entries:
 
-  ------------------------------------------ ---------------------------------------------------------------------------------------------------------------------------------------- -----------------------------------------------------------------
+  ------------------------------------------ ---------------------------------------------------------------------------------------------------------------------------------------- -----------------------------------------------------------------------------------------------
   Constant                                   Value                                                                                                                                    Notes
   CLUSTER_LABELS                             {1: \"C1 (Lake Edge)\", 2: \"C2 (Dune)\", 3: \"C3o (Western Dune, open)\", 4: \"C4 (Main Forest)\", 5: \"C3f (Western Dune, forest)\"}   D-348 groups, this study
   CLUSTER_COLOURS                            {1: \"#1a6faf\", 2: \"#2ca02c\", 3: \"#d62728\", 4: \"#7f77dd\", 5: \"#8B4513\", 6: \"#0072B2\"}                                         Canonical palette; ID 6 reserved
@@ -232,9 +232,9 @@ The principal entries:
   RAF_VALLEY_LAT_DEG                         53.25                                                                                                                                    53°15′00″N, used for Thornthwaite PET
   *SD15b*, *SD15b_REC*, *SD16*, *SD16_REC*   0.61, 0.75, 0.98, 1.20 m                                                                                                                 Curreli et al. (2013) summer slack thresholds
   *SD15b_WINTER*, *SD16_WINTER*              0.10, 0.25 m                                                                                                                             Curreli winter flooding limits
-  *UKCP18_DRY\_\**, *UKCP18_WET\_\**         seasonal P and PET scaling factors                                                                                                       UKCP18 RCP8.5 Wales, 50th percentile, 2050s
+  *UKCP18_DRY\_\**, *UKCP18_WET\_\**         seasonal P and PET scaling factors                                                                                                       an older dry/wet bracket, read by Script 09d and utils/scraping_common; not the D-382 factors
   *DEM_VMIN*, *DEM_VCENTER*, *DEM_VMAX*      0.0, 12.0, 35.0 m AOD                                                                                                                    TwoSlopeNorm anchors for DEM rendering
-  ------------------------------------------ ---------------------------------------------------------------------------------------------------------------------------------------- -----------------------------------------------------------------
+  ------------------------------------------ ---------------------------------------------------------------------------------------------------------------------------------------- -----------------------------------------------------------------------------------------------
 
 The B&W rendering mode (*BW_MODE*) is toggled by the *NRG_BW_MODE* environment variable, which *run_analysis.py* sets when invoked with *\--greyscale-full*. When active, scripts switch to the *CLUSTER_COLOURS_BW* palette, apply *BW_HATCHES* to bar charts, use *BW_LINESTYLES* for multi-series line plots, and call the hillshade DEM loader for map backgrounds. The convenience functions *get_cluster_colour()*, *get_bar_hatch()*, *get_line_style()*, *get_line_colour()*, and *get_cmap()* provide colour-mode and B&W-mode behaviour in a single call, so a script does not need to branch on *BW_MODE* itself.
 
@@ -3669,7 +3669,7 @@ Tool B is *not* a forward-in-time forecast of what MSL5 will be observed in 2050
 
 Tool B also avoids the SSM forward-integration drift documented in Script 21. The water-balance intercept that closes the SSM at fitting time cancels in the difference between the perturbed and the baseline run, so the level response is drift-free by construction while still carrying the drainage memory that a one-month perturbation leaves out.
 
-A standard UKCP18 caveat applies: the multipliers used are 50th-percentile central estimates. The 5th-to-95th percentile ranges span considerably wider intervals at end-century, and the projection magnitudes shown below would be correspondingly wider if computed under those ranges. Tool B is run on the central estimates as a single best-guess perturbation; the report does not extend it to the full UKCP18 uncertainty range.
+A standard UKCP18 caveat applies: the multipliers are the 50th percentile of the samples (D-382). Tool B is run on that percentile alone, as a single best-guess perturbation; the spread across the samples is carried by Script 50b's per-sample projection of the summer level, not by Tool B.
 
 #### []{#anchor-540}[]{#anchor-541}S.18b.3.4 Results
 
@@ -3760,9 +3760,9 @@ The greyscale figure-conversion utility (*27_greyscale_figures.py*) is step 54 o
 
 ### []{#anchor-551}[]{#anchor-552}[]{#anchor-553}S.18b.7 Data sources and reproducibility
 
-UKCP18 RCP8.5 multipliers used by Tool B are central-estimate (50th-percentile) Wales values for the 2050s and 2080s time horizons. The 2050s constants also exist in *utils.config* as *UKCP18_DRY\_\** / *UKCP18_WET\_\** pairs (carried for cross-reference with Script 19's scenario viewer); both epochs live in *utils.config* as *UKCP18_SCENARIOS*, imported by Script 26b since v1.2.1 (2026-08-18) --- the centralisation previously noted here as a follow-up, and recorded as done in §S.1. Scripts 19 and 26b share a single source, is noted as a follow-up.
+UKCP18 RCP8.5 multipliers used by Tool B are the 50th percentile of the UKCP18 probabilistic projections for Wales for the 2050s and 2080s time horizons (D-382). An older dry/wet bracket also exists in *utils.config* as *UKCP18_DRY\_\** / *UKCP18_WET\_\** pairs, read by Script 09d and utils/scraping_common; they are not the D-382 factors. Both epochs of the D-382 factors live in *utils.config* as *UKCP18_SCENARIOS*, imported by Script 26b since v1.2.1 (2026-08-18); Scripts 19 and 26b share that single source.
 
-Source: van Willegen et al. (2025), *Ecological Indicators* 170, 113016 --- methodological anchor for the MSL5 statistic and its hydrology-year convention. Met Office (2018), UKCP18 Land Projections, Regional 12 km ensemble --- source of the climate multipliers. Curreli et al. (2013) --- source of the SD15b and SD16 reference thresholds shown on the trajectory figures (note that these are calibrated against summer minima, not MSL5; the \~0.69 m offset at the 5-year window scale is documented in S.18 of this supplement).
+Source: van Willegen et al. (2025), *Ecological Indicators* 170, 113016 --- methodological anchor for the MSL5 statistic and its hydrology-year convention. Met Office Hadley Centre (2018), UKCP18 Probabilistic Projections by UK Countries --- source of the climate multipliers (D-382). Curreli et al. (2013) --- source of the SD15b and SD16 reference thresholds shown on the trajectory figures (note that these are calibrated against summer minima, not MSL5; the \~0.69 m offset at the 5-year window scale is documented in S.18 of this supplement).
 
 End of chapter S.18b.
 
@@ -4619,8 +4619,8 @@ The convention throughout the supplement is that there is one place to change a 
   compute_scenario_bars()                                                                                              F.5 / *scraping_common.py*                                                                       Per-cluster scenario engine consumed by Scripts 09d, 19, 21
   *summer_amplification_factors()*, *scenario_cluster_sy()*, *flux_to_summer_min_mm()*, *scenario_summer_min_bars()*   F.5 / *scraping_common.py*                                                                       Flux → summer-minimum helpers (retained but unused after 2026-07-02 volumetric re-basis; marked for removal)
   pflood_lambda()                                                                                                      F.5 / *model_utils.py* / S.9                                                                     Iterated closed-form P_flood threshold
-  UKCP18 2050s scaling factors                                                                                         F.4 / *config.py*                                                                                RCP8.5 Wales, 50th percentile, 2050s; *UKCP18_DRY\_\** / *UKCP18_WET\_\** constants in *config.py*
-  UKCP18 2080s scaling factors                                                                                         F.4 / S.18b / *26b_van_willegen_msl_projections.py*                                              Centralised in *config.py* as *UKCP18_SCENARIOS* (both epochs), imported by Scripts 19 and 26b since v1.2.1
+  UKCP18 dry/wet bracket                                                                                               F.4 / *config.py*                                                                                read by Script 09d and utils/scraping_common, not the D-382 factors; *UKCP18_DRY\_\** / *UKCP18_WET\_\** constants in *config.py*
+  UKCP18 scaling factors (D-382, both epochs)                                                                          F.4 / S.18b / *26b_van_willegen_msl_projections.py*                                              Centralised in *config.py* as *UKCP18_SCENARIOS* (both epochs), imported by Scripts 19 and 26b since v1.2.1
   pipeline_scenario_params.csv                                                                                         F.4 / *pipeline_params.py* / S.1                                                                 Producer-consumer architecture for cross-script parameters
   load_params()                                                                                                        F.5 / *pipeline_params.py*                                                                       Read by Scripts 09b, 09d, 19, 21
   Tool A --- spring MSL transfer function                                                                              S.9 (§Sub-script 11 Methodology) / S.18b (§S.18b.2) / *11_forecasting_thresholds.py* Section 5   *MSL_y = α_W·h_max_winter + a_P·P_win_to_spr + a_E·PET_win_to_spr + intercept*; R² 0.73--0.96; previous-MSL variant dropped at v1.1.1
@@ -4802,7 +4802,6 @@ This appendix gives the complete set of mathematical symbols, abbreviations, ide
   SLR               Sea-level rise                                                                                                                                                                 m                                            Report §3.8.2; `config.SLR_RISE_M`
   UKCP18            UK Climate Projections 2018 --- the source of the seasonal rainfall and PET change factors                                                                                     multipliers, dimensionless                   `config.UKCP18_SCENARIOS`
   RCP8.5            Representative Concentration Pathway 8.5 --- the high-emissions UKCP18 scenario used for the projections                                                                       ---                                          Report §3.8
-  CHESS-SCAPE       Bias-corrected high-resolution UKCP18 downscaled projection dataset                                                                                                            ---                                          Report reference list
   IDW               Inverse-distance weighting --- the interpolation used for every mapped surface                                                                                                 ---                                          Report §3.10; `map_utils.add_idw_surface()`
   DEM               Digital Elevation Model                                                                                                                                                        m                                            Report §3.2
   LiDAR             Light detection and ranging; the 1 m composite from which the DEM is built                                                                                                     m                                            Report §3.2

@@ -227,7 +227,7 @@
 | `fig_scraping_summer_minima.jpg` | Paper 2 | Figure 2 | CEH36 vs CEH4 paired summer minima |
 | `fig_summer_minima_violin.jpg` | Paper 2 | Figure 4 | Summer-minimum distributions by tier |
 
-## Outputs no exhibit renders (654)
+## Outputs no exhibit renders (655)
 
 *Not a fault on its own — most outputs are intermediates. Listed so that an output which SHOULD be on a page is visible when it is not.*
 
@@ -482,6 +482,7 @@
 - `19_scenario_perwell.csv`
 - `19_scenario_perwell_ddp.csv`
 - `19_scenario_perwell_model_a.csv`
+- `19_scenario_presets.csv`
 - `19_scenario_summary.csv`
 - `19_scenario_summary_ddp.csv`
 - `19_scenario_summary_model_a.csv`
@@ -630,7 +631,6 @@
 - `29_drop_one.csv`
 - `29_headline_models.csv`
 - `29_report_numbers.csv`
-- `29_univariate_R2.csv`
 
 ## Cited values and symbols, by output file
 

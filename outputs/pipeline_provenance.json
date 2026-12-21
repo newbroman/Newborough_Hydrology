@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T12:30:40",
+ "generated": "2026-12-21T21:41:14",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -1405,9 +1405,9 @@
     "outputs/39_ccw_hindcast/39_07_full_hindcast.png": "30665311b7fe5fa79cc26c5d936bfbd3f1346187188a12c263f76882e94cd7bf",
     "outputs/39_ccw_hindcast/39_08_fit_window_scorecard.csv": "ce64ae0c8bbe6824141a97a63d62a944c3659eebf89ba7e858c7f6ad6ad53fd0",
     "outputs/39_ccw_hindcast/39_09_fit_windows.png": "b20eb4b1111b00812aed2855ec57c3ba2c55a853af5be5b3ced8de0a1c55b3dc",
-    "outputs/39_ccw_hindcast/39_10_three_forms_per_well.csv": "eab4cf5507217af9421b1ce1908894733e2afefa201e42422a77e80947ec9462",
-    "outputs/39_ccw_hindcast/39_report_numbers.csv": "ed80dc10acc94c9f22263a7622687c5891b2e2015a62f0d57be9983f840902e3",
-    "outputs/39_ccw_hindcast/39_results.txt": "78b3c3616147efd257e96cfa645bbe2ac1cf5b9792daafe0c21816de683983ce"
+    "outputs/39_ccw_hindcast/39_10_three_forms_per_well.csv": "7081d67fafb9f430da95f099c9b0c968625cb7127734a817089fd425e33bbd39",
+    "outputs/39_ccw_hindcast/39_report_numbers.csv": "b1a528489b6f12fe84c2a9e6d066853d081c737fc1ffcbc5c0e223be9efdecc6",
+    "outputs/39_ccw_hindcast/39_results.txt": "c57af2e77c22ca4158447db0abab48d1bce5cfa1da6480a255981bdda8acd92c"
    },
    "fallbacks": [],
    "inputs": {
@@ -1417,9 +1417,9 @@
     "outputs/03_master_data.csv": "c1d9e0ead22486c57612dc3435d1b914b17c8a77280ae42b924ef47ad3facc4b"
    },
    "inputs_unresolved": [],
-   "seconds": 18.8,
-   "started": "2026-12-20T15:35:33",
-   "version": "1.25.0"
+   "seconds": 35.6,
+   "started": "2026-12-21T21:40:38",
+   "version": "1.26.0"
   },
   "40_shoreline_retreat.py": {
    "emitted": {

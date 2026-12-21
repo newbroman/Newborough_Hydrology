@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_234.odt — do not edit. source-sha256=a660454fd48d4b2f pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_235.odt — do not edit. source-sha256=67b3e7473f36a215 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -7,7 +7,7 @@ Hollingham (2026) --- Hydrogeological Dynamics, Behavioural Clustering and Manag
 
 This document accompanies report.pdf and Supplementary_Material.pdf. It is the per-script methodological record of the analytical pipeline.
 
-Document version: 2.0.234 (December 2026).
+Document version: 2.0.235 (December 2026).
 
 ## []{#anchor-2}[]{#anchor-3}[]{#anchor-4}Pipeline at a glance
 
@@ -1444,7 +1444,7 @@ Outputs.
 -   **F.5** --- *scraping_common.py* is documented in detail in this chapter's *Suite-level methodology* section; the front-matter listing is a brief role summary.
 -   **S.1** --- input data preparation, well-cleaning policy, *01_wells_provenance.csv* (consumed by 09c via *scraping_common.load_scraping_data()* for the *min_measured=2* summer-minima rule).
 -   **S.3** --- produces *03_master_data.csv* and *03_03_cluster_mechanistic_coefficients.csv*, consumed by 09a (per-well coefficients) and the *load_cluster_params()* loader (cluster-level coefficients).
--   **S.7** --- Script 10 clearfell BACI suite, the parallel intervention analysis. *clearfell_common.py* supplies the β₂ multipliers used by 09d's scenario calculations via *load_clearfell_b2_multiplier()*. The interpolation policy moves this chapter's 09c summer-minima step and S.7's summer-only Forest × Impact step in opposite directions, because the two analyses use the same NW6 / NW7 climate-control wells in different roles; the §S.7 chapter expands on the clearfell-side picture.
+-   **S.7** --- Script 10 clearfell BACI suite, the parallel intervention analysis. *clearfell_common.py* supplies the interception-return fraction that 09d's clearfell and thinning bars use, via *clearfell_return_fraction_range()*. The interpolation policy moves this chapter's 09c summer-minima step and S.7's summer-only Forest × Impact step in opposite directions, because the two analyses use the same NW6 / NW7 climate-control wells in different roles; the §S.7 chapter expands on the clearfell-side picture.
 -   **S.12** --- Script 18 per-well WTF Sy (*18_wtf_01_well_sy_estimates.csv*, Sy_median), consumed by 09d (CEH36's own-well Sy) and, as a cluster median, by *load_cluster_params()* (D-038).
 -   **S.14** --- Script 21 forestry scenarios; uses the same *scraping_common.compute_scenario_bars()* engine for cross-cluster forestry projections.
 
@@ -1476,7 +1476,7 @@ The headline ANCOVA-BACI result is reported in the main report as Table 23 and F
   *10a\_\** outputs                                       Script 10a   10f, 10h (ANCOVA comparison)
   10a_report_numbers.csv                                  Script 10a   10m (ANCOVA clearfell headline for on-figure note; 10m must run after 10a)
   10d_01_summer_minima.csv                                Script 10d   10j (annual-summer-minimum contrast), 10l (four-zone summer minima)
-  10e_01_coefficient_shifts.csv                           Script 10e   downstream Scripts 19, 21 via *load_clearfell_b2_multiplier()*
+  10e_01_coefficient_shifts.csv                           Script 10e   Script 10e's sensitivity reporting via *load_clearfell_b2_multiplier()*; no scenario script since D-333
   10i_01_ceh34_hindcast.csv                               Script 10i   10a, 10b, 10e, 10h via *clearfell_common.apply_ceh34_hindcast()*; 10d, 10f, 10j, 10k, 10l do not consume
   ------------------------------------------------------- ------------ ----------------------------------------------------------------------------------------------------------
 
@@ -1859,7 +1859,7 @@ The suite-shared module sits at *src/utils/clearfell_common.py* and provides eve
 -   **S.3** --- produces *03_master_data.csv* consumed by all sub-scripts.
 -   **S.6** --- Script 09 scraping suite, the parallel intervention analysis. *scraping_common.py* is the analogous shared module; the structural parallel (single impact well in the published headline, climate-water-balance covariate, era-based design) is deliberate. Script 09b also reads *10b_spatial_step_data.csv* for the network-wide propagation modelling. Sub-script 09c shares the *min_measured=2* provenance-aware summer-minima rule with this chapter's 10d. The scraping suite does not have a direct analogue of 10j because the scraping intervention does not have an Edge tier as cleanly separable from its Impact tier.
 -   **S.12** --- the per-well WTF Sy_median (Script 18, *18_wtf_01_well_sy_estimates.csv*), aggregated to a cluster median for the volumetric translation used downstream (not directly in 10d; the volumetric step appears in the §4.6 narrative).
--   **S.14** --- Script 21 forestry scenarios, which consume 10e's BACI-corrected β₂ multiplier via *load_clearfell_b2_multiplier()*.
+-   **S.14** --- Script 21 forestry scenarios, which since D-333 are built on the observed step at the felled well through *clearfell_return_fraction()*, not on 10e's β₂ multiplier.
 -   **S.15** --- Script 25 coastal-retreat gradient, which informs the coastal-drift correction in 10a's ANCOVA. 10j's identification design is the corroborator that bypasses that correction; the two estimators are designed to be cross-checked rather than to agree by construction.
 
 Spring-mean companion metric (10d v1.7.0, 10l v1.2.0). The clearfell BACI summer-minimum scripts gain the annual spring mean (Mar--May) as a second seasonal metric through the same code path. In Script 10d the per-metric body (extraction, pre/post Welch shifts, mixed-effects models, figures) runs once per metric with a single shared ReportNumbers accumulator created and saved outside the loop. In the four-zone Script 10l the panel assembly, fit, contrasts and figures are parameterised on the metric; the spring panel is selected by the same WMC3 gatekeeper applied to Mar--May (wmc3_usable_spring_years). Because WMC3\'s spring record is near-complete, the spring panel gains a year: 2011 + 2013--2025 = 14 years (only 2012 dropped) against the summer panel\'s 13 (2012 and 2019 dropped) --- 2019, unusable in summer, is fully measured in spring --- even under the stricter 3-of-3 rule. The spring branch carries no Script-10j cross-check (there is no 10j spring estimator). Outputs 10d_06--10d_10 and 10l_06--10l_10; spring rows append to the shared per-metric report-numbers files and three four_zone_spring_step\_\* keys are added to the site-observations registry. Results in Supplementary Note S8.
@@ -2566,7 +2566,7 @@ Script 18 reads the cleaned reference-network hydrographs (*01_wells_clean.csv*)
 -   **S.5** --- model benchmarking; supplies the ΔNSE used in the t½ vs ΔNSE synthesis figure.
 -   **S.11** --- Script 16's water balance deliberately defers Sy uncertainty by choosing a Sy-free partition-fraction approach. The reciprocal of the relationship: Script 16 doesn't consume Sy because Scripts 17 and 18 carry the uncertainty.
 -   **S.13** --- Scripts 19 and 20 spatial groundwater calculations consume the cluster-level Sy values.
--   **S.14** --- Script 21 forestry scenarios consume the cluster-level Sy values via *clearfell_common.load_clearfell_b2_multiplier()* and elsewhere.
+-   **S.14** --- Script 21 forestry scenarios consume the cluster-level Sy values through the pipeline parameters, to express level shifts as water-equivalents.
 
 ## []{#anchor-368}[]{#anchor-369}[]{#anchor-370}S.13 Scripts 19, 20 --- Spatial groundwater analysis
 
@@ -2800,7 +2800,7 @@ Site-specific choices.
 -   **F.5** --- *map_utils.load_dem_hillshade*, *map_utils.add_idw_surface*; the shared spatial-figure machinery.
 -   **S.3** --- per-cluster β coefficients (*03_03_cluster_mechanistic_coefficients.csv*).
 -   **S.5** --- established the 50 m grid convention and the *idw_surface* naming.
--   **S.7** --- Script 10e's BACI-corrected clearfell β₂ multiplier, consumed by Script 19 via *clearfell_common.load_clearfell_b2_multiplier()*. Also Script 09a's BACI shifts (*09_scrape_03_baci_shifts.csv*), consumed live by Script 20 to set the empirically anchored edge drawdown magnitudes H₀ᵢ for three of the eight scrape cuts (CEH36 Pure_Scraping vs CEH4, CEH21 After_Scraping vs CEH22, CEH18 After_Scraping vs CEH4); this empirical anchoring is what underwrites the scrape-as-drain reading at §5.4.2 and the clearfell pre-fell baseline composite at §5.4.3.
+-   **S.7** --- the observed clearfell step at the felled well, from which Script 19 takes its interception-return fraction via *clearfell_common.clearfell_return_fraction()*. Also Script 09a's BACI shifts (*09_scrape_03_baci_shifts.csv*), consumed live by Script 20 to set the empirically anchored edge drawdown magnitudes H₀ᵢ for three of the eight scrape cuts (CEH36 Pure_Scraping vs CEH4, CEH21 After_Scraping vs CEH22, CEH18 After_Scraping vs CEH4); this empirical anchoring is what underwrites the scrape-as-drain reading at §5.4.2 and the clearfell pre-fell baseline composite at §5.4.3.
 -   **S.12** --- WTF cluster Sy estimates consumed for the volumetric translations in §4.9.
 -   **S.14** --- Script 21 forestry scenarios; uses the same monthly perturbation engine. The broadleaf β₂ value reconciliation between Scripts 19 and 21 is owed to that chapter.
 -   **S.16** --- Script 23 ridge-recharge lag hypothesis test; the qualitative anchor for the CEH14 residual annotation on the residual map (*20_residual_ssm.png*).
@@ -2870,7 +2870,7 @@ The seasonal means consumed by downstream consumers are derived from this profil
 
 Broadleaf interception is treated separately from pine and constant through the year: *BROADLEAF_INTERCEPTION = 0.15* (Komatsu et al., 2011, deciduous annual mean). This is a single annual-mean value rather than a seasonal split because the year-round interception loss for broadleaf --- roughly 20 % growing-season, zero in winter --- averages to about 15 % when the canopy is present for half the year.
 
-**The BACI-corrected β₂ multiplier load.** The clearfell β₂ multiplier is not hardcoded. The script reads it through *\_load_baci_params()*, which first attempts *pipeline_params.load_params()* (the consolidated *pipeline_scenario_params.csv* written by Script 01), and on failure falls back to direct read of *10e_01_coefficient_shifts.csv*. The mathematics of the BACI correction itself live in *clearfell_common.load_clearfell_b2_multiplier()*, which computes:
+**The BACI-corrected β₂ multiplier (historical).** Until D-333 the clearfell scenarios took a β₂ multiplier, read through *\_load_baci_params()* (now *\_init_baci_params()*, which loads the observed step and the return fraction instead), which first attempted *pipeline_params.load_params()* (the consolidated *pipeline_scenario_params.csv* written by Script 01), and on failure fell back to direct read of *10e_01_coefficient_shifts.csv*. The mathematics of the BACI correction itself live in *clearfell_common.load_clearfell_b2_multiplier()*, which computes:
 
 > clearfell_mult = Edge_ratio − Climate_Ctrl_ratio + 1.0
 
@@ -3454,7 +3454,7 @@ The offset is approximately constant across clusters, varying only over the rang
 
 The two metrics measure essentially the same multi-year hydrological state through different seasonal windows. MSL5 is shallower because spring water tables, refreshed by winter recharge, sit roughly 0.7 m above the year\'s minimum at each cluster. The implication for the report's analytical structure is that MSL5 does not add new *predictive* capacity beyond the existing summer-minimum forecasting framework --- the two are essentially co-linear at the 5-year window scale. What MSL5 does add is the *calibrated link to the van Willegen vegetation framework* at the 20 quadrat wells (17 stations), plus a metric that can be computed from spring readings alone for managers who prefer that monitoring cadence.
 
-This complementarity is not a contradiction. The two frameworks describe the same hydrological state through different seasonal windows, and a reader who encounters substantial summer-minimum threshold-crossing predictions in §4.13.1 of the report alongside more modest MSL5 climate projections in §S.18b should not interpret the contrast as one framework overturning the other. Section S.18b.3.7 expands on this point in the context of the UKCP18 climate scenarios: the spring window's structural cancellation between increased winter rainfall and increased summer PET produces a smaller projected climate shift than the summer-minimum window, which has no compensating winter-rainfall effect. Both readings are correct; they sample the climate signal at different points of its seasonal structure.
+This complementarity is not a contradiction. The two frameworks describe the same hydrological state through different seasonal windows, and a reader who meets substantial summer-minimum threshold-crossing predictions in §4.13.1 of the report alongside smaller MSL5 climate projections in §S.18b should not read the contrast as one framework overturning the other. Under the UKCP18 scenarios the spring window carries the wetter winter as well as the drying April and the summer deficit carried forward, so its projected shift is smaller than that of the summer minimum, which samples only the drying side of the year. The difference is one of size, not direction: where drainage is slow the spring level falls too, by 0.311 m at C3o by the 2080s, per well. Both readings are correct; they sample the climate signal at different points of its seasonal structure.
 
 ### []{#anchor-508}[]{#anchor-509}[]{#anchor-510}Climate context for the post-2024 trajectory lift
 

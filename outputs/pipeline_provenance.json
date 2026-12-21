@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T22:42:27",
+ "generated": "2026-12-21T23:00:05",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -1673,8 +1673,8 @@
     "outputs/48_pastas_crosscheck/48_10_pet_oudin_monthly.csv": "d55038a744060e3ce9b89f87b7b79160b0de24175abd2d41d8c52a48238e653c",
     "outputs/48_pastas_crosscheck/48_11_well_records.csv": "0973df972cb60090e1bd8ad1e4a04cde64dabf5f7ae305b1e5f4fc51d3034695",
     "outputs/48_pastas_crosscheck/48_11_well_records.png": "a49404f329d40aca97c59e7d7d9eebe3e813112a1ae1a6db49705cd9fc4a5c94",
-    "outputs/48_pastas_crosscheck/48_12_water_budget.csv": "22bfefc68ddb358d5b1d836b40e93a36fbbdea8a953bb2cc4e09513c66d434ce",
-    "outputs/48_pastas_crosscheck/48_12_water_budget.png": "e0c59932bc5d70971f7208451e5aa185abd3577a419f34b1f030333fc5975dd1",
+    "outputs/48_pastas_crosscheck/48_12_water_budget.csv": "69cf56bd7f6c967cdbe1c94be2392d80f7903a42eb1b921ed761cf46059598e6",
+    "outputs/48_pastas_crosscheck/48_12_water_budget.png": "7f38b6065ffb6d2eb9424e7f0edf4bc063756a8230cfa1d4734a473f71151c99",
     "outputs/48_pastas_crosscheck/48_report_numbers.csv": "eb2a7f90adcee69563a812b47fc3814f86bc8c2fabdaacc2081828d3bea1087c"
    },
    "fallbacks": [],
@@ -1690,9 +1690,9 @@
     "outputs/08_model_benchmarking/08_perwell_nse.csv": "fb2230fac145ad6209e95805c893ae931fbc1fca65d599e71cc44231aeed9a8d"
    },
    "inputs_unresolved": [],
-   "seconds": 63.3,
-   "started": "2026-12-21T22:41:24",
-   "version": "1.36.0"
+   "seconds": 61.4,
+   "started": "2026-12-21T22:59:04",
+   "version": "1.36.1"
   },
   "50a_record_length.py": {
    "emitted": {

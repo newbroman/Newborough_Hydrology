@@ -115,7 +115,7 @@ SCHEMA (one dict per table)
 """
 from __future__ import annotations
 
-__version__ = "1.45.0"  # 2026-12-21 (D-382; Martin 2026-12-21 approved the projection draft §7): paperM/TableSources UKCP18 row "UKCP18 probabilistic projections (Met Office Hadley Centre, 2018)", record "Seasonal changes in rainfall and temperature, RCP8.5". Was "1.44.0"  # 2026-12-16 (report N26b; card report-N21-N28-draft): report9/Table10 re-described as easting x time - header "Easting separation (m)" and "ψ (mm yr⁻¹ km⁻¹)", drift_scale at 0 dp, baci_coef and its SE scaled by 1.2e7 at 0 dp; caption string follows. Was "1.43.0"  # 2026-12-15 (D-374): report9/TableDepthPET prints "none" for L_E wherever Script 15's best 1/L_E is 0 (was C1 by name; after D-374 C2 also takes no attenuation). Was "1.42.0"  # 2026-12-11 (changelog 2026-12-11b, D-342 names in the report): report9/Table5 AET, Pᵢ + AET and drainage headers, report9/Table3 drainage-fraction header and report9/TableGapFill row label say "fitted-floor model" for "Model B", as report9 now prints them. Was "1.41.0"  # 2026-12-10 (Paper M v1_71): paperM/Table1 all three models (fixed floor at depth and MHW); paperM/Table3 transposed, the three models' coefficients; paperM/Table2 retired with Section 6. Was "1.40.0"  # 2026-12-06 (J-54, T-234, D-365): paper1/Table3 header "Pᵢ", "Pᵢ + AET" (was "I", "I + AET"), as Paper 1 v1_165 prints them. Was "1.39.0"  # 2026-12-05 (J-16, D-348; Martin 13:58 card review-2026-12-05-report-relabel "1. All as recommended"): report9 Table4/Table5 Cluster cell C3o/C3f for groups 3/5 and the Label regex takes C3o/C3f (was printing "C3 | C3o (Western Dune, open)"); TableClearfellAffinity best/next C3o/C3f; TableBenchmarkCluster/TableDepthPET C3o/C3f row labels. Was "1.38.0"  # 2026-12-04 (J-49, D-348): ms/Table71 Block labels C3o Western Dune, open and C3f Western Dune, forest (group ids 3 and 5), as MS v2_0_187 prints them. Was "1.37.0"  # 2026-12-04 (J-16 window 2): report9 caption numbers after the renumber (38-43 -> 39, 40, 41, 44, 45, 46; Tables C, D, E -> 1.38, 1.42, 1.43). Was "1.36.0"  # 2026-12-04 (J-16, §4.9 Q13): report9/TableHalfLifeByGroup (18_wtf_08). Was "1.35.0"  # 2026-12-04 (J-16, §4.8 Q10/Q11): report9/TableTrendsByGroup (Script 14 summer + winter trends), report9/TableIndexPrecision (26_index_precision_by_cluster, reference scope). Was "1.34.0"  # 2026-12-04 (J-16; Martin Q2 "yes" and "Leave the names as they are (Western Dune); add the C3 row"): report9/Table14 and Table15 Block labels C1 Lake Edge … C3f (Western Dune, forest), plus the combined C3 row Western_Dune_all; report9/Table17 Cluster cell C3o/C3f for groups 3/5. Was "1.33.0"  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). report9/Table3 "AET = summer − winter".
+__version__ = "1.46.0"  # 2026-12-21 (D-382; Martin card r7 "Update, and give it a CSV"): ms/Table49 (S.19 preset table) and ms/Table72 (S.18b.3.2 multipliers) from Script 19's 19_scenario_presets.csv; the interception column gives C4 and C3f. Was "1.45.0"  # 2026-12-21 (D-382; Martin 2026-12-21 approved the projection draft §7): paperM/TableSources UKCP18 row "UKCP18 probabilistic projections (Met Office Hadley Centre, 2018)", record "Seasonal changes in rainfall and temperature, RCP8.5". Was "1.44.0"  # 2026-12-16 (report N26b; card report-N21-N28-draft): report9/Table10 re-described as easting x time - header "Easting separation (m)" and "ψ (mm yr⁻¹ km⁻¹)", drift_scale at 0 dp, baci_coef and its SE scaled by 1.2e7 at 0 dp; caption string follows. Was "1.43.0"  # 2026-12-15 (D-374): report9/TableDepthPET prints "none" for L_E wherever Script 15's best 1/L_E is 0 (was C1 by name; after D-374 C2 also takes no attenuation). Was "1.42.0"  # 2026-12-11 (changelog 2026-12-11b, D-342 names in the report): report9/Table5 AET, Pᵢ + AET and drainage headers, report9/Table3 drainage-fraction header and report9/TableGapFill row label say "fitted-floor model" for "Model B", as report9 now prints them. Was "1.41.0"  # 2026-12-10 (Paper M v1_71): paperM/Table1 all three models (fixed floor at depth and MHW); paperM/Table3 transposed, the three models' coefficients; paperM/Table2 retired with Section 6. Was "1.40.0"  # 2026-12-06 (J-54, T-234, D-365): paper1/Table3 header "Pᵢ", "Pᵢ + AET" (was "I", "I + AET"), as Paper 1 v1_165 prints them. Was "1.39.0"  # 2026-12-05 (J-16, D-348; Martin 13:58 card review-2026-12-05-report-relabel "1. All as recommended"): report9 Table4/Table5 Cluster cell C3o/C3f for groups 3/5 and the Label regex takes C3o/C3f (was printing "C3 | C3o (Western Dune, open)"); TableClearfellAffinity best/next C3o/C3f; TableBenchmarkCluster/TableDepthPET C3o/C3f row labels. Was "1.38.0"  # 2026-12-04 (J-49, D-348): ms/Table71 Block labels C3o Western Dune, open and C3f Western Dune, forest (group ids 3 and 5), as MS v2_0_187 prints them. Was "1.37.0"  # 2026-12-04 (J-16 window 2): report9 caption numbers after the renumber (38-43 -> 39, 40, 41, 44, 45, 46; Tables C, D, E -> 1.38, 1.42, 1.43). Was "1.36.0"  # 2026-12-04 (J-16, §4.9 Q13): report9/TableHalfLifeByGroup (18_wtf_08). Was "1.35.0"  # 2026-12-04 (J-16, §4.8 Q10/Q11): report9/TableTrendsByGroup (Script 14 summer + winter trends), report9/TableIndexPrecision (26_index_precision_by_cluster, reference scope). Was "1.34.0"  # 2026-12-04 (J-16; Martin Q2 "yes" and "Leave the names as they are (Western Dune); add the C3 row"): report9/Table14 and Table15 Block labels C1 Lake Edge … C3f (Western Dune, forest), plus the combined C3 row Western_Dune_all; report9/Table17 Cluster cell C3o/C3f for groups 3/5. Was "1.33.0"  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). report9/Table3 "AET = summer − winter".
 # 1.32.0  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). paper1/Table2 "Drain % / AET %", paper1/Table3 "AET", "I + AET".
 # 1.31.0  # Hollingham (2026) — 2026-12-03 (J-43, D-365 Note: actual ET is AET). report9/Table5 headers AET, Pᵢ + AET.
 # 1.30.0  # Hollingham (2026) — 2026-12-03 (J-43, D-365). report9/Table5 headers write interception as Pᵢ,
@@ -579,6 +579,44 @@ TABLES = [
             {"lookup": {"source": "pj", "key": "cluster_id", "col": "msl5_shift_mean_m",
                         "where": {"scenario": "2080s"}},
              "fmt": "fixed", "dp": 3, "sign": True},
+        ],
+    },
+    # 1.46.0 (D-382; Martin card r7 "Update, and give it a CSV"): the two multiplier tables of the Methods
+    # Supplement, from Script 19's SCENARIO_PARAMS as written (19_scenario_presets.csv, Script 19 2.43.0).
+    {
+        "id": "ms/Table49",
+        "doc": "docs/report/Newborough_Methods_Supplement_v*.odt",
+        "table_name": "Table49",
+        "caption": "Methods Supplement S.19 — the scenario viewer's six presets (Script 19 SCENARIO_PARAMS)",
+        "sources": {"ps": "outputs/19_spatial_groundwater/19_scenario_presets.csv"},
+        "rows": {"source": "ps"},
+        "header": ["Scenario", "P (winter, summer)", "PET (winter, summer)", "Interception (C4, C3f)",
+                   "\u03b2\u2082 (winter, summer)"],
+        "columns": [
+            {"col": "label", "fmt": "text"},
+            {"fmt": "template", "template": "{p_winter:.2f}, {p_summer:.2f}"},       # PRECISION: 2 dp as published
+            {"fmt": "template", "template": "{pet_winter:.2f}, {pet_summer:.2f}"},
+            {"fmt": "template", "template": "{interception_c4:.2f}, {interception_c3f:.2f}"},
+            # broadleaf's phenology multipliers at 4 dp, as published; the others at 2 dp
+            {"col": "scenario", "fmt": "map", "map": {"baseline": "{b2_winter:.2f}, {b2_summer:.2f}", "ukcp18_2050s": "{b2_winter:.2f}, {b2_summer:.2f}", "ukcp18_2080s": "{b2_winter:.2f}, {b2_summer:.2f}",
+                "clearfell": "{b2_winter:.2f}, {b2_summer:.2f}", "thinning": "{b2_winter:.2f}, {b2_summer:.2f}", "broadleaf": "{b2_winter:.4f}, {b2_summer:.4f}"}},
+        ],
+    },
+    {
+        "id": "ms/Table72",
+        "doc": "docs/report/Newborough_Methods_Supplement_v*.odt",
+        "table_name": "Table72",
+        "caption": "Methods Supplement S.18b.3.2 — the UKCP18 multipliers Tool B uses (D-382)",
+        "sources": {"ps": "outputs/19_spatial_groundwater/19_scenario_presets.csv"},
+        "rows": {"source": "ps", "filter": {"scenario": ["ukcp18_2050s", "ukcp18_2080s"]}},
+        "header": ["Period", "Winter P \u00d7", "Summer P \u00d7", "Winter PET \u00d7", "Summer PET \u00d7"],
+        "columns": [
+            {"col": "scenario", "fmt": "map", "map": {"ukcp18_2050s": "2050s (2040\u20132069)",
+                                                     "ukcp18_2080s": "2080s (2070\u20132099)"}},
+            {"col": "p_winter",   "fmt": "fixed", "dp": 2},   # PRECISION: 2 dp as published
+            {"col": "p_summer",   "fmt": "fixed", "dp": 2},
+            {"col": "pet_winter", "fmt": "fixed", "dp": 2},
+            {"col": "pet_summer", "fmt": "fixed", "dp": 2},
         ],
     },
     # ── 2026-09-04 batch 5: report9 Tables 1.1, 1.2, 1.4c, 1.10, 1.15 ─────────

@@ -227,7 +227,7 @@
 | `fig_scraping_summer_minima.jpg` | Paper 2 | Figure 2 | CEH36 vs CEH4 paired summer minima |
 | `fig_summer_minima_violin.jpg` | Paper 2 | Figure 4 | Summer-minimum distributions by tier |
 
-## Outputs no exhibit renders (653)
+## Outputs no exhibit renders (654)
 
 *Not a fault on its own — most outputs are intermediates. Listed so that an output which SHOULD be on a page is visible when it is not.*
 
@@ -5161,9 +5161,9 @@
 | ET | `ET_bare` | bare ET is NOT a symbol in this corpus: every evapotranspira | `00_01_annual_climate_summary.csv`, `00_01_annual_climate_summary_short.csv`, `00_04_climatology.csv`, `00_05_pet_warming_response.csv`, `01_climate.csv`, `03_02_cluster_summary_table.csv` … |
 | I | `I_interception` | canopy interception written as a bare I: the rain caught by  | `00_06_pet_monthly_trends.csv`, `01b_14_head_vs_dem.csv`, `10e_04_shielding_seasonal_b2.csv`, `10h_01_synthetic_calibration.csv`, `11_forecast_pflood_summary.csv`, `11_forecast_pflood_threshold_equations.csv` … |
 | L | `L_reach` | fitted inland reach of the coastal gradient | `01b_01_drift_selection.csv`, `01b_05_sensitivity.csv`, `03_regional_averages.csv`, `09f_01_reach_profile.csv`, `10a_09_coastal_scale_factor.csv`, `25_03_cluster_partition.csv` … |
-| Pᵢ | `P_interception` | rain intercepted by the forest canopy and evaporated from it | `10e_04_shielding_seasonal_b2.csv`, `39_01_hindcast_per_well.csv`, `39_03_beta1_sensitivity.csv`, `41_07_canopy_vs_coefficients.csv`, `44_10_forest_floor_excess.csv`, `55_04_water_balance.csv` … |
+| Pᵢ | `P_interception` | rain intercepted by the forest canopy and evaporated from it | `10e_04_shielding_seasonal_b2.csv`, `19_scenario_presets.csv`, `39_01_hindcast_per_well.csv`, `39_03_beta1_sensitivity.csv`, `41_07_canopy_vs_coefficients.csv`, `44_10_forest_floor_excess.csv` … |
 | Sy | `Sy_material` | specific yield of the sand: the volume fraction that drains  | `17_wtf_01_sy_estimates.csv` |
-| Sy | `Sy_wtf_apparent` | the water-table-fluctuation storage estimate (R/dh at event  | `29_within_c3_variance.csv`, `55_01_surplus_vs_dh.csv`, `55_04_water_balance.csv`, `55_08_interception_scan.csv`, `55_13_winter_sy_per_well.csv`, `55_14_winter_sy_by_cluster.csv` |
+| Sy | `Sy_wtf_apparent` | the water-table-fluctuation storage estimate (R/dh at event  | `19_scenario_presets.csv`, `29_within_c3_variance.csv`, `55_01_surplus_vs_dh.csv`, `55_04_water_balance.csv`, `55_08_interception_scan.csv`, `55_13_winter_sy_per_well.csv` … |
 | d | `d_coast` | perpendicular distance to the eroding shoreline | `01_dist_coast_validation.csv`, `01_locations.csv`, `01_well_elevations.csv`, `07_05_clusters_vs_covariates.csv`, `10a_09_control_well_spread.csv`, `25_02_per_well_spring_mean_slopes.csv` … |
 | d | `d_days` | number of days in the month, Thornthwaite PET K-correction K | `48_10_pet_oudin.csv`, `48_10_pet_oudin_monthly.csv`, `50_19_event_stress_by_cluster.csv`, `50_31_pet_alternatives_monthly.csv`, `50_39_midas_annual_inputs.csv` |
 | d | `d_depth` | depth of the water table below ground (all uses: P_flood inp | `11_forecast_pflood_summary.csv`, `11_forecast_pflood_threshold_equations.csv`, `11b_05_table10_pflood_spreadsheet.csv`, `21_forestry_02_distributions_means.csv`, `21_forestry_03_scraping_era_means.csv`, `21_forestry_04_baci_zone_means.csv` |
@@ -5173,7 +5173,7 @@
 | α | `alpha_ols_generic` | generic OLS intercept of a regression that is NOT the SSM: s | `01_observation_states.csv`, `01_wells_all.csv`, `01_wells_clean.csv`, `01_wells_clean_maod.csv`, `01_wells_provenance.csv`, `01_wells_reference.csv` … |
 | β | `beta_msl` | OLS slope on winter-to-spring rainfall in the Tool A spring- | `11_forecast_spring_transfer_functions.csv` |
 | β | `beta_ssm` | SSM coefficients, always subscripted: beta_1 recharge sensit | `08_cluster_nse_medians.csv`, `08_lcsc_04_table3_benchmark_summary.csv`, `08_perwell_nse.csv`, `15_03_benchmark_table.csv`, `15_04_best_params.csv`, `16_water_bal_rec_table.csv` … |
-| β | `beta_transfer` | OLS slopes of the Script 11 Section 2/4 forecast transfer fu | `10a_15_paired_attribution.csv`, `11_forecast_summer_transfer_functions.csv`, `11_forecast_winter_transfer_functions.csv` |
+| β | `beta_transfer` | OLS slopes of the Script 11 Section 2/4 forecast transfer fu | `10a_15_paired_attribution.csv`, `11_forecast_summer_transfer_functions.csv`, `11_forecast_winter_transfer_functions.csv`, `19_scenario_presets.csv` |
 | δ | `delta_cwb` | coefficient on CWB in the BACI ANCOVA, the centred cumulativ | `10a_03_baci_timeseries.csv`, `10h_04_baci_timeseries.csv`, `10k_01_four_zone_results.csv`, `25_03_cluster_partition.csv`, `25_03_cluster_partition_from_2010.csv`, `25_03_cluster_partition_spring.csv` … |
 | δ | `delta_cwb_zone_interaction` | zone x CWB interaction coefficient in the two-zone scrape pa | `07_05_clusters_vs_covariates.csv`, `09f_01_reach_profile.csv`, `10b_spatial_step_data.csv`, `10f_01_ssm_residual_results.csv`, `10f_02_synthetic_control_results.csv`, `10g_03_clearfell_transect_steps.csv` … |
 | ε | `epsilon_resid` | the residual (error) term of the BACI ANCOVA and of the two- | `16_water_bal_table.csv`, `20_residual_perwell.csv`, `24b_01_cluster_climatology.csv`, `26_ewi_msl5_comparison.csv`, `26_table_s7_2_vw_datum_offsets.csv`, `37_driver_validation_per_well.csv` … |

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_228.odt — do not edit. source-sha256=924e0291a151dc41 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_232.odt — do not edit. source-sha256=278a625479b31a7b pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -7,7 +7,7 @@ Hollingham (2026) --- Hydrogeological Dynamics, Behavioural Clustering and Manag
 
 This document accompanies report.pdf and Supplementary_Material.pdf. It is the per-script methodological record of the analytical pipeline.
 
-Document version: 2.0.228 (December 2026).
+Document version: 2.0.232 (December 2026).
 
 ## []{#anchor-2}[]{#anchor-3}[]{#anchor-4}Pipeline at a glance
 
@@ -333,9 +333,9 @@ A pair of intervention-line-colour constants for the trajectory figures also liv
 -   *INTERVENTION_COLOUR_SCRAPE = \"#7b3294\"* --- purple; used for the April 2015 CEH36 scrape and the October 2023 CEH18/CEH21 re-scrape.
 -   *INTERVENTION_COLOUR_CLEARFELL = \"#e66101\"* --- orange; used for the December 2017 pine clearfell.
 
-UKCP18 multipliers used by Tool B are central-estimate Wales 50th-percentile values for RCP8.5 at the 2050s and 2080s. Both epochs live in *utils/config.py* as *UKCP18_SCENARIOS*, imported by Script 19's scenario viewer and by Script 26b. Until 2026-08-18 the two scripts each held their own copy of the same four multipliers per epoch; the follow-up previously noted here and in §S.18b.7 has been carried out.
+UKCP18 multipliers used by Tool B are the 50th percentile, for the 2050s and 2080s, of 3,000 joint samples of the UKCP18 probabilistic projections for Wales under RCP8.5, as changes from 1981--2010 over November--March and May--September (D-382). Both epochs live in *utils/config.py* as *UKCP18_SCENARIOS*, imported by Script 19's scenario viewer and by Script 26b; Script 50b runs the projection for every sample.
 
-The multipliers scale the observed P and PET series; neither is recomputed from projected temperature, so the projections inherit the observed record's seasonal structure. One assumption follows and is worth stating. The UKCP18 PET changes are derived on a physically-based footing, whereas the baseline they scale is Thornthwaite, and the two do not respond proportionally to warming: Thornthwaite carries its heat index in the denominator and so damps its own response, measured at an elasticity of 0.42 over the RAF Valley record (00_05_pet_warming_response.csv). Applying a physically-based fractional change to a Thornthwaite baseline is therefore a deliberate choice, and a conservative one --- the scenario imposes more evaporative demand than Thornthwaite would generate from the same warming.
+Rainfall takes each sample's own change. UKCP18 gives no PET, so the PET multipliers are computed from each sample's projected monthly temperature by Thornthwaite's method, with the heat index held at its value over the observed record. Recomputed from the warmer climate, the heat index raises the formula's exponent and damps its response, to an elasticity of 0.42 over the RAF Valley record (00_05_pet_warming_response.csv); held, it gives about the summer fall that Penman--Monteith PET gives (50_60_projection_by_pet_method.csv). The multipliers scale the observed P and PET series, so the projections inherit the observed record's seasonal structure.
 
 ### []{#anchor-55}[]{#anchor-56}[]{#anchor-57}*pipeline_params.py* --- the consolidated scenario parameter file
 
@@ -2592,15 +2592,15 @@ The Python function *\_well_dh()* and its JavaScript twin *dhOne()* implement th
 
 **The scenarios.** Six preset scenarios are wired to buttons in the sidebar, with the slider state for each defined in the *SCENARIO_PARAMS* dictionary at the top of the script:
 
-  ------------------------ -------------------- ---------------------- -------------- ---------------------
-  Scenario                 P (winter, summer)   PET (winter, summer)   Interception   β₂ (winter, summer)
-  Baseline (2005--2026)    1.00, 1.00           1.00, 1.00             0.24           1.00, 1.00
-  UKCP18 2050s RCP8.5      1.10, 0.85           1.05, 1.20             0.24           1.00, 1.00
-  UKCP18 2080s RCP8.5      1.20, 0.70           1.10, 1.35             0.24           1.00, 1.00
-  Clearfell                1.00, 1.00           1.00, 1.00             0.00           dyn., dyn.
-  Broadleaf conversion     1.00, 1.00           1.00, 1.00             0.15           0.8817, 1.0750
-  Forest thinning (50 %)   1.00, 1.00           1.00, 1.00             0.12           dyn., dyn.
-  ------------------------ -------------------- ---------------------- -------------- ---------------------
+  ---------------------------- -------------------- ---------------------- ------------------------ ---------------------
+  Scenario                     P (winter, summer)   PET (winter, summer)   Interception (C4, C3f)   β₂ (winter, summer)
+  Baseline (observed record)   1.00, 1.00           1.00, 1.00             0.24, 0.24               1.00, 1.00
+  UKCP18 2050s RCP8.5          1.10, 0.87           1.23, 1.16             0.24, 0.24               1.00, 1.00
+  UKCP18 2080s RCP8.5          1.20, 0.76           1.44, 1.34             0.24, 0.24               1.00, 1.00
+  Clearfell                    1.00, 1.00           1.00, 1.00             0.24, 0.18               1.00, 1.00
+  Broadleaf conversion         1.00, 1.00           1.00, 1.00             0.24, 0.24               0.8817, 1.0750
+  Forest thinning (50 %)       1.00, 1.00           1.00, 1.00             0.24, 0.21               1.00, 1.00
+  ---------------------------- -------------------- ---------------------- ------------------------ ---------------------
 
 The clearfell and thinning forest-β₂ multipliers (shown as "dyn." above) are not literals --- they are loaded at script startup through *clearfell_common.load_clearfell_b2_multiplier()*, which reads the BACI-corrected Edge-tier ratio derived in S.7's Script 10e. Version 2.5.0 of Script 19 (April 2026) replaced an earlier hardcoded 1.20 with this dynamic load. The thinning multiplier is the same load with the BACI shift halved. This is the closest the viewer comes to the project's no-hardcoded-values discipline: the values flow from the upstream pipeline through *pipeline_params.py* to both the Python summary CSV and the embedded JavaScript at HTML-generation time.
 
@@ -3647,12 +3647,12 @@ For each cluster and each scenario the monthly forcing change is
 
 where β₁ and β₂ are the cluster's Model B coefficients (*03_16_model_b_persistence.csv*), P(t) and PET(t) are the observed monthly record, and sP(m) and sPET(m) are the seasonal UKCP18 multipliers for that calendar month. The level the forcing change produces is the difference between a perturbed and a baseline run, d(t) = (1 − β₃)·d(t − 1) + Δf(t) (*model_utils.scenario_delta_series*), in which the intercept and the drainage datum cancel; the run starts from the sustained state (*model_utils.sustained_monthly_response*), as if the scenario climate had been in force before the record began. Model B is used because the response is governed by the memory, and Model B's β₃ is the datum-free one (D-109, D-216). A cluster whose Model B β₃ fails Script 48's identifiability rule is withheld rather than projected; C4 is. Until Script 26b 2.0.0 the shift was one month's forcing change --- a rate, added to the trajectory as if it were a level --- over March to May; D-189 moved spring to February to April, and D-216 replaced the rate with the level. Model A is projected beside Model B by the same functions (D-224), in the files whose names end in \_model_a (*19_scenario_summary_model_a.csv* and *26b_msl5_ukcp18_projection_summary_model_a.csv*, with their per-well companions).
 
-The UKCP18 multipliers used by Tool B are the central-estimate Wales 50th-percentile values for RCP8.5 at the 2050s and 2080s time horizons, identical to those exposed by Script 19's *SCENARIO_PARAMS* dictionary in the scenario viewer. Specifically:
+The UKCP18 multipliers used by Tool B are the 50th percentile of the UKCP18 probabilistic projections for Wales under RCP8.5 at the 2050s and 2080s time horizons (D-382), identical to those exposed by Script 19's *SCENARIO_PARAMS* dictionary in the scenario viewer. Specifically:
 
   -------------------- ------------ ------------ -------------- --------------
   Period               Winter P ×   Summer P ×   Winter PET ×   Summer PET ×
-  2050s (2040--2069)   1.10         0.85         1.05           1.20
-  2080s (2070--2099)   1.20         0.70         1.10           1.35
+  2050s (2040--2069)   1.10         0.87         1.23           1.16
+  2080s (2070--2099)   1.20         0.76         1.44           1.34
   -------------------- ------------ ------------ -------------- --------------
 
 Winter is taken as November through March; summer as May through September. April and October are shoulder months, and Tool B assigns each shoulder month the mean of the winter and summer multipliers --- a documented choice for transitional months that straddle the canonical seasonal windows. April matters because it is one of the three spring-window months (config.MSL_SPRING_MONTHS, February to April since D-189); assigning it the mean rather than either pure winter or pure summer is the least biased choice when the spring window straddles the seasonal partition.
@@ -3677,14 +3677,14 @@ Per-cluster projected ΔMSL5 values are reproduced below (full numerical values 
 
   ---------------------------- ------ ------ ----------------- -----------------
   Cluster                      β₁     β₂     ΔMSL5 2050s (m)   ΔMSL5 2080s (m)
-  C1 Lake Edge                 3.79   3.09   +0.025            +0.054
-  C2 Dune                      3.53   2.57   −0.030            −0.044
-  C3o (Western Dune, open)     3.14   1.92   −0.136            −0.237
+  C1 Lake Edge                 3.79   3.09   −0.001            −0.003
+  C2 Dune                      3.53   2.57   −0.052            −0.108
+  C3o (Western Dune, open)     3.14   1.92   −0.143            −0.295
   C4 Main Forest               2.43   2.49                     
-  C3f (Western Dune, forest)   2.35   1.29   −0.101            −0.176
+  C3f (Western Dune, forest)   2.35   1.29   −0.102            −0.211
   ---------------------------- ------ ------ ----------------- -----------------
 
-The table gives the centroid pathway on Model B: each cluster's β₁ and β₂ as fitted, and ΔMSL5 as the mean over the windows. C1's spring level rises (+0.024 m by the 2050s, +0.052 m by the 2080s); the other groups fall, most at C3o (−0.135 and −0.234 m). C3f's centroid drains slightly slower (β₃ 0.081 against 0.087) but falls less (−0.102 and −0.177 m); a likely reading is that its atmospheric draw is the smallest of the groups (β₂ 1.32 against 1.95), so it has less summer deficit to carry. C4 is withheld: its Model B β₃ is not identified. These are the responses of a cluster-mean water table; the report quotes the per-well aggregation, which is smaller where drainage is slow, for the reasons given in S.18b.3.8.
+The table gives the centroid pathway on Model B: each cluster's β₁ and β₂ as fitted, and ΔMSL5 as the mean over the windows. C1's spring level barely moves (−0.001 m by the 2050s, −0.003 m by the 2080s); the other groups fall, most at C3o (−0.143 and −0.295 m). C3f's centroid drains slightly slower (β₃ 0.081 against 0.087) but falls less (−0.102 and −0.211 m); a likely reading is that its atmospheric draw is the smallest of the groups (β₂ 1.32 against 1.95), so it has less summer deficit to carry. C4 is withheld: its Model B β₃ is not identified. These are the responses of a cluster-mean water table; the report quotes the per-well aggregation, which at C3f is smaller, for the reasons given in S.18b.3.8.
 
 #### []{#anchor-541}[]{#anchor-542}S.18b.3.5 The spring-window structural cancellation
 
@@ -3696,7 +3696,7 @@ This structural cancellation is specific to the spring window. The same UKCP18 m
 
 The projected ΔMSL5 magnitudes can be set beside three other quantities that bear on the report's interpretation:
 
-The forest-management BACI clearfell signal at the Forest Impact tier is +0.117 m, raising the water table (Script 10a, BACI ANCOVA). The per-well spring shifts the report quotes are of the same order --- −0.246 m at C3o and −0.115 m at C3f by the 2080s --- and the centroid shift at C3f is larger (−0.177 m). Within the decadal horizon considered, management and central-estimate climate change are therefore comparable in their effect on MSL5 where both act, rather than the one dominating the other.
+The forest-management BACI clearfell signal at the Forest Impact tier is +0.117 m, raising the water table (Script 10a, BACI ANCOVA). The per-well spring shifts the report quotes are of the same order --- −0.311 m at C3o and −0.154 m at C3f by the 2080s --- and the centroid shift at C3f is larger (−0.211 m); at C3o the climate shift is the larger, by about two and a half times. Within the decadal horizon considered, management and central-estimate climate change are therefore comparable in their effect on MSL5 where both act, rather than the one dominating the other.
 
 The observed interannual variability of MSL5 across the 2014--2025 monitoring window is on the order of tens of centimetres at each cluster --- as large as or larger than the projected climate shifts. A single dry or wet year shifts MSL5 by more than the 2080s projection moves the climatology mean. Interpreting the projection therefore requires care: the climatology shifts but a manager observing a particular year will continue to see the dominant interannual signal on top of it.
 
@@ -3710,7 +3710,7 @@ The report's principal climate-vulnerability framing (§4.13.1 and the discussio
 
 The two findings are not contradictory. They are the same UKCP18 climate signal projected onto two different observation windows, and the difference arises from the seasonal asymmetry of the climate signal itself. UKCP18 RCP8.5 projects winter (Nov--Mar) wetter (P × 1.10 to 1.20) and slightly elevated PET (× 1.05 to 1.10), while it projects summer (May--Sep) drier (P × 0.85 to 0.70) and substantially elevated PET (× 1.20 to 1.35). The spring window (Mar--May) straddles the boundary: March and parts of April sample winter conditions, while May samples summer conditions. Within the spring window the wet-winter and dry-summer signals partially offset (S.18b.3.5). The summer-minimum window (Jun--Sep), by contrast, sits entirely inside the dry-summer signal with no offsetting winter-rainfall contribution.
 
-For direct comparison, on the same wells and the same Model B coefficients (Script 19's *19_scenario_summary.csv*, its msl5 and summer rows, drawn as the report's ΔMSL5-against-summer figure by Script 26c): by the 2080s the spring shift is −0.038 m at C2, −0.251 m at C3o and −0.115 m at C3f, against summer shifts of −0.366, −0.495 and −0.287 m, and C1's spring level rises (+0.056 m) while its summer level falls (−0.311 m). The summer response is the larger in every projected cluster, by a factor that runs from about two at C3o and two and a half at C3f to nearly ten at C2. The ratio depends on how much of the summer deficit each cluster carries into the following spring, which its drainage memory sets; it is a structural feature of the seasonally asymmetric signal at this site, not a discrepancy between methods.
+For direct comparison, on the same wells and the same Model B coefficients (Script 19's *19_scenario_summary.csv*, its msl5 and summer rows, drawn as the report's ΔMSL5-against-summer figure by Script 26c): by the 2080s the spring shift is −0.102 m at C2, −0.311 m at C3o and −0.154 m at C3f, against summer shifts of −0.372, −0.516 and −0.297 m, and C1's spring level barely moves (+0.003 m) while its summer level falls (−0.298 m). The summer response is the larger in every projected cluster, by a factor that runs from under two at C3o and C3f to nearly four at C2. The ratio depends on how much of the summer deficit each cluster carries into the following spring, which its drainage memory sets; it is a structural feature of the seasonally asymmetric signal at this site, not a discrepancy between methods.
 
 The implication for monitoring practice is that the two metrics measure different aspects of ecological stress. Summer minima measure the annual depth-of-drying peak --- the seasonal stress maximum that pushes vegetation toward the dry end of its tolerance band --- and are the appropriate metric for the Curreli SD15b and SD16 thresholds, which were calibrated against summer-stress responses. The 5-year mean spring water level (MSL5) measures the integrated water availability during the spring growing window --- the conditions for active vegetative growth --- and is the appropriate metric for the van Willegen 2025 Ellenberg-EbF framework, which was calibrated against per-piezometer spring conditions across multiple sites. Both metrics are ecologically valid; they characterize distinct stresses; and they respond differently to a seasonally-structured climate signal. The MSL5 metric is structurally climate-resilient because the spring window straddles the seasonal partition; the summer-minimum metric is structurally climate-sensitive because it samples only the side of the year that is drying. Neither finding overturns the other.
 
@@ -3720,7 +3720,7 @@ For the report's main-text discussion this means three things. First, the Currel
 
 Tool B runs two aggregations. The centroid pathway fits the cluster-centroid hydrograph (the centroid rows of *03_16_model_b_persistence.csv*) and writes *26b_msl5_ukcp18_projection_summary.csv*, the table in S.18b.3.4. The per-well pathway projects each reference well on its own Model B coefficients, withholding a well whose β₃ is not identified, and averages the per-well sustained spring responses within each cluster (*26b_msl5_ukcp18_projection_summary_perwell.csv*, with the mean, the median and the count withheld). Script 19 computes the same per-well quantity in its msl5 rows and checks it against that file (*msl5_crosscheck_worst_diff_mm* in *19_report_numbers.csv*, tolerance 0.5 mm; the Model A twin likewise).
 
-The two aggregations differ where the centroid drains more slowly than its wells: by the 2080s C3f is −0.177 m on the centroid and −0.115 m per well, while C3o agrees (−0.234 m and −0.246 m). The sustained response scales with the inverse of β₃, and a centroid series, in which each well's own fluctuations partly average out, can return a smaller β₃ --- a longer memory --- than its member wells: every identified C3f well drains at least as fast as the C3f centroid (03_16, Model B; CEH16 is withheld, its β₃ not identified), while four of C3o's seventeen drain more slowly than its centroid.
+The two aggregations differ where the centroid drains more slowly than its wells: by the 2080s C3f is −0.211 m on the centroid and −0.154 m per well, while C3o agrees (−0.295 m and −0.311 m). The sustained response scales with the inverse of β₃, and a centroid series, in which each well's own fluctuations partly average out, can return a smaller β₃ --- a longer memory --- than its member wells: every identified C3f well drains at least as fast as the C3f centroid (03_16, Model B; CEH16 is withheld, its β₃ not identified), while four of C3o's seventeen drain more slowly than its centroid.
 
 The report quotes the per-well aggregation (its ΔMSL5-against-summer figure and §4.13.1), because it is the mean of the responses the wells themselves would show, on the same wells as the summer-level projection set beside it. The centroid values are given in S.18b.3.4 as the response of a cluster-mean water table, and the difference between the two is part of the uncertainty the projection carries.
 

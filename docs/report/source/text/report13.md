@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/source/odt/report13.odt — do not edit. source-sha256=014d923ec40e5744 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/source/odt/report13.odt — do not edit. source-sha256=41f60d54821fe879 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
@@ -141,7 +141,7 @@ Manis, J., Shanafield, M., Cook, P. G., Andersen, M. S., & McCallum, J. L. (2022
 
 McKinney, W. (2010) Data structures for statistical computing in Python. In *Proceedings of the 9th Python in Science Conference* (Vol. 445, pp. 51-56). [**https://doi.org/10.25080/Majora-92bf1922-00a**](https://doi.org/10.25080/Majora-92bf1922-00a)
 
-Met Office (2018) UKCP18 Regional Projections on a 12 km grid over the UK for 1980--2080. Centre for Environmental Data Analysis. Met Office Hadley Centre. Available at: https://catalogue.ceda.ac.uk/uuid/b4d24b3df3754b9d9028447eb3cbd878
+Met Office Hadley Centre (2018) UKCP18 Probabilistic Projections by UK Countries for 1961--2100. Centre for Environmental Data Analysis, accessed 20 December 2026. https://catalogue.ceda.ac.uk/uuid/3d63c07922fd482b9d43394e02c9d3a8
 
 Michael, H. A., Russoniello, C. J. and Byron, L. A. (2013) Global assessment of vulnerability to sea-level rise in topography-limited and recharge-limited coastal groundwater systems. **Water Resources Research**, 49, 2228--2240.
 
@@ -174,8 +174,6 @@ Rao, A. R., & Srinivas, V. V. (2006) Regionalization of watersheds by fuzzy clus
 Robins, N. S., Jones, M. L. M., & Farr, G. (2013) Shallow groundwater in the dune and slack environment: The implications for management. *Quarterly Journal of Engineering Geology and Hydrogeology*, 46(3), 261--265. [**https://doi.org/10.1144/qjegh2012-045**](https://doi.org/10.1144/qjegh2012-045)
 
 Robins, N. S., Pye, K. and Wallace, H. (2013) Dynamic coastal dune spit: the impact of morphological change on dune slacks at Whiteford Burrows, South Wales, UK. *Journal of Coastal Conservation*, 17(3), 473--482. <https://doi.org/10.1007/s11852-013-0245-4>
-
-Robinson, E.L., Huntingford, C., Semeena, V.S. and Bullock, J.M. (2023) CHESS-SCAPE: high-resolution future projections of multiple climate scenarios for the United Kingdom derived from downscaled United Kingdom Climate Projections 2018 regional climate model output. Earth System Science Data, 15(12), pp. 5371--5401. https://doi.org/10.5194/essd-15-5371-2023
 
 Robinson, M. and Dupeyrat, A. (2005) Effects of commercial timber harvesting on streamflow regimes in the Plynlimon catchments, mid-Wales. Hydrological Processes, 19(6), pp. 1213--1226.
 

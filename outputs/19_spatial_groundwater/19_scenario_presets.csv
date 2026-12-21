@@ -1,0 +1,7 @@
+scenario,label,p_winter,p_summer,pet_winter,pet_summer,interception_c4,interception_c3f,b2_winter,b2_summer,c3f_only
+baseline,Baseline (observed record),1.0,1.0,1.0,1.0,0.24,0.24,1.0,1.0,False
+ukcp18_2050s,UKCP18 2050s RCP8.5,1.103,0.873,1.233,1.16,0.24,0.24,1.0,1.0,False
+ukcp18_2080s,UKCP18 2080s RCP8.5,1.197,0.756,1.44,1.338,0.24,0.24,1.0,1.0,False
+clearfell,Clearfell,1.0,1.0,1.0,1.0,0.24,0.18386435603447596,1.0,1.0,True
+broadleaf,Broadleaf conversion,1.0,1.0,1.0,1.0,0.24,0.24,0.8817,1.075,False
+thinning,Forest thinning (50 %),1.0,1.0,1.0,1.0,0.24,0.211932178017238,1.0,1.0,True

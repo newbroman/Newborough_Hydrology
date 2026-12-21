@@ -26,7 +26,7 @@ Usage:
     python 19_spatial_groundwater.py --out /path/to/custom.html
 """
 
-__version__ = "2.42.0"  # 2026-12-04 (D-357, J-41; Martin 2026-12-04 "A: two members (drift_free +0.108; no_drift +0.016, f not estimated)"): the viewer's clearfell text gives the D-357 range, +0.108 m with the pre-felling drift fitted and +0.016 m with no drift term, as a trial the record cannot decide (was "+0.08 m with it fixed" and a DiD); the _anchor_ rows follow clearfell_common 1.19.0 (members drift_free, no_drift; no_drift annual only, no NaN rows). Was "2.41.0"  # 2026-11-28 (Martin: the canopy return divides by (1 - F): a beta_1 fitted under canopy on gross rain is the open-ground beta_1 times (1 - F), so a change of interception from I0 to Is moves recharge by beta_1 P sP (I0 - Is)/(1 - I0); the forecaster's forcing12 follows model_utils 1.17.0). Was "2.40.0"  # 2026-11-27 (D-349 A15, B3, B11): the return fraction calibrated on WMC3's own fit and named in its row; the clearfell anchor range (drift free / drift fixed / drift-free DiD) emitted with the C3f clearfell and thinning means under each member (_anchor_<member> keys); the open-dune end state of a cluster whose Model B beta_3 is not identified (C4) kept but labelled a bound on an unidentified beta_3 in its response, notes, viewer text and a _beta3_identified flag row. Was "2.39.0"  # 2026-11-27 (D-348): cluster means and medians of per-well responses (scenario rows, MSL5 rows, interception bounds, cluster heads, the C3f clearfell spread) from cluster-level wells, SITE rows over every well; loops over CLUSTER_LABELS; viewer and notes name C3o and C3f. Was "2.38.0"  # Hollingham (2026) - 2026-11-20 (T-209; changelog 2026-11-20b). scenario_clearfell_full_return_<well>:
+__version__ = "2.43.0"  # 2026-12-21 (D-382; Martin card r7 "Update, and give it a CSV"): writes SCENARIO_PARAMS to OUT_19_SCENARIO_PRESETS, one row per preset, so the Methods Supplement's preset table is generated (table_gen ms/TableScenarioPresets). Additive. Was "2.42.0"  # 2026-12-04 (D-357, J-41; Martin 2026-12-04 "A: two members (drift_free +0.108; no_drift +0.016, f not estimated)"): the viewer's clearfell text gives the D-357 range, +0.108 m with the pre-felling drift fitted and +0.016 m with no drift term, as a trial the record cannot decide (was "+0.08 m with it fixed" and a DiD); the _anchor_ rows follow clearfell_common 1.19.0 (members drift_free, no_drift; no_drift annual only, no NaN rows). Was "2.41.0"  # 2026-11-28 (Martin: the canopy return divides by (1 - F): a beta_1 fitted under canopy on gross rain is the open-ground beta_1 times (1 - F), so a change of interception from I0 to Is moves recharge by beta_1 P sP (I0 - Is)/(1 - I0); the forecaster's forcing12 follows model_utils 1.17.0). Was "2.40.0"  # 2026-11-27 (D-349 A15, B3, B11): the return fraction calibrated on WMC3's own fit and named in its row; the clearfell anchor range (drift free / drift fixed / drift-free DiD) emitted with the C3f clearfell and thinning means under each member (_anchor_<member> keys); the open-dune end state of a cluster whose Model B beta_3 is not identified (C4) kept but labelled a bound on an unidentified beta_3 in its response, notes, viewer text and a _beta3_identified flag row. Was "2.39.0"  # 2026-11-27 (D-348): cluster means and medians of per-well responses (scenario rows, MSL5 rows, interception bounds, cluster heads, the C3f clearfell spread) from cluster-level wells, SITE rows over every well; loops over CLUSTER_LABELS; viewer and notes name C3o and C3f. Was "2.38.0"  # Hollingham (2026) - 2026-11-20 (T-209; changelog 2026-11-20b). scenario_clearfell_full_return_<well>:
 #   all the interception returned at the felled well, Model B, draw unchanged (the f = 1 end of the flux sensitivity),
 #   replacing the interception-form diagnostic 2.37.0 removed, which carried the withdrawn Edge-tier multiplier.
 # 2.37.0  # Hollingham (2026) - 2026-11-20 (T-209, D-333; changelog 2026-11-20b). The clearfell and thinning
@@ -417,6 +417,7 @@ from utils.paths import (
     OUT_19_SCENARIO_PERWELL_MODEL_A,     # D-224
     OUT_19_SCENARIO_SUMMARY_DDP,         # D-280
     OUT_19_SCENARIO_PERWELL_DDP,         # D-280
+    OUT_19_SCENARIO_PRESETS,             # D-382
     OUT_15_DDP_PER_WELL,                 # D-280
     OUT_03_MECHANISTIC_TABLE,            # D-224: Model A centroids for extended wells
     OUT_26B_PROJECTION_TABLE_PERWELL_MODEL_A,   # D-224 cross-check target
@@ -630,6 +631,29 @@ def _init_scenario_params():
                         "sB2_w": 1.00, "sB2_s": 1.00, "c5_only": True},
     }
 SEASONS = ["annual", "winter", "summer"]
+
+
+PRESET_LABELS = {  # 2.43.0 (D-382): the preset table's row labels, in the viewer's button order
+    "baseline": "Baseline (observed record)", "ukcp18_2050s": "UKCP18 2050s RCP8.5", "ukcp18_2080s": "UKCP18 2080s RCP8.5",
+    "clearfell": "Clearfell", "broadleaf": "Broadleaf conversion", "thinning": "Forest thinning (50 %)",
+}
+
+
+def write_scenario_presets(path=None):
+    """2.43.0 (D-382): SCENARIO_PARAMS as the viewer's presets use it, one row per preset."""
+    rows = []
+    for name, sl in SCENARIO_PARAMS.items():
+        rows.append({"scenario": name, "label": PRESET_LABELS.get(name, name),
+                     "p_winter": sl["sP_w"], "p_summer": sl["sP_s"],
+                     "pet_winter": sl["sPET_w"], "pet_summer": sl["sPET_s"],
+                     "interception_c4": sl["sI_c4"], "interception_c3f": sl["sI_c5"],
+                     "b2_winter": sl["sB2_w"], "b2_summer": sl["sB2_s"],
+                     "c3f_only": bool(sl.get("c5_only", False))})
+    out = pd.DataFrame(rows)
+    path = Path(path) if path else OUT_19_SCENARIO_PRESETS
+    out.to_csv(path, index=False)
+    print(f"  Scenario presets: {path.name} ({len(out)} rows)")
+    return out
 
 
 # Hillshade base layer -- rendering resolution for the embedded PNG.
@@ -3209,6 +3233,7 @@ def main(out_path=None):
 
     # Load BACI-corrected β₂ multipliers before building scenarios
     _init_scenario_params()
+    write_scenario_presets()   # 2.43.0 (D-382)
 
     print("\n[1/4] Loading data...")
     loc, cl, md, elev, maod, clim, sy_df = load_data()

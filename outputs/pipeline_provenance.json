@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T21:53:00",
+ "generated": "2026-12-21T12:30:40",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -645,10 +645,11 @@
     "outputs/19_spatial_groundwater/19_scenario_perwell.csv": "388180eb7b5fc1e629b7ca9b5e6b5f4d4714a81295c3f5a86c6d99844d024f41",
     "outputs/19_spatial_groundwater/19_scenario_perwell_ddp.csv": "2889b4fbf4d774c40c76f508d1e3d25b72d2eb19fc7652bf48ab5653351c6b3a",
     "outputs/19_spatial_groundwater/19_scenario_perwell_model_a.csv": "65e5c8aa83b37c5b26fdb379e5a419f86afe37ad3dee29db9d2cf3eaddd6f353",
+    "outputs/19_spatial_groundwater/19_scenario_presets.csv": "97314491c662e7bd9e6de07cea2eb626fcaf7ca1b841412687630024f428cd32",
     "outputs/19_spatial_groundwater/19_scenario_summary.csv": "19e45145e2c5268eeecc1328766d3cd008aea2620c32f076631ed0a18cbae1a7",
     "outputs/19_spatial_groundwater/19_scenario_summary_ddp.csv": "587a8df5a1ec3d5e9d76203db0e4caab8cef59f8f55fb54845ec920fc3d3b269",
     "outputs/19_spatial_groundwater/19_scenario_summary_model_a.csv": "6210bab4ba03ba16c5237f78b4ab70e74d79c27eb134fb03f0024c2e527e8dad",
-    "outputs/19_spatial_groundwater/scenario_viewer.html": "fc8cfecbd9241ab645a15ea9165bee877198adb021b8ffea375670fbe2113806"
+    "outputs/19_spatial_groundwater/scenario_viewer.html": "e6078761f1dbe819ef099d10af8dc095c19db641670a6f4af836c258c0304e87"
    },
    "fallbacks": [],
    "inputs": {
@@ -681,9 +682,9 @@
    "inputs_unresolved": [
     "wet_area_model.json"
    ],
-   "seconds": 4.0,
-   "started": "2026-12-20T21:49:25",
-   "version": "2.42.0"
+   "seconds": 7.3,
+   "started": "2026-12-21T12:23:02",
+   "version": "2.43.0"
   },
   "20_spatial_figures.py": {
    "emitted": {
@@ -1255,8 +1256,8 @@
     "outputs/06_pear_membership_audit_sitewide.csv": "15917a9f725b981aafd9e6aa852eaf66e2a5228e380ef173c4deb701a52f5f17"
    },
    "inputs_unresolved": [],
-   "seconds": 35.1,
-   "started": "2026-12-20T21:51:01",
+   "seconds": 68.6,
+   "started": "2026-12-21T12:18:36",
    "version": "1.10.0"
   },
   "34_window_sensitivity.py": {
@@ -1670,7 +1671,7 @@
     "outputs/48_pastas_crosscheck/48_10_pet_oudin.csv": "47910e2c96dd409c5af8cf1425aad9fcf2fb85814bac95f094bf66cc74056d4d",
     "outputs/48_pastas_crosscheck/48_10_pet_oudin.png": "06f401899d691d5b6c4fdb654a1d15a5a6126d78cf133ef7fef3594bf0447e54",
     "outputs/48_pastas_crosscheck/48_10_pet_oudin_monthly.csv": "d55038a744060e3ce9b89f87b7b79160b0de24175abd2d41d8c52a48238e653c",
-    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "1d0b6c356b43478e16ad7292c0531e8311df3d68872c716ef0d2a3e29878789f"
+    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "6aac7e579e98ca9839005e2fb28c6f588debe00dc03966cc8c59776694ff7d65"
    },
    "fallbacks": [],
    "inputs": {
@@ -1685,9 +1686,9 @@
     "outputs/08_model_benchmarking/08_perwell_nse.csv": "255bb3dd71db3e2b0adc1062c5f2be968f21475922dc8771f8767c794c4cfacf"
    },
    "inputs_unresolved": [],
-   "seconds": 58.1,
-   "started": "2026-12-20T21:51:38",
-   "version": "1.32.0"
+   "seconds": 93.8,
+   "started": "2026-12-21T12:28:28",
+   "version": "1.33.0"
   },
   "50a_record_length.py": {
    "emitted": {
@@ -1783,13 +1784,13 @@
     "outputs/03_regional_averages.csv": "73b7b41dca6936e194dc898df3ee66b6a08b13d7117626bd987a08f3e7175698",
     "outputs/44_ranwell_hindcast/44_04_hindcast_metrics.csv": "76d49c8ca9e9ab5c71abde31afd5c3d8c5eeee74a129a69ccbc0ad9c79d110f3",
     "outputs/48_pastas_crosscheck/48_04_model_a_b_diagnostics.csv": "511316ea3006753e29abd4d039629ded00d85d1413e2b5eaca976708409b5cf4",
-    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "1d0b6c356b43478e16ad7292c0531e8311df3d68872c716ef0d2a3e29878789f",
+    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "6aac7e579e98ca9839005e2fb28c6f588debe00dc03966cc8c59776694ff7d65",
     "outputs/50a_record_length/50a_report_numbers.csv": "9a6a1297ca9f6fedd36f54e3365a1081a94ec81e9db04a0bb44633306ad345f0",
     "outputs/50b_datum_bases/50b_report_numbers.csv": "3280591a05f22928d1d8bff07e1f2f489ee3d85e414f26aa1f555f2a5864118a"
    },
    "inputs_unresolved": [],
-   "seconds": 20.8,
-   "started": "2026-12-20T21:52:39",
+   "seconds": 33.5,
+   "started": "2026-12-21T12:30:07",
    "version": "1.8.0"
   },
   "50d_two_stores.py": {

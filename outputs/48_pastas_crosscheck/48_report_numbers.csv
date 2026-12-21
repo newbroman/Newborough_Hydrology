@@ -112,7 +112,7 @@ refnet_record_last_month,,,2026-02-01,date,last month of the record (config.REFE
 refnet_record_months_min,,,140.0,months,"fewest months read per reference well from RECORD_FIT_START to REFERENCE_CUTOFF_DATE (dry_inferred months blanked, as the fits read the levels)"
 refnet_record_months_median,,,189.0,months,"median months read per reference well from RECORD_FIT_START to REFERENCE_CUTOFF_DATE (dry_inferred months blanked, as the fits read the levels)"
 refnet_record_months_max,,,194.0,months,"most months read per reference well from RECORD_FIT_START to REFERENCE_CUTOFF_DATE (dry_inferred months blanked, as the fits read the levels)"
-raf_valley_distance_km,,,16.335218555865623,km,"RAF Valley (SH 30691 75549) to the mean position of the 66 reference wells (01_locations E, N); 1.32.0"
+raf_valley_distance_refnet_km,,,16.335218555865623,km,"RAF Valley (SH 30691 75549) to the mean position of the 66 reference wells (01_locations E, N); 1.32.0"
 modelab_split_date,,,2018-01-01,date,the split-sample tests fit before / from this month (config.MODEL_AB_SPLIT_DATE)
 modelab_nse_fwd_A_median_all,,,0.601084478969583,,"median out-of-sample NSE, Model A, fitted before 2018-01-01, free-run over the other side; n = 66 wells (all)"
 modelab_nse_fwd_B_median_all,,,0.7656175175093123,,"median out-of-sample NSE, Model B, fitted before 2018-01-01, free-run over the other side; n = 66 wells (all)"

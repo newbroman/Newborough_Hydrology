@@ -29,7 +29,10 @@
 #   and what it holds (tools/doc_lock.py). Step 3 refuses commits that touch another chat's claim
 #   (tools/ship_scope.py check), and the ship is given a request file so nrg_git.sh 1.29.0 scopes it.
 #
-# Version 1.5.0 — Hollingham (2026) — 2026-11-26 (Martin approved deleting lock_push; the 11-08 review's fault 6). The
+# Version 1.6.0 — Hollingham (2026) — 2026-12-21 (Martin: "Apply both"; changelog 2026-12-21a). Step 2's download
+#   half exempts a superseded version that is absent here (drive_pull PLAN never fetches one); the remote half and a
+#   current version are checked as before. It was red on every pulled tree against a full manifest.
+# 1.5.0 — Hollingham (2026) — 2026-11-26 (Martin approved deleting lock_push; the 11-08 review's fault 6). The
 #   unguarded lock push is gone: doc_lock take/release publish the lock themselves (D-314), and step 3 now CHECKS that
 #   the lock on the private origin equals this tree's (lock_published), failing "lock-not-published" when it does not.
 # 1.4.0 — Hollingham (2026) — 2026-11-26 (Martin: fix the untrailered tool commits). Both of this script's own
@@ -153,8 +156,26 @@ def _pruned(path, want):
 
 bad = [(p, "remote " + ("missing" if p not in remote else "differs")) for p, h in man.items() if remote.get(p) != h]
 pruned = [p for p, h in man.items() if local.get(p) != h and _pruned(p, h)]
+# 1.6.0 (2026-12-21): a superseded version that is ABSENT here is not a download fault either. tools/drive_pull.sh and
+# cloud_setup.sh fetch by drive_manifest_list PLAN, which never fetches superseded versions (T-118, T-205), while the
+# manifest names every version Drive holds (nrg_git.sh 1.45.0 merges it instead of rebuilding it from one tree). So
+# on every pulled tree this half reported each superseded version "download missing" (295 on 2026-12-20). It is
+# exempt only when absent: a superseded copy present here must still match. The REMOTE half above is untouched, and
+# a CURRENT version missing here still fails.
+import sys
+sys.path.insert(0, "tools")
+try:
+    from drive_manifest_list import superseded
+    _old = superseded(man)
+except Exception as e:   # no exemption rather than a wrong one
+    print(f"    note: drive_manifest_list.superseded unavailable ({e}) - no superseded exemption")
+    _old = set()
+notpulled = {p for p in man if p not in local and p in _old and p not in set(pruned)}
 bad += [(p, "download " + ("missing" if p not in local else "differs"))
-        for p, h in man.items() if local.get(p) != h and p not in set(pruned)]
+        for p, h in man.items() if local.get(p) != h and p not in set(pruned) and p not in notpulled]
+if notpulled:
+    print(f"    {len(notpulled)} superseded version(s) on Drive and not pulled here - "
+          "not needed for a ship (drive_pull PLAN)")
 for p, why in bad[:20]:
     print(f"    {why:18s} {p}")
 if pruned:

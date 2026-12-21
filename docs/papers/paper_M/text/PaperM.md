@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_114.odt — do not edit. source-sha256=93f808eddc03a39c pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_117.odt — do not edit. source-sha256=ae3147d9bf052386 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -13,17 +13,17 @@ Draft --- 2026
 
 **Study focus:** Head-only models fitted to monthly dipwell records forecast wetland water tables, and are usually chosen by fit. We compare three by how well they forecast unseen months: the traditional linear model (TLM), with no drainage; a model draining to a fixed floor; and Pastas's exponential-response model written month by month, which drains to a fitted floor.
 
-**New hydrological insights for the region:** Run freely across a January 2018 split, the TLM fails (median Nash--Sutcliffe efficiency −0.69 forward, −0.15 in reverse). The fitted-floor model forecasts best (0.77 and 0.79, against 0.60 and 0.69 with the floor fixed at 3.7 m) and scores 0.71 from two years of record. It best reproduces the seasons of 1951--53 (0.83 against 0.46). Over the drier decade of 1989--96 it puts the open-ground water table 0.14 m too high, and the fixed-floor model 0.30 m too low. No model forecasts under the main forest (fitted-floor median 0.12), nor at the 2 forest wells of 1989--96. On the open dune a neighbour's coefficients forecast nearly as well as a well's own (r² 0.82 against 0.83), and the nearest well fills gaps (median miss 0.041 m). We recommend the fitted-floor model, quoting the fixed-floor model's larger summer fall beside its projections.
+**New hydrological insights for the region:** Run freely across a January 2018 split, the TLM fails (median Nash--Sutcliffe efficiency −0.69 forward, −0.15 in reverse). The fitted-floor model forecasts best (0.77 and 0.79, against 0.60 and 0.69 with the floor fixed at 3.7 m) and scores 0.71 from two years of record. It best reproduces the seasons of 1951--53 (0.83 against 0.46). Over the drier decade of 1989--96 it puts the open-ground water table 0.14 m too high. No model forecasts under the main forest (fitted-floor median 0.12), nor at the 2 forest wells of 1989--96. On the open dune a neighbour's coefficients forecast nearly as well as a well's own (r² 0.82 against 0.83). We recommend the fitted-floor model. With Thornthwaite PET at a fixed heat index, it projects RCP8.5 summer falls of 0.18 m (2050s) and 0.37 m (2080s), as Penman--Monteith does; Oudin's formula gives half.
 
 **Keywords:** groundwater forecasting; model selection; hindcast; linear reservoir; Pastas; dune slack
 
 # []{#anchor}Highlights
 
--   Monthly dipwell readings and one weather station are enough to forecast a water table
 -   Choose a model by how it forecasts held-back years, not by how well it fits
 -   Fitting the drainage floor forecasts better than fixing it, or than no drainage
 -   Two years of record give a usable forecast; a neighbour's fit serves a new well
 -   No model forecasts under the main forest, nor the forest wells of 1989--96
+-   Thornthwaite PET with a fixed heat index projects the Penman--Monteith fall
 
 # []{#anchor}1. Introduction
 
@@ -51,16 +51,16 @@ The coefficients a study reports belong to the record they were fitted on, and i
 
 **Table 1.** The records used in this paper. Periods are calendar years. Wells: the wells or sites each record covers; the ground elevations are counted among the reference wells.
 
-  ---------------------------------------------------- ------------------------------------------------------------ -------------- --------------------------------------- ----------------------------------------------------------------------------------------------------------------
-  Dipwell network                                      Water levels, read at the end of each month                  2005--26       88 wells; 66 in the reference network   Every fit, from January 2010, and every test; the 2005--09 readings serve only the gap-fill test (Section 3.6)
-  RAF Valley (Met Office)                              Monthly rainfall and temperature; Thornthwaite PET           1930--2026     one station                             The forcing of every model and both hindcasts
-  RAF Valley, MIDAS Open hourly weather (Met Office)   Wind, humidity and radiation; Penman--Monteith PET           1957--2023     one station                             The check on the PET method (Section 4.7)
-  Countryside Council for Wales                        Monthly water levels at wells the network still reads        1989--96       9 wells                                 The drier-decade hindcast (Sections 3.5 and 4.4)
-  Ranwell (1959)                                       Monthly water levels at slack sites, positions approximate   1951--53       3 sites                                 The seasons hindcast (Sections 3.5 and 4.4)
-  Differential-GPS survey                              Ground elevation at the wells                                2010           59 of the 66 reference wells            The floor at mean high water (Section 3.3)
-  Welsh Government LiDAR terrain model                 Ground elevation at the other wells; the site hillshade      2021--22       7 of the 66 reference wells             The floor at mean high water, Figure 1 and the LiDAR check (Sections 3.3 and 4.7)
-  UKCP18 regional projections (Met Office, 2018)       Seasonal changes in rainfall and PET, RCP8.5                 2050s, 2080s   Wales                                   The projections (Sections 3.7 and 4.8)
-  ---------------------------------------------------- ------------------------------------------------------------ -------------- --------------------------------------- ----------------------------------------------------------------------------------------------------------------
+  ------------------------------------------------------------------- ------------------------------------------------------------ -------------- --------------------------------------- ----------------------------------------------------------------------------------------------------------------
+  Dipwell network                                                     Water levels, read at the end of each month                  2005--26       88 wells; 66 in the reference network   Every fit, from January 2010, and every test; the 2005--09 readings serve only the gap-fill test (Section 3.6)
+  RAF Valley (Met Office)                                             Monthly rainfall and temperature; Thornthwaite PET           1930--2026     one station                             The forcing of every model and both hindcasts
+  RAF Valley, MIDAS Open hourly weather (Met Office)                  Wind, humidity and radiation; Penman--Monteith PET           1957--2023     one station                             The check on the PET method (Section 4.7)
+  Countryside Council for Wales                                       Monthly water levels at wells the network still reads        1989--96       9 wells                                 The drier-decade hindcast (Sections 3.5 and 4.4)
+  Ranwell (1959)                                                      Monthly water levels at slack sites, positions approximate   1951--53       3 sites                                 The seasons hindcast (Sections 3.5 and 4.4)
+  Differential-GPS survey                                             Ground elevation at the wells                                2010           59 of the 66 reference wells            The floor at mean high water (Section 3.3)
+  Welsh Government LiDAR terrain model                                Ground elevation at the other wells; the site hillshade      2021--22       7 of the 66 reference wells             The floor at mean high water, Figure 1 and the LiDAR check (Sections 3.3 and 4.7)
+  UKCP18 probabilistic projections (Met Office Hadley Centre, 2018)   Seasonal changes in rainfall and temperature, RCP8.5         2050s, 2080s   Wales                                   The projections (Sections 3.7 and 4.8)
+  ------------------------------------------------------------------- ------------------------------------------------------------ -------------- --------------------------------------- ----------------------------------------------------------------------------------------------------------------
 
 # []{#anchor}3. Three models and how they are tested
 
@@ -119,7 +119,11 @@ The direct test of transfer runs one well's fitted-floor coefficients, fitted be
 
 ## []{#anchor-2}3.7 Climate scenario
 
-The projections take the UKCP18 probabilistic projections for Wales under the high-emissions scenario (RCP8.5; Met Office, 2018), at the 50th percentile, applied as winter (November--March) and summer (May--September) multipliers to the observed rainfall and PET: for the 2080s, summer rainfall −30 % and summer PET +35 %. The PET changes are applied to Thornthwaite's PET, not recomputed from projected temperature. They are used with comparison-window fits (Table 3) at the 56 wells where β₃ is identified both by the fitted-floor model and with a fixed floor (Section 3.3). The projections scale the observed climate by seasonal factors and assume the coefficients hold under a climate the record has not seen.
+The projections take the UKCP18 probabilistic projections for Wales under the high-emissions scenario (RCP8.5; Met Office Hadley Centre, 2018): 3,000 joint samples of the change from 1981--2010. Each sample's changes are applied as winter (November--March) and summer (May--September) multipliers to the observed rainfall and PET. Rainfall takes the sample's own change. For the 2080s, summer rainfall changes by −24 % at the 50th percentile.
+
+UKCP18 gives no PET. PET is therefore computed from each sample's projected temperature by Thornthwaite's method, with the heat index held at its observed value. That is the formula as a manager would apply it from today's record, and for the 2080s it raises summer PET by +34 %. With the heat index held fixed, PET rises with temperature. Recomputed from the warmer temperatures, the heat index raises the formula's exponent and damps that rise (Section 4.8).
+
+Three other PET methods are computed from the same samples for comparison: Thornthwaite with its heat index recomputed; Oudin's formula, which also needs temperature alone; and Penman--Monteith, from projected temperature, humidity and radiation, with wind held at today's. Projections are quoted at the 50th percentile of the samples, with the 10th to 90th. They are used with comparison-window fits (Table 3) at the 56 wells where β₃ is identified both by the fitted-floor model and with a fixed floor (Section 3.3). They assume the coefficients hold under a climate the record has not seen.
 
 # []{#anchor-2}4. Results
 
@@ -232,7 +236,7 @@ It did not, however, deliver the physics it was built for. At one main-forest we
   1989--96 NSE, 2 forest wells (NW11, WMC3)      −5.37         −2.63         −0.09         −27     None forecasts; MHW least bad
   CEH14 free-run NSE                             0.28          −3.53         −0.37         0.00    Fitted
   Record for a stable β₃ (months)                60            30            36            ---     Fixed
-  Summer fall, 2050s / 2080s (m)                 0.20 / 0.37   0.27 / 0.48   0.34 / 0.62   ---     quoted beside the fitted floor
+  Summer fall, 2050s / 2080s (m)                 0.18 / 0.37   0.23 / 0.47   0.28 / 0.58   ---     quoted beside the fitted floor
   ---------------------------------------------- ------------- ------------- ------------- ------- --------------------------------
 
 ## []{#anchor-3}4.7 Diagnostic checks
@@ -253,7 +257,13 @@ The split test's largest disagreement is in the main forest. Run back over 2010-
 
 ## []{#anchor-3}4.8 Projected summer levels
 
-Under the scenario of Section 3.7, in the 2050s the median sustained fall of the summer level is 0.20 m. The 2050s scenario lowers the annual water balance (rainfall less PET) by 117 mm a year, about as much as the drier decade of 1989--96 fell below the modern record (110 mm a year), so this projection sits inside the range the hindcast has tested, and carries its error. In the 2080s the median fall is 0.37 m, under a scenario that lowers the annual water balance by 210 mm a year, beyond anything in the record. The record cannot say whether they are too small: the one drier decade puts the model too high, but by no more than its ordinary error (Section 4.7). The fixed-floor model, the other candidate, puts them at 0.27 and 0.48 m. At mean high water the fixed floor projects a fall larger still, 0.34 m and 0.62 m. Its slower return carries a summer deficit forward. It is quoted beside every projection as the other candidate's answer, not as a second forecast. The main forest is not projected.
+Under the scenario of Section 3.7, in the 2050s the median sustained fall of the summer level is 0.18 m (0.03 to 0.34 m from the 10th to the 90th percentile). The 2050s scenario lowers the annual water balance (rainfall less PET) by 117 mm a year. That is about as much as the drier decade of 1989--96 fell below the modern record (110 mm a year), so this projection sits inside the range the hindcast has tested, and carries its error. In the 2080s the median fall is 0.37 m (0.13 to 0.60 m), under a scenario that lowers the annual water balance by 238 mm a year, beyond anything in the record.
+
+The record cannot say whether these falls are too small: the one drier decade puts the model too high, but by no more than its ordinary error (Section 4.7). The fixed-floor model, the other candidate, puts them at 0.23 and 0.47 m, and at mean high water at 0.28 and 0.58 m. Its slower return carries a summer deficit forward. It is quoted beside every projection as the other candidate's answer, not as a second forecast. The main forest is not projected.
+
+The PET method moves the projection as much as the choice of model does. Penman--Monteith, which also follows humidity and sunshine, gives falls of 0.17 m in the 2050s and 0.37 m in the 2080s: about the same as Thornthwaite with its heat index held. The two temperature formulas left to follow the warming give about half: Oudin, 0.12 and 0.24 m; Thornthwaite with its heat index recomputed, 0.10 and 0.22 m.
+
+Oudin's PET grows only in proportion to the temperature plus 5 °C, so it does not see the drier air and stronger sunshine that UKCP18 projects for summer. Recomputing Thornthwaite's heat index raises the formula's exponent and damps its own response.
 
 # []{#anchor-3}5. Discussion
 
@@ -291,7 +301,9 @@ Few-parameter response-function models forecast heads within the recorded climat
 
 The 1989--96 hindcast is a differential split-sample test in the sense of Klemeš (1986): the model is tested on a climate unlike the one it was fitted on. Across 216 catchments, models fitted in a wetter climate than the one they were tested in were biased towards too much water (Coron et al., 2012), the direction of the bias found here. Conceptual models whose stores return within a season have been found unable to follow multiyear declines, for the same reason Section 5.2 gives (Fowler et al., 2020), and a catchment's response can itself shift after a long dry spell (Peterson et al., 2021), which a model with fixed coefficients cannot follow.
 
-Thornthwaite's method was chosen because it needs temperature alone (Section 2). Over Britain a simple temperature-based formula matched the Met Office's gridded potential evaporation better than Penman--Monteith did, but the two project different changes (Kay and Davies, 2008), and a demand that rises with temperature can overstate drying under warming (Milly and Dunne, 2016). The projected falls of Section 4.8 may therefore be too large, more so for the 2080s. UKCP18 has been carried to groundwater levels nationally with an ensemble and a lumped model (Hannaford et al., 2023); the single seasonal scaling used here is simpler.
+Thornthwaite's method was chosen because it needs temperature alone (Section 2). Over Britain, Oudin's temperature-based formula matched the Met Office's gridded potential evaporation better than Penman--Monteith did. Under projected climate, though, the two changed differently, Oudin's rising more evenly through the year (Kay and Davies, 2008). Over Great Britain, Thornthwaite's formula gave among the smallest projected rises of twelve PET formulas, and Penman--Monteith's lay within their range (Prudhomme and Williamson, 2013). Across France, Oudin's and six other formulas projected similar rises, and Penman--Monteith sat near their mean (Lemaitre-Basset et al., 2022). Here too Oudin's summer rise is the smaller, and it halves the projected fall (Section 4.8). Thornthwaite does the same if its heat index is recomputed from the warmer climate. Held at today's value, the heat index gives about the Penman--Monteith fall from temperature alone.
+
+A manager with only a temperature record can therefore project a Penman--Monteith-like fall by holding the heat index fixed, and would understate the fall by recomputing it or by using Oudin's formula. That agreement is found here, on one ensemble with wind held at today's, and is not a general rule. None of the four methods includes the closing of leaf pores as CO₂ rises, and potential-evaporation formulas that leave it out overstate drying under warming (Milly and Dunne, 2016; Kim and Choi, 2026). The falls of Section 4.8 may therefore be too large, more so for the 2080s. UKCP18 has been carried to groundwater levels nationally with an ensemble and a lumped model (Hannaford et al., 2023); the seasonal scaling used here is simpler.
 
 Published gap-filling methods are mostly model-based, from transfer-function models with kriged residuals (Peterson and Western, 2018) to mixed models on weather and trend terms (Marchant et al., 2022). Simulated fills can bias local extremes (Brakkee et al., 2022), which is consistent with the nearest well's copy beating the model fill here (Section 4.5). Scoring the fills on the mean spring level matches what the vegetation responds to: in dune slacks the mean spring level of the preceding five years was the best predictor of the vegetation's moisture response among the metrics tested (van Willegen et al., 2025), and the wettest and driest slack communities were separated by about 0.4 m of mean annual minimum level (Curreli et al., 2013), a scale against which the projected falls can be read.
 
@@ -303,7 +315,7 @@ Two questions remain, each with the measurement or test that would settle it. Wh
 
 Of three head-only models fitted to a monthly water-level record, the standard exponential-response model written month by month, with a fitted floor, is the one to use for forecasting. Within the recorded climate it forecasts from two years of record, and a new well can borrow its neighbour's coefficients. A model without drainage drifts and cannot forecast. A fixed floor forecasts worse on every within-record test, and its closer median on a drier decade comes from errors that cancel.
 
-The model describes a static warren: today's vegetation, coastline and scrapes. Run back against a drier decade that no fit had seen, it puts the water table 0.14 m too high on open ground, within its ordinary error over the modern record. Part may be the warren, which has changed since. Where a hindcast departs from the old readings it points to what has changed. Its projections carry the same limit: they show how today's warren would respond to a drier climate, so they can be judged only alongside the changes the warren itself will go through. At Newborough, under a high-emissions climate, it puts the median fall of the summer level at 0.20 m in the 2050s, within the range the hindcast has tested, and 0.37 m in the 2080s, beyond it. A slower return, as the fixed floor assumes, would make the fall larger (Section 4.8). The main forest is withheld, because its drainage coefficient is not identified on the record.
+The model describes a static warren: today's vegetation, coastline and scrapes. Run back against a drier decade that no fit had seen, it puts the water table 0.14 m too high on open ground, within its ordinary error over the modern record. Part may be the warren, which has changed since. Where a hindcast departs from the old readings it points to what has changed. Its projections carry the same limit: they show how today's warren would respond to a drier climate, so they can be judged only alongside the changes the warren itself will go through. At Newborough, under a high-emissions climate, it puts the median fall of the summer level at 0.18 m in the 2050s, within the range the hindcast has tested, and 0.37 m in the 2080s, beyond it. For a manager with only a temperature record, Thornthwaite's method with its heat index held at today's value gives the fall a Penman--Monteith formula gives; recomputing the heat index, or using Oudin's formula, gives about half. A slower return, as the fixed floor assumes, would make the fall larger (Section 4.8). The main forest is withheld, because its drainage coefficient is not identified on the record.
 
 Each of these tests should be repeated at every site, with the fitting basis declared.
 
@@ -353,15 +365,19 @@ Hannaford, J., Mackay, J.D., Ascott, M., Bell, V.A., Chitson, T., Cole, S., Coun
 
 Kay, A.L. and Davies, H.N., 2008. Calculating potential evaporation from climate model data: a source of uncertainty for hydrological climate change impacts. *Journal of Hydrology* 358 (3--4), 221--239. https://doi.org/10.1016/j.jhydrol.2008.06.005.
 
+Kim, D. and Choi, M., 2026. A structural correction to atmospheric evaporative demand narrows the gap between offline aridity diagnostics and Earth system model projections. *npj Climate and Atmospheric Science* 9, 34. https://doi.org/10.1038/s41612-025-01306-3.
+
 Klemeš, V., 1986. Operational testing of hydrological simulation models. *Hydrological Sciences Journal* 31 (1), 13--24. https://doi.org/10.1080/02626668609491024.
 
 Knotters, M. and Bierkens, M.F.P., 2000. Physical basis of time series models for water table depths. *Water Resources Research* 36 (1), 181--188. https://doi.org/10.1029/1999WR900288.
 
 Knotters, M. and van Walsum, P.E.V., 1997. Estimating fluctuation quantities from time series of water-table depths using models with a stochastic component. *Journal of Hydrology* 197 (1--4), 25--46. https://doi.org/10.1016/S0022-1694(96)03278-7.
 
+Lemaitre-Basset, T., Oudin, L., Thirel, G. and Collet, L., 2022. Unraveling the contribution of potential evaporation formulation to uncertainty under climate change. *Hydrology and Earth System Sciences* 26 (8), 2147--2159. https://doi.org/10.5194/hess-26-2147-2022.
+
 Marchant, B.P., Cuba, D., Brauns, B. and Bloomfield, J.P., 2022. Temporal interpolation of groundwater level hydrographs for regional drought analysis using mixed models. *Hydrogeology Journal* 30 (6), 1801--1817. https://doi.org/10.1007/s10040-022-02528-y.
 
-Met Office, 2018. UKCP18 Regional Projections on a 12 km grid over the UK for 1980--2080. Centre for Environmental Data Analysis. Met Office Hadley Centre. Available at: https://catalogue.ceda.ac.uk/uuid/b4d24b3df3754b9d9028447eb3cbd878
+Met Office Hadley Centre, 2018. UKCP18 Probabilistic Projections by UK Countries for 1961--2100. Centre for Environmental Data Analysis, accessed 20 December 2026. https://catalogue.ceda.ac.uk/uuid/3d63c07922fd482b9d43394e02c9d3a8.
 
 Milly, P.C.D. and Dunne, K.A., 2016. Potential evapotranspiration and continental drying. *Nature Climate Change* 6 (10), 946--949. https://doi.org/10.1038/nclimate3046.
 
@@ -378,6 +394,8 @@ Peterson, T.J. and Western, A.W., 2014. Nonlinear time-series modeling of unconf
 Peterson, T.J. and Western, A.W., 2018. Statistical interpolation of groundwater hydrographs. *Water Resources Research* 54 (7), 4663--4680. https://doi.org/10.1029/2017WR021838.
 
 Peterson, T.J., Saft, M., Peel, M.C. and John, A., 2021. Watersheds may not recover from drought. *Science* 372 (6543), 745--749. https://doi.org/10.1126/science.abd5085.
+
+Prudhomme, C. and Williamson, J., 2013. Derivation of RCM-driven potential evapotranspiration for hydrological climate change impact analysis in Great Britain: a comparison of methods and associated uncertainty in future projections. *Hydrology and Earth System Sciences* 17 (4), 1365--1377. https://doi.org/10.5194/hess-17-1365-2013.
 
 Ranwell, D.S., 1959. Newborough Warren, Anglesey. I. The dune system and dune slack habitat. *Journal of Ecology* 47 (3), 571--601. https://doi.org/10.2307/2257291.
 

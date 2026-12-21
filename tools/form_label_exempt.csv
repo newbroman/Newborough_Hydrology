@@ -7,3 +7,4 @@ Paper1_plain,typically 8.0 months at the Lake Edge,"same: 'the time the water ab
 *,pastas_efold_full_median_C4_dp1,"Pastas recession e-folding time ('a recession fitted without the state-space model'), not an SSM form; A9b, changelog 2026-12-11b"
 Paper1,e-folding time of 17.3 months,"the typed mirror rendering of pastas_efold_full_median_C4_dp1: a Pastas recession, not an SSM form; changelog 2026-12-11b; 17.4 -> 17.3 after D-378, 2026-12-19"
 PaperU,e-folding time of 17.3 months,"the same sentence as Paper1 row above, moved to Paper U with the D-380 split (changelog 2026-12-19i): a Pastas recession, not an SSM form"
+*,PASTAS_IDENT_EFOLD_WINDOW_FRAC_dp1,a config threshold (the identification rule: response time no longer than this fraction of the record) and not a measured timescale; it applies to whichever form is fitted (2026-12-21)

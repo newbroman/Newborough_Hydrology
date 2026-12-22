@@ -1067,8 +1067,8 @@
    }
   },
   "50c_transfer.py": {
-   "recorded": "2026-12-22T22:00:31Z",
-   "sig": "bf3a4e0667d0d1bb",
+   "recorded": "2026-12-22T22:30:47Z",
+   "sig": "401b29a316391c6e",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",
     "utils/cluster_series.py": "30124698716afc6d",

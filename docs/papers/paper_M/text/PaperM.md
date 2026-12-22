@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_122.odt — do not edit. source-sha256=fe79fe5754d4115f pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_123.odt — do not edit. source-sha256=fbb2f14ffecdd937 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -11,7 +11,7 @@ Draft --- 2026
 
 **Study region:** Newborough Warren, Anglesey, Wales: a coastal dune aquifer with 66 reference dipwells read monthly and one climate station.
 
-**Study focus:** Head-only models fitted to monthly dipwell records forecast wetland water tables, and are usually chosen by fit. We compare three by how well they forecast unseen months: the traditional linear model (TLM), with no drainage; a model draining to a fixed floor; and Pastas's exponential-response model written month by month, which drains to a fitted floor.
+**Study focus:** Head-only models fitted to monthly dipwell records forecast wetland water tables, and are usually chosen by fit. We compare four by how well they forecast unseen months, each adding one assumption about drainage: a water budget, with none; the traditional linear model (TLM), which drains a constant amount; a model draining to a fixed floor; and Pastas's exponential-response model, which drains to a fitted floor.
 
 **New hydrological insights for the region:** Run freely across a January 2018 split, the TLM fails (median Nash--Sutcliffe efficiency −0.69 forward, −0.15 in reverse). The fitted-floor model forecasts best (0.77 and 0.79, against 0.60 and 0.69 with the floor fixed at 3.7 m) and scores 0.71 from two years of record. It best reproduces the seasons of 1951--53 (0.83 against 0.46). Over the drier decade of 1989--96 it puts the open-ground water table 0.14 m too high. No model forecasts under the main forest (fitted-floor median 0.12), nor at the 2 forest wells of 1989--96. On the open dune a neighbour's coefficients forecast nearly as well as a well's own (r² 0.82 against 0.83). We recommend the fitted-floor model. With Thornthwaite PET at a fixed heat index, it projects RCP8.5 summer falls of 0.18 m (2050s) and 0.37 m (2080s), as Penman--Monteith does; Oudin's formula gives half.
 
@@ -78,7 +78,7 @@ The coefficients a study reports belong to the record they were fitted on, and i
 
 The models are steps in one progression, each adding one assumption about drainage to the one before (Figure 3). A water budget has no drainage, and the traditional linear model (TLM) adds a constant drainage, the same every month (Section 3.1). The fixed-floor model makes drainage depend on the level, above a floor set in advance at 3.7 m below ground or at the sea's mean high water (Section 3.2); these are the two grey lines in the figures. The fitted-floor model fits that floor to the record (Section 3.3).
 
-## []{#anchor-1}3.1 No drainage, and a constant drainage: the TLM
+## []{#anchor-1}3.1 The water budget and the TLM
 
 The simplest model of how a water table responds to climate is a water budget. Each month's change in level is what the month's rain adds, less what its evaporative demand takes:
 
@@ -92,7 +92,7 @@ The traditional linear model (TLM) adds a constant monthly change, α₀:
 
 α₀ acts as a constant drainage: the same amount is removed every month, whatever the level. It assumes the store is unchanged on average, so that over the record it is fitted to, α₀ balances the mean surplus of rain over demand. The three numbers are fitted to each well's record by least squares. In a wetter or drier decade the constant no longer balances the surplus, and the difference is carried into every later month: nothing in the model depends on the level, so nothing pulls it back.
 
-## []{#anchor-2}3.2 Drainage that depends on the level: a fixed floor
+## []{#anchor-2}3.2 The fixed-floor model
 
 The physical step is to let drainage depend on the level. The further the water table stands above a base level, *d*, the faster it drains:
 
@@ -109,7 +109,7 @@ A free-draining dune aquifer loses water only outward, so the physical choice se
 
 These are the two grey lines in the split-sample and hindcast figures of Sections 4.2 and 4.4.
 
-## []{#anchor-3}3.3 A floor fitted to the record
+## []{#anchor-3}3.3 The fitted-floor model
 
 The fitted-floor model fits *d* with the other three: four numbers, by least squares. Nothing about where the water goes is assumed, so its floor is a fitted level, not a measured one. It lies inside the range the water table moves through, near its mean: a median 1.5 m below ground (Section 4.7). Below it the drainage term runs backwards and returns water, which a free-draining dune aquifer does only if water rises from beneath.
 

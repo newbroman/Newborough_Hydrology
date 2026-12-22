@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_23.odt — do not edit. source-sha256=39db63a8b50a47a2 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_23.odt — do not edit. source-sha256=ca51aad095dc4444 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table: a plain-language guide to the methods paper
@@ -65,7 +65,7 @@ Three tests take the models outside the months they were fitted on: the modern r
 
 ## []{#anchor}4.1 In-sample: what the drainage term adds
 
-At each well the three models were fitted on the common window and run freely over the same months. The traditional linear model scores 0.38 at the median well, and at 6 wells it does worse than simply guessing the average. With a leak that grows with the water level the median rises: to 0.83 with the fitted floor, and to 0.76 and 0.70 with a floor fixed at 3.7 metres or at the sea. A model whose leak does not respond to the water level cannot forecast.
+At each well the three models were fitted on the common window and run freely over the same months. The traditional linear model scores 0.37 at the median well, and at 7 wells it does worse than simply guessing the average. With a leak that grows with the water level the median rises: to 0.83 with the fitted floor, and to 0.75 and 0.69 with a floor fixed at 3.7 metres or at the sea. A model whose leak does not respond to the water level cannot forecast.
 
 ## []{#anchor}4.2 Across the 2018 split
 
@@ -125,12 +125,12 @@ Can a new well borrow a neighbour's numbers? Each well's fitted-floor numbers, f
 
 The fixed-floor model wins on two things. Its drainage coefficient settles on a shorter record, 30 months against 60. And it can be worked out under the main forest, where the fitted-floor model's cannot. Both come from fixing the floor, which nothing measured fixes.
 
-It did not deliver the physics it was built for. At one main-forest well, CEH14, the 3.7-metre floor still gave drainage running the wrong way, and its forecast fell apart (a skill of −3.53, against 0.28 for the fitted-floor model). And its closer average on the dry decade does not survive separating the open ground from the forest.
+It did not deliver the physics it was built for. At one main-forest well, CEH14, the 3.7-metre floor still gave drainage running the wrong way, and its forecast fell apart (a skill of −7.84, against 0.05 for the fitted-floor model). And its closer average on the dry decade does not survive separating the open ground from the forest.
 
 **Table 1.** The three models on the main tests. Each figure is the median over the wells. Skill: 1 is perfect, 0 is no better than the well's average level, and below 0 is worse. The level error is the model's level less the reading, so + is too wet. ---: not tested.
 
   ---------------------------------------------------- ------- ------- -------
-  Skill, run freely over the months it was fitted to   0.83    0.76    0.38
+  Skill, run freely over the months it was fitted to   0.83    0.75    0.37
   Skill, fitted before 2018 and run after              0.77    0.60    −0.69
   Skill, fitted from 2018 and run back                 0.79    0.69    −0.15
   Skill, fitted on only 24 months before 2018          0.71    −0.11   −6.1
@@ -174,9 +174,9 @@ Models like Pastas's are the right kind for forecasting within the recorded clim
   Fixed floor, 3.7 m: rain                               4.26    2.21    2.10 to 3.45      3.91
   Fixed floor, 3.7 m: evaporation                        1.51    1.15    2.08 to 3.88      1.57
   Fixed floor, 3.7 m: drainage coefficient (a month)     0.070   0.045   −0.024 to 0.039   0.065
-  Traditional linear model: rain                         4.44    2.27    1.83 to 3.76      3.99
-  Traditional linear model: evaporation                  1.05    1.03    1.96 to 4.18      1.23
-  Traditional linear model: constant leak (mm a month)   250     122     −107 to 146       233
+  Traditional linear model: rain                         4.44    2.27    1.83 to 3.78      3.96
+  Traditional linear model: evaporation                  1.07    1.03    1.96 to 4.18      1.23
+  Traditional linear model: constant leak (mm a month)   250     122     −107 to 146       232
   ------------------------------------------------------ ------- ------- ----------------- -------
 
 ## []{#anchor-2}5.4 Open questions

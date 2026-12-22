@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/source/odt/report12.odt — do not edit. source-sha256=ea412fe967e752cc pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/source/odt/report12.odt — do not edit. source-sha256=1fbc3a09ffa4a11f pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Conclusions
@@ -13,7 +13,7 @@ This study provides the first network-wide, multi-method quantitative characteri
 
 4.  **Summer minimum depth is the binding ecological constraint.** Winter flooding depends on both the winter's rain and the preceding summer's depth in every group, and the rain weighs more everywhere except C3f. The summer level is therefore a restoration lever everywhere. The SD15b wet-slack and SD16 dry-slack community means are only 37 cm apart on the four-year mean annual minimum (Curreli et al., 2013). Any management intervention must be evaluated on its summer effect.
 
-5.  **State-space modelling substantially improves long-range forecast skill.** One step ahead the SSM and the traditional linear model fit equally well. Run freely, the SSM's median iterative NSE exceeds the TLM's by +0.43, and it is positive at 63 of 64 wells against 58. Explicit head-dependent drainage is essential for long-range prediction in this aquifer.
+5.  **State-space modelling substantially improves long-range forecast skill.** One step ahead the SSM and the traditional linear model fit equally well. Run freely, the SSM's median iterative NSE exceeds the TLM's by +0.43, and it is positive at 63 of 64 wells against 57. Explicit head-dependent drainage is essential for long-range prediction in this aquifer.
 
 6.  **The water balance closes without an unmeasured input, and storage is broadly uniform once interception is corrected.** The cluster balance closes to within 0.6% of losses under the fitted-floor model and 1.44% under the fixed-floor model. The per-well residual field closes within ±0.01 m/month at 61 of 65 wells; one well, NW3 (+0.0214 m/month, C2), exceeds +0.02 m/month, and no C4 well is positive. The field carries a small negative offset (median −0.0049 m/month; 49 of 65 wells negative). Its size has no spatial gradient, but its sign falls eastward (Spearman ρ = −0.37, p = 0.002). Two diagnostic tests for a ridge-derived lateral input returned null results. Once canopy interception is corrected, C4's WTF-derived Sₐ (0.261) falls within the open-dune range (0.207--0.369) and the interpolated Sₐ surface shows no discontinuity at the cluster margins; C3f's (0.326) lies inside the range but is set by the plausibility clip and is only weakly corroborative. The plantation's distinctive coefficient signature therefore derives largely from canopy boundary conditions at the surface rather than from differences in subsurface storage.
 

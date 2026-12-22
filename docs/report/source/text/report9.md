@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/source/odt/report9.odt — do not edit. source-sha256=217abad78a89bf03 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/source/odt/report9.odt — do not edit. source-sha256=884583a31adfe051 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Results
@@ -522,7 +522,7 @@ The count measures how much of each hydrograph the clusters share (the rainfall 
 
 -   **One step ahead**, with each month corrected by the previous month\'s observed level, the two are almost identical: median R² 0.92 for the traditional linear model (TLM) and 0.93 for the state-space model (SSM).
 -   **Run freely for 98 months**, with no correction, the TLM drifts away where head-dependent drainage is strong; the SSM holds, because its drainage term pulls the level back. At CEH6 (C1 Lake Edge) the TLM\'s NSE is −1.22 and the SSM\'s +0.89 (Figure 17).
--   **Across the 64 benchmark wells** the median NSE is 0.83 for the SSM and 0.38 for the TLM, a median gain of +0.43. The SSM\'s NSE is positive at 63 of 64 wells, the TLM\'s at 58. The SSM scores below the TLM at no well.
+-   **Across the 64 benchmark wells** the median NSE is 0.83 for the SSM and 0.37 for the TLM, a median gain of +0.43. The SSM\'s NSE is positive at 63 of 64 wells, the TLM\'s at 57. The SSM scores below the TLM at no well.
 
 **The gain is largest in the open dune and smallest in the forest** (Table 17; Figures 18a, 18b).
 
@@ -540,13 +540,13 @@ The count measures how much of each hydrograph the clusters share (the rainfall 
 
   ------------------------------- --------- --------- ---------------
   Metric                          TLM       SSM       Improvement Δ
-  Median one-step R²              0.921     0.928     0.0050
-  Median iterative R²             0.630     0.834     0.2023
-  Median iterative NSE            0.385     0.829     0.4328
-  Wells with iterative NSE \> 0   58 / 64   63 / 64   ---
+  Median one-step R²              0.921     0.927     0.0050
+  Median iterative R²             0.627     0.835     0.2023
+  Median iterative NSE            0.373     0.826     0.4321
+  Wells with iterative NSE \> 0   57 / 64   63 / 64   ---
   Max NSE improvement (CEH6)      −1.218    0.892     2.1097
   CEH6 iterative NSE              −1.218    0.892     2.1097
-  CEH14 iterative NSE             0.003     0.281     0.2785
+  CEH14 iterative NSE             0.003     0.048     0.0446
   ------------------------------- --------- --------- ---------------
 
 **Table : **Model benchmarking summary comparing the Traditional Linear Model (TLM) and State-Space Model (SSM) across the 64 benchmark wells. Performance evaluated over the comparison window (January 2018 to February 2026) at each well. One-step R² uses observed h(t−1) at each step; iterative NSE uses simulated h(t−1) over the full 98-month evaluation window without observational correction. For the median rows, Δ is the median of the per-well improvements (not the difference of the column medians). D7 is the well recording the largest single NSE improvement; CEH6 is the illustrative C1 Lake Edge well shown in Figure 17; one well, CEH13, returns a negative SSM NSE, and the SSM scores below the TLM at no well. (Source: 08_lcsc_04_table3_benchmark_summary.csv).
@@ -557,10 +557,10 @@ The count measures how much of each hydrograph the clusters share (the rainfall 
 
   -------------------------- ---- ------- ------ ------- ---------
   C1 Lake Edge               7    −0.13   0.88   +1.02   3 / 7
-  C2 Dune                    25   0.37    0.85   +0.48   24 / 25
+  C2 Dune                    25   0.37    0.84   +0.46   23 / 25
   C3o Western Dune, open     16   0.46    0.82   +0.35   16 / 16
-  C4 Main Forest             9    0.44    0.64   +0.27   8 / 9
-  C3f Western Dune, forest   7    0.53    0.81   +0.29   7 / 7
+  C4 Main Forest             9    0.35    0.58   +0.22   8 / 9
+  C3f Western Dune, forest   7    0.53    0.83   +0.29   7 / 7
   -------------------------- ---- ------- ------ ------- ---------
 
 **Table : **Iterative NSE by cluster, traditional linear model (TLM) against the state-space model (SSM, fitted-floor model), over the comparison window (January 2018 to February 2026) at each benchmark well. NSE values are medians over the cluster's wells; ΔNSE is the median of the per-well gains, not the difference of the two medians; n is the number of benchmark wells. The SSM's NSE is positive at every well, so the last column gives the TLM's count against the cluster total. (Source: 08_cluster_nse_medians.csv).
@@ -1687,7 +1687,7 @@ Read the other way, the switching levels test the kriged water table cell by cel
 
 **Table : **Drainage decay half-life t½ = ln(2)/β₃ by group, per-well values on each well\'s full record (Section 3.4.5): the shortest, median and longest. CEH13 and CEH14 are left out (β₃ not reliably identified). (Source: 18_wtf_08_cluster_half_life_summary.csv).
 
-**The SSM\'s advantage over the TLM is largest where drainage is fastest.** The iterative NSE gain of the SSM over the traditional linear model (ΔNSE; Section 4.4; Figure 18) tracks β₃ strongly (r = 0.75, p \< 0.001) and not β₂ (r = 0.19, p = 0.129). The TLM fails most at C1 Lake Edge, where β₃ is highest (median ΔNSE +1.02, median TLM NSE −0.13), and least at C4 Main Forest (+0.27, TLM NSE +0.44) and C3f (+0.29) (Section 5.2.4).
+**The SSM\'s advantage over the TLM is largest where drainage is fastest.** The iterative NSE gain of the SSM over the traditional linear model (ΔNSE; Section 4.4; Figure 18) tracks β₃ strongly (r = 0.77, p \< 0.001) and not β₂ (r = 0.14, p = 0.269). The TLM fails most at C1 Lake Edge, where β₃ is highest (median ΔNSE +1.02, median TLM NSE −0.13), and least at C4 Main Forest (+0.22, TLM NSE +0.35) and C3f (+0.29) (Section 5.2.4).
 
 ![**Figure :** the fitted-floor drainage decay half-life (t½ = ln(2)/β₃, months) across the 66-well reference network (CEH 13 and 14 excluded), Newborough Warren 2010--2026. The half-life is the time for excess groundwater storage above the drainage datum (each well\'s implied drainage base; Section 3.4.1) to drain to half its initial value through natural discharge alone, derived from the per-well SSM drainage coefficient β₃ fitted on each well\'s full record (Section 3.4.5). Low values (blue) indicate rapid aquifer turnover; high values (red) indicate persistent storage following recharge. The eastern open dune contrasts sharply with the forest interior: Under the fitted-floor model, C1 Lake Edge (t½ = 1--3 months) drains within a season; C4 Main Forest's per-well half-lives are the longest on the map (t½ = 19--51 months, mean 27 months), with a hotspot on the elevated plateau where β₃ is lowest; and C4 drains the slowest of the groups (its centroid β₃ lies below every other group's, one-sided p ≤ 0.002, Script 30; its Pastas recession e-folding time, a median 17 months, is longer than at every open-dune well, Script 48), but how slowly is not measured: the cluster fit's β₃ cannot be told from zero. The wide within-C4 range reflects the progressive thinning of the sandy aquifer over the underlying bedrock ridge. Under the fitted-floor model, C3f (t½ = 6--11 months) resembles C3o (t½ = 5--12 months) despite carrying pine canopy, consistent with an elevation and substrate control (Section 4.9.4). Two wells are excluded: CEH14 (implied drainage base above ground) and CEH13 (β₃ not significantly different from zero on the full record), both ridge-flank settings where the displacement formulation does not apply; shown as red crosses. Piecewise-linear (Delaunay) interpolation over 2 m LiDAR DEM hillshade, site boundary clipped. Well markers coloured by cluster; hatched markers indicate forest interception correction applied to Sₐ. LiDAR data: NRW and OS; see Section 11 for full attribution. (Source: 18_wtf_05_halflife_map.png)](Pictures/100000010000075A0000061C2DF62AF3.png "fig:"){width="5.672in" height="4.7138in"}
 

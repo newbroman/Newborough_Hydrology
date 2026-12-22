@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_124.odt — do not edit. source-sha256=2083e598f0738c5c pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_125.odt — do not edit. source-sha256=e6797505c25bc046 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -68,7 +68,7 @@ The coefficients a study reports belong to the record they were fitted on, and i
 
 # []{#anchor}3. The models and how they are tested
 
-The models are steps in one progression, each adding one assumption about drainage to the one before. A water budget has no drainage, and the traditional linear model (TLM) adds a constant drainage, the same every month (Section 3.1). The fixed-floor model makes drainage depend on the level, above a floor set in advance at 3.7 m below ground or at the sea's mean high water (Section 3.2); these are the two grey lines in the figures. The fitted-floor model fits that floor to the record (Section 3.3).
+The models are steps in one progression, each adding one assumption about drainage to the one before. A water budget has no drainage, and the traditional linear model (TLM) adds a constant drainage, the same every month (Section 3.1). The fixed-floor model makes drainage depend on the level, above a floor set in advance below ground or at the sea's mean high water (Section 3.2); these are the two grey lines in the figures. The fitted-floor model fits that floor to the record (Section 3.3).
 
 ## []{#anchor-1}3.1 The water budget and the TLM
 
@@ -94,7 +94,7 @@ The physical step is to let drainage depend on the level. The further the water 
 
 An example shows what β₃ means. In months when rain and evaporation balance, only drainage acts. A water table 1 m above its base then loses the share β₃ of that metre in the first month, the same share of what is left in the second, and so on. The time it takes to fall to about a third of its starting height (0.37 m) is the response time, *a*; in the fitted-floor model it is 6.4 months at the median well on the full record. A large β₃ means a short response time: the water table forgets a wet or dry spell quickly.
 
-A free-draining dune aquifer loses water only outward, so the physical choice sets *d* in advance, below the lowest water table, where drainage only ever runs outward and β₃ cannot be pushed negative by a base that moves with the record. The fixed-floor model does this. It fits β₁, β₂ and β₃ to each well by least squares, three numbers as the TLM fits. Two floors are tested:
+A free-draining dune aquifer loses water, so the physical choice sets *d* in advance, below the lowest water table, where drainage only ever runs outward and β₃ cannot be pushed negative by a base that moves with the record. The fixed-floor model does this. It fits β₁, β₂ and β₃ to each well by least squares, three numbers as the TLM fits. Two floors are tested:
 
 -   At 3.7 m below ground at every well. No survey measures the aquifer's base there, but the depth is not arbitrary: it is chosen to lie below the range the water table moves through, where the drainage the model computes hardly changes with the depth chosen. It is not the depth that fits best; refitted at every depth from 0.5 to 8.0 m, the best-fitting floor matches the fitted-floor model's own zero-drainage level.
 -   At each well's depth to the sea at mean high water (1.88 m above Ordnance Datum). The sea is the one physical outlet that can be named. A well's depth to it is its ground level, from the 2010 differential-GPS survey at 59 of the 66 wells and the LiDAR terrain model at the other 7, less 1.88 m, and it ranges from 1.7 to 12.5 m below ground.
@@ -162,26 +162,28 @@ At each reference well the three models were fitted on the comparison window. Ea
   All wells        64   −7.95    0.385   0.758   0.700   0.829   58 / 62 / 62 / 63 / 9
   ---------------- ---- -------- ------- ------- ------- ------- -----------------------
 
-Run freely, the TLM drifts; Figure 6 shows the drift at two wells, run across the split of Section 4.2. Across the 64 wells its median NSE is 0.38, and it is negative at 6 wells, where a constant at the observed mean would do better. Without its constant, the water budget is far worse: median NSE −7.95, above zero at 9 of the 64 wells. Only under the main forest, where the TLM's fitted constant is small, do the two come close (0.42 against 0.44). The constant is doing the work a drainage term should: it removes, on average, the surplus that the budget would otherwise keep. Letting drainage depend on the level raises the median to 0.76 with the floor fixed at 3.7 m and 0.70 at mean high water; fitting the floor raises it to 0.83. The large step is the drainage term, which pulls the level back towards its mean. Between the floors the difference is small, and in-sample part of it is the fitted floor's extra coefficient: the TLM and the fixed-floor model each fit three numbers, the fitted-floor model four. Which floor forecasts better is decided on the months a model has not seen (Sections 4.2 to 4.4). The coefficients each model fits, by well set, are given in Table 3.
+Run freely, the TLM drifts (Figure 4); Figure 6 shows the drift at two wells, run across the split of Section 4.2. Across the 64 wells its median NSE is 0.38, and it is negative at 6 wells, where a constant at the observed mean would do better. Without its constant, the water budget is far worse: median NSE −7.95, above zero at 9 of the 64 wells. Only under the main forest, where the TLM's fitted constant is small, do the two come close (0.42 against 0.44). The constant is doing the work a drainage term should: it removes, on average, the surplus that the budget would otherwise keep. Letting drainage depend on the level raises the median to 0.76 with the floor fixed at 3.7 m and 0.70 at mean high water; fitting the floor raises it to 0.83. The large step is the drainage term, which pulls the level back towards its mean. Between the floors the difference is small, and in-sample part of it is the fitted floor's extra coefficient: the TLM and the fixed-floor model each fit three numbers, the fitted-floor model four. Which floor forecasts better is decided on the months a model has not seen (Sections 4.2 to 4.4). The coefficients each model fits, by well set, are given in Table 3, with L_B, the length of record the fitted-floor model needs before its β₃ is stable (Section 4.3).
 
 ![](Pictures/NRG_v1_71_48_07_split_free_run.png){width="468.00pt" height="389.29pt"}
 
 Figure 6. The split-sample forecast at two wells. The TLM, the fixed-floor model (floor at 3.7 m) and the fitted-floor model, each fitted before January 2018 and run freely from 2018, at D8 (open dune) and CEH20 (main forest), the wells nearest their set's NSE medians. Without a drainage term the TLM drifts (Section 4.1).
 
-**Table 3.** The three models' coefficients at Newborough, by well set (Section 2), each fitted per well on the comparison window. Each value is the median over the set's wells, except under the main forest, where it is the range over the wells and the fitted floor's β₃ and L_B are not quoted (Section 5.2). β₁ and β₂ are dimensionless; β₃ is per month; α₀ is the TLM's constant monthly change in level, in mm. The fixed floor is at 3.7 m. Without a drainage term the TLM's constant must offset the mean of its rainfall and evaporation terms, so its α₀ is large and negative, and its β₁ and β₂ take different values from the drainage models'. L_B, record for a stable β₃: median, over the wells that reach it within the lengths tested, of the shortest record on which the median departure from the full-record β₃ is within 20 % (Section 4.3).
+**Table 3.** The three models' coefficients at Newborough, by well set (Section 2), each fitted per well on the comparison window. Each value is the median over the set's wells, except under the main forest, where it is the range over the wells and the fitted floor's β₃, recession time and L_B are not quoted (Section 5.2), nor the fixed floor's recession time, which has no value where β₃ is negative. β₁ and β₂ are dimensionless; β₃ is per month; α₀ is the TLM's constant monthly change in level, in mm. The fixed floor is at 3.7 m. Without a drainage term the TLM's constant must offset the mean of its rainfall and evaporation terms, so its α₀ is large and negative, and its β₁ and β₂ take different values from the drainage models'. Recession time: the months a water table takes to lose about two-thirds of its height above the floor when rain and evaporation balance, −1/ln(1 − β₃), the median over the set's wells. L_B, record for a stable β₃: median, over the wells that reach it within the lengths tested, of the shortest record on which the median departure from the full-record β₃ is within 20 % (Section 4.3).
 
-  ---------------------------- ------- ------- ----------------- -------
-  Fitted floor: β₁             3.594   2.031   1.661 to 3.581    3.304
-  Fitted floor: β₂             2.358   1.382   2.099 to 4.210    2.302
-  Fitted floor: β₃             0.155   0.100   ---               0.136
-  Fitted floor: L_B (months)   60      60      ---               60
-  Fixed floor: β₁              4.262   2.209   2.103 to 3.448    3.907
-  Fixed floor: β₂              1.509   1.155   2.076 to 3.882    1.567
-  Fixed floor: β₃              0.070   0.045   −0.024 to 0.039   0.065
-  TLM: β₁                      4.437   2.265   1.834 to 3.761    3.986
-  TLM: β₂                      1.052   1.034   1.961 to 4.183    1.226
-  TLM: α₀ (mm)                 −250    −122    −146 to 107       −233
-  ---------------------------- ------- ------- ----------------- -------
+  --------------------------------------- ------- ------- ----------------- -------
+  Fitted floor: β₁                        3.594   2.031   1.661 to 3.581    3.304
+  Fitted floor: β₂                        2.358   1.382   2.099 to 4.210    2.302
+  Fitted floor: β₃                        0.155   0.100   ---               0.136
+  Fitted floor: recession time (months)   5.9     9.5     ---               6.9
+  Fitted floor: L_B (months)              60      60      ---               60
+  Fixed floor: β₁                         4.262   2.209   2.103 to 3.448    3.907
+  Fixed floor: β₂                         1.509   1.155   2.076 to 3.882    1.567
+  Fixed floor: β₃                         0.070   0.045   −0.024 to 0.039   0.065
+  Fixed floor: recession time (months)    13.7    21.9    ---               14.6
+  TLM: β₁                                 4.437   2.265   1.834 to 3.761    3.986
+  TLM: β₂                                 1.052   1.034   1.961 to 4.183    1.226
+  TLM: α₀ (mm)                            −250    −122    −146 to 107       −233
+  --------------------------------------- ------- ------- ----------------- -------
 
 ## []{#anchor-6}4.2 Across the 2018 split
 
@@ -197,7 +199,7 @@ On the open dune the fitted-floor model scores 0.79 and 0.81, and in the coastal
 
 The fitted-floor model needs less record for a forecast than might be expected. Fitted on only 24 months before 2018, its median forward NSE is already 0.71, against 0.77 from all of it. On the same 24 months the fixed-floor model falls to −0.11 with its floor at 3.7 m and to −1.00 at mean high water, and the TLM to −6.1. With its floor at 3.7 m the fixed-floor model first reaches a median of 0.5 on 80 months, and 0.60 on the whole record before 2018; at mean high water it stays at or below 0.45 at every length tested. The TLM is negative at every record length tested, and at its full length it is the −0.69 of Section 4.2.
 
-The drainage coefficient settles more slowly than the forecast. For a stable β₃ (Section 3.5), the fitted-floor model needs 60 months at the median well (64 wells), and β₃ is identified on only 50 % of 24-month placements. The fixed-floor model needs 30: a set floor does not trade against an intercept, so β₃ is pinned on less record. Under the main forest the fitted-floor model's β₃ settles at only 7 wells, and only after 144 months.
+The drainage coefficient settles more slowly than the forecast. For a stable β₃ (Section 3.5), the fitted-floor model needs 60 months at the median well (64 wells; L_B in Table 3), and β₃ is identified on only 50 % of 24-month placements. The fixed-floor model needs 30: a set floor does not trade against an intercept, so β₃ is pinned on less record. Under the main forest the fitted-floor model's β₃ settles at only 7 wells, and only after 144 months.
 
 A short record therefore gives the fitted-floor model a forecast before it gives a settled coefficient. The fixed-floor model gives the reverse.
 

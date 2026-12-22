@@ -612,6 +612,14 @@ wellset_nse_fwd_B_min_all,,,-1.906572500875054,,min over the set's wells of the 
 wellset_nse_fwd_B_max_all,,,0.8868987038655306,,max over the set's wells of the split-sample NSE; set all; D-362
 wellset_nse_rev_B_min_all,,,-0.4429077886056736,,min over the set's wells of the split-sample NSE; set all; D-362
 wellset_nse_rev_B_max_all,,,0.9104071330333232,,max over the set's wells of the split-sample NSE; set all; D-362
+wellset_recession_B_months_all,,,6.853771230036938,months,"median over the set's wells of the fitted-floor model (Model B) recession time -1/ln(1 - beta_3), comparison window; set all, n = 66 of 66 (beta_3 <= 0 or missing excluded)"
+wellset_recession_B_months_min_all,,,1.8679697781905653,months,"min over the set's wells of the fitted-floor model (Model B) recession time -1/ln(1 - beta_3), comparison window; set all, n = 66 of 66 (beta_3 <= 0 or missing excluded)"
+wellset_recession_B_months_max_all,,,100.08632116293626,months,"max over the set's wells of the fitted-floor model (Model B) recession time -1/ln(1 - beta_3), comparison window; set all, n = 66 of 66 (beta_3 <= 0 or missing excluded)"
+wellset_n_recession_B_all,,,66.0,count,"wells with a defined fitted-floor model (Model B) recession time (0 < beta_3 < 1, comparison window); set all, of 66"
+wellset_recession_A_months_all,,,14.635433701775582,months,"median over the set's wells of the fixed-floor model (Model A, floor at DRAINAGE_DATUM) recession time -1/ln(1 - beta_3), comparison window; set all, n = 65 of 66 (beta_3 <= 0 or missing excluded)"
+wellset_recession_A_months_min_all,,,6.794795695458337,months,"min over the set's wells of the fixed-floor model (Model A, floor at DRAINAGE_DATUM) recession time -1/ln(1 - beta_3), comparison window; set all, n = 65 of 66 (beta_3 <= 0 or missing excluded)"
+wellset_recession_A_months_max_all,,,746.0128367091277,months,"max over the set's wells of the fixed-floor model (Model A, floor at DRAINAGE_DATUM) recession time -1/ln(1 - beta_3), comparison window; set all, n = 65 of 66 (beta_3 <= 0 or missing excluded)"
+wellset_n_recession_A_all,,,65.0,count,"wells with a defined fixed-floor model (Model A, floor at DRAINAGE_DATUM) recession time (0 < beta_3 < 1, comparison window); set all, of 66"
 wellset_n_open_dune,,,50.0,count,"wells; set open_dune (utils/well_sets.py), n = 50; D-362"
 wellset_nse_fwd_B_open_dune,,,0.7853414409063431,,"split-sample NSE, fitted before 2018; set open_dune (utils/well_sets.py), n = 50; D-362"
 wellset_nse_rev_B_open_dune,,,0.8065113084293412,,"split-sample NSE, fitted from 2018; set open_dune (utils/well_sets.py), n = 50; D-362"
@@ -663,6 +671,14 @@ wellset_nse_fwd_B_min_open_dune,,,0.6020955297350572,,min over the set's wells o
 wellset_nse_fwd_B_max_open_dune,,,0.8868987038655306,,max over the set's wells of the split-sample NSE; set open_dune; D-362
 wellset_nse_rev_B_min_open_dune,,,0.5323747027533015,,min over the set's wells of the split-sample NSE; set open_dune; D-362
 wellset_nse_rev_B_max_open_dune,,,0.9104071330333232,,max over the set's wells of the split-sample NSE; set open_dune; D-362
+wellset_recession_B_months_open_dune,,,5.924150562142142,months,"median over the set's wells of the fitted-floor model (Model B) recession time -1/ln(1 - beta_3), comparison window; set open_dune, n = 50 of 50 (beta_3 <= 0 or missing excluded)"
+wellset_recession_B_months_min_open_dune,,,1.8679697781905653,months,"min over the set's wells of the fitted-floor model (Model B) recession time -1/ln(1 - beta_3), comparison window; set open_dune, n = 50 of 50 (beta_3 <= 0 or missing excluded)"
+wellset_recession_B_months_max_open_dune,,,17.05552909554,months,"max over the set's wells of the fitted-floor model (Model B) recession time -1/ln(1 - beta_3), comparison window; set open_dune, n = 50 of 50 (beta_3 <= 0 or missing excluded)"
+wellset_n_recession_B_open_dune,,,50.0,count,"wells with a defined fitted-floor model (Model B) recession time (0 < beta_3 < 1, comparison window); set open_dune, of 50"
+wellset_recession_A_months_open_dune,,,13.74206901215223,months,"median over the set's wells of the fixed-floor model (Model A, floor at DRAINAGE_DATUM) recession time -1/ln(1 - beta_3), comparison window; set open_dune, n = 50 of 50 (beta_3 <= 0 or missing excluded)"
+wellset_recession_A_months_min_open_dune,,,6.794795695458337,months,"min over the set's wells of the fixed-floor model (Model A, floor at DRAINAGE_DATUM) recession time -1/ln(1 - beta_3), comparison window; set open_dune, n = 50 of 50 (beta_3 <= 0 or missing excluded)"
+wellset_recession_A_months_max_open_dune,,,28.68216608775728,months,"max over the set's wells of the fixed-floor model (Model A, floor at DRAINAGE_DATUM) recession time -1/ln(1 - beta_3), comparison window; set open_dune, n = 50 of 50 (beta_3 <= 0 or missing excluded)"
+wellset_n_recession_A_open_dune,,,50.0,count,"wells with a defined fixed-floor model (Model A, floor at DRAINAGE_DATUM) recession time (0 < beta_3 < 1, comparison window); set open_dune, of 50"
 wellset_n_forest,,,16.0,count,"wells; set forest (utils/well_sets.py), n = 16; D-362"
 wellset_nse_fwd_B_forest,,,0.5127434276546479,,"split-sample NSE, fitted before 2018; set forest (utils/well_sets.py), n = 16; D-362"
 wellset_nse_rev_B_forest,,,0.4154127375716404,,"split-sample NSE, fitted from 2018; set forest (utils/well_sets.py), n = 16; D-362"
@@ -714,6 +730,14 @@ wellset_nse_fwd_B_min_forest,,,-1.906572500875054,,min over the set's wells of t
 wellset_nse_fwd_B_max_forest,,,0.8315274685815139,,max over the set's wells of the split-sample NSE; set forest; D-362
 wellset_nse_rev_B_min_forest,,,-0.4429077886056736,,min over the set's wells of the split-sample NSE; set forest; D-362
 wellset_nse_rev_B_max_forest,,,0.8597493185760219,,max over the set's wells of the split-sample NSE; set forest; D-362
+wellset_recession_B_months_forest,,,27.673041178194772,months,"median over the set's wells of the fitted-floor model (Model B) recession time -1/ln(1 - beta_3), comparison window; set forest, n = 16 of 16 (beta_3 <= 0 or missing excluded)"
+wellset_recession_B_months_min_forest,,,7.357358493398005,months,"min over the set's wells of the fitted-floor model (Model B) recession time -1/ln(1 - beta_3), comparison window; set forest, n = 16 of 16 (beta_3 <= 0 or missing excluded)"
+wellset_recession_B_months_max_forest,,,100.08632116293626,months,"max over the set's wells of the fitted-floor model (Model B) recession time -1/ln(1 - beta_3), comparison window; set forest, n = 16 of 16 (beta_3 <= 0 or missing excluded)"
+wellset_n_recession_B_forest,,,16.0,count,"wells with a defined fitted-floor model (Model B) recession time (0 < beta_3 < 1, comparison window); set forest, of 16"
+wellset_recession_A_months_forest,,,25.163077094076808,months,"median over the set's wells of the fixed-floor model (Model A, floor at DRAINAGE_DATUM) recession time -1/ln(1 - beta_3), comparison window; set forest, n = 15 of 16 (beta_3 <= 0 or missing excluded)"
+wellset_recession_A_months_min_forest,,,12.571101844551782,months,"min over the set's wells of the fixed-floor model (Model A, floor at DRAINAGE_DATUM) recession time -1/ln(1 - beta_3), comparison window; set forest, n = 15 of 16 (beta_3 <= 0 or missing excluded)"
+wellset_recession_A_months_max_forest,,,746.0128367091277,months,"max over the set's wells of the fixed-floor model (Model A, floor at DRAINAGE_DATUM) recession time -1/ln(1 - beta_3), comparison window; set forest, n = 15 of 16 (beta_3 <= 0 or missing excluded)"
+wellset_n_recession_A_forest,,,15.0,count,"wells with a defined fixed-floor model (Model A, floor at DRAINAGE_DATUM) recession time (0 < beta_3 < 1, comparison window); set forest, of 16"
 wellset_n_main_forest,,,9.0,count,"wells; set main_forest (utils/well_sets.py), n = 9; D-362"
 wellset_nse_fwd_B_main_forest,,,0.11724039404805053,,"split-sample NSE, fitted before 2018; set main_forest (utils/well_sets.py), n = 9; D-362"
 wellset_nse_rev_B_main_forest,,,0.20239343559725276,,"split-sample NSE, fitted from 2018; set main_forest (utils/well_sets.py), n = 9; D-362"
@@ -765,6 +789,14 @@ wellset_nse_fwd_B_min_main_forest,,,-1.906572500875054,,min over the set's wells
 wellset_nse_fwd_B_max_main_forest,,,0.5185125090428406,,max over the set's wells of the split-sample NSE; set main_forest; D-362
 wellset_nse_rev_B_min_main_forest,,,-0.4429077886056736,,min over the set's wells of the split-sample NSE; set main_forest; D-362
 wellset_nse_rev_B_max_main_forest,,,0.4660669544492423,,max over the set's wells of the split-sample NSE; set main_forest; D-362
+wellset_recession_B_months_main_forest,,,42.452028807686986,months,"median over the set's wells of the fitted-floor model (Model B) recession time -1/ln(1 - beta_3), comparison window; set main_forest, n = 9 of 9 (beta_3 <= 0 or missing excluded)"
+wellset_recession_B_months_min_main_forest,,,27.014748254616222,months,"min over the set's wells of the fitted-floor model (Model B) recession time -1/ln(1 - beta_3), comparison window; set main_forest, n = 9 of 9 (beta_3 <= 0 or missing excluded)"
+wellset_recession_B_months_max_main_forest,,,100.08632116293626,months,"max over the set's wells of the fitted-floor model (Model B) recession time -1/ln(1 - beta_3), comparison window; set main_forest, n = 9 of 9 (beta_3 <= 0 or missing excluded)"
+wellset_n_recession_B_main_forest,,,9.0,count,"wells with a defined fitted-floor model (Model B) recession time (0 < beta_3 < 1, comparison window); set main_forest, of 9"
+wellset_recession_A_months_main_forest,,,48.19250738353035,months,"median over the set's wells of the fixed-floor model (Model A, floor at DRAINAGE_DATUM) recession time -1/ln(1 - beta_3), comparison window; set main_forest, n = 8 of 9 (beta_3 <= 0 or missing excluded)"
+wellset_recession_A_months_min_main_forest,,,25.163077094076808,months,"min over the set's wells of the fixed-floor model (Model A, floor at DRAINAGE_DATUM) recession time -1/ln(1 - beta_3), comparison window; set main_forest, n = 8 of 9 (beta_3 <= 0 or missing excluded)"
+wellset_recession_A_months_max_main_forest,,,746.0128367091277,months,"max over the set's wells of the fixed-floor model (Model A, floor at DRAINAGE_DATUM) recession time -1/ln(1 - beta_3), comparison window; set main_forest, n = 8 of 9 (beta_3 <= 0 or missing excluded)"
+wellset_n_recession_A_main_forest,,,8.0,count,"wells with a defined fixed-floor model (Model A, floor at DRAINAGE_DATUM) recession time (0 < beta_3 < 1, comparison window); set main_forest, of 9"
 wellset_n_coastal_forest,,,5.0,count,"wells; set coastal_forest (utils/well_sets.py), n = 5; D-362"
 wellset_nse_fwd_B_coastal_forest,,,0.7817011947315393,,"split-sample NSE, fitted before 2018; set coastal_forest (utils/well_sets.py), n = 5; D-362"
 wellset_nse_rev_B_coastal_forest,,,0.7956660476609871,,"split-sample NSE, fitted from 2018; set coastal_forest (utils/well_sets.py), n = 5; D-362"
@@ -816,6 +848,14 @@ wellset_nse_fwd_B_min_coastal_forest,,,0.6767717916409423,,min over the set's we
 wellset_nse_fwd_B_max_coastal_forest,,,0.8315274685815139,,max over the set's wells of the split-sample NSE; set coastal_forest; D-362
 wellset_nse_rev_B_min_coastal_forest,,,0.6412281703792241,,min over the set's wells of the split-sample NSE; set coastal_forest; D-362
 wellset_nse_rev_B_max_coastal_forest,,,0.8597493185760219,,max over the set's wells of the split-sample NSE; set coastal_forest; D-362
+wellset_recession_B_months_coastal_forest,,,9.472017573676888,months,"median over the set's wells of the fitted-floor model (Model B) recession time -1/ln(1 - beta_3), comparison window; set coastal_forest, n = 5 of 5 (beta_3 <= 0 or missing excluded)"
+wellset_recession_B_months_min_coastal_forest,,,7.357358493398005,months,"min over the set's wells of the fitted-floor model (Model B) recession time -1/ln(1 - beta_3), comparison window; set coastal_forest, n = 5 of 5 (beta_3 <= 0 or missing excluded)"
+wellset_recession_B_months_max_coastal_forest,,,17.561524348974093,months,"max over the set's wells of the fitted-floor model (Model B) recession time -1/ln(1 - beta_3), comparison window; set coastal_forest, n = 5 of 5 (beta_3 <= 0 or missing excluded)"
+wellset_n_recession_B_coastal_forest,,,5.0,count,"wells with a defined fitted-floor model (Model B) recession time (0 < beta_3 < 1, comparison window); set coastal_forest, of 5"
+wellset_recession_A_months_coastal_forest,,,21.853015716062938,months,"median over the set's wells of the fixed-floor model (Model A, floor at DRAINAGE_DATUM) recession time -1/ln(1 - beta_3), comparison window; set coastal_forest, n = 5 of 5 (beta_3 <= 0 or missing excluded)"
+wellset_recession_A_months_min_coastal_forest,,,16.17735636267961,months,"min over the set's wells of the fixed-floor model (Model A, floor at DRAINAGE_DATUM) recession time -1/ln(1 - beta_3), comparison window; set coastal_forest, n = 5 of 5 (beta_3 <= 0 or missing excluded)"
+wellset_recession_A_months_max_coastal_forest,,,24.875667651208232,months,"max over the set's wells of the fixed-floor model (Model A, floor at DRAINAGE_DATUM) recession time -1/ln(1 - beta_3), comparison window; set coastal_forest, n = 5 of 5 (beta_3 <= 0 or missing excluded)"
+wellset_n_recession_A_coastal_forest,,,5.0,count,"wells with a defined fixed-floor model (Model A, floor at DRAINAGE_DATUM) recession time (0 < beta_3 < 1, comparison window); set coastal_forest, of 5"
 pastas_efold_full_median_C1,,,2.428664657631483,months,"median over cluster-level wells of the Pastas recession e-folding time (gamma response), full record from RECORD_FIT_START; C1 (Lake Edge), n = 6"
 pastas_efold_full_min_C1,,,1.7360052874039578,months,"min over cluster-level wells of the Pastas recession e-folding time (gamma response), full record from RECORD_FIT_START; C1 (Lake Edge), n = 6"
 pastas_efold_full_max_C1,,,3.4383190784724675,months,"max over cluster-level wells of the Pastas recession e-folding time (gamma response), full record from RECORD_FIT_START; C1 (Lake Edge), n = 6"

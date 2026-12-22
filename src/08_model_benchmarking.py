@@ -27,6 +27,8 @@ Purpose:
         - Map 2: Iterative NSE Improvement (Water Balance Residuals & Anomalies).
         - 08_lcsc_05_nse_gain_atlas.png (2.1.0): the iterative-NSE gain of Model B over the TLM as an
           IDW surface over hillshade, ridge-masked, in Script 07's atlas style (Paper 1 Figure 10).
+        - 08_lcsc_07_wellset_mean_free_run.png and .csv (2.9.0): Paper M Table 2's figure - per well set, the
+          mean observed level against the mean of the free runs Table 2 scores (TLM, fixed floor 3.7 m, fitted floor).
         - 08_lcsc_06_three_model_free_run.png and 08_lcsc_06_free_run_wells.csv (2.6.0, D-373): the TLM,
           Model A (3.7 m) and Model B free-running at the open-dune and Main Forest wells whose three NSEs lie
           nearest their set's medians (Paper M v1_71 Figure 2).
@@ -39,7 +41,7 @@ Purpose:
 #     here they clutter the well markers, so they are suppressed. Figures only;
 #     model formulations and metrics unchanged.
 
-__version__ = "2.8.0"  # 2026-12-21 (Martin, Paper M Section 3: "fit the pure water budget model as well"): the water budget, the TLM without its constant (dh = beta_1*P - beta_2*PET, OLS through the origin), is fitted on the same rows and run freely as the TLM is; 08_perwell_nse.csv gains WB_NSE, WB_beta_1_recharge and WB_beta_2_atmospheric_draw and 08_wellset_nse_medians.csv median_WB_NSE and positive_WB_NSE, appended last; report keys benchmark_median_NSE_WB, benchmark_positive_NSE_WB and benchmark_negative_NSE_WB. Additive: no existing value moves. Was "2.7.0"  # 2026-12-10 (D-373; Martin: "Add the coefficients for the fixed floor and the TLM"): 08_perwell_nse.csv gains TLM_beta_1_recharge, TLM_beta_2_atmospheric_draw and TLM_alpha (the OLS TLM fitted on the comparison window, as always; now written out), appended after every existing column. Additive: no NSE moves. Was "2.6.1"  # 2026-12-09 (D-342, Martin 10:2xZ: "Its the model A and b labels I thought we had dropped"): every label this script draws names the forms "fixed-floor model" and "fitted-floor model" (D-342: figure labels follow when a script is next changed; 2.5.0/2.6.0 should have). Labels only. Was "2.6.0"  # 2026-12-09 (D-373; Paper M v1_71 Figure 2, approved mapping: "the TLM, Model A and Model B free-running at one or two wells"): 08_lcsc_06_three_model_free_run.png and 08_lcsc_06_free_run_wells.csv - in each of the open dune and the Main Forest, the well whose free-running NSE under all three models lies nearest the set medians (Euclidean, TLM/Model A at 3.7 m/Model B) is drawn, free run only. The showdown payload carries Model A's free run. Additive: no number moves. Was "2.5.0"  # 2026-12-09 (D-373; Martin 2026-12-08 approved the Paper M mapping, Table 1 "gains Model A's columns"): 08_wellset_nse_medians.csv adds Model A's free-running NSE medians and positive counts at 3.7 m and at mean high water (n_MHW: wells with a ground level). Additive. Was "2.4.0"  # 2026-12-03 (J-40, D-362): 08_wellset_nse_medians.csv - the free-running TLM and Model B NSE medians and positive counts of 08_perwell_nse.csv over all wells, land cover and the two named forest sets (utils/well_sets.py), Paper M's Table 1 without clusters. Additive. Was "2.3.0"  # 2026-11-27 (D-349 A16): the one-step and free-run series (SSM forms and TLM) restart at every
+__version__ = "2.10.0"  # 2026-12-22 (Martin: "yes, fit dry months as §2 describes" and "yes, recolour it"): the fixed floor (3.7 m), the MHW floor and the fitted floor are fitted as Scripts 03 and 39 fit them - fit_ssm(..., dry_bound=) at the well's dry bounds (model_utils.dry_bounds, Script 03's _db), the series from RECORD_FIT_START, the last LCSC_DATA_LIMIT calendar months, the censored maximum-likelihood fit (Paper M §2: a dry month "is not filled: it enters the fit only as the fact that the level was below the bottom of the dipwell") - no longer plain OLS on build_ssm_frame, which fitted the level Script 01 interpolates into a recorded-dry month at 11 wells and dropped other dry months; the comparison-window coefficients now equal 03_master_data's (B and A) and Script 39's fixed_floor_fit at MHW to <1e-15 at all 64 wells. Every model (the TLM and the water budget too, still OLS) is fitted and scored on one frame - the readings of that censored window with each recorded-dry month's interpolated level blanked as model_utils._censored_layout blanks it - so a dry month is neither fitted by OLS nor scored; NSE is over observed months only. Per-well rows gain N_Dry_Months_Censored. 08_lcsc_07_wellset_mean_free_run.png takes Figures 4/5's palette (TLM orange dotted, fixed floor grey #8a8a8a dashed, fitted floor green #1f7a4d solid). Values MOVE: every NSE and coefficient at the 20 wells with a dry month in the window (and the medians and counts over them). Was "2.9.0"  # 2026-12-22 (Martin: "yes, build the Table 2 figure and refit Figures 4 and 5"; "showing the graphs of the fitted models from 2010, because that's what Table 2 relates to" and "If we are just using the record from 2018, then that's what we should show"): 08_lcsc_07_wellset_mean_free_run.png and .csv, Paper M Table 2's figure - for the open dune, the coastal forest and the main forest (utils/well_sets.py, Table 2's rows), the mean observed level over the set's wells read each month against the mean of the TLM, fixed-floor (3.7 m) and fitted-floor free runs, which are exactly the per-well runs Table 2 scores (compute_showdown_metrics: the same fits, the same start at the window's first reading, the same restarts at calendar breaks), averaged over the same wells; the water budget is not drawn. Each legend gives the set's median NSE per model from 08_wellset_nse_medians.csv, the file Table 2 reads. Report keys benchmark_wellset_fig_n_wells_<set>, benchmark_wellset_fig_min_wells_read_<set>, benchmark_wellset_fig_first_month and benchmark_wellset_fig_last_month. Additive: no existing value moves. Was "2.8.0"  # 2026-12-21 (Martin, Paper M Section 3: "fit the pure water budget model as well"): the water budget, the TLM without its constant (dh = beta_1*P - beta_2*PET, OLS through the origin), is fitted on the same rows and run freely as the TLM is; 08_perwell_nse.csv gains WB_NSE, WB_beta_1_recharge and WB_beta_2_atmospheric_draw and 08_wellset_nse_medians.csv median_WB_NSE and positive_WB_NSE, appended last; report keys benchmark_median_NSE_WB, benchmark_positive_NSE_WB and benchmark_negative_NSE_WB. Additive: no existing value moves. Was "2.7.0"  # 2026-12-10 (D-373; Martin: "Add the coefficients for the fixed floor and the TLM"): 08_perwell_nse.csv gains TLM_beta_1_recharge, TLM_beta_2_atmospheric_draw and TLM_alpha (the OLS TLM fitted on the comparison window, as always; now written out), appended after every existing column. Additive: no NSE moves. Was "2.6.1"  # 2026-12-09 (D-342, Martin 10:2xZ: "Its the model A and b labels I thought we had dropped"): every label this script draws names the forms "fixed-floor model" and "fitted-floor model" (D-342: figure labels follow when a script is next changed; 2.5.0/2.6.0 should have). Labels only. Was "2.6.0"  # 2026-12-09 (D-373; Paper M v1_71 Figure 2, approved mapping: "the TLM, Model A and Model B free-running at one or two wells"): 08_lcsc_06_three_model_free_run.png and 08_lcsc_06_free_run_wells.csv - in each of the open dune and the Main Forest, the well whose free-running NSE under all three models lies nearest the set medians (Euclidean, TLM/Model A at 3.7 m/Model B) is drawn, free run only. The showdown payload carries Model A's free run. Additive: no number moves. Was "2.5.0"  # 2026-12-09 (D-373; Martin 2026-12-08 approved the Paper M mapping, Table 1 "gains Model A's columns"): 08_wellset_nse_medians.csv adds Model A's free-running NSE medians and positive counts at 3.7 m and at mean high water (n_MHW: wells with a ground level). Additive. Was "2.4.0"  # 2026-12-03 (J-40, D-362): 08_wellset_nse_medians.csv - the free-running TLM and Model B NSE medians and positive counts of 08_perwell_nse.csv over all wells, land cover and the two named forest sets (utils/well_sets.py), Paper M's Table 1 without clusters. Additive. Was "2.3.0"  # 2026-11-27 (D-349 A16): the one-step and free-run series (SSM forms and TLM) restart at every
 #   calendar break in the window's rows, so no run steps across a gap; Free_Run_Segments records the runs. The fits
 #   state start=None (the 98-month window is this script's own, inside D-347's).
 # "2.2.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
@@ -159,6 +161,8 @@ from utils.paths import (
     OUT_08_WELLSET_NSE,
     OUT_08_FREE_RUN_FIG,
     OUT_08_FREE_RUN_WELLS,
+    OUT_08_WELLSET_MEAN_FIG,
+    OUT_08_WELLSET_MEAN,
     OUT_08_REPORT_NUMBERS,
     INT_WELL_ELEVATIONS,
     OUT_01B_REPORT_NUMBERS,
@@ -167,11 +171,11 @@ from utils.render_utils import apply_house_style  # noqa: E402  (T-178)
 from utils.data_utils import normalize_well_name
 from utils.report_numbers_utils import ReportNumbers
 from utils.model_utils import (get_metrics, get_r2, build_ssm_frame, simulate_ssm,
-                              fit_ssm)
+                              fit_ssm, dry_bounds, _censored_layout)
 from utils.map_utils import add_kml_features, load_dem_layer, add_en_axes
 from utils.config import (
     CLUSTER_LABELS, CLUSTER_MARKERS, DRAINAGE_DATUM, HEADLINE_LAG, BW_MODE,
-    LCSC_DATA_LIMIT, BENCHMARK_MIN_WINDOW_MONTHS,
+    LCSC_DATA_LIMIT, BENCHMARK_MIN_WINDOW_MONTHS, RECORD_FIT_START, SSM_MIN_OBS,
 )
 from pathlib import Path
 
@@ -302,14 +306,41 @@ def compute_showdown_metrics(target_well_name, df_clean, df_climate, mhw_datum=N
         base_row['Status'] = 'missing_column'
         return base_row, None
 
-    well_series = pd.to_numeric(df_clean[target_col], errors='coerce')
-    well_series.index = pd.to_datetime(well_series.index).to_period('M')
+    # 2.10.0 (Martin 2026-12-22, "yes, fit dry months as §2 describes"): a recorded-dry month is not a level. The fixed
+    # floor, the MHW floor and the fitted floor are fitted as Scripts 03 and 39 fit them - fit_ssm(..., dry_bound=) on
+    # the series from RECORD_FIT_START, the last LCSC_DATA_LIMIT calendar months, the censored fit at the well's dry
+    # bounds - so this script's coefficients are 03's. Every model (the TLM and the water budget too, still OLS) is
+    # fitted and scored on the same frame: the readings of that censored window, with the level Script 01 interpolated
+    # into each recorded-dry month blanked exactly as model_utils._censored_layout blanks it (so a dry month and the
+    # month after it are neither fitted by OLS nor scored).
+    h_dt = pd.to_numeric(df_clean[target_col], errors='coerce')
+    h_dt.index = pd.to_datetime(h_dt.index)
+    clim_dt = df_climate.copy()
+    clim_dt.index = pd.to_datetime(clim_dt.index)
+    t0 = pd.Timestamp(RECORD_FIT_START)
+    h_dt = h_dt[h_dt.index >= t0]
+    db = dry_bounds(str(target_col))
+    db = db if (db is not None and len(db)) else None      # Script 03's _db(): None where the well was never dry
+    if db is not None:
+        db = db[pd.DatetimeIndex(db.index) >= t0]
+        lay = _censored_layout(h_dt, clim_dt, db, HEADLINE_LAG, LCSC_DATA_LIMIT)
+        if lay is None:
+            base_row['Status'] = 'insufficient_data'
+            base_row['Months_Used'] = 0
+            return base_row, None
+        h_win = pd.Series(lay['h'], index=lay['df'].index).iloc[max(lay['first_row'] - 1, 0): lay['last'] + 1]
+        df = build_ssm_frame(h_win, clim_dt, lag=HEADLINE_LAG, window=None)
+        n_dry_blanked = int(np.isfinite(lay['c'][lay['first_row']:lay['last'] + 1]).sum())
+    else:
+        df = build_ssm_frame(h_dt, clim_dt, lag=HEADLINE_LAG, window=LCSC_DATA_LIMIT)
+        n_dry_blanked = 0
+    if not isinstance(df.index, pd.PeriodIndex):
+        df.index = pd.DatetimeIndex(df.index).to_period('M')
 
-    climate = df_climate.copy()
-    climate.index = pd.to_datetime(climate.index).to_period('M')
-
-    # Use shared build_ssm_frame for alignment, lag, displacement
-    df = build_ssm_frame(well_series, climate, window=LCSC_DATA_LIMIT)
+    def _fit(intercept, datum=DRAINAGE_DATUM):
+        """Scripts 03/39's fit: censored at the dry bounds, the window's last LCSC_DATA_LIMIT months."""
+        return fit_ssm(h_dt, clim_dt, lag=HEADLINE_LAG, window=LCSC_DATA_LIMIT, drainage_datum=float(datum),
+                       min_obs=SSM_MIN_OBS, intercept=intercept, dry_bound=db, start=None)   # cut at t0 above
 
     # 1.8.0 (D-288): the window is a fixed calendar span since D-281, so a gap or dry month leaves fewer rows;
     # keep the well with at least BENCHMARK_MIN_WINDOW_MONTHS of them (all three forms fit the same rows).
@@ -365,7 +396,7 @@ def compute_showdown_metrics(target_well_name, df_clean, df_climate, mhw_datum=N
 
     # 2.3.0 (D-349 (1)): start=None - this caller lays out its own window, the 98-month comparison window
     # (LCSC_DATA_LIMIT, 2018-01 onward), which lies inside D-347's
-    ssm = fit_ssm(pre_built_frame=df, intercept=True, start=None)   # Model B: the headline SSM
+    ssm = _fit(True)                                               # Model B: the headline SSM (2.10.0: censored)
     if ssm is None:
         base_row['Status'] = 'ssm_fit_failed'
         base_row['Months_Used'] = len(df)
@@ -373,17 +404,14 @@ def compute_showdown_metrics(target_well_name, df_clean, df_climate, mhw_datum=N
     alpha_b = float(ssm['alpha'])
     rb = _run(ssm, DRAINAGE_DATUM, alpha_b)
 
-    ssm_a = fit_ssm(pre_built_frame=df, start=None)              # Model A at DRAINAGE_DATUM (alternative)
+    ssm_a = _fit(False)                                          # Model A at DRAINAGE_DATUM (2.10.0: censored)
     ra = _run(ssm_a, DRAINAGE_DATUM, 0.0) if ssm_a is not None else None
 
     # The MHW form - Model A with each well's depth to mean high water as its datum, on the same window
     # rows (the datum moves h_disp only, never which months are in the frame).
     rm, ssm_m = None, None
     if mhw_datum is not None and np.isfinite(mhw_datum):
-        df_m = build_ssm_frame(well_series, climate, window=LCSC_DATA_LIMIT, drainage_datum=float(mhw_datum))
-        if not df_m.index.equals(df.index):
-            raise ValueError(f"{target_norm}: the MHW frame's rows differ from the benchmark window's")
-        ssm_m = fit_ssm(pre_built_frame=df_m, start=None)
+        ssm_m = _fit(False, float(mhw_datum))                  # 2.10.0: censored, as Script 39's fixed_floor_fit
         if ssm_m is not None:
             rm = _run(ssm_m, float(mhw_datum), 0.0)
 
@@ -422,6 +450,7 @@ def compute_showdown_metrics(target_well_name, df_clean, df_climate, mhw_datum=N
         'WB_beta_1_recharge': float(model_wb.params['P']),
         'WB_beta_2_atmospheric_draw': float(model_wb.params['PET']),
         'Months_Used': len(df),
+        'N_Dry_Months_Censored': n_dry_blanked,   # 2.10.0: recorded-dry months in the window (censored; not scored)
         'Free_Run_Segments': len(seg_bounds) - 1,   # 2.3.0 (D-349 A16): calendar-contiguous runs; 1 = no gap
         'OneStep_R2_Traditional': r2_trad_one,
         'OneStep_R2_StateSpace': rb['r2_one'],
@@ -1061,6 +1090,73 @@ def plot_three_model_free_run(output_path, payloads, set_labels):
     plt.close(fig)
 
 
+WELLSET_MEAN_SETS = ("open_dune", "coastal_forest", "main_forest")   # 2.9.0: Table 2's three named rows, in its order
+# 2.10.0 (Martin 2026-12-22, "yes, recolour it"): Figures 4 and 5's palette (Script 48's 48_12/48_13 styles) - the TLM
+# orange dotted, the fixed floor grey dashed, the fitted floor green solid.
+WELLSET_MEAN_FORMS = (("tlm", "h_trad_iter", "median_TLM_NSE", "TLM", "#D55E00", ":"),
+                      ("fixed_floor", "h_a_iter", "median_ModelA_NSE", "fixed-floor model, 3.7 m", "#8a8a8a", "--"),
+                      ("fitted_floor", "h_lcsc_iter", "median_ModelB_NSE", "fitted-floor model", "#1f7a4d", "-"))
+
+
+def wellset_mean_free_run(payloads: dict, ok_df: pd.DataFrame, medians_path: Path, csv_path: Path,
+                          fig_path: Path) -> dict:
+    """2.9.0 (Martin 2026-12-22: "yes, build the Table 2 figure"): Paper M Table 2 as a figure. For each set of
+    WELLSET_MEAN_SETS (utils/well_sets.py over the wells Table 2 counts, Status ok), month by month, the mean observed
+    level over the set's wells read that month, and the mean of each model's free run over the same wells. The runs are
+    the payloads compute_showdown_metrics returned for Table 2 itself - fitted on the 98-month comparison window, run from
+    the window's first reading and restarted at the observed level after each calendar break - so a run has a value
+    exactly where its well has a reading, and each mean is like for like. The water budget (Table 2's first column) is
+    not drawn (Martin: it is dropped from the opening analysis). Legends carry the set's median NSE per model from
+    08_wellset_nse_medians.csv, the file Table 2 reads. Returns {set: (n wells, fewest wells read in a month)} and the
+    first and last month, for the report numbers."""
+    from utils.well_sets import well_sets
+    med = pd.read_csv(medians_path).set_index("well_set")
+    sets = dict(well_sets(ok_df, "Well_Normalized"))
+    rows, info_ = [], {}
+    for s in WELLSET_MEAN_SETS:
+        wells = [w for w in sets[s]["Well_Normalized"] if payloads.get(w) is not None]
+        obs = pd.DataFrame({w: pd.Series(payloads[w]['h_obs'], index=payloads[w]['index']) for w in wells})
+        n_read = obs.notna().sum(axis=1)
+        d = pd.DataFrame({"well_set": s, "month": obs.index.strftime("%Y-%m"), "n_wells_read": n_read.to_numpy(),
+                          "obs_mean_m": obs.mean(axis=1).to_numpy()})
+        for tag, key, mcol, *_ in WELLSET_MEAN_FORMS:
+            R = pd.DataFrame({w: pd.Series(payloads[w][key], index=payloads[w]['index'])
+                              for w in wells if payloads[w].get(key) is not None}).reindex(index=obs.index)
+            R = R.where(obs[R.columns].notna())
+            d[f"{tag}_mean_m"] = R.mean(axis=1).to_numpy()
+            d[f"n_wells_{tag}"] = R.notna().sum(axis=1).to_numpy()
+            d[f"median_nse_{tag}"] = float(med.at[s, mcol])
+        d["n_wells_in_set"] = len(wells)
+        rows.append(d)
+        info_[s] = (len(wells), int(n_read.min()))
+    out = pd.concat(rows, ignore_index=True)
+    out.to_csv(csv_path, index=False, float_format="%.6g")
+    saved(f"{csv_path.name} ({len(WELLSET_MEAN_SETS)} well sets, {out['month'].nunique()} months)")
+
+    fig, axes = plt.subplots(len(WELLSET_MEAN_SETS), 1, figsize=(7.2, 2.7 * len(WELLSET_MEAN_SETS)), dpi=300,
+                             sharex=True)
+    from utils.well_sets import WELL_SET_LABELS
+    for ax, s in zip(np.atleast_1d(axes), WELLSET_MEAN_SETS):
+        d = out[out["well_set"] == s]
+        t = pd.to_datetime(d["month"])
+        ax.plot(t, d["obs_mean_m"], color='black', lw=1.6, label='observed')
+        for tag, _k, _m, label, c_, ls_ in WELLSET_MEAN_FORMS:
+            nse = f"{d[f'median_nse_{tag}'].iloc[0]:.2f}".replace("-", "\u2212")
+            ax.plot(t, d[f"{tag}_mean_m"], color=c_, lw=1.4, ls=ls_, label=f"{label} (median NSE {nse})")
+        n, nmin = info_[s]
+        ax.set_title(f"{WELL_SET_LABELS[s]}: mean of {n} wells" + (f" (at least {nmin} read each month)"
+                                                                     if nmin < n else ""), fontsize=10, loc='left')
+        ax.set_ylabel('water table (m; 0 = ground)', fontsize=9)
+        ax.grid(True, ls='--', alpha=0.4, lw=0.5)
+        ax.tick_params(labelsize=8)
+        ax.legend(loc='upper left', bbox_to_anchor=(1.01, 1.0), fontsize=8, frameon=False)
+    np.atleast_1d(axes)[-1].xaxis.set_major_formatter(mdates.DateFormatter('%Y'))
+    plt.tight_layout()
+    render_figure(fig, fig_path)
+    plt.close(fig)
+    return {"sets": info_, "first": out["month"].min(), "last": out["month"].max()}
+
+
 def export_table3_summary(ok_df: pd.DataFrame, output_path: Path) -> None:
     """Export manuscript Table 3 (report Table 5) benchmark summary from per-well model metrics.
 
@@ -1154,11 +1250,12 @@ if __name__ == '__main__':
     )
 
     mhw_d = mhw_datums()        # 1.9.0 (D-332): the MHW form's per-well datum
-    all_rows = []
+    all_rows, payloads = [], {}
     for well_col in wells_to_run:
-        row, _ = compute_showdown_metrics(well_col, wells_clean, climate,
-                                          mhw_datum=mhw_d.get(normalize_well_name(well_col)))
+        row, pl = compute_showdown_metrics(well_col, wells_clean, climate,
+                                           mhw_datum=mhw_d.get(normalize_well_name(well_col)))
         all_rows.append(row)
+        payloads[row['Well_Normalized']] = pl      # 2.9.0: Table 2's own runs, for its figure
 
     perf_df = pd.DataFrame(all_rows).sort_values('Well_Normalized').reset_index(drop=True)
     ok_df = perf_df[perf_df['Status'] == 'ok'].copy().reset_index(drop=True)
@@ -1216,6 +1313,23 @@ if __name__ == '__main__':
                            OUT_08_PERWELL_NSE, OUT_08_CLUSTER_NSE_MEDIANS,
                            OUT_08_REPORT_NUMBERS)
     export_wellset_nse(OUT_08_PERWELL_NSE, OUT_08_WELLSET_NSE)      # 2.4.0 (D-362)
+    # 2.9.0: Paper M Table 2's figure, from the runs Table 2 scores; its keys appended to 08's report numbers
+    _wm = wellset_mean_free_run(payloads, ok_df, OUT_08_WELLSET_NSE, OUT_08_WELLSET_MEAN, OUT_08_WELLSET_MEAN_FIG)
+    _rk = ReportNumbers()
+    for _s, (_n, _nmin) in _wm["sets"].items():
+        _rk.add(f"benchmark_wellset_fig_n_wells_{_s}", _n, unit="wells",
+                note=f"08_lcsc_07: wells averaged in the {_s} panel (Table 2's wells of the set)")
+        _rk.add(f"benchmark_wellset_fig_min_wells_read_{_s}", _nmin, unit="wells",
+                note=f"08_lcsc_07: fewest {_s} wells read in any month of the comparison window")
+    _rk.add("benchmark_wellset_fig_first_month", _wm["first"], unit="date",
+            note="08_lcsc_07: first month drawn (the comparison window's first month)")
+    _rk.add("benchmark_wellset_fig_last_month", _wm["last"], unit="date",
+            note="08_lcsc_07: last month drawn (the cutoff)")
+    _old = pd.read_csv(OUT_08_REPORT_NUMBERS)
+    _new = _rk.to_dataframe()
+    pd.concat([_old[~_old["Parameter"].isin(_new["Parameter"])], _new], ignore_index=True).to_csv(
+        OUT_08_REPORT_NUMBERS, index=False)
+    saved(f"{OUT_08_REPORT_NUMBERS.name} (+{len(_new)} Table 2 figure keys)")
 
     # Generate detailed dual-panel plots for selected manuscript wells
 

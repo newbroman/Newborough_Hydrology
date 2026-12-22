@@ -579,15 +579,15 @@ wellset_beta_3_B_all,,,0.13576235491085276,,"median over wells of Model B beta_3
 wellset_beta_1_A_all,,,3.9072854925396863,,"median over wells of Model A (fixed floor at DRAINAGE_DATUM) beta_1, comparison window; set all (utils/well_sets.py), n = 66; D-362"
 wellset_beta_2_A_all,,,1.5665001240092788,,"median over wells of Model A beta_2, comparison window; set all (utils/well_sets.py), n = 66; D-362"
 wellset_beta_3_A_all,,,0.0648866196935532,,"median over wells of Model A beta_3, comparison window; set all (utils/well_sets.py), n = 66; D-362"
-wellset_beta_1_T_all,,,3.985976289220769,,"median over wells of TLM beta_1, comparison window (Script 08); set all (utils/well_sets.py), n = 66; D-362"
+wellset_beta_1_T_all,,,3.962506922030845,,"median over wells of TLM beta_1, comparison window (Script 08); set all (utils/well_sets.py), n = 66; D-362"
 wellset_beta_2_T_all,,,1.2260069155297826,,"median over wells of TLM beta_2, comparison window (Script 08); set all (utils/well_sets.py), n = 66; D-362"
-wellset_alpha_T_mm_all,,,-232.7849421299526,mm/month,"median over wells of TLM constant, comparison window (Script 08); set all (utils/well_sets.py), n = 66; D-362"
+wellset_alpha_T_mm_all,,,-232.35166649707725,mm/month,"median over wells of TLM constant, comparison window (Script 08); set all (utils/well_sets.py), n = 66; D-362"
 wellset_nse_fwd_W_all,,,-5.568557665365095,,"water budget split-sample NSE, fitted before 2018; set all (utils/well_sets.py), n = 66; D-362"
 wellset_nse_rev_W_all,,,-13.760221702074872,,"water budget split-sample NSE, fitted from 2018; set all (utils/well_sets.py), n = 66; D-362"
 wellset_n_neg_fwd_W_all,,,55.0,count,"wells with negative water budget split-sample NSE, fitted before 2018; set all (utils/well_sets.py), n = 66; D-362"
 wellset_n_neg_rev_W_all,,,65.0,count,"wells with negative water budget split-sample NSE, fitted from 2018; set all (utils/well_sets.py), n = 66; D-362"
-wellset_beta_1_W_all,,,2.4286918754000366,,"median over wells of water budget beta_1, comparison window (Script 08); set all (utils/well_sets.py), n = 66; D-362"
-wellset_beta_2_W_all,,,2.954589621528431,,"median over wells of water budget beta_2, comparison window (Script 08); set all (utils/well_sets.py), n = 66; D-362"
+wellset_beta_1_W_all,,,2.4311458999478512,,"median over wells of water budget beta_1, comparison window (Script 08); set all (utils/well_sets.py), n = 66; D-362"
+wellset_beta_2_W_all,,,2.938350165915097,,"median over wells of water budget beta_2, comparison window (Script 08); set all (utils/well_sets.py), n = 66; D-362"
 wellset_n_beta3_identified_all,,,56.0,count,"wells with Model B beta_3 p < 0.05; set all (utils/well_sets.py), n = 66; D-362"
 wellset_n_beta3_identified_A_all,,,60.0,count,"wells with Model A (fixed floor at DRAINAGE_DATUM) beta_3 p < 0.05, comparison window; set all (utils/well_sets.py), n = 66; D-362"
 wellset_beta_1_B_min_all,,,1.6614837314261006,,"min over the set's wells of beta_1_B (comparison window); set all, n = 66; audit A7(a)"
@@ -639,7 +639,7 @@ wellset_beta_1_A_open_dune,,,4.262445514133477,,"median over wells of Model A (f
 wellset_beta_2_A_open_dune,,,1.5090421727805194,,"median over wells of Model A beta_2, comparison window; set open_dune (utils/well_sets.py), n = 50; D-362"
 wellset_beta_3_A_open_dune,,,0.07018520034790246,,"median over wells of Model A beta_3, comparison window; set open_dune (utils/well_sets.py), n = 50; D-362"
 wellset_beta_1_T_open_dune,,,4.436998823427148,,"median over wells of TLM beta_1, comparison window (Script 08); set open_dune (utils/well_sets.py), n = 50; D-362"
-wellset_beta_2_T_open_dune,,,1.0523543894540053,,"median over wells of TLM beta_2, comparison window (Script 08); set open_dune (utils/well_sets.py), n = 50; D-362"
+wellset_beta_2_T_open_dune,,,1.0728502685300052,,"median over wells of TLM beta_2, comparison window (Script 08); set open_dune (utils/well_sets.py), n = 50; D-362"
 wellset_alpha_T_mm_open_dune,,,-249.75968395546337,mm/month,"median over wells of TLM constant, comparison window (Script 08); set open_dune (utils/well_sets.py), n = 50; D-362"
 wellset_nse_fwd_W_open_dune,,,-6.17493418838114,,"water budget split-sample NSE, fitted before 2018; set open_dune (utils/well_sets.py), n = 50; D-362"
 wellset_nse_rev_W_open_dune,,,-15.636509269146188,,"water budget split-sample NSE, fitted from 2018; set open_dune (utils/well_sets.py), n = 50; D-362"
@@ -697,15 +697,15 @@ wellset_beta_3_B_forest,,,0.0355105093480886,,"median over wells of Model B beta
 wellset_beta_1_A_forest,,,2.3068652129659006,,"median over wells of Model A (fixed floor at DRAINAGE_DATUM) beta_1, comparison window; set forest (utils/well_sets.py), n = 16; D-362"
 wellset_beta_2_A_forest,,,2.084503105304382,,"median over wells of Model A beta_2, comparison window; set forest (utils/well_sets.py), n = 16; D-362"
 wellset_beta_3_A_forest,,,0.0325656978984655,,"median over wells of Model A beta_3, comparison window; set forest (utils/well_sets.py), n = 16; D-362"
-wellset_beta_1_T_forest,,,2.369709301246587,,"median over wells of TLM beta_1, comparison window (Script 08); set forest (utils/well_sets.py), n = 16; D-362"
-wellset_beta_2_T_forest,,,1.9933647937804135,,"median over wells of TLM beta_2, comparison window (Script 08); set forest (utils/well_sets.py), n = 16; D-362"
+wellset_beta_1_T_forest,,,2.3843555098620923,,"median over wells of TLM beta_1, comparison window (Script 08); set forest (utils/well_sets.py), n = 16; D-362"
+wellset_beta_2_T_forest,,,1.9879918736246034,,"median over wells of TLM beta_2, comparison window (Script 08); set forest (utils/well_sets.py), n = 16; D-362"
 wellset_alpha_T_mm_forest,,,-78.35493234460536,mm/month,"median over wells of TLM constant, comparison window (Script 08); set forest (utils/well_sets.py), n = 16; D-362"
 wellset_nse_fwd_W_forest,,,-0.5390857732391021,,"water budget split-sample NSE, fitted before 2018; set forest (utils/well_sets.py), n = 16; D-362"
 wellset_nse_rev_W_forest,,,-5.192861016734413,,"water budget split-sample NSE, fitted from 2018; set forest (utils/well_sets.py), n = 16; D-362"
 wellset_n_neg_fwd_W_forest,,,8.0,count,"wells with negative water budget split-sample NSE, fitted before 2018; set forest (utils/well_sets.py), n = 16; D-362"
 wellset_n_neg_rev_W_forest,,,15.0,count,"wells with negative water budget split-sample NSE, fitted from 2018; set forest (utils/well_sets.py), n = 16; D-362"
-wellset_beta_1_W_forest,,,2.039254558275009,,"median over wells of water budget beta_1, comparison window (Script 08); set forest (utils/well_sets.py), n = 16; D-362"
-wellset_beta_2_W_forest,,,2.5189711160296664,,"median over wells of water budget beta_2, comparison window (Script 08); set forest (utils/well_sets.py), n = 16; D-362"
+wellset_beta_1_W_forest,,,2.038945317259066,,"median over wells of water budget beta_1, comparison window (Script 08); set forest (utils/well_sets.py), n = 16; D-362"
+wellset_beta_2_W_forest,,,2.5379006612528174,,"median over wells of water budget beta_2, comparison window (Script 08); set forest (utils/well_sets.py), n = 16; D-362"
 wellset_n_beta3_identified_forest,,,6.0,count,"wells with Model B beta_3 p < 0.05; set forest (utils/well_sets.py), n = 16; D-362"
 wellset_n_beta3_identified_A_forest,,,10.0,count,"wells with Model A (fixed floor at DRAINAGE_DATUM) beta_3 p < 0.05, comparison window; set forest (utils/well_sets.py), n = 16; D-362"
 wellset_beta_1_B_min_forest,,,1.6614837314261006,,"min over the set's wells of beta_1_B (comparison window); set forest, n = 16; audit A7(a)"
@@ -756,9 +756,9 @@ wellset_beta_3_B_main_forest,,,0.023280723358597,,"median over wells of Model B 
 wellset_beta_1_A_main_forest,,,2.306062719838967,,"median over wells of Model A (fixed floor at DRAINAGE_DATUM) beta_1, comparison window; set main_forest (utils/well_sets.py), n = 9; D-362"
 wellset_beta_2_A_main_forest,,,2.560452144796312,,"median over wells of Model A beta_2, comparison window; set main_forest (utils/well_sets.py), n = 9; D-362"
 wellset_beta_3_A_main_forest,,,0.019326079446049,,"median over wells of Model A beta_3, comparison window; set main_forest (utils/well_sets.py), n = 9; D-362"
-wellset_beta_1_T_main_forest,,,2.34270403299199,,"median over wells of TLM beta_1, comparison window (Script 08); set main_forest (utils/well_sets.py), n = 9; D-362"
+wellset_beta_1_T_main_forest,,,2.3719964502230004,,"median over wells of TLM beta_1, comparison window (Script 08); set main_forest (utils/well_sets.py), n = 9; D-362"
 wellset_beta_2_T_main_forest,,,2.408668613704962,,"median over wells of TLM beta_2, comparison window (Script 08); set main_forest (utils/well_sets.py), n = 9; D-362"
-wellset_alpha_T_mm_main_forest,,,-45.1953582090815,mm/month,"median over wells of TLM constant, comparison window (Script 08); set main_forest (utils/well_sets.py), n = 9; D-362"
+wellset_alpha_T_mm_main_forest,,,-51.6994420287113,mm/month,"median over wells of TLM constant, comparison window (Script 08); set main_forest (utils/well_sets.py), n = 9; D-362"
 wellset_nse_fwd_W_main_forest,,,0.5201615074828618,,"water budget split-sample NSE, fitted before 2018; set main_forest (utils/well_sets.py), n = 9; D-362"
 wellset_nse_rev_W_main_forest,,,-1.5962077327458584,,"water budget split-sample NSE, fitted from 2018; set main_forest (utils/well_sets.py), n = 9; D-362"
 wellset_n_neg_fwd_W_main_forest,,,2.0,count,"wells with negative water budget split-sample NSE, fitted before 2018; set main_forest (utils/well_sets.py), n = 9; D-362"
@@ -780,10 +780,10 @@ wellset_beta_2_A_max_main_forest,,,3.881545299886065,,"max over the set's wells 
 wellset_beta_3_A_min_main_forest,,,-0.0241218287628504,,"min over the set's wells of beta_3_A (comparison window); set main_forest, n = 9; audit A7(a)"
 wellset_beta_3_A_max_main_forest,,,0.0389614608516072,,"max over the set's wells of beta_3_A (comparison window); set main_forest, n = 9; audit A7(a)"
 wellset_beta_1_T_min_main_forest,,,1.833644164527365,,"min over the set's wells of beta_1_T (comparison window); set main_forest, n = 9; audit A7(a)"
-wellset_beta_1_T_max_main_forest,,,3.7614988823917104,,"max over the set's wells of beta_1_T (comparison window); set main_forest, n = 9; audit A7(a)"
+wellset_beta_1_T_max_main_forest,,,3.780012543408304,,"max over the set's wells of beta_1_T (comparison window); set main_forest, n = 9; audit A7(a)"
 wellset_beta_2_T_min_main_forest,,,1.960932523856119,,"min over the set's wells of beta_2_T (comparison window); set main_forest, n = 9; audit A7(a)"
 wellset_beta_2_T_max_main_forest,,,4.183268225386255,,"max over the set's wells of beta_2_T (comparison window); set main_forest, n = 9; audit A7(a)"
-wellset_alpha_T_mm_min_main_forest,,,-146.15787241408452,mm/month,"min over the set's wells of alpha_T_mm (comparison window); set main_forest, n = 9; audit A7(a)"
+wellset_alpha_T_mm_min_main_forest,,,-146.2414999453865,mm/month,"min over the set's wells of alpha_T_mm (comparison window); set main_forest, n = 9; audit A7(a)"
 wellset_alpha_T_mm_max_main_forest,,,106.8563333358257,mm/month,"max over the set's wells of alpha_T_mm (comparison window); set main_forest, n = 9; audit A7(a)"
 wellset_nse_fwd_B_min_main_forest,,,-1.906572500875054,,min over the set's wells of the split-sample NSE; set main_forest; D-362
 wellset_nse_fwd_B_max_main_forest,,,0.5185125090428406,,max over the set's wells of the split-sample NSE; set main_forest; D-362
@@ -816,7 +816,7 @@ wellset_beta_1_A_coastal_forest,,,2.208533371943108,,"median over wells of Model
 wellset_beta_2_A_coastal_forest,,,1.1548469742151464,,"median over wells of Model A beta_2, comparison window; set coastal_forest (utils/well_sets.py), n = 5; D-362"
 wellset_beta_3_A_coastal_forest,,,0.0447290625481606,,"median over wells of Model A beta_3, comparison window; set coastal_forest (utils/well_sets.py), n = 5; D-362"
 wellset_beta_1_T_coastal_forest,,,2.265161098239875,,"median over wells of TLM beta_1, comparison window (Script 08); set coastal_forest (utils/well_sets.py), n = 5; D-362"
-wellset_beta_2_T_coastal_forest,,,1.0340685060538712,,"median over wells of TLM beta_2, comparison window (Script 08); set coastal_forest (utils/well_sets.py), n = 5; D-362"
+wellset_beta_2_T_coastal_forest,,,1.0296576799722237,,"median over wells of TLM beta_2, comparison window (Script 08); set coastal_forest (utils/well_sets.py), n = 5; D-362"
 wellset_alpha_T_mm_coastal_forest,,,-122.330320194392,mm/month,"median over wells of TLM constant, comparison window (Script 08); set coastal_forest (utils/well_sets.py), n = 5; D-362"
 wellset_nse_fwd_W_coastal_forest,,,-2.450577351592663,,"water budget split-sample NSE, fitted before 2018; set coastal_forest (utils/well_sets.py), n = 5; D-362"
 wellset_nse_rev_W_coastal_forest,,,-10.844571786541644,,"water budget split-sample NSE, fitted from 2018; set coastal_forest (utils/well_sets.py), n = 5; D-362"
@@ -872,3 +872,35 @@ pastas_efold_full_median_C5,,,11.319597377028964,months,"median over cluster-lev
 pastas_efold_full_min_C5,,,9.716713739630022,months,"min over cluster-level wells of the Pastas recession e-folding time (gamma response), full record from RECORD_FIT_START; C3f (Western Dune, forest), n = 5"
 pastas_efold_full_max_C5,,,13.440838133525862,months,"max over cluster-level wells of the Pastas recession e-folding time (gamma response), full record from RECORD_FIT_START; C3f (Western Dune, forest), n = 5"
 pastas_efold_full_c4_min_minus_open_max,,,0.7277189398223509,months,"the Main Forest's (C4) fastest well less the open dune's (C1, C2, C3o) slowest, Pastas recession e-fold, full record; positive = every Main Forest well is slower than every open-dune well"
+wbfig_fit_first_month,,,2018-01-01,date,first month of the window every form in 48_12 is fitted on
+wbfig_fit_last_month,,,2026-02-01,date,last month of the window every form in 48_12 is fitted on
+mean1930_fit_first_month,,,2018-01-01,date,first month of the window every form in 48_13 is fitted on
+mean1930_fit_last_month,,,2026-02-01,date,last month of the window every form in 48_13 is fitted on
+wbfig_well,,,D8,well,48_12's well: the open-dune well of 48_07 (Paper M Figure 3)
+wbfig_run_first_month,,,2010-04,date,"48_12: the first reading from RECORD_FIT_START, where every form's free run starts"
+wbfig_nse_water_budget,,,-35.81351702713985,,48_12: NSE of the water_budget free run over every reading from its start to the cutoff; comparison window 2018-01 to 2026-02
+wbfig_nse_window_water_budget,,,-59.622435882113066,,48_12: NSE of the same water_budget free run over the comparison window's readings alone
+wbfig_nse_tlm,,,-0.46729327410813326,,48_12: NSE of the tlm free run over every reading from its start to the cutoff; comparison window 2018-01 to 2026-02
+wbfig_nse_window_tlm,,,-0.643492014205421,,48_12: NSE of the same tlm free run over the comparison window's readings alone
+wbfig_nse_fixed_floor,,,0.7073998225077561,,48_12: NSE of the fixed_floor free run over every reading from its start to the cutoff; comparison window 2018-01 to 2026-02
+wbfig_nse_window_fixed_floor,,,0.7268891837669185,,48_12: NSE of the same fixed_floor free run over the comparison window's readings alone
+wbfig_nse_fitted_floor,,,0.8219346813145443,,48_12: NSE of the fitted_floor free run over every reading from its start to the cutoff; comparison window 2018-01 to 2026-02
+wbfig_nse_window_fitted_floor,,,0.8407197751904203,,48_12: NSE of the same fitted_floor free run over the comparison window's readings alone
+mean1930_run_first_month,,,1930-12,date,"48_13: the first month of the climate record, where every form's free run starts"
+mean1930_n_wells_observed,,,50.0,wells,"48_13: most open-dune wells read in any month, RECORD_FIT_START to the cutoff"
+mean1930_n_wells_water_budget,,,50.0,wells,48_13: open-dune wells the water_budget ran at (comparison window 2018-01 to 2026-02)
+mean1930_bias_water_budget_m,,,24.00641054535474,m,48_13: mean over RECORD_FIT_START to the cutoff of the water_budget mean (wells read that month) less the observed mean; + = too high; comparison window 2018-01 to 2026-02
+mean1930_max_water_budget_m,,,25.955807934200834,m,"48_13: highest monthly mean of the water_budget run over every well it ran at, from the first month; m relative to ground"
+mean1930_min_water_budget_m,,,-0.615639206524245,m,"48_13: lowest monthly mean of the water_budget run over every well it ran at, from the first month; m relative to ground"
+mean1930_n_wells_tlm,,,50.0,wells,48_13: open-dune wells the tlm ran at (comparison window 2018-01 to 2026-02)
+mean1930_bias_tlm_m,,,-11.538710350602242,m,48_13: mean over RECORD_FIT_START to the cutoff of the tlm mean (wells read that month) less the observed mean; + = too high; comparison window 2018-01 to 2026-02
+mean1930_max_tlm_m,,,-0.18937502349493707,m,"48_13: highest monthly mean of the tlm run over every well it ran at, from the first month; m relative to ground"
+mean1930_min_tlm_m,,,-12.992773837324922,m,"48_13: lowest monthly mean of the tlm run over every well it ran at, from the first month; m relative to ground"
+mean1930_n_wells_fixed_floor,,,50.0,wells,48_13: open-dune wells the fixed_floor ran at (comparison window 2018-01 to 2026-02)
+mean1930_bias_fixed_floor_m,,,-0.0027385281638776723,m,48_13: mean over RECORD_FIT_START to the cutoff of the fixed_floor mean (wells read that month) less the observed mean; + = too high; comparison window 2018-01 to 2026-02
+mean1930_max_fixed_floor_m,,,0.675885705280195,m,"48_13: highest monthly mean of the fixed_floor run over every well it ran at, from the first month; m relative to ground"
+mean1930_min_fixed_floor_m,,,-2.093022488519187,m,"48_13: lowest monthly mean of the fixed_floor run over every well it ran at, from the first month; m relative to ground"
+mean1930_n_wells_fitted_floor,,,50.0,wells,48_13: open-dune wells the fitted_floor ran at (comparison window 2018-01 to 2026-02)
+mean1930_bias_fitted_floor_m,,,0.037597400487651686,m,48_13: mean over RECORD_FIT_START to the cutoff of the fitted_floor mean (wells read that month) less the observed mean; + = too high; comparison window 2018-01 to 2026-02
+mean1930_max_fitted_floor_m,,,0.4821196410546189,m,"48_13: highest monthly mean of the fitted_floor run over every well it ran at, from the first month; m relative to ground"
+mean1930_min_fitted_floor_m,,,-1.6437337141476873,m,"48_13: lowest monthly mean of the fitted_floor run over every well it ran at, from the first month; m relative to ground"

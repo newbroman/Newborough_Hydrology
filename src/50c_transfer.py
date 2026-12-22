@@ -8,7 +8,7 @@ utils/reclen_common.py.
 """
 from __future__ import annotations
 
-__version__ = "1.8.0"  # 2026-12-20 (Martin, Gemini on Paper M v1_108: Figure 9 shows a 36-month drier-shift value under the 24-month heading): 50_55's 24-month drier-shift leaf is 50a's reclen_ccw_bias_m_B_median_L24_end_open (the last 24 months, as the Ranwell leaf above it). Figure only. Was "1.7.0"  # 2026-12-16 (Martin, card nw13-forest-edge-2026-12-16): the "open" CCW neighbour-transfer group leaves out config.FOREST_EDGE_OPEN_WELLS (NW13), as Script 39 1.22.0 does; transfer_ccw_B_*_open keys move. Was "1.6.0"  # 2026-12-16 (D-375; Martin: "we need to re-look at figure 10 and the dryer shift row because it's mixing its fits"; "scripts 50A and 50C should also move to open ground wells only"): Figure 50_55's drier-shift row is over the open-ground wells - the full-record leaf is Script 39's ccw_1930_open_bias_m_median_B (the text's value, last LCSC_DATA_LIMIT months), the short leaf 50a's reclen_ccw_bias_m_B_median_L36_start_open - and the leaf text says too high or too low. Figure only. Was "1.5.0"  # 2026-12-16 (Martin, D-376: "Do you think figure 10 should use a looser tolerance ... I think it should"): Figure 50_55 marks the own-coefficient drier-shift rows against the model's ordinary error over an 84-month span of the modern record (Script 39 ccw_modern_window_oos_abs_bias_max_m), not BASIS_TOL_BIAS_M. Figure only. Was "1.4.0"  # 2026-12-16 (Martin, card paperM-static-warren-draft: "Approve 1–3; run the Figure 10 tests"): ccw_neighbour_transfer() runs each of Script 39's admitted CCW wells from 1930 on its nearest other reference well's fitted-floor coefficients (03_16, intercept borrowed) beside its own (identity with 39_01's nse_model_b), report keys transfer_ccw_B_* over every admitted well and the open ground (D-375) with the transfer rule's level test; Figure 10 (50_55) fills the 24-month Ranwell cell from 50a's reclen_ranwell_nse_B_median_L24_end (the last 24 months; no start placement of 24 months fits) and the neighbour drier-shift cell (open ground, marked by TRANSFER_BIAS_TOL_M), and relabels the neighbour Ranwell cell ("the Ranwell test is itself a neighbour test"). Additive: no existing key moves. Was "1.3.1"  # 2026-12-10 (Martin, Paper M Figure 9: "the brackets in that box are outside the drawn box, and also neighbours coefficients open dune, that's also outside the drawn box"): 50_55 boxes widened so every label sits inside its box (top box 38, choice boxes 32, leaves 25 wide), and the column headings raised a line clear of "the coming years" (Martin: "It needs another line above the coming years"); the footnote names the fitted-floor model (D-342), not Model B. Figure only. Was "1.3.0"  # 2026-12-03 (J-40, D-362): plot_decision_tree_wells() - Paper M Figure 5 without clusters: own coefficients (full record, 24 months) against a nearest neighbour's (the open-dune transfer test, marked by the same tolerances, TRANSFER_R2_TOL and TRANSFER_BIAS_TOL_M); the main forest named as a set, not as C4. 50_55_decision_tree_wells.png; 50_54 is unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3, D-348 leftovers): every fit states its window; the levels come cut at RECORD_FIT_START (reclen_common 1.1.0) and E12's centroid series is cut the same way, so the reverse split scores 2010-17 and E12's shift covers the months the fit saw (N7); T-173's centroids are medians over cluster-level wells (every well still a target), its per-cluster medians over cluster-level wells and its open-dune/forest medians without edge wells (D-349 (8)). Was "1.1.0"  # 2026-11-27 (D-348): E12b placement centroids from cluster-level members (every well still placed); diagram names C3o and C3f. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
+__version__ = "1.10.0"  # 2026-12-22 (Martin: "keep the 0.21 line, add 2016–17 to that cell, and also rebalance the figure. The box drainage not identified projects too far to the right"): 50_55's 24-month forecast cell names its window, the RECLEN_MIN_FIT_MONTHS months before MODEL_AB_SPLIT_DATE that 50a fits ("(2016–17)"); the record box and the stop box are centred together over the three columns, the columns centred on the figure, the arrows and row labels following. Figure only. Was "1.9.0"  # 2026-12-22 (Martin: "approve the Figure 12 fix"; on the stop: "really the drainage not identified, e.g. underneath the main forest, is what the label should say ... this diagram is supposed to be for use by other managers"): 50_55's first column is "Own coefficients, about eight years", each cell naming its window from config (forecast RECORD_FIT_START to the split; Ranwell and drier shift the comparison window); the 24-month drier-shift cell names its well count (50a 1.10.0 reclen_ccw_n_B_L24_end_open of Script 39 n_open); a line under the drier-shift row gives 50a's record-length result against Script 39's ordinary error; the stop box reads "Drainage not identified (e.g. under the main forest): no prediction". Figure only. Was "1.8.0"  # 2026-12-20 (Martin, Gemini on Paper M v1_108: Figure 9 shows a 36-month drier-shift value under the 24-month heading): 50_55's 24-month drier-shift leaf is 50a's reclen_ccw_bias_m_B_median_L24_end_open (the last 24 months, as the Ranwell leaf above it). Figure only. Was "1.7.0"  # 2026-12-16 (Martin, card nw13-forest-edge-2026-12-16): the "open" CCW neighbour-transfer group leaves out config.FOREST_EDGE_OPEN_WELLS (NW13), as Script 39 1.22.0 does; transfer_ccw_B_*_open keys move. Was "1.6.0"  # 2026-12-16 (D-375; Martin: "we need to re-look at figure 10 and the dryer shift row because it's mixing its fits"; "scripts 50A and 50C should also move to open ground wells only"): Figure 50_55's drier-shift row is over the open-ground wells - the full-record leaf is Script 39's ccw_1930_open_bias_m_median_B (the text's value, last LCSC_DATA_LIMIT months), the short leaf 50a's reclen_ccw_bias_m_B_median_L36_start_open - and the leaf text says too high or too low. Figure only. Was "1.5.0"  # 2026-12-16 (Martin, D-376: "Do you think figure 10 should use a looser tolerance ... I think it should"): Figure 50_55 marks the own-coefficient drier-shift rows against the model's ordinary error over an 84-month span of the modern record (Script 39 ccw_modern_window_oos_abs_bias_max_m), not BASIS_TOL_BIAS_M. Figure only. Was "1.4.0"  # 2026-12-16 (Martin, card paperM-static-warren-draft: "Approve 1–3; run the Figure 10 tests"): ccw_neighbour_transfer() runs each of Script 39's admitted CCW wells from 1930 on its nearest other reference well's fitted-floor coefficients (03_16, intercept borrowed) beside its own (identity with 39_01's nse_model_b), report keys transfer_ccw_B_* over every admitted well and the open ground (D-375) with the transfer rule's level test; Figure 10 (50_55) fills the 24-month Ranwell cell from 50a's reclen_ranwell_nse_B_median_L24_end (the last 24 months; no start placement of 24 months fits) and the neighbour drier-shift cell (open ground, marked by TRANSFER_BIAS_TOL_M), and relabels the neighbour Ranwell cell ("the Ranwell test is itself a neighbour test"). Additive: no existing key moves. Was "1.3.1"  # 2026-12-10 (Martin, Paper M Figure 9: "the brackets in that box are outside the drawn box, and also neighbours coefficients open dune, that's also outside the drawn box"): 50_55 boxes widened so every label sits inside its box (top box 38, choice boxes 32, leaves 25 wide), and the column headings raised a line clear of "the coming years" (Martin: "It needs another line above the coming years"); the footnote names the fitted-floor model (D-342), not Model B. Figure only. Was "1.3.0"  # 2026-12-03 (J-40, D-362): plot_decision_tree_wells() - Paper M Figure 5 without clusters: own coefficients (full record, 24 months) against a nearest neighbour's (the open-dune transfer test, marked by the same tolerances, TRANSFER_R2_TOL and TRANSFER_BIAS_TOL_M); the main forest named as a set, not as C4. 50_55_decision_tree_wells.png; 50_54 is unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3, D-348 leftovers): every fit states its window; the levels come cut at RECORD_FIT_START (reclen_common 1.1.0) and E12's centroid series is cut the same way, so the reverse split scores 2010-17 and E12's shift covers the months the fit saw (N7); T-173's centroids are medians over cluster-level wells (every well still a target), its per-cluster medians over cluster-level wells and its open-dune/forest medians without edge wells (D-349 (8)). Was "1.1.0"  # 2026-11-27 (D-348): E12b placement centroids from cluster-level members (every well still placed); diagram names C3o and C3f. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
 
 import argparse
 import importlib.util
@@ -52,7 +52,7 @@ from utils.config import (                                    # noqa: E402
     DATUM_AOD_SWEEP_MIN_M, DATUM_AOD_SWEEP_MAX_M, DATUM_AOD_SWEEP_STEP_M, E17_CANDIDATES, E17_PRIMARY_CANDIDATE,
     E18_RMSE_CUT_M, E18_BASES, E18_PRIMARY_BASIS, QMAP_MIN_MONTHS, QMAP_MIN_WELLS, E19_MIN_MONTHS_PER_YEAR,
     FOREST_INTERCEPTION, UKCP18_SCENARIOS, WINTER_WET_CLIMATE_MONTHS, SUMMER_DRY_CLIMATE_MONTHS,
-    RECORD_START_DISPLAY, REFERENCE_CUTOFF_DATE, RECORD_FIT_START,
+    RECORD_START_DISPLAY, REFERENCE_CUTOFF_DATE, RECORD_FIT_START, COMPARISON_WINDOW_START,
     TWO_STORE_FAST_INIT_DAYS, TWO_STORE_FAST_BOUNDS_DAYS, TWO_STORE_SLOW_INIT_DAYS,
     TWO_STORE_SLOW_BOUNDS_DAYS, TWO_STORE_SLOW_SHARE_INIT, TWO_STORE_EARLY_YEARS,
     TWO_STORE_EARLY_REDUCTION, TWO_STORE_LATER_RMSE_TOL_M, TWO_STORE_CCW_BIAS_TOL_M,
@@ -1198,17 +1198,41 @@ def plot_decision_tree_wells() -> None:
     cnn, cno = v("transfer_ccw_B_median_nse_neighbour_open"), v("transfer_ccw_B_median_nse_own_open")
     choles = None if not (np.isfinite(cbn) and np.isfinite(cbo)) else bool((cbn - cbo) <= TRANSFER_BIAS_TOL_M)
     ROWS = ("the coming years", "another climate's seasons", "a lasting drier shift")
+    # 1.9.0 (Martin 2026-12-22, "approve the Figure 12 fix"; "what is meant by full record? Do we actually mean from
+    # 2018?"): the first column is not the full record - its forecast cell is fitted on the years before the split
+    # (RECORD_FIT_START to MODEL_AB_SPLIT_DATE), its Ranwell and drier-shift cells on the comparison window
+    # (COMPARISON_WINDOW_START to REFERENCE_CUTOFF_DATE, LCSC_DATA_LIMIT months). Each cell names its window.
+    def yy(ts):
+        return f"{pd.Timestamp(ts).year % 100:02d}"
+    _split = pd.Timestamp(MODEL_AB_SPLIT_DATE)
+    w_fwd = f"({pd.Timestamp(RECORD_FIT_START).year}–{yy(_split - pd.DateOffset(days=1))})"
+    w_cmp = f"({pd.Timestamp(COMPARISON_WINDOW_START).year}–{yy(REFERENCE_CUTOFF_DATE)})"
+    # 1.10.0 (Martin 2026-12-22: "keep the 0.21 line, add 2016–17 to that cell"): 50a's forecast fit at length L takes
+    # the L calendar months immediately before the split (50a fr_all.index >= split - L months), scored after it
+    w_fwd_L = f"({(_split - pd.DateOffset(months=int(RECLEN_MIN_FIT_MONTHS))).year}–{yy(_split - pd.DateOffset(days=1))})"
+    n_short = v(f"reclen_ccw_n_B_{L}_end_open")          # 50a 1.10.0
+    n_open = v("n_open", r39)
+    wells = (f", {n_short:.0f} of {n_open:.0f} wells" if np.isfinite(n_short) and np.isfinite(n_open) and n_short < n_open
+             else "")
+    n_within, n_sh = v("reclen_ccw_bias_m_B_open_short_n_within_ordinary"), v("reclen_ccw_bias_m_B_open_short_n")
+    if np.isfinite(n_within) and np.isfinite(n_sh) and n_within == n_sh:
+        reclen_note = f"every record length within the model's ordinary error ({tol_ord:.2f} m); none is better"
+    elif np.isfinite(n_within) and np.isfinite(n_sh):
+        reclen_note = (f"{n_within:.0f} of {n_sh:.0f} shorter fits within the model's ordinary error ({tol_ord:.2f} m);"
+                       "\nnone is consistently better")
+    else:
+        reclen_note = ""
     leaves = [
-        ("Own coefficients,\nfull record",
-         [(nse(v("modelab_nse_fwd_B_median_all", r48)), None),
-          (nse(v("ranwell_nse_median_model_b")), None),
+        ("Own coefficients,\nabout eight years",
+         [(nse(v("modelab_nse_fwd_B_median_all", r48)) + f"\n{w_fwd}", None),
+          (nse(v("ranwell_nse_median_model_b")) + f"\n{w_cmp}", None),
           # 1.6.0 (D-375; Martin 2026-12-16: "figure 10 and the dryer shift row ... it's mixing its fits"): the drier
           # shift on open ground only, and the full record is Script 39's own fit - the value the text quotes - not a
           # 100-month refit over all wells including the forest
-          (high(v("ccw_1930_open_bias_m_median_B", r39), f"(last {LCSC_DATA_LIMIT} months)"),
+          (high(v("ccw_1930_open_bias_m_median_B", r39), w_cmp),
            lvl(v("ccw_1930_open_bias_m_median_B", r39)))]),
         (f"Own coefficients,\n{RECLEN_MIN_FIT_MONTHS} months",
-         [(nse(v(f"reclen_nse_fwd_B_median_{L}_all")), None),
+         [(nse(v(f"reclen_nse_fwd_B_median_{L}_all")) + f"\n{w_fwd_L}", None),
           # 1.4.0: Ranwell's seasons from the last RECLEN_MIN_FIT_MONTHS months of each paired well's record (50a);
           # a placement at the record's start leaves fewer than RECLEN_MIN_FIT_MONTHS monthly changes and never fits
           # (reclen_ranwell_n_headline_L24_start = 0), as the CCW row has no 24-month start fit
@@ -1216,7 +1240,7 @@ def plot_decision_tree_wells() -> None:
           # 1.8.0 (Martin 2026-12-20, Gemini on v1_108: a 36-month value under a 24-month heading): the column's own
           # length, from the last RECLEN_MIN_FIT_MONTHS months as the Ranwell cell above it (50a's
           # reclen_ccw_bias_m_B_median_L24_end_open; no 24-month start fit exists)
-          (high(v(f"reclen_ccw_bias_m_B_median_{L}_end_open"), f"(last {RECLEN_MIN_FIT_MONTHS} months)"),
+          (high(v(f"reclen_ccw_bias_m_B_median_{L}_end_open"), f"(last {RECLEN_MIN_FIT_MONTHS} months{wells})".replace(", ", ",\n", 1)),
            lvl(v(f"reclen_ccw_bias_m_B_median_{L}_end_open")))]),
         ("Neighbour's coefficients,\nopen dune",
          [(f"r² {r2n:.2f} (own {r2o:.2f})\n|bias| {bn:.2f} m (own {bo:.2f})", holds),
@@ -1228,7 +1252,7 @@ def plot_decision_tree_wells() -> None:
     ]
     INK, OK, NO, MUTED = "#1b1b1b", "#1a7f37", "#b42318", "#6b7280"
     fig, ax = plt.subplots(figsize=(7.5, 6.0), dpi=160)
-    ax.set_xlim(0, 100); ax.set_ylim(2, 98); ax.axis("off")
+    ax.set_xlim(0, 100); ax.set_ylim(0, 98); ax.axis("off")
     def box(x, y, w, h, text, fc="#f4f6f8", ec="#9aa4ae", fs=8, weight="normal", color=INK):
         ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.6,rounding_size=1.2",
                                     fc=fc, ec=ec, lw=0.8))
@@ -1236,28 +1260,42 @@ def plot_decision_tree_wells() -> None:
     def arrow(x0, y0, x1, y1, color=MUTED):
         ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
                     arrowprops=dict(arrowstyle="-|>", color=color, lw=0.8, shrinkA=0, shrinkB=0))
-    box(42, 93, 38, 6, "A well's record\n(open dune and coastal forest)", weight="bold")   # 1.3.1: wide enough for its text
-    box(85, 93, 20, 6, "Main forest:\nstop", fc="#fdecea", ec=NO, color=NO, weight="bold")
-    ax.text(85, 87.5, "drainage not identified;\nforecast fails (Section 5.2)", ha="center", va="top", fontsize=6.5, color=NO)
-    arrow(61.6, 93, 74.4, 93, NO)
-    box(28.5, 78, 32, 5.5, "Use the well's own coefficients")
-    box(74, 78, 32, 5.5, "Use a neighbour's coefficients")
-    arrow(36, 89.8, 30, 81); arrow(50, 89.8, 72, 81)
-    xs = [15, 42, 74]   # 1.3.1: leaves 25 wide, so the longest heading and the neighbour cell sit inside
-    for x, (head, rows) in zip(xs, leaves):
-        arrow(28.5 if x < 50 else 74, 75.2, x, 70.2)
-        box(x, 66.3, 25, 6.5, head,   # 1.3.1: a line of space above the first row label
+    # 1.10.0 (Martin 2026-12-22: "rebalance the figure. The box drainage not identified projects too far to the right"):
+    # the record box and the stop box sit over the three columns, the whole diagram centred on the figure; the
+    # positions follow from the column centres XS and the box widths, so the arrows move with them
+    XS, LW = [21, 48, 79], 25                   # leaf centres and width: columns span 8.5 to 91.5
+    CX = (XS[0] + XS[-1]) / 2                   # 50: the diagram's centre line
+    RW, SW, GAP = 38, 28, 8                     # record box, stop box and the arrow between them
+    rx = CX - (RW + GAP + SW) / 2 + RW / 2      # the pair centred on CX
+    sx = rx + RW / 2 + GAP + SW / 2
+    box(rx, 93, RW, 6, "A well's record\n(open dune and coastal forest)", weight="bold")   # 1.3.1: wide enough for its text
+    # 1.9.0 (Martin 2026-12-22: "really the drainage not identified, e.g. underneath the main forest, is what the label
+    # should say ... this diagram is supposed to be for use by other managers"): the stop is the condition, the forest
+    # the example
+    box(sx, 92.5, SW, 8.5, "Drainage not identified\n(e.g. under the main forest):\nno prediction",
+        fc="#fdecea", ec=NO, color=NO, weight="bold", fs=7.2)
+    ax.text(sx, 86.6, "the forecast fails there (Section 5.2)", ha="center", va="top", fontsize=6.3, color=NO)
+    arrow(rx + RW / 2 + 0.6, 93, sx - SW / 2 - 0.6, 93, NO)
+    ox, nx = (XS[0] + XS[1]) / 2, XS[2]          # the choice boxes over their columns
+    box(ox, 78, 32, 5.5, "Use the well's own coefficients", fs=7.6)
+    box(nx, 78, 27, 5.5, "Use a neighbour's coefficients", fs=7.6)   # 1.10.0: no wider than its column
+    arrow(rx - 4, 89.8, ox, 81); arrow(rx + 8, 89.8, nx, 81)
+    for x, (head, rows) in zip(XS, leaves):
+        arrow(ox if x < nx else nx, 75.2, x, 70.2)
+        box(x, 66.3, LW, 6.5, head,   # 1.3.1: a line of space above the first row label
             fc="#ffffff", weight="bold", fs=7.2)
         for k, (txt, ok) in enumerate(rows):
             y = 52 - 15 * k
             fc, ec, col = ("#f4f6f8", "#c4cbd2", INK) if ok is None else (("#e7f5ec", OK, INK) if ok else ("#fdecea", NO, INK))
-            box(x, y, 25, 8.5, txt, fc=fc, ec=ec, color=col, fs=7.2)
+            box(x, y, LW, 8.5, txt, fc=fc, ec=ec, color=col, fs=7.2)
             if ok is not None:
                 ax.text(x + 11.6, y + 3.0, "✓" if ok else "✗", ha="right", va="center", fontsize=9,
                         color=OK if ok else NO, weight="bold")
+    if reclen_note:   # 1.9.0: under the drier-shift row, the record-length result behind its 24-month cell
+        ax.text(ox, 22 - 4.25 - 3.2, reclen_note, ha="center", va="center", fontsize=6.3, color=MUTED, style="italic")
     for k, name in enumerate(ROWS):
-        ax.text(0.5, 52 - 15 * k + 6.4, name, ha="left", va="center", fontsize=7, color=MUTED, style="italic")
-    ax.text(50, 9, f"✓ / ✗: the neighbour test against each well's own coefficients, on a rule fixed before the run\n"
+        ax.text(XS[0] - LW / 2 - 0.6, 52 - 15 * k + 6.4, name, ha="left", va="center", fontsize=7, color=MUTED, style="italic")
+    ax.text(50, 4.8, f"✓ / ✗: the neighbour test against each well's own coefficients, on a rule fixed before the run\n"
                    f"(r² within {TRANSFER_R2_TOL:g}; median absolute bias within {TRANSFER_BIAS_TOL_M:g} m; the drier shift on bias alone). Own-coefficient "
                    f"drier-shift rows\nare marked against the model's ordinary error over a span that long in the modern record\n({tol_ord:.2f} m); "
                    "unmarked rows are the reference. "

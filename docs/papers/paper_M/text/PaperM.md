@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_123.odt — do not edit. source-sha256=fbb2f14ffecdd937 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_124.odt — do not edit. source-sha256=2083e598f0738c5c pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -39,28 +39,6 @@ This paper uses both tests to choose among the three forms at a coastal dune aqu
 
 Newborough Warren (Anglesey, Wales) is a coastal dune system of 865 ha. Its monitoring network has 88 dipwells, read at the end of each month. Monthly rainfall and Thornthwaite PET come from a single station, RAF Valley, 16 km away. Thornthwaite's method is used because it needs temperature alone, which the station records from 1930, when the hindcasts begin. Oudin's formula (Oudin et al., 2005), which also needs temperature alone, gives the same split-sample skill on the open dune (0.78 and 0.80 against 0.79 and 0.81); it is drawn from the same temperatures, so it is a check, not an independent forcing. The other methods compared can be computed only from 1941 (Hargreaves, Priestley--Taylor and Makkink) or from 1957 (Penman--Monteith, which needs wind and humidity), so none could drive the hindcasts, and Penman--Monteith could not score Ranwell's 1951--53 readings; Section 4.7 compares it with Thornthwaite over 1989--96. Each reading is bucketed to the month it describes, and rainfall and PET enter for the same month, with no lag. The records used, their periods and where each enters the paper are listed in Table 1.
 
-A reference network of 66 wells is used: wells with at least 100 months of record that were still being read in February 2026. Each well's record here runs from January 2010 to February 2026, the 194 months on which every full-record fit is made; the wells were read in a median of 189 of those months (range 140--194). The wells entered the record over five years: 30 wells were first read by January 2010, 29 later in 2010 and 7 after that, the last 3 in July 2014 (Figure 2). Before the January 2018 split the records are therefore of uneven length: a median of 91.5 of the 96 months, and as few as 42.
-
-Every result is a per-well fit, reported as the median and range over wells. Where results need grouping they are grouped by land cover, open dune or pine forest, or for a set of wells named by location: the main forest (NW10, CEH2, CEH13, CEH14, CEH20, CEH30, CEH32, CEH33 and CEH34) and the coastal forest (NW9, CEH16, CEH17, CEH19 and CEH31). Figure 1 maps the wells by group.
-
-![](Pictures/NRG_v1_73_48_08_site_map.png){width="468.00pt" height="430.56pt"}
-
-Figure 1. The reference wells by well group: the open dune, the coastal forest, the main forest and the two other forest wells. Also shown are the forest boundary and the block clear-felled in December 2017. Ringed: the 9 wells read in 1989--96 (Section 4.4). Triangles: Ranwell's three headline sites of 1951--53. Labelled: the wells named in the text. Hillshade of the site's elevation model; Ordnance Survey grid.
-
-![](Pictures/NRG_v1_119_48_11_well_records.png){width="441.71pt" height="640.00pt"}
-
-Figure 2. Each reference well's record, January 2010 to February 2026, by well group, with wells ordered by first reading. Coloured: read; dark grey: dry, below the dipwell's base; light grey: flooded, inaccessible or lost; white: not read. Dashed: the January 2018 split.
-
-![](Pictures/NRG_v1_119_48_12_water_budget.png){width="468.00pt" height="389.20pt"}
-
-Figure 3. The four models at D8, open dune. Top: monthly rainfall at RAF Valley, and PET by Thornthwaite's method (the models' forcing), Oudin's and Penman--Monteith's (to December 2023, where the hourly weather ends). Below: the observed level and each model's free run, fitted on January 2010 to February 2026 and started at the first reading. The two models without drainage drift from the record; the fixed and fitted floors follow it.
-
-![](Pictures/NRG_v1_122_48_13_open_dune_mean_1930.png){width="468.00pt" height="455.40pt"}
-
-Figure 4. The four models run from December 1930, averaged over the open-dune wells. Each is fitted on January 2010 to February 2026; the two floors start at equilibrium (Section 3.4), the water budget and the TLM at their mean level over the fitting period. (a) The whole run: without drainage, the water budget rises above the ground and the TLM falls metres below it, while both floors stay near the observed level. (b) 2010--2026, averaged over the wells read each month; below, the number of wells read.
-
-The coefficients a study reports belong to the record they were fitted on, and in a network installed progressively the record is not one thing. Every fit is per well, either on the well's full record, from January 2010, or on a common comparison window, the same 98 calendar months at every well, January 2018 to February 2026, so that wells are compared under the same climate. A month in which a well was found dry is not filled: it enters the fit only as the fact that the level was below the bottom of the dipwell that month. The split-sample tests fit each well on one side of January 2018 and test it on the other.
-
 **Table 1.** The records used in this paper. Periods are calendar years. Wells: the wells or sites each record covers; the ground elevations are counted among the reference wells.
 
   ------------------------------------------------------------------- ------------------------------------------------------------ -------------- --------------------------------------- ----------------------------------------------------------------------------------------------------------------
@@ -70,13 +48,27 @@ The coefficients a study reports belong to the record they were fitted on, and i
   Countryside Council for Wales                                       Monthly water levels at wells the network still reads        1989--96       9 wells                                 The drier-decade hindcast (Sections 3.5 and 4.4)
   Ranwell (1959)                                                      Monthly water levels at slack sites, positions approximate   1951--53       3 sites                                 The seasons hindcast (Sections 3.5 and 4.4)
   Differential-GPS survey                                             Ground elevation at the wells                                2010           59 of the 66 reference wells            The floor at mean high water (Section 3.2)
-  Welsh Government LiDAR terrain model                                Ground elevation at the other wells; the site hillshade      2021--22       7 of the 66 reference wells             The floor at mean high water, Figure 1 and the LiDAR check (Sections 3.2 and 4.7)
+  Welsh Government LiDAR terrain model                                Ground elevation at the other wells; the site hillshade      2021--22       7 of the 66 reference wells             The floor at mean high water, the site map and the LiDAR check (Sections 3.2 and 4.7)
   UKCP18 probabilistic projections (Met Office Hadley Centre, 2018)   Seasonal changes in rainfall and temperature, RCP8.5         2050s, 2080s   Wales                                   The projections (Sections 3.7 and 4.8)
   ------------------------------------------------------------------- ------------------------------------------------------------ -------------- --------------------------------------- ----------------------------------------------------------------------------------------------------------------
 
+A reference network of 66 wells is used: wells with at least 100 months of record that were still being read in February 2026. Each well's record here runs from January 2010 to February 2026, the 194 months on which every full-record fit is made; the wells were read in a median of 189 of those months (range 140--194). The wells entered the record over five years: 30 wells were first read by January 2010, 29 later in 2010 and 7 after that, the last 3 in July 2014 (Figure 1). Before the January 2018 split the records are therefore of uneven length: a median of 91.5 of the 96 months, and as few as 42.
+
+Every result is a per-well fit, reported as the median and range over wells. Where results need grouping they are grouped by land cover, open dune or pine forest, or for a set of wells named by location: the main forest (NW10, CEH2, CEH13, CEH14, CEH20, CEH30, CEH32, CEH33 and CEH34) and the coastal forest (NW9, CEH16, CEH17, CEH19 and CEH31). Figure 2 maps the wells by group.
+
+![](Pictures/NRG_v1_119_48_11_well_records.png){width="441.71pt" height="640.00pt"}
+
+Figure 1. Each reference well's record, January 2010 to February 2026, by well group, with wells ordered by first reading. Coloured: read; dark grey: dry, below the dipwell's base; light grey: flooded, inaccessible or lost; white: not read. Dashed: the January 2018 split.
+
+![](Pictures/NRG_v1_73_48_08_site_map.png){width="468.00pt" height="430.56pt"}
+
+Figure 2. The reference wells by well group: the open dune, the coastal forest, the main forest and the two other forest wells. Also shown are the forest boundary and the block clear-felled in December 2017. Ringed: the 9 wells read in 1989--96 (Section 4.4). Triangles: Ranwell's three headline sites of 1951--53. Labelled: the wells named in the text. Hillshade of the site's elevation model; Ordnance Survey grid.
+
+The coefficients a study reports belong to the record they were fitted on, and in a network installed progressively the record is not one thing. Every fit is per well, either on the well's full record, from January 2010, or on a common comparison window, the same 98 calendar months at every well, January 2018 to February 2026, so that wells are compared under the same climate. A month in which a well was found dry is not filled: it enters the fit only as the fact that the level was below the bottom of the dipwell that month. The split-sample tests fit each well on one side of January 2018 and test it on the other.
+
 # []{#anchor}3. The models and how they are tested
 
-The models are steps in one progression, each adding one assumption about drainage to the one before (Figure 3). A water budget has no drainage, and the traditional linear model (TLM) adds a constant drainage, the same every month (Section 3.1). The fixed-floor model makes drainage depend on the level, above a floor set in advance at 3.7 m below ground or at the sea's mean high water (Section 3.2); these are the two grey lines in the figures. The fitted-floor model fits that floor to the record (Section 3.3).
+The models are steps in one progression, each adding one assumption about drainage to the one before. A water budget has no drainage, and the traditional linear model (TLM) adds a constant drainage, the same every month (Section 3.1). The fixed-floor model makes drainage depend on the level, above a floor set in advance at 3.7 m below ground or at the sea's mean high water (Section 3.2); these are the two grey lines in the figures. The fitted-floor model fits that floor to the record (Section 3.3).
 
 ## []{#anchor-1}3.1 The water budget and the TLM
 
@@ -113,19 +105,19 @@ These are the two grey lines in the split-sample and hindcast figures of Section
 
 The fitted-floor model fits *d* with the other three: four numbers, by least squares. Nothing about where the water goes is assumed, so its floor is a fitted level, not a measured one. It lies inside the range the water table moves through, near its mean: a median 1.5 m below ground (Section 4.7). Below it the drainage term runs backwards and returns water, which a free-draining dune aquifer does only if water rises from beneath.
 
-This is the model used by Pastas (Collenteur et al., 2019), widely used open-source software for groundwater records, but written one month at a time, whereas Pastas is usually daily. Pastas describes the response to recharge, rain plus a negative share *f* of PET, as building up exponentially towards a long-run gain *A* with response time *a*. Its three numbers convert directly to these: β₃ = 1 − exp(−1/*a*), β₁ = *A*·β₃ and β₂ = −*f*·*A*·β₃. Run at every well on the RAF Valley weather, the two forms give identical levels. Fitted independently to the same wells on the full record, Pastas agrees with the fitted-floor model well by well (Figure 5): Spearman ρ is 1.00 for β₁, 0.97 for β₂ and 0.98 for β₃, on the 63 wells whose response time Pastas identifies. That agreement checks the code; it is not evidence for the model. The values agree in rank rather than exactly, because Pastas fits the levels with an autoregressive noise model, while the fitted-floor model is fitted to the monthly changes by least squares.
+This is the model used by Pastas (Collenteur et al., 2019), widely used open-source software for groundwater records, but written one month at a time, whereas Pastas is usually daily. Pastas describes the response to recharge, rain plus a negative share *f* of PET, as building up exponentially towards a long-run gain *A* with response time *a*. Its three numbers convert directly to these: β₃ = 1 − exp(−1/*a*), β₁ = *A*·β₃ and β₂ = −*f*·*A*·β₃. Run at every well on the RAF Valley weather, the two forms give identical levels. Fitted independently to the same wells on the full record, Pastas agrees with the fitted-floor model well by well (Figure 3): Spearman ρ is 1.00 for β₁, 0.97 for β₂ and 0.98 for β₃, on the 63 wells whose response time Pastas identifies. That agreement checks the code; it is not evidence for the model. The values agree in rank rather than exactly, because Pastas fits the levels with an autoregressive noise model, while the fitted-floor model is fitted to the monthly changes by least squares.
 
 Three details of the fit. A fit here is one least-squares estimate of a model's coefficients from one well's record over one stretch of months. *d* enters the least-squares fit through an intercept, α_B = β₃·*d*, and is recovered from it. β₃ is held to at least 0.0001 a month; where the least-squares estimate falls below that, the well is refitted with β₃ at the bound, and β₃ is given no standard error. Pastas does the same more tightly: its response time must be positive and is capped at 10,000 days, which holds β₃ at or above 0.0030, and at CEH13 it sits on that cap. A fit held at either bound means the record does not identify the drainage there; the value is a limit, not a measurement. No well reaches the bound on the common window, the full record or the 1989--96 hindcast. Of the 2,222 fits on records of 80 months or less (every well, length and placement of Section 4.3, for the forecast, the within-record hindcast and the stability test), 41 reach it, 37 of them at 6 main-forest wells, and none of those fits forecasts usefully. Pastas's response times were converted from days to months with the mean month length; the conversion was checked on synthetic wells generated from known coefficients, which it recovers.
 
 ![](Pictures/NRG_v1_71_48_01_pastas_vs_ssm.png){width="300.00pt" height="540.00pt"}
 
-Figure 5. Per-well coefficients of Pastas's exponential-response model against the fitted-floor model on the full record. Crosses mark wells whose response time Pastas does not identify. Dashed: 1:1.
+Figure 3. Per-well coefficients of Pastas's exponential-response model against the fitted-floor model on the full record. Crosses mark wells whose response time Pastas does not identify. Dashed: 1:1.
 
 ## []{#anchor-4}3.4 Free runs, starting levels and skill
 
 Every test below is scored for all three models. Each model is fitted to the same months at the same wells and run under the same rules. Every result is a free run. The coefficients are fitted to a record of weather and water levels. The model is then taken back to the start and run forward on the weather alone, each month from its own previous level. The observed level never enters again. Skill is the Nash--Sutcliffe efficiency of the simulated level (NSE; Nash and Sutcliffe, 1970). 1 is a perfect run, 0 is no better than quoting the well's mean level, and below 0 is worse than that mean.
 
-A free run needs a level to start from. Runs over the modern record start from the well's first reading on the side being scored. Runs from 1930 start each drainage model at the level where, under the mean rainfall and PET of the whole climate record (December 1930 to February 2026, 71.5 mm and 53.0 mm a month), drainage balances what rain adds less what evaporation takes: h\* = *d* + (β₁·P̄ − β₂·P̄ET)/β₃. With β₃ at a median 0.094 a month at the 1989--96 wells, the start is forgotten within a few years: started 1 m higher or lower, the 1989--96 run does not change. The water budget and the TLM have no such level. Each starts from the well's mean observed level over the months it was fitted on, and its start is never forgotten (Figure 4).
+A free run needs a level to start from. Runs over the modern record start from the well's first reading on the side being scored. Runs from 1930 start each drainage model at the level where, under the mean rainfall and PET of the whole climate record (December 1930 to February 2026, 71.5 mm and 53.0 mm a month), drainage balances what rain adds less what evaporation takes: h\* = *d* + (β₁·P̄ − β₂·P̄ET)/β₃. With β₃ at a median 0.094 a month at the 1989--96 wells, the start is forgotten within a few years: started 1 m higher or lower, the 1989--96 run does not change. The water budget and the TLM have no such level. Each starts from the well's mean observed level over the months it was fitted on, and its start is never forgotten.
 
 ## []{#anchor-5}3.5 Out-of-sample tests
 
@@ -146,6 +138,16 @@ UKCP18 gives no PET. PET is therefore computed from each sample's projected temp
 Three other PET methods are computed from the same samples for comparison: Thornthwaite with its heat index recomputed; Oudin's formula, which also needs temperature alone; and Penman--Monteith, from projected temperature, humidity and radiation, with wind held at today's. Projections are quoted at the 50th percentile of the samples, with the 10th to 90th. They are used with comparison-window fits (Table 3) at the 56 wells where β₃ is identified both by the fitted-floor model and with a fixed floor (Section 3.2). They assume the coefficients hold under a climate the record has not seen.
 
 # []{#anchor-6}4. Results
+
+The four models are first shown whole, before the tests that follow take them apart. At one open-dune well, D8, each fitted to the full record and run freely from its first reading, the two models without drainage drift from the record while the fixed and fitted floors follow it (Figure 4). Run from 1930 and averaged over the open-dune wells, the water budget rises above the ground and the TLM falls metres below it, while both floors stay with the observed level (Figure 5). The tests then take the models in-sample (Section 4.1), across the 2018 split (Section 4.2), on shorter records (Section 4.3), in the hindcasts (Section 4.4) and at neighbouring wells (Section 4.5).
+
+![](Pictures/NRG_v1_119_48_12_water_budget.png){width="468.00pt" height="389.20pt"}
+
+Figure 4. The four models at D8, open dune. Top: monthly rainfall at RAF Valley, and PET by Thornthwaite's method (the models' forcing), Oudin's and Penman--Monteith's (to December 2023, where the hourly weather ends). Below: the observed level and each model's free run, fitted on January 2010 to February 2026 and started at the first reading. The two models without drainage drift from the record; the fixed and fitted floors follow it.
+
+![](Pictures/NRG_v1_122_48_13_open_dune_mean_1930.png){width="468.00pt" height="455.40pt"}
+
+Figure 5. The four models run from December 1930, averaged over the open-dune wells. Each is fitted on January 2010 to February 2026; the two floors start at equilibrium (Section 3.4), the water budget and the TLM at their mean level over the fitting period. (a) The whole run: without drainage, the water budget rises above the ground and the TLM falls metres below it, while both floors stay near the observed level. (b) 2010--2026, averaged over the wells read each month; below, the number of wells read.
 
 ## []{#anchor-6}4.1 In-sample: what the drainage term adds
 

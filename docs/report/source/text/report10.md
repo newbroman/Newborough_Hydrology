@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/source/odt/report10.odt — do not edit. source-sha256=58e9a29d9ad39143 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/source/odt/report10.odt — do not edit. source-sha256=a33dd4ccaa8ecf45 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}**Discussion**
@@ -79,7 +79,7 @@ This has a direct --- and reassuring --- consequence for the cluster water balan
 
 One consequence follows directly for the atmospheric-draw coefficient. C4\'s β₂ (2.49) lies within the open-dune range (C3o 1.92, C2 2.57, C1 3.09), and its β₃ is not identified. That is not, however, the same as saying that more water evaporates beneath the plantation. β₂ measures the water-table response per unit of atmospheric demand, not the evaporative flux itself: the same loss produces a larger head change where less drainable storage is available to absorb it, so the coefficient carries the substrate as well as the demand. The two forest clusters make the point directly. C4 and C3f carry broadly the same Corsican pine canopy, yet their β₂ differ almost two-fold, C4 2.49 against C3f 1.29, the lowest in the network; a canopy effect common to both cannot produce that contrast. What differs is position: C4 on the ridge flank, C3f on deeper coastal ground whose higher WTF-derived Sₐ converts a given evaporative flux into a smaller head change (Section 5.6.1). C4\'s own storage is not low: corrected for interception, its Sₐ (0.261) lies inside the open-dune range (0.207 at C1 to 0.369 at C3o), and so does its β₂. The report therefore treats the fitted C4 β₂ as real, and reads it as an open-dune head response rather than as evidence of elevated evaporation beneath the canopy.
 
-CEH14 is treated separately. On the ridge flank, its fit is acceptable (NSE 0.05; Section 4.4) but its implied drainage base lies above ground, so its β₃ does not measure drainage there. It is excluded from the drainage decay half-life map (Section 4.9.3) and the per-well mechanistic interpretation on that ground.
+CEH14 is treated separately. On the ridge flank, its fit is barely better than its own mean (NSE 0.05; Section 4.4), and its implied drainage base lies above ground, so its β₃ does not measure drainage there. It is excluded from the drainage decay half-life map (Section 4.9.3) and the per-well mechanistic interpretation on that ground.
 
 Under the fitted-floor model no well returns a negative atmospheric-draw coefficient: CEH6 (C1) gives +2.50, and the C1 centroid\'s (3.09) is the highest in the network.
 

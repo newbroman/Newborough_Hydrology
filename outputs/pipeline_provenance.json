@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T23:00:05",
+ "generated": "2026-12-22T12:01:18",
  "orchestrator": "2.35.0",
  "steps": {
   "00_climate_summary.py": {
@@ -1675,6 +1675,8 @@
     "outputs/48_pastas_crosscheck/48_11_well_records.png": "a49404f329d40aca97c59e7d7d9eebe3e813112a1ae1a6db49705cd9fc4a5c94",
     "outputs/48_pastas_crosscheck/48_12_water_budget.csv": "69cf56bd7f6c967cdbe1c94be2392d80f7903a42eb1b921ed761cf46059598e6",
     "outputs/48_pastas_crosscheck/48_12_water_budget.png": "7f38b6065ffb6d2eb9424e7f0edf4bc063756a8230cfa1d4734a473f71151c99",
+    "outputs/48_pastas_crosscheck/48_13_open_dune_mean_1930.csv": "f4eaf7c665bce90d12265d6609ab846415b3303cf2480d77ae3da497497c507b",
+    "outputs/48_pastas_crosscheck/48_13_open_dune_mean_1930.png": "f183c8707a679f7759e90121d211ed57319437ceb198b3fdeb71312c1cb572d6",
     "outputs/48_pastas_crosscheck/48_report_numbers.csv": "eb2a7f90adcee69563a812b47fc3814f86bc8c2fabdaacc2081828d3bea1087c"
    },
    "fallbacks": [],
@@ -1690,9 +1692,9 @@
     "outputs/08_model_benchmarking/08_perwell_nse.csv": "fb2230fac145ad6209e95805c893ae931fbc1fca65d599e71cc44231aeed9a8d"
    },
    "inputs_unresolved": [],
-   "seconds": 61.4,
-   "started": "2026-12-21T22:59:04",
-   "version": "1.36.1"
+   "seconds": 72.1,
+   "started": "2026-12-22T12:00:06",
+   "version": "1.37.0"
   },
   "50a_record_length.py": {
    "emitted": {

@@ -1,15 +1,23 @@
-claim_id,doc,context,field
-report8_total,docs/report/source/text/report8.md,The pipeline comprises 71 registered steps,total_registered
-report8_analytical,docs/report/source/text/report8.md,By tier: 45 analytical,by_tier.analytical_toplevel
-report8_default,docs/report/source/text/report8.md,By execution: 55 run in a default pass,by_exec.default
-report8_same_total,docs/report/source/text/report8.md,each account for the same 71 steps,total_registered
-report_abstract_total,docs/report/source/text/report.md,analytical pipeline of 71 steps,total_registered
-report12_total,docs/report/source/text/report12.md,analytical pipeline of 71 steps,total_registered
-report15_total,docs/report/source/text/report15.md,comprises 71 steps,total_registered
-summary_en_total,docs/academic_summaries/text/academic_Summary.md,a 71-step reproducible Python pipeline,total_registered
-summary_cy_total,docs/academic_summaries/text/crynodeb_academaidd.md,piblinell Python ailadroddadwy 71-cam,total_registered
-ms_total,docs/report/text/Newborough_Methods_Supplement.md,71 registered steps,total_registered
-ms_analytical,docs/report/text/Newborough_Methods_Supplement.md,45 analytical,by_tier.analytical_toplevel
-ms_default,docs/report/text/Newborough_Methods_Supplement.md,By execution: 55 run in,by_exec.default
-ms_those_steps,docs/report/text/Newborough_Methods_Supplement.md,Those 71 steps are classified,total_registered
-ms_same_total,docs/report/text/Newborough_Methods_Supplement.md,each account for the same 71 steps,total_registered
+claim_id,doc,context,field,members
+report8_total,docs/report/source/text/report8.md,The pipeline comprises 71 registered steps,total_registered,
+report8_analytical,docs/report/source/text/report8.md,By tier: 45 analytical,by_tier.analytical_toplevel,
+report8_default,docs/report/source/text/report8.md,By execution: 55 run in a default pass,by_exec.default,
+report8_same_total,docs/report/source/text/report8.md,each account for the same 71 steps,total_registered,
+report_abstract_total,docs/report/source/text/report.md,analytical pipeline of 71 steps,total_registered,
+report12_total,docs/report/source/text/report12.md,analytical pipeline of 71 steps,total_registered,
+report15_total,docs/report/source/text/report15.md,comprises 71 steps,total_registered,
+summary_en_total,docs/academic_summaries/text/academic_Summary.md,a 71-step reproducible Python pipeline,total_registered,
+summary_cy_total,docs/academic_summaries/text/crynodeb_academaidd.md,piblinell Python ailadroddadwy 71-cam,total_registered,
+ms_total,docs/report/text/Newborough_Methods_Supplement.md,71 registered steps,total_registered,
+ms_analytical,docs/report/text/Newborough_Methods_Supplement.md,45 analytical,by_tier.analytical_toplevel,
+ms_default,docs/report/text/Newborough_Methods_Supplement.md,By execution: 55 run in,by_exec.default,
+ms_those_steps,docs/report/text/Newborough_Methods_Supplement.md,Those 71 steps are classified,total_registered,
+ms_same_total,docs/report/text/Newborough_Methods_Supplement.md,each account for the same 71 steps,total_registered,
+report8_diagnostic,docs/report/source/text/report8.md,seventeen diagnostic,by_tier.optin_diagnostic,
+report8_display,docs/report/source/text/report8.md,"nine display/utility --- Script 26c (MSL5 report-format figures), Script 09f (the management-effects synthesis figure), Script 09g (the mechanism-diagram figure suite), Script 27 (the greyscale figure-conversion utility), Script 43 (the Ranwell 1959 historical water-table site georeference) and Scripts 45, 46, 47 and 47b",by_tier.display_utility,tier=D
+report8_optin,docs/report/source/text/report8.md,"thirteen (Scripts 24b, 31, 31b, 50a--50e, 51, 53, 54, 55 and 56) only behind",by_exec.optin,exec=optin
+report8_ondemand,docs/report/source/text/report8.md,"three (Script 14b, the year-of-crossing bootstrap withdrawn from the report; Script 27, greyscale conversion; and Script 47, the century hindcast film) only on demand",by_exec.ondemand,exec=ondemand
+ms_display,docs/report/text/Newborough_Methods_Supplement.md,"9 display/utility (Scripts 26c, 09f, 09g, 27, 43, 45, 46, 47, 47b)",by_tier.display_utility,tier=D
+ms_diagnostic,docs/report/text/Newborough_Methods_Supplement.md,and 17 diagnostic,by_tier.optin_diagnostic,
+ms_optin,docs/report/text/Newborough_Methods_Supplement.md,"13 --- Scripts 24b, 31 and 31b (the Phase 16 remainder), 50a--50e, 51, 53, 54, 55 and 56 --- run only",by_exec.optin,exec=optin
+ms_ondemand,docs/report/text/Newborough_Methods_Supplement.md,"3 --- Scripts 14b (the year-of-crossing bootstrap, withdrawn from the report; \--step 14b), 27 (greyscale conversion) and 47 (the century hindcast film) --- only on demand",by_exec.ondemand,exec=ondemand

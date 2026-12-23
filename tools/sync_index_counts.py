@@ -80,7 +80,18 @@ import re
 import sys
 from pathlib import Path
 
-__version__ = "1.4.0"  # Hollingham (2026) — 2026-09-24
+__version__ = "1.5.0"  # Hollingham (2026) — 2026-12-23
+# 1.5.0 — D-383 (Martin 2026-12-23: "add gate checks to the step counts in report 8 and the method
+#         supplement and the readme phase table"). readme.md's phase table stopped at the vintage before
+#         Scripts 26d, 47b, 50a-50e and 56: Phases 13-22 gave steps 31-33 ... 64 against a manifest of 31-34
+#         ... 71, and no marker or gate looked at it. (a) PL:ondemand (by_exec.ondemand), and three TEXT
+#         keys, PL:display_scripts / PL:optin_scripts / PL:ondemand_scripts, the manifest's script lists
+#         ("24b, 31, 31b, 50a–50e, 51, 53, 54, 55 and 56"), so a list beside its count cannot lag it;
+#         (b) a table between <!--PL:phase_table--> and <!--/PL:phase_table--> lines has its Steps column
+#         STAMPED from the manifest (min–max index of the phase), and its Scripts column CHECKED: the
+#         scripts it names (ranges and "NN suite" expanded, parentheticals ignored) must equal the phase's
+#         manifest scripts, and every phase 1..total_phases must have exactly one row. A Scripts column
+#         that is wrong is a fault in both modes - its annotations are hand-written, so it is not rewritten.
 # 1.4.0 — counts that are not pipeline counts. Martin, on the audit note's line
 #         "the same sweep is worth repeating when a rename lands": "if this is the
 #         case then it needs to be included as a gate". So: (a) DERIVED keys read
@@ -136,7 +147,152 @@ _KEYS = {
     "diagnostic": lambda m: m["by_tier"]["optin_diagnostic"],
     "default": lambda m: m["by_exec"]["default"],
     "optin": lambda m: m["by_exec"]["optin"],
+    "ondemand": lambda m: m["by_exec"]["ondemand"],
 }
+
+
+def _script_key(script: str) -> str | None:
+    k = re.match(r"(?:run_)?(\d{1,2}[a-z]?)_", script)
+    if not k:
+        return None
+    return k.group(1)                       # as the file is named: "09f", "01b", "47b"
+
+
+def _sort_key(k: str):
+    n = re.match(r"(\d+)([a-z]?)", k)
+    return (int(n.group(1)), n.group(2))
+
+
+def script_list(manifest: dict, field: str, value: str) -> str:
+    """'24b, 31, 31b, 50a–50e, 51, 53, 54, 55 and 56': the manifest's scripts with
+    tier/exec == value, by script number, a run of three or more lettered siblings
+    collapsed to a range."""
+    keys = sorted({k for s in manifest["steps"] if str(s.get(field)) == value
+                   for k in [_script_key(s["script"])] if k}, key=_sort_key)
+    out, i = [], 0
+    while i < len(keys):
+        n, l = re.match(r"(\d+)([a-z]?)", keys[i]).groups()
+        j = i
+        while (l and j + 1 < len(keys)
+               and re.match(r"(\d+)([a-z]?)", keys[j + 1]).groups() == (n, chr(ord(l) + (j + 1 - i)))):
+            j += 1
+        if j - i >= 2:
+            out.append(f"{keys[i]}\u2013{keys[j]}")
+            i = j + 1
+        else:
+            out.append(keys[i])
+            i += 1
+    return out[0] if len(out) == 1 else ", ".join(out[:-1]) + " and " + out[-1]
+
+
+# text-valued keys: script lists stamped beside their counts
+_TEXT_KEYS = {
+    "display_scripts": lambda m: script_list(m, "tier", "D"),
+    "optin_scripts": lambda m: script_list(m, "exec", "optin"),
+    "ondemand_scripts": lambda m: script_list(m, "exec", "ondemand"),
+}
+
+PHASE_TABLE_OPEN, PHASE_TABLE_CLOSE = "<!--PL:phase_table-->", "<!--/PL:phase_table-->"
+
+
+def _norm(k: str) -> str:
+    n = re.match(r"(\d+)([a-z]?)", k)
+    return f"{int(n.group(1))}{n.group(2)}"
+
+
+def phase_scripts(manifest: dict) -> dict[int, tuple[set[str], int, int]]:
+    """phase -> (normalised script keys, first index, last index)."""
+    out: dict[int, tuple[set[str], int, int]] = {}
+    for s in manifest["steps"]:
+        k = _script_key(s["script"])
+        ph, ix = int(s["phase"]), int(s["index"])
+        keys, lo, hi = out.get(ph, (set(), ix, ix))
+        if k:
+            keys.add(_norm(k))
+        out[ph] = (keys, min(lo, ix), max(hi, ix))
+    return out
+
+
+def parse_scripts_cell(cell: str, phase_keys: set[str], all_keys: set[str]) -> set[str]:
+    """The scripts a phase-table cell names. Parentheticals and the word 'suite' are
+    ignored; 'A–B' is every script of THIS phase numbered A..B; a bare number that is
+    not a script is its lettered suite ('50' -> 50a..50e)."""
+    text = re.sub(r"\([^)]*\)", " ", cell).replace("suite", " ")
+    named: set[str] = set()
+    for tok in [t.strip() for t in text.split(",") if t.strip()]:
+        rng = re.fullmatch(r"(\d{1,2}[a-z]?)\s*(?:\u2013|--|-)\s*(\d{1,2}[a-z]?)", tok)
+        if rng:
+            a, b = int(re.match(r"\d+", rng.group(1)).group(0)), int(re.match(r"\d+", rng.group(2)).group(0))
+            named |= {k for k in phase_keys if a <= int(re.match(r"\d+", k).group(0)) <= b}
+            for end in (rng.group(1), rng.group(2)):
+                if _norm(end) not in phase_keys:
+                    named.add(_norm(end) + "?")         # an endpoint outside the phase: a fault
+            continue
+        m = re.fullmatch(r"(\d{1,2}[a-z]?)", tok)
+        if not m:
+            named.add(tok + "?")
+            continue
+        k = _norm(m.group(1))
+        if k in all_keys:
+            named.add(k)
+        else:
+            suite = {x for x in all_keys if re.fullmatch(rf"{k}[a-z]", x)}
+            named |= suite if suite else {k + "?"}
+    return named
+
+
+def stamp_phase_table(text: str, manifest: dict) -> tuple[str, list[str], list[str]]:
+    """(new_text, changes, faults) for every PL:phase_table block in text."""
+    changes: list[str] = []
+    faults: list[str] = []
+    if text.count(PHASE_TABLE_OPEN) != text.count(PHASE_TABLE_CLOSE):
+        _fail("unbalanced PL:phase_table markers")
+    if PHASE_TABLE_OPEN not in text:
+        return text, changes, faults
+    phases = phase_scripts(manifest)
+    all_keys = set().union(*(v[0] for v in phases.values()))
+    total_phases = int(manifest["total_phases"])
+
+    def _block(mo: re.Match) -> str:
+        lines = mo.group(2).split("\n")
+        seen: list[int] = []
+        out = []
+        for line in lines:
+            cells = line.split("|")
+            if len(cells) < 5 or not re.fullmatch(r"\s*\d+\s*", cells[1]):
+                out.append(line)
+                continue
+            ph = int(cells[1])
+            seen.append(ph)
+            if ph not in phases:
+                faults.append(f"phase table: Phase {ph} is not in the manifest")
+                out.append(line)
+                continue
+            keys, lo, hi = phases[ph]
+            named = parse_scripts_cell(cells[2], keys, all_keys)
+            if named != keys:
+                miss = sorted(keys - named, key=_sort_key)
+                extra = sorted(named - keys)
+                faults.append(f"phase table: Phase {ph} Scripts column '{cells[2].strip()}'"
+                              + (f" omits {', '.join(miss)}" if miss else "")
+                              + (f"; names {', '.join(extra)} not in Phase {ph}" if extra else ""))
+            want = f"{lo}" if lo == hi else f"{lo}\u2013{hi}"
+            if cells[3].strip() != want:
+                changes.append(f"phase table: Phase {ph} steps {cells[3].strip()} -> {want}")
+                cells[3] = f" {want} "
+            out.append("|".join(cells))
+        missing = [p for p in range(1, total_phases + 1) if p not in seen]
+        dup = sorted({p for p in seen if seen.count(p) > 1})
+        if missing:
+            faults.append(f"phase table: no row for Phase {', '.join(map(str, missing))} "
+                          f"(the manifest has {total_phases} phases)")
+        if dup:
+            faults.append(f"phase table: Phase {', '.join(map(str, dup))} has more than one row")
+        return mo.group(1) + "\n".join(out) + mo.group(3)
+
+    text = re.sub("(" + re.escape(PHASE_TABLE_OPEN) + ")(.*?)(" + re.escape(PHASE_TABLE_CLOSE) + ")",
+                  _block, text, flags=re.S)
+    return text, changes, faults
 
 
 AUDIT_DOCS = ("CLAUDE.md", "MACHINE_SETUP.md", "readme.md", "PIPELINE_README.md",
@@ -357,7 +513,40 @@ def _summarise(values: dict[str, int]) -> str:
             f"exec {values['default']}+{values['optin']} opt-in")
 
 
+def selftest() -> int:
+    m = {"total_phases": 3, "steps": [
+        {"script": "01_a.py", "index": 1, "phase": 1, "tier": "A", "exec": "default"},
+        {"script": "01b_a.py", "index": 2, "phase": 1, "tier": "A", "exec": "default"},
+        {"script": "02_a.py", "index": 3, "phase": 1, "tier": "A", "exec": "default"},
+        {"script": "09f_a.py", "index": 4, "phase": 2, "tier": "D", "exec": "default"},
+        {"script": "50a_a.py", "index": 5, "phase": 3, "tier": "X", "exec": "optin"},
+        {"script": "50b_a.py", "index": 6, "phase": 3, "tier": "X", "exec": "optin"},
+        {"script": "50c_a.py", "index": 7, "phase": 3, "tier": "X", "exec": "optin"},
+        {"script": "51_a.py", "index": 8, "phase": 3, "tier": "X", "exec": "optin"}]}
+    good = ("<!--PL:phase_table-->\n| 1 | 01–02 | 1–3 | core |\n| 2 | 09f | 4 | fig |\n"
+            "| 3 | 50 suite (opt-in), 51 | 5–8 | exp |\n<!--/PL:phase_table-->")
+    cases = []
+    t, ch, f = stamp_phase_table(good, m)
+    cases.append(("a correct table", not ch and not f))
+    t, ch, f = stamp_phase_table(good.replace("| 5–8 |", "| 5–6 |"), m)
+    cases.append(("a stale Steps cell is restamped", ch and not f and "| 5–8 |" in t))
+    t, ch, f = stamp_phase_table(good.replace("50 suite (opt-in), 51", "50 (opt-in)"), m)
+    cases.append(("a Scripts cell missing 51 is a fault", any("omits 51" in x for x in f)))
+    t, ch, f = stamp_phase_table(good.replace("| 2 | 09f | 4 | fig |\n", ""), m)
+    cases.append(("a missing phase row is a fault", any("no row for Phase 2" in x for x in f)))
+    cases.append(("script_list collapses a lettered run",
+                  script_list(m, "exec", "optin") == "50a\u201350c and 51"))
+    cases.append(("script_list keeps the file's spelling", script_list(m, "tier", "D") == "09f"))
+    bad = [n for n, ok in cases if not ok]
+    for n, ok in cases:
+        print(f"  {'ok  ' if ok else 'FAIL'}  {n}")
+    print(f"  sync_index_counts --selftest: {'OK' if not bad else 'FAILED'}")
+    return 1 if bad else 0
+
+
 def main() -> int:
+    if "--selftest" in sys.argv[1:]:
+        return selftest()
     ap = argparse.ArgumentParser(
         description="Stamp index.html's pipeline counts from pipeline_manifest.json.")
     ap.add_argument("--index", type=Path, default=None,
@@ -371,6 +560,9 @@ def main() -> int:
     values = load_manifest(args.manifest)
     for key, fn in _DERIVED.items():
         values[key] = int(fn())
+    raw_manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+    for key, fn in _TEXT_KEYS.items():
+        values[key] = fn(raw_manifest)
     rc = 0
 
     for target in targets:
@@ -384,6 +576,14 @@ def main() -> int:
                   f"has it been replaced by an unmarkered copy?")
 
         updated, changes = stamp(original, values)
+        updated, t_changes, t_faults = stamp_phase_table(updated, raw_manifest)
+        changes += t_changes
+        if t_faults:
+            print(f"  x {target.name}: the phase table disagrees with the manifest:")
+            for f_ in t_faults:
+                print(f"      {f_}")
+            print("      (the Scripts column is hand-written: correct it to the manifest's scripts for the phase)")
+            rc = 1
         # The unmanaged audit is written for index.html, a page with a handful of
         # numbers in prose. PIPELINE_README is a script-by-script reference that
         # names a step number on nearly every line, so the same audit returns

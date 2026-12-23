@@ -148,9 +148,9 @@ The pipeline comprises **<!--PL:total-->71<!--/PL:total--> registered steps acro
 `outputs/pipeline_manifest.json` is the count; these numbers are stamped from it by
 `tools/sync_index_counts.py`). Those steps are classified two independent ways: by
 tier — <!--PL:analytical-->45<!--/PL:analytical--> analytical, <!--PL:display-->9<!--/PL:display--> display/utility
-(Scripts 26c, 09f, 09g, 27, 43, 45, 46, 47 and 47b) and <!--PL:diagnostic-->17<!--/PL:diagnostic--> diagnostic; and by execution — <!--PL:default-->55<!--/PL:default--> run in a
-default pass, <!--PL:optin-->13<!--/PL:optin--> (Scripts 24b, 31, 31b and 50) only under `--with-supplementary`, and 2
-(Scripts 27 greyscale conversion and 47 the century hindcast film) only on demand.
+(Scripts <!--PL:display_scripts-->09f, 09g, 26c, 27, 43, 45, 46, 47 and 47b<!--/PL:display_scripts-->) and <!--PL:diagnostic-->17<!--/PL:diagnostic--> diagnostic; and by execution — <!--PL:default-->55<!--/PL:default--> run in a
+default pass, <!--PL:optin-->13<!--/PL:optin--> (Scripts <!--PL:optin_scripts-->24b, 31, 31b, 50a–50e, 51, 53, 54, 55 and 56<!--/PL:optin_scripts-->) only under `--with-supplementary`, and <!--PL:ondemand-->3<!--/PL:ondemand-->
+(Scripts <!--PL:ondemand_scripts-->14b, 27 and 47<!--/PL:ondemand_scripts-->) only on demand.
 The two breakdowns each account for the same <!--PL:total-->71<!--/PL:total--> steps and are not additive with
 one another. Current values are written to `outputs/pipeline_manifest.json` on
 every run — cite that file if it disagrees with this text. Validation
@@ -182,6 +182,7 @@ colours and labels are centralised in `src/utils/config.py`.
 
 | Phase | Scripts | Steps | Purpose |
 |-------|---------|-------|---------|
+<!--PL:phase_table-->
 | 1 | 01–04 | 1–5 | Core LCSC chain |
 | 2 | 05–06 | 6–7 | Pearson membership audit and extended network integration |
 | 3 | 07, 08, 09 suite, 10 suite, 11, 11b, 11c | 8–14 | Spatial coefficient mapping, model benchmarking, scraping (09a–e) and clearfell BACI (10a–n), forecasting and spatial threshold maps; 11c is the per-well P_flood achievability map for §5.9 / Conclusion 6 |
@@ -194,16 +195,17 @@ colours and labels are centralised in `src/utils/config.py`.
 | 10 | 21 | 26 | Forestry scenarios and management intervention figures |
 | 11 | 25 (coastal-gradient) | 27 | Coastal-retreat gradient analysis |
 | 12 | 22–24 | 28–30 | Supplementary diagnostics: residual lag structure, ridge recharge hypothesis test, residual seasonality |
-| 13 | 26, 26b, 26c (van Willegen MSL) | 31–33 | Van Willegen et al. (2025) MSL analyses: 5-year observational aggregation with the equilibrium wetness index and Ellenberg-F cross-validation (26), UKCP18 climate projections as the sustained level response on Model B, C4 withheld (26b, D-216), and report-format MSL5 figures for §4.8.3 / §4.13.1 (26c) |
-| 14 | 28, 29, 30 (cluster framework diagnostics) | 34–36 | C3 detrend check (28), within-C3 variance attribution (29), and the C4 drainage identifiability diagnostic (30, `30_c4_drainage_identifiability.py`; the constrained-β₃ triangulation it replaced is retired, D-001) — post-review additions supporting §5.1.1 / §4.2.2 of the main report |
-| 15 | 32, 33, 35, 36, 37, 37b (observed differential change, envelope, and driver validation) | 37–42 | Secular differential water-table drift (32, report Fig 74); climate-swing amplification + drought-floor surface (33, report Figs 76 and 59); per-well climate-sensitivity coefficient (35); absolute climate-removed per-well secular trend (36, Figure 75); predicted-vs-observed driver validation (37); comparative driver footing across forest/scrape/coast on common currencies (37b) — all analytical-default |
-| 16 | 24b, 31, 31b (opt-in), 34, 38, 39, 40, 41 (analytical-default) | 43–50 | Cluster-stratified residual climatology (24b), independent k=5 partition validation (31) and its separation-vs-recoverability companion (31b) — opt-in supplementary diagnostics; the MSL5 two-window sensitivity demonstration figure for §5.7.5 (34), the coast-to-inland MAM transect observational δ₀ diagnostic for §4.10.4 (38), the SSM hindcast against the 1989–96 CCW record (39), shoreline retreat from the digitised coastline epochs (40) and canopy-cover change from the dated aerial series (41) — analytical-default |
-| 17 | 09f, 09g, 27, 43, 44 | 51–55 | Management-interventions-vs-coastal-retreat spatial-reach synthesis figure for §5.8 (09f, display/utility, two-pass — reads Scripts 20/25/09d/10a); mechanism grid + coastal reach for §5.8 (09g, display/utility — reads 09f/10m/10a); greyscale figure conversion utility (27, journal-ready B&W, on demand); Ranwell's 1959 water-table sites placed and basin-tested (43, display/utility) and his 1951–53 record set against the modern network and the SSM hindcast (44, analytical) |
-| 18 | 45, 46, 47 | 56–58 | Sentinel-2 wet-area model (D-178), all display tier: the two Band-8 slack-floor area curves against the median well level (45), its public feed `living/wet_area_model.json` (46), and the century hindcast film rendered on demand (47) — an illustration of the area–level relationship, not a flood map |
-| 19 | 48, 50 (opt-in) | 59–60 | The Pastas cross-check of the per-well SSM (an implementation check: Pastas fits a free base as Model B does) and the Model A against Model B evidence of D-217 — split-sample skill, model-free memory, identification, loss partition, and Model A at each well's depth to mean high water (48, analytical-default); and what the record length decides (50, opt-in diagnostic, D-222) — coefficient stability, forecast and hindcast skill, and the CCW 1989–96 hindcast at each length fitted |
-| 20 | 51 (opt-in) | 61 | Filling gaps in the record from cluster-mates (D-275): the CCW wells' 1989–96 grouping against the modern clusters, a hold-out test of five donor rules over an early and a late window (rule adopted by a rule fixed before the run), and every well's gaps filled by it — tested and partial products, flagged reconstructed and read by no other step |
-| 21 | 53, 54 (opt-in) | 62–63 | Testing the departures from the climate model: whether the water table near the forest fell through the CCW 1989–96 epoch (53, E14, D-276) and whether a dry year primes the warren, the 2006–08 excess as hysteresis (54, E15, D-277) — both by rules fixed before the run, both not supported |
-| 22 | 55 (opt-in) | 64 | The water-balance residual analysis (D-303): rainfall less PET with the storage change taken as the water table through Script 18's fixed per-well Sy, so the remainder is drainage; that residual regressed on head as a line and as a threshold; the winter law used to back AET out of every month and read the drainage share of the annual loss — the Paper M §7.1 basis — across the Sy bracket of a winter joint fit that borrows no Sy at all; with the canopy-interception closure scan (D-304), a split-sample forecast on windowed Sy, the CCW 1989–96 hindcast and the dry-month law. A diagnostic, not a forecaster |
+| 13 | 26, 26b, 26c, 26d (van Willegen MSL) | 31–34 | Van Willegen et al. (2025) MSL analyses: 5-year observational aggregation with the equilibrium wetness index and Ellenberg-F cross-validation (26), UKCP18 climate projections as the sustained level response on Model B, C4 withheld (26b, D-216), and report-format MSL5 figures for §4.8.3 / §4.13.1 (26c) |
+| 14 | 28, 29, 30 (cluster framework diagnostics) | 35–37 | C3 detrend check (28), within-C3 variance attribution (29), and the C4 drainage identifiability diagnostic (30, `30_c4_drainage_identifiability.py`; the constrained-β₃ triangulation it replaced is retired, D-001) — post-review additions supporting §5.1.1 / §4.2.2 of the main report |
+| 15 | 32, 33, 35, 36, 37, 37b (observed differential change, envelope, and driver validation) | 38–43 | Secular differential water-table drift (32, report Fig 74); climate-swing amplification + drought-floor surface (33, report Figs 76 and 59); per-well climate-sensitivity coefficient (35); absolute climate-removed per-well secular trend (36, Figure 75); predicted-vs-observed driver validation (37); comparative driver footing across forest/scrape/coast on common currencies (37b) — all analytical-default |
+| 16 | 24b, 31, 31b (opt-in), 34, 38, 39, 40, 41 (analytical-default) | 44–51 | Cluster-stratified residual climatology (24b), independent k=5 partition validation (31) and its separation-vs-recoverability companion (31b) — opt-in supplementary diagnostics; the MSL5 two-window sensitivity demonstration figure for §5.7.5 (34), the coast-to-inland MAM transect observational δ₀ diagnostic for §4.10.4 (38), the SSM hindcast against the 1989–96 CCW record (39), shoreline retreat from the digitised coastline epochs (40) and canopy-cover change from the dated aerial series (41) — analytical-default |
+| 17 | 09f, 09g, 27, 43, 44 | 52–56 | Management-interventions-vs-coastal-retreat spatial-reach synthesis figure for §5.8 (09f, display/utility, two-pass — reads Scripts 20/25/09d/10a); mechanism grid + coastal reach for §5.8 (09g, display/utility — reads 09f/10m/10a); greyscale figure conversion utility (27, journal-ready B&W, on demand); Ranwell's 1959 water-table sites placed and basin-tested (43, display/utility) and his 1951–53 record set against the modern network and the SSM hindcast (44, analytical) |
+| 18 | 45, 46, 47b, 47 | 57–60 | Sentinel-2 wet-area model (D-178), all display tier: the two Band-8 slack-floor area curves against the median well level (45), its public feed `living/wet_area_model.json` (46), and the century hindcast film rendered on demand (47) — an illustration of the area–level relationship, not a flood map |
+| 19 | 48, 50a–50e (opt-in) | 61–66 | The Pastas cross-check of the per-well SSM (an implementation check: Pastas fits a free base as Model B does) and the Model A against Model B evidence of D-217 — split-sample skill, model-free memory, identification, loss partition, and Model A at each well's depth to mean high water (48, analytical-default); and what the record length decides (50, opt-in diagnostic, D-222) — coefficient stability, forecast and hindcast skill, and the CCW 1989–96 hindcast at each length fitted |
+| 20 | 51 (opt-in) | 67 | Filling gaps in the record from cluster-mates (D-275): the CCW wells' 1989–96 grouping against the modern clusters, a hold-out test of five donor rules over an early and a late window (rule adopted by a rule fixed before the run), and every well's gaps filled by it — tested and partial products, flagged reconstructed and read by no other step |
+| 21 | 53, 54, 56 (opt-in) | 68–70 | Testing the departures from the climate model: whether the water table near the forest fell through the CCW 1989–96 epoch (53, E14, D-276) and whether a dry year primes the warren, the 2006–08 excess as hysteresis (54, E15, D-277) — both by rules fixed before the run, both not supported |
+| 22 | 55 (opt-in) | 71 | The water-balance residual analysis (D-303): rainfall less PET with the storage change taken as the water table through Script 18's fixed per-well Sy, so the remainder is drainage; that residual regressed on head as a line and as a threshold; the winter law used to back AET out of every month and read the drainage share of the annual loss — the Paper M §7.1 basis — across the Sy bracket of a winter joint fit that borrows no Sy at all; with the canopy-interception closure scan (D-304), a split-sample forecast on windowed Sy, the CCW 1989–96 hindcast and the dry-month law. A diagnostic, not a forecaster |
+<!--/PL:phase_table-->
 
 Phases 1–11 produce the main analytical results documented in the report. Phase 12
 (Scripts 22–24) runs supplementary residual diagnostics. Phase 13 runs the van
@@ -228,14 +230,14 @@ comparative driver footing across forest/scrape/coast on common currencies
 (Script 37b, step 43). All six run at analytical-default tier.
 Phase 16 runs the MSL5 two-window sensitivity demonstration (Script 34, step 47,
 §5.7.5), the coast-to-inland MAM transect observational δ₀ diagnostic (Script
-38, step 47, §4.10.4), the SSM hindcast against the 1989–96 CCW record (Script
-39, step 48, §5.7.8), shoreline retreat from the digitised coastline epochs
+38, step 48, §4.10.4), the SSM hindcast against the 1989–96 CCW record (Script
+39, step 49, §5.7.8), shoreline retreat from the digitised coastline epochs
 (Script 40, step 50) and canopy-cover change from the dated aerial series
 (Script 41, step 51, §4.6.8) — all analytical-default —
 alongside its remaining opt-in supplementary diagnostics: cluster-stratified
 residual climatology (Script 24b, step 44), independent k=5 partition validation
 (Script 31, step 45), and its separation-vs-recoverability companion (Script 31b,
-step 45), which run only with `--with-supplementary`. Phase 17 runs the
+step 46), which run only with `--with-supplementary`. Phase 17 runs the
 management-interventions-vs-coastal-retreat spatial-reach synthesis figure
 (Script 09f, step 52, §5.8; two-pass, reading Scripts 20/25/09d/10a with
 documented first-pass fallbacks), the mechanism grid and
@@ -246,9 +248,9 @@ the greyscale figure-conversion utility (Script 27, step 54, on demand) as a cal
 post-processing step, retained in `run_analysis.py` but not treated as an analytical
 phase, then Ranwell's 1959 sites placed and basin-tested (Script 43, step 55,
 display) and his 1951–53 record set against the modern network and the SSM
-hindcast (Script 44, step 56, §5.7.9). Phase 18 (Scripts 45–47, steps 56–58) is
+hindcast (Script 44, step 56, §5.7.9). Phase 18 (Scripts 45–47, steps 57–60) is
 the Sentinel-2 wet-area line and Phase 19 (Script 48, step 61) the Pastas
-cross-check of the per-well SSM (§3.4), with the opt-in record-length experiment (Script 50, step 60). Two further post-review diagnostics added in the same cascade slot into
+cross-check of the per-well SSM (§3.4), with the opt-in record-length experiment (Scripts 50a–50e, steps 62–66). Two further post-review diagnostics added in the same cascade slot into
 earlier phases as successors to their data source: `11c_pflood_achievability.py`
 (Phase 3, step 14, the per-well categorical priority map for §5.9 / Conclusion 4
 reading Script 11b's per-well m_P table) and `14b_year_of_crossing.py` (Phase 4,

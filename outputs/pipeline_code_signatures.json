@@ -1134,8 +1134,8 @@
    }
   },
   "51_cluster_gap_fill.py": {
-   "recorded": "2026-12-23T15:46:55Z",
-   "sig": "8eb307b716886ea6",
+   "recorded": "2026-12-23T22:14:53Z",
+   "sig": "bf826b155285bea9",
    "utils": {
     "utils/cluster_series.py": "9b7ea41a7f4f8af7",
     "utils/config.py": "4304c94cfe9c1a97",
@@ -1143,7 +1143,7 @@
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/hindcast_utils.py": "2e267d6530b324c2",
     "utils/model_utils.py": "c16cb7d655667348",
-    "utils/paths.py": "d04f550a4d756a5e",
+    "utils/paths.py": "5b03765b4da6dd77",
     "utils/render_utils.py": "e4dcd94759c58330",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }

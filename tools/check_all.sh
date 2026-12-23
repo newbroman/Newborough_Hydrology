@@ -18,7 +18,11 @@
 # mirrors regenerated before it would be stale the moment it ran.
 #
 # ============================================================================
-# VERSION 1.52.0 - 2026-12-23   D-383 (3): a "paper route" section gates `paper_route.py --selftest` and `--check` -
+# VERSION 1.53.0 - 2026-12-23   D-383 (Martin 2026-12-23: "add gate checks to the step counts in report 8 and the
+#                               method supplement and the readme phase table"): pipeline counts runs
+#                               `pipeline_count_lint.py --selftest` first (1.1.0: word counts, script-list members);
+#                               step_number_lint 2.1.0 and sync_index_counts 1.5.0 (the readme phase table) widen in place.
+# 1.52.0 - 2026-12-23   D-383 (3): a "paper route" section gates `paper_route.py --selftest` and `--check` -
 #                               docs/papers/paper_M/PIPELINE.md, the generated page Paper M's reviewers read, against a
 #                               fresh build, and the trace complete (R22: a check joins check_all the day it is written).
 #                               --fix rebuilds it with the other text artefacts, as ship_regenerate() does.
@@ -652,6 +656,7 @@ section "── pipeline counts (does the corpus agree with the manifest?) ─�
 # the reader the canonical count lives in the manifest. sync_index_counts.py
 # stamps the two plain-text files; this gates the ones inside ODTs, which no
 # script can rewrite safely.
+selftest_gate tools/pipeline_count_lint.py --selftest
 python3 tools/pipeline_count_lint.py || rc=1
 echo
 
@@ -708,6 +713,7 @@ python3 tools/mention_lint.py || rc=1
 # <!--PL:key--> markers and checked here; an undated count outside a marker
 # fails (tools/count_claims_exempt.csv carries the exemptions). Until 2026-09-24
 # the stamp ran only when somebody remembered, and readme.md sat at 57/52/18/43.
+selftest_gate tools/sync_index_counts.py --selftest   # 1.53.0 (D-383): the phase table and script lists
 python3 tools/sync_index_counts.py --check || rc=1
 
 section "── document media (does every stripped ODT still rebuild?) ──────────"

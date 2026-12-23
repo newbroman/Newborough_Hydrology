@@ -221,3 +221,35 @@ gapfill_share_extrapolated_median,,,0.0,fraction,median over filled wells of the
 gapfill_nearest_wells_filled,,,72.0,wells,the tested product with the nearest-well rule (no cluster): wells with a month filled (D-362)
 gapfill_nearest_months_filled,,,4721.0,months,the tested product with the nearest-well rule (D-362)
 gapfill_nearest_gaps_unfilled,,,28.0,gaps,the tested product with the nearest-well rule: gaps with no qualifying donor (D-362)
+gapfill_example_early_target,,,NW7,text,"early window: the target, among those scored by all three methods with neighbours under 50 m left out, whose nearest-well spring miss lies closest to the window's median; ties to the longest read record (Figure 51_11)"
+gapfill_example_early_donor_nearest,,,CEH9,text,its nearest well with r >= DONOR_MIN_R
+gapfill_example_early_donor_best_r,,,CEH1,text,its best-correlated well
+gapfill_example_early_dist_m_nearest,,,313.8529476618161,m,distance from the target to its nearest-well donor
+gapfill_example_early_r_nearest,,,0.9780551727772449,r,"Pearson r, target and nearest-well donor, months outside the window"
+gapfill_example_early_dist_m_best_r,,,402.1875014094753,m,distance from the target to its best-correlated donor
+gapfill_example_early_r_best_r,,,0.981610519730613,r,"Pearson r, target and best-correlated donor, months outside the window"
+gapfill_example_early_msl_abs_err_nearest,,,0.08302392433755182,m,"the target's |spring level error|, nearest well (51_03)"
+gapfill_example_early_msl_abs_err_best_r,,,0.11567607083678949,m,"the target's |spring level error|, best-correlated well (51_03)"
+gapfill_example_early_msl_abs_err_model_b,,,0.2434504489317683,m,"the target's |spring level error|, fitted-floor model on the weather (51_03)"
+gapfill_example_early_spring_max_abs_err_nearest,,,0.1571952982322492,m,"the largest single hidden spring's |error|, nearest well"
+gapfill_example_early_n_hidden_months_read,,,54.0,months,months of the hidden window the target was read
+gapfill_example_early_n_hidden_months_filled,,,52.0,months,hidden months read and filled from the nearest well (its donor read too); 51_03 n_months
+gapfill_example_early_n_springs,,,4.0,springs,hidden springs scored
+gapfill_example_early_n_candidates,,,10.0,wells,targets scored by all three methods (the rule's pool)
+gapfill_example_early_n_targets,,,19.0,wells,targets scored by the nearest well (the median's pool)
+gapfill_example_late_target,,,CEH16,text,"late window: the target, among those scored by all three methods with neighbours under 50 m left out, whose nearest-well spring miss lies closest to the window's median; ties to the longest read record (Figure 51_11)"
+gapfill_example_late_donor_nearest,,,NW9,text,its nearest well with r >= DONOR_MIN_R
+gapfill_example_late_donor_best_r,,,NW9,text,its best-correlated well
+gapfill_example_late_dist_m_nearest,,,69.8215027767258,m,distance from the target to its nearest-well donor
+gapfill_example_late_r_nearest,,,0.983853879664823,r,"Pearson r, target and nearest-well donor, months outside the window"
+gapfill_example_late_dist_m_best_r,,,69.8215027767258,m,distance from the target to its best-correlated donor
+gapfill_example_late_r_best_r,,,0.983853879664823,r,"Pearson r, target and best-correlated donor, months outside the window"
+gapfill_example_late_msl_abs_err_nearest,,,0.03675675609551435,m,"the target's |spring level error|, nearest well (51_03)"
+gapfill_example_late_msl_abs_err_best_r,,,0.03675675609551435,m,"the target's |spring level error|, best-correlated well (51_03)"
+gapfill_example_late_msl_abs_err_model_b,,,0.060293602939148816,m,"the target's |spring level error|, fitted-floor model on the weather (51_03)"
+gapfill_example_late_spring_max_abs_err_nearest,,,0.07191184703128806,m,"the largest single hidden spring's |error|, nearest well"
+gapfill_example_late_n_hidden_months_read,,,54.0,months,months of the hidden window the target was read
+gapfill_example_late_n_hidden_months_filled,,,54.0,months,hidden months read and filled from the nearest well (its donor read too); 51_03 n_months
+gapfill_example_late_n_springs,,,4.0,springs,hidden springs scored
+gapfill_example_late_n_candidates,,,69.0,wells,targets scored by all three methods (the rule's pool)
+gapfill_example_late_n_targets,,,69.0,wells,targets scored by the nearest well (the median's pool)

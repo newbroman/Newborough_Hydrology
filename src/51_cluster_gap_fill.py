@@ -71,6 +71,8 @@ OUTPUTS (outputs/51_cluster_gap_fill/)
   51_08_gapfill_reconstructed_monthly_partial.csv, 51_09_gapfill_pairs_partial.csv   the "partial" product
   51_07_cluster_gap_fill.png         held-out error by rule and window; error against donor distance;
                                      the 1989-96 grouping against the modern clusters
+  51_10_gap_fill_nearest.png         Paper M's copy of 51_07 (a) and (b), without the cluster rules
+  51_11_gap_fill_example.png, .csv   a worked example: one target per window, its hidden months filled (1.10.0)
   51_report_numbers.csv
 
 Registered in run_analysis.py, Phase 20, tier X, opt-in (--with-supplementary).
@@ -78,7 +80,7 @@ Run directly:  python3 src/51_cluster_gap_fill.py [--no-fig]
 """
 from __future__ import annotations
 
-__version__ = "1.9.0"  # 2026-12-20 (Martin, Gemini on Paper M v1_108 Figure 8): 51_10 adds the fixed-floor bar (ssm_model_a, which Section 4.5 quotes), the number of wells under each bar, "absolute miss" on both axes, and panel (b) shades the neighbours under DONOR_TWIN_EXCLUDE_M as context only; report keys gapfill_n_dist_over_1km_<rule> and _window. Figure 51_07 and every existing number unchanged. Was "1.8.1"  # 2026-12-10 (Martin, Paper M Figure 8: "I think it would be better in centimeters"): 51_10 in cm on plain-number log axes, its windows named before / after 2018 with their dates, the model rule named "fitted-floor model" (D-342). 51_07 and every number unchanged. Was "1.8.0"  # 2026-12-10 (D-373; Martin on the plain guide's Figure 8: "shouldn't you say stretch from March 2006, and then for the second one ... from January 2018? That would be clearer"): report numbers gapfill_window_{early,late}_{first,last}_month, the two hold-out stretches as dates, so the captions can name both. Additive. Was "1.7.0"  # 2026-12-03 (J-40, D-362; Martin: "just to adopt the nearest well anyway"): the tested product is also built with the nearest-well rule (no cluster), keys gapfill_nearest_wells_filled / _months_filled / _gaps_unfilled; 51_10_gap_fill_nearest.png is panels (a) and (b) without the cluster rules, for Paper M. The adopted rule, its product and every existing key are unchanged. Was "1.6.0"  # 2026-11-27 (D-349 A10): the CCW test and its control scored against Hydro_Cluster; the control on the modern record from RECORD_FIT_START; extended wells matched to the cluster centroids and given the group of that cluster and their land cover; the SSM rule fits from RECORD_FIT_START. Was "1.5.0"  # 2026-11-27 (D-348): the reference centroids the extended wells are matched to, and the cluster-median donor series, from cluster-level members; every well keeps its membership and is still filled. Was "1.4.1"  # 2026-11-27: Ward on sqrt(2(1 - r)), as Script 02 1.21.0. Was "1.4.0"  # Hollingham (2026) - 2026-11-24 (Paper 1 review). Figure 51_07 panel (c) names the wells in its
+__version__ = "1.10.0"  # 2026-12-23 (Martin, Paper M review page, Section 3.6: "i wonder if an example of a filled record using neighbouring values should be shown in the results"): 51_11_gap_fill_example.png and .csv, a worked example of the hold-out test - per window, the target (among those scored by the nearest well, the best-correlated well and the fitted-floor model, neighbours under DONOR_TWIN_EXCLUDE_M left out) whose nearest-well spring miss lies closest to the window's median, ties to the longest read record; its observed level with the hidden months shaded, the three fills over the hidden months (rebuilt as holdout() made them and checked against 51_03), and the hidden springs' means, observed and from the nearest well. Report keys gapfill_example_<early|late>_* (target and donors as text keys, as gapfill_adopted_rule). Additive: every existing output, key and value unchanged. Was "1.9.0"  # 2026-12-20 (Martin, Gemini on Paper M v1_108 Figure 8): 51_10 adds the fixed-floor bar (ssm_model_a, which Section 4.5 quotes), the number of wells under each bar, "absolute miss" on both axes, and panel (b) shades the neighbours under DONOR_TWIN_EXCLUDE_M as context only; report keys gapfill_n_dist_over_1km_<rule> and _window. Figure 51_07 and every existing number unchanged. Was "1.8.1"  # 2026-12-10 (Martin, Paper M Figure 8: "I think it would be better in centimeters"): 51_10 in cm on plain-number log axes, its windows named before / after 2018 with their dates, the model rule named "fitted-floor model" (D-342). 51_07 and every number unchanged. Was "1.8.0"  # 2026-12-10 (D-373; Martin on the plain guide's Figure 8: "shouldn't you say stretch from March 2006, and then for the second one ... from January 2018? That would be clearer"): report numbers gapfill_window_{early,late}_{first,last}_month, the two hold-out stretches as dates, so the captions can name both. Additive. Was "1.7.0"  # 2026-12-03 (J-40, D-362; Martin: "just to adopt the nearest well anyway"): the tested product is also built with the nearest-well rule (no cluster), keys gapfill_nearest_wells_filled / _months_filled / _gaps_unfilled; 51_10_gap_fill_nearest.png is panels (a) and (b) without the cluster rules, for Paper M. The adopted rule, its product and every existing key are unchanged. Was "1.6.0"  # 2026-11-27 (D-349 A10): the CCW test and its control scored against Hydro_Cluster; the control on the modern record from RECORD_FIT_START; extended wells matched to the cluster centroids and given the group of that cluster and their land cover; the SSM rule fits from RECORD_FIT_START. Was "1.5.0"  # 2026-11-27 (D-348): the reference centroids the extended wells are matched to, and the cluster-median donor series, from cluster-level members; every well keeps its membership and is still filled. Was "1.4.1"  # 2026-11-27: Ward on sqrt(2(1 - r)), as Script 02 1.21.0. Was "1.4.0"  # Hollingham (2026) - 2026-11-24 (Paper 1 review). Figure 51_07 panel (c) names the wells in its
 #   cells (Martin: "might be better to put the well names in the table cells"); the grey still carries the count.
 # "1.3.0"  # Hollingham (2026) - 2026-11-24 (T-220, D-334). Figure 51_07 panel (a) draws the Model B
 #   SSM run and no longer the Model A fixed-floor column; Model A stays in the CSV and report numbers as reference.
@@ -753,6 +755,189 @@ def plot(ho, cdt, cd, rules=None, out=None, panel_c=True, paper=False) -> None:
     saved(out.name)
 
 
+# ──────────────────────────────────────────────────────────────────────────────
+# 1.10.0: a worked example of a filled record (Martin, Paper M review, Section 3.6)
+# ──────────────────────────────────────────────────────────────────────────────
+EXAMPLE_RULES = ("nearest", "best_r", "ssm_model_b")
+EXAMPLE_PAD_MONTHS = 18          # context drawn either side of the hidden stretch (figure only)
+
+
+def _example_fill(W, cl, win, row) -> pd.Series | None:
+    """Rebuild one hold-out fill exactly as holdout() made it: a donor rule from its stored line, the fitted-floor
+    model (ssm_model_b) refitted outside the window and run freely through it. Nothing here feeds a score."""
+    t = row["target"]
+    if row["rule"] in DONOR_RULES:
+        return row["intercept"] + row["slope"] * W[row["donor"]].reindex(win)
+    fit_mask = pd.Series(~W.index.isin(win), index=W.index)
+    f = fit_ssm(W[t].where(fit_mask), cl, intercept=True, start=RECORD_FIT_START)
+    before = W[t].loc[:win[0]].iloc[:-1].dropna()
+    if f is None or before.empty or before.index[-1] != win[0] - pd.DateOffset(months=1):
+        return None
+    c = cl.reindex(win)
+    if c.isna().any().any():
+        return None
+    return pd.Series(simulate_ssm(float(before.iloc[-1]), c["P_m"].values, c["PET"].values, f["beta_1_recharge"],
+                                  f["beta_2_atmospheric_draw"], f["beta_3_drainage"],
+                                  alpha=float(f.get("alpha", 0.0) or 0.0)), index=win)
+
+
+def _spring_means(obs: pd.Series, rec: pd.Series) -> pd.DataFrame:
+    """Per hidden year, the spring mean of the observed level and of a fill, on the months _season_errors scores."""
+    both = pd.DataFrame({"o": obs, "r": rec}).dropna()
+    sp = both[both.index.month.isin(MSL_SPRING_MONTHS)]
+    g = sp.groupby(sp.index.year)
+    ok = g.size() >= MSL_MIN_MONTHS_PER_SPRING
+    out = pd.DataFrame({"observed": g["o"].mean(), "filled": g["r"].mean(),
+                        "mid": g.apply(lambda d: d.index.mean())})[ok]
+    return out
+
+
+def gap_fill_example(W, cl, ho) -> tuple[pd.DataFrame, dict]:
+    """One target per hold-out window, chosen by a rule stated here: among the window's targets scored by all three
+    methods drawn (nearest well, best-correlated well, fitted-floor model; neighbours under DONOR_TWIN_EXCLUDE_M left
+    out, as the headline), the one whose nearest-well spring miss lies closest to the median nearest-well miss of
+    every target scored in that window; ties go to the well with the longest read record. Returns the monthly
+    series and spring means (CSV) and, per window, what a caption quotes."""
+    h = ho[ho["twins"] == "excluded"]
+    rows, meta = [], {}
+    for wname, win in windows().items():
+        hw = h[h["window"] == wname]
+        near = hw[hw["rule"] == "nearest"].dropna(subset=["msl_abs_err"]).set_index("target")
+        med = float(near["msl_abs_err"].median())
+        scored = {t for t in near.index
+                  if all(hw[(hw["target"] == t) & (hw["rule"] == r)]["msl_abs_err"].notna().any() for r in EXAMPLE_RULES)}
+        cand = near.loc[sorted(scored)].assign(_d=lambda x: (x["msl_abs_err"] - med).abs(),
+                                              _n=lambda x: [int(W[t].notna().sum()) for t in x.index])
+        cand = cand.sort_values(["_d", "_n"], ascending=[True, False], kind="mergesort")
+        t = cand.index[0]
+        obs = W[t].reindex(win)
+        fills, info_ = {}, {}
+        for rule in EXAMPLE_RULES:
+            r = hw[(hw["target"] == t) & (hw["rule"] == rule)].iloc[0]
+            rec = _example_fill(W, cl, win, r)
+            chk = _season_errors(obs, rec)["msl_abs_err"]
+            if not np.isclose(chk, r["msl_abs_err"], rtol=0, atol=1e-12):
+                warn(f"example {wname} {t} {rule}: rebuilt spring miss {chk:.6f} differs from the hold-out's "
+                     f"{r['msl_abs_err']:.6f}")
+            fills[rule], info_[rule] = rec, r
+        sp = _spring_means(obs, fills["nearest"])
+        lo = max(win[0] - pd.DateOffset(months=EXAMPLE_PAD_MONTHS), W.index[0])
+        hi = min(win[-1] + pd.DateOffset(months=EXAMPLE_PAD_MONTHS), W.index[-1])
+        months = W.loc[lo:hi].index
+        for m in months:
+            hid = m in win
+            rows.append(dict(window=wname, record="month", target=t, month=f"{m:%Y-%m}",
+                             observed_m=W.at[m, t], hidden=hid,
+                             fill_nearest_m=fills["nearest"].get(m, np.nan) if hid else np.nan,
+                             fill_best_r_m=fills["best_r"].get(m, np.nan) if hid else np.nan,
+                             fill_model_b_m=fills["ssm_model_b"].get(m, np.nan) if hid else np.nan))
+        for y, s in sp.iterrows():
+            rows.append(dict(window=wname, record="spring_mean", target=t, month=f"{s['mid']:%Y-%m}",
+                             spring_year=int(y), observed_m=s["observed"], hidden=True, fill_nearest_m=s["filled"],
+                             spring_miss_m=s["filled"] - s["observed"]))
+        n_, b_ = info_["nearest"], info_["best_r"]
+        meta[wname] = dict(target=t, donor_nearest=n_["donor"], dist_nearest=float(n_["dist_m"]), r_nearest=float(n_["r"]),
+                           donor_best_r=b_["donor"], dist_best_r=float(b_["dist_m"]), r_best_r=float(b_["r"]),
+                           miss_nearest=float(n_["msl_abs_err"]), miss_best_r=float(b_["msl_abs_err"]),
+                           miss_model_b=float(info_["ssm_model_b"]["msl_abs_err"]), median_nearest=med,
+                           n_targets=int(len(near)), n_candidates=int(len(cand)),
+                           n_hidden_read=int(obs.notna().sum()), n_springs=int(len(sp)),
+                           n_hidden_filled=int((obs.notna() & fills["nearest"].notna()).sum()),
+                           spring_max_abs_miss=float((sp["filled"] - sp["observed"]).abs().max()),
+                           n_read=int(W[t].notna().sum()), win=win, lo=lo, hi=hi)
+        info(f"example, {wname} window: {t.upper()} from {str(n_['donor']).upper()} ({n_['dist_m']:.0f} m, r {n_['r']:.3f}), "
+             f"spring miss {n_['msl_abs_err'] * 1000:.1f} mm against the window median {med * 1000:.1f} mm "
+             f"({len(cand)} of {len(near)} targets scored by all three methods)")
+    df = pd.DataFrame(rows)
+    df["spring_year"] = df["spring_year"].astype("Int64")
+    df = df[["window", "record", "target", "month", "spring_year", "observed_m", "hidden", "fill_nearest_m",
+             "fill_best_r_m", "fill_model_b_m", "spring_miss_m"]]
+    for wname, m in meta.items():    # the donors and scores, repeated on every row of the window, so the CSV stands alone
+        for k in ("donor_nearest", "dist_nearest", "r_nearest", "donor_best_r", "dist_best_r", "r_best_r",
+                  "miss_nearest", "miss_best_r", "miss_model_b", "median_nearest"):
+            df.loc[df["window"] == wname, k] = m[k]
+    return df, meta
+
+
+def example_report_numbers(rr: ReportNumbers, meta: dict) -> None:
+    """Report keys for the worked example (Figure 51_11), in the gapfill_ key style; well ids as text keys, as
+    gapfill_adopted_rule is."""
+    rule_note = ("the target, among those scored by all three methods with neighbours under "
+                 f"{DONOR_TWIN_EXCLUDE_M:g} m left out, whose nearest-well spring miss lies closest to the window's "
+                 "median; ties to the longest read record (Figure 51_11)")
+    for w, m in meta.items():
+        k = f"gapfill_example_{w}"
+        rr.add(f"{k}_target", m["target"].upper(), unit="text", note=f"{w} window: {rule_note}")
+        rr.add(f"{k}_donor_nearest", str(m["donor_nearest"]).upper(), unit="text", note="its nearest well with r >= DONOR_MIN_R")
+        rr.add(f"{k}_donor_best_r", str(m["donor_best_r"]).upper(), unit="text", note="its best-correlated well")
+        rr.add(f"{k}_dist_m_nearest", m["dist_nearest"], unit="m", note="distance from the target to its nearest-well donor")
+        rr.add(f"{k}_r_nearest", m["r_nearest"], unit="r", note="Pearson r, target and nearest-well donor, months outside the window")
+        rr.add(f"{k}_dist_m_best_r", m["dist_best_r"], unit="m", note="distance from the target to its best-correlated donor")
+        rr.add(f"{k}_r_best_r", m["r_best_r"], unit="r", note="Pearson r, target and best-correlated donor, months outside the window")
+        rr.add(f"{k}_msl_abs_err_nearest", m["miss_nearest"], note="the target's |spring level error|, nearest well (51_03)")
+        rr.add(f"{k}_msl_abs_err_best_r", m["miss_best_r"], note="the target's |spring level error|, best-correlated well (51_03)")
+        rr.add(f"{k}_msl_abs_err_model_b", m["miss_model_b"], note="the target's |spring level error|, fitted-floor model on the weather (51_03)")
+        rr.add(f"{k}_spring_max_abs_err_nearest", m["spring_max_abs_miss"], note="the largest single hidden spring's |error|, nearest well")
+        rr.add(f"{k}_n_hidden_months_read", float(m["n_hidden_read"]), unit="months", note="months of the hidden window the target was read")
+        rr.add(f"{k}_n_hidden_months_filled", float(m["n_hidden_filled"]), unit="months",
+               note="hidden months read and filled from the nearest well (its donor read too); 51_03 n_months")
+        rr.add(f"{k}_n_springs", float(m["n_springs"]), unit="springs", note="hidden springs scored")
+        rr.add(f"{k}_n_candidates", float(m["n_candidates"]), unit="wells", note="targets scored by all three methods (the rule's pool)")
+        rr.add(f"{k}_n_targets", float(m["n_targets"]), unit="wells", note="targets scored by the nearest well (the median's pool)")
+
+
+def plot_example(meta: dict, df: pd.DataFrame, out=None) -> None:
+    out = paths.OUT_51_FIG_EXAMPLE if out is None else out
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import matplotlib.dates as mdates
+    plt.rcParams.update(MPL_DEFAULTS)
+    c_near, c_best, c_model = "#1f77b4", "#ff7f0e", "#1f7a4d"    # panel (b) of 51_10 draws nearest / best_r in C0 / C1
+    fig, axes = plt.subplots(2, 1, figsize=(10, 7.6), dpi=160)
+    split = pd.Timestamp(MODEL_AB_SPLIT_DATE)
+    for a, (letter, (w, m)) in zip(axes, zip("ab", meta.items())):
+        d = df[(df["window"] == w) & (df["record"] == "month")].assign(_m=lambda x: pd.to_datetime(x["month"]))
+        s = df[(df["window"] == w) & (df["record"] == "spring_mean")].assign(_m=lambda x: pd.to_datetime(x["month"]))
+        win = m["win"]
+        a.axvspan(win[0] - pd.Timedelta(days=15), win[-1] + pd.Timedelta(days=15), color="0.92", lw=0, zorder=0,
+                  label="hidden months")
+        a.plot(d["_m"], d["observed_m"], "-", color="k", lw=1.1, marker="o", ms=1.8, zorder=3, label="observed level")
+        h = d[d["hidden"]]
+        same = str(m["donor_best_r"]) == str(m["donor_nearest"])
+        a.plot(h["_m"], h["fill_model_b_m"], "-", color=c_model, lw=1.2, zorder=4,
+               label="fitted-floor model, run on the weather")
+        a.plot(h["_m"], h["fill_best_r_m"], "--", color=c_best, lw=1.3, zorder=5,
+               label=f"best-correlated well ({str(m['donor_best_r']).upper()}"
+                     + (", the same well)" if same else f", {m['dist_best_r']:.0f} m)"))
+        a.plot(h["_m"], h["fill_nearest_m"], "-", color=c_near, lw=1.4, zorder=6,
+               label=f"nearest well ({str(m['donor_nearest']).upper()}, {m['dist_nearest']:.0f} m)")
+        for _, r in s.iterrows():
+            a.plot([r["_m"]] * 2, [r["observed_m"], r["fill_nearest_m"]], color="0.3", lw=0.8, zorder=7)
+        a.plot(s["_m"], s["observed_m"], "o", ms=6.5, mfc="white", mec="k", mew=1.3, zorder=8,
+               label="spring level, observed")
+        a.plot(s["_m"], s["fill_nearest_m"], "D", ms=5, color=c_near, mec="white", mew=0.6, zorder=9,
+               label="spring level, from the nearest well")
+        a.set_xlim(m["lo"] - pd.Timedelta(days=20), m["hi"] + pd.Timedelta(days=20))
+        a.xaxis.set_major_locator(mdates.YearLocator())
+        a.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+        a.tick_params(labelsize=8)
+        a.set_ylabel("water table (m; 0 = ground)", fontsize=8.5)
+        side = "before" if win[-1] < split else "after"
+        a.set_title(f"({letter}) {side} {split:%Y}, hidden {win[0]:%b %Y} to {win[-1]:%b %Y}: "
+                    f"{m['target'].upper()} filled from {str(m['donor_nearest']).upper()}, {m['dist_nearest']:.0f} m away, "
+                    f"r = {m['r_nearest']:.3f}; spring miss {m['miss_nearest'] * 1000:.0f} mm "
+                    f"(median of the stretch {m['median_nearest'] * 1000:.0f} mm)", loc="left", fontsize=8.5)
+        hd, lb = a.get_legend_handles_labels()
+        order = [0, 1, 4, 3, 2, 5, 6]      # hidden, observed, nearest, best-correlated, model, the two spring marks
+        a.legend([hd[i] for i in order], [lb[i] for i in order], fontsize=7, loc="upper left",
+                 bbox_to_anchor=(1.005, 1.0), frameon=False, borderaxespad=0)
+    fig.tight_layout()
+    fig.savefig(out, dpi=160)
+    plt.close(fig)
+    saved(out.name)
+
+
 def main(no_fig: bool = False) -> int:
     banner("51", "Filling gaps in the record from cluster-mates", version=__version__)
     DIR_51.mkdir(parents=True, exist_ok=True)
@@ -822,11 +1007,16 @@ def main(no_fig: bool = False) -> int:
            unit="months", note="the tested product with the nearest-well rule (D-362)")
     rr.add("gapfill_nearest_gaps_unfilled", int((pairs_n["n_filled"] == 0).sum()) if len(pairs_n) else 0,
            unit="gaps", note="the tested product with the nearest-well rule: gaps with no qualifying donor (D-362)")
+    # 1.10.0: the worked example (Figure 51_11); its keys follow every existing one
+    ex_df, ex_meta = gap_fill_example(W, cl, ho)
+    ex_df.to_csv(paths.OUT_51_EXAMPLE, index=False); saved(f"{paths.OUT_51_EXAMPLE.name} ({len(ex_df)} rows)")
+    example_report_numbers(rr, ex_meta)
     rr.save(OUT_51_REPORT_NUMBERS); saved(f"{OUT_51_REPORT_NUMBERS.name} ({len(rr.rows)} rows)")
     if not no_fig:
         plot(ho, cdt, cd)
         plot(ho, cdt, cd, rules=("nearest", "best_r", "ssm_model_b", "ssm_model_a"), out=OUT_51_FIG_NEAREST,
              panel_c=False, paper=True)   # 1.7.0; 1.9.0 the fixed-floor bar, which Paper M's Section 4.5 quotes
+        plot_example(ex_meta, ex_df)   # 1.10.0
     done("51")
     return 0
 

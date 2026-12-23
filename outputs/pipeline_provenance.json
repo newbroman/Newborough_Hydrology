@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T22:14:53",
+ "generated": "2026-12-23T22:49:22",
  "orchestrator": "2.38.0",
  "steps": {
   "00_climate_summary.py": {
@@ -2039,7 +2039,7 @@
     "outputs/51_cluster_gap_fill/51_09_gapfill_pairs_partial.csv": "80ba5f94c2b2f93d5d94113351ba1ea708b46445c11971555ca7db18e576b8d3",
     "outputs/51_cluster_gap_fill/51_10_gap_fill_nearest.png": "9b54a971ac1fe5d64ba4b063d89aefdc4ac1ba158aeda56c4dbf2625f0917949",
     "outputs/51_cluster_gap_fill/51_11_gap_fill_example.csv": "80f8a4d26d8dc7d2e9c5fd7a8832db413180924a9a38637acff08734a95bbb78",
-    "outputs/51_cluster_gap_fill/51_11_gap_fill_example.png": "37cde1d1e993e2acda9756ecd8d82e0aab2db0d55a10d86cec969231bd5cba59",
+    "outputs/51_cluster_gap_fill/51_11_gap_fill_example.png": "3e1ccd6af59315ee769eb943d7a207f17fb11491c8cb19397f651fa3e87acb92",
     "outputs/51_cluster_gap_fill/51_report_numbers.csv": "bd8fbcc84f9274dc934022ffdd221909175c7de87cf44c1682e5c818821fc4eb"
    },
    "fallbacks": [],
@@ -2058,9 +2058,9 @@
     "outputs/06_pear_membership_audit_sitewide.csv": "15917a9f725b981aafd9e6aa852eaf66e2a5228e380ef173c4deb701a52f5f17"
    },
    "inputs_unresolved": [],
-   "seconds": 106.5,
-   "started": "2026-12-23T22:13:07",
-   "version": "1.10.0"
+   "seconds": 100.2,
+   "started": "2026-12-23T22:47:42",
+   "version": "1.10.1"
   },
   "53_ccw_forest_drift.py": {
    "emitted": {

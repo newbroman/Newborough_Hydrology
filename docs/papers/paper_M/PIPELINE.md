@@ -15,8 +15,8 @@ python3 tools/paper_route.py --verify          # do the paper's fields recompute
 
 ## Summary
 
-- **331 fields** shown (619 uses in the text, tables and captions): 308 from the outputs of 16 steps, 23 from constants in `src/utils`. A further 80 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
-- **23 figures** and **4 tables**, each traced to the step that makes it.
+- **339 fields** shown (633 uses in the text, tables and captions): 316 from the outputs of 16 steps, 23 from constants in `src/utils`. A further 80 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
+- **24 figures** and **4 tables**, each traced to the step that makes it.
 - **The route: 34 of the 68 steps** of a full run (16 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 
 ## The run order
@@ -57,8 +57,8 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | 61 | `48_pastas_crosscheck.py` | Pastas cross-check of the per-well SSM | 72 field(s); Figure 1; Figure 2; Figure 3; Figure 4; Figure 5; Figure 6; Figure 8; Table 1; Table 3; feeds 50a_record_length, 50b_datum_bases, 50c_transfer | `48_01_pastas_vs_ssm.png`, `48_06_wellset_summary.csv`, `48_07_split_free_run.png`, `48_08_site_map.png`, `48_09_data_sources.csv`, `48_11_well_records.png`, `48_12_water_budget.png`, `48_13_open_dune_mean_1930.png`, `48_14_floor_depth.png`, `48_report_numbers.csv` |
 | 62 | `50a_record_length.py` *(optin)* | What the record length decides | 27 field(s); Table 3; feeds 50c_transfer | `50a_report_numbers.csv` |
 | 63 | `50b_datum_bases.py` *(optin)* | Which datum and drainage base the record supports | 49 field(s); Figure 9; Figure A1; Figure A2; Figure A3; Figure A4; Figure A5; Figure A6; Figure A7; Figure A8; Figure A9; feeds 50c_transfer | `50_56_split_model_b.png`, `50_57_split_every_well_coastal_forest.png`, `50_57_split_every_well_main_forest.png`, `50_57_split_every_well_open_dune_part1.png`, `50_57_split_every_well_open_dune_part2.png`, `50_57_split_every_well_open_dune_part3.png`, `50_57_split_every_well_open_dune_part4.png`, `50_57_split_every_well_open_dune_part5.png`, `50_57_split_every_well_open_dune_part6.png`, `50_57_split_every_well_pine_forest_other.png`, `50b_report_numbers.csv` |
-| 64 | `50c_transfer.py` *(optin)* | Transfer between wells | 15 field(s); Figure 14 | `50_55_decision_tree_wells.png`, `50c_report_numbers.csv` |
-| 67 | `51_cluster_gap_fill.py` *(optin)* | Filling gaps in the record from cluster-mates | 16 field(s); Figure 13 | `51_10_gap_fill_nearest.png`, `51_report_numbers.csv` |
+| 64 | `50c_transfer.py` *(optin)* | Transfer between wells | 15 field(s); Figure 15 | `50_55_decision_tree_wells.png`, `50c_report_numbers.csv` |
+| 67 | `51_cluster_gap_fill.py` *(optin)* | Filling gaps in the record from cluster-mates | 24 field(s); Figure 13; Figure 14 | `51_10_gap_fill_nearest.png`, `51_11_gap_fill_example.png`, `51_report_numbers.csv` |
 
 *(optin)*: an opt-in diagnostic, outside a plain `--full` run but part of `--with-supplementary` and of this route.
 
@@ -79,7 +79,8 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | Figure 11 | The per-well hindcast of 1989–96. | `outputs/39_ccw_hindcast/39_04_hindcast.png` | `39_ccw_hindcast.py` |
 | Figure 12 | Ranwell’s 1951–53 monthly mean levels at the three headline sites (black) against the fitted-floor model’s free run at the paired well (green), on … | `outputs/44_ranwell_hindcast/44_07c_hindcast_paper.png` | `44_ranwell_hindcast.py` |
 | Figure 13 | Filling gaps from neighbouring wells (Section 4.5). | `outputs/51_cluster_gap_fill/51_10_gap_fill_nearest.png` | `51_cluster_gap_fill.py` |
-| Figure 14 | What the model lets you predict (Section 5.3). | `outputs/50c_transfer/50_55_decision_tree_wells.png` | `50c_transfer.py` |
+| Figure 14 | What a filled record looks like: one well from each test stretch of Figure 13, its readings hidden and refilled as the test does. | `outputs/51_cluster_gap_fill/51_11_gap_fill_example.png` | `51_cluster_gap_fill.py` |
+| Figure 15 | What the model lets you predict (Section 5.3). | `outputs/50c_transfer/50_55_decision_tree_wells.png` | `50c_transfer.py` |
 | Figure A1 | Open dune, part 1 of 6. | `outputs/50b_datum_bases/50_57_split_every_well_open_dune_part1.png` | `50b_datum_bases.py` |
 | Figure A2 | Open dune, part 2 of 6. | `outputs/50b_datum_bases/50_57_split_every_well_open_dune_part2.png` | `50b_datum_bases.py` |
 | Figure A3 | Open dune, part 3 of 6. | `outputs/50b_datum_bases/50_57_split_every_well_open_dune_part3.png` | `50b_datum_bases.py` |
@@ -117,10 +118,10 @@ Declared fields (shown in the text, tables and captions, and not), and their use
 | `48_pastas_crosscheck.py` | 78 | 72 | 127 |
 | `50b_datum_bases.py` | 52 | 49 | 68 |
 | `50a_record_length.py` | 33 | 27 | 41 |
+| `51_cluster_gap_fill.py` | 24 | 24 | 30 |
 | `08_model_benchmarking.py` | 23 | 18 | 26 |
 | `src/utils/config.py` | 23 | 22 | 67 |
 | `47b_hindcast_paper.py` | 16 | 8 | 8 |
-| `51_cluster_gap_fill.py` | 16 | 16 | 16 |
 | `50c_transfer.py` | 15 | 15 | 19 |
 | `44_ranwell_hindcast.py` | 11 | 11 | 31 |
 | `01_data_prep.py` | 6 | 6 | 36 |
@@ -418,9 +419,9 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `fit_wet_floor_n_scenes_dp0` | 0 | 43 | `45_report_numbers.csv` | fit_wet_floor_n_scenes | 45_wet_area_model.py |
 | `fit_wet_floor_rho_dp2` | 0 | 0.85 | `45_report_numbers.csv` | fit_wet_floor_rho | 45_wet_area_model.py |
 | `gapfill_distance_rho_dp2` | 1 | 0.60 | `51_report_numbers.csv` | gapfill_distance_rho | 51_cluster_gap_fill.py |
-| `gapfill_early_nearest_excluded_msl_abs_err_median_dp3` | 1 | 0.075 | `51_report_numbers.csv` | gapfill_early_nearest_excluded_msl_abs_err_median | 51_cluster_gap_fill.py |
+| `gapfill_early_nearest_excluded_msl_abs_err_median_dp3` | 2 | 0.075 | `51_report_numbers.csv` | gapfill_early_nearest_excluded_msl_abs_err_median | 51_cluster_gap_fill.py |
 | `gapfill_early_ssm_model_b_excluded_msl_abs_err_median_dp3` | 1 | 0.207 | `51_report_numbers.csv` | gapfill_early_ssm_model_b_excluded_msl_abs_err_median | 51_cluster_gap_fill.py |
-| `gapfill_late_nearest_excluded_msl_abs_err_median_dp3` | 1 | 0.037 | `51_report_numbers.csv` | gapfill_late_nearest_excluded_msl_abs_err_median | 51_cluster_gap_fill.py |
+| `gapfill_late_nearest_excluded_msl_abs_err_median_dp3` | 2 | 0.037 | `51_report_numbers.csv` | gapfill_late_nearest_excluded_msl_abs_err_median | 51_cluster_gap_fill.py |
 | `gapfill_late_ssm_model_b_excluded_msl_abs_err_median_dp3` | 1 | 0.082 | `51_report_numbers.csv` | gapfill_late_ssm_model_b_excluded_msl_abs_err_median | 51_cluster_gap_fill.py |
 | `gapfill_nearest_gaps_unfilled_dp0` | 1 | 28 | `51_report_numbers.csv` | gapfill_nearest_gaps_unfilled | 51_cluster_gap_fill.py |
 | `gapfill_nearest_months_filled_dp0_th` | 1 | 4,721 | `51_report_numbers.csv` | gapfill_nearest_months_filled | 51_cluster_gap_fill.py |
@@ -429,10 +430,10 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `gapfill_pooled_nearest_excluded_msl_abs_err_median_dp3` | 1 | 0.041 | `51_report_numbers.csv` | gapfill_pooled_nearest_excluded_msl_abs_err_median | 51_cluster_gap_fill.py |
 | `gapfill_pooled_ssm_model_a_excluded_msl_abs_err_median_dp3` | 1 | 0.143 | `51_report_numbers.csv` | gapfill_pooled_ssm_model_a_excluded_msl_abs_err_median | 51_cluster_gap_fill.py |
 | `gapfill_pooled_ssm_model_b_excluded_msl_abs_err_median_dp3` | 1 | 0.091 | `51_report_numbers.csv` | gapfill_pooled_ssm_model_b_excluded_msl_abs_err_median | 51_cluster_gap_fill.py |
-| `gapfill_window_early_first_month_date_B_Y` | 1 | March 2006 | `51_report_numbers.csv` | gapfill_window_early_first_month | 51_cluster_gap_fill.py |
-| `gapfill_window_early_last_month_date_B_Y` | 1 | August 2010 | `51_report_numbers.csv` | gapfill_window_early_last_month | 51_cluster_gap_fill.py |
-| `gapfill_window_late_first_month_date_B_Y` | 1 | September 2021 | `51_report_numbers.csv` | gapfill_window_late_first_month | 51_cluster_gap_fill.py |
-| `gapfill_window_late_last_month_date_B_Y` | 1 | February 2026 | `51_report_numbers.csv` | gapfill_window_late_last_month | 51_cluster_gap_fill.py |
+| `gapfill_window_early_first_month_date_B_Y` | 2 | March 2006 | `51_report_numbers.csv` | gapfill_window_early_first_month | 51_cluster_gap_fill.py |
+| `gapfill_window_early_last_month_date_B_Y` | 2 | August 2010 | `51_report_numbers.csv` | gapfill_window_early_last_month | 51_cluster_gap_fill.py |
+| `gapfill_window_late_first_month_date_B_Y` | 2 | September 2021 | `51_report_numbers.csv` | gapfill_window_late_first_month | 51_cluster_gap_fill.py |
+| `gapfill_window_late_last_month_date_B_Y` | 2 | February 2026 | `51_report_numbers.csv` | gapfill_window_late_last_month | 51_cluster_gap_fill.py |
 | `model_b_beta3_min_dp4` | 1 | 0.0001 | `03_report_numbers.csv` | model_b_beta3_min | 03_state_space_model.py |
 | `modelab_base_depth_B_m_median_all_dp1` | 2 | 1.5 | `48_report_numbers.csv` | modelab_base_depth_B_m_median_all | 48_pastas_crosscheck.py |
 | `modelab_corr_alpha_beta_3_B_median_all_dp2` | 1 | 0.96 | `48_report_numbers.csv` | modelab_corr_alpha_beta_3_B_median_all | 48_pastas_crosscheck.py |
@@ -641,3 +642,11 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `floordepth_nse_best_depth_m_cw_dp1` | 1 | 1.9 | `48_report_numbers.csv` | floordepth_nse_best_depth_m_cw | 48_pastas_crosscheck.py |
 | `floordepth_wt_bottom_m_max_cw_dp2` | 1 | 2.57 | `48_report_numbers.csv` | floordepth_wt_bottom_m_max_cw | 48_pastas_crosscheck.py |
 | `floordepth_wt_bottom_m_median_cw_dp2` | 1 | 1.29 | `48_report_numbers.csv` | floordepth_wt_bottom_m_median_cw | 48_pastas_crosscheck.py |
+| `gapfill_example_early_dist_m_best_r_dp0` | 1 | 402 | `51_report_numbers.csv` | gapfill_example_early_dist_m_best_r | 51_cluster_gap_fill.py |
+| `gapfill_example_early_dist_m_nearest_dp0` | 1 | 314 | `51_report_numbers.csv` | gapfill_example_early_dist_m_nearest | 51_cluster_gap_fill.py |
+| `gapfill_example_early_msl_abs_err_best_r_dp3` | 1 | 0.116 | `51_report_numbers.csv` | gapfill_example_early_msl_abs_err_best_r | 51_cluster_gap_fill.py |
+| `gapfill_example_early_msl_abs_err_model_b_dp3` | 1 | 0.243 | `51_report_numbers.csv` | gapfill_example_early_msl_abs_err_model_b | 51_cluster_gap_fill.py |
+| `gapfill_example_early_msl_abs_err_nearest_dp3` | 1 | 0.083 | `51_report_numbers.csv` | gapfill_example_early_msl_abs_err_nearest | 51_cluster_gap_fill.py |
+| `gapfill_example_late_dist_m_nearest_dp0` | 1 | 70 | `51_report_numbers.csv` | gapfill_example_late_dist_m_nearest | 51_cluster_gap_fill.py |
+| `gapfill_example_late_msl_abs_err_model_b_dp3` | 1 | 0.060 | `51_report_numbers.csv` | gapfill_example_late_msl_abs_err_model_b | 51_cluster_gap_fill.py |
+| `gapfill_example_late_msl_abs_err_nearest_dp3` | 1 | 0.037 | `51_report_numbers.csv` | gapfill_example_late_msl_abs_err_nearest | 51_cluster_gap_fill.py |

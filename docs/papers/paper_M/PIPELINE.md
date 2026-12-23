@@ -7,7 +7,7 @@ Paper M has no pipeline of its own (D-383). Every number in it is an ODF field s
 **To reproduce the paper's numbers:**
 
 ```bash
-python3 run_analysis.py --paper M            # the 32 steps below, in pipeline order
+python3 run_analysis.py --paper M            # the 34 steps below, in pipeline order
 python3 tools/paper_route.py --verify          # do the paper's fields recompute from the CSVs the run wrote?
 ```
 
@@ -17,7 +17,7 @@ python3 tools/paper_route.py --verify          # do the paper's fields recompute
 
 - **331 fields** shown (619 uses in the text, tables and captions): 308 from the outputs of 16 steps, 23 from constants in `src/utils`. A further 80 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
 - **23 figures** and **4 tables**, each traced to the step that makes it.
-- **The route: 32 of the 68 steps** of a full run (16 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
+- **The route: 34 of the 68 steps** of a full run (16 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 
 ## The run order
 
@@ -25,34 +25,36 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 
 | Step | Script | What it does | In the route because | Outputs the paper uses |
 |---|---|---|---|---|
-| 1 | `01_data_prep.py` | Data preparation | 6 field(s); feeds 01b_water_table, 02_clustering, 03_state_space_model, 06_pearson_extended, 07_spatial_coefficients, 08_model_benchmarking, run_10_clearfell, 00_climate_summary, 14_climate_projections, 12_figure_site_overview, 15_depth_dependent_pet, 16_water_bal, 18_wtf_spatial, 20_spatial_figures, 25_coastal_gradient, 26_van_willegen_msl, 26d_spring_summer_gap, 30_c4_drainage_identifiability, 38_coastal_transect, 39_ccw_hindcast, 40_shoreline_retreat, 43_ranwell_sites, 44_ranwell_hindcast, 45_wet_area_model, 47b_hindcast_paper, 48_pastas_crosscheck, 50a_record_length, 50b_datum_bases, 50c_transfer, 51_cluster_gap_fill | `01_report_numbers.csv` |
-| 2 | `01b_water_table.py` | The water table | 3 field(s); feeds 08_model_benchmarking, 20_spatial_figures, 44_ranwell_hindcast, 48_pastas_crosscheck, 50a_record_length, 50b_datum_bases | `01b_report_numbers.csv` |
-| 3 | `02_clustering.py` | Behavioural clustering | feeds 03_state_space_model, 06_pearson_extended, 08_model_benchmarking, run_10_clearfell, 14_climate_projections, 15_depth_dependent_pet, 18_wtf_spatial, 25_coastal_gradient, 26_van_willegen_msl, 26d_spring_summer_gap, 30_c4_drainage_identifiability, 44_ranwell_hindcast, 51_cluster_gap_fill | — |
-| 4 | `03_state_space_model.py` | State-space regression + LCSC | 2 field(s); feeds 01_data_prep, 07_spatial_coefficients, 08_model_benchmarking, run_10_clearfell, 15_depth_dependent_pet, 16_water_bal, 18_wtf_spatial, 20_spatial_figures, 25_coastal_gradient, 26_van_willegen_msl, 26d_spring_summer_gap, 38_coastal_transect, 39_ccw_hindcast, 44_ranwell_hindcast, 45_wet_area_model, 47b_hindcast_paper, 48_pastas_crosscheck, 50a_record_length, 50b_datum_bases, 50c_transfer, 51_cluster_gap_fill | `03_report_numbers.csv` |
+| 1 | `01_data_prep.py` | Data preparation | 6 field(s); feeds 01b_water_table, 02_clustering, 03_state_space_model, 06_pearson_extended, 07_spatial_coefficients, 08_model_benchmarking, run_10_clearfell, 00_climate_summary, 14_climate_projections, 12_figure_site_overview, 15_depth_dependent_pet, 16_water_bal, 18_wtf_spatial, 19_spatial_groundwater, 20_spatial_figures, 25_coastal_gradient, 26_van_willegen_msl, 26b_van_willegen_msl_projections, 26d_spring_summer_gap, 30_c4_drainage_identifiability, 38_coastal_transect, 39_ccw_hindcast, 40_shoreline_retreat, 43_ranwell_sites, 44_ranwell_hindcast, 45_wet_area_model, 47b_hindcast_paper, 48_pastas_crosscheck, 50a_record_length, 50b_datum_bases, 50c_transfer, 51_cluster_gap_fill | `01_report_numbers.csv` |
+| 2 | `01b_water_table.py` | The water table | 3 field(s); feeds 08_model_benchmarking, 19_spatial_groundwater, 20_spatial_figures, 44_ranwell_hindcast, 48_pastas_crosscheck, 50a_record_length, 50b_datum_bases | `01b_report_numbers.csv` |
+| 3 | `02_clustering.py` | Behavioural clustering | feeds 03_state_space_model, 06_pearson_extended, 08_model_benchmarking, run_10_clearfell, 14_climate_projections, 15_depth_dependent_pet, 18_wtf_spatial, 19_spatial_groundwater, 25_coastal_gradient, 26_van_willegen_msl, 26d_spring_summer_gap, 30_c4_drainage_identifiability, 44_ranwell_hindcast, 51_cluster_gap_fill | — |
+| 4 | `03_state_space_model.py` | State-space regression + LCSC | 2 field(s); feeds 01_data_prep, 07_spatial_coefficients, 08_model_benchmarking, run_10_clearfell, 15_depth_dependent_pet, 16_water_bal, 18_wtf_spatial, 19_spatial_groundwater, 20_spatial_figures, 25_coastal_gradient, 26_van_willegen_msl, 26b_van_willegen_msl_projections, 26d_spring_summer_gap, 38_coastal_transect, 39_ccw_hindcast, 44_ranwell_hindcast, 45_wet_area_model, 47b_hindcast_paper, 48_pastas_crosscheck, 50a_record_length, 50b_datum_bases, 50c_transfer, 51_cluster_gap_fill | `03_report_numbers.csv` |
 | 7 | `06_pearson_extended.py` | Pearson extended network integration | feeds 01_data_prep, run_10_clearfell, 25_coastal_gradient, 26_van_willegen_msl, 51_cluster_gap_fill | — |
 | 8 | `07_spatial_coefficients.py` | Spatial coefficient mapping | feeds run_10_clearfell | — |
 | 9 | `08_model_benchmarking.py` | Model benchmarking | 18 field(s); Figure 7; Table 2; feeds 18_wtf_spatial, 48_pastas_crosscheck | `08_lcsc_07_wellset_mean_free_run.png`, `08_perwell_nse.csv`, `08_report_numbers.csv`, `08_wellset_nse_medians.csv` |
-| 11 | `run_10_clearfell.py` | Clear-fell BACI analysis suite | 6 field(s); feeds 01_data_prep, 20_spatial_figures, 25_coastal_gradient | `10_consolidated_report_numbers.csv` |
+| 11 | `run_10_clearfell.py` | Clear-fell BACI analysis suite | 6 field(s); feeds 01_data_prep, 19_spatial_groundwater, 20_spatial_figures, 25_coastal_gradient | `10_consolidated_report_numbers.csv` |
 | 15 | `00_climate_summary.py` | Climate summary outputs | 2 field(s); feeds 14_climate_projections | `00_report_numbers.csv` |
 | 16 | `14_climate_projections.py` | Figure: Climate trajectory projections | feeds 25_coastal_gradient | — |
 | 18 | `12_figure_site_overview.py` | Figure: DEM site overview | 1 field(s) | `12_report_numbers.csv` |
-| 20 | `15_depth_dependent_pet.py` | Depth-dependent PET analysis | feeds 16_water_bal | — |
+| 20 | `15_depth_dependent_pet.py` | Depth-dependent PET analysis | feeds 16_water_bal, 19_spatial_groundwater, 50b_datum_bases | — |
 | 22 | `16_water_bal.py` | Water balance decomposition | feeds 20_spatial_figures | — |
-| 23 | `18_wtf_spatial.py` | WTF spatial analysis and Sy mapping | feeds 01_data_prep, 20_spatial_figures | — |
+| 23 | `18_wtf_spatial.py` | WTF spatial analysis and Sy mapping | feeds 01_data_prep, 19_spatial_groundwater, 20_spatial_figures | — |
+| 24 | `19_spatial_groundwater.py` | Spatial groundwater analysis | feeds 50b_datum_bases | — |
 | 25 | `20_spatial_figures.py` | Spatial paper figures | feeds run_10_clearfell, 25_coastal_gradient, 44_ranwell_hindcast | — |
 | 27 | `25_coastal_gradient.py` | Coastal-retreat gradient analysis | feeds run_10_clearfell, 20_spatial_figures, 26d_spring_summer_gap, 38_coastal_transect, 40_shoreline_retreat, 44_ranwell_hindcast | — |
-| 31 | `26_van_willegen_msl.py` | Van Willegen 5-year MSL aggregation | feeds 20_spatial_figures, 26d_spring_summer_gap, 44_ranwell_hindcast | — |
+| 31 | `26_van_willegen_msl.py` | Van Willegen 5-year MSL aggregation | feeds 20_spatial_figures, 26b_van_willegen_msl_projections, 26d_spring_summer_gap, 44_ranwell_hindcast | — |
+| 32 | `26b_van_willegen_msl_projections.py` | UKCP18 MSL5 climate projections | feeds 19_spatial_groundwater | — |
 | 34 | `26d_spring_summer_gap.py` | Spring level against the summer minimum that follows it, from 2010 | feeds 40_shoreline_retreat | — |
 | 37 | `30_c4_drainage_identifiability.py` | Cluster framework diagnostic | 4 field(s) | `30_c4_report_numbers.csv` |
 | 48 | `38_coastal_transect.py` | Coast-to-inland MAM transect | feeds 40_shoreline_retreat | — |
-| 49 | `39_ccw_hindcast.py` | SSM hindcast against the 1989–96 CCW record | 68 field(s); Figure 11; feeds 50a_record_length | `39_04_hindcast.png`, `39_report_numbers.csv` |
+| 49 | `39_ccw_hindcast.py` | SSM hindcast against the 1989–96 CCW record | 68 field(s); Figure 11; feeds 50a_record_length, 50b_datum_bases | `39_04_hindcast.png`, `39_report_numbers.csv` |
 | 50 | `40_shoreline_retreat.py` | Shoreline retreat from the digitised coastline epochs | feeds 20_spatial_figures, 25_coastal_gradient, 38_coastal_transect, 44_ranwell_hindcast | — |
 | 55 | `43_ranwell_sites.py` | Ranwell Fig 3 water-table sites | feeds 44_ranwell_hindcast | — |
-| 56 | `44_ranwell_hindcast.py` | Ranwell's 1951–53 readings against the SSM hindcast and the modern water-table surface | 11 field(s); Figure 12; feeds 50c_transfer | `44_07c_hindcast_paper.png`, `44_report_numbers.csv` |
+| 56 | `44_ranwell_hindcast.py` | Ranwell's 1951–53 readings against the SSM hindcast and the modern water-table surface | 11 field(s); Figure 12; feeds 50b_datum_bases, 50c_transfer | `44_07c_hindcast_paper.png`, `44_report_numbers.csv` |
 | 57 | `45_wet_area_model.py` | The Sentinel-2 wet-area model | feeds 46_wet_area_feed | `45_report_numbers.csv` |
-| 58 | `46_wet_area_feed.py` | The public wet-area feed living/wet_area_model.json | feeds 47b_hindcast_paper | — |
+| 58 | `46_wet_area_feed.py` | The public wet-area feed living/wet_area_model.json | feeds 19_spatial_groundwater, 47b_hindcast_paper | — |
 | 59 | `47b_hindcast_paper.py` | The century hindcast's numbers and paper figure without the film | 8 field(s); Figure 10 | `47_06b_free_run_vs_wells_paper.png`, `47_report_numbers.csv` |
-| 61 | `48_pastas_crosscheck.py` | Pastas cross-check of the per-well SSM | 72 field(s); Figure 1; Figure 2; Figure 3; Figure 4; Figure 5; Figure 6; Figure 8; Table 1; Table 3; feeds 50a_record_length, 50c_transfer | `48_01_pastas_vs_ssm.png`, `48_06_wellset_summary.csv`, `48_07_split_free_run.png`, `48_08_site_map.png`, `48_09_data_sources.csv`, `48_11_well_records.png`, `48_12_water_budget.png`, `48_13_open_dune_mean_1930.png`, `48_14_floor_depth.png`, `48_report_numbers.csv` |
+| 61 | `48_pastas_crosscheck.py` | Pastas cross-check of the per-well SSM | 72 field(s); Figure 1; Figure 2; Figure 3; Figure 4; Figure 5; Figure 6; Figure 8; Table 1; Table 3; feeds 50a_record_length, 50b_datum_bases, 50c_transfer | `48_01_pastas_vs_ssm.png`, `48_06_wellset_summary.csv`, `48_07_split_free_run.png`, `48_08_site_map.png`, `48_09_data_sources.csv`, `48_11_well_records.png`, `48_12_water_budget.png`, `48_13_open_dune_mean_1930.png`, `48_14_floor_depth.png`, `48_report_numbers.csv` |
 | 62 | `50a_record_length.py` *(optin)* | What the record length decides | 27 field(s); Table 3; feeds 50c_transfer | `50a_report_numbers.csv` |
 | 63 | `50b_datum_bases.py` *(optin)* | Which datum and drainage base the record supports | 49 field(s); Figure 9; Figure A1; Figure A2; Figure A3; Figure A4; Figure A5; Figure A6; Figure A7; Figure A8; Figure A9; feeds 50c_transfer | `50_56_split_model_b.png`, `50_57_split_every_well_coastal_forest.png`, `50_57_split_every_well_main_forest.png`, `50_57_split_every_well_open_dune_part1.png`, `50_57_split_every_well_open_dune_part2.png`, `50_57_split_every_well_open_dune_part3.png`, `50_57_split_every_well_open_dune_part4.png`, `50_57_split_every_well_open_dune_part5.png`, `50_57_split_every_well_open_dune_part6.png`, `50_57_split_every_well_pine_forest_other.png`, `50b_report_numbers.csv` |
 | 64 | `50c_transfer.py` *(optin)* | Transfer between wells | 15 field(s); Figure 14 | `50_55_decision_tree_wells.png`, `50c_report_numbers.csv` |
@@ -126,56 +128,93 @@ Declared fields (shown in the text, tables and captions, and not), and their use
 
 ## Raw inputs
 
-Files the route's steps read that no step writes: the record, the weather, the geodata and the third-party series.
+Files the route's steps read that no step writes: the record, the weather, the geodata and the third-party series. Source and licence come from `data/INPUT_SOURCES.csv`, which names, for each, the file in which the repository states the licence (listed under the table). The project's own data are CC BY 4.0 and its code MIT (`LICENSE-docs`, `LICENSE`); third-party material keeps its own terms; 12 input(s) read *not stated — to confirm*, because the repository does not state a licence for them.
 
-| File | Read by |
-|---|---|
-| `data/Newborough_Cleaned_For_Model.csv` | 01_data_prep |
-| `data/RAF_Valley_Climate.csv` | 01_data_prep, 16_water_bal |
-| `data/canopy_history.csv` | 44_ranwell_hindcast |
-| `data/ccw_1989_1996_code_map.csv` | 50a_record_length, 51_cluster_gap_fill |
-| `data/ccw_1989_1996_depths.csv` | 50a_record_length, 51_cluster_gap_fill |
-| `data/ccw_similarity_groups_martin.csv` | 51_cluster_gap_fill |
-| `data/forest_ground_prep.csv` | 44_ranwell_hindcast |
-| `data/geo/Features.kml` | 01b_water_table, 20_spatial_figures, 40_shoreline_retreat, 43_ranwell_sites, 44_ranwell_hindcast |
-| `data/geo/broadleaf_restock.geojson` | 01_data_prep |
-| `data/geo/broadleaf_restock.kml` | 20_spatial_figures |
-| `data/geo/clay.kml` | 25_coastal_gradient, 40_shoreline_retreat |
-| `data/geo/clearfell.geojson` | 01_data_prep, run_10_clearfell, 18_wtf_spatial, 20_spatial_figures |
-| `data/geo/clearfell.kml` | 40_shoreline_retreat |
-| `data/geo/coast1899.kml` | 40_shoreline_retreat |
-| `data/geo/coast2006.kml` | 40_shoreline_retreat, 44_ranwell_hindcast |
-| `data/geo/coast2006B_blind.kml` | 40_shoreline_retreat |
-| `data/geo/coast2009.kml` | 40_shoreline_retreat |
-| `data/geo/coast2017.kml` | 40_shoreline_retreat |
-| `data/geo/coast2019-09-11.kml` | 40_shoreline_retreat |
-| `data/geo/coast2020-03-31.kml` | 40_shoreline_retreat |
-| `data/geo/coast2021.kml` | 40_shoreline_retreat |
-| `data/geo/coast2026.kml` | 40_shoreline_retreat |
-| `data/geo/coastline_eroding_hwm.geojson` | 01_data_prep, 44_ranwell_hindcast |
-| `data/geo/coastline_hwm.geojson` | 01b_water_table, 20_spatial_figures |
-| `data/geo/forest_boundary.geojson` | 01_data_prep, 25_coastal_gradient |
-| `data/geo/lidar_wg_2020_22_10m.tif` | 01b_water_table, 26d_spring_summer_gap |
-| `data/geo/lidar_wg_2020_22_tiles.csv` | 01b_water_table |
-| `data/geo/newborough_dem.tif` | 01b_water_table, 20_spatial_figures, 25_coastal_gradient, 26d_spring_summer_gap, 40_shoreline_retreat, 43_ranwell_sites, 44_ranwell_hindcast |
-| `data/geo/ranwell_1959_control.csv` | 43_ranwell_sites |
-| `data/geo/ranwell_1959_sites_georef_px.csv` | 43_ranwell_sites |
-| `data/geo/ranwell_1959_sites_martin.csv` | 43_ranwell_sites |
-| `data/geo/ranwell_1959_sites_px.csv` | 43_ranwell_sites |
-| `data/geo/ranwell_features.kml` | 43_ranwell_sites |
-| `data/geo/ranwell_ridge.kml` | 43_ranwell_sites |
-| `data/geo/site_outline.geojson` | 07_spatial_coefficients, 18_wtf_spatial, 20_spatial_figures, 26d_spring_summer_gap, 40_shoreline_retreat |
-| `data/geo/streams.kml` | 01b_water_table |
-| `data/geo/study_area.geojson` | 01b_water_table, 12_figure_site_overview |
-| `data/geo/tidal_levels_caernarfon_bar.csv` | 01b_water_table |
-| `data/ranwell_1950_53_parc_mawr_rain.csv` | 44_ranwell_hindcast |
-| `data/ranwell_1951_53_monthly_ranges.csv` | 44_ranwell_hindcast |
-| `data/ranwell_1951_53_water_levels.csv` | 44_ranwell_hindcast, 50c_transfer |
-| `data/sentinel/hindcast_monthly.csv` | 45_wet_area_model |
-| `data/sentinel/sentinel_scene_manifest.csv` | 01b_water_table |
-| `data/sentinel/two_class_series.csv` | 45_wet_area_model |
-| `data/sentinel/well_fit.csv` | 46_wet_area_feed |
-| `data/well_metadata.csv` | 01_data_prep, run_10_clearfell, 25_coastal_gradient, 38_coastal_transect, 40_shoreline_retreat, 51_cluster_gap_fill |
+| File | Source | Licence | Read by |
+|---|---|---|---|
+| `data/Newborough_Cleaned_For_Model.csv` | Newborough Warren dipwell record, 2005–2026; M. Hollingham (the author) | CC BY 4.0 | 01_data_prep |
+| `data/RAF_Valley_Climate.csv` | Met Office Historic Station Data, Valley (monthly); Met Office | Open Government Licence v3.0 | 01_data_prep, 16_water_bal |
+| `data/canopy_history.csv` | Canopy and felling history per well; M. Hollingham (site history) | CC BY 4.0 | 44_ranwell_hindcast |
+| `data/ccw_1989_1996_code_map.csv` | CCW code to modern well map; M. Hollingham (this project) | CC BY 4.0 | 50a_record_length, 50b_datum_bases, 51_cluster_gap_fill |
+| `data/ccw_1989_1996_depths.csv` | CCW dipwell readings, 1989–96; Countryside Council for Wales (now Natural Resources Wales) | Open Government Licence v3.0 | 50a_record_length, 50b_datum_bases, 51_cluster_gap_fill |
+| `data/ccw_similarity_groups_martin.csv` | The author's groupings of the CCW wells; M. Hollingham (the author) | CC BY 4.0 | 51_cluster_gap_fill |
+| `data/forest_ground_prep.csv` | Forest ground preparation per well; M. Hollingham (site history) | CC BY 4.0 | 44_ranwell_hindcast |
+| `data/geo/Features.kml` | Site features (vector); M. Hollingham | CC BY 4.0 | 01b_water_table, 20_spatial_figures, 40_shoreline_retreat, 43_ranwell_sites, 44_ranwell_hindcast |
+| `data/geo/broadleaf_restock.geojson` | EPSG:27700 reprojections and the forest boundary; M. Hollingham (tools/reproject_kml_to_osgb_geojson.py) | CC BY 4.0 | 01_data_prep |
+| `data/geo/broadleaf_restock.kml` | Management layers digitised by the author (clearfell, broadleaf restock, clay); M. Hollingham (Google Earth / QGIS) | CC BY 4.0 | 20_spatial_figures |
+| `data/geo/clay.kml` | Management layers digitised by the author (clearfell, broadleaf restock, clay); M. Hollingham (Google Earth / QGIS) | CC BY 4.0 | 25_coastal_gradient, 40_shoreline_retreat |
+| `data/geo/clearfell.geojson` | EPSG:27700 reprojections and the forest boundary; M. Hollingham (tools/reproject_kml_to_osgb_geojson.py) | CC BY 4.0 | 01_data_prep, run_10_clearfell, 18_wtf_spatial, 20_spatial_figures |
+| `data/geo/clearfell.kml` | Management layers digitised by the author (clearfell, broadleaf restock, clay); M. Hollingham (Google Earth / QGIS) | CC BY 4.0 | 40_shoreline_retreat |
+| `data/geo/coast1899.kml` | 1899 high-water mark and dune edge; M. Hollingham, traced from OS Anglesey XXV.NW (revised 1899) via the National Library of Scotland | *not stated — to confirm* | 40_shoreline_retreat |
+| `data/geo/coast2006.kml` | Dune-edge shorelines traced from aerial imagery; M. Hollingham (Google Earth Pro tracings) | CC BY 4.0 | 40_shoreline_retreat, 44_ranwell_hindcast |
+| `data/geo/coast2006B_blind.kml` | Dune-edge shorelines traced from aerial imagery; M. Hollingham (Google Earth Pro tracings) | CC BY 4.0 | 40_shoreline_retreat |
+| `data/geo/coast2009.kml` | Dune-edge shorelines traced from aerial imagery; M. Hollingham (Google Earth Pro tracings) | CC BY 4.0 | 40_shoreline_retreat |
+| `data/geo/coast2017.kml` | Dune-edge shorelines traced from aerial imagery; M. Hollingham (Google Earth Pro tracings) | CC BY 4.0 | 40_shoreline_retreat |
+| `data/geo/coast2019-09-11.kml` | Dune-edge shorelines traced from aerial imagery; M. Hollingham (Google Earth Pro tracings) | CC BY 4.0 | 40_shoreline_retreat |
+| `data/geo/coast2020-03-31.kml` | Dune-edge shorelines traced from aerial imagery; M. Hollingham (Google Earth Pro tracings) | CC BY 4.0 | 40_shoreline_retreat |
+| `data/geo/coast2021.kml` | Dune-edge shorelines traced from aerial imagery; M. Hollingham (Google Earth Pro tracings) | CC BY 4.0 | 40_shoreline_retreat |
+| `data/geo/coast2026.kml` | Dune-edge shorelines traced from aerial imagery; M. Hollingham (Google Earth Pro tracings) | CC BY 4.0 | 40_shoreline_retreat |
+| `data/geo/coastline_eroding_hwm.geojson` | Eroding Caernarfon Bay MHW, clipped from coastline_hwm; OpenStreetMap contributors (derived here) | ODbL | 01_data_prep, 44_ranwell_hindcast |
+| `data/geo/coastline_hwm.geojson` | Mean high water, the whole site; OpenStreetMap contributors (natural=coastline, Overpass API) | ODbL | 01b_water_table, 19_spatial_groundwater, 20_spatial_figures |
+| `data/geo/forest_boundary.geojson` | EPSG:27700 reprojections and the forest boundary; M. Hollingham (tools/reproject_kml_to_osgb_geojson.py) | CC BY 4.0 | 01_data_prep, 25_coastal_gradient |
+| `data/geo/lidar_wg_2020_22_10m.tif` | Welsh Government LiDAR DTM 2020–22, averaged to 10 m; Welsh Government, via DataMapWales | Open Government Licence v3.0 | 01b_water_table, 26d_spring_summer_gap |
+| `data/geo/lidar_wg_2020_22_tiles.csv` | The LiDAR tile list: survey date, URL and SHA-256 per tile; this project (tools/build_wide_dem.py) | CC BY 4.0 | 01b_water_table |
+| `data/geo/newborough_dem.tif` | LiDAR DTM, 2 m (2021–22 survey, March 2023 release); Natural Resources Wales / Welsh Government, via DataMapWales | Open Government Licence v3.0 | 01b_water_table, 20_spatial_figures, 25_coastal_gradient, 26d_spring_summer_gap, 40_shoreline_retreat, 43_ranwell_sites, 44_ranwell_hindcast |
+| `data/geo/ranwell_1959_control.csv` | Ranwell (1959) Fig. 3: control points and pipe-site positions; digitised from Ranwell (1959) | *not stated — to confirm* | 43_ranwell_sites |
+| `data/geo/ranwell_1959_sites_georef_px.csv` | Ranwell (1959) Fig. 3: control points and pipe-site positions; digitised from Ranwell (1959) | *not stated — to confirm* | 43_ranwell_sites |
+| `data/geo/ranwell_1959_sites_martin.csv` | Ranwell (1959) Fig. 3: control points and pipe-site positions; digitised from Ranwell (1959) | *not stated — to confirm* | 43_ranwell_sites |
+| `data/geo/ranwell_1959_sites_px.csv` | Ranwell (1959) Fig. 3: control points and pipe-site positions; digitised from Ranwell (1959) | *not stated — to confirm* | 43_ranwell_sites |
+| `data/geo/ranwell_features.kml` | Slack outlines and ridge traced from Ranwell's sketch; M. Hollingham, traced from Ranwell (1959) | *not stated — to confirm* | 43_ranwell_sites |
+| `data/geo/ranwell_ridge.kml` | Slack outlines and ridge traced from Ranwell's sketch; M. Hollingham, traced from Ranwell (1959) | *not stated — to confirm* | 43_ranwell_sites |
+| `data/geo/site_outline.geojson` | Site outline (union of site_boundary.kml); this project (tools/make_site_outline.py) | CC BY 4.0 | 07_spatial_coefficients, 18_wtf_spatial, 19_spatial_groundwater, 20_spatial_figures, 26d_spring_summer_gap, 40_shoreline_retreat |
+| `data/geo/streams.kml` | Stream network from the DEM; this project (GRASS r.watershed; src/utils/mask_streams_to_land.py) | CC BY 4.0 | 01b_water_table |
+| `data/geo/study_area.geojson` | The study area on the DEM's catchments; this project (tools/make_study_area.py) | *not stated — to confirm* | 01b_water_table, 12_figure_site_overview, 19_spatial_groundwater |
+| `data/geo/tidal_levels_caernarfon_bar.csv` | Admiralty tidal levels, Caernarfon Bar; UK Hydrographic Office | *not stated — to confirm* | 01b_water_table |
+| `data/midas_weather/valley_01145/hourly_weather/` — 67 files, `midas-open_uk-hourly-weather-obs_dv-202407_gwynedd_01145_valley_qcv-1_1957.csv.gz` … `midas-open_uk-hourly-weather-obs_dv-202407_gwynedd_01145_valley_qcv-1_2023.csv.gz` | MIDAS Open: UK hourly weather observation data and UK hourly solar radiation data, v202407, Valley (src_id 01145); Met Office, via CEDA | Open Government Licence v3.0 | 40_shoreline_retreat, 48_pastas_crosscheck |
+| `data/ranwell_1950_53_parc_mawr_rain.csv` | Ranwell's 1950–53 readings and rainfall, digitised from his figures; Ranwell (1959), J. Ecol. 47(3), 571–601 | *not stated — to confirm* | 44_ranwell_hindcast |
+| `data/ranwell_1951_53_monthly_ranges.csv` | Ranwell's 1950–53 readings and rainfall, digitised from his figures; Ranwell (1959), J. Ecol. 47(3), 571–601 | *not stated — to confirm* | 44_ranwell_hindcast |
+| `data/ranwell_1951_53_water_levels.csv` | Ranwell's 1950–53 readings and rainfall, digitised from his figures; Ranwell (1959), J. Ecol. 47(3), 571–601 | *not stated — to confirm* | 44_ranwell_hindcast, 50b_datum_bases, 50c_transfer |
+| `data/sentinel/hindcast_monthly.csv` | Sentinel-2 L2A wet-area series, scene manifest and fit; derived from Copernicus Sentinel-2 data (ESA; scenes via Earth Search) | Copernicus Sentinel data licence | 45_wet_area_model |
+| `data/sentinel/sentinel_scene_manifest.csv` | Sentinel-2 L2A wet-area series, scene manifest and fit; derived from Copernicus Sentinel-2 data (ESA; scenes via Earth Search) | Copernicus Sentinel data licence | 01b_water_table |
+| `data/sentinel/two_class_series.csv` | Sentinel-2 L2A wet-area series, scene manifest and fit; derived from Copernicus Sentinel-2 data (ESA; scenes via Earth Search) | Copernicus Sentinel data licence | 45_wet_area_model |
+| `data/sentinel/well_fit.csv` | Sentinel-2 L2A wet-area series, scene manifest and fit; derived from Copernicus Sentinel-2 data (ESA; scenes via Earth Search) | Copernicus Sentinel data licence | 46_wet_area_feed |
+| `data/ukcp18/ukcp18_b8110_sample_factors.csv` | UKCP18 per-sample seasonal factors (b8110, Wales, RCP8.5); Met Office Hadley Centre, via CEDA (derived here) | Open Government Licence v3.0 | 50b_datum_bases |
+| `data/waves/era5_waves_frontage_hourly.csv.gz` | ERA5 hourly wave fields off the Newborough frontage (reanalysis-era5-single-levels), 2004–2023; Copernicus Climate Change Service (C3S) / ECMWF; read from Google's public ARCO-ERA5 copy | Licence to use Copernicus Products | 40_shoreline_retreat |
+| `data/well_metadata.csv` | Well positions, ground and pipe-top elevations; M. Hollingham (the author) | CC BY 4.0 | 01_data_prep, run_10_clearfell, 25_coastal_gradient, 38_coastal_transect, 40_shoreline_retreat, 51_cluster_gap_fill |
+
+### Sources and licences
+
+| Dataset | Provider | Licence | Where to obtain it | Licence stated in | Note |
+|---|---|---|---|---|---|
+| Newborough Warren dipwell record, 2005–2026 | M. Hollingham (the author) | CC BY 4.0 | this repository; Zenodo doi:10.5281/zenodo.19567643 | LICENSE-docs (the dipwell records the author collected); readme.md Licensing (Groundwater Data © M. Hollingham); Paper M Data availability | — |
+| Well positions, ground and pipe-top elevations | M. Hollingham (the author) | CC BY 4.0 | this repository | LICENSE-docs (data the author collected) | DEM_Ground_Elev is sampled from the NRW LiDAR DTM (OGL) |
+| Canopy and felling history per well | M. Hollingham (site history) | CC BY 4.0 | this repository | LICENSE-docs (data the author collected) | the source column names each row's informant and date |
+| Forest ground preparation per well | M. Hollingham (site history) | CC BY 4.0 | this repository | LICENSE-docs (data the author collected) | the source column names each row's informant and date |
+| Met Office Historic Station Data, Valley (monthly) | Met Office | Open Government Licence v3.0 | https://www.metoffice.gov.uk/pub/data/weather/uk/climate/stationdata/valleydata.txt | data/CLIMATE_PROVENANCE.md; LICENSE-docs | © Crown copyright. Historic Station Data, not MIDAS Open (CLIMATE_PROVENANCE.md); the MIDAS Open files are data/midas_weather/ |
+| MIDAS Open: UK hourly weather observation data and UK hourly solar radiation data, v202407, Valley (src_id 01145) | Met Office, via CEDA | Open Government Licence v3.0 | CEDA badc/ukmo-midas-open, doi:10.5285/c50776e4903942cdb329589da70b83fe (hourly weather), doi:10.5285/0afba628c2f4462da68b0a81ebf1ff4c (radiation) | data/MIDAS_WEATHER_PROVENANCE.md | © Crown copyright, Met Office; stored gzipped, content unchanged |
+| ERA5 hourly wave fields off the Newborough frontage (reanalysis-era5-single-levels), 2004–2023 | Copernicus Climate Change Service (C3S) / ECMWF; read from Google's public ARCO-ERA5 copy | Licence to use Copernicus Products | doi:10.24381/cds.adbb2d47 (Hersbach et al. 2023) | data/WAVES_PROVENANCE.md | acknowledge: Generated using Copernicus Climate Change Service information [2026] |
+| CCW dipwell readings, 1989–96 | Countryside Council for Wales (now Natural Resources Wales) | Open Government Licence v3.0 | transcribed from the CCW block of the author's workbook (data/CCW_1989_1996_PROVENANCE.md) | data/CCW_1989_1996_PROVENANCE.md; LICENSE-docs; readme.md; Paper M Data availability | — |
+| CCW code to modern well map | M. Hollingham (this project) | CC BY 4.0 | this repository | data/CCW_1989_1996_PROVENANCE.md (the code map is this project's own work, CC BY 4.0) | — |
+| The author's groupings of the CCW wells | M. Hollingham (the author) | CC BY 4.0 | the author's workbook, sheet "CCW chart ex" (data/CCW_SIMILARITY_GROUPS_PROVENANCE.md) | LICENSE-docs (data the author collected); the provenance note names no other terms | — |
+| Ranwell's 1950–53 readings and rainfall, digitised from his figures | Ranwell (1959), J. Ecol. 47(3), 571–601 | *not stated — to confirm* | Ranwell, D. (1959) Newborough Warren, Anglesey: I. J. Ecol. 47(3), 571–601 | data/RANWELL_PROVENANCE.md (factual values from the printed figures; the paper is in copyright and not committed); LICENSE-docs (keeps its own terms) | — |
+| Ranwell (1959) Fig. 3: control points and pipe-site positions | digitised from Ranwell (1959) | *not stated — to confirm* | Ranwell (1959) Fig. 3 | data/geo/GEO_PROVENANCE.md ("derived coordinates only; the scan stays out of the repos") | — |
+| Slack outlines and ridge traced from Ranwell's sketch | M. Hollingham, traced from Ranwell (1959) | *not stated — to confirm* | Ranwell (1959) Fig. 3 | data/geo/GEO_PROVENANCE.md (no licence stated) | overlay only |
+| UKCP18 per-sample seasonal factors (b8110, Wales, RCP8.5) | Met Office Hadley Centre, via CEDA (derived here) | Open Government Licence v3.0 | https://dap.ceda.ac.uk/badc/ukcp18/data/ (v20220425; data/ukcp18/URLS.txt, SHA256SUMS) | data/ukcp18/README.md; LICENSE-docs; readme.md; Paper M Data availability | © Crown copyright, Met Office; derived factors under the same licence |
+| LiDAR DTM, 2 m (2021–22 survey, March 2023 release) | Natural Resources Wales / Welsh Government, via DataMapWales | Open Government Licence v3.0 | DataMapWales | Paper M Data availability and Acknowledgements; readme.md (Contains NRW LiDAR information © Natural Resources Wales and Database Rights); data/geo/GEO_PROVENANCE.md (same survey as lidar_wg_2020_22) | — |
+| Welsh Government LiDAR DTM 2020–22, averaged to 10 m | Welsh Government, via DataMapWales | Open Government Licence v3.0 | DataMapWales tile catalogue (data/geo/lidar_wg_2020_22_tiles.csv) | data/geo/GEO_PROVENANCE.md (OGL v3.0, © Welsh Government); Paper M Data availability | rebuilt by tools/build_wide_dem.py |
+| The LiDAR tile list: survey date, URL and SHA-256 per tile | this project (tools/build_wide_dem.py) | CC BY 4.0 | this repository | LICENSE-docs (data in data/) | indexes the Welsh Government tiles (OGL) |
+| Mean high water, the whole site | OpenStreetMap contributors (natural=coastline, Overpass API) | ODbL | https://www.openstreetmap.org (extracted 2026-06-30) | data/geo/GEO_PROVENANCE.md | attribution required; share-alike applies to derived databases |
+| Eroding Caernarfon Bay MHW, clipped from coastline_hwm | OpenStreetMap contributors (derived here) | ODbL | derived from data/geo/coastline_hwm.geojson | data/geo/GEO_PROVENANCE.md (inherits ODbL) | — |
+| Admiralty tidal levels, Caernarfon Bar | UK Hydrographic Office | *not stated — to confirm* | UKHO Admiralty Tide Tables vol. 1B, 2026 edition (NP201B-26), secondary port Caernarfon Bar | data/geo/GEO_PROVENANCE.md (source given; no licence stated) | — |
+| The study area on the DEM's catchments | this project (tools/make_study_area.py) | *not stated — to confirm* | this repository | data/geo/GEO_PROVENANCE.md (no licence stated) | built in part from coastline_hwm.geojson (ODbL) and the NRW DTM (OGL) |
+| 1899 high-water mark and dune edge | M. Hollingham, traced from OS Anglesey XXV.NW (revised 1899) via the National Library of Scotland | *not stated — to confirm* | https://maps.nls.uk | data/geo/GEO_PROVENANCE.md (the vector is the author's own work; NLS attribution owed; the scan is CC-BY-NC-SA 4.0 and not committed) | — |
+| Dune-edge shorelines traced from aerial imagery | M. Hollingham (Google Earth Pro tracings) | CC BY 4.0 | this repository | LICENSE-docs (data in data/); data/geo/GEO_PROVENANCE.md names no other terms | the imagery traced is not redistributed |
+| Site outline (union of site_boundary.kml) | this project (tools/make_site_outline.py) | CC BY 4.0 | this repository | LICENSE-docs (data in data/); data/geo/GEO_PROVENANCE.md | site_boundary.kml is the author's GRASS stream network from the NRW DTM |
+| Stream network from the DEM | this project (GRASS r.watershed; src/utils/mask_streams_to_land.py) | CC BY 4.0 | this repository | LICENSE-docs (data in data/); data/geo/GEO_PROVENANCE.md | derived from newborough_dem.tif (OGL) |
+| Site features (vector) | M. Hollingham | CC BY 4.0 | this repository | LICENSE-docs (data in data/); data/geo/GEO_PROVENANCE.md (digitised by the author; no tool signature) | — |
+| Management layers digitised by the author (clearfell, broadleaf restock, clay) | M. Hollingham (Google Earth / QGIS) | CC BY 4.0 | this repository | LICENSE-docs (data in data/); data/geo/GEO_PROVENANCE.md (confirmed by the author 2026-08-28) | — |
+| EPSG:27700 reprojections and the forest boundary | M. Hollingham (tools/reproject_kml_to_osgb_geojson.py) | CC BY 4.0 | this repository | LICENSE-docs (data in data/); data/geo/GEO_PROVENANCE.md | — |
+| Sentinel-2 L2A wet-area series, scene manifest and fit | derived from Copernicus Sentinel-2 data (ESA; scenes via Earth Search) | Copernicus Sentinel data licence | https://earth-search.aws.element84.com/v1 (collection sentinel-2-l2a), by the stac_id in sentinel_scene_manifest.csv | LICENSE-docs (contains modified Copernicus Sentinel data, under the Copernicus licence) | scenes listed, not committed (D-178) |
 
 ## Every field
 

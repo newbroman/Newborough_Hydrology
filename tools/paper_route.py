@@ -15,6 +15,11 @@ WHY THIS EXISTS
     the tables     tools/table_configs.py: each Paper M table's source CSVs
     provenance     outputs/pipeline_provenance.json, which every run_analysis step writes: what each step EMITTED and
                    the declared inputs it READ (tools/run_scope.py's graph, reused)
+    the sources    data/INPUT_SOURCES.csv (1.1.0, D-383 (3)): each raw input's dataset, provider and licence, as a path or
+                   glob pattern, first match wins. The one hand-kept record here, because a licence is a fact about the
+                   data that no run can derive: each row names the file in which the repository states it
+                   (licence_basis), and a licence the repository does not state reads "not stated — to confirm".
+                   A raw input on the route that matches no row is a fault, so --check fails until it has one.
 
   THE ROUTE  the steps that wrote a file the paper uses (a field's CSV, a figure, a table's CSV), then their upstream
              closure: every step that wrote a file one of those steps read, and so on. A file written by more than one
@@ -32,7 +37,8 @@ USAGE
     python3 tools/paper_route.py --check             # the page against a fresh build, and the trace complete; a gate
     python3 tools/paper_route.py --verify            # does a run reproduce the paper? fields against the committed
                                                      # CSVs (field_sync's read-only audit, Paper M only), every figure's
-                                                     # output current; exit 1 if not
+                                                     # output current, and every embedded picture against its output
+                                                     # (MATCH / CLOSE / DIFFERS, 1.1.0); exit 1 if not
     python3 tools/paper_route.py --selftest
     python3 run_analysis.py --paper M [--dry-run]    # run (or only print) the route
 
@@ -40,15 +46,26 @@ USAGE
 """
 from __future__ import annotations
 
-__version__ = "1.0.0"  # Hollingham (2026) — 2026-12-23 (D-383 (2)-(4); Martin, NRG coordinator chat: "create a decision
+__version__ = "1.1.0"  # Hollingham (2026) — 2026-12-23 (D-383 (3); Martin approved closing the three gaps 1.0.0 left
+#   open, NRG coordinator chat). (1) Each raw input's source and licence on the page, from data/INPUT_SOURCES.csv; a raw
+#   input matching no row is a trace fault, so --check fails. (2) Script 50b's UKCP18 factor file now reaches the page:
+#   50b's SCRIPT_LEDGER Consumes cell names it (50b 1.10.2), so run_analysis records it; likewise the MIDAS Valley hourly weather that Scripts 40 and 48 read, declared as a glob (run_analysis 2.38.0). The Raw inputs table puts a directory of 20 or more files under one registry row on one line (raw_groups). (3) --verify
+#   compares each picture the ODT embeds with its output: identical bytes MATCH; otherwise both are decoded, flattened
+#   on white, resized to the smaller width, blurred by 1 px and compared: CLOSE when the mean difference is at most
+#   PIC_MEAN_TOL and fewer than PIC_SHARE_TOL of pixels differ by more than PIC_PIXEL_TOL, else DIFFERS (a JPEG of the
+#   PNG at quality 80, or at half size, peaked at 42 of 255 on four Paper M figures; a four-character label added to
+#   them gave 109-230 on 0.012-0.022 % of pixels). DIFFERS fails --verify. Was "1.0.0"  # Hollingham (2026) — 2026-12-23 (D-383 (2)-(4); Martin, NRG coordinator chat: "create a decision
 #   entry log for the paper-m route and page"). New: the route from provenance, the reviewers' page with --check, and
 #   --verify.
 
 import argparse
 import ast
 import collections
+import csv
+import fnmatch
 import hashlib
 import html
+import io
 import pathlib
 import re
 import sys
@@ -68,6 +85,13 @@ PAPERS = {
 }
 RUNNER = REPO / "run_analysis.py"
 PROV = REPO / "outputs" / "pipeline_provenance.json"
+SOURCES = REPO / "data" / "INPUT_SOURCES.csv"
+SOURCE_COLS = ("pattern", "dataset", "provider", "licence", "source", "licence_basis", "note")
+TO_CONFIRM = "not stated — to confirm"
+PIC_MEAN_TOL = 3.0          # mean |difference| (0-255, max over channels) after resize and blur
+PIC_PIXEL_TOL = 64          # a pixel differing by more than this counts as changed
+PIC_SHARE_TOL = 0.00005     # CLOSE needs fewer than 0.005 % of pixels changed
+PIC_ASPECT_TOL = 0.01       # aspect ratios further apart than 1 % are different pictures
 PIC_RE = re.compile(r'xlink:href="Pictures/([^"]+)"')
 TABLE_RE = re.compile(r'<table:table\b[^>]*?table:name="([^"]+)"')
 PARA_RE = re.compile(r"<text:(p|h)\b[^>]*>(.*?)</text:\1>", re.S)
@@ -222,6 +246,49 @@ def ledger_emits(order: set[str]) -> dict[str, set[str]]:
                     out[pathlib.PurePosixPath(t).name].add(r["script"])
     return dict(out)
 
+
+# ── the sources ──────────────────────────────────────────────────────────────────────────────────
+def load_sources(path: pathlib.Path | None = None) -> list[dict]:
+    """data/INPUT_SOURCES.csv as rows, in file order (first match wins). Absent file: no rows, so every raw input is
+    unsourced and the trace says so."""
+    try:
+        with open(path or SOURCES, newline="", encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+    except OSError:
+        return []
+    return [{k: (r.get(k) or "").strip() for k in SOURCE_COLS} for r in rows if (r.get("pattern") or "").strip()]
+
+
+def source_for(path: str, rows: list[dict]) -> dict | None:
+    """The first registry row whose pattern (a path or an fnmatch glob, repo-relative) matches the file."""
+    return next((r for r in rows if fnmatch.fnmatchcase(path, r["pattern"])), None)
+
+
+def unsourced(raw, rows: list[dict]) -> list[str]:
+    return sorted(f for f in raw if source_for(f, rows) is None)
+
+
+GROUP_MIN = 20              # a directory with this many raw inputs under one registry row is one line on the page
+
+
+def raw_groups(raw, hit: dict) -> list[tuple[str, list[str]]]:
+    """[(page label, files)] for the Raw inputs table: one line per file, except that the files of one directory
+    matched by one registry row, GROUP_MIN (20) or more of them (a MIDAS archive is one file per year), are one line
+    naming the directory, the count and the first and last file name."""
+    by = collections.defaultdict(list)
+    for f in sorted(raw):
+        r = hit.get(f)
+        by[(pathlib.PurePosixPath(f).parent.as_posix(), r["pattern"] if r else None)].append(f)
+    out = []
+    for (d, pat), files in by.items():
+        if pat is not None and len(files) >= GROUP_MIN:
+            first, last = (pathlib.PurePosixPath(x).name for x in (files[0], files[-1]))
+            out.append((f"`{d}/` — {len(files)} files, `{first}` … `{last}`", files))
+        else:
+            out += [(f"`{f}`", [f]) for f in files]
+    return sorted(out, key=lambda t: t[1][0])
+
+
 def trace(key: str, doc: pathlib.Path | None = None, graph: Graph | None = None) -> dict:
     """Everything the route and the page are made of. Raises SystemExit when the paper is absent."""
     import field_sync as fs
@@ -305,7 +372,11 @@ def trace(key: str, doc: pathlib.Path | None = None, graph: Graph | None = None)
                 feeds[w].add(s)
             if not g.writer_of(f):
                 raw[f].add(s)
-    return {"key": key, "doc": doc, "graph": g, "paper": paper, "fields": fields, "direct": dict(direct),
+    sources = load_sources()
+    for f in unsourced(raw, sources):
+        faults.append(f"raw input {f}: matches no row of {SOURCES.relative_to(REPO).as_posix()} (add its source and "
+                      f"licence; \"{TO_CONFIRM}\" where the repository does not state one)")
+    return {"key": key, "sources": sources, "doc": doc, "graph": g, "paper": paper, "fields": fields, "direct": dict(direct),
             "route": ordered, "feeds": {k: sorted(v, key=lambda s: g.pos.get(s, 999)) for k, v in feeds.items()},
             "raw": {k: sorted(v, key=lambda s: g.pos.get(s, 999)) for k, v in raw.items()}, "faults": faults}
 
@@ -432,11 +503,30 @@ def render_page(tr: dict, src: str | None = None) -> str:
         L.append(f"| `{k}` | {n} | {shown} | {u} |")
     L += [""]
 
+    srcs = tr.get("sources", [])
+    hit = {f: source_for(f, srcs) for f in tr["raw"]}
+    used_rows = [r for r in srcs if any(h is r for h in hit.values())]
+    n_tbc = sum(1 for f in tr["raw"] if hit[f] and hit[f]["licence"] == TO_CONFIRM)
     L += ["## Raw inputs", "",
           "Files the route's steps read that no step writes: the record, the weather, the geodata and the "
-          "third-party series.", "", "| File | Read by |", "|---|---|"]
-    for f in sorted(tr["raw"]):
-        L.append(f"| `{f}` | {', '.join(_short(s) for s in tr['raw'][f])} |")
+          "third-party series. Source and licence come from `data/INPUT_SOURCES.csv`, which names, for each, the file "
+          "in which the repository states the licence (listed under the table). The project's own data are CC BY 4.0 "
+          "and its code MIT (`LICENSE-docs`, `LICENSE`); third-party material keeps its own terms"
+          + (f"; {n_tbc} input(s) read *{TO_CONFIRM}*, because the repository does not state a licence for them." if n_tbc
+             else "."), "",
+          "| File | Source | Licence | Read by |", "|---|---|---|---|"]
+    for label, files in raw_groups(tr["raw"], hit):
+        r = hit[files[0]]
+        readers = sorted({s for f in files for s in tr["raw"][f]}, key=lambda s: g.pos.get(s, 999))
+        src_cell = f"{r['dataset']}; {r['provider']}" if r else "**no row in `data/INPUT_SOURCES.csv`**"
+        lic = (f"*{r['licence']}*" if r["licence"] == TO_CONFIRM else r["licence"]) if r else "—"
+        L.append(f"| {label} | {_cell(src_cell)} | {_cell(lic)} | {', '.join(_short(s) for s in readers)} |")
+    L += ["", "### Sources and licences", "",
+          "| Dataset | Provider | Licence | Where to obtain it | Licence stated in | Note |", "|---|---|---|---|---|---|"]
+    for r in used_rows:
+        lic = f"*{r['licence']}*" if r["licence"] == TO_CONFIRM else r["licence"]
+        L.append(f"| {_cell(r['dataset'])} | {_cell(r['provider'])} | {_cell(lic)} | {_cell(r['source'])} | "
+                 f"{_cell(r['licence_basis'])} | {_cell(r['note']) or '—'} |")
     L += [""]
 
     L += ["## Every field", "",
@@ -461,6 +551,76 @@ def _sha(path: pathlib.Path) -> str | None:
         return h.hexdigest()
     except OSError:
         return None
+
+
+def _flat_rgb(data: bytes):
+    """Decode a picture and flatten any transparency onto white (as the page shows it)."""
+    from PIL import Image
+    im = Image.open(io.BytesIO(data))
+    fmt = im.format or "?"
+    im.load()
+    if im.mode in ("RGBA", "LA", "P", "PA") or "transparency" in im.info:
+        im = im.convert("RGBA")
+        bg = Image.new("RGBA", im.size, (255, 255, 255, 255))
+        bg.alpha_composite(im)
+        im = bg
+    return im.convert("RGB"), fmt
+
+
+def compare_picture(embedded: bytes, output: bytes) -> tuple[str, str]:
+    """('MATCH'|'CLOSE'|'DIFFERS', detail): the picture an ODT embeds against the output file it was made from.
+    Identical bytes MATCH. Otherwise both are decoded (a JPEG of a PNG, a re-encoded PNG), flattened on white, resized
+    to the smaller width at the embedded picture's aspect, blurred by 1 px (which takes out JPEG ringing and resampling,
+    not a changed label) and compared pixel by pixel on the largest channel difference."""
+    if embedded == output:
+        return "MATCH", "identical bytes"
+    import numpy as np
+    from PIL import Image, ImageFilter
+    try:
+        a, fa = _flat_rgb(embedded)
+        b, fb = _flat_rgb(output)
+    except Exception as e:                              # noqa: BLE001 - an unreadable picture is a difference
+        return "DIFFERS", f"cannot decode ({type(e).__name__}: {e})"
+    ra, rb = a.width / a.height, b.width / b.height
+    if abs(ra - rb) / rb > PIC_ASPECT_TOL:
+        return "DIFFERS", f"aspect {a.width}x{a.height} ({fa}) against {b.width}x{b.height} ({fb})"
+    w = min(a.width, b.width)
+    h = max(1, round(w * a.height / a.width))
+    a = a.resize((w, h), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1))
+    b = b.resize((w, h), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1))
+    d = np.abs(np.asarray(a, dtype=np.int16) - np.asarray(b, dtype=np.int16)).max(axis=2)
+    mean, share, peak = float(d.mean()), float((d > PIC_PIXEL_TOL).mean()), int(d.max())
+    detail = (f"{fa} {a.width}x{a.height} against {fb}: mean {mean:.2f}, peak {peak}, "
+              f"{share * 100:.4f} % of pixels over {PIC_PIXEL_TOL}")
+    if mean <= PIC_MEAN_TOL and share < PIC_SHARE_TOL:
+        return "CLOSE", detail
+    return "DIFFERS", detail
+
+
+def compare_pictures(tr: dict) -> list[tuple[str, str, str, str]]:
+    """[(label, member, verdict, detail)] for every figure the paper embeds, best verdict over its output paths."""
+    rank = {"MATCH": 0, "CLOSE": 1, "DIFFERS": 2}
+    out = []
+    with zipfile.ZipFile(tr["doc"]) as z:
+        names = set(z.namelist())
+        for f in tr["paper"]["figures"]:
+            member = f"Pictures/{f['member']}"
+            if member not in names:
+                out.append((f["label"], f["member"], "DIFFERS", "not in the ODT's Pictures/"))
+                continue
+            emb = z.read(member)
+            best = ("DIFFERS", "no output file to compare")
+            for pth in f["paths"]:
+                try:
+                    cur = (REPO / pth).read_bytes()
+                except OSError:
+                    continue
+                v, det = compare_picture(emb, cur)
+                det = f"{pathlib.PurePosixPath(pth).name}: {det}"
+                if rank[v] < rank[best[0]] or best[1] == "no output file to compare":
+                    best = (v, det)
+            out.append((f["label"], f["member"], best[0], best[1]))
+    return out
 
 
 def verify(tr: dict) -> int:
@@ -506,6 +666,12 @@ def verify(tr: dict) -> int:
     print(f"  figures: {nf - len(fig_bad)} of {nf} have a current source output")
     for label, why in fig_bad:
         print(f"    FAIL  {label}: " + "; ".join(why))
+    pics = compare_pictures(tr)
+    n_pic = collections.Counter(v for _l, _m, v, _d in pics)
+    print(f"  pictures: {n_pic['MATCH']} MATCH, {n_pic['CLOSE']} CLOSE, {n_pic['DIFFERS']} DIFFERS of {len(pics)} "
+          f"embedded in {doc.name}")
+    for label, member, v, det in pics:
+        print(f"    {v:7s} {label}: {member} — {det}")
     other = sorted(set(stale) | set(code))
     if other:
         print(f"  route steps not current (their outputs may move on a rerun): " +
@@ -514,9 +680,10 @@ def verify(tr: dict) -> int:
     if tr["faults"]:
         for x in tr["faults"]:
             print(f"    FAIL  trace: {x}")
-    good = not faults and not fig_bad and not tr["faults"]
+    good = not faults and not fig_bad and not tr["faults"] and not n_pic["DIFFERS"]
     print(f"paper_route --verify: {'OK' if good else 'FAIL'} — {PAPERS[tr['key']]['name']} ({doc.name}): "
-          f"{ok_fields}/{n} fields, {nf - len(fig_bad)}/{nf} figures, route of {len(tr['route'])} step(s)")
+          f"{ok_fields}/{n} fields, {nf - len(fig_bad)}/{nf} figures, {len(pics) - n_pic['DIFFERS']}/{len(pics)} "
+          f"pictures, route of {len(tr['route'])} step(s)")
     return 0 if good else 1
 
 
@@ -567,9 +734,59 @@ def selftest() -> int:
         miss.append(f"figure pairing: {p['figures']}")
     if [(t["name"], t["label"], t["fields"]) for t in p["tables"]] != [("Table1", "Table 2", ["f1"])]:
         miss.append(f"table pairing: {p['tables']}")
+    n_cases = 9
+    # 1.1.0: the source registry - first match wins, globs, and an unmatched raw input is reported
+    rows = [{"pattern": "data/geo/coast1899.kml", "licence": "A"}, {"pattern": "data/geo/coast*.kml", "licence": "B"},
+            {"pattern": "data/sentinel/*", "licence": "C"}]
+    got = [(source_for(f, rows) or {}).get("licence") for f in
+           ("data/geo/coast1899.kml", "data/geo/coast2006.kml", "data/sentinel/well_fit.csv", "data/geo/clay.kml")]
+    if got != ["A", "B", "C", None]:
+        miss.append(f"source_for: {got} != ['A', 'B', 'C', None]")
+    if unsourced({"data/geo/clay.kml": [], "data/geo/coast2006.kml": []}, rows) != ["data/geo/clay.kml"]:
+        miss.append("unsourced: an unmatched raw input not reported")
+    real = load_sources()
+    if real and any(not r["licence"] for r in real):
+        miss.append("INPUT_SOURCES.csv: a row with no licence (write \"" + TO_CONFIRM + "\")")
+    grp = raw_groups({f"data/m/y_{i:02d}.csv": [] for i in range(GROUP_MIN)} | {"data/a.csv": [], "data/n/z.csv": []},
+                     {**{f"data/m/y_{i:02d}.csv": rows[2] for i in range(GROUP_MIN)}, "data/a.csv": None,
+                      "data/n/z.csv": rows[2]})
+    if [len(fs) for _l, fs in grp] != [1, GROUP_MIN, 1]:
+        miss.append(f"raw_groups: {[(l, len(fs)) for l, fs in grp]}")
+    n_cases += 4
+    # 1.1.0: the picture comparison - identical bytes, a JPEG of the PNG, a changed label, another shape
+    try:
+        from PIL import Image, ImageDraw
+        import numpy as np                              # noqa: F401 - compare_picture needs it
+    except ImportError:
+        miss.append("picture comparison: PIL or numpy not importable")
+    else:
+        im = Image.new("RGB", (900, 600), "white")
+        dr = ImageDraw.Draw(im)
+        for i in range(0, 900, 60):
+            dr.line([(i, 600), (i + 120, 300 - (i % 90))], fill=(30, 80, 160), width=3)
+        dr.rectangle([60, 60, 300, 200], outline="black", width=2)
+
+        def enc(img, fmt, **kw):
+            o = io.BytesIO()
+            img.save(o, fmt, **kw)
+            return o.getvalue()
+        png = enc(im, "PNG")
+        lab = im.copy()
+        ImageDraw.Draw(lab).text((500, 100), "1.92 m", fill="black")
+        cases = [("identical", png, "MATCH"),
+                 ("JPEG q80", enc(im, "JPEG", quality=80), "CLOSE"),
+                 ("half-size JPEG", enc(im.resize((450, 300), Image.LANCZOS), "JPEG", quality=80), "CLOSE"),
+                 ("label added", enc(lab, "PNG"), "DIFFERS"),
+                 ("label added, JPEG", enc(lab, "JPEG", quality=80), "DIFFERS"),
+                 ("other aspect", enc(im.crop((0, 0, 900, 450)), "PNG"), "DIFFERS")]
+        for name, data, want in cases:
+            v, det = compare_picture(data, png)
+            if v != want:
+                miss.append(f"picture {name}: {v} != {want} ({det})")
+        n_cases += len(cases)
     for m in miss:
         print(f"  MISS {m}")
-    print(f"paper_route selftest: {'OK' if not miss else 'FAIL'} — {9 - len(miss)} of 9 case(s)")
+    print(f"paper_route selftest: {'OK' if not miss else 'FAIL'} — {n_cases - len(miss)} of {n_cases} case(s)")
     return 0 if not miss else 1
 
 

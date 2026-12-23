@@ -204,7 +204,7 @@ import uuid
 from collections import namedtuple
 from pathlib import Path
 
-__version__ = "2.37.0"  # 2026-12-23 (D-383 (2); Martin: "create a decision entry log for the paper-m route and page"): --paper M runs only the steps Paper M's fields, figures and tables need, in pipeline order, then the settle pass; the route is worked out by tools/paper_route.py from the paper's fields, number_fields.csv, table_configs and the recorded provenance, never listed here. --dry-run prints it and runs nothing. A reviewer's route: a ship still runs the full pipeline. No step added; _DOCUMENTED_COUNTS untouched. Was "2.36.0"  # 2026-12-23 (D-383 (7); Martin: "script 47's paper M figures into its own step"; changelog 2026-12-23c): Script 47b registered in Phase 18 before 47 (tier D, default): the hindcast's numbers and paper figure in every full run, no film. _DOCUMENTED_COUNTS: total_registered 70 -> 71, by_tier.display_utility 8 -> 9, by_exec.default 54 -> 55; phases unchanged (22). Was "2.35.0"  # 2026-12-02 (D-359, J-36; Martin: "c4 findings should be a pipeline step"): Script 56 registered in Phase 21 after 54 (tier X, opt-in): forest against warren. _DOCUMENTED_COUNTS: total_registered 69 -> 70, by_tier.optin_diagnostic 16 -> 17, by_exec.optin 12 -> 13; phases unchanged (22); the Phase 21 label names Script 56. Was "2.34.0"  # 2026-11-27 (D-347 (4) Note; Martin "include the numbers, add a pipeline step"): Script 26d registered in Phase 13 after 26c (tier A, default): spring level against the summer minimum that follows it. _DOCUMENTED_COUNTS: total_registered 68 -> 69, by_tier.analytical_toplevel 44 -> 45, by_exec.default 53 -> 54; phases unchanged (22). Was "2.33.2"  # 2026-11-27 (D-348): step text and the default-k prompt say k = 4 (pipeline_params). Was "2.33.1"  # 2026-11-27 (D-347 run): a provenance record whose script no longer exists in src/ is dropped when the file is rewritten (50_record_length.py, split into 50a-e by J-15, was carried forward and went stale when its inputs moved). Was "2.33.0"  # Hollingham (2026) - 2026-11-24 (D-340 draft, Martin: "build it"). A --step run takes its
+__version__ = "2.38.0"  # 2026-12-23 (D-383 (3); the NRG coordinator chat, closing the paper-route gaps Martin approved): _declared_inputs() reads a SCRIPT_LEDGER Consumes token with a directory and a wildcard as a repo-relative glob and records every file it matches, and a gzipped name (.csv.gz) as itself (until now it resolved as the .csv it does not name, so era5_waves_frontage_hourly.csv.gz and every MIDAS hourly file went unrecorded). A step records the new inputs from its next run; nothing else changes. Was "2.37.0"  # 2026-12-23 (D-383 (2); Martin: "create a decision entry log for the paper-m route and page"): --paper M runs only the steps Paper M's fields, figures and tables need, in pipeline order, then the settle pass; the route is worked out by tools/paper_route.py from the paper's fields, number_fields.csv, table_configs and the recorded provenance, never listed here. --dry-run prints it and runs nothing. A reviewer's route: a ship still runs the full pipeline. No step added; _DOCUMENTED_COUNTS untouched. Was "2.36.0"  # 2026-12-23 (D-383 (7); Martin: "script 47's paper M figures into its own step"; changelog 2026-12-23c): Script 47b registered in Phase 18 before 47 (tier D, default): the hindcast's numbers and paper figure in every full run, no film. _DOCUMENTED_COUNTS: total_registered 70 -> 71, by_tier.display_utility 8 -> 9, by_exec.default 54 -> 55; phases unchanged (22). Was "2.35.0"  # 2026-12-02 (D-359, J-36; Martin: "c4 findings should be a pipeline step"): Script 56 registered in Phase 21 after 54 (tier X, opt-in): forest against warren. _DOCUMENTED_COUNTS: total_registered 69 -> 70, by_tier.optin_diagnostic 16 -> 17, by_exec.optin 12 -> 13; phases unchanged (22); the Phase 21 label names Script 56. Was "2.34.0"  # 2026-11-27 (D-347 (4) Note; Martin "include the numbers, add a pipeline step"): Script 26d registered in Phase 13 after 26c (tier A, default): spring level against the summer minimum that follows it. _DOCUMENTED_COUNTS: total_registered 68 -> 69, by_tier.analytical_toplevel 44 -> 45, by_exec.default 53 -> 54; phases unchanged (22). Was "2.33.2"  # 2026-11-27 (D-348): step text and the default-k prompt say k = 4 (pipeline_params). Was "2.33.1"  # 2026-11-27 (D-347 run): a provenance record whose script no longer exists in src/ is dropped when the file is rewritten (50_record_length.py, split into 50a-e by J-15, was carried forward and went stale when its inputs moved). Was "2.33.0"  # Hollingham (2026) - 2026-11-24 (D-340 draft, Martin: "build it"). A --step run takes its
 #   pass token from NRG_RUN_SCOPE_ID when tools/run_scope.py sets it, so a scoped run of several steps is one pass.
 # 2.32.0  # Hollingham (2026) - 2026-11-24 (Fable review). After each successful step, record the code
 #   that ran (tools/code_signature.py -> outputs/pipeline_code_signatures.json); output_lag 1.2.0 judges by it.
@@ -1362,25 +1362,41 @@ def _ledger_rows():
     return _LEDGER_ROWS_CACHE
 
 
-_FILE_TOKEN = re.compile(r"[\w./-]+\.(?:csv|json|geojson|kml|kmz|tif|tiff|png|jpg|txt|parquet)\b")
+_FILE_TOKEN = re.compile(r"[\w./*?-]+\.(?:csv|json|geojson|kml|kmz|tif|tiff|png|jpg|txt|parquet)(?:\.gz)?\b")
 
 
 def _declared_inputs(script_name: str) -> tuple[dict, list]:
     """Hash the files the ledger says this step consumes. A sub-runner
     (run_NN_*) consumes the union of its NN[a-z] scripts' rows. Returns
-    ({repo-relative path: sha256}, [names that resolved nowhere])."""
+    ({repo-relative path: sha256}, [names that resolved nowhere]).
+    2.38.0: a token with a directory and a wildcard (data/midas_weather/valley_01145/hourly_weather/*qcv-1_*.csv.gz)
+    is a repo-relative glob, and every file it matches is recorded; a gzipped name (.csv.gz) resolves as itself."""
     m = re.match(r"(?:run_)?(\d{1,2})([a-z]?)_", script_name)
     key_num = m.group(1) if m else None
     is_runner = script_name.startswith("run_")
-    names = set()
+    names, globs = set(), set()
     for r in _ledger_rows():
         rm = re.match(r"(\d{1,2})([a-z]?)_", r["script"])
         if not rm:
             continue
         same = (r["script"] == script_name) or (is_runner and rm.group(1) == key_num and rm.group(2))
         if same and len(r["cells"]) > 3:
-            names.update(Path(t).name for t in _FILE_TOKEN.findall(r["cells"][3]))
+            for t in _FILE_TOKEN.findall(r["cells"][3]):
+                t = t.strip("*")                    # markdown bold round a name is not a wildcard
+                if "/" in t and any(c in t for c in "*?"):
+                    globs.add(t)
+                else:
+                    names.add(Path(t).name)
     found, unresolved = {}, []
+    for pat in sorted(globs):
+        hits = sorted(p for p in ROOT_DIR.glob(pat) if p.is_file() and RUN_SCRATCH not in p.parents)
+        if not hits:
+            unresolved.append(pat)
+        for p in hits:
+            try:
+                found[p.relative_to(ROOT_DIR).as_posix()] = _sha256(p)
+            except OSError:
+                pass
     for name in sorted(names):
         hits = [p for base in (OUT_DIR, DATA_DIR) for p in base.rglob(name)
                 if p.is_file() and RUN_SCRATCH not in p.parents]

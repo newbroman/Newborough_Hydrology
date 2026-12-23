@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_130.odt — do not edit. source-sha256=95328c07befd15f9 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_131.odt — do not edit. source-sha256=a20c97ad07c92cac pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -354,7 +354,7 @@ Each of these tests should be repeated at every site, with the fitting basis dec
 
 # []{#anchor-7}Data availability
 
-The dipwell record, the analysis code and every output from which this paper's numbers, tables and figures are set are archived at Zenodo (doi:10.5281/zenodo.19567643) and maintained at https://github.com/newbroman/Newborough_Hydrology. The record and outputs are released under CC BY 4.0 and the code under the MIT licence. Each number in the text is read from a named output file. A single command, run_analysis.py \--paper M, reruns only the steps this paper uses, and a page in the repository traces each number to its file and the script that writes it. Third-party inputs: RAF Valley rainfall and temperature (Met Office MIDAS, Open Government Licence); the LiDAR terrain model (Natural Resources Wales / Welsh Government, Open Government Licence); the Countryside Council for Wales readings of 1989--96 (Open Government Licence), published in the repository; the UKCP18 probabilistic projections (Met Office Hadley Centre, Open Government Licence, via CEDA), for which the derived factors and the scripts that make them are in the repository, with the archive addresses and checksums of the source files; and Ranwell's 1951--53 readings, transcribed from Ranwell (1959).
+The dipwell record, the analysis code and every output from which this paper's numbers, tables and figures are set are archived at Zenodo (doi:10.5281/zenodo.19567643) and maintained at https://github.com/newbroman/Newborough_Hydrology. The record and outputs are released under CC BY 4.0 and the code under the MIT licence. Each number in the text is read from a named output file. A single command, run_analysis.py \--paper M, reruns only the steps this paper uses, and a page in the repository traces each number to its file and the script that writes it. Third-party inputs: RAF Valley monthly rainfall and temperature (Met Office Historic Station Data) and hourly weather (Met Office MIDAS Open, via CEDA), both under the Open Government Licence; the LiDAR terrain model (Natural Resources Wales / Welsh Government, Open Government Licence); the Countryside Council for Wales readings of 1989--96 (Open Government Licence), published in the repository; the UKCP18 probabilistic projections (Met Office Hadley Centre, Open Government Licence, via CEDA), for which the derived factors and the scripts that make them are in the repository, with the archive addresses and checksums of the source files; and Ranwell's 1951--53 readings, transcribed from Ranwell (1959).
 
 # []{#anchor-7}CRediT authorship contribution statement
 
@@ -370,7 +370,7 @@ This research did not receive any specific grant from funding agencies in the pu
 
 # []{#anchor-7}Acknowledgements
 
-The author thanks the Centre for Ecology & Hydrology (CEH) for providing the materials for the initial installation of the dipwell network, and the Countryside Council for Wales for the 1989--96 water-level record. Weather data for RAF Valley are from the Met Office (MIDAS Open, via the Centre for Environmental Data Analysis). The UKCP18 projections are © Crown copyright, Met Office. The LiDAR terrain model is from the Welsh Government. Both are used under the Open Government Licence v3.0. The study was otherwise conducted as an independent research project.
+The author thanks the Centre for Ecology & Hydrology (CEH) for providing the materials for the initial installation of the dipwell network, and the Countryside Council for Wales for the 1989--96 water-level record. Weather data for RAF Valley are from the Met Office (Historic Station Data; the hourly weather from MIDAS Open, via the Centre for Environmental Data Analysis). The UKCP18 projections are © Crown copyright, Met Office. The LiDAR terrain model is from the Welsh Government. Both are used under the Open Government Licence v3.0. The study was otherwise conducted as an independent research project.
 
 # []{#anchor-7}Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
 

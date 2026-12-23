@@ -15,7 +15,7 @@ python3 tools/paper_route.py --verify          # do the paper's fields recompute
 
 ## Summary
 
-- **339 fields** shown (633 uses in the text, tables and captions): 316 from the outputs of 16 steps, 23 from constants in `src/utils`. A further 80 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
+- **345 fields** shown (640 uses in the text, tables and captions): 322 from the outputs of 16 steps, 23 from constants in `src/utils`. A further 80 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
 - **24 figures** and **4 tables**, each traced to the step that makes it.
 - **The route: 34 of the 68 steps** of a full run (16 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 
@@ -54,7 +54,7 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | 57 | `45_wet_area_model.py` | The Sentinel-2 wet-area model | feeds 46_wet_area_feed | `45_report_numbers.csv` |
 | 58 | `46_wet_area_feed.py` | The public wet-area feed living/wet_area_model.json | feeds 19_spatial_groundwater, 47b_hindcast_paper | — |
 | 59 | `47b_hindcast_paper.py` | The century hindcast's numbers and paper figure without the film | 8 field(s); Figure 10 | `47_06b_free_run_vs_wells_paper.png`, `47_report_numbers.csv` |
-| 61 | `48_pastas_crosscheck.py` | Pastas cross-check of the per-well SSM | 72 field(s); Figure 1; Figure 2; Figure 3; Figure 4; Figure 5; Figure 6; Figure 8; Table 1; Table 3; feeds 50a_record_length, 50b_datum_bases, 50c_transfer | `48_01_pastas_vs_ssm.png`, `48_06_wellset_summary.csv`, `48_07_split_free_run.png`, `48_08_site_map.png`, `48_09_data_sources.csv`, `48_11_well_records.png`, `48_12_water_budget.png`, `48_13_open_dune_mean_1930.png`, `48_14_floor_depth.png`, `48_report_numbers.csv` |
+| 61 | `48_pastas_crosscheck.py` | Pastas cross-check of the per-well SSM | 78 field(s); Figure 1; Figure 2; Figure 3; Figure 4; Figure 5; Figure 6; Figure 8; Table 1; Table 3; feeds 50a_record_length, 50b_datum_bases, 50c_transfer | `48_01_pastas_vs_ssm.png`, `48_06_wellset_summary.csv`, `48_07_split_free_run.png`, `48_08_site_map.png`, `48_09_data_sources.csv`, `48_11_well_records.png`, `48_12_water_budget.png`, `48_13_open_dune_mean_1930.png`, `48_14_floor_depth.png`, `48_report_numbers.csv` |
 | 62 | `50a_record_length.py` *(optin)* | What the record length decides | 27 field(s); Table 3; feeds 50c_transfer | `50a_report_numbers.csv` |
 | 63 | `50b_datum_bases.py` *(optin)* | Which datum and drainage base the record supports | 49 field(s); Figure 9; Figure A1; Figure A2; Figure A3; Figure A4; Figure A5; Figure A6; Figure A7; Figure A8; Figure A9; feeds 50c_transfer | `50_56_split_model_b.png`, `50_57_split_every_well_coastal_forest.png`, `50_57_split_every_well_main_forest.png`, `50_57_split_every_well_open_dune_part1.png`, `50_57_split_every_well_open_dune_part2.png`, `50_57_split_every_well_open_dune_part3.png`, `50_57_split_every_well_open_dune_part4.png`, `50_57_split_every_well_open_dune_part5.png`, `50_57_split_every_well_open_dune_part6.png`, `50_57_split_every_well_pine_forest_other.png`, `50b_report_numbers.csv` |
 | 64 | `50c_transfer.py` *(optin)* | Transfer between wells | 15 field(s); Figure 15 | `50_55_decision_tree_wells.png`, `50c_report_numbers.csv` |
@@ -115,12 +115,12 @@ Declared fields (shown in the text, tables and captions, and not), and their use
 | Source | Fields | Shown | Uses |
 |---|---|---|---|
 | `39_ccw_hindcast.py` | 108 | 68 | 157 |
-| `48_pastas_crosscheck.py` | 78 | 72 | 127 |
+| `48_pastas_crosscheck.py` | 84 | 78 | 133 |
 | `50b_datum_bases.py` | 52 | 49 | 68 |
 | `50a_record_length.py` | 33 | 27 | 41 |
 | `51_cluster_gap_fill.py` | 24 | 24 | 30 |
 | `08_model_benchmarking.py` | 23 | 18 | 26 |
-| `src/utils/config.py` | 23 | 22 | 67 |
+| `src/utils/config.py` | 23 | 22 | 68 |
 | `47b_hindcast_paper.py` | 16 | 8 | 8 |
 | `50c_transfer.py` | 15 | 15 | 19 |
 | `44_ranwell_hindcast.py` | 11 | 11 | 31 |
@@ -351,7 +351,7 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `DONOR_MIN_OVERLAP_MONTHS_dp0` | 1 | 48 | `config.py` | DONOR_MIN_OVERLAP_MONTHS | src/utils/config.py |
 | `DONOR_MIN_R_dp2` | 1 | 0.95 | `config.py` | DONOR_MIN_R | src/utils/config.py |
 | `DONOR_TWIN_EXCLUDE_M_dp0` | 4 | 50 | `config.py` | DONOR_TWIN_EXCLUDE_M | src/utils/config.py |
-| `DRAINAGE_DATUM_dp1` | 29 | 3.7 | `config.py` | DRAINAGE_DATUM | src/utils/config.py |
+| `DRAINAGE_DATUM_dp1` | 30 | 3.7 | `config.py` | DRAINAGE_DATUM | src/utils/config.py |
 | `GAPFILL_HOLDOUT_MONTHS_dp0` | 1 | 54 | `config.py` | GAPFILL_HOLDOUT_MONTHS | src/utils/config.py |
 | `GAPFILL_MIN_WINDOW_COVER_x100_dp0` | 1 | 80 | `config.py` | GAPFILL_MIN_WINDOW_COVER | src/utils/config.py |
 | `LCSC_DATA_LIMIT_dp0` | 5 | 98 | `config.py` | LCSC_DATA_LIMIT | src/utils/config.py |
@@ -650,3 +650,9 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `gapfill_example_late_dist_m_nearest_dp0` | 1 | 70 | `51_report_numbers.csv` | gapfill_example_late_dist_m_nearest | 51_cluster_gap_fill.py |
 | `gapfill_example_late_msl_abs_err_model_b_dp3` | 1 | 0.060 | `51_report_numbers.csv` | gapfill_example_late_msl_abs_err_model_b | 51_cluster_gap_fill.py |
 | `gapfill_example_late_msl_abs_err_nearest_dp3` | 1 | 0.037 | `51_report_numbers.csv` | gapfill_example_late_msl_abs_err_nearest | 51_cluster_gap_fill.py |
+| `floordepth_drainage_mm_median_at_datum_cw_dp0` | 1 | 206 | `48_report_numbers.csv` | floordepth_drainage_mm_median_at_datum_cw | 48_pastas_crosscheck.py |
+| `floordepth_fitted_floor_drainage_mm_median_cw_dp0` | 1 | 112 | `48_report_numbers.csv` | floordepth_fitted_floor_drainage_mm_median_cw | 48_pastas_crosscheck.py |
+| `wellset_beta_3_A_open_dune_dp3` | 1 | 0.070 | `48_report_numbers.csv` | wellset_beta_3_A_open_dune | 48_pastas_crosscheck.py |
+| `wellset_beta_3_B_open_dune_dp3` | 1 | 0.155 | `48_report_numbers.csv` | wellset_beta_3_B_open_dune | 48_pastas_crosscheck.py |
+| `wellset_recession_A_months_open_dune_dp1` | 1 | 13.7 | `48_report_numbers.csv` | wellset_recession_A_months_open_dune | 48_pastas_crosscheck.py |
+| `wellset_recession_B_months_open_dune_dp1` | 1 | 5.9 | `48_report_numbers.csv` | wellset_recession_B_months_open_dune | 48_pastas_crosscheck.py |

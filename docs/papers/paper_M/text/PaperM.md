@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_132.odt — do not edit. source-sha256=80dbf9a14981c5aa pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_133.odt — do not edit. source-sha256=e00725659635e55d pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -101,6 +101,8 @@ A free-draining dune aquifer loses water, so the physical choice sets *d* in adv
 ![](Pictures/NRG_v1_129_48_14_floor_depth.png){width="468.00pt" height="468.00pt"}
 
 Figure 3. The fixed-floor model refitted with its floor at every depth from 0.5 to 8.0 m below ground, at the 66 reference wells on the comparison window, January 2018 to February 2026. (a) Median NSE, with the interquartile range shaded grey; the best median fit is with the floor at 1.9 m. (b) The drainage the fixed-floor model computes, as a fall in level a month, which changes little once the floor is below the levels read. Orange, dotted: the traditional linear model's constant drainage, the limit of a floor infinitely deep. Green: the fitted-floor model, the median of each well's drainage at its own fitted floor (median depth 1.7 m), so it need not lie on the curve. Blue: the levels read, at the median well (dark, to 1.29 m) and at any well (light, to 2.57 m). Dashed: the fixed floor at 3.7 m.
+
+Fixing the floor deep changes what the drainage term does. With the floor at 3.7 m most of the drainage the model computes is the constant part, β₃·*d*, and only a small part rises and falls with the level. On the open dune β₃ is 0.070, against 0.155 for the fitted floor, so a departure from equilibrium takes 13.7 months to lose about two-thirds of itself rather than 5.9 (Table 3). The model drains more each month (Figure 3b: about 206 against 112 mm) but answers the level less, and in that it moves towards the TLM. Its recession time and the size of its drainage therefore depend on the depth chosen, not on the aquifer alone. That matters wherever a water table's loss is split between drainage and evaporation; this paper does not make that split.
 
 -   At each well's depth to the sea at mean high water (1.88 m above Ordnance Datum). The sea is the one physical outlet that can be named. A well's depth to it is its ground level, from the 2010 differential-GPS survey at 59 of the 66 wells and the LiDAR terrain model at the other 7, less 1.88 m, and it ranges from 1.7 to 12.5 m below ground.
 

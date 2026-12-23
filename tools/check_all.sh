@@ -18,7 +18,11 @@
 # mirrors regenerated before it would be stale the moment it ran.
 #
 # ============================================================================
-# VERSION 1.51.0 - 2026-12-08   T-161 (Martin 2026-12-08: "1. Build it in that order"): the document net section
+# VERSION 1.52.0 - 2026-12-23   D-383 (3): a "paper route" section gates `paper_route.py --selftest` and `--check` -
+#                               docs/papers/paper_M/PIPELINE.md, the generated page Paper M's reviewers read, against a
+#                               fresh build, and the trace complete (R22: a check joins check_all the day it is written).
+#                               --fix rebuilds it with the other text artefacts, as ship_regenerate() does.
+# 1.51.0 - 2026-12-08   T-161 (Martin 2026-12-08: "1. Build it in that order"): the document net section
 #                               gates `round_reconcile.py --selftest`, the monthly round check's synthetic 03 Nov case
 #                               (R22: a check joins check_all the day it is written).
 # 1.50.0 - 2026-12-08   T-16 Step 0 (Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the document
@@ -488,6 +492,7 @@ if [ "$FIX" = "1" ]; then
             python3 "tools/${t}.py" >/dev/null || { echo "  FAIL --fix: ${t}"; rc=1; }
         done
         python3 tools/build_value_ledger.py --write >/dev/null || { echo "  FAIL --fix: build_value_ledger"; rc=1; }
+        python3 tools/paper_route.py --write >/dev/null || { echo "  FAIL --fix: paper_route"; rc=1; }   # 1.52.0 (D-383)
         _fix_out="$(python3 tools/ship_stage.py diff scratch/check_all_fix_snapshot.json 2>&1)"
         printf '%s\n' "$_fix_out" | sed 's/^/  /'
         _FIXED="$(printf '%s\n' "$_fix_out" | grep -oE 'changed [0-9]+ file' | grep -oE '[0-9]+' | head -1)"
@@ -930,6 +935,16 @@ section "── pipeline index (does pipeline_index.html match a fresh build?) �
 # the ship rebuilds it (ship_regenerate), so red here after a ship is a defect in the builder.
 selftest_gate tools/build_pipeline_index.py --selftest
 python3 tools/build_pipeline_index.py --check || rc=1
+
+echo
+section "── paper route (does Paper M's reviewers' page match a fresh build?) ──"
+# 1.52.0 (D-383 (3), 2026-12-23): docs/papers/paper_M/PIPELINE.md traces every Paper M field, figure and table to
+# the step that makes it and lists the route `run_analysis.py --paper M` runs, all derived from the paper's fields,
+# number_fields.csv, table_configs and pipeline_provenance.json. Content against a fresh build; also FAILS when a
+# field, figure or table traces to no step in the run order. SKIPs where the Paper M ODT is absent (D-327). The ship
+# rebuilds it (ship_regenerate), so red here after a ship is a defect in the builder.
+selftest_gate tools/paper_route.py --selftest
+python3 tools/paper_route.py --check || rc=1
 
 echo
 section "── film text (do the film's three language tables say the same things?) ──"

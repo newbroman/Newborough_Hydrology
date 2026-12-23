@@ -1,0 +1,637 @@
+#!/usr/bin/env python3
+"""paper_route.py — the steps a paper's numbers and figures need, worked out from provenance (D-383 (2)-(4)).
+
+WHY THIS EXISTS
+
+  Martin, 2026-12-23: "paper M will need its own pipeline script for the parts it calculates ... I know reviewers will
+  want to see the pipeline". D-383: one pipeline, and a generated view of it. A hand-kept list of "Paper M's steps"
+  would rot the first time a field was bound to a new script (08, 48 and 50b each gained Paper M outputs in December),
+  so nothing here is listed by hand. The route is DERIVED, every time, from four records the project already keeps:
+
+    the paper      the newest Paper M ODT (tools/refresh_mirrors.resolve(), as field_sync reads it): every user field
+                   it declares, every picture it embeds (Pictures/NRG_[v1_NNN_]<output name>) with its "Figure N"
+                   caption, and every table with its "Table N" caption and the fields inside it
+    the register   tools/number_fields.csv: field -> source CSV (or a src/utils constant)
+    the tables     tools/table_configs.py: each Paper M table's source CSVs
+    provenance     outputs/pipeline_provenance.json, which every run_analysis step writes: what each step EMITTED and
+                   the declared inputs it READ (tools/run_scope.py's graph, reused)
+
+  THE ROUTE  the steps that wrote a file the paper uses (a field's CSV, a figure, a table's CSV), then their upstream
+             closure: every step that wrote a file one of those steps read, and so on. A file written by more than one
+             step in a run (the site-observations and scenario-params ledgers) is a record of the pass, not a
+             dependency, and does not pull its writers in (run_scope's rule). An "ondemand" step is outside the order,
+             as in a full run; Script 47's paper outputs come from 47b (D-383 (7)). The route runs in pipeline order.
+
+  It is a REVIEWER's route (D-383 (2)): a subset run breaks the run-scoped checks (CLAUDE.md §4d), so a ship still
+  runs the full pipeline.
+
+USAGE
+
+    python3 tools/paper_route.py --list              # the route, in pipeline order, with why each step is in it
+    python3 tools/paper_route.py --write             # (re)write docs/papers/paper_M/PIPELINE.md, the reviewers' page
+    python3 tools/paper_route.py --check             # the page against a fresh build, and the trace complete; a gate
+    python3 tools/paper_route.py --verify            # does a run reproduce the paper? fields against the committed
+                                                     # CSVs (field_sync's read-only audit, Paper M only), every figure's
+                                                     # output current; exit 1 if not
+    python3 tools/paper_route.py --selftest
+    python3 run_analysis.py --paper M [--dry-run]    # run (or only print) the route
+
+  --paper KEY selects the paper (only M is registered, in PAPERS).
+"""
+from __future__ import annotations
+
+__version__ = "1.0.0"  # Hollingham (2026) — 2026-12-23 (D-383 (2)-(4); Martin, NRG coordinator chat: "create a decision
+#   entry log for the paper-m route and page"). New: the route from provenance, the reviewers' page with --check, and
+#   --verify.
+
+import argparse
+import ast
+import collections
+import hashlib
+import html
+import pathlib
+import re
+import sys
+import zipfile
+
+REPO = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "tools"))
+
+PAPERS = {
+    "M": {
+        "name": "Paper M",
+        "doc_re": r"docs/papers/paper_M/PaperM_v\d+_\d+\.odt$",
+        "odt_glob": "docs/papers/paper_M/PaperM_v*.odt",
+        "table_doc": "docs/papers/paper_M/PaperM_v*.odt",       # table_configs "doc" value
+        "page": "docs/papers/paper_M/PIPELINE.md",
+    },
+}
+RUNNER = REPO / "run_analysis.py"
+PROV = REPO / "outputs" / "pipeline_provenance.json"
+PIC_RE = re.compile(r'xlink:href="Pictures/([^"]+)"')
+TABLE_RE = re.compile(r'<table:table\b[^>]*?table:name="([^"]+)"')
+PARA_RE = re.compile(r"<text:(p|h)\b[^>]*>(.*?)</text:\1>", re.S)
+GET_NAME_RE = re.compile(r'<text:user-field-get\b[^>]*?text:name="([^"]+)"')
+
+
+# ── the paper ────────────────────────────────────────────────────────────────────────────────────
+def paper_doc(key: str) -> pathlib.Path | None:
+    """The newest ODT of the paper's family, exactly as field_sync and the mirrors resolve it."""
+    import refresh_mirrors as rm
+    pat = re.compile(PAPERS[key]["doc_re"])
+    hits = [src for src, _dst in rm.resolve() if pat.search(pathlib.Path(src).as_posix())]
+    return pathlib.Path(hits[0]) if hits else None
+
+
+def _text(fragment: str) -> str:
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", "", fragment)).split())
+
+
+def _first_sentence(t: str, limit: int = 150) -> str:
+    m = re.search(r"^(.+?[.?!])(\s|$)", t)
+    s = m.group(1) if m else t
+    if len(s) > limit:
+        s = s[:limit].rsplit(" ", 1)[0].rstrip(",;:") + " …"
+    return s
+
+
+def picture_output_name(member: str) -> str:
+    """Pictures/NRG_v1_71_48_01_pastas_vs_ssm.png -> 48_01_pastas_vs_ssm.png (the embed tools' naming)."""
+    return re.sub(r"^NRG_(v\d+_\d+_)?", "", member)
+
+
+def read_paper(xml: str) -> dict:
+    """Fields (declaration order) with use counts, figures and tables, from content.xml."""
+    import field_sync as fs
+    decls, gets = fs.fields_in(xml)
+    uses = collections.Counter(name for name, *_ in gets)
+    paras = [(m.start(), m.end(), _text(m.group(2))) for m in PARA_RE.finditer(xml)]
+    figures, seen = [], set()
+    for m in PIC_RE.finditer(xml):
+        member = m.group(1)
+        cap = next((t for a, _b, t in paras if a > m.start() and re.match(r"Figure [A-Z]?\d+\b", t)), "")
+        label = re.match(r"(Figure [A-Z]?\d+)", cap).group(1) if cap else "(no caption)"
+        if (member, label) in seen:
+            continue
+        seen.add((member, label))
+        figures.append({"member": member, "output": picture_output_name(member), "label": label,
+                        "caption": _first_sentence(re.sub(r"^Figure [A-Z]?\d+\.?\s*", "", cap))})
+    tables = []
+    for m in TABLE_RE.finditer(xml):
+        end = xml.find("</table:table>", m.start())
+        body = xml[m.start():end if end > 0 else len(xml)]
+        cap = next((t for a, _b, t in reversed(paras) if a < m.start() and re.match(r"Table [A-Z]?\d+\b", t)), "")
+        label = re.match(r"(Table [A-Z]?\d+)", cap).group(1) if cap else "(no caption)"
+        tables.append({"name": m.group(1), "label": label,
+                       "caption": _first_sentence(re.sub(r"^Table [A-Z]?\d+\.?\s*", "", cap)),
+                       "fields": sorted(set(GET_NAME_RE.findall(body)))})
+    return {"fields": list(decls), "uses": uses, "figures": figures, "tables": tables}
+
+
+def table_sources(key: str) -> dict[str, list[str]]:
+    """table_name -> the source CSVs tools/table_configs.py gives it, for this paper's tables."""
+    import table_configs as tc
+    out = {}
+    for t in tc.TABLES:
+        if t.get("doc") == PAPERS[key]["table_doc"]:
+            out[t["table_name"]] = sorted(set((t.get("sources") or {}).values()))
+    return out
+
+
+# ── the pipeline ─────────────────────────────────────────────────────────────────────────────────
+def registered_steps(src: str | None = None) -> list[tuple[str, str, str]]:
+    """[(script, description, exec)] for every Step(...) in run_analysis.py, in registration order (no import)."""
+    src = src if src is not None else RUNNER.read_text(encoding="utf-8")
+    out = []
+    for m in re.finditer(r'Step\("([^"]+\.py)",\s*("(?:[^"\\]|\\.)*")([^\n]*)', src):
+        ex = re.search(r'"(default|optin|ondemand)"', m.group(3))
+        out.append((m.group(1), ast.literal_eval(m.group(2)), ex.group(1) if ex else "default"))
+    return out
+
+
+def one_line(desc: str) -> str:
+    """A step's description cut to what it does: parentheticals out, then up to the first ': ', ' — ', '; ' or '. '."""
+    s = desc
+    while True:
+        t = re.sub(r"\s*\([^()]*\)", "", s)
+        if t == s:
+            break
+        s = t
+    parts = re.split(r":\s|\s[—–-]\s|;\s|\.\s", s)
+    head = parts[0].strip()
+    if len(head.split()) < 3 and len(parts) > 1:          # "Figure: Climate trajectory projections"
+        head = f"{head}: {parts[1].strip()}"
+    return head.rstrip(".") or desc
+
+
+class Graph:
+    def __init__(self, steps: dict | None = None, order: list[str] | None = None):
+        import run_scope as rs
+        self.order = order if order is not None else rs.pipeline_order()
+        self.steps = steps if steps is not None else rs.load_prov(PROV)
+        self.pos = {s: i for i, s in enumerate(self.order)}
+        w = collections.defaultdict(list)
+        for s in self.order:
+            for f in self.steps.get(s, {}).get("emitted", {}):
+                w[f].append(s)
+        self.writers = dict(w)
+        self.shared = {f for f, ss in w.items() if len(ss) > 1}
+        self.by_name = collections.defaultdict(set)
+        for f in self.writers:
+            self.by_name[pathlib.PurePosixPath(f).name].add(f)
+        self.ledger_emits = ledger_emits(set(self.order)) if steps is None else {}
+
+    def inputs(self, s: str) -> list[str]:
+        """The files a step read: its recorded inputs, and a bare unresolved name as every emitted file of that name
+        (run_scope.readers' rule: err toward running, never toward missing). A name no step's provenance emitted - a
+        file written outside outputs/, which the recorder does not snapshot (living/wet_area_model.json, Script 46's
+        feed, read by 47b) - resolves through the steps whose SCRIPT_LEDGER row declares it emitted, as a
+        pseudo-path "ledger:<name>"."""
+        r = self.steps.get(s, {})
+        out = set(r.get("inputs", {}))
+        for name in r.get("inputs_unresolved") or []:
+            base = pathlib.PurePosixPath(str(name)).name
+            hit = self.by_name.get(base, set())
+            if not hit and base in self.ledger_emits:
+                hit = {f"ledger:{base}"}
+            out |= hit
+        return sorted(out)
+
+    def writer_of(self, f: str) -> list[str]:
+        if f.startswith("ledger:"):
+            return sorted(self.ledger_emits.get(f[7:], ()), key=lambda s: self.pos.get(s, 999))
+        return list(self.writers.get(f, []))
+
+
+_FILE_TOKEN = re.compile(r"[\w./-]+\.(?:csv|json|geojson|kml|kmz|tif|tiff|png|jpg|txt|parquet|npz)\b")
+
+
+def ledger_emits(order: set[str]) -> dict[str, set[str]]:
+    """file name -> the run-order steps whose SCRIPT_LEDGER row declares it emitted (Emits and Figures columns),
+    read through ledger_lint's parser as run_analysis._declared_inputs reads the Consumes column."""
+    try:
+        from ledger_lint import rows, LEDGER
+        rr = rows(LEDGER.read_text(encoding="utf-8"))
+    except Exception:                                   # noqa: BLE001 - without the ledger, provenance alone
+        return {}
+    out = collections.defaultdict(set)
+    for r in rr:
+        if r.get("script") in order and len(r.get("cells", [])) > 5:
+            for cell in r["cells"][4:6]:
+                for t in _FILE_TOKEN.findall(cell):
+                    out[pathlib.PurePosixPath(t).name].add(r["script"])
+    return dict(out)
+
+def trace(key: str, doc: pathlib.Path | None = None, graph: Graph | None = None) -> dict:
+    """Everything the route and the page are made of. Raises SystemExit when the paper is absent."""
+    import field_sync as fs
+    doc = doc or paper_doc(key)
+    if doc is None:
+        raise SystemExit(f"paper_route: no {PAPERS[key]['name']} ODT ({PAPERS[key]['odt_glob']})")
+    g = graph or Graph()
+    paper = read_paper(fs.read_xml(doc))
+    reg = fs.load_register()
+    faults = []
+
+    fields = []                                          # one row per declared field
+    for name in paper["fields"]:
+        row = reg.get(name)
+        if row is None:
+            faults.append(f"field {name}: declared in the paper, not in number_fields.csv")
+            fields.append({"field": name, "csv": "", "key": "", "source": "(unregistered)", "kind": "fault"})
+            continue
+        csv_ = row["source_csv"]
+        if not csv_.startswith("outputs/"):
+            fields.append({"field": name, "csv": csv_, "key": row["key"], "source": csv_, "kind": "constant"})
+            continue
+        ws = g.writer_of(csv_)
+        if not ws:
+            faults.append(f"field {name}: {csv_} is written by no step in the run order")
+        fields.append({"field": name, "csv": csv_, "key": row["key"], "source": ", ".join(ws) or "(no step)",
+                       "kind": "step" if ws else "fault", "writers": ws})
+
+    tsrc = table_sources(key)
+    for t in paper["tables"]:
+        t["csvs"] = tsrc.get(t["name"], [])
+        t["writers"] = sorted({w for c in t["csvs"] for w in g.writer_of(c)}, key=lambda s: g.pos.get(s, 999))
+        t["field_scripts"] = sorted({f["source"] for f in fields if f["field"] in set(t["fields"])})
+        for c in t["csvs"]:
+            if not g.writer_of(c):
+                faults.append(f"{t['label']} ({t['name']}): {c} is written by no step in the run order")
+        if not t["csvs"] and not t["fields"]:
+            faults.append(f"{t['label']} ({t['name']}): no source CSV in table_configs and no fields")
+
+    for f in paper["figures"]:
+        hits = sorted(g.by_name.get(f["output"], set()))
+        f["paths"] = hits
+        f["writers"] = sorted({w for h in hits for w in g.writer_of(h)}, key=lambda s: g.pos.get(s, 999))
+        if not hits:
+            faults.append(f"{f['label']}: embedded {f['member']} matches no output a step emitted")
+
+    # the targets: why each directly-needed step is in the route
+    direct = collections.defaultdict(lambda: {"fields": 0, "figures": [], "tables": []})
+    for f in fields:
+        if not paper["uses"].get(f["field"]):          # declared and never shown: not a reason to run a step
+            continue
+        for w in f.get("writers", []):
+            direct[w]["fields"] += 1
+    for f in paper["figures"]:
+        for w in f["writers"]:
+            direct[w]["figures"].append(f["label"])
+    for t in paper["tables"]:
+        for w in t["writers"]:
+            direct[w]["tables"].append(t["label"])
+
+    # the closure, through each step's declared (recorded) inputs
+    route, stack = set(direct), list(direct)
+    while stack:
+        s = stack.pop()
+        for f in g.inputs(s):
+            if f in g.shared:
+                continue
+            for w in g.writer_of(f):
+                if w != s and w not in route:
+                    route.add(w)
+                    stack.append(w)
+    ordered = sorted(route, key=lambda s: g.pos.get(s, 999))
+    feeds = collections.defaultdict(set)                 # step -> route steps that read one of its outputs
+    raw = collections.defaultdict(set)                   # file no step writes -> route steps that read it
+    for s in ordered:
+        for f in g.inputs(s):
+            if f in g.shared:
+                continue
+            ws = [w for w in g.writer_of(f) if w != s]
+            for w in ws:
+                feeds[w].add(s)
+            if not g.writer_of(f):
+                raw[f].add(s)
+    return {"key": key, "doc": doc, "graph": g, "paper": paper, "fields": fields, "direct": dict(direct),
+            "route": ordered, "feeds": {k: sorted(v, key=lambda s: g.pos.get(s, 999)) for k, v in feeds.items()},
+            "raw": {k: sorted(v, key=lambda s: g.pos.get(s, 999)) for k, v in raw.items()}, "faults": faults}
+
+
+def route(key: str = "M") -> list[str]:
+    """The ordered step list run_analysis.py --paper KEY runs."""
+    return trace(key)["route"]
+
+
+# ── the page ─────────────────────────────────────────────────────────────────────────────────────
+def _cell(s) -> str:
+    return str(s).replace("|", "\\|").replace("\n", " ")
+
+
+def _short(script: str) -> str:
+    return script[:-3] if script.endswith(".py") else script
+
+
+def render_page(tr: dict, src: str | None = None) -> str:
+    import field_sync as fs
+    key, g, paper = tr["key"], tr["graph"], tr["paper"]
+    name = PAPERS[key]["name"]
+    reg = fs.load_register()
+    steps_all = registered_steps(src)
+    index = {s: i for i, (s, _d, _e) in enumerate(steps_all, start=1)}
+    desc = {s: d for s, d, _e in steps_all}
+    tier = {s: e for s, _d, e in steps_all}
+    n_default_order = len(g.order)
+    uses = paper["uses"]
+    by_source = collections.OrderedDict()
+    for f in tr["fields"]:
+        k = f["source"]
+        by_source.setdefault(k, [0, 0, 0])
+        by_source[k][0] += 1
+        by_source[k][1] += 1 if uses.get(f["field"]) else 0
+        by_source[k][2] += uses.get(f["field"], 0)
+    used = [f for f in tr["fields"] if uses.get(f["field"])]
+    n_fields = len(tr["fields"])
+    n_uses = sum(uses.get(f["field"], 0) for f in tr["fields"])
+    n_const = sum(1 for f in used if f["kind"] == "constant")
+    n_step = sum(1 for f in used if f["kind"] == "step")
+    n_scripts = len({w for f in used for w in f.get("writers", [])})
+
+    L = [f"<!-- GENERATED by tools/paper_route.py --write — do not edit. Check: python3 tools/paper_route.py --check -->",
+         "",
+         f"# {name} — the pipeline behind the paper",
+         "",
+         f"{name} has no pipeline of its own (D-383). Every number in it is an ODF field set from a committed CSV that a "
+         "registered step of the one pipeline writes, and every figure is an output of such a step. This page is "
+         "generated from the paper, the field register (`tools/number_fields.csv`), the table definitions "
+         "(`tools/table_configs.py`) and the provenance each step records when it runs "
+         "(`outputs/pipeline_provenance.json`); nothing on it is listed by hand.",
+         "",
+         "**To reproduce the paper's numbers:**",
+         "",
+         "```bash",
+         f"python3 run_analysis.py --paper {key}            # the {len(tr['route'])} steps below, in pipeline order",
+         f"python3 tools/paper_route.py --verify          # do the paper's fields recompute from the CSVs the run wrote?",
+         "```",
+         "",
+         f"`--paper {key} --dry-run` prints the route without running it. The full pipeline "
+         "(`python3 run_analysis.py --full --with-supplementary`) produces the same files; the route is the part of it "
+         f"{name} needs.",
+         "",
+         "## Summary",
+         "",
+         f"- **{len(used)} fields** shown ({n_uses} uses in the text, tables and captions): {n_step} from the outputs "
+         f"of {n_scripts} steps, {n_const} from constants in `src/utils`. A further {n_fields - len(used)} are declared "
+         "in the paper but not shown; they are listed below with 0 uses and bring no step into the route.",
+         f"- **{len(paper['figures'])} figures** and **{len(paper['tables'])} tables**, each traced to the step that "
+         "makes it.",
+         f"- **The route: {len(tr['route'])} of the {n_default_order} steps** of a full run "
+         f"({sum(1 for s in tr['route'] if s in tr['direct'])} write something the paper uses; the rest are upstream of "
+         "them, through the inputs each step declares).",
+         ""]
+
+    L += ["## The run order", "",
+          "Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In the route because* gives what "
+          "the paper takes from the step, and *feeds* the route steps that read its outputs (a step may feed an "
+          "earlier one: Script 01 reads numbers Scripts 03, 06, 18 and the clear-fell suite write, which the run "
+          "settles by re-running it).", "",
+          "| Step | Script | What it does | In the route because | Outputs the paper uses |",
+          "|---|---|---|---|---|"]
+    for s in tr["route"]:
+        d = tr["direct"].get(s)
+        why = []
+        if d:
+            if d["fields"]:
+                why.append(f"{d['fields']} field(s)")
+            why += d["figures"] + d["tables"]
+        fd = [_short(x) for x in tr["feeds"].get(s, []) if x != s]
+        if fd:
+            why.append("feeds " + ", ".join(fd))
+        outs = sorted({f["csv"] for f in tr["fields"] if s in f.get("writers", [])}
+                      | {p for f in paper["figures"] if s in f["writers"] for p in f["paths"]}
+                      | {c for t in paper["tables"] for c in t["csvs"] if s in g.writer_of(c)})
+        outs = [pathlib.PurePosixPath(o).name for o in outs]
+        tag = "" if tier.get(s) == "default" else f" *({tier.get(s)})*"
+        L.append(f"| {index.get(s, '?')} | `{s}`{tag} | {_cell(one_line(desc.get(s, '')))} | {_cell('; '.join(why))} | "
+                 f"{_cell(', '.join(f'`{o}`' for o in outs)) or '—'} |")
+    L += ["", "*(optin)*: an opt-in diagnostic, outside a plain `--full` run but part of `--with-supplementary` and of "
+          "this route.", ""]
+
+    L += ["## Figures", "", "| Figure | Caption (first sentence) | Output | Step |", "|---|---|---|---|"]
+    for f in paper["figures"]:
+        outs = ", ".join(f"`{p}`" for p in f["paths"]) or f"`{f['output']}` (not found)"
+        L.append(f"| {f['label']} | {_cell(f['caption'])} | {outs} | "
+                 f"{', '.join(f'`{w}`' for w in f['writers']) or '—'} |")
+    L += [""]
+
+    L += ["## Tables", "",
+          "| Table | Caption (first sentence) | Source CSV | Step | Fields in the table, by source |", "|---|---|---|---|---|"]
+    for t in paper["tables"]:
+        fsrc = collections.Counter(f["source"] for f in tr["fields"] if f["field"] in set(t["fields"]))
+        fcell = ", ".join(f"{_short(k)} ({v})" for k, v in sorted(fsrc.items())) or "—"
+        L.append(f"| {t['label']} | {_cell(t['caption'])} | "
+                 f"{', '.join(f'`{c}`' for c in t['csvs']) or '— (fields only)'} | "
+                 f"{', '.join(f'`{w}`' for w in t['writers']) or '—'} | {_cell(fcell)} |")
+    L += [""]
+
+    L += ["## Fields by source", "", "Declared fields (shown in the text, tables and captions, and not), and their uses.", "",
+          "| Source | Fields | Shown | Uses |", "|---|---|---|---|"]
+    for k, (n, shown, u) in sorted(by_source.items(), key=lambda kv: (-kv[1][0], kv[0])):
+        L.append(f"| `{k}` | {n} | {shown} | {u} |")
+    L += [""]
+
+    L += ["## Raw inputs", "",
+          "Files the route's steps read that no step writes: the record, the weather, the geodata and the "
+          "third-party series.", "", "| File | Read by |", "|---|---|"]
+    for f in sorted(tr["raw"]):
+        L.append(f"| `{f}` | {', '.join(_short(s) for s in tr['raw'][f])} |")
+    L += [""]
+
+    L += ["## Every field", "",
+          "In the order the paper declares them. *Value* is the field as the committed CSV renders it today.", "",
+          "| Field | Uses | Value | Source CSV | Key | Step |", "|---|---|---|---|---|---|"]
+    for f in tr["fields"]:
+        row = reg.get(f["field"])
+        val = fs.rendered(row) if row else None
+        L.append(f"| `{f['field']}` | {uses.get(f['field'], 0)} | {_cell(val if val is not None else '—')} | "
+                 f"`{pathlib.PurePosixPath(f['csv']).name or '—'}` | {_cell(f['key'])} | {_cell(f['source'])} |")
+    L += [""]
+    return "\n".join(L)
+
+
+# ── verify ───────────────────────────────────────────────────────────────────────────────────────
+def _sha(path: pathlib.Path) -> str | None:
+    try:
+        h = hashlib.sha256()
+        with open(path, "rb") as fh:
+            for b in iter(lambda: fh.read(1 << 20), b""):
+                h.update(b)
+        return h.hexdigest()
+    except OSError:
+        return None
+
+
+def verify(tr: dict) -> int:
+    """Fields: field_sync's read-only audit, this paper only. Figures: the output exists, is the file its step last
+    wrote (recorded hash), and that step's inputs and code are as they were when it ran."""
+    import field_sync as fs
+    import provenance_lint as pl
+    import run_scope as rs
+    g, doc = tr["graph"], tr["doc"]
+    reg = fs.load_register()
+    faults, _plans = fs.audit(reg, [doc])
+    bad_fields = sorted({name for _p, _k, name, _d in faults})
+    n = len(tr["fields"])
+    ok_fields = n - len([f for f in tr["fields"] if f["field"] in set(bad_fields)])
+    print(f"  fields: {ok_fields} of {n} reproduce from the committed CSVs "
+          f"({sum(1 for f in tr['fields'] if f['kind'] == 'constant')} of them constants)")
+    for _p, kind, name, det in faults:
+        print(f"    FAIL  {kind} {name}: {det}")
+
+    prov = {"steps": g.steps}
+    stale = pl.stale_steps(prov, lambda rel: _sha(REPO / rel), only=set(tr["route"]))
+    code = rs.code_seeds(tr["route"])
+    fig_bad = []
+    for f in tr["paper"]["figures"]:
+        why = []
+        if not f["paths"]:
+            why.append("no output of that name")
+        for p in f["paths"]:
+            now = _sha(REPO / p)
+            if now is None:
+                why.append(f"{p} missing")
+                continue
+            if not any(_rs_same(g.steps.get(w, {}).get("emitted", {}).get(p, ""), now) for w in f["writers"]):
+                why.append(f"{p} is not the file its step last wrote")
+        for w in f["writers"]:
+            if w in stale:
+                why.append(f"{w} read inputs that have changed since ({', '.join(pathlib.PurePosixPath(x).name for x in stale[w][:3])})")
+            if w in code:
+                why.append(f"{w}: {code[w]}")
+        if why:
+            fig_bad.append((f["label"], why))
+    nf = len(tr["paper"]["figures"])
+    print(f"  figures: {nf - len(fig_bad)} of {nf} have a current source output")
+    for label, why in fig_bad:
+        print(f"    FAIL  {label}: " + "; ".join(why))
+    other = sorted(set(stale) | set(code))
+    if other:
+        print(f"  route steps not current (their outputs may move on a rerun): " +
+              ", ".join(f"{_short(s)} ({'inputs' if s in stale else ''}{'+' if s in stale and s in code else ''}"
+                        f"{'code' if s in code else ''})" for s in other))
+    if tr["faults"]:
+        for x in tr["faults"]:
+            print(f"    FAIL  trace: {x}")
+    good = not faults and not fig_bad and not tr["faults"]
+    print(f"paper_route --verify: {'OK' if good else 'FAIL'} — {PAPERS[tr['key']]['name']} ({doc.name}): "
+          f"{ok_fields}/{n} fields, {nf - len(fig_bad)}/{nf} figures, route of {len(tr['route'])} step(s)")
+    return 0 if good else 1
+
+
+def _rs_same(recorded: str, now: str | None) -> bool:
+    import run_scope as rs
+    return bool(recorded) and rs._same(recorded, now)
+
+
+# ── selftest ─────────────────────────────────────────────────────────────────────────────────────
+def selftest() -> int:
+    miss = []
+    if picture_output_name("NRG_v1_71_48_01_pastas_vs_ssm.png") != "48_01_pastas_vs_ssm.png":
+        miss.append("picture name with a version prefix")
+    if picture_output_name("NRG_50_56_split_model_b.png") != "50_56_split_model_b.png":
+        miss.append("picture name without a version prefix")
+    if one_line("The century hindcast's numbers (D-383 (7)): more") != "The century hindcast's numbers":
+        miss.append("one_line: nested parenthetical")
+    if one_line("SSM hindcast against the 1989\u201396 CCW record \u2014 out-of-sample") != \
+            "SSM hindcast against the 1989\u201396 CCW record":
+        miss.append("one_line: dash")
+    # a toy graph: A writes a.csv; B reads a.csv, writes b.csv; C reads b.csv; D writes the shared ledger read by B;
+    # E is unrelated. A paper using b.csv needs B and (upstream) A, not C, D or E.
+    steps = {"A.py": {"emitted": {"outputs/a.csv": "1", "outputs/l.csv": "x"}},
+             "B.py": {"inputs": {"outputs/a.csv": "1", "outputs/l.csv": "x", "data/raw.csv": "r"},
+                      "emitted": {"outputs/b.csv": "2"}},
+             "C.py": {"inputs": {"outputs/b.csv": "2"}, "emitted": {"outputs/c.csv": "3"}},
+             "D.py": {"emitted": {"outputs/l.csv": "y"}},
+             "E.py": {"emitted": {"outputs/e.csv": "4"}}}
+    g = Graph(steps=steps, order=["A.py", "B.py", "C.py", "D.py", "E.py"])
+    route, stack = {"B.py"}, ["B.py"]
+    while stack:
+        s = stack.pop()
+        for f in g.inputs(s):
+            if f in g.shared:
+                continue
+            for w in g.writer_of(f):
+                if w != s and w not in route:
+                    route.add(w)
+                    stack.append(w)
+    if sorted(route) != ["A.py", "B.py"]:
+        miss.append(f"closure: {sorted(route)} != ['A.py', 'B.py']")
+    xml = ('<office:text><text:p>x</text:p><text:p><draw:frame><draw:image xlink:href="Pictures/NRG_v1_2_09_x.png"/>'
+           '</draw:frame></text:p><text:p>Figure 3. A caption. More.</text:p><text:p>Table 2. T cap.</text:p>'
+           '<table:table table:name="Table1"><text:p><text:user-field-get text:name="f1">1</text:user-field-get>'
+           '</text:p></table:table></office:text>')
+    p = read_paper(xml)
+    if [(f["output"], f["label"], f["caption"]) for f in p["figures"]] != [("09_x.png", "Figure 3", "A caption.")]:
+        miss.append(f"figure pairing: {p['figures']}")
+    if [(t["name"], t["label"], t["fields"]) for t in p["tables"]] != [("Table1", "Table 2", ["f1"])]:
+        miss.append(f"table pairing: {p['tables']}")
+    for m in miss:
+        print(f"  MISS {m}")
+    print(f"paper_route selftest: {'OK' if not miss else 'FAIL'} — {9 - len(miss)} of 9 case(s)")
+    return 0 if not miss else 1
+
+
+# ── main ─────────────────────────────────────────────────────────────────────────────────────────
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
+    g = ap.add_mutually_exclusive_group(required=True)
+    for f in ("--list", "--write", "--check", "--verify", "--selftest"):
+        g.add_argument(f, action="store_true")
+    ap.add_argument("--paper", default="M", choices=sorted(PAPERS))
+    a = ap.parse_args(argv)
+    if a.selftest:
+        return selftest()
+    from gate_inputs import declare_inputs
+    inp = declare_inputs("paper_route", paper=PAPERS[a.paper]["odt_glob"],
+                         provenance="outputs/pipeline_provenance.json", register="tools/number_fields.csv")
+    if inp.absent:
+        if a.check or a.verify:
+            return inp.skip()
+        raise SystemExit(f"paper_route: inputs absent: {', '.join(inp.absent)}")
+    tr = trace(a.paper)
+    page = REPO / PAPERS[a.paper]["page"]
+    if a.list:
+        for s in tr["route"]:
+            d = tr["direct"].get(s)
+            why = (f"{d['fields']} field(s) {' '.join(d['figures'] + d['tables'])}".strip() if d else
+                   "upstream of " + ", ".join(_short(x) for x in tr["feeds"].get(s, [])))
+            print(f"  {s:40s} {why}")
+        for x in tr["faults"]:
+            print(f"  FAULT {x}")
+        print(f"paper_route: {len(tr['route'])} step(s) for {PAPERS[a.paper]['name']} ({tr['doc'].name}), "
+              f"{len(tr['fields'])} field(s), {len(tr['paper']['figures'])} figure(s), "
+              f"{len(tr['paper']['tables'])} table(s)")
+        return 0 if not tr["faults"] else 1
+    if a.verify:
+        return verify(tr)
+    text = render_page(tr)
+    rel = page.relative_to(REPO).as_posix()
+    if a.write:
+        page.write_text(text, encoding="utf-8")
+        print(f"paper_route: wrote {rel} — {len(tr['route'])} step(s), {len(tr['fields'])} field(s)")
+        for x in tr["faults"]:
+            print(f"  FAULT {x}")
+        return 0 if not tr["faults"] else 1
+    # --check
+    bad = inp.floor_fault(len(tr["fields"]), "field(s)")
+    if bad:
+        return bad
+    rc = 0
+    for x in tr["faults"]:
+        print(f"  FAIL  {x}")
+        rc = 1
+    cur = page.read_text(encoding="utf-8") if page.exists() else None
+    if cur != text:
+        print(f"  FAIL  {rel} is {'missing' if cur is None else 'stale'} against a fresh build — "
+              f"python3 tools/paper_route.py --write")
+        rc = 1
+    print(f"paper_route: {'OK' if rc == 0 else 'FAIL'} — {PAPERS[a.paper]['name']} ({tr['doc'].name}): "
+          f"route of {len(tr['route'])} step(s), {len(tr['fields'])} field(s), {len(tr['paper']['figures'])} "
+          f"figure(s), {len(tr['paper']['tables'])} table(s)")
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -20,8 +20,11 @@ Summary:           https://creativecommons.org/licenses/by/4.0/
 
 Third-party material keeps its own terms and is not relicensed here. In particular:
 RAF Valley climate data (Met Office, Open Government Licence v3.0; see
-data/CLIMATE_PROVENANCE.md); values digitised from Ranwell (1959) and the CCW 1989-96
-dipwell record (see data/RANWELL_PROVENANCE.md and the CCW files' notes); coastline and
+data/CLIMATE_PROVENANCE.md); the CCW 1989-96 dipwell readings (Countryside Council for
+Wales, Open Government Licence v3.0; see data/CCW_1989_1996_PROVENANCE.md); the UKCP18
+per-sample factors derived from Met Office UKCP18 projections (Open Government Licence
+v3.0; see data/ukcp18/README.md); values digitised from Ranwell (1959) (see
+data/RANWELL_PROVENANCE.md); coastline and
 map data (see data/COASTLINE_PROVENANCE.md and data/geo/GEO_PROVENANCE.md); Copernicus
 Sentinel data (contains modified Copernicus Sentinel data, under the Copernicus licence).
 Where a file or its provenance note states other terms, those terms apply.

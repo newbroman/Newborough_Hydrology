@@ -15,6 +15,8 @@ Usage
   python run_analysis.py --manifest-only  # write outputs/pipeline_manifest.json and exit
   python run_analysis.py --explain     # print the in-app help page and exit
   python run_analysis.py --deps        # print the down-pipeline dependency audit and exit
+  python run_analysis.py --paper M     # run only the steps Paper M needs (D-383; tools/paper_route.py)
+  python run_analysis.py --paper M --dry-run   # ... print that route and run nothing
   python run_analysis.py --no-colour   # disable coloured output
 
 Pipeline structure
@@ -202,7 +204,7 @@ import uuid
 from collections import namedtuple
 from pathlib import Path
 
-__version__ = "2.35.0"  # 2026-12-02 (D-359, J-36; Martin: "c4 findings should be a pipeline step"): Script 56 registered in Phase 21 after 54 (tier X, opt-in): forest against warren. _DOCUMENTED_COUNTS: total_registered 69 -> 70, by_tier.optin_diagnostic 16 -> 17, by_exec.optin 12 -> 13; phases unchanged (22); the Phase 21 label names Script 56. Was "2.34.0"  # 2026-11-27 (D-347 (4) Note; Martin "include the numbers, add a pipeline step"): Script 26d registered in Phase 13 after 26c (tier A, default): spring level against the summer minimum that follows it. _DOCUMENTED_COUNTS: total_registered 68 -> 69, by_tier.analytical_toplevel 44 -> 45, by_exec.default 53 -> 54; phases unchanged (22). Was "2.33.2"  # 2026-11-27 (D-348): step text and the default-k prompt say k = 4 (pipeline_params). Was "2.33.1"  # 2026-11-27 (D-347 run): a provenance record whose script no longer exists in src/ is dropped when the file is rewritten (50_record_length.py, split into 50a-e by J-15, was carried forward and went stale when its inputs moved). Was "2.33.0"  # Hollingham (2026) - 2026-11-24 (D-340 draft, Martin: "build it"). A --step run takes its
+__version__ = "2.37.0"  # 2026-12-23 (D-383 (2); Martin: "create a decision entry log for the paper-m route and page"): --paper M runs only the steps Paper M's fields, figures and tables need, in pipeline order, then the settle pass; the route is worked out by tools/paper_route.py from the paper's fields, number_fields.csv, table_configs and the recorded provenance, never listed here. --dry-run prints it and runs nothing. A reviewer's route: a ship still runs the full pipeline. No step added; _DOCUMENTED_COUNTS untouched. Was "2.36.0"  # 2026-12-23 (D-383 (7); Martin: "script 47's paper M figures into its own step"; changelog 2026-12-23c): Script 47b registered in Phase 18 before 47 (tier D, default): the hindcast's numbers and paper figure in every full run, no film. _DOCUMENTED_COUNTS: total_registered 70 -> 71, by_tier.display_utility 8 -> 9, by_exec.default 54 -> 55; phases unchanged (22). Was "2.35.0"  # 2026-12-02 (D-359, J-36; Martin: "c4 findings should be a pipeline step"): Script 56 registered in Phase 21 after 54 (tier X, opt-in): forest against warren. _DOCUMENTED_COUNTS: total_registered 69 -> 70, by_tier.optin_diagnostic 16 -> 17, by_exec.optin 12 -> 13; phases unchanged (22); the Phase 21 label names Script 56. Was "2.34.0"  # 2026-11-27 (D-347 (4) Note; Martin "include the numbers, add a pipeline step"): Script 26d registered in Phase 13 after 26c (tier A, default): spring level against the summer minimum that follows it. _DOCUMENTED_COUNTS: total_registered 68 -> 69, by_tier.analytical_toplevel 44 -> 45, by_exec.default 53 -> 54; phases unchanged (22). Was "2.33.2"  # 2026-11-27 (D-348): step text and the default-k prompt say k = 4 (pipeline_params). Was "2.33.1"  # 2026-11-27 (D-347 run): a provenance record whose script no longer exists in src/ is dropped when the file is rewritten (50_record_length.py, split into 50a-e by J-15, was carried forward and went stale when its inputs moved). Was "2.33.0"  # Hollingham (2026) - 2026-11-24 (D-340 draft, Martin: "build it"). A --step run takes its
 #   pass token from NRG_RUN_SCOPE_ID when tools/run_scope.py sets it, so a scoped run of several steps is one pass.
 # 2.32.0  # Hollingham (2026) - 2026-11-24 (Fable review). After each successful step, record the code
 #   that ran (tools/code_signature.py -> outputs/pipeline_code_signatures.json); output_lag 1.2.0 judges by it.
@@ -595,6 +597,7 @@ PHASE_17 = [
 PHASE_18 = [
     Step("45_wet_area_model.py", "The Sentinel-2 wet-area model (D-178): the two curves fitted from the committed scene series, and phase 27's SSM level through them. Display tier — an illustration of the area model, not a flood map (D-177)", "D"),
     Step("46_wet_area_feed.py",  "The public wet-area feed living/wet_area_model.json (D-178, T-36): the curves, the per-cell switching levels and the SSM history the scenario viewer and the film read. Assembles committed products; fits nothing", "D"),
+    Step("47b_hindcast_paper.py", "The century hindcast's numbers and paper figure without the film (D-383 (7)): Script 47's free run from 1930, phases 1-4, writing 47_report_numbers.csv and 47_06b_free_run_vs_wells_paper.png inside every full run; renders no frames", "D"),
     Step("47_hindcast_film.py",  "The century hindcast film (T-39, D-178): a free-running SSM from 1930 through the wet-area model, calibrated to the well period. On demand only (--hindcast-film); renders a frame per month and needs ffmpeg, so it is not part of --full", "D", "ondemand"),
 ]
 
@@ -675,12 +678,12 @@ _PHASE_NUM = {label: i for i, (label, _entries) in enumerate(ALL_PHASES, start=1
 # this pipeline and is cited in the report, which is what puts it in tier A
 # rather than among the opt-in diagnostics.
 _DOCUMENTED_COUNTS = {
-    "total_registered":            70,
+    "total_registered":            71,
     "total_phases":                22,
     "by_tier.analytical_toplevel": 45,
-    "by_tier.display_utility":      8,
+    "by_tier.display_utility":      9,
     "by_tier.optin_diagnostic":    17,
-    "by_exec.default":             54,
+    "by_exec.default":             55,
     "by_exec.optin":                13,
     "by_exec.ondemand":             3,
     "analytical_phases":           17,   # phases carrying >=1 tier-A step; emitted
@@ -1763,6 +1766,42 @@ def run_full_pipeline(from_step: int = 1, include_supplementary: bool = False) -
     say_info(f"pipeline_manifest.json written to {OUT_MANIFEST}")
     say_info(f"total run time: {_elapsed:0.1f} min")
 
+def run_paper_route(key: str, dry_run: bool = False) -> None:
+    """2.37.0 (D-383 (2)): run only the steps a paper needs. The list comes from tools/paper_route.py, which derives it
+    from the paper's fields, figures and tables and the recorded provenance (their writers, then those steps' upstream
+    closure through their declared inputs); nothing is listed here. Steps run in pipeline order through run_script, so
+    provenance and code signatures are recorded as in a full run, then the settle pass re-runs any route step that read
+    a file a later route step rewrote. A reviewer's route: the run-scoped checks still want a full run (CLAUDE.md 4d)."""
+    sys.path.insert(0, str(ROOT_DIR / "tools"))
+    import paper_route as _pr  # noqa: E402
+    tr = _pr.trace(key)
+    if tr["faults"]:
+        for x in tr["faults"]:
+            say_err(f"paper route: {x}")
+        raise RuntimeError(f"the Paper {key} route is incomplete (python3 tools/paper_route.py --list)")
+    unknown = [s for s in tr["route"] if s not in _STEP_BY_SCRIPT]
+    if unknown:
+        raise RuntimeError(f"paper route names unregistered step(s): {', '.join(unknown)}")
+    order = sorted((_STEP_BY_SCRIPT[s] for s in tr["route"]), key=lambda rs: rs.index)
+    _banner(f"PAPER {key} ROUTE  \u00b7  {len(order)} of {len(_ALL_STEPS)} registered steps ({tr['doc'].name})")
+    for rs in order:
+        d = tr["direct"].get(rs.script)
+        why = (f"{d['fields']} field(s) " + " ".join(d["figures"] + d["tables"])).strip() if d else "upstream"
+        print(f"  {rs.index:>3}  {rs.script:40s} {why}")
+    if dry_run:
+        say_info("--dry-run: nothing was run")
+        return
+    say_warn("a reviewer's route: a ship still runs --full --with-supplementary (D-383 (2))")
+    ensure_paths()
+    _reset_fallback_log()
+    _t_start = time.time()
+    for rs in order:
+        run_script(rs.script, rs.label, rs.extra_args)
+    _settle(_t_start)
+    say_ok(f"Paper {key} route complete ({(time.time() - _t_start) / 60.0:0.1f} min); "
+           f"check it with: python3 tools/paper_route.py --paper {key} --verify")
+
+
 def build_viewer() -> None:
     """Run script 19 to generate the self-contained scenario viewer HTML."""
     print()
@@ -2303,8 +2342,8 @@ def interactive_menu() -> None:
 def _pipeline_claim_gate(args) -> None:
     """2.24.0: refuse while another chat holds the `pipeline` claim (tools/doc_lock.py)."""
     if args.no_claim:
-        if args.full or args.from_step is not None or args.greyscale_full:
-            say_err("--no-claim is for one read-only --step, not a full or resumed run"); sys.exit(1)
+        if args.full or args.from_step is not None or args.greyscale_full or (args.paper and not args.dry_run):
+            say_err("--no-claim is for one read-only --step, not a full, resumed or paper run"); sys.exit(1)
         return
     try:
         sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
@@ -2384,12 +2423,20 @@ def main() -> None:
                         help="Print the in-app help page and exit")
     parser.add_argument("--deps", action="store_true",
                         help="Print the down-pipeline dependency audit and exit")
+    parser.add_argument("--paper", dest="paper", metavar="KEY", choices=["M"],
+                        help="Run only the steps the paper's fields, figures and tables need, in pipeline order "
+                             "(D-383; the route is derived by tools/paper_route.py). A reviewer's route: a ship "
+                             "still runs --full --with-supplementary")
+    parser.add_argument("--dry-run", dest="dry_run", action="store_true",
+                        help="With --paper: print the route and exit without running a step")
     parser.add_argument("--no-claim", dest="no_claim", action="store_true",
                         help="Skip the pipeline-claim check (one --step only; refused with --full/--from)")
     args = parser.parse_args()
 
     _init_colour(disable=args.no_colour)
-    if not (args.explain or args.deps):
+    if args.dry_run and not args.paper:
+        say_err("--dry-run goes with --paper"); sys.exit(2)
+    if not (args.explain or args.deps or (args.paper and args.dry_run)):
         _pipeline_claim_gate(args)
 
     # ONE token per pass, set before anything is launched so every child
@@ -2456,6 +2503,8 @@ def main() -> None:
         elif args.hindcast_film:
             _banner("NEWBOROUGH WARREN GROUNDWATER ANALYSIS PIPELINE")
             run_hindcast_film(args.film_lang)
+        elif args.paper:
+            run_paper_route(args.paper, dry_run=args.dry_run)
         elif args.supplementary:
             _banner("NEWBOROUGH WARREN GROUNDWATER ANALYSIS PIPELINE")
             run_supplementary()

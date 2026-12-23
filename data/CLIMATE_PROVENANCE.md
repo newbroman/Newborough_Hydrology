@@ -36,6 +36,10 @@ So the climate inputs are depositable without seeking permission. That is worth
 stating in the data-availability statement, since it is settled while the NRW
 position on the 1989–96 dipwell block is not.
 
+> **2026-12-23 (changelog 2026-12-23c, D-383 (6)):** the 1989–96 block is now settled too. Martin: "We do have
+> permission to publish the CCW 1989 to 96 readings. It's under the general government license." See
+> `CCW_1989_1996_PROVENANCE.md`.
+
 *Licence reading, not legal advice.*
 
 ## What the source's own quality flags mean, and what became of them

@@ -54,6 +54,12 @@ OUTPUTS — outputs/48_pastas_crosscheck/
                                      wells not identified on the window crossed
   48_report_numbers.csv ............ the headline agreement (r, median ratio) for
                                      the four quantities, n, the Pastas version
+  48_08_site_map.png ............... Paper M's site map: the wells by group, every well labelled (1.40.0)
+  48_14_floor_depth_wells.csv ...... 1.40.0: the fixed-floor model refitted at every floor depth, per well and
+                                     basis: in-sample NSE, R2, beta_3, drainage; the fitted floor's depth
+  48_14_floor_depth.csv ............ its median and quartiles over wells, by basis and depth
+  48_14_floor_depth.png ............ Paper M Section 3.2: NSE and drainage against floor depth (comparison window,
+                                     with the TLM's and the fitted-floor model's drainage beside it; 1.41.0)
 
 USAGE
   python3 run_analysis.py --step 48        # part of --full
@@ -61,7 +67,7 @@ USAGE
   python3 src/48_pastas_crosscheck.py --no-fig
 """
 from __future__ import annotations
-__version__ = "1.39.0"  # 2026-12-22 (Martin: "yes, build the Table 2 figure and refit Figures 4 and 5"; his rule, "If we are just using the record from 2018, then that's what we should show"): 48_12 (D8) and 48_13 (the open-dune mean from 1930) are drawn on each well's comparison-window coefficients (COMPARISON_WINDOW_START to REFERENCE_CUTOFF_DATE, the 98 months the hindcasts, the projections and Tables 2 and 3 use), read by window_coefficients() from the stores those read - the fitted floor from 03_16, the fixed floor from 03_master_data *_model_a, the TLM and the water budget from 08_perwell_nse (Script 08's fits; at a well Script 08 does not benchmark, fit_ssm on the window as Script 39's tlm_fit/wb_fit) - no longer refitted on RECORD_FIT_START to the cutoff. Starts unchanged: 48_12 every form from the first reading of 2010; 48_13 the floors at their own equilibrium, the TLM and the water budget at the well's mean observed level, now over the comparison window (their fit window, as Script 39 starts them). Both figures shade the comparison window; the CSVs gain each form's NSE over the window (48_12) and the coefficient source; report keys wbfig_* and mean1930_* (the fit window, the well, each form's NSE, wells run, mean bias over RECORD_FIT_START to the cutoff and the run's extremes). The figures' values MOVE; no existing report key moves. Was "1.38.0"  # 2026-12-22 (Martin: "approve both, add the recession rows"): the well-set summary 48_06 gains each form's recession time -1/ln(1 - beta_3), computed per well from the comparison-window beta_3 that beta_3_B and beta_3_A summarise (03_master_data beta_3_drainage, beta_3_drainage_model_a) and summarised over the set - columns recession_{B,A}_months, _min, _max and n_recession_{B,A} (wells with 0 < beta_3 < 1; the rest excluded) appended after every existing column; keys wellset_recession_{B,A}_months[_min|_max]_<set> and wellset_n_recession_{B,A}_<set>, for Paper M Table 3. Additive: no existing value moves. Was "1.37.0"  # 2026-12-22 (Martin: "Think we should show the fitted against the average observed records"; asked which, "From 1930"): open_dune_mean_1930() draws 48_13_open_dune_mean_1930.png - at every open-dune well (utils/well_sets.py) the water budget, the TLM and the fixed- and fitted-floor models fitted on RECORD_FIT_START to the cutoff as water_budget_fig fits them and run free from the first month of the climate record, started as Script 39 starts each form (the floors at their own equilibrium, equilibrium_depth; the TLM and water budget at the well's mean observed level over the fit window), averaged across the wells month by month against the mean observed level; 48_13_open_dune_mean_1930.csv holds the means, the wells counted and each form's start. Figure and CSV only; no number moves. Was "1.36.1"  # 2026-12-21 (Martin: "should we also run a fitted and fixed floor model too?"; "2b sould be a seperate figure"): 48_12 is its own figure at D8 only, with rainfall and PET by Thornthwaite, Oudin and Penman-Monteith above the observed level and the free runs of the water budget, the TLM and the fixed- and fitted-floor models; the read of Script 50e's OUT_50_PET_ALT is guarded (50e runs later). Figure and CSV only; no number moves. Was "1.36.0"  # 2026-12-21 (Martin, Paper M v1_119: "we need a gant chart of well records"; "just show the water budget and wells from 2010 to 2026"): record_chart() draws 48_11_well_records.png, every reference well's monthly record from RECORD_FIT_START to the cutoff by well group, read, dry and not read, with the split marked (48_11_well_records.csv: first month read, months read, months read before the split); water_budget_fig() draws 48_12_water_budget.png (Martin: "fig 2b should have the tlm as well and only the open dune ... rain and PET ... the 3 ET models"): rainfall and PET by Thornthwaite, Oudin and Penman-Monteith above the observed level and the free runs of the water budget and the TLM at Figure 3's open-dune well, fitted on 2010 to the cutoff and run from the first reading (48_12_water_budget.csv). Figures and their CSVs only; no number moves. Was "1.35.0"  # 2026-12-21 (Martin, Paper M review note b0025: "the pre 2018 records are of uneven length as the wells were installed on different dates"): data_sources() also reports when each reference well was first read - refnet_n_wells_first_by_fit_start, _in_fit_start_year and _after_fit_start_year (first reading by RECORD_FIT_START, later in its year, after its year), refnet_latest_first_month and refnet_n_wells_latest_first_month - and the months read before MODEL_AB_SPLIT_DATE (refnet_presplit_months_total, _min, _median, _max). Additive. Was "1.34.0"  # 2026-12-21 (Martin, Paper M Section 3: "fit the pure water budget model as well"): the split test scores form W, the water budget - the TLM without its constant (fit_ssm intercept=False, fixed_beta_3=0), fitted on the same side by the same fitter and run freely from the test side's first reading; columns nse_{fwd,rev}_W appended after every existing column; the well-set summary appends nse_{fwd,rev}_W, n_neg_{fwd,rev}_W and the water budget's comparison-window beta_1_W, beta_2_W (Script 08 2.8.0); keys modelab_nse_{fwd,rev}_W_median_all, modelab_nse_{fwd,rev}_W_n_negative_all and wellset_*_W_*. Additive: no existing value moves. Was "1.33.0"  # 2026-12-21 (check_all value_ledger collision): the report key for the station's distance to the reference network's mean position is raf_valley_distance_refnet_km, no longer raf_valley_distance_km, which Script 00 emits for a different distance (to the site map's centre; Paper M binds that one). No value moves. Was "1.32.0"  # 2026-12-20 (Martin, Paper M Table 1: "approve the Table 1 cells, bind 16 km"): 48_09 prints "one station" for the RAF Valley rows, "Wales" for UKCP18 and the LiDAR DTM's flight years (config LIDAR_DTM_FLOWN_*); report keys raf_valley_distance_km (station to the reference network's mean position) and raf_valley_distance_n_wells. Additive. Was "1.31.0"  # 2026-12-20 (Martin, Paper M v1_109: "make Oudin a pipe line step and show me how Oudin calcs Et"): oudin_check() runs Paper M's split test and the UKCP18 summer fall under Oudin et al. (2005) PET beside Thornthwaite (48_10_pet_oudin.csv, _monthly.csv, .png; keys pet_oudin_*, pet_thorn_*). No existing key moves. Was "1.30.0"  # 2026-12-20 (Martin, Paper M v1_109: "use identified"): wellset_n_beta3_identified_A_<set>, the fixed floor's count of beta_3 p < 0.05 (Paper M §4.6 "3 of the 9", until now typed). Additive. Was "1.29.0"  # 2026-12-20 (Gemini review of v1_108; Martin: "please address"): the site map (48_08) labels the wells Paper M names (CEH13, CEH14, CEH20, NW6, NW9, NW11, NW13, WMC3, D8), no longer WMC1 and CEH34, and its legend gains the site boundary. Figure only; no number moves. Was "1.28.0"  # 2026-12-20 (Martin: "keep the 66, describe them on the 2010 record"): data_sources() also counts each reference well's months read from config.RECORD_FIT_START to config.REFERENCE_CUTOFF_DATE (the levels as load_inputs gives them, so the months the fits read); report keys refnet_record_first_month, refnet_record_last_month, refnet_record_months_total, refnet_record_months_min, refnet_record_months_median and refnet_record_months_max. Additive: no existing key or file moves. Was "1.27.0"  # 2026-12-20 (Martin: "approve the restructure"): data_sources() writes 48_09_data_sources.csv, Paper M's data-sources table (Table 1): each record's period and well count, from the report keys of the scripts that load it (01, 39, 44, 01b), the MIDAS Open hourly files' years and well_metadata's ground-level source at the reference wells; report keys midas_weather_first_year and midas_weather_last_year. Additive: no existing key or file moves. Was "1.26.0"  # 2026-12-18 (D-378; Martin: "treat the 5 as missed and cap the 24"): load_inputs() blanks only dry_inferred cells; a recorded one-month dry spell is read as Script 01 1.33.0 writes it (bridged and capped at the pipe bottom, or a missed visit), so this split test and Script 50b's read the same levels. Was "1.25.0"  # 2026-12-17 (Martin, Paper M v1_99 review, item 1.2: "use CEH20 for Figure 3"): split_free_run() picks its wells from this script's own split test - in the open dune and the main forest, the well whose forward fitted-floor NSE lies nearest its set's median (main forest: CEH20, the median of 9; open dune: WMC1) - not from Script 08's in-sample free-run pick (which chose CEH34, the main forest's in-sample median but 0.38 forward). 48_07 gains n_in_set, set_median_nse_fwd_B and the rule. The figure takes Figure 4's (50_56) styling: observed black, the fitted-floor model green #1f7a4d solid, the fixed floor grey dashed, the TLM orange dotted; true minus signs; "main forest" lower case. Figure and 48_07 only; no report key moves. Was "1.24.0"  # 2026-12-17 (Martin, Paper M v1_98: "approve, add the fields"): report keys pastas_a_max_days, pastas_beta3_min_implied and pastas_n_at_a_cap_/pastas_wells_at_a_cap_<basis> - Pastas's own cap on the response time and the beta_3 floor it implies. Additive: no existing key moves. Was "1.23.0"  # 2026-12-17 (audit A7(a); Martin 2026-12-17: "update the paper M keys"): the well-set summary 48_06 gains the min and max over each set's wells of every coefficient it gives as a median (Model B, Model A and the TLM, comparison window), with wellset_{coef}_{min,max}_{set} keys, so Paper M's Table 3 gives the main forest as a range (its Section 5.2: "reported as a range, never as a median"). Additive: no existing key moves. Was "1.22.0"  # 2026-12-16 (Martin, Paper M card paperM-v176-wording, "Approve all (B, C, D)"; D: "green is close to grey"): the well-group palette of the site map (48_08) and 48_01 gives the coastal forest blue #2c7fb8 (was light green #7fb07f) and the other forest purple #8e44ad (was grey-green #9aa58f); open dune and main forest unchanged. Figure only; no number moves. Was "1.21.0"  # 2026-12-15 (D-374; Martin: "fix Script 48's interpolated values"): load_inputs() blanks every dry-state cell of 01_wells_all (the interpolated values in dry_recorded cells were read as levels by the split fits and their scores, against D-281). The split stays on read months only. Was "1.20.0"  # 2026-12-10 (Martin, audit A9b: "do both - model-free panel and lower bounds"; Paper 1 Figure 14): the model-free e-folding time comes from utils/model_utils.model_free_efold (moved there, unchanged, so Script 18 draws Figure 14 panel (a) from the same function), and the Pastas recession e-fold is summarised by cluster on the full record - pastas_efold_full_median/min/max_C{1..5} over cluster-level wells, and pastas_efold_full_c4_min_minus_open_max (the Main Forest's fastest well less the open dune's slowest; positive = every Main Forest well is slower). Additive: no existing key moves. Was "1.19.0"  # 2026-12-10 (D-362; Martin: "build the map as v1_73"): site_map() draws 48_08_site_map.png, Paper M's site map - the reference wells by well group, the 2017 clearfell, the forest boundary, the 1989-96 wells ringed (39_01) and Ranwell's three headline sites (44_04 headline, placed by 43_01). Figure only; no number moves. Was "1.18.0"  # 2026-12-10 (D-362; Martin: "please fix figure 1's legend"): 48_01_pastas_vs_ssm.png colours the wells by Paper M's well groups (utils/well_sets.py: open dune, coastal forest, main forest, other forest), not by cluster, and names the form as D-342 does (fitted-floor model, not "SSM - Model B"); the panel titles, which ran into each other, are shortened and the median ratio given its own line. Figure only; no number moves. Was "1.17.0"  # 2026-12-10 (D-373; Martin: "Add the coefficients for the fixed floor and the TLM"): the well-set summary 48_06 gains the per-set medians of Model A's coefficients (03_master_data *_model_a) and the TLM's (Script 08 2.7.0, 08_perwell_nse TLM_*), all on the comparison window, with wellset_{beta_1,beta_2,beta_3}_A_*, wellset_{beta_1,beta_2}_T_* and wellset_alpha_T_mm_* keys, for Paper M Table 4. Additive. Was "1.16.0"  # 2026-12-09 (D-373; Martin 2026-12-09 in chat, "yes, add it to Script 48 and the paper", on his question "when we do the split ... shouldn't we also spin that from 1930 to test it?"): the split test is scored a second way beside the published one, which does not move. Each form fitted on one side (the same fit) is also run from the first month of the climate record at its own equilibrium - utils/hindcast_utils.hindcast_well and equilibrium_depth, exactly as Script 39 spins up the 1989-96 hindcast, the climate's one missing month dropped as Script 39 drops it - and scored on the same test months. Columns nse1930_{fwd,rev}_{A,B,M}; keys modelab_nse1930_{fwd,rev}_{A,B}_median_all, modelab_nse1930_{fwd,rev}_share_B_better_all and modelab_nse1930_max_median_shift_all (the largest change, either direction, either form, of the median against the published start-from-first-reading median). The TLM has no equilibrium and is not spun up. Additive. Was "1.15.0"  # 2026-12-09 (D-373; Martin 10:08Z on card question-2026-12-09-paperM-fig2, option 1: "Redraw Figure 2 as the split-sample forecast (fitted before 2018, run free from 2018), same two wells: it shows the drift the paper argues from"): 48_07_split_free_run.png and 48_07_split_free_run_wells.csv - at the wells 08_lcsc_06_free_run_wells.csv names, the TLM, Model A and Model B fitted before MODEL_AB_SPLIT_DATE exactly as the split test fits them and run free after it. _free_run_series() is the free run _free_run_nse() always made, returned; the NSE is computed from it unchanged. The figures' labels name the forms as D-342 does (fixed-floor, fitted-floor; Martin 2026-12-09: "Its the model A and b labels I thought we had dropped"). Additive: no number moves. Was "1.14.0"  # 2026-12-08 (D-373; Martin: Paper M compares "the Pastor's SSM model B ... the old model A, or the TLM, and how good their forecasting abilities are"): the split-sample test scores the TLM too - form T, Model B with beta_3 held at 0 (fit_ssm fixed_beta_3=0, as Script 08 defines the TLM), free-run with its alpha as drift; columns nse_{fwd,rev}_T; the well-set summary (48_wellset_summary) adds the A and T split medians and the T negative counts, with wellset_* keys. Additive: no A, B or M value moves. Was "1.13.0"  # 2026-12-03 (J-40, D-362; Martin: "Have paper M cluster free"): wellset_summary() - per-well medians (Model B coefficients, drainage share, mean-reversion times, split-sample NSE, beta_3 identified count) over all wells, land cover and the two named forest sets of utils/well_sets.py; 48_06_wellset_summary.csv and wellset_* report numbers, Paper M's Tables 1/4 and its main- and coastal-forest numbers. Additive: no existing key moves. Was "1.12.0"  # 2026-11-27 (D-349 (1), A3; D-348): every fit states its window. The full_record basis is
+__version__ = "1.41.0"  # 2026-12-23 (Martin approved the redraw of Paper M Section 3.2's floor-depth figure): 48_14_floor_depth.png is drawn on the comparison window (FLOOR_FIG_BASIS = "comparison_window", COMPARISON_WINDOW_START to REFERENCE_CUTOFF_DATE, 98 months; both bases still computed, written and keyed), the 3.7 m fixed floor still marked; the range of levels read is shaded clearly (darker over the median well's range, lighter down to the deepest level read at any well on the figure's basis, whose depth is drawn dotted and labelled, as are the fixed and fitted floors); panel (b) is named as the fixed-floor model's drainage at each trial floor depth and gains the traditional linear model's constant drainage (-alpha; fit_ssm intercept, beta_3 held at 0, as Script 08 defines it) as a horizontal line and the fitted-floor model's drainage (beta_3 x mean height above its fitted floor, as 48_04 drainage_m_month_B) as one point at the median fitted floor depth (base_depth_B_m_median), both medians over wells, both refitted in floor_depth_sweep on the same wells, record and fitter as the sweep; the legend says "fixed-floor model", "traditional linear model (constant drainage)", "fitted-floor model" and sits below the panels. 48_14_floor_depth_wells.csv gains tlm_drainage_mm_month, fitted_floor_drainage_mm_month and fitted_floor_depth_refit_m (appended); new keys floordepth_{tlm_drainage_mm_median,_q25,_q75, tlm_n_wells, fitted_floor_drainage_mm_median,_q25,_q75, fitted_floor_n_wells, fitted_floor_depth_refit_m_median}_{full,cw} and floordepth_fig_basis_comparison_window (1); floordepth_fig_basis_full_record moves 1 -> 0 (the basis flag). No other key moves. Was "1.40.0"  # 2026-12-23 (changelog 2026-12-23a). Two Paper M figures. (1) Martin, on Figure 2, the site map: "I think all the wells need a name label": site_map() (48_08) labels every reference well, in small type, by _well_labels' fixed greedy placement (8 directions at three distances, scored against every marker, ring, Ranwell site, the legend, the labels already placed and the map edge; a thin leader where a label sits away from its well; the same placement every run, W145); the wells the text names (SITE_MAP_NAMED_WELLS, 1.29.0) stay bold and a point larger; unnamed wells whose markers all but coincide share a label (the T41 transect reads "T41A-D"; NW1, NW2; NW4, NW4B; CEH9, CEH39), and WMC4, 1 m from NW13, is written after it ("NW13 / WMC4"). (2) Martin, on Section 3.2's 3.7 m floor: "should we have a figure here.. where is it!": floor_depth_sweep() refits the fixed-floor model at every floor depth of the datum sweep (config DATUM_SWEEP_MIN_M to DATUM_SWEEP_MAX_M by DATUM_SWEEP_STEP_M) at every reference well, on the full record and the comparison window, by model_ab_diagnostics' fitter, and records the in-sample free-run NSE, the R2 of the monthly changes, beta_3 and the drainage the model computes; 48_14_floor_depth_wells.csv, 48_14_floor_depth.csv and 48_14_floor_depth.png (FLOOR_FIG_BASIS, the full record: median NSE and drainage against floor depth with the interquartile band, the 3.7 m floor grey dashed, the fitted floor's median zero-drainage depth green, the levels read shaded); keys floordepth_*_{full,cw}. Identity check: the full-record sweep at DRAINAGE_DATUM is 48_04's beta_3_A. Additive: no existing value moves. Was "1.39.0"  # 2026-12-22 (Martin: "yes, build the Table 2 figure and refit Figures 4 and 5"; his rule, "If we are just using the record from 2018, then that's what we should show"): 48_12 (D8) and 48_13 (the open-dune mean from 1930) are drawn on each well's comparison-window coefficients (COMPARISON_WINDOW_START to REFERENCE_CUTOFF_DATE, the 98 months the hindcasts, the projections and Tables 2 and 3 use), read by window_coefficients() from the stores those read - the fitted floor from 03_16, the fixed floor from 03_master_data *_model_a, the TLM and the water budget from 08_perwell_nse (Script 08's fits; at a well Script 08 does not benchmark, fit_ssm on the window as Script 39's tlm_fit/wb_fit) - no longer refitted on RECORD_FIT_START to the cutoff. Starts unchanged: 48_12 every form from the first reading of 2010; 48_13 the floors at their own equilibrium, the TLM and the water budget at the well's mean observed level, now over the comparison window (their fit window, as Script 39 starts them). Both figures shade the comparison window; the CSVs gain each form's NSE over the window (48_12) and the coefficient source; report keys wbfig_* and mean1930_* (the fit window, the well, each form's NSE, wells run, mean bias over RECORD_FIT_START to the cutoff and the run's extremes). The figures' values MOVE; no existing report key moves. Was "1.38.0"  # 2026-12-22 (Martin: "approve both, add the recession rows"): the well-set summary 48_06 gains each form's recession time -1/ln(1 - beta_3), computed per well from the comparison-window beta_3 that beta_3_B and beta_3_A summarise (03_master_data beta_3_drainage, beta_3_drainage_model_a) and summarised over the set - columns recession_{B,A}_months, _min, _max and n_recession_{B,A} (wells with 0 < beta_3 < 1; the rest excluded) appended after every existing column; keys wellset_recession_{B,A}_months[_min|_max]_<set> and wellset_n_recession_{B,A}_<set>, for Paper M Table 3. Additive: no existing value moves. Was "1.37.0"  # 2026-12-22 (Martin: "Think we should show the fitted against the average observed records"; asked which, "From 1930"): open_dune_mean_1930() draws 48_13_open_dune_mean_1930.png - at every open-dune well (utils/well_sets.py) the water budget, the TLM and the fixed- and fitted-floor models fitted on RECORD_FIT_START to the cutoff as water_budget_fig fits them and run free from the first month of the climate record, started as Script 39 starts each form (the floors at their own equilibrium, equilibrium_depth; the TLM and water budget at the well's mean observed level over the fit window), averaged across the wells month by month against the mean observed level; 48_13_open_dune_mean_1930.csv holds the means, the wells counted and each form's start. Figure and CSV only; no number moves. Was "1.36.1"  # 2026-12-21 (Martin: "should we also run a fitted and fixed floor model too?"; "2b sould be a seperate figure"): 48_12 is its own figure at D8 only, with rainfall and PET by Thornthwaite, Oudin and Penman-Monteith above the observed level and the free runs of the water budget, the TLM and the fixed- and fitted-floor models; the read of Script 50e's OUT_50_PET_ALT is guarded (50e runs later). Figure and CSV only; no number moves. Was "1.36.0"  # 2026-12-21 (Martin, Paper M v1_119: "we need a gant chart of well records"; "just show the water budget and wells from 2010 to 2026"): record_chart() draws 48_11_well_records.png, every reference well's monthly record from RECORD_FIT_START to the cutoff by well group, read, dry and not read, with the split marked (48_11_well_records.csv: first month read, months read, months read before the split); water_budget_fig() draws 48_12_water_budget.png (Martin: "fig 2b should have the tlm as well and only the open dune ... rain and PET ... the 3 ET models"): rainfall and PET by Thornthwaite, Oudin and Penman-Monteith above the observed level and the free runs of the water budget and the TLM at Figure 3's open-dune well, fitted on 2010 to the cutoff and run from the first reading (48_12_water_budget.csv). Figures and their CSVs only; no number moves. Was "1.35.0"  # 2026-12-21 (Martin, Paper M review note b0025: "the pre 2018 records are of uneven length as the wells were installed on different dates"): data_sources() also reports when each reference well was first read - refnet_n_wells_first_by_fit_start, _in_fit_start_year and _after_fit_start_year (first reading by RECORD_FIT_START, later in its year, after its year), refnet_latest_first_month and refnet_n_wells_latest_first_month - and the months read before MODEL_AB_SPLIT_DATE (refnet_presplit_months_total, _min, _median, _max). Additive. Was "1.34.0"  # 2026-12-21 (Martin, Paper M Section 3: "fit the pure water budget model as well"): the split test scores form W, the water budget - the TLM without its constant (fit_ssm intercept=False, fixed_beta_3=0), fitted on the same side by the same fitter and run freely from the test side's first reading; columns nse_{fwd,rev}_W appended after every existing column; the well-set summary appends nse_{fwd,rev}_W, n_neg_{fwd,rev}_W and the water budget's comparison-window beta_1_W, beta_2_W (Script 08 2.8.0); keys modelab_nse_{fwd,rev}_W_median_all, modelab_nse_{fwd,rev}_W_n_negative_all and wellset_*_W_*. Additive: no existing value moves. Was "1.33.0"  # 2026-12-21 (check_all value_ledger collision): the report key for the station's distance to the reference network's mean position is raf_valley_distance_refnet_km, no longer raf_valley_distance_km, which Script 00 emits for a different distance (to the site map's centre; Paper M binds that one). No value moves. Was "1.32.0"  # 2026-12-20 (Martin, Paper M Table 1: "approve the Table 1 cells, bind 16 km"): 48_09 prints "one station" for the RAF Valley rows, "Wales" for UKCP18 and the LiDAR DTM's flight years (config LIDAR_DTM_FLOWN_*); report keys raf_valley_distance_km (station to the reference network's mean position) and raf_valley_distance_n_wells. Additive. Was "1.31.0"  # 2026-12-20 (Martin, Paper M v1_109: "make Oudin a pipe line step and show me how Oudin calcs Et"): oudin_check() runs Paper M's split test and the UKCP18 summer fall under Oudin et al. (2005) PET beside Thornthwaite (48_10_pet_oudin.csv, _monthly.csv, .png; keys pet_oudin_*, pet_thorn_*). No existing key moves. Was "1.30.0"  # 2026-12-20 (Martin, Paper M v1_109: "use identified"): wellset_n_beta3_identified_A_<set>, the fixed floor's count of beta_3 p < 0.05 (Paper M §4.6 "3 of the 9", until now typed). Additive. Was "1.29.0"  # 2026-12-20 (Gemini review of v1_108; Martin: "please address"): the site map (48_08) labels the wells Paper M names (CEH13, CEH14, CEH20, NW6, NW9, NW11, NW13, WMC3, D8), no longer WMC1 and CEH34, and its legend gains the site boundary. Figure only; no number moves. Was "1.28.0"  # 2026-12-20 (Martin: "keep the 66, describe them on the 2010 record"): data_sources() also counts each reference well's months read from config.RECORD_FIT_START to config.REFERENCE_CUTOFF_DATE (the levels as load_inputs gives them, so the months the fits read); report keys refnet_record_first_month, refnet_record_last_month, refnet_record_months_total, refnet_record_months_min, refnet_record_months_median and refnet_record_months_max. Additive: no existing key or file moves. Was "1.27.0"  # 2026-12-20 (Martin: "approve the restructure"): data_sources() writes 48_09_data_sources.csv, Paper M's data-sources table (Table 1): each record's period and well count, from the report keys of the scripts that load it (01, 39, 44, 01b), the MIDAS Open hourly files' years and well_metadata's ground-level source at the reference wells; report keys midas_weather_first_year and midas_weather_last_year. Additive: no existing key or file moves. Was "1.26.0"  # 2026-12-18 (D-378; Martin: "treat the 5 as missed and cap the 24"): load_inputs() blanks only dry_inferred cells; a recorded one-month dry spell is read as Script 01 1.33.0 writes it (bridged and capped at the pipe bottom, or a missed visit), so this split test and Script 50b's read the same levels. Was "1.25.0"  # 2026-12-17 (Martin, Paper M v1_99 review, item 1.2: "use CEH20 for Figure 3"): split_free_run() picks its wells from this script's own split test - in the open dune and the main forest, the well whose forward fitted-floor NSE lies nearest its set's median (main forest: CEH20, the median of 9; open dune: WMC1) - not from Script 08's in-sample free-run pick (which chose CEH34, the main forest's in-sample median but 0.38 forward). 48_07 gains n_in_set, set_median_nse_fwd_B and the rule. The figure takes Figure 4's (50_56) styling: observed black, the fitted-floor model green #1f7a4d solid, the fixed floor grey dashed, the TLM orange dotted; true minus signs; "main forest" lower case. Figure and 48_07 only; no report key moves. Was "1.24.0"  # 2026-12-17 (Martin, Paper M v1_98: "approve, add the fields"): report keys pastas_a_max_days, pastas_beta3_min_implied and pastas_n_at_a_cap_/pastas_wells_at_a_cap_<basis> - Pastas's own cap on the response time and the beta_3 floor it implies. Additive: no existing key moves. Was "1.23.0"  # 2026-12-17 (audit A7(a); Martin 2026-12-17: "update the paper M keys"): the well-set summary 48_06 gains the min and max over each set's wells of every coefficient it gives as a median (Model B, Model A and the TLM, comparison window), with wellset_{coef}_{min,max}_{set} keys, so Paper M's Table 3 gives the main forest as a range (its Section 5.2: "reported as a range, never as a median"). Additive: no existing key moves. Was "1.22.0"  # 2026-12-16 (Martin, Paper M card paperM-v176-wording, "Approve all (B, C, D)"; D: "green is close to grey"): the well-group palette of the site map (48_08) and 48_01 gives the coastal forest blue #2c7fb8 (was light green #7fb07f) and the other forest purple #8e44ad (was grey-green #9aa58f); open dune and main forest unchanged. Figure only; no number moves. Was "1.21.0"  # 2026-12-15 (D-374; Martin: "fix Script 48's interpolated values"): load_inputs() blanks every dry-state cell of 01_wells_all (the interpolated values in dry_recorded cells were read as levels by the split fits and their scores, against D-281). The split stays on read months only. Was "1.20.0"  # 2026-12-10 (Martin, audit A9b: "do both - model-free panel and lower bounds"; Paper 1 Figure 14): the model-free e-folding time comes from utils/model_utils.model_free_efold (moved there, unchanged, so Script 18 draws Figure 14 panel (a) from the same function), and the Pastas recession e-fold is summarised by cluster on the full record - pastas_efold_full_median/min/max_C{1..5} over cluster-level wells, and pastas_efold_full_c4_min_minus_open_max (the Main Forest's fastest well less the open dune's slowest; positive = every Main Forest well is slower). Additive: no existing key moves. Was "1.19.0"  # 2026-12-10 (D-362; Martin: "build the map as v1_73"): site_map() draws 48_08_site_map.png, Paper M's site map - the reference wells by well group, the 2017 clearfell, the forest boundary, the 1989-96 wells ringed (39_01) and Ranwell's three headline sites (44_04 headline, placed by 43_01). Figure only; no number moves. Was "1.18.0"  # 2026-12-10 (D-362; Martin: "please fix figure 1's legend"): 48_01_pastas_vs_ssm.png colours the wells by Paper M's well groups (utils/well_sets.py: open dune, coastal forest, main forest, other forest), not by cluster, and names the form as D-342 does (fitted-floor model, not "SSM - Model B"); the panel titles, which ran into each other, are shortened and the median ratio given its own line. Figure only; no number moves. Was "1.17.0"  # 2026-12-10 (D-373; Martin: "Add the coefficients for the fixed floor and the TLM"): the well-set summary 48_06 gains the per-set medians of Model A's coefficients (03_master_data *_model_a) and the TLM's (Script 08 2.7.0, 08_perwell_nse TLM_*), all on the comparison window, with wellset_{beta_1,beta_2,beta_3}_A_*, wellset_{beta_1,beta_2}_T_* and wellset_alpha_T_mm_* keys, for Paper M Table 4. Additive. Was "1.16.0"  # 2026-12-09 (D-373; Martin 2026-12-09 in chat, "yes, add it to Script 48 and the paper", on his question "when we do the split ... shouldn't we also spin that from 1930 to test it?"): the split test is scored a second way beside the published one, which does not move. Each form fitted on one side (the same fit) is also run from the first month of the climate record at its own equilibrium - utils/hindcast_utils.hindcast_well and equilibrium_depth, exactly as Script 39 spins up the 1989-96 hindcast, the climate's one missing month dropped as Script 39 drops it - and scored on the same test months. Columns nse1930_{fwd,rev}_{A,B,M}; keys modelab_nse1930_{fwd,rev}_{A,B}_median_all, modelab_nse1930_{fwd,rev}_share_B_better_all and modelab_nse1930_max_median_shift_all (the largest change, either direction, either form, of the median against the published start-from-first-reading median). The TLM has no equilibrium and is not spun up. Additive. Was "1.15.0"  # 2026-12-09 (D-373; Martin 10:08Z on card question-2026-12-09-paperM-fig2, option 1: "Redraw Figure 2 as the split-sample forecast (fitted before 2018, run free from 2018), same two wells: it shows the drift the paper argues from"): 48_07_split_free_run.png and 48_07_split_free_run_wells.csv - at the wells 08_lcsc_06_free_run_wells.csv names, the TLM, Model A and Model B fitted before MODEL_AB_SPLIT_DATE exactly as the split test fits them and run free after it. _free_run_series() is the free run _free_run_nse() always made, returned; the NSE is computed from it unchanged. The figures' labels name the forms as D-342 does (fixed-floor, fitted-floor; Martin 2026-12-09: "Its the model A and b labels I thought we had dropped"). Additive: no number moves. Was "1.14.0"  # 2026-12-08 (D-373; Martin: Paper M compares "the Pastor's SSM model B ... the old model A, or the TLM, and how good their forecasting abilities are"): the split-sample test scores the TLM too - form T, Model B with beta_3 held at 0 (fit_ssm fixed_beta_3=0, as Script 08 defines the TLM), free-run with its alpha as drift; columns nse_{fwd,rev}_T; the well-set summary (48_wellset_summary) adds the A and T split medians and the T negative counts, with wellset_* keys. Additive: no A, B or M value moves. Was "1.13.0"  # 2026-12-03 (J-40, D-362; Martin: "Have paper M cluster free"): wellset_summary() - per-well medians (Model B coefficients, drainage share, mean-reversion times, split-sample NSE, beta_3 identified count) over all wells, land cover and the two named forest sets of utils/well_sets.py; 48_06_wellset_summary.csv and wellset_* report numbers, Paper M's Tables 1/4 and its main- and coastal-forest numbers. Additive: no existing key moves. Was "1.12.0"  # 2026-11-27 (D-349 (1), A3; D-348): every fit states its window. The full_record basis is
 #   D-347's record: Pastas is solved from tmin = RECORD_FIT_START and Model B refitted with start=RECORD_FIT_START, so
 #   the two codes see the same 2010-26 months, and fit_start says so. The A/B/M diagnostics, the lag-1 memory statistic
 #   and the split tests run on the record cut at RECORD_FIT_START: forward trains 2010-17, the reverse test scores
@@ -163,6 +169,7 @@ from utils.paths import (                                     # noqa: E402
     OUT_03_PER_WELL_WINDOW_SENS, INT_WELL_ELEVATIONS, OUT_01B_REPORT_NUMBERS,
     OUT_01_REPORT_NUMBERS, OUT_39_REPORT_NUMBERS, OUT_44_REPORT_NUMBERS, MIDAS_WEATHER_DIR, OUT_48_DATA_SOURCES,
     OUT_48_OUDIN, OUT_48_OUDIN_MONTHLY, OUT_48_OUDIN_FIG,
+    OUT_48_FLOOR_DEPTH, OUT_48_FLOOR_DEPTH_WELLS, OUT_48_FLOOR_DEPTH_FIG,
 )
 from utils.config import (                                    # noqa: E402
     DRAINAGE_DATUM, DAYS_PER_MONTH, PASTAS_RESPONSE, PASTAS_WARMUP_YEARS,
@@ -1236,11 +1243,192 @@ def open_dune_mean_1930(lev: pd.DataFrame, lev_cols: dict, cl: pd.DataFrame, mas
     return out
 
 
+# 1.29.0: the wells Paper M's text names; since 1.40.0 every well is labelled and these are the bold ones.
+SITE_MAP_NAMED_WELLS = ("ceh13", "ceh14", "ceh20", "nw6", "nw9", "nw11", "nw13", "wmc3", "d8")
+
+
+def _artist_boxes(o, renderer, ax) -> list:
+    """1.40.0: display-space boxes (x0, y0, x1, y1) of what a well label must keep off - one per marker of a scatter,
+    sized by its marker, or the extent of a text or legend."""
+    from matplotlib.collections import PathCollection
+    if isinstance(o, PathCollection):
+        off = ax.transData.transform(o.get_offsets())
+        sz = o.get_sizes()
+        out = []
+        for i, (x, y) in enumerate(off):
+            rad = (float(sz[i % len(sz)]) ** 0.5) / 2 * ax.figure.dpi / 72.0
+            out.append((x - rad, y - rad, x + rad, y + rad))
+        return out
+    b = o.get_window_extent(renderer)
+    return [(b.x0, b.y0, b.x1, b.y1)]
+
+
+def _overlap(a, b) -> float:
+    """Area two (x0, y0, x1, y1) boxes share."""
+    return max(0.0, min(a[2], b[2]) - max(a[0], b[0])) * max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+
+
+def _label_units(pts: pd.DataFrame, named: set, merge_m: float) -> list:
+    """1.40.0: the labels to draw - one per well, except that unnamed wells whose markers all but coincide (chained
+    within `merge_m` metres) share one label: "T41A–D" for a run of letter suffixes, otherwise the names joined. Each
+    unit is (text, bold, [row positions], tail). A well the text names is never merged, so it keeps its own bold label;
+    an unnamed well on the same spot as one (NW13 and WMC4 are 1 m apart) is written after it, in plain type ("tail")."""
+    import re
+    idx = list(pts.index)
+    e, n = pts["E"].astype(float).to_numpy(), pts["N"].astype(float).to_numpy()
+    parent = list(range(len(idx)))
+
+    def root(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    for i in range(len(idx)):
+        for j in range(i + 1, len(idx)):
+            if idx[i] in named or idx[j] in named:
+                continue
+            if np.hypot(e[i] - e[j], n[i] - n[j]) < merge_m:
+                parent[root(j)] = root(i)
+    groups = {}
+    for i in range(len(idx)):
+        groups.setdefault(root(i), []).append(i)
+    def nat(s_):
+        return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", s_)]
+    # a well on the same spot as a named well (within merge_m / 7, 5 m here) is written after the named well's label
+    attach = {}
+    for i in range(len(idx)):
+        if idx[i] in named:
+            continue
+        for j in range(len(idx)):
+            if idx[j] in named and np.hypot(e[i] - e[j], n[i] - n[j]) < merge_m / 7:
+                attach.setdefault(j, []).append(i)
+                break
+    done_ = {i for v in attach.values() for i in v}
+    units = []
+    for g in sorted(groups.values(), key=lambda g: idx[g[0]]):
+        g = [i for i in g if i not in done_]
+        if not g:
+            continue
+        extra = [i for j in g for i in attach.get(j, [])]
+        names = sorted((str(idx[i]).upper() for i in g), key=nat)
+        m_ = [re.fullmatch(r"(.*\d)([A-Z])", s) for s in names]
+        if len(names) > 2 and all(m_) and len({m.group(1) for m in m_}) == 1 and \
+                [ord(m.group(2)) for m in m_] == list(range(ord(m_[0].group(2)), ord(m_[0].group(2)) + len(names))):
+            text = f"{names[0]}\u2013{m_[-1].group(2)}"
+        else:
+            text = ", ".join(names)
+        tail = ", ".join(sorted((str(idx[i]).upper() for i in extra), key=nat))
+        units.append((text, any(idx[i] in named for i in g), g + extra, tail))
+    return units
+
+
+def _well_labels(ax, ref: pd.DataFrame, named=(), objects=(), merge_m: float = 35.0) -> None:
+    """1.40.0 (Martin 2026-12-23: "I think all the wells need a name label"): label every well of `ref` (index = well
+    name, columns E and N) with its name, in small type; the wells in `named` bold and larger. Unnamed wells whose
+    markers all but coincide share a label (_label_units; at this map's scale `merge_m`, 35 m, is under a marker's
+    width): the T41 transect reads "T41A–D".
+
+    Placement is a fixed greedy search, not a force solver, so the figure is the same on every run (W145) and nothing
+    depends on the clock. Each label tries 8 directions around its well at three distances; a candidate is scored by
+    how much of it covers a marker (every well, and every artist in `objects`: the 1989-96 rings, Ranwell's sites and
+    their labels, the legend), another label already placed, or the edge of the map, with a small cost for distance,
+    for leaving the preferred right-hand side, for a label beside its well that another well sits nearer (it would
+    read as that well's), and for a leader that would run across another well. The named wells are placed first, then the most crowded. A label set at the
+    second or third distance gets a thin leader line to its well."""
+    named = {str(w).lower() for w in named}
+    pts = ref.dropna(subset=["E", "N"]).sort_index()
+    fig = ax.figure
+    fig.tight_layout()                                  # lay out first: the search is in display space
+    fig.canvas.draw()
+    r_ = fig.canvas.get_renderer()
+    k = fig.dpi / 72.0                                  # display units per point
+    xy = ax.transData.transform(pts[["E", "N"]].astype(float).to_numpy())
+    well_r = (26 ** 0.5) / 2 * k                        # the well marker's radius (scatter s=26)
+    obst = [(x - well_r, y - well_r, x + well_r, y + well_r) for x, y in xy]
+    obst += [b for o in objects for b in _artist_boxes(o, r_, ax)]
+    ab = ax.get_window_extent(r_)
+    frame = (ab.x0 + 2 * k, ab.y0 + 2 * k, ab.x1 - 2 * k, ab.y1 - 2 * k)
+    units = []
+    for text, bold, g, tail in _label_units(pts, named, merge_m):
+        c = xy[g].mean(axis=0)
+        own = max(float(np.hypot(*(xy[i] - c))) for i in g) + well_r
+        for o in obst:                                  # a ring drawn round the well is part of its marker
+            if o[0] <= c[0] <= o[2] and o[1] <= c[1] <= o[3]:
+                own = max(own, (o[2] - o[0]) / 2)
+        t = ax.text(0, 0, text, fontsize=6.5 if bold else 5.5, fontweight="bold" if bold else "normal")
+        ext = t.get_window_extent(r_)                   # the label's extent, measured in its own font
+        t.remove()
+        tw_tail = 0.0
+        if tail:
+            t = ax.text(0, 0, f" / {tail}", fontsize=5.5)
+            tw_tail = t.get_window_extent(r_).width
+            t.remove()
+        units.append(dict(text=text, bold=bold, g=set(g), c=c, own=own, tw=ext.width + tw_tail, th=ext.height,
+                          tail=tail, tw_head=ext.width))
+    cent = np.array([u["c"] for u in units])
+    d2 = ((cent[:, None, :] - cent[None, :, :]) ** 2).sum(-1)
+    crowd = (d2 < (25 * k) ** 2).sum(1)                 # neighbours within 25 pt
+    order = sorted(range(len(units)), key=lambda i: (not units[i]["bold"], -crowd[i], units[i]["text"]))
+    dirs = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
+    dir_cost = [0.0, 0.3, 0.6, 1.0, 0.8, 1.0, 0.6, 0.3]            # prefer the right, then above/below
+    placed = []
+    for ui in order:
+        u = units[ui]
+        (x, y), own, tw, th = u["c"], u["own"], u["tw"], u["th"]
+        others = [xy[j] for j in range(len(xy)) if j not in u["g"]]
+        best = None
+        for lvl, gap in enumerate((1.0, 7.0, 13.0)):
+            for (dx, dy), dc in zip(dirs, dir_cost):
+                rad = own + gap * k
+                cx = x + dx * (rad + tw / 2) / (1.0 if dy == 0 else 1.25)
+                cy = y + dy * (rad + th / 2)
+                box = (cx - tw / 2, cy - th / 2, cx + tw / 2, cy + th / 2)
+                cost = sum(_overlap(box, o) for o in obst) * 3.0
+                pad = (box[0] - k, box[1] - k, box[2] + k, box[3] + k)          # 1 pt clear of other labels
+                cost += sum(_overlap(pad, p) for p in placed) * 6.0
+                cost += (tw * th - _overlap(box, frame)) * 10.0
+                cost += (dc + 2.5 * lvl) * k * k
+                if lvl > 0:                             # a leader must not run across another well
+                    ex_, ey_ = min(max(x, box[0]), box[2]), min(max(y, box[1]), box[3])
+                    for f_ in np.linspace(0.0, 1.0, 9)[1:-1]:
+                        px_, py_ = x + (ex_ - x) * f_, y + (ey_ - y) * f_
+                        if any(np.hypot(px_ - ox, py_ - oy) < well_r + 0.5 * k for ox, oy in others):
+                            cost += 4.0 * k * k
+                            break
+                if lvl == 0:                            # unled, no other well may sit as close to the label
+                    def _gap(px, py):
+                        return np.hypot(px - min(max(px, box[0]), box[2]), py - min(max(py, box[1]), box[3]))
+                    g0 = _gap(x, y) - own
+                    if any(_gap(ox, oy) - well_r < g0 for ox, oy in others):
+                        cost += 3.0 * k * k
+                if best is None or cost < best[0]:
+                    best = (cost, box, lvl, cx, cy)
+        _, box, lvl, cx, cy = best
+        placed.append(box)
+        hx = box[0] + u["tw_head"] / 2                  # the head (the well's own name) and any tail after it
+        tx, ty = ax.transData.inverted().transform((hx, cy))
+        ax.text(tx, ty, u["text"], fontsize=6.5 if u["bold"] else 5.5, fontweight="bold" if u["bold"] else "normal",
+                ha="center", va="center", zorder=8, color="k" if u["bold"] else "0.15")
+        if u["tail"]:
+            tx2, _ = ax.transData.inverted().transform((box[0] + u["tw_head"], cy))
+            ax.text(tx2, ty, f" / {u['tail']}", fontsize=5.5, ha="left", va="center", zorder=8, color="0.15")
+        if lvl > 0:                                     # a leader from the well's edge to the label's nearest edge
+            ex = min(max(x, box[0]), box[2])
+            ey = min(max(y, box[1]), box[3])
+            v = np.array([ex - x, ey - y])
+            n_ = np.hypot(*v)
+            if n_ > own + 2 * k:
+                s0 = np.array([x, y]) + v / n_ * own
+                (x0_, y0_), (x1_, y1_) = ax.transData.inverted().transform([s0, (ex, ey)])
+                ax.plot([x0_, x1_], [y0_, y1_], color="0.3", lw=0.4, zorder=7)
+
+
 def site_map(no_fig: bool = False) -> None:
     """1.19.0 (D-362; Martin 2026-12-10: "build the map as v1_73"): Paper M's site map. Every reference well, coloured by
     the well groups of utils/well_sets.py (as 48_01 colours them); the 2017 clearfell (paths.DATA_CLEARFELL); the forest
     boundary (Features.kml); the wells of the 1989-96 record (Script 39's per-well table) ringed; Ranwell's three
-    headline sites (Script 44's headline pairings, placed by Script 43). Wells named in the text are labelled."""
+    headline sites (Script 44's headline pairings, placed by Script 43). Every reference well is labelled (1.40.0); the
+    wells named in the text (SITE_MAP_NAMED_WELLS) in bold."""
     if no_fig:
         return
     import json
@@ -1278,32 +1466,31 @@ def site_map(no_fig: bool = False) -> None:
     with open(DATA_CLEARFELL, encoding="utf-8") as f:
         cf = shape(json.load(f)["features"][0]["geometry"])
     ax.fill(*cf.exterior.xy, facecolor="#c0392b", alpha=0.25, edgecolor="#c0392b", lw=1.2, zorder=3)
+    _marks = []                  # 1.40.0: every marker drawn, for the labels to avoid
     for lab, idx, col in groups:
         g = ref.loc[sorted(w for w in idx if w in ref.index)]
-        ax.scatter(g["E"], g["N"], s=26, color=col, edgecolors="k", linewidths=0.5, zorder=5,
-                   label=f"{lab} ({len(g)})")
+        _marks.append(ax.scatter(g["E"], g["N"], s=26, color=col, edgecolors="k", linewidths=0.5, zorder=5,
+                                 label=f"{lab} ({len(g)})"))
     ccw = pd.read_csv(OUT_39_PER_WELL)["well"].astype(str).str.lower()
     cc = ref.loc[[w for w in ccw if w in ref.index]]
     obs = pd.read_csv(OUT_39_SERIES, usecols=["month", "observed_m_bg"]).dropna()
     y0_, y1_ = str(obs["month"].min())[:4], str(obs["month"].max())[:4]
     CCW_SPAN_LABEL = f"{y0_}–{y1_[2:]}"
-    ax.scatter(cc["E"], cc["N"], s=120, facecolors="none", edgecolors="k", linewidths=1.2, zorder=4)
+    _marks.append(ax.scatter(cc["E"], cc["N"], s=120, facecolors="none", edgecolors="k", linewidths=1.2, zorder=4))
     met = pd.read_csv(OUT_44_METRICS)
     head = sorted(met.loc[met["headline"].astype(bool), "site_no"].astype(int).unique())
     sites = pd.read_csv(OUT_43_SITES).set_index("site_no")
+    _rlabels = []
     for k in head:
         e, n = float(sites.loc[k, "easting"]), float(sites.loc[k, "northing"])
-        ax.scatter([e], [n], marker="^", s=90, color="white", edgecolors="k", linewidths=1.2, zorder=6)
+        _marks.append(ax.scatter([e], [n], marker="^", s=90, color="white", edgecolors="k", linewidths=1.2, zorder=6))
         off, ha = ((-8, 2), "right") if k == head[-1] else ((7, -10), "left")   # placed clear of the wells beside them
-        ax.annotate(f"R{k}", (e, n), xytext=off, textcoords="offset points", ha=ha, fontsize=7.5,
-                    fontweight="bold", zorder=7)
-    # 1.29.0 (Gemini review of v1_108, Martin "please address"): label the wells the text names, not WMC1/CEH34
-    for w, off, ha in (("ceh14", (7, 4), "left"), ("ceh13", (-8, 4), "right"), ("ceh20", (-8, 5), "right"),
-                       ("nw9", (-8, -12), "right"), ("wmc3", (6, -13), "left"), ("nw6", (7, -10), "left"),
-                       ("nw11", (0, 10), "center"), ("nw13", (8, -6), "left"), ("d8", (7, 4), "left")):
-        if w in ref.index:
-            ax.annotate(w.upper(), (ref.loc[w, "E"], ref.loc[w, "N"]), xytext=off, textcoords="offset points",
-                        ha=ha, fontsize=7.5, fontweight="bold", zorder=7)
+        _rlabels.append(ax.annotate(f"R{k}", (e, n), xytext=off, textcoords="offset points", ha=ha, fontsize=7.5,
+                                    fontweight="bold", zorder=7))
+    # 1.40.0 (Martin 2026-12-23, Paper M Figure 2: "I think all the wells need a name label"): every reference well
+    # is labelled, in small type, by _well_labels' fixed greedy search (the same placement every run - W145), clear of
+    # every marker, ring, Ranwell site and the legend, with a leader line where a label sits away from its well. The
+    # wells the text names (1.29.0) keep a bold label, a point larger, so they still stand out. Placed after the legend.
     add_en_axes(ax, labelsize=7, label_fontsize=8)
     x0, x1 = ax.get_xlim(); y0, y1 = ax.get_ylim()
     sb_x, sb_y = x1 - 1150, y0 + 180                     # 1 km scale bar, bottom right
@@ -1318,7 +1505,8 @@ def site_map(no_fig: bool = False) -> None:
           plt.Rectangle((0, 0), 1, 1, facecolor="#c0392b", alpha=0.25, edgecolor="#c0392b")]
     l += [f"read in {CCW_SPAN_LABEL} ({len(cc)})", "Ranwell's headline sites, 1951–53",
           "forest boundary", "site boundary", "clear-felled December 2017"]
-    ax.legend(h, l, loc="upper left", fontsize=7, title="wells (number)", title_fontsize=7, framealpha=0.9)
+    leg = ax.legend(h, l, loc="upper left", fontsize=7, title="wells (number)", title_fontsize=7, framealpha=0.9)
+    _well_labels(ax, ref, named=SITE_MAP_NAMED_WELLS, objects=_marks + _rlabels + [leg])   # 1.40.0
     fig.tight_layout()
     fig.savefig(OUT_48_SITE_MAP, dpi=200)
     plt.close(fig)
@@ -1692,6 +1880,236 @@ def oudin_check(lev, lev_cols, cl, master, mhw_datum, no_fig=False):
         render_figure(fig, OUT_48_OUDIN_FIG)
         plt.close(fig)
     return tab, keys
+
+
+FLOOR_FIG_BASIS = "comparison_window"   # 1.41.0 (Martin): the comparison window (was the full record, 1.40.0); both bases are computed, written and keyed
+FLOOR_BASES = (("full_record", RECORD_FIT_START, "full"), ("comparison_window", COMPARISON_WINDOW_START, "cw"))
+
+
+def floor_depth_sweep(lev: pd.DataFrame, lev_cols: dict, cl: pd.DataFrame, master: pd.DataFrame,
+                      ab: pd.DataFrame, rr, no_fig: bool = False) -> pd.DataFrame:
+    """1.40.0 (Martin 2026-12-23, Paper M Section 3.2, on the 3.7 m floor: "should we have a figure here.. where is
+    it!"): the fixed-floor model refitted at every floor depth of Script 03's sweep (config DATUM_SWEEP_MIN_M to
+    DATUM_SWEEP_MAX_M by DATUM_SWEEP_STEP_M, m below ground) at every reference well, on the full record and on the
+    comparison window, by the fitter and record model_ab_diagnostics uses (fit_ssm, no intercept, the levels as
+    load_inputs gives them). At each depth, per well: the in-sample NSE of the free run over the record fitted (the
+    measure of Paper M Table 2, run as _free_run_nse runs it), the least-squares R² of the monthly changes (the
+    statistic Script 03's 03_09 sweep records), beta_3, and the drainage the model computes, beta_3 times the mean
+    height of last month's level above the floor (as 48_04's drainage_m_month_A). Beside them, the fitted-floor
+    model's zero-drainage depth per well (48_04 base_depth_B_m on the full record; 03_master_data implied_datum_m on
+    the comparison window) and the range the water table moves through (each well's highest and lowest level read).
+
+    Writes 48_14_floor_depth_wells.csv (well x basis x depth) and 48_14_floor_depth.csv (median and quartiles over
+    wells by basis and depth, the figure's series), draws 48_14_floor_depth.png on FLOOR_FIG_BASIS, and adds the
+    floordepth_* keys to `rr`. 1.41.0: beside the sweep, at each well and basis, the TLM (drainage -alpha, constant)
+    and the fitted-floor model (drainage beta_3 x mean height above its fitted floor) are refitted by the same fitter
+    on the same record, and panel (b) shows their medians. Additive: no existing value moves. Identity check: on the full record at
+    DRAINAGE_DATUM the sweep's beta_3 is 48_04's beta_3_A, well by well."""
+    from utils.config import DATUM_SWEEP_MIN_M, DATUM_SWEEP_MAX_M, DATUM_SWEEP_STEP_M
+    grid = np.round(np.arange(DATUM_SWEEP_MIN_M, DATUM_SWEEP_MAX_M + DATUM_SWEEP_STEP_M / 2, DATUM_SWEEP_STEP_M), 1)
+    d_fix = round(float(DRAINAGE_DATUM), 1)
+    if d_fix not in set(grid):
+        warn(f"floor-depth sweep: DRAINAGE_DATUM ({DRAINAGE_DATUM} m) is not on the sweep grid")
+    base_full = ab.set_index("well")["base_depth_B_m"]
+    base_cw = master.set_index("_n")["implied_datum_m"]
+    rows, wells_meta = [], []
+    jobs = [(r["_n"], lev_cols.get(r["_n"])) for _, r in master.iterrows()]
+    jobs = [(w, c) for w, c in jobs if c is not None]
+    for w, col in track(jobs, lambda j: j[0], total=len(jobs)):
+        h_all = lev[col].dropna()
+        for basis, start, _tag in FLOOR_BASES:
+            h = h_all[h_all.index >= pd.Timestamp(start)]
+            # 1.41.0: the two comparison forms, refitted on the same well, record and fitter as the sweep - the TLM
+            # (intercept, beta_3 held at 0, as Script 08 defines it: drainage is -alpha, a constant) and the
+            # fitted-floor model (intercept; drainage beta_3 x mean height above its own floor, i.e.
+            # beta_3 x mean(h_disp_prev) - alpha, as 48_04's drainage_m_month_B)
+            fT = fit_ssm(h_series=h, climate=cl, intercept=True, fixed_beta_3=0.0, start=start)
+            fB = fit_ssm(h_series=h, climate=cl, intercept=True, with_corr=True, start=start)
+            b3B = fB["beta_3_drainage"] if fB is not None else np.nan
+            wells_meta.append({"well": w, "basis": basis, "wt_top_m": float(-h.max()) if len(h) else np.nan,
+                               "wt_bottom_m": float(-h.min()) if len(h) else np.nan,
+                               "base_depth_B_m": float((base_full if basis == "full_record" else base_cw).get(w, np.nan)),
+                               "tlm_drainage_mm_month": (-1000.0 * fT["alpha"]) if fT is not None else np.nan,
+                               "fitted_floor_drainage_mm_month": (1000.0 * (b3B * fB["mean_h_disp_prev"] - fB["alpha"])
+                                                                  if fB is not None else np.nan),
+                               "fitted_floor_depth_refit_m": (DRAINAGE_DATUM - fB["alpha"] / b3B
+                                                              if fB is not None and b3B > 0 else np.nan)})
+            for d in grid:
+                f = fit_ssm(h_series=h, climate=cl, drainage_datum=float(d), with_corr=True, start=start)
+                if f is None:
+                    rows.append({"well": w, "basis": basis, "depth_m": float(d)})
+                    continue
+                nse, n_ = _free_run_nse(h, cl, f, False, float(d))
+                rows.append({"well": w, "basis": basis, "depth_m": float(d), "nse": nse, "n_scored": n_,
+                             "R2": f["R2"], "beta_3": f["beta_3_drainage"],
+                             "drainage_mm_month": 1000.0 * f["beta_3_drainage"] * f["mean_h_disp_prev"],
+                             "n_fit": f["n"]})
+    per = pd.DataFrame(rows)
+    meta = pd.DataFrame(wells_meta)
+    per = per.merge(meta, on=["well", "basis"], how="left")
+    per.to_csv(OUT_48_FLOOR_DEPTH_WELLS, index=False, float_format="%.6g")
+    saved(f"{OUT_48_FLOOR_DEPTH_WELLS.name} ({per['well'].nunique()} wells x {len(grid)} depths x {len(FLOOR_BASES)})")
+    # identity: the full-record sweep at the fixed floor is 48_04's Model A fit, well by well
+    chk = per[(per["basis"] == "full_record") & (per["depth_m"] == d_fix)].set_index("well")["beta_3"]
+    ref_b3 = ab.set_index("well")["beta_3_A"].reindex(chk.index)
+    ident = float((chk - ref_b3).abs().max())
+    (info if ident < 1e-12 else warn)(f"floor-depth sweep at {d_fix:g} m against 48_04 beta_3_A: max |diff| {ident:.2e}")
+    summ = []
+    for (basis, d), g in per.groupby(["basis", "depth_m"], sort=True):
+        row = {"basis": basis, "depth_m": d, "n_wells": int(g["nse"].notna().sum())}
+        for c in ("nse", "R2", "beta_3", "drainage_mm_month"):
+            v = g[c].dropna()
+            row.update({f"{c}_median": v.median(), f"{c}_q25": v.quantile(0.25), f"{c}_q75": v.quantile(0.75)})
+        summ.append(row)
+    summ = pd.DataFrame(summ)
+    summ.to_csv(OUT_48_FLOOR_DEPTH, index=False, float_format="%.6g")
+    saved(f"{OUT_48_FLOOR_DEPTH.name} ({len(summ)} rows)")
+    # the keys a caption or Section 3.2 can bind
+    rr.add("floordepth_identity_max_abs_diff_beta_3", ident, unit="",
+           note=f"48_14: largest |beta_3| difference, full-record sweep at DRAINAGE_DATUM against 48_04 beta_3_A (0 = the same fit)")
+    rr.add("floordepth_fig_basis_full_record", 1.0 if FLOOR_FIG_BASIS == "full_record" else 0.0, unit="flag",
+           note="48_14_floor_depth.png is drawn on the full record (1) or the comparison window (0)")
+    rr.add("floordepth_fig_basis_comparison_window", 1.0 if FLOOR_FIG_BASIS == "comparison_window" else 0.0,
+           unit="flag", note="1.41.0: 48_14_floor_depth.png is drawn on the comparison window (1) or the full record (0)")
+    for basis, start, tag in FLOOR_BASES:
+        s = summ[summ["basis"] == basis].set_index("depth_m")
+        m = meta[meta["basis"] == basis]
+        p = per[per["basis"] == basis]
+        win = f"{basis.replace('_', ' ')}, {str(start)[:7]} to {REFERENCE_CUTOFF_DATE[:7]}"
+        best = float(s["nse_median"].idxmax())
+        best_r2 = float(s["R2_median"].idxmax())
+        dmax, dmin = float(grid[-1]), float(grid[0])
+        drain_ref = float(s.loc[dmax, "drainage_mm_month_median"])
+        within = s.index[s["drainage_mm_month_median"] >= 0.95 * drain_ref]
+        pw = p.pivot(index="well", columns="depth_m", values="drainage_mm_month")
+        ratio = (100.0 * pw[d_fix] / pw[dmax]).median()
+        n_w = int(s["n_wells"].max())
+        for key, val, unit, note in (
+                ("n_wells", n_w, "wells", "reference wells refitted at every floor depth"),
+                ("nse_median_at_datum", s.loc[d_fix, "nse_median"], "",
+                 f"median in-sample NSE of the fixed-floor model's free run with the floor at {d_fix:g} m"),
+                ("nse_q25_at_datum", s.loc[d_fix, "nse_q25"], "", f"lower quartile of the same, floor at {d_fix:g} m"),
+                ("nse_q75_at_datum", s.loc[d_fix, "nse_q75"], "", f"upper quartile of the same, floor at {d_fix:g} m"),
+                ("nse_best_depth_m", best, "m", "floor depth at which the median in-sample NSE is highest, m below ground"),
+                ("nse_median_at_best", s.loc[best, "nse_median"], "", "the highest median in-sample NSE over the sweep"),
+                ("nse_median_at_min_depth", s.loc[dmin, "nse_median"], "", f"median in-sample NSE, floor at {dmin:g} m"),
+                ("nse_median_at_max_depth", s.loc[dmax, "nse_median"], "", f"median in-sample NSE, floor at {dmax:g} m"),
+                ("r2_median_at_datum", s.loc[d_fix, "R2_median"], "",
+                 f"median least-squares R2 of the monthly changes, floor at {d_fix:g} m"),
+                ("r2_best_depth_m", best_r2, "m", "floor depth at which the median R2 of the monthly changes is highest"),
+                ("r2_median_at_best", s.loc[best_r2, "R2_median"], "", "the highest median R2 over the sweep"),
+                ("base_depth_B_m_median", m["base_depth_B_m"].median(), "m",
+                 "median over wells of the fitted-floor model's zero-drainage depth, m below ground "
+                 + ("(48_04 base_depth_B_m)" if basis == "full_record" else "(03_master_data implied_datum_m)")),
+                ("beta_3_median_at_datum", s.loc[d_fix, "beta_3_median"], "per month", f"median beta_3, floor at {d_fix:g} m"),
+                ("beta_3_median_at_max_depth", s.loc[dmax, "beta_3_median"], "per month", f"median beta_3, floor at {dmax:g} m"),
+                ("drainage_mm_median_at_datum", s.loc[d_fix, "drainage_mm_month_median"], "mm/month",
+                 f"median drainage the fixed-floor model computes (beta_3 x mean height above the floor), floor at {d_fix:g} m"),
+                ("drainage_mm_median_at_max_depth", drain_ref, "mm/month", f"the same, floor at {dmax:g} m"),
+                ("drainage_pct_of_max_depth_at_datum", ratio, "%",
+                 f"median over wells of the drainage with the floor at {d_fix:g} m as a share of it at {dmax:g} m"),
+                ("drainage_within5pct_from_m", float(within.min()) if len(within) else np.nan, "m",
+                 f"shallowest floor depth from which the median drainage is within 5 % of its value at {dmax:g} m"),
+                ("wt_top_m_median", m["wt_top_m"].median(), "m",
+                 "median over wells of the highest level read, m below ground (negative = above ground)"),
+                ("wt_bottom_m_median", m["wt_bottom_m"].median(), "m", "median over wells of the lowest level read, m below ground"),
+                ("wt_bottom_m_max", m["wt_bottom_m"].max(), "m", "the deepest level read at any well, m below ground"),
+                # 1.41.0: the comparison forms' drainage, the same units as the sweep's (a fall in level a month)
+                ("tlm_drainage_mm_median", m["tlm_drainage_mm_month"].median(), "mm/month",
+                 "median over wells of the traditional linear model's constant drainage, -alpha (fit_ssm intercept, "
+                 "beta_3 held at 0, refitted on the same record)"),
+                ("tlm_drainage_mm_q25", m["tlm_drainage_mm_month"].quantile(0.25), "mm/month", "lower quartile of the same"),
+                ("tlm_drainage_mm_q75", m["tlm_drainage_mm_month"].quantile(0.75), "mm/month", "upper quartile of the same"),
+                ("tlm_n_wells", m["tlm_drainage_mm_month"].notna().sum(), "wells", "wells with a TLM fit"),
+                ("fitted_floor_drainage_mm_median", m["fitted_floor_drainage_mm_month"].median(), "mm/month",
+                 "median over wells of the drainage the fitted-floor model computes, beta_3 x mean height above its "
+                 "fitted floor (fit_ssm intercept, refitted on the same record; as 48_04 drainage_m_month_B)"),
+                ("fitted_floor_drainage_mm_q25", m["fitted_floor_drainage_mm_month"].quantile(0.25), "mm/month",
+                 "lower quartile of the same"),
+                ("fitted_floor_drainage_mm_q75", m["fitted_floor_drainage_mm_month"].quantile(0.75), "mm/month",
+                 "upper quartile of the same"),
+                ("fitted_floor_n_wells", m["fitted_floor_drainage_mm_month"].notna().sum(), "wells",
+                 "wells with a fitted-floor fit"),
+                ("fitted_floor_depth_refit_m_median", m["fitted_floor_depth_refit_m"].median(), "m",
+                 "median over wells of the zero-drainage depth of the same refit (beside base_depth_B_m_median, "
+                 "which reads " + ("48_04" if basis == "full_record" else "03_master_data") + ")")):
+            rr.add(f"floordepth_{key}_{tag}", float(val), unit=unit, note=f"48_14: {note}; {win}; n = {n_w} wells")
+    _s = summ[(summ["basis"] == FLOOR_FIG_BASIS) & (summ["depth_m"] == d_fix)]
+    info(f"floor-depth sweep ({FLOOR_FIG_BASIS}): median NSE {float(_s['nse_median'].iloc[0]):.3f} at {d_fix:g} m")
+    if no_fig:
+        return summ
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from utils.render_utils import render_figure
+    plt.rcParams.update(MPL_DEFAULTS)
+    s = summ[summ["basis"] == FLOOR_FIG_BASIS].sort_values("depth_m")
+    m = meta[meta["basis"] == FLOOR_FIG_BASIS]
+    fig_start = dict((b, st) for b, st, _t in FLOOR_BASES)[FLOOR_FIG_BASIS]
+    wt0, wt1 = max(0.0, float(m["wt_top_m"].median())), float(m["wt_bottom_m"].median())
+    wt2 = float(m["wt_bottom_m"].max())                 # the deepest level read at any well, on the figure's basis
+    d_b = float(m["base_depth_B_m"].median())           # the fitted floor's median zero-drainage depth (the key's value)
+    tlm_d = float(m["tlm_drainage_mm_month"].median())
+    ff_d = float(m["fitted_floor_drainage_mm_month"].median())
+    best = float(s.loc[s["nse_median"].idxmax(), "depth_m"])
+    # 1.41.0 (Martin): the range of levels read is shaded clearly, darker over the median well's range and lighter
+    # (still plainly visible) down to the deepest level read at any well, whose depth is drawn and labelled
+    WT_COL, WT_EDGE = "#9ecae1", "#3182bd"
+    FIX_COL, FF_COL, TLM_COL = "#8a8a8a", "#1f7a4d", "#D55E00"   # SPLIT_FIG_FORMS' colours (Figure 4, 50_56)
+    fig, (ax0, ax1) = plt.subplots(2, 1, figsize=(6.5, 6.4), dpi=300, sharex=True)
+    for ax in (ax0, ax1):
+        ax.axvspan(wt0, wt1, color=WT_COL, alpha=0.85, lw=0, zorder=0)
+        ax.axvspan(wt1, wt2, color=WT_COL, alpha=0.45, lw=0, zorder=0)
+        ax.axvline(wt2, color=WT_EDGE, ls=":", lw=1.0, zorder=1)
+        ax.axvline(d_fix, color=FIX_COL, ls="--", lw=1.2, zorder=2)
+        ax.axvline(d_b, color=FF_COL, ls="-", lw=1.0, alpha=0.8, zorder=2)
+        ax.grid(True, ls="--", alpha=0.4, lw=0.5)
+        ax.tick_params(labelsize=7.5)
+    x = s["depth_m"].to_numpy()
+    ax0.fill_between(x, s["nse_q25"], s["nse_q75"], color="0.82", lw=0, zorder=1)
+    ax0.plot(x, s["nse_median"], color="k", lw=1.4, zorder=3)
+    ax0.plot([best], [float(s.loc[s["depth_m"] == best, "nse_median"].iloc[0])], marker="o", ms=4.5, color="k", zorder=4)
+    ax0.set_ylabel("in-sample NSE", fontsize=8.5)
+    ax0.set_title("(a) Fit of the fixed-floor model at each trial floor depth", fontsize=9, loc="left")
+    # the labels on the marked depths, in panel (a)'s top margin band
+    y0, y1 = ax0.get_ylim()
+    ax0.set_ylim(y0, y1 + 0.16 * (y1 - y0))
+    ytxt = y1 + 0.08 * (y1 - y0)
+    tkw = dict(fontsize=6.8, va="center", zorder=5)
+    ax0.text(wt2 + 0.06, ytxt, f"deepest level\nread, {wt2:.2f} m", ha="left", color=WT_EDGE, **tkw)
+    ax0.text(d_fix + 0.08, ytxt, f"fixed floor, {d_fix:g} m", ha="left", color="0.35", **tkw)
+    ax0.text(d_b - 0.06, ytxt, f"fitted floor,\n{d_b:.1f} m", ha="right", color=FF_COL, **tkw)
+    ax1.fill_between(x, s["drainage_mm_month_q25"], s["drainage_mm_month_q75"], color="0.82", lw=0, zorder=1)
+    ax1.plot(x, s["drainage_mm_month_median"], color="k", lw=1.4, zorder=3)
+    ax1.axhline(tlm_d, color=TLM_COL, ls=(0, (1.2, 1.4)), lw=1.6, zorder=3)
+    ax1.plot([d_b], [ff_d], marker="o", ms=6.5, mfc=FF_COL, mec="white", mew=0.8, ls="", zorder=5)
+    ax1.set_ylabel("drainage\n(mm fall in level a month)", fontsize=8.5)
+    ax1.set_title("(b) Drainage of the fixed-floor model at each trial floor depth", fontsize=9, loc="left")
+    ax1.set_xlabel("trial floor depth of the fixed-floor model (m below ground)", fontsize=8.5)
+    ax1.set_xlim(0.0, float(grid[-1]))
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    hs = [Line2D([0], [0], color="k", lw=1.4), Patch(color="0.82"),
+          Line2D([0], [0], marker="o", ls="", color="k", ms=4.5),
+          Line2D([0], [0], color=TLM_COL, ls=(0, (1.2, 1.4)), lw=1.6),
+          Line2D([0], [0], marker="o", ls="", ms=6.5, mfc=FF_COL, mec="white", mew=0.8),
+          Line2D([0], [0], color=FIX_COL, ls="--", lw=1.2), Line2D([0], [0], color=FF_COL, lw=1.0),
+          Patch(color=WT_COL, alpha=0.85), Patch(color=WT_COL, alpha=0.45)]
+    ls_ = ["fixed-floor model (median over wells)", "fixed-floor model (interquartile range)",
+           f"fixed-floor model, best median fit ({best:.1f} m)",
+           "traditional linear model (constant drainage)", "fitted-floor model",
+           f"the fixed-floor model's floor ({d_fix:g} m)",
+           f"the fitted-floor model's floor, median ({d_b:.1f} m)",
+           f"levels read at the median well (to {wt1:.2f} m)",
+           f"levels read at any well (to {wt2:.2f} m)"]
+    win = f"{str(fig_start)[:7]} to {REFERENCE_CUTOFF_DATE[:7]}"
+    fig.legend(hs, ls_, loc="lower center", ncol=2, fontsize=7, frameon=False, bbox_to_anchor=(0.5, 0.0),
+               title=f"Median over {int(s['n_wells'].max())} reference wells, {FLOOR_FIG_BASIS.replace('_', ' ')} "
+                     f"({win})", title_fontsize=7.5)
+    fig.tight_layout(rect=(0, 0.155, 1, 1))
+    render_figure(fig, OUT_48_FLOOR_DEPTH_FIG)
+    plt.close(fig)
+    return summ
 
 
 def main(no_fig: bool = False) -> int:
@@ -2127,8 +2545,9 @@ def main(no_fig: bool = False) -> int:
         rr.add(f"mean1930_min_{tag}_m", float(odm[f"{tag}_mean_m"].min()), unit="m",
                note=f"48_13: lowest monthly mean of the {tag} run over every well it ran at, from the first month; "
                     f"m relative to ground")
+    floor_depth_sweep(lev, lev_cols, cl, master, ab, rr, no_fig=no_fig)   # 1.40.0: Paper M Section 3.2's floor figure
     rr.save(OUT_48_REPORT_NUMBERS)
-    saved(f"{OUT_48_REPORT_NUMBERS.name} (with the 48_12/48_13 keys, 1.39.0)")
+    saved(f"{OUT_48_REPORT_NUMBERS.name} (with the 48_12/48_13 keys, 1.39.0, and the floordepth_* keys, 1.40.0)")
     result("Pastas cross-check", f"{len(df)} wells; see {OUT_48_AGREEMENT.name}")
     done("48")
     return 0

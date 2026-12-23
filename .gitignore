@@ -181,6 +181,14 @@ docs/papers/paper_2/PAPER2_EDITS.md
 /data/waves/era5_jobs.json
 /data/waves/gcs_cache/
 
+# UKCP18 (2026-12-23, changelog 2026-12-23c, D-383 (5); Martin: "yes, publish the UKCP 18-factor file and its
+# derivation scripts"): the factor file, its README, URLs, SHA-256 sums and the derivation's small CSVs are PUBLIC
+# (data/ukcp18/), the scripts in tools/ukcp18/. The CEDA NetCDF inputs are not published: a re-runner downloads
+# them (data/ukcp18/URLS.txt) and points NRG_UKCP18_NC_DIR at them, wherever they are.
+/data/ukcp18/**/*.nc
+/data/ukcp18/**/*.npz
+/data/ukcp18/**/*.pkl
+
 # Google Earth Pro screen captures — the imagery series behind Script 41.
 # Licensed basemap (Bluesky, Infoterra Ltd & COWI A/S), and committing it to a
 # PUBLIC repository attached to a journal submission is redistribution, which is

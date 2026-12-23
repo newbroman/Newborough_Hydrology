@@ -1,5 +1,5 @@
 {
-  "pipeline_version": "2.38.0",
+  "pipeline_version": "2.38.1",
   "pipeline_release": "0.9.2.23",
   "pipeline_release_date": "2026-10-02",
   "total_registered": 71,
@@ -17,7 +17,7 @@
   "analytical_phases": 17,
   "scraping_substeps": 5,
   "clearfell_substeps": 14,
-  "generated": "2026-12-23T21:15:48",
+  "generated": "2026-12-23T23:43:41",
   "steps": [
     {
       "index": 1,
@@ -113,7 +113,7 @@
       "index": 11,
       "total": 71,
       "script": "run_10_clearfell.py",
-      "desc": "Clear-fell BACI analysis suite (10a\u201310m)",
+      "desc": "Clear-fell BACI analysis suite (10a\u201310n)",
       "tier": "A",
       "exec": "default",
       "phase": 3

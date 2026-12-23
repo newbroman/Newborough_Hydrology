@@ -46,7 +46,7 @@ USAGE
 """
 from __future__ import annotations
 
-__version__ = "1.1.0"  # Hollingham (2026) — 2026-12-23 (D-383 (3); Martin approved closing the three gaps 1.0.0 left
+__version__ = "1.2.0"  # Hollingham (2026) — 2026-12-23 (Martin: "leave the 50e line as a cross-check"): CROSS_CHECKS names what a paper figure draws from a step deliberately left outside the route, and the page says so in its own section ("Cross-checks outside the route"): Figure 5's Penman-Monteith line, read by Script 48 from Script 50e's 50_31_pet_alternatives_monthly.csv, which is not declared, because declaring it would bring in 50e and its upstream Script 41 (the canopy index, from Google Earth imagery a reviewer cannot download). --check fails if a listed file is missing from outputs/. Was "1.1.0"  # Hollingham (2026) — 2026-12-23 (D-383 (3); Martin approved closing the three gaps 1.0.0 left
 #   open, NRG coordinator chat). (1) Each raw input's source and licence on the page, from data/INPUT_SOURCES.csv; a raw
 #   input matching no row is a trace fault, so --check fails. (2) Script 50b's UKCP18 factor file now reaches the page:
 #   50b's SCRIPT_LEDGER Consumes cell names it (50b 1.10.2), so run_analysis records it; likewise the MIDAS Valley hourly weather that Scripts 40 and 48 read, declared as a glob (run_analysis 2.38.0). The Raw inputs table puts a directory of 20 or more files under one registry row on one line (raw_groups). (3) --verify
@@ -376,9 +376,30 @@ def trace(key: str, doc: pathlib.Path | None = None, graph: Graph | None = None)
     for f in unsourced(raw, sources):
         faults.append(f"raw input {f}: matches no row of {SOURCES.relative_to(REPO).as_posix()} (add its source and "
                       f"licence; \"{TO_CONFIRM}\" where the repository does not state one)")
+    for c in CROSS_CHECKS.get(key, []):
+        if not (REPO / c["file"]).exists():
+            faults.append(f"cross-check {c['file']} ({c['layer']}): no such file — CROSS_CHECKS is out of date")
+        if c["figure_output"] not in {f["output"] for f in paper["figures"]}:
+            faults.append(f"cross-check {c['figure_output']}: the paper embeds no such figure — CROSS_CHECKS is out of date")
     return {"key": key, "sources": sources, "doc": doc, "graph": g, "paper": paper, "fields": fields, "direct": dict(direct),
             "route": ordered, "feeds": {k: sorted(v, key=lambda s: g.pos.get(s, 999)) for k, v in feeds.items()},
             "raw": {k: sorted(v, key=lambda s: g.pos.get(s, 999)) for k, v in raw.items()}, "faults": faults}
+
+
+# What a paper figure draws from a step deliberately left outside the route (Martin, 2026-12-23: "leave the 50e line
+# as a cross-check"). The figure's own output stays on the route; only the named layer does not reproduce from it.
+CROSS_CHECKS = {
+    "M": [
+        {"figure_output": "48_12_water_budget.png",
+         "layer": "the Penman–Monteith PET line",
+         "reader": "48_pastas_crosscheck.py",
+         "file": "outputs/50e_drier_epochs/50_31_pet_alternatives_monthly.csv",
+         "writer": "50e_drier_epochs.py",
+         "why": "50e's upstream includes Script 41's canopy index, built from Google Earth imagery that is not public, "
+                "so a reviewer could not regenerate it. The line is a cross-check on the models' Thornthwaite forcing; "
+                "no number in the paper is computed from it."},
+    ],
+}
 
 
 def route(key: str = "M") -> list[str]:
@@ -486,6 +507,18 @@ def render_page(tr: dict, src: str | None = None) -> str:
         L.append(f"| {f['label']} | {_cell(f['caption'])} | {outs} | "
                  f"{', '.join(f'`{w}`' for w in f['writers']) or '—'} |")
     L += [""]
+
+    xc = CROSS_CHECKS.get(tr.get("key", "M"), [])
+    if xc:
+        L += ["## Cross-checks outside the route", "",
+              "Layers of a figure drawn from a step that is deliberately not on the route. The figure itself is made "
+              "on the route; these layers will not regenerate from a `--paper M` run.", "",
+              "| Figure | Layer | Read by | From | Made by | Why it is outside the route |", "|---|---|---|---|---|---|"]
+        labels = {o: f["label"] for f in paper["figures"] for o in [f["output"]]}
+        for c in xc:
+            L.append(f"| {labels.get(c['figure_output'], '`' + c['figure_output'] + '`')} | {c['layer']} | "
+                     f"`{c['reader']}` | `{c['file']}` | `{c['writer']}` | {_cell(c['why'])} |")
+        L += [""]
 
     L += ["## Tables", "",
           "| Table | Caption (first sentence) | Source CSV | Step | Fields in the table, by source |", "|---|---|---|---|---|"]

@@ -90,6 +90,14 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | Figure A8 | Main forest. | `outputs/50b_datum_bases/50_57_split_every_well_main_forest.png` | `50b_datum_bases.py` |
 | Figure A9 | Other pine-forest wells. | `outputs/50b_datum_bases/50_57_split_every_well_pine_forest_other.png` | `50b_datum_bases.py` |
 
+## Cross-checks outside the route
+
+Layers of a figure drawn from a step that is deliberately not on the route. The figure itself is made on the route; these layers will not regenerate from a `--paper M` run.
+
+| Figure | Layer | Read by | From | Made by | Why it is outside the route |
+|---|---|---|---|---|---|
+| Figure 5 | the Penman–Monteith PET line | `48_pastas_crosscheck.py` | `outputs/50e_drier_epochs/50_31_pet_alternatives_monthly.csv` | `50e_drier_epochs.py` | 50e's upstream includes Script 41's canopy index, built from Google Earth imagery that is not public, so a reviewer could not regenerate it. The line is a cross-check on the models' Thornthwaite forcing; no number in the paper is computed from it. |
+
 ## Tables
 
 | Table | Caption (first sentence) | Source CSV | Step | Fields in the table, by source |

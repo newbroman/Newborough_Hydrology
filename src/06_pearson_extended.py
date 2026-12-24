@@ -9,7 +9,7 @@ Purpose:
     all remaining wells.
 ====================================================================================
 """
-__version__ = "1.8.0"  # 2026-11-27 (D-348): tested against the four cluster centroids from cluster-level wells; ids written as groups by land cover. Was "1.7.0"  # Hollingham (2026) — 2026-11-26 (D-347): affinity is read from config.RECORD_FIT_START (January 2010), the partition's own window.
+__version__ = "1.9.0"  # 2026-12-24 (Paper 1 plain guide refresh; Martin approved it and the housekeeping: "do all four"): emits n_ext_classified (Ext_Core + Ext_Fuzzy), the "19 of the 22 extended wells" that Paper 1 Section 4.1, Paper U and the plain guide type, so it is a field. Additive: no existing value moves. Was "1.8.0"  # 2026-11-27 (D-348): tested against the four cluster centroids from cluster-level wells; ids written as groups by land cover. Was "1.7.0"  # Hollingham (2026) — 2026-11-26 (D-347): affinity is read from config.RECORD_FIT_START (January 2010), the partition's own window.
 # 1.6.0  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
 #   replaces this script's inline rcParams dict, so MPL_DEFAULTS (fonts, T-176's hinting pins) reaches its figures;
 #   only the keys where it departs from the house are set after it. Figures move on the next run.
@@ -352,6 +352,9 @@ def main():
     ):
         rpt.add(_key, int((audit_df["Status"] == _status).sum()), unit="wells",
                 note=f"{_desc}, of n={_n}")
+    rpt.add("n_ext_classified", int(_ext["Status"].isin(["Ext_Core", "Ext_Fuzzy"]).sum()), unit="wells",
+            note=f"extended wells classified by pattern matching (Ext_Core + Ext_Fuzzy), of n={_n_ext} carried by the "
+                 f"audit")   # 1.9.0
     rpt.add("n_ref_confirmed", int(_ref["Status"].isin(["Ref_Core", "Ref_Fuzzy"]).sum()), unit="wells",
             note=f"reference wells whose best-match cluster is their assigned cluster (Core + Fuzzy), "
                  f"of n={_n_ref}")

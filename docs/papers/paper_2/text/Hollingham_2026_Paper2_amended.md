@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_2/Hollingham_2026_Paper2_amended_v81.odt — do not edit. source-sha256=52d1bebb0cb64a71 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_2/Hollingham_2026_Paper2_amended_v83.odt — do not edit. source-sha256=943af8669cb52514 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Hydrological response of a coastal dune aquifer to plantation clearfell and dune scraping: a BACI analysis of a 21-year manual record
@@ -167,7 +167,7 @@ The scenario framework evaluates the forest-management scenarios well by well, w
 
 Full clearfell raises the sustained storage under the forest of the Western Dune (C3f) by +17.0 mm. This is the share of the intercepted rain that reproduces the felled well's winter step. That anchor is suggestive, not established (Section 4.2.1), so these responses are illustrations of the mechanism, not forecasts. Fifty per cent thinning gives half this response (+8.5 mm). Broadleaf conversion without an interception gain lowers it (−13.2 mm). The reason is that a canopy in full leaf draws more in summer than a leafless one saves in winter (Figure 6). With a broadleaf canopy's lower interception returned as recharge, the response would be positive instead. No response is computed for the Main Forest (C4). The record cannot test either end.
 
-These values are the lower end of the clearfell range. The 4.2 ha compartment is narrower than the drawdown reach, so a recharge gain there would spread into the surrounding forest. A wider felling could keep the gain, bounded by an open-dune end state of 0.5--0.8 m (Hollingham, 2026d).
+These values are the lower end of the clearfell range. The 4.2 ha compartment is narrower than the drawdown reach, so a recharge gain there would spread into the surrounding forest. A wider felling could keep the gain, bounded by the open-dune end state of the fitted-floor model: about 0.5 m for the forest of the Western Dune (C3f) and 0.8 m for the Main Forest (C4). The Main Forest's figure rests on a drainage coefficient the record does not identify, so it is a bound only, not an estimate.
 
 The model still predicts a rise at C3f, yet the observed C3f trajectory is the steepest decline in the network. Section 5.2.3 discusses this model-versus-observation discrepancy at C3f. All three scenario magnitudes are small relative to the climate-driven response over the same horizon, where the dry-climate scenario imposes −28 to −85 mm across the clusters.
 
@@ -302,7 +302,7 @@ The felling tests both roles, and neither appears as predicted. Had the canopy a
 
 One reading fits the record: felling did return recharge, but the gain spread into the surrounding forest. The 4.2 ha compartment is a disc of radius about 115 m, narrower than the drawdown reach of about 200 m (Section 5.4). A disc of that size keeps about 17% of a full local gain at WMC3 (8--31% across the range of conductivity). The observed winter step is 23% of the full return (2.9--44% across its interval). The Edge wells would receive about half that share, and they rose +0.030 m, not significantly. The record rules out a full local gain but is consistent with one that has dispersed. Grazing kept the compartment open, so regrowth does not explain the difference.
 
-Field studies report rises of the order of the measured step: 0.13 m on wet mineral soils (Roy et al., 2000) and 0.29 m in pine flatwood uplands when the whole area was harvested (Sun et al., 2000). A felling wider than the drawdown reach could keep the gain this one did not. Felling has also not undone the plantation's long-run effect. With open-dune coefficients the forest clusters would stand some 0.5--0.8 m higher, whereas the felled well's recovery is about a tenth of a metre (Hollingham, 2026d).
+Field studies report rises of the order of the measured step: 0.13 m on wet mineral soils (Roy et al., 2000) and 0.29 m in pine flatwood uplands when the whole area was harvested (Sun et al., 2000). A felling wider than the drawdown reach could keep the gain this one did not. Felling has also not undone the plantation's long-run effect. With open-dune coefficients the forest of the Western Dune would stand some 0.5 m higher, and the Main Forest up to 0.8 m higher, a bound resting on a drainage coefficient the record does not identify; the felled well's recovery is about a tenth of a metre.
 
 The unfelled pine controls behaved differently. Their atmospheric draw rose even as it fell almost everywhere else, and refitting β₂ on a common PET support leaves the rise in place. Two readings are possible, and the record does not choose between them. The rise is consistent with canopy maturation: two of the five controls sit in a block replanted in 2002 whose canopy was closing during the record (Hollingham, 2026g). It is also consistent with a fitting artefact, in which ordinary least squares trades variance between winter rainfall and summer evaporative demand. A tier this small cannot test that well by well: across the four pine controls r = +0.64, with a 95 per cent interval from −0.83 to +0.99. We therefore do not read the rise as a measured change in forest water use. Absolute β₂ values are best read as rankings (Hollingham, 2026a).
 
@@ -395,8 +395,6 @@ Healy, R.W., Cook, P.G., 2002. Using groundwater levels to estimate recharge. Hy
 Hollingham, M., 2026a. Recharge, interception and storage in a dune aquifer from manual dipwell records at Newborough Warren. Companion paper, in preparation.
 
 Hollingham, M., 2026c. One model for a dune water table: what a monthly linear-reservoir model fitted to dipwell levels can forecast, and how far to trust it. In preparation.
-
-Hollingham, M., 2026d. Hydrogeological Dynamics, Behavioural Clustering and Management Intervention Analysis at Newborough Warren Coastal Sand Dune Aquifer, Wales. Technical report, October 2026. https://newbroman.github.io/Newborough_Hydrology/
 
 Hollingham, M., 2026f. A wet period drained and a canopy closed: what lowered a coastal dune water table in 2009--10. In preparation.
 

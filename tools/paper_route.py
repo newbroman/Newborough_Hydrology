@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""paper_route.py — the steps a paper's numbers and figures need, worked out from provenance (D-383 (2)-(4)).
+"""paper_route.py — the steps a paper's numbers and figures need, worked out from provenance (D-383 (2)-(4), D-384).
 
 WHY THIS EXISTS
 
@@ -8,7 +8,8 @@ WHY THIS EXISTS
   would rot the first time a field was bound to a new script (08, 48 and 50b each gained Paper M outputs in December),
   so nothing here is listed by hand. The route is DERIVED, every time, from four records the project already keeps:
 
-    the paper      the newest Paper M ODT (tools/refresh_mirrors.resolve(), as field_sync reads it): every user field
+    the paper      the paper's newest ODT (tools/refresh_mirrors.resolve(), as field_sync reads it), and any companion
+                   submitted with it (Paper 1's SI): every user field
                    it declares, every picture it embeds (Pictures/NRG_[v1_NNN_]<output name>) with its "Figure N"
                    caption, and every table with its "Table N" caption and the fields inside it
     the register   tools/number_fields.csv: field -> source CSV (or a src/utils constant)
@@ -33,7 +34,7 @@ WHY THIS EXISTS
 USAGE
 
     python3 tools/paper_route.py --list              # the route, in pipeline order, with why each step is in it
-    python3 tools/paper_route.py --write             # (re)write docs/papers/paper_M/PIPELINE.md, the reviewers' page
+    python3 tools/paper_route.py --write             # (re)write docs/papers/paper_<X>/PIPELINE.md, the reviewers' page
     python3 tools/paper_route.py --check             # the page against a fresh build, and the trace complete; a gate
     python3 tools/paper_route.py --verify            # does a run reproduce the paper? fields against the committed
                                                      # CSVs (field_sync's read-only audit, Paper M only), every figure's
@@ -42,11 +43,16 @@ USAGE
     python3 tools/paper_route.py --selftest
     python3 run_analysis.py --paper M [--dry-run]    # run (or only print) the route
 
-  --paper KEY selects the paper (only M is registered, in PAPERS).
+  --paper KEY selects a paper of the series (D-384: M, U, 1, C, 2 - the PAPERS table, one row a paper); without it,
+  or with --paper all, every mode runs for every paper in series order (check_all's gate and the ship's --write).
+  1.3.0: Every paper of the series has its route (D-383's Note of 2026-12-24, "every paper gets its route"). A figure
+  embedded under a name that is not its output's is identified by its caption's "Source:" marker or by its pixels
+  (see "which output a figure is" below), and a table with no source CSV and no field is listed as typed text, not a
+  fault.
 """
 from __future__ import annotations
 
-__version__ = "1.2.0"  # Hollingham (2026) — 2026-12-23 (Martin: "leave the 50e line as a cross-check"): CROSS_CHECKS names what a paper figure draws from a step deliberately left outside the route, and the page says so in its own section ("Cross-checks outside the route"): Figure 5's Penman-Monteith line, read by Script 48 from Script 50e's 50_31_pet_alternatives_monthly.csv, which is not declared, because declaring it would bring in 50e and its upstream Script 41 (the canopy index, from Google Earth imagery a reviewer cannot download). --check fails if a listed file is missing from outputs/. Was "1.1.0"  # Hollingham (2026) — 2026-12-23 (D-383 (3); Martin approved closing the three gaps 1.0.0 left
+__version__ = "1.3.0"  # Hollingham (2026) — 2026-12-24 (D-383 Note 2026-12-24, "every paper gets its route"; Martin, NRG coordinator chat: "Yes to card 5"). PAPERS is one table of the series (D-384: M, U, 1, C, 2), built by _paper(); a companion submitted with a paper joins its route (Paper 1's SI: its fields, figures and tables, under its label). --paper defaults to all, so --check (check_all) and --write (check_all --fix, ship_regenerate) cover every paper. A figure is identified by name, then by its caption's "Source:" marker, then by its pixels (identify_picture); the page says which. A caption may share its picture's paragraph (Paper 1's Figures 8-10 were taking the next figure's caption); a table caption belongs to one table, and a table straight after another with no paragraph between continues it; a table with no CSV and no field is listed as typed, not a fault. The Paper M page gains the "Identified by" column and names --paper M on the --verify line. Was "1.2.0"  # Hollingham (2026) — 2026-12-23 (Martin: "leave the 50e line as a cross-check"): CROSS_CHECKS names what a paper figure draws from a step deliberately left outside the route, and the page says so in its own section ("Cross-checks outside the route"): Figure 5's Penman-Monteith line, read by Script 48 from Script 50e's 50_31_pet_alternatives_monthly.csv, which is not declared, because declaring it would bring in 50e and its upstream Script 41 (the canopy index, from Google Earth imagery a reviewer cannot download). --check fails if a listed file is missing from outputs/. Was "1.1.0"  # Hollingham (2026) — 2026-12-23 (D-383 (3); Martin approved closing the three gaps 1.0.0 left
 #   open, NRG coordinator chat). (1) Each raw input's source and licence on the page, from data/INPUT_SOURCES.csv; a raw
 #   input matching no row is a trace fault, so --check fails. (2) Script 50b's UKCP18 factor file now reaches the page:
 #   50b's SCRIPT_LEDGER Consumes cell names it (50b 1.10.2), so run_analysis records it; likewise the MIDAS Valley hourly weather that Scripts 40 and 48 read, declared as a glob (run_analysis 2.38.0). The Raw inputs table puts a directory of 20 or more files under one registry row on one line (raw_groups). (3) --verify
@@ -74,15 +80,29 @@ import zipfile
 REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
 
+# One row per paper of the series (D-384: M, U, 1, C, 2, in series order); a later paper is one more row. "doc_re"
+# picks the paper's newest ODT out of refresh_mirrors.resolve() (its companions - the plain guide, an SI - are other
+# families and do not match); "table_doc" is the family's "doc" value in tools/table_configs.py.
+# A companion submitted WITH the paper and read by its reviewers (Paper 1's Supporting Information) joins its route:
+# its fields, figures and tables are traced with the paper's, under its own label (1.3.0). A plain guide is not
+# submitted to the journal and is not a companion here.
+def _paper(name: str, folder: str, stem: str, version: str = r"v\d+_\d+", companions: tuple = ()) -> dict:
+    return {"name": name, "doc_re": rf"docs/papers/{folder}/{stem}_{version}\.odt$",
+            "odt_glob": f"docs/papers/{folder}/{stem}_v*.odt", "table_doc": f"docs/papers/{folder}/{stem}_v*.odt",
+            "page": f"docs/papers/{folder}/PIPELINE.md",
+            "companions": [{"label": lab, "doc_re": rf"docs/papers/{folder}/{cstem}_{version}\.odt$",
+                            "odt_glob": f"docs/papers/{folder}/{cstem}_v*.odt",
+                            "table_doc": f"docs/papers/{folder}/{cstem}_v*.odt"} for lab, cstem in companions]}
+
+
 PAPERS = {
-    "M": {
-        "name": "Paper M",
-        "doc_re": r"docs/papers/paper_M/PaperM_v\d+_\d+\.odt$",
-        "odt_glob": "docs/papers/paper_M/PaperM_v*.odt",
-        "table_doc": "docs/papers/paper_M/PaperM_v*.odt",       # table_configs "doc" value
-        "page": "docs/papers/paper_M/PIPELINE.md",
-    },
+    "M": _paper("Paper M", "paper_M", "PaperM"),
+    "U": _paper("Paper U", "paper_U", "PaperU"),
+    "1": _paper("Paper 1", "paper_1", "Paper1", companions=(("SI", "PAPER1_SI_methods"),)),
+    "C": _paper("Paper C", "paper_C", "PaperC"),
+    "2": _paper("Paper 2", "paper_2", "Hollingham_2026_Paper2_amended", version=r"v\d+"),
 }
+SERIES = list(PAPERS)                                   # the series order, D-384
 RUNNER = REPO / "run_analysis.py"
 PROV = REPO / "outputs" / "pipeline_provenance.json"
 SOURCES = REPO / "data" / "INPUT_SOURCES.csv"
@@ -99,12 +119,26 @@ GET_NAME_RE = re.compile(r'<text:user-field-get\b[^>]*?text:name="([^"]+)"')
 
 
 # ── the paper ────────────────────────────────────────────────────────────────────────────────────
-def paper_doc(key: str) -> pathlib.Path | None:
-    """The newest ODT of the paper's family, exactly as field_sync and the mirrors resolve it."""
+def _newest(doc_re: str) -> pathlib.Path | None:
     import refresh_mirrors as rm
-    pat = re.compile(PAPERS[key]["doc_re"])
+    pat = re.compile(doc_re)
     hits = [src for src, _dst in rm.resolve() if pat.search(pathlib.Path(src).as_posix())]
     return pathlib.Path(hits[0]) if hits else None
+
+
+def paper_doc(key: str) -> pathlib.Path | None:
+    """The newest ODT of the paper's family, exactly as field_sync and the mirrors resolve it."""
+    return _newest(PAPERS[key]["doc_re"])
+
+
+def companion_docs(key: str) -> list[tuple[dict, pathlib.Path]]:
+    """[(companion row, its newest ODT)] for the companions present on this disk (1.3.0)."""
+    out = []
+    for c in PAPERS[key].get("companions", []):
+        d = _newest(c["doc_re"])
+        if d is not None:
+            out.append((c, d))
+    return out
 
 
 def _text(fragment: str) -> str:
@@ -133,31 +167,42 @@ def read_paper(xml: str) -> dict:
     figures, seen = [], set()
     for m in PIC_RE.finditer(xml):
         member = m.group(1)
-        cap = next((t for a, _b, t in paras if a > m.start() and re.match(r"Figure [A-Z]?\d+\b", t)), "")
+        # 1.3.0: the caption may share the picture's own paragraph (Paper 1's Figure 8): the first paragraph that ENDS
+        # after the picture and begins "Figure N" - until then a paragraph had to START after it, and Paper 1's
+        # Figures 8-10 took the next figure's caption
+        cap = next((t for _a, b, t in paras if b > m.start() and re.match(r"Figure [A-Z]?\d+\b", t)), "")
         label = re.match(r"(Figure [A-Z]?\d+)", cap).group(1) if cap else "(no caption)"
         if (member, label) in seen:
             continue
         seen.add((member, label))
         figures.append({"member": member, "output": picture_output_name(member), "label": label,
-                        "caption": _first_sentence(re.sub(r"^Figure [A-Z]?\d+\.?\s*", "", cap))})
-    tables = []
+                        "caption": _first_sentence(re.sub(r"^Figure [A-Z]?\d+\.?\s*", "", cap)),
+                        "caption_full": cap})
+    tables, prev_end = [], 0
     for m in TABLE_RE.finditer(xml):
         end = xml.find("</table:table>", m.start())
         body = xml[m.start():end if end > 0 else len(xml)]
-        cap = next((t for a, _b, t in reversed(paras) if a < m.start() and re.match(r"Table [A-Z]?\d+\b", t)), "")
+        # 1.3.0: a caption belongs to one table - it is looked for after the previous table ends (Paper U's
+        # source-data table took Table 1's caption, which sat before Table 1)
+        between = [t for a, _b, t in paras if prev_end <= a < m.start()]
+        cap = next((t for t in reversed(between) if re.match(r"Table [A-Z]?\d+\b", t)), "")
         label = re.match(r"(Table [A-Z]?\d+)", cap).group(1) if cap else "(no caption)"
+        if not cap and tables and not between:           # no paragraph since the last table: its continuation
+            label, cap = tables[-1]["label"], tables[-1]["caption_full"]
+        prev_end = end if end > 0 else len(xml)
         tables.append({"name": m.group(1), "label": label,
-                       "caption": _first_sentence(re.sub(r"^Table [A-Z]?\d+\.?\s*", "", cap)),
+                       "caption": _first_sentence(re.sub(r"^Table [A-Z]?\d+\.?\s*", "", cap)), "caption_full": cap,
                        "fields": sorted(set(GET_NAME_RE.findall(body)))})
     return {"fields": list(decls), "uses": uses, "figures": figures, "tables": tables}
 
 
-def table_sources(key: str) -> dict[str, list[str]]:
-    """table_name -> the source CSVs tools/table_configs.py gives it, for this paper's tables."""
+def table_sources(key: str, table_doc: str | None = None) -> dict[str, list[str]]:
+    """table_name -> the source CSVs tools/table_configs.py gives it, for this paper's (or a companion's) tables."""
     import table_configs as tc
     out = {}
+    want = table_doc or PAPERS[key]["table_doc"]
     for t in tc.TABLES:
-        if t.get("doc") == PAPERS[key]["table_doc"]:
+        if t.get("doc") == want:
             out[t["table_name"]] = sorted(set((t.get("sources") or {}).values()))
     return out
 
@@ -289,6 +334,117 @@ def raw_groups(raw, hit: dict) -> list[tuple[str, list[str]]]:
     return sorted(out, key=lambda t: t[1][0])
 
 
+# ── which output a figure is ─────────────────────────────────────────────────────────────────────
+# Paper M embeds each figure under its output's own name (Pictures/NRG_[v1_NNN_]<output>). The other papers mostly do
+# not: Papers 1 and 2 embed resampled JPEG copies, often under the name LibreOffice gave the pasted picture (a hash),
+# and Paper C's pictures are 0.png ... 6.png. So a figure is identified (1.3.0), in this order, by
+#   name      the embedded name is an output's name, or its stem with another picture extension (a JPEG of a PNG);
+#   caption   the caption names the file ("Source: 10a_07_cusum_impact", Paper 2's convention, with or without the
+#             extension);
+#   picture   its pixels: the embedded picture against every picture output of the same aspect, reduced to ID_WIDTH,
+#             flattened, blurred by 1 px; the best is taken when its mean difference is at most ID_MEAN_TOL and the
+#             runner-up's is at least twice it and ID_MARGIN more (measured 2026-12-24 on the five papers: every
+#             identified picture at 0.0-5.7, the runner-up at 2.5 or more and never closer than 2.0 to it).
+# Nothing here is listed by hand. Whether the embedded copy is CURRENT is --verify's question, not this one's.
+IMG_RE = re.compile(r"\.(png|jpe?g)$", re.I)
+SOURCE_RE = re.compile(r"Source:\s*([\w.\-]+?)(?:\.(png|jpe?g))?(?=[\s).;,]|$)", re.I)
+ID_WIDTH = 256
+ID_MEAN_TOL = 8.0
+ID_MARGIN = 1.5
+ID_ASPECT_TOL = 0.02
+_THUMBS: dict = {}
+
+
+def _stem(name: str) -> str:
+    return IMG_RE.sub("", name)
+
+
+def _by_stem(g: "Graph", stem: str) -> list[str]:
+    return sorted(p for n, ps in g.by_name.items() if IMG_RE.search(n) and _stem(n) == stem for p in ps)
+
+
+def _thumb(data_or_path, aspect: float | None = None):
+    """A small RGB copy, flattened on white, at ID_WIDTH and the given aspect (default its own), blurred by 1 px."""
+    from PIL import Image, ImageFilter
+    im = Image.open(io.BytesIO(data_or_path) if isinstance(data_or_path, bytes) else data_or_path)
+    im.draft("RGB", (ID_WIDTH * 2, ID_WIDTH * 2))
+    im.load()
+    if im.mode in ("RGBA", "LA", "P", "PA") or "transparency" in im.info:
+        im = im.convert("RGBA")
+        bg = Image.new("RGBA", im.size, (255, 255, 255, 255))
+        bg.alpha_composite(im)
+        im = bg
+    im = im.convert("RGB")
+    a = aspect or im.width / im.height
+    return im.resize((ID_WIDTH, max(1, round(ID_WIDTH / a))), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1))
+
+
+def identify_picture(data: bytes, g: "Graph") -> tuple[str | None, str]:
+    """(output path or None, detail): the picture output whose pixels the embedded picture shows."""
+    import numpy as np
+    from PIL import Image
+    try:
+        with Image.open(io.BytesIO(data)) as im:
+            aspect = im.width / im.height
+        emb = np.asarray(_thumb(data, aspect), dtype=np.int16)
+    except Exception as e:                              # noqa: BLE001 - an unreadable picture identifies nothing
+        return None, f"cannot decode ({type(e).__name__})"
+    scores = []
+    for path in sorted(p for p in g.writers if IMG_RE.search(p)):
+        full = REPO / path
+        if path not in _THUMBS:
+            try:
+                with Image.open(full) as im:
+                    _THUMBS[path] = {"aspect": im.width / im.height}
+            except Exception:                           # noqa: BLE001 - absent or unreadable: not a candidate
+                _THUMBS[path] = {"aspect": None}
+        a = _THUMBS[path]["aspect"]
+        if a is None or abs(a - aspect) / aspect > ID_ASPECT_TOL:
+            continue
+        key = round(aspect, 4)
+        t = _THUMBS[path].get(key)
+        if t is None:
+            try:
+                t = np.asarray(_thumb(full, aspect), dtype=np.int16)
+            except Exception:                           # noqa: BLE001 - truncated (being rewritten): not a candidate
+                t = np.zeros((0,), dtype=np.int16)
+            _THUMBS[path][key] = t
+        if t.shape != emb.shape:
+            continue
+        scores.append((float(np.abs(emb - t).max(axis=2).mean()), path))
+    scores.sort()
+    if not scores:
+        return None, "no picture output of that shape"
+    best, path = scores[0]
+    second = scores[1][0] if len(scores) > 1 else None
+    detail = (f"mean {best:.1f}" + (f", next {second:.1f} ({pathlib.PurePosixPath(scores[1][1]).name})"
+                                    if second is not None else ", no other candidate"))
+    if best <= ID_MEAN_TOL and (second is None or second >= max(2 * best, best + ID_MARGIN)):
+        return path, detail
+    return None, f"no unique match ({pathlib.PurePosixPath(path).name}: {detail})"
+
+
+def resolve_figure(f: dict, g: "Graph", data: bytes | None) -> tuple[list[str], str]:
+    """(output paths, how): name, then caption, then picture (see above)."""
+    hits = sorted(g.by_name.get(f["output"], set()))
+    if hits:
+        return hits, "name"
+    hits = _by_stem(g, _stem(f["output"]))
+    if hits:
+        return hits, "name"
+    for m in SOURCE_RE.finditer(f.get("caption_full", "")):
+        name = m.group(1) + (f".{m.group(2)}" if m.group(2) else "")
+        hits = sorted(g.by_name.get(name, set())) or _by_stem(g, _stem(name))
+        if hits:
+            return hits, "caption"
+    if data is not None:
+        path, detail = identify_picture(data, g)
+        if path:
+            return [path], f"picture ({detail})"
+        return [], f"unidentified: {detail}"
+    return [], "unidentified: not in the ODT's Pictures/"
+
+
 def trace(key: str, doc: pathlib.Path | None = None, graph: Graph | None = None) -> dict:
     """Everything the route and the page are made of. Raises SystemExit when the paper is absent."""
     import field_sync as fs
@@ -297,6 +453,26 @@ def trace(key: str, doc: pathlib.Path | None = None, graph: Graph | None = None)
         raise SystemExit(f"paper_route: no {PAPERS[key]['name']} ODT ({PAPERS[key]['odt_glob']})")
     g = graph or Graph()
     paper = read_paper(fs.read_xml(doc))
+    for f in paper["figures"]:
+        f["doc"] = doc
+    tsrc = table_sources(key)
+    for t in paper["tables"]:
+        t["csvs"] = tsrc.get(t["name"], [])
+    docs = [doc]
+    if doc == paper_doc(key):                           # a companion joins only the paper's own newest ODT
+        for c, cdoc in companion_docs(key):
+            cp = read_paper(fs.read_xml(cdoc))
+            docs.append(cdoc)
+            seen = set(paper["fields"])
+            paper["fields"] += [x for x in cp["fields"] if x not in seen]
+            paper["uses"].update(cp["uses"])
+            ctsrc = table_sources(key, c["table_doc"])
+            for f in cp["figures"]:
+                f["label"], f["doc"] = f"{c['label']} {f['label']}", cdoc
+            for t in cp["tables"]:
+                t["label"], t["csvs"] = f"{c['label']} {t['label']}", ctsrc.get(t["name"], [])
+            paper["figures"] += cp["figures"]
+            paper["tables"] += cp["tables"]
     reg = fs.load_register()
     faults = []
 
@@ -317,23 +493,26 @@ def trace(key: str, doc: pathlib.Path | None = None, graph: Graph | None = None)
         fields.append({"field": name, "csv": csv_, "key": row["key"], "source": ", ".join(ws) or "(no step)",
                        "kind": "step" if ws else "fault", "writers": ws})
 
-    tsrc = table_sources(key)
     for t in paper["tables"]:
-        t["csvs"] = tsrc.get(t["name"], [])
         t["writers"] = sorted({w for c in t["csvs"] for w in g.writer_of(c)}, key=lambda s: g.pos.get(s, 999))
         t["field_scripts"] = sorted({f["source"] for f in fields if f["field"] in set(t["fields"])})
         for c in t["csvs"]:
             if not g.writer_of(c):
                 faults.append(f"{t['label']} ({t['name']}): {c} is written by no step in the run order")
-        if not t["csvs"] and not t["fields"]:
-            faults.append(f"{t['label']} ({t['name']}): no source CSV in table_configs and no fields")
+        t["typed"] = not t["csvs"] and not t["fields"]    # 1.3.0: typed text, nothing set from a CSV: listed, no fault
 
+    zips = {d: zipfile.ZipFile(d) for d in docs}
     for f in paper["figures"]:
-        hits = sorted(g.by_name.get(f["output"], set()))
-        f["paths"] = hits
+        z = zips[f["doc"]]
+        member = f"Pictures/{f['member']}"
+        data = z.read(member) if member in z.namelist() else None
+        hits, how = resolve_figure(f, g, data)
+        f["paths"], f["how"] = hits, how
         f["writers"] = sorted({w for h in hits for w in g.writer_of(h)}, key=lambda s: g.pos.get(s, 999))
         if not hits:
-            faults.append(f"{f['label']}: embedded {f['member']} matches no output a step emitted")
+            faults.append(f"{f['label']}: embedded {f['member']} matches no output a step emitted ({how})")
+    for z in zips.values():
+        z.close()
 
     # the targets: why each directly-needed step is in the route
     direct = collections.defaultdict(lambda: {"fields": 0, "figures": [], "tables": []})
@@ -381,7 +560,7 @@ def trace(key: str, doc: pathlib.Path | None = None, graph: Graph | None = None)
             faults.append(f"cross-check {c['file']} ({c['layer']}): no such file — CROSS_CHECKS is out of date")
         if c["figure_output"] not in {f["output"] for f in paper["figures"]}:
             faults.append(f"cross-check {c['figure_output']}: the paper embeds no such figure — CROSS_CHECKS is out of date")
-    return {"key": key, "sources": sources, "doc": doc, "graph": g, "paper": paper, "fields": fields, "direct": dict(direct),
+    return {"key": key, "sources": sources, "doc": doc, "docs": docs, "graph": g, "paper": paper, "fields": fields, "direct": dict(direct),
             "route": ordered, "feeds": {k: sorted(v, key=lambda s: g.pos.get(s, 999)) for k, v in feeds.items()},
             "raw": {k: sorted(v, key=lambda s: g.pos.get(s, 999)) for k, v in raw.items()}, "faults": faults}
 
@@ -445,17 +624,22 @@ def render_page(tr: dict, src: str | None = None) -> str:
          "",
          f"# {name} — the pipeline behind the paper",
          "",
-         f"{name} has no pipeline of its own (D-383). Every number in it is an ODF field set from a committed CSV that a "
+         f"{name} has no pipeline of its own ({'D-383' if key == 'M' else 'D-383, extended to every paper of the series by D-384'}). "
+         "Every number in it is an ODF field set from a committed CSV that a "
          "registered step of the one pipeline writes, and every figure is an output of such a step. This page is "
          "generated from the paper, the field register (`tools/number_fields.csv`), the table definitions "
          "(`tools/table_configs.py`) and the provenance each step records when it runs "
-         "(`outputs/pipeline_provenance.json`); nothing on it is listed by hand.",
+         "(`outputs/pipeline_provenance.json`); nothing on it is listed by hand."
+         + ("" if len(tr.get("docs", [])) < 2 else
+            f" The {', '.join(c['label'] for c in PAPERS[key]['companions'])} ("
+            + ", ".join(f"`{d.name}`" for d in tr["docs"][1:]) + ") is submitted with the paper and is traced with it; "
+            "its figures and tables carry its label."),
          "",
          "**To reproduce the paper's numbers:**",
          "",
          "```bash",
          f"python3 run_analysis.py --paper {key}            # the {len(tr['route'])} steps below, in pipeline order",
-         f"python3 tools/paper_route.py --verify          # do the paper's fields recompute from the CSVs the run wrote?",
+         f"python3 tools/paper_route.py --paper {key} --verify   # do the paper's fields recompute from the CSVs the run wrote?",
          "```",
          "",
          f"`--paper {key} --dry-run` prints the route without running it. The full pipeline "
@@ -501,18 +685,25 @@ def render_page(tr: dict, src: str | None = None) -> str:
     L += ["", "*(optin)*: an opt-in diagnostic, outside a plain `--full` run but part of `--with-supplementary` and of "
           "this route.", ""]
 
-    L += ["## Figures", "", "| Figure | Caption (first sentence) | Output | Step |", "|---|---|---|---|"]
+    how_n = collections.Counter(f.get("how", "name").split(" ")[0] for f in paper["figures"])
+    L += ["## Figures", "",
+          "*Identified by*: how the embedded picture was tied to its output — its file **name** (the output's name, or "
+          "its stem as a JPEG), the **caption** (which names the file), or the **picture** itself (its pixels against "
+          "every picture output of the same shape; the mean difference, 0–255, and the runner-up's are given). Whether "
+          "the embedded copy is current is `--verify`'s question."
+          + (f" Here: {', '.join(f'{v} by {k}' for k, v in sorted(how_n.items()))}." if how_n else ""), "",
+          "| Figure | Caption (first sentence) | Output | Step | Identified by |", "|---|---|---|---|---|"]
     for f in paper["figures"]:
         outs = ", ".join(f"`{p}`" for p in f["paths"]) or f"`{f['output']}` (not found)"
         L.append(f"| {f['label']} | {_cell(f['caption'])} | {outs} | "
-                 f"{', '.join(f'`{w}`' for w in f['writers']) or '—'} |")
+                 f"{', '.join(f'`{w}`' for w in f['writers']) or '—'} | {_cell(f.get('how', 'name'))} |")
     L += [""]
 
     xc = CROSS_CHECKS.get(tr.get("key", "M"), [])
     if xc:
         L += ["## Cross-checks outside the route", "",
               "Layers of a figure drawn from a step that is deliberately not on the route. The figure itself is made "
-              "on the route; these layers will not regenerate from a `--paper M` run.", "",
+              f"on the route; these layers will not regenerate from a `--paper {key}` run.", "",
               "| Figure | Layer | Read by | From | Made by | Why it is outside the route |", "|---|---|---|---|---|---|"]
         labels = {o: f["label"] for f in paper["figures"] for o in [f["output"]]}
         for c in xc:
@@ -520,13 +711,17 @@ def render_page(tr: dict, src: str | None = None) -> str:
                      f"`{c['reader']}` | `{c['file']}` | `{c['writer']}` | {_cell(c['why'])} |")
         L += [""]
 
-    L += ["## Tables", "",
-          "| Table | Caption (first sentence) | Source CSV | Step | Fields in the table, by source |", "|---|---|---|---|---|"]
+    n_typed = sum(1 for t in paper["tables"] if t.get("typed"))
+    L += ["## Tables", ""]
+    if n_typed:
+        L += [f"*typed*: {n_typed} table(s) with no source CSV in `tools/table_configs.py` and no field — typed text, "
+              "nothing in them set from a CSV, so they bring no step into the route.", ""]
+    L += ["| Table | Caption (first sentence) | Source CSV | Step | Fields in the table, by source |", "|---|---|---|---|---|"]
     for t in paper["tables"]:
         fsrc = collections.Counter(f["source"] for f in tr["fields"] if f["field"] in set(t["fields"]))
         fcell = ", ".join(f"{_short(k)} ({v})" for k, v in sorted(fsrc.items())) or "—"
         L.append(f"| {t['label']} | {_cell(t['caption'])} | "
-                 f"{', '.join(f'`{c}`' for c in t['csvs']) or '— (fields only)'} | "
+                 f"{', '.join(f'`{c}`' for c in t['csvs']) or ('*typed*' if t.get('typed') else '— (fields only)')} | "
                  f"{', '.join(f'`{w}`' for w in t['writers']) or '—'} | {_cell(fcell)} |")
     L += [""]
 
@@ -817,6 +1012,63 @@ def selftest() -> int:
             if v != want:
                 miss.append(f"picture {name}: {v} != {want} ({det})")
         n_cases += len(cases)
+    # 1.3.0: the series table, the caption marker, a caption in the picture's paragraph, a table's continuation, and a
+    # picture identified by its pixels
+    if SERIES != ["M", "U", "1", "C", "2"]:
+        miss.append(f"series order {SERIES} != D-384's M, U, 1, C, 2")
+    fams = {"docs/papers/paper_1/Paper1_v1_196.odt": "1", "docs/papers/paper_1/Paper1_plain_v1_12.odt": None,
+            "docs/papers/paper_1/PAPER1_SI_methods_v1_62.odt": None, "docs/papers/paper_M/PaperM_plain_v1_24.odt": None,
+            "docs/papers/paper_2/Hollingham_2026_Paper2_amended_v81.odt": "2", "docs/papers/paper_U/PaperU_v1_3.odt": "U",
+            "docs/papers/paper_C/PaperC_SI_v1_1.odt": None, "docs/papers/paper_C/PaperC_v1_17.odt": "C"}
+    for path, want in fams.items():
+        got = [k for k, v in PAPERS.items() if re.search(v["doc_re"], path)]
+        if got != ([want] if want else []):
+            miss.append(f"family {path}: {got} != {want}")
+    if not re.search(PAPERS["1"]["companions"][0]["doc_re"], "docs/papers/paper_1/PAPER1_SI_methods_v1_62.odt"):
+        miss.append("Paper 1's SI is not its companion")
+    got = [m.group(1) + (f".{m.group(2)}" if m.group(2) else "") for m in
+           SOURCE_RE.finditer("Lines. Source: 10a_07_cusum_impact. More (Source: 41_05_canopy.png).")]
+    if got != ["10a_07_cusum_impact", "41_05_canopy.png"]:
+        miss.append(f"caption Source: marker: {got}")
+    xml2 = ('<office:text><text:p><draw:frame><draw:image xlink:href="Pictures/a.png"/></draw:frame>Figure 8. Own '
+            'paragraph.</text:p><text:p><draw:frame><draw:image xlink:href="Pictures/b.png"/></draw:frame></text:p>'
+            '<text:p>Figure 9. Next one.</text:p><text:p>Table 2. Cap.</text:p><table:table table:name="T1">'
+            '</table:table><table:table table:name="T2"></table:table><text:p>Prose.</text:p>'
+            '<table:table table:name="T3"></table:table></office:text>')
+    p2 = read_paper(xml2)
+    if [f["label"] for f in p2["figures"]] != ["Figure 8", "Figure 9"]:
+        miss.append(f"caption in the picture's paragraph: {[f['label'] for f in p2['figures']]}")
+    if [t["label"] for t in p2["tables"]] != ["Table 2", "Table 2", "(no caption)"]:
+        miss.append(f"table continuation / one caption per table: {[t['label'] for t in p2['tables']]}")
+    n_cases += 6
+    try:
+        import tempfile
+        from PIL import Image, ImageDraw
+        with tempfile.TemporaryDirectory() as td:
+            pics = {}
+            for i, colour in enumerate([(30, 80, 160), (160, 40, 40)]):
+                im = Image.new("RGB", (900, 600), "white")
+                dr = ImageDraw.Draw(im)
+                for x in range(0, 900, 60 + 30 * i):
+                    dr.line([(x, 600), (x + 120, 300 - (x % 90))], fill=colour, width=3)
+                path = pathlib.Path(td) / f"o{i}.png"
+                im.save(path)
+                pics[str(path)] = im
+            g2 = Graph(steps={"A.py": {"emitted": {k: str(n) for n, k in enumerate(pics)}}}, order=["A.py"])
+            first = next(iter(pics))
+            o = io.BytesIO()
+            pics[first].resize((600, 400), Image.LANCZOS).save(o, "JPEG", quality=80)
+            hit, det = identify_picture(o.getvalue(), g2)
+            if hit != first:
+                miss.append(f"identify_picture: {hit} ({det})")
+            o = io.BytesIO()
+            Image.new("RGB", (600, 400), "white").save(o, "PNG")
+            hit, det = identify_picture(o.getvalue(), g2)
+            if hit is not None:
+                miss.append(f"identify_picture: a blank picture identified as {hit} ({det})")
+        n_cases += 2
+    except ImportError:
+        miss.append("identify_picture: PIL not importable")
     for m in miss:
         print(f"  MISS {m}")
     print(f"paper_route selftest: {'OK' if not miss else 'FAIL'} — {n_cases - len(miss)} of {n_cases} case(s)")
@@ -824,25 +1076,20 @@ def selftest() -> int:
 
 
 # ── main ─────────────────────────────────────────────────────────────────────────────────────────
-def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
-    g = ap.add_mutually_exclusive_group(required=True)
-    for f in ("--list", "--write", "--check", "--verify", "--selftest"):
-        g.add_argument(f, action="store_true")
-    ap.add_argument("--paper", default="M", choices=sorted(PAPERS))
-    a = ap.parse_args(argv)
-    if a.selftest:
-        return selftest()
+def run_one(key: str, a, graph: "Graph") -> int:
     from gate_inputs import declare_inputs
-    inp = declare_inputs("paper_route", paper=PAPERS[a.paper]["odt_glob"],
+    inp = declare_inputs("paper_route", paper=PAPERS[key]["odt_glob"],
                          provenance="outputs/pipeline_provenance.json", register="tools/number_fields.csv")
     if inp.absent:
-        if a.check or a.verify:
+        if a.check or a.verify or a.paper == "all":
             return inp.skip()
         raise SystemExit(f"paper_route: inputs absent: {', '.join(inp.absent)}")
-    tr = trace(a.paper)
-    page = REPO / PAPERS[a.paper]["page"]
+    tr = trace(key, graph=graph)
+    name = PAPERS[key]["name"]
+    page = REPO / PAPERS[key]["page"]
+    docs = " + ".join(d.name for d in tr["docs"])
     if a.list:
+        print(f"── {name} ──")
         for s in tr["route"]:
             d = tr["direct"].get(s)
             why = (f"{d['fields']} field(s) {' '.join(d['figures'] + d['tables'])}".strip() if d else
@@ -850,7 +1097,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  {s:40s} {why}")
         for x in tr["faults"]:
             print(f"  FAULT {x}")
-        print(f"paper_route: {len(tr['route'])} step(s) for {PAPERS[a.paper]['name']} ({tr['doc'].name}), "
+        print(f"paper_route: {len(tr['route'])} step(s) for {name} ({docs}), "
               f"{len(tr['fields'])} field(s), {len(tr['paper']['figures'])} figure(s), "
               f"{len(tr['paper']['tables'])} table(s)")
         return 0 if not tr["faults"] else 1
@@ -877,9 +1124,30 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  FAIL  {rel} is {'missing' if cur is None else 'stale'} against a fresh build — "
               f"python3 tools/paper_route.py --write")
         rc = 1
-    print(f"paper_route: {'OK' if rc == 0 else 'FAIL'} — {PAPERS[a.paper]['name']} ({tr['doc'].name}): "
+    print(f"paper_route: {'OK' if rc == 0 else 'FAIL'} — {name} ({docs}): "
           f"route of {len(tr['route'])} step(s), {len(tr['fields'])} field(s), {len(tr['paper']['figures'])} "
           f"figure(s), {len(tr['paper']['tables'])} table(s)")
+    return rc
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
+    g = ap.add_mutually_exclusive_group(required=True)
+    for f in ("--list", "--write", "--check", "--verify", "--selftest"):
+        g.add_argument(f, action="store_true")
+    ap.add_argument("--paper", default="all", choices=SERIES + ["all"],
+                    help="a paper of the series (D-384), or all of them in series order (the default)")
+    a = ap.parse_args(argv)
+    if a.selftest:
+        return selftest()
+    keys = SERIES if a.paper == "all" else [a.paper]
+    graph = Graph()
+    rc = 0
+    for key in keys:
+        rc = max(rc, run_one(key, a, graph))
+    if len(keys) > 1 and (a.check or a.verify):
+        print(f"paper_route --{'check' if a.check else 'verify'}: {'OK' if rc == 0 else 'FAIL'} — "
+              f"{len(keys)} paper(s): {', '.join(PAPERS[k]['name'] for k in keys)}")
     return rc
 
 

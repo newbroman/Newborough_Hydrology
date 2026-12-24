@@ -18,7 +18,11 @@
 # mirrors regenerated before it would be stale the moment it ran.
 #
 # ============================================================================
-# VERSION 1.54.0 - 2026-12-24   PR #2 merged (Martin 2026-12-24: "merge pull requests 2"): the mirrors section gates
+# VERSION 1.55.0 - 2026-12-24   D-383 Note 2026-12-24 ("every paper gets its route"; Martin: "Yes to card 5"): the paper
+#                               route section judges every paper of the series (D-384: M, U, 1, C, 2), each page
+#                               docs/papers/paper_<X>/PIPELINE.md against a fresh build (paper_route 1.3.0 defaults to
+#                               all papers; the command lines are unchanged, so --fix and ship_regenerate cover them).
+# 1.54.0 - 2026-12-24   PR #2 merged (Martin 2026-12-24: "merge pull requests 2"): the mirrors section gates
 #                               `refresh_mirrors.py --selftest` (1.14.0: --check takes the content stamp as the
 #                               authority, so a fresh pull's mtimes no longer read STALE). Written 2026-12-20 as 1.52.0
 #                               on branch claude/relaxed-wright-ud64mu, which never reached main.
@@ -950,12 +954,14 @@ selftest_gate tools/build_pipeline_index.py --selftest
 python3 tools/build_pipeline_index.py --check || rc=1
 
 echo
-section "── paper route (does Paper M's reviewers' page match a fresh build?) ──"
+section "── paper routes (does each paper's reviewers' page match a fresh build?) ──"
 # 1.52.0 (D-383 (3), 2026-12-23): docs/papers/paper_M/PIPELINE.md traces every Paper M field, figure and table to
 # the step that makes it and lists the route `run_analysis.py --paper M` runs, all derived from the paper's fields,
 # number_fields.csv, table_configs and pipeline_provenance.json. Content against a fresh build; also FAILS when a
 # field, figure or table traces to no step in the run order. SKIPs where the Paper M ODT is absent (D-327). The ship
 # rebuilds it (ship_regenerate), so red here after a ship is a defect in the builder.
+# 1.55.0 (D-383 Note 2026-12-24): every paper of the series, M, U, 1, C, 2 (D-384), each with its own page; a paper
+# whose ODT is absent SKIPs on its own.
 selftest_gate tools/paper_route.py --selftest
 python3 tools/paper_route.py --check || rc=1
 

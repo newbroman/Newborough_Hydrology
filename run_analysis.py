@@ -17,6 +17,7 @@ Usage
   python run_analysis.py --deps        # print the down-pipeline dependency audit and exit
   python run_analysis.py --paper M     # run only the steps Paper M needs (D-383; tools/paper_route.py)
   python run_analysis.py --paper M --dry-run   # ... print that route and run nothing
+                                       # every paper of the series has its route: --paper M|U|1|C|2 (D-384)
   python run_analysis.py --no-colour   # disable coloured output
 
 Pipeline structure
@@ -204,7 +205,7 @@ import uuid
 from collections import namedtuple
 from pathlib import Path
 
-__version__ = "2.38.1"  # 2026-12-23 (the NRG coordinator chat; Martin: "update run analysis"): step 11's description names the clearfell suite 10a\u201310n, the fourteen sub-scripts run_10_clearfell.SUBSCRIPTS runs (10n was added without the text). Text only. Was "2.38.0"  # 2026-12-23 (D-383 (3); the NRG coordinator chat, closing the paper-route gaps Martin approved): _declared_inputs() reads a SCRIPT_LEDGER Consumes token with a directory and a wildcard as a repo-relative glob and records every file it matches, and a gzipped name (.csv.gz) as itself (until now it resolved as the .csv it does not name, so era5_waves_frontage_hourly.csv.gz and every MIDAS hourly file went unrecorded). A step records the new inputs from its next run; nothing else changes. Was "2.37.0"  # 2026-12-23 (D-383 (2); Martin: "create a decision entry log for the paper-m route and page"): --paper M runs only the steps Paper M's fields, figures and tables need, in pipeline order, then the settle pass; the route is worked out by tools/paper_route.py from the paper's fields, number_fields.csv, table_configs and the recorded provenance, never listed here. --dry-run prints it and runs nothing. A reviewer's route: a ship still runs the full pipeline. No step added; _DOCUMENTED_COUNTS untouched. Was "2.36.0"  # 2026-12-23 (D-383 (7); Martin: "script 47's paper M figures into its own step"; changelog 2026-12-23c): Script 47b registered in Phase 18 before 47 (tier D, default): the hindcast's numbers and paper figure in every full run, no film. _DOCUMENTED_COUNTS: total_registered 70 -> 71, by_tier.display_utility 8 -> 9, by_exec.default 54 -> 55; phases unchanged (22). Was "2.35.0"  # 2026-12-02 (D-359, J-36; Martin: "c4 findings should be a pipeline step"): Script 56 registered in Phase 21 after 54 (tier X, opt-in): forest against warren. _DOCUMENTED_COUNTS: total_registered 69 -> 70, by_tier.optin_diagnostic 16 -> 17, by_exec.optin 12 -> 13; phases unchanged (22); the Phase 21 label names Script 56. Was "2.34.0"  # 2026-11-27 (D-347 (4) Note; Martin "include the numbers, add a pipeline step"): Script 26d registered in Phase 13 after 26c (tier A, default): spring level against the summer minimum that follows it. _DOCUMENTED_COUNTS: total_registered 68 -> 69, by_tier.analytical_toplevel 44 -> 45, by_exec.default 53 -> 54; phases unchanged (22). Was "2.33.2"  # 2026-11-27 (D-348): step text and the default-k prompt say k = 4 (pipeline_params). Was "2.33.1"  # 2026-11-27 (D-347 run): a provenance record whose script no longer exists in src/ is dropped when the file is rewritten (50_record_length.py, split into 50a-e by J-15, was carried forward and went stale when its inputs moved). Was "2.33.0"  # Hollingham (2026) - 2026-11-24 (D-340 draft, Martin: "build it"). A --step run takes its
+__version__ = "2.39.0"  # 2026-12-24 (D-383 Note 2026-12-24, "every paper gets its route"; Martin, NRG coordinator chat: "Yes to card 5"): --paper takes every paper of the series (D-384: M, U, 1, C, 2), its choices read from tools/paper_route.PAPERS by _paper_keys(), so a later paper is one row there and nothing here; the banner names the paper and any companion traced with it (Paper 1's SI). No step added; _DOCUMENTED_COUNTS untouched. Was "2.38.1"  # 2026-12-23 (the NRG coordinator chat; Martin: "update run analysis"): step 11's description names the clearfell suite 10a\u201310n, the fourteen sub-scripts run_10_clearfell.SUBSCRIPTS runs (10n was added without the text). Text only. Was "2.38.0"  # 2026-12-23 (D-383 (3); the NRG coordinator chat, closing the paper-route gaps Martin approved): _declared_inputs() reads a SCRIPT_LEDGER Consumes token with a directory and a wildcard as a repo-relative glob and records every file it matches, and a gzipped name (.csv.gz) as itself (until now it resolved as the .csv it does not name, so era5_waves_frontage_hourly.csv.gz and every MIDAS hourly file went unrecorded). A step records the new inputs from its next run; nothing else changes. Was "2.37.0"  # 2026-12-23 (D-383 (2); Martin: "create a decision entry log for the paper-m route and page"): --paper M runs only the steps Paper M's fields, figures and tables need, in pipeline order, then the settle pass; the route is worked out by tools/paper_route.py from the paper's fields, number_fields.csv, table_configs and the recorded provenance, never listed here. --dry-run prints it and runs nothing. A reviewer's route: a ship still runs the full pipeline. No step added; _DOCUMENTED_COUNTS untouched. Was "2.36.0"  # 2026-12-23 (D-383 (7); Martin: "script 47's paper M figures into its own step"; changelog 2026-12-23c): Script 47b registered in Phase 18 before 47 (tier D, default): the hindcast's numbers and paper figure in every full run, no film. _DOCUMENTED_COUNTS: total_registered 70 -> 71, by_tier.display_utility 8 -> 9, by_exec.default 54 -> 55; phases unchanged (22). Was "2.35.0"  # 2026-12-02 (D-359, J-36; Martin: "c4 findings should be a pipeline step"): Script 56 registered in Phase 21 after 54 (tier X, opt-in): forest against warren. _DOCUMENTED_COUNTS: total_registered 69 -> 70, by_tier.optin_diagnostic 16 -> 17, by_exec.optin 12 -> 13; phases unchanged (22); the Phase 21 label names Script 56. Was "2.34.0"  # 2026-11-27 (D-347 (4) Note; Martin "include the numbers, add a pipeline step"): Script 26d registered in Phase 13 after 26c (tier A, default): spring level against the summer minimum that follows it. _DOCUMENTED_COUNTS: total_registered 68 -> 69, by_tier.analytical_toplevel 44 -> 45, by_exec.default 53 -> 54; phases unchanged (22). Was "2.33.2"  # 2026-11-27 (D-348): step text and the default-k prompt say k = 4 (pipeline_params). Was "2.33.1"  # 2026-11-27 (D-347 run): a provenance record whose script no longer exists in src/ is dropped when the file is rewritten (50_record_length.py, split into 50a-e by J-15, was carried forward and went stale when its inputs moved). Was "2.33.0"  # Hollingham (2026) - 2026-11-24 (D-340 draft, Martin: "build it"). A --step run takes its
 #   pass token from NRG_RUN_SCOPE_ID when tools/run_scope.py sets it, so a scoped run of several steps is one pass.
 # 2.32.0  # Hollingham (2026) - 2026-11-24 (Fable review). After each successful step, record the code
 #   that ran (tools/code_signature.py -> outputs/pipeline_code_signatures.json); output_lag 1.2.0 judges by it.
@@ -1782,6 +1783,14 @@ def run_full_pipeline(from_step: int = 1, include_supplementary: bool = False) -
     say_info(f"pipeline_manifest.json written to {OUT_MANIFEST}")
     say_info(f"total run time: {_elapsed:0.1f} min")
 
+def _paper_keys() -> list[str]:
+    """2.39.0 (D-383 Note 2026-12-24): the papers that have a route are tools/paper_route.py's PAPERS table, in series
+    order (D-384) - one row there is one more paper here; nothing is listed in this file."""
+    sys.path.insert(0, str(ROOT_DIR / "tools"))
+    import paper_route as _pr  # noqa: E402
+    return list(_pr.SERIES)
+
+
 def run_paper_route(key: str, dry_run: bool = False) -> None:
     """2.37.0 (D-383 (2)): run only the steps a paper needs. The list comes from tools/paper_route.py, which derives it
     from the paper's fields, figures and tables and the recorded provenance (their writers, then those steps' upstream
@@ -1794,12 +1803,13 @@ def run_paper_route(key: str, dry_run: bool = False) -> None:
     if tr["faults"]:
         for x in tr["faults"]:
             say_err(f"paper route: {x}")
-        raise RuntimeError(f"the Paper {key} route is incomplete (python3 tools/paper_route.py --list)")
+        raise RuntimeError(f"the Paper {key} route is incomplete (python3 tools/paper_route.py --paper {key} --list)")
     unknown = [s for s in tr["route"] if s not in _STEP_BY_SCRIPT]
     if unknown:
         raise RuntimeError(f"paper route names unregistered step(s): {', '.join(unknown)}")
     order = sorted((_STEP_BY_SCRIPT[s] for s in tr["route"]), key=lambda rs: rs.index)
-    _banner(f"PAPER {key} ROUTE  \u00b7  {len(order)} of {len(_ALL_STEPS)} registered steps ({tr['doc'].name})")
+    _banner(f"PAPER {key} ROUTE  \u00b7  {len(order)} of {len(_ALL_STEPS)} registered steps "
+            f"({' + '.join(d.name for d in tr.get('docs', [tr['doc']]))})")
     for rs in order:
         d = tr["direct"].get(rs.script)
         why = (f"{d['fields']} field(s) " + " ".join(d["figures"] + d["tables"])).strip() if d else "upstream"
@@ -2439,10 +2449,10 @@ def main() -> None:
                         help="Print the in-app help page and exit")
     parser.add_argument("--deps", action="store_true",
                         help="Print the down-pipeline dependency audit and exit")
-    parser.add_argument("--paper", dest="paper", metavar="KEY", choices=["M"],
+    parser.add_argument("--paper", dest="paper", metavar="KEY", choices=_paper_keys(),
                         help="Run only the steps the paper's fields, figures and tables need, in pipeline order "
-                             "(D-383; the route is derived by tools/paper_route.py). A reviewer's route: a ship "
-                             "still runs --full --with-supplementary")
+                             f"(D-383, D-384; one of {', '.join(_paper_keys())}; the route is derived by "
+                             "tools/paper_route.py). A reviewer's route: a ship still runs --full --with-supplementary")
     parser.add_argument("--dry-run", dest="dry_run", action="store_true",
                         help="With --paper: print the route and exit without running a step")
     parser.add_argument("--no-claim", dest="no_claim", action="store_true",

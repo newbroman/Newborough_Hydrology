@@ -123,6 +123,10 @@ group_n_wells_cluster_level,C4 (Main Forest),,9.0,wells,wells the group's cluste
 group_n_wells,"C3f (Western Dune, forest)",,7.0,wells,"wells of the cluster-level group (cluster x land cover, D-348 Note), boundary wells included"
 group_n_wells_cluster_level,"C3f (Western Dune, forest)",,5.0,wells,wells the group's cluster-level quantities use: boundary and set-aside wells left out (D-348)
 boundary_n_wells,,,14.0,wells,"wells whose consensus margin is not significantly above zero (D-379), or placed by consensus"
+boundary_n_wells,C1 (Lake Edge),,1.0,wells,"boundary wells (D-379) of this hydrogeological cluster, of the network total in the unqualified boundary_n_wells row"
+boundary_n_wells,C2 (Dune),,7.0,wells,"boundary wells (D-379) of this hydrogeological cluster, of the network total in the unqualified boundary_n_wells row"
+boundary_n_wells,C3 (Western Dune),,6.0,wells,"boundary wells (D-379) of this hydrogeological cluster, of the network total in the unqualified boundary_n_wells row"
+boundary_n_wells,C4 (Main Forest),,0.0,wells,"boundary wells (D-379) of this hydrogeological cluster, of the network total in the unqualified boundary_n_wells row"
 consensus_placed_n_wells,,,1.0,wells,wells placed by consensus in another cluster than Ward's (D-348 (3)): D9
 boundary_gap_lo,,,0.10404063545150502,,information since D-379 (was D-352's line): lower end of the largest gap in the sorted consensus margins at or below their 0.5 quantile
 boundary_gap_hi,,,0.2007738333333334,,information since D-379: upper end of that gap

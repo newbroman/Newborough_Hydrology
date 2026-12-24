@@ -33,6 +33,7 @@ sy_sweep_inside_at_F0,C5,,1.0,flag,"1 = the uncorrected (F = 0) event-median S_a
 sy_sweep_n_inside,C5,,20.0,grid points,"interception fractions of the 21-point sweep grid at which the event-median S_a lies inside the open-dune range (robustness check, D-349 (7))"
 sy_sweep_F_inside_min,C5,,0.0,,smallest grid F with the event-median S_a inside the open-dune range
 sy_sweep_F_inside_max,C5,,0.4,,largest grid F with the event-median S_a inside the open-dune range
+sy_sweep_F_outside,C5,,0.1,,"the single grid F at which the event-median S_a lies outside the open-dune range (NaN, with a warning, when none or more than one does; Paper 1 names the exception)"
 sy_unclipped_forest_uncorrected,C5_vs_C3,,0.6326735876385102,,"unclipped event-median S_a of the forest group, uncorrected; C3f (Western Dune, forest) against C3o (Western Dune, open), the same hydrogeological cluster under the other cover (D-349 (7))"
 sy_unclipped_forest_corrected,C5_vs_C3,,0.43968591146988445,,"unclipped event-median S_a of the forest group, corrected at F = 0.24; C3f (Western Dune, forest) against C3o (Western Dune, open), the same hydrogeological cluster under the other cover (D-349 (7))"
 sy_unclipped_open,C5_vs_C3,,0.4596371042061428,,"unclipped event-median S_a of the open group; C3f (Western Dune, forest) against C3o (Western Dune, open), the same hydrogeological cluster under the other cover (D-349 (7))"

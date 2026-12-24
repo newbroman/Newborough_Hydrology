@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-23T22:49:22",
- "orchestrator": "2.38.0",
+ "generated": "2026-12-24T12:18:12",
+ "orchestrator": "2.38.1",
  "steps": {
   "00_climate_summary.py": {
    "emitted": {
@@ -586,7 +586,7 @@
   },
   "17_wtf_specific_yield.py": {
    "emitted": {
-    "outputs/17_wtf_specific_yield/17_report_numbers.csv": "69e791404f71bbebcec6d22d8f26beaf9be13ef2c8caad8e21d51763ab6c2012",
+    "outputs/17_wtf_specific_yield/17_report_numbers.csv": "548d1d0b81cc07cfda2899cd71f0761fa25324d44fa27e49946220f32add1106",
     "outputs/17_wtf_specific_yield/17_wtf_01_sy_estimates.csv": "7c71d913104e4cd7de16f5731942ead24b7cbcc445d5df5f57838a89e8180800",
     "outputs/17_wtf_specific_yield/17_wtf_02_regression.png": "53cba13eeaa0ebd6a2d2872296085711124bbe4ba96f87251dd91ce7772269f5",
     "outputs/17_wtf_specific_yield/17_wtf_03_event_boxplot.png": "180a44af8fbbee9b6b53f5999442305b3d1a7abee0e36469ea61e47c01aef12f",
@@ -602,9 +602,9 @@
     "outputs/03_state_space_model/03_03_cluster_mechanistic_coefficients.csv": "77666dbd61fe2f2ace3867fefe081aa8e5c4b2184e3eba59886c49bc325d8c3e"
    },
    "inputs_unresolved": [],
-   "seconds": 3.9,
-   "started": "2026-12-23T13:06:28",
-   "version": "1.14.0"
+   "seconds": 4.1,
+   "started": "2026-12-24T12:18:08",
+   "version": "1.15.0"
   },
   "18_wtf_spatial.py": {
    "emitted": {

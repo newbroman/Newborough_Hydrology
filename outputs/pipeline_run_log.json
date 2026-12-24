@@ -127,8 +127,8 @@
    "step": "22/71  Water balance decomposition"
   },
   "17_wtf_specific_yield.py": {
-   "last_run": "2026-12-23T13:06:32",
-   "seconds": 3.9,
+   "last_run": "2026-12-24T12:18:12",
+   "seconds": 4.1,
    "status": "ok",
    "step": "21/71  WTF cluster Sy estimation"
   },
@@ -433,5 +433,5 @@
    "step": "11/71  Clear-fell BACI analysis suite (10a\u201310m)"
   }
  },
- "updated": "2026-12-23T22:49:22"
+ "updated": "2026-12-24T12:18:12"
 }

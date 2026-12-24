@@ -30,7 +30,7 @@ S.12 §"Forest interception correction"; see also `wtf_interception_methodology.
 in the project store.
 """
 
-__version__ = "1.14.0"  # 2026-12-05 (D-370; Martin 12:51 card review-2026-12-05-d370-followons, C): beta_2_ratio_forest_to_open beside beta_1_ratio_forest_to_open - the forest group's centroid beta_2 (03_03, Model B) over the open group's, same pair and definition. Additive: no existing value moves. Was "1.13.1"  # 2026-11-28 (D-320 Note, Martin: "use apparent specific yield everywhere"): S_a is labelled the apparent specific yield (Healy and Cook, 2002) in figure titles, axis labels and the banner; no number changes. Was "1.13.0"  # 2026-11-27 (D-349 (1) A5, (7) B5): the frame is cut at RECORD_FIT_START (D-347); Approach C's interception-corrected forest value is written on the Corrected=True row, not the uncorrected one; the interception sweep is reported as a robustness check that does not discriminate (C4 inside the open-dune range uncorrected), with the unclipped event median beside it; the interception evidence is C3f against C3o (same cluster, other cover): unclipped event medians and the beta_1 ratio from 03_03 (report numbers and summary); a Cluster_ID column so no consumer reads a group id from a label. Was "1.12.0"  # 2026-11-27 (D-348): text and notes name the forest groups C4 and C3f; the cluster series are Script 03's cluster-level centroids, no code change. Was "1.11.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
+__version__ = "1.15.0"  # 2026-12-24 (Paper 1 v1_194; Martin approved the forest-correction draft, coordinator card 2026-12-24 12:11): sy_sweep_F_outside for C3f, the one interception fraction of the sweep grid at which its event-median S_a lies outside the open-dune range (NaN with a warning when none or several do). Additive: no existing value moves. Was "1.14.0"  # 2026-12-05 (D-370; Martin 12:51 card review-2026-12-05-d370-followons, C): beta_2_ratio_forest_to_open beside beta_1_ratio_forest_to_open - the forest group's centroid beta_2 (03_03, Model B) over the open group's, same pair and definition. Additive: no existing value moves. Was "1.13.1"  # 2026-11-28 (D-320 Note, Martin: "use apparent specific yield everywhere"): S_a is labelled the apparent specific yield (Healy and Cook, 2002) in figure titles, axis labels and the banner; no number changes. Was "1.13.0"  # 2026-11-27 (D-349 (1) A5, (7) B5): the frame is cut at RECORD_FIT_START (D-347); Approach C's interception-corrected forest value is written on the Corrected=True row, not the uncorrected one; the interception sweep is reported as a robustness check that does not discriminate (C4 inside the open-dune range uncorrected), with the unclipped event median beside it; the interception evidence is C3f against C3o (same cluster, other cover): unclipped event medians and the beta_1 ratio from 03_03 (report numbers and summary); a Cluster_ID column so no consumer reads a group id from a label. Was "1.12.0"  # 2026-11-27 (D-348): text and notes name the forest groups C4 and C3f; the cluster series are Script 03's cluster-level centroids, no code change. Was "1.11.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
 #   replaces this script's inline rcParams dict, so MPL_DEFAULTS (fonts, T-176's hinting pins) reaches its figures;
 #   only the keys where it departs from the house are set after it. Figures move on the next run.
 # "1.10.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b; Martin 2026-11-12: the drainage correction
@@ -1042,6 +1042,22 @@ def write_report_numbers(table, out_path, excluded_datum=None, sweep=None, evide
                         note="smallest grid F with the event-median S_a inside the open-dune range")
                 rpt.add("sy_sweep_F_inside_max", float(inside["F"].max()), unit="", well=cid,
                         note="largest grid F with the event-median S_a inside the open-dune range")
+            # 1.15.0 (Paper 1 v1_194, Martin 2026-12-24): the one grid F at which C3f, the forest group that shares
+            # its hydrogeological cluster with an open group, lies OUTSIDE the open-dune range. Paper 1 names it
+            # ("at every fraction tried except 0.10"), so the row exists only while exactly one F is outside:
+            # with none or several it is NaN and warned, and the sentence cannot go quietly wrong.
+            if GROUP_HYDRO_CLUSTER.get(i, i) != i:
+                outside = sw[~sw["within_open_dune_range"].astype(bool)]
+                if len(outside) == 1:
+                    f_out = float(outside["F"].iloc[0])
+                else:
+                    f_out = np.nan
+                    warn(f"sy_sweep_F_outside {cid}: {len(outside)} grid F outside the open-dune range "
+                         f"({', '.join(f'{f:g}' for f in outside['F'])}); written as NaN, because Paper 1 names "
+                         "exactly one exception")
+                rpt.add("sy_sweep_F_outside", f_out, unit="", well=cid,
+                        note="the single grid F at which the event-median S_a lies outside the open-dune range "
+                             "(NaN, with a warning, when none or more than one does; Paper 1 names the exception)")
     for ev in (evidence or []):
         pair = f"{ev['forest_key']}_vs_{ev['open_key']}"
         _src = (f"{CLUSTER_LABELS[ev['forest_key']]} against {CLUSTER_LABELS[ev['open_key']]}, the same "

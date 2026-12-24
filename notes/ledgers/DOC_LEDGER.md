@@ -5,14 +5,14 @@
 
 *Generated from `docs/PDF_MANIFEST.txt` with the live lag state from `tools/export_lag.py`. Living current-state; regenerate, do not hand-edit. `tools/export_lag.py` is the live authority.*
 
-**13 published PDFs** — 2 version-current, 6 lagging, 5 unversioned (mtime-only, not version-tracked).
+**13 published PDFs** — 1 version-current, 7 lagging, 5 unversioned (mtime-only, not version-tracked).
 
 | Published PDF | Source ODT (recorded) | Built (UTC) | State |
 |---|---|---|---|
 | `docs/academic_summaries/academic_summary.pdf` | `academic_Summary_v1_53.odt` | 2026-12-19T11:41:09Z | **STALE** |
 | `docs/academic_summaries/crynodeb_academaidd.pdf` | `crynodeb_academaidd_v1_39.odt` | 2026-12-19T11:41:11Z | **STALE** |
 | `docs/papers/paper_1/PAPER1_SI_methods.pdf` | `PAPER1_SI_methods_v1_60.odt` | 2026-12-19T19:25:43Z | **STALE** |
-| `docs/papers/paper_1/Paper1.pdf` | `Paper1_v1_193.odt` | 2026-12-21T19:18:41Z | current |
+| `docs/papers/paper_1/Paper1.pdf` | `Paper1_v1_193.odt` | 2026-12-21T19:18:41Z | **STALE** |
 | `docs/papers/paper_2/Hollingham_2026_Paper2_amended.pdf` | `Hollingham_2026_Paper2_amended_v80.odt` | 2026-12-19T23:10:48Z | current |
 | `docs/public_summaries/Newborough_Warren_Podsumowanie.pdf` | `public_summary_PL.odt` | 2026-12-16T02:48:54Z | unversioned |
 | `docs/public_summaries/Newborough_Warren_Public_Summary.pdf` | `public_summary_EN.odt` | 2026-12-16T02:48:54Z | unversioned |

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/web_tools/NRG_Web_Tools_Technical_Note.odt — do not edit. source-sha256=5b6c179538bef219 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/web_tools/NRG_Web_Tools_Technical_Note.odt — do not edit. source-sha256=1075f501a6c6492a pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 **Newborough Warren**
@@ -25,15 +25,15 @@ The Groundwater Flooding Forecaster (forecaster.html) is a single-page applicati
 
 # A2. Data Bundle Structure
 
-  ----------------------- --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  ----------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   **Key**                 **Contents**
-  cluster_coeffs          Per-cluster: label, peak_month, trough_month, P_flood slope A and intercept B, P_clim_total_mm, horizon_months, monthly_clim (12-month depth climatology). Five clusters: C1--C5.
+  cluster_coeffs          Per-cluster: label, peak_month, trough_month, P_flood slope A and intercept B, P_clim_total_mm, horizon_months, monthly_clim (12-month depth climatology). Five cluster groups, keyed C1--C5: C3 holds C3o and C5 holds C3f, the Western Dune's open and forest wells.
   block_tf                Seasonal transfer-function coefficients (b1, b2, c, R²) for each geographic block, split into winter and summer sub-models. Each block lists its member clusters.
   P_clim / PET_clim       Monthly climatological precipitation and PET (mm), keyed 1--12, from RAF Valley 2005--2026 means.
   winter_climatology_mm   Mean Oct--Mar cumulative rainfall (\~516 mm), the denominator for m_P.
   wells                   Array of well objects with: name, display_name, E/N (OSGB), ground_elev, cluster, nearest_cluster_only, default_h_prev, default_h_max, and (from the simplification) monthly_clim (per-well 12-month depth climatology), trough_month, and peak_month.
   base_layer              Map extent (OSGB: E 240100--243900, N 362100--365900 --- a 3800 m × 3800 m square), Base64 hillshade PNG, and KML feature polylines with styling.
-  ----------------------- --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  ----------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 # A3. Model Equations
 
@@ -61,14 +61,14 @@ where d_w is depth below ground (m, positive), A is slope (mm/m), and B is inter
 
 # A4. Cluster and Block Mapping
 
-  ------------- ------------------ ---------------- ---------- -------------
-  **Cluster**   **Label**          **Block TF**     **Peak**   **Horizon**
-  C1            Lake Edge          Lake_Edge        Jan        4 mo
-  C2            Dune               Eastern_Block    Jan        4 mo
-  C3            Western Residual   Western_Block    Feb        5 mo
-  C4            Main Forest        Forest           Feb        5 mo
-  C5            Coastal Forest     Coastal_Forest   Feb        5 mo
-  ------------- ------------------ ---------------- ---------- -------------
+  ------------- ---------------------------- ---------------- ---------- -------------
+  **Cluster**   **Label**                    **Block TF**     **Peak**   **Horizon**
+  C1            Lake Edge                    Lake_Edge        Jan        4 mo
+  C2            Dune                         Eastern_Block    Jan        4 mo
+  C3            Western Dune, open (C3o)     Western_Block    Feb        5 mo
+  C4            Main Forest                  Forest           Feb        5 mo
+  C5            Western Dune, forest (C3f)   Coastal_Forest   Feb        5 mo
+  ------------- ---------------------------- ---------------- ---------- -------------
 
 # A5. Per-Well Monthly Climatology
 
@@ -157,7 +157,7 @@ where P_eff_sc = P × sP + P × sP × (I₀ − I_scenario) at forest wells (a r
 
 # B4. Scenario Parameter Sets
 
-From v2.6.0, the β₂ scaling is seasonally resolved: separate sB2_w (winter) and sB2_s (summer) multipliers replace the former per-cluster sB2_c4/sB2_c5 controls. Both are applied identically to C4 and C5.
+From v2.6.0, the β₂ scaling is seasonally resolved: separate sB2_w (winter) and sB2_s (summer) multipliers replace the former per-cluster sB2_c4/sB2_c5 controls. Both are applied identically to C4 and C3f.
 
   -------------- ---------- ---------- ------------ ------------ ------------- ----------- -----------
   **Scenario**   **sP_w**   **sP_s**   **sPET_w**   **sPET_s**   **I_c4/c5**   **sB2_w**   **sB2_s**
@@ -233,7 +233,7 @@ Uses Chart.js 4.4.1 from cdnjs. Well data serialised as JSON point objects. A cu
 
 # C5. Cluster Styling
 
-Colours, labels, and markers defined in utils/config.py (CLUSTER_COLOURS, CLUSTER_LABELS, CLUSTER_MARKERS) as the single source of truth. Five clusters under the k = 5 partition: C1 Lake Edge, C2 Dune, C3 Western Residual, C4 Main Forest, C5 Coastal Forest.
+Colours, labels, and markers defined in utils/config.py (CLUSTER_COLOURS, CLUSTER_LABELS, CLUSTER_MARKERS) as the single source of truth. Four clusters under the k = 4 partition, shown as five groups: C1 Lake Edge, C2 Dune, C3o and C3f (the Western Dune's open and forest wells, keyed 3 and 5), C4 Main Forest.
 
 # C6. Build Provenance
 

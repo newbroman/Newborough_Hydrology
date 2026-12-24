@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_plain_v1_11.odt — do not edit. source-sha256=8a0e7b6e5ff832c7 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_plain_v1_12.odt — do not edit. source-sha256=0b05febf328f7c91 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Reading the water table: a plain-language guide to the dune-aquifer paper
@@ -77,13 +77,13 @@ Drainage needs something to drain *towards*. Rather than assume a floor, the mod
 
 **Rain.** The Lake Edge responds most. About 26--28 mm of rain lifts the water table by 100 mm in the open dune, but 41--43 mm under the pines: about two-fifths more rain for the same rise, consistent with the canopy catching part of it.
 
-**Evaporation.** Atmospheric draw is highest at the Lake Edge, where the water table stands shallowest, and lowest in the Coastal Forest, which loses only about half as much as the Main Forest under the same trees.
+**Evaporation.** Atmospheric draw is highest at the Lake Edge, where the water table stands shallowest, and lowest at the Western Dune's forest wells, which lose only about half as much as the Main Forest under the same trees.
 
 **Drainage.** The strongest contrast of all: the water table returns to its usual level fastest at the Lake Edge, where the lake takes water quickly, more slowly in the Dune and the Western Residual, and more slowly still in the Coastal Forest. In the Main Forest the record does not pin it down.
 
 ## []{#anchor-1}Is it the trees or the ground?
 
-The canopy is not the same everywhere. Measured from aerial photographs within 30 m of each forest well, its density varies widely from well to well. Yet it does not explain why the forest wells differ, and the Main Forest and Coastal Forest wells have much the same canopy. Height above sea level explains 93% of the difference in atmospheric draw between them: higher wells lose more. The paper reads this as the effect of a deeper water table under a thicker, drier layer of sand, and earlier measurements in the plantation (Freeman, 2008) found the water table about 1.07 m deeper than on the open Warren and the soil about half as moist. So the split between the two forest groups is best read as a difference of height and ground beneath one canopy. The ground under the plantation has not been drilled, so this rests on the shape of the land and the model's numbers.
+The canopy is not the same everywhere. Measured from aerial photographs within 30 m of each forest well, its density varies widely from well to well. Yet it does not explain why the forest wells differ, and the Main Forest wells and the Western Dune's forest wells have much the same canopy. Height above sea level explains 93% of the difference in atmospheric draw between them: higher wells lose more. The paper reads this as the effect of a deeper water table under a thicker, drier layer of sand, and earlier measurements in the plantation (Freeman, 2008) found the water table about 1.07 m deeper than on the open Warren and the soil about half as moist. So the split between the two forest groups is best read as a difference of height and ground beneath one canopy. The ground under the plantation has not been drilled, so this rests on the shape of the land and the model's numbers.
 
 # []{#anchor-1}5. Is the ground different under the forest?
 
@@ -115,7 +115,7 @@ The fitted-floor model puts drainage at 40% of the water lost at the Lake Edge, 
 
 ## []{#anchor-1}How quickly does it recover?
 
-How quickly the water table settles back after a wet or dry spell is its **mean-reversion time**: the time a departure takes to shrink to about a third of its size. The model (the fitted-floor model of the sister paper) gives 2.0 months for the Lake Edge group, 4.5 for the Dune and 9.4 for the Western Residual; in the Main Forest it cannot say.
+How quickly the water table settles back after a wet or dry spell is its **mean-reversion time**: the time a departure takes to shrink to about a third of its size. The model (the fitted-floor model of the sister paper) gives 2.0 months for the Lake Edge group, 4.5 for the Dune and 9.4 for the Western Dune's open wells; in the Main Forest it cannot say.
 
 The sister paper (Hollingham, 2026c) shows that the readings give the same times with no model at all, so the drainage coefficient measures how fast the water table recovers, not drainage to a real floor.
 

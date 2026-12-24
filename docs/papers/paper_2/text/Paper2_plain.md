@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_2/Paper2_plain_v1_13.odt — do not edit. source-sha256=16012058eea67e5c pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_2/Paper2_plain_v1_14.odt — do not edit. source-sha256=b0f70e03b5432db5 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 What felling and scraping did to the water table: a plain-language guide to the dune-restoration paper
@@ -27,7 +27,7 @@ The paper asks three questions. Did either intervention raise the water table, i
 
 Newborough Warren lies on the south-west coast of Anglesey. Groundwater flows south from a rocky ridge through a single body of clean dune sand, then splits around a central high point. The forested western block drains south-west towards Caernarfon Bay; the open eastern dune drains towards the Menai Strait. That split matters later.
 
-The study rests on 88 **dipwells** read by hand at the end of each month for 21 years. The wells are sorted into five groups, or **clusters**, set out in the companion aquifer paper (Hollingham, 2026a): C1 Lake Edge, C2 Dune, C3 Western Residual, C4 Main Forest and C5 Coastal Forest. The two forest clusters carry the same Corsican pine but stand on different ground: C4 on thinner sand over uneven rock, C5 on deeper coastal sand. The western shore is eroding.
+The study rests on 88 **dipwells** read by hand at the end of each month for 21 years. The wells are sorted into four groups, or **clusters**, set out in the companion aquifer paper (Hollingham, 2026a): C1 Lake Edge, C2 Dune, C3 Western Dune and C4 Main Forest. Only the Western Dune lies under two covers, so its open wells (C3o) and its forest wells (C3f) are reported apart: two groups of one cluster, not a fifth cluster. The forest therefore covers C4 and C3f, which carry the same Corsican pine but stand on different ground: C4 on thinner sand over uneven rock, C3f on deeper coastal sand. The western shore is eroding.
 
 ## []{#anchor}The scrape
 
@@ -35,7 +35,7 @@ In April 2015 the ground surface of one slack, watched by the dipwell CEH36, was
 
 ## []{#anchor}The felling
 
-In December 2017 about 4.2 ha of Corsican pine was clearfelled. The block straddles the blurred boundary between the two forest clusters, so it is not a clean single-group experiment. Only one well, WMC3, lies inside it; four sit near its edge. CEH36 lies about 340 m seaward and downhill of the felled block, which is why the two interventions have to be untangled. The felling was meant as an experiment, to settle what effect the forest was having on the dunes. But it came less than three years after the scrape, which no one allowed for, and the wells put in to watch it had too little record clear of the scrape to be useful.
+In December 2017 about 4.2 ha of Corsican pine was clearfelled. The block straddles the blurred boundary between the Main Forest (C4) and the forest of the Western Dune (C3f), so it is not a clean single-group experiment. Only one well, WMC3, lies inside it; four sit near its edge. CEH36 lies about 340 m seaward and downhill of the felled block, which is why the two interventions have to be untangled. The felling was meant as an experiment, to settle what effect the forest was having on the dunes. But it came less than three years after the scrape, which no one allowed for, and the wells put in to watch it had too little record clear of the scrape to be useful.
 
 # []{#anchor}3. How the comparison works
 
@@ -139,13 +139,13 @@ The Main Forest gains more than the Coastal Forest from the same felling, becaus
 
 All three are small beside a dry-climate scenario, an order of magnitude larger. And they are worked out well by well, with no flow between wells, so they cannot show any effect at the open-dune clusters.
 
-## []{#anchor-1}The Coastal Forest puzzle
+## []{#anchor-1}The Western Dune forest puzzle
 
-The scenarios predict that felling would raise the Coastal Forest water table, yet that cluster shows the steepest decline in the network, a decline that belongs to the early record (refitted from 2011, its summer trend is flat). The paper's most plausible reading is that felling changes water lost upwards to the air, while the Coastal Forest is dominated by water drawn sideways to the retreating coast, which the scenarios do not represent. The coast accounts for about half of that cluster's summer decline, though the exact share depends on which wells the cluster contains.
+The scenarios predict that felling would raise the water table under the forest of the Western Dune (C3f), yet those wells show the steepest decline in the network, a decline that belongs to the early record (refitted from 2011, its summer trend is flat). The paper's most plausible reading is that felling changes water lost upwards to the air, while the forest of the Western Dune is dominated by water drawn sideways to the retreating coast, which the scenarios do not represent. The coast accounts for about half of that cluster's summer decline, though the exact share depends on which wells the cluster contains.
 
-# []{#anchor-1}7. What the plantation does to the water
+# []{#anchor-2}7. What the plantation does to the water
 
-## []{#anchor-1}Sink and shield
+## []{#anchor-2}Sink and shield
 
 The paper describes the forest as both a **sink** and a **shield**. As a sink, it catches about a quarter of the rain (24%, from the one measurement made in the plantation) and draws water up through the trees. As a shield, it takes up the sun's drying energy at the canopy before it reaches the water table.
 
@@ -155,29 +155,29 @@ One reading fits the record: felling did return rain to the ground, but the gain
 
 At the unfelled pine wells the draw rose over the same years, consistent either with the canopy maturing or with a by-product of fitting; the paper does not read it as a measured change in forest water use.
 
-## []{#anchor-1}The broadleaf well
+## []{#anchor-2}The broadleaf well
 
 One well, NW10, sits in broadleaf woodland planted after a 1993 clearance. It responds more to rain than the pine wells, consistent with bare winter branches letting more rain through. But it is a single well in an unusual position, an indication at most.
 
-## []{#anchor-1}How far does the forest's effect reach?
+## []{#anchor-2}How far does the forest's effect reach?
 
 Not to the eastern slacks. The drainage carries any change in the forest zone south-west towards Caernarfon Bay, not east. The modelled drawdown of the existing plantation fades over about 200 m; it reaches the lake-edge wells nearest the forest at 5--66 mm and the eastern wells furthest from it at 2 mm or less. This is a modelled illustration, not a measured drawdown; the felling record agrees, finding no response outside the forest zone.
 
 At the Lake Edge and Dune clusters, where the stakes are highest, the summer lows follow the site-wide climate signal, with no detectable influence from the forest.
 
-# []{#anchor-1}8. Against the site's background
+# []{#anchor-2}8. Against the site's background
 
-## []{#anchor-1}The coast and an unexplained decline
+## []{#anchor-2}The coast and an unexplained decline
 
 Both interventions have to be weighed against two background forces. The first is the coast. Before 2011 the wells nearest the shore stood higher than their models expect, and the record cannot say whether that was a shore that built and then retreated or a near-shore response to wet years. After 2011 the coastal effect cannot be separated from the 2015 scrapes.
 
 The second is a decline across the whole warren that the coast does not explain. Spread over the whole site, it comes to about 44% of the coastal term, which is the larger of the two. It is a central estimate that the record does not resolve, applied evenly by assumption although it varies across the site. Climate is the leading candidate for it, but the analysis isolates what the coast leaves behind, not a cause it has identified.
 
-## []{#anchor-1}The ordering
+## []{#anchor-2}The ordering
 
 Set against the coastal term, the modelled net loss from scraping is about 40% and the clearfell gain at most about 12%. Both interventions are small beside a background they cannot stop. The summer drought trajectory is approaching the wet-slack and dry-slack levels within the next one to two decades. The paper therefore frames the task at Newborough as adapting to an increasingly seasonal climate, keeping slacks able to flood, rather than restoring them to a former state.
 
-# []{#anchor-1}9. What the study cannot tell
+# []{#anchor-2}9. What the study cannot tell
 
 -   **Whether the felling worked.** The felling was one small block, with no replication and no clean baseline; the record cannot decide what it did (Section 4).
 -   **Cause, with certainty.** Neither intervention was assigned at random, so features of the chosen sites may confound the result.
@@ -188,25 +188,25 @@ Set against the coastal term, the modelled net loss from scraping is about 40% a
 -   **Broadleaf woodland.** One well, with under four years since its canopy closed, is indicative only.
 -   **The dates.** Apart from the April 2015 scrape, the intervention dates rest on the author's recollection; no operational record has been obtained.
 
-# []{#anchor-1}10. The questions people will ask
+# []{#anchor-2}10. The questions people will ask
 
-## []{#anchor-1}Should we fell more forest?
+## []{#anchor-2}Should we fell more forest?
 
 Felling at this scale may have been followed by a winter rise at the felled well, but there was no change in the summer low, and the record cannot say whether, over the year, the felled well gained or lost against the forest. A wider felling might keep a gain this one did not, but the record cannot test that; the paper sets out what a trial that could would need. The paper concludes that the hydrological case for felling rests on objectives within the forest, not on benefits to the wider slacks.
 
-## []{#anchor-1}Will felling help the eastern slacks?
+## []{#anchor-2}Will felling help the eastern slacks?
 
 The evidence says not. The forest drains towards Caernarfon Bay, not east, and no felling response was found outside the forest zone.
 
-## []{#anchor-1}Is scraping safe?
+## []{#anchor-2}Is scraping safe?
 
 It is the most directly effective intervention in the record. But it works like coastal erosion, and the model predicts it draws down the ground around it, although the record does not show this. At the coast, or repeated inland, it could chase the water inland; the eastern slacks, with dipwells uphill to watch, are the better place.
 
-## []{#anchor-1}What about climate?
+## []{#anchor-2}What about climate?
 
 Climate is the leading candidate for the unexplained site-wide decline, which outweighs both interventions across the site, but the paper does not identify it as the cause.
 
-# []{#anchor-1}11. Lessons for other sites
+# []{#anchor-2}11. Lessons for other sites
 
 The numbers belong to Newborough; the approach travels:
 
@@ -216,7 +216,7 @@ The numbers belong to Newborough; the approach travels:
 4.  Put interventions and background forces on a common footing across the whole site, so that a local gain is set against its cost elsewhere. It is the ranking exercise that transfers, not the order it produced here.
 5.  Design the trial before the felling: several blocks large enough to keep their gain, comparison wells well clear of each block, the coast and any scrape, a baseline of years, one change at a time, and the analysis fixed in advance. A short window can mistake a passing state for a lasting result, as the fading felling gain shows.
 
-# []{#anchor-1}Glossary
+# []{#anchor-2}Glossary
 
 **Atmospheric draw.** How far the water table falls for each millimetre of evaporative demand.
 
@@ -224,7 +224,7 @@ The numbers belong to Newborough; the approach travels:
 
 **Chase-inland cascade.** The risk that scraping drains the ground uphill, prompting further scrapes that push the drainage further inland.
 
-**Cluster.** One of five groups of wells whose water rises and falls alike.
+**Cluster.** One of four groups of wells whose water rises and falls alike.
 
 **Coastal-drift allowance.** A term in the analysis that absorbs the growing difference between wells caused by the retreating shore.
 
@@ -244,7 +244,7 @@ The numbers belong to Newborough; the approach travels:
 
 **Summer minimum.** The lowest the water table falls in a summer; the measure that decides whether a slack stays wet.
 
-# []{#anchor-1}Further reading
+# []{#anchor-2}Further reading
 
 Betson, M., Robins, N.S., Hulme, P.J. (2002) Hydrogeology of the Newborough Warren dune system, Anglesey. British Geological Survey / Environment Agency.
 

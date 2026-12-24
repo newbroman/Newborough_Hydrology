@@ -70,7 +70,11 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.4.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: ODT_GLOBS.
+__version__ = "1.4.2"  # Hollingham (2026) — 2026-12-24 (Daily Integrity Check, HANDOVER_NOTE 2026-12-23/24: "2 check(s)
+#   could not answer", unidentified; they were T-228 and T-229, timed out - reembed_figures 1.2.2 is the fix). A check
+#   runs in its own session and a timeout kills its process group: run(shell=True, timeout=) killed only /bin/sh and
+#   left the command running as an orphan, which finished the work and made the next sweep read clean.
+# 1.4.1  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: ODT_GLOBS.
 # 1.4.0  # Hollingham (2026) — 2026-11-26 (Martin: "fix the whole check-all process"; the Fable gate
 #   review of the same day). (1) The register's `needs` column (private | odt) says what a check reads that a
 #   public clone lacks; task_lint still infers nothing from the command. A `private` check with the private store
@@ -99,6 +103,7 @@ import datetime
 import json
 import os
 import re
+import signal
 import tempfile
 import subprocess
 import sys
@@ -140,11 +145,22 @@ def run_check(cmd: str) -> tuple[str | None, str]:
     an answer, which is an ERROR and never a pass."""
     if not is_read_only(cmd):
         return None, "refused: the check is not read-only"
+    # 1.4.2: the check runs in its own session and a timeout kills the whole GROUP. subprocess.run(shell=True,
+    # timeout=) killed only /bin/sh: the command under it ran on as an orphan - on 2026-12-23/24 two
+    # reembed_figures dry runs (T-228, T-229) kept fetching blobs after their checks were reported, which is why
+    # the next sweep, minutes later, read clean and nobody could say which two had failed.
+    p = subprocess.Popen(cmd, shell=True, cwd=REPO, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                         text=True, start_new_session=True)
     try:
-        p = subprocess.run(cmd, shell=True, cwd=REPO, timeout=TIMEOUT,
-                           capture_output=True, text=True)
+        stdout, stderr = p.communicate(timeout=TIMEOUT)
     except subprocess.TimeoutExpired:
+        try:
+            os.killpg(p.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        p.communicate()
         return None, f"timed out after {TIMEOUT}s"
+    p = subprocess.CompletedProcess(cmd, p.returncode, stdout, stderr)
     if p.returncode != 0:
         err = (p.stderr or "").strip().split("\n")[-1][:90]
         return None, f"exit {p.returncode}: {err}"

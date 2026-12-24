@@ -5,7 +5,7 @@
 
 *Generated from `docs/PDF_MANIFEST.txt` with the live lag state from `tools/export_lag.py`. Living current-state; regenerate, do not hand-edit. `tools/export_lag.py` is the live authority.*
 
-**13 published PDFs** — 6 version-current, 2 lagging, 5 unversioned (mtime-only, not version-tracked).
+**13 published PDFs** — 5 version-current, 3 lagging, 5 unversioned (mtime-only, not version-tracked).
 
 | Published PDF | Source ODT (recorded) | Built (UTC) | State |
 |---|---|---|---|
@@ -18,7 +18,7 @@
 | `docs/public_summaries/Newborough_Warren_Public_Summary.pdf` | `public_summary_EN.odt` | 2026-12-16T02:48:54Z | unversioned |
 | `docs/public_summaries/Niwbwrch_Crynodeb_Cyhoeddus.pdf` | `public_summary_CY.odt` | 2026-12-16T02:48:54Z | unversioned |
 | `docs/report/Newborough_Methods_Supplement.pdf` | `Newborough_Methods_Supplement_v2_0_235.odt` | 2026-12-21T19:18:38Z | **STALE** |
-| `docs/report/Supplementary_Material.pdf` | `Supplementary_Material_v1_99.odt` | 2026-12-19T14:49:30Z | current |
+| `docs/report/Supplementary_Material.pdf` | `Supplementary_Material_v1_99.odt` | 2026-12-19T14:49:30Z | **STALE** |
 | `docs/report/report.pdf` | `report.odm+chapters sha256:5712a21339d71333` | 2026-12-21T19:19:28Z | **STALE** |
 | `docs/web_tools/NRG_Web_Tools_Technical_Note.pdf` | `NRG_Web_Tools_Technical_Note.odt` | 2026-12-16T02:48:54Z | unversioned |
 | `docs/web_tools/NRG_Web_Tools_User_Manual.pdf` | `NRG_Web_Tools_User_Manual.odt` | 2026-11-29T22:25:17Z | unversioned |
@@ -33,4 +33,4 @@
 
 > `report.pdf` is deliberately **absent** from `PDF_MANIFEST.txt` and from this ledger: it is built from the `report.odm` master via `tools/export_master_pdf.py`, not `build_pdfs.sh`. See the project working rules.
 
-*Generated 2026-12-23 by `tools/build_doc_ledger.py` v1.3.1.*
+*Generated 2026-12-24 by `tools/build_doc_ledger.py` v1.3.1.*

@@ -46,7 +46,11 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.2.1"  # Hollingham (2026) — 2026-11-24. A figure whose embedded revision
+__version__ = "1.2.2"  # Hollingham (2026) — 2026-12-24 (Daily Integrity Check, HANDOVER_NOTE 2026-12-23/24: "2
+#   check(s) could not answer", unidentified). history_ids() resolves each revision with git rev-parse, so walking a
+#   figure's history reads trees and never fetches a blob: in a --filter=blob:none clone the dry run took 132 s cold (past
+#   task_lint's 120 s, T-228 and T-229 both) and 3 s warm. Verdicts unchanged.
+# "1.2.1"  # Hollingham (2026) — 2026-11-24. A figure whose embedded revision
 #   history no longer holds is identified by exact pixel size when that is unambiguous (report10 Figs 82-85).
 # "1.2.0"  # 2026-09-25 (Claude, 25c). The aspect fix matched frames sized in
 #   centimetres only; report9/report10 frames are in inches, so every re-embed whose aspect
@@ -125,16 +129,24 @@ def history_ids(path: Path) -> list[tuple[str, str]]:
                ).stdout.decode().split()
     if not revs:
         return []
-    spec = "\n".join(f"{r}:{rel}" for r in revs).encode()
-    out = subprocess.run(["git", "cat-file", "--batch-check"], cwd=REPO,
-                         input=spec, capture_output=True,
-                         env={"GIT_OPTIONAL_LOCKS": "0", "PATH": "/usr/bin:/bin",
-                              "HOME": "/tmp"}).stdout.decode().splitlines()
+    # 1.2.2: resolve <rev>:<path> to its blob id with `git rev-parse`, which reads only the TREES. `cat-file
+    # --batch-check` (with any format, git 2.43) looks the object up, and in a partial clone - cloud_setup.sh clones
+    # --filter=blob:none - that fetched every historical revision of every stale PNG from GitHub one request at a
+    # time: 132 s cold against 3 s warm, measured 2026-12-24, past task_lint's 120 s, so T-228/T-229 "could not
+    # answer" on each fresh container's first check_all and read clean minutes later. rev-parse made 0 fetches
+    # where cat-file made 8 for the same 9 revisions. The ids are compared with blob_id() of the embedded bytes,
+    # so the blob's content is never needed. One call for all revisions; if any revision lacks the path (a
+    # deletion commit), rev-parse stops, so each is then asked on its own and the absent ones are dropped.
+    specs = [f"{r}:{rel}" for r in revs]
+    p = git("rev-parse", *specs)
+    if p.returncode == 0:
+        ids = p.stdout.decode().split()
+    else:
+        ids = [git("rev-parse", "--verify", "-q", s).stdout.decode().strip() for s in specs]
     pairs = []
-    for rev, line in zip(revs, out):
-        parts = line.split()
-        if len(parts) >= 2 and parts[1] == "blob":
-            pairs.append((parts[0], rev[:7]))
+    for rev, oid in zip(revs, ids):
+        if re.fullmatch(r"[0-9a-f]{40}", oid):
+            pairs.append((oid, rev[:7]))
     return pairs
 
 

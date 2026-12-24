@@ -1,13 +1,13 @@
-<!-- GENERATED MIRROR of docs/papers/paper_1/PAPER1_SI_methods_v1_61.odt — do not edit. source-sha256=7f43c850a9a94b9a pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_1/PAPER1_SI_methods_v1_62.odt — do not edit. source-sha256=e54a2e25f4fa9f2d pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # Supporting Information
 
 ## Hollingham (2026a), Paper 1 --- *Recharge, interception and storage in a dune aquifer from manual dipwell records at Newborough Warren*
 
-[]{#anchor}This Supporting Information document gives the methodological detail behind the analyses reported in the main text. It is self-contained. Every parameter, equation and design choice that supports a result in the manuscript is set out here. Section numbers in the manuscript refer back to the headed sections here (S1--S15).
+[]{#anchor}This Supporting Information document gives the methodological detail behind the analyses reported in the main text. It is self-contained. Every parameter, equation and design choice that supports a result in the manuscript is set out here. Section numbers in the manuscript refer back to the headed sections here (S1--S14).
 
-The pipeline and outputs are archived in full (Section S14). The headline numerical values used in the manuscript are reproduced live from the pipeline output CSVs cited at the foot of each section. They are unchanged at the time of submission.
+The pipeline and outputs are archived in full (Section S13). The headline numerical values used in the manuscript are reproduced live from the pipeline output CSVs cited at the foot of each section. They are unchanged at the time of submission.
 
 ## Contents
 
@@ -23,10 +23,9 @@ The pipeline and outputs are archived in full (Section S14). The headline numeri
   S9. Water-balance decomposition                                           14
   S10. Water-table-fluctuation apparent storage coefficient (Sₐ)            15
   S11. Mean water-table surface and the Darcy flow field                    17
-  S12. Coastal-retreat gradient regression                                  18
-  S13. Two diagnostics not adopted: depth-dependent draw; PET and warming   20
-  S14. Software, parameters and reproducibility                             21
-  S15. Supplementary references                                             22[]{#contents}
+  S12. Two diagnostics not adopted: depth-dependent draw; PET and warming   20
+  S13. Software, parameters and reproducibility                             21
+  S14. Supplementary references                                             22[]{#contents}
   ------------------------------------------------------------------------- -----------------
 
 ## S1. Field protocol, data preparation, and date semantics
@@ -66,7 +65,7 @@ Water-table records are screened for sentinel values and obvious measurement err
 
 ### S1.4 Reference-network selection
 
-[]{#s1.4-reference-network-selection}The reference network (66 wells, Section S3) is the subset of the 88-well network that meets all of the following criteria: - record start ≥ 2005, with the record continuing through REFERENCE_CUTOFF_DATE (2026-02-01); - not on the blacklist of wells with known tidal influence (notably the pdfs well at the south-eastern shore); - not one of the five wells of the clearfell monitoring footprint (FE1--FE4 and LIS1). The records of those five span a change of regime that a single set of SSM coefficients cannot describe. They form the treatment arm of the clearfell analysis in Paper 2 (Hollingham, 2026b).
+[]{#s1.4-reference-network-selection}The reference network (66 wells, Section S3) is the subset of the 88-well network that meets all of the following criteria: - record start ≥ 2005, with the record continuing through REFERENCE_CUTOFF_DATE (2026-02-01); - not on the blacklist of wells with known tidal influence (notably the pdfs well at the south-eastern shore); - not one of the five wells of the clearfell monitoring footprint (FE1--FE4 and LIS1). The records of those five span a change of regime that a single set of SSM coefficients cannot describe.
 
 The extended network adds the remaining 22 wells (clearfell-zone wells, wells with shorter records, and scraped wells) for spatial visualization only. Coefficients fitted to extended-network wells are reported only where stated. The per-cluster coefficients in Table 1 are reference-network only.
 
@@ -230,7 +229,6 @@ Section S5.5 introduced the two levels of fit. Both are implemented in 03_state_
   Coefficient atlas, Figures 7--9 (β₁, β₂, β₃ surfaces)         Per-well, interpolated                                   S7
   Per-well residuals, shown at the wells (Figure 12)            Per-well, interpolated                                   S8
   Per-well water-balance decomposition                          Per-well                                                 S9
-  Coastal-retreat panel regression (Section S12)                Per-well (cumulative water-balance covariate)            S12
   Residual-field diagnostics (cross-correlation, climatology)   Per-well (residual series)                               S8
   Pearson affinity audit (Figure 4)                             Independent of SSM --- operates on raw hydrographs       S4
   Water-table-fluctuation apparent storage coefficient Sₐ       Independent of SSM --- operates on recharge / Δ*h*       S10
@@ -433,21 +431,17 @@ The flow-direction field (Figure 11) is the negative gradient of the kriged head
 
 > The DEM-derived topographic drainage paths are drawn on Figures 11 and 12 for comparison with this field. That overlay is a cartographic-context layer, loaded by the pipeline from data/streams.kml. It was produced in QGIS using GRASS r.watershed against the LiDAR digital elevation model, with multiple-flow-direction routing and a 4000-cell channelization threshold (≈ 1.6 ha minimum contributing area). It is rendered as cartographic context rather than as a pipeline output. The overlay is surface routing, which spills each closed slack over its saddle. It is drawn for comparison with the groundwater flow field, not as evidence for it.
 
-## []{#anchor-25}S12. Coastal-retreat gradient regression
+## []{#anchor-25}S12. Two diagnostics not adopted
 
-The coastal-retreat gradient regression has moved, whole, to the Supporting Information of the companion coastal-retreat paper (Hollingham, 2026f, Section S1). That document gives its specification, the nested specifications and parameter values, the model selection, the C5 out-of-sample test, the seasonal tests and the single-well leverage of δ₀. The companion paper applies the gradient to each cluster's decline.
-
-## []{#anchor-26}S13. Two diagnostics not adopted
-
-### S13.1 Depth-dependent atmospheric draw
+### S12.1 Depth-dependent atmospheric draw
 
 A depth-dependent extension was evaluated at cluster level as a diagnostic of depth coupling (main text Section 3.2). In it, β₂ is replaced by β₂·exp(−d_w/L_E), so that atmospheric draw declines as the water-table depth d_w increases, as the capillary fringe retreats from the root zone. L_E is found by grid search, as its reciprocal 1/L_E (15_depth_dependent_pet.py; 15_04_best_params.csv). The extension is not adopted: the depth coupling it reports appears only when the drainage base is fixed in advance, so it is not a finding of this study (Hollingham, 2026c). The fixed-β₂ model is used throughout, as an effective depth-averaged parameterization.
 
-### S13.2 The response of Thornthwaite PET to warming
+### S12.2 The response of Thornthwaite PET to warming
 
 Thornthwaite's formula carries the heat index in its denominator and builds it from the same temperatures, so it partly cancels its own response to warming. Across the RAF Valley record, a 7.2% rise in mean annual temperature (0.73 °C between 1931--1960 and 1996--2025) produced a rise of only 3.0% in mean annual PET, an elasticity of 0.42. The evaporative demand implied by the temperature record therefore exceeds the demand the model was forced with (main text Section 4.1). The values are in 00_climate_summary/00_report_numbers.csv.
 
-## []{#anchor-27}S14. Software, parameters and reproducibility
+## []{#anchor-26}S13. Software, parameters and reproducibility
 
 The full analysis pipeline is open source and version-controlled on GitHub at github.com/newbroman/Newborough_Hydrology (commit XXXXXXX at submission). A versioned snapshot is archived on Zenodo at DOI 10.5281/zenodo.19567643. It holds the code, the author-collected input data, and every output CSV referenced in this document. The pipeline release is recorded in the pipeline_release field of outputs/pipeline_manifest.json. The Zenodo deposit is the citable, immutable reference. The GitHub repository carries any subsequent updates.
 
@@ -459,25 +453,23 @@ The full analysis pipeline is open source and version-controlled on GitHub at gi
 
 **Pipeline parameters table.** Headline values used in this document, all read live from the canonical CSVs at the time of submission:
 
-  ------------------------------------------- ----------------------------------- --------------------------------------------
-  Network size (reference)                    66 wells                            01_wells_provenance.csv
-  Displacement reference *z₀*                 3.7 m                               pipeline_scenario_params.csv
-  HEADLINE_LAG                                0                                   pipeline_scenario_params.csv
-  Forest interception                         0.24                                Freeman (2008), config.py
-  C1, C2, C3o, C4, C3f β₁, β₂, β₃, *R*²       (see Section S6.2)                  03_03_cluster_mechanistic_coefficients.csv
-  Cluster *Sₐ*                                (see Section S10.2)                 17_wtf_01_sy_estimates.csv
-  Coastal δ₀, *L_cg*, *c_far* (forest-free)   (Hollingham, 2026f, Section S1)     25_01_panel_fit_parameters.csv
-  NW9 decline                                 (Hollingham, 2026f, Section S1.5)   25_02_per_well_summer_min_slopes.csv
-  Cluster summer-minimum trends               (main text Table 7)                 14_summer_trend_stats.csv
-  ------------------------------------------- ----------------------------------- --------------------------------------------
+  --------------------------------------- --------------------- --------------------------------------------
+  Network size (reference)                66 wells              01_wells_provenance.csv
+  Displacement reference *z₀*             3.7 m                 pipeline_scenario_params.csv
+  HEADLINE_LAG                            0                     pipeline_scenario_params.csv
+  Forest interception                     0.24                  Freeman (2008), config.py
+  C1, C2, C3o, C4, C3f β₁, β₂, β₃, *R*²   (see Section S6.2)    03_03_cluster_mechanistic_coefficients.csv
+  Cluster *Sₐ*                            (see Section S10.2)   17_wtf_01_sy_estimates.csv
+  Cluster summer-minimum trends           (main text Table 7)   14_summer_trend_stats.csv
+  --------------------------------------- --------------------- --------------------------------------------
 
 **Data availability.** The dipwell water-level records and the well location/elevation data analysed here were collected by the author. They are deposited, in cleaned form, in the Zenodo archive alongside the code (Newborough_Cleaned_For_Model.csv, Well_locations_height.csv). The RAF Valley climate series are Met Office historic station observations: monthly rainfall, and the mean-temperature series used to derive Thornthwaite PET. They are © Crown Copyright, Met Office, and are available from the Met Office at https://www.metoffice.gov.uk/pub/data/weather/uk/climate/stationdata/valleydata.txt under the Open Government Licence v3.0. They are not re-archived here. This dataset contains public sector information licensed under the Open Government Licence v3.0.
 
 **Code availability.** All scripts, all output CSVs and figures, and a complete README.md are at github.com/newbroman/Newborough_Hydrology. The repository licence is MIT for code and CC-BY-4.0 for the author-collected data and figures. The author can be contacted at the address on the title page for any aspect of the analysis not covered here.
 
-## S15. Supplementary references
+## S14. Supplementary references
 
-[]{#supporting-information}[]{#anchor-28}References cited only in this SI document, not in the main manuscript:
+[]{#supporting-information}[]{#anchor-27}References cited only in this SI document, not in the main manuscript:
 
 > Calinski, T. and Harabasz, J. (1974) A dendrite method for cluster analysis. *Communications in Statistics* 3(1), 1--27.
 
@@ -487,6 +479,6 @@ The full analysis pipeline is open source and version-controlled on GitHub at gi
 
 > Milligan, G.W. and Cooper, M.C. (1985) An examination of procedures for determining the number of clusters in a data set. *Psychometrika* 50(2), 159--179.
 
-All other references --- Akaike (1974), Bear (1972), Betson, Connell and Bristow (2002), Bristow (2002), Bristow and Bailey (2001), Curreli et al. (2013), Davy et al. (2006), Fetter (2001), Forgrave (2020), Freeman (2008), Freeze and Cherry (1979), Healy and Cook (2002), Hollingham (2026b, 2026f, in preparation), Knotters and van Walsum (1997), Pye and Blott (2024), Ranwell (1958), Rao and Srinivas (2006), Rhind et al. (2001), Robins and Davies (2015), Rousseeuw (1987), Scanlon et al. (2002), Stratford et al. (2007), Ward (1963), Young (2011) --- appear in the main manuscript's reference list and are not duplicated here.
+All other references --- Akaike (1974), Bear (1972), Betson, Connell and Bristow (2002), Bristow (2002), Bristow and Bailey (2001), Curreli et al. (2013), Davy et al. (2006), Fetter (2001), Forgrave (2020), Freeman (2008), Freeze and Cherry (1979), Healy and Cook (2002), Hollingham (2026c, in preparation), Knotters and van Walsum (1997), Pye and Blott (2024), Ranwell (1958), Rao and Srinivas (2006), Rhind et al. (2001), Robins and Davies (2015), Rousseeuw (1987), Scanlon et al. (2002), Stratford et al. (2007), Ward (1963), Young (2011) --- appear in the main manuscript's reference list and are not duplicated here.
 
 End of Supporting Information.

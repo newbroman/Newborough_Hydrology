@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_23.odt — do not edit. source-sha256=ca51aad095dc4444 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_24.odt — do not edit. source-sha256=bf0cd2558f216d4b pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table: a plain-language guide to the methods paper
@@ -7,7 +7,7 @@ M. Hollingham
 
 December 2026
 
-This guide explains, without equations, a scientific paper about which simple groundwater model to use for forecasting from monthly water levels: *Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted* (Hollingham, 2026). It follows the paper section by section, with the same section numbers. Every number in it is taken from the same project files as the paper, so the two always agree. Words in bold on first use are explained in the glossary at the end.
+This guide explains, without equations, a scientific paper about which simple groundwater model to use for forecasting from monthly water levels: *One model for a dune water table: what a monthly linear-reservoir model fitted to dipwell levels can forecast, and how far to trust it* (Hollingham, 2026). It follows the paper section by section, with the same section numbers. Every number in it is taken from the same project files as the paper, so the two always agree. Words in bold on first use are explained in the glossary at the end.
 
 # []{#anchor}1. Introduction
 
@@ -25,7 +25,7 @@ Newborough Warren is a coastal dune system of 865 hectares. The 88 dipwells are 
 
 The study uses a reference network of 66 wells: those with at least 100 months of record that are still being read at the end of it. Their records are longer than that minimum, with a median of 192 months (from 140 to 252).
 
-The wells have been grouped by the shape of their records in a companion paper; this one uses none of those groups. Results are given for each well, or for open dune and pine forest, or for two named sets of forest wells: the main forest and the coastal forest.
+This paper does not group the wells by the shape of their records. Results are given for each well, or for open dune and pine forest, or for two named sets of forest wells: the main forest and the coastal forest.
 
 The numbers a study reports belong to the stretch of record they were fitted on, so the paper says which applies to every result. Every fit is of a well on its own, on its full record or on a common window, the same 98 months at every well, ending in February 2026, so that wells are compared under the same weather. A month when a well was dry still counts, as a level too low for the pipe to read.
 
@@ -211,4 +211,4 @@ Its untested ground is a lastingly drier climate: for the one dry decade on reco
 
 # []{#anchor-2}Further reading
 
-Hollingham, M. (2026) Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted. In preparation.
+Hollingham, M. (2026) One model for a dune water table: what a monthly linear-reservoir model fitted to dipwell levels can forecast, and how far to trust it. In preparation.

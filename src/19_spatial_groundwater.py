@@ -26,7 +26,7 @@ Usage:
     python 19_spatial_groundwater.py --out /path/to/custom.html
 """
 
-__version__ = "2.43.0"  # 2026-12-21 (D-382; Martin card r7 "Update, and give it a CSV"): writes SCENARIO_PARAMS to OUT_19_SCENARIO_PRESETS, one row per preset, so the Methods Supplement's preset table is generated (table_gen ms/TableScenarioPresets). Additive. Was "2.42.0"  # 2026-12-04 (D-357, J-41; Martin 2026-12-04 "A: two members (drift_free +0.108; no_drift +0.016, f not estimated)"): the viewer's clearfell text gives the D-357 range, +0.108 m with the pre-felling drift fitted and +0.016 m with no drift term, as a trial the record cannot decide (was "+0.08 m with it fixed" and a DiD); the _anchor_ rows follow clearfell_common 1.19.0 (members drift_free, no_drift; no_drift annual only, no NaN rows). Was "2.41.0"  # 2026-11-28 (Martin: the canopy return divides by (1 - F): a beta_1 fitted under canopy on gross rain is the open-ground beta_1 times (1 - F), so a change of interception from I0 to Is moves recharge by beta_1 P sP (I0 - Is)/(1 - I0); the forecaster's forcing12 follows model_utils 1.17.0). Was "2.40.0"  # 2026-11-27 (D-349 A15, B3, B11): the return fraction calibrated on WMC3's own fit and named in its row; the clearfell anchor range (drift free / drift fixed / drift-free DiD) emitted with the C3f clearfell and thinning means under each member (_anchor_<member> keys); the open-dune end state of a cluster whose Model B beta_3 is not identified (C4) kept but labelled a bound on an unidentified beta_3 in its response, notes, viewer text and a _beta3_identified flag row. Was "2.39.0"  # 2026-11-27 (D-348): cluster means and medians of per-well responses (scenario rows, MSL5 rows, interception bounds, cluster heads, the C3f clearfell spread) from cluster-level wells, SITE rows over every well; loops over CLUSTER_LABELS; viewer and notes name C3o and C3f. Was "2.38.0"  # Hollingham (2026) - 2026-11-20 (T-209; changelog 2026-11-20b). scenario_clearfell_full_return_<well>:
+__version__ = "2.44.0"  # 2026-12-24 (D-384 web-tools note, card 11; Martin: "web tools should cite the papers, and should say unpublished until the refs are published"): the viewer cites Papers M (model, UKCP18), U (clusters), 1 (kriged head, Sy, interception) and 2 (forestry presets, drawdown), each "Unpublished", and the technical report only for P_flood and the wet-area panel, from tools/self_citations.csv through utils.self_refs; a References list closes the footer; the footer's "Hollingham (2026) — Journal of Hydrology: Regional Studies", which read as published, is gone; the wet-area note points to Paper M Sections 3.7 and 4.8, not report sections. No number moves; the CSVs are unchanged. Was "2.43.0"  # 2026-12-21 (D-382; Martin card r7 "Update, and give it a CSV"): writes SCENARIO_PARAMS to OUT_19_SCENARIO_PRESETS, one row per preset, so the Methods Supplement's preset table is generated (table_gen ms/TableScenarioPresets). Additive. Was "2.42.0"  # 2026-12-04 (D-357, J-41; Martin 2026-12-04 "A: two members (drift_free +0.108; no_drift +0.016, f not estimated)"): the viewer's clearfell text gives the D-357 range, +0.108 m with the pre-felling drift fitted and +0.016 m with no drift term, as a trial the record cannot decide (was "+0.08 m with it fixed" and a DiD); the _anchor_ rows follow clearfell_common 1.19.0 (members drift_free, no_drift; no_drift annual only, no NaN rows). Was "2.41.0"  # 2026-11-28 (Martin: the canopy return divides by (1 - F): a beta_1 fitted under canopy on gross rain is the open-ground beta_1 times (1 - F), so a change of interception from I0 to Is moves recharge by beta_1 P sP (I0 - Is)/(1 - I0); the forecaster's forcing12 follows model_utils 1.17.0). Was "2.40.0"  # 2026-11-27 (D-349 A15, B3, B11): the return fraction calibrated on WMC3's own fit and named in its row; the clearfell anchor range (drift free / drift fixed / drift-free DiD) emitted with the C3f clearfell and thinning means under each member (_anchor_<member> keys); the open-dune end state of a cluster whose Model B beta_3 is not identified (C4) kept but labelled a bound on an unidentified beta_3 in its response, notes, viewer text and a _beta3_identified flag row. Was "2.39.0"  # 2026-11-27 (D-348): cluster means and medians of per-well responses (scenario rows, MSL5 rows, interception bounds, cluster heads, the C3f clearfell spread) from cluster-level wells, SITE rows over every well; loops over CLUSTER_LABELS; viewer and notes name C3o and C3f. Was "2.38.0"  # Hollingham (2026) - 2026-11-20 (T-209; changelog 2026-11-20b). scenario_clearfell_full_return_<well>:
 #   all the interception returned at the felled well, Model B, draw unchanged (the f = 1 end of the flux sensitivity),
 #   replacing the interception-form diagnostic 2.37.0 removed, which carried the withdrawn Edge-tier multiplier.
 # 2.37.0  # Hollingham (2026) - 2026-11-20 (T-209, D-333; changelog 2026-11-20b). The clearfell and thinning
@@ -464,6 +464,7 @@ from utils.console_utils import (
     banner, phase, step, info, saved, warn, error, note, done, result,
     hr, skipped,
 )
+from utils import self_refs   # 2.44.0 (D-384): the viewer's citations and References list
 
 # Physical constants — broadleaf and forest interception/β₂ multipliers are
 # now imported from utils.config (above). Local definitions removed in v2.7.0
@@ -1328,7 +1329,8 @@ def _wa_js(embed: str) -> str:
             "— an illustration of the area–level relationship, not a flood map. These are first-order "
             "level shifts: the large climate signal is in the <strong>summer minimum</strong> (habitat drought "
             "stress) and in the winter rainfall a slack needs to flood at all (<strong>P<sub>flood</sub></strong>), "
-            "not in these extents — see the report §4.7–4.8 and §4.13.1. Projected winters are "
+            "not in these extents — for the climate projections see " + self_refs.cite_html("Paper M") + ", Sections 3.7 "
+            "and 4.8, and for P<sub>flood</sub> the technical report on this site. Projected winters are "
             "wetter and projected summer minima deeper, pulling the winter figure in opposite directions, and the "
             "multi-month antecedent memory that decides real flooding is not carried here.")
     SCRAPE = (" <b>Scrape scenario:</b> this is the scenario level through an UNCHANGED slack floor; a scrape "
@@ -1608,6 +1610,9 @@ footer{{background:var(--slate);color:rgba(255,255,255,0.5);
         font-size:10px;padding:12px 18px;line-height:1.6;margin-top:4px;}}
 footer a{{color:var(--dune);text-decoration:none;}}
 footer a:hover{{text-decoration:underline;}}
+footer .refs{{margin-top:6px;}}
+footer .refs ul{{margin:2px 0 0 16px;padding:0;}}
+footer .refs li{{margin:1px 0;}}
 </style>
 </head>
 <body>
@@ -1615,7 +1620,7 @@ footer a:hover{{text-decoration:underline;}}
   <div class="site-label">Newborough Warren NNR &middot; Anglesey SAC</div>
   <h1>Hydrological Scenario Viewer</h1>
   <p>{n_wells} dipwells &middot; 2005&#8211;2026 monitoring record &middot;
-     SSM state-space model &middot; Hollingham (2026)</p>
+     fitted-floor state-space model &middot; {cite_m}</p>
 </header>
 
 <nav class="nav-links">
@@ -1813,14 +1818,20 @@ footer a:hover{{text-decoration:underline;}}
 
 <footer>
   <span style="float:right;opacity:0.6;">viewer v{viewer_version}</span>
-  &#916;h from SSM increment model using per-well &#946;&#8321;, &#946;&#8322;, &#946;&#8323; (scripts 01&#8211;03).
-  Head and depth: Script 01b's kriged water table (its weights embedded, applied to each well's scenario head); &#916;h map: power-1 eight-nearest-neighbour IDW of the per-well changes (see Technical Note for details).
-  Interception: Corsican pine 24% (Freeman 2008); broadleaf 15% annual mean (Komatsu et al. 2011).
+  &#916;h from the fitted-floor state-space model using per-well &#946;&#8321;, &#946;&#8322;, &#946;&#8323; (scripts 01&#8211;03; {cite_m}); UKCP18 presets as in {cite_m}.
+  Clusters C1&#8211;C4, C3o and C3f: {cite_u}.
+  Head and depth: Script 01b's kriged water table (its weights embedded, applied to each well's scenario head; {cite_1}); &#916;h map: power-1 eight-nearest-neighbour IDW of the per-well changes (see Technical Note for details).
+  Interception: Corsican pine 24% (Freeman 2008; {cite_1}); broadleaf 15% annual mean (Komatsu et al. 2011).
   Broadleaf &#946;&#8322;: seasonally varying (winter 0.87&#215;, summer 1.09&#215;) from Script&nbsp;21 deciduous phenology profile.
-  K&nbsp;=&nbsp;6&nbsp;m/day (Betson et al. 2002). Sy: WTF medians (scripts 17/18);
+  Clearfell, thinning and broadleaf presets, the felled well's &#946;&#8322; change and the drawdown reach: {cite_2}.
+  K&nbsp;=&nbsp;6&nbsp;m/day (Betson et al. 2002). Sy: WTF medians (scripts 17/18; {cite_1});
   floors C1&nbsp;=&nbsp;6%, C2, C3o, C4, C3f&nbsp;=&nbsp;12%.
-  <a href="https://newbroman.github.io/Newborough_Hydrology/">Newborough Hydrology project site</a>
-  &middot; Hollingham (2026) &#8212; <em>Journal of Hydrology: Regional Studies</em>.
+  Wet-area panel and P<sub>flood</sub>: the technical report on this site, {cite_report}; no paper carries them yet.
+  <a href="https://newbroman.github.io/Newborough_Hydrology/">Newborough Hydrology project site</a>.
+  <div class="refs" id="references"><strong>References</strong>
+  <ul>
+{references_html}
+  </ul></div>
 </footer>
 
 <script>
@@ -3326,6 +3337,12 @@ def main(out_path=None):
             separators=(",", ":")),
         wet_area_block=wet_area_block,
         withheld_text=withheld_text,
+        # 2.44.0 (D-384 web-tools note, card 11): citations and References from tools/self_citations.csv
+        cite_m=self_refs.cite_html("Paper M"), cite_u=self_refs.cite_html("Paper U"),
+        cite_1=self_refs.cite_html("Paper 1"), cite_2=self_refs.cite_html("Paper 2"),
+        cite_report=self_refs.cite_html("Technical report"),
+        references_html=(self_refs.references_html(["Paper M", "Paper U", "Paper 1", "Paper 2", "Technical report"])
+                         + "\n" + self_refs.external_html(["Betson2002", "Freeman2008", "Komatsu2011"])),
     )
 
     size_kb = len(html.encode("utf-8")) / 1024

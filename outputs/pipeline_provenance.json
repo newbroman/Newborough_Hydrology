@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T12:18:12",
+ "generated": "2026-12-24T19:38:15",
  "orchestrator": "2.38.1",
  "steps": {
   "00_climate_summary.py": {
@@ -422,7 +422,7 @@
     "outputs/11b_spatial_thresholds/11b_07_summer_bands_by_group.csv": "7784c62bb747e8158870865a167c23ca12a622ec3ae2d45ed90fbbb94a496406",
     "outputs/11b_spatial_thresholds/11b_report_numbers.csv": "c613aa0efcf260616678f8e88be375b61c762c65124b4bc9dea8d1f11307a75f",
     "outputs/11b_spatial_thresholds/11b_threshold_source_sensitivity.csv": "c63de4335e6cea36de1eabc8f4ca74773499b26fb4ea85f985704cb300702ea9",
-    "outputs/11b_spatial_thresholds/forecaster.html": "16b7361ce95ded4c2d85a9b0c63fb915f6ff8a4839f33c2044b9b079b905ff1a"
+    "outputs/11b_spatial_thresholds/forecaster.html": "fb86191fa59c94581987f9444a026949d1dea20d080e5a5392b1e9e24dc29c87"
    },
    "fallbacks": [],
    "inputs": {
@@ -445,11 +445,12 @@
     "outputs/11_forecasting_thresholds/11_forecast_winter_transfer_functions.csv": "f3d33e4822bf98ba692ec2b76583d8c920052180a3059fd3611b8af4e4ca83c6"
    },
    "inputs_unresolved": [
+    "self_citations.csv",
     "wet_area_model.json"
    ],
-   "seconds": 64.9,
-   "started": "2026-12-23T13:03:28",
-   "version": "1.29.0"
+   "seconds": 70.9,
+   "started": "2026-12-24T19:36:46",
+   "version": "1.30.0"
   },
   "11c_pflood_achievability.py": {
    "emitted": {
@@ -501,7 +502,7 @@
     "outputs/14_climate_projections/14_climate_trajectory_summer.png": "a22f3f01cc5b96a61b1bb8cc333c681e8a571fddd1db9d4e0d02d39ccae906cc",
     "outputs/14_climate_projections/14_climate_trajectory_winter_flooding.png": "b9878564bf749b0c2da5d0e72efab28174fd4163235ce64c4016d2e75c11d63c",
     "outputs/14_climate_projections/14_report_numbers.csv": "e5ac8419588f629d332f1093d306ae15ad67e4f3edfb58106065b30aff609dcc",
-    "outputs/14_climate_projections/14_seasonal_extremes_scatter.html": "a3509991886c8f4afaa79d44f8e9fd0ff475d482672b2c82b2170076570a66ea",
+    "outputs/14_climate_projections/14_seasonal_extremes_scatter.html": "755ade9442783aa500509c315e88ba529fe7f8e9f33d4ad0256c6722d4827204",
     "outputs/14_climate_projections/14_spring_trend_stats.csv": "80f27c8f1b00a346182209d4815211ac13131300e89e2b9fc27b398733a04a26",
     "outputs/14_climate_projections/14_summer_trend_stats.csv": "318b5955af0a74577f6f29a2512e39f317cd2c8277a6129284a47725146854c8",
     "outputs/14_climate_projections/14_winter_trend_stats.csv": "e476b0de98610e34f553ea9461be552e0d45bad43c101e27f837413b286a658e"
@@ -513,10 +514,12 @@
     "outputs/01_wells_reference.csv": "4b0aa7a51fd40d2fbdaf509c64a8b664d0e7749a9f2b178974d5cef8bc893ba8",
     "outputs/02_cluster_stats.csv": "4b3384ca3bf7e18d6f907c5c9ec214d526a036e907809cdb731805ae531cc6f1"
    },
-   "inputs_unresolved": [],
-   "seconds": 4.8,
-   "started": "2026-12-23T13:05:05",
-   "version": "1.17.0"
+   "inputs_unresolved": [
+    "self_citations.csv"
+   ],
+   "seconds": 3.2,
+   "started": "2026-12-24T19:38:02",
+   "version": "1.18.0"
   },
   "14b_year_of_crossing.py": {
    "emitted": {
@@ -651,7 +654,7 @@
     "outputs/19_spatial_groundwater/19_scenario_summary.csv": "19e45145e2c5268eeecc1328766d3cd008aea2620c32f076631ed0a18cbae1a7",
     "outputs/19_spatial_groundwater/19_scenario_summary_ddp.csv": "587a8df5a1ec3d5e9d76203db0e4caab8cef59f8f55fb54845ec920fc3d3b269",
     "outputs/19_spatial_groundwater/19_scenario_summary_model_a.csv": "6210bab4ba03ba16c5237f78b4ab70e74d79c27eb134fb03f0024c2e527e8dad",
-    "outputs/19_spatial_groundwater/scenario_viewer.html": "e6078761f1dbe819ef099d10af8dc095c19db641670a6f4af836c258c0304e87"
+    "outputs/19_spatial_groundwater/scenario_viewer.html": "e9d3391db4f8b7f2d07d3b78f61c749c2b71725ac7f902df1d44228ee1528231"
    },
    "fallbacks": [],
    "inputs": {
@@ -682,11 +685,12 @@
     "outputs/26b_van_willegen_msl_projections/26b_msl5_ukcp18_projection_summary_perwell_model_a.csv": "66757040ac69ec8ebd1afc088a0f81d4f03dcee57d01debda430434af0b75a84"
    },
    "inputs_unresolved": [
+    "self_citations.csv",
     "wet_area_model.json"
    ],
-   "seconds": 6.1,
-   "started": "2026-12-23T13:08:40",
-   "version": "2.43.0"
+   "seconds": 5.4,
+   "started": "2026-12-24T19:38:10",
+   "version": "2.44.0"
   },
   "20_spatial_figures.py": {
    "emitted": {

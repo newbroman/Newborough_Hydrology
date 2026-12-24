@@ -76,7 +76,7 @@ Dependencies
     Skeletonisation: not required (map_utils handles DEM/IDW)
 """
 
-__version__ = "1.29.0"  # 2026-12-07 (J-61, T-229 Figs 41-44; Martin 19:27Z card "write them"): emits the wells each map draws by network, <map>_map_n_reference / _extended for summer_min, winter_max, pflood, flood_freq, so the drafted captions bind their counts. Additive; no number moves. Was "1.28.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the cluster keys of the four maps (11b_01..04) and the P_flood colour-bar bands name the groups by config.CLUSTER_SHORT (C1, C2, C3o, C4, C3f; D-348), not C1-C5. No number moves. Was "1.27.0"  # 2026-12-04 (J-16; Martin: "Q4 a (Script 11b emits the counts)"): 11b_07_summer_bands_by_group.csv, the five summer-minimum bands by group over every mapped well, with a total row; report numbers summer_min_band_count (per group), summer_min_n_wells (the map's base, all and per group) and pflood_n_wells_mapped (the P_flood map's base). The pflood_example2_difference_mm note no longer says the gap sits in intercept_B (it sits in slope_A since D-332); it names neither. No value moves. Was "1.26.0"  # 2026-11-27 (D-348): the per-cluster P_flood summary (11b_06: medians, m_P) from cluster-level wells (boundary and set-aside out); Coastal_Forest block commented as C3f. Was "1.25.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Model B thresholds: 03_03 and
+__version__ = "1.30.0"  # 2026-12-24 (D-384 web-tools note, card 11; Martin: "web tools should cite the papers, and should say unpublished until the refs are published"): build_forecaster_html fills the template's citation tokens and References list through utils.self_refs (tools/self_citations.csv), so the forecaster cites Papers M, U and 2 and, for what no paper carries, the technical report, each "Unpublished". No number moves; the CSVs are unchanged. Was "1.29.0"  # 2026-12-07 (J-61, T-229 Figs 41-44; Martin 19:27Z card "write them"): emits the wells each map draws by network, <map>_map_n_reference / _extended for summer_min, winter_max, pflood, flood_freq, so the drafted captions bind their counts. Additive; no number moves. Was "1.28.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the cluster keys of the four maps (11b_01..04) and the P_flood colour-bar bands name the groups by config.CLUSTER_SHORT (C1, C2, C3o, C4, C3f; D-348), not C1-C5. No number moves. Was "1.27.0"  # 2026-12-04 (J-16; Martin: "Q4 a (Script 11b emits the counts)"): 11b_07_summer_bands_by_group.csv, the five summer-minimum bands by group over every mapped well, with a total row; report numbers summer_min_band_count (per group), summer_min_n_wells (the map's base, all and per group) and pflood_n_wells_mapped (the P_flood map's base). The pflood_example2_difference_mm note no longer says the gap sits in intercept_B (it sits in slope_A since D-332); it names neither. No value moves. Was "1.26.0"  # 2026-11-27 (D-348): the per-cluster P_flood summary (11b_06: medians, m_P) from cluster-level wells (boundary and set-aside out); Coastal_Forest block commented as C3f. Was "1.25.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Model B thresholds: 03_03 and
 #   03_master_data carry Model B (free intercept alpha), so every per-well and per-cluster P_flood runs pflood_lambda at
 #   the implied datum z = DRAINAGE_DATUM - alpha/beta_3 (implied_datum_m, per well from 03_master_data, per cluster from
 #   03_03), where Model B is exactly Model A. A well (or fallback cluster) whose z is not below ground is left out of the
@@ -277,6 +277,7 @@ from utils.console_utils import (
 )
 from utils.render_utils import bump_fig_fonts, render_figure
 from utils.forecaster_engine import emit_engine
+from utils import self_refs   # 1.30.0 (D-384): the page's citations and References list
 
 # ─────────────────────────────────────────────────────────────────────────────
 # LOCAL ALIASES
@@ -2584,6 +2585,9 @@ def build_forecaster_html() -> None:
               f"{SRC_FORECASTER_TEMPLATE}; cannot inject data.")
         return
     html = template.replace(marker, data_js)
+    # 1.30.0 (D-384 web-tools note, card 11): the citation tokens and the References list, from
+    # tools/self_citations.csv (title, and "Unpublished" until the paper is published) via utils.self_refs.
+    html = self_refs.fill(html)
 
     OUT_11B_FORECASTER_HTML.write_text(html, encoding="utf-8")
 

@@ -6,7 +6,9 @@ so a work that comes out in a later year changes HERE and `field_sync --write` r
 WHY A SEPARATE MODULE, NOT config.py
   Every pipeline script imports utils/config.py, and tools/code_signature.py hashes each utils module a script
   imports: a constant added to config.py marks every step stale (a full three-hour run) for a value no script
-  uses. Nothing in src/ imports this module, so editing it re-runs nothing. tools/cite_check.py lists it in
+  uses. Only utils/self_refs.py imports it (1.1.2, D-384: the web tools print each reference's year from here);
+  tools/code_signature.py hashes the modules a SCRIPT imports, not their imports, so editing a year re-runs
+  nothing — rebuild Scripts 11b, 14 and 19 and the chatbot when a year moves. tools/cite_check.py lists it in
   CONSTANT_SOURCES, which is how a field reads it.
 
 WHAT IS AND IS NOT HERE
@@ -28,7 +30,7 @@ WHAT IS AND IS NOT HERE
     2026g  Paper U  — Mapping a sand-dune aquifer with hydrographs … (split from Paper 1, D-380)
 """
 
-__version__ = "1.1.1"  # 2026-12-20 (Martin: "fix the publication.py title too"): the lettering note gives Paper C (2026f) its current title; docstring only, no year moves. Was "1.1.0"  # 2026-12-19 (D-380, changelog 2026-12-19i): PUB_YEAR_PAPERU added for Paper U (2026g).
+__version__ = "1.1.2"  # 2026-12-24 (D-384 web-tools note): docstring only — utils/self_refs.py reads these years for the web tools' reference lists. No year moves. Was "1.1.1"  # 2026-12-20 (Martin: "fix the publication.py title too"): the lettering note gives Paper C (2026f) its current title; docstring only, no year moves. Was "1.1.0"  # 2026-12-19 (D-380, changelog 2026-12-19i): PUB_YEAR_PAPERU added for Paper U (2026g).
 # 1.0.0  # Hollingham (2026) — 2026-11-24. New (D-341 draft; Martin: "draft the decision and do the 68").
 
 PUB_YEAR_PAPER1 = 2026

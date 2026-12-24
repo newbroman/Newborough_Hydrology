@@ -364,6 +364,10 @@
     border-top:1px solid var(--dune);
   }
   footer a{color:rgba(255,255,255,.9)}
+  footer .refs-sources{margin:.2rem 0 .35rem}
+  footer .refs{max-width:60rem;margin:.45rem auto .2rem;text-align:left}
+  footer .refs ul{margin:.2rem 0 0;padding-left:1.2rem}
+  footer .refs li{margin:.1rem 0}
   @media(max-width:960px){
     main{flex-direction:column;}
     aside.sidebar,aside.panel{
@@ -380,7 +384,7 @@
 <header>
   <a class="back-link" href="https://newbroman.github.io/Newborough_Hydrology/">&#8592; Newborough Warren Research</a>
   <h1>Newborough Warren — Groundwater Flooding Forecaster</h1>
-  <div class="subtitle">Per-well P<sub>flood</sub> forecasting · Hollingham (2026), §3.6.3 · Iterated closed-form SSM</div>
+  <div class="subtitle">Per-well P<sub>flood</sub> forecasting · fitted-floor state-space model: <!--__CITE:Paper M__--></div>
 </header>
 
 <!-- ── LIVE λ BANNER ─────────────────────────── -->
@@ -510,9 +514,15 @@
 </main>
 
 <footer>
-  Transfer-function and state-space coefficients: Hollingham (2026), <em>Hydrogeological Dynamics, Behavioural Clustering and Management Intervention Analysis at Newborough Warren Coastal Sand Dune Aquifer, Wales</em>.
+  <div class="refs-sources">Clusters and cluster blocks: <!--__CITE:Paper U__-->. State-space model (fitted floor): <!--__CITE:Paper M__-->.
+  Winter-peak transfer function (next winter peak): <!--__CITE:Paper 2__-->.
+  Summer-minimum transfer function, P<sub>flood</sub> equations, achievability classes, ecohydrology indices (EWI, EbF, MSL5) and the wet-area model: the technical report on this site, <!--__CITE:Technical report__-->; no paper carries them yet.</div>
   Climatology: RAF Valley 2005–2026 monthly means. Live rainfall: Met Office Historic Station Data, <a href="https://www.metoffice.gov.uk/pub/data/weather/uk/climate/stationdata/valleydata.txt" target="_blank" rel="noopener">valleydata.txt</a>
   (UK Open Government License v3.0).
+  <div class="refs" id="references"><strong>References</strong>
+  <ul>
+<!--__SELF_REFERENCES:Paper M,Paper U,Paper 2,Technical report__-->
+  </ul></div>
 </footer>
 
 <!-- ── MANUAL UPLOAD MODAL ─────────────────────────── -->
@@ -535,7 +545,12 @@
 </div>
 
 <script>
-/* forecaster_template.html — live-feed wiring v1.5.0 (2026-11-12)
+/* forecaster_template.html — live-feed wiring v1.6.0 (2026-12-24)
+   v1.6.0 (D-384 web-tools note; card 11): the page cites the papers, each "Unpublished" until published, and
+     the technical report only for what no paper carries (summer-minimum transfer function, P_flood equations,
+     achievability classes, ecohydrology indices, wet-area model). Citation tokens (CITE / SELF_REFERENCES comments) and
+     the References list are filled by Script 11b from tools/self_citations.csv (src/utils/self_refs.py). The subtitle
+     loses the report section number and the stale "Iterated closed-form SSM"; the cards name their source.
    v1.5.0 (D-332, J-9 phase 2b): the wet-area recurrence is Model B. Each well
      drains to its cluster's implied datum z = cluster_coeffs[c].implied_datum_m
      (DRAINAGE_DATUM - alpha/b3, Script 11b 1.25.0) instead of the single bundle
@@ -2040,7 +2055,7 @@ function renderForecasts(w){
   </div>`;
 
   // ═════════════════════════════════════════════════════════════════════
-  // FORECAST 1: next winter peak — Table 6 transfer function
+  // FORECAST 1: next winter peak — winter transfer function (Paper 2; report Table 6)
   //   h_peak = a_P·P_winter + a_h·h_min + intercept
   //
   // Uses h_min from the summer-min-input field. When the current month is
@@ -2075,7 +2090,7 @@ function renderForecasts(w){
       <div class="forecast-title">Next winter peak (from summer minimum)</div>
       <div class="forecast-value">${peakDepth.toFixed(2)}<span class="unit">m below ground</span> <span class="forecast-badge ${badgeClass}">${badge}</span></div>
       <div class="forecast-sub">
-        <strong>${block.name} block transfer function</strong> (Table 6, R\u00b2\u00a0=\u00a0${r2.toFixed(2)}):<br>
+        <strong>${block.name} block transfer function</strong> (<!--__CITE:Paper 2__-->; R\u00b2\u00a0=\u00a0${r2.toFixed(2)}):<br>
         ${eqGeneral}<br>
         With P<sub>winter</sub> = ${Pwinter.toFixed(0)} mm (${GLOBAL_LAMBDA_MULT.toFixed(2)}\u00d7 climatology) and h<sub>min</sub> = ${hPrev.toFixed(2)} m:<br>
         ${eqValues}
@@ -2086,7 +2101,7 @@ function renderForecasts(w){
   }
 
   // ═════════════════════════════════════════════════════════════════════
-  // FORECAST 2: following summer minimum — Table 7 transfer function
+  // FORECAST 2: following summer minimum — summer transfer function (technical report Table 7; no paper, card 11)
   //   h_min_summer = a_P·P_summer + a_h·h_max_winter + intercept
   //
   // Uses cluster-mean winter maximum (default_h_max) and climatological
@@ -2112,7 +2127,7 @@ function renderForecasts(w){
       <div class="forecast-title">Following summer minimum (from cluster-mean winter peak)</div>
       <div class="forecast-value">${minDepth.toFixed(2)}<span class="unit">m below ground</span> <span class="forecast-badge ${badgeClass}">${badge}</span></div>
       <div class="forecast-sub">
-        <strong>${block.name} block transfer function</strong> (Table 7, R\u00b2\u00a0=\u00a0${r2.toFixed(2)}):<br>
+        <strong>${block.name} block transfer function</strong> (technical report, Table 7; R\u00b2\u00a0=\u00a0${r2.toFixed(2)}):<br>
         ${eqGeneral}<br>
         With P<sub>summer</sub> = ${Psummer_clim.toFixed(0)} mm (climatological Apr\u2013Sep) and h<sub>max\u00a0winter</sub> = ${hMaxWinter.toFixed(2)} m (cluster mean):<br>
         ${eqValues}
@@ -2122,7 +2137,7 @@ function renderForecasts(w){
   }
 
   // ═════════════════════════════════════════════════════════════════════
-  // FORECAST 3: P_flood — Table 10 collapsed cluster equation
+  // FORECAST 3: P_flood — collapsed cluster equation (technical report Table 10; no paper, card 11)
   //   P_flood = A·d + B
   // ═════════════════════════════════════════════════════════════════════
   const P_flood = pFloodLinear(depth_m, coeff);
@@ -2144,7 +2159,7 @@ function renderForecasts(w){
       <div class="forecast-value">${P_flood.toFixed(0)}<span class="unit">mm</span> <span class="forecast-badge ${badgeClass}">${badge}</span></div>
       <div class="forecast-sub">
         Cumulative rainfall over ${horizonName} (${coeff.horizon_months} months) to lift the water table from ${depth_m.toFixed(2)} m below ground to the slack floor. Equivalent to <strong>${lam.toFixed(2)}\u00d7</strong> climatological rainfall (${coeff.P_clim_total_mm.toFixed(0)} mm).<br>
-        <strong>${coeff.label} P<sub>flood</sub> equation</strong> (Table 10):<br>
+        <strong>${coeff.label} P<sub>flood</sub> equation</strong> (technical report, Table 10):<br>
         ${eqGeneral}<br>
         With d = ${depth_m.toFixed(2)} m:<br>
         ${eqValues}
@@ -2154,7 +2169,7 @@ function renderForecasts(w){
 
   // ── Method note ───────────────────────────────────────────────────
   html += `<div class="threshold-note" style="margin-top:1rem">
-    <strong>Method.</strong> Forecasts use the cluster-block seasonal transfer functions and P<sub>flood</sub> equations from the report (Tables 6, 7 and 10). The assumed-rainfall slider scales climatological winter rainfall by \u03bb; live Met Office data, when available, drives the slider's live presets so the equations can be exercised with the current hydrological year's actual rainfall. All equations are presented inline with values substituted so the manager can audit the calculation.
+    <strong>Method.</strong> Forecasts use cluster-block seasonal transfer functions and P<sub>flood</sub> equations. The blocks group the clusters of <!--__CITE:Paper U__-->; the winter-peak function is from <!--__CITE:Paper 2__-->; the summer-minimum function and the P<sub>flood</sub> equations are from the technical report on this site, <!--__CITE:Technical report__--> (Tables 7 and 10); no paper carries them yet. The assumed-rainfall slider scales climatological winter rainfall by \u03bb; live Met Office data, when available, drives the slider's live presets so the equations can be exercised with the current hydrological year's actual rainfall. All equations are presented inline with values substituted so the manager can audit the calculation.
   </div>`;
 
   panel.innerHTML = html;

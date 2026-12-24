@@ -36,7 +36,7 @@ See claude/NRG_spec_chatbot_2026-10-08.md and the decision recorded with it.
 """
 from __future__ import annotations
 
-__version__ = "1.2.0"  # 2026-12-19 (D-380, changelog 2026-12-19i): the Paper U family (Hollingham 2026g, the mapping paper) is registered. Was "1.1.3"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: the report title test and the selftest's must_allow.
+__version__ = "1.3.0"  # 2026-12-24 (D-384 web-tools note; Martin: "web tools should cite the papers, and should say unpublished until the refs are published"): write_page fills the template's citation tokens through src/utils/self_refs.py (tools/self_citations.csv), so the about text cites the technical report and lists the five papers, each "Unpublished"; page_sha covers the register, self_refs.py and publication.py; the public page's meta description says the technical report on this website, not "the published report". The corpus and its sources are unchanged (the papers stay denied). Was "1.2.0"  # 2026-12-19 (D-380, changelog 2026-12-19i): the Paper U family (Hollingham 2026g, the mapping paper) is registered. Was "1.1.3"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: the report title test and the selftest's must_allow.
 # 1.1.2  # Hollingham (2026) - 2026-10-09. The page settings carry issues_url (D-248:
 #   anonymous feedback; replies through GitHub issues).
 # 1.1.1  # Hollingham (2026) - 2026-10-09. The page settings carry claude_url and
@@ -72,6 +72,8 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # tools/: doc_paths spells report_edits once (T-16)
 from doc_paths import REPORT_EDITS_REL, chapter_md_rel  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))  # 1.3.0: utils.self_refs (D-384)
+from utils import self_refs  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "tools" / "chat_corpus_sources.csv"
@@ -88,7 +90,10 @@ PUBLIC_CFG = ROOT / "tools" / "chat_public.json"
 PUB_DIR = ROOT / "chat"
 PUB_HTML = PUB_DIR / "index.html"
 PUB_CONFIG = PUB_DIR / "chat_config.json"
-PAGE_INPUTS = [TEMPLATE, RULES, TOOL_DEFS, PUBLIC_CFG]
+# 1.3.0 (D-384): the page's reference list is read from the register (title, publication status) through
+# utils.self_refs and utils.publication (the year), so a change to any of them reads as a stale page.
+PAGE_INPUTS = [TEMPLATE, RULES, TOOL_DEFS, PUBLIC_CFG, ROOT / "tools" / "self_citations.csv",
+               ROOT / "src" / "utils" / "self_refs.py", ROOT / "src" / "utils" / "publication.py"]
 
 # Never in the corpus, whatever the allowlist says. fnmatch on the repo-relative
 # path, case-insensitive. Unpublished work and the working record.
@@ -375,12 +380,13 @@ def write_page(corpus_json: str, mode: str, out: Path) -> None:
     safe = corpus_json.replace("</", "<\\/")
     st = json.dumps(settings(mode), ensure_ascii=False).replace("</", "<\\/")
     body = page.replace(PLACEHOLDER, safe).replace(SETTINGS_PLACEHOLDER, st)
+    body = self_refs.fill(body)   # 1.3.0 (D-384): the about text's citation and reference list
     if mode == "public":
         # The artifact host wraps the page in a document; a static site does not.
         body = ('<!doctype html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8">\n'
                 '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
                 '<meta name="description" content="Questions about the Newborough Warren groundwater '
-                'study, answered from the published report with every statement linked to its source.">\n'
+                'study, answered from the technical report on this website with every statement linked to its source.">\n'
                 '<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}</style>\n'
                 '</head>\n<body>\n' + body + '\n</body>\n</html>\n')
     out.parent.mkdir(parents=True, exist_ok=True)

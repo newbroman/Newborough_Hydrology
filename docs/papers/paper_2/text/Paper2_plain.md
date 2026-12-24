@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_2/Paper2_plain_v1_14.odt — do not edit. source-sha256=b0f70e03b5432db5 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_2/Paper2_plain_v1_15.odt — do not edit. source-sha256=79b2b80a5249a3da pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 What felling and scraping did to the water table: a plain-language guide to the dune-restoration paper
@@ -27,7 +27,7 @@ The paper asks three questions. Did either intervention raise the water table, i
 
 Newborough Warren lies on the south-west coast of Anglesey. Groundwater flows south from a rocky ridge through a single body of clean dune sand, then splits around a central high point. The forested western block drains south-west towards Caernarfon Bay; the open eastern dune drains towards the Menai Strait. That split matters later.
 
-The study rests on 88 **dipwells** read by hand at the end of each month for 21 years. The wells are sorted into four groups, or **clusters**, set out in the companion aquifer paper (Hollingham, 2026a): C1 Lake Edge, C2 Dune, C3 Western Dune and C4 Main Forest. Only the Western Dune lies under two covers, so its open wells (C3o) and its forest wells (C3f) are reported apart: two groups of one cluster, not a fifth cluster. The forest therefore covers C4 and C3f, which carry the same Corsican pine but stand on different ground: C4 on thinner sand over uneven rock, C3f on deeper coastal sand. The western shore is eroding.
+The study rests on 88 **dipwells** read by hand at the end of each month for 21 years. The wells are sorted into four groups, or **clusters**, set out in the companion mapping paper (Hollingham, 2026g): C1 Lake Edge, C2 Dune, C3 Western Dune and C4 Main Forest. Only the Western Dune lies under two covers, so its open wells (C3o) and its forest wells (C3f) are reported apart: two groups of one cluster, not a fifth cluster. The forest therefore covers C4 and C3f, which carry the same Corsican pine but stand on different ground: C4 on thinner sand over uneven rock, C3f on deeper coastal sand. The western shore is eroding.
 
 ## []{#anchor}The scrape
 
@@ -258,7 +258,7 @@ Hollingham, M. (2026b) Hydrological response of a coastal dune aquifer to planta
 
 Hollingham, M. (2026c) One model for a dune water table: what a monthly linear-reservoir model fitted to dipwell levels can forecast, and how far to trust it. In preparation.
 
-Hollingham, M. (2026d) Hydrogeological Dynamics, Behavioural Clustering and Management Intervention Analysis at Newborough Warren Coastal Sand Dune Aquifer, Wales. Technical report.
+Hollingham, M. (2026g) Mapping a sand-dune aquifer with hydrographs: units of water-table behaviour at Newborough Warren. In preparation.
 
 Robins, N.S., Pye, K., Wallace, H. (2013) Dynamic coastal dune spit: the impact of morphological change on dune slacks at Whiteford Burrows, South Wales, UK. *Journal of Coastal Conservation* 17, 473--482.
 

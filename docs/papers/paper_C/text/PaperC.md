@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_C/PaperC_v1_16.odt — do not edit. source-sha256=1181055d730fe300 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_C/PaperC_v1_17.odt — do not edit. source-sha256=6134ebc029e535cf pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 A wet period drained and a canopy closed: what lowered a coastal dune water table in 2009--10
@@ -33,7 +33,7 @@ The first is climate acting through storage in the aquifer. Storage delays and l
 
 The three are rarely weighed against each other on one record. A step in a long monitoring record is more often read as part of a trend, or credited to whichever driver a study set out to find. Each driver, however, predicts something different. Memory acts everywhere, in the order in which wells drain. A shoreline acts from the shore, and its effect should arrive later the further a well is from it. A canopy acts under and beside the trees, and should change how much of the rain reaches the water table.
 
-Newborough Warren has all three. Its dipwell network has been read monthly since 2005. Its Caernarfon Bay frontage is retreating, chronically at the southern Twyni Penrhos frontage and in storms (Pye and Blott, 2024). A Corsican pine plantation, planted from the late 1940s, runs along its ridge to the shore, and its canopy interception was measured on site in 2007 (Freeman, 2008). And its water table fell across the network in 2009--10. The aquifer's units of water-table behaviour are mapped in Hollingham (2026g) and their state-space coefficients characterized in Hollingham (2026a); the management interventions are assessed in Hollingham (2026b); and what the state-space model can forecast is set out in Hollingham (2026c).
+Newborough Warren has all three. Its dipwell network has been read monthly since 2005. Its Caernarfon Bay frontage is retreating, chronically at the southern Twyni Penrhos frontage and in storms (Pye and Blott, 2024). A Corsican pine plantation, planted from the late 1940s, runs along its ridge to the shore, and its canopy interception was measured on site in 2007 (Freeman, 2008). And its water table fell across the network in 2009--10. The aquifer's units of water-table behaviour are mapped in Hollingham (2026g) and their state-space coefficients characterized in Hollingham (2026a); and what the state-space model can forecast is set out in Hollingham (2026c).
 
 Models fitted to observation-well records are an established way of separating climate from another driver of groundwater level (von Asmuth et al., 2008; Shapoori et al., 2015; Obergfell et al., 2019). Here each well's own model is fitted on the years after the fall, so the fall cannot inform it, and run forward over the fall on the weather. What it reproduces is what the weather and that well's own drainage would have done. What it cannot reproduce is tested against the predictions of the three drivers.
 
@@ -47,7 +47,7 @@ The Caernarfon Bay shoreline is the only eroding boundary considered. Retreat al
 
 ## []{#anchor}3.1 Records and the fall
 
-Monthly water-table levels span March 2005 to February 2026; their preparation is that of Hollingham (2026a). Wells in the 2017 clearfell and the 2015 scrapes are excluded where they carry a management forcing (Hollingham, 2026b). Each well is located by its distance from the eroding Caernarfon Bay high-water mark, its distance from the plantation boundary, and whether it stands under the canopy.
+Monthly water-table levels span March 2005 to February 2026; their preparation is that of Hollingham (2026a). Wells in the 2017 clearfell and the 2015 scrapes are excluded where they carry a management forcing. Each well is located by its distance from the eroding Caernarfon Bay high-water mark, its distance from the plantation boundary, and whether it stands under the canopy.
 
 The fall is measured two ways, and both are reported. The mean spring level is the mean of the readings dated March to May, used only where all three are read (van Willegen et al., 2025). The summer minimum is the lowest reading of April to September, the level the slack vegetation meets at its driest (Curreli et al., 2013). Where a well runs dry its summer minimum records only the bottom of the pipe, so the summer-minimum fall is a lower bound wherever wells ran dry after the fall (8 wells). For each well the fall is its mean over 2005--08 minus its mean over 2010--13, for wells with at least two complete years in each (23 wells for the spring level, 27 for the summer minimum).
 
@@ -152,7 +152,7 @@ The coastal reach of about 900 m on the whole record falls to about 520 m for an
 
 ## []{#anchor}5.4 What this means for managing the slacks
 
-A step shared by neighbouring wells cancels in a paired comparison, and a treatment effect measured across 2009 inherits the fall. The scraped well CEH36 and its control CEH4 stepped down together in mid-2012; started after that step, the scraping benefit of Hollingham (2026b) is 0.12 m on the raw comparison (0.13 m on the full baseline). The December 2017 clearfell's controls lie in the plantation, beyond the coastal reach of the fit from 2010, so its comparison is not disturbed by a coastal term; but a canopy whose effect on recharge changed in 2009 means that a control under a closing canopy is itself moving, and the clearfell's comparison should be read against a baseline from 2010. For the slacks, the canopy is the one of the three drivers that management can change.
+A step shared by neighbouring wells cancels in a paired comparison, and a treatment effect measured across 2009 inherits the fall. The scraped well CEH36 and its control CEH4 stepped down together in mid-2012; started after that step, the scraped well stands 0.12 m higher against its control on the raw comparison (0.13 m on the full baseline). The December 2017 clearfell's controls lie in the plantation, beyond the coastal reach of the fit from 2010, so its comparison is not disturbed by a coastal term; but a canopy whose effect on recharge changed in 2009 means that a control under a closing canopy is itself moving, and the clearfell's comparison should be read against a baseline from 2010. For the slacks, the canopy is the one of the three drivers that management can change.
 
 ## []{#anchor}5.5 Limitations
 
@@ -215,8 +215,6 @@ Freeman, S. (2008) The hydrological impact of Corsican pine plantation on the du
 Grootjans, A.P., Geelen, H.W.T., Jansen, A.J.M. and Lammerts, E.J. (2002) Restoration of coastal dune slacks in the Netherlands. *Hydrobiologia* 478, 181--203. doi:10.1023/A:1021086832201
 
 Hollingham, M. (2026a) Recharge, interception and storage in a dune aquifer from manual dipwell records at Newborough Warren. *In preparation.*
-
-Hollingham, M. (2026b) Hydrological response of a coastal dune aquifer to plantation clearfell and dune scraping: a BACI analysis of a 21-year manual record. *In preparation.*
 
 Hollingham, M. (2026c) One model for a dune water table: what a monthly linear-reservoir model fitted to dipwell levels can forecast, and how far to trust it. *In preparation.*
 

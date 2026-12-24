@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/web_tools/NRG_Web_Tools_User_Manual.odt — do not edit. source-sha256=c5c12d7d2b5de470 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/web_tools/NRG_Web_Tools_User_Manual.odt — do not edit. source-sha256=4b71c566adfdf6e4 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 2
@@ -25,11 +25,11 @@ Document version --- updated 2026-10-04.
 
 The Groundwater Flooding Forecaster is a self-contained, single-file HTML tool that provides per-well flood-risk assessments for the Newborough Warren dipwell network. It is designed to be opened in any modern web browser, on desktop or mobile, with no installation required.
 
-The forecaster presents the report's cluster-block transfer functions (Tables 6, 7, and 10) directly, with coefficients substituted inline so the user can audit each calculation. It answers three linked questions for any selected dipwell:
+The forecaster presents its cluster-block transfer functions and P_flood equations directly: the winter-peak function of Hollingham (2026), Hydrological response of a coastal dune aquifer to plantation clearfell and dune scraping (unpublished), and the summer-minimum function and the P_flood equations of the technical report on the project site, Hollingham (2026), Hydrogeological Dynamics, Behavioural Clustering and Management Intervention Analysis (unpublished), Tables 7 and 10, which no paper yet carries. Each is shown with its coefficients substituted inline so the user can audit each calculation. It answers three linked questions for any selected dipwell:
 
-1.  What winter peak water level is expected, given the current summer minimum and a chosen rainfall scenario? (Table 6)
-2.  What summer minimum follows from the cluster-mean winter peak? (Table 7)
-3.  How much cumulative rainfall is needed to bring groundwater to the slack floor --- P_flood? (Table 10)
+1.  What winter peak water level is expected, given the current summer minimum and a chosen rainfall scenario? (winter-peak transfer function)
+2.  What summer minimum follows from the cluster-mean winter peak? (technical report, Table 7)
+3.  How much cumulative rainfall is needed to bring groundwater to the slack floor --- P_flood? (technical report, Table 10)
 
 # A2. Opening the Forecaster
 
@@ -100,9 +100,9 @@ The slider at the top-right of the map controls the assumed winter rainfall mult
 
 # A7. Understanding the Forecasts
 
-The right panel displays three forecast cards. Each card shows the general form of the equation (from the report table), then the same equation with values substituted and the result evaluated. A coloured ecological badge and explanatory text accompany each result.
+The right panel displays three forecast cards. Each card shows the general form of the equation and its source, then the same equation with values substituted and the result evaluated. A coloured ecological badge and explanatory text accompany each result.
 
-## A7.1 Forecast 1 --- Next winter peak (Table 6)
+## A7.1 Forecast 1 --- Next winter peak
 
 Uses the block transfer function to predict winter peak depth from the entered summer minimum and assumed winter rainfall. The equation is displayed inline:
 
@@ -116,7 +116,7 @@ Ecological badge thresholds:
 -   SD16 only (amber): peak within 0.25 m of the surface but short of 0.21 m above it.
 -   Below SD16 (red): peak remains deeper than 0.25 m.
 
-## A7.2 Forecast 2 --- Following summer minimum (Table 7)
+## A7.2 Forecast 2 --- Following summer minimum (technical report, Table 7)
 
 Projects the deepest summer water-table depth from the cluster-mean winter peak and climatological summer rainfall (Apr--Sep). The equation is displayed inline:
 
@@ -128,7 +128,7 @@ Ecological badge thresholds:
 -   SD16 only (amber): 0.61--0.98 m.
 -   Below SD16 (red): deeper than 0.98 m.
 
-## A7.3 Forecast 3 --- P_flood to slack floor (Table 10)
+## A7.3 Forecast 3 --- P_flood to slack floor (technical report, Table 10)
 
 Calculates the cumulative rainfall (in mm) over the cluster's horizon period needed to bring groundwater from its current depth to the slack floor (0 m). The equation is displayed inline:
 
@@ -139,7 +139,7 @@ The result is also expressed as m_P, the multiple of climatological rainfall:
 -   Achievable (green): m_P \< 1.5 --- reachable in normal to mildly wet winters.
 -   Marginal (amber): m_P 1.5--2.5 --- reachable only in wet winters.
 -   Unreachable (red): m_P ≥ 2.5 --- effectively unreachable under the current climate.
--   No estimate (grey): no m_P can be computed for the well. These are the report's three achievability classes (Conclusion 6); the Forecaster reads the class edges from the pipeline.
+-   No estimate (grey): no m_P can be computed for the well. These are the three achievability classes of the technical report on the project site, Hollingham (2026), Hydrogeological Dynamics, Behavioural Clustering and Management Intervention Analysis (unpublished), which no paper yet carries; the Forecaster reads the class edges from the pipeline.
 
 ## A7.4 Ecohydrology indices (EWI, EbF, MSL5)
 
@@ -394,3 +394,23 @@ Click Clear to reset the view.
 -   Use the search to locate specific wells of management interest.
 -   Wells plotting far to the left within C4 and C3f indicate forest-influenced water-table suppression.
 -   Compare the cluster distribution relative to the threshold lines to assess which parts of the site meet conservation targets.
+
+# References
+
+Hollingham, M. (2026) One model for a dune water table: what a monthly linear-reservoir model fitted to dipwell levels can forecast, and how far to trust it. Unpublished.
+
+Hollingham, M. (2026) Mapping a sand-dune aquifer with hydrographs: units of water-table behaviour at Newborough Warren. Unpublished.
+
+Hollingham, M. (2026) Recharge, interception and storage in a dune aquifer from manual dipwell records at Newborough Warren. Unpublished.
+
+Hollingham, M. (2026) A wet period drained and a canopy closed: what lowered a coastal dune water table in 2009--10. Unpublished.
+
+Hollingham, M. (2026) Hydrological response of a coastal dune aquifer to plantation clearfell and dune scraping: a BACI analysis of a 21-year manual record. Unpublished.
+
+Hollingham, M. (2026) Hydrogeological Dynamics, Behavioural Clustering and Management Intervention Analysis at Newborough Warren Coastal Sand Dune Aquifer, Wales. Unpublished.
+
+Curreli, A., Wallace, H., Freeman, C., Hollingham, M., Stratford, C., Johnson, H. and Jones, L. (2013) Eco-hydrological requirements of dune slack vegetation and the implications of climate change. Science of the Total Environment 443, 910--919. https://doi.org/10.1016/j.scitotenv.2012.11.035
+
+Freeman, S. (2008) The hydrological impact of Corsican pine plantation on the dune system at Newborough Warren, Anglesey. BSc (Hons) dissertation, University of Wales, Bangor.
+
+Komatsu, H., Kume, T. and Otsuki, K. (2011) Increasing annual runoff --- broadleaf versus coniferous forests: a meta-analytical review. Hydrological Processes.

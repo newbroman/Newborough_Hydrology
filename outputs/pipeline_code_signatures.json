@@ -411,8 +411,8 @@
    }
   },
   "11b_spatial_thresholds.py": {
-   "recorded": "2026-12-23T13:04:33Z",
-   "sig": "f7e317f347280886",
+   "recorded": "2026-12-24T19:37:57Z",
+   "sig": "7ea463d2ae356723",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "b2071b40ffc1884e",
@@ -422,7 +422,8 @@
     "utils/model_utils.py": "60e2a94e12c4463c",
     "utils/paths.py": "c8297511f8a9c0bb",
     "utils/render_utils.py": "ef1704b1dbd9339c",
-    "utils/report_numbers_utils.py": "065755c28d02b79e"
+    "utils/report_numbers_utils.py": "065755c28d02b79e",
+    "utils/self_refs.py": "0a9810a1af81a121"
    }
   },
   "11c_pflood_achievability.py": {
@@ -464,15 +465,16 @@
    }
   },
   "14_climate_projections.py": {
-   "recorded": "2026-12-23T13:05:10Z",
-   "sig": "13e191dd0be01c1c",
+   "recorded": "2026-12-24T19:38:05Z",
+   "sig": "8a4d3116d69eb232",
    "utils": {
     "utils/cluster_series.py": "c27565a64bf62fcd",
     "utils/config.py": "4174608611cce9bc",
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/paths.py": "6e9d32233d7064df",
     "utils/render_utils.py": "a2081811a4b88dbc",
-    "utils/report_numbers_utils.py": "065755c28d02b79e"
+    "utils/report_numbers_utils.py": "065755c28d02b79e",
+    "utils/self_refs.py": "cfe551cf9994af2d"
    }
   },
   "14b_year_of_crossing.py": {
@@ -538,8 +540,8 @@
    }
   },
   "19_spatial_groundwater.py": {
-   "recorded": "2026-12-23T13:08:46Z",
-   "sig": "05689500e416371e",
+   "recorded": "2026-12-24T19:38:15Z",
+   "sig": "92833479cd941928",
    "utils": {
     "utils/clearfell_common.py": "695b4f938ccfda52",
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -549,6 +551,7 @@
     "utils/model_utils.py": "501abef2f3ec96fe",
     "utils/paths.py": "d345bf0529d154fe",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
+    "utils/self_refs.py": "cfe551cf9994af2d",
     "utils/water_table.py": "bdff58e47dd90628"
    }
   },

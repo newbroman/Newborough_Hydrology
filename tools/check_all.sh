@@ -18,7 +18,11 @@
 # mirrors regenerated before it would be stale the moment it ran.
 #
 # ============================================================================
-# VERSION 1.53.0 - 2026-12-23   D-383 (Martin 2026-12-23: "add gate checks to the step counts in report 8 and the
+# VERSION 1.54.0 - 2026-12-24   PR #2 merged (Martin 2026-12-24: "merge pull requests 2"): the mirrors section gates
+#                               `refresh_mirrors.py --selftest` (1.14.0: --check takes the content stamp as the
+#                               authority, so a fresh pull's mtimes no longer read STALE). Written 2026-12-20 as 1.52.0
+#                               on branch claude/relaxed-wright-ud64mu, which never reached main.
+# 1.53.0 - 2026-12-23   D-383 (Martin 2026-12-23: "add gate checks to the step counts in report 8 and the
 #                               method supplement and the readme phase table"): pipeline counts runs
 #                               `pipeline_count_lint.py --selftest` first (1.1.0: word counts, script-list members);
 #                               step_number_lint 2.1.0 and sync_index_counts 1.5.0 (the readme phase table) widen in place.
@@ -518,6 +522,7 @@ fi
 
 echo
 section "── mirrors ──────────────────────────────────────────────────────────"
+selftest_gate tools/refresh_mirrors.py --selftest
 if [ "$FIX" = "1" ]; then
     python3 tools/refresh_mirrors.py || rc=1
 else
@@ -528,6 +533,8 @@ else
 fi
 # --check compares CONTENT against the ODT on this disk (refresh_mirrors 1.3.0, 2026-09-08; this comment said
 # "modification times" until check_all 1.49.0). It is instant.
+# Since refresh_mirrors 1.14.0 the stamp is the AUTHORITY: a matching stamp is current whatever the mtimes (a pull or
+# checkout resets them); mtime decides only for an unstamped (legacy) mirror.
 # It cannot tell you whether a mirror is what its source PRODUCES. When that is
 # the question — a mirror that keeps coming back changed, a suspicion that two
 # pandocs disagree — `--verify` regenerates every mirror and compares bytes. It

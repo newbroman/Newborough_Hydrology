@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T13:09:04",
+ "generated": "2026-12-25T15:54:57",
  "orchestrator": "2.39.1",
  "steps": {
   "00_climate_summary.py": {
@@ -761,7 +761,7 @@
   "21_forestry_scenarios.py": {
    "emitted": {
     "outputs/21_forestry_scenarios/21_forestry_01_hydrograph.csv": "acdcea3ebdbbbe53be9e37a46ad1e27a230139bc6ef818e4e8c04074cbb0e137",
-    "outputs/21_forestry_scenarios/21_forestry_01_hydrograph.png": "f7a92396233e62516b3ebcff6f1bb6ba6cccae8184276d61ff1b412ead840d48",
+    "outputs/21_forestry_scenarios/21_forestry_01_hydrograph.png": "baf537b88457ec9d57bc63c6668895d6508295794bcba0b8d90a4fe18dd23311",
     "outputs/21_forestry_scenarios/21_forestry_02_distributions.png": "168f2c1cd0ea9dcb2528bd1c8d2e148b052eae9ca75fe57adde2faff19d1ad94",
     "outputs/21_forestry_scenarios/21_forestry_02_distributions_means.csv": "b40f513590828ff2015750591fdf3c51e69a01dffbaaff05d76356908de6b743",
     "outputs/21_forestry_scenarios/21_forestry_03_scraping_era_means.csv": "4690ccfdffffb1d4c00aff705d08cd564b1bcd7ede901a8f0011564fb6ce56fe",
@@ -791,9 +791,9 @@
     "outputs/18_wtf_spatial/18_wtf_01_well_sy_estimates.csv": "f79ca8b04c96aafe8921991e62a2963742284c65e108fbcfd62a99edb338b07a"
    },
    "inputs_unresolved": [],
-   "seconds": 10.5,
-   "started": "2026-12-25T07:51:57",
-   "version": "1.19.2"
+   "seconds": 8.3,
+   "started": "2026-12-25T15:54:49",
+   "version": "1.19.3"
   },
   "22_residual_lag_analysis.py": {
    "emitted": {

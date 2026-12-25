@@ -575,8 +575,8 @@
    }
   },
   "21_forestry_scenarios.py": {
-   "recorded": "2026-12-25T07:52:08Z",
-   "sig": "2117a12e9e11b9a3",
+   "recorded": "2026-12-25T15:54:57Z",
+   "sig": "85355fee32d2f3b3",
    "utils": {
     "utils/clearfell_common.py": "85abc19e8efc0c7c",
     "utils/cluster_series.py": "d94e78a944dc6019",

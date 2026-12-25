@@ -212,8 +212,8 @@
    }
   },
   "09f_management_effects.py": {
-   "recorded": "2026-12-25T08:22:26Z",
-   "sig": "9d597a22c076641d",
+   "recorded": "2026-12-25T13:01:34Z",
+   "sig": "0710f53a166a1518",
    "utils": {
     "utils/coastal_utils.py": "16aeaad33a7fd509",
     "utils/config.py": "b5e197277f886a6a",
@@ -540,8 +540,8 @@
    }
   },
   "19_spatial_groundwater.py": {
-   "recorded": "2026-12-25T08:20:40Z",
-   "sig": "85b435b5145be1c0",
+   "recorded": "2026-12-25T13:09:04Z",
+   "sig": "e557d4272fb1c2fb",
    "utils": {
     "utils/clearfell_common.py": "695b4f938ccfda52",
     "utils/cluster_series.py": "8533e8b31421be65",

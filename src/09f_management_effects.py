@@ -29,8 +29,9 @@ cross-cluster chart (09b_05) do not show on their face:
   dimensionless %-of-eventual-effect axis chosen so it COMPOSES with panel (a)
   (time-fraction × spatial-magnitude = head at a given time and distance; an mm
   axis would double-count the magnitude). Forest-ops relaxation band, a
-  scrape/storm relaxation curve, and a coastal chronic-accumulation ramp, with
-  the observed clearfell BACI step as the validation anchor.
+  scrape/storm relaxation curve, and a coastal chronic-accumulation ramp, all on
+  the fixed-floor β₃ (1.15.0). No clearfell point: the December 2017 clearfell is an
+  inconclusive trial (D-357); panel (a) shows its step as a range.
 
 All values are read LIVE from committed pipeline outputs, with documented
 first-pass fallbacks (pipeline_params._DEFAULTS) so the figure runs on a
@@ -49,14 +50,17 @@ Data sources (all on `main`)
   outputs/09_scraping_intervention/09d_01_scenario_comparison.csv
       — scrape scenario context (on-site + off-site volumetric bars).
   outputs/10_clearfell_baci/10a_report_numbers.csv
-      — measured clearfell BACI step (panel (a) r≈0 anchor; panel (b) anchor).
+      — the clearfell step range across the drift and climate models, Canopy_clim_Impact_
+        ewma_3_12_post_step to ANCOVA_Forest_Impact_clearfell_step (panel (a) range bar at r≈0,
+        1.15.0; D-357: an inconclusive trial, not a measured anchor).
   outputs/10_clearfell_baci/10m_report_numbers.csv
       — WMC3_BACI_DiD_step_2015_scraping and its _se: the raw WMC3 step and its
         standard error, drawn as an unresolved hollow marker (D-200).
   outputs/09_scraping_intervention/09b_01_individual_well_baci.csv
       — WMC3 dist_m (CEH36 → WMC3 separation) for the marker's x-position.
   outputs/03_state_space_model/03_03_cluster_mechanistic_coefficients.csv
-      — forest/C3 β₃ (panel (b) relaxation half-lives).
+      — forest/C3 fixed-floor β₃, beta_3_drainage_model_a (panel (b) relaxation
+        half-lives; 1.15.0, was the fitted-floor beta_3_drainage).
 
 Outputs
 -------
@@ -77,7 +81,7 @@ is retired by D-200 (T-88): the raw WMC3 step is within the record's noise.
 ====================================================================================
 """
 
-__version__ = "1.14.1"  # 2026-12-25 (T-229, D-357, D-342; Martin asked for the report's out-of-date figures to be fixed): 09f_management_effects.png panel (b) no longer plots "observed clearfell = 78% of 150 mm at 8 yr" on the forest band (the clearfell is an inconclusive trial and the report's caption says it is not a point on the band), and its legend names the form its half-lives come from: "(fitted-floor)", beta_3_drainage of 03_03 (C3f 9, C4 49, C3o 8 months); the caption's fixed-floor values (~14, ~39, ~13) are beta_3_drainage_model_a, not what the figure draws. Figure labels only; every CSV, key and value unchanged. Was "1.14.0"  # 2026-11-27 (D-349 B2): reads 09d_01's renamed column Delta_storage_sustained_mm (every 09d bar now a sustained level, mm w.e.). Was "1.13.0"  # 2026-11-27 (D-348): the forest half-life band names C3f fast and C4 slow, the scrape curve C3o; β3 from Script 03's cluster-level centroids. Was "1.12.0"  # Hollingham (2026) — 2026-11-23 (J-33, Martin: "option 2"). The single coastal event is
+__version__ = "1.15.0"  # 2026-12-25 (R10-fig84, D-342, D-357; Martin, coordinator page 2026-12-25: "Redraw on the fixed-floor model; relabel panel (a)'s point as the inconclusive step range"): panel (b)'s three relaxation curves use the fixed-floor beta_3 (beta_3_drainage_model_a of 03_03: C3f 14, C4 39, C3o 13 months; were the fitted-floor beta_3_drainage, 9, 49 and 8) and the legend says "(fixed-floor)", matching report10 Figure 84's caption; panel (a)'s "observed clearfell drawdown" point is replaced by a vertical bar spanning the clearfell step range across the drift and climate models (10a_report_numbers.csv Canopy_clim_Impact_ewma_3_12_post_step to ANCOVA_Forest_Impact_clearfell_step, drawn as canopy drawdown, -step), labelled "clearfell step range (inconclusive)". 09f_01 and 09f_report_numbers.csv do not carry the half-lives or the clearfell value, so no CSV value changes. Was "1.14.1"  # 2026-12-25 (T-229, D-357, D-342; Martin asked for the report's out-of-date figures to be fixed): 09f_management_effects.png panel (b) no longer plots "observed clearfell = 78% of 150 mm at 8 yr" on the forest band (the clearfell is an inconclusive trial and the report's caption says it is not a point on the band), and its legend names the form its half-lives come from: "(fitted-floor)", beta_3_drainage of 03_03 (C3f 9, C4 49, C3o 8 months); the caption's fixed-floor values (~14, ~39, ~13) are beta_3_drainage_model_a, not what the figure draws. Figure labels only; every CSV, key and value unchanged. Was "1.14.0"  # 2026-11-27 (D-349 B2): reads 09d_01's renamed column Delta_storage_sustained_mm (every 09d bar now a sustained level, mm w.e.). Was "1.13.0"  # 2026-11-27 (D-348): the forest half-life band names C3f fast and C4 slow, the scrape curve C3o; β3 from Script 03's cluster-level centroids. Was "1.12.0"  # Hollingham (2026) — 2026-11-23 (J-33, Martin: "option 2"). The single coastal event is
 #   MEASURED (coastal_utils.load_measured_event_retreat: Script 40's 2019-20 winter median), not config's
 #   6 m exemplar. 09f_01's column coastal_6m_storm_head_mm is renamed coastal_storm_head_mm.
 # 1.11.0  # Hollingham (2026) — 2026-10-17. T-125 (spec NRG_spec_paper2_emit_keys_2026-10-17,
@@ -163,6 +167,24 @@ def _load_lambda_and_forest_h0():
         warn(f"20_report_numbers.csv unavailable — using default \u03bb = {lam:.0f} m "
              f"and config H0 = {DRAWDOWN_H0_MM:.0f} mm (run Script 20 for live values).")
         return lam, float(DRAWDOWN_H0_MM)
+
+
+def _load_clearfell_range_mm():
+    """1.15.0 (R10-fig84, D-357): the clearfell step as the range across the drift and climate models,
+    (lo_mm, hi_mm), live from 10a_report_numbers.csv: Canopy_clim_Impact_ewma_3_12_post_step and
+    ANCOVA_Forest_Impact_clearfell_step (the keys behind the papers' range fields). The December 2017
+    clearfell is an inconclusive trial, so panel (a) draws this range, never one value. None when either
+    key is unavailable (first pass before Script 10a): the bar is then not drawn, with a warning."""
+    try:
+        df = pd.read_csv(OUT_10A_REPORT)
+        key = df.iloc[:, 0].astype(str)
+        v = [float(df[key == k]["Value"].iloc[0]) * 1000.0 for k in
+             ("Canopy_clim_Impact_ewma_3_12_post_step", "ANCOVA_Forest_Impact_clearfell_step")]
+        return min(v), max(v)
+    except (FileNotFoundError, KeyError, IndexError):
+        warn("10a_report_numbers.csv clearfell range keys unavailable - panel (a) draws no clearfell "
+             "range (run Script 10a for the live range).")
+        return None
 
 
 def _load_clearfell_recovery_mm():
@@ -281,9 +303,17 @@ def _load_wmc3_distance():
         return float(d)
 
 
+# 1.15.0 (R10-fig84, D-342; Martin 2026-12-25 "Redraw on the fixed-floor model"): panel (b)'s half-lives come
+# from the fixed-floor beta_3 (Model A), the values report10 Figure 84's caption quotes; 1.14.1 drew the
+# fitted-floor beta_3_drainage and only labelled it.
+B3_COL = "beta_3_drainage_model_a"
+B3_FORM = "fixed-floor"
+
+
 def _load_forest_beta3_range():
     """Forest-cluster drainage coefficient β₃ (per month) and the implied
-    approach-to-equilibrium half-life t½ = ln2/β₃ (months).
+    approach-to-equilibrium half-life t½ = ln2/β₃ (months), on the fixed-floor form
+    (B3_COL, 1.15.0).
 
     Returns (b3_fast, b3_slow, thalf_fast_mo, thalf_slow_mo) spanning the forest
     groups C4/C3f (FOREST_CIDS, D-348; the groups the clearfell/broadleaf drivers act on). Live
@@ -292,7 +322,7 @@ def _load_forest_beta3_range():
     """
     try:
         m = pd.read_csv(OUT_03_MECHANISTIC_TABLE)
-        b3 = m[m["Cluster"].isin(FOREST_CIDS)]["beta_3_drainage"].astype(float)
+        b3 = m[m["Cluster"].isin(FOREST_CIDS)][B3_COL].astype(float)   # 1.15.0: fixed-floor
         b3_fast, b3_slow = float(b3.max()), float(b3.min())   # fast = larger β₃
         return (b3_fast, b3_slow,
                 np.log(2) / b3_fast, np.log(2) / b3_slow)
@@ -312,7 +342,7 @@ def _load_c3_beta3():
     committed mechanistic table; first-pass fallback to the default β₃."""
     try:
         m = pd.read_csv(OUT_03_MECHANISTIC_TABLE)
-        b3 = float(m[m["Cluster"] == 3]["beta_3_drainage"].iloc[0])
+        b3 = float(m[m["Cluster"] == 3][B3_COL].iloc[0])   # 1.15.0: fixed-floor
         return b3, np.log(2) / b3
     except (FileNotFoundError, KeyError, IndexError, ValueError):
         b3 = float(default_value("beta_3"))
@@ -342,7 +372,7 @@ def _coastal_retreat_edge_head(delta0_abs, L):
 def _plot_reach(ax, lam, forest_h0_mm, scrape,
                 coast_edge_head_6m, coast_L, coast_edge_head_5yr,
                 scrape_edge_head,
-                wmc3_dist_m, wmc3_step_mm, wmc3_se_mm, clearfell_measured_mm=120.0):
+                wmc3_dist_m, wmc3_step_mm, wmc3_se_mm, clearfell_range_mm=None):
     """Distance-decay of scrape dipole, forest drawdown and TWO coastal curves
     on a single continuous y-axis, with WMC3's raw scraping step shown, with its
     ±1 SE, as an unresolved point (D-200).
@@ -362,8 +392,10 @@ def _plot_reach(ax, lam, forest_h0_mm, scrape,
     a band, nor a crossing on a distance-decay panel (D-043). Where it needs to
     be quoted, its source is 25_11_matched_window_sensitivity.csv.
 
-    Measured anchors (distinct from the modelled curves): scrape CEH36 rise and
-    forest/clearfell drawdown at r≈0. WMC3's raw step is plotted hollow with its
+    Measured anchor (distinct from the modelled curves): the scrape CEH36 rise at r≈0.
+    The clearfell is NOT an anchor (1.15.0, D-357): its step is drawn at r≈0 as a vertical
+    range bar across the drift and climate models, as canopy drawdown (−step), labelled
+    inconclusive. WMC3's raw step is plotted hollow with its
     error bar, which spans zero: it neither confirms nor contradicts the dipole.
     """
     # The reach axis runs well past the interventions' λ decay so the fitted
@@ -401,12 +433,21 @@ def _plot_reach(ax, lam, forest_h0_mm, scrape,
     # measured anchors, nudged off the y-spine so the full marker shows
     ax.scatter([6], [scrape_edge_head], s=70, color="#c1272d",
                edgecolor="k", zorder=6, linewidth=0.8)
-    ax.scatter([6], [-clearfell_measured_mm], s=70, color="#1b5e2a",
-               edgecolor="k", zorder=6, linewidth=0.8)
-    ax.annotate("observed clearfell\ndrawdown", xy=(6, -clearfell_measured_mm),
-                xytext=(78, -clearfell_measured_mm - 34), fontsize=7.5,
-                color="#14401f",
-                arrowprops=dict(arrowstyle="->", color="#1b5e2a", lw=0.9))
+    # 1.15.0 (R10-fig84, D-357): the clearfell step is an inconclusive trial, a range across the drift
+    # and climate models, not a measured anchor. Drawn as canopy drawdown (-step) so it sits on the
+    # standing-pine curve's sign: a +117 mm step reads as -117 mm of canopy drawdown, -88 mm as +88.
+    if clearfell_range_mm is not None:
+        lo_mm, hi_mm = clearfell_range_mm
+        ax.plot([14, 14], [-hi_mm, -lo_mm], color="#1b5e2a", lw=5.0, alpha=0.55,
+                solid_capstyle="butt", zorder=5)
+        ax.plot([8, 20], [-hi_mm, -hi_mm], color="#1b5e2a", lw=1.2, zorder=5)
+        ax.plot([8, 20], [-lo_mm, -lo_mm], color="#1b5e2a", lw=1.2, zorder=5)
+        ax.annotate(f"clearfell step range (inconclusive)\n"
+                    f"{lo_mm:+.0f} to {hi_mm:+.0f} mm across drift models,\n"
+                    f"drawn as canopy drawdown (\u2212step)",
+                    xy=(20, -0.5 * (lo_mm + hi_mm) - 30),
+                    xytext=(40, 62), fontsize=7.2, color="#14401f",
+                    arrowprops=dict(arrowstyle="->", color="#1b5e2a", lw=0.9))
 
     # WMC3's raw 2015 step with its ±1 SE: hollow, because it is not resolved (D-200)
     ax.errorbar([wmc3_dist_m], [wmc3_step_mm], yerr=[wmc3_se_mm], fmt="D", ms=8,
@@ -437,6 +478,8 @@ def _plot_reach(ax, lam, forest_h0_mm, scrape,
     ax.add_artist(main_leg)
     prox = [Line2D([0], [0], marker="o", color="w", markerfacecolor="0.5",
                    markeredgecolor="k", markersize=8, label="measured anchor"),
+            Line2D([0], [0], color="#1b5e2a", lw=5, alpha=0.55,
+                   label="inconclusive range (clearfell)"),
             Line2D([0], [0], color="0.5", lw=2, label="modelled steady-state")]
     ax.legend(handles=prox, fontsize=7.5, loc="upper right", framealpha=0.95)
 
@@ -468,8 +511,8 @@ def _plot_timescale(ax, forest_h0_mm, clearfell_measured_mm,
       • Forest canopy operations (clearfell / thinning), β₃-governed RELAXATION
         on the FOREST clusters: 1 − e^(−β₃·t), a saturating exponential drawn as
         a BAND spanning the forest half-life range (C3f fast ↔ C4 slow); both edges
-        labelled with their t½ (beta_3_drainage of 03_03, the fitted-floor form;
-        1.14.1 names it). No clearfell point is drawn on the band (1.14.1, D-357:
+        labelled with their t½ (beta_3_drainage_model_a of 03_03, the fixed-floor
+        form, 1.15.0; 1.14.1 drew the fitted-floor beta_3_drainage). No clearfell point is drawn on the band (1.14.1, D-357:
         the clearfell is an inconclusive trial, its step a range, not an observed
         fraction of the equilibrium).
       • Scrape / storm-retreat event, RELAXATION on the C3 open-dune medium
@@ -506,13 +549,13 @@ def _plot_timescale(ax, forest_h0_mm, clearfell_measured_mm,
     ax.fill_between(t, f_slow, f_fast, color="#1b5e2a", alpha=0.16, zorder=2,
                     label="Forest ops (clearfell/thinning) relaxation band")
     ax.plot(t, f_fast, color="#1b5e2a", lw=1.6, zorder=3,
-            label=f"  fast edge: C3f t\u00bd = {thalf_forest_fast_mo:.0f} mo (fitted-floor)")   # 1.14.1 (T-229, D-342)
+            label=f"  fast edge: C3f t\u00bd = {thalf_forest_fast_mo:.0f} mo ({B3_FORM})")   # 1.15.0 (R10-fig84, D-342)
     ax.plot(t, f_slow, color="#1b5e2a", lw=1.6, ls="--", zorder=3,
-            label=f"  slow edge: C4 t\u00bd = {thalf_forest_slow_mo:.0f} mo (fitted-floor)")
+            label=f"  slow edge: C4 t\u00bd = {thalf_forest_slow_mo:.0f} mo ({B3_FORM})")
 
     # Scrape / storm-retreat event — one C3 relaxation curve (coincide in %).
     ax.plot(t, c3_relax, color="#c1272d", lw=2.0, zorder=4,
-            label=f"Scrape / storm event (C3o t\u00bd = {thalf_c3_mo:.0f} mo, fitted-floor)")
+            label=f"Scrape / storm event (C3o t\u00bd = {thalf_c3_mo:.0f} mo, {B3_FORM})")
 
     # Coastal chronic accumulation — linear.
     ax.plot(t, coast_lin, color="#7d5ba6", lw=2.4, ls=":", zorder=4,
@@ -521,7 +564,7 @@ def _plot_timescale(ax, forest_h0_mm, clearfell_measured_mm,
     # 1.14.1 (T-229, D-357): no clearfell point on the forest band. The December 2017 clearfell is an
     # inconclusive trial (its step is a range, -88 to +117 mm across drift models), so it is not an observed
     # fraction of the 150 mm equilibrium; the report's caption says so. forest_h0_mm and clearfell_measured_mm
-    # are kept in the signature for panel (a)'s callers and are no longer drawn here.
+    # are kept in the signature for the callers and are not drawn here.
     del forest_h0_mm, clearfell_measured_mm
 
     ax.set_xlim(0, 15)
@@ -560,6 +603,7 @@ def main():
         warn("site-observations registry unavailable — scrape edge head from "
              "default 129 mm (run Script 09a for the live value).")
     clearfell_recovery_mm = _load_clearfell_recovery_mm()
+    clearfell_range_mm = _load_clearfell_range_mm()   # 1.15.0 (D-357): panel (a)'s range bar
 
     # measured single-event edge drawdown (Script 20 construction, ÷ measured rate)
     coast_edge_6m, coast_L, _ = _coastal_retreat_edge_head(abs(coast_d0), coast_L)
@@ -578,18 +622,22 @@ def main():
 
     info(f"\u03bb = {lam:.1f} m   forest H0 = {forest_h0:.0f} mm")
     info(f"scrape edge head ({scrape_edge_src}) = {scrape_edge_head:.1f} mm")
-    info(f"clearfell recovery = {clearfell_recovery_mm:.1f} mm")
+    info(f"clearfell recovery (ANCOVA end) = {clearfell_recovery_mm:.1f} mm")
+    if clearfell_range_mm is not None:
+        info(f"clearfell step range (inconclusive) = {clearfell_range_mm[0]:+.1f} to "
+             f"{clearfell_range_mm[1]:+.1f} mm")
     info(f"coast-edge \u03b4\u2080 = {coast_d0:.1f} mm/yr (CI {coast_lo:.1f}, {coast_hi:.1f}), L = {coast_L:.0f} m")
     info(f"coastal {_EVENT_M:.1f} m event edge = {coast_edge_6m:.1f} mm; 5-year (5\u00d7\u03b4\u2080) edge = {coast_edge_5yr:.1f} mm")
     info(f"WMC3 raw 2015 step = {wmc3_step:.1f} \u00b1 {wmc3_se:.1f} mm at {wmc3_dist:.0f} m (not resolved)")
-    info(f"forest t\u00bd (C4\u2013C3f) = {thalf_slow:.0f}\u2013{thalf_fast:.0f} mo; C3o t\u00bd = {thalf_c3:.0f} mo")
+    info(f"forest t\u00bd (C4\u2013C3f, {B3_FORM}) = {thalf_slow:.0f}\u2013{thalf_fast:.0f} mo; "
+         f"C3o t\u00bd = {thalf_c3:.0f} mo")
 
     phase(2, "Plotting reach + timescale figure (stacked)")
     fig, (axA, axB) = plt.subplots(2, 1, figsize=(9.4, 12.2), dpi=300)
     scrape_at_wmc3 = _plot_reach(axA, lam, forest_h0, scrape,
                 coast_edge_6m, coast_L, coast_edge_5yr, scrape_edge_head,
                 wmc3_dist, wmc3_step, wmc3_se,
-                clearfell_measured_mm=clearfell_recovery_mm)
+                clearfell_range_mm=clearfell_range_mm)
     _plot_timescale(axB, forest_h0, clearfell_recovery_mm,
                     thalf_fast, thalf_slow, thalf_c3)
 

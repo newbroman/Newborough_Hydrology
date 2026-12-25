@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T08:25:44",
+ "generated": "2026-12-25T13:09:04",
  "orchestrator": "2.39.1",
  "steps": {
   "00_climate_summary.py": {
@@ -343,7 +343,7 @@
   "09f_management_effects.py": {
    "emitted": {
     "outputs/09_scraping_intervention/09f_01_reach_profile.csv": "f91e4ef3a1184d13545dce731fcf7076247cf1bee375b099e0c5dad58e30abba",
-    "outputs/09_scraping_intervention/09f_management_effects.png": "fe9d0063292b488584a2e2d29f361f6b672f6b4b49bf673879b7b4c6f813991b",
+    "outputs/09_scraping_intervention/09f_management_effects.png": "8f893715594a8733f6f848bd673c02a21e134c040fcf68ce74f3d92a31c38114",
     "outputs/09_scraping_intervention/09f_report_numbers.csv": "a7718a328e70d95556121a774af8a27503236e687336cc7bd48f1e7b58838849"
    },
    "fallbacks": [],
@@ -357,9 +357,9 @@
     "outputs/25_coastal_gradient/25_01_panel_fit_parameters.csv": "b96d40dcca56498b1682860c971bb287558b10252f3ea82b2ad7f90faccd69dd"
    },
    "inputs_unresolved": [],
-   "seconds": 2.2,
-   "started": "2026-12-25T08:22:24",
-   "version": "1.14.1"
+   "seconds": 4.5,
+   "started": "2026-12-25T13:01:29",
+   "version": "1.15.0"
   },
   "09g_mechanism_diagrams.py": {
    "emitted": {
@@ -657,7 +657,7 @@
     "outputs/19_spatial_groundwater/19_scenario_summary.csv": "19e45145e2c5268eeecc1328766d3cd008aea2620c32f076631ed0a18cbae1a7",
     "outputs/19_spatial_groundwater/19_scenario_summary_ddp.csv": "587a8df5a1ec3d5e9d76203db0e4caab8cef59f8f55fb54845ec920fc3d3b269",
     "outputs/19_spatial_groundwater/19_scenario_summary_model_a.csv": "6210bab4ba03ba16c5237f78b4ab70e74d79c27eb134fb03f0024c2e527e8dad",
-    "outputs/19_spatial_groundwater/scenario_viewer.html": "bcde973d08af23b8772e179d794a21841052c1e2d97cfe83a686cf4d25bbc05f"
+    "outputs/19_spatial_groundwater/scenario_viewer.html": "89eb5a7506d9841a45d31fc2d026feae750f2dc9b690b09ccdf1616e563be4b4"
    },
    "fallbacks": [],
    "inputs": {
@@ -691,9 +691,9 @@
     "self_citations.csv",
     "wet_area_model.json"
    ],
-   "seconds": 5.2,
-   "started": "2026-12-25T08:20:35",
-   "version": "2.45.0"
+   "seconds": 4.8,
+   "started": "2026-12-25T13:09:00",
+   "version": "2.45.2"
   },
   "20_spatial_figures.py": {
    "emitted": {

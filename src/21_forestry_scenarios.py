@@ -87,7 +87,7 @@ References
                           Impact tier) at runtime; see _load_baci_params().
 """
 
-__version__ = "1.19.1"  # 2026-12-24 (D-348 cluster labels; NRG coordinator, Paper 2 Figure 6 re-embed): the 21_forestry_05 title says "four clusters; the Western Dune split into open and forest", not "(five groups)"; its second line reads "each bar's own β₃ × Sy" (was "each group's β₃ × its Sy"). Wording only; no value, row or output file changes. Was "1.19.0"  # 2026-12-04 (D-357, J-41; Martin 2026-12-04 "A: two members (drift_free +0.108; no_drift +0.016, f not estimated)"): the clearfell anchor follows clearfell_common 1.19.0 - members drift_free and no_drift (annual only); rows and scenario bounds only for values that exist (was D-349 B3's three members, drift_fixed empty since D-354). Was "1.18.0"  # 2026-11-28 (Martin: the canopy return divides by (1 - F): a beta_1 fitted under canopy on gross rain is the open-ground beta_1 times (1 - F), so a change of interception from I0 to Is moves recharge by beta_1 P sP (I0 - Is)/(1 - I0)). Was "1.17.0"  # 2026-11-27 (D-349 A15, A17, B2, B3): the phase distributions start at RECORD_FIT_START on the fixed-effects group series (cluster_series.fixed_effect_series, D-202), phases named by date (no "post-felling" for groups with no felled well); the clearfell f calibrated on WMC3's own fit and named (Well = WMC3); the anchor range (drift free / drift fixed / drift-free DiD) carried through the C3f flux-sensitivity rows (era "anchor_<member>") and emitted (clearfell_anchor_step_m_anchor_*, clearfell_return_fraction_anchor_*); 21_forestry_05/06 bars a sustained storage change (scraping_common 1.16.0), column Delta_storage_sustained_mm; BETA3_UNIDENTIFIED_CLUSTERS from Script 48's rule; C4/C2 context DEMs from cluster-level wells, cycles from 2010. Was "1.16.0"  # 2026-11-27 (D-348): cluster member-mean summer-minimum series and the fallback cluster beta means from cluster-level wells; forest groups from FOREST_CIDS (levels stay at C3f, group 5, where beta_3 is identified); figure groups and text name C3o and C3f. Was "1.15.0"  # Hollingham (2026) - 2026-11-20 (T-209, D-333; changelog 2026-11-20b; Martin: "Both, flux as
+__version__ = "1.19.2"  # 2026-12-25 (D-357 item 8, D-348; Martin, coordinator page 2026-12-25: "D-357 wording: Approve all, without the optional clauses"): 21_forestry_01's clearfell legend reads "step at the felled well on one drift model (suggestive, not established; not propagated to C4)"; its annotation adds the annual step's range over the drift and climate models, read from 10a_report_numbers.csv (Canopy_clim_Impact_ewma_3_12_post_step and ANCOVA_Forest_Impact_clearfell_step, the keys behind Paper 2's range fields), and says "estimated at", not "measured at"; the title and context lines use the D-348 names C4 Main Forest, C1 Lake Edge and C2 Dune. 21_forestry_05's title drops "(D-333)". Figures only; no row, key or value changes (the companion CSV keeps its series names). Was "1.19.1"  # 2026-12-24 (D-348 cluster labels; NRG coordinator, Paper 2 Figure 6 re-embed): the 21_forestry_05 title says "four clusters; the Western Dune split into open and forest", not "(five groups)"; its second line reads "each bar's own β₃ × Sy" (was "each group's β₃ × its Sy"). Wording only; no value, row or output file changes. Was "1.19.0"  # 2026-12-04 (D-357, J-41; Martin 2026-12-04 "A: two members (drift_free +0.108; no_drift +0.016, f not estimated)"): the clearfell anchor follows clearfell_common 1.19.0 - members drift_free and no_drift (annual only); rows and scenario bounds only for values that exist (was D-349 B3's three members, drift_fixed empty since D-354). Was "1.18.0"  # 2026-11-28 (Martin: the canopy return divides by (1 - F): a beta_1 fitted under canopy on gross rain is the open-ground beta_1 times (1 - F), so a change of interception from I0 to Is moves recharge by beta_1 P sP (I0 - Is)/(1 - I0)). Was "1.17.0"  # 2026-11-27 (D-349 A15, A17, B2, B3): the phase distributions start at RECORD_FIT_START on the fixed-effects group series (cluster_series.fixed_effect_series, D-202), phases named by date (no "post-felling" for groups with no felled well); the clearfell f calibrated on WMC3's own fit and named (Well = WMC3); the anchor range (drift free / drift fixed / drift-free DiD) carried through the C3f flux-sensitivity rows (era "anchor_<member>") and emitted (clearfell_anchor_step_m_anchor_*, clearfell_return_fraction_anchor_*); 21_forestry_05/06 bars a sustained storage change (scraping_common 1.16.0), column Delta_storage_sustained_mm; BETA3_UNIDENTIFIED_CLUSTERS from Script 48's rule; C4/C2 context DEMs from cluster-level wells, cycles from 2010. Was "1.16.0"  # 2026-11-27 (D-348): cluster member-mean summer-minimum series and the fallback cluster beta means from cluster-level wells; forest groups from FOREST_CIDS (levels stay at C3f, group 5, where beta_3 is identified); figure groups and text name C3o and C3f. Was "1.15.0"  # Hollingham (2026) - 2026-11-20 (T-209, D-333; changelog 2026-11-20b; Martin: "Both, flux as
 #   sensitivity", thinning "at most half"). The clearfell is rebuilt on the observed BACI step: its headline is the
 #   10a step at the felled well by season (clearfell_anchor_step_m*), drawn on the C4 hydrograph as a benchmark and
 #   not carried to C4 (beta_3 not identified); its flux sensitivity returns a share f of the interception
@@ -670,11 +670,11 @@ def plot_hydrograph(scenario_shifts, obs_monthly, monthly_P, monthly_PET,
                      color="#D73027", alpha=0.08, zorder=2)
     ax1.plot(x, np.clip(anchor, YMIN, YMAX),
              color="#D73027", lw=1.6, ls=(0, (3, 1, 1, 1)), alpha=0.8, zorder=3,
-             label="Clearfell: observed step at the felled well (not propagated to C4)")
+             label="Clearfell: step at the felled well on one drift model (suggestive, not established; not propagated to C4)")
 
     # C1 and C2 observed for ecological context
-    for obs_cl, lbl, col in [(obs_c1, "C1 Eastern lake-buffer (observed)", "#aaa"),
-                              (obs_c2, "C2 Eastern mature dune (observed)",  "#666")]:
+    for obs_cl, lbl, col in [(obs_c1, "C1 Lake Edge (observed)", "#aaa"),   # 1.19.2 (D-348): plot labels only; CSV series names unchanged
+                              (obs_c2, "C2 Dune (observed)",  "#666")]:
         ax1.plot(x, np.clip(obs_cl, YMIN, YMAX),
                  color=col, lw=1.0, ls="--", alpha=0.6, zorder=2,
                  label=lbl)
@@ -697,17 +697,29 @@ def plot_hydrograph(scenario_shifts, obs_monthly, monthly_P, monthly_PET,
     ax1.set_ylabel("Depth below ground surface (m)", fontsize=10,
                    )
     ax1.set_title(
-        "C4 Forest Cluster — Synthetic Mean-Year Hydrograph\n"
+        "C4 Main Forest — Synthetic Mean-Year Hydrograph\n"   # 1.19.2 (D-348): was "C4 Forest Cluster"
         "Forest Management Scenarios  |  Newborough Warren 2005–2026  |  "
         "Ecological thresholds: Curreli et al. (2013)",
         fontsize=10, fontweight="bold")
     ax1.legend(loc="upper left", fontsize=7.5, framealpha=0.92, ncol=3)
     ax1.grid(axis="y", alpha=0.25, lw=0.5)
 
+    # 1.19.2 (D-357 item 8): the range over the drift and climate models, from the keys behind Paper 2's range
+    # fields (10a_19 climate-covariate step; the ANCOVA Forest-control step), read here, never typed.
+    _rn10a = pd.read_csv(OUT_10A_REPORT)
+    _cf_rng = []
+    for _k in ("Canopy_clim_Impact_ewma_3_12_post_step", "ANCOVA_Forest_Impact_clearfell_step"):
+        _hit = _rn10a.loc[_rn10a["Parameter"] == _k, "Value"]
+        if _hit.empty:
+            raise KeyError(f"{_k} not in {OUT_10A_REPORT.name} - run Script 10a")
+        _cf_rng.append(float(_hit.iloc[0]))
+    _cf_lo, _cf_hi = (f"{v:+.3f}".replace("-", "\u2212") for v in (min(_cf_rng), max(_cf_rng)))
     ax1.annotate(
         "Clearfell: the control-differenced step at the felled well (WMC3 against the Forest controls),\n"
-        f"Oct-Mar {_fmt_step(CF_STEP['winter'][0])}, Jun-Sep {_fmt_step(CF_STEP['summer'][0])}, drawn on the observed C4 cycle. It is\n"
-        "measured at the scale of the 4.2 ha compartment; thinning is at most half of it.\n"
+        f"Oct-Mar {_fmt_step(CF_STEP['winter'][0])}, Jun-Sep {_fmt_step(CF_STEP['summer'][0])}, drawn on the observed C4 cycle.\n"
+        f"On the drift and climate models the annual step lies between {_cf_lo} and {_cf_hi} m:\n"
+        "the trial is inconclusive. It is estimated at the scale of the 4.2 ha compartment;\n"
+        "thinning is at most half of it.\n"
         "No scenario is carried to a C4 level: its drainage coefficient is not identified\n"
         "(broadleaf and the flux sensitivities are given at C3f).\n"
         "C1 and C2 unaffected by any forest management scenario.",
@@ -2031,7 +2043,7 @@ def plot_scenario_comparison(master, climate, dpi=300):
     ax.set_title(
         "Scenario comparison: forest management and climate\n"
         "(four clusters; the Western Dune split into open and forest)\n"   # 1.19.1 (D-348): was "(five groups)"
-        "Sustained level change on each bar's own \u03b2\u2083 \u00d7 Sy; C4: \u03b2\u2083 not identified (D-333)",
+        "Sustained level change on each bar's own \u03b2\u2083 \u00d7 Sy; C4: \u03b2\u2083 not identified",   # 1.19.2: "(D-333)" dropped from a paper figure
         fontsize=15, fontweight="bold")
     ax.legend(fontsize=12, loc="upper left", bbox_to_anchor=(1.01, 1.0))   # 1.14.0: outside the axes, off the bars
     ax.grid(axis="y", alpha=0.3)

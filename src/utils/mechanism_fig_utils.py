@@ -57,7 +57,7 @@ printed checks) and writes the outputs via paths.py.
 """
 from __future__ import annotations
 
-__version__ = "1.14.0"  # Hollingham (2026) — 2026-11-23 (J-33). Reads 09f_01 coastal_storm_head_mm
+__version__ = "1.14.1"  # 2026-12-25 (T-229, D-357; Martin asked for the report's out-of-date figures to be fixed): the 09g grid's clearfell panel reads "-88 to +117 mm across drift models" and "settles · inconclusive trial" (load_clearfell_range(), live from 10a's Canopy_clim_Impact_ewma_3_12_post_step and ANCOVA_Forest_Impact_clearfell_step) in place of "+117 mm over the year (p=0.001) · -1 mm summer (n.s.)" and "settles · observed". Figure labels only; every CSV, key and value unchanged. Was "1.14.0"  # Hollingham (2026) — 2026-11-23 (J-33). Reads 09f_01 coastal_storm_head_mm
 #   (renamed from coastal_6m_storm_head_mm): the storm is the measured 2019-20 winter event, not 6 m.
 # 1.13.0
 # CHANGELOG
@@ -395,6 +395,23 @@ def load_clearfell_steps():
         warn(f"10a_report_numbers.csv unavailable — clearfell steps from defaults "
              f"({a:+.3f} m p<0.001; {s:+.3f} m n.s.; run Script 10a for live values).")
         return a, "p<0.001", s, "n.s."
+
+
+def load_clearfell_range():
+    """1.14.1 (T-229, D-357): the clearfell step as the range across the drift models, (lo_m, hi_m), live from
+    10a_report_numbers.csv: Canopy_clim_Impact_ewma_3_12_post_step and ANCOVA_Forest_Impact_clearfell_step.
+    The December 2017 clearfell is an inconclusive trial, so the grid reports this range, never one value.
+    None when either key is unavailable (the caller then shows the ANCOVA end alone, so labelled)."""
+    try:
+        df = pd.read_csv(OUT_10A_REPORT)
+        key = df.iloc[:, 0].astype(str)
+        v = [float(df[key == k]["Value"].iloc[0]) for k in
+             ("Canopy_clim_Impact_ewma_3_12_post_step", "ANCOVA_Forest_Impact_clearfell_step")]
+        return min(v), max(v)
+    except (FileNotFoundError, KeyError, IndexError):
+        warn("10a_report_numbers.csv clearfell range keys unavailable - grid shows the ANCOVA end of the "
+             "range alone (run Script 10a for the live range).")
+        return None
 
 
 # ================================================================================================
@@ -1344,12 +1361,16 @@ def build_grid_combined_svg(reach, clearfell):
     cut = EDGE_DH_MM['scrape_cut_rise']
     offc = EDGE_DH_MM['scrape_offslack']
     mag_scrape = (f'cut {cut:+.0f} mm observed \u00b7 off-cut {offc:.0f} mm modelled')
-    mag_fell = (f'{cf_a * 1000:+.0f} mm over the year ({cf_ap}) \u00b7 '
-                f'{cf_s * 1000:+.0f} mm summer ({cf_sp})')   # 1.13.0: mm, as the scrape line
+    # 1.14.1 (T-229, D-357): the clearfell is an inconclusive trial; its line is the range across the drift
+    # models, with no p and no "observed" (was "+117 mm over the year (p=0.001) \u00b7 ... \u00b7 observed")
+    _rng = load_clearfell_range()
+    _mm = lambda v: ('+' if v >= 0 else '\u2212') + f'{abs(v) * 1000:.0f}'
+    mag_fell = (f'{_mm(_rng[0])} to {_mm(_rng[1])} mm across drift models' if _rng is not None
+                else f'{_mm(cf_a)} mm (ANCOVA end of the step range)')
     # row 2 \u2014 local interventions (scrape under undisturbed | clearfell under standing
     # forest). Built here, before the title, because the title counts them.
     locals_ = [('Dune scrape', geo_scrape_after, mag_scrape, 'settles', 'observed + modelled'),
-               ('Clearfell', lambda: geo_forest(True), mag_fell, 'settles', 'observed')]
+               ('Clearfell', lambda: geo_forest(True), mag_fell, 'settles', 'inconclusive trial')]
     n_drivers = len(locals_) + len(REACH_DRIVERS)
     s = [f'<svg width="{GRID_W}" height="{GRID_H:.0f}" viewBox="0 0 {GRID_W} {GRID_H:.0f}" '
          f'xmlns="http://www.w3.org/2000/svg">'

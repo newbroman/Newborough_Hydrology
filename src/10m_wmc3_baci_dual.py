@@ -73,7 +73,6 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 import matplotlib.ticker as mticker
-import re
 
 from utils.paths import (
     make_all_dirs, OUT_10A_REPORT,
@@ -91,7 +90,7 @@ from utils.config import (
 )
 from utils.render_utils import render_figure
 
-__version__ = "1.5.0"  # 2026-11-27 (D-349 B3): WMC3_BACI_DiD_step_2017_clearfell_winter (+ _se), the clearfell DiD on the Oct-Mar months, the drift-free winter member of the clearfell anchor range. Additive. Was "1.4.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
+__version__ = "1.5.1"  # 2026-12-25 (T-229, D-357; Martin asked for the report's out-of-date figures to be fixed): 10m_02_wmc3_baci_dual.png's boxed note gives the clearfell step as the range across the drift models (Canopy_clim_Impact_ewma_3_12_post_step to ANCOVA_Forest_Impact_clearfell_step, read live from 10a_report_numbers.csv), marked inconclusive, in place of "ANCOVA climate-corrected +117 mm (p = 0.001)". Figure label only; every CSV, key and value unchanged. Was "1.5.0"  # 2026-11-27 (D-349 B3): WMC3_BACI_DiD_step_2017_clearfell_winter (+ _se), the clearfell DiD on the Oct-Mar months, the drift-free winter member of the clearfell anchor range. Additive. Was "1.4.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
 #   replaces this script's inline rcParams dict, so MPL_DEFAULTS (fonts, T-176's hinting pins) reaches its figures;
 #   only the keys where it departs from the house are set after it. Figures move on the next run.
 # "1.3.0"  # Hollingham (2026) — 2026-09-25. D-200: each raw era step
@@ -266,7 +265,13 @@ def load_ancova_clearfell(path):
         return None
     val_m = float(row['Value'].iloc[0])
     note_str = str(row['Note'].iloc[0])
-    return {'step_m': val_m, 'note': note_str}
+    # 1.5.1 (T-229, D-357): the on-figure note reports the step as the range across the drift models, the
+    # EWMA canopy-climate fit's step beside the ANCOVA's, read live; the step itself is not an established effect.
+    alt = rn[rn['Parameter'] == 'Canopy_clim_Impact_ewma_3_12_post_step']
+    vals = [val_m] + ([float(alt['Value'].iloc[0])] if not alt.empty else [])
+    if alt.empty:
+        warn("Canopy_clim_Impact_ewma_3_12_post_step row absent; the range note shows the ANCOVA end only.")
+    return {'step_m': val_m, 'note': note_str, 'range_lo_m': min(vals), 'range_hi_m': max(vals)}
 
 
 # ── Figure ───────────────────────────────────────────────────────────────────
@@ -340,16 +345,12 @@ def make_figure(df, era_df, step_df, ancova, impact, ctrl_present, out_path):
     did_fell = step_df.loc[step_df['transition'] == '2017 clearfell',
                            'did_step_m'].iloc[0] * 1000
     if ancova is not None:
-        anc_mm = ancova['step_m'] * 1000
-        _pm = re.search(r'p\s*=\s*([0-9.]+)', ancova.get('note', ''))
-        _pv = float(_pm.group(1)) if _pm else None
-        _pstr = (f"p = {_pv:.3f}" if _pv is not None and _pv >= 0.001
-                 else "p < 0.001")
+        # 1.5.1 (T-229, D-357): the range across the drift models, marked inconclusive; no p, no single value
+        _mm = lambda v: f"{'+' if v >= 0 else '−'}{abs(v) * 1000:.0f}"
         note_txt = (
-            f"Clearfell step:\n"
-            f"ANCOVA climate-corrected +{anc_mm:.0f} mm ({_pstr});\n"
-            f"raw difference-in-differences +{did_fell:.0f} mm.\n"
-            f"The two differ because the raw step is\n"
+            f"Clearfell step (inconclusive trial):\n"
+            f"{_mm(ancova['range_lo_m'])} to {_mm(ancova['range_hi_m'])} mm across drift models;\n"
+            f"raw difference-in-differences {_mm(did_fell / 1000)} mm,\n"
             f"uncorrected for climate."
         )
         ax.text(0.985, 0.04, note_txt, transform=ax.transAxes,

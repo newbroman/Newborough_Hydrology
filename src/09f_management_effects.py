@@ -77,7 +77,7 @@ is retired by D-200 (T-88): the raw WMC3 step is within the record's noise.
 ====================================================================================
 """
 
-__version__ = "1.14.0"  # 2026-11-27 (D-349 B2): reads 09d_01's renamed column Delta_storage_sustained_mm (every 09d bar now a sustained level, mm w.e.). Was "1.13.0"  # 2026-11-27 (D-348): the forest half-life band names C3f fast and C4 slow, the scrape curve C3o; β3 from Script 03's cluster-level centroids. Was "1.12.0"  # Hollingham (2026) — 2026-11-23 (J-33, Martin: "option 2"). The single coastal event is
+__version__ = "1.14.1"  # 2026-12-25 (T-229, D-357, D-342; Martin asked for the report's out-of-date figures to be fixed): 09f_management_effects.png panel (b) no longer plots "observed clearfell = 78% of 150 mm at 8 yr" on the forest band (the clearfell is an inconclusive trial and the report's caption says it is not a point on the band), and its legend names the form its half-lives come from: "(fitted-floor)", beta_3_drainage of 03_03 (C3f 9, C4 49, C3o 8 months); the caption's fixed-floor values (~14, ~39, ~13) are beta_3_drainage_model_a, not what the figure draws. Figure labels only; every CSV, key and value unchanged. Was "1.14.0"  # 2026-11-27 (D-349 B2): reads 09d_01's renamed column Delta_storage_sustained_mm (every 09d bar now a sustained level, mm w.e.). Was "1.13.0"  # 2026-11-27 (D-348): the forest half-life band names C3f fast and C4 slow, the scrape curve C3o; β3 from Script 03's cluster-level centroids. Was "1.12.0"  # Hollingham (2026) — 2026-11-23 (J-33, Martin: "option 2"). The single coastal event is
 #   MEASURED (coastal_utils.load_measured_event_retreat: Script 40's 2019-20 winter median), not config's
 #   6 m exemplar. 09f_01's column coastal_6m_storm_head_mm is renamed coastal_storm_head_mm.
 # 1.11.0  # Hollingham (2026) — 2026-10-17. T-125 (spec NRG_spec_paper2_emit_keys_2026-10-17,
@@ -468,11 +468,10 @@ def _plot_timescale(ax, forest_h0_mm, clearfell_measured_mm,
       • Forest canopy operations (clearfell / thinning), β₃-governed RELAXATION
         on the FOREST clusters: 1 − e^(−β₃·t), a saturating exponential drawn as
         a BAND spanning the forest half-life range (C3f fast ↔ C4 slow); both edges
-        labelled with their t½. The OBSERVED clearfell BACI step is plotted at its
-        elapsed time as the fraction of the 150 mm equilibrium it represents — the
-        validation anchor (the record sits where the timescale predicts, so the
-        mapped equilibrium magnitudes are corroborated once the timescale is
-        applied — consistent with, not alarmist).
+        labelled with their t½ (beta_3_drainage of 03_03, the fitted-floor form;
+        1.14.1 names it). No clearfell point is drawn on the band (1.14.1, D-357:
+        the clearfell is an inconclusive trial, its step a range, not an observed
+        fraction of the equilibrium).
       • Scrape / storm-retreat event, RELAXATION on the C3 open-dune medium
         (faster than the forest): one curve — a scrape excavation and a single
         storm-retreat step are both instantaneous changes the surrounding aquifer
@@ -507,33 +506,23 @@ def _plot_timescale(ax, forest_h0_mm, clearfell_measured_mm,
     ax.fill_between(t, f_slow, f_fast, color="#1b5e2a", alpha=0.16, zorder=2,
                     label="Forest ops (clearfell/thinning) relaxation band")
     ax.plot(t, f_fast, color="#1b5e2a", lw=1.6, zorder=3,
-            label=f"  fast edge: C3f t\u00bd = {thalf_forest_fast_mo:.0f} mo")
+            label=f"  fast edge: C3f t\u00bd = {thalf_forest_fast_mo:.0f} mo (fitted-floor)")   # 1.14.1 (T-229, D-342)
     ax.plot(t, f_slow, color="#1b5e2a", lw=1.6, ls="--", zorder=3,
-            label=f"  slow edge: C4 t\u00bd = {thalf_forest_slow_mo:.0f} mo")
+            label=f"  slow edge: C4 t\u00bd = {thalf_forest_slow_mo:.0f} mo (fitted-floor)")
 
     # Scrape / storm-retreat event — one C3 relaxation curve (coincide in %).
     ax.plot(t, c3_relax, color="#c1272d", lw=2.0, zorder=4,
-            label=f"Scrape / storm event (C3o t\u00bd = {thalf_c3_mo:.0f} mo)")
+            label=f"Scrape / storm event (C3o t\u00bd = {thalf_c3_mo:.0f} mo, fitted-floor)")
 
     # Coastal chronic accumulation — linear.
     ax.plot(t, coast_lin, color="#7d5ba6", lw=2.4, ls=":", zorder=4,
             label=f"Coastal chronic accumulation (linear, {COAST_CHRONIC_YEARS:.0f}-yr ref)")
 
-    # Observed clearfell anchor at its elapsed time (Dec 2017 → 2026-02 cutoff).
-    elapsed_yr = (2026 + 1/12) - (2017 + 12/12)
-    anchor_y = (clearfell_measured_mm / forest_h0_mm) * 100.0
-    ax.scatter([elapsed_yr], [anchor_y], s=90, color="#1b5e2a",
-               edgecolor="k", zorder=6, linewidth=1.0)
-    # Callout anchored bottom-right, arrow to the observed point.
-    ax.annotate(f"observed clearfell = {anchor_y:.0f}% of {forest_h0_mm:.0f} mm"
-                f"\nat {elapsed_yr:.0f} yr",
-                xy=(elapsed_yr, anchor_y),
-                xytext=(14.6, 0.04 * ytop),
-                fontsize=7.8, color="#14401f", va="bottom", ha="right",
-                bbox=dict(boxstyle="round,pad=0.35", fc="white",
-                          ec="#1b5e2a", alpha=0.92),
-                arrowprops=dict(arrowstyle="->", color="#1b5e2a", lw=1.0,
-                                connectionstyle="arc3,rad=0.0"))
+    # 1.14.1 (T-229, D-357): no clearfell point on the forest band. The December 2017 clearfell is an
+    # inconclusive trial (its step is a range, -88 to +117 mm across drift models), so it is not an observed
+    # fraction of the 150 mm equilibrium; the report's caption says so. forest_h0_mm and clearfell_measured_mm
+    # are kept in the signature for panel (a)'s callers and are no longer drawn here.
+    del forest_h0_mm, clearfell_measured_mm
 
     ax.set_xlim(0, 15)
     ax.set_ylim(0, ytop)

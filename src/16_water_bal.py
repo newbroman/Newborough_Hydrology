@@ -82,7 +82,7 @@ References:
       for water table depths. WRR 36(1), 181–188.
 """
 
-__version__ = "1.25.1"  # 2026-12-05 (D-370; Martin 12:51 card review-2026-12-05-d370-followons, E): docstring and the 1.22.0 split comment to D-370 and Pᵢ (D-365) - interception's water loss is carried by beta_1, beta_2 may carry its energy use; the loss bar no longer "cancels" (1.22.0 arithmetic). Comments only: no output moves. Was "1.25.0"  # 2026-12-03 (J-40, D-362; Martin: "we need to calculate a per-well value. And make the pipeline additions necessary"; "yes, 8 months is fine"): compute_recession_per_well() applies compute_recession_partition() to each reference well on 01_wells_clean.csv, the series the centroids average; 16_water_bal_rec_per_well.csv and rec_drain_frac_* report numbers (network and by land cover). The method was fixed before the first run (survey §7). Additive: no existing value moves. Was "1.24.0"  # 2026-11-29 (Martin: "have script 16 output the [forest] evaporation figures so they can be quoted"): per group water_balance_pet_pm_mm_yr, water_balance_winter_allowance_mm_yr, water_balance_et_total_bydiff_mm_yr and water_balance_drain_floor_mm_yr (the 669 / 84 / 710 / 132 mm/yr Paper 1 and Paper M quote). Additive. Was "1.23.0"  # 2026-11-28 (D-022 Note, Martin approved): site_cap_means(); report numbers water_balance_cap_mm_yr, water_balance_et_total_over_cap and water_balance_et_total_bydiff_over_cap per group, the cap being Penman-Monteith PET plus the November-February interception at the forest groups; the C4 comment no longer gives "its total evaporation exceeds PET" as a reason for the flag. No existing value moves. Was "1.22.0"  # 2026-11-27 (D-349 (3) B1, A14): the volumetric split at the forest groups is of THROUGHFALL, rain less FOREST_INTERCEPTION: drainage = P_net*df, evaporation after interception = P_net*(1-df), total evaporation = I + P_net*(1-df). Interception sits in recharge, not in evaporation (a fit on gross rain absorbs I = F*P as (1-F)*beta_1; C3f's beta_1 is 0.751 of C3o's), so the 1.15.0 rationale (beta_2*PET carries the canopy loss) is withdrawn. Open groups are unchanged (P_net = P). Partition_identified (Model B beta_3 p < 0.05) flags the row whose split is not an estimate (C4); report numbers carry it. The rainfall note and docstring state the window: complete calendar years from RECORD_FIT_START (2010-2025), Script 00's mean_annual_rain_record_fit_window, not mean_annual_rain_well_record (2006-2025). Was "1.21.0"  # 2026-11-27 (D-348): comments name the forest groups C4 and C3f; the balance reads Script 03's cluster-level centroids, no code change. Was "1.20.0"  # Hollingham (2026) — 2026-11-26 (D-347): the water balance is computed from
+__version__ = "1.25.2"  # 2026-12-25 (T-229, D-342; Martin asked for the report's out-of-date figures to be fixed): 16_water_bal_bar_ms/_lay.png: panel titles and notes say "SSM" (titles "(SSM)", "partition from the SSM"), the datum bracket "Fixed-floor boundary", in place of "Model B" / "Model A"; the barred P, PET and h_disp are written "mean P", "mean PET", "mean h_disp"; the x tick labels are wrapped so neighbours no longer overlap, the D/ET percentages go on two lines, the notes are wrapped to the axes so they no longer widen the canvas, and panel (b)'s legend moves under the axis so the blank right quarter (xlim to len + 1.2) is gone. Figure labels and layout only; every CSV, key and value unchanged. Was "1.25.1"  # 2026-12-05 (D-370; Martin 12:51 card review-2026-12-05-d370-followons, E): docstring and the 1.22.0 split comment to D-370 and Pᵢ (D-365) - interception's water loss is carried by beta_1, beta_2 may carry its energy use; the loss bar no longer "cancels" (1.22.0 arithmetic). Comments only: no output moves. Was "1.25.0"  # 2026-12-03 (J-40, D-362; Martin: "we need to calculate a per-well value. And make the pipeline additions necessary"; "yes, 8 months is fine"): compute_recession_per_well() applies compute_recession_partition() to each reference well on 01_wells_clean.csv, the series the centroids average; 16_water_bal_rec_per_well.csv and rec_drain_frac_* report numbers (network and by land cover). The method was fixed before the first run (survey §7). Additive: no existing value moves. Was "1.24.0"  # 2026-11-29 (Martin: "have script 16 output the [forest] evaporation figures so they can be quoted"): per group water_balance_pet_pm_mm_yr, water_balance_winter_allowance_mm_yr, water_balance_et_total_bydiff_mm_yr and water_balance_drain_floor_mm_yr (the 669 / 84 / 710 / 132 mm/yr Paper 1 and Paper M quote). Additive. Was "1.23.0"  # 2026-11-28 (D-022 Note, Martin approved): site_cap_means(); report numbers water_balance_cap_mm_yr, water_balance_et_total_over_cap and water_balance_et_total_bydiff_over_cap per group, the cap being Penman-Monteith PET plus the November-February interception at the forest groups; the C4 comment no longer gives "its total evaporation exceeds PET" as a reason for the flag. No existing value moves. Was "1.22.0"  # 2026-11-27 (D-349 (3) B1, A14): the volumetric split at the forest groups is of THROUGHFALL, rain less FOREST_INTERCEPTION: drainage = P_net*df, evaporation after interception = P_net*(1-df), total evaporation = I + P_net*(1-df). Interception sits in recharge, not in evaporation (a fit on gross rain absorbs I = F*P as (1-F)*beta_1; C3f's beta_1 is 0.751 of C3o's), so the 1.15.0 rationale (beta_2*PET carries the canopy loss) is withdrawn. Open groups are unchanged (P_net = P). Partition_identified (Model B beta_3 p < 0.05) flags the row whose split is not an estimate (C4); report numbers carry it. The rainfall note and docstring state the window: complete calendar years from RECORD_FIT_START (2010-2025), Script 00's mean_annual_rain_record_fit_window, not mean_annual_rain_well_record (2006-2025). Was "1.21.0"  # 2026-11-27 (D-348): comments name the forest groups C4 and C3f; the balance reads Script 03's cluster-level centroids, no code change. Was "1.20.0"  # Hollingham (2026) — 2026-11-26 (D-347): the water balance is computed from
 #   config.RECORD_FIT_START (January 2010), the window of the coefficients it uses.
 # 1.19.1  # Hollingham (2026) — 2026-11-24. The site-wide P and PET are the mean over COMPLETE calendar
 #   years (site_annual_means, Script 00's definition: 891 mm), not mean monthly x 12 over every reporting month, which the
@@ -266,6 +266,14 @@ def _two_line(label: str) -> str:
     return label
 
 CLUSTER_LABELS_FIG = {cid: _two_line(label) for cid, label in _CFG_LABELS.items()}
+
+
+def _tick_label(cid) -> str:
+    """1.25.2 (T-229): the bar figure's x tick label, its parenthesis wrapped to ~11 characters a line so that
+    neighbouring labels ("C3o (Western Dune, open)", "C4 (Main Forest)") no longer run into each other."""
+    import textwrap
+    head, _, rest = CLUSTER_LABELS_FIG[cid].partition("\n")
+    return head + ("\n" + textwrap.fill(rest, width=11) if rest else "")
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -891,12 +899,12 @@ def make_figure(summary, recession, site_P_m, site_PET_m, ms=True, datum_range=N
     drain_vals = [_k(c, "drainage") for c in cids]
 
     ax1.bar(x - width/2, rech_vals, width, color=C_RECH, edgecolor="black" if BW_MODE else "white",
-            linewidth=0.5, label="Recharge (β₁·P̄)", zorder=3, hatch=H_RECH)
+            linewidth=0.5, label="Recharge (β₁·mean P)", zorder=3, hatch=H_RECH)   # 1.25.2: no barred letters
     ax1.bar(x + width/2, et_vals, width, color=C_ET, edgecolor="black" if BW_MODE else "white",
-            linewidth=0.5, label="ET draw (β₂·PET̄)", zorder=3, hatch=H_ET)
+            linewidth=0.5, label="ET draw (β₂·mean PET)", zorder=3, hatch=H_ET)
     ax1.bar(x + width/2, drain_vals, width, bottom=et_vals, color=C_DRAIN,
             edgecolor="black" if BW_MODE else "white", linewidth=0.5,
-            label=("Drainage (β₃·h̄ᵈⁱˢᵖ − α)" if _B else "Drainage (β₃·h̄ᵈⁱˢᵖ)"), zorder=3, hatch=H_DRAIN)
+            label=("Drainage (β₃·mean h_disp − α)" if _B else "Drainage (β₃·mean h_disp)"), zorder=3, hatch=H_DRAIN)
 
     for i, cid in enumerate(cids):
         s0 = summary[cid]
@@ -920,15 +928,15 @@ def make_figure(summary, recession, site_P_m, site_PET_m, ms=True, datum_range=N
                      f'{s["drainage"]:.3f}', ha='center', va='bottom',
                      fontsize=8, color='#555')
         # Partition percentages in space below zero line
-        ax1.text(i, -0.025,
-                 f'D:{s["drain_pct"]:.0f}%  ET:{s["et_pct"]:.0f}%',
-                 ha='center', va='center', fontsize=8, color='#555')
+        ax1.text(i, -0.027,
+                 f'D {s["drain_pct"]:.0f}%\nET {s["et_pct"]:.0f}%',   # 1.25.2: two lines, clear of the neighbours
+                 ha='center', va='center', fontsize=8, color='#555', linespacing=1.15)
 
     ax1.set_xticks(x)
-    ax1.set_xticklabels([CLUSTER_LABELS_FIG[c] for c in cids], fontsize=9.5)
+    ax1.set_xticklabels([_tick_label(c) for c in cids], fontsize=9.5)   # 1.25.2 (T-229): wrapped
     ax1.set_ylabel("Head-space flux (m/month)", fontsize=11)
     ax1.set_title("(a) Mean monthly head-space water balance decomposition"
-                  + (" (Model B)" if _B else ""),
+                  + (" (SSM)" if _B else ""),   # 1.25.2 (T-229, D-342): was "(Model B)"
                   fontsize=12, fontweight='bold')
     ax1.legend(loc='upper right', fontsize=9, framealpha=0.9)
     ax1.set_xlim(-0.6, len(cids) - 0.4)
@@ -946,12 +954,14 @@ def make_figure(summary, recession, site_P_m, site_PET_m, ms=True, datum_range=N
         100 * abs(summary[c][_rk]) / summary[c][_lk]
         for c in cids if summary[c][_lk] > 0
     )
-    ax1.text(0.5, -0.17,
-             f"All clusters receive near-identical forcing: P̄ = {min(P_all):.1f}–{max(P_all):.1f} mm/month, "
-             f"PET̄ = {min(PET_all):.1f}–{max(PET_all):.1f} mm/month. "
+    import textwrap   # 1.25.2 (T-229): the notes are wrapped to the axes' width, so they no longer set the canvas
+    ax1.text(0.5, -0.20, textwrap.fill(
+             f"All clusters receive near-identical forcing: mean P = {min(P_all):.1f}–{max(P_all):.1f} mm/month, "
+             f"mean PET = {min(PET_all):.1f}–{max(PET_all):.1f} mm/month. "
              f"Residuals < {max_resid_pct:.1f}% of losses. "
              + ("Drainage to each cluster's implied base, DRAINAGE_DATUM − α/β₃."
                 .replace("DRAINAGE_DATUM", f"{datum:.1f} m") if _B else f"Datum = {datum:.1f} m b.g.s."),
+             width=125),
              transform=ax1.transAxes, ha='center', va='top', fontsize=9,
              color='#666', style='italic')
 
@@ -1073,41 +1083,43 @@ def make_figure(summary, recession, site_P_m, site_PET_m, ms=True, datum_range=N
         Patch(facecolor=C_INTCP, edgecolor='white',
               label='Interception (Freeman 2008)', hatch='///'),
         Patch(facecolor='white', edgecolor='#333',
-              label='Partition range (Model B,\ndepth-dependent, recession)',
+              label='Partition range (SSM,\ndepth-dependent, recession)',   # 1.25.2 (D-342)
               hatch='\\\\\\', alpha=0.45, linewidth=0.8),
     ]
     if datum_range:
         from matplotlib.lines import Line2D
         d0 = min(v[2] for v in datum_range.values()); d1 = max(v[3] for v in datum_range.values())
         legend_elements.append(Line2D([0], [0], color="black", lw=1.1,
-                                      label=f"Model A boundary across the\nadmissible datum ({d0:g}–{d1:g} m)"))
-    ax2.legend(handles=legend_elements, loc='center left', bbox_to_anchor=(0.785, 0.5), fontsize=8.5,
-               framealpha=0.9)   # 1.12.0: clear of the C5 (D-348: C3f) loss bar
+                                      label=f"Fixed-floor boundary across the\nadmissible datum ({d0:g}–{d1:g} m)"))
+    # 1.25.2 (T-229): the legend sits under the axis, so the panel no longer keeps a blank right quarter for it
+    ax2.legend(handles=legend_elements, loc='upper center', bbox_to_anchor=(0.5, -0.215), fontsize=8.5,
+               ncol=3, framealpha=0.9)
 
     ax2.set_xticks(x)
-    ax2.set_xticklabels([CLUSTER_LABELS_FIG[c] for c in cids], fontsize=9.5)
+    ax2.set_xticklabels([_tick_label(c) for c in cids], fontsize=9.5)   # 1.25.2 (T-229): wrapped
     ax2.set_ylabel("Annual flux (mm/yr)", fontsize=11)
-    ax2.set_title("(b) Volumetric water balance: ET/drainage partition from Model B, "
+    ax2.set_title("(b) Volumetric water balance: ET/drainage partition from the SSM, "   # 1.25.2 (D-342)
                   "bracketed by the recession ratio",
                   fontsize=12, fontweight='bold')
-    ax2.set_xlim(-0.8, len(cids) + 1.2)
+    ax2.set_xlim(-0.8, len(cids) - 0.4)   # 1.25.2 (T-229): was len + 1.2, the legend's blank quarter
     ax2.set_ylim(0, max(P_by_cid.values()) * 1.12)
     ax2.spines['top'].set_visible(False)
     ax2.spines['right'].set_visible(False)
     ax2.grid(axis='y', alpha=0.3, zorder=0)
 
     I_pct = int(FOREST_INTERCEPTION * 100)
-    ax2.text(0.5, -0.14,
+    ax2.text(0.5, -0.37, textwrap.fill(
              f"Rainfall P = {_tabP:.0f} mm/yr at every cluster "
              f"(the site mean over the record). At steady state, "
-             f"total losses = P. The bars split the losses by Model B; at the forest groups the split is of throughfall (P less interception); the hatched band spans the ET/drainage\nboundary "
-             f"between Model B and seasonal recession analysis. "
-             f"Forest interception ({I_pct}% of P;\nFreeman 2008) "
-             f"is drawn as its own loss. * drainage coefficient not identified (Model B β₃ p ≥ 0.05): the split is not an estimate.",
+             f"total losses = P. The bars split the losses by the SSM; at the forest groups the split is of throughfall (P less interception); the hatched band spans the ET/drainage boundary "
+             f"between the SSM and seasonal recession analysis. "
+             f"Forest interception ({I_pct}% of P; Freeman 2008) "
+             f"is drawn as its own loss. * drainage coefficient not identified (SSM β₃ p ≥ 0.05): the split is not an estimate.",
+             width=135),
              transform=ax2.transAxes, ha='center', va='top', fontsize=8.5,
              color='#666', style='italic')
 
-    plt.tight_layout(h_pad=4.5)
+    plt.tight_layout(h_pad=5.0)   # 1.25.2: room under (a) for the wrapped note
     return fig
 
 

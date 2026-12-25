@@ -108,7 +108,7 @@ References
   Curreli et al. (2013) — eco-hydrological thresholds (config.SD15b / config.SD16)
 """
 
-__version__ = "1.74.1"  # 2026-12-08 (D-354 sweep; Martin 2026-12-08 "approvew as drafted"): the coastal_h0 and coastal_delta0 notes in 20_report_numbers.csv name the fit window from config.COASTAL_FIT_START, not "2005-03 to 2026-02" (the values were already the 2010 fit). Note text only; no value changes. Was "1.74.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): every cluster legend names the groups by config.CLUSTER_SHORT (C3o, C3f; D-348), not C1-C5. No number moves. Was "1.73.0"  # 2026-12-06 (J-55, T-185/T-180; Martin q-2026-12-06-j55-borehole-b "1. B: C3 = 6.5 m (NH1/NH2), the per-cluster set above; T-180 wedge along the borehole plane"): b is C3's DRAWDOWN_B_BY_CLUSTER value (B_C3_M, 6.5 m; was the site-wide DRAWDOWN_B_M = 5.0) in lambda, D, the SLR field, the drain cones, the forest and broadleaf fields and the scrape maps; new _b_profile_rows() emits the T-180 wedge and the borehole plane (b at each group centroid, lambda and D at C3o) as labelled sensitivity rows. Was "1.72.1"  # 2026-12-04 (J-49, Martin q-2026-12-04-interception-A "1. Code is right"): comment only, the DEFECT D1 note states the reason as D-349 (3) / D-365 (2) do (interception reduces recharge through the smaller fitted β₁ of a gross-rain fit; PET unaffected), no longer "carried inside β₂·PET̄". No code changes. Was "1.72.0"  # 2026-12-03 (J-39, D-357(2); method approved by Martin 2026-12-02 "yes, approve the method at 80%"): trial_block_radius_m_keep{50,80,90}, trial_block_area_ha_keep{50,80,90} and trial_control_min_distance_m_spill10, at lambda and the K and b bounds -- the designed-trial block size from the clearfell disc model. Additive. Was "1.71.0"  # 2026-11-29 (Martin: "every number should be a field"): residual_close_band_m. Additive. Was "1.70.0"  # 2026-11-28 (D-348, review stage 2): residual_cluster_median/_mean and the Script 16 gap over each group's cluster-level wells (In_Cluster_Level). Was "1.69.0"  # 2026-11-27 (D-349 A8): the C3o Sy behind lambda, D and the drain-cone maps from the group's cluster-level wells (_c3_sy(), one helper for the seven reads; was every well whose Sy-table Cluster was 3). Was "1.68.0"  # 2026-11-27 (D-348): comments and docstrings name C3f and C3o; no code change. Was "1.67.0"  # Hollingham (2026) - 2026-11-24 (J-16 §4.5, Martin: "0.35 would seem about right"). The
+__version__ = "1.74.2"  # 2026-12-25 (T-229, D-342, D-357; Martin asked for the report's out-of-date figures to be fixed): 20_residual_ssm.png's title names the fitted-floor form, not "Model B", and writes the means in words (mean PET, mean h_disp, mean P) in place of barred letters; its CEH14 note says "no fitted-floor residual" and drops "(D-332)". 20_driver_change_*.png's caveat box reads "Clearfell: upper end of the inconclusive step range, +117 mm" in place of "Clearfell OBSERVED +117 mm (BACI)". 20_clearfell_gain.png's footnote says "Piecewise-linear Delaunay interpolation", which is what idw_surface() does (griddata linear), not "Linear IDW interpolation". Figure labels only; every CSV, key and value unchanged. Was "1.74.1"  # 2026-12-08 (D-354 sweep; Martin 2026-12-08 "approvew as drafted"): the coastal_h0 and coastal_delta0 notes in 20_report_numbers.csv name the fit window from config.COASTAL_FIT_START, not "2005-03 to 2026-02" (the values were already the 2010 fit). Note text only; no value changes. Was "1.74.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): every cluster legend names the groups by config.CLUSTER_SHORT (C3o, C3f; D-348), not C1-C5. No number moves. Was "1.73.0"  # 2026-12-06 (J-55, T-185/T-180; Martin q-2026-12-06-j55-borehole-b "1. B: C3 = 6.5 m (NH1/NH2), the per-cluster set above; T-180 wedge along the borehole plane"): b is C3's DRAWDOWN_B_BY_CLUSTER value (B_C3_M, 6.5 m; was the site-wide DRAWDOWN_B_M = 5.0) in lambda, D, the SLR field, the drain cones, the forest and broadleaf fields and the scrape maps; new _b_profile_rows() emits the T-180 wedge and the borehole plane (b at each group centroid, lambda and D at C3o) as labelled sensitivity rows. Was "1.72.1"  # 2026-12-04 (J-49, Martin q-2026-12-04-interception-A "1. Code is right"): comment only, the DEFECT D1 note states the reason as D-349 (3) / D-365 (2) do (interception reduces recharge through the smaller fitted β₁ of a gross-rain fit; PET unaffected), no longer "carried inside β₂·PET̄". No code changes. Was "1.72.0"  # 2026-12-03 (J-39, D-357(2); method approved by Martin 2026-12-02 "yes, approve the method at 80%"): trial_block_radius_m_keep{50,80,90}, trial_block_area_ha_keep{50,80,90} and trial_control_min_distance_m_spill10, at lambda and the K and b bounds -- the designed-trial block size from the clearfell disc model. Additive. Was "1.71.0"  # 2026-11-29 (Martin: "every number should be a field"): residual_close_band_m. Additive. Was "1.70.0"  # 2026-11-28 (D-348, review stage 2): residual_cluster_median/_mean and the Script 16 gap over each group's cluster-level wells (In_Cluster_Level). Was "1.69.0"  # 2026-11-27 (D-349 A8): the C3o Sy behind lambda, D and the drain-cone maps from the group's cluster-level wells (_c3_sy(), one helper for the seven reads; was every well whose Sy-table Cluster was 3). Was "1.68.0"  # 2026-11-27 (D-348): comments and docstrings name C3f and C3o; no code change. Was "1.67.0"  # Hollingham (2026) - 2026-11-24 (J-16 §4.5, Martin: "0.35 would seem about right"). The
 #   inferred CEH36 cut depth divides by CEH36's own Sy (0.366) instead of the C3 median (0.298): 0.43 -> 0.35 m. CEH36's
 #   own S_a x beta_1 is 0.89, so the C3 surplus (T-215) gives no reason to lower it. New key scrape_sy_ceh36; the C3
 #   median stays for lambda. Moves one published number (scrape_inferred_cut_depth_m).
@@ -1375,8 +1375,8 @@ def plot_residual_ssm(wt, features, dpi=300):
     ax.set_ylabel("Northing (m, OSGB36)", fontsize=9)
     ax.tick_params(labelsize=8)
     ax.set_title(
-        "SSM Water Balance Residual (m/month), Model B — Newborough Warren 2005–2026\n"
-        "(β₂·PET̄ + β₃·h̄_disp − β₁·P̄, h_disp to each well's implied base)  |  "
+        "SSM Water Balance Residual (m/month), fitted-floor form — Newborough Warren 2005–2026\n"   # 1.74.2 (T-229)
+        "(β₂·mean PET + β₃·mean h_disp − β₁·mean P, h_disp to each well's fitted floor)  |  "
         "Flow direction arrows from head gradient",
         fontsize=10, fontweight="bold")
 
@@ -1395,9 +1395,9 @@ def plot_residual_ssm(wt, features, dpi=300):
     _excl_n = len(wt.attrs.get("excluded_datum", {}) or {})
     _ceh14_line = (f"CEH14 water balance residual α = {float(_ceh14_alpha.iloc[0]):+.3f} m/month."
                    if len(_ceh14_alpha) > 0 and pd.notna(_ceh14_alpha.iloc[0]) else
-                   "CEH14: no Model B residual (implied drainage base above ground).")
+                   "CEH14: no fitted-floor residual (implied floor above ground).")   # 1.74.2 (T-229, D-342)
     if _excl_n:
-        _ceh14_line += f"\n{_excl_n} well(s) left out: implied base not below ground (D-332)."
+        _ceh14_line += f"\n{_excl_n} well(s) left out: implied floor not below ground."   # 1.74.2: no D-number
     ax.annotate("Residual: SSM β coefficients only — independent of flow arrows.\n"
                 "Flow arrows: mean head gradient — independent of β coefficients.\n"
                 + _ceh14_line,
@@ -3521,7 +3521,7 @@ def plot_clearfell_gain(wt, features, dpi=300):
     in PLOT_EXCLUDE are dropped, matching Script 10b's own filter. Values
     converted to mm for display.
 
-    Interpolation: scipy griddata linear IDW (same as all other spatial
+    Interpolation: scipy griddata linear (Delaunay; same as all other spatial
     figures in this script), clipped to the site polygon. Well symbols are
     coloured by their measured step magnitude so the data points read clearly
     against the interpolated surface.
@@ -3683,7 +3683,7 @@ def plot_clearfell_gain(wt, features, dpi=300):
     fig.text(0.5, 0.01,
              f"Source: 10b_spatial_step_data.csv (Script 10b)  ·  "
              f"fell_step_cc column  ·  n = {len(df)} wells\n"
-             "Linear IDW interpolation  ·  "
+             "Piecewise-linear Delaunay interpolation  ·  "   # 1.74.2 (T-229): what idw_surface() does
              "Complement to 20_drawdown_propagation_nohead.png",
              ha="center", va="bottom", fontsize=8, color="#444", style="italic")
 
@@ -4918,7 +4918,8 @@ def _render_driver_change(wt, d, out_path, dpi, log_scale):
     ax.text(
         0.015, 0.985,
         f"MODELLED epoch difference — standing pine cancels.\n"
-        f"Clearfell OBSERVED +{d['clearfell_mm']:.0f} mm (BACI) · SLR = +{d['slr_mm']:.0f} mm\n"
+        f"Clearfell: upper end of the inconclusive step range, +{d['clearfell_mm']:.0f} mm\n"   # 1.74.2 (T-229, D-357)
+        f"SLR = +{d['slr_mm']:.0f} mm · "
         f"Broadleaf increment ≈ {d['blH0']:.0f} mm (indicative);\n"
         f"coastal = {yrs:.0f}-yr chronic ({yrs:.0f} × δ₀ ≈ {d['eH0']:.0f} mm).\n"
         f"Fields linearly superposed (first-order upper bound in\n"

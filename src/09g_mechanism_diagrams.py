@@ -72,7 +72,7 @@ HANDOVER_mechanism_figs_to_pipeline_2026-07-17 (signed-off design).
 ====================================================================================
 """
 
-__version__ = "1.8.0"  # Hollingham (2026) — 2026-09-26. T-88 / D-200: the scrape
+__version__ = "1.8.1"  # 2026-12-25 (T-229, D-357; Martin asked for the report's out-of-date figures to be fixed): 09g_mechanism_grid's clearfell panel is the step range across the drift models (-88 to +117 mm), marked "inconclusive trial", with no p and no "observed" (mechanism_fig_utils 1.14.1, load_clearfell_range(); 10a_report_numbers.csv is already an input). Figure labels only; every CSV, key and value unchanged. Was "1.8.0"  # Hollingham (2026) — 2026-09-26. T-88 / D-200: the scrape
 #   off-cut is the MODELLED drain cone at the WMC3 distance (mechanism_fig_utils 1.12.0),
 #   not the raw WMC3 step; labels and the input list say so. No other change.
 # v1.7.0  # Hollingham (2026) — 2026-08-21. Two reach-panel render

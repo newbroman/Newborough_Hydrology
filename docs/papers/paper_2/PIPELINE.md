@@ -15,7 +15,7 @@ python3 tools/paper_route.py --paper 2 --verify   # do the paper's fields recomp
 
 ## Summary
 
-- **285 fields** shown (439 uses in the text, tables and captions): 261 from the outputs of 17 steps, 24 from constants in `src/utils`. A further 32 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
+- **286 fields** shown (441 uses in the text, tables and captions): 261 from the outputs of 17 steps, 25 from constants in `src/utils`. A further 32 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
 - **8 figures** and **3 tables**, each traced to the step that makes it.
 - **The route: 31 of the 68 steps** of a full run (17 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 
@@ -72,7 +72,7 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | Figure 5 | Before- and after-clearfell SSM coefficient estimates for the BACI-network wells, grouped and coloured by tier (measured). | `outputs/10_clearfell_baci/10e_03_coefficient_shifts.png` | `run_10_clearfell.py` | caption |
 | Figure 6 | Forest-management and climate scenario responses by cluster, as the sustained change in stored water (mm water equivalent) (modelled). | `outputs/21_forestry_scenarios/21_forestry_05_scenario_comparison.jpg` | `21_forestry_scenarios.py` | caption |
 | Figure 7 | The reach of the existing plantation (illustrative). | `outputs/20_spatial_figures/20_drawdown_propagation_nohead.png` | `20_spatial_figures.py` | caption |
-| Figure 8 | Modelled steady-state drawdown field around the 2015 CEH36 scrape — edge magnitude empirically anchored, reach modelled. | `outputs/20_spatial_figures/20_scrape_drawdown_nohead.png` | `20_spatial_figures.py` | caption |
+| Figure 8 | Modelled steady-state drawdown field around the mapped scrapes, all eight cuts of 2013, 2015 and 2023 — edge magnitude empirically anchored, reach … | `outputs/20_spatial_figures/20_scrape_drawdown_nohead.png` | `20_spatial_figures.py` | caption |
 
 ## Tables
 
@@ -91,9 +91,9 @@ Declared fields (shown in the text, tables and captions, and not), and their use
 | `run_10_clearfell.py` | 132 | 121 | 172 |
 | `run_09_scraping.py` | 61 | 56 | 79 |
 | `20_spatial_figures.py` | 23 | 23 | 47 |
-| `src/utils/config.py` | 17 | 17 | 20 |
+| `src/utils/config.py` | 18 | 18 | 21 |
 | `11_forecasting_thresholds.py` | 15 | 13 | 13 |
-| `01_data_prep.py` | 14 | 14 | 40 |
+| `01_data_prep.py` | 14 | 14 | 41 |
 | `25_coastal_gradient.py` | 12 | 4 | 4 |
 | `src/utils/publication.py` | 7 | 5 | 27 |
 | `02_clustering.py` | 6 | 6 | 6 |
@@ -185,6 +185,7 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | Field | Uses | Value | Source CSV | Key | Step |
 |---|---|---|---|---|---|
 | `REPLANT_2002_YEAR_dp0` | 1 | 2002 | `document_register.py` | REPLANT_2002_YEAR | src/utils/document_register.py |
+| `SCRAPING_DATE_0_ISO_date_Y` | 1 | 2013 | `config.py` | SCRAPING_DATE_0_ISO | src/utils/config.py |
 | `Climate_dry_C1_Delta_storage_mm_abs_dp0` | 1 | 28 | `09b_04_scenario_comparison.csv` | Climate dry / C1 · Delta_storage_sustained_mm | run_09_scraping.py |
 | `Climate_dry_C3_Delta_storage_mm_abs_dp0` | 1 | 85 | `09b_04_scenario_comparison.csv` | Climate dry / C3 · Delta_storage_sustained_mm | run_09_scraping.py |
 | `Climate_dry_C3f_Delta_storage_mm_abs_dp0` | 1 | 60 | `09b_04_scenario_comparison.csv` | Climate dry / C5 · Delta_storage_sustained_mm | run_09_scraping.py |
@@ -268,7 +269,7 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `clearfell_early_era_last_month_date_Y` | 1 | 2020 | `01_report_numbers.csv` | clearfell_early_era_last_month | 01_data_prep.py |
 | `wmc3_dist_ceh36_m_dpm1` | 1 | 260 | `29_within_c3_variance.csv` | wmc3 · dist_ceh36_m | 29_c3_within_variance_check.py |
 | `scraping_month_date_Y` | 4 | 2015 | `01_report_numbers.csv` | scraping_month | 01_data_prep.py |
-| `rescraping_month_date_Y` | 2 | 2023 | `01_report_numbers.csv` | rescraping_month | 01_data_prep.py |
+| `rescraping_month_date_Y` | 3 | 2023 | `01_report_numbers.csv` | rescraping_month | 01_data_prep.py |
 | `DRAWDOWN_K_MDAY_dp0` | 1 | 6 | `config.py` | DRAWDOWN_K_MDAY | src/utils/config.py |
 | `DRAWDOWN_B_M_dp0` | 1 | 6.5 | `config.py` | DRAWDOWN_B_BY_CLUSTER[3] | src/utils/config.py |
 | `DRAWDOWN_K_RANGE_MDAY_0_dp0` | 1 | 2 | `config.py` | DRAWDOWN_K_RANGE_MDAY[0] | src/utils/config.py |

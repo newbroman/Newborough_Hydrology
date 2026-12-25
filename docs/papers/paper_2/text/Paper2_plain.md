@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_2/Paper2_plain_v1_15.odt — do not edit. source-sha256=79b2b80a5249a3da pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_2/Paper2_plain_v1_16.odt — do not edit. source-sha256=a3bfcf985fdccea3 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 What felling and scraping did to the water table: a plain-language guide to the dune-restoration paper
@@ -93,7 +93,7 @@ The plantation has long been blamed for lowering the water table. The earlier st
 
 ## []{#anchor-1}Inside the model
 
-The aquifer paper describes each well by three numbers: how far the water table rises per millimetre of rain (the **recharge sensitivity**), how far it falls per millimetre of evaporative demand (the **atmospheric draw**), and how fast it drains. Fitting them before and after the felling shows what changed. At the felled well, the draw fell, but by less than at the Climate-control wells, so allowing for them it rose (by 4.1%); and the recharge sensitivity did not rise: allowing for those wells, it was 0.97 of its earlier value. That is not the pattern expected if felling had simply returned the rain the trees used to catch.
+The aquifer paper describes each well by three numbers: how far the water table rises per millimetre of rain (the **recharge sensitivity**), how far it falls per millimetre of evaporative demand (the **atmospheric draw**), and how fast it drains. Fitting them before and after the felling shows what changed. At the felled well, the draw fell, but by less than at the Climate-control wells. Allowing for them it rose slightly (by 4.1%), by less than the fits can tell from no change. The recharge sensitivity did not rise: allowing for those wells, it was 0.97 of its earlier value. That is not the pattern expected if felling had simply returned the rain the trees used to catch.
 
 Recharge sensitivity declined at almost all wells, felled and unfelled forest alike, but hardly at all at the Climate-control wells. It is unlikely to be caused by the felling, but its independence of management is not established, and it is a candidate cause of the falling summer lows. Because it affects felled and unfelled wells alike, it cancels out in the BACI gap.
 
@@ -131,11 +131,11 @@ So siting matters. The coastal margin is the wrong target: there a scrape's draw
 
 The paper also models three forest treatments from each well's three numbers:
 
--   **Full clearfell** gives a small gain at both forest clusters, based on the share of the caught rain that reproduces the felled well's winter rise.
+-   **Full clearfell** gives a small gain under the forest of the Western Dune, based on the share of the caught rain that would reproduce the felled well's winter rise, a rise the record suggests but does not establish. No figure is worked out for the Main Forest, whose drainage is not pinned down by the record.
 -   **Thinning by half** gives at most half that, because the remaining trees take up part of the water released.
 -   **Broadleaf conversion**, if the leaves catch as much rain as the pines, gives a small loss: a canopy in full leaf draws more in summer than a leafless one saves in winter. If the broadleaf canopy catches less rain, the result would be a gain instead. The record cannot test either end.
 
-The Main Forest gains more than the Coastal Forest from the same felling, because its slower drainage carries the reduced draw further. These are the low end of the range. The 4.2 ha block is narrower than the distance over which the forest's effect spreads, so any gain in rain reaching the ground there would leak into the surrounding forest. A wider felling could keep it, up to the level of open dune; with open-dune behaviour the forest clusters would stand some 0.5--0.8 m higher, whereas the felled well's recovery is about a tenth of a metre.
+These are the low end of the range. The 4.2 ha block is narrower than the distance over which the forest's effect spreads, so any gain in rain reaching the ground there would leak into the surrounding forest. A wider felling could keep it, up to the level of open dune; with open-dune behaviour the forest clusters would stand some 0.5--0.8 m higher, whereas the felled well's recovery is about a tenth of a metre.
 
 All three are small beside a dry-climate scenario, an order of magnitude larger. And they are worked out well by well, with no flow between wells, so they cannot show any effect at the open-dune clusters.
 
@@ -214,7 +214,7 @@ The numbers belong to Newborough; the approach travels:
 2.  Treat a scrape as a drain. Its length, its alignment with the slope of the water table and the level it drains to govern how it draws down the dune around it.
 3.  Where a shore is retreating, expect the interior water table to fall for reasons management cannot influence, and judge interventions against that. This does not rest on Newborough alone: at Whiteford Burrows on the Gower coast, the loss of some 4% of the width of the dune spit lowered its water table by about a metre (Robins et al., 2013). What carries over between sites is the direction and the mechanism, not the rate.
 4.  Put interventions and background forces on a common footing across the whole site, so that a local gain is set against its cost elsewhere. It is the ranking exercise that transfers, not the order it produced here.
-5.  Design the trial before the felling: several blocks large enough to keep their gain, comparison wells well clear of each block, the coast and any scrape, a baseline of years, one change at a time, and the analysis fixed in advance. A short window can mistake a passing state for a lasting result, as the fading felling gain shows.
+5.  Design the trial before the felling: several blocks large enough to keep their gain, comparison wells well clear of each block, the coast and any scrape, a baseline of years, one change at a time, and the analysis fixed in advance. A short window can mistake a passing state for a lasting result, as the fading early step at the felled well shows.
 
 # []{#anchor-2}Glossary
 

@@ -51,7 +51,7 @@ Curreli, A. et al. (2013). SD15b/SD16 dune-slack hydrological
 thresholds.
 """
 
-__version__ = "1.10.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): Script 19's per-cluster rows are looked up by group id (C3, C5), not by the display label's first word (C3o, C3f), which found no row and drew both "n.i." in fig_msl5_vs_summer_min_projection.png. The bars return; no CSV it reads moves. Was "1.9.0"  # 2026-11-27 (D-348): cluster markers keyed by group id through CLUSTER_LABELS, so the C3o and C3f labels keep their markers. Was "1.8.2"  # Hollingham (2026) — 2026-11-26 (D-347): the C3 marker is keyed by its new label, "C3 (Western Dune)".
+__version__ = "1.10.1"  # 2026-12-25 (T-229, D-342; Martin asked for the report's out-of-date figures to be fixed): fig_msl5_vs_summer_min_projection.png's legend reads "fitted-floor" / "fixed-floor" in place of "Model B (intercept form)" / "Model A (published form)", and its x-axis label "filled: fitted-floor, hatched: fixed-floor" in place of "filled: Model B, hatched: Model A (D-224)" (no D-number on the figure). Figure labels only; every CSV, key and value unchanged. Was "1.10.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): Script 19's per-cluster rows are looked up by group id (C3, C5), not by the display label's first word (C3o, C3f), which found no row and drew both "n.i." in fig_msl5_vs_summer_min_projection.png. The bars return; no CSV it reads moves. Was "1.9.0"  # 2026-11-27 (D-348): cluster markers keyed by group id through CLUSTER_LABELS, so the C3o and C3f labels keep their markers. Was "1.8.2"  # Hollingham (2026) — 2026-11-26 (D-347): the C3 marker is keyed by its new label, "C3 (Western Dune)".
 # 1.8.1  # Hollingham (2026) - 2026-11-11. Docstring only: its first line now says what the script does, for pipeline_index.html (T-197 follow-up). No code change.
 # 1.8.0  # Hollingham (2026) — 2026-11-02 (D-296; Martin 2026-11-02 "I approve proceed"). Without
 #   surveyed slack floors the community levels are not set against the record. Panel (b) returns to the cluster
@@ -320,7 +320,7 @@ def render_contrast(proj: pd.DataFrame,
             sm_a=_scenario_summer_min_shifts(ss_a, key) if a else None,
         )
     axs[1].set_xlabel("Sustained level shift (m) — negative = deeper; "
-                      + ("filled: Model B, hatched: Model A (D-224)" if a else "Model B, D-216"))
+                      + ("filled: fitted-floor, hatched: fixed-floor" if a else "fitted-floor"))   # 1.10.1 (T-229, D-342)
 
     handles = [plt.Rectangle((0, 0), 1, 1, color=COL_MSL),
                plt.Rectangle((0, 0), 1, 1, color=COL_SUM)]
@@ -329,7 +329,7 @@ def render_contrast(proj: pd.DataFrame,
         handles += [plt.Rectangle((0, 0), 1, 1, facecolor="#555555", edgecolor="#555555"),
                     plt.Rectangle((0, 0), 1, 1, facecolor="white", edgecolor="#555555",
                                   hatch="////")]
-        labels += ["Model B (intercept form)", "Model A (published form)"]
+        labels += ["fitted-floor", "fixed-floor"]   # 1.10.1 (T-229, D-342)
     fig.legend(handles=handles, labels=labels,
                loc="upper center", bbox_to_anchor=(0.5, 1.005),
                ncol=2, frameon=False, fontsize=10)

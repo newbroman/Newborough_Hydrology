@@ -5,8 +5,8 @@ r"""
 Four publication-quality figures:
   1. Raw step change — Scraping   (scrape-era mean minus pre-scrape mean)
   2. Raw step change — Clearfell  (post-felling mean minus scrape-era mean)
-  3. Climate-corrected — Scraping (C3W controls median subtracted)
-  4. Climate-corrected — Clearfell (C3W controls median subtracted)
+  3. Climate-corrected — Scraping (C3o controls median subtracted)
+  4. Climate-corrected — Clearfell (C3o controls median subtracted)
 
 Climate correction:
   Uses a western C3 subset (NW5, NW6, NW7, CEH1) — intentionally different
@@ -75,7 +75,7 @@ from utils.clearfell_common import (
 )
 from utils.render_utils import render_figure
 
-__version__ = "1.10.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): new 10b_report_numbers.csv: scrape_control_median_step_m, fell_control_median_step_m, control_n_wells (the C3W control medians the corrected maps subtract, until now only in their titles). Additive. Was "1.9.0"  # 2026-11-27 (D-348): comments and docstring name group 5 C3f (was C5 Coastal Forest); no code change. Was "1.8.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
+__version__ = "1.10.1"  # 2026-12-25 (T-229, D-348; Martin asked for the report's out-of-date figures to be fixed): the climate-corrected scraping and clearfell maps (report9 Figs 27/36) say "C3o controls median" in their titles, not the retired "C3W". Figure labels only; every CSV, key and value unchanged. Was "1.10.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): new 10b_report_numbers.csv: scrape_control_median_step_m, fell_control_median_step_m, control_n_wells (the C3W control medians the corrected maps subtract, until now only in their titles). Additive. Was "1.9.0"  # 2026-11-27 (D-348): comments and docstring name group 5 C3f (was C5 Coastal Forest); no code change. Was "1.8.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
 #   replaces this script's inline rcParams dict, so MPL_DEFAULTS (fonts, T-176's hinting pins) reaches its figures;
 #   only the keys where it departs from the house are set after it. Figures move on the next run.
 # "1.7.0"  # Hollingham (2026) — 2026-08-29. CLEARFELL_DATE rename (T-17).
@@ -195,13 +195,13 @@ def main():
 
     df = pd.DataFrame(rows)
 
-    # ── Climate correction (C3W controls) ────────────────────────────────────
+    # ── Climate correction (C3o controls) ────────────────────────────────────
     ref_mask = df["well"].isin(CLIMATE_REF_WELLS)
     climate_scrape = df.loc[ref_mask, "scrape_step"].median()
     climate_fell   = df.loc[ref_mask, "fell_step"].median()
     n_ref = int(ref_mask.sum())
 
-    print(f"   Climate reference (C3W controls, n={n_ref}: "
+    print(f"   Climate reference (C3o controls, n={n_ref}: "
           f"{', '.join(w.upper() for w in CLIMATE_REF_WELLS)}):")
     print(f"     Scraping baseline: {climate_scrape:+.4f} m")
     print(f"     Clearfell baseline: {climate_fell:+.4f} m")
@@ -403,7 +403,7 @@ def main():
     plot_spatial_step(
         df_scrape, "scrape_step_cc", norm_cc,
         "Climate-Corrected Step Change: Scraping\n"
-        f"(C3W controls median {climate_scrape:+.3f} m subtracted)",
+        f"(C3o controls median {climate_scrape:+.3f} m subtracted)",   # 1.10.1 (T-229, D-348)
         "Climate-corrected step (m)",
         OUT_10B_SCRAPE_CORRECTED,
     )
@@ -412,7 +412,7 @@ def main():
     plot_spatial_step(
         df_fell, "fell_step_cc", norm_cc,
         "Climate-Corrected Step Change: Clearfell\n"
-        f"(C3W controls median {climate_fell:+.3f} m subtracted)",
+        f"(C3o controls median {climate_fell:+.3f} m subtracted)",   # 1.10.1 (T-229, D-348)
         "Climate-corrected step (m)",
         OUT_10B_FELL_CORRECTED,
     )
@@ -455,12 +455,12 @@ def main():
     print(f"  Corrected:      mean={cf['fell_step_cc'].mean():+.4f} m, "
           f"median={cf['fell_step_cc'].median():+.4f} m")
 
-    print(f"\nC3W reference: n={ref_mask.sum()}")
+    print(f"\nC3o reference: n={ref_mask.sum()}")
     c12 = df[ref_mask].dropna(subset=["fell_step"])
     print(f"  Raw fell step:  mean={c12['fell_step'].mean():+.4f} m, "
           f"median={c12['fell_step'].median():+.4f} m")
 
-    print(f"\nClearfell vs C3W: {cf['fell_step'].mean() - c12['fell_step'].mean():+.4f} m "
+    print(f"\nClearfell vs C3o: {cf['fell_step'].mean() - c12['fell_step'].mean():+.4f} m "
           f"(negative = clearfell wetter)")
 
     print("\nQuadrant comparison (raw fell step):")

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_197.odt — do not edit. source-sha256=84a9a1de9c0d4451 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_v1_199.odt — do not edit. source-sha256=a36696e8e353a6a1 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Recharge, interception and storage in a dune aquifer from manual dipwell records at Newborough Warren
@@ -206,7 +206,7 @@ The volumetric conversion (Table 3) places every row under the same 886 mm/yr of
   C3f (Western Dune, forest)   886   213   673     270    483        404
   ---------------------------- ----- ----- ------- ------ ---------- ----------
 
-![](Pictures/10000000000005BE00000640EA9072DD.jpg){width="15.983cm" height="12.6342cm"}
+![](Pictures/10000000000005BE00000640EA9072DD.jpg){width="15.983cm" height="17.0268cm"}
 
 **Figure 5.** Water-balance decomposition by cluster: (a) the mean monthly head-space balance under the SSM (recharge against atmospheric draw and drainage); (b) the indicative volumetric partition. In (b), the hatched band spans the AET/drainage split given by the SSM and by the ratio of winter to summer recession rates; it shows how far the split depends on the reading and is not a statistical confidence interval. Forest interception is drawn as its own loss: it is taken off the rainfall before the split and counts with AET against the evaporation cap (Section 4.4).
 
@@ -292,7 +292,7 @@ The water-balance residual is modelled losses minus modelled recharge at each we
 
 Residuals exceed +0.02 m/month at 1 well, NW3 (+0.0214) in C2 Dune, and 16 of the 65 are positive. The next largest are CEH4 (+0.0117) and NW6 (+0.0102), both open wells of C3 Western Dune. All three lie in the open dune, not at the ridge. No C4 Main Forest well is positive. The largest negative residuals fall at the lake-edge wells CEH25 (−0.0114 m/month) and CEH27 (−0.0095 m/month), both in C1 Lake Edge. Two independent diagnostic tests on the monthly SSM residual returned null results: a cross-correlation lag test for distance-dependent transport from the ridge, and a seasonal climatology test for unmodelled summer evaporative demand. No unmodelled flux is required to close the balance at any cluster.
 
-![](Pictures/100000010000074E000004D901E520C9.png){width="16.177cm" height="10.6318cm"}
+![](Pictures/100000010000074E000004D901E520C9.png){width="16.177cm" height="10.3031cm"}
 
 **Figure 12.** SSM water-balance residual at the 65 reference wells carrying one (CEH14 has no SSM residual). Positive (red) indicates modelled losses exceeding modelled recharge; negative (blue) indicates over-prediction. The residual closes tightly across the network, with a small systematic negative offset: 61 of 65 wells lie within ±0.01 m/month and 49 are negative. One well exceeds +0.02 m/month, NW3 (+0.0214 m/month). Rainfall is gross, and climate means are taken over the same period as the mean heads. Residuals are shown at the wells alone: no interpolation between wells predicts a withheld well\'s residual appreciably better than the network mean, so no surface is drawn. The residual is a diagnostic of a lumped-parameter model, not the output of a calibrated continuous-flow simulation.
 

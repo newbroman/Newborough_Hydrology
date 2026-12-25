@@ -108,9 +108,9 @@
 
 | Fig. | § | Caption | Source | On disk |
 |---|---|---|---|---|
-| 83 | 5.7.4 | Synthetic mean-year hydrograph for the C4 Forest cluster under four ma | `outputs/21_forestry_scenarios/21_forestry_01_hydrograph.png` | yes |
+| 83 | 5.7.4 | Synthetic mean-year hydrograph for the C4 Main Forest cluster, Newboro | `outputs/21_forestry_scenarios/21_forestry_01_hydrograph.png` | yes |
 | 84 | 5.8.2 | Spatial reach and development timescale of the management intervention | `outputs/09_scraping_intervention/09f_management_effects.png` | yes |
 | 85 | 5.8.2 | Three drivers of water-table change and the undisturbed state — schema | `outputs/09_scraping_intervention/09g_mechanism_grid.png` | yes |
 | 86 | 5.9 | Per-well achievability categorization against the P_flood rainfall mul | `outputs/11b_spatial_thresholds/11c_pflood_achievability.png` | yes |
 
-*Generated 2026-12-20 by `tools/build_figure_ledger.py` v2.4.1.*
+*Generated 2026-12-25 by `tools/build_figure_ledger.py` v2.4.1.*

@@ -84,3 +84,13 @@ the clean-tide days per winter (`tide_days_holyhead`, `tide_days_barmouth`), so 
 | `barmouth/2022BAR.txt.gz` | 35040 | 0.0% | `39c34decb3af43a3…` |
 | `barmouth/2023BAR.txt.gz` | 35040 | 0.0% | `373ed4a9ba6ac015…` |
 | `barmouth/2024BAR.txt.gz` | 35136 | 0.0% | `a1f137798614f1e9…` |
+
+## Addendum, 2026-12-24 — these files stay public; the UKHO levels do not
+
+Martin's answer of 2026-12-24 ("Move it to the private repository") concerns the **UK Hydrographic Office** Admiralty
+tidal levels for Caernarfon Bar, `data/geo/tidal_levels_caernarfon_bar.csv` (© Crown copyright, UKHO, not OGL; see
+`data/geo/GEO_PROVENANCE.md`), which moved to the private repository that day. The gauge records in this folder are a
+different product from a different body: BODC's processed UK National Tide Gauge Network data, contributed by the
+National Oceanography Centre, released under the Open Government Licence (`bodc_lists/open_government_licence.pdf`, in
+the download; each file's header names the NOC). They remain public. The Admiralty Chart Datum in their headers is a
+datum, not UKHO data.

@@ -15,7 +15,7 @@ python3 tools/paper_route.py --paper 2 --verify   # do the paper's fields recomp
 
 ## Summary
 
-- **280 fields** shown (431 uses in the text, tables and captions): 256 from the outputs of 17 steps, 24 from constants in `src/utils`. A further 32 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
+- **285 fields** shown (439 uses in the text, tables and captions): 261 from the outputs of 17 steps, 24 from constants in `src/utils`. A further 32 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
 - **8 figures** and **3 tables**, each traced to the step that makes it.
 - **The route: 31 of the 68 steps** of a full run (17 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 
@@ -32,7 +32,7 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | 7 | `06_pearson_extended.py` | Pearson extended network integration | feeds 01_data_prep, run_10_clearfell, 25_coastal_gradient, 26_van_willegen_msl | — |
 | 8 | `07_spatial_coefficients.py` | Spatial coefficient mapping | 2 field(s); feeds run_10_clearfell, 29_c3_within_variance_check | `07_coeff_maps_data.csv` |
 | 9 | `08_model_benchmarking.py` | Model benchmarking | feeds 18_wtf_spatial | — |
-| 10 | `run_09_scraping.py` | Scraping analysis suite | 51 field(s); Figure 1; Figure 2; feeds 21_forestry_scenarios, 37b_driver_footing, 09f_management_effects | `09_scrape_08_ceh36_robustness.png`, `09_scrape_report_numbers.csv`, `09b_04_scenario_comparison.csv`, `09b_report_numbers.csv`, `09c_02_summer_minima_shifts.csv`, `09c_04_summer_minima_paired.png`, `09c_report_numbers.csv`, `09d_02_summer_scenario_comparison.csv`, `09e_report_numbers.csv` |
+| 10 | `run_09_scraping.py` | Scraping analysis suite | 56 field(s); Figure 1; Figure 2; feeds 21_forestry_scenarios, 37b_driver_footing, 09f_management_effects | `09_scrape_08_ceh36_robustness.png`, `09_scrape_report_numbers.csv`, `09b_04_scenario_comparison.csv`, `09b_report_numbers.csv`, `09c_02_summer_minima_shifts.csv`, `09c_04_summer_minima_paired.png`, `09c_report_numbers.csv`, `09d_02_summer_scenario_comparison.csv`, `09e_report_numbers.csv` |
 | 11 | `run_10_clearfell.py` | Clear-fell BACI analysis suite | 121 field(s); Figure 3; Figure 5; Table 1; Table 2; Table 2; feeds 01_data_prep, run_09_scraping, 19_spatial_groundwater, 20_spatial_figures, 21_forestry_scenarios, 25_coastal_gradient, 37b_driver_footing, 09f_management_effects | `10_consolidated_report_numbers.csv`, `10a_01_ancova_comparison_table.csv`, `10a_07_cusum_impact.png`, `10a_09_coastal_scale_factor.csv`, `10a_12_control_subset_sensitivity.csv`, `10a_13_era_split.csv`, `10a_18_trial_design_table.csv`, `10a_report_numbers.csv`, `10d_02_summer_minima_shifts.csv`, `10d_report_numbers.csv`, `10e_03_coefficient_shifts.png`, `10e_report_numbers.csv`, `10f_01_ssm_residual_results.csv`, `10f_report_numbers.csv`, `10h_01_synthetic_calibration.csv`, `10h_report_numbers.csv` |
 | 12 | `11_forecasting_thresholds.py` | Forecasting and critical thresholds | 13 field(s) | `11_forecast_winter_transfer_functions.csv` |
 | 15 | `00_climate_summary.py` | Climate summary outputs | feeds 14_climate_projections | — |
@@ -70,7 +70,7 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | Figure 3 | Forest-control BACI time series and CUSUM for the Impact tier (WMC3) (measured). | `outputs/10_clearfell_baci/10a_07_cusum_impact.png` | `run_10_clearfell.py` | caption |
 | Figure 4 | Summer-minimum depth distributions by BACI tier across three management phases (measured). | `outputs/21_forestry_scenarios/21_forestry_04_baci_zone_violin.png` | `21_forestry_scenarios.py` | caption |
 | Figure 5 | Before- and after-clearfell SSM coefficient estimates for the BACI-network wells, grouped and coloured by tier (measured). | `outputs/10_clearfell_baci/10e_03_coefficient_shifts.png` | `run_10_clearfell.py` | caption |
-| Figure 6 | Forest-management and climate scenario responses by cluster, expressed as volumetric water-equivalent change (mm) (modelled). | `outputs/21_forestry_scenarios/21_forestry_05_scenario_comparison.jpg` | `21_forestry_scenarios.py` | caption |
+| Figure 6 | Forest-management and climate scenario responses by cluster, as the sustained change in stored water (mm water equivalent) (modelled). | `outputs/21_forestry_scenarios/21_forestry_05_scenario_comparison.jpg` | `21_forestry_scenarios.py` | caption |
 | Figure 7 | The reach of the existing plantation (illustrative). | `outputs/20_spatial_figures/20_drawdown_propagation_nohead.png` | `20_spatial_figures.py` | caption |
 | Figure 8 | Modelled steady-state drawdown field around the 2015 CEH36 scrape — edge magnitude empirically anchored, reach modelled. | `outputs/20_spatial_figures/20_scrape_drawdown_nohead.png` | `20_spatial_figures.py` | caption |
 
@@ -89,7 +89,7 @@ Declared fields (shown in the text, tables and captions, and not), and their use
 | Source | Fields | Shown | Uses |
 |---|---|---|---|
 | `run_10_clearfell.py` | 132 | 121 | 172 |
-| `run_09_scraping.py` | 56 | 51 | 71 |
+| `run_09_scraping.py` | 61 | 56 | 79 |
 | `20_spatial_figures.py` | 23 | 23 | 47 |
 | `src/utils/config.py` | 17 | 17 | 20 |
 | `11_forecasting_thresholds.py` | 15 | 13 | 13 |
@@ -116,6 +116,7 @@ Files the route's steps read that no step writes: the record, the weather, the g
 
 | File | Source | Licence | Read by |
 |---|---|---|---|
+| `data/Ecohydrology_dataset.xlsx` | Dune slack Ecohydrology Dataset (quadrat hydrology metrics and mean Ellenberg-F); van Willegen et al. (2024), Mendeley Data | CC BY 4.0; not redistributed: held in the private repository | 26_van_willegen_msl |
 | `data/Newborough_Cleaned_For_Model.csv` | Newborough Warren dipwell record, 2005–2026; M. Hollingham (the author) | CC BY 4.0 | 01_data_prep |
 | `data/RAF_Valley_Climate.csv` | Met Office Historic Station Data, Valley (monthly); Met Office | Open Government Licence v3.0 | 01_data_prep, 16_water_bal |
 | `data/geo/Features.kml` | Site features (vector); M. Hollingham | CC BY 4.0 | 01b_water_table, 20_spatial_figures, 29_c3_within_variance_check, 40_shoreline_retreat |
@@ -142,7 +143,7 @@ Files the route's steps read that no step writes: the record, the weather, the g
 | `data/geo/site_outline.geojson` | Site outline (union of site_boundary.kml); this project (tools/make_site_outline.py) | CC BY 4.0 | 07_spatial_coefficients, 18_wtf_spatial, 19_spatial_groundwater, 20_spatial_figures, 26d_spring_summer_gap, 40_shoreline_retreat |
 | `data/geo/streams.kml` | Stream network from the DEM; this project (GRASS r.watershed; src/utils/mask_streams_to_land.py) | CC BY 4.0 | 01b_water_table |
 | `data/geo/study_area.geojson` | The study area on the DEM's catchments; M. Hollingham (tools/make_study_area.py) | CC BY 4.0 (the author's own work) | 01b_water_table, 19_spatial_groundwater |
-| `data/geo/tidal_levels_caernarfon_bar.csv` | Admiralty tidal levels, Caernarfon Bar; UK Hydrographic Office | © Crown copyright, UK Hydrographic Office (not OGL); the tidal levels are quoted with their source | 01b_water_table |
+| `data/geo/tidal_levels_caernarfon_bar.csv` | Admiralty tidal levels, Caernarfon Bar; UK Hydrographic Office | © Crown copyright, UK Hydrographic Office (not OGL); not redistributed: held in the private repository | 01b_water_table |
 | `data/midas_weather/valley_01145/hourly_weather/` — 67 files, `midas-open_uk-hourly-weather-obs_dv-202407_gwynedd_01145_valley_qcv-1_1957.csv.gz` … `midas-open_uk-hourly-weather-obs_dv-202407_gwynedd_01145_valley_qcv-1_2023.csv.gz` | MIDAS Open: UK hourly weather observation data and UK hourly solar radiation data, v202407, Valley (src_id 01145); Met Office, via CEDA | Open Government Licence v3.0 | 40_shoreline_retreat |
 | `data/sentinel/hindcast_monthly.csv` | Sentinel-2 L2A wet-area series, scene manifest and fit; derived from Copernicus Sentinel-2 data (ESA; scenes via Earth Search) | Copernicus Sentinel data licence | 45_wet_area_model |
 | `data/sentinel/sentinel_scene_manifest.csv` | Sentinel-2 L2A wet-area series, scene manifest and fit; derived from Copernicus Sentinel-2 data (ESA; scenes via Earth Search) | Copernicus Sentinel data licence | 01b_water_table |
@@ -160,12 +161,13 @@ Files the route's steps read that no step writes: the record, the weather, the g
 | Met Office Historic Station Data, Valley (monthly) | Met Office | Open Government Licence v3.0 | https://www.metoffice.gov.uk/pub/data/weather/uk/climate/stationdata/valleydata.txt | data/CLIMATE_PROVENANCE.md; LICENSE-docs | © Crown copyright. Historic Station Data, not MIDAS Open (CLIMATE_PROVENANCE.md); the MIDAS Open files are data/midas_weather/ |
 | MIDAS Open: UK hourly weather observation data and UK hourly solar radiation data, v202407, Valley (src_id 01145) | Met Office, via CEDA | Open Government Licence v3.0 | CEDA badc/ukmo-midas-open, doi:10.5285/c50776e4903942cdb329589da70b83fe (hourly weather), doi:10.5285/0afba628c2f4462da68b0a81ebf1ff4c (radiation) | data/MIDAS_WEATHER_PROVENANCE.md | © Crown copyright, Met Office; stored gzipped, content unchanged |
 | ERA5 hourly wave fields off the Newborough frontage (reanalysis-era5-single-levels), 2004–2023 | Copernicus Climate Change Service (C3S) / ECMWF; read from Google's public ARCO-ERA5 copy | Licence to use Copernicus Products | doi:10.24381/cds.adbb2d47 (Hersbach et al. 2023) | data/WAVES_PROVENANCE.md | acknowledge: Generated using Copernicus Climate Change Service information [2026] |
+| Dune slack Ecohydrology Dataset (quadrat hydrology metrics and mean Ellenberg-F) | van Willegen et al. (2024), Mendeley Data | CC BY 4.0; not redistributed: held in the private repository | Mendeley Data, V1, doi:10.17632/p4xvb6xxp9.1 (obtain from the archive; put at data/Ecohydrology_dataset.xlsx) | data/ECOHYDROLOGY_DATASET_PROVENANCE.md (CC BY 4.0, as the Mendeley Data page states, read 2026-12-24) | Martin, 2026-12-24: "Declare it; keep it private". Read by Script 26 (EbF cross-validation, Pass 7b); each pass skips without it |
 | LiDAR DTM, 2 m (2021–22 survey, March 2023 release) | Natural Resources Wales / Welsh Government, via DataMapWales | Open Government Licence v3.0 | DataMapWales | Paper M Data availability and Acknowledgements; readme.md (Contains NRW LiDAR information © Natural Resources Wales and Database Rights); data/geo/GEO_PROVENANCE.md (same survey as lidar_wg_2020_22) | — |
 | Welsh Government LiDAR DTM 2020–22, averaged to 10 m | Welsh Government, via DataMapWales | Open Government Licence v3.0 | DataMapWales tile catalogue (data/geo/lidar_wg_2020_22_tiles.csv) | data/geo/GEO_PROVENANCE.md (OGL v3.0, © Welsh Government); Paper M Data availability | rebuilt by tools/build_wide_dem.py |
 | The LiDAR tile list: survey date, URL and SHA-256 per tile | this project (tools/build_wide_dem.py) | CC BY 4.0 | this repository | LICENSE-docs (data in data/) | indexes the Welsh Government tiles (OGL) |
 | Mean high water, the whole site | OpenStreetMap contributors (natural=coastline, Overpass API) | ODbL | https://www.openstreetmap.org (extracted 2026-06-30) | data/geo/GEO_PROVENANCE.md | attribution required; share-alike applies to derived databases |
 | Eroding Caernarfon Bay MHW, clipped from coastline_hwm | OpenStreetMap contributors (derived here) | ODbL | derived from data/geo/coastline_hwm.geojson | data/geo/GEO_PROVENANCE.md (inherits ODbL) | — |
-| Admiralty tidal levels, Caernarfon Bar | UK Hydrographic Office | © Crown copyright, UK Hydrographic Office (not OGL); the tidal levels are quoted with their source | UKHO Admiralty Tide Tables vol. 1B, 2026 edition (NP201B-26), secondary port Caernarfon Bar | data/geo/GEO_PROVENANCE.md (source given; no licence stated) | Martin, 2026-12-23: taken from the Admiralty Tide Tables (Caernarfon Bar secondary port) with the coordinator's help. |
+| Admiralty tidal levels, Caernarfon Bar | UK Hydrographic Office | © Crown copyright, UK Hydrographic Office (not OGL); not redistributed: held in the private repository | UKHO Admiralty Tide Tables vol. 1B, 2026 edition (NP201B-26), secondary port Caernarfon Bar | data/geo/GEO_PROVENANCE.md (source given; the file is not redistributed from 2026-12-24) | Martin, 2026-12-23: taken from the Admiralty Tide Tables (Caernarfon Bar secondary port) with the coordinator's help. Martin, 2026-12-24: "Move it to the private repository"; a re-runner without it copies the five levels from NP201B-26 (GEO_PROVENANCE.md gives the columns) |
 | The study area on the DEM's catchments | M. Hollingham (tools/make_study_area.py) | CC BY 4.0 (the author's own work) | this repository | data/geo/GEO_PROVENANCE.md (no licence stated) | built in part from coastline_hwm.geojson (ODbL) and the NRW DTM (OGL) Martin, 2026-12-23: "study_area is my own work, CC BY 4.0". |
 | 1899 high-water mark and dune edge | M. Hollingham, traced from OS Anglesey XXV.NW (revised 1899) via the National Library of Scotland | CC BY 4.0 (the author's own tracing); National Library of Scotland acknowledged | https://maps.nls.uk | data/geo/GEO_PROVENANCE.md (the vector is the author's own work; NLS attribution owed; the scan is CC-BY-NC-SA 4.0 and not committed) | Martin, 2026-12-23: "an 1899 coast tracing I did". The NLS scan (CC BY-NC-SA 4.0) is not committed. |
 | Dune-edge shorelines traced from aerial imagery | M. Hollingham (Google Earth Pro tracings) | CC BY 4.0 | this repository | LICENSE-docs (data in data/); data/geo/GEO_PROVENANCE.md names no other terms | the imagery traced is not redistributed |
@@ -183,6 +185,11 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | Field | Uses | Value | Source CSV | Key | Step |
 |---|---|---|---|---|---|
 | `REPLANT_2002_YEAR_dp0` | 1 | 2002 | `document_register.py` | REPLANT_2002_YEAR | src/utils/document_register.py |
+| `Climate_dry_C1_Delta_storage_mm_abs_dp0` | 1 | 28 | `09b_04_scenario_comparison.csv` | Climate dry / C1 · Delta_storage_sustained_mm | run_09_scraping.py |
+| `Climate_dry_C3_Delta_storage_mm_abs_dp0` | 1 | 85 | `09b_04_scenario_comparison.csv` | Climate dry / C3 · Delta_storage_sustained_mm | run_09_scraping.py |
+| `Climate_dry_C3f_Delta_storage_mm_abs_dp0` | 1 | 60 | `09b_04_scenario_comparison.csv` | Climate dry / C5 · Delta_storage_sustained_mm | run_09_scraping.py |
+| `Climate_wet_C1_Delta_storage_mm_dp1` | 1 | 14.2 | `09b_04_scenario_comparison.csv` | Climate wet / C1 · Delta_storage_sustained_mm | run_09_scraping.py |
+| `Climate_wet_C3_Delta_storage_mm_dp1` | 1 | 44.5 | `09b_04_scenario_comparison.csv` | Climate wet / C3 · Delta_storage_sustained_mm | run_09_scraping.py |
 | `scrape_propagation_near_n_positive_dp0` | 1 | 0 | `09b_report_numbers.csv` | scrape_propagation_near_n_positive | run_09_scraping.py |
 | `scrape_propagation_near_n_wells_dp0` | 1 | 8 | `09b_report_numbers.csv` | scrape_propagation_near_n_wells | run_09_scraping.py |
 | `scrape_propagation_near_db3_t_dp2` | 1 | −5.87 | `09b_report_numbers.csv` | scrape_propagation_near_db3_t | run_09_scraping.py |
@@ -417,9 +424,9 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `Canopy_era_Impact_late_step_dp3_plus` | 3 | −0.038 | `10_consolidated_report_numbers.csv` | Canopy_era_Impact_late_step | run_10_clearfell.py |
 | `Canopy_era_Edge_early_step_dp3_plus` | 1 | +0.042 | `10_consolidated_report_numbers.csv` | Canopy_era_Edge_early_step | run_10_clearfell.py |
 | `Canopy_era_Edge_late_step_dp3` | 1 | −0.063 | `10_consolidated_report_numbers.csv` | Canopy_era_Edge_late_step | run_10_clearfell.py |
-| `Clearfell_C5_Delta_vol_mm_per_month_dp1_plus` | 1 | +17.0 | `09b_04_scenario_comparison.csv` | Clearfell / C5 · Delta_storage_sustained_mm | run_09_scraping.py |
-| `Thinning_50_C5_Delta_vol_mm_per_month_dp1_plus` | 1 | +8.5 | `09b_04_scenario_comparison.csv` | Thinning 50% / C5 · Delta_storage_sustained_mm | run_09_scraping.py |
-| `Broadleaf_C5_Delta_vol_mm_per_month_dp1` | 1 | −13.2 | `09b_04_scenario_comparison.csv` | Broadleaf / C5 · Delta_storage_sustained_mm | run_09_scraping.py |
+| `Clearfell_C5_Delta_vol_mm_per_month_dp1_plus` | 2 | +17.0 | `09b_04_scenario_comparison.csv` | Clearfell / C5 · Delta_storage_sustained_mm | run_09_scraping.py |
+| `Thinning_50_C5_Delta_vol_mm_per_month_dp1_plus` | 2 | +8.5 | `09b_04_scenario_comparison.csv` | Thinning 50% / C5 · Delta_storage_sustained_mm | run_09_scraping.py |
+| `Broadleaf_C5_Delta_vol_mm_per_month_dp1` | 2 | −13.2 | `09b_04_scenario_comparison.csv` | Broadleaf / C5 · Delta_storage_sustained_mm | run_09_scraping.py |
 | `scenario_end_state_open_dune_C5_dp1` | 2 | 0.5 | `19_report_numbers.csv` | scenario_end_state_open_dune_C5 | 19_spatial_groundwater.py |
 | `scenario_end_state_open_dune_C4_dp1` | 2 | 0.8 | `19_report_numbers.csv` | scenario_end_state_open_dune_C4 | 19_spatial_groundwater.py |
 | `Climate_dry_C5_Delta_vol_mm_per_month_dp0` | 1 | −28 | `09b_04_scenario_comparison.csv` | Climate dry / C1 · Delta_storage_sustained_mm | run_09_scraping.py |

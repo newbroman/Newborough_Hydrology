@@ -33,7 +33,7 @@ Hollingham (2026), §4.6.  Part of the Script 10 clearfell analysis suite.
 ====================================================================================
 """
 
-__version__ = "1.35.0"  # 2026-12-16 (Martin, option 1 on card sep-climate-2026-12-16): 10a_19_climate_timescale.csv -- the WMC3- and Edge-Forest5 era steps, the whole-period step and its October-March form, with the climate as P-PET weighted means (half-lives 3-24 months) instead of the cumulative water balance, and with a separate pre-felling climate model for each side; keys Canopy_clim_*. Additive. Was "1.34.0"  # 2026-12-16 (2026-12-16s; Martin approved card report-fading-qualified-draft): 10a_13 gains the Newey-West p of each era step (column p_hac; keys Canopy_era_*_p_hac per drift mode), the single free slope (Canopy_era_*_free_global_slope) and the steps year by year against before felling, no drift (Canopy_year_*_step_<year>). Additive. Was "1.33.0"  # 2026-12-10 (N07b, Martin: "option 1, and add the scaled sentence"): trial_2017_mds_m_base2_after3, trial_2017_full_effect_m_base2_after3, trial_total_area_ha_mds10_keep80, trial_2017_observed_full_effect_m[_lo/_hi]. Additive. Was "1.32.0"  # 2026-12-05 (J-51; Martin 23:11, review-2026-12-05-forest5-wording): Canopy_era_{Impact,Edge}_{early,late}_step_p, the OLS p of the fixed_s25 era steps already in 10a_13_era_split.csv. Additive, no new fit. Was "1.31.0"  # 2026-12-03 (J-39; Martin 08:30Z/08:31Z): the trial noise on the pre-scrape months too (trial_*_prescrape rows), and 10a_18_trial_design_table.csv -- blocks 1-8 x block size x baseline 2-15 yr x after 3/5/10 yr -> step detectable at the wells and full effect, both noise bases. Additive. Was "1.30.0"  # 2026-12-03 (J-39, D-357(2); methods approved by Martin 2026-12-02): 10a_17_trial_detectable_step.csv and the trial_* rows -- the smallest step a designed felling trial could detect, by baseline, wells per block and blocks. Additive. Was "1.29.0"  # 2026-11-27 (D-349 B3): ANCOVA_Forest_Impact_clearfell_step_winter_s_fixed1, the Oct-Mar step with s_coast fixed at 1 (the drift-fixed member of the clearfell anchor range that clearfell_common carries through every forest scenario). Additive. Was "1.28.0"  # Hollingham (2026) — 2026-11-26 (Martin: "Add the 2014–15 term inside Script 10a as a
+__version__ = "1.35.1"  # 2026-12-24 (D-357; Martin on the coordinator page, 2026-12-24: "Fix all five: draft the wording, Script 10a title without the step"): the clearfell step, its CI and its p leave the panel titles of 10a_04/05 (time series), 10a_06 (CWB scatter), 10a_07/08 (CUSUM) and 10a_S1/S2 (three-panel) -- one drift model's step with an ordinary-error p presented the clearfell as established; the titles now name the control and zone (R² kept where it was drawn). Figures only: no CSV, key or value changes. Was "1.35.0"  # 2026-12-16 (Martin, option 1 on card sep-climate-2026-12-16): 10a_19_climate_timescale.csv -- the WMC3- and Edge-Forest5 era steps, the whole-period step and its October-March form, with the climate as P-PET weighted means (half-lives 3-24 months) instead of the cumulative water balance, and with a separate pre-felling climate model for each side; keys Canopy_clim_*. Additive. Was "1.34.0"  # 2026-12-16 (2026-12-16s; Martin approved card report-fading-qualified-draft): 10a_13 gains the Newey-West p of each era step (column p_hac; keys Canopy_era_*_p_hac per drift mode), the single free slope (Canopy_era_*_free_global_slope) and the steps year by year against before felling, no drift (Canopy_year_*_step_<year>). Additive. Was "1.33.0"  # 2026-12-10 (N07b, Martin: "option 1, and add the scaled sentence"): trial_2017_mds_m_base2_after3, trial_2017_full_effect_m_base2_after3, trial_total_area_ha_mds10_keep80, trial_2017_observed_full_effect_m[_lo/_hi]. Additive. Was "1.32.0"  # 2026-12-05 (J-51; Martin 23:11, review-2026-12-05-forest5-wording): Canopy_era_{Impact,Edge}_{early,late}_step_p, the OLS p of the fixed_s25 era steps already in 10a_13_era_split.csv. Additive, no new fit. Was "1.31.0"  # 2026-12-03 (J-39; Martin 08:30Z/08:31Z): the trial noise on the pre-scrape months too (trial_*_prescrape rows), and 10a_18_trial_design_table.csv -- blocks 1-8 x block size x baseline 2-15 yr x after 3/5/10 yr -> step detectable at the wells and full effect, both noise bases. Additive. Was "1.30.0"  # 2026-12-03 (J-39, D-357(2); methods approved by Martin 2026-12-02): 10a_17_trial_detectable_step.csv and the trial_* rows -- the smallest step a designed felling trial could detect, by baseline, wells per block and blocks. Additive. Was "1.29.0"  # 2026-11-27 (D-349 B3): ANCOVA_Forest_Impact_clearfell_step_winter_s_fixed1, the Oct-Mar step with s_coast fixed at 1 (the drift-fixed member of the clearfell anchor range that clearfell_common carries through every forest scenario). Additive. Was "1.28.0"  # Hollingham (2026) — 2026-11-26 (Martin: "Add the 2014–15 term inside Script 10a as a
 #   sensitivity"). 10a_16_control_step_2014_sensitivity.csv: every control tier x zone refitted with one extra
 #   regressor, a step 1[t >= t*] at the best-AIC month of 2014-06..2015-06 (the winter 2014-15 drop at CEH17/CEH19 and
 #   across the site, inside the clearfell BEFORE period); Ctrl_step_2014_* report rows. run_ancova() gains
@@ -1506,14 +1506,10 @@ def main():
         _vlines(ax)
 
         ax.set_ylabel('BACI displacement (mm)')
-        fell_step = fit['clearfell_step'] * 1000
-        ci_mm = (fit['clearfell_ci'][0] * 1000, fit['clearfell_ci'][1] * 1000)
+        # D-357 (Martin, 2026-12-24): no clearfell step, CI or p in the title -- one drift
+        # model's step with an ordinary-error p is not the paper's inconclusive range.
         ax.set_title(
-            f'Forest control — {zone_label} zone   |   '
-            f'Clearfell = {fell_step:+.0f} mm  '
-            f'[{ci_mm[0]:+.0f}, {ci_mm[1]:+.0f}]  '
-            f'p = {format_p(fit["clearfell_p"])}  '
-            f'R² = {fit["r2"]:.3f}',
+            f'Forest control − {zone_label} zone   |   R² = {fit["r2"]:.3f}',
             fontsize=12)
         ax.legend(loc='upper left', frameon=False, fontsize=9)
         ax.xaxis.set_major_formatter(mdates.DateFormatter('%Y'))
@@ -1595,9 +1591,8 @@ def main():
 
         ax.set_xlabel('Cumulative water balance (mm)')
         ax.set_ylabel(f'{zone_label} BACI disp. (mm)')
-        fell_step = fit['clearfell_step'] * 1000
-        ax.set_title(f'{zone_label} zone   |   step = {fell_step:+.0f} mm  '
-                     f'p = {format_p(fit["clearfell_p"])}', fontsize=11)
+        # D-357 (Martin, 2026-12-24): no clearfell step or p in the title.
+        ax.set_title(f'{zone_label} zone', fontsize=11)
         if j == 0:
             ax.legend(loc='best', frameon=False, fontsize=8)
 
@@ -1641,14 +1636,8 @@ def main():
         _plot_era_means(ax, df, corrected * 1000, color=CB_FOREST)
         _vlines(ax)
         ax.set_ylabel('BACI displacement (mm)')
-        fell_step = fit['clearfell_step'] * 1000
-        ci_mm = (fit['clearfell_ci'][0] * 1000, fit['clearfell_ci'][1] * 1000)
-        ax.set_title(
-            f'Forest control — {zone_label} zone   |   '
-            f'Clearfell = {fell_step:+.0f} mm  '
-            f'[{ci_mm[0]:+.0f}, {ci_mm[1]:+.0f}]  '
-            f'p = {format_p(fit["clearfell_p"])}',
-            fontsize=11)
+        # D-357 (Martin, 2026-12-24): a neutral title; the step, CI and p are not drawn.
+        ax.set_title(f'Forest control − {zone_label} zone', fontsize=11)
         ax.legend(loc='upper left', frameon=False, fontsize=9)
         ax.xaxis.set_major_formatter(mdates.DateFormatter('%Y'))
 
@@ -1715,14 +1704,9 @@ def main():
             _plot_era_means(ax, df, corrected * 1000, color=colour)
             _vlines(ax)
             ax.set_ylabel('BACI displacement (mm)')
-            fell_step = fit['clearfell_step'] * 1000
-            ci_mm = (fit['clearfell_ci'][0] * 1000, fit['clearfell_ci'][1] * 1000)
+            # D-357 (Martin, 2026-12-24): no clearfell step, CI or p in the title.
             ax.set_title(
-                f'{ctrl_label} control — {zone_label} zone   |   '
-                f'Clearfell = {fell_step:+.0f} mm  '
-                f'[{ci_mm[0]:+.0f}, {ci_mm[1]:+.0f}]  '
-                f'p = {format_p(fit["clearfell_p"])}  '
-                f'R² = {fit["r2"]:.3f}',
+                f'{ctrl_label} control − {zone_label} zone   |   R² = {fit["r2"]:.3f}',
                 fontsize=11)
             ax.legend(loc='upper left', frameon=False, fontsize=9)
             ax.xaxis.set_major_formatter(mdates.DateFormatter('%Y'))

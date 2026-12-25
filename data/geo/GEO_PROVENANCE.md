@@ -635,7 +635,7 @@ so each file states its own origin:
 | `broadleaf_restock.kml` | Google Earth | yes | `19`, `20`, `config.py`, `living/` |
 | `hydrological study area.kml` | Google Earth (Martin, 2026-09-20 — the study-area polygon, added after E27 found report7's 1,172 ha to be the site boundary's bounding box) | yes | Script 12; `make_study_area` (south-east and west edges) |
 | `study_area.geojson` | `tools/make_study_area.py` — DEM catchments, river, HWM, hand-drawn SE and west edges (D-203, 2026-09-27) | yes | `01b_water_table.py` (clip; standalone). The E27 / Script 12 switch is still pending |
-| `tidal_levels_caernarfon_bar.csv` | UKHO Admiralty Tide Tables vol. 1B, 2026 edition (NP201B-26), secondary port Caernarfon Bar, as supplied by Martin 2026-09-27 | yes | `01b_water_table.py` (coastal-head bounds; standalone) |
+| `tidal_levels_caernarfon_bar.csv` | UKHO Admiralty Tide Tables vol. 1B, 2026 edition (NP201B-26), secondary port Caernarfon Bar, as supplied by Martin 2026-09-27. © Crown copyright, UKHO, not OGL: private repository from 2026-12-24 (see its section) | yes | `01b_water_table.py` (coastal-head bounds; standalone) |
 | `streams.kml` — **derived from `newborough_dem.tif`** via `streams_raw.kml`, not an independent input (see below) | | | |
 | `clay.kml` | Google Earth | yes | **nothing** |
 | `moad.kml` | Google Earth | yes | **legacy only** — `--coast-source moad` (D-175); **see below** |
@@ -763,6 +763,15 @@ MHWS and MHWN (1.88 m OD). Mean tide level is the mean of the four spring and ne
 
 A new tide-table edition can move these levels by a few centimetres. D-205's Revisit-if (spec C)
 names that.
+
+**Addendum, 2026-12-24 — not redistributed.** The levels are UKHO Crown copyright and not under the Open Government
+Licence, so the file is no longer in this public repository (Martin, 2026-12-24: "Move it to the private repository").
+It is tracked by the private repository at the same path, so the pipeline reads it as before
+(`paths.DATA_TIDAL_LEVELS`, read by `utils.water_table.tidal_levels()` for Script 01b), and the public `.gitignore`
+names it. Copies committed before that date remain in this repository's GitHub history until a history slim
+(`tools/slim_history.sh`) removes them. A re-runner without the private repository writes the file from NP201B-26
+(or a later edition): a CSV with the columns `level,cd_m,od_m,source` and one row each for HAT, MHWS, MHWN, MLWN and
+MLWS, `od_m` being `cd_m` − 2.72. Script 01b reads only MHWS, MHWN, MLWN and MLWS (`od_m`), and stops without the file.
 
 ### `streams.kml` — from the DEM, reproducible (corrected 2026-09-27, D-082)
 
@@ -1606,3 +1615,8 @@ from GE imagery without his hand on them)
 - `slacks/` (untracked; the 2026-09-12 tiled captures, 552 MB, ruled out by Martin — "vp2 only"),
   the dipwell-registered dry screenshots of 2026-09-15 08:xx (unusable: 17–27 pins, ~4 m, drifting
   between them), `site4-4-2021_vp2b_*.png`, `DELETABLE.csv` — deleted from disk.
+
+**Addendum (2026-12-25):** Martin chose to move the file and have Script 01b stop (2026-12-25: "Move it to the
+private repository and have script 01b stop"). `utils/water_table.py` 1.3.0: when the file is missing,
+`tidal_levels()` stops with a message naming the source (Admiralty Tide Tables vol. 1B, NP201B, secondary port
+Caernarfon Bar), the header and the five levels to enter, so a re-runner can rebuild it from the tables.

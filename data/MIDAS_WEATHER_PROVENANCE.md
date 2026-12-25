@@ -53,3 +53,11 @@ The record ends in 2023 because dataset-version-202407 does. A later dataset ver
   `utils.pet_alternatives.midas_hourly_wind()`, so the raw files are still read only by that module.
 - The 10-minute maximum gust is reported only in some hours (about 2.7% of hours 2004-2023) and in none of the
   2022/23 winter at all, so a winter's `max_gust_kt` is the largest REPORTED gust (NaN for 2022/23).
+
+## Addendum, 2026-12-24 — public, and confirmed
+
+Martin, 2026-12-24, on whether these files should be published under the Open Government Licence as the UKCP18
+factors were (D-383 (5)): "Publish them". They already are: all 92 files (68 hourly-weather, 24 radiation) have been
+tracked by this public repository since the 2026-11-26 decision that made MIDAS, Sentinel, the tides and the waves
+public (`.gitignore`, the ERA5/BODC block), and none is ignored or tracked privately. The licence and attribution
+above apply. The files hold the Met Office's station records and BADC-CSV headers only.

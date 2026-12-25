@@ -52,7 +52,7 @@ USAGE
 """
 from __future__ import annotations
 
-__version__ = "1.3.0"  # Hollingham (2026) — 2026-12-24 (D-383 Note 2026-12-24, "every paper gets its route"; Martin, NRG coordinator chat: "Yes to card 5"). PAPERS is one table of the series (D-384: M, U, 1, C, 2), built by _paper(); a companion submitted with a paper joins its route (Paper 1's SI: its fields, figures and tables, under its label). --paper defaults to all, so --check (check_all) and --write (check_all --fix, ship_regenerate) cover every paper. A figure is identified by name, then by its caption's "Source:" marker, then by its pixels (identify_picture); the page says which. A caption may share its picture's paragraph (Paper 1's Figures 8-10 were taking the next figure's caption); a table caption belongs to one table, and a table straight after another with no paragraph between continues it; a table with no CSV and no field is listed as typed, not a fault. The Paper M page gains the "Identified by" column and names --paper M on the --verify line. Was "1.2.0"  # Hollingham (2026) — 2026-12-23 (Martin: "leave the 50e line as a cross-check"): CROSS_CHECKS names what a paper figure draws from a step deliberately left outside the route, and the page says so in its own section ("Cross-checks outside the route"): Figure 5's Penman-Monteith line, read by Script 48 from Script 50e's 50_31_pet_alternatives_monthly.csv, which is not declared, because declaring it would bring in 50e and its upstream Script 41 (the canopy index, from Google Earth imagery a reviewer cannot download). --check fails if a listed file is missing from outputs/. Was "1.1.0"  # Hollingham (2026) — 2026-12-23 (D-383 (3); Martin approved closing the three gaps 1.0.0 left
+__version__ = "1.4.0"  # Hollingham (2026) — 2026-12-24 (Martin's data-licensing card on Script 41's Google Earth captures, NRG coordinator chat: "Mark it as a cross-check, as Paper M does"): CROSS_CHECK_STEPS names whole steps a paper takes numbers from but deliberately leaves outside its route, as 1.2.0's CROSS_CHECKS does for a figure layer. Paper 1 takes 12 fields from Script 41, whose canopy index is measured on Google Earth captures that cannot be redistributed (D-081): 41 leaves the Paper 1 route (33 -> 32 steps), the page lists it under "Cross-checks outside the route" with what the paper takes from it and why, the summary names it, and --list prints it; --verify still checks its fields against the committed CSV. --check fails if a cross-check step has left the run order, if a route step reads its outputs, or if the paper takes nothing from it. split_targets() is the direct/outside split, with three selftest cases. Was "1.3.0"  # Hollingham (2026) — 2026-12-24 (D-383 Note 2026-12-24, "every paper gets its route"; Martin, NRG coordinator chat: "Yes to card 5"). PAPERS is one table of the series (D-384: M, U, 1, C, 2), built by _paper(); a companion submitted with a paper joins its route (Paper 1's SI: its fields, figures and tables, under its label). --paper defaults to all, so --check (check_all) and --write (check_all --fix, ship_regenerate) cover every paper. A figure is identified by name, then by its caption's "Source:" marker, then by its pixels (identify_picture); the page says which. A caption may share its picture's paragraph (Paper 1's Figures 8-10 were taking the next figure's caption); a table caption belongs to one table, and a table straight after another with no paragraph between continues it; a table with no CSV and no field is listed as typed, not a fault. The Paper M page gains the "Identified by" column and names --paper M on the --verify line. Was "1.2.0"  # Hollingham (2026) — 2026-12-23 (Martin: "leave the 50e line as a cross-check"): CROSS_CHECKS names what a paper figure draws from a step deliberately left outside the route, and the page says so in its own section ("Cross-checks outside the route"): Figure 5's Penman-Monteith line, read by Script 48 from Script 50e's 50_31_pet_alternatives_monthly.csv, which is not declared, because declaring it would bring in 50e and its upstream Script 41 (the canopy index, from Google Earth imagery a reviewer cannot download). --check fails if a listed file is missing from outputs/. Was "1.1.0"  # Hollingham (2026) — 2026-12-23 (D-383 (3); Martin approved closing the three gaps 1.0.0 left
 #   open, NRG coordinator chat). (1) Each raw input's source and licence on the page, from data/INPUT_SOURCES.csv; a raw
 #   input matching no row is a trace fault, so --check fails. (2) Script 50b's UKCP18 factor file now reaches the page:
 #   50b's SCRIPT_LEDGER Consumes cell names it (50b 1.10.2), so run_analysis records it; likewise the MIDAS Valley hourly weather that Scripts 40 and 48 read, declared as a glob (run_analysis 2.38.0). The Raw inputs table puts a directory of 20 or more files under one registry row on one line (raw_groups). (3) --verify
@@ -445,6 +445,26 @@ def resolve_figure(f: dict, g: "Graph", data: bytes | None) -> tuple[list[str], 
     return [], "unidentified: not in the ODT's Pictures/"
 
 
+def split_targets(fields: list[dict], paper: dict, xsteps: set) -> tuple[dict, dict]:
+    """(direct, outside): per step, the shown fields, figures and tables the paper takes from it. A step in xsteps
+    (CROSS_CHECK_STEPS, 1.4.0) goes in outside and is not a target of the route; a field declared and never shown is
+    not a reason to run a step."""
+    direct = collections.defaultdict(lambda: {"fields": 0, "figures": [], "tables": []})
+    outside = collections.defaultdict(lambda: {"fields": 0, "figures": [], "tables": []})
+    for f in fields:
+        if not paper["uses"].get(f["field"]):
+            continue
+        for w in f.get("writers", []):
+            (outside if w in xsteps else direct)[w]["fields"] += 1
+    for f in paper["figures"]:
+        for w in f["writers"]:
+            (outside if w in xsteps else direct)[w]["figures"].append(f["label"])
+    for t in paper["tables"]:
+        for w in t["writers"]:
+            (outside if w in xsteps else direct)[w]["tables"].append(t["label"])
+    return direct, outside
+
+
 def trace(key: str, doc: pathlib.Path | None = None, graph: Graph | None = None) -> dict:
     """Everything the route and the page are made of. Raises SystemExit when the paper is absent."""
     import field_sync as fs
@@ -515,18 +535,9 @@ def trace(key: str, doc: pathlib.Path | None = None, graph: Graph | None = None)
         z.close()
 
     # the targets: why each directly-needed step is in the route
-    direct = collections.defaultdict(lambda: {"fields": 0, "figures": [], "tables": []})
-    for f in fields:
-        if not paper["uses"].get(f["field"]):          # declared and never shown: not a reason to run a step
-            continue
-        for w in f.get("writers", []):
-            direct[w]["fields"] += 1
-    for f in paper["figures"]:
-        for w in f["writers"]:
-            direct[w]["figures"].append(f["label"])
-    for t in paper["tables"]:
-        for w in t["writers"]:
-            direct[w]["tables"].append(t["label"])
+    # 1.4.0: a step named in CROSS_CHECK_STEPS is deliberately left outside the route: what the paper takes from it
+    # is counted in "outside" and brings nothing into the route
+    direct, outside = split_targets(fields, paper, {c["step"] for c in CROSS_CHECK_STEPS.get(key, [])})
 
     # the closure, through each step's declared (recorded) inputs
     route, stack = set(direct), list(direct)
@@ -555,13 +566,22 @@ def trace(key: str, doc: pathlib.Path | None = None, graph: Graph | None = None)
     for f in unsourced(raw, sources):
         faults.append(f"raw input {f}: matches no row of {SOURCES.relative_to(REPO).as_posix()} (add its source and "
                       f"licence; \"{TO_CONFIRM}\" where the repository does not state one)")
+    for c in CROSS_CHECK_STEPS.get(key, []):
+        st = c["step"]
+        if st not in g.pos:
+            faults.append(f"cross-check step {st}: not in the run order — CROSS_CHECK_STEPS is out of date")
+        elif st in route:
+            faults.append(f"cross-check step {st}: a route step reads its outputs ("
+                          + ", ".join(sorted(feeds.get(st, ()))) + "), so it cannot be left outside the route")
+        elif not any(outside[st].values()):
+            faults.append(f"cross-check step {st}: the paper takes nothing from it — CROSS_CHECK_STEPS is out of date")
     for c in CROSS_CHECKS.get(key, []):
         if not (REPO / c["file"]).exists():
             faults.append(f"cross-check {c['file']} ({c['layer']}): no such file — CROSS_CHECKS is out of date")
         if c["figure_output"] not in {f["output"] for f in paper["figures"]}:
             faults.append(f"cross-check {c['figure_output']}: the paper embeds no such figure — CROSS_CHECKS is out of date")
     return {"key": key, "sources": sources, "doc": doc, "docs": docs, "graph": g, "paper": paper, "fields": fields, "direct": dict(direct),
-            "route": ordered, "feeds": {k: sorted(v, key=lambda s: g.pos.get(s, 999)) for k, v in feeds.items()},
+            "outside": dict(outside), "route": ordered, "feeds": {k: sorted(v, key=lambda s: g.pos.get(s, 999)) for k, v in feeds.items()},
             "raw": {k: sorted(v, key=lambda s: g.pos.get(s, 999)) for k, v in raw.items()}, "faults": faults}
 
 
@@ -577,6 +597,23 @@ CROSS_CHECKS = {
          "why": "50e's upstream includes Script 41's canopy index, built from Google Earth imagery that is not public, "
                 "so a reviewer could not regenerate it. The line is a cross-check on the models' Thornthwaite forcing; "
                 "no number in the paper is computed from it."},
+    ],
+}
+
+
+# 1.4.0: whole steps a paper takes numbers from but deliberately leaves outside its route (Martin, 2026-12-24, on
+# Script 41's Google Earth captures: "Mark it as a cross-check, as Paper M does"). The step's outputs are committed and
+# --verify still checks the paper's fields against them; a `--paper KEY` run does not regenerate them. --check fails
+# if the step has left the run order, if a route step reads its outputs (it would then have to run), or if the paper
+# no longer takes anything from it.
+CROSS_CHECK_STEPS = {
+    "1": [
+        {"step": "41_canopy_cover.py",
+         "why": "Script 41's canopy index is measured on dated Google Earth Pro screen captures (Bluesky, Infoterra Ltd & "
+                "COWI A/S imagery, D-081), which cannot be redistributed: the repository holds their manifest "
+                "(data/geo/aerial_manifest.csv), not the pictures, and the step skips without them. The paper's numbers "
+                "from it are a cross-check on the forest wells, read from the committed 41_report_numbers.csv; a "
+                "reviewer cannot regenerate them."},
     ],
 }
 
@@ -655,8 +692,14 @@ def render_page(tr: dict, src: str | None = None) -> str:
          "makes it.",
          f"- **The route: {len(tr['route'])} of the {n_default_order} steps** of a full run "
          f"({sum(1 for s in tr['route'] if s in tr['direct'])} write something the paper uses; the rest are upstream of "
-         "them, through the inputs each step declares).",
-         ""]
+         "them, through the inputs each step declares)."]
+    if tr.get("outside"):
+        L += ["- **Outside the route, as cross-checks:** "
+              + ", ".join(f"`{s}` (" + "; ".join(([f"{v['fields']} field(s)"] if v["fields"] else [])
+                                                  + v["figures"] + v["tables"]) + ")"
+                          for s, v in tr["outside"].items())
+              + " — see *Cross-checks outside the route*."]
+    L += [""]
 
     L += ["## The run order", "",
           "Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In the route because* gives what "
@@ -700,9 +743,25 @@ def render_page(tr: dict, src: str | None = None) -> str:
     L += [""]
 
     xc = CROSS_CHECKS.get(tr.get("key", "M"), [])
+    xs = CROSS_CHECK_STEPS.get(key, [])
+    if xc or xs:
+        L += ["## Cross-checks outside the route", ""]
+    if xs:
+        L += ["Steps the paper takes numbers from that are deliberately not on the route. Their outputs are committed, "
+              f"and `--verify` checks the paper's fields against them, but a `--paper {key}` run does not regenerate "
+              "them.", "",
+              "| Step | What the paper takes from it | Outputs | Why it is outside the route |", "|---|---|---|---|"]
+        for c in xs:
+            st, o = c["step"], tr.get("outside", {}).get(c["step"], {"fields": 0, "figures": [], "tables": []})
+            took = ([f"{o['fields']} field(s)"] if o["fields"] else []) + o["figures"] + o["tables"]
+            outs = sorted({pathlib.PurePosixPath(f["csv"]).name for f in tr["fields"]
+                           if st in f.get("writers", []) and uses.get(f["field"])}
+                          | {pathlib.PurePosixPath(p).name for f in paper["figures"] if st in f["writers"] for p in f["paths"]})
+            L.append(f"| `{st}` | {_cell('; '.join(took) or 'nothing')} | "
+                     f"{_cell(', '.join(f'`{x}`' for x in outs)) or '—'} | {_cell(c['why'])} |")
+        L += [""]
     if xc:
-        L += ["## Cross-checks outside the route", "",
-              "Layers of a figure drawn from a step that is deliberately not on the route. The figure itself is made "
+        L += ["Layers of a figure drawn from a step that is deliberately not on the route. The figure itself is made "
               f"on the route; these layers will not regenerate from a `--paper {key}` run.", "",
               "| Figure | Layer | Read by | From | Made by | Why it is outside the route |", "|---|---|---|---|---|---|"]
         labels = {o: f["label"] for f in paper["figures"] for o in [f["output"]]}
@@ -1069,6 +1128,23 @@ def selftest() -> int:
         n_cases += 2
     except ImportError:
         miss.append("identify_picture: PIL not importable")
+    # 1.4.0: a cross-check step's fields, figures and tables are counted outside the route and make it no target; a
+    # step that writes for the paper otherwise is untouched; every registry entry names a script that exists
+    flds = [{"field": "a", "writers": ["X.py"]}, {"field": "b", "writers": ["X.py"]}, {"field": "c", "writers": ["Y.py"]},
+            {"field": "d", "writers": ["X.py"]}]
+    pap = {"uses": {"a": 2, "b": 1, "c": 1}, "figures": [{"label": "Figure 1", "writers": ["X.py"]}],
+           "tables": [{"label": "Table 1", "writers": ["Y.py"]}]}
+    d_, o_ = split_targets(flds, pap, {"X.py"})
+    if sorted(d_) != ["Y.py"] or dict(o_["X.py"]) != {"fields": 2, "figures": ["Figure 1"], "tables": []}:
+        miss.append(f"split_targets: direct {sorted(d_)}, outside {dict(o_)}")
+    d_, o_ = split_targets(flds, pap, set())
+    if sorted(d_) != ["X.py", "Y.py"] or o_:
+        miss.append("split_targets: with no cross-check step, every writer is a target")
+    for k, cs in CROSS_CHECK_STEPS.items():
+        for c in cs:
+            if k not in PAPERS or not (REPO / "src" / c["step"]).exists() or not c.get("why"):
+                miss.append(f"CROSS_CHECK_STEPS[{k}]: {c.get('step')} (paper, script or reason missing)")
+    n_cases += 3
     for m in miss:
         print(f"  MISS {m}")
     print(f"paper_route selftest: {'OK' if not miss else 'FAIL'} — {n_cases - len(miss)} of {n_cases} case(s)")
@@ -1095,6 +1171,9 @@ def run_one(key: str, a, graph: "Graph") -> int:
             why = (f"{d['fields']} field(s) {' '.join(d['figures'] + d['tables'])}".strip() if d else
                    "upstream of " + ", ".join(_short(x) for x in tr["feeds"].get(s, [])))
             print(f"  {s:40s} {why}")
+        for s, v in tr.get("outside", {}).items():
+            print(f"  {s:40s} outside the route, a cross-check: "
+                  + "; ".join(([f"{v['fields']} field(s)"] if v["fields"] else []) + v["figures"] + v["tables"]))
         for x in tr["faults"]:
             print(f"  FAULT {x}")
         print(f"paper_route: {len(tr['route'])} step(s) for {name} ({docs}), "

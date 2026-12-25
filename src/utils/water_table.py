@@ -21,11 +21,15 @@ Pieces
   recorded_system                       01b's mean-state system from its committed decisions (Script 19)
   depth_surface                         a depth map: the kriged level minus the DEM (D-206)
 
-__version__ : 1.2.0
+__version__ : 1.3.0
 """
 from __future__ import annotations
 
-__version__ = "1.2.0"  # Hollingham (2026) - 2026-09-28. depth_surface(): a depth map as the
+__version__ = "1.3.0"  # Hollingham (2026) - 2026-12-25. tidal_levels() stops with a message naming the
+#   source and the file's layout when data/geo/tidal_levels_caernarfon_bar.csv is missing. The file is UKHO Crown
+#   copyright (Admiralty Tide Tables NP201B) and moves to the private repository (Martin, 2026-12-25: "Move it to the
+#   private repository and have script 01b stop"), so a public clone does not carry it. No values change.
+# 1.2.0  # Hollingham (2026) - 2026-09-28. depth_surface(): a depth map as the
 #   kriged level (01b's recorded system, anchor heads over the map's months) minus the DEM
 #   averaged onto the grid (D-206, spec NRG_spec_depth_maps_level_minus_dem). Additive.
 # 1.1.0  # Hollingham (2026) - 2026-09-27. kriging_weights() takes an optional external
@@ -72,7 +76,19 @@ def geojson_geom(path):
         return shape(json.load(f)["features"][0]["geometry"])
 
 
+TIDAL_LEVELS_MISSING = """{path} is missing.
+The tidal levels at Caernarfon Bar are UK Hydrographic Office Crown copyright (Admiralty Tide Tables, vol. 1B,
+NP201B, secondary port Caernarfon Bar) and are not redistributed with this repository. To run the pipeline, create
+the file from the tables, with the header
+    level,cd_m,od_m,source
+and one row each for HAT, MHWS, MHWN, MLWN and MLWS: the level above chart datum (cd_m), the same level above
+Ordnance Datum Newlyn (od_m: cd_m less the chart-datum offset the tables give for the port), and the edition used
+(source). See data/geo/GEO_PROVENANCE.md."""
+
+
 def tidal_levels() -> dict:
+    if not Path(DATA_TIDAL_LEVELS).exists():
+        raise SystemExit(TIDAL_LEVELS_MISSING.format(path=DATA_TIDAL_LEVELS))
     t = pd.read_csv(DATA_TIDAL_LEVELS).set_index("level")["od_m"]
     return {"MTL": float(t[["MHWS", "MHWN", "MLWN", "MLWS"]].mean()),
             "MHW": float(t[["MHWS", "MHWN"]].mean())}

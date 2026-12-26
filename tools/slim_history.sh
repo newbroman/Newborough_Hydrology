@@ -35,6 +35,10 @@
 #
 # Pushing is Martin's call (CLAUDE.md section 7): --apply asks before the first push.
 #
+# Version 1.3.0 - Hollingham (2026) - 2026-12-26 (NRG coordinator). --resync restores every privately tracked path
+#   missing on disk after adopting the private history (wgit ls-files --deleted, then checkout): 1.2.0 restored only
+#   working/, so a file that had moved from public to private tracking (data/geo/tidal_levels_caernarfon_bar.csv)
+#   was deleted by the public reset --hard and left missing.
 # Version 1.2.0 - Hollingham (2026) - 2026-11-04 (D-300). require_quiet refuses unless the claim store reads
 #   PRESENT: `claims --json`'s `held` is {} when the private repository is absent, so an unreadable lock used to
 #   PASS the "no chat holds a claim" check exactly when it could not see the claims.
@@ -314,6 +318,17 @@ adopt_history(){
     "$@" reset -q --hard origin/main
   else
     "$@" reset -q origin/main && "$@" checkout -- working   # the caches stay on disk, untracked
+    # 1.3.0: a privately tracked path OUTSIDE working/ (a file that moved from public to private tracking, e.g.
+    # data/geo/tidal_levels_caernarfon_bar.csv) was deleted by the public reset --hard above and never restored by
+    # `checkout -- working`. Restore every privately tracked path that is missing on disk.
+    local missing
+    missing="$("$@" ls-files --deleted 2>/dev/null | grep -v '__pycache__/' || true)"
+    if [[ -n "$missing" ]]; then
+      while IFS= read -r f; do
+        [[ -n "$f" ]] && "$@" checkout -- "$f"
+      done <<<"$missing"
+      ok "${label}: restored $(wc -l <<<"$missing") privately tracked file(s) missing on disk (first: $(head -1 <<<"$missing"))"
+    fi
   fi
 
   # 4. other local branches: follow GitHub's copy, or go if GitHub already has every commit

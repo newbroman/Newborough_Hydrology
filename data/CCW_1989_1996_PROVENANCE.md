@@ -28,3 +28,20 @@ have permission to publish the CCW 1989 to 96 readings. It's under the general g
 
 The code map, the month bucketing, the censoring flag and the datum offsets are this project's own work, under
 CC BY 4.0 with the rest of `data/` (`LICENSE-docs`).
+
+## Corrections to the transcription
+
+Added 2026-12-26 (Martin Hollingham, Paper M v1_137 review, Q3: correct the raw CCW CSV rows). Two readings of the
+visit of 6 June 1995 (the month 1995-05) were transcribed 1 m too shallow. Each sat about 0.9 m above the readings
+either side of it while every other well on the transect fell. Both are corrected in `ccw_1989_1996_depths.csv`
+itself:
+
+| line | code (well) | reading date | as transcribed (m) | corrected (m) | neighbours (m) |
+|---|---|---|---|---|---|
+| 729 | 2C (WMC3) | 1995-06-06 | −0.58 | −1.58 | −1.47 (1995-05-02), −1.70 (1995-07-04) |
+| 811 | 2D (NW8) | 1995-06-06 | −0.74 | −1.74 | −1.66 (1995-05-02), −1.86 (1995-07-04) |
+
+From 2026-12-20 to 2026-12-26 the same two corrections were applied on load (`config.CCW_CORRECTED_READINGS`, read by
+`utils/hindcast_utils.load_ccw` 1.4.0; Martin 2026-12-20: "its an obvious error we should correct the raw figure is
+1m out", and "I reckon there is the same fault in nw8"). That dictionary is retired (config 1.161.0, hindcast_utils
+1.5.0) so the correction is applied once, here. Every reader receives the values it received before.

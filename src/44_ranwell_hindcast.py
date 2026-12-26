@@ -112,7 +112,7 @@ Outputs (outputs/44_ranwell_hindcast/):
 
 from __future__ import annotations
 
-__version__ = "1.21.0"  # 2026-12-20 (Martin, Gemini on Paper M v1_108): 44_07c breaks its lines at months with no reading (the 1952 gap at Sites 1 and 4); report keys ranwell_n_readings_site<N>, ranwell_n_months_site<N>, ranwell_last_month_site<N> per headline site. Additive. Was "1.20.0"  # 2026-12-15 (N12b; Martin: "Follow the map for all three blocks"): the replant_1998 group is labelled "2002 replant outline" from document_register.REPLANT_2002_YEAR (NRW FRP Map 2, 2024); group id unchanged. Was "1.19.0"  # 2026-12-07 (coordinator; Martin: "1. Restyle 44_07; add a paper-style copy of 47_06"): plot_hindcast_paper() writes 44_07c_hindcast_paper.png for Paper M in Script 50b's 50_56 style (observed black, fitted-floor model green, no suptitle, 7.2 in wide). Additive: 44_07 and 44_07b, which the MS and report10 embed, unchanged. Was "1.18.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the 44_09 and 44_10 legends name the groups by config.CLUSTER_SHORT (C3o, C3f; D-348). No number moves; report keys unchanged. Was "1.17.0"  # 2026-11-27 (D-349 (1), (8)): every fit states its window - the fixed-floor fits and the "pre2018" / "whole" refits take start=config.RECORD_FIT_START (D-347 (6); no number moves); the open-dune count within the coastal reach is by land cover (01_locations.in_forest, not the group id) with the edge wells out (cluster_series.is_edge: WMC3 left it); the per-cluster slack-floor medians are over cluster-level wells. Was "1.16.0"  # 2026-11-27 (D-348): the inland slack-floor baseline and the per-forest-group summaries (residuals, pre-planting changes) from cluster-level wells; forest groups from FOREST_CIDS; notes name C3o and C3f, C5 keys kept. Was "1.15.0"  # Hollingham (2026) - 2026-11-23 (J-31). Emit-only: 44_report_numbers.csv gains
+__version__ = "1.22.0"  # 2026-12-26 (Martin, Paper M v1_137 review Q4: "add both fixed floors to the hindcast figure"): 44_07c_hindcast_paper.png (Paper M Figure 11) also draws the fixed-floor model at DRAINAGE_DATUM (grey, dashed) and at mean high water (grey, dash-dot), each with its own offset removed and capped at the surface, from the series and offsets already in 44_03/44_04; panel titles add their NSEs. Plot only: no CSV or key moves; 44_07 and 44_07b unchanged. Was "1.21.0"  # 2026-12-20 (Martin, Gemini on Paper M v1_108): 44_07c breaks its lines at months with no reading (the 1952 gap at Sites 1 and 4); report keys ranwell_n_readings_site<N>, ranwell_n_months_site<N>, ranwell_last_month_site<N> per headline site. Additive. Was "1.20.0"  # 2026-12-15 (N12b; Martin: "Follow the map for all three blocks"): the replant_1998 group is labelled "2002 replant outline" from document_register.REPLANT_2002_YEAR (NRW FRP Map 2, 2024); group id unchanged. Was "1.19.0"  # 2026-12-07 (coordinator; Martin: "1. Restyle 44_07; add a paper-style copy of 47_06"): plot_hindcast_paper() writes 44_07c_hindcast_paper.png for Paper M in Script 50b's 50_56 style (observed black, fitted-floor model green, no suptitle, 7.2 in wide). Additive: 44_07 and 44_07b, which the MS and report10 embed, unchanged. Was "1.18.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the 44_09 and 44_10 legends name the groups by config.CLUSTER_SHORT (C3o, C3f; D-348). No number moves; report keys unchanged. Was "1.17.0"  # 2026-11-27 (D-349 (1), (8)): every fit states its window - the fixed-floor fits and the "pre2018" / "whole" refits take start=config.RECORD_FIT_START (D-347 (6); no number moves); the open-dune count within the coastal reach is by land cover (01_locations.in_forest, not the group id) with the edge wells out (cluster_series.is_edge: WMC3 left it); the per-cluster slack-floor medians are over cluster-level wells. Was "1.16.0"  # 2026-11-27 (D-348): the inland slack-floor baseline and the per-forest-group summaries (residuals, pre-planting changes) from cluster-level wells; forest groups from FOREST_CIDS; notes name C3o and C3f, C5 keys kept. Was "1.15.0"  # Hollingham (2026) - 2026-11-23 (J-31). Emit-only: 44_report_numbers.csv gains
 #   ranwell_span_first_month and ranwell_span_last_month, ISO dates (config.RANWELL_HINDCAST_SPAN), so the
 #   documents' "1951–53" are date fields (field_sync 1.3.0). No other output moves.
 # 1.14.0  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Script 03 1.31.0 puts Model B in
@@ -518,6 +518,9 @@ def plot_hindcast(series: pd.DataFrame, metrics: pd.DataFrame, fig_path, report:
     plt.close(fig)
 
 
+_FIXED_GREY = "#b5b5b5"     # 1.22.0: the fixed floors' grey, Script 50b's _A_GREY (Paper M Figures 8 and 10)
+
+
 def plot_hindcast_paper(series: pd.DataFrame, metrics: pd.DataFrame, fig_path) -> None:
     """2026-12-07 (Martin: "1. Restyle 44_07; add a paper-style copy of 47_06"): Scenario 3 for Paper M.
 
@@ -528,7 +531,7 @@ def plot_hindcast_paper(series: pd.DataFrame, metrics: pd.DataFrame, fig_path) -
     44_07b are unchanged: the Methods Supplement and report10 embed them.
     """
     sites = sorted(series["site_no"].unique())
-    fig, axes = plt.subplots(len(sites), 1, figsize=(7.2, 1.9 * len(sites) + 0.5), sharex=True)
+    fig, axes = plt.subplots(len(sites), 1, figsize=(7.2, 1.9 * len(sites) + 0.75), sharex=True)   # 1.22.0: +0.25 in, four legend rows
     axes = np.atleast_1d(axes)
     for ax, s in zip(axes, sites):
         sub = series[(series["site_no"] == s) & series["headline"]]
@@ -542,6 +545,21 @@ def plot_hindcast_paper(series: pd.DataFrame, metrics: pd.DataFrame, fig_path) -
                 label="Ranwell 1951\u201353, monthly mean of readings", zorder=3)
         has_b = ("model_b_level_m_od" in sub and sub["model_b_level_m_od"].notna().any()
                  and np.isfinite(m.get("offset_m_modelB", np.nan)))
+        # 1.22.0 (Martin 2026-12-26, Paper M v1_137 Q4: "add both fixed floors to the hindcast figure"): the fixed-floor
+        # model at DRAINAGE_DATUM (dashed) and at mean high water (dash-dot), grey as in Paper M Figures 8 and 10, each
+        # with its own offset removed and capped at the surface, as the green line is. Plot only: 44_03/44_04 unchanged.
+        fixed_nse = []
+        for col, off_c, nse_c, ls, lab in (
+                ("model_level_m_od", "offset_m", "nse_after_offset", "--",
+                 f"fixed-floor model, floor at {DATUM:g} m, own offset removed, capped at the surface"),
+                ("model_mhw_level_m_od", "offset_m_mhw", "nse_after_offset_mhw", "-.",
+                 "fixed-floor model, floor at mean high water, own offset removed, capped at the surface")):
+            if col in sub and sub[col].notna().any() and np.isfinite(m.get(off_c, np.nan)):
+                ax.plot(t, np.minimum(sub[col] + m[off_c], m["ground_m_od"]), ls, lw=0.9, color=_FIXED_GREY,
+                        label=lab, zorder=1)
+                fixed_nse.append(m.get(nse_c, np.nan))
+            else:
+                fixed_nse.append(np.nan)
         if has_b:
             capped_b = np.minimum(sub["model_b_level_m_od"] + m["offset_m_modelB"], m["ground_m_od"])
             ax.plot(t, capped_b, "-", lw=1.3, color="#1f7a4d",
@@ -549,6 +567,9 @@ def plot_hindcast_paper(series: pd.DataFrame, metrics: pd.DataFrame, fig_path) -
             ttl = (f"Site {s} ({SLACK_NAMES.get(m['sketch_slack'], m['sketch_slack'])}), {m['well']}: "
                    f"NSE {m['nse_after_offset_modelB']:.2f} after an offset of "
                    + f"{m['offset_m_modelB']:+.2f} m".replace("-", "\u2212"))
+            if np.isfinite(fixed_nse).any():      # 1.22.0: the fixed floors' NSE after their own offsets
+                ttl += ("; fixed floor " + ", ".join(f"{v:.2f}" for v in fixed_nse if np.isfinite(v))
+                        + f" ({DATUM:g} m, mean high water)").replace("-", "\u2212")
         else:
             ttl = f"Site {s} ({SLACK_NAMES.get(m['sketch_slack'], m['sketch_slack'])}), {m['well']}: no model"
         ax.set_title(ttl, fontsize=7.5, loc="left")
@@ -561,7 +582,7 @@ def plot_hindcast_paper(series: pd.DataFrame, metrics: pd.DataFrame, fig_path) -
         if len(ll) > len(_l):
             _h, _l = hh, ll
     fig.legend(_h, _l, loc="lower center", ncol=1, fontsize=7.5, frameon=False)
-    fig.tight_layout(rect=(0, 0.6 / fig.get_size_inches()[1], 1, 1))
+    fig.tight_layout(rect=(0, 0.8 / fig.get_size_inches()[1], 1, 1))
     render_figure(fig, fig_path)
     plt.close(fig)
 

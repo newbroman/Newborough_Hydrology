@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_24.odt — do not edit. source-sha256=19c6efec66f4a6b6 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_24.odt — do not edit. source-sha256=f3fe01f973b34e2b pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table: a plain-language guide to the methods paper
@@ -155,7 +155,7 @@ Its resting level is fitted, not physical. The model's constant and its drainage
 
 ## []{#anchor-2}5.3 Using the chosen model
 
-For the coming years, a well's own numbers or a neighbour's will do, from its whole record or from two years of it. For another climate's seasons, a well's own numbers will do. For a lasting drier spell, on open ground, a well's own numbers put the 1989--96 water table 0.14 metres too high from its whole record, and between 0.08 metres too low and 0.21 metres too high from shorter records; all 15 are within the model's ordinary error over a stretch that long. A shorter record adds little.
+For the coming years, a well's own numbers or a neighbour's will do, from its whole record or from two years of it. For another climate's seasons, a well's own numbers will do. For a lasting drier spell, on open ground, a well's own numbers put the 1989--96 water table 0.14 metres too high from its whole record, and between 0.12 metres too low and 0.21 metres too high from shorter records; all 16 are within the model's ordinary error over a stretch that long. A shorter record adds little.
 
 ![](Pictures/NRG_plain_v1_20_50_55_decision_tree_wells.png){width="468.00pt" height="424.13pt"}
 

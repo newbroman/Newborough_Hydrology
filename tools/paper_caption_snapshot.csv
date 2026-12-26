@@ -54,6 +54,25 @@ paperM,table,1,The records used in this paper. Periods are calendar years.
 paperM,table,2,"The three models’ coefficients at Newborough, by well set (S"
 paperM,table,3,"Free-running skill of the three models, each fitted per well"
 paperM,table,4,The three models on every test in this paper. Medians over t
+paperM_JoH,figure,1,"The reference wells by well group: the open dune, the coasta"
+paperM_JoH,figure,2,"Each reference well’s record, January 2010 to February 2026,"
+paperM_JoH,figure,3,The fixed-floor model refitted at each of the 66 reference w
+paperM_JoH,figure,4,"The four models at D8, open dune. Top: monthly rainfall at R"
+paperM_JoH,figure,5,"The four models at D8, open dune, run from December 1930 on "
+paperM_JoH,figure,6,"The runs Table 3 scores, by well set: the mean observed leve"
+paperM_JoH,figure,7,"The split-sample test at January 2018. For the open dune, th"
+paperM_JoH,figure,8,How much record each model needs. (a) The median NSE of the 
+paperM_JoH,figure,9,The open-dune rule run freely from 1930 on the RAF Valley we
+paperM_JoH,figure,10,The per-well hindcast of 1989–96. Each well free-runs from 1
+paperM_JoH,figure,11,Ranwell’s 1951–53 monthly mean levels at the three headline 
+paperM_JoH,figure,12,Filling gaps from neighbouring wells (Section 4.5). (a) How 
+paperM_JoH,figure,13,What a filled record looks like: one well from each test str
+paperM_JoH,figure,14,The projected summer fall of the water table under UKCP18 RC
+paperM_JoH,figure,15,What the model lets you predict (Section 5.3). Each path fro
+paperM_JoH,table,1,The records used in this paper. Periods are calendar years. 
+paperM_JoH,table,2,"The three models’ coefficients at Newborough, by well set (S"
+paperM_JoH,table,3,"Free-running skill of the three models, each fitted per well"
+paperM_JoH,table,4,The three models on every test in this paper. Medians over t
 paperU,figure,1,"Site topography, geology and monitoring network at Newboroug"
 paperU,figure,2,Hierarchical clustering of hydrograph dynamics: Ward's dendr
 paperU,figure,3,"Cluster membership by consensus margin, reference network (6"

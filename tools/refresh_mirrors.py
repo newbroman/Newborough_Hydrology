@@ -25,7 +25,10 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.14.0"  # 2026-12-20: --check takes the CONTENT STAMP as the authority. A stamped mirror whose
+__version__ = "1.15.0"  # 2026-12-26 (D-386, changelog 2026-12-26i): PaperM_JoH_v*.odt, the Journal of Hydrology version
+#   DERIVED from Paper M by tools/derive_doc.py, joins the mirrors (docs/papers/paper_M/text/PaperM_JoH.md), and with them
+#   doc_version_sync, docglob_lint, field_sync, form_label_lint, year_field_lint and review_page. "PaperM_v*" does not
+#   match it (the glob is anchored at _v). Was "1.14.0"  # 2026-12-20: --check takes the CONTENT STAMP as the authority. A stamped mirror whose
 #   source-sha256 matches its live source is current whatever the mtimes say; an older mirror mtime is printed as
 #   advisory. Measured 2026-12-20: every fresh drive_pull (or git checkout) left the ODTs newer than their mirrors,
 #   so report9 read STALE while `--verify --only report9` gave MATCH byte for byte. mtime still decides for a legacy
@@ -122,6 +125,9 @@ SOURCES = [
     ("docs/papers/paper_M/PaperM_v*.odt", "docs/papers/paper_M/text", True),
     # Paper M's plain-language companion (D-258): born with number fields, the same fields as the paper.
     ("docs/papers/paper_M/PaperM_plain_v*.odt", "docs/papers/paper_M/text", True),
+    # Paper M's Journal of Hydrology version (D-386): BUILT from Paper M by tools/derive_doc.py and its recipe
+    # tools/derived/PaperM_JoH.json; its prose is never edited directly (odt_edit 1.15.0 refuses). 1.15.0.
+    ("docs/papers/paper_M/PaperM_JoH_v*.odt", "docs/papers/paper_M/text", True),
     ("docs/papers/paper_C/PaperC_v*.odt", "docs/papers/paper_C/text", True),   # 1.9.0
     # Paper U, the mapping paper (D-380, Hollingham 2026g): split from Paper 1 with its fields (1.13.0).
     ("docs/papers/paper_U/PaperU_v*.odt", "docs/papers/paper_U/text", True),

@@ -39,7 +39,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.1.0"  # 2026-12-19 (D-380, changelog 2026-12-19i): the Paper U family (Hollingham 2026g, the mapping paper) is registered. Was "1.0.2"  # Hollingham (2026) - 2026-12-08 (T-82): comments name build_provenance_ledger for the citation reading VALUE_REGISTER did; no code change. Was "1.0.1"  # Hollingham (2026) - 2026-11-23 (J-32 remainder). DOC_FAMILIES gains PaperC_SI.
+__version__ = "1.2.0"  # 2026-12-26 (D-386, changelog 2026-12-26i): DOC_FAMILIES labels PaperM_JoH "Methods paper, Journal of Hydrology version" (derived from Paper M by tools/derive_doc.py). Patterns are fullmatched, so r"PaperM" does not take it. Was "1.1.0"  # 2026-12-19 (D-380, changelog 2026-12-19i): the Paper U family (Hollingham 2026g, the mapping paper) is registered. Was "1.0.2"  # Hollingham (2026) - 2026-12-08 (T-82): comments name build_provenance_ledger for the citation reading VALUE_REGISTER did; no code change. Was "1.0.1"  # Hollingham (2026) - 2026-11-23 (J-32 remainder). DOC_FAMILIES gains PaperC_SI.
 # 1.0.0  # Hollingham (2026) - 2026-11-11. T-197 / J-13: first issue.
 
 import argparse
@@ -75,6 +75,7 @@ DOC_FAMILIES = [
     (r"Paper2_plain", "Paper 2, plain-language companion"),
     (r"PaperM", "Methods paper (Paper M)"),
     (r"PaperM_plain", "Methods paper, plain-language companion"),
+    (r"PaperM_JoH", "Methods paper, Journal of Hydrology version"),   # D-386: derived by tools/derive_doc.py
     (r"PaperU", "Mapping paper (Paper U)"),
     (r"PaperC", "Coastal-retreat paper (Paper C)"),
     (r"PaperC_SI", "Coastal-retreat paper, supporting information"),

@@ -18,7 +18,11 @@
 # mirrors regenerated before it would be stale the moment it ran.
 #
 # ============================================================================
-# VERSION 1.55.0 - 2026-12-24   D-383 Note 2026-12-24 ("every paper gets its route"; Martin: "Yes to card 5"): the paper
+# VERSION 1.56.0 - 2026-12-26   D-386 (Martin 2026-12-26: "Build the tool now"; changelog 2026-12-26i): a "derived
+#                               documents" section gates `derive_doc.py --selftest` and `--check` - every recipe in
+#                               tools/derived/ resolves in its source (a replaced paragraph that changed FAILS, naming
+#                               the card) and the derived ODT is its build (a hand edit FAILS); staleness is a note.
+# 1.55.0 - 2026-12-24   D-383 Note 2026-12-24 ("every paper gets its route"; Martin: "Yes to card 5"): the paper
 #                               route section judges every paper of the series (D-384: M, U, 1, C, 2), each page
 #                               docs/papers/paper_<X>/PIPELINE.md against a fresh build (paper_route 1.3.0 defaults to
 #                               all papers; the command lines are unchanged, so --fix and ship_regenerate cover them).
@@ -964,6 +968,17 @@ section "── paper routes (does each paper's reviewers' page match a fresh bu
 # whose ODT is absent SKIPs on its own.
 selftest_gate tools/paper_route.py --selftest
 python3 tools/paper_route.py --check || rc=1
+
+echo
+section "── derived documents (is each derived version still its source plus its recipe?) ──"
+# 1.56.0 (D-386, 2026-12-26): PaperM_JoH, the Journal of Hydrology version, is BUILT from Paper M by
+# tools/derive_doc.py and tools/derived/PaperM_JoH.json. FAILS when Paper M changed a paragraph the recipe replaces
+# (the card names itself: re-approve, then --pin), when a recipe field is not declared in the source, or when the
+# derived ODT was edited after its build (put the edit in the recipe). A build older than the current Paper M is a
+# note: Paper M bumps several times a day. `--check --strict` (the submission step, task register) fails on it too.
+# SKIPs where neither ODT is present (the public clone). Not rebuilt by a ship (ship_regen_lint EXEMPT).
+selftest_gate tools/derive_doc.py --selftest
+python3 tools/derive_doc.py --check || rc=1
 
 echo
 section "── film text (do the film's three language tables say the same things?) ──"

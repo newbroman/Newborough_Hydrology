@@ -52,7 +52,12 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.14.0"  # Hollingham (2026) — 2026-12-16 (Martin: "fix the report8 equation previews").
+__version__ = "1.15.0"  # Hollingham (2026) — 2026-12-26 (D-386, changelog 2026-12-26i). _tier_gate refuses a write
+#   to a DERIVED family (one with a recipe in tools/derived/, e.g. PaperM_JoH) unless the caller is tools/derive_doc.py
+#   or a mechanical tool of doc_tier.EXEMPT_TOOLS (field_sync, doc_version_sync, ...). A derived ODT is rebuilt from
+#   its source on every version; a sentence written into it by hand (a review-page edit applied directly, say) would
+#   be overwritten by the next build, so the remedy is the recipe, and the refusal says so.
+# 1.14.0 — 2026-12-16 (Martin: "fix the report8 equation previews").
 #   replace_formula_previews(): an edited formula's ObjectReplacements metafile is what the PDF shows, and it
 #   is only redrawn where LibreOffice Math is installed; bring regenerated previews (and their frames' new
 #   sizes) back member by member, everything else byte for byte.
@@ -217,6 +222,11 @@ EM_SPACE = chr(0x2003)
 REASON: str | None = os.environ.get("ODT_EDIT_REASON") or None
 
 
+# 1.15.0 (D-386): who may write a derived family - its builder, and the mechanical tools that move numbers,
+# versions and references (they change nothing the next build would not change the same way).
+DERIVED_WRITERS = frozenset({"derive_doc"}) | doc_tier.EXEMPT_TOOLS
+
+
 def _claim_gate(dst) -> bool:
     """1.10.0: refuse a write into a family another chat has claimed (tools/doc_lock.py)."""
     if os.environ.get("NRG_SHIP"):
@@ -238,6 +248,12 @@ def _tier_gate(dst, n_subs: int = 0, tag_change: bool = False) -> bool:
     if fam is None:                       # not an ODT/ODM: nothing to gate
         return True
     if not _claim_gate(dst):
+        return False
+    if (pathlib.Path(__file__).resolve().parent / "derived" / f"{fam}.json").exists() \
+            and REASON not in DERIVED_WRITERS:
+        print(f"  REFUSED {pathlib.Path(dst).name}: {fam!r} is DERIVED (D-386): it is rebuilt from its source by "
+              f"tools/derive_doc.py, so a direct write would be lost at the next build. Put the change in "
+              f"tools/derived/{fam}.json (or in the source document) and run derive_doc.py --build {fam}.")
         return False
     st = doc_tier.state(fam)
     if st is None:

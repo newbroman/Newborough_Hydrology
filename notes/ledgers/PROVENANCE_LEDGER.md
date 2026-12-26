@@ -624,13 +624,14 @@
 
 *Was `VALUE_REGISTER.md` (T-82, 2026-12-08). Derived live from `tools/citation_index.csv` and `tools/symbol_register.csv`. The exhibits above are keyed by output file; so are the VALUES and SYMBOLS here, so one output file's change names every table, figure, cited value and glyph downstream of it.*
 
-**201 output file(s)** supply **4509 cited quantity(ies)**; **52 symbol sense(s)** registered, 29 bound to an output column, 23 not.
+**203 output file(s)** supply **4592 cited quantity(ies)**; **52 symbol sense(s)** registered, 29 bound to an output column, 23 not.
 
 ### Cited quantities by output file
 
 | Output file | Quantity (citation key) | Cited in |
 |---|---|---|
-| `00_01_annual_climate_summary.csv` | 1931 · P_PET_ratio | report10.md, report9.md |
+| `00_01_annual_climate_summary.csv` | 1930 · Months_complete | PaperM_JoH.md |
+|  | 1931 · P_PET_ratio | report10.md, report9.md |
 |  | 1937 · P_PET_ratio | Newborough_Methods_Supplement.md |
 |  | 1938 · P_PET_ratio | report10.md, report9.md |
 |  | 1939 · P_PET_ratio | Paper1.md |
@@ -701,7 +702,8 @@
 | `00_report_numbers.csv` | centring_constant | report8.md |
 |  | cumbal_wl_r2 | report9.md |
 |  | mean_annual_rain_well_record | report8.md |
-|  | n_years_annual_rain_incomplete | report9.md |
+|  | n_years_annual_rain_incomplete | PaperM_JoH.md, report9.md |
+|  | rain_months_missing_in_source | PaperM_JoH.md |
 |  | reference_record_months_max | report8.md |
 |  | reference_record_months_median | report8.md |
 |  | reference_record_months_min | report8.md |
@@ -751,6 +753,7 @@
 |  | head_dem_slope_raw | report9.md |
 |  | head_dem_slope_smoothed | report11.md, report8.md, report9.md |
 |  | sens_ridge_line_0_m_below_ground_angle_deg | report10.md |
+|  | unexplained_floor_minus_well_wet_south_west_m | PaperM_JoH.md |
 |  | well_spacing_median_m | report9.md |
 |  | wells_wt_ground_n | report9.md |
 |  | wells_wt_ground_r | report9.md |
@@ -790,7 +793,7 @@
 |  | cluster_mean_level_m · C5 (Coastal Forest) · 2006-12 to 2025-12 | report9.md |
 |  | cluster_mean_level_offset_m · C5 minus C4 · 2006-12 to 2025-12 | report10.md |
 |  | cluster_month_clusters_surviving_mean | report9.md |
-|  | cluster_month_merge_rate | NRG_Web_Tools_Technical_Note.md |
+|  | cluster_month_merge_rate | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md |
 |  | cluster_n_wells · C5 (Coastal Forest) | report9.md |
 |  | cluster_others_ground_elev_max_m · C4 (Main Forest) | Newborough_Methods_Supplement.md |
 |  | cluster_others_ground_elev_min_m · C1 (Lake Edge) | report9.md |
@@ -928,6 +931,7 @@
 |  | t41d · beta_3_at_uniform | Supplementary_Material.md |
 |  | wmc1 · beta_3_at_uniform | Supplementary_Material.md |
 |  | wmc2 · beta_3_at_uniform | Supplementary_Material.md |
+|  | wmc3 · beta_1_at_max | PaperM_JoH.md |
 |  | wmc3 · beta_3_at_uniform | Supplementary_Material.md |
 |  | wmc4 · beta_3_at_uniform | Supplementary_Material.md |
 | `03_11_datum_confound_diagnostics.csv` | corr_datum_meandepth · r | report9.md |
@@ -952,7 +956,7 @@
 |  | C2 (Dune) / full_record · LCSC_percent | Newborough_Methods_Supplement.md, Paper1.md, report9.md |
 |  | C2 (Dune) / full_record · R2 | Newborough_Methods_Supplement.md, Paper1.md, report10.md, report9.md |
 |  | C2 (Dune) / full_record · beta_1_recharge | Newborough_Methods_Supplement.md, Paper1.md, PaperM.md, Supplementary_Material.md, academic_Summary.md, report12.md, report9.md |
-|  | C2 (Dune) / full_record · beta_2_atmospheric_draw | Newborough_Methods_Supplement.md, Paper1.md, PaperM.md, Supplementary_Material.md, academic_Summary.md, report10.md, report12.md, report9.md |
+|  | C2 (Dune) / full_record · beta_2_atmospheric_draw | Newborough_Methods_Supplement.md, Paper1.md, PaperM.md, PaperM_JoH.md, Supplementary_Material.md, academic_Summary.md, report10.md, report12.md, report9.md |
 |  | C2 (Dune) / full_record · beta_3_drainage | Newborough_Methods_Supplement.md, Paper1.md, PaperM.md, Supplementary_Material.md, academic_Summary.md, report12.md, report9.md |
 |  | C3 (Western Dune) / comparison_window · LCSC_percent | report9.md |
 |  | C3 (Western Dune) / comparison_window · R2 | report9.md |
@@ -1034,6 +1038,7 @@
 |  | well / C3 (Western Dune) / wmc3 · alpha_B | Newborough_Methods_Supplement.md, Paper1.md, report9.md |
 |  | well / C3 (Western Dune) / wmc4 · alpha_B | Hollingham_2026_Paper2_amended.md, Paper1.md, Supplementary_Material.md, report9.md |
 |  | well / C3 (Western Dune) / wmc4 · t_half_A_months | report8.md |
+|  | well / C3o (Western Dune, open) / nw13 · ratio_t_half_A_over_B | PaperM_JoH.md |
 |  | well / C4 (Main Forest) / ceh14 · alpha_B | Paper1.md, report9.md |
 |  | well / C5 (Coastal Forest) / ceh17 · alpha_B | Newborough_Methods_Supplement.md |
 |  | well / C5 (Coastal Forest) / ceh19 · alpha_B | report9.md |
@@ -1464,6 +1469,7 @@
 |  | nw9 · Model_R2 | Newborough_Methods_Supplement.md |
 |  | nw9 · beta_1_recharge | Newborough_Methods_Supplement.md |
 |  | nw9 · beta_3_drainage | Newborough_Methods_Supplement.md, Paper1.md, Supplementary_Material.md, report9.md |
+|  | wmc3 · beta_1_recharge | PaperM_JoH.md |
 |  | wmc3 · beta_2_atmospheric_draw | report9.md |
 |  | wmc3 · beta_3_drainage | Supplementary_Material.md |
 |  | wmc4 · Model_R2 | report9.md |
@@ -1539,7 +1545,7 @@
 |  | CEH13 · dNSE_ModelB | Supplementary_Material.md |
 |  | CEH14 · ModelB_NSE | report9.md |
 |  | CEH14 · SSM_NSE | Newborough_Methods_Supplement.md, PaperM.md, report10.md, report9.md |
-|  | CEH14 · SSM_NSE_model_a | PaperM.md |
+|  | CEH14 · SSM_NSE_model_a | PaperM.md, PaperM_JoH.md |
 |  | CEH14 · TLM_NSE | report9.md |
 |  | CEH14 · dNSE | Newborough_Methods_Supplement.md, report9.md |
 |  | CEH14 · dNSE_ModelB | report9.md |
@@ -1635,7 +1641,7 @@
 |  | benchmark_median_NSE_TLM | report9.md |
 |  | benchmark_median_dNSE | report9.md |
 |  | benchmark_negative_NSE_SSM | PaperM.md, VALUE_REGISTER.md, report8.md |
-|  | benchmark_negative_NSE_SSM_model_a | PaperM.md, VALUE_REGISTER.md, report8.md |
+|  | benchmark_negative_NSE_SSM_model_a | PaperM.md, PaperM_JoH.md, VALUE_REGISTER.md, report8.md |
 |  | benchmark_positive_NSE_SSM | report9.md |
 |  | benchmark_positive_NSE_TLM | report9.md |
 |  | dNSE_vs_beta2_p | report9.md |
@@ -1671,8 +1677,8 @@
 |  | BACI_min_detectable_step · CEH21 · CEH21 vs CEH22, 2023 re-scrape | Newborough_Methods_Supplement.md |
 |  | BACI_pre_window_trend · CEH36 · CEH36 vs CEH4, 2015 scrape (positive c | Newborough_Methods_Supplement.md |
 |  | BACI_step_below_floor | readme.md |
-|  | BACI_step_below_floor · CEH18 · CEH18 vs CEH4, 2023 re-scrape | Supplementary_Material.md, readme.md |
-|  | BACI_step_below_floor · CEH21 · CEH21 vs CEH22, 2023 re-scrape | Supplementary_Material.md, readme.md |
+|  | BACI_step_below_floor · CEH18 · CEH18 vs CEH4, 2023 re-scrape | PaperM_JoH.md, Supplementary_Material.md, readme.md |
+|  | BACI_step_below_floor · CEH21 · CEH21 vs CEH22, 2023 re-scrape | PaperM_JoH.md, Supplementary_Material.md, readme.md |
 |  | Net_benefit · CEH36 · Felling_Pulse | report10.md, report9.md |
 |  | Net_benefit · CEH36 · Pure_Scraping | Newborough_Methods_Supplement.md |
 |  | Pre_scraping_baseline_years · CEH18 · pre_2015_scrape | report8.md |
@@ -2316,6 +2322,7 @@
 | `10l_08_c3warren_spring_means.csv` | CEH1 / 2024 · Spring_mean_m | Supplementary_Material.md |
 |  | CEH1 / 2025 · Spring_mean_m | Supplementary_Material.md |
 |  | NW1 / 2013 · Spring_mean_m | Supplementary_Material.md |
+|  | NW1 / 2017 · Spring_mean_m | PaperM_JoH.md |
 | `11_forecast_pflood_summary.csv` | C1 · intercept_B | report9.md |
 |  | C1 · lambda_multiplier | Newborough_Methods_Supplement.md, report9.md |
 |  | C1 · slope_A | report9.md |
@@ -2375,6 +2382,7 @@
 |  | flood_freq_n_wells · C5 | Newborough_Methods_Supplement.md |
 |  | pflood_deficit_persistence · C3 · Oct-Feb (5 mo) | Supplementary_Material.md |
 |  | pflood_example2_mP · C2 · h_0 = 1 m | Paper1.md, report9.md |
+|  | summer_min_band_count · SD15b recoverable (SD15b to SD15b_REC) · C2 | PaperM_JoH.md |
 |  | summer_min_zone_count · beyond recovery (>= SD16_REC) · All (n=88) | report9.md |
 |  | summer_min_zone_count · deeper than SD16 (>= SD16) · All (n=88) | report9.md |
 |  | summer_min_zone_count · wet slack (< SD15b) · All (n=88) | NRG_Web_Tools_Technical_Note.md, Supplementary_Material.md |
@@ -2539,6 +2547,10 @@
 |  | water_balance_et_total_over_pet · C3 (Western Dune) | Supplementary_Material.md |
 |  | water_balance_et_total_over_pet · C4 (Main Forest) | report9.md |
 |  | water_balance_et_total_over_pet · C5 (Coastal Forest) | report10.md |
+|  | water_balance_partition_identified · C1 (Lake Edge) | PaperM_JoH.md |
+|  | water_balance_partition_identified · C2 (Dune) | PaperM_JoH.md |
+|  | water_balance_partition_identified · C3f (Western Dune, forest) | PaperM_JoH.md |
+|  | water_balance_partition_identified · C3o (Western Dune, open) | PaperM_JoH.md |
 |  | water_balance_residual_pct · C2 (Dune) | Newborough_Methods_Supplement.md, PAPER1_SI_methods.md, report9.md |
 |  | water_balance_residual_pct_model_a · C1 (Lake Edge) | report9.md |
 | `16_water_bal_rec_table.csv` | C1 (Lake Edge) · SSM_ET_frac | Supplementary_Material.md |
@@ -2589,7 +2601,7 @@
 |  | C3 (Western Dune) · Total_loss_B_m_month | Paper1.md |
 |  | C3 (Western Dune) · Total_loss_m_month | Paper1.md, Supplementary_Material.md, report10.md, report9.md |
 |  | C4 (Main Forest) · ET_draw_B_m_month | Paper1.md, report9.md |
-|  | C4 (Main Forest) · ET_draw_m_month | Paper1.md, report9.md |
+|  | C4 (Main Forest) · ET_draw_m_month | Paper1.md, PaperM_JoH.md, report9.md |
 |  | C4 (Main Forest) · LCSC_B_pct | Newborough_Methods_Supplement.md, Paper1.md |
 |  | C4 (Main Forest) · Recharge_B_m_month | Paper1.md, Supplementary_Material.md, report9.md |
 |  | C4 (Main Forest) · Recharge_m_month | Newborough_Methods_Supplement.md, Paper1.md, report10.md, report9.md |
@@ -2892,6 +2904,16 @@
 |  | wmc1 / ukcp18_2050s / winter / level_sustained_model_a · dh_m | Supplementary_Material.md |
 |  | wmc3 / clearfell / annual / level_sustained_model_a · dh_m | Hollingham_2026_Paper2_amended.md, report9.md |
 |  | wmc3 / clearfell / summer / level_sustained_model_a · dh_m | academic_Summary.md |
+| `19_scenario_presets.csv` | baseline · b2_summer | PaperM_JoH.md |
+|  | baseline · b2_winter | PaperM_JoH.md |
+|  | clearfell · b2_summer | PaperM_JoH.md |
+|  | clearfell · b2_winter | PaperM_JoH.md |
+|  | thinning · b2_summer | PaperM_JoH.md |
+|  | thinning · b2_winter | PaperM_JoH.md |
+|  | ukcp18_2050s · b2_summer | PaperM_JoH.md |
+|  | ukcp18_2050s · b2_winter | PaperM_JoH.md |
+|  | ukcp18_2080s · b2_summer | PaperM_JoH.md |
+|  | ukcp18_2080s · b2_winter | PaperM_JoH.md |
 | `19_scenario_summary.csv` | C3 · we_mean_mm | Supplementary_Material.md, report9.md |
 |  | C5 · dh_median_m | Newborough_Methods_Supplement.md, Supplementary_Material.md |
 |  | C5 · we_median_mm | Newborough_Methods_Supplement.md |
@@ -2989,7 +3011,7 @@
 |  | check1_msl5_window_spring_contribution · 2025 | report10.md |
 |  | check1_spring_gap_baseline_mean | report10.md |
 |  | check1_spring_gap_change | report10.md |
-|  | check1_spring_gap_change_excl_wettest | report10.md |
+|  | check1_spring_gap_change_excl_wettest | PaperM_JoH.md, report10.md |
 |  | check1_spring_gap_mannwhitney_p | report10.md |
 |  | check1_spring_gap_mannwhitney_p_excl_wettest | report10.md |
 |  | check1_spring_gap_post_mean_excl_wettest | report10.md |
@@ -3791,6 +3813,8 @@
 |  | fe3 / 2025 · MSL5_m_bg | Supplementary_Material.md |
 |  | fe4 / 2025 · MSL5_m_bg | Supplementary_Material.md |
 |  | lis1 / 2025 · MSL5_m_bg | Supplementary_Material.md |
+|  | nw1 / 2012 · MSL5_m_bg | PaperM_JoH.md |
+|  | nw1 / 2013 · MSL5_m_bg | PaperM_JoH.md |
 |  | nw1 / 2025 · MSL5_m_bg | Supplementary_Material.md |
 |  | nw10 / 2025 · MSL5_m_bg | Supplementary_Material.md |
 |  | nw11 / 2025 · MSL5_m_bg | Supplementary_Material.md |
@@ -3814,6 +3838,7 @@
 |  | wmc3 / 2025 · MSL5_m_bg | Supplementary_Material.md |
 |  | wmc4 / 2025 · MSL5_m_bg | Supplementary_Material.md |
 | `26_report_numbers.csv` | beta2_vs_tR_spearman_r | report9.md |
+|  | community_ref_spring_released_agree | PaperM_JoH.md |
 |  | curreli_min4_c2_max_m | report9.md |
 |  | curreli_min4_c2_min_m | Supplementary_Material.md, report9.md |
 |  | curreli_min4_c3_max_m | Supplementary_Material.md, report9.md |
@@ -3897,6 +3922,7 @@
 |  | msl5_shift_mean_m_c5_coastal_forest_2080s | Newborough_Methods_Supplement.md |
 |  | msl5_shift_sustained_m_c2_dune_2050s_model_a | Supplementary_Material.md |
 |  | msl5_shift_sustained_m_c3_western_residual_2050s_model_a | Supplementary_Material.md |
+| `26d_report_numbers.csv` | fall_after_low_coast_rho | PaperM_JoH.md |
 | `28_c3_detrend.csv` | ceh24 · obs_years | report10.md, report9.md |
 |  | ceh28 · obs_years | report10.md, report9.md |
 |  | ceh40 · obs_years | report8.md |
@@ -4319,16 +4345,30 @@
 |  | transect_trend_ci_lo | Newborough_Methods_Supplement.md, PIPELINE_README.md |
 |  | transect_trend_mm_yr | Hollingham_2026_Paper2_amended.md, Newborough_Methods_Supplement.md, PIPELINE_README.md, Paper1.md, report10.md |
 | `39_01_hindcast_per_well.csv` | nw11 · epoch_shift_m | Newborough_Methods_Supplement.md |
+|  | nw11 · nse | PaperM_JoH.md |
 |  | nw11 · pearson_r | Newborough_Methods_Supplement.md |
 |  | nw4 · bias_m | Supplementary_Material.md |
 |  | nw5 · nse | Supplementary_Material.md |
 |  | nw5 · pearson_r | Newborough_Methods_Supplement.md |
 |  | nw6 · pearson_r | Newborough_Methods_Supplement.md |
 |  | wmc2 · epoch_shift_m | Newborough_Methods_Supplement.md |
+|  | wmc3 · nse | PaperM_JoH.md |
 | `39_report_numbers.csv` | canopy_nse_mean_beta1_scale_1.00 | Newborough_Methods_Supplement.md |
 |  | canopy_nse_mean_beta1_scale_1.10 | Newborough_Methods_Supplement.md |
+|  | ccw_1930_forest1989_nse_median_A37 | PaperM_JoH.md |
+|  | ccw_1930_forest1989_nse_median_B | PaperM_JoH.md |
+|  | ccw_1930_notdry_flag_nse_median_B | PaperM_JoH.md |
+|  | ccw_1930_well_nw11_nse_A37 | PaperM_JoH.md |
+|  | ccw_1930_well_nw13_nse_B | PaperM_JoH.md |
+|  | ccw_1930_well_wmc3_nse_A37 | PaperM_JoH.md |
+|  | ccw_1930_well_wmc3_nse_B | PaperM_JoH.md |
 |  | ccw_annual_range_mean_m | report9.md |
 |  | ccw_annual_range_sd_m | report9.md |
+|  | ccw_fitwin_nw11_comparison_nse_A | PaperM_JoH.md |
+|  | ccw_fitwin_nw13_comparison_nse_B | PaperM_JoH.md |
+|  | ccw_fitwin_wmc3_comparison_nse_A | PaperM_JoH.md |
+|  | ccw_fitwin_wmc3_comparison_nse_B | PaperM_JoH.md |
+|  | ccw_fitwin_wmc3_pre2018_nse_B | PaperM_JoH.md |
 |  | epoch_rate_if_linear_mm_yr | report10.md |
 |  | epoch_shift_max | report9.md |
 |  | epoch_shift_median | report9.md |
@@ -4360,7 +4400,7 @@
 |  | 2006 / 2017 / modern_common_frontage · rate_m_yr | report8.md |
 |  | 2017 / 2021 / modern_common_frontage · rate_m_yr | report8.md |
 |  | 2021 / 2026 / modern_common_frontage · rate_m_yr | report8.md |
-|  | synthetic / synthetic / synthetic_translation_anchor · years | report9.md |
+|  | synthetic / synthetic / synthetic_translation_anchor · years | PaperM_JoH.md, report9.md |
 | `40_report_numbers.csv` | headline_retreat_rate_2006_2026_m_yr | Newborough_Methods_Supplement.md, Paper1.md, report8.md, report9.md |
 |  | winter2019_20_displacement_median_m | Newborough_Methods_Supplement.md |
 | `41_01_canopy_index.csv` | broadleaf_restock / 2009-04-20 / aerial20-4-2009.png · ratio_to_conife | Supplementary_Material.md |
@@ -4443,7 +4483,8 @@
 |  | forest_floor_litter_allowance_m | report9.md |
 |  | forest_floor_modelled_drawdown_at_wells_m | report9.md |
 |  | forest_floor_n_C5 | report9.md |
-|  | forest_floor_n_clearfell_2017 | NRG_Web_Tools_Technical_Note.md, NRG_Web_Tools_User_Manual.md, Newborough_Methods_Supplement.md, readme.md |
+|  | forest_floor_n_clearfell_2017 | NRG_Web_Tools_Technical_Note.md, NRG_Web_Tools_User_Manual.md, Newborough_Methods_Supplement.md, PaperM_JoH.md, readme.md |
+|  | forest_floor_n_open_1989 | PaperM_JoH.md |
 |  | forest_floor_residual_after_climate_and_retreat_modern_median_C4_m | report9.md |
 |  | forest_floor_residual_after_climate_and_retreat_modern_median_C4_m_mod | report9.md |
 |  | forest_floor_residual_after_climate_and_retreat_steady_median_C4_m | report10.md, report9.md |
@@ -4467,7 +4508,7 @@
 |  | ranwell_depth_mean_1951_53_site4_m | report9.md |
 |  | ranwell_floor_lowering_inland_mad_m | report10.md, report9.md |
 |  | ranwell_floor_lowering_inland_median_m | report9.md |
-|  | ranwell_floor_lowering_site11_m | report10.md, report9.md |
+|  | ranwell_floor_lowering_site11_m | PaperM_JoH.md, report10.md, report9.md |
 |  | ranwell_floor_lowering_site8_m | report10.md |
 |  | ranwell_forcing_r_1951_53 | report11.md |
 |  | ranwell_forcing_ratio_1951_53 | Supplementary_Material.md, report11.md |
@@ -4502,10 +4543,11 @@
 |  | oos_C_open_water_ratio_p16 | Supplementary_Material.md |
 |  | oos_C_wet_floor_median_ratio | Supplementary_Material.md |
 |  | oos_C_wet_floor_ratio_p84 | Newborough_Methods_Supplement.md, report9.md |
-|  | oos_R_open_water_ratio_p84 | PaperM.md, report8.md |
+|  | oos_R_open_water_ratio_p84 | PaperM.md, PaperM_JoH.md, report8.md |
 |  | oos_R_wet_floor_ratio_p16 | Supplementary_Material.md |
 |  | oos_R_wet_floor_ratio_p84 | report9.md |
-| `48_report_numbers.csv` | modelab_asym_neg_pos_ratio_median_C2 | report9.md |
+| `48_report_numbers.csv` | mean1930_max_water_budget_m | PaperM_JoH.md |
+|  | modelab_asym_neg_pos_ratio_median_C2 | report9.md |
 |  | modelab_asym_neg_pos_ratio_median_C4 | Newborough_Methods_Supplement.md, report9.md |
 |  | modelab_asym_neg_pos_ratio_median_C5 | report9.md |
 |  | modelab_asym_neg_pos_ratio_median_all | Supplementary_Material.md |
@@ -4520,6 +4562,7 @@
 |  | modelab_drainage_share_M_p10_C1 | Supplementary_Material.md |
 |  | modelab_drainage_share_M_p90_C1 | Paper1.md, report9.md |
 |  | modelab_drainage_share_M_p90_C3 | Newborough_Methods_Supplement.md, PaperM.md |
+|  | modelab_efold_A_months_median_C1 | PaperM_JoH.md |
 |  | modelab_efold_obs_detr_months_median_C1 | Newborough_Methods_Supplement.md, Supplementary_Material.md |
 |  | modelab_efold_obs_yw_months_median_C3 | GEOMETRY_ARCHITECTURE_SPEC.md |
 |  | modelab_efold_pos_detr_months_median_C1 | report10.md, report12.md, report9.md |
@@ -4528,9 +4571,10 @@
 |  | modelab_nse_fwd_M_median_C1 | Supplementary_Material.md |
 |  | modelab_nse_fwd_M_median_C3 | Supplementary_Material.md |
 |  | modelab_nse_fwd_M_median_C5 | report9.md |
-|  | modelab_nse_fwd_share_B_better_C1 | Newborough_Methods_Supplement.md, PAPER1_SI_methods.md, PaperM.md, VALUE_REGISTER.md, report8.md, report9.md |
-|  | modelab_nse_fwd_share_B_better_C2 | PAPER1_SI_methods.md, PaperM.md, Supplementary_Material.md, VALUE_REGISTER.md, report8.md, report9.md |
-|  | modelab_nse_fwd_share_B_better_C3 | report9.md |
+|  | modelab_nse_fwd_share_B_better_C1 | Newborough_Methods_Supplement.md, PAPER1_SI_methods.md, PaperM.md, PaperM_JoH.md, VALUE_REGISTER.md, report8.md, report9.md |
+|  | modelab_nse_fwd_share_B_better_C2 | PAPER1_SI_methods.md, PaperM.md, PaperM_JoH.md, Supplementary_Material.md, VALUE_REGISTER.md, report8.md, report9.md |
+|  | modelab_nse_fwd_share_B_better_C3 | PaperM_JoH.md, report9.md |
+|  | modelab_nse_fwd_share_B_better_C5 | PaperM_JoH.md |
 |  | modelab_nse_fwd_share_M_better_C3 | PaperM.md |
 |  | modelab_nse_rev_A_median_C1 | Supplementary_Material.md |
 |  | modelab_nse_rev_A_median_C4 | Newborough_Methods_Supplement.md |
@@ -4538,16 +4582,18 @@
 |  | modelab_nse_rev_B_median_C3 | Supplementary_Material.md |
 |  | modelab_nse_rev_B_median_C4 | wtf_interception_methodology.md |
 |  | modelab_nse_rev_M_median_C3 | Newborough_Methods_Supplement.md |
-|  | modelab_nse_rev_share_B_better_C1 | Newborough_Methods_Supplement.md, PAPER1_SI_methods.md, PaperM.md, VALUE_REGISTER.md, report8.md, report9.md |
+|  | modelab_nse_rev_share_B_better_C1 | Newborough_Methods_Supplement.md, PAPER1_SI_methods.md, PaperM.md, PaperM_JoH.md, VALUE_REGISTER.md, report8.md, report9.md |
 |  | modelab_nse_rev_share_M_better_C3 | PaperM.md |
 |  | modelab_nse_rev_share_M_better_C5 | Supplementary_Material.md, academic_Summary.md |
 |  | modelab_nse_rev_share_M_better_all | Newborough_Methods_Supplement.md |
+|  | pastas_n_at_a_cap_comparison_window | PaperM_JoH.md |
+|  | pastas_n_at_a_cap_full_record | PaperM_JoH.md |
 |  | pastas_n_identified_full_record | report8.md |
 |  | pastas_n_not_identified_C5_comparison_window | Newborough_Methods_Supplement.md, PIPELINE_README.md, Supplementary_Material.md |
 |  | pastas_n_wells | report8.md |
-|  | pastas_synthetic_beta_1_recharge_ratio_median | PaperM.md, PaperM_plain.md, report8.md |
+|  | pastas_synthetic_beta_1_recharge_ratio_median | PaperM.md, PaperM_JoH.md, PaperM_plain.md, report8.md |
 |  | pastas_synthetic_beta_3_drainage_ratio_median | Paper1.md |
-|  | pastas_synthetic_gain_ratio_median | PaperM.md, PaperM_plain.md, report8.md |
+|  | pastas_synthetic_gain_ratio_median | PaperM.md, PaperM_JoH.md, PaperM_plain.md, report8.md |
 |  | pastas_vs_ssmA_beta_1_recharge_median_ratio | Supplementary_Material.md |
 |  | pastas_vs_ssmA_beta_1_recharge_r_identified_full | Paper1.md, report9.md |
 |  | pastas_vs_ssmA_beta_2_atmospheric_draw_median_ratio | Supplementary_Material.md |
@@ -4557,11 +4603,11 @@
 |  | pastas_vs_ssmA_gain_median_ratio | Supplementary_Material.md |
 |  | pastas_vs_ssmA_gain_median_ratio_identified | Supplementary_Material.md |
 |  | pastas_vs_ssmB_beta_1_recharge_median_ratio_identified | Newborough_Methods_Supplement.md |
-|  | pastas_vs_ssmB_beta_1_recharge_r_full | PaperM.md, report8.md |
-|  | pastas_vs_ssmB_beta_1_recharge_r_identified_full | PaperM.md, report8.md |
-|  | pastas_vs_ssmB_beta_1_recharge_rho_full | PaperM.md, report8.md |
+|  | pastas_vs_ssmB_beta_1_recharge_r_full | PaperM.md, PaperM_JoH.md, report8.md |
+|  | pastas_vs_ssmB_beta_1_recharge_r_identified_full | PaperM.md, PaperM_JoH.md, report8.md |
+|  | pastas_vs_ssmB_beta_1_recharge_rho_full | PaperM.md, PaperM_JoH.md, report8.md |
 |  | pastas_vs_ssmB_beta_1_recharge_rho_identified | readme.md |
-|  | pastas_vs_ssmB_beta_1_recharge_rho_identified_full | PaperM.md, report8.md |
+|  | pastas_vs_ssmB_beta_1_recharge_rho_identified_full | PaperM.md, PaperM_JoH.md, report8.md |
 |  | pastas_vs_ssmB_beta_2_atmospheric_draw_median_ratio_identified_full | Hollingham_2026_Paper2_amended.md, Newborough_Methods_Supplement.md, Supplementary_Material.md, report8.md |
 |  | pastas_vs_ssmB_beta_2_atmospheric_draw_r_identified | Paper1.md, report9.md |
 |  | pastas_vs_ssmB_beta_2_atmospheric_draw_rho_identified | Paper1.md |
@@ -4577,54 +4623,55 @@
 |  | pastas_vs_ssmB_gain_median_ratio_identified | report9.md |
 |  | pastas_vs_ssmB_gain_median_ratio_identified_full | Newborough_Methods_Supplement.md, report9.md |
 | `50_36_pet_comparison.csv` | all / Hargreaves / month_06_ratio · value | Newborough_Methods_Supplement.md, report9.md |
-|  | all / Makkink / month_03_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
+|  | all / Makkink / month_03_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
 |  | all / Makkink / month_07_ratio · value | report9.md |
 |  | all / Makkink / month_08_ratio · value | Supplementary_Material.md, report9.md |
 |  | all / Makkink / month_11_ratio · value | Supplementary_Material.md |
 |  | all / Penman-Monteith / month_10_ratio · value | report9.md |
-|  | all / Penman-Monteith / month_11_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
+|  | all / Penman-Monteith / month_11_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
 |  | all / Priestley-Taylor / month_05_ratio · value | report9.md |
 |  | all / Priestley-Taylor / month_06_ratio · value | Newborough_Methods_Supplement.md, report9.md |
 |  | all / Priestley-Taylor / month_07_ratio · value | Newborough_Methods_Supplement.md |
 |  | all / Priestley-Taylor / month_10_ratio · value | Paper1.md |
-|  | all / Thornthwaite / month_01_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | all / Thornthwaite / month_02_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | all / Thornthwaite / month_03_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | all / Thornthwaite / month_04_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | all / Thornthwaite / month_05_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | all / Thornthwaite / month_06_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | all / Thornthwaite / month_07_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | all / Thornthwaite / month_08_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | all / Thornthwaite / month_09_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | all / Thornthwaite / month_10_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | all / Thornthwaite / month_11_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | all / Thornthwaite / month_12_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
+|  | all / Thornthwaite / month_01_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | all / Thornthwaite / month_02_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | all / Thornthwaite / month_03_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | all / Thornthwaite / month_04_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | all / Thornthwaite / month_05_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | all / Thornthwaite / month_06_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | all / Thornthwaite / month_07_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | all / Thornthwaite / month_08_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | all / Thornthwaite / month_09_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | all / Thornthwaite / month_10_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | all / Thornthwaite / month_11_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | all / Thornthwaite / month_12_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
 |  | all / Thornthwaite / ratio_to_thornthwaite · value | PaperM_plain.md |
 |  | measured / Hargreaves / ratio_to_thornthwaite · value | Supplementary_Material.md |
 |  | measured / Makkink / month_03_ratio · value | Newborough_Methods_Supplement.md |
 |  | measured / Makkink / month_05_ratio · value | Newborough_Methods_Supplement.md |
 |  | measured / Makkink / trend_p · value | report9.md |
-|  | measured / Penman-Monteith / month_06_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
+|  | measured / Penman-Monteith / month_06_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
 |  | measured / Penman-Monteith / month_08_ratio · value | report8.md |
 |  | measured / Penman-Monteith / month_10_ratio · value | Supplementary_Material.md |
 |  | measured / Priestley-Taylor / month_02_ratio · value | Supplementary_Material.md |
 |  | measured / Priestley-Taylor / month_05_ratio · value | Paper1.md |
-|  | measured / Thornthwaite / month_01_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
+|  | measured / Thornthwaite / month_01_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
 |  | measured / Thornthwaite / month_02_mean_mm · value | report8.md, report9.md |
-|  | measured / Thornthwaite / month_02_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | measured / Thornthwaite / month_03_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | measured / Thornthwaite / month_04_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | measured / Thornthwaite / month_05_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | measured / Thornthwaite / month_06_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | measured / Thornthwaite / month_07_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | measured / Thornthwaite / month_08_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | measured / Thornthwaite / month_09_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | measured / Thornthwaite / month_10_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | measured / Thornthwaite / month_11_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | measured / Thornthwaite / month_12_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
+|  | measured / Thornthwaite / month_02_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | measured / Thornthwaite / month_03_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | measured / Thornthwaite / month_04_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | measured / Thornthwaite / month_05_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | measured / Thornthwaite / month_06_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | measured / Thornthwaite / month_07_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | measured / Thornthwaite / month_08_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | measured / Thornthwaite / month_09_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | measured / Thornthwaite / month_10_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | measured / Thornthwaite / month_11_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | measured / Thornthwaite / month_12_ratio · value | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
 |  | measured / Thornthwaite / ratio_to_thornthwaite · value | PaperM_plain.md |
 |  | measured / Thornthwaite / trend_p · value | report9.md |
-| `50a_report_numbers.csv` | reclen_beta3_reldev_A_median_L100_C4 | Supplementary_Material.md |
+| `50a_report_numbers.csv` | beta3_bound_B_n_nse_adequate_reclen_fits | PaperM_JoH.md |
+|  | reclen_beta3_reldev_A_median_L100_C4 | Supplementary_Material.md |
 |  | reclen_beta3_reldev_A_median_L24_C2 | report9.md |
 |  | reclen_beta3_reldev_A_median_L36_C1 | Newborough_Methods_Supplement.md |
 |  | reclen_beta3_reldev_A_median_L36_C3 | Newborough_Methods_Supplement.md |
@@ -4660,12 +4707,14 @@
 |  | reclen_ccw_nse_A_median_L60_start | Newborough_Methods_Supplement.md |
 |  | reclen_ccw_nse_A_median_L80_start | report9.md |
 |  | reclen_ccw_nse_A_median_Lfull_all | Newborough_Methods_Supplement.md |
+|  | reclen_ccw_nse_B_median_L36_end | PaperM_JoH.md |
 |  | reclen_ccw_nse_B_median_Lfull_all | PaperM.md |
 |  | reclen_ccw_pearson_r_A_median_L120_start | Newborough_Methods_Supplement.md |
 |  | reclen_ccw_pearson_r_A_median_L144_end | Newborough_Methods_Supplement.md |
 |  | reclen_ccw_pearson_r_A_median_L24_end | report8.md |
 |  | reclen_ccw_pearson_r_A_median_L60_end | report8.md |
 |  | reclen_ccw_pearson_r_A_median_Lfull_all | Newborough_Methods_Supplement.md |
+|  | reclen_efold_months_full_A_median_C1 | PaperM_JoH.md |
 |  | reclen_identified_share_A_median_L100_C1 | Newborough_Methods_Supplement.md, PAPER1_SI_methods.md, report9.md |
 |  | reclen_identified_share_A_median_L100_C2 | PAPER1_SI_methods.md, Supplementary_Material.md, report9.md |
 |  | reclen_identified_share_A_median_L100_C3 | Supplementary_Material.md, report9.md |
@@ -4791,6 +4840,7 @@
 |  | reclen_nse_fwd_M_median_L120_C2 | Supplementary_Material.md |
 |  | reclen_nse_fwd_M_median_L144_C3 | Supplementary_Material.md |
 |  | reclen_nse_fwd_M_median_L24_C5 | report9.md |
+|  | reclen_nse_fwd_M_median_L24_all | PaperM_JoH.md |
 |  | reclen_nse_fwd_M_median_L36_C3 | Supplementary_Material.md |
 |  | reclen_nse_fwd_M_median_L36_C5 | report9.md |
 |  | reclen_nse_fwd_M_median_L48_C5 | Newborough_Methods_Supplement.md |
@@ -4841,14 +4891,18 @@
 |  | window_full_beta3_ratio_p90_C4 | report9.md |
 |  | window_full_beta3_ratio_p90_C5 | PAPER1_SI_methods.md, PIPELINE_README.md, Paper1.md, report9.md |
 |  | window_full_beta3_ratio_p90_all | Supplementary_Material.md, report9.md |
-| `50b_report_numbers.csv` | e16_ccw_n_C2 | Newborough_Methods_Supplement.md, Supplementary_Material.md |
+| `50b_report_numbers.csv` | datum_ranwell_band_max_m | PaperM_JoH.md |
+|  | datum_ranwell_verdict | PaperM_JoH.md |
+|  | e16_ccw_n_C2 | Newborough_Methods_Supplement.md, Supplementary_Material.md |
 |  | e16_ccw_n_C5 | NRG_Web_Tools_Technical_Note.md, Newborough_Methods_Supplement.md, PAPER1_SI_methods.md |
 |  | e16_ccw_nse_median_C2_at_best | PaperM.md |
 |  | e16_ccw_nse_median_C2_at_depth | report9.md |
 |  | e16_ccw_nse_median_C3_at_best | Supplementary_Material.md |
 |  | e16_ccw_nse_median_C3_at_depth | Supplementary_Material.md |
 |  | e16_ccw_nse_median_C5_at_depth | Newborough_Methods_Supplement.md |
-|  | e16_test_ccw_nse_pass | PaperM.md, VALUE_REGISTER.md, report8.md |
+|  | e16_test_ccw_nse_pass | PaperM.md, PaperM_JoH.md, VALUE_REGISTER.md, report8.md |
+|  | e16_test_ranwell_pass | PaperM_JoH.md |
+|  | e17_base_B_C3_m_aod | PaperM_JoH.md |
 |  | e17_base_B_C5_m_aod | report9.md |
 |  | e17_ccw_abs_bias_median_m_C2_S | Newborough_Methods_Supplement.md, Supplementary_Material.md |
 |  | e17_ccw_abs_bias_median_m_C2_depth | Supplementary_Material.md |
@@ -4866,7 +4920,7 @@
 |  | e17_ccw_nse_median_C5_depth | Newborough_Methods_Supplement.md |
 |  | e17_cluster_pass_C1 | Newborough_Methods_Supplement.md, PAPER1_SI_methods.md, report9.md |
 |  | e17_ranwell_n_C1 | Newborough_Methods_Supplement.md, Supplementary_Material.md |
-|  | e17_ranwell_n_C3 | Supplementary_Material.md, report9.md |
+|  | e17_ranwell_n_C3 | PaperM_JoH.md, Supplementary_Material.md, report9.md |
 |  | e17_ranwell_nse_median_C3_B | Supplementary_Material.md, report9.md |
 |  | e17_ranwell_nse_median_C3_R | Newborough_Methods_Supplement.md, Supplementary_Material.md |
 |  | e17_ranwell_nse_median_C3_S | report9.md |
@@ -4884,6 +4938,8 @@
 | `50c_report_numbers.csv` | basis_ccw_nse_median_cluster_A | Newborough_Methods_Supplement.md |
 |  | basis_ccw_nse_median_well_A | Newborough_Methods_Supplement.md |
 |  | basis_ccw_nse_median_well_B | PaperM.md |
+|  | basis_ranwell_holds_A | PaperM_JoH.md |
+|  | basis_ranwell_holds_B | PaperM_JoH.md |
 |  | basis_ranwell_nse_median_cluster_A | Newborough_Methods_Supplement.md |
 |  | basis_ranwell_nse_median_well_B | report9.md |
 |  | basis_ranwell_range_ratio_median_cluster_A | Paper1.md, PaperM_plain.md |
@@ -4891,8 +4947,14 @@
 |  | basis_ranwell_range_ratio_median_well_B | Newborough_Methods_Supplement.md |
 |  | e_qm_nse_raw_cluster | Newborough_Methods_Supplement.md |
 |  | e_qm_nse_raw_well | Newborough_Methods_Supplement.md |
+|  | placement_L24_ranwell_holds_A | PaperM_JoH.md |
+|  | placement_L24_ranwell_holds_B | PaperM_JoH.md |
 |  | placement_L24_split_nse_median_B_rev | report9.md |
+|  | placement_L36_ranwell_holds_A | PaperM_JoH.md |
+|  | placement_L36_ranwell_holds_B | PaperM_JoH.md |
 |  | placement_L36_split_nse_median_B_rev | report9.md |
+|  | placement_L60_ranwell_holds_A | PaperM_JoH.md |
+|  | placement_L60_ranwell_holds_B | PaperM_JoH.md |
 |  | placement_L60_split_nse_median_B_fwd | Newborough_Methods_Supplement.md, report9.md |
 |  | transfer_B_d_abs_bias_m_C3 | PaperM.md |
 |  | transfer_B_d_r2_C5 | Newborough_Methods_Supplement.md |
@@ -4916,7 +4978,7 @@
 |  | transfer_B_wells_n_C5 | report9.md |
 | `50d_report_numbers.csv` | change_C5_earns | NRG_Web_Tools_Technical_Note.md, NRG_Web_Tools_User_Manual.md, Newborough_Methods_Supplement.md, PAPER1_SI_methods.md, readme.md |
 |  | change_verdict | NRG_Web_Tools_User_Manual.md, readme.md |
-|  | e8d_check_gauge_agrees | PaperM.md |
+|  | e8d_check_gauge_agrees | PaperM.md, PaperM_JoH.md |
 |  | two_store_C2_ccw_bias_double_m | Supplementary_Material.md |
 |  | two_store_C2_early_resid_double_m | wtf_interception_methodology.md |
 |  | two_store_C2_early_resid_single_m | wtf_interception_methodology.md |
@@ -4927,6 +4989,7 @@
 |  | two_store_C3_split_nse_double | Supplementary_Material.md |
 |  | two_store_C4_early_resid_double_m | Supplementary_Material.md |
 |  | two_store_C4_early_resid_single_m | Supplementary_Material.md |
+|  | two_store_C4_split_nse_double | PaperM_JoH.md |
 |  | two_store_C5_bic_double_minus_single | Newborough_Methods_Supplement.md |
 |  | two_store_C5_ccw_bias_single_m | report9.md |
 |  | two_store_C5_split_nse_double | Newborough_Methods_Supplement.md |
@@ -4949,38 +5012,38 @@
 |  | e13_share_removed_pm_wind_at_its_mean_C3 | Newborough_Methods_Supplement.md, report9.md |
 |  | e13_share_removed_priestley_taylor_C4 | Newborough_Methods_Supplement.md |
 |  | e13b_all_pm_month_10_ratio | report9.md |
-|  | e13b_all_pm_month_11_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | e13b_all_th_month_01_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | e13b_all_th_month_02_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | e13b_all_th_month_03_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | e13b_all_th_month_04_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | e13b_all_th_month_05_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | e13b_all_th_month_06_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | e13b_all_th_month_07_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | e13b_all_th_month_08_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | e13b_all_th_month_09_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | e13b_all_th_month_10_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | e13b_all_th_month_11_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | e13b_all_th_month_12_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
+|  | e13b_all_pm_month_11_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | e13b_all_th_month_01_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | e13b_all_th_month_02_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | e13b_all_th_month_03_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | e13b_all_th_month_04_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | e13b_all_th_month_05_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | e13b_all_th_month_06_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | e13b_all_th_month_07_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | e13b_all_th_month_08_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | e13b_all_th_month_09_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | e13b_all_th_month_10_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | e13b_all_th_month_11_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | e13b_all_th_month_12_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
 |  | e13b_all_th_ratio_to_thornthwaite | PaperM_plain.md |
 |  | e13b_measured_pm_month_04_ratio | Supplementary_Material.md |
-|  | e13b_measured_pm_month_06_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
+|  | e13b_measured_pm_month_06_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
 |  | e13b_measured_pm_month_08_ratio | report8.md |
 |  | e13b_measured_pm_month_10_ratio | Supplementary_Material.md |
 |  | e13b_measured_pm_ratio_to_thornthwaite | Paper1.md |
-|  | e13b_measured_th_month_01_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
+|  | e13b_measured_th_month_01_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
 |  | e13b_measured_th_month_02_mean_mm | report8.md, report9.md |
-|  | e13b_measured_th_month_02_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | e13b_measured_th_month_03_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | e13b_measured_th_month_04_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | e13b_measured_th_month_05_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | e13b_measured_th_month_06_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | e13b_measured_th_month_07_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | e13b_measured_th_month_08_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | e13b_measured_th_month_09_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | e13b_measured_th_month_10_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | e13b_measured_th_month_11_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
-|  | e13b_measured_th_month_12_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_plain.md |
+|  | e13b_measured_th_month_02_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | e13b_measured_th_month_03_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | e13b_measured_th_month_04_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | e13b_measured_th_month_05_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | e13b_measured_th_month_06_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | e13b_measured_th_month_07_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | e13b_measured_th_month_08_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | e13b_measured_th_month_09_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | e13b_measured_th_month_10_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | e13b_measured_th_month_11_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
+|  | e13b_measured_th_month_12_ratio | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md, PaperM_plain.md |
 |  | e13b_measured_th_ratio_to_thornthwaite | PaperM_plain.md |
 |  | e13b_measured_th_trend_p | report9.md |
 |  | e13b_resid_thornthwaite_C3_rmse_median | Newborough_Methods_Supplement.md, Paper1.md, report9.md |
@@ -4999,7 +5062,12 @@
 |  | forest_forcing_posthoc_fwd_nse_F2s_inner_C4 | Supplementary_Material.md |
 |  | forest_forcing_verdict_C4 | NRG_Web_Tools_Technical_Note.md, PAPER1_SI_methods.md, report9.md |
 |  | forest_forcing_verdict_C5 | NRG_Web_Tools_Technical_Note.md, Newborough_Methods_Supplement.md, PAPER1_SI_methods.md |
+|  | ranwell_epoch_cand_open_dune_cover_evapotranspiration_k_high | PaperM_JoH.md |
+|  | ranwell_epoch_cand_open_dune_cover_recharge_k_low | PaperM_JoH.md |
 |  | ranwell_epoch_cand_pipe_foot_nse_at_k_low | Newborough_Methods_Supplement.md, report9.md |
+|  | ranwell_epoch_cand_young_plantation_evapotranspiration_k_high | PaperM_JoH.md |
+|  | ranwell_epoch_cand_young_plantation_evapotranspiration_k_low | PaperM_JoH.md |
+|  | ranwell_epoch_forest_n_sites_within | PaperM_JoH.md |
 |  | ranwell_epoch_swing_ratio_epoch_ceh25 | Supplementary_Material.md |
 |  | ranwell_epoch_swing_ratio_epoch_nw5 | Supplementary_Material.md |
 |  | ranwell_epoch_swing_ratio_modern_ceh25 | Supplementary_Material.md |
@@ -5064,23 +5132,29 @@
 |  | CCW_BETA1_SCALINGS[3] | VALUE_REGISTER.md |
 |  | CCW_PIPE_BASE_M | Newborough_Methods_Supplement.md, PIPELINE_README.md |
 |  | COAST_CHRONIC_YEARS | report9.md |
+|  | E13B_RESID_WINTER_MONTHS[1] | PaperM_JoH.md |
 |  | E13B_RESID_WINTER_MONTHS[2] | Newborough_Methods_Supplement.md, Supplementary_Material.md |
-|  | E13B_SEASON_A_MONTHS[0] | NRG_Web_Tools_User_Manual.md |
+|  | E13B_SEASON_A_MONTHS[0] | NRG_Web_Tools_User_Manual.md, PaperM_JoH.md |
 |  | E13B_SEASON_A_MONTHS[1] | Newborough_Methods_Supplement.md, Supplementary_Material.md |
+|  | E14_STEP_TAU_MONTHS[0] | PaperM_JoH.md |
 |  | E15_LAG_YEARS | Newborough_Methods_Supplement.md, Supplementary_Material.md |
 |  | E8D_WET_DAY_MM | report9.md |
 |  | E8D_WINTER_MONTHS[1] | Newborough_Methods_Supplement.md |
+|  | E8D_WINTER_MONTHS[3] | PaperM_JoH.md |
 |  | E8D_WINTER_MONTHS[4] | Newborough_Methods_Supplement.md, Supplementary_Material.md |
 |  | ENVELOPE_METRIC_CI_Z | report9.md |
 |  | ENVELOPE_METRIC_REF_MIN_WET | PIPELINE_README.md |
+|  | FALL_WIN_MIN_LATE | PaperM_JoH.md |
 |  | FILM_BREATH_MONTHS[0] | Newborough_Methods_Supplement.md |
+|  | FILM_BREATH_MONTHS[2] | PaperM_JoH.md |
 |  | FILM_BREATH_MONTHS[3] | Newborough_Methods_Supplement.md, Supplementary_Material.md |
+|  | FILM_DECADE_MONTHS[1] | PaperM_JoH.md |
 |  | FILM_DECADE_MONTHS[2] | Newborough_Methods_Supplement.md, Supplementary_Material.md |
 |  | FILM_SLIDE_LEAD_S | NRG_Web_Tools_User_Manual.md |
 |  | FILM_WARREN_CLUSTERS[0] | Newborough_Methods_Supplement.md, PAPER1_SI_methods.md |
-|  | FORCING_NSE_GAIN | Hollingham_2026_Paper2_amended.md, report9.md |
+|  | FORCING_NSE_GAIN | Hollingham_2026_Paper2_amended.md, PaperM_JoH.md, report9.md |
 |  | LEAF_OFF_MONTHS[0] | Newborough_Methods_Supplement.md |
-|  | LEAF_OFF_MONTHS[2] | NRG_Web_Tools_Technical_Note.md, Newborough_Methods_Supplement.md, readme.md |
+|  | LEAF_OFF_MONTHS[2] | NRG_Web_Tools_Technical_Note.md, Newborough_Methods_Supplement.md, PaperM_JoH.md, readme.md |
 |  | LEAF_OFF_MONTHS[3] | Newborough_Methods_Supplement.md, Supplementary_Material.md |
 |  | MECH_FIG_PX_PER_MM | Hollingham_2026_Paper2_amended.md, report10.md, report9.md |
 |  | MSL_MIN_MONTHS_PER_SPRING | Newborough_Methods_Supplement.md |
@@ -5089,16 +5163,20 @@
 |  | NIR_DARK_RATIO | Supplementary_Material.md |
 |  | RADIATION_PET_FILL_MONTHS | Newborough_Methods_Supplement.md, Supplementary_Material.md |
 |  | RAF_VALLEY_LAT_DEG | Newborough_Methods_Supplement.md, PAPER1_SI_methods.md, PIPELINE_README.md, report8.md |
+|  | RANWELL_BASIN_HMIN_M | PaperM_JoH.md |
+|  | RANWELL_NEED_K1_GRID[6] | PaperM_JoH.md |
+|  | RANWELL_NEED_K2_GRID[3] | PaperM_JoH.md |
+|  | RANWELL_NEED_K3_GRID[3] | PaperM_JoH.md |
 |  | ROLLING_WINDOW_STEP_MONTHS | Newborough_Methods_Supplement.md |
 |  | SD16_REC | Newborough_Methods_Supplement.md, Supplementary_Material.md, report7.md, report9.md |
 |  | SHORELINE_1899_GEOREF_RMSE_M | report15.md, report8.md |
-|  | SLACK_FLOOR_BASELINE_CLUSTERS[0] | NRG_Web_Tools_Technical_Note.md, NRG_Web_Tools_User_Manual.md, Newborough_Methods_Supplement.md, PAPER1_SI_methods.md, readme.md |
+|  | SLACK_FLOOR_BASELINE_CLUSTERS[0] | NRG_Web_Tools_Technical_Note.md, NRG_Web_Tools_User_Manual.md, Newborough_Methods_Supplement.md, PAPER1_SI_methods.md, PaperM_JoH.md, readme.md |
 |  | SLACK_FLOW_COAST_MIN_WELLS | report9.md |
 |  | SLACK_FLOW_CONTOUR_M | NRG_Web_Tools_Technical_Note.md |
 |  | SLACK_FLOW_EXCESS_M | NRG_Web_Tools_Technical_Note.md |
 |  | SLACK_FLOW_RIDGE_DEPTH_SENS_M[1] | NRG_Web_Tools_Technical_Note.md |
 |  | SLACK_FLOW_RIDGE_DEPTH_SENS_M[2] | Newborough_Methods_Supplement.md, Supplementary_Material.md |
-|  | SLACK_FLOW_RIDGE_MIN_MONTHS | NRG_Web_Tools_Technical_Note.md |
+|  | SLACK_FLOW_RIDGE_MIN_MONTHS | NRG_Web_Tools_Technical_Note.md, PaperM_JoH.md |
 |  | TWO_STORE_CCW_BIAS_TOL_M | Newborough_Methods_Supplement.md |
 |  | UKCP18_DRY_PET_WINTER | NRG_Web_Tools_Technical_Note.md, Newborough_Methods_Supplement.md, PIPELINE_README.md, readme.md |
 |  | UKCP18_DRY_P_WINTER | NRG_Web_Tools_Technical_Note.md, Newborough_Methods_Supplement.md, readme.md, report8.md |
@@ -5106,17 +5184,22 @@
 |  | UKCP18_WET_P_WINTER | report9.md |
 |  | WB_BIC_MARGIN | report10.md |
 |  | WB_DRY_WINTER_MONTHS[0] | Newborough_Methods_Supplement.md |
+|  | WB_DRY_WINTER_MONTHS[2] | PaperM_JoH.md |
 |  | WB_DRY_WINTER_MONTHS[3] | NRG_Web_Tools_User_Manual.md, Newborough_Methods_Supplement.md, Supplementary_Material.md |
 |  | WB_MIN_WELLS_PER_MONTH | Newborough_Methods_Supplement.md, Supplementary_Material.md |
 |  | WB_WINTER_MONTHS[0] | Newborough_Methods_Supplement.md |
+|  | WB_WINTER_MONTHS[2] | PaperM_JoH.md |
 |  | WB_WINTER_MONTHS[3] | Newborough_Methods_Supplement.md, Supplementary_Material.md |
+|  | WINTER_METEOROLOGICAL_MONTHS[1] | PaperM_JoH.md |
 |  | WINTER_METEOROLOGICAL_MONTHS[2] | Newborough_Methods_Supplement.md, Supplementary_Material.md |
 |  | WINTER_RECESSION_MONTHS[0] | Newborough_Methods_Supplement.md |
+|  | WINTER_RECESSION_MONTHS[2] | PaperM_JoH.md |
 |  | WINTER_RECESSION_MONTHS[3] | Newborough_Methods_Supplement.md, Supplementary_Material.md |
 |  | WINTER_RECHARGE_MONTHS[1] | Newborough_Methods_Supplement.md |
+|  | WINTER_RECHARGE_MONTHS[3] | PaperM_JoH.md |
 |  | WINTER_RECHARGE_MONTHS[4] | Newborough_Methods_Supplement.md, Supplementary_Material.md |
 |  | WINTER_WET_CLIMATE_MONTHS[0] | Newborough_Methods_Supplement.md |
-|  | WINTER_WET_CLIMATE_MONTHS[2] | report9.md |
+|  | WINTER_WET_CLIMATE_MONTHS[2] | PaperM_JoH.md, report9.md |
 |  | WINTER_WET_CLIMATE_MONTHS[3] | Newborough_Methods_Supplement.md, Supplementary_Material.md |
 |  | WTF_C_DRY_BASELINE | NRG_Web_Tools_User_Manual.md |
 | `pipeline_scenario_params.csv` | C1 · broadleaf_b2_summer | INTERCEPTION_TREATMENT.md, NRG_Web_Tools_Technical_Note.md, NRG_Web_Tools_User_Manual.md, Newborough_Methods_Supplement.md, PIPELINE_README.md, Supplementary_Material.md, readme.md, report10.md, report9.md |

@@ -1,0 +1,571 @@
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_JoH_v1_2.odt — do not edit. source-sha256=fe02c3f8426c2d79 pandoc=3.1.3 -->
+<!--      Regenerate with: python3 tools/refresh_mirrors.py -->
+
+Choosing a head-only groundwater model by its forecast, not its fit: split-sample and historical tests of the drainage floor
+
+M. Hollingham
+
+Draft --- 2026
+
+# []{#anchor}Abstract
+
+Head-only models fitted to monthly dipwell records forecast wetland water tables, and are usually chosen by how well they fit. We compare four by how well they forecast months they have not seen, each adding one assumption about drainage: a water budget, with none; the traditional linear model (TLM), which drains a constant amount; a model draining to a fixed floor; and a model that fits its floor, the exponential response used by Pastas. The tests use 66 monthly-read dipwells in a coastal dune aquifer in Wales, one climate station and two independent historical records. Run freely across a January 2018 split, the TLM fails (median Nash--Sutcliffe efficiency −0.69 forward, −0.15 in reverse). The fitted-floor model forecasts best (0.77 and 0.79, against 0.60 and 0.69 with the floor fixed at 3.7 m), scores 0.71 from two years of record, and best reproduces the seasons of 1951--53 (0.83 against 0.46). Over the drier decade of 1989--96 it puts the open-ground water table 0.14 m too high, within its ordinary error. No model forecasts under the main pine forest. A neighbour's coefficients forecast nearly as well as a well's own (r² 0.82 against 0.83). With Thornthwaite PET, its heat index kept as recorded, the fitted-floor model projects RCP8.5 summer falls of 0.18 m (2050s) and 0.37 m (2080s), as Penman--Monteith does; Oudin's formula gives half. A head-only model should be tested against a climate it was not fitted on before its forecast is trusted.
+
+**Keywords:** groundwater forecasting; model selection; differential split-sample test; hindcast; drainage base; linear reservoir; Pastas
+
+# []{#anchor}Highlights
+
+-   Choose a model by how it forecasts held-back years, not by how well it fits
+-   Fitting the drainage floor forecasts better than fixing it, or than no drainage
+-   Two years of record give a usable forecast; a neighbour's fit serves a new well
+-   A drier past decade tests the forecast; no model forecasts under the main forest
+-   Thornthwaite PET, heat index kept as recorded, projects the Penman--Monteith fall
+
+# []{#anchor}1. Introduction
+
+Head-only models simulate a groundwater level from the weather alone. They are fitted to a well's observed heads, with no recharge, drainage or evapotranspiration measured, and then run forward. They are used to forecast and repair head records wherever those fluxes go unmeasured, from wetland monitoring networks to regional drought analysis (Brakkee et al., 2022; Marchant et al., 2022). Transfer-function-noise models represent the level as the convolution of each driver with an impulse response, the simplest being the exponential response of a single linear reservoir (von Asmuth et al., 2002; Knotters and Bierkens, 2000). They are implemented in open software, notably Pastas (Collenteur et al., 2019) and HydroSight (Peterson and Western, 2014), and have been applied to shallow unconfined aquifers in a range of settings (Obergfell et al., 2019; Bakker and Schaars, 2019). State-space or difference-equation forms write the same reservoir directly as a monthly balance, with a drainage loss proportional to the head above a base (Knotters and van Walsum, 1997; Peters et al., 2003). Their appeal is that they need only what a monitoring programme already holds: heads read about once a month, and the rainfall and temperature recorded at a nearby weather station.
+
+Such models are usually chosen, and judged, by how well they fit the record. Comparisons between them are scored inside the climate the models were fitted on. In a recent challenge of fifteen teams, lumped models with a handful of parameters forecast heads as well as machine-learning models, but on test periods within the recorded climate (Collenteur et al., 2024). A good fit does not settle which model forecasts best. A model with one more coefficient fits better whether or not it forecasts better. And a model that fits well can carry a structural assumption that shows only when the climate moves outside what it was fitted on: conceptual models whose stores return within a season cannot follow multiyear declines (Fowler et al., 2020).
+
+One such assumption is the drainage base. A linear reservoir drains towards a base level. In a head-only model that base is a constant: either fitted with the other coefficients, or set by the modeller at a level judged physical, such as a drain, the sea or a fixed depth below ground. The choice is commonly made on physical grounds or for convenience, and its effect on forecasts is seldom tested. The two options are not equivalent. Setting the base also sets how fast the water table returns towards equilibrium, the response time on which a projection's carry-over from one dry summer to the next depends. The traditional linear model (TLM), which drains a constant amount whatever the level, has no equilibrium at all. A floor chosen for its fit or its physical plausibility can therefore build into a projection a bias that the fit does not reveal.
+
+A forecast cannot be checked until the future arrives. What can be checked before then is how a model behaves on months it has not seen. Those can be recent years held back from the fit, or records from a past climate unlike the one the model was fitted on. The second is the differential split-sample test of Klemeš (1986). It has long been recommended as the nearer stand-in for a changed climate (Refsgaard et al., 2014; Thirel et al., 2015), and in catchment modelling it has shown that models fitted in one climate are biased in another (Coron et al., 2012). For head-only groundwater models it is rarely applied. It needs readings from before the modern monitoring network, in a different climate, at wells that are still read.
+
+This paper applies both tests to four head-only models that differ in one thing only, how the water table drains: a water budget, with no drainage; the TLM, which drains a constant amount; a model draining to a floor set in advance; and a model that fits its floor, the monthly form of the exponential response used by Pastas. The test bed is Newborough Warren, a coastal dune aquifer in Wales. Its value lies in assets that are rare together:
+
+-   a network of 88 dipwells read by hand each month, 66 of which form a reference network read from January 2010 to February 2026;
+-   a single climate station whose temperature record begins in 1930;
+-   two independent historical epochs: monthly readings from 1989 to 96 at 9 wells the network still reads, in a decade 110 mm a year drier in rainfall less PET than the modern record, and Ranwell's seasons of 1951--53;
+-   a block of forest clear-felled in December 2017, a month before the split of the modern record, which lets a change in the land be told apart from an error in the model.
+
+The data are those a site manager can readily obtain, so the tests can be repeated wherever such a record exists.
+
+Four general questions are asked. (1) Does choosing a model by its forecast, rather than its fit, change which model is chosen, or how far it can be trusted? (2) Does fitting the drainage floor, rather than fixing it, change the forecast and the response time a projection depends on? (3) How much record does a forecast need, and can a neighbouring well's coefficients stand in for a new well's own? (4) What does a record from a different climate reveal that a split of the modern record does not?
+
+The answer expected to carry beyond this site is a procedure, not a set of coefficients. Fit the floor rather than fixing it. Do not free-run a model whose drainage is constant. Before a model's forecast is trusted, test it against a climate it was not fitted on, with its fitting basis declared. Section 2 describes the site, the record and the fitting bases; Section 3 the models and the tests; Section 4 the results; and Section 5 how the chosen model is used, where it falls short, how the results compare with published work and how the tests can be applied elsewhere. Section 6 concludes.
+
+# []{#anchor}2. Site, record and fitting bases
+
+Newborough Warren (Anglesey, Wales) is a coastal dune system of 865 ha (Figure 1). Its monitoring network has 88 dipwells, read at the end of each month. Monthly rainfall and Thornthwaite PET come from a single station, RAF Valley, 16 km away. Thornthwaite's method is used because it needs temperature alone, which the station records from 1930, when the hindcasts begin. Thornthwaite's formula uses a heat index worked out from temperature. Here it is recalculated each month from the twelve months before, so it keeps pace with the warming in the record. Oudin's formula (Oudin et al., 2005), which also needs temperature alone, gives the same split-sample skill on the open dune (0.78 and 0.80 against 0.79 and 0.81); it is drawn from the same temperatures, so it is a check, not an independent forcing. The other methods compared can be computed only from 1941 (Hargreaves, Priestley--Taylor and Makkink) or from 1957 (Penman--Monteith, which needs wind and humidity), so none could drive the hindcasts, and Penman--Monteith could not score Ranwell's 1951--53 readings; Section 4.7 compares it with Thornthwaite over 1989--96. Each reading is bucketed to the month it describes, and rainfall and PET enter for the same month, with no lag. Rainfall is the gross rainfall at the station, at every well. Under the pine, the canopy intercepts about 24 % of it (Freeman, 2008), and that water evaporates from the canopy before it reaches the ground. No allowance is made for interception: a constant share lost to the canopy is absorbed into the fitted β₁, and the canopy's evaporation into β₂, so it changes the coefficients but not the levels a model simulates. The records used, their periods and where each enters the paper are listed in Table 1.
+
+**Table 1.** The records used in this paper. Periods are calendar years. Wells: the wells or sites each record covers; the ground elevations are counted among the reference wells.
+
+  ------------------------------------------------------------------------ ------------------------------------------------------------ -------------- --------------------------------------- ----------------------------------------------------------------------------------------------------------------
+  Dipwell network                                                          Water levels, read at the end of each month                  2005--26       88 wells; 66 in the reference network   Every fit, from January 2010, and every test; the 2005--09 readings serve only the gap-fill test (Section 3.6)
+  RAF Valley (Met Office)                                                  Monthly rainfall and temperature; Thornthwaite PET           1930--2026     one station                             The forcing of every model and both hindcasts
+  RAF Valley, MIDAS Open hourly weather (Met Office)                       Wind, humidity and radiation; Penman--Monteith PET           1957--2023     one station                             The check on the PET method (Section 4.7)
+  Countryside Council for Wales                                            Monthly water levels at wells the network still reads        1989--96       9 wells                                 The drier-decade hindcast (Sections 3.5 and 4.4)
+  Ranwell (1959)                                                           Monthly water levels at slack sites, positions approximate   1951--53       3 sites                                 The seasons hindcast (Sections 3.5 and 4.4)
+  Differential-GPS survey                                                  Ground elevation at the wells                                2010           59 of the 66 reference wells            The floor at mean high water (Section 3.2)
+  LiDAR terrain model (Natural Resources Wales and the Welsh Government)   Ground elevation at the other wells; the site hillshade      2021--22       7 of the 66 reference wells             The floor at mean high water, the site map and the LiDAR check (Sections 3.2 and 4.7)
+  UKCP18 probabilistic projections (Met Office Hadley Centre, 2018)        Seasonal changes in rainfall and temperature, RCP8.5         2050s, 2080s   Wales                                   The projections (Sections 3.7 and 4.8)
+  ------------------------------------------------------------------------ ------------------------------------------------------------ -------------- --------------------------------------- ----------------------------------------------------------------------------------------------------------------
+
+A reference network of 66 wells is used: wells with at least 100 months of record that were still being read in February 2026. Each well's record here runs from January 2010 to February 2026, the 194 months on which every full-record fit is made; the wells were read in a median of 189 of those months (range 140--194). The wells entered the record over five years: 30 wells were first read by January 2010, 29 later in 2010 and 7 after that, the last 3 in July 2014 (Figure 2). Before the January 2018 split the records are therefore of uneven length: a median of 91.5 of the 96 months, and as few as 42.
+
+Every result is a per-well fit, reported as the median and range over wells. Where results need grouping they are grouped by land cover, open dune or pine forest, or for a set of wells named by location: the main forest (NW10, CEH2, CEH13, CEH14, CEH20, CEH30, CEH32, CEH33 and CEH34) and the coastal forest (NW9, CEH16, CEH17, CEH19 and CEH31). Figure 1 maps the wells by group.
+
+![](Pictures/NRG_v1_129_48_08_site_map.png){width="468.00pt" height="430.56pt"}
+
+Figure 1. The reference wells by well group: the open dune, the coastal forest, the main forest and the two other forest wells. Also shown are the forest boundary and the block clear-felled in December 2017. Ringed: the 9 wells read in 1989--96 (Section 4.4). Triangles: Ranwell's three headline sites of 1951--53. Labelled: every reference well; in bold, the wells whose model runs the text discusses one by one (Figures 4, 5, 7 and 10; Sections 4.4, 4.6 and 4.7); wells whose markers overlap share a label. Hillshade of the site's elevation model; Ordnance Survey grid. Map lines delineate study areas and do not necessarily depict accepted national boundaries.
+
+![](Pictures/NRG_v1_119_48_11_well_records.png){width="441.71pt" height="640.00pt"}
+
+Figure 2. Each reference well's record, January 2010 to February 2026, by well group, with wells ordered by first reading. Coloured: read; dark grey: dry, below the dipwell's base; light grey: flooded, inaccessible or lost; white: not read. Dashed: the January 2018 split.
+
+The coefficients a study reports belong to the record they were fitted on, and in a network installed progressively the record is not one thing. Every fit is per well, either on the well's full record, from January 2010, or on a common comparison window, the same 98 calendar months at every well, January 2018 to February 2026, so that wells are compared under the same climate. The hindcasts and the projections are made on the comparison window: each well's coefficients from January 2018 to February 2026 are run back over the decades before and forward under the changed climate. A month in which a well was found dry is not filled: it enters the fit only as the fact that the level was below the bottom of the dipwell that month. The split-sample tests fit each well on one side of January 2018 and test it on the other.
+
+# []{#anchor}3. The models and how they are tested
+
+Each model adds one assumption about drainage to the one before (Section 1): the water budget and the traditional linear model (TLM) are described in Section 3.1, the fixed-floor model in Section 3.2, and the fitted-floor model in Section 3.3. Every model is scored the same way, by the Nash--Sutcliffe efficiency (NSE; Nash and Sutcliffe, 1970) of the level it simulates from the weather alone (Section 3.4). An NSE of 1 is a perfect run, 0 is no better than quoting the well's mean level, and below 0 is worse than that mean.
+
+## []{#anchor-1}3.1 The water budget and the TLM
+
+The simplest model of how a water table responds to climate is a water budget. Each month's change in level is what the month's rain adds, less what its evaporative demand takes:
+
+Δh(t) = β₁·P(t) − β₂·PET(t).
+
+Δh(t) is the change in level over month t, in metres, with the level h measured from the ground surface and negative below it. P(t) is the month's rainfall and PET(t) its potential evapotranspiration, from Thornthwaite's method (Section 2), both in metres of water. β₁ is the rise in the water table per unit depth of rainfall, and β₂ the fall per unit depth of evaporative demand; both are dimensionless, and both are fitted to each well's record by least squares. Nothing drains, so the level keeps every month's surplus: after a year with more rain than demand it stands higher, and nothing brings it back.
+
+The traditional linear model (TLM) adds a constant monthly change, α₀:
+
+Δh(t) = α₀ + β₁·P(t) − β₂·PET(t).
+
+α₀ acts as a constant drainage: the same amount is removed every month, whatever the level. It assumes the store is unchanged on average, so that over the record it is fitted to, α₀ balances the mean surplus of rain over demand. The three numbers are fitted to each well's record by least squares. In a wetter or drier decade the constant no longer balances the surplus, and the difference is carried into every later month: nothing in the model depends on the level, so nothing pulls it back.
+
+## []{#anchor-2}3.2 The fixed-floor model
+
+The physical step is to let drainage depend on the level. The further the water table stands above a base level, *d*, the faster it drains:
+
+Δh(t) = β₁·P(t) − β₂·PET(t) − β₃·(h(t−1) − *d*).
+
+*d* is the level, the base at which drainage is zero: above it the water table drains, and below it the term would return water. β₃ is the share of the water table's height above *d* that drains away in a month. The drainage term uses last month's level, h(t−1), so that the month's change is not explained by its own end-point. Written out, β₃·*d* is a constant: this is the TLM with a term in the level added, its constant α₀ now β₃·*d*, and its drainage rising and falling with the water table. β₃ is identified where its least-squares estimate differs from zero at p \< 0.05. Where a forecast depends on it (the projections, Section 3.7), the response time must also be no longer than 0.5 times the record fitted, and β₃'s standard error no more than 0.5 times its value.
+
+An example shows what β₃ means. In months when rain and evaporation balance, only drainage acts. A water table 1 m above its base then loses the share β₃ of that metre in the first month, the same share of what is left in the second, and so on. The time it takes to fall to about a third of its starting height (0.37 m) is the response time, *a*; in the fitted-floor model it is 6.4 months at the median well on the full record. A large β₃ means a short response time: the water table forgets a wet or dry spell quickly. The observed levels have a response time of their own, measured without any model. Each month's level is taken less the mean for its calendar month, which removes the seasons; how closely each month's departure follows the last one's (the lag-1 autocorrelation, *r*) gives the time a departure takes to fall to about a third if it decays at a steady rate, −1/ln *r*, which at the median well on the full record is 5.4 months.
+
+A free-draining dune aquifer loses water, so the physical choice sets *d* in advance, below the lowest water table, where drainage only ever runs outward and β₃ cannot be pushed negative by a water level recorded below *d*. The fixed-floor model does this. It fits β₁, β₂ and β₃ to each well by least squares, three numbers as the TLM fits. Two floors are tested:
+
+-   At 3.7 m below ground at every well. No survey measures the bottom of the aquifer there, but the depth is not arbitrary: it is chosen to lie below the range the water table moves through, where the drainage the model computes hardly changes with the depth chosen. It is not the depth that fits best: refitted at every depth from 0.5 to 8.0 m, the floor with the best median NSE, 1.9 m, lies close to the fitted-floor model's own median zero-drainage level, 1.7 m (Figure 3).
+
+![](Pictures/NRG_v1_129_48_14_floor_depth.png){width="468.00pt" height="468.00pt"}
+
+Figure 3. The fixed-floor model refitted at each of the 66 reference wells with its floor at every depth from 0.5 to 8.0 m below ground, on the comparison window, January 2018 to February 2026; each panel shows the median over the wells, with the interquartile range shaded grey. (a) NSE; the best median is with the floor at 1.9 m. (b) The drainage the fixed-floor model computes, as a fall in level a month, which changes little once the floor is below the levels read. Orange, dotted: the traditional linear model's constant drainage, the limit of a floor infinitely deep. Green: the fitted-floor model, the median of each well's drainage at its own fitted floor (median depth 1.7 m), so it need not lie on the curve. Blue: the levels read, at the median well (dark, to 1.29 m) and at any well (light, to 2.57 m). Dashed: the fixed floor at 3.7 m.
+
+Fixing the floor deep changes what the drainage term does. With the floor at 3.7 m most of the drainage the model computes is the constant part, β₃·*d*, and only a small part rises and falls with the level. On the open dune β₃ is 0.070, against 0.155 for the fitted floor, so a departure from equilibrium takes 13.7 months to lose about two-thirds of itself rather than 5.9 (Table 2). The model drains more each month (Figure 3b: about 206 against 112 mm) but answers the level less, and in that it moves towards the TLM. Its response time and the size of its drainage therefore depend on the depth chosen, not on the aquifer alone. That matters wherever a water table's loss is split between drainage and evaporation; this paper does not make that split.
+
+-   At each well's depth to the sea at mean high water (1.88 m above Ordnance Datum). The sea is the one physical outlet that can be named. A well's depth to it is its ground level, from the 2010 differential-GPS survey at 59 of the 66 wells and the LiDAR terrain model at the other 7, less 1.88 m, and it ranges from 1.7 to 12.5 m below ground.
+
+**Table 2.** The three models' coefficients at Newborough, by well set (Section 2), each fitted per well on the comparison window. Each value is the median over the set's wells, except under the main forest, where it is the range over the wells. There the fitted floor's β₃, its response time and L_B (the length of record needed for a stable β₃, and so a stable response time) are not quoted (Section 5.2), nor the fixed floor's response time, which has no value where β₃ is negative. β₁ and β₂ are dimensionless; β₃ is per month; α₀ is the TLM's constant monthly change in level, in mm. The fixed floor is at 3.7 m. Without a drainage term the TLM's constant must offset the mean of its rainfall and evaporation terms, so its α₀ is large and negative, and its β₁ and β₂ take different values from the drainage models'. Response time (Sections 3.2 and 3.3): computed at each well and then the median taken over the set's wells. L_B, record for a stable β₃ (Sections 3.5 and 4.3): the median over the wells that reach it within the lengths tested.
+
+  -------------------------------------- ------- ------- ----------------- -------
+  Fitted floor: β₁                       3.594   2.031   1.661 to 3.581    3.304
+  Fitted floor: β₂                       2.358   1.382   2.099 to 4.210    2.302
+  Fitted floor: β₃                       0.155   0.100   ---               0.136
+  Fitted floor: response time (months)   5.9     9.5     ---               6.9
+  Fitted floor: L_B (months)             60      60      ---               60
+  Fixed floor: β₁                        4.262   2.209   2.103 to 3.448    3.907
+  Fixed floor: β₂                        1.509   1.155   2.076 to 3.882    1.567
+  Fixed floor: β₃                        0.070   0.045   −0.024 to 0.039   0.065
+  Fixed floor: response time (months)    13.7    21.9    ---               14.6
+  TLM: β₁                                4.437   2.265   1.834 to 3.780    3.963
+  TLM: β₂                                1.073   1.030   1.961 to 4.183    1.226
+  TLM: α₀ (mm)                           −250    −122    −146 to 107       −232
+  -------------------------------------- ------- ------- ----------------- -------
+
+## []{#anchor-3}3.3 The fitted-floor model
+
+The fitted-floor model fits *d* by least squares. It is the equation of Section 3.2, Δh(t) = β₁·P(t) − β₂·PET(t) − β₃·(h(t−1) − *d*), with *d* fitted rather than set. Nothing about where the water goes is assumed, so its floor is a fitted level, not a measured one. It lies inside the range the water table moves through, near its mean: a median 1.7 m below ground on the comparison window (Figure 3; Section 4.7). Below it the drainage term runs backwards and returns water, which a free-draining dune aquifer does only if water rises from beneath.
+
+This is, written one month at a time, the exponential-response model of Pastas (Collenteur et al., 2019), widely used open-source software for groundwater records, which is usually run daily. Pastas's response time *a* is the response time of Section 3.2, so β₃ = 1 − exp(−1/*a*); its gain and PET weight are combinations of β₁, β₂ and β₃ (Appendix B). Run at every well on the RAF Valley weather, the two forms give identical levels.
+
+Fitted independently to the same wells on the full record, Pastas agrees with the fitted-floor model well by well (Figure B1): Spearman ρ is 1.00 for β₁, 0.97 for β₂ and 0.98 for β₃, on the 63 wells whose response time Pastas identifies. Pastas was written and tested independently of this study, so its agreement shows that the fitted-floor model's least-squares fits are computed correctly. It checks the fitting, not the model: two correct fits of the same model to the same record agree whether or not the model describes the aquifer. The values agree in rank rather than exactly, because Pastas fits the levels with an autoregressive noise model, while the fitted-floor model is fitted to the monthly changes by least squares.
+
+Two details of the fit. A fit here is one least-squares estimate of a model's coefficients from one well's record over one stretch of months. *d* enters the least-squares fit through an intercept, α_B = β₃·*d*, and is recovered from it. β₃ is held to at least 0.0001 a month; where the least-squares estimate falls below that, the well is refitted with β₃ at the bound, and β₃ is given no standard error. A fit held at the bound means the record does not identify the drainage there; the value is a limit, not a measurement. No well reaches the bound on the comparison window, the full record or the 1989--96 hindcast. In Section 4.3 every well is refitted on shorter records, from 24 months to the full record, both to score a forecast from each length and to test whether β₃ is stable. Of those 2,280 fits, 48 reach the bound, none on a record longer than 80 months, and 43 of them at 9 main-forest wells. Only one of them forecasts usefully, a 24-month within-record hindcast at CEH32 (NSE 0.52); the rest of those that are run score an NSE of at most −0.81.
+
+## []{#anchor-4}3.4 Free runs, starting levels and skill
+
+Every test below is scored for all three models. Each model is fitted to the same months at the same wells and run under the same rules. Every result is a free run. The coefficients are fitted to a record of weather and water levels. The model is then taken back to the start and run forward on the weather alone, each month from its own previous level. The observed level never enters again. Every run is scored by the NSE of the simulated level against the levels read.
+
+A free run needs a level to start from. Runs over the modern record start from the well's first reading on the side being scored. Runs from 1930 start each drainage model at its steady level, h\*: the level at which, under the mean rainfall and PET of the whole climate record (December 1930 to February 2026, 71.5 mm and 53.0 mm a month), drainage would remove exactly what rain adds, less what evaporation takes, so that storage neither rises nor falls: h\* = *d* + (β₁·P − β₂·PET)/β₃, with P and PET at those means. With β₃ at a median 0.094 a month at the 1989--96 wells, the start is forgotten within a few years: started 1 m higher or lower, the 1989--96 run does not change, so no other starting level would give a different result. The water budget and the TLM have no such level. Each starts from the well's mean observed level over the months it was fitted on, and its start is never forgotten. No other starting level would hold the TLM near the record: a different start moves its whole run by the same amount, and the run drifts metres from the readings whichever level it starts from.
+
+## []{#anchor-5}3.5 Out-of-sample tests
+
+Three tests take the model outside the months it was fitted on, and a fourth asks how much record it needs. The first splits the modern record at January 2018: the model is fitted on one side and run freely across the other, both ways, each run starting from the first reading on the side it is scored on.
+
+The second and third reach back before the modern network. Both run each well's coefficients fitted on the comparison window, January 2018 to February 2026, as the projections do (Section 3.7), and both run the model from 1930, so the level it starts from is forgotten long before the scored years. The second is the Countryside Council for Wales record of 1989--96, read before the modern network existed, at 9 wells the network still reads, in a decade drier than any the fits contain. It is scored on whether the level is in the right place. Of those wells, 5 stood on open ground then and still do, and these are the open-ground wells of Section 4; NW11 and WMC3 were under forest, NW9 was open then and is under canopy now, and NW13 is open but 57 m from the forest edge. For 1989--96 all three models are also run from each well's first reading in that decade, so that no result rests on where a run starts in 1930.
+
+The third is Ranwell's readings of 1951--53 (Ranwell, 1959) at three sites whose positions are known only approximately. Each site is paired with modern wells in the same slack basin, so the model runs at a modern well, not at the pipe Ranwell read, and the two need not stand at the same level. Each hindcast's mean offset, the mean difference between the run and his readings, is therefore removed, and the test is scored on the seasonal swing.
+
+The fourth asks how much record each model needs. Each well's β₃ was refitted on every non-overlapping placement of each length; its stable length is the shortest record on which the median departure from the full-record β₃ is within 20 %.
+
+## []{#anchor-5}3.6 Neighbouring wells
+
+A gap in a well's record can be filled from its neighbours. Where two wells were both read, a straight line relating one to the other is fitted, and the line turns the donor's reading in a missing month into an estimate for the target. To test this, months that had been read were hidden and put back, twice, for two stretches of 54 months: one starting in March 2006, near the start of the record, and one ending in February 2026, the last month of the record. Every well of the 88 read in at least 80 % of a stretch was a target. Its hidden months were filled three ways: from the nearest well that correlates with it at r ≥ 0.95; from the best-correlated well; and from the fitted-floor model run on the weather, with the fixed-floor model run beside it. Each line was fitted only on months outside the hidden stretch (at least 48), and donors within 50 m of their target were left out as near-twins. Each method was scored by how far it missed the mean spring (March--May) level of each hidden year. The method was chosen by a rule set before the test: the smallest median miss over both stretches.
+
+The direct test of transfer runs one well's fitted-floor coefficients, fitted before 2018 with their fitted floor borrowed with them, at its nearest neighbour (median distance 123 m), scored on the neighbour's record after 2018 against tolerances fixed in advance: 0.05 in r² and 0.05 m in median absolute bias.
+
+## []{#anchor-6}3.7 Climate scenario
+
+The projections take the UKCP18 probabilistic projections for Wales under the high-emissions scenario (RCP8.5; Met Office Hadley Centre, 2018): 3,000 joint samples of the change from 1981--2010. Each sample's changes are applied as winter (November--March) and summer (May--September) multipliers to the mean rainfall and PET of each calendar month of the record; April and October, between the two seasons, take the mean of the winter and summer multipliers. Rainfall takes the sample's own change. For the 2080s, summer rainfall changes by −24 % at the 50th percentile.
+
+UKCP18 gives no PET, so its multiplier is made from temperature. Each month of the RAF Valley record from April 2005 to February 2026 is warmed by the sample's change in temperature for that calendar month, and its PET is worked out again by Thornthwaite's method. Each month keeps the heat index it had in the record; it is not recalculated from the warmer temperatures. The sample's PET multiplier for a season is the season's warmed PET, summed over the record, divided by its recorded PET. At the 50th percentile it raises PET in the 2080s by +34 % in summer and +44 % in winter. A manager can repeat this with a temperature record alone. Recalculated from the warmer temperatures, the heat index raises the formula's exponent and damps the rise (Section 4.8).
+
+The change in level is worked out at each well from its fitted coefficients, without refitting. The sustained change in each calendar month is the level the model settles to once the changed climate has held for long enough (Appendix C.1), and the summer fall is its mean over May to September.
+
+Three other PET methods are computed from the same samples for comparison: Thornthwaite with its heat index recomputed; Oudin's formula, which also needs temperature alone; and Penman--Monteith, from projected temperature, humidity and radiation, with wind held at today's. Projections are quoted at the 50th percentile of the samples, with the 10th to 90th. They are used with comparison-window fits (Table 2) at the 56 wells where β₃ is identified under the fitted floor and both fixed floors (Section 3.2). They assume the coefficients hold under a climate the record has not seen.
+
+# []{#anchor-6}4. Results
+
+The water budget is set aside first. With no drainage, it keeps whatever surplus its fitted rain and evaporation coefficients leave. At one open-dune well, D8, fitted on the comparison window and run freely from its first reading, it drifts from the record (Figure 4). Run from 1930, it rises above the ground at D8 (Figure 5); by 1989--96, at the 5 open-ground wells then read, it is 12.80 m too high (NSE −2,150). Over a few years from a measured level it can look adequate, but only because what its rain adds and its evaporation removes nearly balance over a short run; it is not tested further. The TLM, whose drainage is the same every month, also drifts at D8 and falls metres below the record from 1930, while the fixed and fitted floors follow it (Figures 4 and 5). The tests then take the three models in-sample (Section 4.1), across the 2018 split (Section 4.2), on shorter records (Section 4.3), in the hindcasts (Section 4.4) and at neighbouring wells (Section 4.5).
+
+![](Pictures/NRG_v1_126_48_12_water_budget.png){width="468.00pt" height="389.20pt"}
+
+Figure 4. The four models at D8, open dune. Top: monthly rainfall at RAF Valley, and PET by Thornthwaite's method (the models' forcing), Oudin's and Penman--Monteith's (to December 2023, where the hourly weather ends). Below: the observed level and each model's free run, fitted on the comparison window, January 2018 to February 2026 (shaded), and started at the first reading. The NSE in the legend is over every reading from the first; over the comparison window alone the two floors score 0.73 and 0.84, as in Figure 5. The water budget drifts from the record and the TLM runs below it; the fixed and fitted floors follow it.
+
+![](Pictures/NRG_v1_137_48_13_open_dune_mean_1930.png){width="468.00pt" height="244.33pt"}
+
+Figure 5. The four models at D8, open dune, run from December 1930 on the RAF Valley weather. Each is fitted at the well on the comparison window, January 2018 to February 2026 (shaded); the two floors start at equilibrium (Section 3.4), the water budget and the TLM at their mean level over the fitting period. The water budget, without drainage, rises to 21.22 m above the ground; the TLM, draining the same amount every month, falls to 11.29 m below it; both floors stay with the observed level (black), with NSE 0.73 for the fixed floor at 3.7 m and 0.84 for the fitted floor over the comparison window.
+
+## []{#anchor-6}4.1 In-sample: what the drainage term adds
+
+At each reference well the three models were fitted on the comparison window. Each was then run freely over the same months from the first observed level (Table 3, Figure 6). The test is in-sample: it asks whether a model that has seen the months can reproduce their trajectory without being corrected by them.
+
+**Table 3.** Free-running skill of the three models, each fitted per well on the reference well's 98-month comparison window and scored over the same months. Median NSE, in the order TLM, fixed floor at 3.7 m, at MHW, fitted floor; n+ is the number of wells with NSE above zero, in the order TLM, fixed floor at 3.7 m, at MHW, fitted floor. The coastal and main forest are the named sets of Section 2; the two other forest wells count in All wells only, so the rows do not sum. The fixed floor is at 3.7 m below ground (depth) or at each well's depth to the sea at mean high water (MHW). CEH28 and D25 have fewer than 80 fitted months in the window and are left out, so the table has 64 wells, not the 66 of the other tests.
+
+  ---------------- ---- ------- ------- ------- ------- -------------------
+  Open dune        48   0.364   0.766   0.702   0.835   39 / 48 / 48 / 48
+  Coastal forest   5    0.530   0.818   0.812   0.810   5 / 5 / 5 / 5
+  Main forest      9    0.451   0.649   0.549   0.692   9 / 8 / 9 / 9
+  All wells        64   0.403   0.760   0.694   0.826   54 / 63 / 64 / 64
+  ---------------- ---- ------- ------- ------- ------- -------------------
+
+![](Pictures/NRG_v1_137_08_lcsc_07_wellset_mean_free_run.png){width="468.00pt" height="528.33pt"}
+
+Figure 6. The runs Table 3 scores, by well set: the mean observed level (black) against the mean of each model's free run. Each model is fitted per well on the comparison window, January 2018 to February 2026, and run once, without a break, from the first observed level through any gap in the record, scored on every month read; months in which a well was found dry are not scored. Means are over the wells read each month: open dune 48 wells, at least 40 read; coastal forest 5, at least 4; main forest 9, at least 5. Fitted-floor model in green, fixed-floor model at 3.7 m in grey (dashed), TLM in orange (dotted); each legend gives the set's median NSE.
+
+Run freely, the TLM drifts (Figure 4). Across the 64 wells its median NSE is 0.40, and it is negative at 10 wells, where a constant at the observed mean would do better. The constant is doing the work a drainage term should: it removes, on average, the surplus that the budget would otherwise keep. Letting drainage depend on the level raises the median to 0.76 with the floor fixed at 3.7 m and 0.69 at mean high water; fitting the floor raises it to 0.83. No model represents what the trees do to the water, and the main forest is not predicted (Section 5.2). The large step is the drainage term, which pulls the level back towards its mean. Between the floors the difference is small, and in-sample part of it is the fitted floor's extra coefficient: the TLM and the fixed-floor model each fit three numbers, the fitted-floor model four. Which floor forecasts better is decided on the months a model has not seen (Sections 4.2 to 4.4). The coefficients each model fits, by well set, are given in Table 2.
+
+## []{#anchor-6}4.2 Across the 2018 split
+
+Fitted before January 2018 and run freely over the years after, the fitted-floor model's median NSE is 0.77. Fitted after and run back over the years before, it is 0.79 (Figure 7; every well in Appendix A). The fixed-floor model scores 0.60 and 0.69 with the floor at 3.7 m, and 0.45 and 0.51 at mean high water; the fitted-floor model is the better of the two at 95 % of wells forward and 79 % in reverse. The TLM fails out of sample: −0.69 forward and −0.15 in reverse, and it is negative at 41 of 66 wells each way. Starting each run instead at the model's own equilibrium in 1930, as the hindcasts are run (Section 4.4), so that the model must find the level for itself, moves none of these medians by more than 0.04: the fitted-floor model scores 0.76 and 0.79, the fixed-floor model 0.56 and 0.66, and the fitted-floor model is the better of the two at 94 % of wells forward and 83 % in reverse. The split scores do not depend on starting each run from a known level.
+
+![](Pictures/NRG_v1_141_50_56_split_model_b.png){width="468.00pt" height="378.58pt"}
+
+Figure 7. The split-sample test at January 2018. For the open dune, the coastal forest and the main forest, the well whose NSE is the median of its set, run forward over the years after the split on coefficients fitted to the years before (left), and back over the years before on coefficients fitted to the years after (right). Observed in black; the fitted-floor model in green; the TLM in orange (dotted); the fixed-floor model of Section 3.2 in grey, with the floor at 3.7 m (dashed) and at mean high water (dash-dot). Without a drainage term the TLM drifts from the readings at most of these wells (Section 4.1). Heads are relative to the ground surface (grey, dotted).
+
+On the open dune the fitted-floor model scores 0.79 and 0.81, and in the coastal forest 0.78 and 0.80. Under the main forest every model fails: the fitted-floor model scores 0.12 forward and 0.20 in reverse, and the TLM −2.19 and 0.02. The split at January 2018 falls a month after the December 2017 clearfell beside the main forest, felled in winter when the trees draw little water, so at the felled well and the wells beside it the forecast runs across a change the model does not know about. That touches a handful of wells, not the main forest as a whole, and it cannot explain the main forest's failure, which is the same running back, from coefficients fitted after the felling.
+
+## []{#anchor-6}4.3 How much record each model needs
+
+The fitted-floor model needs less record for a forecast than might be expected. Fitted on only 24 months before 2018, its median forward NSE is already 0.71, against 0.77 from all of it (Figure 8a). On the same 24 months the fixed-floor model falls to −0.11 with its floor at 3.7 m and to −1.00 at mean high water, and the TLM to −6.1. With its floor at 3.7 m the fixed-floor model first reaches a median of 0.5 on 80 months, and 0.60 on the whole record before 2018; at mean high water it stays at or below 0.45 at every length tested. The TLM is negative at every record length tested, and at its full length it is the −0.69 of Section 4.2.
+
+The drainage coefficient settles more slowly than the forecast. For a stable β₃ (Section 3.5), the fitted-floor model needs 60 months at the median well (64 wells; L_B in Table 2; Figure 8b), and β₃ is identified on only 50 % of 24-month placements. The fixed-floor model needs 30: a set floor does not trade against an intercept, so β₃ is pinned on less record. Under the main forest the fitted-floor model's β₃ settles at only 7 wells, and only after 144 months.
+
+A short record therefore gives the fitted-floor model a forecast before it gives a settled coefficient. The fixed-floor model gives the reverse.
+
+The hindcasts of Section 3.5 ask the same of a short record. On Ranwell's 1951--53 seasons, 24 months of a well's record give 0.80 from the end of the record and 0.81 from its start, against 0.83 from the comparison window (Section 4.4). Over the drier decade of 1989--96, fitted on shorter records, from 24 months up and from either end of the modern record, the fitted-floor model puts the open-ground water table between 0.12 m too low and 0.21 m too high at the median well; the last 24 months alone, at the 3 of the 5 open-ground wells that have a fit, put it 0.02 m too high. 15 of these 16 medians lie within the model's ordinary error, the 0.21 m it can miss by over any 84-month span of the modern record (Section 4.7).
+
+![](Pictures/NRG_v1_141_50_06_record_length_paper.png){width="468.00pt" height="216.15pt"}
+
+Figure 8. How much record each model needs. (a) The median NSE of the forward split-sample forecast (Section 4.2) against the months fitted before January 2018, for the TLM (orange, dotted), the fixed-floor model with its floor at 3.7 m (grey, squares, dashed) and at mean high water (grey, diamonds, dash-dot) and the fitted-floor model (green); the last point is the whole record before the split. TLM medians below the axis are marked at its foot with their values. (b) For the three drainage models, the median over the wells of each well's median departure of β₃, refitted on every non-overlapping placement of each length, from its full-record value; dotted: the 20 % tolerance of Section 3.5. Each well's stable length is found well by well, so L_B (Table 2) need not lie where a median curve crosses the line.
+
+## []{#anchor-6}4.4 The hindcasts
+
+In the hindcasts each well free-runs from 1930 on its own present-day coefficients, and its levels over 1989--96 and 1951--53 are scored against readings that no fit has seen. The run is long so that the starting level is forgotten before the scored years: the 1989--96 levels do not depend on it. The coefficients are those of today's aquifer, so the test asks whether today's aquifer, given that era's weather, reproduces the levels then recorded; it is not a reconstruction of the aquifer as it was. These hindcasts carry the out-of-sample evidence of this section and of Section 4.7.
+
+One fitted-floor model fitted to the median level of the open-dune wells (the open-dune rule), run freely from 1930, follows the median of the reference network over the years the wells were read (Figure 9). Its coefficients are fitted to those wells, so the agreement shows the fit, not the model's skill.
+
+![](Pictures/NRG_47_06b_free_run_vs_wells_paper.png){width="468.00pt" height="209.37pt"}
+
+Figure 9. The open-dune rule run freely from 1930 on the RAF Valley weather (green), against the median of the 37 open-dune wells the rule is fitted on, in months with at least 20 of them read (black), over the years the wells were read. The rule's coefficients are fitted to these wells, so the figure shows the fit, not out-of-sample skill. The rule is not capped at the ground surface, so it rises above it in the wettest winters (2013, 2016). Water table relative to the ground surface.
+
+Over 1989--96, with each well's coefficients fitted to its last 98 months of record up to February 2026, the models are compared at the 5 wells on open ground (Figure 10); the wells under forest, and NW13, open but 57 m from the forest edge, are reported separately, because none of the three models represents what the trees do to the water, and under forest all three fail. On open ground the fitted-floor model puts the water table 0.14 m too high at the median well, with NSE 0.44. The fixed-floor model at 3.7 m is 0.30 m too low, with NSE −0.17, and at mean high water 0.37 m too low, with NSE −0.66.
+
+Under forest the order reverses (every forest well in Appendix D). At NW11, forest throughout, and WMC3, forest in 1989--96 and clear-felled in December 2017, the fixed-floor model at mean high water scores −0.08 and −0.10, and the fitted-floor model −3.78 and −6.97, 0.51 m and 0.45 m too high. NW9, open in 1989 and under canopy now, and NW13, beside the forest edge, are also too high under the fitted floor, and across the open wells, NW13 included, its score rises with distance from the forest edge (Spearman ρ = 0.94, p = 0.017). Pooled over all 9 wells, the fixed-floor model at 3.7 m is only 0.02 m out at the median, but that is wells too dry on open ground balanced by wells too wet under forest.
+
+![](Pictures/NRG_v1_71_39_04_hindcast.png){width="442.70pt" height="491.07pt"}
+
+Figure 10. The per-well hindcast of 1989--96. Each well free-runs from 1930 on fitted-floor coefficients fitted to its last 98 months of record, which do not overlap the decade, and is compared with the Countryside Council for Wales readings. The panels are grouped by land cover: open ground; NW13, open ground beside the forest edge; forest in 1989 (NW11, forest now, and WMC3, clear-felled in December 2017); and NW9, open in 1989 and under canopy now (Section 4.4). The grey lines are the fixed-floor model of Section 3.2, with the floor at 3.7 m (dashed) and at each well's depth to mean high water (dash-dot). They are the other candidate's answer in a drier climate (Section 4.8), not a second forecast. The green band is the fitted-floor model with β₁ raised by up to 10 %, allowing for a stronger response to rain in 1989--96 than now. Flat stretches at the foot of a well are readings at the bottom of the dipwell: the water was lower still.
+
+Run from each well's first reading in 1989--96 rather than from 1930, the fitted-floor model's results barely move: it scores 0.44 on open ground. The fixed-floor model's score moves, from −0.17 to 0.07, close to zero but still below it. The TLM, run the same way, is 1.53 m too low, with NSE −35. Run from 1930, as the other models are, it is 6.56 m too low, with NSE −602: its constant, fitted to 2018--2026, removes more each year than the weather of the decades before supplied, and the difference accumulates.
+
+On Ranwell's seasons the fitted-floor model does well at the headline sites (Figure 11). With each hindcast's mean offset removed, its median NSE is 0.83 at the three headline pairings, against 0.46 for the fixed-floor model at 3.7 m and 0.58 at mean high water. The lead holds on those three pairings only: over all 11, the fitted-floor model scores 0.67, the fixed-floor model 0.57 at 3.7 m and 0.73 at mean high water. The seasonal timing is reproduced at all three sites. The 1951 summer draw-down is under-predicted at two of them, and the 1953 recession over-predicted.
+
+![](Pictures/NRG_v1_138_44_07c_hindcast_paper.png){width="468.00pt" height="424.27pt"}
+
+Figure 11. Ranwell's 1951--53 monthly mean levels at the three headline sites (black) against the free run at the paired well of the fitted-floor model (green) and of the fixed-floor model, with its floor at 3.7 m (grey, dashed) and at mean high water (grey, dash-dot), each on coefficients fitted to the last 98 months of the well's record. Each run's own mean offset is removed, so the figure scores the seasonal swing, not the level, and each run is capped at the ground surface (dotted). Lines break where a month has no reading. Site 8 was read in 1951 only, in 10 months.
+
+The two results do not conflict: the seasons test scores the swing about the mean, and the drier decade scores the mean itself. Section 4.7 sets that error beside the model's error over spans of the same length in the modern record.
+
+## []{#neighbouring-wells}4.5 Neighbouring wells
+
+Section 3.6 describes both tests. Copying from the nearest well did best, and was adopted (Figure 12a). Figure 13 shows one well from each stretch, hidden and refilled. Over both stretches it missed the hidden spring levels by a median 0.041 m, against 0.091 m for the fitted-floor model run on the weather and 0.143 m for the fixed-floor model at 3.7 m. The early stretch, which holds the high water levels of 2006--08, was harder for both: 0.075 against 0.207 m; the late stretch gave 0.037 against 0.082 m. The best-correlated well did almost as well (0.042 m). The further the donor, the larger the miss (Figure 12b; Spearman ρ = +0.60). With the adopted method, 72 of the 88 wells gain 4,721 filled months, and 28 gaps have no suitable donor and stay empty. Filled months are marked as such. No fit in this paper uses them. This tests the repair of a record, not prediction.
+
+![](Pictures/NRG_v1_71_51_10_gap_fill_nearest.png){width="468.00pt" height="224.64pt"}
+
+Figure 12. Filling gaps from neighbouring wells (Section 4.5). (a) How far each method missed the hidden spring level, in a stretch before 2018 (red: March 2006 to August 2010) and one after it (blue: September 2021 to February 2026), with donors within 50 m of their target left out; bars are medians, on a log scale, with the number of wells under each. The model bars are the fitted-floor model and the fixed-floor model at 3.7 m, run on the weather. (b) The same misses against the distance from donor to target, for the nearest-well and best-correlated methods; the dashed line is the 50 m cut-off. Neighbours under 50 m (shaded) are shown for context and are left out of (a). The donors more than 1 km away are all in the early stretch, when fewer wells were read.
+
+![](Pictures/NRG_v1_132_51_11_gap_fill_example.png){width="468.00pt" height="355.68pt"}
+
+Figure 13. What a filled record looks like: one well from each test stretch of Figure 12, its readings hidden and refilled as the test does. Each panel shows the well whose miss with the adopted method, copying from the nearest well, is closest to its stretch's median miss, among the wells all three methods could fill. (a) NW7, readings hidden from March 2006 to August 2010 (shaded), filled from its nearest well, CEH9, 314 m away (blue), and from its best-correlated well, CEH1, 402 m away (orange, dashed). (b) CEH16, hidden from September 2021 to February 2026, filled from NW9, 70 m away, which is both its nearest and its best-correlated well, so the two fills are one line. Green: the fitted-floor model run on the weather. Black: the readings, shown through the hidden stretch for comparison. Circles are the observed spring means, diamonds the nearest-well fill's. Averaged over the hidden springs, the nearest well missed by 0.083 m at NW7 and 0.037 m at CEH16. At NW7 the best-correlated well missed by 0.116 m, although its line follows the 2007--08 peaks more closely, and the fitted-floor model by 0.243 m. At CEH16 the fitted-floor model missed by 0.060 m. The stretch medians are 0.075 and 0.037 m (Figure 12a).
+
+Transfer holds across the open dune: median r² 0.82 against 0.83 on the wells' own coefficients, and median absolute bias 0.10 m against 0.07 m. In the forest the shape transfers (0.68 against 0.70) and the level holds, narrowly: median absolute bias 0.22 m against 0.18 m, a difference of 0.040 m inside the 0.05 m tolerance. Over the drier decade of 1989--96, on open ground, a neighbour's coefficients put the level a median 0.04 m too high, and 0.12 m out in absolute terms against 0.14 m on each well's own (NSE 0.46 against 0.44; median distance 210 m).
+
+## []{#anchor-7}4.6 Where the fixed floor does better
+
+The fixed-floor model does better than the fitted-floor model on two things: its β₃ settles on a shorter record, 30 months at the median well against 60; and its β₃ is identified at 3 of the 9 main-forest wells, where the fitted-floor model's β₃ is identified at none. Both come from fixing the floor: a set floor does not trade against an intercept (Section 4.7).
+
+It did not, however, deliver the physics it was built for. At one main-forest well, CEH14, the 3.7 m floor still returns a negative β₃ and the free run diverges: the fit needs water from beyond the rain on the well, which may come from the dune ridge beside it, but the record cannot show that. NSE −10.94, against 0.39 for the TLM and 0.50 for the fitted-floor model. Its closer median on the drier decade does not survive separating the open ground from the forest (Section 4.4).
+
+## []{#anchor-7}4.7 Diagnostic checks
+
+### []{#anchor-7}4.7.1 The drier-decade bias
+
+The model puts the 1989--96 water table 0.14 m too high at the median open-ground well (Section 4.4). That is within the model's ordinary error over a span of that length. To measure that error, the model was run the same way at the same wells over each 84-month span of the modern record that ends before the fit window. In those spans the rainfall less PET was within 46 mm a year of the modern record's mean, and the model was between 0.21 m too low and 0.06 m too high at the median well. 1989--96 was 110 mm a year drier, and the model runs higher there than over any modern span; but the two driest modern spans put it 0.21 m too low and 0.01 m out. One drier decade cannot show whether a drier climate pulls the model too high.
+
+The model's own error shows within the modern record, where the warren changed little. Run freely from 1930, the open-dune rule matches the median level of the 37 open-dune wells it is fitted on to within 0.01 m over 2010--26, but sits above it by 0.11 m over 2012 and 0.12 m over 2019 (Figure 9), years in which neither the vegetation nor the coast changed enough to account for it. The departure is at most weakly larger after a drier year (Spearman ρ = −0.14 against the preceding twelve months' rainfall less PET): not every dry year shows it, and over spans the length of the 1989--96 record the driest modern spans do not.
+
+Three other explanations were checked, and none accounts for the bias (Appendix C.2). A change in the coefficients since then, tested at 17 wells fitted either side of the December 2017 clearfell, would set the hindcast too high only where felling reached a well, and the open-ground wells are all at least 275 m from the forest. Penman--Monteith in place of Thornthwaite would raise the modelled level further, by about a tenth of the bias. The retreat of the coast would leave the model too low nearest the sea, but its error shows no trend with distance from the coast (Spearman ρ = 0.20, p = 0.61).
+
+### []{#anchor-8}4.7.2 What the fitted floor is
+
+The fitted-floor model's intercept, α_B = β₃·*d*, and β₃ trade against each other: their least-squares estimates correlate at 0.96 at the median well. The readings lie mostly near each well's mean level, so the record fixes how fast the water drains at that level, but not β₃ and the intercept separately: a larger β₃ with a larger intercept fits almost as well as a smaller pair. The level the drainage refers to is therefore fitted rather than physical, and lies near each well's mean, a median 1.7 m below ground on the comparison window.
+
+Sampled at the surveyed wells, the LiDAR terrain model from Natural Resources Wales and the Welsh Government reads a mean 0.37 m high on open dune; moving the floor by 0.50 m, more than that bias, changes the fixed-floor model's median split NSE by 0.02 and its response time by 1.9 months.
+
+### []{#anchor-8}4.7.3 The main forest
+
+Away from CEH13 and CEH14, the two models agree on β₃ under the main forest: 0.010 to 0.039 with the floor fixed at 3.7 m and 0.011 to 0.036 with it fitted, and they score alike across the split (median NSE 0.22 and 0.23 forward and back, against 0.22 and 0.23).
+
+The split test's largest disagreement is in the main forest. Run back over 2010--2017 on coefficients fitted after the split, the fitted-floor model puts its wells a median 0.27 m too high, and run forward it puts them 0.28 m too low, against no more than 0.09 m on the open dune and 0.04 m in the coastal forest. All 9 main-forest wells are too low going forward under every model, and 8 of the 9 too high going back. The main forest therefore stood lower for its weather before 2018 than after, and the gap widened through the earlier years, from 0.12 m in 2010 to 0.67 m in 2017. It is not the December 2017 clearfell. The offset is the same at the 2 main-forest wells beside the felling (0.27 m) as at the 5 unfelled forest controls (0.24 m), and the clearfell test above finds the rainfall response unchanged at those controls. The cause lies outside this paper. For the model, it means that a fit made on one side of a shift in the forest's base level misplaces the other side by about that much.
+
+## []{#anchor-8}4.8 Projected summer levels
+
+Under the scenario of Section 3.7, in the 2050s the median sustained fall of the summer level is 0.18 m (0.03 to 0.34 m from the 10th to the 90th percentile). The 2050s scenario lowers the annual water balance (rainfall less PET) by 117 mm a year. That is about as much as the drier decade of 1989--96 fell below the modern record (110 mm a year), so this projection sits inside the range the hindcast has tested, and carries its error. In the 2080s the median fall is 0.37 m (0.13 to 0.60 m), under a scenario that lowers the annual water balance by 238 mm a year, beyond anything in the record.
+
+The record cannot say whether these falls are too small: the one drier decade puts the model too high, but by no more than its ordinary error (Section 4.7). The fixed-floor model, the other candidate, puts them at 0.23 and 0.47 m, and at mean high water at 0.28 and 0.58 m. Its slower return carries a summer deficit forward. It is quoted beside every projection as the other candidate's answer, not as a second forecast. The main forest is not projected.
+
+The PET method moves the projection as much as the choice of model does (Figure 14). Penman--Monteith, which also follows humidity and sunshine, gives falls of 0.17 m in the 2050s and 0.37 m in the 2080s: about the same as Thornthwaite with its heat index kept as recorded. The two temperature formulas left to follow the warming give about half: Oudin, 0.12 and 0.24 m; Thornthwaite with its heat index recomputed, 0.10 and 0.22 m.
+
+Oudin's PET grows only in proportion to the temperature plus 5 °C, so it does not see the drier air and stronger sunshine that UKCP18 projects for summer. Recomputing Thornthwaite's heat index raises the formula's exponent and damps its own response.
+
+![](Pictures/NRG_v1_141_50_61_projection_by_pet_method.png){width="468.00pt" height="222.94pt"}
+
+Figure 14. The projected summer fall of the water table under UKCP18 RCP8.5, in the 2050s (left) and the 2080s (right), with PET worked out four ways: by Thornthwaite's method with its heat index kept as recorded (the method of Section 3.7), by Penman--Monteith, by Oudin's formula, and by Thornthwaite's method with its heat index recomputed. Each marker is the 50th percentile over the 3,000 UKCP18 samples of the median fall over the 56 wells where β₃ is identified under the fitted floor and both fixed floors, and the bar runs from the 10th to the 90th percentile. Green: the fitted-floor model; grey: the fixed-floor model with its floor at 3.7 m (squares, dashed) and at mean high water (diamonds, dash-dot).
+
+Table 4 sets the three models side by side on every test in this paper.
+
+**Table 4.** The three models on every test in this paper. Medians over the reference wells unless stated. Free-run NSE: in-sample over the comparison window (Section 4.1). Split-sample NSE: fitted on one side of January 2018 and run freely across the other (Section 4.2). Ranwell: NSE after each hindcast's mean offset is removed, three headline pairings (Section 4.4). 1989--96 bias: modelled less observed level, + = too wet (Section 4.4); open-ground and forest wells reported separately. Record for a stable β₃ (L_B, as in Table 2): Section 4.3. Summer fall: UKCP18 RCP8.5, at the 56 wells where β₃ is identified under the fitted floor and both fixed floors (Section 4.8). ---: not computed. The record for a stable β₃ at mean high water is on the same test as Section 4.3. The TLM's three 1989--96 entries are from runs started at each well's first reading; run from 1930 it drifts metres (Section 4.4).
+
+  ---------------------------------------------- ------------- ------------- ------------- ------- --------------------------------
+  Free-run NSE, comparison window                0.83          0.76          0.69          0.40    Fitted
+  Split-sample NSE, forward                      0.77          0.60          0.45          −0.69   Fitted
+  Split-sample NSE, reverse                      0.79          0.69          0.51          −0.15   Fitted
+  Forward NSE from two years of record           0.71          −0.11         −1.00         −6.1    Fitted
+  Ranwell 1951--53 seasons, NSE                  0.83          0.46          0.58          ---     Fitted
+  1989--96 NSE, 5 open-ground wells              0.44          −0.17         −0.66         −35     Fitted
+  1989--96 level bias (m), 5 open-ground wells   +0.14         −0.30         −0.37         −1.53   Fitted
+  1989--96 NSE, 2 forest wells (NW11, WMC3)      −5.37         −2.63         −0.09         −27     None forecasts; MHW least bad
+  CEH14 free-run NSE                             0.50          −10.94        0.07          0.39    Fitted
+  Record for a stable β₃, L_B (months)           60            30            36            ---     Fixed
+  Summer fall, 2050s / 2080s (m)                 0.18 / 0.37   0.23 / 0.47   0.28 / 0.58   ---     quoted beside the fitted floor
+  ---------------------------------------------- ------------- ------------- ------------- ------- --------------------------------
+
+# []{#anchor-8}5. Discussion
+
+## []{#anchor-8}5.1 Which model to use, and why
+
+The fitted-floor model is the one to use. It forecasts best on every within-record test: in-sample, across the split both ways, and from two years of record. It reproduces the seasons of another climate best at Ranwell's three headline sites. On the drier decade it is closest wherever the readings record the water table. The TLM drifts on every free run, so a forecast needs a drainage term. A settled β₃ gives what a forecast alone does not: the response time, *a*, the months a departure from the water table's equilibrium takes to shrink by about two-thirds (Section 3.2). That decides how far a dry summer carries into the next year, and it is what a projection needs and what would let the model be carried to another dune. The fitted-floor model forecasts well on 24 months but settles β₃ only on 60. The fixed-floor model settles it on 30, but only because its floor is set in advance, and the β₃ it settles on makes the water table respond too slowly. On the full record its response time is a median 15 months with the floor at 3.7 m and 29 at mean high water, against 6.4 months for the fitted-floor model and 5.4 months for the observed levels themselves (Section 3.2).
+
+The fixed-floor model's advantages are narrower than they look. It settles its drainage coefficient on a shorter record and finds it identified at 3 of the 9 main-forest wells, but that comes from a floor set by rule rather than measured, and even with the floor below the water table β₃ comes out negative at CEH14 (−0.024); and its closer median on the drier decade is a cancellation of open ground against forest. Its one remaining use is as the other candidate's answer in a drier climate. Its slower return carries a summer deficit forward, so its projected fall is quoted beside the fitted-floor model's (Section 4.8).
+
+## []{#anchor-8}5.2 Limits of the fitted-floor model
+
+The model describes the warren as it is now. Its coefficients are fitted to the modern record, so a hindcast asks how today's warren would have responded to an earlier climate, not how the warren of that time did. The warren has changed since: the forest has grown, been thinned and been felled, the coast has retreated, slacks have been scraped, and the climate is warmer. Where a hindcast departs from the old readings, part of the departure may be the warren's change rather than the model's error. The forest wells of 1989--96 show it most clearly (Section 4.4): at NW9 the canopy has closed over a well that was open when the modern record began, and WMC3 was felled in 2017. Within the modern record, where the warren changed little, the model's own error is of the same order (Section 4.7).
+
+If a drier climate does pull the model too high (Section 4.7), the cause would be its single time scale. The fitted-floor model returns quickly to a base learned from the modern record. Under a lasting drier shift, such as 1989--96, its level would therefore fall less than the observed water table fell, and it would stand too high. Testing that needs a drier span than the modern record holds.
+
+Under the main forest β₃ is not identified on the record using the fitted-floor model, and the split-sample forecast fails (Section 4.2). Those wells are therefore withheld from projection, no drainage coefficient is quoted there, and their coefficients are reported as a range, never as a median. The two floors agree on the forest's drainage rate where it is identified (Section 4.7), so it does not depend on which floor is assumed. Whether the forest's slow response is real, or a forcing that misrepresents the forest's evapotranspiration, the record does not resolve. The coastal forest is pine too and does not behave like the main forest, which points to the main forest's own ground rather than its canopy.
+
+The fitted-floor model pays for its fit. Its intercept and β₃ trade against each other (Section 4.7), so the level its drainage refers to is fitted rather than physical. It restates the water level rather than measuring a floor, and its drainage coefficient is not a conductivity: the model has one store per well, with no lateral flow between wells. Nor does a well drain in one direction. The warren is a lobe bounded by the sea on its western and southern sides and by the Afon Braint and the warren's eastern edge on the third, so a well's drainage rate reflects its distance to all of them, and one coefficient cannot be read as a property of the sand beneath that well.
+
+The forcing comes from one climate station outside the site, at monthly resolution. Thornthwaite PET is an index of demand rather than a measured flux, so β₂ is an effective coefficient. The model is linear, one-dimensional and time-invariant; changes in land cover over the record are handled elsewhere, by before--after designs. The water levels are measured from each well's own ground surface and need no terrain model; only the floor at mean high water rests on ground elevations, from the 2010 differential-GPS survey at 59 of the 66 wells and the LiDAR terrain model at the other 7. Errors in the ground elevations move the fixed floor but barely change its skill (Section 4.7). The independent tests of a lasting shift rest on 5 open-ground wells in one decade, and the seasons test on three approximately placed sites in another.
+
+## []{#anchor-8}5.3 Using the chosen model
+
+There are two choices in using the fitted-floor model: whose coefficients, a well's own or its nearest neighbour's, and how much record, the full record or only a few years (Figure 15). On the coming years each serves: a well's own coefficients give 0.77 on the full record and 0.71 on 24 months, and a neighbour's forecast the open dune nearly as well as the well's own (Sections 4.3 and 4.5). This is the result a manager with a new dipwell can use. On another climate's seasons, 24 months of a well's record serve about as well as its comparison window (Section 4.3). Over a lasting drier shift, on open ground, neither choice takes the median error beyond the model's ordinary error: 15 of the 16 shorter-record medians lie within it, and a neighbour's coefficients put the 1989--96 level about as close as a well's own (Sections 4.3 and 4.5). A shorter record adds little, and part of the error may be the warren's own change since.
+
+![](Pictures/NRG_v1_140_50_55_decision_tree_wells.png){width="468.00pt" height="424.13pt"}
+
+Figure 15. What the model lets you predict (Section 5.3). Each path from a well's record ends in the fitted-floor model's skill on the coming years (the forecast beyond 2018), on another climate's seasons (Ranwell's 1951--53 readings) and over a lasting drier shift (the 1989--96 level). The drier shift is over the open-ground wells. Ticks mark the neighbour test against each well's own coefficients, on a rule fixed before the run, and, on the drier shift, a well's own coefficients against the model's ordinary error over a span that long (0.21 m, Section 4.7), and no test failed, so no cross is drawn; where a well's drainage is not identified, as under the main forest here, the model is not used for prediction. Own coefficients over about eight years are fitted on the record before 2018 for the forecast, and on the comparison window, 2018--26, for the other two. On the drier shift, the 24-month median is over the 3 of the 5 open-ground wells that have a fit; 15 of the 16 shorter fits lie within the model's ordinary error, and none is consistently better. Every value is one that Sections 4.2 to 4.5 give, and the ordinary error is that of Section 4.7.
+
+Free-base transfer-function models, of which Pastas is the reference implementation, are the right form for forecasting within the recorded climate, and the comparison here supports that use. What transfer-function practice does not usually do is test a forecast against a different climate. At this site that test finds the model's main limitation, and it needed records older than the network. The two practices are complementary: the fit says what the record supports, and the old records say how far it carries. Under a high-emissions climate, the summer fall the fitted-floor model projects (Section 4.8) is a property of today's warren, to be judged alongside the warren's own changes.
+
+## []{#anchor-8}5.4 Comparison with published work
+
+Few-parameter response-function models forecast heads within the recorded climate as well as more complex methods: in a recent comparison of fifteen teams, lumped models with a handful of parameters did as well as machine-learning models at most of the wells (Collenteur et al., 2024). That comparison, like most, was scored inside the climate the models were fitted on. A good fit does not settle a model's internal quantities either: three lumped models fitted heads equally well across Europe yet gave different recharge (Seidenfaden et al., 2023), and the trade-off between the fitted-floor model's intercept and β₃ (Section 4.7) is an instance of what Beven (2006) calls equifinality: different sets of parameter values that fit the record equally well. Record length has been found to matter more than the number of readings for this class of model (van der Spek and Bakker, 2017); here a short record gives a forecast well before it gives a settled β₃ (Section 4.3).
+
+The 1989--96 hindcast is a differential split-sample test in the sense of Klemeš (1986): the model is tested on a climate unlike the one it was fitted on. Across 216 catchments, models fitted in a wetter climate than the one they were tested in were biased towards too much water (Coron et al., 2012), the direction of the bias found here. Conceptual models whose stores return within a season have been found unable to follow multiyear declines, for the same reason Section 5.2 gives (Fowler et al., 2020), and a catchment's response can itself shift after a long dry spell (Peterson et al., 2021), which a model with fixed coefficients cannot follow.
+
+Thornthwaite's method was chosen because it needs temperature alone (Section 2). Over Britain, Oudin's temperature-based formula matched the Met Office's gridded potential evaporation better than Penman--Monteith did. Under projected climate, though, the two changed differently, Oudin's rising more evenly through the year (Kay and Davies, 2008). Here too Oudin's summer rise is the smaller, and it halves the projected fall (Section 4.8). Thornthwaite does the same if its heat index is recomputed from the warmer climate. Kept as recorded, the heat index gives about the Penman--Monteith fall from temperature alone. Over Great Britain, Thornthwaite's formula gave among the smallest projected rises of twelve PET formulas, and Penman--Monteith's lay within their range (Prudhomme and Williamson, 2013). Across France, Oudin's and five other formulas projected similar rises, Hamon's the largest, and Penman--Monteith's sat near the mean of all seven (Lemaitre-Basset et al., 2022).
+
+A manager with only a temperature record can therefore project a Penman--Monteith-like fall by holding the heat index fixed, and would understate the fall by recomputing it or by using Oudin's formula. That agreement is found here, on one ensemble with wind held at today's, and is not a general rule. None of the four methods includes the closing of leaf pores as CO₂ rises, and potential-evaporation formulas that leave it out overstate drying under warming (Milly and Dunne, 2016); formulas that treat evaporative demand as independent of rainfall overstate it further (Kim and Choi, 2026). The falls of Section 4.8 may therefore be too large, more so for the 2080s. UKCP18 has been carried to groundwater levels nationally with an ensemble and a lumped model (Hannaford et al., 2023); the seasonal scaling used here is simpler.
+
+Published gap-filling methods are mostly model-based, from transfer-function models with kriged residuals (Peterson and Western, 2018) to mixed models on weather and trend terms (Marchant et al., 2022). Simulated fills can bias local extremes (Brakkee et al., 2022), which is consistent with the nearest well's copy beating the model fill here (Section 4.5). Scoring the fills on the mean spring level matches what the vegetation responds to. In dune slacks, the mean spring level of the preceding five years was the best predictor of the vegetation's moisture response among the metrics tested (van Willegen et al., 2025). The wettest and driest slack communities were separated by about 0.4 m of mean annual minimum level (Curreli et al., 2013), a scale against which the projected falls can be read.
+
+## []{#anchor-8}5.5 Open questions
+
+Two questions remain, each with the measurement or test that would settle it. Where is the drainage base? No survey measures it at the wells, but it lies deeper than 3.7 m: at boreholes NH1 and NH2, on the western dune, the sand is saturated for 6.5 m below the water table (Betson et al., 2002). Knowing it would not by itself improve a forecast: the deeper the fixed floor, the slower the model's response (Figure 3b), 15 months at 3.7 m and 29 at mean high water against 5.4 in the observed levels, on the full record, and the lower its split-sample score (Section 4.2). A mapped till surface or an estuary outlet level would give the fixed-floor model a floor set independently of the fit; it would replace the fitted floor only if it did as well on the tests of Section 4. What quantity matters ecologically? The model gives monthly level, depth below ground, seasonal range and recovery time; if what matters for the vegetation is the duration above a threshold, the timing of the spring maximum or the months within reach of the roots, the model should be scored on that.
+
+## 5.6 Applying the test elsewhere
+
+The tests need only what a monitored aquifer usually has, with one exception. A manager with a monthly head record and a climate station nearby can repeat them in four steps. Each fit should declare its window.
+
+\(1\) Split the record. Fit each candidate on one side of a date and run it freely across the other, both ways. A model that fits but does not forecast shows here, as the TLM did (−0.69 forward). (2) Shorten the fit. Refit on shorter stretches before the split, to find how much record gives a usable forecast and how much gives a settled drainage coefficient. Here they were 24 and 60 months. (3) Run back into another climate. Where older readings exist from a climate unlike the fitting window, run the present-day coefficients from the start of the climate record. Score them against those readings, and set the error beside the model's error over spans of the same length in the modern record. Such records are the exception, and this was the test that found this model's main limitation. (4) Borrow a neighbour's coefficients. Run each well on its nearest neighbour's coefficients, to learn whether a new well can be forecast at once.
+
+Some findings rest on this site. The aquifer is dune sand, the water table shallow and unconfined, and the response time short (6.4 months at the median well under the fitted floor). The record a forecast needs, the distance over which a neighbour's coefficients serve and the size of the drier-decade error may all differ elsewhere. The failure under the main forest belongs to this forest, and its cause is not known.
+
+Two findings follow from the form of the models rather than from the site, and are expected to carry over.
+
+-   A model whose drainage is constant, as in the TLM, has no level to return to, so on a free run it accumulates any difference between the climate it was fitted on and the climate it is run over.
+-   A floor set in advance fixes the response time with it: a floor set too deep slows the modelled response and enlarges a projected fall (Section 4.8).
+
+Both should still be checked at the next site, not assumed.
+
+The tests do not apply where the models do not. Examples are:
+
+-   confined aquifers, whose head answers to recharge and pressure far from the well;
+-   wells dominated by abstraction, or by drainage works that change over the record;
+-   records shorter than about 24 months, the shortest on which a forecast was tested here.
+
+# []{#anchor-8}6. Conclusions
+
+A head-only model chosen by its fit can fail as a forecast, and the failure shows only on months the model has not seen. Four models were fitted to monthly heads in a shallow unconfined dune aquifer, differing only in how the water table drains. Their order was the same in-sample and out of sample, but in-sample the gaps were small and partly the work of an extra coefficient. Out of sample, the traditional linear model, whose drainage is constant, went from a median NSE of 0.40 in-sample to −0.69 forward across the split (over 64 and 66 wells), worse than quoting each well's mean. A model without drainage drifts and cannot forecast.
+
+Fitting the drainage floor, as the exponential-response model of Pastas does, forecast better than fixing it on every within-record test. Its median split-sample NSE was 0.77 forward and 0.79 in reverse, against 0.60 and 0.69 with the floor fixed at 3.7 m. It forecast usefully from 24 months of record (0.71), and on the open dune a new well could borrow its neighbour's coefficients. Fixing the floor fixes the response time with it: with the floor at 3.7 m the median response time was 15 months, against 6.4 with the floor fitted and 5.4 in the observed levels, and a slower return enlarges a projected fall (Section 4.8). The fixed floor's closer median on the drier decade came from errors on open ground and under forest that cancel.
+
+A record from a different climate tested what a split of the modern record cannot. The fitted-floor model was run back from 1930 on present-day coefficients against a decade, 1989--96, that no fit had seen. On open ground it put the water table 0.14 m too high. That is within its ordinary error over the modern record (0.21 m), but higher than over any modern span of that length. One decade cannot show whether a drier climate pulls the model too high, and part of the departure may be the site, which has changed since. The model describes the site as it is now, so its projections show how today's site would respond to a changed climate and can be judged only alongside the changes the site itself will go through. No model forecast under the main forest, where the drainage coefficient is not identified, and those wells are withheld from projection.
+
+At the test site, under a high-emissions climate, the model puts the median fall of the summer level at 0.18 m in the 2050s, within the range the hindcast has tested, and 0.37 m in the 2080s, beyond it. With only a temperature record, Thornthwaite's method with its heat index kept as recorded gives the fall a Penman--Monteith formula gives; recomputing the heat index, or using Oudin's formula, gives about half.
+
+What carries to another aquifer is a procedure, not a set of coefficients. Before a head-only model's forecast is trusted, it should be tested against a climate it was not fitted on, with its fitting basis declared.
+
+# []{#anchor-8}Data availability
+
+The dipwell record, the analysis code and every output from which this paper's numbers, tables and figures are set are archived at Zenodo (doi:10.5281/zenodo.19567643) and maintained at https://github.com/newbroman/Newborough_Hydrology. The record and outputs are released under CC BY 4.0 and the code under the MIT licence. Each number in the text is read from a named output file. A single command, run_analysis.py \--paper M, reruns only the steps this paper uses, and a page in the repository traces each number to its file and the script that writes it. Third-party inputs: RAF Valley monthly rainfall and temperature (Met Office Historic Station Data) and hourly weather (Met Office MIDAS Open, via CEDA), both under the Open Government Licence; the LiDAR terrain model (Natural Resources Wales / Welsh Government, Open Government Licence); the Countryside Council for Wales readings of 1989--96 (Open Government Licence), published in the repository; the UKCP18 probabilistic projections (Met Office Hadley Centre, Open Government Licence, via CEDA), for which the derived factors and the scripts that make them are in the repository, with the archive addresses and checksums of the source files; and Ranwell's 1951--53 readings, transcribed from Ranwell (1959).
+
+# []{#anchor-8}CRediT authorship contribution statement
+
+M. Hollingham: Conceptualization, Methodology, Software, Formal analysis, Investigation, Data curation, Writing -- original draft, Writing -- review & editing, Visualization.
+
+# []{#anchor-8}Declaration of competing interest
+
+The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+# []{#anchor-8}Funding
+
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+# []{#anchor-8}Acknowledgements
+
+The author thanks the Centre for Ecology & Hydrology (CEH) for providing the materials for the initial installation of the dipwell network, and the Countryside Council for Wales for the 1989--96 water-level record. Weather data for RAF Valley are from the Met Office (Historic Station Data; the hourly weather from MIDAS Open, via the Centre for Environmental Data Analysis), and the UKCP18 projections from the Met Office Hadley Centre; all are © Crown copyright. The LiDAR terrain model is from Natural Resources Wales and the Welsh Government. These datasets and the Countryside Council for Wales readings are used under the Open Government Licence v3.0. The study was otherwise conducted as an independent research project.
+
+# []{#anchor-8}Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
+
+During the preparation of this work the author used Anthropic's Claude (successive Claude Opus and Claude Fable models, accessed through the Claude desktop application) for substantial drafting and editing of the manuscript text: composing prose from the author's analytical outputs and decisions, structuring and restructuring sections, and correcting the text against the study's committed analytical outputs. The conception and design of the study, the twenty-one-year manual dipwell record on which it rests, the analytical decisions, and the interpretation of the results are the author's own. Numerical values in the manuscript are set from the committed outputs of the analysis pipeline, and a decision log records the methodological and editorial calls made by the author during the work. After using this tool the author reviewed and edited the content as needed and takes full responsibility for the content of the published article.
+
+# []{#anchor-8}References
+
+Bakker, M. and Schaars, F., 2019. Solving groundwater flow problems with time series analysis: you may not even need another model. *Groundwater* 57 (6), 826--833. https://doi.org/10.1111/gwat.12927.
+
+Betson, M., Connell, L. and Bristow, C., 2002. Groundwater modelling of Newborough Warren. In: Bristow, C. (Ed.), The Impact of Forestry on Coastal Geomorphology at Newborough Warren/Ynys Llanddwyn NNR, SSSI, pSAC. Volume 5: Hydrogeology. Report to the Countryside Council for Wales, Contract FC 73-05-18. Department of Geological Sciences, UCL, and School of Earth Sciences, Birkbeck, University of London.
+
+Beven, K., 2006. A manifesto for the equifinality thesis. *Journal of Hydrology* 320 (1--2), 18--36. https://doi.org/10.1016/j.jhydrol.2005.07.007.
+
+Brakkee, E., van Huijgevoort, M.H.J. and Bartholomeus, R.P., 2022. Improved understanding of regional groundwater drought development through time series modelling: the 2018--2019 drought in the Netherlands. *Hydrology and Earth System Sciences* 26 (3), 551--569. https://doi.org/10.5194/hess-26-551-2022.
+
+Collenteur, R.A., Bakker, M., Caljé, R., Klop, S.A. and Schaars, F., 2019. Pastas: open source software for the analysis of groundwater time series. *Groundwater* 57 (6), 877--885. https://doi.org/10.1111/gwat.12925.
+
+Collenteur, R.A., Haaf, E., Bakker, M., Liesch, T., Wunsch, A., Soonthornrangsan, J., White, J., Martin, N., Hugman, R., de Sousa, E., Vanden Berghe, D., Fan, X., Peterson, T.J., Bikše, J., Di Ciacca, A., Wang, X., Zheng, Y., Nölscher, M., Koch, J., Schneider, R., Benavides Höglund, N., Krishna Reddy Chidepudi, S., Henriot, A., Massei, N., Jardani, A., Rudolph, M.G., Rouhani, A., Gómez-Hernández, J.J., Jomaa, S., Pölz, A., Franken, T., Behbooei, M., Lin, J. and Meysami, R., 2024. Data-driven modelling of hydraulic-head time series: results and lessons learned from the 2022 Groundwater Time Series Modelling Challenge. *Hydrology and Earth System Sciences* 28 (23), 5193--5208. https://doi.org/10.5194/hess-28-5193-2024.
+
+Coron, L., Andréassian, V., Perrin, C., Lerat, J., Vaze, J., Bourqui, M. and Hendrickx, F., 2012. Crash testing hydrological models in contrasted climate conditions: an experiment on 216 Australian catchments. *Water Resources Research* 48 (5), W05552. https://doi.org/10.1029/2011WR011721.
+
+Curreli, A., Wallace, H., Freeman, C., Hollingham, M., Stratford, C., Johnson, H. and Jones, L., 2013. Eco-hydrological requirements of dune slack vegetation and the implications of climate change. *Science of the Total Environment* 443, 910--919. https://doi.org/10.1016/j.scitotenv.2012.11.035.
+
+Fowler, K., Knoben, W., Peel, M., Peterson, T., Ryu, D., Saft, M., Seo, K.-W. and Western, A., 2020. Many commonly used rainfall-runoff models lack long, slow dynamics: implications for runoff projections. *Water Resources Research* 56 (5), e2019WR025286. https://doi.org/10.1029/2019WR025286.
+
+Freeman, S., 2008. The hydrological impact of Corsican pine plantation on the dune system at Newborough Warren, Anglesey. Unpublished BSc Honours dissertation, University of Wales, Bangor.
+
+Hannaford, J., Mackay, J.D., Ascott, M., Bell, V.A., Chitson, T., Cole, S., Counsell, C., Durant, M., Jackson, C.R., Kay, A.L., Lane, R.A., Mansour, M., Moore, R., Parry, S., Rudd, A.C., Simpson, M., Facer-Childs, K., Turner, S., Wallbank, J.R., Wells, S. and Wilcox, A., 2023. The enhanced future Flows and Groundwater dataset: development and evaluation of nationally consistent hydrological projections based on UKCP18. *Earth System Science Data* 15 (6), 2391--2415. https://doi.org/10.5194/essd-15-2391-2023.
+
+Kay, A.L. and Davies, H.N., 2008. Calculating potential evaporation from climate model data: a source of uncertainty for hydrological climate change impacts. *Journal of Hydrology* 358 (3--4), 221--239. https://doi.org/10.1016/j.jhydrol.2008.06.005.
+
+Kim, D. and Choi, M., 2026. A structural correction to atmospheric evaporative demand narrows the gap between offline aridity diagnostics and Earth system model projections. *npj Climate and Atmospheric Science* 9, 34. https://doi.org/10.1038/s41612-025-01306-3.
+
+Klemeš, V., 1986. Operational testing of hydrological simulation models. *Hydrological Sciences Journal* 31 (1), 13--24. https://doi.org/10.1080/02626668609491024.
+
+Knotters, M. and Bierkens, M.F.P., 2000. Physical basis of time series models for water table depths. *Water Resources Research* 36 (1), 181--188. https://doi.org/10.1029/1999WR900288.
+
+Knotters, M. and van Walsum, P.E.V., 1997. Estimating fluctuation quantities from time series of water-table depths using models with a stochastic component. *Journal of Hydrology* 197 (1--4), 25--46. https://doi.org/10.1016/S0022-1694(96)03278-7.
+
+Lemaitre-Basset, T., Oudin, L., Thirel, G. and Collet, L., 2022. Unraveling the contribution of potential evaporation formulation to uncertainty under climate change. *Hydrology and Earth System Sciences* 26 (8), 2147--2159. https://doi.org/10.5194/hess-26-2147-2022.
+
+Marchant, B.P., Cuba, D., Brauns, B. and Bloomfield, J.P., 2022. Temporal interpolation of groundwater level hydrographs for regional drought analysis using mixed models. *Hydrogeology Journal* 30 (6), 1801--1817. https://doi.org/10.1007/s10040-022-02528-y.
+
+Met Office Hadley Centre, 2018. UKCP18 Probabilistic Projections by UK Countries for 1961--2100. Centre for Environmental Data Analysis, accessed 20 December 2026. https://catalogue.ceda.ac.uk/uuid/3d63c07922fd482b9d43394e02c9d3a8.
+
+Milly, P.C.D. and Dunne, K.A., 2016. Potential evapotranspiration and continental drying. *Nature Climate Change* 6 (10), 946--949. https://doi.org/10.1038/nclimate3046.
+
+Nash, J.E. and Sutcliffe, J.V., 1970. River flow forecasting through conceptual models. Part I --- A discussion of principles. *Journal of Hydrology* 10 (3), 282--290. https://doi.org/10.1016/0022-1694(70)90255-6.
+
+Obergfell, C., Bakker, M. and Maas, K., 2019. Identification and explanation of a change in the groundwater regime using time series analysis. *Groundwater* 57 (6), 886--894. https://doi.org/10.1111/gwat.12891.
+
+Oudin, L., Hervieu, F., Michel, C., Perrin, C., Andréassian, V., Anctil, F. and Loumagne, C., 2005. Which potential evapotranspiration input for a lumped rainfall--runoff model? Part 2 --- Towards a simple and efficient potential evapotranspiration model for rainfall--runoff modelling. *Journal of Hydrology* 303 (1--4), 290--306. https://doi.org/10.1016/j.jhydrol.2004.08.026.
+
+Peters, E., Torfs, P.J.J.F., van Lanen, H.A.J. and Bier, G., 2003. Propagation of drought through groundwater --- a new approach using linear reservoir theory. *Hydrological Processes* 17 (15), 3023--3040. https://doi.org/10.1002/hyp.1274.
+
+Peterson, T.J. and Western, A.W., 2014. Nonlinear time-series modeling of unconfined groundwater head. *Water Resources Research* 50 (10), 8330--8355. https://doi.org/10.1002/2013WR014800.
+
+Peterson, T.J. and Western, A.W., 2018. Statistical interpolation of groundwater hydrographs. *Water Resources Research* 54 (7), 4663--4680. https://doi.org/10.1029/2017WR021838.
+
+Peterson, T.J., Saft, M., Peel, M.C. and John, A., 2021. Watersheds may not recover from drought. *Science* 372 (6543), 745--749. https://doi.org/10.1126/science.abd5085.
+
+Prudhomme, C. and Williamson, J., 2013. Derivation of RCM-driven potential evapotranspiration for hydrological climate change impact analysis in Great Britain: a comparison of methods and associated uncertainty in future projections. *Hydrology and Earth System Sciences* 17 (4), 1365--1377. https://doi.org/10.5194/hess-17-1365-2013.
+
+Ranwell, D.S., 1959. Newborough Warren, Anglesey. I. The dune system and dune slack habitat. *Journal of Ecology* 47 (3), 571--601. https://doi.org/10.2307/2257291.
+
+Refsgaard, J.C., Madsen, H., Andréassian, V., Arnbjerg-Nielsen, K., Davidson, T.A., Drews, M., Hamilton, D.P., Jeppesen, E., Kjellström, E., Olesen, J.E., Sonnenborg, T.O., Trolle, D., Willems, P. and Christensen, J.H., 2014. A framework for testing the ability of models to project climate change and its impacts. *Climatic Change* 122 (1--2), 271--282. https://doi.org/10.1007/s10584-013-0990-2.
+
+Seidenfaden, I.K., Mansour, M., Bessiere, H., Pulido-Velazquez, D., Højberg, A., Atanaskovic Samolov, K., Baena-Ruiz, L., Bishop, H., Dessì, B., Hinsby, K., Hunter Williams, N.H., Larva, O., Martarelli, L., Mowbray, R., Nielsen, A.J., Öhman, J., Petrovic Pantic, T., Stroj, A., van der Keur, P. and Zaadnoordijk, W.J., 2023. Evaluating recharge estimates based on groundwater head from different lumped models in Europe. *Journal of Hydrology: Regional Studies* 47, 101399. https://doi.org/10.1016/j.ejrh.2023.101399.
+
+Thirel, G., Andréassian, V., Perrin, C., Audouy, J.-N., Berthet, L., Edwards, P., Folton, N., Furusho, C., Kuentz, A., Lerat, J., Lindström, G., Martin, E., Mathevet, T., Merz, R., Parajka, J., Ruelland, D. and Vaze, J., 2015. Hydrology under change: an evaluation protocol to investigate how hydrological models deal with changing catchments. *Hydrological Sciences Journal* 60 (7--8), 1184--1199. https://doi.org/10.1080/02626667.2014.967248.
+
+van der Spek, J.E. and Bakker, M., 2017. The influence of the length of the calibration period and observation frequency on predictive uncertainty in time series modeling of groundwater dynamics. *Water Resources Research* 53 (3), 2294--2311. https://doi.org/10.1002/2016WR019704.
+
+van Willegen, L., Wallace, H.L., Curreli, A., Dwyer, C., Ratcliffe, J., Jones, D.L., Williams, G., Hollingham, M. and Jones, L., 2025. Five-year carry-over effects in dune slack vegetation response to hydrology. *Ecological Indicators* 170, 113016. https://doi.org/10.1016/j.ecolind.2024.113016.
+
+von Asmuth, J.R., Bierkens, M.F.P. and Maas, K., 2002. Transfer function-noise modelling in continuous time using predefined impulse response functions. *Water Resources Research* 38 (12), 1287. https://doi.org/10.1029/2001WR001136.
+
+# []{#anchor-8}Appendix A. Every well either side of January 2018
+
+Each well's free run under the fitted-floor model, forward over the years after January 2018 on coefficients fitted to the years before (left) and back over the years before on coefficients fitted to the years after (right), against its readings (black), with its NSE. The wells are grouped as in Section 4.2; lines break where the record has a gap. Wells installed after January 2010 are drawn over their own months. Levels above zero are standing water over the ground surface (CEH42).
+
+![](Pictures/NRG_50_57_split_every_well_open_dune_part1.png){width="381.82pt" height="640.00pt"}
+
+Figure A1. Open dune, part 1 of 6.
+
+![](Pictures/NRG_50_57_split_every_well_open_dune_part2.png){width="381.82pt" height="640.00pt"}
+
+Figure A2. Open dune, part 2 of 6.
+
+![](Pictures/NRG_50_57_split_every_well_open_dune_part3.png){width="381.82pt" height="640.00pt"}
+
+Figure A3. Open dune, part 3 of 6.
+
+![](Pictures/NRG_50_57_split_every_well_open_dune_part4.png){width="381.82pt" height="640.00pt"}
+
+Figure A4. Open dune, part 4 of 6.
+
+![](Pictures/NRG_50_57_split_every_well_open_dune_part5.png){width="381.82pt" height="640.00pt"}
+
+Figure A5. Open dune, part 5 of 6.
+
+![](Pictures/NRG_50_57_split_every_well_open_dune_part6.png){width="468.00pt" height="459.67pt"}
+
+Figure A6. Open dune, part 6 of 6.
+
+![](Pictures/NRG_50_57_split_every_well_coastal_forest.png){width="468.00pt" height="460.17pt"}
+
+Figure A7. Coastal forest.
+
+![](Pictures/NRG_50_57_split_every_well_main_forest.png){width="381.82pt" height="640.00pt"}
+
+Figure A8. Main forest.
+
+![](Pictures/NRG_50_57_split_every_well_pine_forest_other.png){width="468.00pt" height="219.68pt"}
+
+Figure A9. Other pine-forest wells.
+
+# []{#anchor-9}Appendix B. Pastas and the fitted-floor model
+
+The fitted-floor model is, written one month at a time, the model used by Pastas (Collenteur et al., 2019), which is usually run daily. Pastas reports the same model with three different numbers, each a combination of ours. Its response time *a* is the one defined in Section 3.2, the time a departure from the base takes to fall to about a third, so β₃ = 1 − exp(−1/*a*). Its gain *A* is how far a month's rain would raise the level once the water table had settled to it: held steady, the fitted-floor model settles where drainage balances the inputs, β₃·(h − *d*) = β₁·P − β₂·PET, so 1 mm of rain held every month raises the settled level by β₁/β₃, and 1 mm of PET lowers it by β₂/β₃. Pastas's gain *A* is the first of these, *A* = β₁/β₃, and it carries PET through *f*, the weight of PET against rain, *f* = −β₂/β₁, negative because PET lowers the level, so that *A*·*f* = −β₂/β₃. Each of Pastas's numbers carries β₃ because its gain describes the settled level, which depends on how fast the water drains as well as on what rain adds; going back, β₁ = *A*·β₃ and β₂ = −*f*·*A*·β₃, and those are the values compared in Figure B1. Pastas writes the model the other way round, as rain and PET combined into one input, P + *f*·PET, whose effect builds up towards *A* times that input over a response time *a*, because it is designed for daily and irregular records; on monthly data the two are one equation. Run at every well on the RAF Valley weather, the two forms give identical levels.
+
+Figure B1 sets each well's coefficients as Pastas fits them beside the fitted-floor model's, both fitted to the full record (Section 3.3). Pastas reports a gain *A*, a response time *a*, a PET weight *f* and a base level; the top row turns them back into β₁ = *A*·β₃, β₂ = −*f*·*A*·β₃ and β₃ = 1 − exp(−1/*a*), and the lower rows show Pastas's own numbers. The two fits agree in rank rather than exactly, because Pastas fits the levels with a noise model and the fitted-floor model fits the monthly changes. What to look for is whether the points keep their order along the dashed 1:1 line; the crosses are main-forest wells whose response time Pastas does not identify, and they are left out of each panel's ρ.
+
+![](Pictures/NRG_v1_137_48_01_pastas_vs_ssm.png){width="300.00pt" height="540.00pt"}
+
+Figure B1. Each well's coefficients as fitted by Pastas, with its autoregressive noise model, against the fitted-floor model's, on the full record, January 2010 to February 2026, coloured by well group. Top: β₁, β₂ and β₃, recovered from Pastas's parameters; below: Pastas's own gain, response time, PET weight *f* and base level. Crosses: main-forest wells whose Pastas response time is not identified, being longer than 0.5 times the months fitted or with a standard error more than 0.5 times its value; they are left out of each panel's ρ. Dashed: 1:1.
+
+# Appendix C. Supporting details of the tests and projections
+
+## C.1 The projected sustained change
+
+Each calendar month's mean rainfall and PET over the record from April 2005 to February 2026 are multiplied by the sample's multipliers. The month's change in forcing, Δ*f*, is then β₁ times the change in its rainfall less β₂ times the change in its PET. Repeated every year, that change moves the level until drainage takes it up. The sustained change in each calendar month is the sum of the last twelve months' changes in forcing, each weighted by (1 − β₃) raised to its age in months, divided by 1 − (1 − β₃)¹²: for calendar month *m*, Δh(*m*) = Σ (1 − β₃)*ᵏ*·Δ*f*(*m* − *k*) / \[1 − (1 − β₃)¹²\], the sum taken over *k* = 0 to 11.
+
+## C.2 Three other explanations of the drier-decade bias
+
+Three other explanations were checked. The hindcast assumes the coefficients were the same then as now. To test that, 17 wells were fitted separately before and after the December 2017 clearfell: the felled well, 4 beside the felling, and 5 forest, 5 climate and 2 coastal control wells. Across all of them the rainfall response fell by 4.3 %. It fell by 13 % at the wells beside the felling and changed little at the forest and climate controls (−1.6 % and 0.6 %), but it also fell by 13 % at the coastal controls. Away from the felling, then, the assumption holds at most wells but not all. Felling also raises the water table, so where it reached a well, a fit made after the felling would set the hindcast too high: it would add to the bias, not explain it. The open-ground wells are all at least 275 m from the forest, and NW13, the one nearer it, is reported separately. The evaporation formula is not the cause either: Penman--Monteith, computed from the station's full weather record, puts demand in 1989--96 lower relative to the fitting window than Thornthwaite does, which would raise the modelled level further, and by about a tenth of the bias. Nor is it the retreat of the coast since 1989--96: had that lowered the water table near the shore, the model would be too low at the wells nearest the sea, but across the 9 wells, 0.4 to 1.5 km from the coast, its error shows no trend with distance (Spearman ρ = 0.20, p = 0.61).
+
+# Appendix D. The forest wells in the 1989--96 hindcast
+
+At NW11 and WMC3 the fixed-floor model at 3.7 m scores −2.61 and −2.64. WMC3's coefficients are fitted to its record after the felling, so its hindcast runs a felled well back over a forested one. Fitted instead to its record before the felling, the fitted-floor model scores −3.68 at WMC3 and is 0.33 m too high, and the fixed-floor model at 3.7 m scores 0.20 and is 0.04 m out. NW9, in the coastal forest, was open ground in 1989 and stands under canopy today, so its coefficients come from a forested record run back over an open one. There the fitted-floor model scores −2.57, 0.35 m too high, and the fixed-floor model at 3.7 m −0.25, although across the January 2018 split the coastal forest forecasts as well as the open dune (Section 4.2). NW13 behaves as the forest wells do: the fitted-floor model scores −1.51 there and is 0.44 m too high. The nearest of the five open-ground wells to the forest, NW6, is 275 m from its edge. At NW11, WMC3 and NW13 a reading lies within 0.1 m of the bottom of the dipwell: there the water fell below the pipe, the true level was lower still, and every model sits above those readings.

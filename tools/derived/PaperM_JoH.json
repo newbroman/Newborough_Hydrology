@@ -1,0 +1,459 @@
+{
+ "family": "PaperM_JoH",
+ "source": "docs/papers/paper_M/PaperM_v*.odt",
+ "out_dir": "docs/papers/paper_M",
+ "decision": "D-386",
+ "why": "The Journal of Hydrology version of Paper M (D-386), built from the full Paper M line by tools/derive_doc.py so that every fix to Paper M flows into it. Only these operations are its own. The trim cards (working/updates/drafts/joh/PaperM_JoH_plan_2026-12-26.md, Part 3) and the transferability drafts are encoded here once Martin approves them; until then the recipe is the one approved operation, the title.",
+ "styles": {
+  "italic": "T2",
+  "bold": "T1"
+ },
+ "ops": [
+  {
+   "id": "front-title",
+   "op": "front",
+   "anchor": "Forecasting a dune water table from monthly dipwell records",
+   "sha": "1980156c9c32",
+   "text": "Choosing a head-only groundwater model by its forecast, not its fit: split-sample and historical tests of the drainage floor",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan JoH-3, title option 2"
+  },
+  {
+   "id": "front-abstract",
+   "op": "front",
+   "anchor": "Study region:",
+   "sha": "62ed9299a444",
+   "text": "Head-only models fitted to monthly dipwell records forecast wetland water tables, and are usually chosen by how well they fit. We compare four by how well they forecast months they have not seen, each adding one assumption about drainage: a water budget, with none; the traditional linear model (TLM), which drains a constant amount; a model draining to a fixed floor; and a model that fits its floor, the exponential response used by Pastas. The tests use {pastas_n_wells_dp0} monthly-read dipwells in a coastal dune aquifer in Wales, one climate station and two independent historical records. Run freely across a {modelab_split_date_date_B_Y} split, the TLM fails (median Nash–Sutcliffe efficiency {modelab_nse_fwd_T_median_all_dp2} forward, {modelab_nse_rev_T_median_all_dp2} in reverse). The fitted-floor model forecasts best ({modelab_nse_fwd_B_median_all_dp2} and {modelab_nse_rev_B_median_all_dp2}, against {modelab_nse_fwd_A_median_all_dp2} and {modelab_nse_rev_A_median_all_dp2} with the floor fixed at {DRAINAGE_DATUM_dp1} m), scores {reclen_nse_fwd_B_median_L24_all_dp2} from two years of record, and best reproduces the seasons of {ranwell_span_first_month_date_Y}–{ranwell_span_last_month_date_yy} ({ranwell_nse_median_model_b_dp2} against {ranwell_hindcast_nse_median_model_a_dp2}). Over the drier decade of {ccw_record_first_month_date_Y}–{ccw_record_last_month_date_y} it puts the open-ground water table {ccw_1930_open_bias_m_median_B_dp2} m too high, within its ordinary error. No model forecasts under the main pine forest. A neighbour’s coefficients forecast nearly as well as a well’s own (r² {transfer_B_median_r2_neighbour_open_dune_dp2} against {transfer_B_median_r2_own_open_dune_dp2}). With Thornthwaite PET, its heat index kept as recorded, the fitted-floor model projects RCP8.5 summer falls of {projection_2050s_summer_fall_median_model_b_abs_dp2} m (2050s) and {projection_2080s_summer_fall_median_model_b_abs_dp2} m (2080s), as Penman–Monteith does; Oudin’s formula gives half. A head-only model should be tested against a climate it was not fitted on before its forecast is trusted.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan JoH-4, the plain abstract (242 words)"
+  },
+  {
+   "id": "front-abstract-focus",
+   "op": "drop",
+   "anchor": "Study focus:",
+   "sha": "0d0da15aa18d",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan JoH-4 (the structured abstract's second heading)"
+  },
+  {
+   "id": "front-abstract-insights",
+   "op": "drop",
+   "anchor": "New hydrological insights",
+   "sha": "842beb560720",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan JoH-4 (the structured abstract's third heading)"
+  },
+  {
+   "id": "front-keywords",
+   "op": "front",
+   "anchor": "Keywords:",
+   "sha": "7d27ca495ea6",
+   "text": "**Keywords:** groundwater forecasting; model selection; differential split-sample test; hindcast; drainage base; linear reservoir; Pastas",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T4, the seven JoH keywords"
+  },
+  {
+   "id": "front-highlights",
+   "op": "front",
+   "anchor": "Choose a model by how it forecasts",
+   "sha": "15432d09dc9e",
+   "items": [
+    "Choose a model by how it forecasts held-back years, not by how well it fits",
+    "Fitting the drainage floor forecasts better than fixing it, or than no drainage",
+    "Two years of record give a usable forecast; a neighbour’s fit serves a new well",
+    "A drier past decade tests the forecast; no model forecasts under the main forest",
+    "Thornthwaite PET, heat index kept as recorded, projects the Penman–Monteith fall"
+   ],
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan JoH-5, Highlight 4 replaced"
+  },
+  {
+   "id": "intro-p1",
+   "op": "replace",
+   "anchor": "Shallow groundwater governs",
+   "sha": "040861026faf",
+   "text": "Head-only models simulate a groundwater level from the weather alone. They are fitted to a well’s observed heads, with no recharge, drainage or evapotranspiration measured, and then run forward. They are used to forecast and repair head records wherever those fluxes go unmeasured, from wetland monitoring networks to regional drought analysis (Brakkee et al., 2022; Marchant et al., 2022). Transfer-function-noise models represent the level as the convolution of each driver with an impulse response, the simplest being the exponential response of a single linear reservoir (von Asmuth et al., 2002; Knotters and Bierkens, 2000). They are implemented in open software, notably Pastas (Collenteur et al., 2019) and HydroSight (Peterson and Western, 2014), and have been applied to shallow unconfined aquifers in a range of settings (Obergfell et al., 2019; Bakker and Schaars, 2019). State-space or difference-equation forms write the same reservoir directly as a monthly balance, with a drainage loss proportional to the head above a base (Knotters and van Walsum, 1997; Peters et al., 2003). Their appeal is that they need only what a monitoring programme already holds: heads read about once a month, and the rainfall and temperature recorded at a nearby weather station.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T1 1.p1"
+  },
+  {
+   "id": "intro-p2",
+   "op": "replace",
+   "anchor": "Head-only models of this kind",
+   "sha": "9b533f744114",
+   "text": "Such models are usually chosen, and judged, by how well they fit the record. Comparisons between them are scored inside the climate the models were fitted on. In a recent challenge of fifteen teams, lumped models with a handful of parameters forecast heads as well as machine-learning models, but on test periods within the recorded climate (Collenteur et al., 2024). A good fit does not settle which model forecasts best. A model with one more coefficient fits better whether or not it forecasts better. And a model that fits well can carry a structural assumption that shows only when the climate moves outside what it was fitted on: conceptual models whose stores return within a season cannot follow multiyear declines (Fowler et al., 2020).",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T1 1.p2"
+  },
+  {
+   "id": "intro-p3",
+   "op": "replace",
+   "anchor": "Such models are usually judged",
+   "sha": "85e31e06c8f2",
+   "text": "One such assumption is the drainage base. A linear reservoir drains towards a base level. In a head-only model that base is a constant: either fitted with the other coefficients, or set by the modeller at a level judged physical, such as a drain, the sea or a fixed depth below ground. The choice is commonly made on physical grounds or for convenience, and its effect on forecasts is seldom tested. The two options are not equivalent. Setting the base also sets how fast the water table returns towards equilibrium, the response time on which a projection’s carry-over from one dry summer to the next depends. The traditional linear model (TLM), which drains a constant amount whatever the level, has no equilibrium at all. A floor chosen for its fit or its physical plausibility can therefore build into a projection a bias that the fit does not reveal.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T1 1.p3"
+  },
+  {
+   "id": "intro-p4",
+   "op": "replace",
+   "anchor": "This paper uses both tests",
+   "sha": "bb7336b7984e",
+   "text": "A forecast cannot be checked until the future arrives. What can be checked before then is how a model behaves on months it has not seen. Those can be recent years held back from the fit, or records from a past climate unlike the one the model was fitted on. The second is the differential split-sample test of Klemeš (1986). It has long been recommended as the nearer stand-in for a changed climate (Refsgaard et al., 2014; Thirel et al., 2015), and in catchment modelling it has shown that models fitted in one climate are biased in another (Coron et al., 2012). For head-only groundwater models it is rarely applied. It needs readings from before the modern monitoring network, in a different climate, at wells that are still read.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T1 1.p4"
+  },
+  {
+   "id": "intro-p5",
+   "op": "insert",
+   "after": {
+    "anchor": "This paper uses both tests",
+    "sha": "bb7336b7984e"
+   },
+   "style": "Text_20_body",
+   "text": "This paper applies both tests to four head-only models that differ in one thing only, how the water table drains: a water budget, with no drainage; the TLM, which drains a constant amount; a model draining to a floor set in advance; and a model that fits its floor, the monthly form of the exponential response used by Pastas. The test bed is Newborough Warren, a coastal dune aquifer in Wales. Its value lies in assets that are rare together:",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T1 1.p5"
+  },
+  {
+   "id": "intro-p5-assets",
+   "op": "insert",
+   "after": {
+    "anchor": "This paper uses both tests",
+    "sha": "bb7336b7984e"
+   },
+   "style": "PHL",
+   "list_style": "LHL",
+   "items": [
+    "a network of {wells_classified_n_dp0} dipwells read by hand each month, {reference_n_wells_dp0} of which form a reference network read from {refnet_record_first_month_date_B_Y} to {comparison_window_end_date_B_Y};",
+    "a single climate station whose temperature record begins in {raf_valley_record_first_month_date_Y};",
+    "two independent historical epochs: monthly readings from {ccw_record_first_month_date_Y} to {ccw_record_last_month_date_y} at {n_wells_admitted_dp0} wells the network still reads, in a decade {ccw_epoch_annual_wb_shift_mm_yr_abs_dp0} mm a year drier in rainfall less PET than the modern record, and Ranwell’s seasons of {ranwell_span_first_month_date_Y}–{ranwell_span_last_month_date_yy};",
+    "a block of forest clear-felled in {clearfell_month_date_B_Y}, a month before the split of the modern record, which lets a change in the land be told apart from an error in the model."
+   ],
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T1 1.p5, the four assets (bulleted, as drafted)"
+  },
+  {
+   "id": "intro-p5-close",
+   "op": "insert",
+   "after": {
+    "anchor": "This paper uses both tests",
+    "sha": "bb7336b7984e"
+   },
+   "style": "Text_20_body",
+   "text": "The data are those a site manager can readily obtain, so the tests can be repeated wherever such a record exists.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T1 1.p5"
+  },
+  {
+   "id": "intro-p6-questions",
+   "op": "insert",
+   "after": {
+    "anchor": "This paper uses both tests",
+    "sha": "bb7336b7984e"
+   },
+   "style": "Text_20_body",
+   "text": "Four general questions are asked. (1) Does choosing a model by its forecast, rather than its fit, change which model is chosen, or how far it can be trusted? (2) Does fitting the drainage floor, rather than fixing it, change the forecast and the response time a projection depends on? (3) How much record does a forecast need, and can a neighbouring well’s coefficients stand in for a new well’s own? (4) What does a record from a different climate reveal that a split of the modern record does not?",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T1 1.p6 (the numbered questions run in)"
+  },
+  {
+   "id": "intro-p6",
+   "op": "insert",
+   "after": {
+    "anchor": "This paper uses both tests",
+    "sha": "bb7336b7984e"
+   },
+   "style": "Text_20_body",
+   "text": "The answer expected to carry beyond this site is a procedure, not a set of coefficients. Fit the floor rather than fixing it. Do not free-run a model whose drainage is constant. Before a model’s forecast is trusted, test it against a climate it was not fitted on, with its fitting basis declared. Section 2 describes the site, the record and the fitting bases; Section 3 the models and the tests; Section 4 the results; and Section 5 how the chosen model is used, where it falls short, how the results compare with published work and how the tests can be applied elsewhere. Section 6 concludes.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T1 1.p6"
+  },
+  {
+   "id": "cut-3.3p2",
+   "op": "replace",
+   "anchor": "This is, written one month at a time",
+   "sha": "b043664d341c",
+   "text": "This is, written one month at a time, the exponential-response model of Pastas (Collenteur et al., 2019), widely used open-source software for groundwater records, which is usually run daily. Pastas’s response time *a* is the response time of Section 3.2, so β₃ = 1 − exp(−1/*a*); its gain and PET weight are combinations of β₁, β₂ and β₃ (Appendix B). Run at every well on the RAF Valley weather, the two forms give identical levels.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan §3.3p2 (Pastas algebra to Appendix B)"
+  },
+  {
+   "id": "cut-3.7p3",
+   "op": "replace",
+   "anchor": "The change in level is worked out",
+   "sha": "4c848afb63c6",
+   "text": "The change in level is worked out at each well from its fitted coefficients, without refitting. The sustained change in each calendar month is the level the model settles to once the changed climate has held for long enough (Appendix C.1), and the summer fall is its mean over May to September.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan §3.7p3 (algebra to Appendix C; lettered C.1, the plan's C.1, C.2 and C.4 being low-risk cards not applied)"
+  },
+  {
+   "id": "cut-4.4p4",
+   "op": "replace",
+   "anchor": "Under forest the order reverses",
+   "sha": "80ba91f61fd6",
+   "text": "Under forest the order reverses (every forest well in Appendix D). At NW11, forest throughout, and WMC3, forest in {ccw_record_first_month_date_Y}–{ccw_record_last_month_date_y} and clear-felled in {clearfell_month_date_B_Y}, the fixed-floor model at mean high water scores {ccw_1930_well_nw11_nse_AMHW_dp2} and {ccw_1930_well_wmc3_nse_AMHW_dp2}, and the fitted-floor model {ccw_1930_well_nw11_nse_B_dp2} and {ccw_1930_well_wmc3_nse_B_dp2}, {ccw_1930_well_nw11_bias_m_B_dp2} m and {ccw_1930_well_wmc3_bias_m_B_dp2} m too high. NW9, open in {ccw_record_first_month_date_Y} and under canopy now, and NW13, beside the forest edge, are also too high under the fitted floor, and across the open wells, NW13 included, its score rises with distance from the forest edge (Spearman ρ = {ccw_1930_forestdist_nse_rho_B_dp2}, p = {ccw_1930_forestdist_nse_p_B_dp3}). Pooled over all {n_wells_admitted_dp0} wells, the fixed-floor model at {DRAINAGE_DATUM_dp1} m is only {bias_median_m_model_a_dp2} m out at the median, but that is wells too dry on open ground balanced by wells too wet under forest.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan §4.4p4 (forest wells to Appendix D)"
+  },
+  {
+   "id": "cut-4.7.1p3",
+   "op": "replace",
+   "anchor": "Three other explanations were checked",
+   "sha": "d2659d20472e",
+   "text": "Three other explanations were checked, and none accounts for the bias (Appendix C.2). A change in the coefficients since then, tested at {CoeffShift_Network_n_wells_dp0} wells fitted either side of the {clearfell_month_date_B_Y} clearfell, would set the hindcast too high only where felling reached a well, and the open-ground wells are all at least {ccw_open_forestdist_min_m_dp0} m from the forest. Penman–Monteith in place of Thornthwaite would raise the modelled level further, by about a tenth of the bias. The retreat of the coast would leave the model too low nearest the sea, but its error shows no trend with distance from the coast (Spearman ρ = {ccw_1930_coast_bias_rho_B_dp2}, p = {ccw_1930_coast_bias_p_B_dp2}).",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan §4.7.1p3 (to Appendix C; lettered C.2)"
+  },
+  {
+   "id": "s56-heading",
+   "op": "insert",
+   "after": {
+    "anchor": "Two questions remain, each with",
+    "sha": "6c0604ed3f6f"
+   },
+   "style": "Heading_20_2",
+   "text": "5.6 Applying the test elsewhere",
+   "heading": 2,
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T2, the new §5.6"
+  },
+  {
+   "id": "s56-p1",
+   "op": "insert",
+   "after": {
+    "anchor": "Two questions remain, each with",
+    "sha": "6c0604ed3f6f"
+   },
+   "style": "First_20_paragraph",
+   "text": "The tests need only what a monitored aquifer usually has, with one exception. A manager with a monthly head record and a climate station nearby can repeat them in four steps. Each fit should declare its window.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T2"
+  },
+  {
+   "id": "s56-steps",
+   "op": "insert",
+   "after": {
+    "anchor": "Two questions remain, each with",
+    "sha": "6c0604ed3f6f"
+   },
+   "style": "Text_20_body",
+   "text": "(1) Split the record. Fit each candidate on one side of a date and run it freely across the other, both ways. A model that fits but does not forecast shows here, as the TLM did ({modelab_nse_fwd_T_median_all_dp2} forward). (2) Shorten the fit. Refit on shorter stretches before the split, to find how much record gives a usable forecast and how much gives a settled drainage coefficient. Here they were {RECLEN_MIN_FIT_MONTHS_dp0} and {reclen_stable_length_months_B_median_all_dp0} months. (3) Run back into another climate. Where older readings exist from a climate unlike the fitting window, run the present-day coefficients from the start of the climate record. Score them against those readings, and set the error beside the model’s error over spans of the same length in the modern record. Such records are the exception, and this was the test that found this model’s main limitation. (4) Borrow a neighbour’s coefficients. Run each well on its nearest neighbour’s coefficients, to learn whether a new well can be forecast at once.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T2, the four steps (run in, as the card allows)"
+  },
+  {
+   "id": "s56-site",
+   "op": "insert",
+   "after": {
+    "anchor": "Two questions remain, each with",
+    "sha": "6c0604ed3f6f"
+   },
+   "style": "Text_20_body",
+   "text": "Some findings rest on this site. The aquifer is dune sand, the water table shallow and unconfined, and the response time short ({modelab_efold_B_months_median_all_dp1} months at the median well under the fitted floor). The record a forecast needs, the distance over which a neighbour’s coefficients serve and the size of the drier-decade error may all differ elsewhere. The failure under the main forest belongs to this forest, and its cause is not known.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T2; 'under the fitted floor' added because form_label_lint (check_all, D-284) requires a response time to name its form"
+  },
+  {
+   "id": "s56-form",
+   "op": "insert",
+   "after": {
+    "anchor": "Two questions remain, each with",
+    "sha": "6c0604ed3f6f"
+   },
+   "style": "Text_20_body",
+   "text": "Two findings follow from the form of the models rather than from the site, and are expected to carry over.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T2"
+  },
+  {
+   "id": "s56-form-list",
+   "op": "insert",
+   "after": {
+    "anchor": "Two questions remain, each with",
+    "sha": "6c0604ed3f6f"
+   },
+   "style": "PHL",
+   "list_style": "LHL",
+   "items": [
+    "A model whose drainage is constant, as in the TLM, has no level to return to, so on a free run it accumulates any difference between the climate it was fitted on and the climate it is run over.",
+    "A floor set in advance fixes the response time with it: a floor set too deep slows the modelled response and enlarges a projected fall (Section 4.8)."
+   ],
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T2, the two findings"
+  },
+  {
+   "id": "s56-form-close",
+   "op": "insert",
+   "after": {
+    "anchor": "Two questions remain, each with",
+    "sha": "6c0604ed3f6f"
+   },
+   "style": "Text_20_body",
+   "text": "Both should still be checked at the next site, not assumed.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T2"
+  },
+  {
+   "id": "s56-limits",
+   "op": "insert",
+   "after": {
+    "anchor": "Two questions remain, each with",
+    "sha": "6c0604ed3f6f"
+   },
+   "style": "Text_20_body",
+   "text": "The tests do not apply where the models do not. Examples are:",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T2"
+  },
+  {
+   "id": "s56-limits-list",
+   "op": "insert",
+   "after": {
+    "anchor": "Two questions remain, each with",
+    "sha": "6c0604ed3f6f"
+   },
+   "style": "PHL",
+   "list_style": "LHL",
+   "items": [
+    "confined aquifers, whose head answers to recharge and pressure far from the well;",
+    "wells dominated by abstraction, or by drainage works that change over the record;",
+    "records shorter than about {RECLEN_MIN_FIT_MONTHS_dp0} months, the shortest on which a forecast was tested here."
+   ],
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T2, where the tests do not apply"
+  },
+  {
+   "id": "concl-p1",
+   "op": "replace",
+   "anchor": "Of four head-only models",
+   "sha": "0fb73e326bc4",
+   "text": "A head-only model chosen by its fit can fail as a forecast, and the failure shows only on months the model has not seen. Four models were fitted to monthly heads in a shallow unconfined dune aquifer, differing only in how the water table drains. Their order was the same in-sample and out of sample, but in-sample the gaps were small and partly the work of an extra coefficient. Out of sample, the traditional linear model, whose drainage is constant, went from a median NSE of {benchmark_median_NSE_TLM_dp2} in-sample to {modelab_nse_fwd_T_median_all_dp2} forward across the split (over {benchmark_n_wells_dp0} and {reference_n_wells_dp0} wells), worse than quoting each well’s mean. A model without drainage drifts and cannot forecast.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T3 6.p1, with the well counts (Martin)"
+  },
+  {
+   "id": "concl-p2",
+   "op": "replace",
+   "anchor": "The model describes a static warren",
+   "sha": "9f99deef6193",
+   "text": "Fitting the drainage floor, as the exponential-response model of Pastas does, forecast better than fixing it on every within-record test. Its median split-sample NSE was {modelab_nse_fwd_B_median_all_dp2} forward and {modelab_nse_rev_B_median_all_dp2} in reverse, against {modelab_nse_fwd_A_median_all_dp2} and {modelab_nse_rev_A_median_all_dp2} with the floor fixed at {DRAINAGE_DATUM_dp1} m. It forecast usefully from {RECLEN_MIN_FIT_MONTHS_dp0} months of record ({reclen_nse_fwd_B_median_L24_all_dp2}), and on the open dune a new well could borrow its neighbour’s coefficients. Fixing the floor fixes the response time with it: with the floor at {DRAINAGE_DATUM_dp1} m the median response time was {modelab_efold_A_months_median_all_dp0} months, against {modelab_efold_B_months_median_all_dp1} with the floor fitted and {modelab_efold_obs_months_median_all_dp1} in the observed levels, and a slower return enlarges a projected fall (Section 4.8). The fixed floor’s closer median on the drier decade came from errors on open ground and under forest that cancel.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T3 6.p2"
+  },
+  {
+   "id": "concl-p3",
+   "op": "replace",
+   "anchor": "Each of these tests should be repeated",
+   "sha": "b12a1e7413c2",
+   "text": "A record from a different climate tested what a split of the modern record cannot. The fitted-floor model was run back from {raf_valley_record_first_month_date_Y} on present-day coefficients against a decade, {ccw_record_first_month_date_Y}–{ccw_record_last_month_date_y}, that no fit had seen. On open ground it put the water table {ccw_1930_open_bias_m_median_B_dp2} m too high. That is within its ordinary error over the modern record ({ccw_modern_window_oos_abs_bias_max_m_dp2} m), but higher than over any modern span of that length. One decade cannot show whether a drier climate pulls the model too high, and part of the departure may be the site, which has changed since. The model describes the site as it is now, so its projections show how today’s site would respond to a changed climate and can be judged only alongside the changes the site itself will go through. No model forecast under the main forest, where the drainage coefficient is not identified, and those wells are withheld from projection.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T3 6.p3"
+  },
+  {
+   "id": "concl-p4",
+   "op": "insert",
+   "after": {
+    "anchor": "Each of these tests should be repeated",
+    "sha": "b12a1e7413c2"
+   },
+   "style": "Text_20_body",
+   "text": "At the test site, under a high-emissions climate, the model puts the median fall of the summer level at {projection_2050s_summer_fall_median_model_b_abs_dp2} m in the 2050s, within the range the hindcast has tested, and {projection_2080s_summer_fall_median_model_b_abs_dp2} m in the 2080s, beyond it. With only a temperature record, Thornthwaite’s method with its heat index kept as recorded gives the fall a Penman–Monteith formula gives; recomputing the heat index, or using Oudin’s formula, gives about half.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T3 6.p4"
+  },
+  {
+   "id": "concl-p5",
+   "op": "insert",
+   "after": {
+    "anchor": "Each of these tests should be repeated",
+    "sha": "b12a1e7413c2"
+   },
+   "style": "Text_20_body",
+   "text": "What carries to another aquifer is a procedure, not a set of coefficients. Before a head-only model’s forecast is trusted, it should be tested against a climate it was not fitted on, with its fitting basis declared.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T3 6.p5 (absorbs the plan's 6.p3)"
+  },
+  {
+   "id": "ref-refsgaard",
+   "op": "insert",
+   "after": {
+    "anchor": "Ranwell, D.S., 1959.",
+    "sha": "dd6bf4ede6e3"
+   },
+   "style": "First_20_paragraph",
+   "text": "Refsgaard, J.C., Madsen, H., Andréassian, V., Arnbjerg-Nielsen, K., Davidson, T.A., Drews, M., Hamilton, D.P., Jeppesen, E., Kjellström, E., Olesen, J.E., Sonnenborg, T.O., Trolle, D., Willems, P. and Christensen, J.H., 2014. A framework for testing the ability of models to project climate change and its impacts. *Climatic Change* 122 (1–2), 271–282. https://doi.org/10.1007/s10584-013-0990-2.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T7; authors, initials, volume, issue and pages checked against api.crossref.org 2026-12-26"
+  },
+  {
+   "id": "ref-thirel",
+   "op": "insert",
+   "after": {
+    "anchor": "Seidenfaden, I.K.",
+    "sha": "38654ddfa1da"
+   },
+   "style": "First_20_paragraph",
+   "text": "Thirel, G., Andréassian, V., Perrin, C., Audouy, J.-N., Berthet, L., Edwards, P., Folton, N., Furusho, C., Kuentz, A., Lerat, J., Lindström, G., Martin, E., Mathevet, T., Merz, R., Parajka, J., Ruelland, D. and Vaze, J., 2015. Hydrology under change: an evaluation protocol to investigate how hydrological models deal with changing catchments. *Hydrological Sciences Journal* 60 (7–8), 1184–1199. https://doi.org/10.1080/02626667.2014.967248.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T7; checked against api.crossref.org 2026-12-26"
+  },
+  {
+   "id": "app-B1",
+   "op": "insert",
+   "after": {
+    "anchor": "Appendix B. Pastas",
+    "sha": "66645993d5ac"
+   },
+   "style": "First_20_paragraph",
+   "text": "The fitted-floor model is, written one month at a time, the model used by Pastas (Collenteur et al., 2019), which is usually run daily. Pastas reports the same model with three different numbers, each a combination of ours. Its response time *a* is the one defined in Section 3.2, the time a departure from the base takes to fall to about a third, so β₃ = 1 − exp(−1/*a*). Its gain *A* is how far a month’s rain would raise the level once the water table had settled to it: held steady, the fitted-floor model settles where drainage balances the inputs, β₃·(h − *d*) = β₁·P − β₂·PET, so 1 mm of rain held every month raises the settled level by β₁/β₃, and 1 mm of PET lowers it by β₂/β₃. Pastas’s gain *A* is the first of these, *A* = β₁/β₃, and it carries PET through *f*, the weight of PET against rain, *f* = −β₂/β₁, negative because PET lowers the level, so that *A*·*f* = −β₂/β₃. Each of Pastas’s numbers carries β₃ because its gain describes the settled level, which depends on how fast the water drains as well as on what rain adds; going back, β₁ = *A*·β₃ and β₂ = −*f*·*A*·β₃, and those are the values compared in Figure B1. Pastas writes the model the other way round, as rain and PET combined into one input, P + *f*·PET, whose effect builds up towards *A* times that input over a response time *a*, because it is designed for daily and irregular records; on monthly data the two are one equation. Run at every well on the RAF Valley weather, the two forms give identical levels.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan B.1 (from §3.3p2), with v1_142's italics"
+  },
+  {
+   "id": "app-C-heading",
+   "op": "insert",
+   "after": {
+    "anchor": "Figure B1. Each well’s coefficients as fitted by Pastas",
+    "sha": "2301b9e0ffee"
+   },
+   "style": "Heading_20_1",
+   "text": "Appendix C. Supporting details of the tests and projections",
+   "heading": 1,
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan Appendix C (heading; 'fits' dropped with C.2, the β₃ bound, a low-risk card not applied)"
+  },
+  {
+   "id": "app-C1-heading",
+   "op": "insert",
+   "after": {
+    "anchor": "Figure B1. Each well’s coefficients as fitted by Pastas",
+    "sha": "2301b9e0ffee"
+   },
+   "style": "Heading_20_2",
+   "text": "C.1 The projected sustained change",
+   "heading": 2,
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan C.3"
+  },
+  {
+   "id": "app-C1",
+   "op": "insert",
+   "after": {
+    "anchor": "Figure B1. Each well’s coefficients as fitted by Pastas",
+    "sha": "2301b9e0ffee"
+   },
+   "style": "First_20_paragraph",
+   "text": "Each calendar month’s mean rainfall and PET over the record from {RECORD_START_DISPLAY_date_B_Y} to {REFERENCE_CUTOFF_DATE_date_B_Y} are multiplied by the sample’s multipliers. The month’s change in forcing, Δ*f*, is then β₁ times the change in its rainfall less β₂ times the change in its PET. Repeated every year, that change moves the level until drainage takes it up. The sustained change in each calendar month is the sum of the last twelve months’ changes in forcing, each weighted by (1 − β₃) raised to its age in months, divided by 1 − (1 − β₃)¹²: for calendar month *m*, Δh(*m*) = Σ (1 − β₃)*ᵏ*·Δ*f*(*m* − *k*) / [1 − (1 − β₃)¹²], the sum taken over *k* = 0 to 11.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan C.3 (from §3.7p3); its first sentence, the multiplier, stays in §3.7p2, which is not cut"
+  },
+  {
+   "id": "app-C2-heading",
+   "op": "insert",
+   "after": {
+    "anchor": "Figure B1. Each well’s coefficients as fitted by Pastas",
+    "sha": "2301b9e0ffee"
+   },
+   "style": "Heading_20_2",
+   "text": "C.2 Three other explanations of the drier-decade bias",
+   "heading": 2,
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan C.5"
+  },
+  {
+   "id": "app-C2",
+   "op": "insert",
+   "after": {
+    "anchor": "Figure B1. Each well’s coefficients as fitted by Pastas",
+    "sha": "2301b9e0ffee"
+   },
+   "style": "First_20_paragraph",
+   "text": "Three other explanations were checked. The hindcast assumes the coefficients were the same then as now. To test that, {CoeffShift_Network_n_wells_dp0} wells were fitted separately before and after the {clearfell_month_date_B_Y} clearfell: the felled well, {CoeffShift_Edge_n_wells_dp0} beside the felling, and {CoeffShift_Forest_Ctrl_n_wells_dp0} forest, {CoeffShift_Climate_Ctrl_n_wells_dp0} climate and {CoeffShift_Coastal_Ctrl_n_wells_dp0} coastal control wells. Across all of them the rainfall response fell by {CoeffShift_Network_mean_db1_pct_of_before_abs_dp1} %. It fell by {CoeffShift_Edge_mean_db1_pct_of_before_abs_dp0} % at the wells beside the felling and changed little at the forest and climate controls ({CoeffShift_Forest_Ctrl_mean_db1_pct_of_before_dp1} % and {CoeffShift_Climate_Ctrl_mean_db1_pct_of_before_dp1} %), but it also fell by {CoeffShift_Coastal_Ctrl_mean_db1_pct_of_before_abs_dp0} % at the coastal controls. Away from the felling, then, the assumption holds at most wells but not all. Felling also raises the water table, so where it reached a well, a fit made after the felling would set the hindcast too high: it would add to the bias, not explain it. The open-ground wells are all at least {ccw_open_forestdist_min_m_dp0} m from the forest, and NW13, the one nearer it, is reported separately. The evaporation formula is not the cause either: Penman–Monteith, computed from the station’s full weather record, puts demand in {ccw_record_first_month_date_Y}–{ccw_record_last_month_date_y} lower relative to the fitting window than Thornthwaite does, which would raise the modelled level further, and by about a tenth of the bias. Nor is it the retreat of the coast since {ccw_record_first_month_date_Y}–{ccw_record_last_month_date_y}: had that lowered the water table near the shore, the model would be too low at the wells nearest the sea, but across the {n_wells_admitted_dp0} wells, {ccw_coast_dist_min_m_x0p001_dp1} to {ccw_coast_dist_max_m_x0p001_dp1} km from the coast, its error shows no trend with distance (Spearman ρ = {ccw_1930_coast_bias_rho_B_dp2}, p = {ccw_1930_coast_bias_p_B_dp2}).",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan C.5 (§4.7.1p3 word for word)"
+  },
+  {
+   "id": "app-D-heading",
+   "op": "insert",
+   "after": {
+    "anchor": "Figure B1. Each well’s coefficients as fitted by Pastas",
+    "sha": "2301b9e0ffee"
+   },
+   "style": "Heading_20_1",
+   "text": "Appendix D. The forest wells in the {ccw_record_first_month_date_Y}–{ccw_record_last_month_date_y} hindcast",
+   "heading": 1,
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan Appendix D"
+  },
+  {
+   "id": "app-D",
+   "op": "insert",
+   "after": {
+    "anchor": "Figure B1. Each well’s coefficients as fitted by Pastas",
+    "sha": "2301b9e0ffee"
+   },
+   "style": "First_20_paragraph",
+   "text": "At NW11 and WMC3 the fixed-floor model at {DRAINAGE_DATUM_dp1} m scores {ccw_1930_well_nw11_nse_A37_dp2} and {ccw_1930_well_wmc3_nse_A37_dp2}. WMC3’s coefficients are fitted to its record after the felling, so its hindcast runs a felled well back over a forested one. Fitted instead to its record before the felling, the fitted-floor model scores {ccw_fitwin_wmc3_pre2018_nse_B_dp2} at WMC3 and is {ccw_fitwin_wmc3_pre2018_bias_m_B_dp2} m too high, and the fixed-floor model at {DRAINAGE_DATUM_dp1} m scores {ccw_fitwin_wmc3_pre2018_nse_A_dp2} and is {ccw_fitwin_wmc3_pre2018_bias_m_A_abs_dp2} m out. NW9, in the coastal forest, was open ground in {ccw_record_first_month_date_Y} and stands under canopy today, so its coefficients come from a forested record run back over an open one. There the fitted-floor model scores {ccw_1930_well_nw9_nse_B_dp2}, {ccw_1930_well_nw9_bias_m_B_dp2} m too high, and the fixed-floor model at {DRAINAGE_DATUM_dp1} m {ccw_1930_well_nw9_nse_A37_dp2}, although across the {modelab_split_date_date_B_Y} split the coastal forest forecasts as well as the open dune (Section 4.2). NW13 behaves as the forest wells do: the fitted-floor model scores {ccw_1930_well_nw13_nse_B_dp2} there and is {ccw_1930_well_nw13_bias_m_B_dp2} m too high. The nearest of the five open-ground wells to the forest, NW6, is {ccw_open_forestdist_min_m_dp0} m from its edge. At NW11, WMC3 and NW13 a reading lies within {ccw_dry_margin_m_dp1} m of the bottom of the dipwell: there the water fell below the pipe, the true level was lower still, and every model sits above those readings.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan Appendix D (from §4.4p4)"
+  }
+ ]
+}

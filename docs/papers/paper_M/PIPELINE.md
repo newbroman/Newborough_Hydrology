@@ -379,8 +379,8 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `benchmark_negative_NSE_TLM_dp0` | 1 | 10 | `08_report_numbers.csv` | benchmark_negative_NSE_TLM | 08_model_benchmarking.py |
 | `beta3_bound_B_n_ccw_by_length_dp0` | 0 | 0 | `50a_report_numbers.csv` | beta3_bound_B_n_ccw_by_length | 50a_record_length.py |
 | `beta3_bound_B_n_fitted_ccw_by_length_dp0` | 0 | 144 | `50a_report_numbers.csv` | beta3_bound_B_n_fitted_ccw_by_length | 50a_record_length.py |
-| `beta3_bound_B_n_fitted_reclen_fits_dp0_th` | 1 | 2,222 | `50a_report_numbers.csv` | beta3_bound_B_n_fitted_reclen_fits | 50a_record_length.py |
-| `beta3_bound_B_n_reclen_fits_dp0` | 1 | 41 | `50a_report_numbers.csv` | beta3_bound_B_n_reclen_fits | 50a_record_length.py |
+| `beta3_bound_B_n_fitted_reclen_fits_dp0_th` | 1 | 2,280 | `50a_report_numbers.csv` | beta3_bound_B_n_fitted_reclen_fits | 50a_record_length.py |
+| `beta3_bound_B_n_reclen_fits_dp0` | 1 | 48 | `50a_report_numbers.csv` | beta3_bound_B_n_reclen_fits | 50a_record_length.py |
 | `bias_median_m_dp1` | 0 | 0.2 | `39_report_numbers.csv` | bias_median_m | 39_ccw_hindcast.py |
 | `bias_median_m_dp2` | 0 | 0.18 | `39_report_numbers.csv` | bias_median_m | 39_ccw_hindcast.py |
 | `bias_median_m_dp2_plus` | 0 | +0.18 | `39_report_numbers.csv` | bias_median_m | 39_ccw_hindcast.py |
@@ -635,8 +635,8 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `lidar_dgps_survey_year_dp0` | 2 | 2010 | `01b_report_numbers.csv` | lidar_dgps_survey_year | 01b_water_table.py |
 | `wellset_beta_3_A_min_main_forest_dp3` | 1 | −0.024 | `48_report_numbers.csv` | wellset_beta_3_A_min_main_forest | 48_pastas_crosscheck.py |
 | `beta3_bound_B_max_length_reclen_fits_dp0` | 1 | 80 | `50a_report_numbers.csv` | beta3_bound_B_max_length_reclen_fits | 50a_record_length.py |
-| `beta3_bound_B_n_reclen_fits_main_forest_dp0` | 1 | 37 | `50a_report_numbers.csv` | beta3_bound_B_n_reclen_fits_main_forest | 50a_record_length.py |
-| `beta3_bound_B_n_wells_reclen_fits_main_forest_dp0` | 1 | 6 | `50a_report_numbers.csv` | beta3_bound_B_n_wells_reclen_fits_main_forest | 50a_record_length.py |
+| `beta3_bound_B_n_reclen_fits_main_forest_dp0` | 1 | 43 | `50a_report_numbers.csv` | beta3_bound_B_n_reclen_fits_main_forest | 50a_record_length.py |
+| `beta3_bound_B_n_wells_reclen_fits_main_forest_dp0` | 1 | 9 | `50a_report_numbers.csv` | beta3_bound_B_n_wells_reclen_fits_main_forest | 50a_record_length.py |
 | `pastas_a_max_days_dp0_th` | 0 | 10,000 | `48_report_numbers.csv` | pastas_a_max_days | 48_pastas_crosscheck.py |
 | `pastas_beta3_min_implied_dp4` | 0 | 0.0030 | `48_report_numbers.csv` | pastas_beta3_min_implied | 48_pastas_crosscheck.py |
 | `RECORD_START_DISPLAY_date_B_Y` | 1 | April 2005 | `config.py` | RECORD_START_DISPLAY | src/utils/config.py |
@@ -668,6 +668,6 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `CLEARFELL_DATE_ISO_date_Y` | 1 | 2017 | `config.py` | CLEARFELL_DATE_ISO | src/utils/config.py |
 | `DRAWDOWN_B_M_dp1` | 1 | 6.5 | `config.py` | DRAWDOWN_B_BY_CLUSTER[3] | src/utils/config.py |
 | `RECLEN_LENGTHS_MONTHS_0_dp0` | 1 | 24 | `config.py` | RECLEN_LENGTHS_MONTHS[0] | src/utils/config.py |
-| `beta3_bound_B_nse_max_reclen_fits_dp2` | 1 | −0.52 | `50a_report_numbers.csv` | beta3_bound_B_nse_max_reclen_fits | 50a_record_length.py |
+| `beta3_bound_B_nse_max_reclen_fits_dp2` | 1 | 0.52 | `50a_report_numbers.csv` | beta3_bound_B_nse_max_reclen_fits | 50a_record_length.py |
 | `projection_2080s_pet_winter_change_pct_dp0_plus` | 1 | +44 | `50b_report_numbers.csv` | projection_2080s_pet_winter_change_pct | 50b_datum_bases.py |
 | `reclen_ranwell_nse_B_median_L24_start_dp2` | 1 | 0.81 | `50a_report_numbers.csv` | reclen_ranwell_nse_B_median_L24_start | 50a_record_length.py |

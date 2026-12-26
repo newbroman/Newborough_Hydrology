@@ -1035,8 +1035,8 @@
    }
   },
   "50a_record_length.py": {
-   "recorded": "2026-12-26T16:57:58Z",
-   "sig": "d2269a192d178c19",
+   "recorded": "2026-12-26T18:37:31Z",
+   "sig": "6d82ed136b2ff668",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -1077,8 +1077,8 @@
    }
   },
   "50c_transfer.py": {
-   "recorded": "2026-12-26T17:12:18Z",
-   "sig": "401b29a316391c6e",
+   "recorded": "2026-12-26T18:38:07Z",
+   "sig": "fa66ad15e5c367e5",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",
     "utils/cluster_series.py": "30124698716afc6d",

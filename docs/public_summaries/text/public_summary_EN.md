@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/public_summaries/public_summary_EN.odt — do not edit. source-sha256=9664091ee72e6478 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/public_summaries/public_summary_EN.odt — do not edit. source-sha256=0d8d44f796adf135 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Newborough Warren: what is happening to the dune water table
@@ -31,7 +31,7 @@ A note on certainty: the *size* of the coastal effect is modelled, and the well 
 
 ## []{#anchor}Management helps --- but it is limited, and one tool can backfire
 
-**Clearing the forest.** Felling the conifer plantation raised the *average* water table where the trees came out --- by around **12 centimetres over the year** in our best estimate. Most of that came in the first three years after felling; since 2021 the gain has gone. But it did **not** lift the **summer low point** --- and the summer low is the moment that actually decides whether a slack stays wet. So felling helps, modestly, but it does not fix the season that matters most.
+**Clearing the forest.** One block of conifers was felled in 2017, and the record cannot say for certain what that did to the water table. Depending on how the weather and the wells' earlier drift are allowed for, the *average* level where the trees came out ended up anywhere from about **9 centimetres lower to 12 centimetres higher** than under the standing forest. Any gain came in the first three years and had gone by 2021. Felling did **not** lift the **summer low point**, and the summer low is the moment that actually decides whether a slack stays wet. One small felling, with no clean before-and-after, was not enough to tell. A larger, planned trial would be.
 
 **Scraping slacks.** Scraping --- stripping a slack back down to the water table --- reliably makes the *scraped hollow itself* wetter. But near the coast it works by the **same mechanism as erosion**: cutting back into the landward edge of a slack draws the water table down in the ground just around it. So a scrape can, in the model, **dry its neighbours even as it wets itself**. The wells cannot yet confirm that. Placement is everything.
 
@@ -39,7 +39,7 @@ Both interventions are **local** --- they change the worked slack and its close 
 
 ![](Pictures/1.png){width="6.29921in" height="2.7433070866032in"}
 
-**Figure 2 --- What management does.** Dune scrape (left) and forest clearing (right), before and after. A cut slack fills with water but, in the model, can draw down a spot just inland; felling lifts the table over the year but not the summer low. Both effects are local. Schematic, not to scale.
+**Figure 2 --- What management does.** Dune scrape (left) and forest clearing (right), before and after. A cut slack fills with water but, in the model, can draw down a spot just inland; felling may lift the table over the year, though the record could not confirm it, and did not lift the summer low. Both effects are local. Schematic, not to scale.
 
 ## []{#anchor}The problem is getting harder to see
 

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/academic_summaries/academic_Summary_v1_56.odt — do not edit. source-sha256=889012231604aef1 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/academic_summaries/academic_Summary_v1_57.odt — do not edit. source-sha256=4b9ea5af461f93f6 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Newborough Warren Groundwater Study
@@ -60,11 +60,11 @@ CEH18/CEH21 (October 2023): Both showed limited responses that did not survive c
 
 Clearfell BACI --- December 2017 (4.2 ha)
 
-Five-tier ANCOVA-BACI design: 17 wells, three independent control definitions (Forest, Climate, Combined). Headline result (Forest control, WMC3 impact well): after felling the well rose +0.141 m over October--March (p = 0.026, CI \[0.017, 0.265\]) and not at all over June--September; the annual-mean clearfell step, +0.117 m, is not significant on its own once autocorrelation is allowed for (p = 0.07, CI \[−0.009, 0.243\]; autocorrelation-robust (Newey--West) errors throughout). Forest Edge: +0.030 m (p = 0.51), not significant. Synthetic extension (10h, WMC3 + FE2 centroid): +0.100 m (p = 0.09). Summer-only ANCOVA (Jun--Sep subset): 0.002 m (p = 0.97) --- not significant. The step is not stationary: +123 mm to December 2020 (p \< 0.001) and none detectable thereafter (−38 mm, p = 0.10), with the compartment held clear by grazing (Script 10a). The summer non-result is robust across all control definitions.
+Five-tier ANCOVA-BACI design: 17 wells, three independent control definitions (Forest, Climate, Combined). Against the Forest control (WMC3 impact well) the clearfell is an inconclusive trial: the annual step lies between −0.088 and +0.117 m across the drift and climate models, and at the upper value it is not significant once autocorrelation is allowed for (p = 0.07, CI −0.009 to 0.243; Newey--West errors throughout). The October--March step, +0.141 m (p = 0.026, CI 0.017 to 0.265), is suggestive; there is none over June--September. Forest Edge: +0.030 m (p = 0.51), not significant. Synthetic extension (10h, WMC3 + FE2 centroid): +0.100 m (p = 0.09). Summer-only ANCOVA (Jun--Sep subset): 0.002 m (p = 0.97) --- not significant. The step is not stationary: +123 mm to December 2020 (p \< 0.001) and none detectable thereafter (−38 mm, p = 0.10), with the compartment held clear by grazing (Script 10a). The summer non-result is robust across all control definitions.
 
 The felled well itself shows no rise in recharge sensitivity after felling (β₁ 0.98 of its pre-felling value, net of the climate controls) and a fall in atmospheric draw 4.8% beyond the climate controls, with no loss of the canopy\'s summer shielding (draw in the canopy-on months −1.7% net). The step sits in the mean monthly level, not the summer level. A network-mean decline in recharge sensitivity (β₁ −4.6% across the 17 BACI wells) is a candidate mechanism for summer minimum deterioration, but the unfelled Climate Control tier shows almost none of it (0.6%), so its independence of management is not established.
 
-Forestry scenarios (D-239) are anchored to what the December 2017 felling measured at WMC3: a fall in atmospheric draw and no rise in recharge. As sustained changes in level, clearfell raises the water table by +0.038 m (Model B) to +0.066 m (Model A) at C5 and by +0.217 m at C4 (Model A); at the felled well it gives +0.060 and +0.135 m; the step estimated there lies between −0.088 and +0.117 m across the drift and climate models, a trial the record leaves inconclusive. Thinning gives at most half of each. Broadleaf conversion ranges from a slight fall (−0.036 m at C3f and −0.113 m at C4, Model A) without an interception gain to a rise (+0.410 and +0.680 m) with one. These are the lower end of the clearfell range: the 4.2 ha compartment is narrower than the drawdown reach (about 198 m), so a recharge gain there would spread into the surrounding forest; the interception form marks the upper end for a wider felling, bounded by an open-dune end state of 0.5--0.9 m. The scenarios are evaluated well by well and cannot show whether a change in the forest reaches the open dune. By the 2080s the annual level at C5 falls by 0.27 m (Model B) to 0.49 m (Model A) under UKCP18, more than the lower end of any forestry scenario raises it.
+Forestry scenarios are anchored to the step observed at the felled well (WMC3) after the December 2017 clearfell. That step lies between −0.088 and +0.117 m across the drift and climate models, a trial the record leaves inconclusive. The felled well's recharge sensitivity did not rise. Under the fitted-floor model, evaluated well by well, a clearfell raises the sustained water table under the forest of the Western Dune (C3f) by +0.112 m. A thinning gives a share in proportion to the canopy removed: with 50% removed, +0.056 m. Broadleaf conversion ranges from a slight fall (0.019 m) without an interception gain to a rise (+0.161 m) with one. These are the lower end of the clearfell range: the 4.2 ha compartment is narrower than the drawdown reach (about 198 m), so a recharge gain there would spread into the surrounding forest; the interception form marks the upper end for a wider felling, bounded by an open-dune end state of 0.5--0.9 m. No level is given for the Main Forest (C4), whose drainage coefficient is not identified. Removing the canopy entirely is bounded by an open-dune end state, +0.534 m at C3f and +0.819 m at C4. The scenarios carry no flow between wells and cannot show whether a change in the forest reaches the open dune. By the 2080s UKCP18 lowers C3f's sustained annual level by 0.258 m, more than either forestry scenario raises it.
 
 Observed spring baseline change and spatial structure
 
@@ -86,26 +86,27 @@ A network-scale regression of per-well trends against distance to the eroding sh
 
 The scale of observed change in context
 
-The management interventions studied to date have produced measurable effects at the local scale: the scraping benefit at CEH36 is statistically robust and ecologically significant, and the clearfell was followed by a winter rise at the felled well (+141 mm over October--March) but none in summer, although the annual-mean step against forest controls (+117 mm) is not significant on its own. However, the site-wide spring baseline deepened by 105 mm between the 2017 and 2023 comparison windows --- a change affecting 58 of 59 monitored wells simultaneously and driven by forces operating at the scale of the whole aquifer. Summer temperatures have trended upward at +0.014°C yr⁻¹ since 1931, with a step increase of +0.94°C above baseline since 2013. The coastal-retreat signal accounts for about half of the Coastal Forest zone's exceptional decline, and extends several hundred metres inland. Against these signals, the scraping benefit at a single well (+195 mm) and the clearfell monthly-mean improvement (+117 mm relative to unfelled forest) represent localised responses that do not alter the direction of the network-wide trend. The UKCP18 projections indicate a further fall in summer water level of about 0.39 m site-wide by the 2080s (0.32 to 0.44 m across the projected zones; C4 not projected), on top of the 105 mm of spring-baseline deepening already measured between the 2017 and 2023 comparison windows, and substantially exceeding any management effect observed in this record.
+The management interventions studied to date have produced measurable effects at the local scale: the scraping benefit at CEH36 is statistically robust and ecologically significant, and the clearfell is an inconclusive trial: across the drift and climate models the annual step at the felled well lies between −88 and +117 mm, with a suggestive winter rise and none in summer. However, the site-wide spring baseline deepened by 105 mm between the 2017 and 2023 comparison windows --- a change affecting 58 of 59 monitored wells simultaneously and driven by forces operating at the scale of the whole aquifer. Summer temperatures have trended upward at +0.014°C yr⁻¹ since 1931, with a step increase of +0.94°C above baseline since 2013. The coastal-retreat signal accounts for about half of the Coastal Forest zone's exceptional decline, and extends several hundred metres inland. Against these signals, the scraping benefit at a single well (+195 mm) and the clearfell monthly-mean improvement (+117 mm relative to unfelled forest) represent localised responses that do not alter the direction of the network-wide trend. The UKCP18 projections indicate a further fall in summer water level of about 0.39 m site-wide by the 2080s (0.32 to 0.44 m across the projected zones; C4 not projected), on top of the 105 mm of spring-baseline deepening already measured between the 2017 and 2023 comparison windows, and substantially exceeding any management effect observed in this record.
 
 Key quantitative findings
 
-  --------------------------------------------------------------------------------- ---------------------------- ----------------
-  Finding                                                                           Value                        Source
-  Scraping step CEH36 (paired BACI)                                                 \+ 195 mm p = 0.004          Script 09c
-  Clearfell step vs Forest control (monthly mean)                                   \+ 117 mm p = 0.07           Script 10a
-  Clearfell step vs Forest control (summer only)                                    − 2 mm p = 0.97 (n.s.)       Script 10a
-  MSL5 change 2017→2023 (site mean)                                                 − 105 mm                     Script 26 / 20
-  Wells deepened \>25 mm (of 59 valid)                                              58 (98%)                     Script 20
-  C4 differential trend 2011--2025                                                  \+ 13.7 mm/yr (mean)         Script 32
-  C3f differential trend 2011--2025                                                 − 8.5 mm/yr (mean)           Script 32
-  C4 amplification coefficient (canonical)                                          1.66× site mean              Script 33/35
-  C1 amplification coefficient                                                      0.64× site mean              Script 33/35
-  CEH22 (coastal margin) trend                                                      − 27.8 mm/yr p \< 0.001      Script 32
-  Van Willegen quadrats deeper than in Curreli\'s survey years (4-yr min, median)   0.19 m (47 of 47)            Script 26
-  UKCP18 2080s summer level fall, site-wide (C4 not projected)                      387 mm (319--440 by zone)    Script 19
-  UKCP18 2080s MSL5 change, C1 / C2 / C3 / C5                                       +52 / −22 / −150 / −141 mm   Script 19
-  --------------------------------------------------------------------------------- ---------------------------- ----------------
+  --------------------------------------------------------------------------------- ------------------------------- ----------------
+  Finding                                                                           Value                           Source
+  Scraping step CEH36 (paired BACI)                                                 \+ 195 mm p = 0.004             Script 09c
+  Clearfell step vs Forest control (monthly mean)                                   \+ 117 mm p = 0.07              Script 10a
+  Clearfell step vs Forest control (summer only)                                    \+ 2 mm p = 0.97 (n.s.)         Script 10a
+  Clearfell annual step, range across drift and climate models                      −88 to +117 mm (inconclusive)   Script 10a
+  MSL5 change 2017→2023 (site mean)                                                 − 105 mm                        Script 26 / 20
+  Wells deepened \>25 mm (of 59 valid)                                              58 (98%)                        Script 20
+  C4 differential trend 2011--2025                                                  \+ 13.7 mm/yr (mean)            Script 32
+  C3f differential trend 2011--2025                                                 − 8.5 mm/yr (mean)              Script 32
+  C4 amplification coefficient (canonical)                                          1.66× site mean                 Script 33/35
+  C1 amplification coefficient                                                      0.64× site mean                 Script 33/35
+  CEH22 (coastal margin) trend                                                      − 27.8 mm/yr p \< 0.001         Script 32
+  Van Willegen quadrats deeper than in Curreli\'s survey years (4-yr min, median)   0.19 m (47 of 47)               Script 26
+  UKCP18 2080s summer level fall, site-wide (C4 not projected)                      387 mm (319--440 by zone)       Script 19
+  UKCP18 2080s MSL5 change, C1 / C2 / C3 / C5                                       +52 / −22 / −150 / −141 mm      Script 19
+  --------------------------------------------------------------------------------- ------------------------------- ----------------
 
 Table 3. Headline quantitative results. All figures from committed pipeline CSVs on GitHub main branch.
 
@@ -115,7 +116,7 @@ Conclusions
 
 > • Dune scraping at well-chosen inland sites is the most effective available direct intervention but does not address the underlying drivers. Benefits erode against the background climate trend.
 
-> • After clearfell the felled well rose in winter (+141 mm over October--March, p = 0.026) but not in summer, the annual-mean step (+117 mm) is not significant on its own once autocorrelation is allowed for, and there is no detectable summer minimum improvement, the step is confined to the years to December 2020 (+123 mm; −38 mm thereafter, p = 0.10, not detectable) and the felled well shows a fall in draw with no rise in recharge (D-239).
+> • The 2017 clearfell is an inconclusive trial: the annual step at the felled well lies between −88 and +117 mm across the drift and climate models. The winter rise is suggestive, there is no detectable summer minimum improvement, with the cumulative water balance the gain is confined to the years to December 2020 (+123 mm; −38 mm thereafter), and the felled well shows no rise in recharge.
 
 > • A network-wide decline in recharge sensitivity is a candidate mechanism for summer minimum deterioration; its independence of management is not established.
 

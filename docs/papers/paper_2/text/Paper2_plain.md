@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_2/Paper2_plain_v1_16.odt — do not edit. source-sha256=a3bfcf985fdccea3 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_2/Paper2_plain_v1_17.odt — do not edit. source-sha256=56f9b1709e546b14 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 What felling and scraping did to the water table: a plain-language guide to the dune-restoration paper
@@ -132,7 +132,7 @@ So siting matters. The coastal margin is the wrong target: there a scrape's draw
 The paper also models three forest treatments from each well's three numbers:
 
 -   **Full clearfell** gives a small gain under the forest of the Western Dune, based on the share of the caught rain that would reproduce the felled well's winter rise, a rise the record suggests but does not establish. No figure is worked out for the Main Forest, whose drainage is not pinned down by the record.
--   **Thinning by half** gives at most half that, because the remaining trees take up part of the water released.
+-   **Thinning** gives a share of that in proportion to how much of the canopy is taken out. The paper assumes half (50%), so half the gain, and the gain shrinks as the remaining trees fill the gap.
 -   **Broadleaf conversion**, if the leaves catch as much rain as the pines, gives a small loss: a canopy in full leaf draws more in summer than a leafless one saves in winter. If the broadleaf canopy catches less rain, the result would be a gain instead. The record cannot test either end.
 
 These are the low end of the range. The 4.2 ha block is narrower than the distance over which the forest's effect spreads, so any gain in rain reaching the ground there would leak into the surrounding forest. A wider felling could keep it, up to the level of open dune; with open-dune behaviour the forest clusters would stand some 0.5--0.8 m higher, whereas the felled well's recovery is about a tenth of a metre.

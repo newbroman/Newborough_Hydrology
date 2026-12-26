@@ -30,7 +30,7 @@ Reads:
 ==========================================================================
 """
 
-__version__ = "1.21.0"  # 2026-12-17 (Martin: "approve the bound draft"): scrape_propagation_uphill_{dist_r,dist_p,n}_without_bound - the fitted-floor distance test without the uphill wells whose fit holds beta_3 at its lower bound (CEH34 today). Additive: no existing key moves. Was "1.20.0"  # 2026-12-04 (D-357, J-41; Martin 2026-12-04 "A"): the clearfell anchor is two members, drift_free and no_drift (+0.016 m, annual only, f not estimated), so no whisker is drawn and the note says so; was the D-349 B3 three-member range. Was "1.19.0"  # 2026-11-28 (D-350): every centroid row carries the era SEs of beta_3 and an approximate BACI SE and z for both models (control SE from its per-well changes); Model A is the primary estimator for this short-era comparison, the percentages are kept only so bound fields still resolve. Was "1.18.0"  # 2026-11-28 (review stage 2, Martin: "do both and report"): three centroid groups beside the four - C3o (open uphill), C3+CEH31 without edge wells, C4 (forest uphill) without edge wells; the existing rows and keys unchanged. Was "1.17.0"  # 2026-11-27 (D-349 (1), B2, B3): the pre-scrape era is laid out on D-347's window (PRE_SCRAPE_START = RECORD_FIT_START, Jan 2010 to the Apr 2015 scrape; fits start=None) and its key's era says so (was "record start"); every 09b_04/09b_05 bar a sustained level change as stored water (scraping_common 1.16.0), columns renamed Delta_storage_sustained_mm; the scrape bar in the C3 (C3o) column with C3o's Sy (was C3f's column and Sy); Clearfell / Thinning carry the anchor range; the equilibration baseline from 2010. Was "1.16.0"  # 2026-11-27 (D-348): bar groups and axis labels from CLUSTER_LABELS (C3o, C3f); C5 Sy and bar text read C3f. Was "1.15.0"  # Hollingham (2026) - 2026-11-20 (T-209, D-333; changelog 2026-11-20b). The 'Scraping (nearby)'
+__version__ = "1.21.1"  # 2026-12-26 (changelog 2026-12-26c; Martin 2026-12-26, approved draft Script21_thinning_refresh_draft_2026-12-26 C-5): 09b_04's legend reads "Thinning 50% (in proportion to canopy removed; half assumed)", was "(at most half)"; its note "thinning a share in proportion to the canopy removed (half assumed)", was "thinning at most half", and drops the D-numbers (D-239, D-333, D-357) from the figure text, as 09d 4.2.1 did (T-229); the 09b_04 and 09b_05 titles say "four clusters; the Western Dune split into open and forest", was "(five groups)" (D-348, as 21_forestry_05 1.19.1). Figure wording only; no key, value or CSV changes. Was "1.21.0"  # 2026-12-17 (Martin: "approve the bound draft"): scrape_propagation_uphill_{dist_r,dist_p,n}_without_bound - the fitted-floor distance test without the uphill wells whose fit holds beta_3 at its lower bound (CEH34 today). Additive: no existing key moves. Was "1.20.0"  # 2026-12-04 (D-357, J-41; Martin 2026-12-04 "A"): the clearfell anchor is two members, drift_free and no_drift (+0.016 m, annual only, f not estimated), so no whisker is drawn and the note says so; was the D-349 B3 three-member range. Was "1.19.0"  # 2026-11-28 (D-350): every centroid row carries the era SEs of beta_3 and an approximate BACI SE and z for both models (control SE from its per-well changes); Model A is the primary estimator for this short-era comparison, the percentages are kept only so bound fields still resolve. Was "1.18.0"  # 2026-11-28 (review stage 2, Martin: "do both and report"): three centroid groups beside the four - C3o (open uphill), C3+CEH31 without edge wells, C4 (forest uphill) without edge wells; the existing rows and keys unchanged. Was "1.17.0"  # 2026-11-27 (D-349 (1), B2, B3): the pre-scrape era is laid out on D-347's window (PRE_SCRAPE_START = RECORD_FIT_START, Jan 2010 to the Apr 2015 scrape; fits start=None) and its key's era says so (was "record start"); every 09b_04/09b_05 bar a sustained level change as stored water (scraping_common 1.16.0), columns renamed Delta_storage_sustained_mm; the scrape bar in the C3 (C3o) column with C3o's Sy (was C3f's column and Sy); Clearfell / Thinning carry the anchor range; the equilibration baseline from 2010. Was "1.16.0"  # 2026-11-27 (D-348): bar groups and axis labels from CLUSTER_LABELS (C3o, C3f); C5 Sy and bar text read C3f. Was "1.15.0"  # Hollingham (2026) - 2026-11-20 (T-209, D-333; changelog 2026-11-20b). The 'Scraping (nearby)'
 #   bars of 09b_04 (BACI delta-beta_3 of split-window refits through 1/beta_3) are dropped: the scrape is detected
 #   by the paired contrast at CEH36 (09a) and its propagation is not quantified. _compute_scraping_bars,
 #   scrape_bar_n_b3_held_at_bound, the D-333 status column, labels and count key (scenario_n_keys_withdrawn_d333_09b)
@@ -706,7 +706,7 @@ def _plot_scenario_comparison(centroids_df, dpi=200):
         _col = bw_colour_map.get(scenario, colour) if BW_MODE else colour
         _hatch = bw_hatch_map.get(scenario, hatch or "") if BW_MODE else hatch
         _lab = {"Clearfell": "Clearfell (flux sensitivity)",
-                "Thinning 50%": "Thinning 50% (at most half)"}.get(scenario, scenario)
+                "Thinning 50%": "Thinning 50% (in proportion to canopy removed; half assumed)"}.get(scenario, scenario)
         ax.bar(x + offsets[i], vals, width, label=_lab, color=_col,
                edgecolor="black", linewidth=0.5, alpha=0.85, hatch=_hatch)
         if scenario in ("Clearfell", "Thinning 50%"):   # 1.17.0 (D-349 B3): the anchor range as a whisker
@@ -723,7 +723,7 @@ def _plot_scenario_comparison(centroids_df, dpi=200):
                   "(mm water equiv.)", fontsize=15)   # 1.17.0 (D-349 B2): a level, not a monthly rate
     ax.tick_params(axis="y", labelsize=13)
     ax.set_title(
-        "Scenario comparison: forest management and climate (five groups)\n"
+        "Scenario comparison: forest management and climate\n(four clusters; the Western Dune split into open and forest)\n"
         "Sustained level change on each group's \u03b2\u2083 \u00d7 its Sy",
         fontsize=15, fontweight="bold")
 
@@ -731,13 +731,14 @@ def _plot_scenario_comparison(centroids_df, dpi=200):
     from utils.clearfell_common import load_clearfell_anchor_range   # 1.20.0 (D-357)
     _ar = load_clearfell_anchor_range(verbose=False)
     ax.text(0.0, -0.20,
-            "Every bar is a sustained level change (D-239) as stored water; C4 has none: its \u03b2\u2083 is not "
-            "identified (D-333).\n"
+            "Every bar is a sustained level change as stored water; C4 has none: its \u03b2\u2083 is not "
+            "identified.\n"
             "Clearfell: the share of the canopy's interception returned that reproduces the observed BACI step at "
-            "the felled well (winter, its own fit, pre-felling drift fitted); thinning at most half.\nWith no drift "
+            "the felled well (winter, its own fit, pre-felling drift fitted); thinning a share in proportion to the canopy "
+            "removed (half assumed).\nWith no drift "
             f"term the step is {_ar['no_drift']['annual']:+.3f} m, not {_ar['drift_free']['annual']:+.3f} m: the record "
             "cannot decide the trial, and that member's share "
-            "is not estimated (D-357). Scraping is not shown: its spread to other wells is not quantified.",
+            "is not estimated. Scraping is not shown: its spread to other wells is not quantified.",
             transform=ax.transAxes, fontsize=10, va="top", ha="left", color="#444444")
 
     ax.legend(fontsize=10, loc="upper left", bbox_to_anchor=(1.01, 1.0))   # 1.14.0: outside the axes, off the bars
@@ -916,7 +917,7 @@ def _summer_scenario(wells_clean, wells_ext, climate):
     ax.set_xticklabels(cluster_labels, fontsize=11)
     ax.set_ylabel('\u0394 stored water, sustained (mm water equiv.)', fontsize=12)
     ax.set_title(
-        'Scenario comparison: forest management, scraping, and climate (five groups)\n'
+        'Scenario comparison: forest management, scraping, and climate\n(four clusters; the Western Dune split into open and forest)\n'
         'All bars: sustained level change \u00d7 Sy  |  scraping = observed BACI \u00d7 C3o Sy',
         fontsize=12, fontweight='bold')
     ax.legend(fontsize=9, loc='upper left', bbox_to_anchor=(1.01, 1.0))   # 1.14.0: outside the axes, off the bars

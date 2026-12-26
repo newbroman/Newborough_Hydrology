@@ -31,7 +31,7 @@ WELL_ERAS           {well: {era_name: (start, end)}} for all analysis wells.
                     Start is inclusive, end is exclusive.
 """
 
-__version__ = "1.17.2"  # 2026-12-04 (D-357, J-41): docstring only - the anchor members are drift free and no drift. Was "1.17.1"  # 2026-11-28: the forest scenario rainfall is throughfall, raw_P (1 - s_i), so a climate change is not scaled by 1/(1 - F) (1.17.0 scaled it: C3f climate dry -60.5 -> -72.8, wrong). Was "1.17.0"  # 2026-11-28 (Martin: the canopy return divides by (1 - F): a beta_1 fitted under canopy on gross rain is the open-ground beta_1 times (1 - F), so a change of interception from I0 to Is moves recharge by beta_1 P sP (I0 - Is)/(1 - I0)). Was "1.16.0"  # 2026-11-27 (D-349 B2, B3, A8): compute_scenario_bars() returns the SUSTAINED change in stored water (the summer forcing change, recurring each summer, carried to its periodic steady state on the group's beta_3 and averaged over the summer months, x Sy; mm w.e.), not a one-month flux, and NaN at a group whose beta_3 is not identified (beta3_identified_groups, D-333); compute_scenario_bar_range() carries Clearfell / Thinning over the clearfell anchor range; flux_to_summer_min_mm() takes that storage (NaN-safe); load_cluster_params' mean depth over RECORD_FIT_START onward. Was "1.15.0"  # 2026-11-27 (D-348): cluster keys from CLUSTER_LABELS (five groups); forest by FOREST_CIDS; scenario_cluster_sy matches a key to its group label so C3 no longer matches C3f; load_cluster_params' Sy median and mean depth from cluster-level wells. Was "1.14.0"  # Hollingham (2026) - 2026-11-20 (T-209, D-333; changelog 2026-11-20b).
+__version__ = "1.17.3"  # 2026-12-26 (changelog 2026-12-26c; Martin 2026-12-26, approved draft Script21_thinning_refresh_draft_2026-12-26 C-7, C-9 and Q5): the thinning share is f * config.THINNING_FRACTION, not the literal f / 2.0 (0.5, no value moves), in compute_scenario_bars() and compute_scenario_bar_range(); docstring and comment say "a share in proportion to the canopy removed", was "at most half ... an upper bound". Was "1.17.2"  # 2026-12-04 (D-357, J-41): docstring only - the anchor members are drift free and no drift. Was "1.17.1"  # 2026-11-28: the forest scenario rainfall is throughfall, raw_P (1 - s_i), so a climate change is not scaled by 1/(1 - F) (1.17.0 scaled it: C3f climate dry -60.5 -> -72.8, wrong). Was "1.17.0"  # 2026-11-28 (Martin: the canopy return divides by (1 - F): a beta_1 fitted under canopy on gross rain is the open-ground beta_1 times (1 - F), so a change of interception from I0 to Is moves recharge by beta_1 P sP (I0 - Is)/(1 - I0)). Was "1.16.0"  # 2026-11-27 (D-349 B2, B3, A8): compute_scenario_bars() returns the SUSTAINED change in stored water (the summer forcing change, recurring each summer, carried to its periodic steady state on the group's beta_3 and averaged over the summer months, x Sy; mm w.e.), not a one-month flux, and NaN at a group whose beta_3 is not identified (beta3_identified_groups, D-333); compute_scenario_bar_range() carries Clearfell / Thinning over the clearfell anchor range; flux_to_summer_min_mm() takes that storage (NaN-safe); load_cluster_params' mean depth over RECORD_FIT_START onward. Was "1.15.0"  # 2026-11-27 (D-348): cluster keys from CLUSTER_LABELS (five groups); forest by FOREST_CIDS; scenario_cluster_sy matches a key to its group label so C3 no longer matches C3f; load_cluster_params' Sy median and mean depth from cluster-level wells. Was "1.14.0"  # Hollingham (2026) - 2026-11-20 (T-209, D-333; changelog 2026-11-20b).
 #   compute_scenario_bars(): Clearfell and Thinning 50% return a share of the interception
 #   (clearfell_common.clearfell_return_fraction, calibrated on the observed BACI step) instead of a beta_2
 #   multiplier; arguments clearfell_frac / thinning_frac replace clearfell_b2_mult / thinning_b2_mult.
@@ -95,6 +95,7 @@ from utils.config import (
     SCRAPING_DATE_0_ISO as _SCRAPING_DATE_0_ISO,
     SCRAPING_DATE_ISO as _SCRAPING_DATE_ISO,
     SCRAPING_DATE_2_ISO as _SCRAPING_DATE_2_ISO,
+    THINNING_FRACTION as _THINNING_FRACTION,   # 1.17.3: the thinning share, was a literal / 2.0
 )
 
 SCRAPING_DATE_0  = pd.Timestamp(_SCRAPING_DATE_0_ISO)  # Feb 2013 unmonitored cuts
@@ -528,7 +529,7 @@ def compute_scenario_bars(cluster_params, summer_P, summer_PET,
         (clearfell_common.clearfell_return_fraction(), calibrated on the observed BACI step at the felled
         well). If None, loaded. The clearfell bar is that flux sensitivity, not a beta_2 multiplier.
     thinning_frac : float or None
-        Half the clearfell's f if None: an upper bound (the remaining trees take up part of it).
+        f × config.THINNING_FRACTION if None (a share in proportion to the canopy removed; half assumed).
 
     Returns
     -------
@@ -548,7 +549,7 @@ def compute_scenario_bars(cluster_params, summer_P, summer_PET,
         from utils.clearfell_common import clearfell_return_fraction
         clearfell_frac = clearfell_return_fraction(verbose=False)["f"]
     if thinning_frac is None:
-        thinning_frac = clearfell_frac / 2.0
+        thinning_frac = clearfell_frac * _THINNING_FRACTION
 
     clusters = [f"C{c}" for c in _CLUSTER_LABELS]   # D-348: the five groups (C5 = C3f)
     scenarios = {}
@@ -560,7 +561,7 @@ def compute_scenario_bars(cluster_params, summer_P, summer_PET,
 
     for scenario_name, config in [
         # 1.14.0 (T-209, D-333): the clearfell returns f of the interception (sI = I(1 - f)), the draw unchanged;
-        # thinning returns at most half that.
+        # thinning returns f × config.THINNING_FRACTION, a share in proportion to the canopy removed.
         ("Clearfell",    {"sI": FOREST_INTERCEPTION * (1 - clearfell_frac), "sB2": 1.0,
                           "sP": 1.0, "sPET": 1.0,         "forest_only": True}),
         ("Thinning 50%", {"sI": FOREST_INTERCEPTION * (1 - thinning_frac),  "sB2": 1.0,
@@ -640,7 +641,7 @@ def compute_scenario_bar_range(cluster_params, summer_P, summer_PET):
         if not np.isfinite(f):
             out[m] = {k: {c: float("nan") for c in _GROUP_KEYS} for k in ("Clearfell", "Thinning 50%")}
             continue
-        b = compute_scenario_bars(cluster_params, summer_P, summer_PET, clearfell_frac=f, thinning_frac=f / 2.0)
+        b = compute_scenario_bars(cluster_params, summer_P, summer_PET, clearfell_frac=f, thinning_frac=f * _THINNING_FRACTION)
         out[m] = {k: b[k] for k in ("Clearfell", "Thinning 50%")}
     return out
 

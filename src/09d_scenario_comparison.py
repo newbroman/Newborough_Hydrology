@@ -37,7 +37,7 @@ Hollingham (2026), §4.5.  Part of the Script 09 scraping analysis suite.
 ====================================================================================
 """
 
-__version__ = "4.2.1"  # 2026-12-25 (T-229, D-357; Martin asked for the report's out-of-date figures to be fixed): the caveat under 09d's bars (report9 Figs 28/29) drops "(D-239)" and "(D-357)"; a D-number does not belong on a figure. Figure labels only; every CSV, key and value unchanged. Was "4.2.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the caveat under the axis is wrapped to the figure width, so the canvas is no longer widened to ~2950 px by one unwrapped line and the x tick labels no longer overlap (09d_01, 09d_02). No number moves. Was "4.1.0"  # 2026-12-04 (D-357, J-41; Martin 2026-12-04 "A"): the clearfell anchor is two members, drift_free and no_drift (+0.016 m, annual only, f not estimated), so no whisker is drawn and the note says so; was the D-349 B3 three-member range. Was "4.0.0"  # 2026-11-27 (D-349 B2, B3, A15): every bar a sustained level change (D-239): the clearfell, thinning, broadleaf and climate bars go from a one-month flux change ("mm/month") to the sustained level on CEH36's beta_3 x Sy (mm w.e.), beside the scraping step, which was already a level; the match distance is level against level; the clearfell and thinning bars carry the anchor range (drift free / drift fixed / drift-free DiD) as columns, whiskers and report rows; f on WMC3's own fit. CSV columns renamed Delta_storage_sustained_mm / _summer_mm. Was "3.14.0"  # Hollingham (2026) - 2026-11-20 (T-209, D-333; changelog 2026-11-20b). The hypothetical Clearfell
+__version__ = "4.2.2"  # 2026-12-26 (changelog 2026-12-26c; Martin 2026-12-26, approved draft Script21_thinning_refresh_draft_2026-12-26 C-3, C-8, C-9 and Q5): the caveat under 09d's bars (report9 Figs 28/29) reads "thinning a share in proportion to the canopy removed (half assumed)", was "thinning at most half"; the thinning bar is f * config.THINNING_FRACTION, not the literal f / 2.0 (0.5, no value moves); comments to match. Was "4.2.1"  # 2026-12-25 (T-229, D-357; Martin asked for the report's out-of-date figures to be fixed): the caveat under 09d's bars (report9 Figs 28/29) drops "(D-239)" and "(D-357)"; a D-number does not belong on a figure. Figure labels only; every CSV, key and value unchanged. Was "4.2.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the caveat under the axis is wrapped to the figure width, so the canvas is no longer widened to ~2950 px by one unwrapped line and the x tick labels no longer overlap (09d_01, 09d_02). No number moves. Was "4.1.0"  # 2026-12-04 (D-357, J-41; Martin 2026-12-04 "A"): the clearfell anchor is two members, drift_free and no_drift (+0.016 m, annual only, f not estimated), so no whisker is drawn and the note says so; was the D-349 B3 three-member range. Was "4.0.0"  # 2026-11-27 (D-349 B2, B3, A15): every bar a sustained level change (D-239): the clearfell, thinning, broadleaf and climate bars go from a one-month flux change ("mm/month") to the sustained level on CEH36's beta_3 x Sy (mm w.e.), beside the scraping step, which was already a level; the match distance is level against level; the clearfell and thinning bars carry the anchor range (drift free / drift fixed / drift-free DiD) as columns, whiskers and report rows; f on WMC3's own fit. CSV columns renamed Delta_storage_sustained_mm / _summer_mm. Was "3.14.0"  # Hollingham (2026) - 2026-11-20 (T-209, D-333; changelog 2026-11-20b). The hypothetical Clearfell
 #   and Thinning 50% bars at CEH36 return a share f of the interception (clearfell_common.clearfell_return_fraction,
 #   calibrated on the observed BACI step at the felled well; thinning f/2) instead of a beta_2 multiplier. The D-333
 #   flags, status column and count key are gone; CLEARFELL_MATCH_HINT (282 m, set against the old bar) is now
@@ -110,6 +110,7 @@ from utils.config import (
     UKCP18_DRY_P_SUMMER, UKCP18_DRY_PET_SUMMER,
     UKCP18_WET_P_SUMMER, UKCP18_WET_PET_SUMMER,
     SCRAPE_RISE_BUFFER_M, SUMMER_MINIMUM_MONTHS,
+    THINNING_FRACTION,   # 4.2.2 (changelog 2026-12-26c): the thinning share, was a literal / 2.0
 )
 from utils.clearfell_common import (clearfell_return_fraction_range,   # 4.0.0 (D-349 B3)
                                     CLEARFELL_ANCHORS, CLEARFELL_ANCHOR_LABELS)
@@ -391,11 +392,11 @@ def _compute_ceh36_scenarios(params, P_force, PET_force, summer=False):
     Sy = params["Sy"]
 
     # 3.14.0 (T-209, D-333): the clearfell returns a share f of the interception, calibrated on the observed
-    # BACI step at the felled well (the flux sensitivity); thinning at most half. No beta_2 multiplier.
+    # BACI step at the felled well (the flux sensitivity); thinning: f × THINNING_FRACTION. No beta_2 multiplier.
     # 4.0.0 (D-349): f over the anchor range; calibrated on WMC3's own fit (clearfell_common 1.18.0).
     f_range = clearfell_return_fraction_range(verbose=False)
     cf_frac = f_range["drift_free"]
-    print("     clearfell interception-return fraction f (thinning f/2): "
+    print("     clearfell interception-return fraction f (thinning f × THINNING_FRACTION): "
           + "; ".join(f"{m} {v:.3f}" for m, v in f_range.items()))
 
     def _level_mm(dflux):
@@ -445,10 +446,10 @@ def _compute_ceh36_scenarios(params, P_force, PET_force, summer=False):
         flux_cf = b1 * P_force * (1 - FOREST_INTERCEPTION * (1 - frac)) - b2 * PET_force - b3 * h_disp
         return _level_mm(flux_cf - flux_pine_base)
     scenarios["Clearfell\n(hypothetical)"] = _cf_bar(cf_frac)
-    # Thinning 50%: at most half the clearfell's return
-    scenarios["Thinning 50%\n(hypothetical)"] = _cf_bar(cf_frac / 2.0)
+    # Thinning 50%: f × THINNING_FRACTION, a share in proportion to the canopy removed
+    scenarios["Thinning 50%\n(hypothetical)"] = _cf_bar(cf_frac * THINNING_FRACTION)
     scenarios["_cf_range"] = {m: (_cf_bar(v) if np.isfinite(v) else float("nan")) for m, v in f_range.items()}
-    scenarios["_thin_range"] = {m: (_cf_bar(v / 2.0) if np.isfinite(v) else float("nan"))
+    scenarios["_thin_range"] = {m: (_cf_bar(v * THINNING_FRACTION) if np.isfinite(v) else float("nan"))
                                 for m, v in f_range.items()}
 
     # Broadleaf conversion — seasonal β₂ profile: deciduous canopy has
@@ -608,7 +609,8 @@ def _plot_scenarios(scenarios, params, forcing):
     from utils.clearfell_common import load_clearfell_anchor_range   # 4.1.0 (D-357)
     _ar = load_clearfell_anchor_range(verbose=False)
     caveat += ("\nClearfell: the share of the interception returned that reproduces the observed step at the felled "
-               "well (its own fit, pre-felling drift fitted); thinning at most half. With no drift term the step is "
+               "well (its own fit, pre-felling drift fitted); thinning a share in proportion to the canopy removed (half assumed). "
+               "With no drift term the step is "
                f"{_ar['no_drift']['annual']:+.3f} m, not {_ar['drift_free']['annual']:+.3f} m: the record cannot decide the trial, and that member's share is not "
                "estimated.")   # 3.14.0 (T-209); 4.0.0 (D-349 B3); 4.2.1 (T-229): no D-number on the figure
     # 4.2.0 (J-61, T-229 Figs 28/29): each caveat paragraph is wrapped to the figure's width. Unwrapped, its longest

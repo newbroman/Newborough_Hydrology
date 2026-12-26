@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/public_summaries/public_summary_PL.odt — do not edit. source-sha256=c94e92af54b1b16b pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/public_summaries/public_summary_PL.odt — do not edit. source-sha256=bbadf373443328ab pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Newborough Warren: co dzieje się z poziomem wód gruntowych w wydmach
@@ -29,7 +29,7 @@ Uwaga o pewności: *wielkość* efektu przybrzeżnego jest wynikiem modelowania 
 
 ## []{#anchor}Zarządzanie pomaga --- ale jest ograniczone, a jedno narzędzie może przynieść odwrotny skutek
 
-**Wycinka lasu.** Wycięcie plantacji iglastej podniosło *średni* poziom wody tam, gdzie usunięto drzewa --- o około **12 centymetrów w skali roku** według naszego najlepszego oszacowania. Większość tego wzrostu przypadła na pierwsze trzy lata po wycince; od 2021 roku tego zysku już nie ma. Ale nie podniosło **letniego minimum** --- a to letnie minimum decyduje w rzeczywistości o tym, czy niecka pozostaje wilgotna. Więc wycinka pomaga, umiarkowanie, ale nie naprawia sezonu, który liczy się najbardziej.
+**Wycinka lasu.** W 2017 roku wycięto jeden blok drzew iglastych i dane nie pozwalają stwierdzić z pewnością, jak wpłynęło to na poziom wody. W zależności od tego, jak uwzględni się pogodę i wcześniejszy dryf studzienek, *średni* poziom wody tam, gdzie usunięto drzewa, znalazł się gdzieś pomiędzy około **9 centymetrów niżej a 12 centymetrów wyżej** niż pod stojącym lasem. Ewentualny zysk przypadł na pierwsze trzy lata i zniknął do 2021 roku. Wycinka **nie** podniosła **letniego minimum**, a to letnie minimum decyduje w rzeczywistości o tym, czy niecka pozostaje wilgotna. Jedna niewielka wycinka, bez czystego porównania „przed i po", nie wystarczyła, by to rozstrzygnąć. Większy, zaplanowany eksperyment by wystarczył.
 
 **Zdzieranie niecek (scraping).** Zdzieranie --- ścięcie niecki z powrotem do poziomu wody --- niezawodnie sprawia, że sama zdarta niecka staje się wilgotniejsza. Ale przy brzegu działa według **tego samego mechanizmu co erozja**: wcinanie się w lądową krawędź niecki ściąga poziom wody w gruncie wokół niej. Więc zdzieranie może, według modelu, osuszyć sąsiadów, nawet gdy samo się nawadnia --- studzienki nie potwierdzają tego jeszcze. Umiejscowienie jest wszystkim.
 
@@ -37,7 +37,7 @@ Obie interwencje są **lokalne** --- zmieniają obrabianą nieckę i jej najbli�
 
 ![](Pictures/10000000000007D000000367AA4B3347.png){width="16cm" height="6.967cm"}
 
-**Rycina 2 --- Co robi zarządzanie.** Zdzieranie niecki i wycinka lasu, przed i po: zdarta niecka wypełnia się wodą, ale według modelu miejsce nieco w głąb lądu może trochę opaść; wycinka podnosi poziom w skali roku, ale nie letnie minimum. Oba efekty są lokalne. Schemat, nie w skali. (Tekst na rycinie jest w języku angielskim.)
+**Rycina 2 --- Co robi zarządzanie.** Zdzieranie niecki i wycinka lasu, przed i po: zdarta niecka wypełnia się wodą, ale według modelu miejsce nieco w głąb lądu może trochę opaść; wycinka może podnosić poziom w skali roku, choć dane nie mogły tego potwierdzić, i nie podniosła letniego minimum. Oba efekty są lokalne. Schemat, nie w skali. (Tekst na rycinie jest w języku angielskim.)
 
 ## []{#anchor}Problem staje się coraz trudniejszy do zaobserwowania
 

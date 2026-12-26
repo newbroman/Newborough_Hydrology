@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/public_summaries/public_summary_CY.odt — do not edit. source-sha256=ded010098d517e62 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/public_summaries/public_summary_CY.odt — do not edit. source-sha256=166128874aac2b27 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Cwningar Niwbwrch: beth sy'n digwydd i lefel y dŵr yn y twyni
@@ -29,7 +29,7 @@ Nodyn am sicrwydd: mae *maint* yr effaith arfordirol wedi'i fodelu, ac ni all y 
 
 ## []{#anchor}Mae rheolaeth yn helpu --- ond mae'n gyfyngedig, a gall un offeryn wneud niwed
 
-**Clirio'r goedwig.** Cododd cwympo'r blanhigfa gonwydd lefel *gyfartalog* y dŵr lle tynnwyd y coed allan --- tua **12 centimetr dros y flwyddyn** yn ein hamcangyfrif gorau. Daeth y rhan fwyaf o hynny yn y tair blynedd gyntaf ar ôl y cwympo; ers 2021 mae\'r ennill wedi diflannu. Ond ni chododd y **pwynt isel yn yr haf** --- a'r isel haf yw'r foment sy'n penderfynu mewn gwirionedd a yw llaciau'n aros yn wlyb. Felly mae cwympo'n helpu, yn gymedrol, ond nid yw'n trwsio'r tymor sydd bwysicaf.
+**Clirio'r goedwig.** Cwympwyd un bloc o goed conwydd yn 2017, ac ni all y cofnod ddweud yn sicr beth a wnaeth hynny i lefel y dŵr. Yn dibynnu ar sut y caniateir ar gyfer y tywydd a drifft cynharach y ffynhonnau, roedd lefel *gyfartalog* y dŵr lle tynnwyd y coed allan yn y pen draw unrhyw le rhwng tua **9 centimetr yn is a 12 centimetr yn uwch** nag o dan y goedwig pan oedd yn sefyll. Daeth unrhyw ennill yn y tair blynedd gyntaf ac roedd wedi diflannu erbyn 2021. **Ni** chododd y cwympo'r **pwynt isel yn yr haf**, a'r isel haf yw'r foment sy'n penderfynu mewn gwirionedd a yw llaciau'n aros yn wlyb. Nid oedd un cwympo bach, heb gymhariaeth lân cyn-ac-ar-ôl, yn ddigon i ddweud. Byddai treial mwy, wedi'i gynllunio, yn ddigon.
 
 **Crafu llaciau.** Mae crafu --- tynnu llaciau'n ôl i lawr at lefel y dŵr --- yn gwneud y pant a grafwyd ei hun yn wlypach yn ddibynadwy. Ond ger y lan mae'n gweithio yn ôl yr **un mecanwaith ag erydiad**: mae torri'n ôl i mewn i ymyl tir y llaciau yn tynnu lefel y dŵr i lawr yn y tir o'i gwmpas. Felly, yn y model, gall craf sychu ei gymdogion hyd yn oed wrth iddo wlychu ei hun --- ni all y ffynhonnau gadarnhau hynny eto. Mae lleoliad yn hollbwysig.
 
@@ -37,7 +37,7 @@ Mae'r ddau ymyriad yn **lleol** --- maent yn newid y llaciau a weithir a'i gymdo
 
 ![](Pictures/10000000000007D000000367AA4B3347.png){width="16cm" height="6.967cm"}
 
-**Ffigur 2 --- Beth mae rheolaeth yn ei wneud.** Crafu twyni a chlirio coedwig, cyn ac ar ôl: mae llaciau a dorrwyd yn llenwi â dŵr ond, yn y model, gall fan ychydig i mewn i'r tir ostwng ychydig; mae cwympo'n codi'r lefel dros y flwyddyn ond nid yr isel haf. Mae'r ddau'n lleol. Sgematig, nid i raddfa. (Mae testun y ffigur yn Saesneg.)
+**Ffigur 2 --- Beth mae rheolaeth yn ei wneud.** Crafu twyni a chlirio coedwig, cyn ac ar ôl: mae llaciau a dorrwyd yn llenwi â dŵr ond, yn y model, gall fan ychydig i mewn i'r tir ostwng ychydig; efallai bod cwympo'n codi'r lefel dros y flwyddyn, er na allai'r cofnod gadarnhau hynny, ac ni chododd yr isel haf. Mae'r ddau'n lleol. Sgematig, nid i raddfa. (Mae testun y ffigur yn Saesneg.)
 
 ## []{#anchor}Mae'r broblem yn mynd yn anos ei gweld
 

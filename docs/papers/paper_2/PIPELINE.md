@@ -15,7 +15,7 @@ python3 tools/paper_route.py --paper 2 --verify   # do the paper's fields recomp
 
 ## Summary
 
-- **286 fields** shown (441 uses in the text, tables and captions): 261 from the outputs of 17 steps, 25 from constants in `src/utils`. A further 32 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
+- **286 fields** shown (442 uses in the text, tables and captions): 261 from the outputs of 17 steps, 25 from constants in `src/utils`. A further 32 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
 - **8 figures** and **3 tables**, each traced to the step that makes it.
 - **The route: 31 of the 68 steps** of a full run (17 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 
@@ -91,7 +91,7 @@ Declared fields (shown in the text, tables and captions, and not), and their use
 | `run_10_clearfell.py` | 132 | 121 | 172 |
 | `run_09_scraping.py` | 61 | 56 | 79 |
 | `20_spatial_figures.py` | 23 | 23 | 47 |
-| `src/utils/config.py` | 18 | 18 | 21 |
+| `src/utils/config.py` | 18 | 18 | 22 |
 | `11_forecasting_thresholds.py` | 15 | 13 | 13 |
 | `01_data_prep.py` | 14 | 14 | 41 |
 | `25_coastal_gradient.py` | 12 | 4 | 4 |
@@ -331,7 +331,7 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `cluster_n_wells_C3_Western_Residual_dp0` | 1 | 24 | `02_report_numbers.csv` | cluster_n_wells · C3 (Western Dune) | 02_clustering.py |
 | `cluster_n_wells_C4_Main_Forest_dp0` | 1 | 9 | `02_report_numbers.csv` | cluster_n_wells · C4 (Main Forest) | 02_clustering.py |
 | `BACI_HAC_MAXLAGS_MONTHS_dp0` | 1 | 12 | `config.py` | BACI_HAC_MAXLAGS_MONTHS | src/utils/config.py |
-| `THINNING_FRACTION_x100_dp0` | 2 | 50 | `config.py` | THINNING_FRACTION | src/utils/config.py |
+| `THINNING_FRACTION_x100_dp0` | 3 | 50 | `config.py` | THINNING_FRACTION | src/utils/config.py |
 | `10e_report_numbers__B2_multiplier_clearfell_impact_dp3` | 0 | 1.041 | `10e_report_numbers.csv` | B2_multiplier_clearfell_impact | run_10_clearfell.py |
 | `BROADLEAF_B2_WINTER_dp2` | 1 | 0.88 | `config.py` | BROADLEAF_B2_WINTER | src/utils/config.py |
 | `BROADLEAF_B2_SUMMER_dp3` | 1 | 1.075 | `config.py` | BROADLEAF_B2_SUMMER | src/utils/config.py |

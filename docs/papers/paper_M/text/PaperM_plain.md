@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_25.odt — do not edit. source-sha256=575b146535b96dd6 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_26.odt — do not edit. source-sha256=c2c5b842378206c5 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table: a plain-language guide to the methods paper
@@ -157,9 +157,9 @@ Its resting level is fitted, not physical. The model's constant and its drainage
 
 For the coming years, a well's own numbers or a neighbour's will do, from its whole record or from two years of it. For another climate's seasons, a well's own numbers will do. For a lasting drier spell, on open ground, a well's own numbers put the 1989--96 water table 0.14 metres too high from its whole record, and between 0.12 metres too low and 0.21 metres too high from shorter records; 15 of the 16 are within the model's ordinary error over a stretch that long. A shorter record adds little.
 
-![](Pictures/NRG_plain_v1_25_50_55_decision_tree_wells.png){width="468.00pt" height="424.13pt"}
+![](Pictures/NRG_plain_v1_26_50_55_decision_tree_wells.png){width="468.00pt" height="424.13pt"}
 
-**Figure 8.** What the model lets you predict. Each path starts from a well's record and ends in the fitted-floor model's skill on the coming years (after 2018), on another climate's seasons (Ranwell's 1951--53 readings) and over a lasting drier spell (the 1989--96 levels, on open ground). Ticks and crosses show whether a neighbour's numbers pass the test against the well's own, on a rule set before the test, and, on the drier spell, whether a well's own numbers fall within the model's ordinary error over a stretch that long (0.21 metres). The main forest is not predicted.
+**Figure 8.** What the model lets you predict. Each path starts from a well's record and ends in the fitted-floor model's skill on the coming years (after 2018), on another climate's seasons (Ranwell's 1951--53 readings) and over a lasting drier spell (the 1989--96 levels, on open ground). Ticks show whether a neighbour's numbers pass the test against the well's own, on a rule set before the test, and, on the drier spell, whether a well's own numbers fall within the model's ordinary error over a stretch that long (0.21 metres); no test failed, so no cross is drawn. The main forest is not predicted.
 
 Under the Met Office's high-emissions climate scenario (UKCP18), the fitted-floor model puts the typical lasting fall of the summer water level at 0.18 metres in the 2050s, a climate about as much drier as the 1989--96 decade, so within what the hindcast has tested. In the 2080s it is 0.37 metres, under a climate drier than anything in the record. The record cannot say whether these falls are too small: the one dry decade puts the model too high, but by no more than its ordinary error. The fixed-floor model, the other candidate, puts them at 0.23 and 0.47 metres, because its slower return carries a summer deficit forward. That is quoted beside every projection as the other candidate's answer, not as a second forecast. The main forest is not projected.
 

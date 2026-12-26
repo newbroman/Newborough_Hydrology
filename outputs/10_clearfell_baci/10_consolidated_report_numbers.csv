@@ -1021,6 +1021,7 @@ CoeffShift_CEH6_db2,CEH6,Delta,-1.325,m,,10e
 CoeffShift_CEH6_b3_before,CEH6,Before,0.5223,m,SE=0.0533,10e
 CoeffShift_CEH6_b3_after,CEH6,After,0.4152,m,SE=0.0480,10e
 CoeffShift_CEH6_db3,CEH6,Delta,-0.1071,m,,10e
+CoeffShift_Impact_n_wells,Impact,,1.0,wells,BACI-network wells in the Impact tier of 10e_01_coefficient_shifts.csv (fitted before and after the clearfell),10e
 CoeffShift_Impact_mean_db1,Impact,,-0.0526,m,n_wells=1,10e
 CoeffShift_Impact_mean_db1_p,Impact,,0.8869127980604091,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=1",10e
 CoeffShift_Impact_mean_db2,Impact,,-0.1364,m,n_wells=1,10e
@@ -1028,6 +1029,7 @@ CoeffShift_Impact_mean_db2_p,Impact,,0.7730571375575442,,"two-sided z-test of th
 CoeffShift_Impact_mean_db3,Impact,,0.0104,m,n_wells=1,10e
 CoeffShift_Impact_mean_db3_p,Impact,,0.8211753246173886,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=1",10e
 CoeffShift_Impact_mean_db1_pct_of_before,Impact,,-2.1241368170254007,m,"mean of per-well pct change in b1 (After-Before)/Before*100, n_wells=1, n_decline=1",10e
+CoeffShift_Edge_n_wells,Edge,,4.0,wells,BACI-network wells in the Edge tier of 10e_01_coefficient_shifts.csv (fitted before and after the clearfell),10e
 CoeffShift_Edge_mean_db1,Edge,,-0.325975,m,n_wells=4,10e
 CoeffShift_Edge_mean_db1_p,Edge,,0.0601669960744012,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=4",10e
 CoeffShift_Edge_mean_db2,Edge,,-0.0288749999999999,m,n_wells=4,10e
@@ -1035,6 +1037,7 @@ CoeffShift_Edge_mean_db2_p,Edge,,0.8952556056592673,,"two-sided z-test of the ti
 CoeffShift_Edge_mean_db3,Edge,,-0.004925,m,n_wells=4,10e
 CoeffShift_Edge_mean_db3_p,Edge,,0.8129896361021324,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=4",10e
 CoeffShift_Edge_mean_db1_pct_of_before,Edge,,-12.94876932903972,m,"mean of per-well pct change in b1 (After-Before)/Before*100, n_wells=4, n_decline=4",10e
+CoeffShift_Forest Ctrl_n_wells,Forest Ctrl,,5.0,wells,BACI-network wells in the Forest Ctrl tier of 10e_01_coefficient_shifts.csv (fitted before and after the clearfell),10e
 CoeffShift_Forest Ctrl_mean_db1,Forest Ctrl,,-0.01874,m,n_wells=5,10e
 CoeffShift_Forest Ctrl_mean_db1_p,Forest Ctrl,,0.9146143347411908,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=5",10e
 CoeffShift_Forest Ctrl_mean_db2,Forest Ctrl,,0.02114,m,n_wells=5,10e
@@ -1042,6 +1045,7 @@ CoeffShift_Forest Ctrl_mean_db2_p,Forest Ctrl,,0.9222298899871756,,"two-sided z-
 CoeffShift_Forest Ctrl_mean_db3,Forest Ctrl,,-0.0243999999999999,m,n_wells=5,10e
 CoeffShift_Forest Ctrl_mean_db3_p,Forest Ctrl,,0.1403666326528561,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=5",10e
 CoeffShift_Forest Ctrl_mean_db1_pct_of_before,Forest Ctrl,,-1.596717989726508,m,"mean of per-well pct change in b1 (After-Before)/Before*100, n_wells=5, n_decline=3",10e
+CoeffShift_Coastal Ctrl_n_wells,Coastal Ctrl,,2.0,wells,BACI-network wells in the Coastal Ctrl tier of 10e_01_coefficient_shifts.csv (fitted before and after the clearfell),10e
 CoeffShift_Coastal Ctrl_mean_db1,Coastal Ctrl,,-0.30385,m,n_wells=2,10e
 CoeffShift_Coastal Ctrl_mean_db1_p,Coastal Ctrl,,0.1138148727075955,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=2",10e
 CoeffShift_Coastal Ctrl_mean_db2,Coastal Ctrl,,-0.1036499999999999,m,n_wells=2,10e
@@ -1049,6 +1053,7 @@ CoeffShift_Coastal Ctrl_mean_db2_p,Coastal Ctrl,,0.6820318675860039,,"two-sided 
 CoeffShift_Coastal Ctrl_mean_db3,Coastal Ctrl,,-0.0097,m,n_wells=2,10e
 CoeffShift_Coastal Ctrl_mean_db3_p,Coastal Ctrl,,0.7631483296017358,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=2",10e
 CoeffShift_Coastal Ctrl_mean_db1_pct_of_before,Coastal Ctrl,,-13.104738386991569,m,"mean of per-well pct change in b1 (After-Before)/Before*100, n_wells=2, n_decline=2",10e
+CoeffShift_Climate Ctrl_n_wells,Climate Ctrl,,5.0,wells,BACI-network wells in the Climate Ctrl tier of 10e_01_coefficient_shifts.csv (fitted before and after the clearfell),10e
 CoeffShift_Climate Ctrl_mean_db1,Climate Ctrl,,0.0153399999999999,m,n_wells=5,10e
 CoeffShift_Climate Ctrl_mean_db1_p,Climate Ctrl,,0.928245532433256,,"two-sided z-test of the tier-mean shift against zero, SE = sqrt(sum(SE_before^2 + SE_after^2))/n from the per-well fits (independent windows), n_wells=5",10e
 CoeffShift_Climate Ctrl_mean_db2,Climate Ctrl,,-0.25226,m,n_wells=5,10e

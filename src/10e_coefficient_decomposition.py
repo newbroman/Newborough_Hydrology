@@ -73,7 +73,8 @@ Hollingham (2026), §4.6.  Part of the Script 10 clearfell analysis suite.
 ====================================================================================
 """
 
-__version__ = "1.23.0"  # 2026-11-27 (D-349 (1)): every fit states its window - the shielding fit start=RECORD_FIT_START, the era fits start=None (their eras start in 2011). No number moves.
+__version__ = "1.24.0"  # 2026-12-26 (Martin, Paper M v1_139 Gemini card 13: "Script 10 (the 10e stage) must emit the per-group well counts as report-number values"): CoeffShift_<tier>_n_wells for Impact, Edge, Forest Ctrl, Coastal Ctrl and Climate Ctrl, the wells per BACI-network tier in 10e_01_coefficient_shifts.csv (until now only inside note strings, "n_wells=4"), so Paper M section 4.7 can bind them. Additive: no existing key moves.
+# "1.23.0"  # 2026-11-27 (D-349 (1)): every fit states its window - the shielding fit start=RECORD_FIT_START, the era fits start=None (their eras start in 2011). No number moves.
 # "1.22.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
 #   replaces this script's inline rcParams dict, so MPL_DEFAULTS (fonts, T-176's hinting pins) reaches its figures;
 #   only the keys where it departs from the house are set after it. Figures move on the next run.
@@ -552,6 +553,11 @@ def main():
         tier_data = shift_df[shift_df['Tier'] == tier_name]
         if tier_data.empty:
             continue
+        # 1.24.0 (Paper M v1_139 card 13): the tier's well count as a value, not only in the notes
+        rpt.add(f"CoeffShift_{tier_name}_n_wells", float(len(tier_data)), "wells",
+                well=tier_name,
+                note=f"BACI-network wells in the {tier_name} tier of 10e_01_coefficient_shifts.csv (fitted before and after "
+                     f"the clearfell)")
         for coeff in ['db1', 'db2', 'db3']:
             rpt.add(f"CoeffShift_{tier_name}_mean_{coeff}",
                     tier_data[coeff].mean(),

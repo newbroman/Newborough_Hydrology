@@ -8,7 +8,7 @@ utils/reclen_common.py.
 """
 from __future__ import annotations
 
-__version__ = "1.13.0"  # 2026-12-26 (Martin, Paper M v1_139 card A: "Only one of them forecasts usefully, a 24-month within-record hindcast at CEH32 (NSE 0.52); the rest of those that are run score an NSE of at most -0.81"): bound_fit_report() emits the best bound fit's NSE, record length and (in the note) its well and experiment, the next best NSE, and the count of bound fits whose NSE reaches RECLEN_NSE_ADEQUATE: beta3_bound_B_nse_best_reclen_fits, beta3_bound_B_nse_best_length_reclen_fits, beta3_bound_B_nse_second_reclen_fits, beta3_bound_B_n_nse_adequate_reclen_fits. beta3_bound_B_nse_max_reclen_fits is retired (its value is beta3_bound_B_nse_best_reclen_fits). No other key moves. Was "1.12.0"  # 2026-12-26 (Martin, Paper M v1_138 follow-up 1: "the same L-1 start problem exists in well_experiments"): well_experiments() cuts the within-record hindcast's fit (placed at the start of the post-split record) at L + 1 calendar months from MODEL_AB_SPLIT_DATE, so it fits L monthly changes as the forecast's fit before the split does (the post-split record's first month has no reading before it inside that record; before, it fitted L - 1 changes and the 24-month fit never ran). The hindcast_within rows of 50_01/50_02 and the reclen_*_rev_* keys built on them move; forecast, stability, ccw_hindcast and the Ranwell keys are unchanged. Was "1.11.0"  # 2026-12-26 (Martin, Paper M v1_137 review Q10: "FIX Script 50a so a placement at the record's start fits L changes"): ccw_experiment() and ranwell_by_length() cut the start placement at L + 1 calendar months, so it fits L monthly changes as the end placement does (the record's first month has no reading before it; before, a start placement fitted L - 1 changes and the 24-month start fit always failed). The start-placement rows of 50_03, the Ranwell-by-length start keys (reclen_ranwell_*_start) and every key built on them move; end placements, the full record, forecast, hindcast_within and stability are unchanged. Was "1.10.0"  # 2026-12-22 (Martin: "approve the Figure 12 fix"): report keys reclen_ccw_n_B_L{L}_{end}_open, the open-ground well count behind each reclen_ccw_bias_m_B_median_L{L}_{end}_open, read by 50c's decision tree (Paper M Figure 12, "last 24 months, 3 of 5 wells"). Additive: no existing key moves. Was "1.9.0"  # 2026-12-17 (Martin, Paper M v1_98: "approve, add the fields"): bound_fit_report() - report keys beta3_bound_B_max_length_reclen_fits, beta3_bound_B_n_reclen_fits_main_forest, beta3_bound_B_n_wells_reclen_fits_main_forest, beta3_bound_B_nse_max_reclen_fits. Additive: no existing key moves. Was "1.8.0"  # 2026-12-17 (Martin, Paper M v1_91 review note b0073): report keys reclen_nse_adequate, reclen_first_len_nse_fwd_adequate_<form>_all, reclen_nse_fwd_<form>_median_max_all. Additive. Was "1.7.0"  # 2026-12-16 (Martin, card nw13-forest-edge-2026-12-16): the "open" CCW group leaves out config.FOREST_EDGE_OPEN_WELLS (NW13), as Script 39 1.22.0 does; the _open keys move. Was "1.6.0"  # 2026-12-16 (D-375; Martin: "scripts 50A and 50C should also move to open ground wells only"): the CCW record-length medians are also taken over the open-ground wells (Script 39 in_forest False), group "open" in 50_04 and report keys reclen_ccw_{nse,bias_m,pearson_r}_<form>_median_L<L>_<end>_open. Additive: the all-wells keys stay. Was "1.5.0"  # 2026-12-16 (Martin, card paperM-static-warren-draft: "Approve 1–3; run the Figure 10 tests"): ranwell_by_length() scores Ranwell's 1951-53 seasons from each paired well's own fitted-floor (Model B) coefficients fitted on L calendar months from the start or the end of the record, as 50b's E9 scores them (NSE after the mean offset, headline pairings), with an identity row on the comparison window that reproduces 50b's ranwell_nse_median_model_b; report keys reclen_ranwell_nse_B_median_{L<L>_<end>,cw}[_all_pairings] and reclen_ranwell_n_headline_*. Additive: no existing key or file moves. Was "1.4.0"  # 2026-12-08 (D-373): the TLM (form T, Model B with beta_3 held at 0; reclen_common 1.2.0) is scored on the forecast and within-record hindcast experiments at every length, with reclen_nse_{fwd,rev}_T_* keys; no stability rows (no beta_3). Additive: A, B and M unchanged. Was "1.3.0"  # 2026-12-03 (J-40, D-362): the stable-length report numbers also over land cover and the two named forest sets (utils/well_sets.py), reclen_stable_*_{open_dune,forest,main_forest,coastal_forest}, for Paper M's Table 4 without clusters. Additive. Was "1.2.0"  # 2026-11-27 (D-349 (1), A2): the record-length layout lies on D-347's window - load_inputs() cuts the levels and record_dry_bounds() the dry months at RECORD_FIT_START, so the forecast/hindcast sides, the stability blocks and the CCW start placement are laid out on 2010 onward (forecast lengths above the 96 months of 2010-17 no longer fit, so they are absent, not equal to the full fit); fit_start/fit_end come from the fit; every fit states its window. Was "1.1.0"  # 2026-11-27 (D-348): the per-cluster summary groups over cluster-level wells (boundary and set-aside out); the all-wells group unchanged. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
+__version__ = "1.14.0"  # 2026-12-26 (Martin, Paper M v1_140 structure review, coordinator card 6: "lets amend the existing plot to correct model names and make a new plot for paper m regardless"): (a) plot() (50_04_record_length.png) names the forms as D-342 does - "fixed floor, 3.7 m" and "fitted floor" (and "fixed floor, mean high water" for form M) - not "Model A/B"; its clusters, panels and values are unchanged. (b) plot_paper() draws 50_06_record_length_paper.png (paths.OUT_50_FIG_PAPER), Paper M Section 4.3's figure, cluster-free, from the per-well rows of 50_01: (a) median forward NSE over all reference wells against the record fitted, for the TLM, the fixed floor at 3.7 m and at mean high water and the fitted floor, with the whole pre-2018 record as the last point (TLM values below the axis are marked at its foot with their value); (b) the median over wells of each well's median |beta_3(L)/beta_3(full) - 1|, for the three drainage forms, with the RECLEN_STABLE_TOL line. Figures only; no number moves. Was "1.13.0"  # 2026-12-26 (Martin, Paper M v1_139 card A: "Only one of them forecasts usefully, a 24-month within-record hindcast at CEH32 (NSE 0.52); the rest of those that are run score an NSE of at most -0.81"): bound_fit_report() emits the best bound fit's NSE, record length and (in the note) its well and experiment, the next best NSE, and the count of bound fits whose NSE reaches RECLEN_NSE_ADEQUATE: beta3_bound_B_nse_best_reclen_fits, beta3_bound_B_nse_best_length_reclen_fits, beta3_bound_B_nse_second_reclen_fits, beta3_bound_B_n_nse_adequate_reclen_fits. beta3_bound_B_nse_max_reclen_fits is retired (its value is beta3_bound_B_nse_best_reclen_fits). No other key moves. Was "1.12.0"  # 2026-12-26 (Martin, Paper M v1_138 follow-up 1: "the same L-1 start problem exists in well_experiments"): well_experiments() cuts the within-record hindcast's fit (placed at the start of the post-split record) at L + 1 calendar months from MODEL_AB_SPLIT_DATE, so it fits L monthly changes as the forecast's fit before the split does (the post-split record's first month has no reading before it inside that record; before, it fitted L - 1 changes and the 24-month fit never ran). The hindcast_within rows of 50_01/50_02 and the reclen_*_rev_* keys built on them move; forecast, stability, ccw_hindcast and the Ranwell keys are unchanged. Was "1.11.0"  # 2026-12-26 (Martin, Paper M v1_137 review Q10: "FIX Script 50a so a placement at the record's start fits L changes"): ccw_experiment() and ranwell_by_length() cut the start placement at L + 1 calendar months, so it fits L monthly changes as the end placement does (the record's first month has no reading before it; before, a start placement fitted L - 1 changes and the 24-month start fit always failed). The start-placement rows of 50_03, the Ranwell-by-length start keys (reclen_ranwell_*_start) and every key built on them move; end placements, the full record, forecast, hindcast_within and stability are unchanged. Was "1.10.0"  # 2026-12-22 (Martin: "approve the Figure 12 fix"): report keys reclen_ccw_n_B_L{L}_{end}_open, the open-ground well count behind each reclen_ccw_bias_m_B_median_L{L}_{end}_open, read by 50c's decision tree (Paper M Figure 12, "last 24 months, 3 of 5 wells"). Additive: no existing key moves. Was "1.9.0"  # 2026-12-17 (Martin, Paper M v1_98: "approve, add the fields"): bound_fit_report() - report keys beta3_bound_B_max_length_reclen_fits, beta3_bound_B_n_reclen_fits_main_forest, beta3_bound_B_n_wells_reclen_fits_main_forest, beta3_bound_B_nse_max_reclen_fits. Additive: no existing key moves. Was "1.8.0"  # 2026-12-17 (Martin, Paper M v1_91 review note b0073): report keys reclen_nse_adequate, reclen_first_len_nse_fwd_adequate_<form>_all, reclen_nse_fwd_<form>_median_max_all. Additive. Was "1.7.0"  # 2026-12-16 (Martin, card nw13-forest-edge-2026-12-16): the "open" CCW group leaves out config.FOREST_EDGE_OPEN_WELLS (NW13), as Script 39 1.22.0 does; the _open keys move. Was "1.6.0"  # 2026-12-16 (D-375; Martin: "scripts 50A and 50C should also move to open ground wells only"): the CCW record-length medians are also taken over the open-ground wells (Script 39 in_forest False), group "open" in 50_04 and report keys reclen_ccw_{nse,bias_m,pearson_r}_<form>_median_L<L>_<end>_open. Additive: the all-wells keys stay. Was "1.5.0"  # 2026-12-16 (Martin, card paperM-static-warren-draft: "Approve 1–3; run the Figure 10 tests"): ranwell_by_length() scores Ranwell's 1951-53 seasons from each paired well's own fitted-floor (Model B) coefficients fitted on L calendar months from the start or the end of the record, as 50b's E9 scores them (NSE after the mean offset, headline pairings), with an identity row on the comparison window that reproduces 50b's ranwell_nse_median_model_b; report keys reclen_ranwell_nse_B_median_{L<L>_<end>,cw}[_all_pairings] and reclen_ranwell_n_headline_*. Additive: no existing key or file moves. Was "1.4.0"  # 2026-12-08 (D-373): the TLM (form T, Model B with beta_3 held at 0; reclen_common 1.2.0) is scored on the forecast and within-record hindcast experiments at every length, with reclen_nse_{fwd,rev}_T_* keys; no stability rows (no beta_3). Additive: A, B and M unchanged. Was "1.3.0"  # 2026-12-03 (J-40, D-362): the stable-length report numbers also over land cover and the two named forest sets (utils/well_sets.py), reclen_stable_*_{open_dune,forest,main_forest,coastal_forest}, for Paper M's Table 4 without clusters. Additive. Was "1.2.0"  # 2026-11-27 (D-349 (1), A2): the record-length layout lies on D-347's window - load_inputs() cuts the levels and record_dry_bounds() the dry months at RECORD_FIT_START, so the forecast/hindcast sides, the stability blocks and the CCW start placement are laid out on 2010 onward (forecast lengths above the 96 months of 2010-17 no longer fit, so they are absent, not equal to the full fit); fit_start/fit_end come from the fit; every fit states its window. Was "1.1.0"  # 2026-11-27 (D-348): the per-cluster summary groups over cluster-level wells (boundary and set-aside out); the all-wells group unchanged. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Script 50 (50_record_length.py) as it was at 1.30.0, carried over whole by J-15: its docstring, then its
@@ -360,7 +360,7 @@ import pandas as pd                                           # noqa: E402
 from utils.config import FOREST_EDGE_OPEN_WELLS                 # noqa: E402
 from utils import paths                                       # noqa: E402
 from utils.paths import (                                     # noqa: E402
-    DIR_50A, OUT_50A_REPORT_NUMBERS, OUT_50_PER_WELL, OUT_50_BY_CLUSTER, OUT_50_CCW, OUT_50_STABLE, OUT_50_FIG,
+    DIR_50A, OUT_50A_REPORT_NUMBERS, OUT_50_PER_WELL, OUT_50_BY_CLUSTER, OUT_50_CCW, OUT_50_STABLE, OUT_50_FIG, OUT_50_FIG_PAPER,
     INT_WELLS_CLEAN, INT_CLIMATE, INT_MASTER_DATA,
     OUT_03_PER_WELL_WINDOW_SENS, OUT_48_MODEL_AB, OUT_39_PER_WELL,
     OUT_03_MODEL_B_PERSISTENCE, OUT_19_SCENARIO_PERWELL_MODEL_A, INT_LOCATIONS, OUT_15_DDP_PER_WELL,
@@ -965,6 +965,10 @@ def report_numbers(df, dev, stab, ccw, summ, checks) -> ReportNumbers:
 # ──────────────────────────────────────────────────────────────────────────────
 # Figure
 # ──────────────────────────────────────────────────────────────────────────────
+_FORM_NAME = {"A": f"fixed floor, {DRAINAGE_DATUM:g} m", "B": "fitted floor",            # 1.14.0 (D-342)
+              FORM_MHW: "fixed floor, mean high water", FORM_TLM: "TLM"}
+
+
 def plot(summ: pd.DataFrame) -> None:
     import matplotlib
     matplotlib.use("Agg")
@@ -999,20 +1003,106 @@ def plot(summ: pd.DataFrame) -> None:
             s = summ[(summ.experiment == "ccw_hindcast") & (summ.group == "all") & (summ.form == form)
                      & (summ.metric == "nse") & (summ.end == end)].set_index("length").reindex(Ls)
             ax.plot(x, s["median"].values, ls=ls, marker=mk, ms=3, lw=1.1, color="0.25",
-                    label=f"Model {form}, L from the {end}")
+                    label=f"{_FORM_NAME[form]}, L from the {end}")   # 1.14.0 (D-342)
     ax.axhline(0, color="0.5", lw=0.7)
     n_ccw = int(summ[(summ.experiment == "ccw_hindcast") & (summ.metric == "nse")]["n_wells"].max() or 0)
     ax.set_title(f"(d) CCW 1989–96 hindcast NSE, median of {n_ccw} wells", loc="left", fontsize=9)
     ax.set_xlabel("record fitted, L (months)")
     ax.grid(alpha=0.3)
     ax.legend(fontsize=6.5, loc="lower right")
-    axes[0, 1].legend(fontsize=6.5, loc="lower right", title="solid Model A, dashed Model B", title_fontsize=6.5)
+    axes[0, 1].legend(fontsize=6.5, loc="lower right", title=f"solid {_FORM_NAME['A']}, dashed {_FORM_NAME['B']}",
+                      title_fontsize=6.5)   # 1.14.0 (D-342)
     for a in axes.ravel():
         a.set_xlim(x.min() - 6, x.max() + 6)
     fig.tight_layout()
     fig.savefig(OUT_50_FIG, dpi=160)
     plt.close(fig)
     saved(OUT_50_FIG.name)
+
+
+# 1.14.0 (coordinator card 6): Paper M Section 4.3's figure, cluster-free. The house styles of Script 48 and 50_56:
+# fitted floor green solid, fixed floor grey (dashed at 3.7 m, dash-dot at mean high water), TLM orange dotted.
+PAPER_FORM_STYLES = ((FORM_TLM, "#D55E00", ":", "v"), ("A", "#8a8a8a", "--", "s"),
+                     (FORM_MHW, "#8a8a8a", "-.", "D"), ("B", "#1f7a4d", "-", "o"))
+PAPER_NSE_FLOOR = -1.5      # panel (a)'s lower limit; a median below it is marked at the foot with its value
+
+
+def plot_paper(df: pd.DataFrame, dev: pd.DataFrame) -> None:
+    """1.14.0 (Martin, Paper M v1_140 structure review, card 6): 50_06_record_length_paper.png, Paper M Section 4.3.
+    Cluster-free: every value is a median over all reference wells, from the per-well rows of 50_01 (df) and the
+    per-well stability medians built from them (dev, relative_deviation). (a) Median forward NSE (fitted before the
+    split, run freely after it) against the record fitted, for the TLM, the fixed floor at 3.7 m and at mean high water,
+    and the fitted floor; the last point is the whole record before the split. (b) The median over wells of each
+    well's median |beta_3(L)/beta_3(full) - 1| over placements, for the three drainage forms, with the stability
+    tolerance RECLEN_STABLE_TOL dotted. A well's stable length (Table 3's L_B) is taken well by well, so it need not be
+    where a median curve crosses the line."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    apply_house_style()
+    fc = df[(df["experiment"] == "forecast") & df["fitted"].fillna(False).astype(bool)]
+    Lf = sorted({int(L) for L in fc["length"].unique() if L != FULL})
+    xf = list(range(len(Lf))) + [len(Lf) + 0.6]
+    fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(7.2, 3.3))
+    low_marks = []
+    for form, col, ls, mk in PAPER_FORM_STYLES:
+        g = fc[fc["form"] == form]
+        if g.empty:
+            continue
+        med = [float(pd.to_numeric(g.loc[g["length"] == str(L), "nse"], errors="coerce").median()) for L in Lf]
+        med.append(float(pd.to_numeric(g.loc[g["length"] == FULL, "nse"], errors="coerce").median()))
+        y = np.array(med)
+        yc = np.where(y < PAPER_NSE_FLOOR, np.nan, y)
+        ax0.plot(xf[:-1], yc[:-1], color=col, ls=ls, lw=1.3 if form == "B" else 1.1, zorder=3 if form == "B" else 2)
+        ax0.plot(xf, yc, color=col, ls="none", marker=mk, ms=4.5, mfc=col if form == "B" else "white", mec=col,
+                 zorder=3 if form == "B" else 2, label=_FORM_NAME[form])
+        for xi, yi in zip(xf, y):
+            if np.isfinite(yi) and yi < PAPER_NSE_FLOOR:
+                low_marks.append((xi, yi, col))
+    for xi, yi, col in low_marks:
+        ax0.plot(xi, PAPER_NSE_FLOOR + 0.06, marker="v", ms=4.5, color=col, mfc="white", ls="none", zorder=2)
+        ax0.annotate(f"{yi:.1f}".replace("-", "\u2212"), (xi, PAPER_NSE_FLOOR + 0.06), xytext=(0, 5),
+                     textcoords="offset points", ha="center", fontsize=6, color=col)
+    ax0.axhline(0.0, color="#888888", lw=0.7, ls=":", zorder=0)
+    ax0.set_ylim(PAPER_NSE_FLOOR, 1.0)
+    ax0.set_xticks(xf)
+    ax0.set_xticklabels([str(L) for L in Lf] + ["all\nbefore\n" + MODEL_AB_SPLIT_DATE[:4]], fontsize=7)
+    ax0.set_xlabel("record fitted before the split (months)", fontsize=8)
+    ax0.set_ylabel("median forward NSE", fontsize=8)
+    n_w = int(fc.loc[fc["length"] == FULL, "well"].nunique())
+    ax0.set_title(f"(a) Forecast after {MODEL_AB_SPLIT_DATE[:4]} ({n_w} wells)", fontsize=8.5, loc="left")
+    st = dev.copy()
+    st["L"] = st["length"].astype(int)
+    Ls = sorted(st["L"].unique())
+    for form, col, ls, mk in PAPER_FORM_STYLES:
+        g = st[st["form"] == form]
+        if g.empty:
+            continue
+        med = g.groupby("L")["rel_dev_median"].median().reindex(Ls) * 100.0
+        ax1.plot(Ls, med.values, color=col, ls=ls, marker=mk, ms=4.5, lw=1.3 if form == "B" else 1.1,
+                 mfc=col if form == "B" else "white", mec=col, zorder=3 if form == "B" else 2)
+    ax1.axhline(RECLEN_STABLE_TOL * 100.0, color="0.35", lw=0.8, ls=":", zorder=0)
+    ax1.annotate(f"{RECLEN_STABLE_TOL * 100:.0f} %", (Ls[-1], RECLEN_STABLE_TOL * 100.0), xytext=(0, 3),
+                 textcoords="offset points", ha="right", fontsize=6.5, color="0.35")
+    ax1.set_ylim(bottom=0)
+    ax1.set_xticks(Ls)
+    ax1.tick_params(axis="x", labelsize=7)
+    ax1.set_xlabel("record fitted (months)", fontsize=8)
+    ax1.set_ylabel("β₃'s departure from full record (%)", fontsize=8)
+    n_s = int(st.loc[st["form"] == "B", "well"].nunique())
+    ax1.set_title(f"(b) Stability of β₃ ({n_s} wells)", fontsize=8.5, loc="left")
+    for a in (ax0, ax1):
+        a.grid(True, ls="--", alpha=0.4, lw=0.5)
+        a.tick_params(axis="y", labelsize=7)
+    from matplotlib.lines import Line2D
+    h = [Line2D([0], [0], color=col, ls=ls, marker=mk, ms=4.5, mfc=col if form == "B" else "white", mec=col, lw=1.1)
+         for form, col, ls, mk in PAPER_FORM_STYLES]
+    fig.legend(h, [_FORM_NAME[f] for f, *_ in PAPER_FORM_STYLES], loc="lower center", ncol=4, frameon=False,
+               fontsize=7.5)
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    render_figure(fig, OUT_50_FIG_PAPER)
+    plt.close(fig)
+    saved(OUT_50_FIG_PAPER.name)
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -1121,6 +1211,7 @@ def main(no_fig: bool = False) -> int:
     rr.save(OUT_50A_REPORT_NUMBERS); saved(f"{OUT_50A_REPORT_NUMBERS.name} ({len(rr.rows)} rows)")
     if not no_fig:
         plot(summ)
+        plot_paper(df, dev)              # 1.14.0
     result("record length", f"{df['well'].nunique()} wells; see {OUT_50_BY_CLUSTER.name}")
     done("50a")
     return 0

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_26.odt — do not edit. source-sha256=c2c5b842378206c5 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_27.odt — do not edit. source-sha256=26a7d55900da850b pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table: a plain-language guide to the methods paper
@@ -151,7 +151,7 @@ For the dry decade of 1989--96 it puts the water table on open ground 0.14 metre
 
 Under the main forest its drainage coefficient cannot be worked out from the record, so the forest is not projected and is reported as a range. The coastal forest, which is also pine, behaves normally, which points to the main forest's ground rather than its trees.
 
-Its resting level is fitted, not physical. The model's constant and its drainage coefficient are almost interchangeable: their estimates correlate at 0.96 at the median well. The level its drainage refers to lies about 1.5 metres below ground at the median well. It describes the water level, not the bottom of the aquifer.
+Its resting level is fitted, not physical. The model's constant and its drainage coefficient are almost interchangeable: their estimates correlate at 0.96 at the median well. The level its drainage refers to lies about 1.7 metres below ground at the median well over the years since 2018. It describes the water level, not the bottom of the aquifer.
 
 ## []{#anchor-2}5.3 Using the chosen model
 

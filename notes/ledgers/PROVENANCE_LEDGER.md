@@ -155,7 +155,7 @@
 | `20_scrape_drawdown_nohead.png` | Paper 2 | Figure 8 | Scrape-induced drawdown / cascade |
 |  | report9.odt | Figure 68 | Figure 1.63: Dune-scrape drawdown across all eight mapped cuts, Newborough Warre |
 | `20_slr_response.png` | report9.odt | Figure 65 | Figure 1.60: Sea-level-rise head response at the western dune margin, on the sam |
-| `21_forestry_01_hydrograph.png` | report10.odt | Figure 83 | Figure 1.1: Synthetic mean-year hydrograph for the C4 Forest cluster under four |
+| `21_forestry_01_hydrograph.png` | report10.odt | Figure 83 | Figure 1.1: Synthetic mean-year hydrograph for the C4 Main Forest cluster, Newbo |
 | `21_forestry_03_scraping_eras.png` | report9.odt | Figure 23 | Figure 1.19: Annual summer minimum depth below ground surface at scraping treatm |
 | `21_forestry_04_baci_zone_violin.png` | Paper 2 | Figure 4 | Summer-minimum distributions by tier |
 |  | report9.odt | Figure 35 | Figure 1.31: Summer minimum depth distributions by BACI tier, Newborough Warren |

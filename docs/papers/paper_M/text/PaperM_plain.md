@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_24.odt — do not edit. source-sha256=bf0cd2558f216d4b pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_24.odt — do not edit. source-sha256=19c6efec66f4a6b6 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table: a plain-language guide to the methods paper
@@ -65,7 +65,7 @@ Three tests take the models outside the months they were fitted on: the modern r
 
 ## []{#anchor}4.1 In-sample: what the drainage term adds
 
-At each well the three models were fitted on the common window and run freely over the same months. The traditional linear model scores 0.37 at the median well, and at 7 wells it does worse than simply guessing the average. With a leak that grows with the water level the median rises: to 0.83 with the fitted floor, and to 0.75 and 0.69 with a floor fixed at 3.7 metres or at the sea. A model whose leak does not respond to the water level cannot forecast.
+At each well the three models were fitted on the common window and run freely over the same months. The traditional linear model scores 0.40 at the median well, and at 10 wells it does worse than simply guessing the average. With a leak that grows with the water level the median rises: to 0.83 with the fitted floor, and to 0.76 and 0.69 with a floor fixed at 3.7 metres or at the sea. A model whose leak does not respond to the water level cannot forecast.
 
 ## []{#anchor}4.2 Across the 2018 split
 
@@ -125,12 +125,12 @@ Can a new well borrow a neighbour's numbers? Each well's fitted-floor numbers, f
 
 The fixed-floor model wins on two things. Its drainage coefficient settles on a shorter record, 30 months against 60. And it can be worked out under the main forest, where the fitted-floor model's cannot. Both come from fixing the floor, which nothing measured fixes.
 
-It did not deliver the physics it was built for. At one main-forest well, CEH14, the 3.7-metre floor still gave drainage running the wrong way, and its forecast fell apart (a skill of −7.84, against 0.05 for the fitted-floor model). And its closer average on the dry decade does not survive separating the open ground from the forest.
+It did not deliver the physics it was built for. At one main-forest well, CEH14, the 3.7-metre floor still gave drainage running the wrong way, and its forecast fell apart (a skill of −10.94, against 0.50 for the fitted-floor model). And its closer average on the dry decade does not survive separating the open ground from the forest.
 
 **Table 1.** The three models on the main tests. Each figure is the median over the wells. Skill: 1 is perfect, 0 is no better than the well's average level, and below 0 is worse. The level error is the model's level less the reading, so + is too wet. ---: not tested.
 
   ---------------------------------------------------- ------- ------- -------
-  Skill, run freely over the months it was fitted to   0.83    0.75    0.37
+  Skill, run freely over the months it was fitted to   0.83    0.76    0.40
   Skill, fitted before 2018 and run after              0.77    0.60    −0.69
   Skill, fitted from 2018 and run back                 0.79    0.69    −0.15
   Skill, fitted on only 24 months before 2018          0.71    −0.11   −6.1

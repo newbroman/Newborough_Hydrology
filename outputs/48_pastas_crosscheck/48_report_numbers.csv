@@ -887,23 +887,23 @@ wbfig_nse_window_fixed_floor,,,0.7268891837669185,,48_12: NSE of the same fixed_
 wbfig_nse_fitted_floor,,,0.8219346813145443,,48_12: NSE of the fitted_floor free run over every reading from its start to the cutoff; comparison window 2018-01 to 2026-02
 wbfig_nse_window_fitted_floor,,,0.8407197751904203,,48_12: NSE of the same fitted_floor free run over the comparison window's readings alone
 mean1930_run_first_month,,,1930-12,date,"48_13: the first month of the climate record, where every form's free run starts"
-mean1930_n_wells_observed,,,50.0,wells,"48_13: most open-dune wells read in any month, RECORD_FIT_START to the cutoff"
-mean1930_n_wells_water_budget,,,50.0,wells,48_13: open-dune wells the water_budget ran at (comparison window 2018-01 to 2026-02)
-mean1930_bias_water_budget_m,,,24.00641054535474,m,48_13: mean over RECORD_FIT_START to the cutoff of the water_budget mean (wells read that month) less the observed mean; + = too high; comparison window 2018-01 to 2026-02
-mean1930_max_water_budget_m,,,25.955807934200834,m,"48_13: highest monthly mean of the water_budget run over every well it ran at, from the first month; m relative to ground"
-mean1930_min_water_budget_m,,,-0.615639206524245,m,"48_13: lowest monthly mean of the water_budget run over every well it ran at, from the first month; m relative to ground"
-mean1930_n_wells_tlm,,,50.0,wells,48_13: open-dune wells the tlm ran at (comparison window 2018-01 to 2026-02)
-mean1930_bias_tlm_m,,,-11.538710350602242,m,48_13: mean over RECORD_FIT_START to the cutoff of the tlm mean (wells read that month) less the observed mean; + = too high; comparison window 2018-01 to 2026-02
-mean1930_max_tlm_m,,,-0.18937502349493707,m,"48_13: highest monthly mean of the tlm run over every well it ran at, from the first month; m relative to ground"
-mean1930_min_tlm_m,,,-12.992773837324922,m,"48_13: lowest monthly mean of the tlm run over every well it ran at, from the first month; m relative to ground"
-mean1930_n_wells_fixed_floor,,,50.0,wells,48_13: open-dune wells the fixed_floor ran at (comparison window 2018-01 to 2026-02)
-mean1930_bias_fixed_floor_m,,,-0.0027385281638776723,m,48_13: mean over RECORD_FIT_START to the cutoff of the fixed_floor mean (wells read that month) less the observed mean; + = too high; comparison window 2018-01 to 2026-02
-mean1930_max_fixed_floor_m,,,0.675885705280195,m,"48_13: highest monthly mean of the fixed_floor run over every well it ran at, from the first month; m relative to ground"
-mean1930_min_fixed_floor_m,,,-2.093022488519187,m,"48_13: lowest monthly mean of the fixed_floor run over every well it ran at, from the first month; m relative to ground"
-mean1930_n_wells_fitted_floor,,,50.0,wells,48_13: open-dune wells the fitted_floor ran at (comparison window 2018-01 to 2026-02)
-mean1930_bias_fitted_floor_m,,,0.037597400487651686,m,48_13: mean over RECORD_FIT_START to the cutoff of the fitted_floor mean (wells read that month) less the observed mean; + = too high; comparison window 2018-01 to 2026-02
-mean1930_max_fitted_floor_m,,,0.4821196410546189,m,"48_13: highest monthly mean of the fitted_floor run over every well it ran at, from the first month; m relative to ground"
-mean1930_min_fitted_floor_m,,,-1.6437337141476873,m,"48_13: lowest monthly mean of the fitted_floor run over every well it ran at, from the first month; m relative to ground"
+mean1930_well,,,D8,well,"48_13's well: 48_12's well, the open-dune well of 48_07 (Paper M Figure 3)"
+mean1930_bias_fitted_floor_m,,,0.03435096294281662,m,48_13: mean over the well's readings from RECORD_FIT_START to the cutoff of the fitted_floor run less the observed level; + = too high; comparison window 2018-01 to 2026-02
+mean1930_nse_window_fitted_floor,,,0.8407197751341677,,48_13: NSE of the fitted_floor run from the first month over the comparison window's readings; comparison window 2018-01 to 2026-02
+mean1930_max_fitted_floor_m,,,0.6076265138691619,m,"48_13: highest level of the fitted_floor run at the well, from the first month; m relative to ground"
+mean1930_min_fitted_floor_m,,,-1.30921484791648,m,"48_13: lowest level of the fitted_floor run at the well, from the first month; m relative to ground"
+mean1930_bias_fixed_floor_m,,,-0.015195527919791639,m,48_13: mean over the well's readings from RECORD_FIT_START to the cutoff of the fixed_floor run less the observed level; + = too high; comparison window 2018-01 to 2026-02
+mean1930_nse_window_fixed_floor,,,0.7268767618416163,,48_13: NSE of the fixed_floor run from the first month over the comparison window's readings; comparison window 2018-01 to 2026-02
+mean1930_max_fixed_floor_m,,,0.7705317469185882,m,"48_13: highest level of the fixed_floor run at the well, from the first month; m relative to ground"
+mean1930_min_fixed_floor_m,,,-1.872399112671698,m,"48_13: lowest level of the fixed_floor run at the well, from the first month; m relative to ground"
+mean1930_bias_tlm_m,,,-10.06418900703014,m,48_13: mean over the well's readings from RECORD_FIT_START to the cutoff of the tlm run less the observed level; + = too high; comparison window 2018-01 to 2026-02
+mean1930_nse_window_tlm,,,-858.6868167682311,,48_13: NSE of the tlm run from the first month over the comparison window's readings; comparison window 2018-01 to 2026-02
+mean1930_max_tlm_m,,,0.023271623972321714,m,"48_13: highest level of the tlm run at the well, from the first month; m relative to ground"
+mean1930_min_tlm_m,,,-11.290487056989793,m,"48_13: lowest level of the tlm run at the well, from the first month; m relative to ground"
+mean1930_bias_water_budget_m,,,19.25366777869792,m,48_13: mean over the well's readings from RECORD_FIT_START to the cutoff of the water_budget run less the observed level; + = too high; comparison window 2018-01 to 2026-02
+mean1930_nse_window_water_budget,,,-3393.3113045290193,,48_13: NSE of the water_budget run from the first month over the comparison window's readings; comparison window 2018-01 to 2026-02
+mean1930_max_water_budget_m,,,21.215930577172124,m,"48_13: highest level of the water_budget run at the well, from the first month; m relative to ground"
+mean1930_min_water_budget_m,,,-0.5296733249603309,m,"48_13: lowest level of the water_budget run at the well, from the first month; m relative to ground"
 floordepth_identity_max_abs_diff_beta_3,,,0.0,,"48_14: largest |beta_3| difference, full-record sweep at DRAINAGE_DATUM against 48_04 beta_3_A (0 = the same fit)"
 floordepth_fig_basis_full_record,,,0.0,flag,48_14_floor_depth.png is drawn on the full record (1) or the comparison window (0)
 floordepth_fig_basis_comparison_window,,,1.0,flag,1.41.0: 48_14_floor_depth.png is drawn on the comparison window (1) or the full record (0)

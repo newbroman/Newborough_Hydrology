@@ -4624,3 +4624,7 @@ wt_mean_elev_aod_network_mean_dp2,outputs/01_data_prep/01_report_numbers.csv,wt_
 wtf_n_events_per_well_max_dp0,outputs/18_wtf_spatial/18_report_numbers.csv,wtf_n_events_per_well_max,1,,0,,−,,bound by r9_bulk.csv (docs/report/source/text/report9.md),,
 wtf_n_events_per_well_mean_dp0,outputs/18_wtf_spatial/18_report_numbers.csv,wtf_n_events_per_well_mean,1,,0,,−,,bound by r9_bulk.csv (docs/report/source/text/report9.md),,
 wtf_n_events_per_well_min_dp0,outputs/18_wtf_spatial/18_report_numbers.csv,wtf_n_events_per_well_min,1,,0,,−,,bound by r9_bulk.csv (docs/report/source/text/report9.md),,
+mean1930_max_water_budget_m_dp2,outputs/48_pastas_crosscheck/48_report_numbers.csv,mean1930_max_water_budget_m,1,,2,,−,,born a field in PaperM v1_137 (2026-12-26b),,
+mean1930_min_tlm_m_abs_dp2,outputs/48_pastas_crosscheck/48_report_numbers.csv,mean1930_min_tlm_m,1,1,2,,−,,born a field in PaperM v1_137 (2026-12-26b),,
+mean1930_nse_window_fixed_floor_dp2,outputs/48_pastas_crosscheck/48_report_numbers.csv,mean1930_nse_window_fixed_floor,1,,2,,−,,born a field in PaperM v1_137 (2026-12-26b),,
+mean1930_nse_window_fitted_floor_dp2,outputs/48_pastas_crosscheck/48_report_numbers.csv,mean1930_nse_window_fitted_floor,1,,2,,−,,born a field in PaperM v1_137 (2026-12-26b),,

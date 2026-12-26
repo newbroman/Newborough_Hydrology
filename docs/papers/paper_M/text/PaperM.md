@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_141.odt — do not edit. source-sha256=18e5a31c32a55233 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_142.odt — do not edit. source-sha256=8b92866691164570 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -58,7 +58,7 @@ Every result is a per-well fit, reported as the median and range over wells. Whe
 
 ![](Pictures/NRG_v1_129_48_08_site_map.png){width="468.00pt" height="430.56pt"}
 
-Figure 1. The reference wells by well group: the open dune, the coastal forest, the main forest and the two other forest wells. Also shown are the forest boundary and the block clear-felled in December 2017. Ringed: the 9 wells read in 1989--96 (Section 4.4). Triangles: Ranwell's three headline sites of 1951--53. Labelled: every reference well; in bold, the wells whose model runs the text discusses one by one (Figures 4, 5, 7 and 10; Sections 4.4, 4.6 and 4.7); wells whose markers overlap share a label. Hillshade of the site's elevation model; Ordnance Survey grid.
+Figure 1. The reference wells by well group: the open dune, the coastal forest, the main forest and the two other forest wells. Also shown are the forest boundary and the block clear-felled in December 2017. Ringed: the 9 wells read in 1989--96 (Section 4.4). Triangles: Ranwell's three headline sites of 1951--53. Labelled: every reference well; in bold, the wells whose model runs the text discusses one by one (Figures 4, 5, 7 and 10; Sections 4.4, 4.6 and 4.7); wells whose markers overlap share a label. Hillshade of the site's elevation model; Ordnance Survey grid. Map lines delineate study areas and do not necessarily depict accepted national boundaries.
 
 ![](Pictures/NRG_v1_119_48_11_well_records.png){width="441.71pt" height="640.00pt"}
 
@@ -102,9 +102,26 @@ A free-draining dune aquifer loses water, so the physical choice sets *d* in adv
 
 Figure 3. The fixed-floor model refitted at each of the 66 reference wells with its floor at every depth from 0.5 to 8.0 m below ground, on the comparison window, January 2018 to February 2026; each panel shows the median over the wells, with the interquartile range shaded grey. (a) NSE; the best median is with the floor at 1.9 m. (b) The drainage the fixed-floor model computes, as a fall in level a month, which changes little once the floor is below the levels read. Orange, dotted: the traditional linear model's constant drainage, the limit of a floor infinitely deep. Green: the fitted-floor model, the median of each well's drainage at its own fitted floor (median depth 1.7 m), so it need not lie on the curve. Blue: the levels read, at the median well (dark, to 1.29 m) and at any well (light, to 2.57 m). Dashed: the fixed floor at 3.7 m.
 
-Fixing the floor deep changes what the drainage term does. With the floor at 3.7 m most of the drainage the model computes is the constant part, β₃·*d*, and only a small part rises and falls with the level. On the open dune β₃ is 0.070, against 0.155 for the fitted floor, so a departure from equilibrium takes 13.7 months to lose about two-thirds of itself rather than 5.9 (Table 3). The model drains more each month (Figure 3b: about 206 against 112 mm) but answers the level less, and in that it moves towards the TLM. Its response time and the size of its drainage therefore depend on the depth chosen, not on the aquifer alone. That matters wherever a water table's loss is split between drainage and evaporation; this paper does not make that split.
+Fixing the floor deep changes what the drainage term does. With the floor at 3.7 m most of the drainage the model computes is the constant part, β₃·*d*, and only a small part rises and falls with the level. On the open dune β₃ is 0.070, against 0.155 for the fitted floor, so a departure from equilibrium takes 13.7 months to lose about two-thirds of itself rather than 5.9 (Table 2). The model drains more each month (Figure 3b: about 206 against 112 mm) but answers the level less, and in that it moves towards the TLM. Its response time and the size of its drainage therefore depend on the depth chosen, not on the aquifer alone. That matters wherever a water table's loss is split between drainage and evaporation; this paper does not make that split.
 
 -   At each well's depth to the sea at mean high water (1.88 m above Ordnance Datum). The sea is the one physical outlet that can be named. A well's depth to it is its ground level, from the 2010 differential-GPS survey at 59 of the 66 wells and the LiDAR terrain model at the other 7, less 1.88 m, and it ranges from 1.7 to 12.5 m below ground.
+
+**Table 2.** The three models' coefficients at Newborough, by well set (Section 2), each fitted per well on the comparison window. Each value is the median over the set's wells, except under the main forest, where it is the range over the wells. There the fitted floor's β₃, its response time and L_B (the length of record needed for a stable β₃, and so a stable response time) are not quoted (Section 5.2), nor the fixed floor's response time, which has no value where β₃ is negative. β₁ and β₂ are dimensionless; β₃ is per month; α₀ is the TLM's constant monthly change in level, in mm. The fixed floor is at 3.7 m. Without a drainage term the TLM's constant must offset the mean of its rainfall and evaporation terms, so its α₀ is large and negative, and its β₁ and β₂ take different values from the drainage models'. Response time (Sections 3.2 and 3.3): computed at each well and then the median taken over the set's wells. L_B, record for a stable β₃ (Sections 3.5 and 4.3): the median over the wells that reach it within the lengths tested.
+
+  -------------------------------------- ------- ------- ----------------- -------
+  Fitted floor: β₁                       3.594   2.031   1.661 to 3.581    3.304
+  Fitted floor: β₂                       2.358   1.382   2.099 to 4.210    2.302
+  Fitted floor: β₃                       0.155   0.100   ---               0.136
+  Fitted floor: response time (months)   5.9     9.5     ---               6.9
+  Fitted floor: L_B (months)             60      60      ---               60
+  Fixed floor: β₁                        4.262   2.209   2.103 to 3.448    3.907
+  Fixed floor: β₂                        1.509   1.155   2.076 to 3.882    1.567
+  Fixed floor: β₃                        0.070   0.045   −0.024 to 0.039   0.065
+  Fixed floor: response time (months)    13.7    21.9    ---               14.6
+  TLM: β₁                                4.437   2.265   1.834 to 3.780    3.963
+  TLM: β₂                                1.073   1.030   1.961 to 4.183    1.226
+  TLM: α₀ (mm)                           −250    −122    −146 to 107       −232
+  -------------------------------------- ------- ------- ----------------- -------
 
 ## []{#anchor-3}3.3 The fitted-floor model
 
@@ -146,7 +163,7 @@ UKCP18 gives no PET, so its multiplier is made from temperature. Each month of t
 
 The change in level is worked out at each well from its fitted coefficients, without refitting. Each calendar month's mean rainfall and PET over the same record, April 2005 to February 2026, are multiplied by the sample's multipliers. The month's change in forcing, Δ*f*, is then β₁ times the change in its rainfall less β₂ times the change in its PET. Repeated every year, that change moves the level until drainage takes it up. The sustained change in each calendar month is the level the model settles to once the changed climate has held for long enough. It is the sum of the last twelve months' changes in forcing, each weighted by (1 − β₃) raised to its age in months, divided by 1 − (1 − β₃)¹². For calendar month *m*, Δh(*m*) = Σ (1 − β₃)*ᵏ*·Δ*f*(*m* − *k*) / \[1 − (1 − β₃)¹²\], the sum taken over *k* = 0 to 11. The summer fall is its mean over May to September.
 
-Three other PET methods are computed from the same samples for comparison: Thornthwaite with its heat index recomputed; Oudin's formula, which also needs temperature alone; and Penman--Monteith, from projected temperature, humidity and radiation, with wind held at today's. Projections are quoted at the 50th percentile of the samples, with the 10th to 90th. They are used with comparison-window fits (Table 3) at the 56 wells where β₃ is identified under the fitted floor and both fixed floors (Section 3.2). They assume the coefficients hold under a climate the record has not seen.
+Three other PET methods are computed from the same samples for comparison: Thornthwaite with its heat index recomputed; Oudin's formula, which also needs temperature alone; and Penman--Monteith, from projected temperature, humidity and radiation, with wind held at today's. Projections are quoted at the 50th percentile of the samples, with the 10th to 90th. They are used with comparison-window fits (Table 2) at the 56 wells where β₃ is identified under the fitted floor and both fixed floors (Section 3.2). They assume the coefficients hold under a climate the record has not seen.
 
 # []{#anchor-6}4. Results
 
@@ -162,9 +179,9 @@ Figure 5. The four models at D8, open dune, run from December 1930 on the RAF Va
 
 ## []{#anchor-6}4.1 In-sample: what the drainage term adds
 
-At each reference well the three models were fitted on the comparison window. Each was then run freely over the same months from the first observed level (Table 2, Figure 6). The test is in-sample: it asks whether a model that has seen the months can reproduce their trajectory without being corrected by them.
+At each reference well the three models were fitted on the comparison window. Each was then run freely over the same months from the first observed level (Table 3, Figure 6). The test is in-sample: it asks whether a model that has seen the months can reproduce their trajectory without being corrected by them.
 
-**Table 2.** Free-running skill of the three models, each fitted per well on the reference well's 98-month comparison window and scored over the same months. Median NSE, in the order TLM, fixed floor at 3.7 m, at MHW, fitted floor; n+ is the number of wells with NSE above zero, in the order TLM, fixed floor at 3.7 m, at MHW, fitted floor. The coastal and main forest are the named sets of Section 2; the two other forest wells count in All wells only, so the rows do not sum. The fixed floor is at 3.7 m below ground (depth) or at each well's depth to the sea at mean high water (MHW). CEH28 and D25 have fewer than 80 fitted months in the window and are left out, so the table has 64 wells, not the 66 of the other tests.
+**Table 3.** Free-running skill of the three models, each fitted per well on the reference well's 98-month comparison window and scored over the same months. Median NSE, in the order TLM, fixed floor at 3.7 m, at MHW, fitted floor; n+ is the number of wells with NSE above zero, in the order TLM, fixed floor at 3.7 m, at MHW, fitted floor. The coastal and main forest are the named sets of Section 2; the two other forest wells count in All wells only, so the rows do not sum. The fixed floor is at 3.7 m below ground (depth) or at each well's depth to the sea at mean high water (MHW). CEH28 and D25 have fewer than 80 fitted months in the window and are left out, so the table has 64 wells, not the 66 of the other tests.
 
   ---------------- ---- ------- ------- ------- ------- -------------------
   Open dune        48   0.364   0.766   0.702   0.835   39 / 48 / 48 / 48
@@ -175,26 +192,9 @@ At each reference well the three models were fitted on the comparison window. Ea
 
 ![](Pictures/NRG_v1_137_08_lcsc_07_wellset_mean_free_run.png){width="468.00pt" height="528.33pt"}
 
-Figure 6. The runs Table 2 scores, by well set: the mean observed level (black) against the mean of each model's free run. Each model is fitted per well on the comparison window, January 2018 to February 2026, and run once, without a break, from the first observed level through any gap in the record, scored on every month read; months in which a well was found dry are not scored. Means are over the wells read each month: open dune 48 wells, at least 40 read; coastal forest 5, at least 4; main forest 9, at least 5. Fitted-floor model in green, fixed-floor model at 3.7 m in grey (dashed), TLM in orange (dotted); each legend gives the set's median NSE.
+Figure 6. The runs Table 3 scores, by well set: the mean observed level (black) against the mean of each model's free run. Each model is fitted per well on the comparison window, January 2018 to February 2026, and run once, without a break, from the first observed level through any gap in the record, scored on every month read; months in which a well was found dry are not scored. Means are over the wells read each month: open dune 48 wells, at least 40 read; coastal forest 5, at least 4; main forest 9, at least 5. Fitted-floor model in green, fixed-floor model at 3.7 m in grey (dashed), TLM in orange (dotted); each legend gives the set's median NSE.
 
-Run freely, the TLM drifts (Figure 4). Across the 64 wells its median NSE is 0.40, and it is negative at 10 wells, where a constant at the observed mean would do better. The constant is doing the work a drainage term should: it removes, on average, the surplus that the budget would otherwise keep. Letting drainage depend on the level raises the median to 0.76 with the floor fixed at 3.7 m and 0.69 at mean high water; fitting the floor raises it to 0.83. No model represents what the trees do to the water, and the main forest is not predicted (Section 5.2). The large step is the drainage term, which pulls the level back towards its mean. Between the floors the difference is small, and in-sample part of it is the fitted floor's extra coefficient: the TLM and the fixed-floor model each fit three numbers, the fitted-floor model four. Which floor forecasts better is decided on the months a model has not seen (Sections 4.2 to 4.4). The coefficients each model fits, by well set, are given in Table 3.
-
-**Table 3.** The three models' coefficients at Newborough, by well set (Section 2), each fitted per well on the comparison window. Each value is the median over the set's wells, except under the main forest, where it is the range over the wells. There the fitted floor's β₃, its response time and L_B (the length of record needed for a stable β₃, and so a stable response time) are not quoted (Section 5.2), nor the fixed floor's response time, which has no value where β₃ is negative. β₁ and β₂ are dimensionless; β₃ is per month; α₀ is the TLM's constant monthly change in level, in mm. The fixed floor is at 3.7 m. Without a drainage term the TLM's constant must offset the mean of its rainfall and evaporation terms, so its α₀ is large and negative, and its β₁ and β₂ take different values from the drainage models'. Response time (Sections 3.2 and 3.3): computed at each well and then the median taken over the set's wells. L_B, record for a stable β₃ (Sections 3.5 and 4.3): the median over the wells that reach it within the lengths tested.
-
-  -------------------------------------- ------- ------- ----------------- -------
-  Fitted floor: β₁                       3.594   2.031   1.661 to 3.581    3.304
-  Fitted floor: β₂                       2.358   1.382   2.099 to 4.210    2.302
-  Fitted floor: β₃                       0.155   0.100   ---               0.136
-  Fitted floor: response time (months)   5.9     9.5     ---               6.9
-  Fitted floor: L_B (months)             60      60      ---               60
-  Fixed floor: β₁                        4.262   2.209   2.103 to 3.448    3.907
-  Fixed floor: β₂                        1.509   1.155   2.076 to 3.882    1.567
-  Fixed floor: β₃                        0.070   0.045   −0.024 to 0.039   0.065
-  Fixed floor: response time (months)    13.7    21.9    ---               14.6
-  TLM: β₁                                4.437   2.265   1.834 to 3.780    3.963
-  TLM: β₂                                1.073   1.030   1.961 to 4.183    1.226
-  TLM: α₀ (mm)                           −250    −122    −146 to 107       −232
-  -------------------------------------- ------- ------- ----------------- -------
+Run freely, the TLM drifts (Figure 4). Across the 64 wells its median NSE is 0.40, and it is negative at 10 wells, where a constant at the observed mean would do better. The constant is doing the work a drainage term should: it removes, on average, the surplus that the budget would otherwise keep. Letting drainage depend on the level raises the median to 0.76 with the floor fixed at 3.7 m and 0.69 at mean high water; fitting the floor raises it to 0.83. No model represents what the trees do to the water, and the main forest is not predicted (Section 5.2). The large step is the drainage term, which pulls the level back towards its mean. Between the floors the difference is small, and in-sample part of it is the fitted floor's extra coefficient: the TLM and the fixed-floor model each fit three numbers, the fitted-floor model four. Which floor forecasts better is decided on the months a model has not seen (Sections 4.2 to 4.4). The coefficients each model fits, by well set, are given in Table 2.
 
 ## []{#anchor-6}4.2 Across the 2018 split
 
@@ -210,7 +210,7 @@ On the open dune the fitted-floor model scores 0.79 and 0.81, and in the coastal
 
 The fitted-floor model needs less record for a forecast than might be expected. Fitted on only 24 months before 2018, its median forward NSE is already 0.71, against 0.77 from all of it (Figure 8a). On the same 24 months the fixed-floor model falls to −0.11 with its floor at 3.7 m and to −1.00 at mean high water, and the TLM to −6.1. With its floor at 3.7 m the fixed-floor model first reaches a median of 0.5 on 80 months, and 0.60 on the whole record before 2018; at mean high water it stays at or below 0.45 at every length tested. The TLM is negative at every record length tested, and at its full length it is the −0.69 of Section 4.2.
 
-The drainage coefficient settles more slowly than the forecast. For a stable β₃ (Section 3.5), the fitted-floor model needs 60 months at the median well (64 wells; L_B in Table 3; Figure 8b), and β₃ is identified on only 50 % of 24-month placements. The fixed-floor model needs 30: a set floor does not trade against an intercept, so β₃ is pinned on less record. Under the main forest the fitted-floor model's β₃ settles at only 7 wells, and only after 144 months.
+The drainage coefficient settles more slowly than the forecast. For a stable β₃ (Section 3.5), the fitted-floor model needs 60 months at the median well (64 wells; L_B in Table 2; Figure 8b), and β₃ is identified on only 50 % of 24-month placements. The fixed-floor model needs 30: a set floor does not trade against an intercept, so β₃ is pinned on less record. Under the main forest the fitted-floor model's β₃ settles at only 7 wells, and only after 144 months.
 
 A short record therefore gives the fitted-floor model a forecast before it gives a settled coefficient. The fixed-floor model gives the reverse.
 
@@ -218,7 +218,7 @@ The hindcasts of Section 3.5 ask the same of a short record. On Ranwell's 1951--
 
 ![](Pictures/NRG_v1_141_50_06_record_length_paper.png){width="468.00pt" height="216.15pt"}
 
-Figure 8. How much record each model needs. (a) The median NSE of the forward split-sample forecast (Section 4.2) against the months fitted before January 2018, for the TLM (orange, dotted), the fixed-floor model with its floor at 3.7 m (grey, squares, dashed) and at mean high water (grey, diamonds, dash-dot) and the fitted-floor model (green); the last point is the whole record before the split. TLM medians below the axis are marked at its foot with their values. (b) For the three drainage models, the median over the wells of each well's median departure of β₃, refitted on every non-overlapping placement of each length, from its full-record value; dotted: the 20 % tolerance of Section 3.5. Each well's stable length is found well by well, so L_B (Table 3) need not lie where a median curve crosses the line.
+Figure 8. How much record each model needs. (a) The median NSE of the forward split-sample forecast (Section 4.2) against the months fitted before January 2018, for the TLM (orange, dotted), the fixed-floor model with its floor at 3.7 m (grey, squares, dashed) and at mean high water (grey, diamonds, dash-dot) and the fitted-floor model (green); the last point is the whole record before the split. TLM medians below the axis are marked at its foot with their values. (b) For the three drainage models, the median over the wells of each well's median departure of β₃, refitted on every non-overlapping placement of each length, from its full-record value; dotted: the 20 % tolerance of Section 3.5. Each well's stable length is found well by well, so L_B (Table 2) need not lie where a median curve crosses the line.
 
 ## []{#anchor-6}4.4 The hindcasts
 
@@ -306,7 +306,7 @@ Figure 14. The projected summer fall of the water table under UKCP18 RCP8.5, in 
 
 Table 4 sets the three models side by side on every test in this paper.
 
-**Table 4.** The three models on every test in this paper. Medians over the reference wells unless stated. Free-run NSE: in-sample over the comparison window (Section 4.1). Split-sample NSE: fitted on one side of January 2018 and run freely across the other (Section 4.2). Ranwell: NSE after each hindcast's mean offset is removed, three headline pairings (Section 4.4). 1989--96 bias: modelled less observed level, + = too wet (Section 4.4); open-ground and forest wells reported separately. Record for a stable β₃ (L_B, as in Table 3): Section 4.3. Summer fall: UKCP18 RCP8.5, at the 56 wells where β₃ is identified under the fitted floor and both fixed floors (Section 4.8). ---: not computed. The record for a stable β₃ at mean high water is on the same test as Section 4.3. The TLM's three 1989--96 entries are from runs started at each well's first reading; run from 1930 it drifts metres (Section 4.4).
+**Table 4.** The three models on every test in this paper. Medians over the reference wells unless stated. Free-run NSE: in-sample over the comparison window (Section 4.1). Split-sample NSE: fitted on one side of January 2018 and run freely across the other (Section 4.2). Ranwell: NSE after each hindcast's mean offset is removed, three headline pairings (Section 4.4). 1989--96 bias: modelled less observed level, + = too wet (Section 4.4); open-ground and forest wells reported separately. Record for a stable β₃ (L_B, as in Table 2): Section 4.3. Summer fall: UKCP18 RCP8.5, at the 56 wells where β₃ is identified under the fitted floor and both fixed floors (Section 4.8). ---: not computed. The record for a stable β₃ at mean high water is on the same test as Section 4.3. The TLM's three 1989--96 entries are from runs started at each well's first reading; run from 1930 it drifts metres (Section 4.4).
 
   ---------------------------------------------- ------------- ------------- ------------- ------- --------------------------------
   Free-run NSE, comparison window                0.83          0.76          0.69          0.40    Fitted

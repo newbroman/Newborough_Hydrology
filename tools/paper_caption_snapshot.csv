@@ -40,7 +40,7 @@ paperM,figure,2,"Each reference well’s record, January 2010 to February 2026,"
 paperM,figure,3,The fixed-floor model refitted at each of the 66 reference w
 paperM,figure,4,"The four models at D8, open dune. Top: monthly rainfall at R"
 paperM,figure,5,"The four models at D8, open dune, run from December 1930 on "
-paperM,figure,6,"The runs Table 2 scores, by well set: the mean observed leve"
+paperM,figure,6,"The runs Table 3 scores, by well set: the mean observed leve"
 paperM,figure,7,"The split-sample test at January 2018. For the open dune, th"
 paperM,figure,8,How much record each model needs. (a) The median NSE of the 
 paperM,figure,9,The open-dune rule run freely from 1930 on the RAF Valley we
@@ -51,8 +51,8 @@ paperM,figure,13,What a filled record looks like: one well from each test str
 paperM,figure,14,The projected summer fall of the water table under UKCP18 RC
 paperM,figure,15,What the model lets you predict (Section 5.3). Each path fro
 paperM,table,1,The records used in this paper. Periods are calendar years. 
-paperM,table,2,"Free-running skill of the three models, each fitted per well"
-paperM,table,3,"The three models’ coefficients at Newborough, by well set (S"
+paperM,table,2,"The three models’ coefficients at Newborough, by well set (S"
+paperM,table,3,"Free-running skill of the three models, each fitted per well"
 paperM,table,4,The three models on every test in this paper. Medians over t
 paperU,figure,1,"Site topography, geology and monitoring network at Newboroug"
 paperU,figure,2,Hierarchical clustering of hydrograph dynamics: Ward's dendr

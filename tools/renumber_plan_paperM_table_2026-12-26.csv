@@ -1,0 +1,3 @@
+kind,old,new,reason
+table,2,3,"paperM v1_142 (PaperM_v1_142.odt, 2026-12-26h): tables numbered by first citation (JoH guide; Martin); the skill table (table:name Table1) follows the coefficients table"
+table,3,2,"paperM v1_142 (PaperM_v1_142.odt, 2026-12-26h): Section 3.2 cites the coefficients table (table:name Table3) first; it moves to the end of Section 3.2"

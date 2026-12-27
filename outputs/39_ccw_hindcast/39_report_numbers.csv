@@ -216,6 +216,7 @@ ccw_modern_window_n,,,14.0,windows,modern windows with >= 4 open-ground wells of
 ccw_modern_window_n_oos,,,6.0,windows,modern windows ending before the fit window
 ccw_modern_window_first_year,,,2005,year,first modern window's start
 ccw_modern_window_oos_last_year,,,2017,year,last year of the last out-of-sample window
+ccw_modern_window_oos_last_start_year,,,2010,year,start year of the last out-of-sample window
 ccw_modern_window_oos_bias_min_m,,,-0.20590715643190843,m,"lowest out-of-sample window: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month)"
 ccw_modern_window_oos_bias_max_m,,,0.05605600703420877,m,"highest out-of-sample window: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month)"
 ccw_modern_window_oos_abs_bias_max_m,,,0.20590715643190843,m,"largest absolute out-of-sample window bias: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month)"

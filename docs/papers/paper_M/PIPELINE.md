@@ -15,7 +15,7 @@ python3 tools/paper_route.py --paper M --verify   # do the paper's fields recomp
 
 ## Summary
 
-- **359 fields** shown (689 uses in the text, tables and captions): 332 from the outputs of 16 steps, 27 from constants in `src/utils`. A further 85 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
+- **374 fields** shown (726 uses in the text, tables and captions): 346 from the outputs of 16 steps, 28 from constants in `src/utils`. A further 85 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
 - **25 figures** and **4 tables**, each traced to the step that makes it.
 - **The route: 34 of the 68 steps** of a full run (16 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 
@@ -47,18 +47,18 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | 34 | `26d_spring_summer_gap.py` | Spring level against the summer minimum that follows it, from 2010 | feeds 40_shoreline_retreat | — |
 | 37 | `30_c4_drainage_identifiability.py` | Cluster framework diagnostic | 4 field(s) | `30_c4_report_numbers.csv` |
 | 48 | `38_coastal_transect.py` | Coast-to-inland MAM transect | feeds 40_shoreline_retreat | — |
-| 49 | `39_ccw_hindcast.py` | SSM hindcast against the 1989–96 CCW record | 68 field(s); Figure 10; feeds 50a_record_length, 50b_datum_bases | `39_04_hindcast.png`, `39_report_numbers.csv` |
+| 49 | `39_ccw_hindcast.py` | SSM hindcast against the 1989–96 CCW record | 72 field(s); Figure 10; feeds 50a_record_length, 50b_datum_bases | `39_04_hindcast.png`, `39_report_numbers.csv` |
 | 50 | `40_shoreline_retreat.py` | Shoreline retreat from the digitised coastline epochs | feeds 20_spatial_figures, 25_coastal_gradient, 38_coastal_transect, 44_ranwell_hindcast | — |
 | 55 | `43_ranwell_sites.py` | Ranwell Fig 3 water-table sites | feeds 44_ranwell_hindcast | — |
 | 56 | `44_ranwell_hindcast.py` | Ranwell's 1951–53 readings against the SSM hindcast and the modern water-table surface | 11 field(s); Figure 11; feeds 50b_datum_bases, 50c_transfer | `44_07c_hindcast_paper.png`, `44_report_numbers.csv` |
 | 57 | `45_wet_area_model.py` | The Sentinel-2 wet-area model | feeds 46_wet_area_feed | `45_report_numbers.csv` |
 | 58 | `46_wet_area_feed.py` | The public wet-area feed living/wet_area_model.json | feeds 19_spatial_groundwater, 47b_hindcast_paper | — |
 | 59 | `47b_hindcast_paper.py` | The century hindcast's numbers and paper figure without the film | 8 field(s); Figure 9 | `47_06b_free_run_vs_wells_paper.png`, `47_report_numbers.csv` |
-| 61 | `48_pastas_crosscheck.py` | Pastas cross-check of the per-well SSM | 79 field(s); Figure 1; Figure 2; Figure 3; Figure 4; Figure 5; Figure B1; Table 1; Table 2; feeds 50a_record_length, 50b_datum_bases, 50c_transfer | `48_01_pastas_vs_ssm.png`, `48_06_wellset_summary.csv`, `48_08_site_map.png`, `48_09_data_sources.csv`, `48_11_well_records.png`, `48_12_water_budget.png`, `48_13_open_dune_mean_1930.png`, `48_14_floor_depth.png`, `48_report_numbers.csv` |
+| 61 | `48_pastas_crosscheck.py` | Pastas cross-check of the per-well SSM | 81 field(s); Figure 1; Figure 2; Figure 3; Figure 4; Figure 5; Figure B1; Table 1; Table 2; feeds 50a_record_length, 50b_datum_bases, 50c_transfer | `48_01_pastas_vs_ssm.png`, `48_06_wellset_summary.csv`, `48_08_site_map.png`, `48_09_data_sources.csv`, `48_11_well_records.png`, `48_12_water_budget.png`, `48_13_open_dune_mean_1930.png`, `48_14_floor_depth.png`, `48_report_numbers.csv` |
 | 62 | `50a_record_length.py` *(optin)* | What the record length decides | 32 field(s); Figure 8; Table 2; feeds 50c_transfer | `50_06_record_length_paper.png`, `50a_report_numbers.csv` |
-| 63 | `50b_datum_bases.py` *(optin)* | Which datum and drainage base the record supports | 50 field(s); Figure 7; Figure 14; Figure A1; Figure A2; Figure A3; Figure A4; Figure A5; Figure A6; Figure A7; Figure A8; Figure A9; feeds 50c_transfer | `50_56_split_model_b.png`, `50_57_split_every_well_coastal_forest.png`, `50_57_split_every_well_main_forest.png`, `50_57_split_every_well_open_dune_part1.png`, `50_57_split_every_well_open_dune_part2.png`, `50_57_split_every_well_open_dune_part3.png`, `50_57_split_every_well_open_dune_part4.png`, `50_57_split_every_well_open_dune_part5.png`, `50_57_split_every_well_open_dune_part6.png`, `50_57_split_every_well_pine_forest_other.png`, `50_61_projection_by_pet_method.png`, `50b_report_numbers.csv` |
+| 63 | `50b_datum_bases.py` *(optin)* | Which datum and drainage base the record supports | 52 field(s); Figure 7; Figure 14; Figure A1; Figure A2; Figure A3; Figure A4; Figure A5; Figure A6; Figure A7; Figure A8; Figure A9; feeds 50c_transfer | `50_56_split_model_b.png`, `50_57_split_every_well_coastal_forest.png`, `50_57_split_every_well_main_forest.png`, `50_57_split_every_well_open_dune_part1.png`, `50_57_split_every_well_open_dune_part2.png`, `50_57_split_every_well_open_dune_part3.png`, `50_57_split_every_well_open_dune_part4.png`, `50_57_split_every_well_open_dune_part5.png`, `50_57_split_every_well_open_dune_part6.png`, `50_57_split_every_well_pine_forest_other.png`, `50_61_projection_by_pet_method.png`, `50b_report_numbers.csv` |
 | 64 | `50c_transfer.py` *(optin)* | Transfer between wells | 16 field(s); Figure 15 | `50_55_decision_tree_wells.png`, `50c_report_numbers.csv` |
-| 67 | `51_cluster_gap_fill.py` *(optin)* | Filling gaps in the record from cluster-mates | 24 field(s); Figure 12; Figure 13 | `51_10_gap_fill_nearest.png`, `51_11_gap_fill_example.png`, `51_report_numbers.csv` |
+| 67 | `51_cluster_gap_fill.py` *(optin)* | Filling gaps in the record from cluster-mates | 30 field(s); Figure 12; Figure 13 | `51_10_gap_fill_nearest.png`, `51_11_gap_fill_example.png`, `51_report_numbers.csv` |
 
 *(optin)*: an opt-in diagnostic, outside a plain `--full` run but part of `--with-supplementary` and of this route.
 
@@ -76,7 +76,7 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | Figure 6 | The runs Table 3 scores, by well set: the mean observed level (black) against the mean of each model’s free run. | `outputs/08_model_benchmarking/08_lcsc_07_wellset_mean_free_run.png` | `08_model_benchmarking.py` | name |
 | Figure 7 | The split-sample test at January 2018. | `outputs/50b_datum_bases/50_56_split_model_b.png` | `50b_datum_bases.py` | name |
 | Figure 8 | How much record each model needs. | `outputs/50a_record_length/50_06_record_length_paper.png` | `50a_record_length.py` | name |
-| Figure 9 | The open-dune rule run freely from 1930 on the RAF Valley weather (green), against the median of the 37 open-dune wells the rule is fitted on, in … | `outputs/47_hindcast_film/47_06b_free_run_vs_wells_paper.png` | `47b_hindcast_paper.py` | name |
+| Figure 9 | The open-dune rule run freely from 1930 on the RAF Valley weather (green), against the median of the 37 wells of the three dune clusters the rule is … | `outputs/47_hindcast_film/47_06b_free_run_vs_wells_paper.png` | `47b_hindcast_paper.py` | name |
 | Figure 10 | The per-well hindcast of 1989–96. | `outputs/39_ccw_hindcast/39_04_hindcast.png` | `39_ccw_hindcast.py` | name |
 | Figure 11 | Ranwell’s 1951–53 monthly mean levels at the three headline sites (black) against the free run at the paired well of the fitted-floor model (green) … | `outputs/44_ranwell_hindcast/44_07c_hindcast_paper.png` | `44_ranwell_hindcast.py` | name |
 | Figure 12 | Filling gaps from neighbouring wells (Section 4.5). | `outputs/51_cluster_gap_fill/51_10_gap_fill_nearest.png` | `51_cluster_gap_fill.py` | name |
@@ -109,7 +109,7 @@ Layers of a figure drawn from a step that is deliberately not on the route. The 
 | Table 1 | The records used in this paper. | `outputs/48_pastas_crosscheck/48_09_data_sources.csv` | `48_pastas_crosscheck.py` | — |
 | Table 2 | The three models’ coefficients at Newborough, by well set (Section 2), each fitted per well on the comparison window. | `outputs/48_pastas_crosscheck/48_06_wellset_summary.csv`, `outputs/50a_record_length/50a_report_numbers.csv` | `48_pastas_crosscheck.py`, `50a_record_length.py` | — |
 | Table 3 | Free-running skill of the three models, each fitted per well on the reference well’s 98-month comparison window and scored over the same months. | `outputs/08_model_benchmarking/08_wellset_nse_medians.csv` | `08_model_benchmarking.py` | — |
-| Table 4 | The three models on every test in this paper. | — (fields only) | — | 08_model_benchmarking (8), 39_ccw_hindcast (16), 44_ranwell_hindcast (5), 48_pastas_crosscheck (8), 50a_record_length (7), 50b_datum_bases (6), src/utils/config (1) |
+| Table 4 | The three models on every test in this paper. | — (fields only) | — | 08_model_benchmarking (8), 39_ccw_hindcast (16), 44_ranwell_hindcast (9), 48_pastas_crosscheck (8), 50a_record_length (7), 50b_datum_bases (6), src/utils/config (1) |
 
 ## Fields by source
 
@@ -117,19 +117,19 @@ Declared fields (shown in the text, tables and captions, and not), and their use
 
 | Source | Fields | Shown | Uses |
 |---|---|---|---|
-| `39_ccw_hindcast.py` | 108 | 68 | 165 |
-| `48_pastas_crosscheck.py` | 88 | 79 | 142 |
-| `50b_datum_bases.py` | 53 | 50 | 71 |
+| `39_ccw_hindcast.py` | 112 | 72 | 172 |
+| `48_pastas_crosscheck.py` | 90 | 81 | 147 |
+| `50b_datum_bases.py` | 55 | 52 | 73 |
 | `50a_record_length.py` | 38 | 32 | 49 |
-| `src/utils/config.py` | 27 | 26 | 83 |
-| `51_cluster_gap_fill.py` | 24 | 24 | 30 |
+| `51_cluster_gap_fill.py` | 30 | 30 | 36 |
+| `src/utils/config.py` | 28 | 27 | 86 |
 | `08_model_benchmarking.py` | 23 | 16 | 24 |
 | `47b_hindcast_paper.py` | 16 | 8 | 8 |
 | `50c_transfer.py` | 16 | 16 | 18 |
-| `44_ranwell_hindcast.py` | 11 | 11 | 33 |
+| `44_ranwell_hindcast.py` | 11 | 11 | 45 |
 | `run_10_clearfell.py` | 10 | 10 | 10 |
 | `01_data_prep.py` | 6 | 6 | 39 |
-| `00_climate_summary.py` | 5 | 2 | 3 |
+| `00_climate_summary.py` | 5 | 2 | 5 |
 | `src/utils/publication.py` | 5 | 1 | 1 |
 | `30_c4_drainage_identifiability.py` | 4 | 4 | 4 |
 | `01b_water_table.py` | 3 | 3 | 5 |
@@ -332,9 +332,9 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `refnet_record_months_min_dp0` | 1 | 140 | `48_report_numbers.csv` | refnet_record_months_min | 48_pastas_crosscheck.py |
 | `refnet_record_months_max_dp0` | 1 | 194 | `48_report_numbers.csv` | refnet_record_months_max | 48_pastas_crosscheck.py |
 | `midas_weather_first_year_dp0` | 1 | 1957 | `48_report_numbers.csv` | midas_weather_first_year | 48_pastas_crosscheck.py |
-| `ranwell_hindcast_n_pairings_dp0` | 1 | 11 | `44_report_numbers.csv` | ranwell_hindcast_n_pairings | 44_ranwell_hindcast.py |
-| `ranwell_hindcast_nse_median_all_pairings_model_a_dp2` | 1 | 0.57 | `44_report_numbers.csv` | ranwell_hindcast_nse_median_all_pairings_model_a | 44_ranwell_hindcast.py |
-| `ranwell_hindcast_nse_median_all_pairings_mhw_dp2` | 1 | 0.73 | `44_report_numbers.csv` | ranwell_hindcast_nse_median_all_pairings_mhw | 44_ranwell_hindcast.py |
+| `ranwell_hindcast_n_pairings_dp0` | 6 | 11 | `44_report_numbers.csv` | ranwell_hindcast_n_pairings | 44_ranwell_hindcast.py |
+| `ranwell_hindcast_nse_median_all_pairings_model_a_dp2` | 2 | 0.57 | `44_report_numbers.csv` | ranwell_hindcast_nse_median_all_pairings_model_a | 44_ranwell_hindcast.py |
+| `ranwell_hindcast_nse_median_all_pairings_mhw_dp2` | 3 | 0.73 | `44_report_numbers.csv` | ranwell_hindcast_nse_median_all_pairings_mhw | 44_ranwell_hindcast.py |
 | `CoeffShift_Coastal_Ctrl_mean_db1_pct_of_before_abs_dp0` | 1 | 13 | `10_consolidated_report_numbers.csv` | CoeffShift_Coastal Ctrl_mean_db1_pct_of_before | run_10_clearfell.py |
 | `wellset_n_main_forest_dp0` | 2 | 9 | `48_report_numbers.csv` | wellset_n_main_forest | 48_pastas_crosscheck.py |
 | `ccw_1930_all_nse_median_A37_dp2` | 0 | −0.28 | `39_report_numbers.csv` | ccw_1930_all_nse_median_A37 | 39_ccw_hindcast.py |
@@ -356,7 +356,7 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `DONOR_MIN_OVERLAP_MONTHS_dp0` | 1 | 48 | `config.py` | DONOR_MIN_OVERLAP_MONTHS | src/utils/config.py |
 | `DONOR_MIN_R_dp2` | 1 | 0.95 | `config.py` | DONOR_MIN_R | src/utils/config.py |
 | `DONOR_TWIN_EXCLUDE_M_dp0` | 4 | 50 | `config.py` | DONOR_TWIN_EXCLUDE_M | src/utils/config.py |
-| `DRAINAGE_DATUM_dp1` | 34 | 3.7 | `config.py` | DRAINAGE_DATUM | src/utils/config.py |
+| `DRAINAGE_DATUM_dp1` | 36 | 3.7 | `config.py` | DRAINAGE_DATUM | src/utils/config.py |
 | `GAPFILL_HOLDOUT_MONTHS_dp0` | 1 | 54 | `config.py` | GAPFILL_HOLDOUT_MONTHS | src/utils/config.py |
 | `GAPFILL_MIN_WINDOW_COVER_x100_dp0` | 1 | 80 | `config.py` | GAPFILL_MIN_WINDOW_COVER | src/utils/config.py |
 | `LCSC_DATA_LIMIT_dp0` | 5 | 98 | `config.py` | LCSC_DATA_LIMIT | src/utils/config.py |
@@ -416,8 +416,8 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `ccw_first_notdry_margin_nse_median_TLM_dp0` | 0 | −28 | `39_report_numbers.csv` | ccw_first_notdry_margin_nse_median_TLM | 39_ccw_hindcast.py |
 | `ccw_notdry_flag_n_wells_dp0` | 0 | 8 | `39_report_numbers.csv` | ccw_notdry_flag_n_wells | 39_ccw_hindcast.py |
 | `ccw_notdry_margin_n_wells_dp0` | 0 | 6 | `39_report_numbers.csv` | ccw_notdry_margin_n_wells | 39_ccw_hindcast.py |
-| `ccw_record_first_month_date_Y` | 39 | 1989 | `39_report_numbers.csv` | ccw_record_first_month | 39_ccw_hindcast.py |
-| `ccw_record_last_month_date_y` | 36 | 96 | `39_report_numbers.csv` | ccw_record_last_month | 39_ccw_hindcast.py |
+| `ccw_record_first_month_date_Y` | 40 | 1989 | `39_report_numbers.csv` | ccw_record_first_month | 39_ccw_hindcast.py |
+| `ccw_record_last_month_date_y` | 37 | 96 | `39_report_numbers.csv` | ccw_record_last_month | 39_ccw_hindcast.py |
 | `clearfell_month_date_B_Y` | 6 | December 2017 | `01_report_numbers.csv` | clearfell_month | 01_data_prep.py |
 | `comparison_window_end_date_B_Y` | 13 | February 2026 | `01_report_numbers.csv` | comparison_window_end | 01_data_prep.py |
 | `fit_open_water_rho_dp2` | 0 | 0.80 | `45_report_numbers.csv` | fit_open_water_rho | 45_wet_area_model.py |
@@ -481,14 +481,14 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `projection_2080s_summer_fall_median_model_b_abs_dp2` | 4 | 0.37 | `50b_report_numbers.csv` | projection_2080s_summer_fall_median_model_b | 50b_datum_bases.py |
 | `raf_valley_distance_km_dp0` | 1 | 16 | `00_report_numbers.csv` | raf_valley_distance_km | 00_climate_summary.py |
 | `raf_valley_record_first_month_date_Y` | 15 | 1930 | `01_report_numbers.csv` | raf_valley_record_first_month | 01_data_prep.py |
-| `ranwell_hindcast_nse_median_all_pairings_dp2` | 1 | 0.67 | `44_report_numbers.csv` | ranwell_hindcast_nse_median_all_pairings | 44_ranwell_hindcast.py |
+| `ranwell_hindcast_nse_median_all_pairings_dp2` | 3 | 0.67 | `44_report_numbers.csv` | ranwell_hindcast_nse_median_all_pairings | 44_ranwell_hindcast.py |
 | `ranwell_hindcast_nse_median_dp2` | 1 | 0.83 | `44_report_numbers.csv` | ranwell_hindcast_nse_median | 44_ranwell_hindcast.py |
 | `ranwell_hindcast_nse_median_mhw_dp2` | 2 | 0.58 | `44_report_numbers.csv` | ranwell_hindcast_nse_median_mhw | 44_ranwell_hindcast.py |
 | `ranwell_hindcast_nse_median_model_a_dp2` | 3 | 0.46 | `44_report_numbers.csv` | ranwell_hindcast_nse_median_model_a | 44_ranwell_hindcast.py |
 | `ranwell_nse_median_model_b_dp2` | 3 | 0.83 | `50b_report_numbers.csv` | ranwell_nse_median_model_b | 50b_datum_bases.py |
-| `ranwell_span_first_month_date_Y` | 11 | 1951 | `44_report_numbers.csv` | ranwell_span_first_month | 44_ranwell_hindcast.py |
+| `ranwell_span_first_month_date_Y` | 12 | 1951 | `44_report_numbers.csv` | ranwell_span_first_month | 44_ranwell_hindcast.py |
 | `ranwell_span_last_month_date_Y` | 1 | 1953 | `44_report_numbers.csv` | ranwell_span_last_month | 44_ranwell_hindcast.py |
-| `ranwell_span_last_month_date_yy` | 10 | 53 | `44_report_numbers.csv` | ranwell_span_last_month | 44_ranwell_hindcast.py |
+| `ranwell_span_last_month_date_yy` | 11 | 53 | `44_report_numbers.csv` | ranwell_span_last_month | 44_ranwell_hindcast.py |
 | `reclen_ccw_bias_m_B_median_L100_start_dp2` | 0 | 0.24 | `50a_report_numbers.csv` | reclen_ccw_bias_m_B_median_L100_start | 50a_record_length.py |
 | `reclen_ccw_bias_m_B_median_L36_start_dp2` | 0 | 0.26 | `50a_report_numbers.csv` | reclen_ccw_bias_m_B_median_L36_start | 50a_record_length.py |
 | `reclen_identified_share_B_median_L24_all_x100_dp0` | 1 | 50 | `50a_report_numbers.csv` | reclen_identified_share_B_median_L24_all | 50a_record_length.py |
@@ -503,7 +503,7 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `reclen_stable_length_months_M_median_all_dp0` | 1 | 36 | `50a_report_numbers.csv` | reclen_stable_length_months_M_median_all | 50a_record_length.py |
 | `reclen_stable_n_wells_reached_B_C4_dp0` | 1 | 7 | `50a_report_numbers.csv` | reclen_stable_n_wells_reached_B_C4 | 50a_record_length.py |
 | `reclen_stable_n_wells_reached_B_all_dp0` | 1 | 64 | `50a_report_numbers.csv` | reclen_stable_n_wells_reached_B_all | 50a_record_length.py |
-| `reference_n_wells_dp0` | 2 | 66 | `00_report_numbers.csv` | reference_n_wells | 00_climate_summary.py |
+| `reference_n_wells_dp0` | 4 | 66 | `00_report_numbers.csv` | reference_n_wells | 00_climate_summary.py |
 | `reference_record_months_max_dp0` | 0 | 252 | `00_report_numbers.csv` | reference_record_months_max | 00_climate_summary.py |
 | `reference_record_months_median_dp0` | 0 | 192 | `00_report_numbers.csv` | reference_record_months_median | 00_climate_summary.py |
 | `reference_record_months_min_dp0` | 0 | 140 | `00_report_numbers.csv` | reference_record_months_min | 00_climate_summary.py |
@@ -588,7 +588,7 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `free_run_resid_peak_a_year_date_Y` | 0 | 2012 | `47_report_numbers.csv` | free_run_resid_peak_a_year | 47b_hindcast_paper.py |
 | `free_run_resid_peak_b_year_date_Y` | 0 | 2019 | `47_report_numbers.csv` | free_run_resid_peak_b_year | 47b_hindcast_paper.py |
 | `free_run_resid_rho_wb12_dp2` | 0 | −0.27 | `47_report_numbers.csv` | free_run_resid_rho_wb12 | 47b_hindcast_paper.py |
-| `ccw_modern_window_months_dp0` | 2 | 84 | `39_report_numbers.csv` | ccw_modern_window_months | 39_ccw_hindcast.py |
+| `ccw_modern_window_months_dp0` | 3 | 84 | `39_report_numbers.csv` | ccw_modern_window_months | 39_ccw_hindcast.py |
 | `ccw_modern_window_oos_bias_min_m_abs_dp2` | 1 | 0.21 | `39_report_numbers.csv` | ccw_modern_window_oos_bias_min_m | 39_ccw_hindcast.py |
 | `ccw_modern_window_oos_bias_max_m_dp2` | 1 | 0.06 | `39_report_numbers.csv` | ccw_modern_window_oos_bias_max_m | 39_ccw_hindcast.py |
 | `ccw_modern_window_oos_wb_rel_abs_max_mm_dp0` | 1 | 46 | `39_report_numbers.csv` | ccw_modern_window_oos_wb_rel_abs_max_mm | 39_ccw_hindcast.py |
@@ -642,11 +642,11 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `pastas_beta3_min_implied_dp4` | 0 | 0.0030 | `48_report_numbers.csv` | pastas_beta3_min_implied | 48_pastas_crosscheck.py |
 | `RECORD_START_DISPLAY_date_B_Y` | 2 | April 2005 | `config.py` | RECORD_START_DISPLAY | src/utils/config.py |
 | `REFERENCE_CUTOFF_DATE_date_B_Y` | 2 | February 2026 | `config.py` | REFERENCE_CUTOFF_DATE | src/utils/config.py |
-| `floordepth_base_depth_B_m_median_cw_dp1` | 4 | 1.7 | `48_report_numbers.csv` | floordepth_base_depth_B_m_median_cw | 48_pastas_crosscheck.py |
+| `floordepth_base_depth_B_m_median_cw_dp1` | 5 | 1.7 | `48_report_numbers.csv` | floordepth_base_depth_B_m_median_cw | 48_pastas_crosscheck.py |
 | `floordepth_n_wells_cw_dp0` | 1 | 66 | `48_report_numbers.csv` | floordepth_n_wells_cw | 48_pastas_crosscheck.py |
 | `floordepth_nse_best_depth_m_cw_dp1` | 2 | 1.9 | `48_report_numbers.csv` | floordepth_nse_best_depth_m_cw | 48_pastas_crosscheck.py |
 | `floordepth_wt_bottom_m_max_cw_dp2` | 1 | 2.57 | `48_report_numbers.csv` | floordepth_wt_bottom_m_max_cw | 48_pastas_crosscheck.py |
-| `floordepth_wt_bottom_m_median_cw_dp2` | 1 | 1.29 | `48_report_numbers.csv` | floordepth_wt_bottom_m_median_cw | 48_pastas_crosscheck.py |
+| `floordepth_wt_bottom_m_median_cw_dp2` | 3 | 1.29 | `48_report_numbers.csv` | floordepth_wt_bottom_m_median_cw | 48_pastas_crosscheck.py |
 | `gapfill_example_early_dist_m_best_r_dp0` | 1 | 402 | `51_report_numbers.csv` | gapfill_example_early_dist_m_best_r | 51_cluster_gap_fill.py |
 | `gapfill_example_early_dist_m_nearest_dp0` | 1 | 314 | `51_report_numbers.csv` | gapfill_example_early_dist_m_nearest | 51_cluster_gap_fill.py |
 | `gapfill_example_early_msl_abs_err_best_r_dp3` | 1 | 0.116 | `51_report_numbers.csv` | gapfill_example_early_msl_abs_err_best_r | 51_cluster_gap_fill.py |
@@ -680,3 +680,18 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `beta3_bound_B_nse_second_reclen_fits_dp2` | 1 | −0.81 | `50a_report_numbers.csv` | beta3_bound_B_nse_second_reclen_fits | 50a_record_length.py |
 | `reclen_ccw_bias_m_B_median_L24_end_open_dp2` | 1 | 0.02 | `50a_report_numbers.csv` | reclen_ccw_bias_m_B_median_L24_end_open | 50a_record_length.py |
 | `transfer_ccw_B_median_bias_m_neighbour_open_dp2` | 1 | 0.04 | `50c_report_numbers.csv` | transfer_ccw_B_median_bias_m_neighbour_open | 50c_transfer.py |
+| `RANWELL_SURFACE_CENSOR_M_dp2` | 1 | 0.05 | `config.py` | RANWELL_SURFACE_CENSOR_M | src/utils/config.py |
+| `ccw_modern_window_first_year_dp0` | 1 | 2005 | `39_report_numbers.csv` | ccw_modern_window_first_year | 39_ccw_hindcast.py |
+| `ccw_modern_window_n_oos_dp0` | 1 | 6 | `39_report_numbers.csv` | ccw_modern_window_n_oos | 39_ccw_hindcast.py |
+| `ccw_modern_window_oos_last_start_year_dp0` | 1 | 2010 | `39_report_numbers.csv` | ccw_modern_window_oos_last_start_year | 39_ccw_hindcast.py |
+| `ccw_modern_window_oos_last_year_dp0` | 1 | 2017 | `39_report_numbers.csv` | ccw_modern_window_oos_last_year | 39_ccw_hindcast.py |
+| `datum_split_nse_fwd_median_at_D1_7_dp2` | 1 | 0.74 | `50b_report_numbers.csv` | datum_split_nse_fwd_median_at_D1.7 | 50b_datum_bases.py |
+| `datum_split_nse_rev_median_at_D1_7_dp2` | 1 | 0.78 | `50b_report_numbers.csv` | datum_split_nse_rev_median_at_D1.7 | 50b_datum_bases.py |
+| `gapfill_early_paired_all_best_r_msl_abs_err_median_dp3` | 1 | 0.078 | `51_report_numbers.csv` | gapfill_early_paired_all_best_r_msl_abs_err_median | 51_cluster_gap_fill.py |
+| `gapfill_early_paired_all_n_dp0` | 1 | 10 | `51_report_numbers.csv` | gapfill_early_paired_all_n | 51_cluster_gap_fill.py |
+| `gapfill_early_paired_all_nearest_msl_abs_err_median_dp3` | 1 | 0.083 | `51_report_numbers.csv` | gapfill_early_paired_all_nearest_msl_abs_err_median | 51_cluster_gap_fill.py |
+| `gapfill_early_paired_all_ssm_model_b_msl_abs_err_median_dp3` | 1 | 0.207 | `51_report_numbers.csv` | gapfill_early_paired_all_ssm_model_b_msl_abs_err_median | 51_cluster_gap_fill.py |
+| `gapfill_early_paired_donor_n_dp0` | 1 | 19 | `51_report_numbers.csv` | gapfill_early_paired_donor_n | 51_cluster_gap_fill.py |
+| `gapfill_early_paired_donor_nearest_msl_abs_err_median_dp3` | 1 | 0.075 | `51_report_numbers.csv` | gapfill_early_paired_donor_nearest_msl_abs_err_median | 51_cluster_gap_fill.py |
+| `pastas_vs_ssmB_beta_3_drainage_median_ratio_identified_full_dp2` | 1 | 0.84 | `48_report_numbers.csv` | pastas_vs_ssmB_beta_3_drainage_median_ratio_identified_full | 48_pastas_crosscheck.py |
+| `pastas_vs_ssmB_efold_months_median_ratio_identified_full_dp2` | 1 | 1.21 | `48_report_numbers.csv` | pastas_vs_ssmB_efold_months_median_ratio_identified_full | 48_pastas_crosscheck.py |

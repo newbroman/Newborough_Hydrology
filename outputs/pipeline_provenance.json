@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T10:57:47",
+ "generated": "2026-12-27T12:27:11",
  "orchestrator": "2.39.1",
  "steps": {
   "00_climate_summary.py": {
@@ -1416,8 +1416,8 @@
     "outputs/39_ccw_hindcast/39_08_fit_window_scorecard.csv": "ce64ae0c8bbe6824141a97a63d62a944c3659eebf89ba7e858c7f6ad6ad53fd0",
     "outputs/39_ccw_hindcast/39_09_fit_windows.png": "b20eb4b1111b00812aed2855ec57c3ba2c55a853af5be5b3ced8de0a1c55b3dc",
     "outputs/39_ccw_hindcast/39_10_three_forms_per_well.csv": "1cb40f6ee5c522d1741821b6c2f13a88505f87cca06c70d0119a0c9322279334",
-    "outputs/39_ccw_hindcast/39_report_numbers.csv": "b45cab1ed320e025f61b17bc7e583baeabc533aab360e4136dd9082351c8f806",
-    "outputs/39_ccw_hindcast/39_results.txt": "29c04769391471a408cf37f5e379f41cdc11fa1c604cd332f9155837934171cc"
+    "outputs/39_ccw_hindcast/39_report_numbers.csv": "2b3a1658860943f1980fd0f1149297d16cbe4a2e791b5579e5371b3fdf36ca6c",
+    "outputs/39_ccw_hindcast/39_results.txt": "098d87cfc7924f35b15f5b9ff2bf05181b7a358d5839fc907e4e3d02bf11b2dd"
    },
    "fallbacks": [],
    "inputs": {
@@ -1427,9 +1427,9 @@
     "outputs/03_master_data.csv": "c1d9e0ead22486c57612dc3435d1b914b17c8a77280ae42b924ef47ad3facc4b"
    },
    "inputs_unresolved": [],
-   "seconds": 27.9,
-   "started": "2026-12-26T16:55:42",
-   "version": "1.28.0"
+   "seconds": 29.5,
+   "started": "2026-12-27T12:09:05",
+   "version": "1.29.0"
   },
   "40_shoreline_retreat.py": {
    "emitted": {
@@ -1755,7 +1755,7 @@
   "48_pastas_crosscheck.py": {
    "emitted": {
     "outputs/48_pastas_crosscheck/48_01_pastas_per_well.csv": "88802a619170b3c24394ba4d41a81c0d00d3315dd7fba90dd0f37fa9eeb31997",
-    "outputs/48_pastas_crosscheck/48_01_pastas_vs_ssm.png": "d4345fe0fb18a0680a0b97914ebf706a49920cfb86d9fb57c9bf53795ac03ca8",
+    "outputs/48_pastas_crosscheck/48_01_pastas_vs_ssm.png": "acc81f4a7ec3dedfe8f6355bed05e5d9f727a1b23e8eee747cb59cea8fbf54c8",
     "outputs/48_pastas_crosscheck/48_02_pastas_agreement.csv": "6ff2935fa352506e7a59d93040189db6a12e982d6a0c788efb08bc8bf536eeee",
     "outputs/48_pastas_crosscheck/48_03_synthetic_recovery.csv": "fa45c0dcb358bd2809b0df6a5a9dc71e3d525856d5afef893d2b465b44c51c35",
     "outputs/48_pastas_crosscheck/48_04_model_a_b_diagnostics.csv": "bee36c58e44bf0cf5972bfedcf6af82e151e1fee1121c5a7cd210e4a1501ef86",
@@ -1775,8 +1775,8 @@
     "outputs/48_pastas_crosscheck/48_13_open_dune_mean_1930.png": "556650f4a7e4b286b0acb131caa3652b06ab5c2268fee599403c4fec6a26f872",
     "outputs/48_pastas_crosscheck/48_14_floor_depth.csv": "e42a45eb865bb6b07c8e1b3ae8d27a80c4ac07abbc734b4cc91d5bc566468d3c",
     "outputs/48_pastas_crosscheck/48_14_floor_depth.png": "7055ed3e27f808db19eed36f3341199ae09452751349216c4fbce967ad85c106",
-    "outputs/48_pastas_crosscheck/48_14_floor_depth_wells.csv": "153ca67961e07151fa24c99bf198c145b7f0a45cc272e4d5bbaa00c1fa1bbc10",
-    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "37c283c73fae88be649cd2f1bb5214a3d9d458ee2e2bd31b0089321addfa5222",
+    "outputs/48_pastas_crosscheck/48_14_floor_depth_wells.csv": "9cb341689bd847b22e6133f13087427ef0ae67243d8f1f40befdda43a39d6757",
+    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "e1fe47e9067f30b3fcf2e472ee8a30bf1decf9d2572d9b886d3b90208d88e598",
     "outputs/48_pastas_crosscheck/50_63b_graphical_abstract_fig4.png": "9bf775f2c4034919f1ee12e81ee785953db932a6a013de6a263146ce5bb11c64"
    },
    "fallbacks": [],
@@ -1859,9 +1859,9 @@
     "outputs/08_model_benchmarking/08_perwell_nse.csv": "3ef6b42cf4709298987cac6c34f69f32ffba9ed4d6b8e3078e1e84422d06b852"
    },
    "inputs_unresolved": [],
-   "seconds": 149.8,
-   "started": "2026-12-27T08:13:19",
-   "version": "1.43.0"
+   "seconds": 175.7,
+   "started": "2026-12-27T12:09:39",
+   "version": "1.44.0"
   },
   "50a_record_length.py": {
    "emitted": {
@@ -1922,7 +1922,7 @@
     "outputs/50b_datum_bases/50_57_split_every_well_pine_forest_other.png": "ed75a8ead4eb36afa22c8bdbb295aadeea23deffe7cf4e9d2e6c8213ede4a667",
     "outputs/50b_datum_bases/50_60_projection_by_pet_method.csv": "1cb02da1f941bfa2d41e9f910b430e1ad58f64f3f894a8623a79ef5f3125eaf5",
     "outputs/50b_datum_bases/50_61_projection_by_pet_method.png": "18d12477e0beaddbc18a6ca3c9eba598646282592ec9e25e769a8b6062502d49",
-    "outputs/50b_datum_bases/50b_report_numbers.csv": "7f7df57ea6b3d1945c9720f5f03d02d1c421d4b4ef2ac95dac0189931b332347"
+    "outputs/50b_datum_bases/50b_report_numbers.csv": "7fa13c01bf54e1f0b2ab59fba803031e8de1ddc480b26fb90b813dd15c91ab8e"
    },
    "fallbacks": [],
    "inputs": {
@@ -1946,12 +1946,12 @@
     "outputs/39_ccw_hindcast/39_01_hindcast_per_well.csv": "f65d82a36870a1161c3ef4c607554010f8bcb494ec6829fa7220937a3d8f7820",
     "outputs/44_ranwell_hindcast/44_04_hindcast_metrics.csv": "76d49c8ca9e9ab5c71abde31afd5c3d8c5eeee74a129a69ccbc0ad9c79d110f3",
     "outputs/48_pastas_crosscheck/48_04_model_a_b_diagnostics.csv": "bee36c58e44bf0cf5972bfedcf6af82e151e1fee1121c5a7cd210e4a1501ef86",
-    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "37c283c73fae88be649cd2f1bb5214a3d9d458ee2e2bd31b0089321addfa5222"
+    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "e1fe47e9067f30b3fcf2e472ee8a30bf1decf9d2572d9b886d3b90208d88e598"
    },
    "inputs_unresolved": [],
-   "seconds": 999.4,
-   "started": "2026-12-26T19:58:20",
-   "version": "1.11.0"
+   "seconds": 840.0,
+   "started": "2026-12-27T12:12:38",
+   "version": "1.12.0"
   },
   "50c_transfer.py": {
    "emitted": {
@@ -1979,13 +1979,13 @@
     "outputs/03_regional_averages.csv": "73b7b41dca6936e194dc898df3ee66b6a08b13d7117626bd987a08f3e7175698",
     "outputs/44_ranwell_hindcast/44_04_hindcast_metrics.csv": "76d49c8ca9e9ab5c71abde31afd5c3d8c5eeee74a129a69ccbc0ad9c79d110f3",
     "outputs/48_pastas_crosscheck/48_04_model_a_b_diagnostics.csv": "bee36c58e44bf0cf5972bfedcf6af82e151e1fee1121c5a7cd210e4a1501ef86",
-    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "37c283c73fae88be649cd2f1bb5214a3d9d458ee2e2bd31b0089321addfa5222",
+    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "e1fe47e9067f30b3fcf2e472ee8a30bf1decf9d2572d9b886d3b90208d88e598",
     "outputs/50a_record_length/50a_report_numbers.csv": "53f4aae2614c317cb379a3a725b9f3a8f8b17e446751cfd6cfec5ef246cbb8e1",
-    "outputs/50b_datum_bases/50b_report_numbers.csv": "7f7df57ea6b3d1945c9720f5f03d02d1c421d4b4ef2ac95dac0189931b332347"
+    "outputs/50b_datum_bases/50b_report_numbers.csv": "7fa13c01bf54e1f0b2ab59fba803031e8de1ddc480b26fb90b813dd15c91ab8e"
    },
    "inputs_unresolved": [],
-   "seconds": 23.3,
-   "started": "2026-12-27T09:34:09",
+   "seconds": 28.3,
+   "started": "2026-12-27T12:26:43",
    "version": "1.17.0"
   },
   "50d_two_stores.py": {

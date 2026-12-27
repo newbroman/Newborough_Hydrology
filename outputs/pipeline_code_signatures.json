@@ -886,8 +886,8 @@
    }
   },
   "39_ccw_hindcast.py": {
-   "recorded": "2026-12-26T16:56:10Z",
-   "sig": "5665282745d1a8d2",
+   "recorded": "2026-12-27T12:09:34Z",
+   "sig": "ae6ab31f4560f0ee",
    "utils": {
     "utils/config.py": "bb0d1eb11ded51e6",
     "utils/console_utils.py": "d72037dc511ba6fa",
@@ -997,8 +997,8 @@
    }
   },
   "48_pastas_crosscheck.py": {
-   "recorded": "2026-12-27T08:15:49Z",
-   "sig": "454e0c2f1fc6058e",
+   "recorded": "2026-12-27T12:12:34Z",
+   "sig": "676deba992e8f6cf",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "8cbd57446b00d5e9",
@@ -1056,8 +1056,8 @@
    }
   },
   "50b_datum_bases.py": {
-   "recorded": "2026-12-26T20:14:59Z",
-   "sig": "51b94ee1e60cdc4d",
+   "recorded": "2026-12-27T12:26:38Z",
+   "sig": "8de4650f8987ce4f",
    "utils": {
     "utils/clearfell_common.py": "34a57794e4373b82",
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -1077,7 +1077,7 @@
    }
   },
   "50c_transfer.py": {
-   "recorded": "2026-12-27T09:34:32Z",
+   "recorded": "2026-12-27T12:27:11Z",
    "sig": "a193d07163f30506",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",

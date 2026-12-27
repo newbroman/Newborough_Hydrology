@@ -107,7 +107,14 @@ the pass deletes nothing there.
 - an edit or commit under a claim another chat held, or any forced take or release
   (`working/claim_overrides.csv` is append-only and is the evidence);
 - a commit from a chat that is not in `working/chat_register.csv`;
-- `check_all` FAIL or FAULT on `main`, or any section newly red since the previous run;
+- `check_all` FAIL or FAULT on `main`, or any section newly red since the previous run — **but first read
+  `meta/snapshot.driveAheadOfGitHub`** (payload `drive_sync`, hq_snapshot 1.6.0). When it is true, the ODTs
+  this session took from Drive are newer than GitHub's Drive manifest: another machine archived before it
+  pushed, and red sections that read the documents (versions, mirrors, table cells, number fields) are
+  expected from that alone. Report it as **"Drive ahead of GitHub: N documents (names); gate not judged —
+  re-run after the push"**, list any red section that does NOT read the documents as a real finding, and do
+  not call the rest faults. (2026-12-26: 4 red from exactly this. `nrg_git.sh` 1.47.0 now refuses to
+  archive while either repository is ahead of origin, so it should not recur.)
 - a task gone BROKEN, or one that was DONE and has reopened;
 - a claim past the abandoned age (72 h with no activity) — **flag it, never release it**;
 - a ship request waiting more than a day, or a repository behind origin.

@@ -50,7 +50,14 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.5.0"  # Hollingham (2026) — 2026-12-03 (J-45, Martin in the coordinator chat: "the coordinator
+__version__ = "1.6.0"  # Hollingham (2026) — 2026-12-27 (Martin, coordinator chat: "go ahead and make those
+#   changes"). drive_sync(): the ODTs on this disk against the COMMITTED working/DRIVE_MANIFEST.json. A cloud session
+#   takes its tree from GitHub and its ODTs from Drive; when another machine archived to Drive before pushing, the
+#   ODTs are newer than the mirrors, number fields and manifest describe, and check_all goes red with nothing wrong
+#   (12-26: 4 red; Drive archived 01:04, the commits pushed 16:17). payload["drive_sync"] says so, meta/snapshot
+#   carries driveAheadOfGitHub, and HQ_DAILY_PASS.md reports "Drive ahead of GitHub" instead of the red list.
+#   nrg_git.sh 1.47.0 now refuses to archive while either repository is ahead of origin, so this should stay empty.
+# 1.5.0 — 2026-12-03 (J-45, Martin in the coordinator chat: "the coordinator
 #   also need the NRG Hq incorporating"; of jobs waiting on a push: "so really these should be on the needs you list").
 #   ONE PAGE, ONE DB. The batch now addresses the COORDINATOR page's store by default (--target coordinator; the
 #   URL is `coordinator_url` in working/.hq_artifact.json), and HQ's own page becomes a pointer to it (hq_page
@@ -238,6 +245,42 @@ def gate() -> dict:
     d["present"] = True
     d["advisory"] = advisory_lines()
     return d
+
+
+DRIVE_MANIFEST = REPO / "working/DRIVE_MANIFEST.json"
+
+
+def drive_sync() -> dict:
+    """1.6.0: are the documents on this disk the ones GitHub's Drive manifest describes? Every ODT/ODM the
+    manifest lists and this disk holds is hashed (md5, as rclone and the manifest use); a document that
+    differs, or one on disk the manifest does not list, means the documents ran ahead of the commits that
+    describe them (or, on a working machine, unarchived local edits). Absent files are not counted: a cloud
+    session fetches only what it needs."""
+    import hashlib
+    if not DRIVE_MANIFEST.exists():
+        return {"present": False, "why": f"no {DRIVE_MANIFEST.name}"}
+    try:
+        files = json.loads(DRIVE_MANIFEST.read_text(encoding="utf-8")).get("files") or {}
+    except (OSError, ValueError) as e:
+        return {"present": False, "why": f"{DRIVE_MANIFEST.name} is not readable: {e}"}
+    differs, unlisted, checked = [], [], 0
+    for rel, want in sorted(files.items()):
+        f = REPO / rel
+        if not f.is_file():
+            continue
+        h = hashlib.md5()
+        with f.open("rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk)
+        checked += 1
+        if h.hexdigest() != want:
+            differs.append(rel)
+    for f in sorted(list((REPO / "docs").rglob("*.odt")) + list((REPO / "docs").rglob("*.odm"))):
+        rel = f.relative_to(REPO).as_posix()
+        if rel not in files:
+            unlisted.append(rel)
+    return {"present": True, "checked": checked, "differs": differs, "unlisted": unlisted,
+            "ahead": bool(differs or unlisted)}
 
 
 def advisory_lines() -> list[dict]:
@@ -523,6 +566,7 @@ def collect(do_tasks: bool = True, do_probe: bool = False, do_proof: bool = True
         "chats": chats,
         "gate": g,
         "gate_newly_red": newly_red(secs, runs) if secs else [],
+        "drive_sync": drive_sync(),
         "tasks": tasks,
         "proof": proof,
         "owed": owed(),
@@ -639,6 +683,10 @@ def db_ops(payload: dict, target: str = "coordinator", prev_cards: list[str] | N
         "digest": payload["digest"], "mode": payload.get("mode", ""),
         "host": payload.get("host", ""), "historyRuns": payload.get("history_runs", 0),
         "gateNewlyRed": payload.get("gate_newly_red") or [],
+        # 1.6.0: documents newer than GitHub's Drive manifest; when true, read a red gate as timing first.
+        "driveAheadOfGitHub": bool((payload.get("drive_sync") or {}).get("ahead")),
+        "driveAheadFiles": ((payload.get("drive_sync") or {}).get("differs") or [])
+                           + ((payload.get("drive_sync") or {}).get("unlisted") or []),
         "warnings": (payload.get("board") or {}).get("warnings") or [],
         # 1.4.0 (J-28): one chats document per register row, so the store's chats collection should
         # hold exactly this many documents once the batch is written. A session compares the two.
@@ -861,6 +909,8 @@ def _selftest() -> int:
         check_("2c and can_report is true", pay["can_report"] is True, str(pay)[:200])
         check_("2d the first run has no newly-red (nothing to compare)", pay["gate_newly_red"] == [],
                str(pay["gate_newly_red"]))
+        check_("2d1 no Drive manifest: drive_sync says so, not ahead",
+               pay["drive_sync"].get("present") is False, str(pay["drive_sync"]))
         h1 = json.loads((t2 / "working/hq_history.json").read_text())["runs"]
         check_("2e history has one run", len(h1) == 1, str(h1)[:200])
 
@@ -999,6 +1049,30 @@ def _selftest() -> int:
         check_("8g --target hq keeps the old shape: jobs set, no cards",
                any(o["collection"] == "jobs" and o["op"] == "set" for o in ops8h)
                and not any(o["collection"] == "items" for o in ops8h), str(ops8h)[:300])
+
+        # 9. 1.6.0 drive_sync: documents against the committed Drive manifest.
+        import hashlib
+        t9 = T / "drive9"
+        (t9 / "working").mkdir(parents=True)
+        (t9 / "docs/papers").mkdir(parents=True)
+        (t9 / "docs/papers/A_v1_1.odt").write_bytes(b"one")
+        (t9 / "docs/papers/B_v1_1.odt").write_bytes(b"two-newer")
+        (t9 / "docs/papers/C_v1_1.odt").write_bytes(b"three")
+        (t9 / "working/DRIVE_MANIFEST.json").write_text(json.dumps({"files": {
+            "docs/papers/A_v1_1.odt": hashlib.md5(b"one").hexdigest(),
+            "docs/papers/B_v1_1.odt": hashlib.md5(b"two").hexdigest(),
+            "docs/papers/D_v1_1.odt": "0" * 32}}), encoding="utf-8")
+        real_repo, real_man = REPO, DRIVE_MANIFEST
+        globals()["REPO"], globals()["DRIVE_MANIFEST"] = t9, t9 / "working/DRIVE_MANIFEST.json"
+        try:
+            d9 = drive_sync()
+        finally:
+            globals()["REPO"], globals()["DRIVE_MANIFEST"] = real_repo, real_man
+        check_("9a a changed document is reported", d9.get("differs") == ["docs/papers/B_v1_1.odt"], str(d9))
+        check_("9b a document the manifest lacks is reported", d9.get("unlisted") == ["docs/papers/C_v1_1.odt"],
+               str(d9))
+        check_("9c an absent document is not counted", d9.get("checked") == 2, str(d9))
+        check_("9d so the documents are ahead of GitHub", d9.get("ahead") is True, str(d9))
 
     print("hq_snapshot selftest: " + ("OK" if ok else "FAIL"))
     return 0 if ok else 1

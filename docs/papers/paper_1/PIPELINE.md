@@ -2,7 +2,7 @@
 
 # Paper 1 — the pipeline behind the paper
 
-Paper 1 has no pipeline of its own (D-383, extended to every paper of the series by D-384). Every number in it is an ODF field set from a committed CSV that a registered step of the one pipeline writes, and every figure is an output of such a step. This page is generated from the paper, the field register (`tools/number_fields.csv`), the table definitions (`tools/table_configs.py`) and the provenance each step records when it runs (`outputs/pipeline_provenance.json`); nothing on it is listed by hand. The SI (`PAPER1_SI_methods_v1_62.odt`) is submitted with the paper and is traced with it; its figures and tables carry its label.
+Paper 1 has no pipeline of its own (D-383, extended to every paper of the series by D-384). Every number in it is an ODF field set from a committed CSV that a registered step of the one pipeline writes, and every figure is an output of such a step. This page is generated from the paper, the field register (`tools/number_fields.csv`), the table definitions (`tools/table_configs.py`) and the provenance each step records when it runs (`outputs/pipeline_provenance.json`); nothing on it is listed by hand. The SI (`PAPER1_SI_methods_v1_63.odt`) is submitted with the paper and is traced with it; its figures and tables carry its label.
 
 **To reproduce the paper's numbers:**
 

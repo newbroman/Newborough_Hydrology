@@ -136,9 +136,16 @@ df["net_R_forest_corr"] = df["P_m"] * (1 - FOREST_INTERCEPTION) - df["PET"]
 
 No β is involved, so nothing here knows about the canopy and the correction must
 be explicit. Uncorrected, the method attributes intercepted rainfall to recharge
-and inflates apparent Sy — the observed artefact exactly: raw forest medians
-(C4 0.318, C3f 0.364) sit at or above the open-dune range and fall inside it once
-corrected (C4 0.260, C3f 0.326).
+and inflates apparent Sy: raw forest medians (C4 0.318, C3f 0.364) sit in the
+upper part of the open-dune range (C1 0.207 to C3o 0.369; C3f at its top), and
+correction lowers them to C4 0.260 and C3f 0.326, beside C2 (0.251) and below
+C3o (0.369).
+
+> **Amended 2026-12-27** (changelog 2026-12-27o; Martin's card "Apply A–D as drafted",
+> after the D-387 full run). Until this date the paragraph above said the raw forest
+> medians "sit at or above the open-dune range and fall inside it once corrected". At
+> the D-387 run neither raw median is above the range (open dune 0.207–0.369, from
+> `17_wtf_01_sy_estimates.csv`), so the claim was restated; the values are unchanged.
 
 **PET stays gross.** §S.12 gives the reason: Thornthwaite PET is an energy-based
 atmospheric demand computed from temperature and daylength, independent of land

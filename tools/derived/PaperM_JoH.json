@@ -116,10 +116,10 @@
    "items": [
     "a network of {wells_classified_n_dp0} dipwells read by hand each month, {reference_n_wells_dp0} of which form a reference network read from {refnet_record_first_month_date_B_Y} to {comparison_window_end_date_B_Y};",
     "a single climate station whose temperature record begins in {raf_valley_record_first_month_date_Y};",
-    "two independent historical epochs: monthly readings from {ccw_record_first_month_date_Y} to {ccw_record_last_month_date_y} at {n_wells_admitted_dp0} wells the network still reads, in a decade {ccw_epoch_annual_wb_shift_mm_yr_abs_dp0} mm a year drier in rainfall less PET than the modern record, and Ranwell’s seasons of {ranwell_span_first_month_date_Y}–{ranwell_span_last_month_date_yy};",
+    "two independent historical epochs: monthly readings from {ccw_record_first_month_date_Y} to {ccw_record_last_month_date_y} at {n_wells_admitted_dp0} wells the network still reads, in a period {ccw_epoch_annual_wb_shift_mm_yr_abs_dp0} mm a year drier in rainfall less PET than the modern record, and Ranwell’s seasons of {ranwell_span_first_month_date_Y}–{ranwell_span_last_month_date_yy};",
     "a block of forest clear-felled in {clearfell_month_date_B_Y}, a month before the split of the modern record, which lets a change in the land be told apart from an error in the model."
    ],
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T1 1.p5, the four assets (bulleted, as drafted)"
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T1 1.p5, the four assets (bulleted, as drafted); re-approved (text) Martin 2026-12-27 (chat): \"fix the two leftovers\" (changelog 2026-12-27j)"
   },
   {
    "id": "intro-p5-close",

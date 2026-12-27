@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_147.odt — do not edit. source-sha256=82bbf062b7ba356a pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_148.odt — do not edit. source-sha256=78a8252b9da52963 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -294,7 +294,7 @@ The split test's largest disagreement is in the main forest. Run back over 2010-
 
 Under the scenario of Section 3.7, in the 2050s the median sustained fall of the summer level is 0.18 m (0.03 to 0.34 m from the 10th to the 90th percentile). The 2050s scenario lowers the annual water balance (rainfall less PET) by 117 mm a year. That is about as much as the drier period of 1989--96 fell below the modern record (110 mm a year), so this projection sits inside the range the hindcast has tested, and carries its error. In the 2080s the median fall is 0.37 m (0.13 to 0.60 m), under a scenario that lowers the annual water balance by 238 mm a year, beyond anything in the record.
 
-The record cannot say whether these falls are too small: the one drier period puts the model too high, but by no more than its ordinary error (Section 4.7). The fixed-floor model, the other candidate, puts them at 0.23 and 0.47 m, and at mean high water at 0.28 and 0.58 m. Its smaller β₃ makes a lasting change in rain or evaporation move its settled level further, and its slower return carries a summer deficit forward. It is quoted beside every projection as the other candidate's answer; it is not the forecast this paper recommends. The main forest is not projected.
+The record cannot say whether these falls are too small: the one drier period puts the model too high: within its ordinary error in size, but higher than over any modern span (Section 4.7). The fixed-floor model, the other candidate, puts them at 0.23 and 0.47 m, and at mean high water at 0.28 and 0.58 m. Its smaller β₃ makes a lasting change in rain or evaporation move its settled level further, and its slower return carries a summer deficit forward. It is quoted beside every projection as the other candidate's answer; it is not the forecast this paper recommends. The main forest is not projected.
 
 The PET method moves the projection as much as the choice of model does (Figure 14). Penman--Monteith, which also follows humidity and sunshine, gives falls of 0.17 m in the 2050s and 0.37 m in the 2080s: about the same as Thornthwaite with its heat index kept as recorded. The two temperature formulas left to follow the warming give about half: Oudin, 0.12 and 0.24 m; Thornthwaite with its heat index recomputed, 0.10 and 0.22 m.
 

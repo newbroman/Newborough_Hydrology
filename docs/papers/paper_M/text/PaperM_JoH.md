@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_JoH_v1_8.odt — do not edit. source-sha256=b12ed527f71675ab pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_JoH_v1_9.odt — do not edit. source-sha256=58b2bae325ed845d pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Choosing a head-only groundwater model by its forecast, not its fit: split-sample and historical tests of the drainage floor
@@ -35,7 +35,7 @@ This paper applies both tests to four head-only models that differ in one thing 
 
 -   a network of 88 dipwells read by hand each month, 66 of which form a reference network read from January 2010 to February 2026;
 -   a single climate station whose temperature record begins in 1930;
--   two independent historical epochs: monthly readings from 1989 to 96 at 9 wells the network still reads, in a decade 110 mm a year drier in rainfall less PET than the modern record, and Ranwell's seasons of 1951--53;
+-   two independent historical epochs: monthly readings from 1989 to 96 at 9 wells the network still reads, in a period 110 mm a year drier in rainfall less PET than the modern record, and Ranwell's seasons of 1951--53;
 -   a block of forest clear-felled in December 2017, a month before the split of the modern record, which lets a change in the land be told apart from an error in the model.
 
 The data are those a site manager can readily obtain, so the tests can be repeated wherever such a record exists.
@@ -303,7 +303,7 @@ The split test's largest disagreement is in the main forest. Run back over 2010-
 
 Under the scenario of Section 3.7, in the 2050s the median sustained fall of the summer level is 0.18 m (0.03 to 0.34 m from the 10th to the 90th percentile). The 2050s scenario lowers the annual water balance (rainfall less PET) by 117 mm a year. That is about as much as the drier period of 1989--96 fell below the modern record (110 mm a year), so this projection sits inside the range the hindcast has tested, and carries its error. In the 2080s the median fall is 0.37 m (0.13 to 0.60 m), under a scenario that lowers the annual water balance by 238 mm a year, beyond anything in the record.
 
-The record cannot say whether these falls are too small: the one drier period puts the model too high, but by no more than its ordinary error (Section 4.7). The fixed-floor model, the other candidate, puts them at 0.23 and 0.47 m, and at mean high water at 0.28 and 0.58 m. Its smaller β₃ makes a lasting change in rain or evaporation move its settled level further, and its slower return carries a summer deficit forward. It is quoted beside every projection as the other candidate's answer; it is not the forecast this paper recommends. The main forest is not projected.
+The record cannot say whether these falls are too small: the one drier period puts the model too high: within its ordinary error in size, but higher than over any modern span (Section 4.7). The fixed-floor model, the other candidate, puts them at 0.23 and 0.47 m, and at mean high water at 0.28 and 0.58 m. Its smaller β₃ makes a lasting change in rain or evaporation move its settled level further, and its slower return carries a summer deficit forward. It is quoted beside every projection as the other candidate's answer; it is not the forecast this paper recommends. The main forest is not projected.
 
 The PET method moves the projection as much as the choice of model does (Figure 14). Penman--Monteith, which also follows humidity and sunshine, gives falls of 0.17 m in the 2050s and 0.37 m in the 2080s: about the same as Thornthwaite with its heat index kept as recorded. The two temperature formulas left to follow the warming give about half: Oudin, 0.12 and 0.24 m; Thornthwaite with its heat index recomputed, 0.10 and 0.22 m.
 

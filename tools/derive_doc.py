@@ -48,10 +48,14 @@ THE RECIPE  tools/derived/<family>.json
               and its first item's paragraph style are kept; insert
               with "items" makes a new list (list_style; style is
               the items' paragraph style)
-    picture   a figure's image swapped for another file (1.2.0):    anchor, sha (the CAPTION), member,
-              the frame must sit in the block straight before the   member_sha, image
-              caption and show `member`, whose bytes must still
-              hash to member_sha; the image becomes a new member,
+    picture   a figure's image swapped for another file (1.2.0;     anchor, sha (the CAPTION), image,
+              1.3.0): the source picture is the one image of the    source_output, member_sha
+              frame in the block straight before the caption,       (member: information only)
+              found by STRUCTURE, never by member name; its bytes
+              must equal the pipeline output Paper M's figure is
+              drawn from (source_output, read now) or the pinned
+              state (member_sha); the image is read fresh from
+              its output at build time and becomes a new member,
               the frame's height follows its aspect
     renumber  typed "Figure N" / "Table N" (singular and plural      kind, map {"13": "C1", "14": "13"}
               lists), applied once, simultaneously, after the
@@ -76,8 +80,9 @@ WHAT --check DOES  (a check_all section, "derived documents")
   3. the derived ODT on disk carries the stamp, and its masked content.xml equals the stamp       FAILS (a hand edit:
                                                                                                   put it in the recipe)
   4. staleness: base older than the current source, or the recipe changed since the build        NOTE; FAILS with
-                                                                                                  --strict (the
-                                                                                                  submission step)
+     (1.3.0) or a picture op's image redrawn since the build, or the source's figure on its         --strict (the
+     pinned state while its source_output has been redrawn (re-embed it in the source)              submission step)
+  5. (1.2.0) a picture in the derived ODT that is not the one built                               FAILS (a hand edit)
   A checkout with neither the source nor the derived ODT (the public clone) SKIPs.
 
   Not here, on purpose: the trim's word count. The Journal of Hydrology sets no length for a research article
@@ -99,7 +104,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.2.0"  # 2026-12-27 (changelog 2026-12-27c; Martin 2026-12-27: Figure 15 site-free in the JoH version): op "picture" - a figure's image swapped for another pipeline output. Pinned three ways, so a change in the source underneath refuses as the text ops do: the caption block by anchor and sha, the frame in the block straight before it, and the source picture's own bytes (member_sha, SHA-1 over the member). The derived ODT gets the image as a NEW member (Pictures/<family>_<id><ext>), the frame's href pointed at it and its height set to the image's aspect at the frame's width; the stamp records each picture's SHA-1, --check fails when the derived member no longer matches it and notes staleness when the image on disk has been redrawn since the build. Self-test cases added. Was "1.1.0"  # 2026-12-26 (changelog 2026-12-26j): lists - replace a bulleted list item by item, insert a new one
+__version__ = "1.3.0"  # 2026-12-27 (changelog 2026-12-27f; Martin 2026-12-27: "build the tool so that the JoH figure is updated with changes in paper M"): the picture op no longer pins the source picture's member NAME or, alone, its bytes. WHY: the member name changes with every Paper M version (NRG_v1_144_... -> NRG_v1_145_...) and the bytes with every legitimate redraw, so each re-embed in Paper M needed a hand edit of the recipe and a --pin (2026-12-27e did both). Now (1) the source picture is found by STRUCTURE, the one image of the frame in the block straight before the anchored, sha-pinned caption; `member` is information only and never compared. (2) The op names `source_output`, the pipeline file Paper M's figure is drawn from: the op ACCEPTS when Paper M's embedded picture is byte-identical to that file as it is now (Paper M is current with the pipeline, and the replacement drawn by the same run is used), or to the pinned state (member_sha; --check notes that Paper M is behind its output, failing with --strict); it REFUSES, saying so, when it matches neither - a hand-swapped or stale picture in Paper M. The caption anchor/sha check is unchanged, and the replacement image is read fresh from its output path at build time. (3) --check: the derived ODT's picture not the one built FAILS (a hand edit, as 1.2.0); the replacement redrawn since the build is stale (a note, FAIL with --strict), as a text op's moved source is. --pin re-pins member_sha from the picture found by structure. Self-test cases added: a pipeline redraw with a Paper M re-embed passes with no re-pin, a hand-swapped Paper M picture is refused, the pinned state is accepted and noted, a hand-swapped derived picture fails, a redrawn replacement is stale. Was "1.2.0"  # 2026-12-27 (changelog 2026-12-27c; Martin 2026-12-27: Figure 15 site-free in the JoH version): op "picture" - a figure's image swapped for another pipeline output. Pinned three ways, so a change in the source underneath refuses as the text ops do: the caption block by anchor and sha, the frame in the block straight before it, and the source picture's own bytes (member_sha, SHA-1 over the member). The derived ODT gets the image as a NEW member (Pictures/<family>_<id><ext>), the frame's href pointed at it and its height set to the image's aspect at the frame's width; the stamp records each picture's SHA-1, --check fails when the derived member no longer matches it and notes staleness when the image on disk has been redrawn since the build. Self-test cases added. Was "1.1.0"  # 2026-12-26 (changelog 2026-12-26j): lists - replace a bulleted list item by item, insert a new one
 #   ("items"); the Highlights of PaperM_JoH are a list. **bold** markup (styles.bold), for a run-in label such as Keywords:.
 # 1.0.0  # Hollingham (2026) — 2026-12-26 (D-386; changelog 2026-12-26i; Martin: "Build the tool now").
 #   First issue: recipe ops replace / front / drop / move / insert / renumber, content-anchored and sha-pinned;
@@ -227,34 +232,55 @@ def _png_jpeg_size(blob: bytes):
     return None
 
 
-def picture_check(blocks: list[str], i: int, op: dict, pictures: dict, where: str) -> None:
-    """The frame straight before caption block i shows op['member'], whose source bytes still hash to member_sha,
-    and op['image'] is a readable PNG or JPEG. Raises Refusal otherwise."""
-    for k in ("member", "member_sha", "image"):
-        if not op.get(k):
-            raise Refusal(f"{where}: a picture op needs {k}")
+def source_member(blocks: list[str], i: int, where: str) -> str:
+    """1.3.0: the source picture found by STRUCTURE - the one image of the frame in the block straight before caption
+    block i. Its member name (it changes with every source version) is never pinned."""
     if i == 0:
         raise Refusal(f"{where}: no block before the caption to hold the frame")
-    hits = FRAME_IMG.findall(blocks[i - 1])
-    if [h for _f, h in hits] != [op["member"]]:
-        raise Refusal(f"{where}: the block before the caption shows {[h for _f, h in hits] or 'no picture'}, not "
-                      f"{op['member']} - the source figure has moved or been replaced; re-approve the card")
-    blob = pictures.get(op["member"])
+    hits = [h for _f, h in FRAME_IMG.findall(blocks[i - 1])]
+    if len(hits) != 1:
+        raise Refusal(f"{where}: the block before the caption shows {hits or 'no picture'}, not one picture - the "
+                      f"source figure has moved; re-approve the card")
+    return hits[0]
+
+
+def picture_check(blocks: list[str], i: int, op: dict, pictures: dict, where: str) -> str:
+    """The source picture (found by structure, source_member) must be byte-identical to the op's source_output as it
+    is NOW - the source is current with the pipeline - or to the pinned state, member_sha. Returns "current" or
+    "pinned"; raises Refusal otherwise (a hand-swapped or stale picture in the source), and when op['image'] is not a
+    readable PNG or JPEG. 1.3.0; 1.2.0 pinned the member's name and its sha alone."""
+    for k in ("image", "source_output"):
+        if not op.get(k):
+            raise Refusal(f"{where}: a picture op needs {k}")
+    member = source_member(blocks, i, where)
+    blob = pictures.get(member)
     if blob is None:
-        raise Refusal(f"{where}: {op['member']} is not in the source archive")
-    if sha12_bytes(blob) != op["member_sha"]:
-        raise Refusal(f"{where}: the source picture {op['member']} changed since the card was approved (sha "
-                      f"{op['member_sha']}, now {sha12_bytes(blob)}); re-approve the card, then `derive_doc.py --pin`")
+        raise Refusal(f"{where}: {member} is not in the source archive")
+    have = sha12_bytes(blob)
+    out = REPO / op["source_output"]
+    cur = sha12_bytes(out.read_bytes()) if out.exists() else None
+    if have == cur:
+        state = "current"
+    elif have == op.get("member_sha"):
+        state = "pinned"
+    else:
+        raise Refusal(f"{where}: the source's picture {member} (sha {have}) is neither the current "
+                      f"{op['source_output']} ({cur or 'missing'}) nor the pinned state ({op.get('member_sha') or 'none'})"
+                      f" - a hand-swapped or stale picture in the source; re-embed {op['source_output']} there, or "
+                      f"re-approve the card and `derive_doc.py --pin`")
     img = REPO / op["image"]
     if not img.exists():
         raise Refusal(f"{where}: no image {op['image']}")
     if _png_jpeg_size(img.read_bytes()) is None:
         raise Refusal(f"{where}: {op['image']} is not a PNG or JPEG whose size can be read")
+    return state
 
 
-def reframe(block: str, member: str, new_member: str, size: tuple[int, int], where: str) -> str:
-    """The frame's href pointed at new_member, its height set to the image's aspect at the frame's own width."""
+def reframe(block: str, new_member: str, size: tuple[int, int], where: str) -> str:
+    """The frame's href pointed at new_member, its height set to the image's aspect at the frame's own width.
+    1.3.0: the member replaced is the frame's own image (found by structure), not a name from the recipe."""
     m = FRAME_IMG.search(block)
+    member = m.group(2)
     frame = m.group(1)
     wm = re.search(r'svg:width="([\d.]+)(cm|in|mm|pt)"', frame)
     hm = re.search(r'svg:height="([\d.]+)(cm|in|mm|pt)"', frame)
@@ -388,9 +414,10 @@ def first_section(blocks: list[str]) -> int:
     return len(blocks)
 
 
-def resolve(recipe: dict, content: str, pictures: dict | None = None) -> list[str]:
+def resolve(recipe: dict, content: str, pictures: dict | None = None, notes: list | None = None) -> list[str]:
     """Every check that needs only the source and the recipe. Returns the faults, one per op, naming it.
-    pictures: the source archive's Pictures/ members (name -> bytes), needed by picture ops (1.2.0)."""
+    pictures: the source archive's Pictures/ members (name -> bytes), needed by picture ops (1.2.0).
+    notes (1.3.0): if given, collects what is not a fault - a source picture accepted on its pinned state only."""
     _, blocks, _ = split_body(content)
     fields, styles, faults = field_xml(content), recipe.get("styles", {}), []
     fam, top = recipe["family"], first_section(blocks)
@@ -409,7 +436,9 @@ def resolve(recipe: dict, content: str, pictures: dict | None = None) -> list[st
                 if kind == "front" and i >= top:
                     raise Refusal(f"{where}: a front op must lie before the first numbered section")
                 if kind == "picture":
-                    picture_check(blocks, i, op, pictures or {}, where)
+                    if picture_check(blocks, i, op, pictures or {}, where) == "pinned" and notes is not None:
+                        notes.append(f"{where}: the source's picture is the pinned state, not the current "
+                                     f"{op['source_output']} - re-embed it in the source")
             if kind in ("move", "insert"):
                 pinned(blocks, op["after"]["anchor"], op["after"]["sha"], where + " (after)")
             if kind in ("replace", "front", "insert"):
@@ -457,8 +486,7 @@ def build_content(recipe: dict, content: str, pictures: dict | None = None) -> t
             if slots[i - 1][0] is None:
                 raise Refusal(f"{where}: the frame's block was already dropped or moved")
             size = _png_jpeg_size((REPO / op["image"]).read_bytes())
-            slots[i - 1][0] = reframe(slots[i - 1][0], op["member"], picture_member(dict(op, _family=recipe["family"])),
-                                      size, where)
+            slots[i - 1][0] = reframe(slots[i - 1][0], picture_member(dict(op, _family=recipe["family"])), size, where)
         elif kind == "move":
             j = find(blocks, op["after"]["anchor"], where)
             lo, hi = i - int(op.get("take_before", 0)), i + int(op.get("take_after", 0))
@@ -652,6 +680,21 @@ def _copy_through_odt_edit(odt_edit, src, dst) -> bool:
     return odt_edit.edit(src, dst, [(probe, probe, 1)], expect=1)
 
 
+def picture_state(recipe: dict, st: dict, got: dict, name: str) -> tuple[list[str], list[str]]:
+    """(faults, stale) of a derived ODT's pictures (1.3.0, factored from 1.2.0's check_one). got: its Pictures/.
+    A picture that is not the one built is a hand edit (fault); a replacement image redrawn on disk since the build is
+    staleness - the next build takes it - as a text op's moved source is."""
+    faults, stale = [], []
+    for m, h in (st.get("pictures") or {}).items():
+        if sha12_bytes(got.get(m, b"")) != h:
+            faults.append(f"{name}'s picture {m} is not the one built (sha {h}) - a hand edit")
+    for op in picture_ops(recipe):
+        img = REPO / op["image"]
+        if img.exists() and (st.get("pictures") or {}).get(picture_member(op)) != sha12_bytes(img.read_bytes()):
+            stale.append(f"{op['image']} was redrawn since the build (op {op['id']})")
+    return faults, stale
+
+
 def check_one(recipe: dict, strict: bool, src: Path | None = None, der: Path | None = None) -> tuple[int, list[str]]:
     fam, lines = recipe["family"], []
     src = src or newest(recipe["source"])
@@ -661,7 +704,8 @@ def check_one(recipe: dict, strict: bool, src: Path | None = None, der: Path | N
     if src is None:
         return 1, [f"  FAIL  {fam}: {der.name} is here but no source ODT matches {recipe['source']}"]
     content = read_content(src)
-    faults = resolve(recipe, content, read_pictures(src))
+    notes: list[str] = []
+    faults = resolve(recipe, content, read_pictures(src), notes)
     lines += [f"  FAIL  {f}" for f in faults]
     if der is None:
         lines.append(f"  FAIL  {fam}: never built from {src.name} - run `derive_doc.py --build {fam}`")
@@ -676,23 +720,20 @@ def check_one(recipe: dict, strict: bool, src: Path | None = None, der: Path | N
                      f" - a hand edit is lost at the next build; put it in tools/derived/{fam}.json")
         faults.append("hand edit")
     stale = []
+    for n_ in notes:                                    # 1.3.0: a source picture on its pinned state only
+        lines.append(f"  {'FAIL' if strict else 'note'}  {n_}")
     if picture_ops(recipe) or st.get("pictures"):      # 1.2.0
-        got = read_pictures(der)
-        for m, h in (st.get("pictures") or {}).items():
-            if sha12_bytes(got.get(m, b"")) != h:
-                lines.append(f"  FAIL  {fam}: {der.name}'s picture {m} is not the one built (sha {h}) - a hand edit")
-                faults.append("picture edit")
-        for op in picture_ops(recipe):
-            img = REPO / op["image"]
-            if img.exists() and (st.get("pictures") or {}).get(picture_member(op)) != sha12_bytes(img.read_bytes()):
-                stale.append(f"{op['image']} was redrawn since the build (op {op['id']})")
+        pf, ps = picture_state(recipe, st, read_pictures(der), der.name)
+        lines += [f"  FAIL  {fam}: {x}" for x in pf]
+        faults += ["picture edit"] * len(pf)
+        stale += ps
     if st.get("base") != src.name:
         stale.append(f"built from {st.get('base')}, the source is now {src.name}")
     if st.get("recipe_sha") != recipe_sha(recipe):
         stale.append("the recipe changed since the build")
     for s in stale:
         lines.append(f"  {'FAIL' if strict else 'note'}  {fam}: {der.name} is stale: {s} - `derive_doc.py --build {fam}`")
-    bad = bool(faults) or (strict and bool(stale))
+    bad = bool(faults) or (strict and bool(stale or notes))
     if not bad:
         lines.append(f"  ok    {fam}: {der.name} = build({st.get('base')}, recipe {st.get('recipe_sha')});"
                      f" {len(recipe['ops'])} op(s) resolve in {src.name}")
@@ -737,10 +778,13 @@ def cmd_pin(family: str, op_id: str) -> int:
                     old, o["sha"] = o.get("sha"), sha12(plain(blocks[i]))
                     print(f"  {op_id}: sha {old} -> {o['sha']}")
             if op.get("op") == "picture":                   # 1.2.0: the source picture's bytes too
-                blob = read_pictures(newest(r["source"])).get(op.get("member"))
+                i = find(blocks, op["anchor"], f"{family} op {op_id}")           # 1.3.0: found by structure
+                member = source_member(blocks, i, f"{family} op {op_id}")
+                blob = read_pictures(newest(r["source"])).get(member)
                 if blob is not None:
                     old, op["member_sha"] = op.get("member_sha"), sha12_bytes(blob)
-                    print(f"  {op_id}: member_sha {old} -> {op['member_sha']}")
+                    op["member"] = member                   # information only
+                    print(f"  {op_id}: member_sha {old} -> {op['member_sha']} ({member})")
             p.write_text(json.dumps(r, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
             return 0
     print(f"derive_doc --pin: no op {op_id!r} in {p.name}"); return 1
@@ -854,8 +898,11 @@ def selftest() -> int:
     with tempfile.TemporaryDirectory(dir=REPO / "scratch" if (REPO / "scratch").is_dir() else None) as td:
         img = Path(td) / "new.png"
         img.write_bytes(newpng)
+        srcout = Path(td) / "src_output.png"            # 1.3.0: the pipeline output the source's figure is drawn from
+        srcout.write_bytes(oldpng)
         rel = str(img.relative_to(REPO)) if img.is_relative_to(REPO) else str(img)
-        pop = {"id": "pic", "op": "picture", "anchor": "Figure 13. A filled", "sha": pcap, "member": "Pictures/old.png",
+        srel = str(srcout.relative_to(REPO)) if srcout.is_relative_to(REPO) else str(srcout)
+        pop = {"id": "pic", "op": "picture", "anchor": "Figure 13. A filled", "sha": pcap, "source_output": srel,
                "member_sha": sha12_bytes(oldpng), "image": rel}
         pics = {"Pictures/old.png": oldpng}
         if img.is_relative_to(REPO):
@@ -868,11 +915,40 @@ def selftest() -> int:
                     fails.append(f"{what}: not refused")
                 except Refusal as e:
                     ok(needle in str(e), f"{what}: wrong reason {e}")
-            prefused(R(pop), psrc, {"Pictures/old.png": oldpng + b"x"}, "source picture", "picture: source bytes moved")
-            prefused(R(pop), psrc.replace("Pictures/old.png", "Pictures/other.png"), {"Pictures/other.png": oldpng},
-                     "has moved or been replaced", "picture: another image in the frame")
+            # 1.3.0: a pipeline redraw, re-embedded in the source under a NEW member name, passes with no re-pin
+            redrawn = oldpng + b"redrawn"
+            srcout.write_bytes(redrawn)
+            v2 = psrc.replace("Pictures/old.png", "Pictures/NRG_v2_fig.png")
+            nts: list = []
+            ok(resolve(R(pop), v2, {"Pictures/NRG_v2_fig.png": redrawn}, nts) == [] and nts == [],
+               "picture: a pipeline redraw re-embedded under a new member name passes with no re-pin")
+            out2, _ = build_content(R(pop), v2, {"Pictures/NRG_v2_fig.png": redrawn})
+            ok('xlink:href="Pictures/T_pic.png"' in out2 and "NRG_v2_fig" not in out2, "picture: found by structure")
+            # the source still on the pinned state while the output was redrawn: accepted, and noted
+            nts = []
+            ok(resolve(R(pop), psrc, pics, nts) == [] and len(nts) == 1 and "pinned state" in nts[0],
+               "picture: the pinned state is accepted and noted")
+            # a hand-swapped picture in the source: neither the current output nor the pinned state
+            prefused(R(pop), v2, {"Pictures/NRG_v2_fig.png": b"\x89PNG hand-made"}, "hand-swapped or stale",
+                     "picture: a hand-swapped source picture")
+            prefused(R(pop), psrc, {"Pictures/old.png": oldpng + b"x"}, "neither the current", "picture: source bytes moved")
+            prefused(R(pop), psrc.replace('xlink:type="simple"/></draw:frame>', 'xlink:type="simple"/></draw:frame>'
+                     '<draw:frame svg:width="1pt" svg:height="1pt"><draw:image xlink:href="Pictures/b.png"/></draw:frame>'),
+                     pics, "not one picture", "picture: two pictures in the frame's block")
             prefused(R(dict(pop, sha="000000000000")), psrc, pics, "changed this paragraph", "picture: caption drift")
-            prefused(R(dict(pop, image=rel + ".missing")), psrc, pics, "no image", "picture: image missing")
+            prefused(R(dict(pop, image=rel + ".missing")), v2, {"Pictures/NRG_v2_fig.png": redrawn}, "no image",
+                     "picture: image missing")
+            prefused(R({k: x for k, x in pop.items() if k != "source_output"}), psrc, pics, "needs source_output",
+                     "picture: no source_output")
+            # --check on the derived ODT's pictures: a hand-swapped picture fails, a redrawn replacement is stale
+            st = {"pictures": {"Pictures/T_pic.png": sha12_bytes(newpng)}}
+            pf, ps = picture_state(R(pop), st, {"Pictures/T_pic.png": newpng}, "T_v1.odt")
+            ok(pf == [] and ps == [], "picture: the built picture is clean")
+            pf, ps = picture_state(R(pop), st, {"Pictures/T_pic.png": b"\x89PNG swapped"}, "T_v1.odt")
+            ok(len(pf) == 1 and "a hand edit" in pf[0], "picture: a hand-swapped derived picture fails --check")
+            img.write_bytes(newpng + b"redrawn")
+            pf, ps = picture_state(R(pop), st, {"Pictures/T_pic.png": newpng}, "T_v1.odt")
+            ok(pf == [] and len(ps) == 1 and "redrawn since the build" in ps[0], "picture: a redrawn replacement is stale")
     # the stamp: a value change is not a hand edit; a word change is
     built, _ = build_content(R(front), src)
     s0 = sha12(masked(built))

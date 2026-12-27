@@ -446,10 +446,10 @@
    "op": "picture",
    "anchor": "Figure 15. What the model lets you predict (Section 5.3).",
    "sha": "e5a971a96f39",
-   "member": "Pictures/NRG_v1_144_50_55_decision_tree_wells.png",
-   "member_sha": "499ecacc6ec9",
+   "member": "Pictures/NRG_v1_145_50_55_decision_tree_wells.png",
+   "member_sha": "546828b8a22c",
    "image": "outputs/50c_transfer/50_55b_decision_tree_generic.png",
-   "approved": "Martin 2026-12-27 (chat): Figure 15 site-free in the JoH version - top box \"A well's record\", red box \"Drainage not identified: no prediction\", right column \"Neighbour's coefficients\"; values unchanged (Script 50c 1.14.0)"
+   "approved": "Martin 2026-12-27 (chat): Figure 15 site-free in the JoH version - top box \"A well's record\", red box \"Drainage not identified: no prediction\", right column \"Neighbour's coefficients\"; values unchanged (Script 50c 1.14.0); Martin 2026-12-27 (chat, changelog 2026-12-27e): \"split the tree that way, both figures\" - the record box splits to the stop box and \"Drainage identified\", which leads to the two choices (Script 50c 1.16.0); member repointed to Paper M v1_145's and member_sha re-pinned"
   }
  ]
 }

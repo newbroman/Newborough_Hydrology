@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_28.odt — do not edit. source-sha256=f663f13cb4d64dd8 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_29.odt — do not edit. source-sha256=54a49a67c6a2c480 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table: a plain-language guide to the methods paper
@@ -157,7 +157,7 @@ Its resting level is fitted, not physical. The model's constant and its drainage
 
 For the coming years, a well's own numbers or a neighbour's will do, from its whole record or from two years of it. For another climate's seasons, a well's own numbers will do. For a lasting drier spell, on open ground, a well's own numbers put the 1989--96 water table 0.14 metres too high from its whole record, and between 0.12 metres too low and 0.21 metres too high from shorter records; 15 of the 16 are within the model's ordinary error over a stretch that long. A shorter record adds little.
 
-![](Pictures/NRG_plain_v1_28_50_55_decision_tree_wells.png){width="468.00pt" height="424.13pt"}
+![](Pictures/NRG_plain_v1_29_50_55_decision_tree_wells.png){width="468.00pt" height="474.18pt"}
 
 **Figure 8.** What the model lets you predict. Each path starts from a well's record and ends in the fitted-floor model's skill on the coming years (after 2018), on another climate's seasons (Ranwell's 1951--53 readings) and over a lasting drier spell (the 1989--96 levels, on open ground). Ticks show whether a neighbour's numbers pass the test against the well's own, on a rule set before the test, and, on the drier spell, whether a well's own numbers fall within the model's ordinary error over a stretch that long (0.21 metres); no test failed, so no cross is drawn. The main forest is not predicted.
 

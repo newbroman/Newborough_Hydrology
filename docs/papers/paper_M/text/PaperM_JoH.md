@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_JoH_v1_5.odt — do not edit. source-sha256=53033cf3e8aa000e pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_JoH_v1_6.odt — do not edit. source-sha256=4b6c9153a06476b2 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Choosing a head-only groundwater model by its forecast, not its fit: split-sample and historical tests of the drainage floor
@@ -355,7 +355,7 @@ The forcing comes from one climate station outside the site, at monthly resoluti
 
 There are two choices in using the fitted-floor model: whose coefficients, a well's own or its nearest neighbour's, and how much record, the full record or only a few years (Figure 15). On the coming years each serves: a well's own coefficients give 0.77 on the full record and 0.71 on 24 months, and a neighbour's forecast the open dune nearly as well as the well's own (Sections 4.3 and 4.5). This is the result a manager with a new dipwell can use. On another climate's seasons, 24 months of a well's record serve about as well as its comparison window (Section 4.3). Over a lasting drier shift, on open ground, neither choice takes the median error beyond the model's ordinary error: 15 of the 16 shorter-record medians lie within it, and a neighbour's coefficients put the 1989--96 level about as close as a well's own (Sections 4.3 and 4.5). A shorter record adds little, and part of the error may be the warren's own change since.
 
-![](Pictures/PaperM_JoH_fig15-generic.png){width="468.00pt" height="424.13pt"}
+![](Pictures/PaperM_JoH_fig15-generic.png){width="468.00pt" height="474.18pt"}
 
 Figure 15. What the model lets you predict (Section 5.3). Each path from a well's record ends in the fitted-floor model's skill on the coming years (the forecast beyond 2018), on another climate's seasons (Ranwell's 1951--53 readings) and over a lasting drier shift (the 1989--96 level). The drier shift is over the open-ground wells. Ticks mark the neighbour test against each well's own coefficients, on a rule fixed before the run, and, on the drier shift, a well's own coefficients against the model's ordinary error over a span that long (0.21 m, Section 4.7), and no test failed, so no cross is drawn; where a well's drainage is not identified, as under the main forest here, the model is not used for prediction. Own coefficients over about eight years are fitted on the record before 2018 for the forecast, and on the comparison window, 2018--26, for the other two. On the drier shift, the 24-month median is over the 3 of the 5 open-ground wells that have a fit; 15 of the 16 shorter fits lie within the model's ordinary error, and none is consistently better. Every value is one that Sections 4.2 to 4.5 give, and the ordinary error is that of Section 4.7.
 

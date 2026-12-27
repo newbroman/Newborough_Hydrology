@@ -187,6 +187,14 @@
    "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan §4.7.1p3 (to Appendix C; lettered C.2)"
   },
   {
+   "id": "cut-4.7.3p1",
+   "op": "replace",
+   "anchor": "The split test’s largest disagreement is in the main forest.",
+   "sha": "ebec930e8260",
+   "text": "The split test’s largest disagreement is in the main forest. Run back over {split_offset_rev_year_first_dp0}–{split_offset_rev_year_last_dp0} on coefficients fitted after the split, the fitted-floor model puts its wells a median {split_offset_m_rev_B_main_forest_dp2} m too high, and run forward it puts them {split_offset_m_fwd_B_main_forest_abs_dp2} m too low, against no more than {split_offset_m_rev_B_open_dune_dp2} m on the open dune and {split_offset_m_fwd_B_coastal_forest_abs_dp2} m in the coastal forest. All {split_offset_n_wells_main_forest_fwd_low_all_forms_dp0} main-forest wells are too low going forward under every model, and {split_offset_n_wells_main_forest_rev_high_all_forms_dp0} of the {split_offset_n_wells_main_forest_dp0} too high going back. The main forest therefore stood lower for its weather before {modelab_split_date_date_Y} than after, and the gap widened through the earlier years, from {split_offset_m_rev_B_main_forest_year_first_dp2} m in {split_offset_rev_year_first_dp0} to {split_offset_m_rev_B_main_forest_year_last_dp2} m in {split_offset_rev_year_last_dp0}. It is not the {clearfell_month_date_B_Y} clearfell. The offset is the same at the {split_offset_n_wells_main_forest_edge_dp0} main-forest wells beside the felling ({split_offset_m_rev_B_main_forest_edge_dp2} m) as at the {split_offset_n_wells_main_forest_forest_ctrl_dp0} unfelled forest controls ({split_offset_m_rev_B_main_forest_forest_ctrl_dp2} m), and the clearfell test (Section 4.7.1; Appendix C.2) finds the rainfall response unchanged at those controls. The cause lies outside this paper. For the model, it means that a fit made on one side of a shift in the forest’s base level misplaces the other side by about that much.",
+   "approved": "Martin 2026-12-27 (coordinator cards): JoH 13; the JoH version's §4.7.3 points to the clearfell test by place, Section 4.7.1 and Appendix C.2, not \"above\""
+  },
+  {
    "id": "s56-heading",
    "op": "insert",
    "after": {
@@ -340,28 +348,6 @@
    "style": "Text_20_body",
    "text": "What carries to another aquifer is a procedure, not a set of coefficients. Before a head-only model’s forecast is trusted, it should be tested against a climate it was not fitted on, with its fitting basis declared.",
    "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T3 6.p5 (absorbs the plan's 6.p3)"
-  },
-  {
-   "id": "ref-refsgaard",
-   "op": "insert",
-   "after": {
-    "anchor": "Ranwell, D.S., 1959.",
-    "sha": "dd6bf4ede6e3"
-   },
-   "style": "First_20_paragraph",
-   "text": "Refsgaard, J.C., Madsen, H., Andréassian, V., Arnbjerg-Nielsen, K., Davidson, T.A., Drews, M., Hamilton, D.P., Jeppesen, E., Kjellström, E., Olesen, J.E., Sonnenborg, T.O., Trolle, D., Willems, P. and Christensen, J.H., 2014. A framework for testing the ability of models to project climate change and its impacts. *Climatic Change* 122 (1–2), 271–282. https://doi.org/10.1007/s10584-013-0990-2.",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T7; authors, initials, volume, issue and pages checked against api.crossref.org 2026-12-26"
-  },
-  {
-   "id": "ref-thirel",
-   "op": "insert",
-   "after": {
-    "anchor": "Seidenfaden, I.K.",
-    "sha": "38654ddfa1da"
-   },
-   "style": "First_20_paragraph",
-   "text": "Thirel, G., Andréassian, V., Perrin, C., Audouy, J.-N., Berthet, L., Edwards, P., Folton, N., Furusho, C., Kuentz, A., Lerat, J., Lindström, G., Martin, E., Mathevet, T., Merz, R., Parajka, J., Ruelland, D. and Vaze, J., 2015. Hydrology under change: an evaluation protocol to investigate how hydrological models deal with changing catchments. *Hydrological Sciences Journal* 60 (7–8), 1184–1199. https://doi.org/10.1080/02626667.2014.967248.",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T7; checked against api.crossref.org 2026-12-26"
   },
   {
    "id": "app-B1",

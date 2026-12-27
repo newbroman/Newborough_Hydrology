@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_plain_v1_13.odt — do not edit. source-sha256=8f863d009ec5186b pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_1/Paper1_plain_v1_13.odt — do not edit. source-sha256=815b5f8b8b1596a4 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Reading the water table: a plain-language guide to the dune-aquifer paper
@@ -76,7 +76,7 @@ Drainage needs something to drain *towards*. Rather than assume a floor, the mod
 
 ## []{#anchor-1}What the numbers say
 
-**Rain.** The Lake Edge responds most. About 26--32 mm of rain lifts the water table by 100 mm in the open dune, but 41--43 mm under the pines. The cleanest comparison is in the Western Dune, where both covers stand on the same sand: there the forest wells rise only three-quarters as far for the same rain as the open wells (0.75), close to what a canopy catching 24% of the rain would give.
+**Rain.** The Lake Edge responds most. About 26--32 mm of rain lifts the water table by 100 mm in the open dune, but 42--43 mm under the pines. The cleanest comparison is in the Western Dune, where both covers stand on the same sand: there the forest wells rise only three-quarters as far for the same rain as the open wells (0.75), close to what a canopy catching 24% of the rain would give.
 
 **Evaporation.** Atmospheric draw is highest at the Lake Edge, where the water table stands shallowest, and lowest at the Western Dune's forest wells, which lose only about half as much as the Main Forest under the same trees.
 
@@ -116,9 +116,9 @@ The fitted-floor model puts drainage at 40% of the water lost at the Lake Edge, 
 
 ## []{#anchor-1}How quickly does it recover?
 
-How quickly the water table settles back after a wet or dry spell is its **mean-reversion time**: the time a departure takes to shrink to about a third of its size. The fitted-floor model gives 2.0 months for the Lake Edge group, 4.5 for the Dune and 9.4 for the Western Dune's open wells; in the Main Forest it cannot say.
+How quickly the water table settles back after a wet or dry spell is its **mean-reversion time**: the time a departure takes to shrink to about a third of its size. The fitted-floor model gives 2.0 months for the Lake Edge group, 4.4 for the Dune and 9.4 for the Western Dune's open wells; in the Main Forest it cannot say.
 
-The readings give much the same times with no model at all: about 4.5 months across the open dune as a whole, against 5.4 from the fitted-floor model. So the drainage coefficient measures how fast the water table recovers, not drainage to a real floor. In the Main Forest, where the model cannot say, the readings alone give about 15.6 months with no model, the slowest in the network.
+The readings give much the same times with no model at all: about 4.6 months across the open dune as a whole, against 5.3 from the fitted-floor model. So the drainage coefficient measures how fast the water table recovers, not drainage to a real floor. In the Main Forest, where the model cannot say, the readings alone give about 15.5 months with no model, the slowest in the network.
 
 # []{#anchor-2}7. Has the water table changed?
 

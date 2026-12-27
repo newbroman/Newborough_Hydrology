@@ -76,7 +76,7 @@ def _from(obj, t0):
 from utils.buckets import month_bucket                            # noqa: F401,E402
 
 
-__version__ = "1.20.0"  # 2026-12-20: scenario_scales_12 moved here unchanged from Script 50b. Additive. Was "1.19.0"  # 2026-12-15 (D-374; Martin: "drop inferred dry months"): CENSORED_STATES is dry_recorded only. A dry_inferred month (a blank July-October month with no comment, assumed dry) is dropped from the fits, not censored: on the nearest neighbour's level 87 of the 98 sat above the dry bound (scratch study, working/updates/dry_sensitivity_2026-12-15). Recorded dry months stay censored (D-281). Was "1.18.0"  # 2026-12-10 (Martin 2026-12-10, audit A9b: "do both - model-free panel and lower bounds"): model_free_efold(), the model-free mean-reversion time (lag-1 autocorrelation of the calendar-month anomaly from RECORD_FIT_START; Delworth and Manabe 1988), moved here from Script 48 so Script 18's Figure 14 panel (a) and Script 48 compute it once; and efold_from_beta3(). Values unchanged. Was "1.17.0"  # 2026-11-28 (Martin: the canopy return divides by (1 - F): a beta_1 fitted under canopy on gross rain is the open-ground beta_1 times (1 - F), so a change of interception from I0 to Is moves recharge by beta_1 P sP (I0 - Is)/(1 - I0)). Was "1.16.0"  # 2026-11-27 (D-349 (1)): no default window - every fit_ssm / fit_ssm_censored / fit_ssm_intercept call states start=; start=None is passed on every inner path (the censored fit's OLS calls, the Model B bound refit); extra regressors are cut with the series. Was "1.15.0"  # Hollingham (2026) — 2026-11-26 (D-347: one record window). fit_ssm and fit_ssm_censored
+__version__ = "1.21.0"  # 2026-12-27 (D-387; Martin, 27 Dec: "I prefer to actually interpolate the values across the 1 month dry gap ... Otherwise, I approve of your recommendations"): filled_months(well) and drop_filled(obs, well) - the months Script 01 filled (observation state "interpolated": a missed visit or, under D-387, a one-month dry spell), which every fit reads as a level and no forecast or skill score may score. Additive: no fit changes here; the callers drop them from their scores. Was "1.20.0"  # 2026-12-20: scenario_scales_12 moved here unchanged from Script 50b. Additive. Was "1.19.0"  # 2026-12-15 (D-374; Martin: "drop inferred dry months"): CENSORED_STATES is dry_recorded only. A dry_inferred month (a blank July-October month with no comment, assumed dry) is dropped from the fits, not censored: on the nearest neighbour's level 87 of the 98 sat above the dry bound (scratch study, working/updates/dry_sensitivity_2026-12-15). Recorded dry months stay censored (D-281). Was "1.18.0"  # 2026-12-10 (Martin 2026-12-10, audit A9b: "do both - model-free panel and lower bounds"): model_free_efold(), the model-free mean-reversion time (lag-1 autocorrelation of the calendar-month anomaly from RECORD_FIT_START; Delworth and Manabe 1988), moved here from Script 48 so Script 18's Figure 14 panel (a) and Script 48 compute it once; and efold_from_beta3(). Values unchanged. Was "1.17.0"  # 2026-11-28 (Martin: the canopy return divides by (1 - F): a beta_1 fitted under canopy on gross rain is the open-ground beta_1 times (1 - F), so a change of interception from I0 to Is moves recharge by beta_1 P sP (I0 - Is)/(1 - I0)). Was "1.16.0"  # 2026-11-27 (D-349 (1)): no default window - every fit_ssm / fit_ssm_censored / fit_ssm_intercept call states start=; start=None is passed on every inner path (the censored fit's OLS calls, the Model B bound refit); extra regressors are cut with the series. Was "1.15.0"  # Hollingham (2026) — 2026-11-26 (D-347: one record window). fit_ssm and fit_ssm_censored
 #   start at config.RECORD_FIT_START (January 2010) unless told otherwise: `start=None` fits the whole series, for the
 #   analyses whose subject is 2005-09 (D-347 (5): the coastal step tests), and any ISO date fits from there. A window
 #   (`window=`, months ending at the last reading) inside the record is unchanged; a pre-built frame is cut the same way.
@@ -1640,6 +1640,44 @@ def assert_physical_signs(fit, context=""):
 # ═══════════════════════════════════════════════════════════════════════════════
 # EVALUATION METRICS
 # ═══════════════════════════════════════════════════════════════════════════════
+
+FILLED_STATES = ("interpolated",)   # 1.21.0 (D-387): Script 01's one-month fill, a missed visit or a one-month dry spell
+_FILLED_CACHE: dict = {}
+
+
+def filled_months(well) -> pd.DatetimeIndex:
+    """1.21.0 (D-387). The months of `well` that Script 01 filled by the straight line between its neighbouring
+    readings (observation state "interpolated" in 01_observation_states.csv: a missed visit, or a one-month dry
+    spell). Every fit reads them as levels; no forecast or skill score scores them. Empty if the well has none or is
+    not in the state layer. Month-start stamps."""
+    from utils.paths import INT_OBSERVATION_STATES
+    from utils.data_utils import normalize_well_name
+    if not _FILLED_CACHE:
+        st = pd.read_csv(INT_OBSERVATION_STATES, index_col=0, parse_dates=True)
+        for c in st.columns:
+            idx = st.index[st[c].isin(FILLED_STATES)]
+            _FILLED_CACHE[normalize_well_name(str(c))] = pd.DatetimeIndex(idx).to_period("M").to_timestamp()
+        _FILLED_CACHE["__loaded__"] = pd.DatetimeIndex([])
+    return _FILLED_CACHE.get(normalize_well_name(str(well)), pd.DatetimeIndex([]))
+
+
+def is_filled(well, index) -> np.ndarray:
+    """1.21.0 (D-387). Boolean mask over `index` (datetimes or monthly periods): True where the month was filled."""
+    f = filled_months(well)
+    if isinstance(index, pd.PeriodIndex):
+        months = index.asfreq("M").to_timestamp()
+    else:
+        months = pd.DatetimeIndex(index).to_period("M").to_timestamp()
+    return np.asarray(months.isin(f), dtype=bool)
+
+
+def drop_filled(obs: pd.Series, well=None) -> pd.Series:
+    """1.21.0 (D-387). `obs` without the months Script 01 filled, for scoring. `well` defaults to obs.name."""
+    w = obs.name if well is None else well
+    if w is None:
+        raise ValueError("drop_filled needs a well name (obs.name is None)")
+    return obs[~is_filled(w, obs.index)]
+
 
 def get_metrics(obs, sim):
     """

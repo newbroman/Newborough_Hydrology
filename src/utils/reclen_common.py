@@ -4,7 +4,7 @@ datum runs and the beta_3-bound count. Moved whole from 50_record_length.py 1.30
 """
 from __future__ import annotations
 
-__version__ = "1.3.0"  # 2026-12-10 (D-373; the Paper M v1_71 ODT build, every number a field): beta3_bound_report() also emits beta3_bound_B_n_fitted_<test>, the number of Model B fits each bound count is out of (2,222 record-length fits, 139 CCW by-length fits). Additive. Was "1.2.0"  # 2026-12-08 (D-373): the TLM form T (Model B with beta_3 held at 0): fit_frame(fixed_beta_3=), free_run runs a beta_3 = 0 fit with its alpha as drift and no datum. Additive: A, B and M are unchanged. Was "1.1.0"  # 2026-11-27 (D-349 (1)): every fit states its window - fit_frame start=None (the caller lays out the frame), _censored_well_fit start=RECORD_FIT_START unless told; load_inputs() cuts the levels at RECORD_FIT_START once (record_window=False for the 2005-09 experiments), record_dry_bounds() cuts the dry bounds the same way; describe() labels fit_start/fit_end from the months fitted. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208).
+__version__ = "1.4.0"  # 2026-12-27 (D-387; Martin, 27 Dec: "I prefer to actually interpolate the values across the 1 month dry gap ... Otherwise, I approve of your recommendations"): free_run() - every split and record-length forecast of the 50 suite - no longer scores a month Script 01 filled (model_utils.drop_filled; the well is the new `well` argument, else the series name). The fits still read it as a level. Was "1.3.0"  # 2026-12-10 (D-373; the Paper M v1_71 ODT build, every number a field): beta3_bound_report() also emits beta3_bound_B_n_fitted_<test>, the number of Model B fits each bound count is out of (2,222 record-length fits, 139 CCW by-length fits). Additive. Was "1.2.0"  # 2026-12-08 (D-373): the TLM form T (Model B with beta_3 held at 0): fit_frame(fixed_beta_3=), free_run runs a beta_3 = 0 fit with its alpha as drift and no datum. Additive: A, B and M are unchanged. Was "1.1.0"  # 2026-11-27 (D-349 (1)): every fit states its window - fit_frame start=None (the caller lays out the frame), _censored_well_fit start=RECORD_FIT_START unless told; load_inputs() cuts the levels at RECORD_FIT_START once (record_window=False for the 2005-09 experiments), record_dry_bounds() cuts the dry bounds the same way; describe() labels fit_start/fit_end from the months fitted. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208).
 
 import argparse
 import importlib.util
@@ -80,6 +80,7 @@ from utils.data_utils import normalize_well_name              # noqa: E402
 from utils.model_utils import (build_ssm_frame, fit_ssm, fit_ssm_intercept, simulate_ssm, get_metrics,   # noqa: E402
                                sustained_monthly_response, climate_forcing_change_12, response_identified,
                                sustained_monthly_response_ddp, dry_bounds)
+from utils.model_utils import drop_filled          # noqa: E402  (1.4.0, D-387)
 from utils.hindcast_utils import (                            # noqa: E402
     load_ccw, observed_series, hindcast_well, equilibrium_depth, usable_codes, compare_offset_censored,
     quantile_map,
@@ -177,11 +178,13 @@ def describe(fit: dict, intercept: bool, frame: pd.DataFrame) -> dict:
 
 
 def free_run(h_test: pd.Series, cl: pd.DataFrame, fit: dict, intercept: bool,
-             base: float = DRAINAGE_DATUM) -> dict:
+             base: float = DRAINAGE_DATUM, well: str | None = None) -> dict:
     """A free run over the observed months of h_test from its first reading, at the datum the
-    form was fitted with — the same procedure as Script 48's _free_run_nse."""
+    form was fitted with — the same procedure as Script 48's _free_run_nse. 1.4.0 (D-387): the months Script 01
+    filled are run through but never scored; the well is `well`, else h_test.name."""
     out = {"n_test": 0, "nse": np.nan, "rmse_m": np.nan, "bias_m": np.nan}
     h = h_test.dropna()
+    _w = well if well is not None else h_test.name
     if fit is None or len(h) < MODEL_AB_MIN_TEST_MONTHS + 1:
         return out
     months = pd.date_range(h.index[0], h.index[-1], freq="MS")
@@ -196,7 +199,7 @@ def free_run(h_test: pd.Series, cl: pd.DataFrame, fit: dict, intercept: bool,
                                  drainage_datum=base if tlm else run_datum(fit, intercept, base),
                                  alpha=float(fit["alpha"]) if tlm else 0.0),
                     index=months[1:])
-    obs = h.iloc[1:]
+    obs = drop_filled(h.iloc[1:], _w)      # 1.4.0 (D-387): a filled month is never scored
     s_ = sim.reindex(obs.index)
     ok = s_.notna()
     out["n_test"] = int(ok.sum())

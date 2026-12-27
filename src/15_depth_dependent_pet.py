@@ -52,7 +52,7 @@ Outputs (in outputs/15_depth_dependent_pet/):
     15_04_best_params.csv           — Optimal L_E and β coefficients per cluster
 """
 
-__version__ = "1.13.0"  # 2026-11-27 (D-349 (1), A5): every fit states its window; the full-record pass is cut at RECORD_FIT_START before the grid search, the partition and the n, so the standard fit and the grid search share one sample (N4) and the identity check against Script 03 is like for like. Was "1.12.0"  # 2026-11-27 (D-348): cluster centroids from cluster-level wells (boundary and set-aside out). Was "1.11.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Every fit is Model B: an intercept α in
+__version__ = "1.14.0"  # 2026-12-27 (D-387; Martin, 27 Dec: "I prefer to actually interpolate the values across the 1 month dry gap ... Otherwise, I approve of your recommendations"): the per-well iterative (free-run) NSE no longer scores a month Script 01 filled (a missed visit or a one-month dry spell; model_utils.is_filled); the fits still read it. Cluster-centroid scores are means over member wells and are unchanged. Was "1.13.0"  # 2026-11-27 (D-349 (1), A5): every fit states its window; the full-record pass is cut at RECORD_FIT_START before the grid search, the partition and the n, so the standard fit and the grid search share one sample (N4) and the identity check against Script 03 is like for like. Was "1.12.0"  # 2026-11-27 (D-348): cluster centroids from cluster-level wells (boundary and set-aside out). Was "1.11.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Every fit is Model B: an intercept α in
 #   the grid-search OLS (fit_at_inv_LE) and in the 1/L_E = 0 baseline (fit_ssm(intercept=True)), with β₃ bounded below at
 #   config.MODEL_B_BETA3_MIN as model_utils does; α is carried into the iterative simulation (Δh += α) and the loss
 #   partition (drainage = β₃·mean h_disp_prev − α = β₃·mean(h_prev + implied_datum_m)). The headline report numbers
@@ -156,6 +156,7 @@ from utils.console_utils import (
     hr, skipped,
 )
 from utils.render_utils import render_figure
+from utils.model_utils import is_filled   # noqa: E402  (1.14.0, D-387)
 from utils.model_utils import fit_ssm, apply_dry_fill, last_calendar_months   # T-14 E7; 1.10.0 D-281
 from utils.report_numbers_utils import ReportNumbers  # T-91
 make_all_dirs()
@@ -301,9 +302,11 @@ def fit_at_inv_LE(df: pd.DataFrame, kap: float,
 
 
 def evaluate_iterative_nse(df: pd.DataFrame, kap: float,
-                            b1: float, b2: float, b3: float, alpha: float = 0.0) -> float:
+                            b1: float, b2: float, b3: float, alpha: float = 0.0,
+                            well: str | None = None) -> float:
     """
     Run the full iterative simulation and return NSE vs observed centroid.
+    1.14.0 (D-387): with `well` (a per-well frame), the months Script 01 filled are run through but not scored.
     """
     h_sim = iterative_simulate(
         h0      = df["h"].iloc[0],
@@ -311,7 +314,10 @@ def evaluate_iterative_nse(df: pd.DataFrame, kap: float,
         PET     = df["PET"].values,
         b1=b1, b2=b2, b3=b3, kap=kap, alpha=alpha,
     )
-    return nse(df["h"].values, h_sim)
+    obs = df["h"].values.astype(float)
+    if well is not None:
+        obs = np.where(is_filled(well, df.index), np.nan, obs)
+    return nse(obs, h_sim)
 
 
 # ---------------------------------------------------------------------------
@@ -579,8 +585,8 @@ def per_well_ddp(wells_clean, climate, cluster_stats, well_col_lookup, inv_LE_by
         ok_signs = f["b1"] > 0 and f["b2"] > 0 and f["b3"] > 0
         base_ok = bool(f["implied_datum"] > 0)          # D-332: implied base below ground
         ident = bool(ok_signs and base_ok and response_identified(f["b3"], f["pvalue_b3"], f["n"], 4)[0])
-        nse_d = evaluate_iterative_nse(df, kap, f["b1"], f["b2"], f["b3"], f["alpha"]) if ok_signs else np.nan
-        nse_0 = (evaluate_iterative_nse(df, 0.0, f0["b1"], f0["b2"], f0["b3"], f0["alpha"])
+        nse_d = evaluate_iterative_nse(df, kap, f["b1"], f["b2"], f["b3"], f["alpha"], well=col) if ok_signs else np.nan
+        nse_0 = (evaluate_iterative_nse(df, 0.0, f0["b1"], f0["b2"], f0["b3"], f0["alpha"], well=col)
                  if (f0["b1"] > 0 and f0["b2"] > 0 and f0["b3"] > 0) else np.nan)
         rows.append({"level": "well", "basis": "comparison_window", "well": normalize_well_name(r["Match_ID"]),
                      "Cluster": cid, "inv_L_E": kap, "b1": f["b1"], "b2": f["b2"], "b3": f["b3"],

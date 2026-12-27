@@ -1,13 +1,13 @@
 cluster_id,cluster_label,scenario,msl5_shift_sustained_mean_m,msl5_shift_sustained_median_m,n_wells,n_withheld_not_identified,model,aggregation
 1.0,C1 (Lake Edge),2050s,0.05296850033036807,0.037722112117112995,6,0.0,A,perwell
-2.0,C2 (Dune),2050s,-0.11997863796946615,-0.10331463939303875,19,0.0,A,perwell
-3.0,"C3o (Western Dune, open)",2050s,-0.24309823979728848,-0.1908038518291103,12,0.0,A,perwell
+2.0,C2 (Dune),2050s,-0.12004781429346909,-0.10091731023243845,19,0.0,A,perwell
+3.0,"C3o (Western Dune, open)",2050s,-0.24386187162285733,-0.1908038518291103,12,0.0,A,perwell
 4.0,C4 (Main Forest),2050s,,,0,9.0,A,perwell
-5.0,"C3f (Western Dune, forest)",2050s,-0.1651814510229927,-0.13618662532121142,4,1.0,A,perwell
-,SITE,2050s,-0.1382140558124238,,56,,A,perwell
+5.0,"C3f (Western Dune, forest)",2050s,-0.16458511187967578,-0.13499394703457757,4,1.0,A,perwell
+,SITE,2050s,-0.139402939765902,,56,,A,perwell
 1.0,C1 (Lake Edge),2080s,0.09620319724194615,0.06674011569866498,6,0.0,A,perwell
-2.0,C2 (Dune),2080s,-0.25258460939097865,-0.2183616537992181,19,0.0,A,perwell
-3.0,"C3o (Western Dune, open)",2080s,-0.5018501994856676,-0.39518387804171795,12,0.0,A,perwell
+2.0,C2 (Dune),2080s,-0.25269824047909883,-0.2134847981169867,19,0.0,A,perwell
+3.0,"C3o (Western Dune, open)",2080s,-0.5033855677337161,-0.39518387804171795,12,0.0,A,perwell
 4.0,C4 (Main Forest),2080s,,,0,9.0,A,perwell
-5.0,"C3f (Western Dune, forest)",2080s,-0.34128807430781116,-0.28227011351860776,4,1.0,A,perwell
-,SITE,2080s,-0.28956472174531417,,56,,A,perwell
+5.0,"C3f (Western Dune, forest)",2080s,-0.3400747063406969,-0.2798433775843792,4,1.0,A,perwell
+,SITE,2080s,-0.29196003525169595,,56,,A,perwell

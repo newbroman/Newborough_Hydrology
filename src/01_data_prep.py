@@ -16,7 +16,7 @@ Requirements:
     pandas, numpy
 """
 
-__version__ = "1.33.0"  # 2026-12-18 (D-378; Martin: "The pipeline fills gaps of one missing month, dry spells of one month should be treated similarly" / "That suggests that the reading isn't dry just missed if above the pipe bottom" / "approve, treat the 5 as missed and cap the 24"): _resolve_one_month_dry() - a one-month dry spell carries the one-month bridge like any missed visit, then is tested: if reaching the pipe bottom (model_utils.dry_bounds) needs a dip below the line through its neighbours deeper than the well has ever shown in that calendar month (measured triples), the dry record is doubtful and the month is a missed visit (state interpolated, value kept); otherwise it stays dry_recorded and its value is capped at the pipe bottom. 01_dry_one_month.csv lists every case. wells_all, wells_clean, wells_reference, wells_extended and observation_states are rewritten. Was "1.32.0"  # 2026-12-09 (T-49, emit-first; Martin 2026-12-08 "starts T16 and T49"): pet_trailing_vs_calendar_max_abs_pct, the largest monthly difference between the two heat-index forms (the Methods Supplement's "up to 16.6%"). Additive: no existing key or output moves. Was "1.31.0"  # 2026-11-27 (D-348): the record-coverage strip iterates over CLUSTER_LABELS (the five groups), not range(1, 6); no value change. Was "1.30.0"  # Hollingham (2026) - 2026-11-23 (J-31 follow-up). Emit-only: 01_report_numbers.csv gains the
+__version__ = "1.34.0"  # 2026-12-27 (D-387; Martin, 27 Dec: "I prefer to actually interpolate the values across the 1 month dry gap. And this won't be too much of a stretch as shown by our analysis. Otherwise, I approve of your recommendations."): every one-month gap, a missed visit or a one-month dry spell, takes the straight-line fill between its neighbours with NO cap at the pipe bottom. _resolve_one_month_dry() now fills all of them and sets their observation state to "interpolated" (the 25 D-378 "dry, capped" months join its 5 "missed"); the D-378 test is kept in 01_dry_one_month.csv column d378_test as a record. Being interpolated, they leave the censored set (model_utils.CENSORED_STATES), so every fit reads them as levels and no score scores them (model_utils.filled_months). Longer dry spells are unchanged. Was "1.33.0"  # 2026-12-18 (D-378; Martin: "The pipeline fills gaps of one missing month, dry spells of one month should be treated similarly" / "That suggests that the reading isn't dry just missed if above the pipe bottom" / "approve, treat the 5 as missed and cap the 24"): _resolve_one_month_dry() - a one-month dry spell carries the one-month bridge like any missed visit, then is tested: if reaching the pipe bottom (model_utils.dry_bounds) needs a dip below the line through its neighbours deeper than the well has ever shown in that calendar month (measured triples), the dry record is doubtful and the month is a missed visit (state interpolated, value kept); otherwise it stays dry_recorded and its value is capped at the pipe bottom. 01_dry_one_month.csv lists every case. wells_all, wells_clean, wells_reference, wells_extended and observation_states are rewritten. Was "1.32.0"  # 2026-12-09 (T-49, emit-first; Martin 2026-12-08 "starts T16 and T49"): pet_trailing_vs_calendar_max_abs_pct, the largest monthly difference between the two heat-index forms (the Methods Supplement's "up to 16.6%"). Additive: no existing key or output moves. Was "1.31.0"  # 2026-11-27 (D-348): the record-coverage strip iterates over CLUSTER_LABELS (the five groups), not range(1, 6); no value change. Was "1.30.0"  # Hollingham (2026) - 2026-11-23 (J-31 follow-up). Emit-only: 01_report_numbers.csv gains the
 #   intervention and era dates as ISO rows - scraping_month, rescraping_month (SCRAPING_DATE_ISO, _2_ISO),
 #   scraping_era_last_month (the month before CLEARFELL_DATE_ISO), clearfell_era_split (CLEARFELL_ERA_SPLIT),
 #   clearfell_early_era_last_month (the month before it) - and cwb_detrend_start / _end (DETREND_START / _END).
@@ -707,7 +707,9 @@ def _resolve_one_month_dry(wells: pd.DataFrame, provenance: pd.DataFrame) -> pd.
     through its neighbours that the same well has shown in the same calendar month (months where it and both
     neighbours were measured). Deeper than ever seen: the dry record is doubtful and the month is a missed visit
     ("missed"). Otherwise the dry record stands and the bridged value is capped at the pipe bottom ("dry, capped").
-    Returns one row per case; changes nothing itself."""
+    1.34.0 (D-387): every case is now filled by the bridge, uncapped, and becomes state "interpolated" (verdict
+    "interpolated"); the D-378 test is still computed and kept in column d378_test as a record of what it would have
+    said. Returns one row per case; changes nothing itself."""
     from utils import model_utils as _mu
     _mu._BOUND_CACHE.clear()
     st = pd.read_csv(INT_OBSERVATION_STATES, index_col=0, parse_dates=True)
@@ -729,31 +731,33 @@ def _resolve_one_month_dry(wells: pd.DataFrame, provenance: pd.DataFrame) -> pd.
         sag = (h - (h.shift(1) + h.shift(-1)) / 2)[ok]
         try:
             bound = _mu.dry_bounds(col)
+            bound.index = pd.DatetimeIndex(bound.index).to_period("M")
         except Exception as exc:
-            warn(f"dry bound for {col} unavailable ({exc}); its one-month dry spells left as they are")
-            continue
-        bound.index = pd.DatetimeIndex(bound.index).to_period("M")
+            # 1.34.0 (D-387): the bound only feeds the D-378 test kept for the record; the fill does not need it
+            warn(f"dry bound for {col} unavailable ({exc}); its one-month dry spells are filled, the D-378 test not recorded")
+            bound = pd.Series(dtype=float)
         for t in cand:
             i = s_.index.get_loc(t)
             prev_dry = i > 0 and s_.iloc[i - 1] in dry_like
             next_dry = i + 1 < len(s_) and s_.iloc[i + 1] in dry_like
             if prev_dry or next_dry:
                 continue                       # not a one-month spell: never bridged anyway
-            b = bound.get(t.to_period("M"), np.nan)
-            if not np.isfinite(b):
-                continue
+            b = float(bound.get(t.to_period("M"), np.nan))
             x = float(h.loc[t])
             need = b - x                       # negative: the dip below the bridge that reaching the bound needs
             same = sag[sag.index.month == t.month]
             deepest = float(same.min()) if len(same) else np.nan
-            doubtful = need < 0 and len(same) > 0 and need < deepest
-            rows.append(dict(well=col, month=t.strftime("%Y-%m"), bridged_m=x, dry_bound_m=float(b),
+            doubtful = np.isfinite(need) and need < 0 and len(same) > 0 and need < deepest
+            # 1.34.0 (D-387; Martin 2026-12-27: "I prefer to actually interpolate the values across the 1 month dry
+            # gap"): every one-month dry spell takes the straight-line fill between its neighbours, NOT capped at the
+            # pipe bottom, and becomes an interpolated month like a missed visit. d378_test keeps what D-378's test said.
+            rows.append(dict(well=col, month=t.strftime("%Y-%m"), bridged_m=x, dry_bound_m=b,
                              dip_needed_m=need, deepest_dip_same_month_m=deepest, n_same_month=int(len(same)),
-                             verdict=("missed" if doubtful else "dry, capped"),
-                             value_m=(x if doubtful else min(x, float(b)))))
+                             d378_test=(("missed" if doubtful else "dry, capped") if np.isfinite(b) else "no bound"),
+                             verdict="interpolated", value_m=x))
     _mu._BOUND_CACHE.clear()
     return pd.DataFrame(rows, columns=["well", "month", "bridged_m", "dry_bound_m", "dip_needed_m",
-                                       "deepest_dip_same_month_m", "n_same_month", "verdict", "value_m"])
+                                       "deepest_dip_same_month_m", "n_same_month", "d378_test", "verdict", "value_m"])
 
 
 def _excluded_presence(months, names):
@@ -1405,7 +1409,7 @@ if __name__ == "__main__":
             for _, r_ in _d1.iterrows():
                 _t = pd.Timestamp(r_["month"] + "-01")
                 wells.loc[_t, r_["well"]] = r_["value_m"]
-                if r_["verdict"] == "missed" and str(r_["well"]).lower() in _lc:
+                if r_["verdict"] in ("missed", "interpolated") and str(r_["well"]).lower() in _lc:   # 1.34.0 (D-387)
                     _st1.loc[_t, _lc[str(r_["well"]).lower()]] = "interpolated"
             _st1.to_csv(INT_OBSERVATION_STATES)
             _all = wells[[c for c in wells.columns if normalize_well_name(c) not in EXTENDED_NETWORK_BLACKLIST]]
@@ -1417,8 +1421,10 @@ if __name__ == "__main__":
             from utils import model_utils as _mu
             _mu._BOUND_CACHE.clear()
         _vc = _d1["verdict"].value_counts().to_dict() if len(_d1) else {}
-        saved(f"{INT_DRY_ONE_MONTH.name}: {len(_d1)} one-month dry spell(s) - "
-              f"{_vc.get('missed', 0)} missed (dry record doubtful), {_vc.get('dry, capped', 0)} dry, capped at the pipe bottom")
+        _tc = _d1["d378_test"].value_counts().to_dict() if len(_d1) else {}
+        saved(f"{INT_DRY_ONE_MONTH.name}: {len(_d1)} one-month dry spell(s), all filled by the straight line between "
+              f"their neighbours and marked interpolated (D-387); D-378's test would have called "
+              f"{_tc.get('missed', 0)} missed and capped {_tc.get('dry, capped', 0)}")
     else:
         warn("one-month dry spells not resolved: observation states or elevations missing")
 

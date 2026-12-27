@@ -17,14 +17,14 @@ No community level is drawn on either panel (D-296).
 ΔMSL5 vs Δsummer-minimum, UKCP18 RCP8.5 (m, below ground):
   Cluster                    ΔMSL5_50s  Δsmin_50s    ΔMSL5_80s  Δsmin_80s
   C1 (Lake Edge)               +0.0025    -0.1467      +0.0026    -0.2979
-  C2 (Dune)                    -0.0484    -0.1828      -0.1017    -0.3725
-  C3o (Western Dune, open)     -0.1505    -0.2529      -0.3110    -0.5161
+  C2 (Dune)                    -0.0482    -0.1821      -0.1011    -0.3710
+  C3o (Western Dune, open)     -0.1496    -0.2519      -0.3093    -0.5141
   C4 (Main Forest)                +nan       +nan         +nan       +nan
-  C3f (Western Dune, forest)    -0.0744    -0.1458      -0.1542    -0.2975
+  C3f (Western Dune, forest)    -0.0741    -0.1455      -0.1536    -0.2968
 
 The same on Model A (D-224; Model A projected only where Model B is):
   C1 (Lake Edge)               +0.0530    -0.0781      +0.0962    -0.1568
-  C2 (Dune)                    -0.1200    -0.2400      -0.2526    -0.4894
-  C3o (Western Dune, open)     -0.2431    -0.3404      -0.5019    -0.6953
+  C2 (Dune)                    -0.1200    -0.2394      -0.2527    -0.4882
+  C3o (Western Dune, open)     -0.2439    -0.3408      -0.5034    -0.6961
   C4 (Main Forest)                +nan       +nan         +nan       +nan
-  C3f (Western Dune, forest)    -0.1652    -0.2317      -0.3413    -0.4734
+  C3f (Western Dune, forest)    -0.1646    -0.2311      -0.3401    -0.4721

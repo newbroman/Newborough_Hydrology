@@ -4,25 +4,25 @@ SCRIPT 10c — Forest Zone Spatial Analysis Summary
 
 1. SPATIAL PREDICTORS
 ----------------------------------------
-   β₂ vs elevation: r = 0.964, R² = 0.929
-   Elevation is the dominant predictor of β₂ (92.9% of β₂ variance explained in sample;
-   leave-one-out predicted R² = 0.880).
+   β₂ vs elevation: r = 0.963, R² = 0.927
+   Elevation is the dominant predictor of β₂ (92.7% of β₂ variance explained in sample;
+   leave-one-out predicted R² = 0.877).
    Distance from ridge adds negligible information for β₂.
-   β₃: elevation R² = 0.669, + dist_ridge R² = 0.67
-   β₁: no strong spatial predictor (best: Easting r = 0.479)
+   β₃: elevation R² = 0.665, + dist_ridge R² = 0.666
+   β₁: no strong spatial predictor (best: Easting r = 0.468)
 
 2. CONTINUUM OR TWO GROUPS?
 ----------------------------------------
-   C4 β₂ = 2.654 ± 0.653
-   C3f β₂ = 1.373 ± 0.294
+   C4 β₂ = 2.649 ± 0.655
+   C3f β₂ = 1.370 ± 0.294
    t-test p = 0.0015 — two distinct groups.
-   β₁ t-test p = 0.3997 — ranges overlap (not distinguishing).
+   β₁ t-test p = 0.4097 — ranges overlap (not distinguishing).
    ceh20 (clearfell well, 45 m from it; group 4): β₁ = 2.442, β₂ = 2.099.
-   wmc3 (clearfell well, inside the clearfell; group 5): β₁ = 2.645, β₂ = 1.994.
+   wmc3 (clearfell well, inside the clearfell; group 5): β₁ = 2.263, β₂ = 2.102.
 
 3. OUTLIER ASSESSMENT
 ----------------------------------------
-   NW10 (broadleaf): β₁ = 3.581 (C4 mean = 2.369), dist_ridge = 360 m
+   NW10 (broadleaf): β₁ = 3.581 (C4 mean = 2.363), dist_ridge = 360 m
    Both position (closest to ridge) and canopy type may contribute.
    CEH14: β₂ = 4.210 at elev = 14.4 m — consistent with elevation trend,
    not a genuine outlier (upper end of tight linear relationship).

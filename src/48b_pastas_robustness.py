@@ -1,30 +1,33 @@
 """
-utils/pastas_robustness.py - Paper M's three out-of-sample tests with Pastas's own coefficients (a robustness check).
-Script 50e's experiment E20 (50e_drier_epochs.py 1.4.0 calls run()).
+48b_pastas_robustness.py - Paper M's three out-of-sample tests with Pastas's own coefficients (a robustness check).
+
+A pipeline step of its own (D-387; Martin 2026-12-27: "If a script needs a new number, we should not just bury it
+inside an existing script"). It was experiment E20 of Script 50e (1.4.0, utils/pastas_robustness.py 1.0.0, changelog
+2026-12-27k); the code moved here whole and the module was removed. It runs after Scripts 39, 48 and 50b, whose
+outputs and functions it reads, at the end of Phase 19 (tier X, opt-in, as 50b is).
 
 QUESTION
   Martin, 2026-12-27: does using Pastas's coefficients instead of the fitted-floor model's change the paper's
   out-of-sample results? The exploratory run (scratch/pastas_rerun/, PLAN.md written before any run, REPORT.md) found
   that it changes no ordering or sign; Martin then decided (NRG coordinator chat, 2026-12-27) that the re-run becomes
-  a pipeline step, which Paper M and the technical report report as a robustness check. It is carried by Script 50e,
-  the last step of the Script 50 suite, because it must run after Scripts 39, 48 and 50b and a new registered step
-  would move the step counts typed in the report; it reproduces the scratch run, and every number it reports is a
-  field in 50e_report_numbers.csv (pastasrob_*).
+  a pipeline step, which Paper M and the technical report report as a robustness check. Every number it reports is a
+  field in 48b_report_numbers.csv (pastasrob_*).
 
 METHOD (Script 48's Pastas set-up; rule fixed in PLAN.md, config.PASTAS_ROBUST_TOL)
   Pastas = Script 48's fit_pastas with the AR(1) noise model: ps.Model(head), RechargeModel(P, E, rfunc =
   config.PASTAS_RESPONSE, recharge = Linear()), a constant, ArNoiseModel. Heads from Script 48's load_inputs()
-  (01_wells_all, dry_inferred months blanked), stamped at month end; the monthly P and Thornthwaite PET spread evenly
-  over each month's days (pastas_utils.spread_daily), the one missing climate month (1941-06) filled with its
-  calendar-month mean so the stress runs unbroken from December 1930. Parameters become the SSM's coefficients as
-  Script 48 converts them. Fitted AFRESH on each window, never the full-record coefficients; scored on the
-  deterministic simulation (no noise-model correction), read at each month's last day. Identification: Script 48's
-  rule on each window's fit (response time <= PASTAS_IDENT_EFOLD_WINDOW_FRAC x heads fitted and SE(a)/a <=
-  PASTAS_IDENT_MAX_REL_SE).
+  (01_wells_all, dry_inferred months blanked; a month Script 01 filled is read as a level, D-387), stamped at month
+  end; the monthly P and Thornthwaite PET spread evenly over each month's days (pastas_utils.spread_daily), the one
+  missing climate month (1941-06) filled with its calendar-month mean so the stress runs unbroken from December
+  1930. Parameters become the SSM's coefficients as Script 48 converts them. Fitted AFRESH on each window, never the
+  full-record coefficients; scored on the deterministic simulation (no noise-model correction), read at each month's
+  last day. Identification: Script 48's rule on each window's fit (response time <= PASTAS_IDENT_EFOLD_WINDOW_FRAC x
+  heads fitted and SE(a)/a <= PASTAS_IDENT_MAX_REL_SE).
     Test 1  the 2018 split both ways (Script 48's reference wells, record from RECORD_FIT_START, split at
             MODEL_AB_SPLIT_DATE); NSE over the months Script 48's _free_run_nse scores (the test side's read months
-            less its first reading, at least MODEL_AB_MIN_TEST_MONTHS). Fitted floor: 48_04 nse_*_B (and the run
-            from 1930, nse1930_*_B, the like-for-like comparator for a stateless model); fixed floor nse_*_A.
+            less its first reading, and never a month Script 01 filled - D-387 - at least MODEL_AB_MIN_TEST_MONTHS).
+            Fitted floor: 48_04 nse_*_B (and the run from 1930, nse1930_*_B, the like-for-like comparator for a
+            stateless model); fixed floor nse_*_A.
     Test 2  the 1989-96 hindcast: Pastas fitted on the comparison window (03_16 fit_start..fit_end), simulated from
             the climate record's first month (December 1930); Script 39's scoring (observed_series, get_metrics),
             Script 39's open ground (_open). Fitted floor 39_01 Model B; fixed floor 39_01 (3.7 m) and 39_10 (A_MHW).
@@ -35,41 +38,48 @@ METHOD (Script 48's Pastas set-up; rule fixed in PLAN.md, config.PASTAS_ROBUST_T
             50b's own values); fixed floor: 50b_report_numbers model_a.
   Every comparison is made twice: on the paper's own well set, and on the common identified set (the paper's set
   less the wells Pastas does not identify on the fitting window), where the verdict is read.
+  MATERIALITY: a compared median that moves by more than config.PASTAS_ROBUST_TOL (0.02 in NSE, 0.02 m in level), or
+  any ordering or sign the paper claims that reverses, is material. The rule was fixed before any Pastas number was
+  seen.
 
-OUTPUTS (outputs/50e_drier_epochs/)
+OUTPUTS (outputs/48b_pastas_robustness/; the file names are those it had as E20)
   50_64_pastas_split_per_well.csv       test 1 per well, both directions
   50_65_pastas_hindcast_per_well.csv    test 2 per admitted CCW well
   50_66_pastas_projection.csv           test 3: model x well set x epoch, p10 / p50 / p90 (a fall is negative here)
   50_67_pastas_cw_fits.csv              Pastas on the comparison window, per reference well, beside 03_16's betas
   50_68_pastas_verdicts.csv             every compared median, its delta, and the materiality and ordering verdicts
-  pastasrob_* rows in 50e_report_numbers.csv
+  48b_report_numbers.csv                the pastasrob_* keys (until 2026-12-27n in 50e_report_numbers.csv)
 """
 from __future__ import annotations
 
-__version__ = "1.0.0"  # Hollingham (2026) - 2026-12-27. First issue, Script 50e 1.4.0's E20 (changelog 2026-12-27k; Martin, NRG coordinator chat: "the Pastas re-run becomes a pipeline step"). Ports scratch/pastas_rerun/{common,test1_split,test2_hindcast,test3_projection,summarise}.py and reproduces its numbers; the fixed-floor comparators are read from the committed outputs, not typed.
+__version__ = "1.0.0"  # Hollingham (2026) - 2026-12-27 (D-387; Martin 2026-12-27: "If a script needs a new number, we should not just bury it inside an existing script"). First issue as its own step: utils/pastas_robustness.py 1.0.0 (Script 50e 1.4.0's E20) moved here whole, with main() and its own 48b_report_numbers.csv; keys and output file names unchanged. Test 1 no longer scores a month Script 01 filled (D-387), as Script 48 1.46.0's _free_run_nse does not. Was, as the module, "1.0.0"  # 2026-12-27. First issue, Script 50e 1.4.0's E20 (changelog 2026-12-27k; Martin, NRG coordinator chat: "the Pastas re-run becomes a pipeline step"). Ports scratch/pastas_rerun/{common,test1_split,test2_hindcast,test3_projection,summarise}.py and reproduces its numbers; the fixed-floor comparators are read from the committed outputs, not typed.
 
+import argparse
 import importlib.util
 import sys
 import warnings
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parent.parent
+if str(REPO / "src") not in sys.path:
+    sys.path.insert(0, str(REPO / "src"))
 
 import numpy as np                                            # noqa: E402
 import pandas as pd                                           # noqa: E402
 
 from utils import config, paths                               # noqa: E402
 from utils.paths import (                                     # noqa: E402
-    DIR_50E, OUT_50_PASTAS_SPLIT, OUT_50_PASTAS_HINDCAST, OUT_50_PASTAS_PROJECTION, OUT_50_PASTAS_CW_FITS,
+    DIR_48B, OUT_48B_REPORT_NUMBERS, OUT_50_PASTAS_SPLIT, OUT_50_PASTAS_HINDCAST, OUT_50_PASTAS_PROJECTION, OUT_50_PASTAS_CW_FITS,
     OUT_50_PASTAS_VERDICTS, OUT_48_MODEL_AB, OUT_39_PER_WELL, OUT_39_THREE_FORMS, OUT_50_PROJ_DATUM,
     OUT_50B_REPORT_NUMBERS, INT_CLIMATE, INT_LOCATIONS, UKCP18_SAMPLE_FACTORS,
 )
 from utils.pastas_utils import spread_daily                   # noqa: E402
 from utils.data_utils import normalize_well_name              # noqa: E402
 from utils.hindcast_utils import load_ccw, observed_series, compare_offset_censored  # noqa: E402
-from utils.model_utils import get_metrics                     # noqa: E402
+from utils.model_utils import get_metrics, drop_filled        # noqa: E402  (drop_filled: D-387)
 from utils.well_sets import well_sets                         # noqa: E402
-from utils.console_utils import step, info, warn, saved, result, track  # noqa: E402
+from utils.console_utils import banner, phase, done, step, info, warn, saved, result, track  # noqa: E402
+from utils.report_numbers_utils import ReportNumbers  # noqa: E402
 
 TOL = config.PASTAS_ROBUST_TOL
 METHOD = "thornthwaite_I_baseline"          # Paper M Section 3.7's PET method (Script 50b's method pass)
@@ -171,7 +181,7 @@ def test1(ps, s48, lev, lev_cols, master, P, E) -> pd.DataFrame:
         for d_, tr, te in (("fwd", h[h.index < split], h[h.index >= split]),
                            ("rev", h[h.index >= split], h[h.index < split])):
             row[f"n_train_{d_}"] = len(tr)
-            obs = te.dropna().iloc[1:]                          # the months _free_run_nse scores
+            obs = drop_filled(te.dropna().iloc[1:], col)      # the months _free_run_nse scores (D-387: no filled month)
             if len(tr) < 12 or len(obs) < config.MODEL_AB_MIN_TEST_MONTHS:
                 row[f"pastas_nse_{d_}"] = np.nan
                 continue
@@ -468,41 +478,41 @@ def summarise(rr, d1: pd.DataFrame, h: pd.DataFrame, p3: pd.DataFrame, cw: pd.Da
     return vd
 
 
-# ── E20: called by Script 50e ────────────────────────────────────────────────
+# ── the step ─────────────────────────────────────────────────────────────────
 def run(rr) -> int:
-    """E20. Writes 50_64..50_68 and adds the pastasrob_* rows to Script 50e's ReportNumbers `rr`.
-    Returns 0, or 1 when a required input is missing (the experiment is then skipped, said so, nothing written)."""
+    """Writes 50_64..50_68 and adds the pastasrob_* rows to `rr`.
+    Returns 0, or 1 when a required input is missing (the step is then skipped, said so, nothing written)."""
     try:
         import pastas as ps
     except ImportError:
-        warn("E20 skipped: pastas is not importable - install it in the venv (requirements.txt)")
+        warn("48b skipped: pastas is not importable - install it in the venv (requirements.txt)")
         return 1
     if not UKCP18_SAMPLE_FACTORS.exists():
-        warn(f"E20 skipped: {UKCP18_SAMPLE_FACTORS} not found (data/ukcp18/README.md)")
+        warn(f"48b skipped: {UKCP18_SAMPLE_FACTORS} not found (data/ukcp18/README.md)")
         return 1
     ps.set_log_level("ERROR")
-    DIR_50E.mkdir(parents=True, exist_ok=True)
-    s48 = load_script("48_pastas_crosscheck.py", "_s48_for_e20")
-    s39 = load_script("39_ccw_hindcast.py", "_s39_for_e20")
-    s50b = load_script("50b_datum_bases.py", "_s50b_for_e20")
+    DIR_48B.mkdir(parents=True, exist_ok=True)
+    s48 = load_script("48_pastas_crosscheck.py", "_s48_for_48b")
+    s39 = load_script("39_ccw_hindcast.py", "_s39_for_48b")
+    s50b = load_script("50b_datum_bases.py", "_s50b_for_48b")
     lev, lev_cols, cl, master, mb, _mb_all, _ws = s48.load_inputs()
     c, miss = filled_climate(cl)
     P, E = spread_daily(c, c.index[0])
-    info(f"E20: Pastas {ps.__version__}; {len(master)} reference wells; daily stresses {P.index[0].date()} to "
+    info(f"Pastas {ps.__version__}; {len(master)} reference wells; daily stresses {P.index[0].date()} to "
          f"{P.index[-1].date()}; climate months filled with their calendar-month mean: "
          f"{', '.join(t.strftime('%Y-%m') for t in miss) or 'none'}")
 
-    step("E20 test 1: the 2018 split, both ways")
+    phase(2, "Test 1: the 2018 split, both ways")
     d1 = test1(ps, s48, lev, lev_cols, master, P, E)
     d1.to_csv(OUT_50_PASTAS_SPLIT, index=False, float_format="%.6g"); saved(OUT_50_PASTAS_SPLIT.name)
 
-    step("E20 test 2: the 1989-96 hindcast from the climate record's start")
+    phase(3, "Test 2: the 1989-96 hindcast from the climate record's start")
     cw, models = cw_fits(ps, s48, lev, lev_cols, master, mb, P, E)
     cw.to_csv(OUT_50_PASTAS_CW_FITS, index=False, float_format="%.6g"); saved(OUT_50_PASTAS_CW_FITS.name)
     h = test2(s39, cw, models, c.index[0])
     h.to_csv(OUT_50_PASTAS_HINDCAST, index=False, float_format="%.6g"); saved(OUT_50_PASTAS_HINDCAST.name)
 
-    step("E20 test 3: summer falls through Script 50b's method pass")
+    phase(4, "Test 3: summer falls through Script 50b's method pass")
     p3 = test3(s50b, cw)
     p3.to_csv(OUT_50_PASTAS_PROJECTION, index=False, float_format="%.6g"); saved(OUT_50_PASTAS_PROJECTION.name)
     # recompute check: the fitted floor's paper-set falls must be Script 50b's own
@@ -512,14 +522,33 @@ def run(rr) -> int:
         theirs = float(b50[f"projection_{e}_summer_fall_{METHOD}_model_b_p50"])
         rr.add(f"pastasrob_check_fall_{e}_ff_minus_50b", mine - theirs, unit="m",
                note="identity: the fitted floor's paper-set fall here less Script 50b's own (expected 0)")
-        (step if abs(mine - theirs) < 1e-9 else warn)(f"E20 recompute check {e}: {mine:.6f} m here, {theirs:.6f} m in 50b")
+        (step if abs(mine - theirs) < 1e-9 else warn)(f"recompute check {e}: {mine:.6f} m here, {theirs:.6f} m in 50b")
 
     vd = summarise(rr, d1, h, p3, cw, ps.__version__)
     vd.to_csv(OUT_50_PASTAS_VERDICTS, index=False, float_format="%.6g"); saved(OUT_50_PASTAS_VERDICTS.name)
     for r in vd[vd["well_set"] == "common"].itertuples():
         if pd.notna(r.delta):
-            result(f"E20 {r.quantity} (n={r.n_wells})", f"fitted floor {r.fitted_floor:+.3f}, Pastas {r.pastas:+.3f}, "
+            result(f"{r.quantity} (n={r.n_wells})", f"fitted floor {r.fitted_floor:+.3f}, Pastas {r.pastas:+.3f}, "
                    f"delta {r.delta:+.3f}: {'MATERIAL' if r.material else 'not material'}")
     rev = vd[vd["ordering_holds"].notna() & ~vd["ordering_holds"].fillna(True).astype(bool)]
-    result("E20 orderings and signs reversed", ", ".join(rev["quantity"]) or "none")
+    result("orderings and signs reversed", ", ".join(rev["quantity"]) or "none")
     return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Paper M's out-of-sample tests with Pastas's own coefficients (robustness check)")
+    ap.parse_args()
+    banner("48b", "Paper M's out-of-sample tests with Pastas's own coefficients (robustness check)", version=__version__)
+    phase(1, "Inputs: Script 48's record and climate; Scripts 39 and 50b read-only")
+    rr = ReportNumbers()
+    rc = run(rr)
+    if rc:
+        return 0                                    # skipped, said so above; nothing written
+    phase(5, "Report numbers")
+    rr.save(OUT_48B_REPORT_NUMBERS); saved(f"{OUT_48B_REPORT_NUMBERS.name} ({len(rr.rows)} rows)")
+    done("48b")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

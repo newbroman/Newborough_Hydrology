@@ -7,7 +7,7 @@ Paper 2 has no pipeline of its own (D-383, extended to every paper of the series
 **To reproduce the paper's numbers:**
 
 ```bash
-python3 run_analysis.py --paper 2            # the 36 steps below, in pipeline order
+python3 run_analysis.py --paper 2            # the 31 steps below, in pipeline order
 python3 tools/paper_route.py --paper 2 --verify   # do the paper's fields recompute from the CSVs the run wrote?
 ```
 
@@ -17,7 +17,7 @@ python3 tools/paper_route.py --paper 2 --verify   # do the paper's fields recomp
 
 - **286 fields** shown (442 uses in the text, tables and captions): 261 from the outputs of 17 steps, 25 from constants in `src/utils`. A further 32 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
 - **8 figures** and **3 tables**, each traced to the step that makes it.
-- **The route: 36 of the 68 steps** of a full run (17 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
+- **The route: 31 of the 69 steps** of a full run (17 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 
 ## The run order
 
@@ -25,41 +25,36 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 
 | Step | Script | What it does | In the route because | Outputs the paper uses |
 |---|---|---|---|---|
-| 1 | `01_data_prep.py` | Data preparation | 14 field(s); feeds 01b_water_table, 02_clustering, 03_state_space_model, 06_pearson_extended, 07_spatial_coefficients, 08_model_benchmarking, run_09_scraping, run_10_clearfell, 11_forecasting_thresholds, 00_climate_summary, 14_climate_projections, 15_depth_dependent_pet, 17_wtf_specific_yield, 16_water_bal, 18_wtf_spatial, 19_spatial_groundwater, 20_spatial_figures, 21_forestry_scenarios, 25_coastal_gradient, 26_van_willegen_msl, 26b_van_willegen_msl_projections, 26d_spring_summer_gap, 29_c3_within_variance_check, 37b_driver_footing, 38_coastal_transect, 39_ccw_hindcast, 40_shoreline_retreat, 43_ranwell_sites, 44_ranwell_hindcast, 45_wet_area_model, 48_pastas_crosscheck, 50b_datum_bases, 50e_drier_epochs | `01_report_numbers.csv`, `01_locations.csv` |
-| 2 | `01b_water_table.py` | The water table | feeds 08_model_benchmarking, 19_spatial_groundwater, 20_spatial_figures, 44_ranwell_hindcast, 48_pastas_crosscheck, 50b_datum_bases | — |
-| 3 | `02_clustering.py` | Behavioural clustering | 6 field(s); feeds 03_state_space_model, 06_pearson_extended, 08_model_benchmarking, run_10_clearfell, 11_forecasting_thresholds, 14_climate_projections, 15_depth_dependent_pet, 18_wtf_spatial, 19_spatial_groundwater, 25_coastal_gradient, 26_van_willegen_msl, 26d_spring_summer_gap, 29_c3_within_variance_check, 44_ranwell_hindcast | `02_report_numbers.csv` |
-| 4 | `03_state_space_model.py` | State-space regression + LCSC | 1 field(s); feeds 01_data_prep, 07_spatial_coefficients, 08_model_benchmarking, run_09_scraping, run_10_clearfell, 11_forecasting_thresholds, 15_depth_dependent_pet, 17_wtf_specific_yield, 16_water_bal, 18_wtf_spatial, 19_spatial_groundwater, 20_spatial_figures, 21_forestry_scenarios, 25_coastal_gradient, 26_van_willegen_msl, 26b_van_willegen_msl_projections, 26d_spring_summer_gap, 37b_driver_footing, 38_coastal_transect, 39_ccw_hindcast, 09f_management_effects, 44_ranwell_hindcast, 45_wet_area_model, 48_pastas_crosscheck, 50b_datum_bases, 50e_drier_epochs | `03_report_numbers.csv` |
+| 1 | `01_data_prep.py` | Data preparation | 14 field(s); feeds 01b_water_table, 02_clustering, 03_state_space_model, 06_pearson_extended, 07_spatial_coefficients, 08_model_benchmarking, run_09_scraping, run_10_clearfell, 11_forecasting_thresholds, 00_climate_summary, 14_climate_projections, 15_depth_dependent_pet, 17_wtf_specific_yield, 16_water_bal, 18_wtf_spatial, 19_spatial_groundwater, 20_spatial_figures, 21_forestry_scenarios, 25_coastal_gradient, 26_van_willegen_msl, 26b_van_willegen_msl_projections, 26d_spring_summer_gap, 29_c3_within_variance_check, 37b_driver_footing, 38_coastal_transect, 40_shoreline_retreat, 45_wet_area_model | `01_report_numbers.csv`, `01_locations.csv` |
+| 2 | `01b_water_table.py` | The water table | feeds 08_model_benchmarking, 19_spatial_groundwater, 20_spatial_figures | — |
+| 3 | `02_clustering.py` | Behavioural clustering | 6 field(s); feeds 03_state_space_model, 06_pearson_extended, 08_model_benchmarking, run_10_clearfell, 11_forecasting_thresholds, 14_climate_projections, 15_depth_dependent_pet, 18_wtf_spatial, 19_spatial_groundwater, 25_coastal_gradient, 26_van_willegen_msl, 26d_spring_summer_gap, 29_c3_within_variance_check | `02_report_numbers.csv` |
+| 4 | `03_state_space_model.py` | State-space regression + LCSC | 1 field(s); feeds 01_data_prep, 07_spatial_coefficients, 08_model_benchmarking, run_09_scraping, run_10_clearfell, 11_forecasting_thresholds, 15_depth_dependent_pet, 17_wtf_specific_yield, 16_water_bal, 18_wtf_spatial, 19_spatial_groundwater, 20_spatial_figures, 21_forestry_scenarios, 25_coastal_gradient, 26_van_willegen_msl, 26b_van_willegen_msl_projections, 26d_spring_summer_gap, 37b_driver_footing, 38_coastal_transect, 09f_management_effects, 45_wet_area_model | `03_report_numbers.csv` |
 | 7 | `06_pearson_extended.py` | Pearson extended network integration | feeds 01_data_prep, run_10_clearfell, 25_coastal_gradient, 26_van_willegen_msl | — |
 | 8 | `07_spatial_coefficients.py` | Spatial coefficient mapping | 2 field(s); feeds run_10_clearfell, 29_c3_within_variance_check | `07_coeff_maps_data.csv` |
-| 9 | `08_model_benchmarking.py` | Model benchmarking | feeds 18_wtf_spatial, 48_pastas_crosscheck | — |
+| 9 | `08_model_benchmarking.py` | Model benchmarking | feeds 18_wtf_spatial | — |
 | 10 | `run_09_scraping.py` | Scraping analysis suite | 56 field(s); Figure 1; Figure 2; feeds 21_forestry_scenarios, 37b_driver_footing, 09f_management_effects | `09_scrape_08_ceh36_robustness.png`, `09_scrape_report_numbers.csv`, `09b_04_scenario_comparison.csv`, `09b_report_numbers.csv`, `09c_02_summer_minima_shifts.csv`, `09c_04_summer_minima_paired.png`, `09c_report_numbers.csv`, `09d_02_summer_scenario_comparison.csv`, `09e_report_numbers.csv` |
 | 11 | `run_10_clearfell.py` | Clear-fell BACI analysis suite | 121 field(s); Figure 3; Figure 5; Table 1; Table 2; Table 2; feeds 01_data_prep, run_09_scraping, 19_spatial_groundwater, 20_spatial_figures, 21_forestry_scenarios, 25_coastal_gradient, 37b_driver_footing, 09f_management_effects | `10_consolidated_report_numbers.csv`, `10a_01_ancova_comparison_table.csv`, `10a_07_cusum_impact.png`, `10a_09_coastal_scale_factor.csv`, `10a_12_control_subset_sensitivity.csv`, `10a_13_era_split.csv`, `10a_18_trial_design_table.csv`, `10a_report_numbers.csv`, `10d_02_summer_minima_shifts.csv`, `10d_report_numbers.csv`, `10e_03_coefficient_shifts.png`, `10e_report_numbers.csv`, `10f_01_ssm_residual_results.csv`, `10f_report_numbers.csv`, `10h_01_synthetic_calibration.csv`, `10h_report_numbers.csv` |
 | 12 | `11_forecasting_thresholds.py` | Forecasting and critical thresholds | 13 field(s) | `11_forecast_winter_transfer_functions.csv` |
 | 15 | `00_climate_summary.py` | Climate summary outputs | feeds 14_climate_projections | — |
 | 16 | `14_climate_projections.py` | Figure: Climate trajectory projections | 2 field(s); feeds 25_coastal_gradient | `14_summer_trend_stats.csv` |
-| 20 | `15_depth_dependent_pet.py` | Depth-dependent PET analysis | feeds 16_water_bal, 19_spatial_groundwater, 50b_datum_bases | — |
+| 20 | `15_depth_dependent_pet.py` | Depth-dependent PET analysis | feeds 16_water_bal, 19_spatial_groundwater | — |
 | 21 | `17_wtf_specific_yield.py` | WTF cluster Sy estimation | feeds run_09_scraping | — |
 | 22 | `16_water_bal.py` | Water balance decomposition | feeds 20_spatial_figures | — |
 | 23 | `18_wtf_spatial.py` | WTF spatial analysis and Sy mapping | feeds 01_data_prep, run_09_scraping, 19_spatial_groundwater, 20_spatial_figures, 21_forestry_scenarios, 29_c3_within_variance_check | — |
-| 24 | `19_spatial_groundwater.py` | Spatial groundwater analysis | 2 field(s); feeds 50b_datum_bases | `19_report_numbers.csv` |
-| 25 | `20_spatial_figures.py` | Spatial paper figures | 23 field(s); Figure 7; Figure 8; feeds run_09_scraping, run_10_clearfell, 25_coastal_gradient, 37b_driver_footing, 09f_management_effects, 44_ranwell_hindcast | `20_drawdown_perwell.csv`, `20_drawdown_propagation_nohead.png`, `20_msl5_report_numbers.csv`, `20_report_numbers.csv`, `20_scrape_drawdown_nohead.png`, `20_scrape_report_numbers.csv` |
+| 24 | `19_spatial_groundwater.py` | Spatial groundwater analysis | 2 field(s) | `19_report_numbers.csv` |
+| 25 | `20_spatial_figures.py` | Spatial paper figures | 23 field(s); Figure 7; Figure 8; feeds run_09_scraping, run_10_clearfell, 25_coastal_gradient, 37b_driver_footing, 09f_management_effects | `20_drawdown_perwell.csv`, `20_drawdown_propagation_nohead.png`, `20_msl5_report_numbers.csv`, `20_report_numbers.csv`, `20_scrape_drawdown_nohead.png`, `20_scrape_report_numbers.csv` |
 | 26 | `21_forestry_scenarios.py` | Forestry scenarios and management figures | 6 field(s); Figure 4; Figure 6 | `21_forestry_04_baci_zone_violin.png`, `21_forestry_05_scenario_comparison.jpg`, `21_report_numbers.csv` |
-| 27 | `25_coastal_gradient.py` | Coastal-retreat gradient analysis | 4 field(s); feeds run_09_scraping, run_10_clearfell, 20_spatial_figures, 26d_spring_summer_gap, 29_c3_within_variance_check, 37b_driver_footing, 38_coastal_transect, 40_shoreline_retreat, 09f_management_effects, 44_ranwell_hindcast | `25_03_cluster_partition.csv`, `25_12_window_sweep.csv`, `25_report_numbers.csv` |
-| 31 | `26_van_willegen_msl.py` | Van Willegen 5-year MSL aggregation | 5 field(s); feeds 20_spatial_figures, 26b_van_willegen_msl_projections, 26d_spring_summer_gap, 44_ranwell_hindcast | `26_index_precision_by_cluster.csv`, `26_report_numbers.csv` |
+| 27 | `25_coastal_gradient.py` | Coastal-retreat gradient analysis | 4 field(s); feeds run_09_scraping, run_10_clearfell, 20_spatial_figures, 26d_spring_summer_gap, 29_c3_within_variance_check, 37b_driver_footing, 38_coastal_transect, 40_shoreline_retreat, 09f_management_effects | `25_03_cluster_partition.csv`, `25_12_window_sweep.csv`, `25_report_numbers.csv` |
+| 31 | `26_van_willegen_msl.py` | Van Willegen 5-year MSL aggregation | 5 field(s); feeds 20_spatial_figures, 26b_van_willegen_msl_projections, 26d_spring_summer_gap | `26_index_precision_by_cluster.csv`, `26_report_numbers.csv` |
 | 32 | `26b_van_willegen_msl_projections.py` | UKCP18 MSL5 climate projections | feeds 19_spatial_groundwater | — |
 | 34 | `26d_spring_summer_gap.py` | Spring level against the summer minimum that follows it, from 2010 | feeds 40_shoreline_retreat | — |
 | 36 | `29_c3_within_variance_check.py` | Cluster framework diagnostic | 1 field(s) | `29_within_c3_variance.csv` |
 | 43 | `37b_driver_footing.py` | Part B: comparative driver footing | 3 field(s) | `37b_driver_footing.csv` |
 | 48 | `38_coastal_transect.py` | Coast-to-inland MAM transect | feeds 40_shoreline_retreat | `38_report_numbers.csv` |
-| 49 | `39_ccw_hindcast.py` | SSM hindcast against the 1989–96 CCW record | feeds 50b_datum_bases, 50e_drier_epochs | — |
-| 50 | `40_shoreline_retreat.py` | Shoreline retreat from the digitised coastline epochs | feeds 20_spatial_figures, 25_coastal_gradient, 38_coastal_transect, 44_ranwell_hindcast | — |
+| 50 | `40_shoreline_retreat.py` | Shoreline retreat from the digitised coastline epochs | feeds 20_spatial_figures, 25_coastal_gradient, 38_coastal_transect | — |
 | 52 | `09f_management_effects.py` | Figure: management-interventions + coastal-retreat spatial reach | 1 field(s); feeds run_09_scraping, 37b_driver_footing | `09f_report_numbers.csv` |
-| 55 | `43_ranwell_sites.py` | Ranwell Fig 3 water-table sites | feeds 44_ranwell_hindcast | — |
-| 56 | `44_ranwell_hindcast.py` | Ranwell's 1951–53 readings against the SSM hindcast and the modern water-table surface | feeds 50b_datum_bases | — |
 | 57 | `45_wet_area_model.py` | The Sentinel-2 wet-area model | feeds 46_wet_area_feed | — |
 | 58 | `46_wet_area_feed.py` | The public wet-area feed living/wet_area_model.json | feeds 19_spatial_groundwater | — |
-| 61 | `48_pastas_crosscheck.py` | Pastas cross-check of the per-well SSM | feeds 50b_datum_bases, 50e_drier_epochs | — |
-| 63 | `50b_datum_bases.py` *(optin)* | Which datum and drainage base the record supports | feeds 50e_drier_epochs | — |
 | 66 | `50e_drier_epochs.py` *(optin)* | Drier epochs and forcing | 1 field(s) | `50e_report_numbers.csv` |
 
 *(optin)*: an opt-in diagnostic, outside a plain `--full` run but part of `--with-supplementary` and of this route.
@@ -124,18 +119,14 @@ Files the route's steps read that no step writes: the record, the weather, the g
 | `data/Ecohydrology_dataset.xlsx` | Dune slack Ecohydrology Dataset (quadrat hydrology metrics and mean Ellenberg-F); van Willegen et al. (2024), Mendeley Data | CC BY 4.0; not redistributed: held in the private repository | 26_van_willegen_msl |
 | `data/Newborough_Cleaned_For_Model.csv` | Newborough Warren dipwell record, 2005–2026; M. Hollingham (the author) | CC BY 4.0 | 01_data_prep |
 | `data/RAF_Valley_Climate.csv` | Met Office Historic Station Data, Valley (monthly); Met Office | Open Government Licence v3.0 | 01_data_prep, 16_water_bal |
-| `data/canopy_history.csv` | Canopy and felling history per well; M. Hollingham (site history) | CC BY 4.0 | 44_ranwell_hindcast |
-| `data/ccw_1989_1996_code_map.csv` | CCW code to modern well map; M. Hollingham (this project) | CC BY 4.0 | 50b_datum_bases, 50e_drier_epochs |
-| `data/ccw_1989_1996_depths.csv` | CCW dipwell readings, 1989–96; Countryside Council for Wales (now Natural Resources Wales) | Open Government Licence v3.0 | 50b_datum_bases, 50e_drier_epochs |
-| `data/forest_ground_prep.csv` | Forest ground preparation per well; M. Hollingham (site history) | CC BY 4.0 | 44_ranwell_hindcast |
-| `data/geo/Features.kml` | Site features (vector); M. Hollingham | CC BY 4.0 | 01b_water_table, 20_spatial_figures, 29_c3_within_variance_check, 40_shoreline_retreat, 43_ranwell_sites, 44_ranwell_hindcast |
+| `data/geo/Features.kml` | Site features (vector); M. Hollingham | CC BY 4.0 | 01b_water_table, 20_spatial_figures, 29_c3_within_variance_check, 40_shoreline_retreat |
 | `data/geo/broadleaf_restock.geojson` | EPSG:27700 reprojections and the forest boundary; M. Hollingham (tools/reproject_kml_to_osgb_geojson.py) | CC BY 4.0 | 01_data_prep |
 | `data/geo/broadleaf_restock.kml` | Management layers digitised by the author (clearfell, broadleaf restock, clay); M. Hollingham (Google Earth / QGIS) | CC BY 4.0 | 20_spatial_figures |
 | `data/geo/clay.kml` | Management layers digitised by the author (clearfell, broadleaf restock, clay); M. Hollingham (Google Earth / QGIS) | CC BY 4.0 | 25_coastal_gradient, 40_shoreline_retreat |
 | `data/geo/clearfell.geojson` | EPSG:27700 reprojections and the forest boundary; M. Hollingham (tools/reproject_kml_to_osgb_geojson.py) | CC BY 4.0 | 01_data_prep, run_10_clearfell, 18_wtf_spatial, 20_spatial_figures |
 | `data/geo/clearfell.kml` | Management layers digitised by the author (clearfell, broadleaf restock, clay); M. Hollingham (Google Earth / QGIS) | CC BY 4.0 | 40_shoreline_retreat |
 | `data/geo/coast1899.kml` | 1899 high-water mark and dune edge; M. Hollingham, traced from OS Anglesey XXV.NW (revised 1899) via the National Library of Scotland | CC BY 4.0 (the author's own tracing); National Library of Scotland acknowledged | 40_shoreline_retreat |
-| `data/geo/coast2006.kml` | Dune-edge shorelines traced from aerial imagery; M. Hollingham (Google Earth Pro tracings) | CC BY 4.0 | 40_shoreline_retreat, 44_ranwell_hindcast |
+| `data/geo/coast2006.kml` | Dune-edge shorelines traced from aerial imagery; M. Hollingham (Google Earth Pro tracings) | CC BY 4.0 | 40_shoreline_retreat |
 | `data/geo/coast2006B_blind.kml` | Dune-edge shorelines traced from aerial imagery; M. Hollingham (Google Earth Pro tracings) | CC BY 4.0 | 40_shoreline_retreat |
 | `data/geo/coast2009.kml` | Dune-edge shorelines traced from aerial imagery; M. Hollingham (Google Earth Pro tracings) | CC BY 4.0 | 40_shoreline_retreat |
 | `data/geo/coast2017.kml` | Dune-edge shorelines traced from aerial imagery; M. Hollingham (Google Earth Pro tracings) | CC BY 4.0 | 40_shoreline_retreat |
@@ -143,31 +134,21 @@ Files the route's steps read that no step writes: the record, the weather, the g
 | `data/geo/coast2020-03-31.kml` | Dune-edge shorelines traced from aerial imagery; M. Hollingham (Google Earth Pro tracings) | CC BY 4.0 | 40_shoreline_retreat |
 | `data/geo/coast2021.kml` | Dune-edge shorelines traced from aerial imagery; M. Hollingham (Google Earth Pro tracings) | CC BY 4.0 | 40_shoreline_retreat |
 | `data/geo/coast2026.kml` | Dune-edge shorelines traced from aerial imagery; M. Hollingham (Google Earth Pro tracings) | CC BY 4.0 | 40_shoreline_retreat |
-| `data/geo/coastline_eroding_hwm.geojson` | Eroding Caernarfon Bay MHW, clipped from coastline_hwm; OpenStreetMap contributors (derived here) | ODbL | 01_data_prep, 44_ranwell_hindcast |
+| `data/geo/coastline_eroding_hwm.geojson` | Eroding Caernarfon Bay MHW, clipped from coastline_hwm; OpenStreetMap contributors (derived here) | ODbL | 01_data_prep |
 | `data/geo/coastline_hwm.geojson` | Mean high water, the whole site; OpenStreetMap contributors (natural=coastline, Overpass API) | ODbL | 01b_water_table, 19_spatial_groundwater, 20_spatial_figures |
 | `data/geo/forest_boundary.geojson` | EPSG:27700 reprojections and the forest boundary; M. Hollingham (tools/reproject_kml_to_osgb_geojson.py) | CC BY 4.0 | 01_data_prep, 25_coastal_gradient |
 | `data/geo/lidar_wg_2020_22_10m.tif` | Welsh Government LiDAR DTM 2020–22, averaged to 10 m; Welsh Government, via DataMapWales | Open Government Licence v3.0 | 01b_water_table, 26d_spring_summer_gap |
 | `data/geo/lidar_wg_2020_22_tiles.csv` | The LiDAR tile list: survey date, URL and SHA-256 per tile; this project (tools/build_wide_dem.py) | CC BY 4.0 | 01b_water_table |
-| `data/geo/newborough_dem.tif` | LiDAR DTM, 2 m (2021–22 survey, March 2023 release); Natural Resources Wales / Welsh Government, via DataMapWales | Open Government Licence v3.0 | 01b_water_table, 20_spatial_figures, 25_coastal_gradient, 26d_spring_summer_gap, 40_shoreline_retreat, 43_ranwell_sites, 44_ranwell_hindcast |
-| `data/geo/ranwell_1959_control.csv` | Ranwell (1959) Fig. 3: control points and pipe-site positions; M. Hollingham, read from Ranwell (1959) Fig. 3 | CC BY 4.0 (the author's own digitising); positions cited from Ranwell (1959) | 43_ranwell_sites |
-| `data/geo/ranwell_1959_sites_georef_px.csv` | Ranwell (1959) Fig. 3: control points and pipe-site positions; M. Hollingham, read from Ranwell (1959) Fig. 3 | CC BY 4.0 (the author's own digitising); positions cited from Ranwell (1959) | 43_ranwell_sites |
-| `data/geo/ranwell_1959_sites_martin.csv` | Ranwell (1959) Fig. 3: control points and pipe-site positions; M. Hollingham, read from Ranwell (1959) Fig. 3 | CC BY 4.0 (the author's own digitising); positions cited from Ranwell (1959) | 43_ranwell_sites |
-| `data/geo/ranwell_1959_sites_px.csv` | Ranwell (1959) Fig. 3: control points and pipe-site positions; M. Hollingham, read from Ranwell (1959) Fig. 3 | CC BY 4.0 (the author's own digitising); positions cited from Ranwell (1959) | 43_ranwell_sites |
-| `data/geo/ranwell_features.kml` | Slack outlines and ridge traced from Ranwell's sketch; M. Hollingham, traced from Ranwell (1959) | CC BY 4.0 (the author's own tracing); cited from Ranwell (1959) | 43_ranwell_sites |
-| `data/geo/ranwell_ridge.kml` | Slack outlines and ridge traced from Ranwell's sketch; M. Hollingham, traced from Ranwell (1959) | CC BY 4.0 (the author's own tracing); cited from Ranwell (1959) | 43_ranwell_sites |
+| `data/geo/newborough_dem.tif` | LiDAR DTM, 2 m (2021–22 survey, March 2023 release); Natural Resources Wales / Welsh Government, via DataMapWales | Open Government Licence v3.0 | 01b_water_table, 20_spatial_figures, 25_coastal_gradient, 26d_spring_summer_gap, 40_shoreline_retreat |
 | `data/geo/site_outline.geojson` | Site outline (union of site_boundary.kml); this project (tools/make_site_outline.py) | CC BY 4.0 | 07_spatial_coefficients, 18_wtf_spatial, 19_spatial_groundwater, 20_spatial_figures, 26d_spring_summer_gap, 40_shoreline_retreat |
 | `data/geo/streams.kml` | Stream network from the DEM; this project (GRASS r.watershed; src/utils/mask_streams_to_land.py) | CC BY 4.0 | 01b_water_table |
 | `data/geo/study_area.geojson` | The study area on the DEM's catchments; M. Hollingham (tools/make_study_area.py) | CC BY 4.0 (the author's own work) | 01b_water_table, 19_spatial_groundwater |
 | `data/geo/tidal_levels_caernarfon_bar.csv` | Admiralty tidal levels, Caernarfon Bar; UK Hydrographic Office | © Crown copyright, UK Hydrographic Office (not OGL); not redistributed: held in the private repository | 01b_water_table |
-| `data/midas_weather/valley_01145/hourly_weather/` — 67 files, `midas-open_uk-hourly-weather-obs_dv-202407_gwynedd_01145_valley_qcv-1_1957.csv.gz` … `midas-open_uk-hourly-weather-obs_dv-202407_gwynedd_01145_valley_qcv-1_2023.csv.gz` | MIDAS Open: UK hourly weather observation data and UK hourly solar radiation data, v202407, Valley (src_id 01145); Met Office, via CEDA | Open Government Licence v3.0 | 40_shoreline_retreat, 48_pastas_crosscheck |
-| `data/ranwell_1950_53_parc_mawr_rain.csv` | Ranwell's 1950–53 readings and rainfall, digitised from his figures; Ranwell (1959), J. Ecol. 47(3), 571–601 | cited from Ranwell (1959); the values are facts read from his published figures, and the paper itself keeps its copyright and is not reproduced | 44_ranwell_hindcast |
-| `data/ranwell_1951_53_monthly_ranges.csv` | Ranwell's 1950–53 readings and rainfall, digitised from his figures; Ranwell (1959), J. Ecol. 47(3), 571–601 | cited from Ranwell (1959); the values are facts read from his published figures, and the paper itself keeps its copyright and is not reproduced | 44_ranwell_hindcast |
-| `data/ranwell_1951_53_water_levels.csv` | Ranwell's 1950–53 readings and rainfall, digitised from his figures; Ranwell (1959), J. Ecol. 47(3), 571–601 | cited from Ranwell (1959); the values are facts read from his published figures, and the paper itself keeps its copyright and is not reproduced | 44_ranwell_hindcast, 50b_datum_bases |
+| `data/midas_weather/valley_01145/hourly_weather/` — 67 files, `midas-open_uk-hourly-weather-obs_dv-202407_gwynedd_01145_valley_qcv-1_1957.csv.gz` … `midas-open_uk-hourly-weather-obs_dv-202407_gwynedd_01145_valley_qcv-1_2023.csv.gz` | MIDAS Open: UK hourly weather observation data and UK hourly solar radiation data, v202407, Valley (src_id 01145); Met Office, via CEDA | Open Government Licence v3.0 | 40_shoreline_retreat |
 | `data/sentinel/hindcast_monthly.csv` | Sentinel-2 L2A wet-area series, scene manifest and fit; derived from Copernicus Sentinel-2 data (ESA; scenes via Earth Search) | Copernicus Sentinel data licence | 45_wet_area_model |
 | `data/sentinel/sentinel_scene_manifest.csv` | Sentinel-2 L2A wet-area series, scene manifest and fit; derived from Copernicus Sentinel-2 data (ESA; scenes via Earth Search) | Copernicus Sentinel data licence | 01b_water_table |
 | `data/sentinel/two_class_series.csv` | Sentinel-2 L2A wet-area series, scene manifest and fit; derived from Copernicus Sentinel-2 data (ESA; scenes via Earth Search) | Copernicus Sentinel data licence | 45_wet_area_model |
 | `data/sentinel/well_fit.csv` | Sentinel-2 L2A wet-area series, scene manifest and fit; derived from Copernicus Sentinel-2 data (ESA; scenes via Earth Search) | Copernicus Sentinel data licence | 46_wet_area_feed |
-| `data/ukcp18/ukcp18_b8110_sample_factors.csv` | UKCP18 per-sample seasonal factors (b8110, Wales, RCP8.5); Met Office Hadley Centre, via CEDA (derived here) | Open Government Licence v3.0 | 50b_datum_bases, 50e_drier_epochs |
 | `data/waves/era5_waves_frontage_hourly.csv.gz` | ERA5 hourly wave fields off the Newborough frontage (reanalysis-era5-single-levels), 2004–2023; Copernicus Climate Change Service (C3S) / ECMWF; read from Google's public ARCO-ERA5 copy | Licence to use Copernicus Products | 40_shoreline_retreat |
 | `data/well_metadata.csv` | Well positions, ground and pipe-top elevations; M. Hollingham (the author) | CC BY 4.0 | 01_data_prep, run_10_clearfell, 25_coastal_gradient, 38_coastal_transect, 40_shoreline_retreat |
 
@@ -177,18 +158,10 @@ Files the route's steps read that no step writes: the record, the weather, the g
 |---|---|---|---|---|---|
 | Newborough Warren dipwell record, 2005–2026 | M. Hollingham (the author) | CC BY 4.0 | this repository; Zenodo doi:10.5281/zenodo.19567643 | LICENSE-docs (the dipwell records the author collected); readme.md Licensing (Groundwater Data © M. Hollingham); Paper M Data availability | — |
 | Well positions, ground and pipe-top elevations | M. Hollingham (the author) | CC BY 4.0 | this repository | LICENSE-docs (data the author collected) | DEM_Ground_Elev is sampled from the NRW LiDAR DTM (OGL) |
-| Canopy and felling history per well | M. Hollingham (site history) | CC BY 4.0 | this repository | LICENSE-docs (data the author collected) | the source column names each row's informant and date |
-| Forest ground preparation per well | M. Hollingham (site history) | CC BY 4.0 | this repository | LICENSE-docs (data the author collected) | the source column names each row's informant and date |
 | Met Office Historic Station Data, Valley (monthly) | Met Office | Open Government Licence v3.0 | https://www.metoffice.gov.uk/pub/data/weather/uk/climate/stationdata/valleydata.txt | data/CLIMATE_PROVENANCE.md; LICENSE-docs | © Crown copyright. Historic Station Data, not MIDAS Open (CLIMATE_PROVENANCE.md); the MIDAS Open files are data/midas_weather/ |
 | MIDAS Open: UK hourly weather observation data and UK hourly solar radiation data, v202407, Valley (src_id 01145) | Met Office, via CEDA | Open Government Licence v3.0 | CEDA badc/ukmo-midas-open, doi:10.5285/c50776e4903942cdb329589da70b83fe (hourly weather), doi:10.5285/0afba628c2f4462da68b0a81ebf1ff4c (radiation) | data/MIDAS_WEATHER_PROVENANCE.md | © Crown copyright, Met Office; stored gzipped, content unchanged |
 | ERA5 hourly wave fields off the Newborough frontage (reanalysis-era5-single-levels), 2004–2023 | Copernicus Climate Change Service (C3S) / ECMWF; read from Google's public ARCO-ERA5 copy | Licence to use Copernicus Products | doi:10.24381/cds.adbb2d47 (Hersbach et al. 2023) | data/WAVES_PROVENANCE.md | acknowledge: Generated using Copernicus Climate Change Service information [2026] |
-| CCW dipwell readings, 1989–96 | Countryside Council for Wales (now Natural Resources Wales) | Open Government Licence v3.0 | transcribed from the CCW block of the author's workbook (data/CCW_1989_1996_PROVENANCE.md) | data/CCW_1989_1996_PROVENANCE.md; LICENSE-docs; readme.md; Paper M Data availability | — |
-| CCW code to modern well map | M. Hollingham (this project) | CC BY 4.0 | this repository | data/CCW_1989_1996_PROVENANCE.md (the code map is this project's own work, CC BY 4.0) | — |
-| Ranwell's 1950–53 readings and rainfall, digitised from his figures | Ranwell (1959), J. Ecol. 47(3), 571–601 | cited from Ranwell (1959); the values are facts read from his published figures, and the paper itself keeps its copyright and is not reproduced | Ranwell, D. (1959) Newborough Warren, Anglesey: I. J. Ecol. 47(3), 571–601 | data/RANWELL_PROVENANCE.md (factual values from the printed figures; the paper is in copyright and not committed); LICENSE-docs (keeps its own terms) | Martin, 2026-12-23: "Ranwell's readings come from his paper". |
-| Ranwell (1959) Fig. 3: control points and pipe-site positions | M. Hollingham, read from Ranwell (1959) Fig. 3 | CC BY 4.0 (the author's own digitising); positions cited from Ranwell (1959) | Ranwell (1959) Fig. 3 | data/geo/GEO_PROVENANCE.md ("derived coordinates only; the scan stays out of the repos") | Martin, 2026-12-23: digitised by the author from Ranwell's paper; the scan stays out of the repositories. |
-| Slack outlines and ridge traced from Ranwell's sketch | M. Hollingham, traced from Ranwell (1959) | CC BY 4.0 (the author's own tracing); cited from Ranwell (1959) | Ranwell (1959) Fig. 3 | data/geo/GEO_PROVENANCE.md (no licence stated) | overlay only overlay only. Martin, 2026-12-23: traced by the author from Ranwell's paper. |
 | Dune slack Ecohydrology Dataset (quadrat hydrology metrics and mean Ellenberg-F) | van Willegen et al. (2024), Mendeley Data | CC BY 4.0; not redistributed: held in the private repository | Mendeley Data, V1, doi:10.17632/p4xvb6xxp9.1 (obtain from the archive; put at data/Ecohydrology_dataset.xlsx) | data/ECOHYDROLOGY_DATASET_PROVENANCE.md (CC BY 4.0, as the Mendeley Data page states, read 2026-12-24) | Martin, 2026-12-24: "Declare it; keep it private". Read by Script 26 (EbF cross-validation, Pass 7b); each pass skips without it |
-| UKCP18 per-sample seasonal factors (b8110, Wales, RCP8.5) | Met Office Hadley Centre, via CEDA (derived here) | Open Government Licence v3.0 | https://dap.ceda.ac.uk/badc/ukcp18/data/ (v20220425; data/ukcp18/URLS.txt, SHA256SUMS) | data/ukcp18/README.md; LICENSE-docs; readme.md; Paper M Data availability | © Crown copyright, Met Office; derived factors under the same licence |
 | LiDAR DTM, 2 m (2021–22 survey, March 2023 release) | Natural Resources Wales / Welsh Government, via DataMapWales | Open Government Licence v3.0 | DataMapWales | Paper M Data availability and Acknowledgements; readme.md (Contains NRW LiDAR information © Natural Resources Wales and Database Rights); data/geo/GEO_PROVENANCE.md (same survey as lidar_wg_2020_22) | — |
 | Welsh Government LiDAR DTM 2020–22, averaged to 10 m | Welsh Government, via DataMapWales | Open Government Licence v3.0 | DataMapWales tile catalogue (data/geo/lidar_wg_2020_22_tiles.csv) | data/geo/GEO_PROVENANCE.md (OGL v3.0, © Welsh Government); Paper M Data availability | rebuilt by tools/build_wide_dem.py |
 | The LiDAR tile list: survey date, URL and SHA-256 per tile | this project (tools/build_wide_dem.py) | CC BY 4.0 | this repository | LICENSE-docs (data in data/) | indexes the Welsh Government tiles (OGL) |
@@ -217,34 +190,34 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `Climate_dry_C3_Delta_storage_mm_abs_dp0` | 1 | 85 | `09b_04_scenario_comparison.csv` | Climate dry / C3 · Delta_storage_sustained_mm | run_09_scraping.py |
 | `Climate_dry_C3f_Delta_storage_mm_abs_dp0` | 1 | 60 | `09b_04_scenario_comparison.csv` | Climate dry / C5 · Delta_storage_sustained_mm | run_09_scraping.py |
 | `Climate_wet_C1_Delta_storage_mm_dp1` | 1 | 14.2 | `09b_04_scenario_comparison.csv` | Climate wet / C1 · Delta_storage_sustained_mm | run_09_scraping.py |
-| `Climate_wet_C3_Delta_storage_mm_dp1` | 1 | 44.5 | `09b_04_scenario_comparison.csv` | Climate wet / C3 · Delta_storage_sustained_mm | run_09_scraping.py |
+| `Climate_wet_C3_Delta_storage_mm_dp1` | 1 | 44.4 | `09b_04_scenario_comparison.csv` | Climate wet / C3 · Delta_storage_sustained_mm | run_09_scraping.py |
 | `scrape_propagation_near_n_positive_dp0` | 1 | 0 | `09b_report_numbers.csv` | scrape_propagation_near_n_positive | run_09_scraping.py |
 | `scrape_propagation_near_n_wells_dp0` | 1 | 8 | `09b_report_numbers.csv` | scrape_propagation_near_n_wells | run_09_scraping.py |
-| `scrape_propagation_near_db3_t_dp2` | 1 | −5.87 | `09b_report_numbers.csv` | scrape_propagation_near_db3_t | run_09_scraping.py |
-| `CoeffShift_Impact_mean_db1_pct_of_before_dp1` | 1 | −2.1 | `10_consolidated_report_numbers.csv` | CoeffShift_Impact_mean_db1_pct_of_before | run_10_clearfell.py |
-| `CoeffShift_Edge_mean_db1_pct_of_before_dp1` | 1 | −12.9 | `10_consolidated_report_numbers.csv` | CoeffShift_Edge_mean_db1_pct_of_before | run_10_clearfell.py |
+| `scrape_propagation_near_db3_t_dp2` | 1 | −6.05 | `09b_report_numbers.csv` | scrape_propagation_near_db3_t | run_09_scraping.py |
+| `CoeffShift_Impact_mean_db1_pct_of_before_dp1` | 1 | −8.1 | `10_consolidated_report_numbers.csv` | CoeffShift_Impact_mean_db1_pct_of_before | run_10_clearfell.py |
+| `CoeffShift_Edge_mean_db1_pct_of_before_dp1` | 1 | −13.0 | `10_consolidated_report_numbers.csv` | CoeffShift_Edge_mean_db1_pct_of_before | run_10_clearfell.py |
 | `CoeffShift_Coastal_Ctrl_mean_db1_pct_of_before_dp1` | 1 | −13.1 | `10_consolidated_report_numbers.csv` | CoeffShift_Coastal Ctrl_mean_db1_pct_of_before | run_10_clearfell.py |
-| `CoeffShift_Forest_Ctrl_mean_db1_pct_of_before_dp1` | 1 | −1.6 | `10_consolidated_report_numbers.csv` | CoeffShift_Forest Ctrl_mean_db1_pct_of_before | run_10_clearfell.py |
-| `era_split_free_global_impact_early_step_x0p001_dp3_plus` | 3 | +0.082 | `10a_13_era_split.csv` | WMC3-Forest5 / free_global / 2017-12..2020-12 · step_mm | run_10_clearfell.py |
-| `era_split_free_global_impact_late_step_x0p001_dp3_plus` | 3 | −0.138 | `10a_13_era_split.csv` | WMC3-Forest5 / free_global / 2021-01..2026-02 · step_mm | run_10_clearfell.py |
+| `CoeffShift_Forest_Ctrl_mean_db1_pct_of_before_dp1` | 1 | −0.8 | `10_consolidated_report_numbers.csv` | CoeffShift_Forest Ctrl_mean_db1_pct_of_before | run_10_clearfell.py |
+| `era_split_free_global_impact_early_step_x0p001_dp3_plus` | 3 | +0.073 | `10a_13_era_split.csv` | WMC3-Forest5 / free_global / 2017-12..2020-12 · step_mm | run_10_clearfell.py |
+| `era_split_free_global_impact_late_step_x0p001_dp3_plus` | 3 | −0.153 | `10a_13_era_split.csv` | WMC3-Forest5 / free_global / 2021-01..2026-02 · step_mm | run_10_clearfell.py |
 | `ceh36_dist_clearfell_m_dpm1` | 1 | 200 | `01_locations.csv` | ceh36 · dist_clearfell_m | 01_data_prep.py |
-| `Clearfell_hypothetical_Delta_vol_summer_mm_per_month_dp1_plus` | 1 | +9.6 | `09d_02_summer_scenario_comparison.csv` | Clearfell (hypothetical) · Delta_storage_sustained_summer_mm | run_09_scraping.py |
-| `Thinning_50_hypothetical_Delta_vol_summer_mm_per_month_dp1_plus` | 1 | +4.8 | `09d_02_summer_scenario_comparison.csv` | Thinning 50% (hypothetical) · Delta_storage_sustained_summer_mm | run_09_scraping.py |
+| `Clearfell_hypothetical_Delta_vol_summer_mm_per_month_dp1_plus` | 1 | +12.4 | `09d_02_summer_scenario_comparison.csv` | Clearfell (hypothetical) · Delta_storage_sustained_summer_mm | run_09_scraping.py |
+| `Thinning_50_hypothetical_Delta_vol_summer_mm_per_month_dp1_plus` | 1 | +6.2 | `09d_02_summer_scenario_comparison.csv` | Thinning 50% (hypothetical) · Delta_storage_sustained_summer_mm | run_09_scraping.py |
 | `Broadleaf_hypothetical_Delta_vol_summer_mm_per_month_dp1` | 1 | −10.0 | `09d_02_summer_scenario_comparison.csv` | Broadleaf (hypothetical) · Delta_storage_sustained_summer_mm | run_09_scraping.py |
 | `Climate_wet_Delta_vol_summer_mm_per_month_dp1_plus` | 1 | +23.8 | `09d_02_summer_scenario_comparison.csv` | Climate wet · Delta_storage_sustained_summer_mm | run_09_scraping.py |
 | `Climate_dry_Delta_vol_summer_mm_per_month_dp1` | 1 | −45.1 | `09d_02_summer_scenario_comparison.csv` | Climate dry · Delta_storage_sustained_summer_mm | run_09_scraping.py |
 | `clearfell_gain_retained_centre_x100_dp0` | 1 | 21 | `20_report_numbers.csv` | clearfell_gain_retained_centre | 20_spatial_figures.py |
 | `trial_2017_mds_m_base2_after3_dp2` | 1 | 0.26 | `10a_report_numbers.csv` | trial_2017_mds_m_base2_after3 | run_10_clearfell.py |
 | `trial_2017_full_effect_m_base2_after3_dp1` | 1 | 1.2 | `10a_report_numbers.csv` | trial_2017_full_effect_m_base2_after3 | run_10_clearfell.py |
-| `ANCOVA_Forest_Impact_clearfell_step_dp2` | 1 | 0.12 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step | run_10_clearfell.py |
-| `ANCOVA_Forest_Impact_clearfell_step_ci_lo_hac_dp2` | 1 | −0.01 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_ci_lo_hac | run_10_clearfell.py |
+| `ANCOVA_Forest_Impact_clearfell_step_dp2` | 1 | 0.11 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step | run_10_clearfell.py |
+| `ANCOVA_Forest_Impact_clearfell_step_ci_lo_hac_dp2` | 1 | −0.02 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_ci_lo_hac | run_10_clearfell.py |
 | `ANCOVA_Forest_Impact_clearfell_step_ci_hi_hac_dp2` | 1 | 0.24 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_ci_hi_hac | run_10_clearfell.py |
-| `trial_2017_observed_full_effect_m_dp1` | 1 | 0.6 | `10a_report_numbers.csv` | trial_2017_observed_full_effect_m | run_10_clearfell.py |
-| `trial_2017_observed_full_effect_m_hi_dp1` | 1 | 1.2 | `10a_report_numbers.csv` | trial_2017_observed_full_effect_m_hi | run_10_clearfell.py |
+| `trial_2017_observed_full_effect_m_dp1` | 1 | 0.5 | `10a_report_numbers.csv` | trial_2017_observed_full_effect_m | run_10_clearfell.py |
+| `trial_2017_observed_full_effect_m_hi_dp1` | 1 | 1.1 | `10a_report_numbers.csv` | trial_2017_observed_full_effect_m_hi | run_10_clearfell.py |
 | `trial_blocks_needed_mds10_base5_after3_dp0` | 1 | 6 | `10a_report_numbers.csv` | trial_blocks_needed_mds10_base5_after3 | run_10_clearfell.py |
 | `trial_total_area_ha_mds10_keep80_dp0` | 1 | 427 | `10a_report_numbers.csv` | trial_total_area_ha_mds10_keep80 | run_10_clearfell.py |
-| `CEH2_Step_m_dp3_plus` | 1 | −0.002 | `10f_01_ssm_residual_results.csv` | CEH2 · Step_m | run_10_clearfell.py |
-| `CEH33_Step_m_dp3_plus` | 1 | +0.096 | `10f_01_ssm_residual_results.csv` | CEH33 · Step_m | run_10_clearfell.py |
+| `CEH2_Step_m_dp3_plus` | 1 | −0.004 | `10f_01_ssm_residual_results.csv` | CEH2 · Step_m | run_10_clearfell.py |
+| `CEH33_Step_m_dp3_plus` | 1 | +0.097 | `10f_01_ssm_residual_results.csv` | CEH33 · Step_m | run_10_clearfell.py |
 | `group_n_wells_C3o_Western_Dune_open_dp0` | 1 | 17 | `02_report_numbers.csv` | group_n_wells · C3o (Western Dune, open) | 02_clustering.py |
 | `group_n_wells_C3f_Western_Dune_forest_dp0` | 1 | 7 | `02_report_numbers.csv` | group_n_wells · C3f (Western Dune, forest) | 02_clustering.py |
 | `Lake_Edge_std_P_winter_dp2` | 1 | 0.72 | `11_forecast_winter_transfer_functions.csv` | Lake_Edge · std_P_winter | 11_forecasting_thresholds.py |
@@ -252,15 +225,15 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `Western_Block_std_P_winter_dp2` | 1 | 0.83 | `11_forecast_winter_transfer_functions.csv` | Western_Block · std_P_winter | 11_forecasting_thresholds.py |
 | `Forest_std_P_winter_dp2` | 1 | 0.69 | `11_forecast_winter_transfer_functions.csv` | Forest · std_P_winter | 11_forecasting_thresholds.py |
 | `Lake_Edge_std_h_min_dp2` | 1 | 0.37 | `11_forecast_winter_transfer_functions.csv` | Lake_Edge · std_h_min | 11_forecasting_thresholds.py |
-| `Eastern_Block_std_h_min_dp2` | 1 | 0.51 | `11_forecast_winter_transfer_functions.csv` | Eastern_Block · std_h_min | 11_forecasting_thresholds.py |
+| `Eastern_Block_std_h_min_dp2` | 1 | 0.52 | `11_forecast_winter_transfer_functions.csv` | Eastern_Block · std_h_min | 11_forecasting_thresholds.py |
 | `Western_Block_std_h_min_dp2` | 1 | 0.58 | `11_forecast_winter_transfer_functions.csv` | Western_Block · std_h_min | 11_forecasting_thresholds.py |
-| `Forest_std_h_min_dp2` | 1 | 0.56 | `11_forecast_winter_transfer_functions.csv` | Forest · std_h_min | 11_forecasting_thresholds.py |
+| `Forest_std_h_min_dp2` | 1 | 0.55 | `11_forecast_winter_transfer_functions.csv` | Forest · std_h_min | 11_forecasting_thresholds.py |
 | `Coastal_Forest_std_h_min_dp2` | 1 | 0.87 | `11_forecast_winter_transfer_functions.csv` | Coastal_Forest · std_h_min | 11_forecasting_thresholds.py |
 | `Coastal_Forest_std_P_winter_dp2` | 1 | 0.55 | `11_forecast_winter_transfer_functions.csv` | Coastal_Forest · std_P_winter | 11_forecasting_thresholds.py |
 | `Lake_Edge_p_value_h_min_dp3` | 1 | 0.041 | `11_forecast_winter_transfer_functions.csv` | Lake_Edge · p_value_h_min | 11_forecasting_thresholds.py |
 | `11_forecast_winter_transfer_functions__Lake_Edge_R2_dp3` | 1 | 0.544 | `11_forecast_winter_transfer_functions.csv` | Lake_Edge · R2 | 11_forecasting_thresholds.py |
-| `Coastal_Forest_R2_dp3` | 1 | 0.871 | `11_forecast_winter_transfer_functions.csv` | Coastal_Forest · R2 | 11_forecasting_thresholds.py |
-| `climate_pct_of_coast_dp0` | 3 | 44 | `37b_driver_footing.csv` | climate · pct_of_coast | 37b_driver_footing.py |
+| `Coastal_Forest_R2_dp3` | 1 | 0.869 | `11_forecast_winter_transfer_functions.csv` | Coastal_Forest · R2 | 11_forecasting_thresholds.py |
+| `climate_pct_of_coast_dp0` | 3 | 41 | `37b_driver_footing.csv` | climate · pct_of_coast | 37b_driver_footing.py |
 | `CEH36_raw_BACI_step_after_2012_dp2` | 4 | 0.12 | `09e_report_numbers.csv` | CEH36_raw_BACI_step_after_2012 | run_09_scraping.py |
 | `CEH36_synthetic_control_step_after_2012_dp2` | 4 | 0.16 | `09e_report_numbers.csv` | CEH36_synthetic_control_step_after_2012 | run_09_scraping.py |
 | `CEH36_raw_BACI_step_after_2012_dp3_plus` | 1 | +0.122 | `09e_report_numbers.csv` | CEH36_raw_BACI_step_after_2012 | run_09_scraping.py |
@@ -268,11 +241,11 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `CEH36_summer_min_paired_shift_after_2012_dp2` | 3 | 0.14 | `09c_report_numbers.csv` | CEH36_summer_min_paired_shift_after_2012 | run_09_scraping.py |
 | `CEH36_summer_min_paired_p_after_2012_dp2` | 2 | 0.03 | `09c_report_numbers.csv` | CEH36_summer_min_paired_p_after_2012 | run_09_scraping.py |
 | `CEH36_summer_min_paired_shift_after_2012_dp2_plus` | 2 | +0.14 | `09c_report_numbers.csv` | CEH36_summer_min_paired_shift_after_2012 | run_09_scraping.py |
-| `SynthDiD_Impact_pretrend_x1000_abs_dp1` | 1 | 13.6 | `10_consolidated_report_numbers.csv` | SynthDiD_Impact_pretrend | run_10_clearfell.py |
-| `coastal_reach_L_dp0` | 1 | 482 | `20_report_numbers.csv` | coastal_reach_L | 20_spatial_figures.py |
+| `SynthDiD_Impact_pretrend_x1000_abs_dp1` | 1 | 13.3 | `10_consolidated_report_numbers.csv` | SynthDiD_Impact_pretrend | run_10_clearfell.py |
+| `coastal_reach_L_dp0` | 1 | 483 | `20_report_numbers.csv` | coastal_reach_L | 20_spatial_figures.py |
 | `10a_report_numbers__Scraping_to_clearfell_months_dp0` | 1 | 32 | `10a_report_numbers.csv` | Scraping_to_clearfell_months | run_10_clearfell.py |
-| `trial_gap_resid_sd_m_dp3` | 1 | 0.087 | `10a_report_numbers.csv` | trial_gap_resid_sd_m | run_10_clearfell.py |
-| `trial_gap_resid_ar1_dp2` | 1 | 0.80 | `10a_report_numbers.csv` | trial_gap_resid_ar1 | run_10_clearfell.py |
+| `trial_gap_resid_sd_m_dp3` | 1 | 0.088 | `10a_report_numbers.csv` | trial_gap_resid_sd_m | run_10_clearfell.py |
+| `trial_gap_resid_ar1_dp2` | 1 | 0.79 | `10a_report_numbers.csv` | trial_gap_resid_ar1 | run_10_clearfell.py |
 | `trial_block_area_ha_keep80_dp0` | 3 | 71 | `20_report_numbers.csv` | trial_block_area_ha_keep80 | 20_spatial_figures.py |
 | `trial_wells_resid_corr_dp2` | 1 | 0.82 | `10a_report_numbers.csv` | trial_wells_resid_corr | run_10_clearfell.py |
 | `trial_mds_m_wells10_base5_after3_dp2` | 1 | 0.21 | `10a_report_numbers.csv` | trial_mds_m_wells10_base5_after3 | run_10_clearfell.py |
@@ -307,7 +280,7 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `DRAWDOWN_B_RANGE_M_1_dp0` | 1 | 8 | `config.py` | DRAWDOWN_B_RANGE_M[1] | src/utils/config.py |
 | `drawdown_lambda_at_b_min_dpm1` | 1 | 130 | `20_report_numbers.csv` | drawdown_lambda_at_b_min | 20_spatial_figures.py |
 | `drawdown_lambda_at_b_max_dpm1` | 1 | 220 | `20_report_numbers.csv` | drawdown_lambda_at_b_max | 20_spatial_figures.py |
-| `forest_free_2014_02_2026_02_L_m_dp0` | 0 | 524 | `25_12_window_sweep.csv` | forest_free / 2014-02 / 2026-02 · L_m | 25_coastal_gradient.py |
+| `forest_free_2014_02_2026_02_L_m_dp0` | 0 | 455 | `25_12_window_sweep.csv` | forest_free / 2014-02 / 2026-02 · L_m | 25_coastal_gradient.py |
 | `forest_free_2005_05_2026_02_L_m_dp0` | 0 | 904 | `25_12_window_sweep.csv` | forest_free / 2005-05 / 2026-02 · L_m | 25_coastal_gradient.py |
 | `PUB_YEAR_PAPERC_dp0` | 9 | 2026 | `publication.py` | PUB_YEAR_PAPERC | src/utils/publication.py |
 | `PUB_YEAR_PAPER2_dp0` | 1 | 2026 | `publication.py` | PUB_YEAR_PAPER2 | src/utils/publication.py |
@@ -325,33 +298,33 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `clearfell_month_date_B_Y` | 10 | December 2017 | `01_report_numbers.csv` | clearfell_month | 01_data_prep.py |
 | `well_record_start_date_Y` | 2 | 2005 | `01_report_numbers.csv` | well_record_start | 01_data_prep.py |
 | `comparison_window_end_date_Y` | 3 | 2026 | `01_report_numbers.csv` | comparison_window_end | 01_data_prep.py |
-| `clearfell_return_fraction_dp2` | 1 | 0.23 | `21_report_numbers.csv` | clearfell_return_fraction | 21_forestry_scenarios.py |
-| `clearfell_return_fraction_lo_dp3` | 1 | 0.029 | `21_report_numbers.csv` | clearfell_return_fraction_lo | 21_forestry_scenarios.py |
-| `clearfell_return_fraction_hi_dp2` | 1 | 0.44 | `21_report_numbers.csv` | clearfell_return_fraction_hi | 21_forestry_scenarios.py |
-| `wmc3_b2_fall_beyond_climate_control_pct_abs_dp1` | 4 | 4.1 | `10e_report_numbers.csv` | wmc3_b2_fall_beyond_climate_control_pct | run_10_clearfell.py |
+| `clearfell_return_fraction_dp2` | 1 | 0.30 | `21_report_numbers.csv` | clearfell_return_fraction | 21_forestry_scenarios.py |
+| `clearfell_return_fraction_lo_dp3` | 1 | 0.003 | `21_report_numbers.csv` | clearfell_return_fraction_lo | 21_forestry_scenarios.py |
+| `clearfell_return_fraction_hi_dp2` | 1 | 0.60 | `21_report_numbers.csv` | clearfell_return_fraction_hi | 21_forestry_scenarios.py |
+| `wmc3_b2_fall_beyond_climate_control_pct_abs_dp1` | 4 | 6.5 | `10e_report_numbers.csv` | wmc3_b2_fall_beyond_climate_control_pct | run_10_clearfell.py |
 | `SSM_Resid_WMC3_step_p_hac_dp2` | 1 | 0.85 | `10f_report_numbers.csv` | SSM_Resid_WMC3_step_p_hac | run_10_clearfell.py |
-| `clearfell_return_fraction_x100_dp0` | 1 | 23 | `21_report_numbers.csv` | clearfell_return_fraction | 21_forestry_scenarios.py |
-| `clearfell_return_fraction_lo_x100_dp1` | 1 | 2.9 | `21_report_numbers.csv` | clearfell_return_fraction_lo | 21_forestry_scenarios.py |
-| `clearfell_return_fraction_hi_x100_dp0` | 1 | 44 | `21_report_numbers.csv` | clearfell_return_fraction_hi | 21_forestry_scenarios.py |
-| `CoeffShift_corr_db1_db2_Climate_Ctrl_dp2` | 0 | −0.75 | `10e_report_numbers.csv` | CoeffShift_corr_db1_db2 · Climate Ctrl | run_10_clearfell.py |
-| `CoeffShift_corr_db1_db2_ci_lo_Forest_Ctrl_pine_dp2` | 1 | −0.83 | `10e_report_numbers.csv` | CoeffShift_corr_db1_db2_ci_lo · Forest Ctrl pine | run_10_clearfell.py |
+| `clearfell_return_fraction_x100_dp0` | 1 | 30 | `21_report_numbers.csv` | clearfell_return_fraction | 21_forestry_scenarios.py |
+| `clearfell_return_fraction_lo_x100_dp1` | 1 | 0.3 | `21_report_numbers.csv` | clearfell_return_fraction_lo | 21_forestry_scenarios.py |
+| `clearfell_return_fraction_hi_x100_dp0` | 1 | 60 | `21_report_numbers.csv` | clearfell_return_fraction_hi | 21_forestry_scenarios.py |
+| `CoeffShift_corr_db1_db2_Climate_Ctrl_dp2` | 0 | −0.66 | `10e_report_numbers.csv` | CoeffShift_corr_db1_db2 · Climate Ctrl | run_10_clearfell.py |
+| `CoeffShift_corr_db1_db2_ci_lo_Forest_Ctrl_pine_dp2` | 1 | −0.86 | `10e_report_numbers.csv` | CoeffShift_corr_db1_db2_ci_lo · Forest Ctrl pine | run_10_clearfell.py |
 | `CoeffShift_corr_db1_db2_ci_hi_Forest_Ctrl_pine_dp2_plus` | 1 | +0.99 | `10e_report_numbers.csv` | CoeffShift_corr_db1_db2_ci_hi · Forest Ctrl pine | run_10_clearfell.py |
-| `CoeffShift_corr_db1_db2_ci_lo_All_dp2` | 0 | −0.90 | `10e_report_numbers.csv` | CoeffShift_corr_db1_db2_ci_lo · All | run_10_clearfell.py |
-| `CoeffShift_corr_db1_db2_ci_hi_All_dp2` | 0 | −0.51 | `10e_report_numbers.csv` | CoeffShift_corr_db1_db2_ci_hi · All | run_10_clearfell.py |
+| `CoeffShift_corr_db1_db2_ci_lo_All_dp2` | 0 | −0.89 | `10e_report_numbers.csv` | CoeffShift_corr_db1_db2_ci_lo · All | run_10_clearfell.py |
+| `CoeffShift_corr_db1_db2_ci_hi_All_dp2` | 0 | −0.49 | `10e_report_numbers.csv` | CoeffShift_corr_db1_db2_ci_hi · All | run_10_clearfell.py |
 | `e13b_all_pm_pct_diff_annual_abs_dp0` | 1 | 1 | `50e_report_numbers.csv` | e13b_all_pm_pct_diff_annual | 50e_drier_epochs.py |
-| `CEH32_Step_m_dp3_plus` | 0 | +0.052 | `10f_01_ssm_residual_results.csv` | CEH32 · Step_m | run_10_clearfell.py |
-| `ANCOVA_Combined_Edge_scraping_step_p_dp3` | 1 | 0.021 | `10_consolidated_report_numbers.csv` | ANCOVA_Combined_Edge_scraping_step_p | run_10_clearfell.py |
+| `CEH32_Step_m_dp3_plus` | 0 | +0.053 | `10f_01_ssm_residual_results.csv` | CEH32 · Step_m | run_10_clearfell.py |
+| `ANCOVA_Combined_Edge_scraping_step_p_dp3` | 1 | 0.019 | `10_consolidated_report_numbers.csv` | ANCOVA_Combined_Edge_scraping_step_p | run_10_clearfell.py |
 | `clearfell_compartment_area_ha_dp1` | 12 | 4.2 | `20_report_numbers.csv` | clearfell_compartment_area_ha | 20_spatial_figures.py |
-| `ANCOVA_Forest_Impact_clearfell_step_winter_dp3_plus` | 4 | +0.141 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_winter | run_10_clearfell.py |
-| `ANCOVA_Forest_Impact_clearfell_step_winter_ci_lo_hac_dp3_plus` | 2 | +0.017 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_winter_ci_lo_hac | run_10_clearfell.py |
-| `ANCOVA_Forest_Impact_clearfell_step_winter_ci_hi_hac_dp3_plus` | 2 | +0.265 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_winter_ci_hi_hac | run_10_clearfell.py |
-| `ANCOVA_Forest_Impact_clearfell_step_winter_p_hac_dp3` | 4 | 0.026 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_winter_p_hac | run_10_clearfell.py |
-| `ANCOVA_Forest_Impact_clearfell_step_ci_lo_hac_dp3` | 2 | −0.009 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_ci_lo_hac | run_10_clearfell.py |
-| `ANCOVA_Forest_Impact_clearfell_step_ci_hi_hac_dp3_plus` | 2 | +0.243 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_ci_hi_hac | run_10_clearfell.py |
-| `ANCOVA_Forest_Impact_clearfell_step_p_hac_dp2` | 4 | 0.07 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_p_hac | run_10_clearfell.py |
+| `ANCOVA_Forest_Impact_clearfell_step_winter_dp3_plus` | 4 | +0.128 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_winter | run_10_clearfell.py |
+| `ANCOVA_Forest_Impact_clearfell_step_winter_ci_lo_hac_dp3_plus` | 2 | +0.001 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_winter_ci_lo_hac | run_10_clearfell.py |
+| `ANCOVA_Forest_Impact_clearfell_step_winter_ci_hi_hac_dp3_plus` | 2 | +0.254 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_winter_ci_hi_hac | run_10_clearfell.py |
+| `ANCOVA_Forest_Impact_clearfell_step_winter_p_hac_dp3` | 4 | 0.048 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_winter_p_hac | run_10_clearfell.py |
+| `ANCOVA_Forest_Impact_clearfell_step_ci_lo_hac_dp3` | 2 | −0.021 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_ci_lo_hac | run_10_clearfell.py |
+| `ANCOVA_Forest_Impact_clearfell_step_ci_hi_hac_dp3_plus` | 2 | +0.237 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_ci_hi_hac | run_10_clearfell.py |
+| `ANCOVA_Forest_Impact_clearfell_step_p_hac_dp2` | 4 | 0.10 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_p_hac | run_10_clearfell.py |
 | `Summer_min_BACI_shift_CEH36_Paired_dp3_plus` | 5 | +0.195 | `09c_report_numbers.csv` | Summer_min_BACI_shift · CEH36 · Paired | run_09_scraping.py |
 | `summer_min_baci_p_ceh36_paired_dp3` | 2 | 0.004 | `09c_report_numbers.csv` | summer_min_baci_p_ceh36_paired | run_09_scraping.py |
-| `ANCOVA_Forest_Impact_clearfell_step_winter_dp3` | 0 | 0.141 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_winter | run_10_clearfell.py |
+| `ANCOVA_Forest_Impact_clearfell_step_winter_dp3` | 0 | 0.128 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_winter | run_10_clearfell.py |
 | `Summer_min_BACI_shift_CEH36_Paired_dp3` | 0 | 0.195 | `09c_report_numbers.csv` | Summer_min_BACI_shift · CEH36 · Paired | run_09_scraping.py |
 | `cluster_n_wells_C1_Lake_Edge_dp0` | 1 | 7 | `02_report_numbers.csv` | cluster_n_wells · C1 (Lake Edge) | 02_clustering.py |
 | `cluster_n_wells_C2_Dune_dp0` | 1 | 26 | `02_report_numbers.csv` | cluster_n_wells · C2 (Dune) | 02_clustering.py |
@@ -359,11 +332,11 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `cluster_n_wells_C4_Main_Forest_dp0` | 1 | 9 | `02_report_numbers.csv` | cluster_n_wells · C4 (Main Forest) | 02_clustering.py |
 | `BACI_HAC_MAXLAGS_MONTHS_dp0` | 1 | 12 | `config.py` | BACI_HAC_MAXLAGS_MONTHS | src/utils/config.py |
 | `THINNING_FRACTION_x100_dp0` | 3 | 50 | `config.py` | THINNING_FRACTION | src/utils/config.py |
-| `10e_report_numbers__B2_multiplier_clearfell_impact_dp3` | 0 | 1.041 | `10e_report_numbers.csv` | B2_multiplier_clearfell_impact | run_10_clearfell.py |
+| `10e_report_numbers__B2_multiplier_clearfell_impact_dp3` | 0 | 1.065 | `10e_report_numbers.csv` | B2_multiplier_clearfell_impact | run_10_clearfell.py |
 | `BROADLEAF_B2_WINTER_dp2` | 1 | 0.88 | `config.py` | BROADLEAF_B2_WINTER | src/utils/config.py |
 | `BROADLEAF_B2_SUMMER_dp3` | 1 | 1.075 | `config.py` | BROADLEAF_B2_SUMMER | src/utils/config.py |
-| `Tier1_CUSUM_terminal_CEH4_dp1` | 1 | −10.5 | `09_scrape_report_numbers.csv` | Tier1_CUSUM_terminal · CEH4 | run_09_scraping.py |
-| `Tier1_CUSUM_terminal_CEH22_dp1` | 1 | −19.6 | `09_scrape_report_numbers.csv` | Tier1_CUSUM_terminal · CEH22 | run_09_scraping.py |
+| `Tier1_CUSUM_terminal_CEH4_dp1` | 1 | −10.6 | `09_scrape_report_numbers.csv` | Tier1_CUSUM_terminal · CEH4 | run_09_scraping.py |
+| `Tier1_CUSUM_terminal_CEH22_dp1` | 1 | −19.5 | `09_scrape_report_numbers.csv` | Tier1_CUSUM_terminal · CEH22 | run_09_scraping.py |
 | `Summer_min_era_mean_CEH4_1_Baseline_dp3` | 1 | −1.075 | `09c_report_numbers.csv` | Summer_min_era_mean · CEH4 · 1_Baseline | run_09_scraping.py |
 | `CEH36_raw_BACI_step_dp3_plus` | 2 | +0.128 | `09e_report_numbers.csv` | CEH36_raw_BACI_step | run_09_scraping.py |
 | `CEH36_synthetic_control_step_dp3_plus` | 2 | +0.141 | `09e_report_numbers.csv` | CEH36_synthetic_control_step | run_09_scraping.py |
@@ -388,111 +361,111 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `SCRAPE_PROPAGATION_NEAR_M_dp0` | 1 | 575 | `config.py` | SCRAPE_PROPAGATION_NEAR_M | src/utils/config.py |
 | `scrape_propagation_near_db3_p_dp3` | 1 | 0.001 | `09b_report_numbers.csv` | scrape_propagation_near_db3_p | run_09_scraping.py |
 | `scrape_window_months_post_dp0` | 3 | 31 | `09b_report_numbers.csv` | scrape_window_months_post | run_09_scraping.py |
-| `WMC3_BACI_DiD_step_2015_scraping_xneg1000_dp0` | 1 | 48 | `10_consolidated_report_numbers.csv` | WMC3_BACI_DiD_step_2015_scraping | run_10_clearfell.py |
-| `WMC3_BACI_DiD_step_2015_scraping_se_x1000_dp0` | 1 | 62 | `10_consolidated_report_numbers.csv` | WMC3_BACI_DiD_step_2015_scraping_se | run_10_clearfell.py |
-| `WMC3_BACI_DiD_step_2023_scraping_xneg1000_dp0` | 1 | 62 | `10_consolidated_report_numbers.csv` | WMC3_BACI_DiD_step_2023_scraping | run_10_clearfell.py |
-| `WMC3_BACI_DiD_step_2023_scraping_se_x1000_dp0` | 1 | 64 | `10_consolidated_report_numbers.csv` | WMC3_BACI_DiD_step_2023_scraping_se | run_10_clearfell.py |
+| `WMC3_BACI_DiD_step_2015_scraping_xneg1000_dp0` | 1 | 46 | `10_consolidated_report_numbers.csv` | WMC3_BACI_DiD_step_2015_scraping | run_10_clearfell.py |
+| `WMC3_BACI_DiD_step_2015_scraping_se_x1000_dp0` | 1 | 63 | `10_consolidated_report_numbers.csv` | WMC3_BACI_DiD_step_2015_scraping_se | run_10_clearfell.py |
+| `WMC3_BACI_DiD_step_2023_scraping_xneg1000_dp0` | 1 | 53 | `10_consolidated_report_numbers.csv` | WMC3_BACI_DiD_step_2023_scraping | run_10_clearfell.py |
+| `WMC3_BACI_DiD_step_2023_scraping_se_x1000_dp0` | 1 | 68 | `10_consolidated_report_numbers.csv` | WMC3_BACI_DiD_step_2023_scraping_se | run_10_clearfell.py |
 | `Scraping_observed_Delta_vol_summer_mm_per_month_dp1_plus` | 1 | +46.9 | `09d_02_summer_scenario_comparison.csv` | Scraping (observed) · Delta_storage_sustained_summer_mm | run_09_scraping.py |
 | `Scraping_off_site_100_m_Delta_vol_summer_mm_per_month_dp1` | 1 | −29.7 | `09d_02_summer_scenario_comparison.csv` | Scraping (off-site 100 m) · Delta_storage_sustained_summer_mm | run_09_scraping.py |
 | `Scraping_off_site_250_m_Delta_vol_summer_mm_per_month_dp1` | 1 | −13.9 | `09d_02_summer_scenario_comparison.csv` | Scraping (off-site 250 m) · Delta_storage_sustained_summer_mm | run_09_scraping.py |
-| `ANCOVA_Forest_Impact_clearfell_step_dp3_plus` | 11 | +0.117 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step | run_10_clearfell.py |
-| `ANCOVA_Forest_Impact_R2_dp2` | 1 | 0.24 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_R2 | run_10_clearfell.py |
+| `ANCOVA_Forest_Impact_clearfell_step_dp3_plus` | 11 | +0.108 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step | run_10_clearfell.py |
+| `ANCOVA_Forest_Impact_R2_dp2` | 1 | 0.23 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_R2 | run_10_clearfell.py |
 | `ANCOVA_Forest_Impact_N_dp0` | 1 | 162 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_N | run_10_clearfell.py |
-| `ANCOVA_Forest_Edge_clearfell_step_dp3_plus` | 1 | +0.030 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Edge_clearfell_step | run_10_clearfell.py |
-| `ANCOVA_Forest_Edge_clearfell_step_ci_lo_hac_dp3` | 1 | −0.060 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Edge_clearfell_step_ci_lo_hac | run_10_clearfell.py |
-| `ANCOVA_Forest_Edge_clearfell_step_ci_hi_hac_dp3_plus` | 1 | +0.120 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Edge_clearfell_step_ci_hi_hac | run_10_clearfell.py |
-| `ANCOVA_Forest_Edge_clearfell_step_p_hac_dp2` | 1 | 0.51 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Edge_clearfell_step_p_hac | run_10_clearfell.py |
-| `ANCOVA_Forest_Impact_scraping_step_dp3_plus` | 1 | +0.311 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_scraping_step | run_10_clearfell.py |
-| `ANCOVA_Forest_Impact_scraping_step_p_hac_dp3` | 1 | 0.020 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_scraping_step_p_hac | run_10_clearfell.py |
-| `ANCOVA_Forest_Edge_scraping_step_dp3_plus` | 1 | +0.574 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Edge_scraping_step | run_10_clearfell.py |
+| `ANCOVA_Forest_Edge_clearfell_step_dp3_plus` | 1 | +0.031 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Edge_clearfell_step | run_10_clearfell.py |
+| `ANCOVA_Forest_Edge_clearfell_step_ci_lo_hac_dp3` | 1 | −0.059 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Edge_clearfell_step_ci_lo_hac | run_10_clearfell.py |
+| `ANCOVA_Forest_Edge_clearfell_step_ci_hi_hac_dp3_plus` | 1 | +0.121 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Edge_clearfell_step_ci_hi_hac | run_10_clearfell.py |
+| `ANCOVA_Forest_Edge_clearfell_step_p_hac_dp2` | 1 | 0.50 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Edge_clearfell_step_p_hac | run_10_clearfell.py |
+| `ANCOVA_Forest_Impact_scraping_step_dp3_plus` | 1 | +0.316 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_scraping_step | run_10_clearfell.py |
+| `ANCOVA_Forest_Impact_scraping_step_p_hac_dp3` | 1 | 0.019 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_scraping_step_p_hac | run_10_clearfell.py |
+| `ANCOVA_Forest_Edge_scraping_step_dp3_plus` | 1 | +0.562 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Edge_scraping_step | run_10_clearfell.py |
 | `ANCOVA_Forest_Edge_scraping_step_p_hac_dp3` | 2 | 0.002 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Edge_scraping_step_p_hac | run_10_clearfell.py |
-| `ANCOVA_Climate_Impact_clearfell_step_dp3` | 1 | −0.014 | `10_consolidated_report_numbers.csv` | ANCOVA_Climate_Impact_clearfell_step | run_10_clearfell.py |
-| `ANCOVA_Climate_Impact_clearfell_step_p_hac_dp2` | 1 | 0.71 | `10_consolidated_report_numbers.csv` | ANCOVA_Climate_Impact_clearfell_step_p_hac | run_10_clearfell.py |
-| `ANCOVA_Climate_Edge_clearfell_step_dp3` | 1 | −0.107 | `10_consolidated_report_numbers.csv` | ANCOVA_Climate_Edge_clearfell_step | run_10_clearfell.py |
-| `ANCOVA_Climate_Edge_clearfell_step_ci_lo_hac_dp3` | 1 | −0.209 | `10_consolidated_report_numbers.csv` | ANCOVA_Climate_Edge_clearfell_step_ci_lo_hac | run_10_clearfell.py |
-| `ANCOVA_Climate_Edge_clearfell_step_ci_hi_hac_dp3` | 1 | −0.005 | `10_consolidated_report_numbers.csv` | ANCOVA_Climate_Edge_clearfell_step_ci_hi_hac | run_10_clearfell.py |
-| `ANCOVA_Climate_Edge_clearfell_step_p_hac_dp3` | 1 | 0.040 | `10_consolidated_report_numbers.csv` | ANCOVA_Climate_Edge_clearfell_step_p_hac | run_10_clearfell.py |
-| `ANCOVA_Combined_Impact_clearfell_step_dp3_plus` | 1 | +0.071 | `10_consolidated_report_numbers.csv` | ANCOVA_Combined_Impact_clearfell_step | run_10_clearfell.py |
+| `ANCOVA_Climate_Impact_clearfell_step_dp3` | 1 | −0.019 | `10_consolidated_report_numbers.csv` | ANCOVA_Climate_Impact_clearfell_step | run_10_clearfell.py |
+| `ANCOVA_Climate_Impact_clearfell_step_p_hac_dp2` | 1 | 0.62 | `10_consolidated_report_numbers.csv` | ANCOVA_Climate_Impact_clearfell_step_p_hac | run_10_clearfell.py |
+| `ANCOVA_Climate_Edge_clearfell_step_dp3` | 1 | −0.106 | `10_consolidated_report_numbers.csv` | ANCOVA_Climate_Edge_clearfell_step | run_10_clearfell.py |
+| `ANCOVA_Climate_Edge_clearfell_step_ci_lo_hac_dp3` | 1 | −0.208 | `10_consolidated_report_numbers.csv` | ANCOVA_Climate_Edge_clearfell_step_ci_lo_hac | run_10_clearfell.py |
+| `ANCOVA_Climate_Edge_clearfell_step_ci_hi_hac_dp3` | 1 | −0.004 | `10_consolidated_report_numbers.csv` | ANCOVA_Climate_Edge_clearfell_step_ci_hi_hac | run_10_clearfell.py |
+| `ANCOVA_Climate_Edge_clearfell_step_p_hac_dp3` | 1 | 0.042 | `10_consolidated_report_numbers.csv` | ANCOVA_Climate_Edge_clearfell_step_p_hac | run_10_clearfell.py |
+| `ANCOVA_Combined_Impact_clearfell_step_dp3_plus` | 1 | +0.066 | `10_consolidated_report_numbers.csv` | ANCOVA_Combined_Impact_clearfell_step | run_10_clearfell.py |
 | `transect_trend_mm_yr_dp1` | 0 | −27.8 | `38_report_numbers.csv` | transect_trend_mm_yr | 38_coastal_transect.py |
 | `transect_trend_ci_lo_dp1` | 0 | −36.1 | `38_report_numbers.csv` | transect_trend_ci_lo | 38_coastal_transect.py |
 | `transect_trend_ci_hi_dp1` | 0 | −19.3 | `38_report_numbers.csv` | transect_trend_ci_hi | 38_coastal_transect.py |
 | `Headline_fit_delta_0_dp1` | 0 | −33.2 | `25_report_numbers.csv` | Headline_fit_delta_0 | 25_coastal_gradient.py |
-| `Forest_Edge_s_coast_se_dp2` | 1 | 2.15 | `10a_09_coastal_scale_factor.csv` | Forest / Edge · s_coast_se | run_10_clearfell.py |
+| `Forest_Edge_s_coast_se_dp2` | 1 | 2.16 | `10a_09_coastal_scale_factor.csv` | Forest / Edge · s_coast_se | run_10_clearfell.py |
 | `SummerMin_Forest_WMC3_shift_dp3` | 1 | −0.007 | `10d_report_numbers.csv` | SummerMin_Forest_WMC3_shift | run_10_clearfell.py |
 | `WMC3_Impact_Forest_p_value_dp2` | 1 | 0.91 | `10d_02_summer_minima_shifts.csv` | WMC3 / Impact / Forest · p_value | run_10_clearfell.py |
 | `MixedModel_Forest_Edge_clearfell_dp3` | 1 | −0.064 | `10_consolidated_report_numbers.csv` | MixedModel_Forest_Edge_clearfell | run_10_clearfell.py |
-| `CoeffShift_Climate_Ctrl_mean_db1_pct_of_before_dp1` | 1 | 0.6 | `10_consolidated_report_numbers.csv` | CoeffShift_Climate Ctrl_mean_db1_pct_of_before | run_10_clearfell.py |
-| `CoeffShift_Forest_Ctrl_pine_mean_db2_dp3_plus` | 1 | +0.120 | `10_consolidated_report_numbers.csv` | CoeffShift_Forest Ctrl_pine_mean_db2 | run_10_clearfell.py |
-| `10_consolidated_report_numbers__CoeffShift_Impact_mean_db2_dp2` | 1 | −0.14 | `10_consolidated_report_numbers.csv` | CoeffShift_Impact_mean_db2 | run_10_clearfell.py |
-| `10_consolidated_report_numbers__wmc3_b2_fall_beyond_climate_control_pct_dp1` | 0 | −4.1 | `10_consolidated_report_numbers.csv` | wmc3_b2_fall_beyond_climate_control_pct | run_10_clearfell.py |
-| `clearfell_wmc3_b1_ratio_net_climate_dp2` | 5 | 0.97 | `20_report_numbers.csv` | clearfell_wmc3_b1_ratio_net_climate | 20_spatial_figures.py |
-| `CoeffShift_corr_db1_db2_Forest_dp2` | 1 | −0.87 | `10e_report_numbers.csv` | CoeffShift_corr_db1_db2 · Forest | run_10_clearfell.py |
-| `CoeffShift_corr_db1_db2_Forest_Ctrl_pine_dp2_plus` | 1 | +0.64 | `10_consolidated_report_numbers.csv` | CoeffShift_corr_db1_db2 · Forest Ctrl pine | run_10_clearfell.py |
+| `CoeffShift_Climate_Ctrl_mean_db1_pct_of_before_dp1` | 1 | −0.3 | `10_consolidated_report_numbers.csv` | CoeffShift_Climate Ctrl_mean_db1_pct_of_before | run_10_clearfell.py |
+| `CoeffShift_Forest_Ctrl_pine_mean_db2_dp3_plus` | 1 | +0.118 | `10_consolidated_report_numbers.csv` | CoeffShift_Forest Ctrl_pine_mean_db2 | run_10_clearfell.py |
+| `10_consolidated_report_numbers__CoeffShift_Impact_mean_db2_dp2` | 1 | −0.06 | `10_consolidated_report_numbers.csv` | CoeffShift_Impact_mean_db2 | run_10_clearfell.py |
+| `10_consolidated_report_numbers__wmc3_b2_fall_beyond_climate_control_pct_dp1` | 0 | −6.5 | `10_consolidated_report_numbers.csv` | wmc3_b2_fall_beyond_climate_control_pct | run_10_clearfell.py |
+| `clearfell_wmc3_b1_ratio_net_climate_dp2` | 5 | 0.92 | `20_report_numbers.csv` | clearfell_wmc3_b1_ratio_net_climate | 20_spatial_figures.py |
+| `CoeffShift_corr_db1_db2_Forest_dp2` | 1 | −0.85 | `10e_report_numbers.csv` | CoeffShift_corr_db1_db2 · Forest | run_10_clearfell.py |
+| `CoeffShift_corr_db1_db2_Forest_Ctrl_pine_dp2_plus` | 1 | +0.58 | `10_consolidated_report_numbers.csv` | CoeffShift_corr_db1_db2 · Forest Ctrl pine | run_10_clearfell.py |
 | `Network_n_wells_dp0` | 2 | 17 | `10_consolidated_report_numbers.csv` | Network_n_wells | run_10_clearfell.py |
-| `CoeffShift_corr_db1_db2_Network_dp2` | 1 | −0.65 | `10_consolidated_report_numbers.csv` | CoeffShift_corr_db1_db2 · Network | run_10_clearfell.py |
-| `CoeffShift_corr_db1_db2_All_dp2` | 1 | −0.77 | `10e_report_numbers.csv` | CoeffShift_corr_db1_db2 · All | run_10_clearfell.py |
-| `Synth_Impact_step_dp3_plus` | 2 | +0.105 | `10_consolidated_report_numbers.csv` | Synth_Impact_step | run_10_clearfell.py |
-| `Synth_Impact_step_p_hac_dp3` | 1 | 0.003 | `10_consolidated_report_numbers.csv` | Synth_Impact_step_p_hac | run_10_clearfell.py |
-| `SSM_Resid_Impact_mean_step_dp3_plus` | 1 | +0.001 | `10f_report_numbers.csv` | SSM_Resid_Impact_mean_step | run_10_clearfell.py |
+| `CoeffShift_corr_db1_db2_Network_dp2` | 1 | −0.60 | `10_consolidated_report_numbers.csv` | CoeffShift_corr_db1_db2 · Network | run_10_clearfell.py |
+| `CoeffShift_corr_db1_db2_All_dp2` | 1 | −0.75 | `10e_report_numbers.csv` | CoeffShift_corr_db1_db2 · All | run_10_clearfell.py |
+| `Synth_Impact_step_dp3_plus` | 2 | +0.101 | `10_consolidated_report_numbers.csv` | Synth_Impact_step | run_10_clearfell.py |
+| `Synth_Impact_step_p_hac_dp3` | 1 | 0.002 | `10_consolidated_report_numbers.csv` | Synth_Impact_step_p_hac | run_10_clearfell.py |
+| `SSM_Resid_Impact_mean_step_dp3_plus` | 1 | 0.000 | `10f_report_numbers.csv` | SSM_Resid_Impact_mean_step | run_10_clearfell.py |
 | `SSM_Resid_Impact_minus_Forest_Ctrl_step_dp3_plus` | 1 | −0.051 | `10f_report_numbers.csv` | SSM_Resid_Impact_minus_Forest_Ctrl_step | run_10_clearfell.py |
 | `SSM_Resid_Impact_mean_step_dp2_plus` | 1 | 0.00 | `10f_report_numbers.csv` | SSM_Resid_Impact_mean_step | run_10_clearfell.py |
 | `Synth_Impact_step_dp2_plus` | 1 | +0.10 | `10f_report_numbers.csv` | Synth_Impact_step | run_10_clearfell.py |
-| `ANCOVA_A_WMC3_FE1_FE2_Forest_clearfell_step_dp3_plus` | 1 | +0.083 | `10_consolidated_report_numbers.csv` | ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_step | run_10_clearfell.py |
-| `ANCOVA_A_WMC3_FE1_FE2_Forest_clearfell_ci_lo_hac_dp3` | 1 | −0.011 | `10_consolidated_report_numbers.csv` | ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_ci_lo_hac | run_10_clearfell.py |
-| `ANCOVA_A_WMC3_FE1_FE2_Forest_clearfell_ci_hi_hac_dp3_plus` | 1 | +0.176 | `10_consolidated_report_numbers.csv` | ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_ci_hi_hac | run_10_clearfell.py |
-| `10h_report_numbers__ANCOVA_A_WMC3_FE1_FE2_Forest_clearfell_p_hac_dp2` | 1 | 0.08 | `10h_report_numbers.csv` | ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_p_hac | run_10_clearfell.py |
-| `FE2_PostFell_divergence_mm_x0p001_dp3_plus` | 1 | +0.017 | `10h_01_synthetic_calibration.csv` | FE2 · PostFell_divergence_mm | run_10_clearfell.py |
-| `FE1_PostFell_divergence_mm_x0p001_dp3_plus` | 1 | +0.001 | `10h_01_synthetic_calibration.csv` | FE1 · PostFell_divergence_mm | run_10_clearfell.py |
-| `FE1_PostFell_divergence_p_dp2` | 1 | 0.84 | `10h_01_synthetic_calibration.csv` | FE1 · PostFell_divergence_p | run_10_clearfell.py |
-| `ANCOVA_B_WMC3_FE2_Forest_clearfell_step_dp3_plus` | 1 | +0.100 | `10h_report_numbers.csv` | ANCOVA_B_WMC3+FE2_Forest_clearfell_step | run_10_clearfell.py |
-| `ANCOVA_B_WMC3_FE2_Forest_clearfell_ci_lo_hac_dp3` | 1 | −0.017 | `10h_report_numbers.csv` | ANCOVA_B_WMC3+FE2_Forest_clearfell_ci_lo_hac | run_10_clearfell.py |
-| `ANCOVA_B_WMC3_FE2_Forest_clearfell_ci_hi_hac_dp3_plus` | 1 | +0.217 | `10h_report_numbers.csv` | ANCOVA_B_WMC3+FE2_Forest_clearfell_ci_hi_hac | run_10_clearfell.py |
-| `10h_report_numbers__ANCOVA_B_WMC3_FE2_Forest_clearfell_p_hac_dp2` | 1 | 0.09 | `10h_report_numbers.csv` | ANCOVA_B_WMC3+FE2_Forest_clearfell_p_hac | run_10_clearfell.py |
-| `Canopy_era_Impact_early_step_dp3_plus` | 4 | +0.123 | `10_consolidated_report_numbers.csv` | Canopy_era_Impact_early_step | run_10_clearfell.py |
-| `Canopy_era_Impact_late_step_dp3_plus` | 3 | −0.038 | `10_consolidated_report_numbers.csv` | Canopy_era_Impact_late_step | run_10_clearfell.py |
-| `Canopy_era_Edge_early_step_dp3_plus` | 1 | +0.042 | `10_consolidated_report_numbers.csv` | Canopy_era_Edge_early_step | run_10_clearfell.py |
-| `Canopy_era_Edge_late_step_dp3` | 1 | −0.063 | `10_consolidated_report_numbers.csv` | Canopy_era_Edge_late_step | run_10_clearfell.py |
-| `Clearfell_C5_Delta_vol_mm_per_month_dp1_plus` | 2 | +17.0 | `09b_04_scenario_comparison.csv` | Clearfell / C5 · Delta_storage_sustained_mm | run_09_scraping.py |
-| `Thinning_50_C5_Delta_vol_mm_per_month_dp1_plus` | 2 | +8.5 | `09b_04_scenario_comparison.csv` | Thinning 50% / C5 · Delta_storage_sustained_mm | run_09_scraping.py |
+| `ANCOVA_A_WMC3_FE1_FE2_Forest_clearfell_step_dp3_plus` | 1 | +0.078 | `10_consolidated_report_numbers.csv` | ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_step | run_10_clearfell.py |
+| `ANCOVA_A_WMC3_FE1_FE2_Forest_clearfell_ci_lo_hac_dp3` | 1 | −0.016 | `10_consolidated_report_numbers.csv` | ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_ci_lo_hac | run_10_clearfell.py |
+| `ANCOVA_A_WMC3_FE1_FE2_Forest_clearfell_ci_hi_hac_dp3_plus` | 1 | +0.172 | `10_consolidated_report_numbers.csv` | ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_ci_hi_hac | run_10_clearfell.py |
+| `10h_report_numbers__ANCOVA_A_WMC3_FE1_FE2_Forest_clearfell_p_hac_dp2` | 1 | 0.10 | `10h_report_numbers.csv` | ANCOVA_A_WMC3+FE1+FE2_Forest_clearfell_p_hac | run_10_clearfell.py |
+| `FE2_PostFell_divergence_mm_x0p001_dp3_plus` | 1 | +0.029 | `10h_01_synthetic_calibration.csv` | FE2 · PostFell_divergence_mm | run_10_clearfell.py |
+| `FE1_PostFell_divergence_mm_x0p001_dp3_plus` | 1 | +0.010 | `10h_01_synthetic_calibration.csv` | FE1 · PostFell_divergence_mm | run_10_clearfell.py |
+| `FE1_PostFell_divergence_p_dp2` | 1 | 0.12 | `10h_01_synthetic_calibration.csv` | FE1 · PostFell_divergence_p | run_10_clearfell.py |
+| `ANCOVA_B_WMC3_FE2_Forest_clearfell_step_dp3_plus` | 1 | +0.094 | `10h_report_numbers.csv` | ANCOVA_B_WMC3+FE2_Forest_clearfell_step | run_10_clearfell.py |
+| `ANCOVA_B_WMC3_FE2_Forest_clearfell_ci_lo_hac_dp3` | 1 | −0.024 | `10h_report_numbers.csv` | ANCOVA_B_WMC3+FE2_Forest_clearfell_ci_lo_hac | run_10_clearfell.py |
+| `ANCOVA_B_WMC3_FE2_Forest_clearfell_ci_hi_hac_dp3_plus` | 1 | +0.212 | `10h_report_numbers.csv` | ANCOVA_B_WMC3+FE2_Forest_clearfell_ci_hi_hac | run_10_clearfell.py |
+| `10h_report_numbers__ANCOVA_B_WMC3_FE2_Forest_clearfell_p_hac_dp2` | 1 | 0.12 | `10h_report_numbers.csv` | ANCOVA_B_WMC3+FE2_Forest_clearfell_p_hac | run_10_clearfell.py |
+| `Canopy_era_Impact_early_step_dp3_plus` | 4 | +0.120 | `10_consolidated_report_numbers.csv` | Canopy_era_Impact_early_step | run_10_clearfell.py |
+| `Canopy_era_Impact_late_step_dp3_plus` | 3 | −0.036 | `10_consolidated_report_numbers.csv` | Canopy_era_Impact_late_step | run_10_clearfell.py |
+| `Canopy_era_Edge_early_step_dp3_plus` | 1 | +0.043 | `10_consolidated_report_numbers.csv` | Canopy_era_Edge_early_step | run_10_clearfell.py |
+| `Canopy_era_Edge_late_step_dp3` | 1 | −0.062 | `10_consolidated_report_numbers.csv` | Canopy_era_Edge_late_step | run_10_clearfell.py |
+| `Clearfell_C5_Delta_vol_mm_per_month_dp1_plus` | 2 | +21.9 | `09b_04_scenario_comparison.csv` | Clearfell / C5 · Delta_storage_sustained_mm | run_09_scraping.py |
+| `Thinning_50_C5_Delta_vol_mm_per_month_dp1_plus` | 2 | +10.9 | `09b_04_scenario_comparison.csv` | Thinning 50% / C5 · Delta_storage_sustained_mm | run_09_scraping.py |
 | `Broadleaf_C5_Delta_vol_mm_per_month_dp1` | 2 | −13.2 | `09b_04_scenario_comparison.csv` | Broadleaf / C5 · Delta_storage_sustained_mm | run_09_scraping.py |
 | `scenario_end_state_open_dune_C5_dp1` | 2 | 0.5 | `19_report_numbers.csv` | scenario_end_state_open_dune_C5 | 19_spatial_groundwater.py |
 | `scenario_end_state_open_dune_C4_dp1` | 2 | 0.8 | `19_report_numbers.csv` | scenario_end_state_open_dune_C4 | 19_spatial_groundwater.py |
 | `Climate_dry_C5_Delta_vol_mm_per_month_dp0` | 1 | −28 | `09b_04_scenario_comparison.csv` | Climate dry / C1 · Delta_storage_sustained_mm | run_09_scraping.py |
 | `Climate_dry_C3_Delta_vol_mm_per_month_dp0` | 1 | −85 | `09b_04_scenario_comparison.csv` | Climate dry / C3 · Delta_storage_sustained_mm | run_09_scraping.py |
-| `10a_report_numbers__ANCOVA_Forest_Impact_scraping_step_p_hac_dp3` | 1 | 0.020 | `10a_report_numbers.csv` | ANCOVA_Forest_Impact_scraping_step_p_hac | run_10_clearfell.py |
-| `ANCOVA_Combined_Edge_scraping_step_p_hac_dp3` | 1 | 0.134 | `10_consolidated_report_numbers.csv` | ANCOVA_Combined_Edge_scraping_step_p_hac | run_10_clearfell.py |
+| `10a_report_numbers__ANCOVA_Forest_Impact_scraping_step_p_hac_dp3` | 1 | 0.019 | `10a_report_numbers.csv` | ANCOVA_Forest_Impact_scraping_step_p_hac | run_10_clearfell.py |
+| `ANCOVA_Combined_Edge_scraping_step_p_hac_dp3` | 1 | 0.131 | `10_consolidated_report_numbers.csv` | ANCOVA_Combined_Edge_scraping_step_p_hac | run_10_clearfell.py |
 | `scrape_net_pct_of_coast_dp0` | 2 | 40 | `37b_driver_footing.csv` | scrape_net · pct_of_coast | 37b_driver_footing.py |
-| `10_consolidated_report_numbers__SSM_Resid_Impact_mean_step_dp3_plus` | 1 | +0.001 | `10_consolidated_report_numbers.csv` | SSM_Resid_Impact_mean_step | run_10_clearfell.py |
+| `10_consolidated_report_numbers__SSM_Resid_Impact_mean_step_dp3_plus` | 1 | 0.000 | `10_consolidated_report_numbers.csv` | SSM_Resid_Impact_mean_step | run_10_clearfell.py |
 | `SSM_Resid_Forest_Ctrl_mean_step_dp3_plus` | 2 | +0.051 | `10_consolidated_report_numbers.csv` | SSM_Resid_Forest_Ctrl_mean_step | run_10_clearfell.py |
 | `10_consolidated_report_numbers__SSM_Resid_Impact_minus_Forest_Ctrl_step_dp3_plus` | 1 | −0.051 | `10_consolidated_report_numbers.csv` | SSM_Resid_Impact_minus_Forest_Ctrl_step | run_10_clearfell.py |
-| `10_consolidated_report_numbers__ANCOVA_B_WMC3_FE2_Forest_clearfell_step_dp3_plus` | 1 | +0.100 | `10_consolidated_report_numbers.csv` | ANCOVA_B_WMC3+FE2_Forest_clearfell_step | run_10_clearfell.py |
-| `ANCOVA_B_WMC3_FE2_Forest_clearfell_p_hac_dp2` | 1 | 0.09 | `10_consolidated_report_numbers.csv` | ANCOVA_B_WMC3+FE2_Forest_clearfell_p_hac | run_10_clearfell.py |
+| `10_consolidated_report_numbers__ANCOVA_B_WMC3_FE2_Forest_clearfell_step_dp3_plus` | 1 | +0.094 | `10_consolidated_report_numbers.csv` | ANCOVA_B_WMC3+FE2_Forest_clearfell_step | run_10_clearfell.py |
+| `ANCOVA_B_WMC3_FE2_Forest_clearfell_p_hac_dp2` | 1 | 0.12 | `10_consolidated_report_numbers.csv` | ANCOVA_B_WMC3+FE2_Forest_clearfell_p_hac | run_10_clearfell.py |
 | `Forest_Impact_coastal_differential_mm_yr_xneg1_dpm1` | 0 | 0 | `10a_09_coastal_scale_factor.csv` | Forest / Impact · coastal_differential_mm_yr | run_10_clearfell.py |
-| `10a_report_numbers__ANCOVA_Forest_Impact_clearfell_step_dp3_plus` | 1 | +0.117 | `10a_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step | run_10_clearfell.py |
-| `all5_no_trend_step_mm_x0p001_dp3_plus` | 6 | +0.017 | `10a_12_control_subset_sensitivity.csv` | all5 / no_trend · step_mm | run_10_clearfell.py |
-| `all5_no_trend_p_dp2` | 1 | 0.50 | `10a_12_control_subset_sensitivity.csv` | all5 / no_trend · p | run_10_clearfell.py |
-| `ANCOVA_Forest_Impact_clearfell_step_summer_dp3` | 2 | 0.002 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_summer | run_10_clearfell.py |
-| `ANCOVA_Forest_Impact_clearfell_step_summer_ci_lo_hac_dp3` | 1 | −0.113 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_summer_ci_lo_hac | run_10_clearfell.py |
-| `ANCOVA_Forest_Impact_clearfell_step_summer_ci_hi_hac_dp3_plus` | 1 | +0.118 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_summer_ci_hi_hac | run_10_clearfell.py |
+| `10a_report_numbers__ANCOVA_Forest_Impact_clearfell_step_dp3_plus` | 1 | +0.108 | `10a_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step | run_10_clearfell.py |
+| `all5_no_trend_step_mm_x0p001_dp3_plus` | 6 | +0.016 | `10a_12_control_subset_sensitivity.csv` | all5 / no_trend · step_mm | run_10_clearfell.py |
+| `all5_no_trend_p_dp2` | 1 | 0.51 | `10a_12_control_subset_sensitivity.csv` | all5 / no_trend · p | run_10_clearfell.py |
+| `ANCOVA_Forest_Impact_clearfell_step_summer_dp3` | 2 | −0.001 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_summer | run_10_clearfell.py |
+| `ANCOVA_Forest_Impact_clearfell_step_summer_ci_lo_hac_dp3` | 1 | −0.118 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_summer_ci_lo_hac | run_10_clearfell.py |
+| `ANCOVA_Forest_Impact_clearfell_step_summer_ci_hi_hac_dp3_plus` | 1 | +0.116 | `10_consolidated_report_numbers.csv` | ANCOVA_Forest_Impact_clearfell_step_summer_ci_hi_hac | run_10_clearfell.py |
 | `msl5_deepening_x0p001_abs_dp3` | 1 | 0.105 | `20_msl5_report_numbers.csv` | msl5_deepening | 20_spatial_figures.py |
 | `msl5_change_wmc3_x0p001_dp3` | 1 | −0.090 | `20_msl5_report_numbers.csv` | msl5_change_wmc3 | 20_spatial_figures.py |
 | `check1_msl5_window_group_gain_Forest_ctrl_window_end_2023_x0p001_dp3` | 1 | −0.140 | `20_msl5_report_numbers.csv` | check1_msl5_window_group_gain · Forest ctrl · window-end 2023 | 20_spatial_figures.py |
 | `C5_Slope_m_per_yr_robust_dp3_plus` | 1 | +0.003 | `14_summer_trend_stats.csv` | C5 · Slope_m_per_yr_robust | 14_climate_projections.py |
 | `C5_p_value_robust_dp2` | 1 | 0.79 | `14_summer_trend_stats.csv` | C5 · p_value_robust | 14_climate_projections.py |
-| `C1_Lake_Edge_unexplained_mm_yr_dp1` | 0 | −17.8 | `25_03_cluster_partition.csv` | C1 (Lake Edge) · unexplained_mm_yr | 25_coastal_gradient.py |
-| `C2_Dune_unexplained_mm_yr_dp1` | 0 | −8.7 | `25_03_cluster_partition.csv` | C2 (Dune) · unexplained_mm_yr | 25_coastal_gradient.py |
+| `C1_Lake_Edge_unexplained_mm_yr_dp1` | 0 | −17.9 | `25_03_cluster_partition.csv` | C1 (Lake Edge) · unexplained_mm_yr | 25_coastal_gradient.py |
+| `C2_Dune_unexplained_mm_yr_dp1` | 0 | −8.5 | `25_03_cluster_partition.csv` | C2 (Dune) · unexplained_mm_yr | 25_coastal_gradient.py |
 | `C3_Western_Residual_unexplained_mm_yr_dp1` | 0 | −8.2 | `25_03_cluster_partition.csv` | C3o (Western Dune, open) · unexplained_mm_yr | 25_coastal_gradient.py |
-| `clearfell_wmc3_b1_ratio_se_dp2` | 1 | 0.15 | `20_report_numbers.csv` | clearfell_wmc3_b1_ratio_se | 20_spatial_figures.py |
+| `clearfell_wmc3_b1_ratio_se_dp2` | 1 | 0.16 | `20_report_numbers.csv` | clearfell_wmc3_b1_ratio_se | 20_spatial_figures.py |
 | `clearfell_local_gain_b1_ratio_dp2` | 2 | 1.32 | `20_report_numbers.csv` | clearfell_local_gain_b1_ratio | 20_spatial_figures.py |
 | `clearfell_equiv_radius_m_dp0` | 1 | 115 | `20_report_numbers.csv` | clearfell_equiv_radius_m | 20_spatial_figures.py |
 | `clearfell_gain_retained_wmc3_x100_dp0` | 1 | 17 | `20_report_numbers.csv` | clearfell_gain_retained_wmc3 | 20_spatial_figures.py |
 | `clearfell_gain_retained_wmc3_at_K_max_x100_dp0` | 1 | 8 | `20_report_numbers.csv` | clearfell_gain_retained_wmc3_at_K_max | 20_spatial_figures.py |
 | `clearfell_gain_retained_wmc3_at_K_min_x100_dp0` | 1 | 31 | `20_report_numbers.csv` | clearfell_gain_retained_wmc3_at_K_min | 20_spatial_figures.py |
-| `10a_report_numbers__ANCOVA_Forest_Edge_clearfell_step_dp3_plus` | 1 | +0.030 | `10a_report_numbers.csv` | ANCOVA_Forest_Edge_clearfell_step | run_10_clearfell.py |
-| `10e_report_numbers__CoeffShift_corr_db1_db2_Forest_Ctrl_pine_dp2_plus` | 1 | +0.64 | `10e_report_numbers.csv` | CoeffShift_corr_db1_db2 · Forest Ctrl pine | run_10_clearfell.py |
+| `10a_report_numbers__ANCOVA_Forest_Edge_clearfell_step_dp3_plus` | 1 | +0.031 | `10a_report_numbers.csv` | ANCOVA_Forest_Edge_clearfell_step | run_10_clearfell.py |
+| `10e_report_numbers__CoeffShift_corr_db1_db2_Forest_Ctrl_pine_dp2_plus` | 1 | +0.58 | `10e_report_numbers.csv` | CoeffShift_corr_db1_db2 · Forest Ctrl pine | run_10_clearfell.py |
 | `nw10_beta_1_recharge_dp2` | 1 | 3.58 | `07_coeff_maps_data.csv` | nw10 · beta_1_recharge | 07_spatial_coefficients.py |
 | `cluster_well_median_beta_1_recharge_C4_Main_Forest_dp2` | 1 | 2.29 | `03_report_numbers.csv` | cluster_well_median_beta_1_recharge · C4 (Main Forest) | 03_state_space_model.py |
-| `nw10_beta_2_atmospheric_draw_dp2` | 1 | 2.58 | `07_coeff_maps_data.csv` | nw10 · beta_2_atmospheric_draw | 07_spatial_coefficients.py |
+| `nw10_beta_2_atmospheric_draw_dp2` | 1 | 2.57 | `07_coeff_maps_data.csv` | nw10 · beta_2_atmospheric_draw | 07_spatial_coefficients.py |
 | `NW10_mean_anomaly_full_record_dp2_plus` | 1 | +0.25 | `10_consolidated_report_numbers.csv` | NW10_mean_anomaly_full_record | run_10_clearfell.py |
 | `NW10_trend_slope_mm_yr_dp0` | 0 | −26 | `10_consolidated_report_numbers.csv` | NW10_trend_slope_mm_yr | run_10_clearfell.py |
 | `NW10_trend_p_dp2` | 0 | 0.10 | `10_consolidated_report_numbers.csv` | NW10_trend_p | run_10_clearfell.py |
@@ -500,9 +473,9 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `ceh6_dd_mm_dp0` | 2 | 5 | `20_drawdown_perwell.csv` | ceh6 · dd_mm | 20_spatial_figures.py |
 | `ceh27_dd_mm_dp0` | 2 | 66 | `20_drawdown_perwell.csv` | ceh27 · dd_mm | 20_spatial_figures.py |
 | `Headline_fit_L_dpm1` | 0 | 480 | `25_report_numbers.csv` | Headline_fit_L | 25_coastal_gradient.py |
-| `OpenDune_balanced_less_coastal_mean_dp1` | 1 | −1.0 | `25_report_numbers.csv` | OpenDune_balanced_less_coastal_mean | 25_coastal_gradient.py |
-| `OpenDune_balanced_less_coastal_C2_Dune_dp1` | 0 | 1.9 | `25_report_numbers.csv` | OpenDune_balanced_less_coastal · C2 (Dune) | 25_coastal_gradient.py |
-| `clearfell_pct_of_coast_dp0` | 1 | 12 | `37b_driver_footing.csv` | clearfell · pct_of_coast | 37b_driver_footing.py |
+| `OpenDune_balanced_less_coastal_mean_dp1` | 1 | −0.9 | `25_report_numbers.csv` | OpenDune_balanced_less_coastal_mean | 25_coastal_gradient.py |
+| `OpenDune_balanced_less_coastal_C2_Dune_dp1` | 0 | 2.1 | `25_report_numbers.csv` | OpenDune_balanced_less_coastal · C2 (Dune) | 25_coastal_gradient.py |
+| `clearfell_pct_of_coast_dp0` | 1 | 11 | `37b_driver_footing.csv` | clearfell · pct_of_coast | 37b_driver_footing.py |
 | `CURRELI_SD16_SD15B_GAP_M_dp1` | 1 | 0.4 | `config.py` | CURRELI_SD16_SD15B_GAP_M | src/utils/config.py |
 | `scrape_inferred_cut_depth_m_dp2` | 2 | 0.35 | `20_scrape_report_numbers.csv` | scrape_inferred_cut_depth_m | 20_spatial_figures.py |
 | `Summer_min_era_mean_CEH4_3_Felling_Pulse_dp3` | 1 | −1.147 | `09c_report_numbers.csv` | Summer_min_era_mean · CEH4 · 3_Felling_Pulse | run_09_scraping.py |
@@ -510,22 +483,22 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `MixedModel_Forest_Edge_clearfell_p_dp2` | 1 | 0.12 | `10_consolidated_report_numbers.csv` | MixedModel_Forest_Edge_clearfell_p | run_10_clearfell.py |
 | `CoeffShift_CEH33_db2_dp2_plus` | 1 | +0.06 | `10_consolidated_report_numbers.csv` | CoeffShift_CEH33_db2 | run_10_clearfell.py |
 | `CoeffShift_CEH34_db2_dp2_plus` | 1 | +0.16 | `10_consolidated_report_numbers.csv` | CoeffShift_CEH34_db2 | run_10_clearfell.py |
-| `NW10_Step_m_dp3_plus` | 0 | +0.082 | `10f_01_ssm_residual_results.csv` | NW10 · Step_m | run_10_clearfell.py |
+| `NW10_Step_m_dp3_plus` | 0 | +0.081 | `10f_01_ssm_residual_results.csv` | NW10 · Step_m | run_10_clearfell.py |
 | `reference_C1_Lake_Edge_msl5_window_se_mm_median_x0p001_dp2` | 1 | 0.07 | `26_index_precision_by_cluster.csv` | reference / C1 (Lake Edge) · msl5_window_se_mm_median | 26_van_willegen_msl.py |
 | `reference_C4_Main_Forest_msl5_window_se_mm_median_x0p001_dp2` | 1 | 0.18 | `26_index_precision_by_cluster.csv` | reference / C4 (Main Forest) · msl5_window_se_mm_median | 26_van_willegen_msl.py |
-| `wmc3_b2_fall_canopy_on_pct_dp1` | 1 | −2.4 | `10_consolidated_report_numbers.csv` | wmc3_b2_fall_canopy_on_pct | run_10_clearfell.py |
+| `wmc3_b2_fall_canopy_on_pct_dp1` | 1 | −0.2 | `10_consolidated_report_numbers.csv` | wmc3_b2_fall_canopy_on_pct | run_10_clearfell.py |
 | `Western_Block_p_value_P_winter_dp3` | 0 | 0.000 | `11_forecast_winter_transfer_functions.csv` | Western_Block · p_value_P_winter | 11_forecasting_thresholds.py |
 | `Western_Block_p_value_h_min_dp3` | 0 | 0.000 | `11_forecast_winter_transfer_functions.csv` | Western_Block · p_value_h_min | 11_forecasting_thresholds.py |
 | `OpenDune_balanced_less_coastal_C1_Lake_Edge_dp1` | 1 | −7.3 | `25_report_numbers.csv` | OpenDune_balanced_less_coastal · C1 (Lake Edge) | 25_coastal_gradient.py |
-| `OpenDune_balanced_less_coastal_C2_Dune_dp1_plus` | 1 | +1.9 | `25_report_numbers.csv` | OpenDune_balanced_less_coastal · C2 (Dune) | 25_coastal_gradient.py |
+| `OpenDune_balanced_less_coastal_C2_Dune_dp1_plus` | 1 | +2.1 | `25_report_numbers.csv` | OpenDune_balanced_less_coastal · C2 (Dune) | 25_coastal_gradient.py |
 | `OpenDune_balanced_less_coastal_C3_Western_Residual_dp1_plus` | 1 | +2.4 | `25_report_numbers.csv` | OpenDune_balanced_less_coastal · C3o (Western Dune, open) | 25_coastal_gradient.py |
-| `Canopy_clim_Impact_ewma_3_12_post_step_dp3_plus` | 7 | −0.088 | `10a_report_numbers.csv` | Canopy_clim_Impact_ewma_3_12_post_step | run_10_clearfell.py |
+| `Canopy_clim_Impact_ewma_3_12_post_step_dp3_plus` | 7 | −0.090 | `10a_report_numbers.csv` | Canopy_clim_Impact_ewma_3_12_post_step | run_10_clearfell.py |
 | `Canopy_clim_Impact_cumulative_cwb_ewma_12_post_step_dp3_plus` | 1 | +0.045 | `10a_report_numbers.csv` | Canopy_clim_Impact_cumulative_cwb_ewma_12_post_step | run_10_clearfell.py |
-| `Canopy_clim_Impact_cumulative_cwb_with_interaction_aic_dp0` | 1 | −274 | `10a_report_numbers.csv` | Canopy_clim_Impact_cumulative_cwb_with_interaction_aic | run_10_clearfell.py |
-| `Canopy_clim_Impact_ewma_3_12_aic_dp0` | 1 | −400 | `10a_report_numbers.csv` | Canopy_clim_Impact_ewma_3_12_aic | run_10_clearfell.py |
-| `Canopy_clim_Impact_ewma_3_12_early_step_dp3_plus` | 1 | +0.011 | `10a_report_numbers.csv` | Canopy_clim_Impact_ewma_3_12_early_step | run_10_clearfell.py |
+| `Canopy_clim_Impact_cumulative_cwb_with_interaction_aic_dp0` | 1 | −261 | `10a_report_numbers.csv` | Canopy_clim_Impact_cumulative_cwb_with_interaction_aic | run_10_clearfell.py |
+| `Canopy_clim_Impact_ewma_3_12_aic_dp0` | 1 | −377 | `10a_report_numbers.csv` | Canopy_clim_Impact_ewma_3_12_aic | run_10_clearfell.py |
+| `Canopy_clim_Impact_ewma_3_12_early_step_dp3_plus` | 1 | +0.005 | `10a_report_numbers.csv` | Canopy_clim_Impact_ewma_3_12_early_step | run_10_clearfell.py |
 | `Canopy_clim_Impact_ewma_3_12_late_step_dp3_plus` | 1 | −0.129 | `10a_report_numbers.csv` | Canopy_clim_Impact_ewma_3_12_late_step | run_10_clearfell.py |
-| `Canopy_clim_Impact_ewma_3_12_post_step_p_hac_dp3` | 1 | 0.005 | `10a_report_numbers.csv` | Canopy_clim_Impact_ewma_3_12_post_step_p_hac | run_10_clearfell.py |
-| `Canopy_clim_Impact_ewma_6_24_post_step_dp3_plus` | 1 | −0.102 | `10a_report_numbers.csv` | Canopy_clim_Impact_ewma_6_24_post_step | run_10_clearfell.py |
-| `scrape_propagation_uphill_dist_p_without_bound_dp2` | 1 | 0.48 | `09b_report_numbers.csv` | scrape_propagation_uphill_dist_p_without_bound | run_09_scraping.py |
-| `scrape_propagation_uphill_dist_r_without_bound_dp2_plus` | 1 | +0.27 | `09b_report_numbers.csv` | scrape_propagation_uphill_dist_r_without_bound | run_09_scraping.py |
+| `Canopy_clim_Impact_ewma_3_12_post_step_p_hac_dp3` | 1 | 0.004 | `10a_report_numbers.csv` | Canopy_clim_Impact_ewma_3_12_post_step_p_hac | run_10_clearfell.py |
+| `Canopy_clim_Impact_ewma_6_24_post_step_dp3_plus` | 1 | −0.105 | `10a_report_numbers.csv` | Canopy_clim_Impact_ewma_6_24_post_step | run_10_clearfell.py |
+| `scrape_propagation_uphill_dist_p_without_bound_dp2` | 1 | 0.57 | `09b_report_numbers.csv` | scrape_propagation_uphill_dist_p_without_bound | run_09_scraping.py |
+| `scrape_propagation_uphill_dist_r_without_bound_dp2_plus` | 1 | +0.22 | `09b_report_numbers.csv` | scrape_propagation_uphill_dist_r_without_bound | run_09_scraping.py |

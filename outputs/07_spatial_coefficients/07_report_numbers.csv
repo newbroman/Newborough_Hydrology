@@ -5,44 +5,44 @@ coeff_cluster_ari_chance,,,0.0003465995198494472,,its mean under shuffled labels
 coeff_cluster_ari_n_wells,,,51.0,wells,"wells the test is run on (07_06 n_wells); 1.14.0, J-63"
 coeff_cluster_loo,,,0.8627450980392157,,"D-347 coefficient test, loo against the 4 hydrogeological clusters (Hydro_Cluster), on the cluster-level wells (D-349 B9) (07_06_coeff_cluster_test.csv value), n=51"
 coeff_cluster_loo_perm_p,,,0.000999000999000999,,permutation p of that value (07_06 perm_p)
-coeff_cluster_loo_chance,,,0.2507254901960784,,its mean under shuffled labels (07_06 chance_mean)
+coeff_cluster_loo_chance,,,0.25054901960784315,,its mean under shuffled labels (07_06 chance_mean)
 coeff_cluster_loo_n_wells,,,51.0,wells,"wells the test is run on (07_06 n_wells); 1.14.0, J-63"
-coeff_cluster_eta2_beta_1_recharge,,,0.48463255677702183,,"D-347 coefficient test, eta2_beta_1_recharge against the 4 hydrogeological clusters (Hydro_Cluster), on the cluster-level wells (D-349 B9) (07_06_coeff_cluster_test.csv value), n=51"
+coeff_cluster_eta2_beta_1_recharge,,,0.49389980506473874,,"D-347 coefficient test, eta2_beta_1_recharge against the 4 hydrogeological clusters (Hydro_Cluster), on the cluster-level wells (D-349 B9) (07_06_coeff_cluster_test.csv value), n=51"
 coeff_cluster_eta2_beta_1_recharge_perm_p,,,0.0001999600079984003,,permutation p of that value (07_06 perm_p)
-coeff_cluster_eta2_beta_1_recharge_chance,,,0.06064712033482947,,its mean under shuffled labels (07_06 chance_mean)
+coeff_cluster_eta2_beta_1_recharge_chance,,,0.060617331548451114,,its mean under shuffled labels (07_06 chance_mean)
 coeff_cluster_eta2_beta_1_recharge_n_wells,,,51.0,wells,"wells the test is run on (07_06 n_wells); 1.14.0, J-63"
-coeff_cluster_eta2_beta_2_atmospheric_draw,,,0.5203149139866019,,"D-347 coefficient test, eta2_beta_2_atmospheric_draw against the 4 hydrogeological clusters (Hydro_Cluster), on the cluster-level wells (D-349 B9) (07_06_coeff_cluster_test.csv value), n=51"
+coeff_cluster_eta2_beta_2_atmospheric_draw,,,0.5176141107936014,,"D-347 coefficient test, eta2_beta_2_atmospheric_draw against the 4 hydrogeological clusters (Hydro_Cluster), on the cluster-level wells (D-349 B9) (07_06_coeff_cluster_test.csv value), n=51"
 coeff_cluster_eta2_beta_2_atmospheric_draw_perm_p,,,0.0001999600079984003,,permutation p of that value (07_06 perm_p)
-coeff_cluster_eta2_beta_2_atmospheric_draw_chance,,,0.06088684262027939,,its mean under shuffled labels (07_06 chance_mean)
+coeff_cluster_eta2_beta_2_atmospheric_draw_chance,,,0.06090273968723542,,its mean under shuffled labels (07_06 chance_mean)
 coeff_cluster_eta2_beta_2_atmospheric_draw_n_wells,,,51.0,wells,"wells the test is run on (07_06 n_wells); 1.14.0, J-63"
-coeff_cluster_eta2_beta_3_drainage,,,0.8970353327297065,,"D-347 coefficient test, eta2_beta_3_drainage against the 4 hydrogeological clusters (Hydro_Cluster), on the cluster-level wells (D-349 B9) (07_06_coeff_cluster_test.csv value), n=51"
+coeff_cluster_eta2_beta_3_drainage,,,0.8953285750891711,,"D-347 coefficient test, eta2_beta_3_drainage against the 4 hydrogeological clusters (Hydro_Cluster), on the cluster-level wells (D-349 B9) (07_06_coeff_cluster_test.csv value), n=51"
 coeff_cluster_eta2_beta_3_drainage_perm_p,,,0.0001999600079984003,,permutation p of that value (07_06 perm_p)
-coeff_cluster_eta2_beta_3_drainage_chance,,,0.05937270974891503,,its mean under shuffled labels (07_06 chance_mean)
+coeff_cluster_eta2_beta_3_drainage_chance,,,0.05937561353027777,,its mean under shuffled labels (07_06 chance_mean)
 coeff_cluster_eta2_beta_3_drainage_n_wells,,,51.0,wells,"wells the test is run on (07_06 n_wells); 1.14.0, J-63"
-coeff_cluster_ari_all_wells,,,0.4361106766998088,,"D-347 coefficient test, ari against the 4 hydrogeological clusters (Hydro_Cluster), on every reference well, beside the headline (07_06_coeff_cluster_test.csv value), n=66"
+coeff_cluster_ari_all_wells,,,0.3562076863660244,,"D-347 coefficient test, ari against the 4 hydrogeological clusters (Hydro_Cluster), on every reference well, beside the headline (07_06_coeff_cluster_test.csv value), n=66"
 coeff_cluster_ari_all_wells_perm_p,,,0.0001999600079984003,,permutation p of that value (07_06 perm_p)
-coeff_cluster_ari_all_wells_chance,,,0.00010198516903823265,,its mean under shuffled labels (07_06 chance_mean)
+coeff_cluster_ari_all_wells_chance,,,-9.911640872310124e-05,,its mean under shuffled labels (07_06 chance_mean)
 coeff_cluster_ari_all_wells_n_wells,,,66.0,wells,"wells the test is run on (07_06 n_wells); 1.14.0, J-63"
-coeff_cluster_loo_all_wells,,,0.8636363636363636,,"D-347 coefficient test, loo against the 4 hydrogeological clusters (Hydro_Cluster), on every reference well, beside the headline (07_06_coeff_cluster_test.csv value), n=66"
+coeff_cluster_loo_all_wells,,,0.8787878787878788,,"D-347 coefficient test, loo against the 4 hydrogeological clusters (Hydro_Cluster), on every reference well, beside the headline (07_06_coeff_cluster_test.csv value), n=66"
 coeff_cluster_loo_all_wells_perm_p,,,0.000999000999000999,,permutation p of that value (07_06 perm_p)
-coeff_cluster_loo_all_wells_chance,,,0.24724242424242424,,its mean under shuffled labels (07_06 chance_mean)
+coeff_cluster_loo_all_wells_chance,,,0.24684848484848482,,its mean under shuffled labels (07_06 chance_mean)
 coeff_cluster_loo_all_wells_n_wells,,,66.0,wells,"wells the test is run on (07_06 n_wells); 1.14.0, J-63"
-coeff_cluster_eta2_beta_1_recharge_all_wells,,,0.2971369024359984,,"D-347 coefficient test, eta2_beta_1_recharge against the 4 hydrogeological clusters (Hydro_Cluster), on every reference well, beside the headline (07_06_coeff_cluster_test.csv value), n=66"
+coeff_cluster_eta2_beta_1_recharge_all_wells,,,0.2980198121390092,,"D-347 coefficient test, eta2_beta_1_recharge against the 4 hydrogeological clusters (Hydro_Cluster), on every reference well, beside the headline (07_06_coeff_cluster_test.csv value), n=66"
 coeff_cluster_eta2_beta_1_recharge_all_wells_perm_p,,,0.0001999600079984003,,permutation p of that value (07_06 perm_p)
-coeff_cluster_eta2_beta_1_recharge_all_wells_chance,,,0.04609153257106824,,its mean under shuffled labels (07_06 chance_mean)
+coeff_cluster_eta2_beta_1_recharge_all_wells_chance,,,0.04611881699457445,,its mean under shuffled labels (07_06 chance_mean)
 coeff_cluster_eta2_beta_1_recharge_all_wells_n_wells,,,66.0,wells,"wells the test is run on (07_06 n_wells); 1.14.0, J-63"
-coeff_cluster_eta2_beta_2_atmospheric_draw_all_wells,,,0.47468197241741933,,"D-347 coefficient test, eta2_beta_2_atmospheric_draw against the 4 hydrogeological clusters (Hydro_Cluster), on every reference well, beside the headline (07_06_coeff_cluster_test.csv value), n=66"
+coeff_cluster_eta2_beta_2_atmospheric_draw_all_wells,,,0.4730846545211692,,"D-347 coefficient test, eta2_beta_2_atmospheric_draw against the 4 hydrogeological clusters (Hydro_Cluster), on every reference well, beside the headline (07_06_coeff_cluster_test.csv value), n=66"
 coeff_cluster_eta2_beta_2_atmospheric_draw_all_wells_perm_p,,,0.0001999600079984003,,permutation p of that value (07_06 perm_p)
-coeff_cluster_eta2_beta_2_atmospheric_draw_all_wells_chance,,,0.04644518645225056,,its mean under shuffled labels (07_06 chance_mean)
+coeff_cluster_eta2_beta_2_atmospheric_draw_all_wells_chance,,,0.04639905742328387,,its mean under shuffled labels (07_06 chance_mean)
 coeff_cluster_eta2_beta_2_atmospheric_draw_all_wells_n_wells,,,66.0,wells,"wells the test is run on (07_06 n_wells); 1.14.0, J-63"
-coeff_cluster_eta2_beta_3_drainage_all_wells,,,0.8552989719118139,,"D-347 coefficient test, eta2_beta_3_drainage against the 4 hydrogeological clusters (Hydro_Cluster), on every reference well, beside the headline (07_06_coeff_cluster_test.csv value), n=66"
+coeff_cluster_eta2_beta_3_drainage_all_wells,,,0.855368546953276,,"D-347 coefficient test, eta2_beta_3_drainage against the 4 hydrogeological clusters (Hydro_Cluster), on every reference well, beside the headline (07_06_coeff_cluster_test.csv value), n=66"
 coeff_cluster_eta2_beta_3_drainage_all_wells_perm_p,,,0.0001999600079984003,,permutation p of that value (07_06 perm_p)
-coeff_cluster_eta2_beta_3_drainage_all_wells_chance,,,0.046494689082326617,,its mean under shuffled labels (07_06 chance_mean)
+coeff_cluster_eta2_beta_3_drainage_all_wells_chance,,,0.04647365092483343,,its mean under shuffled labels (07_06 chance_mean)
 coeff_cluster_eta2_beta_3_drainage_all_wells_n_wells,,,66.0,wells,"wells the test is run on (07_06 n_wells); 1.14.0, J-63"
-coeff_cluster_loo_sweep_min,,,0.825,,"lowest loo; D-352 sweep (07_07_coeff_cluster_sweep.csv): 31 boundary cutoffs, every distinct consensus margin from 0 to the network median (0.735); wells kept 34-65"
+coeff_cluster_loo_sweep_min,,,0.847457627118644,,"lowest loo; D-352 sweep (07_07_coeff_cluster_sweep.csv): 31 boundary cutoffs, every distinct consensus margin from 0 to the network median (0.735); wells kept 34-65"
 coeff_cluster_loo_sweep_max,,,0.9714285714285714,,"highest loo; D-352 sweep (07_07_coeff_cluster_sweep.csv): 31 boundary cutoffs, every distinct consensus margin from 0 to the network median (0.735); wells kept 34-65"
-coeff_cluster_ari_sweep_min,,,0.23296765540209244,,"lowest ari; D-352 sweep (07_07_coeff_cluster_sweep.csv): 31 boundary cutoffs, every distinct consensus margin from 0 to the network median (0.735); wells kept 34-65"
-coeff_cluster_ari_sweep_max,,,0.9442231075697212,,"highest ari; D-352 sweep (07_07_coeff_cluster_sweep.csv): 31 boundary cutoffs, every distinct consensus margin from 0 to the network median (0.735); wells kept 34-65"
+coeff_cluster_ari_sweep_min,,,0.3220834082329678,,"lowest ari; D-352 sweep (07_07_coeff_cluster_sweep.csv): 31 boundary cutoffs, every distinct consensus margin from 0 to the network median (0.735); wells kept 34-65"
+coeff_cluster_ari_sweep_max,,,0.9051424769007895,,"highest ari; D-352 sweep (07_07_coeff_cluster_sweep.csv): 31 boundary cutoffs, every distinct consensus margin from 0 to the network median (0.735); wells kept 34-65"
 cluster_n_members,,,52.0,wells,"reference wells that are members of their cluster, not boundary wells (D-379), of 66; J-63"
 coeff_cluster_sweep_n_cutoffs,,,31.0,cutoffs,"D-352 sweep (07_07_coeff_cluster_sweep.csv): 31 boundary cutoffs, every distinct consensus margin from 0 to the network median (0.735); wells kept 34-65"
 coeff_cluster_sweep_n_wells_min,,,34.0,wells,"D-352 sweep (07_07_coeff_cluster_sweep.csv): 31 boundary cutoffs, every distinct consensus margin from 0 to the network median (0.735); wells kept 34-65"
@@ -52,33 +52,33 @@ C1_beta1_mean,C1,,4.043696566993073,mm/mm,"mean β₁ recharge, C1, Model B (fre
 C1_beta2_mean,C1,,2.832416477623569,mm/mm,"mean β₂ atmospheric draw, C1, Model B (free intercept), n=6 cluster-level wells"
 C1_beta3_mean,C1,,0.3407607625217723,/month,"mean β₃ drainage, C1, Model B (free intercept), n=6 cluster-level wells"
 C1_beta3_pct_mean,C1,,34.07607625217723,%/month,"mean β₃ as % head drained/month, C1"
-C2_beta1_mean,C2,,3.509346288486572,mm/mm,"mean β₁ recharge, C2, Model B (free intercept), n=19 cluster-level wells"
-C2_beta2_mean,C2,,2.598887798376361,mm/mm,"mean β₂ atmospheric draw, C2, Model B (free intercept), n=19 cluster-level wells"
-C2_beta3_mean,C2,,0.18933709207745397,/month,"mean β₃ drainage, C2, Model B (free intercept), n=19 cluster-level wells"
-C2_beta3_pct_mean,C2,,18.933709207745398,%/month,"mean β₃ as % head drained/month, C2"
-C3_beta1_mean,C3o,,3.0970642512984217,mm/mm,"mean β₁ recharge, C3o, Model B (free intercept), n=12 cluster-level wells"
-C3_beta2_mean,C3o,,1.8841162666843563,mm/mm,"mean β₂ atmospheric draw, C3o, Model B (free intercept), n=12 cluster-level wells"
-C3_beta3_mean,C3o,,0.09437007443203459,/month,"mean β₃ drainage, C3o, Model B (free intercept), n=12 cluster-level wells"
-C3_beta3_pct_mean,C3o,,9.43700744320346,%/month,"mean β₃ as % head drained/month, C3o"
-C4_beta1_mean,C4,,2.3693836807956874,mm/mm,"mean β₁ recharge, C4, Model B (free intercept), n=9 cluster-level wells"
-C4_beta2_mean,C4,,2.654456980740381,mm/mm,"mean β₂ atmospheric draw, C4, Model B (free intercept), n=9 cluster-level wells"
-C4_beta3_mean,C4,,0.021183774377097113,/month,"mean β₃ drainage, C4, Model B (free intercept), n=9 cluster-level wells"
-C4_beta3_pct_mean,C4,,2.1183774377097113,%/month,"mean β₃ as % head drained/month, C4"
-C5_beta1_mean,C3f,,2.1396868264825786,mm/mm,"mean β₁ recharge, C3f, Model B (free intercept), n=5 cluster-level wells"
-C5_beta2_mean,C3f,,1.3728854416073972,mm/mm,"mean β₂ atmospheric draw, C3f, Model B (free intercept), n=5 cluster-level wells"
-C5_beta3_mean,C3f,,0.09501052944340713,/month,"mean β₃ drainage, C3f, Model B (free intercept), n=5 cluster-level wells"
-C5_beta3_pct_mean,C3f,,9.501052944340712,%/month,"mean β₃ as % head drained/month, C3f"
+C2_beta1_mean,C2,,3.4806639531706547,mm/mm,"mean β₁ recharge, C2, Model B (free intercept), n=19 cluster-level wells"
+C2_beta2_mean,C2,,2.6077889697241896,mm/mm,"mean β₂ atmospheric draw, C2, Model B (free intercept), n=19 cluster-level wells"
+C2_beta3_mean,C2,,0.19115589654700962,/month,"mean β₃ drainage, C2, Model B (free intercept), n=19 cluster-level wells"
+C2_beta3_pct_mean,C2,,19.115589654700962,%/month,"mean β₃ as % head drained/month, C2"
+C3_beta1_mean,C3o,,3.076841254214118,mm/mm,"mean β₁ recharge, C3o, Model B (free intercept), n=12 cluster-level wells"
+C3_beta2_mean,C3o,,1.8935336827076792,mm/mm,"mean β₂ atmospheric draw, C3o, Model B (free intercept), n=12 cluster-level wells"
+C3_beta3_mean,C3o,,0.09559237715805537,/month,"mean β₃ drainage, C3o, Model B (free intercept), n=12 cluster-level wells"
+C3_beta3_pct_mean,C3o,,9.559237715805537,%/month,"mean β₃ as % head drained/month, C3o"
+C4_beta1_mean,C4,,2.363363852996371,mm/mm,"mean β₁ recharge, C4, Model B (free intercept), n=9 cluster-level wells"
+C4_beta2_mean,C4,,2.6492100301359556,mm/mm,"mean β₂ atmospheric draw, C4, Model B (free intercept), n=9 cluster-level wells"
+C4_beta3_mean,C4,,0.021473506075458622,/month,"mean β₃ drainage, C4, Model B (free intercept), n=9 cluster-level wells"
+C4_beta3_pct_mean,C4,,2.1473506075458624,%/month,"mean β₃ as % head drained/month, C4"
+C5_beta1_mean,C3f,,2.1396344949703003,mm/mm,"mean β₁ recharge, C3f, Model B (free intercept), n=5 cluster-level wells"
+C5_beta2_mean,C3f,,1.3703809574982802,mm/mm,"mean β₂ atmospheric draw, C3f, Model B (free intercept), n=5 cluster-level wells"
+C5_beta3_mean,C3f,,0.09502937435111439,/month,"mean β₃ drainage, C3f, Model B (free intercept), n=5 cluster-level wells"
+C5_beta3_pct_mean,C3f,,9.50293743511144,%/month,"mean β₃ as % head drained/month, C3f"
 CEH14_beta3,CEH14,,0.0123966309414406,/month,"β₃, Model B (C4; implied drainage base above ground)"
 CEH14_beta3_pct,CEH14,,1.23966309414406,%/month,"β₃ as %, Model B"
 CEH14_beta3_model_a,CEH14,,-0.0241218287628504,/month,"β₃, Model A (3.7 m datum): negative — lateral recharge from rock ridge (C4)"
 CEH14_beta3_pct_model_a,CEH14,,-2.4121828762850397,%/month,"β₃ as %, Model A"
-C4_beta2_beta3_corr_all,,,-0.38304154584209144,,"Pearson r, β₂ vs β₃ across all C4 wells, n=9"
-C4_beta2_beta3_corr_excl_ceh14,,,-0.23499238797804828,,"Pearson r, β₂ vs β₃ across C4 wells with CEH14 removed, n=8"
-C4_beta2_beta3_corr_excl_ceh13_ceh14,,,-0.04462682139368574,,"Pearson r, β₂ vs β₃ across C4 wells with CEH13 and CEH14 removed, n=7"
-C4_beta3_pct_max_excl_ceh14,ceh30,,3.63400709258452,%/month,"highest positive β₃ among C4 wells (Model B), CEH14 excluded (its Model A β₃ is negative)"
-clusters_vs_covariates_F_p_beta_1,,,0.16304770559136617,,"nested F-test p, C(Hydro_Cluster) over six site covariates, per-well beta_1_recharge, n=66, F(3,56); 07_05_clusters_vs_covariates.csv"
-clusters_vs_covariates_dAIC_beta_1,,,0.015470526492322279,,"AIC(covariates + C(Hydro_Cluster)) − AIC(covariates), per-well beta_1_recharge, n=66; negative favours clusters"
-clusters_vs_covariates_F_p_beta_2,,,0.004243497477975207,,"nested F-test p, C(Hydro_Cluster) over six site covariates, per-well beta_2_atmospheric_draw, n=66, F(3,56); 07_05_clusters_vs_covariates.csv"
-clusters_vs_covariates_dAIC_beta_2,,,-9.41128529508066,,"AIC(covariates + C(Hydro_Cluster)) − AIC(covariates), per-well beta_2_atmospheric_draw, n=66; negative favours clusters"
-clusters_vs_covariates_F_p_beta_3,,,1.2091646140021289e-08,,"nested F-test p, C(Hydro_Cluster) over six site covariates, per-well beta_3_drainage, n=66, F(3,56); 07_05_clusters_vs_covariates.csv"
-clusters_vs_covariates_dAIC_beta_3,,,-40.449955803500984,,"AIC(covariates + C(Hydro_Cluster)) − AIC(covariates), per-well beta_3_drainage, n=66; negative favours clusters"
+C4_beta2_beta3_corr_all,,,-0.3664975073594901,,"Pearson r, β₂ vs β₃ across all C4 wells, n=9"
+C4_beta2_beta3_corr_excl_ceh14,,,-0.20293248575064227,,"Pearson r, β₂ vs β₃ across C4 wells with CEH14 removed, n=8"
+C4_beta2_beta3_corr_excl_ceh13_ceh14,,,-0.005580477123989929,,"Pearson r, β₂ vs β₃ across C4 wells with CEH13 and CEH14 removed, n=7"
+C4_beta3_pct_max_excl_ceh14,ceh2,,3.7003785982885797,%/month,"highest positive β₃ among C4 wells (Model B), CEH14 excluded (its Model A β₃ is negative)"
+clusters_vs_covariates_F_p_beta_1,,,0.11333682691019098,,"nested F-test p, C(Hydro_Cluster) over six site covariates, per-well beta_1_recharge, n=66, F(3,56); 07_05_clusters_vs_covariates.csv"
+clusters_vs_covariates_dAIC_beta_1,,,-0.9686943553094807,,"AIC(covariates + C(Hydro_Cluster)) − AIC(covariates), per-well beta_1_recharge, n=66; negative favours clusters"
+clusters_vs_covariates_F_p_beta_2,,,0.005339822511788227,,"nested F-test p, C(Hydro_Cluster) over six site covariates, per-well beta_2_atmospheric_draw, n=66, F(3,56); 07_05_clusters_vs_covariates.csv"
+clusters_vs_covariates_dAIC_beta_2,,,-8.8353352985267,,"AIC(covariates + C(Hydro_Cluster)) − AIC(covariates), per-well beta_2_atmospheric_draw, n=66; negative favours clusters"
+clusters_vs_covariates_F_p_beta_3,,,1.209078618939697e-08,,"nested F-test p, C(Hydro_Cluster) over six site covariates, per-well beta_3_drainage, n=66, F(3,56); 07_05_clusters_vs_covariates.csv"
+clusters_vs_covariates_dAIC_beta_3,,,-40.45012623378284,,"AIC(covariates + C(Hydro_Cluster)) − AIC(covariates), per-well beta_3_drainage, n=66; negative favours clusters"

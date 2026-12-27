@@ -1,6 +1,6 @@
 """
-50e_drier_epochs.py — Drier epochs and forcing (E10, E11, E13/E13b, E19: D-260, D-261, D-273, D-274, D-292), and
-E20, Paper M's out-of-sample tests with Pastas's own coefficients (2026-12-27k; utils/pastas_robustness.py).
+50e_drier_epochs.py — Drier epochs and forcing (E10, E11, E13/E13b, E19: D-260, D-261, D-273, D-274, D-292). E20, the
+Pastas robustness check carried here by 1.4.0, is its own step from 1.5.0: Script 48b (D-387).
 
 Script 50 suite, step 50e (J-15, T-208; Martin 2026-11-24: five families, numbered 50a-50e,
 all opt-in). Split from 50_record_length.py 1.30.0, whose full version history is kept in git and in
@@ -9,7 +9,7 @@ utils/reclen_common.py.
 """
 from __future__ import annotations
 
-__version__ = "1.4.0"  # 2026-12-27 (changelog 2026-12-27k; Martin, NRG coordinator chat: "the Pastas re-run becomes a pipeline step", reported by Paper M and the report as a robustness check): E20 - Paper M's three out-of-sample tests (the 2018 split, the 1989-96 hindcast, the 2050s/2080s summer fall) repeated with Pastas's own coefficients, fitted afresh on each window (utils/pastas_robustness.py 1.0.0, a port of scratch/pastas_rerun/ that reproduces it); writes 50_64..50_68 and the pastasrob_* keys. Carried here, the last step after Scripts 39, 48 and 50b, so that no step is added. No existing key moves. Was "1.3.0"  # 2026-12-17 (Martin: "approve the bound draft"): E13 flags a fitted-floor fit held at the beta_3 bound as not stable (column beta_3_at_bound in 50_32); the rule and every e13_ key are fixed-floor, so no report key moves. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3, A4): every fit states its window; the levels come cut at RECORD_FIT_START (reclen_common 1.1.0), so E10's full, pre and post frames lie on 2010 onward and its reverse split scores 2010-17; E10's BIC (and F3's own fit) is scored on the frame the fit used; F1 is F0 under BIC (a constant scaling of P that beta_1 absorbs), so the best forcing is chosen by the strict rule - a variant counts only if its summed BIC is below F0's, else the best is F0; E13 keeps its own uncut wells (D-347 (5)). Was "1.1.0"  # 2026-11-27 (D-348): E13 member-mean centroids and the E11 open-ground coefficient medians from cluster-level wells; FOREST_FORCING_CLUSTERS (4, 5) = C4, C3f per well, unchanged. Was "1.0.1"  # Hollingham (2026) — 2026-11-26 (D-347 (5)): the E13 fits (_e13_run, e13_break) keep
+__version__ = "1.5.0"  # 2026-12-27 (D-387; Martin 2026-12-27: "If a script needs a new number, we should not just bury it inside an existing script. Please separate out the new pasta script from 50E"): E20 (phase 7, utils/pastas_robustness.py) is removed; it is its own registered step, Script 48b (48b_pastas_robustness.py), which writes 50_64..50_68 into outputs/48b_pastas_robustness/ and the pastasrob_* keys into 48b_report_numbers.csv. Outputs becomes phase 7 again. No other 50e key or output moves; 50e_report_numbers.csv loses the 216 pastasrob_* rows. The fits' filled months follow Script 01 1.34.0 (D-387) and the E10 split scores skip them (reclen_common.free_run 1.4.0). Every reclen_common.free_run call passes well= explicitly, so a filled month is masked whatever the series is named. Was "1.4.0"  # 2026-12-27 (changelog 2026-12-27k; Martin, NRG coordinator chat: "the Pastas re-run becomes a pipeline step", reported by Paper M and the report as a robustness check): E20 - Paper M's three out-of-sample tests (the 2018 split, the 1989-96 hindcast, the 2050s/2080s summer fall) repeated with Pastas's own coefficients, fitted afresh on each window (utils/pastas_robustness.py 1.0.0, a port of scratch/pastas_rerun/ that reproduces it); writes 50_64..50_68 and the pastasrob_* keys. Carried here, the last step after Scripts 39, 48 and 50b, so that no step is added. No existing key moves. Was "1.3.0"  # 2026-12-17 (Martin: "approve the bound draft"): E13 flags a fitted-floor fit held at the beta_3 bound as not stable (column beta_3_at_bound in 50_32); the rule and every e13_ key are fixed-floor, so no report key moves. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3, A4): every fit states its window; the levels come cut at RECORD_FIT_START (reclen_common 1.1.0), so E10's full, pre and post frames lie on 2010 onward and its reverse split scores 2010-17; E10's BIC (and F3's own fit) is scored on the frame the fit used; F1 is F0 under BIC (a constant scaling of P that beta_1 absorbs), so the best forcing is chosen by the strict rule - a variant counts only if its summed BIC is below F0's, else the best is F0; E13 keeps its own uncut wells (D-347 (5)). Was "1.1.0"  # 2026-11-27 (D-348): E13 member-mean centroids and the E11 open-ground coefficient medians from cluster-level wells; FOREST_FORCING_CLUSTERS (4, 5) = C4, C3f per well, unchanged. Was "1.0.1"  # Hollingham (2026) — 2026-11-26 (D-347 (5)): the E13 fits (_e13_run, e13_break) keep
 #   the whole record (start=None); their subject is the 2006-08 excess. Nothing else changes.
 # 1.0.0  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
 
@@ -97,7 +97,6 @@ from utils.midas_rain import read_daily  # noqa: E402
 from utils.pet_alternatives import monthly_radiation_pet, midas_monthly_pm, midas_span, read_raf_monthly  # noqa: E402
 from utils.clearfell_common import EDGE_WELLS  # noqa: E402
 from utils.report_numbers_utils import ReportNumbers
-from utils import pastas_robustness          # noqa: E402
 from utils.console_utils import (banner, done, info, phase, result, saved, step, track,  # noqa: E402
                                  warn)                                                   # noqa: E402
 
@@ -241,8 +240,8 @@ def forest_forcing(lev, lev_cols, cl, master, df_full):
                 # felling falls at it), so F3 forecasts as F2 does
                 # 1.2.0 (D-349, A3): h is cut at RECORD_FIT_START (load_inputs), so the reverse run scores 2010-17
                 fp, fq = fit_frame(pre, icpt), fit_frame(postf, icpt)
-                row["fwd_nse"] = free_run(h[h.index >= split], clv, fp, icpt)["nse"]
-                row["rev_nse"] = free_run(h[h.index < split], clv, fq, icpt)["nse"]
+                row["fwd_nse"] = free_run(h[h.index >= split], clv, fp, icpt, well=k)["nse"]
+                row["rev_nse"] = free_run(h[h.index < split], clv, fq, icpt, well=k)["nse"]
                 rows.append(row)
     tab = pd.DataFrame(rows)
     # identity check: F0 must reproduce the record-length experiment's full-record fits
@@ -1351,7 +1350,7 @@ def run_e19():
 
 # ──────────────────────────────────────────────────────────────────────────────
 def main(no_fig: bool = False) -> int:
-    banner("50e", "Drier epochs and forcing (E10, E11, E13/E13b, E19: D-260, D-261, D-273, D-274, D-292; E20 Pastas)", version=__version__)
+    banner("50e", "Drier epochs and forcing (E10, E11, E13/E13b, E19: D-260, D-261, D-273, D-274, D-292)", version=__version__)
     DIR_50E.mkdir(parents=True, exist_ok=True)
 
     phase(1, "Inputs")
@@ -1439,11 +1438,8 @@ def main(no_fig: bool = False) -> int:
     phase(6, "Does the film's correction transfer to CCW 1989-96? (E19, 1.22.0, D-292)")
     e19 = run_e19()
 
-    phase(7, "Paper M's out-of-sample tests with Pastas's own coefficients (E20, 1.4.0, 2026-12-27k)")
+    phase(7, "Outputs")
     rr = ReportNumbers()
-    pastas_robustness.run(rr)
-
-    phase(8, "Outputs")
     beta3_bound_report(rr, {   # 1.25.0 (D-332)
         "forest_forcing": (ff_tab, "full_beta_3", "E10's full-record fits (50_27)"),
         "e13": (pd.concat([e13_rad, e13_pm]), "beta_3", "E13's centroid fits under each evaporation estimate (50_32)"),

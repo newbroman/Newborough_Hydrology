@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/web_tools/NRG_Web_Tools_Technical_Note.odt — do not edit. source-sha256=f7128ec13322e94c pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/web_tools/NRG_Web_Tools_Technical_Note.odt — do not edit. source-sha256=6df7eb9bed51cd3f pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 **Newborough Warren**
@@ -169,7 +169,7 @@ The UKCP18 presets follow Hollingham (2026), One model for a dune water table (u
   Thinning       1.00       1.00       1.00         1.00         0.24          per run\*   per run\*
   -------------- ---------- ---------- ------------ ------------ ------------- ----------- -----------
 
-\** Clearfell and thinning change no β₂. The clearfell returns a share of the canopy's interception as recharge, 23%, the share that reproduces the step observed at the felled well (clearfell_return_fraction() in clearfell_common.py, computed on each run). That step is an inconclusive trial. A thinning returns a share of it in proportion to the canopy removed; the preset assumes 50% of the canopy removed. Both act at C3f wells only: C4's drainage coefficient is not identified, so no level is given there. Exact values vary with each pipeline run.*
+\** Clearfell and thinning change no β₂. The clearfell returns a share of the canopy's interception as recharge, 30%, the share that reproduces the step observed at the felled well (clearfell_return_fraction() in clearfell_common.py, computed on each run). That step is an inconclusive trial. A thinning returns a share of it in proportion to the canopy removed; the preset assumes 50% of the canopy removed. Both act at C3f wells only: C4's drainage coefficient is not identified, so no level is given there. Exact values vary with each pipeline run.*
 
 *† Broadleaf sB2 values derive from the Script 21 deciduous phenology profile: winter 0.882× reflects reduced transpiration during the leaf-off period, summer 1.075× reflects elevated transpiration during the growing season. This seasonal split is new in v2.6.0.*
 

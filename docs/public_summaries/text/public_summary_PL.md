@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/public_summaries/public_summary_PL.odt — do not edit. source-sha256=bbadf373443328ab pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/public_summaries/public_summary_PL.odt — do not edit. source-sha256=e3e0d87b8e2df6f9 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Newborough Warren: co dzieje się z poziomem wód gruntowych w wydmach
@@ -29,7 +29,7 @@ Uwaga o pewności: *wielkość* efektu przybrzeżnego jest wynikiem modelowania 
 
 ## []{#anchor}Zarządzanie pomaga --- ale jest ograniczone, a jedno narzędzie może przynieść odwrotny skutek
 
-**Wycinka lasu.** W 2017 roku wycięto jeden blok drzew iglastych i dane nie pozwalają stwierdzić z pewnością, jak wpłynęło to na poziom wody. W zależności od tego, jak uwzględni się pogodę i wcześniejszy dryf studzienek, *średni* poziom wody tam, gdzie usunięto drzewa, znalazł się gdzieś pomiędzy około **9 centymetrów niżej a 12 centymetrów wyżej** niż pod stojącym lasem. Ewentualny zysk przypadł na pierwsze trzy lata i zniknął do 2021 roku. Wycinka **nie** podniosła **letniego minimum**, a to letnie minimum decyduje w rzeczywistości o tym, czy niecka pozostaje wilgotna. Jedna niewielka wycinka, bez czystego porównania „przed i po", nie wystarczyła, by to rozstrzygnąć. Większy, zaplanowany eksperyment by wystarczył.
+**Wycinka lasu.** W 2017 roku wycięto jeden blok drzew iglastych i dane nie pozwalają stwierdzić z pewnością, jak wpłynęło to na poziom wody. W zależności od tego, jak uwzględni się pogodę i wcześniejszy dryf studzienek, *średni* poziom wody tam, gdzie usunięto drzewa, znalazł się gdzieś pomiędzy około **9 centymetrów niżej a 11 centymetrów wyżej** niż pod stojącym lasem. Ewentualny zysk przypadł na pierwsze trzy lata i zniknął do 2021 roku. Wycinka **nie** podniosła **letniego minimum**, a to letnie minimum decyduje w rzeczywistości o tym, czy niecka pozostaje wilgotna. Jedna niewielka wycinka, bez czystego porównania „przed i po", nie wystarczyła, by to rozstrzygnąć. Większy, zaplanowany eksperyment by wystarczył.
 
 **Zdzieranie niecek (scraping).** Zdzieranie --- ścięcie niecki z powrotem do poziomu wody --- niezawodnie sprawia, że sama zdarta niecka staje się wilgotniejsza. Ale przy brzegu działa według **tego samego mechanizmu co erozja**: wcinanie się w lądową krawędź niecki ściąga poziom wody w gruncie wokół niej. Więc zdzieranie może, według modelu, osuszyć sąsiadów, nawet gdy samo się nawadnia --- studzienki nie potwierdzają tego jeszcze. Umiejscowienie jest wszystkim.
 

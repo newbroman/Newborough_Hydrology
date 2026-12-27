@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/public_summaries/public_summary_CY.odt — do not edit. source-sha256=166128874aac2b27 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/public_summaries/public_summary_CY.odt — do not edit. source-sha256=f7e474aa9b99314d pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Cwningar Niwbwrch: beth sy'n digwydd i lefel y dŵr yn y twyni
@@ -29,7 +29,7 @@ Nodyn am sicrwydd: mae *maint* yr effaith arfordirol wedi'i fodelu, ac ni all y 
 
 ## []{#anchor}Mae rheolaeth yn helpu --- ond mae'n gyfyngedig, a gall un offeryn wneud niwed
 
-**Clirio'r goedwig.** Cwympwyd un bloc o goed conwydd yn 2017, ac ni all y cofnod ddweud yn sicr beth a wnaeth hynny i lefel y dŵr. Yn dibynnu ar sut y caniateir ar gyfer y tywydd a drifft cynharach y ffynhonnau, roedd lefel *gyfartalog* y dŵr lle tynnwyd y coed allan yn y pen draw unrhyw le rhwng tua **9 centimetr yn is a 12 centimetr yn uwch** nag o dan y goedwig pan oedd yn sefyll. Daeth unrhyw ennill yn y tair blynedd gyntaf ac roedd wedi diflannu erbyn 2021. **Ni** chododd y cwympo'r **pwynt isel yn yr haf**, a'r isel haf yw'r foment sy'n penderfynu mewn gwirionedd a yw llaciau'n aros yn wlyb. Nid oedd un cwympo bach, heb gymhariaeth lân cyn-ac-ar-ôl, yn ddigon i ddweud. Byddai treial mwy, wedi'i gynllunio, yn ddigon.
+**Clirio'r goedwig.** Cwympwyd un bloc o goed conwydd yn 2017, ac ni all y cofnod ddweud yn sicr beth a wnaeth hynny i lefel y dŵr. Yn dibynnu ar sut y caniateir ar gyfer y tywydd a drifft cynharach y ffynhonnau, roedd lefel *gyfartalog* y dŵr lle tynnwyd y coed allan yn y pen draw unrhyw le rhwng tua **9 centimetr yn is a 11 centimetr yn uwch** nag o dan y goedwig pan oedd yn sefyll. Daeth unrhyw ennill yn y tair blynedd gyntaf ac roedd wedi diflannu erbyn 2021. **Ni** chododd y cwympo'r **pwynt isel yn yr haf**, a'r isel haf yw'r foment sy'n penderfynu mewn gwirionedd a yw llaciau'n aros yn wlyb. Nid oedd un cwympo bach, heb gymhariaeth lân cyn-ac-ar-ôl, yn ddigon i ddweud. Byddai treial mwy, wedi'i gynllunio, yn ddigon.
 
 **Crafu llaciau.** Mae crafu --- tynnu llaciau'n ôl i lawr at lefel y dŵr --- yn gwneud y pant a grafwyd ei hun yn wlypach yn ddibynadwy. Ond ger y lan mae'n gweithio yn ôl yr **un mecanwaith ag erydiad**: mae torri'n ôl i mewn i ymyl tir y llaciau yn tynnu lefel y dŵr i lawr yn y tir o'i gwmpas. Felly, yn y model, gall craf sychu ei gymdogion hyd yn oed wrth iddo wlychu ei hun --- ni all y ffynhonnau gadarnhau hynny eto. Mae lleoliad yn hollbwysig.
 

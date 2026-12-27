@@ -1,0 +1,35 @@
+test,quantity,well_set,fitted_floor,pastas,n_wells,delta,threshold,material,ordering_holds,note
+1,split NSE fwd,common,0.772478,0.770778,60,-0.00169961,0.02,False,,
+1,split NSE fwd,paper,0.765618,0.765803,66,0.000185017,0.02,False,,
+1,split NSE fwd: Pastas above the fixed floor at 3.7 m,common,0.609752,0.770778,60,,,,True,fixed floor paper set 0.601
+1,split NSE rev,common,0.810036,0.808485,50,-0.00155078,0.02,False,,
+1,split NSE rev,paper,0.792336,0.794384,66,0.00204826,0.02,False,,
+1,split NSE rev: Pastas above the fixed floor at 3.7 m,common,0.716759,0.808485,50,,,,True,fixed floor paper set 0.692
+1,"split NSE fwd, open_dune",paper (set),0.785341,0.783452,50,-0.00188968,0.02,False,,secondary; identified 50 of 50
+1,"split NSE rev, open_dune",paper (set),0.806511,0.806669,50,0.000157253,0.02,False,,secondary; identified 46 of 50
+1,"split NSE fwd, forest",paper (set),0.512743,0.503069,16,-0.00967483,0.02,False,,secondary; identified 10 of 16
+1,"split NSE rev, forest",paper (set),0.415413,0.469417,16,0.0540038,0.02,True,,secondary; identified 4 of 16
+1,"split NSE fwd, main_forest",paper (set),0.11724,0.440718,9,0.323478,0.02,True,,secondary; identified 3 of 9
+1,"split NSE rev, main_forest",paper (set),0.202393,0.433981,9,0.231587,0.02,True,,secondary; identified 0 of 9
+1,"split NSE fwd, coastal_forest",paper (set),0.781701,0.793679,5,0.0119781,0.02,False,,secondary; identified 5 of 5
+1,"split NSE rev, coastal_forest",paper (set),0.795666,0.783541,5,-0.0121255,0.02,False,,secondary; identified 3 of 5
+2,1989-96 open-ground nse,common,0.442915,0.445889,5,0.00297382,0.02,False,,
+2,1989-96 open-ground nse,paper,0.442915,0.445889,5,0.00297382,0.02,False,,
+2,1989-96 open-ground bias,common,0.138718,0.110065,5,-0.0286525,0.02,True,,
+2,1989-96 open-ground bias,paper,0.138718,0.110065,5,-0.0286525,0.02,True,,
+2,1989-96 open ground: Pastas bias positive (too high),common,,0.110065,5,,,,True,
+2,1989-96 open ground: Pastas NSE positive,common,,0.445889,5,,,,True,
+2,1989-96 open ground: Pastas NSE above the fixed floor at 3.7 m,common,-0.174635,0.445889,5,,,,True,
+2,1989-96 nw11: fixed floor at mean high water above Pastas,single well,-0.0755391,-2.61482,1,,,,True,
+2,1989-96 nw11: bias sign unchanged,single well,0.514697,0.43094,1,,,,True,
+2,1989-96 nw13: bias sign unchanged,single well,0.443362,0.400043,1,,,,True,
+2,1989-96 nw9: bias sign unchanged,single well,0.351586,0.282043,1,,,,True,
+2,1989-96 wmc3: fixed floor at mean high water above Pastas,single well,-0.100402,-4.77145,1,,,,True,
+2,1989-96 wmc3: bias sign unchanged,single well,0.454129,0.382464,1,,,,True,
+3,summer fall 2050s,common,0.173753,0.187561,50,0.0138074,0.02,False,,
+3,summer fall 2050s,paper,0.177917,0.194428,56,0.0165106,0.02,False,,
+3,summer fall 2050s: Pastas below the fixed floor,paper and common,0.224629,0.194428,56,,,,True,
+3,summer fall 2080s,common,0.359954,0.389987,50,0.0300325,0.02,True,,
+3,summer fall 2080s,paper,0.367201,0.403987,56,0.0367865,0.02,True,,
+3,summer fall 2080s: Pastas below the fixed floor,paper and common,0.460898,0.403987,56,,,,True,
+3,"summer fall: positive, and growing epoch on epoch",paper and common,,,0,,,,True,

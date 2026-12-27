@@ -440,6 +440,16 @@
    "style": "First_20_paragraph",
    "text": "At NW11 and WMC3 the fixed-floor model at {DRAINAGE_DATUM_dp1} m scores {ccw_1930_well_nw11_nse_A37_dp2} and {ccw_1930_well_wmc3_nse_A37_dp2}. WMC3’s coefficients are fitted to its record after the felling, so its hindcast runs a felled well back over a forested one. Fitted instead to its record before the felling, the fitted-floor model scores {ccw_fitwin_wmc3_pre2018_nse_B_dp2} at WMC3 and is {ccw_fitwin_wmc3_pre2018_bias_m_B_dp2} m too high, and the fixed-floor model at {DRAINAGE_DATUM_dp1} m scores {ccw_fitwin_wmc3_pre2018_nse_A_dp2} and is {ccw_fitwin_wmc3_pre2018_bias_m_A_abs_dp2} m out. NW9, in the coastal forest, was open ground in {ccw_record_first_month_date_Y} and stands under canopy today, so its coefficients come from a forested record run back over an open one. There the fitted-floor model scores {ccw_1930_well_nw9_nse_B_dp2}, {ccw_1930_well_nw9_bias_m_B_dp2} m too high, and the fixed-floor model at {DRAINAGE_DATUM_dp1} m {ccw_1930_well_nw9_nse_A37_dp2}, although across the {modelab_split_date_date_B_Y} split the coastal forest forecasts as well as the open dune (Section 4.2). NW13 behaves as the forest wells do: the fitted-floor model scores {ccw_1930_well_nw13_nse_B_dp2} there and is {ccw_1930_well_nw13_bias_m_B_dp2} m too high. The nearest of the five open-ground wells to the forest, NW6, is {ccw_open_forestdist_min_m_dp0} m from its edge. At NW11, WMC3 and NW13 a reading lies within {ccw_dry_margin_m_dp1} m of the bottom of the dipwell: there the water fell below the pipe, the true level was lower still, and every model sits above those readings.",
    "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan Appendix D (from §4.4p4)"
+  },
+  {
+   "id": "fig15-generic",
+   "op": "picture",
+   "anchor": "Figure 15. What the model lets you predict (Section 5.3).",
+   "sha": "e5a971a96f39",
+   "member": "Pictures/NRG_v1_144_50_55_decision_tree_wells.png",
+   "member_sha": "499ecacc6ec9",
+   "image": "outputs/50c_transfer/50_55b_decision_tree_generic.png",
+   "approved": "Martin 2026-12-27 (chat): Figure 15 site-free in the JoH version - top box \"A well's record\", red box \"Drainage not identified: no prediction\", right column \"Neighbour's coefficients\"; values unchanged (Script 50c 1.14.0)"
   }
  ]
 }

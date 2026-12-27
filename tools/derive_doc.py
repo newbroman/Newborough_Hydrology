@@ -48,6 +48,11 @@ THE RECIPE  tools/derived/<family>.json
               and its first item's paragraph style are kept; insert
               with "items" makes a new list (list_style; style is
               the items' paragraph style)
+    picture   a figure's image swapped for another file (1.2.0):    anchor, sha (the CAPTION), member,
+              the frame must sit in the block straight before the   member_sha, image
+              caption and show `member`, whose bytes must still
+              hash to member_sha; the image becomes a new member,
+              the frame's height follows its aspect
     renumber  typed "Figure N" / "Table N" (singular and plural      kind, map {"13": "C1", "14": "13"}
               lists), applied once, simultaneously, after the
               structural ops
@@ -94,7 +99,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.1.0"  # 2026-12-26 (changelog 2026-12-26j): lists - replace a bulleted list item by item, insert a new one
+__version__ = "1.2.0"  # 2026-12-27 (changelog 2026-12-27c; Martin 2026-12-27: Figure 15 site-free in the JoH version): op "picture" - a figure's image swapped for another pipeline output. Pinned three ways, so a change in the source underneath refuses as the text ops do: the caption block by anchor and sha, the frame in the block straight before it, and the source picture's own bytes (member_sha, SHA-1 over the member). The derived ODT gets the image as a NEW member (Pictures/<family>_<id><ext>), the frame's href pointed at it and its height set to the image's aspect at the frame's width; the stamp records each picture's SHA-1, --check fails when the derived member no longer matches it and notes staleness when the image on disk has been redrawn since the build. Self-test cases added. Was "1.1.0"  # 2026-12-26 (changelog 2026-12-26j): lists - replace a bulleted list item by item, insert a new one
 #   ("items"); the Highlights of PaperM_JoH are a list. **bold** markup (styles.bold), for a run-in label such as Keywords:.
 # 1.0.0  # Hollingham (2026) — 2026-12-26 (D-386; changelog 2026-12-26i; Martin: "Build the tool now").
 #   First issue: recipe ops replace / front / drop / move / insert / renumber, content-anchored and sha-pinned;
@@ -117,8 +122,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 RECIPES = REPO / "tools" / "derived"
 STAMP_NAME = "derive_doc"
-OPS = ("replace", "front", "drop", "move", "insert", "renumber")
-ANCHORED = ("replace", "front", "drop", "move")
+OPS = ("replace", "front", "drop", "move", "insert", "renumber", "picture")
+ANCHORED = ("replace", "front", "drop", "move", "picture")
 BLOCK_TAGS = ("text:p", "text:h", "text:list", "table:table", "text:section")
 
 TAG = re.compile(r"<[^>]+>")
@@ -193,6 +198,74 @@ def pinned(blocks: list[str], anchor: str, sha: str, where: str) -> int:
         raise Refusal(f"{where}: the source changed this paragraph since the card was approved (sha {sha}, now {now});"
                       f" re-approve the card, then `derive_doc.py --pin {fam} {op_id.split(' ')[0]}`")
     return i
+
+
+# ── pictures (1.2.0) ──────────────────────────────────────────────────────────────────────────────────────────────────
+FRAME_IMG = re.compile(r'(<draw:frame\b[^>]*>)\s*<draw:image\b[^>]*?xlink:href="([^"]+)"', re.S)
+
+
+def sha12_bytes(b: bytes) -> str:
+    return hashlib.sha1(b).hexdigest()[:12]
+
+
+def picture_member(op: dict) -> str:
+    return f"Pictures/{op['_family']}_{op['id']}{Path(op['image']).suffix.lower()}"
+
+
+def _png_jpeg_size(blob: bytes):
+    if blob[:8] == b"\x89PNG\r\n\x1a\n":
+        return int.from_bytes(blob[16:20], "big"), int.from_bytes(blob[20:24], "big")
+    if blob[:2] == b"\xff\xd8":
+        i = 2
+        while i < len(blob) - 9:
+            if blob[i] != 0xFF:
+                i += 1; continue
+            m = blob[i + 1]
+            if m in (0xC0, 0xC1, 0xC2):
+                return int.from_bytes(blob[i + 7:i + 9], "big"), int.from_bytes(blob[i + 5:i + 7], "big")
+            i += 2 + int.from_bytes(blob[i + 2:i + 4], "big")
+    return None
+
+
+def picture_check(blocks: list[str], i: int, op: dict, pictures: dict, where: str) -> None:
+    """The frame straight before caption block i shows op['member'], whose source bytes still hash to member_sha,
+    and op['image'] is a readable PNG or JPEG. Raises Refusal otherwise."""
+    for k in ("member", "member_sha", "image"):
+        if not op.get(k):
+            raise Refusal(f"{where}: a picture op needs {k}")
+    if i == 0:
+        raise Refusal(f"{where}: no block before the caption to hold the frame")
+    hits = FRAME_IMG.findall(blocks[i - 1])
+    if [h for _f, h in hits] != [op["member"]]:
+        raise Refusal(f"{where}: the block before the caption shows {[h for _f, h in hits] or 'no picture'}, not "
+                      f"{op['member']} - the source figure has moved or been replaced; re-approve the card")
+    blob = pictures.get(op["member"])
+    if blob is None:
+        raise Refusal(f"{where}: {op['member']} is not in the source archive")
+    if sha12_bytes(blob) != op["member_sha"]:
+        raise Refusal(f"{where}: the source picture {op['member']} changed since the card was approved (sha "
+                      f"{op['member_sha']}, now {sha12_bytes(blob)}); re-approve the card, then `derive_doc.py --pin`")
+    img = REPO / op["image"]
+    if not img.exists():
+        raise Refusal(f"{where}: no image {op['image']}")
+    if _png_jpeg_size(img.read_bytes()) is None:
+        raise Refusal(f"{where}: {op['image']} is not a PNG or JPEG whose size can be read")
+
+
+def reframe(block: str, member: str, new_member: str, size: tuple[int, int], where: str) -> str:
+    """The frame's href pointed at new_member, its height set to the image's aspect at the frame's own width."""
+    m = FRAME_IMG.search(block)
+    frame = m.group(1)
+    wm = re.search(r'svg:width="([\d.]+)(cm|in|mm|pt)"', frame)
+    hm = re.search(r'svg:height="([\d.]+)(cm|in|mm|pt)"', frame)
+    if not (wm and hm and wm.group(2) == hm.group(2)):
+        raise Refusal(f"{where}: the frame's size could not be read")
+    h_new = float(wm.group(1)) * size[1] / size[0]
+    frame_new = frame.replace(hm.group(0), f'svg:height="{h_new:.2f}{hm.group(2)}"')
+    out = block.replace(frame, frame_new, 1)
+    if out.count(f'xlink:href="{member}"') != 1:
+        raise Refusal(f"{where}: {member} is not referenced once in its block")
+    return out.replace(f'xlink:href="{member}"', f'xlink:href="{new_member}"')
 
 
 # ── markup ────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -315,8 +388,9 @@ def first_section(blocks: list[str]) -> int:
     return len(blocks)
 
 
-def resolve(recipe: dict, content: str) -> list[str]:
-    """Every check that needs only the source and the recipe. Returns the faults, one per op, naming it."""
+def resolve(recipe: dict, content: str, pictures: dict | None = None) -> list[str]:
+    """Every check that needs only the source and the recipe. Returns the faults, one per op, naming it.
+    pictures: the source archive's Pictures/ members (name -> bytes), needed by picture ops (1.2.0)."""
     _, blocks, _ = split_body(content)
     fields, styles, faults = field_xml(content), recipe.get("styles", {}), []
     fam, top = recipe["family"], first_section(blocks)
@@ -334,6 +408,8 @@ def resolve(recipe: dict, content: str) -> list[str]:
                 i = pinned(blocks, op["anchor"], op["sha"], where)
                 if kind == "front" and i >= top:
                     raise Refusal(f"{where}: a front op must lie before the first numbered section")
+                if kind == "picture":
+                    picture_check(blocks, i, op, pictures or {}, where)
             if kind in ("move", "insert"):
                 pinned(blocks, op["after"]["anchor"], op["after"]["sha"], where + " (after)")
             if kind in ("replace", "front", "insert"):
@@ -350,9 +426,10 @@ def resolve(recipe: dict, content: str) -> list[str]:
     return faults
 
 
-def build_content(recipe: dict, content: str) -> tuple[str, list[str]]:
-    """(the derived content.xml, the plain texts the read-back must find). Raises Refusal on the first fault."""
-    faults = resolve(recipe, content)
+def build_content(recipe: dict, content: str, pictures: dict | None = None) -> tuple[str, list[str]]:
+    """(the derived content.xml, the plain texts the read-back must find). Raises Refusal on the first fault.
+    1.2.0: a picture op repoints its frame here; the caller adds the image under picture_member(op)."""
+    faults = resolve(recipe, content, pictures)
     if faults:
         raise Refusal("\n  ".join(faults))
     head, blocks, tail = split_body(content)
@@ -376,6 +453,12 @@ def build_content(recipe: dict, content: str) -> tuple[str, list[str]]:
             expect += texts_of(op)
         elif kind == "drop":
             slots[i][0] = None
+        elif kind == "picture":
+            if slots[i - 1][0] is None:
+                raise Refusal(f"{where}: the frame's block was already dropped or moved")
+            size = _png_jpeg_size((REPO / op["image"]).read_bytes())
+            slots[i - 1][0] = reframe(slots[i - 1][0], op["member"], picture_member(dict(op, _family=recipe["family"])),
+                                      size, where)
         elif kind == "move":
             j = find(blocks, op["after"]["anchor"], where)
             lo, hi = i - int(op.get("take_before", 0)), i + int(op.get("take_after", 0))
@@ -445,6 +528,15 @@ def read_content(odt: Path) -> str:
         return z.read("content.xml").decode("utf-8")
 
 
+def read_pictures(odt: Path) -> dict:
+    with zipfile.ZipFile(odt) as z:
+        return {n: z.read(n) for n in z.namelist() if n.startswith("Pictures/")}
+
+
+def picture_ops(recipe: dict) -> list[dict]:
+    return [dict(op, _family=recipe["family"]) for op in recipe["ops"] if op.get("op") == "picture"]
+
+
 def read_stamp(odt: Path) -> dict | None:
     with zipfile.ZipFile(odt) as z:
         meta = z.read("meta.xml").decode("utf-8")
@@ -501,16 +593,20 @@ def cmd_build(family: str, base: str | None, out: str | None, do_readback: bool)
         print(f"derive_doc --build: no source ODT for {recipe['source']}"); return 1
     content = read_content(src)
     try:
-        new, expect = build_content(recipe, content)
+        new, expect = build_content(recipe, content, read_pictures(src))
     except Refusal as e:
         print(f"derive_doc --build: REFUSED\n  {e}"); return 1
+    pics = {picture_member(op): (REPO / op["image"]) for op in picture_ops(recipe)}   # 1.2.0
     stamp = {"base": src.name, "recipe_sha": recipe_sha(recipe), "built_sha": sha12(masked(new)),
              "decision": recipe.get("decision", ""), "tool": f"derive_doc {__version__}"}
+    if pics:
+        stamp["pictures"] = {m: sha12_bytes(p.read_bytes()) for m, p in pics.items()}
     cur = newest(derived_glob(recipe))
     if out is None and cur is not None:
         st = read_stamp(cur)
         if st and st.get("base") == stamp["base"] and st.get("recipe_sha") == stamp["recipe_sha"] \
-                and sha12(masked(read_content(cur))) == stamp["built_sha"]:
+                and sha12(masked(read_content(cur))) == stamp["built_sha"] \
+                and st.get("pictures") == stamp.get("pictures"):
             print(f"derive_doc --build: {cur.name} is already the build of {src.name} with this recipe; nothing written")
             return 0
     if out:
@@ -521,13 +617,24 @@ def cmd_build(family: str, base: str | None, out: str | None, do_readback: bool)
     odt_edit.REASON = "derive_doc"
     old = content[content.index("<office:text"):content.index("</office:text>")]
     nb = new[new.index("<office:text"):new.index("</office:text>")]
-    ok = (odt_edit.edit(src, dst, [(old, nb, 1)], expect=1, allow_tag_change=True) if old != nb
-          else _copy_through_odt_edit(odt_edit, src, dst))
+    mid = (Path(tempfile.mkdtemp(prefix="derive_doc_")) / dst.name) if pics else dst   # 1.2.0: content, then pictures
+    ok = (odt_edit.edit(src, mid, [(old, nb, 1)], expect=1, allow_tag_change=True) if old != nb
+          else _copy_through_odt_edit(odt_edit, src, mid))
+    if ok and pics:
+        ok = odt_edit.add_pictures(mid, dst, {m: p for m, p in pics.items()}, [], expect=0)
+        shutil.rmtree(mid.parent, ignore_errors=True)
+        if ok:
+            got = read_pictures(dst)
+            ok = all(sha12_bytes(got.get(m, b"")) == stamp["pictures"][m] for m in pics)
+            if not ok:
+                print("derive_doc --build: a picture in the written ODT does not match its image")
     if not ok:
         print("derive_doc --build: odt_edit refused the write (above)"); return 1
     if not odt_edit.edit_entries(dst, dst, {"meta.xml": stamp_subs(dst, stamp)}, expect=1):
         print("derive_doc --build: the stamp could not be written"); return 1
     print(f"derive_doc --build: {dst.name} from {src.name} ({len(recipe['ops'])} op(s); recipe {stamp['recipe_sha']})")
+    for m, p in pics.items():
+        print(f"  picture: {m} <- {p.relative_to(REPO)} (sha {stamp['pictures'][m]})")
     if do_readback:
         miss = readback(dst, expect, new)
         for m in miss:
@@ -554,7 +661,7 @@ def check_one(recipe: dict, strict: bool, src: Path | None = None, der: Path | N
     if src is None:
         return 1, [f"  FAIL  {fam}: {der.name} is here but no source ODT matches {recipe['source']}"]
     content = read_content(src)
-    faults = resolve(recipe, content)
+    faults = resolve(recipe, content, read_pictures(src))
     lines += [f"  FAIL  {f}" for f in faults]
     if der is None:
         lines.append(f"  FAIL  {fam}: never built from {src.name} - run `derive_doc.py --build {fam}`")
@@ -569,6 +676,16 @@ def check_one(recipe: dict, strict: bool, src: Path | None = None, der: Path | N
                      f" - a hand edit is lost at the next build; put it in tools/derived/{fam}.json")
         faults.append("hand edit")
     stale = []
+    if picture_ops(recipe) or st.get("pictures"):      # 1.2.0
+        got = read_pictures(der)
+        for m, h in (st.get("pictures") or {}).items():
+            if sha12_bytes(got.get(m, b"")) != h:
+                lines.append(f"  FAIL  {fam}: {der.name}'s picture {m} is not the one built (sha {h}) - a hand edit")
+                faults.append("picture edit")
+        for op in picture_ops(recipe):
+            img = REPO / op["image"]
+            if img.exists() and (st.get("pictures") or {}).get(picture_member(op)) != sha12_bytes(img.read_bytes()):
+                stale.append(f"{op['image']} was redrawn since the build (op {op['id']})")
     if st.get("base") != src.name:
         stale.append(f"built from {st.get('base')}, the source is now {src.name}")
     if st.get("recipe_sha") != recipe_sha(recipe):
@@ -619,6 +736,11 @@ def cmd_pin(family: str, op_id: str) -> int:
                     i = find(blocks, o["anchor"], f"{family} op {op_id}")
                     old, o["sha"] = o.get("sha"), sha12(plain(blocks[i]))
                     print(f"  {op_id}: sha {old} -> {o['sha']}")
+            if op.get("op") == "picture":                   # 1.2.0: the source picture's bytes too
+                blob = read_pictures(newest(r["source"])).get(op.get("member"))
+                if blob is not None:
+                    old, op["member_sha"] = op.get("member_sha"), sha12_bytes(blob)
+                    print(f"  {op_id}: member_sha {old} -> {op['member_sha']}")
             p.write_text(json.dumps(r, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
             return 0
     print(f"derive_doc --pin: no op {op_id!r} in {p.name}"); return 1
@@ -721,6 +843,36 @@ def selftest() -> int:
                "style": "PB", "items": ["x"]}), src, "list_style", "inserted list without a list style")
     refused(R({"id": "l", "op": "replace", "anchor": "A title", "sha": title_sha, "items": ["x"]}), src,
             "items replace a list", "items on a paragraph")
+    # 1.2.0: picture - the frame before a pinned caption repointed, height to the image's aspect; refusals
+    psrc = src.replace('<draw:frame draw:name="x"/>',
+                       '<draw:frame draw:name="x" svg:width="400.00pt" svg:height="300.00pt"><draw:image '
+                       'xlink:href="Pictures/old.png" xlink:type="simple"/></draw:frame>')
+    _, pblocks, _ = split_body(psrc)
+    pcap = sha12(plain([b for b in pblocks if "A filled record" in b][0]))
+    oldpng = b"\x89PNG\r\n\x1a\n" + b"\0\0\0\rIHDR" + (100).to_bytes(4, "big") + (75).to_bytes(4, "big") + b"tail"
+    newpng = b"\x89PNG\r\n\x1a\n" + b"\0\0\0\rIHDR" + (200).to_bytes(4, "big") + (100).to_bytes(4, "big") + b"tail"
+    with tempfile.TemporaryDirectory(dir=REPO / "scratch" if (REPO / "scratch").is_dir() else None) as td:
+        img = Path(td) / "new.png"
+        img.write_bytes(newpng)
+        rel = str(img.relative_to(REPO)) if img.is_relative_to(REPO) else str(img)
+        pop = {"id": "pic", "op": "picture", "anchor": "Figure 13. A filled", "sha": pcap, "member": "Pictures/old.png",
+               "member_sha": sha12_bytes(oldpng), "image": rel}
+        pics = {"Pictures/old.png": oldpng}
+        if img.is_relative_to(REPO):
+            out, _ = build_content(R(pop), psrc, pics)
+            ok('xlink:href="Pictures/T_pic.png"' in out and 'svg:height="200.00pt"' in out
+               and "Pictures/old.png" not in out, "picture: href repointed, height to the new aspect")
+            def prefused(recipe, src_, pics_, needle, what):
+                try:
+                    build_content(recipe, src_, pics_)
+                    fails.append(f"{what}: not refused")
+                except Refusal as e:
+                    ok(needle in str(e), f"{what}: wrong reason {e}")
+            prefused(R(pop), psrc, {"Pictures/old.png": oldpng + b"x"}, "source picture", "picture: source bytes moved")
+            prefused(R(pop), psrc.replace("Pictures/old.png", "Pictures/other.png"), {"Pictures/other.png": oldpng},
+                     "has moved or been replaced", "picture: another image in the frame")
+            prefused(R(dict(pop, sha="000000000000")), psrc, pics, "changed this paragraph", "picture: caption drift")
+            prefused(R(dict(pop, image=rel + ".missing")), psrc, pics, "no image", "picture: image missing")
     # the stamp: a value change is not a hand edit; a word change is
     built, _ = build_content(R(front), src)
     s0 = sha12(masked(built))

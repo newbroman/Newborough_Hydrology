@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T20:15:35",
+ "generated": "2026-12-27T08:17:25",
  "orchestrator": "2.39.1",
  "steps": {
   "00_climate_summary.py": {
@@ -1776,7 +1776,8 @@
     "outputs/48_pastas_crosscheck/48_14_floor_depth.csv": "e42a45eb865bb6b07c8e1b3ae8d27a80c4ac07abbc734b4cc91d5bc566468d3c",
     "outputs/48_pastas_crosscheck/48_14_floor_depth.png": "7055ed3e27f808db19eed36f3341199ae09452751349216c4fbce967ad85c106",
     "outputs/48_pastas_crosscheck/48_14_floor_depth_wells.csv": "153ca67961e07151fa24c99bf198c145b7f0a45cc272e4d5bbaa00c1fa1bbc10",
-    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "37c283c73fae88be649cd2f1bb5214a3d9d458ee2e2bd31b0089321addfa5222"
+    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "37c283c73fae88be649cd2f1bb5214a3d9d458ee2e2bd31b0089321addfa5222",
+    "outputs/48_pastas_crosscheck/50_63b_graphical_abstract_fig4.png": "9bf775f2c4034919f1ee12e81ee785953db932a6a013de6a263146ce5bb11c64"
    },
    "fallbacks": [],
    "inputs": {
@@ -1858,9 +1859,9 @@
     "outputs/08_model_benchmarking/08_perwell_nse.csv": "3ef6b42cf4709298987cac6c34f69f32ffba9ed4d6b8e3078e1e84422d06b852"
    },
    "inputs_unresolved": [],
-   "seconds": 166.1,
-   "started": "2026-12-26T00:12:59",
-   "version": "1.42.0"
+   "seconds": 149.8,
+   "started": "2026-12-27T08:13:19",
+   "version": "1.43.0"
   },
   "50a_record_length.py": {
    "emitted": {
@@ -1870,6 +1871,7 @@
     "outputs/50a_record_length/50_04_record_length.png": "9f47466fd93ea1ff04fdccdd4bffdeb48ff0a59a12341325a40f96b06febcd74",
     "outputs/50a_record_length/50_05_stable_length_per_well.csv": "9eca60922a7cf8d0b60db42bd2c77dcebab6f56bae77a752463b69da16cb4906",
     "outputs/50a_record_length/50_06_record_length_paper.png": "a4de56f02d15e5a5b35f86fbcbf8a7e95ddaf500e85ab7679b22b8422ec1ad27",
+    "outputs/50a_record_length/50_63_graphical_abstract.png": "c68d83bc61cc928a804560c3ef993fadd0f741f0b034398fc58c03e5bff6c0be",
     "outputs/50a_record_length/50a_report_numbers.csv": "53f4aae2614c317cb379a3a725b9f3a8f8b17e446751cfd6cfec5ef246cbb8e1"
    },
    "fallbacks": [],
@@ -1891,9 +1893,9 @@
     "outputs/48_pastas_crosscheck/48_04_model_a_b_diagnostics.csv": "bee36c58e44bf0cf5972bfedcf6af82e151e1fee1121c5a7cd210e4a1501ef86"
    },
    "inputs_unresolved": [],
-   "seconds": 121.2,
-   "started": "2026-12-26T19:56:14",
-   "version": "1.14.0"
+   "seconds": 65.1,
+   "started": "2026-12-27T08:15:52",
+   "version": "1.15.0"
   },
   "50b_datum_bases.py": {
    "emitted": {
@@ -1961,7 +1963,8 @@
     "outputs/50c_transfer/50_52_transfer_rule.csv": "72b042fb9eb8ca5a4bcc9871beca028f6eac64c05f24e7cc3df8522b53d90dcc",
     "outputs/50c_transfer/50_53_transfer_rule.png": "3cf4052f26267afe51e9b968c83c5d692b3af2bf78be53166af1b32694cb5e31",
     "outputs/50c_transfer/50_54_decision_tree.png": "e779bdf4a0b274c4eb0a3acfb1a0c680cb304c302cfa86ce4f54d63ea9ce5ae0",
-    "outputs/50c_transfer/50_55_decision_tree_wells.png": "691cf169da41ae57b6803ec2a59ca999b1c49c5f95f15e2073445e461e8f521f",
+    "outputs/50c_transfer/50_55_decision_tree_wells.png": "8db319d81d43fb509ab923b5f71d7714607b0589903ed05714d55cebbd94af2e",
+    "outputs/50c_transfer/50_55b_decision_tree_generic.png": "f7c85178656ee76af542336e51e36c98b7a1a6bf60ab5c62bdc3fe1a1ba79d17",
     "outputs/50c_transfer/50c_report_numbers.csv": "d8249f0412612051b52bf71c46dea9f8d3625295da1529e4e6665a20680b4bfb"
    },
    "fallbacks": [],
@@ -1981,9 +1984,9 @@
     "outputs/50b_datum_bases/50b_report_numbers.csv": "7f7df57ea6b3d1945c9720f5f03d02d1c421d4b4ef2ac95dac0189931b332347"
    },
    "inputs_unresolved": [],
-   "seconds": 30.9,
-   "started": "2026-12-26T20:15:04",
-   "version": "1.13.0"
+   "seconds": 24.6,
+   "started": "2026-12-27T08:17:00",
+   "version": "1.14.0"
   },
   "50d_two_stores.py": {
    "emitted": {

@@ -327,6 +327,33 @@ occurrence, read its table header, and confirm the number is the quantity the
 key names.** `repoint_index.py`'s refusals are usually right; do not work around
 them.
 
+## 5b. Claude Science skills check the papers; they never supply a number (Martin, 2026-12-27)
+
+The skills come from Martin's claude.ai account, so a session may have them without anything in this
+repository. If they are not listed, say so and go on; nothing in the pipeline depends on them.
+
+**Use them for**
+
+| skill | when |
+|---|---|
+| `claude-science:citation-check` | before each submission, and when a reference is added: is it real, does it say what it is cited for, has it been retracted |
+| `claude-science:sci-core-figure-review` | before a submission: do the figures carry the paper's argument, as an editor would judge it |
+| `claude-science:sci-core-lit-review` | to find published work for or against a claim |
+
+`citation-check` tests REFERENCES; `tools/cite_check.py` tests NUMBERS against the CSVs. Neither replaces the other.
+
+**Never use them for**
+
+- **A published number, table or figure.** Those come only from the pipeline (§5). A calculation in a
+  skill's own workspace has no output CSV, so it cannot be traced. Trying an idea there is fine; if it is
+  worth keeping, it becomes a pipeline step.
+- **A new test outside the question register.** Register it first (`notes/reference/QUESTION_REGISTER.md`).
+- **Editing a document.** What a skill finds is a proposal. It goes through `tools/odt_edit.py` and the usual
+  approval (§3, §7).
+
+**Do not copy the skill files into this repository.** It is public and their licence does not allow it.
+Do not put unpublished text or data into an outside service because a skill suggests it.
+
 ## 6. What is outstanding
 
 `python3 tools/task_lint.py` — the register. A task has no stored status; each

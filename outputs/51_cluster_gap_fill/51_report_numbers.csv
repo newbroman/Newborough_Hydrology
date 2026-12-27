@@ -211,6 +211,30 @@ gapfill_n_dist_over_1km_nearest,,,3.0,targets,"nearest, neighbours allowed: targ
 gapfill_n_dist_over_1km_nearest_early,,,3.0,targets,"nearest: of those, in the early window"
 gapfill_n_dist_over_1km_best_r,,,6.0,targets,"best_r, neighbours allowed: targets whose donor is more than 1 km away (Figure 51_10b)"
 gapfill_n_dist_over_1km_best_r_early,,,6.0,targets,"best_r: of those, in the early window"
+gapfill_early_paired_donor_n,,,19.0,wells,"early: targets scored by every rule of nearest/best_r, neighbours under DONOR_TWIN_EXCLUDE_M left out (51_03)"
+gapfill_early_paired_donor_nearest_msl_abs_err_median,,,0.07452008057864627,m,early: median |MSL error| of nearest over those same targets (51_03)
+gapfill_early_paired_donor_best_r_msl_abs_err_median,,,0.07452008057864627,m,early: median |MSL error| of best_r over those same targets (51_03)
+gapfill_late_paired_donor_n,,,69.0,wells,"late: targets scored by every rule of nearest/best_r, neighbours under DONOR_TWIN_EXCLUDE_M left out (51_03)"
+gapfill_late_paired_donor_nearest_msl_abs_err_median,,,0.03675675609551435,m,late: median |MSL error| of nearest over those same targets (51_03)
+gapfill_late_paired_donor_best_r_msl_abs_err_median,,,0.03491015613523443,m,late: median |MSL error| of best_r over those same targets (51_03)
+gapfill_pooled_paired_donor_n,,,88.0,wells,"pooled: targets scored by every rule of nearest/best_r, neighbours under DONOR_TWIN_EXCLUDE_M left out (51_03)"
+gapfill_pooled_paired_donor_nearest_msl_abs_err_median,,,0.04076924346216222,m,pooled: median |MSL error| of nearest over those same targets (51_03)
+gapfill_pooled_paired_donor_best_r_msl_abs_err_median,,,0.040642970267594225,m,pooled: median |MSL error| of best_r over those same targets (51_03)
+gapfill_early_paired_all_n,,,10.0,wells,"early: targets scored by every rule of nearest/best_r/ssm_model_b/ssm_model_a, neighbours under DONOR_TWIN_EXCLUDE_M left out (51_03)"
+gapfill_early_paired_all_nearest_msl_abs_err_median,,,0.08336679612254973,m,early: median |MSL error| of nearest over those same targets (51_03)
+gapfill_early_paired_all_best_r_msl_abs_err_median,,,0.07833712915117991,m,early: median |MSL error| of best_r over those same targets (51_03)
+gapfill_early_paired_all_ssm_model_b_msl_abs_err_median,,,0.2067139770283962,m,early: median |MSL error| of ssm_model_b over those same targets (51_03)
+gapfill_early_paired_all_ssm_model_a_msl_abs_err_median,,,0.18234858384320696,m,early: median |MSL error| of ssm_model_a over those same targets (51_03)
+gapfill_late_paired_all_n,,,69.0,wells,"late: targets scored by every rule of nearest/best_r/ssm_model_b/ssm_model_a, neighbours under DONOR_TWIN_EXCLUDE_M left out (51_03)"
+gapfill_late_paired_all_nearest_msl_abs_err_median,,,0.03675675609551435,m,late: median |MSL error| of nearest over those same targets (51_03)
+gapfill_late_paired_all_best_r_msl_abs_err_median,,,0.03491015613523443,m,late: median |MSL error| of best_r over those same targets (51_03)
+gapfill_late_paired_all_ssm_model_b_msl_abs_err_median,,,0.08179036766163285,m,late: median |MSL error| of ssm_model_b over those same targets (51_03)
+gapfill_late_paired_all_ssm_model_a_msl_abs_err_median,,,0.13531100598491716,m,late: median |MSL error| of ssm_model_a over those same targets (51_03)
+gapfill_pooled_paired_all_n,,,79.0,wells,"pooled: targets scored by every rule of nearest/best_r/ssm_model_b/ssm_model_a, neighbours under DONOR_TWIN_EXCLUDE_M left out (51_03)"
+gapfill_pooled_paired_all_nearest_msl_abs_err_median,,,0.0383870009355263,m,pooled: median |MSL error| of nearest over those same targets (51_03)
+gapfill_pooled_paired_all_best_r_msl_abs_err_median,,,0.037392550957149356,m,pooled: median |MSL error| of best_r over those same targets (51_03)
+gapfill_pooled_paired_all_ssm_model_b_msl_abs_err_median,,,0.09134939084987001,m,pooled: median |MSL error| of ssm_model_b over those same targets (51_03)
+gapfill_pooled_paired_all_ssm_model_a_msl_abs_err_median,,,0.14309020268915892,m,pooled: median |MSL error| of ssm_model_a over those same targets (51_03)
 gapfill_wells_filled,,,68.0,wells,wells with at least one month filled (D-275)
 gapfill_gaps_unfilled,,,39.0,gaps,"gaps with no qualifying donor, left empty (D-275)"
 gapfill_months_filled,,,4271.0,months,(D-275)

@@ -15,7 +15,7 @@ python3 tools/paper_route.py --paper M --verify   # do the paper's fields recomp
 
 ## Summary
 
-- **466 fields** shown (863 uses in the text, tables and captions): 436 from the outputs of 18 steps, 30 from constants in `src/utils`. A further 91 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
+- **465 fields** shown (862 uses in the text, tables and captions): 435 from the outputs of 18 steps, 30 from constants in `src/utils`. A further 92 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
 - **25 figures** and **6 tables**, each traced to the step that makes it.
 - **The route: 36 of the 70 steps** of a full run (18 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 
@@ -47,7 +47,7 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | 34 | `26d_spring_summer_gap.py` | Spring level against the summer minimum that follows it, from 2010 | feeds 40_shoreline_retreat | — |
 | 37 | `30_c4_drainage_identifiability.py` | Cluster framework diagnostic | 4 field(s) | `30_c4_report_numbers.csv` |
 | 48 | `38_coastal_transect.py` | Coast-to-inland MAM transect | feeds 40_shoreline_retreat | — |
-| 49 | `39_ccw_hindcast.py` | SSM hindcast against the 1989–96 CCW record | 79 field(s); Figure 9; feeds 50a_record_length, 50b_datum_bases, 48b_pastas_robustness | `39_04_hindcast.png`, `39_report_numbers.csv` |
+| 49 | `39_ccw_hindcast.py` | SSM hindcast against the 1989–96 CCW record | 78 field(s); Figure 9; feeds 50a_record_length, 50b_datum_bases, 48b_pastas_robustness | `39_04_hindcast.png`, `39_report_numbers.csv` |
 | 50 | `40_shoreline_retreat.py` | Shoreline retreat from the digitised coastline epochs | feeds 20_spatial_figures, 25_coastal_gradient, 38_coastal_transect, 44_ranwell_hindcast | — |
 | 55 | `43_ranwell_sites.py` | Ranwell Fig 3 water-table sites | feeds 44_ranwell_hindcast | — |
 | 56 | `44_ranwell_hindcast.py` | Ranwell's 1951–53 readings against the SSM hindcast and the modern water-table surface | 11 field(s); Figure 10; Table C1; feeds 50b_datum_bases, 50c_transfer | `44_04_hindcast_metrics.csv`, `44_07c_hindcast_paper.png`, `44_report_numbers.csv` |
@@ -121,7 +121,7 @@ Declared fields (shown in the text, tables and captions, and not), and their use
 
 | Source | Fields | Shown | Uses |
 |---|---|---|---|
-| `39_ccw_hindcast.py` | 119 | 79 | 198 |
+| `39_ccw_hindcast.py` | 119 | 78 | 197 |
 | `48_pastas_crosscheck.py` | 100 | 89 | 157 |
 | `50b_datum_bases.py` | 64 | 61 | 88 |
 | `50a_record_length.py` | 43 | 35 | 51 |
@@ -444,7 +444,7 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `ccw_1930_notdry_margin_nse_median_B_dp2` | 0 | 0.32 | `39_report_numbers.csv` | ccw_1930_notdry_margin_nse_median_B | 39_ccw_hindcast.py |
 | `ccw_coast_dist_max_m_x0p001_dp1` | 1 | 1.5 | `39_report_numbers.csv` | ccw_coast_dist_max_m | 39_ccw_hindcast.py |
 | `ccw_coast_dist_min_m_x0p001_dp1` | 1 | 0.4 | `39_report_numbers.csv` | ccw_coast_dist_min_m | 39_ccw_hindcast.py |
-| `ccw_dry_margin_m_dp1` | 1 | 0.1 | `39_report_numbers.csv` | ccw_dry_margin_m | 39_ccw_hindcast.py |
+| `ccw_dry_margin_m_dp1` | 0 | 0.1 | `39_report_numbers.csv` | ccw_dry_margin_m | 39_ccw_hindcast.py |
 | `ccw_epoch_annual_wb_shift_mm_yr_abs_dp0` | 2 | 110 | `50b_report_numbers.csv` | ccw_epoch_annual_wb_shift_mm_yr | 50b_datum_bases.py |
 | `ccw_first_all_bias_m_median_TLM_abs_dp2` | 0 | 1.38 | `39_report_numbers.csv` | ccw_first_all_bias_m_median_TLM | 39_ccw_hindcast.py |
 | `ccw_first_all_bias_m_median_TLM_dp2` | 0 | −1.38 | `39_report_numbers.csv` | ccw_first_all_bias_m_median_TLM | 39_ccw_hindcast.py |

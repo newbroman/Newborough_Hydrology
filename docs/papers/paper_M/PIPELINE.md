@@ -15,7 +15,7 @@ python3 tools/paper_route.py --paper M --verify   # do the paper's fields recomp
 
 ## Summary
 
-- **459 fields** shown (847 uses in the text, tables and captions): 429 from the outputs of 18 steps, 30 from constants in `src/utils`. A further 91 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
+- **460 fields** shown (848 uses in the text, tables and captions): 430 from the outputs of 18 steps, 30 from constants in `src/utils`. A further 91 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
 - **25 figures** and **6 tables**, each traced to the step that makes it.
 - **The route: 36 of the 70 steps** of a full run (18 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 
@@ -25,7 +25,7 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 
 | Step | Script | What it does | In the route because | Outputs the paper uses |
 |---|---|---|---|---|
-| 1 | `01_data_prep.py` | Data preparation | 6 field(s); feeds 01b_water_table, 02_clustering, 03_state_space_model, 06_pearson_extended, 07_spatial_coefficients, 08_model_benchmarking, run_10_clearfell, 00_climate_summary, 14_climate_projections, 12_figure_site_overview, 15_depth_dependent_pet, 16_water_bal, 18_wtf_spatial, 19_spatial_groundwater, 20_spatial_figures, 25_coastal_gradient, 26_van_willegen_msl, 26b_van_willegen_msl_projections, 26d_spring_summer_gap, 30_c4_drainage_identifiability, 38_coastal_transect, 39_ccw_hindcast, 40_shoreline_retreat, 43_ranwell_sites, 44_ranwell_hindcast, 45_wet_area_model, 47b_hindcast_paper, 48_pastas_crosscheck, 50a_record_length, 50b_datum_bases, 50c_transfer, 48b_pastas_robustness, 48c_estimator_synthetic, 51_cluster_gap_fill | `01_report_numbers.csv` |
+| 1 | `01_data_prep.py` | Data preparation | 7 field(s); feeds 01b_water_table, 02_clustering, 03_state_space_model, 06_pearson_extended, 07_spatial_coefficients, 08_model_benchmarking, run_10_clearfell, 00_climate_summary, 14_climate_projections, 12_figure_site_overview, 15_depth_dependent_pet, 16_water_bal, 18_wtf_spatial, 19_spatial_groundwater, 20_spatial_figures, 25_coastal_gradient, 26_van_willegen_msl, 26b_van_willegen_msl_projections, 26d_spring_summer_gap, 30_c4_drainage_identifiability, 38_coastal_transect, 39_ccw_hindcast, 40_shoreline_retreat, 43_ranwell_sites, 44_ranwell_hindcast, 45_wet_area_model, 47b_hindcast_paper, 48_pastas_crosscheck, 50a_record_length, 50b_datum_bases, 50c_transfer, 48b_pastas_robustness, 48c_estimator_synthetic, 51_cluster_gap_fill | `01_report_numbers.csv` |
 | 2 | `01b_water_table.py` | The water table | 3 field(s); feeds 08_model_benchmarking, 19_spatial_groundwater, 20_spatial_figures, 44_ranwell_hindcast, 48_pastas_crosscheck, 50a_record_length, 50b_datum_bases | `01b_report_numbers.csv` |
 | 3 | `02_clustering.py` | Behavioural clustering | feeds 03_state_space_model, 06_pearson_extended, 08_model_benchmarking, run_10_clearfell, 14_climate_projections, 15_depth_dependent_pet, 18_wtf_spatial, 19_spatial_groundwater, 25_coastal_gradient, 26_van_willegen_msl, 26d_spring_summer_gap, 30_c4_drainage_identifiability, 44_ranwell_hindcast, 51_cluster_gap_fill | — |
 | 4 | `03_state_space_model.py` | State-space regression + LCSC | 4 field(s); feeds 01_data_prep, 07_spatial_coefficients, 08_model_benchmarking, run_10_clearfell, 15_depth_dependent_pet, 16_water_bal, 18_wtf_spatial, 19_spatial_groundwater, 20_spatial_figures, 25_coastal_gradient, 26_van_willegen_msl, 26b_van_willegen_msl_projections, 26d_spring_summer_gap, 38_coastal_transect, 39_ccw_hindcast, 44_ranwell_hindcast, 45_wet_area_model, 47b_hindcast_paper, 48_pastas_crosscheck, 50a_record_length, 50b_datum_bases, 50c_transfer, 48b_pastas_robustness, 48c_estimator_synthetic, 51_cluster_gap_fill | `03_report_numbers.csv` |
@@ -134,7 +134,7 @@ Declared fields (shown in the text, tables and captions, and not), and their use
 | `50c_transfer.py` | 16 | 16 | 18 |
 | `run_10_clearfell.py` | 14 | 14 | 14 |
 | `44_ranwell_hindcast.py` | 11 | 11 | 51 |
-| `01_data_prep.py` | 6 | 6 | 40 |
+| `01_data_prep.py` | 7 | 7 | 41 |
 | `00_climate_summary.py` | 5 | 2 | 6 |
 | `src/utils/publication.py` | 5 | 1 | 1 |
 | `03_state_space_model.py` | 4 | 4 | 6 |
@@ -792,3 +792,4 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `wbfig_well_text` | 2 | CEH18 | `48_report_numbers.csv` | wbfig_well | 48_pastas_crosscheck.py |
 | `wellset_n_coastal_forest_dp0` | 1 | 5 | `48_report_numbers.csv` | wellset_n_coastal_forest | 48_pastas_crosscheck.py |
 | `wellset_n_open_dune_dp0` | 1 | 50 | `48_report_numbers.csv` | wellset_n_open_dune | 48_pastas_crosscheck.py |
+| `raf_valley_record_first_month_date_B_Y` | 1 | December 1930 | `01_report_numbers.csv` | raf_valley_record_first_month | 01_data_prep.py |

@@ -29,14 +29,14 @@
    "id": "front-abstract-focus",
    "op": "drop",
    "anchor": "Study focus:",
-   "sha": "0d0da15aa18d",
+   "sha": "c397d9561e96",
    "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan JoH-4 (the structured abstract's second heading)"
   },
   {
    "id": "front-abstract-insights",
    "op": "drop",
    "anchor": "New hydrological insights",
-   "sha": "aa7fa7230933",
+   "sha": "46b3cfa39ec9",
    "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan JoH-4 (the structured abstract's third heading); re-pinned to Paper M v1_147 (its source paragraph moved) Martin 2026-12-27 (chat): \"apply all as drafted\" (Gemini JoH review, working/updates/drafts/joh/PaperM_v1_147_gemini_draft_2026-12-27.md; changelog 2026-12-27i)"
   },
   {
@@ -315,7 +315,7 @@
    "id": "concl-p2",
    "op": "replace",
    "anchor": "The model describes a static warren",
-   "sha": "b35b9992d0c8",
+   "sha": "8b3337280347",
    "text": "Letting the drainage depend on the level is what makes a forecast possible; fitting the floor, rather than fixing it, is what makes the forecast good. A floor fixed in advance fixes the response time with it, and a floor fixed too deep slows the modelled response, harms the forecast and enlarges a projected fall. The fitted floor forecast from two years of record, and on the open dune a new well could borrow its neighbour’s coefficients. What it gives up is a physical floor: the floor and the drainage coefficient trade against each other, so neither is a measurement of the aquifer.",
    "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T3 6.p2; re-approved (text) Martin 2026-12-27 (chat): \"apply all as drafted\" (Gemini JoH review, working/updates/drafts/joh/PaperM_v1_147_gemini_draft_2026-12-27.md; changelog 2026-12-27i); re-pinned to Paper M v1_147 (its source paragraph moved) Martin 2026-12-27 (chat): \"apply all as drafted\" (Gemini JoH review, working/updates/drafts/joh/PaperM_v1_147_gemini_draft_2026-12-27.md; changelog 2026-12-27i); re-pinned to Paper M v1_157 (its source paragraph changed by the M5 wording, which the JoH version carries in concl-p4; this op's text is unchanged) Martin 2026-12-28 (coordinator cards, Gemini review of JoH v1_13; changelog 2026-12-28a; D-388) Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): triage 2.14 - the response times' window named Re-approved Martin 2026-12-28 (card 11 on the external review of PaperM_JoH v1_14, conclusions synthesis draft rv14_conclusions_draft_2026-12-28.md, approved 'with my changes'; changelog 2026-12-28d; D-389 point 7): synthesis; the split-sample NSEs and response times left to Section 4"
   },
@@ -324,8 +324,8 @@
    "op": "replace",
    "anchor": "Each of these tests should be repeated",
    "sha": "b12a1e7413c2",
-   "text": "Only a record from another climate could test what a split of the modern record cannot. Run back over a drier period that no fit had seen, the model put the open-ground water table too high: by less than its largest error over any modern span of that length, but in a direction no modern span showed. One period cannot show whether a drier climate pulls the model too high, and part of the departure may be the site’s own change since. The projections therefore show how today’s site would respond to a changed climate. No model forecast under the main forest, and those wells are not projected.",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T3 6.p3; re-approved (text) Martin 2026-12-27 (chat): \"apply all as drafted\" (Gemini JoH review, working/updates/drafts/joh/PaperM_v1_147_gemini_draft_2026-12-27.md; changelog 2026-12-27i) Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): card 3 - 'ordinary error' relabelled Re-approved Martin 2026-12-28 (card 11 on the external review of PaperM_JoH v1_14, conclusions synthesis draft rv14_conclusions_draft_2026-12-28.md, approved 'with my changes'; changelog 2026-12-28d; D-389 point 7): synthesis; the hindcast bias and its modern comparison left to Section 4.7.1"
+   "text": "Only a record from another climate could test what a split of the modern record cannot. Run back over a drier period that no fit had seen, the model put the open-ground water table too high: by less than its largest error over any modern span of that length, but higher than any modern span put it. One period cannot show whether a drier climate pulls the model too high, and part of the departure may be the site’s own change since. The projections therefore show how today’s site would respond to a changed climate. No model forecast under the main forest, and those wells are not projected.",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T3 6.p3; re-approved (text) Martin 2026-12-27 (chat): \"apply all as drafted\" (Gemini JoH review, working/updates/drafts/joh/PaperM_v1_147_gemini_draft_2026-12-27.md; changelog 2026-12-27i) Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): card 3 - 'ordinary error' relabelled Re-approved Martin 2026-12-28 (card 11 on the external review of PaperM_JoH v1_14, conclusions synthesis draft rv14_conclusions_draft_2026-12-28.md, approved 'with my changes'; changelog 2026-12-28d; D-389 point 7): synthesis; the hindcast bias and its modern comparison left to Section 4.7.1 Re-approved Martin 2026-12-28 (card rv17-01, both documents; changelog 2026-12-28e): 'in a direction no modern span showed' -> 'higher than any modern span put it' (modern spans ran from 0.19 m too low to 0.05 m too high, Section 4.7.1)"
   },
   {
    "id": "concl-p4",

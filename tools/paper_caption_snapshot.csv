@@ -35,19 +35,6 @@ paper2,figure,7,The reach of the existing plantation (illustrative). Forest-
 paper2,figure,8,Modelled steady-state drawdown field around the mapped scrap
 paper2,table,1,Three-counterfactual ANCOVA-BACI clearfell-step estimates (m
 paper2,table,2,"Smallest step a felling trial could detect (α = 0.05, power "
-paperU,figure,1,"Site topography, geology and monitoring network at Newboroug"
-paperU,figure,2,Hierarchical clustering of hydrograph dynamics: Ward's dendr
-paperU,figure,3,"Cluster membership by consensus margin, reference network (6"
-paperU,figure,4,"(a) The levelled cumulative water balance, P − PET, and its "
-paperU,figure,5,"Water level at every reference well by group, January 2010 –"
-paperU,figure,6,The clusters fitted on each half of the record: (a) the reco
-paperU,table,1,"The eleven CCW wells that have a cluster today, grouped on t"
-paperC,figure,1,"The wells, the pine plantation, the 1993 and 2017 fellings, "
-paperC,figure,2,(a) Each well’s drainage coefficient β₃ before the fall (200
-paperC,figure,3,The 2009–10 fall by distance from the shore: (a) the mean sp
-paperC,figure,4,(a) Where a source would explain the timing of the drop: the
-paperC,figure,5,(a) Recharge per unit of rain after the fall over before it 
-paperC,figure,6,The trend in the water table from 2010 by distance from the 
 paperM,figure,1,"The reference wells by well group: the open dune, the coasta"
 paperM,figure,2,"Each reference well’s record, January 2010 to February 2026,"
 paperM,figure,3,The fixed-floor model refitted at each of the 66 reference w
@@ -65,8 +52,8 @@ paperM,figure,14,The projected summer fall of the water table under UKCP18 RC
 paperM,figure,15,What the model lets you predict (Section 5.3). Each path fro
 paperM,table,1,The records used in this paper. Periods are calendar years. 
 paperM,table,2,"The three models’ coefficients at Newborough, by well set (S"
-paperM,table,3,"Free-running skill of the three models, each fitted per well"
-paperM,table,4,The three models on every test in this paper. Medians over t
+paperM,table,3,Free-running skill of the three models (the fixed floor at b
+paperM,table,4,The three models (the fixed floor at both its depths) on eve
 paperM_JoH,figure,1,"The reference wells by well group: the open dune, the coasta"
 paperM_JoH,figure,2,"Each reference well’s record, January 2010 to February 2026,"
 paperM_JoH,figure,3,The fixed-floor model refitted at each of the 66 reference w
@@ -84,5 +71,18 @@ paperM_JoH,figure,14,The projected summer fall of the water table under UKCP18 R
 paperM_JoH,figure,15,What the model lets you predict (Section 5.3). Each path fro
 paperM_JoH,table,1,The records used in this paper. Periods are calendar years. 
 paperM_JoH,table,2,"The three models’ coefficients at Newborough, by well set (S"
-paperM_JoH,table,3,"Free-running skill of the three models, each fitted per well"
-paperM_JoH,table,4,The three models on every test in this paper. Medians over t
+paperM_JoH,table,3,Free-running skill of the three models (the fixed floor at b
+paperM_JoH,table,4,The three models (the fixed floor at both its depths) on eve
+paperU,figure,1,"Site topography, geology and monitoring network at Newboroug"
+paperU,figure,2,Hierarchical clustering of hydrograph dynamics: Ward's dendr
+paperU,figure,3,"Cluster membership by consensus margin, reference network (6"
+paperU,figure,4,"(a) The levelled cumulative water balance, P − PET, and its "
+paperU,figure,5,"Water level at every reference well by group, January 2010 –"
+paperU,figure,6,The clusters fitted on each half of the record: (a) the reco
+paperU,table,1,"The eleven CCW wells that have a cluster today, grouped on t"
+paperC,figure,1,"The wells, the pine plantation, the 1993 and 2017 fellings, "
+paperC,figure,2,(a) Each well’s drainage coefficient β₃ before the fall (200
+paperC,figure,3,The 2009–10 fall by distance from the shore: (a) the mean sp
+paperC,figure,4,(a) Where a source would explain the timing of the drop: the
+paperC,figure,5,(a) Recharge per unit of rain after the fall over before it 
+paperC,figure,6,The trend in the water table from 2010 by distance from the 

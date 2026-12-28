@@ -20,6 +20,12 @@ WHAT IT CHECKS
      caption types a well name outside a field.
   3. The paragraph that introduces the figures (the one citing "Figure 4") carries the same field and types no
      other well name beside it.
+  4. (1.1.0, D-389, Martin's card rv19-02 on the review of PaperM_JoH v1_19) Figure 1's bold set follows its rule:
+     site_map_split_fig_wells (the six wells Script 48 says Figure 7 plots) is what Script 50b's 50_56 plots - its
+     rule recomputed here from 50_48_split_series.csv, the CSV 50_56 is drawn from (per set and direction, the
+     well whose fitted-floor split NSE, filled months unscored, lies nearest Script 48's wellset_nse_<dir>_B_<set>)
+     - and site_map_bold_wells holds every one of them and Figure 4's well. 50_48 absent (50b not yet run) is a
+     SKIP of this check alone, said so.
 
   Absent outputs or documents (a public clone) are a SKIP, said so. Any disagreement is a FAIL.
 
@@ -29,7 +35,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.0.0"  # 2026-12-28 (changelog 2026-12-28b; D-389; Martin's card 1 on the external review of PaperM_JoH v1_14). First issue.
+__version__ = "1.1.0"  # 2026-12-28 (changelog 2026-12-28g; D-389; Martin's card rv19-02): check 4, Figure 1's bold set against Figure 7 as 50_56 draws it (site_map_split_fig_wells, site_map_bold_wells; Script 48 1.48.0). Was "1.0.0"  # 2026-12-28 (changelog 2026-12-28b; D-389; Martin's card 1 on the external review of PaperM_JoH v1_14). First issue.
 
 import csv
 import glob
@@ -42,6 +48,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 R48 = REPO / "outputs/48_pastas_crosscheck/48_report_numbers.csv"
 PICK = REPO / "outputs/48_pastas_crosscheck/48_07_split_free_run_wells.csv"
+SPLIT = REPO / "outputs/50b_datum_bases/50_48_split_series.csv"
+SPLIT_SETS = ("open_dune", "coastal_forest", "main_forest")
 REGISTER = REPO / "tools/number_fields.csv"
 DOCS = {"PaperM": "docs/papers/paper_M/PaperM_v*.odt", "PaperM_JoH": "docs/papers/paper_M/PaperM_JoH_v*.odt"}
 KEYS = ("wbfig_well", "mean1930_well")
@@ -83,6 +91,36 @@ def check_paragraph(inner: str, well_fields: set[str], well: str) -> list[str]:
     if typed:
         faults.append(f"typed well name(s) outside a field: {', '.join(sorted(set(typed)))}")
     return faults
+
+
+def figure7_picks(split_csv: Path, rep: dict[str, str]) -> list[str]:
+    """Check 4: 50_56's picks recomputed from 50_48 as 'dir:set:WELL', in Script 48's order. The arithmetic is 50b's
+    own (pandas, _scored/_split_nse, min() over the wells in name order), because the open-dune forward pick is a
+    tie to rounding - the median of 50 wells is the mean of the middle two - and a different summation can break it
+    the other way."""
+    import pandas as pd
+    sys.path.insert(0, str(REPO / "src"))
+    from utils.config import WELLSET_MAIN_FOREST, WELLSET_COASTAL_FOREST
+    from utils.well_sets import land_cover
+    lc = land_cover()
+    member = {"open_dune": {w for w, c in lc.items() if c == "open"},
+              "main_forest": set(WELLSET_MAIN_FOREST), "coastal_forest": set(WELLSET_COASTAL_FOREST)}
+    series = pd.read_csv(split_csv)
+
+    def nse(g):
+        g = g[~g["filled"].astype(bool)] if "filled" in g.columns else g
+        o, q = g["observed_m"].values, g["predicted_m"].values
+        return float(1 - ((o - q) ** 2).sum() / ((o - o.mean()) ** 2).sum())
+    out = []
+    for d in ("fwd", "rev"):
+        dd = series[(series["direction"] == d) & (series["form"] == "B")]
+        for sk in SPLIT_SETS:
+            med = float(pd.to_numeric(pd.Series([rep.get(f"wellset_nse_{d}_B_{sk}")]), errors="coerce").iloc[0])
+            dc = dd[dd["well"].astype(str).str.lower().isin(member[sk])]
+            per = {w: nse(g) for w, g in dc.groupby("well")}
+            if per:
+                out.append(f"{d}:{sk}:{str(min(per, key=lambda k: abs(per[k] - med))).upper()}")
+    return out
 
 
 def selftest() -> int:
@@ -145,6 +183,22 @@ def main() -> int:
         for k, n in found.items():
             if n == 0:
                 faults.append(f"{p.name}: {k} not found")
+    # 4. (1.1.0) Figure 1's bold set against Figure 7 as 50_56 draws it
+    n_bold = 0
+    if not SPLIT.exists():
+        print("  check 4 SKIP (inputs absent by design) — no 50_48_split_series.csv (Script 50b not run); "
+              "Figure 1's bold set not checked against Figure 7")
+    else:
+        key = [x.strip() for x in rep.get("site_map_split_fig_wells", "").split(",") if x.strip()]
+        bold = {x.strip().upper() for x in rep.get("site_map_bold_wells", "").split(",") if x.strip()}
+        n_bold = len(bold)
+        want = figure7_picks(SPLIT, rep)
+        if key != want:
+            faults.append(f"Script 48 site_map_split_fig_wells = {key}, but 50_56 (from 50_48) plots {want}")
+        need = {x.rsplit(":", 1)[-1] for x in want} | {well.upper()}
+        if need - bold:
+            faults.append(f"Figure 1 (48_08) does not bold {sorted(need - bold)}, which Figures 4, 5 or 7 plot "
+                          f"(site_map_bold_wells = {sorted(bold)})")
     if n_docs == 0:
         print("fig_well_lint: SKIP (inputs absent by design) — no Paper M ODT. Script 48 checked only.")
     for x in faults:
@@ -153,7 +207,8 @@ def main() -> int:
         print(f"fig_well_lint: FAIL - {len(faults)} disagreement(s) between the well the figures plot ({well}) and "
               f"the well the text names")
         return 1
-    print(f"fig_well_lint: OK - Figures 1, 4 and 5 and the text of {n_docs} document(s) all name {well}")
+    print(f"fig_well_lint: OK - Figures 1, 4 and 5 and the text of {n_docs} document(s) all name {well}"
+          + (f"; Figure 1 bolds Figure 7's wells as 50_56 draws them ({n_bold} bold)" if n_bold else ""))
     return 0
 
 

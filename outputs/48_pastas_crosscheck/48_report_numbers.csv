@@ -881,6 +881,8 @@ mean1930_fit_first_month,,,2018-01-01,date,first month of the window every form 
 mean1930_fit_last_month,,,2026-02-01,date,last month of the window every form in 48_13 is fitted on
 wbfig_well,,,CEH18,well,48_12's well: the open-dune well of 48_07 (Paper M Figure 3)
 site_map_figure_well,,,CEH18,well,1.47.0 (D-389): the well 48_08 (Paper M Figure 1) draws in bold for Figures 4 and 5 - 48_12's well
+site_map_split_fig_wells,,,"fwd:open_dune:CEH18, fwd:coastal_forest:CEH17, fwd:main_forest:CEH20, rev:open_dune:D6, rev:coastal_forest:CEH17, rev:main_forest:CEH34",well,"1.48.0 (D-389): the wells Paper M Figure 7 (50_56) plots, direction:set:well, by 50_56's rule (split NSE nearest the set median) on 48_04 and 48_06; bold in 48_08"
+site_map_bold_wells,,,"CEH13, CEH14, CEH17, CEH18, CEH20, CEH34, D6, NW9, NW11, NW13, WMC3",well,"1.48.0 (D-389): the wells 48_08 (Paper M Figure 1) draws in bold - Figures 4, 5 and 7's wells and SITE_MAP_TEXT_WELLS, those whose runs Sections 4.4, 4.6 and 4.7 discuss by name"
 wbfig_run_first_month,,,2010-01,date,"48_12: the first reading from RECORD_FIT_START, where every form's free run starts"
 wbfig_nse_water_budget,,,-35.54339226124619,,48_12: NSE of the water_budget free run over every reading from its start to the cutoff; comparison window 2018-01 to 2026-02
 wbfig_nse_window_water_budget,,,-60.81366511944767,,48_12: NSE of the same water_budget free run over the comparison window's readings alone

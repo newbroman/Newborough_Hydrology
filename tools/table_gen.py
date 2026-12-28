@@ -54,7 +54,7 @@ USAGE
 """
 from __future__ import annotations
 
-__version__ = "1.16.0"  # 2026-12-28 (changelog 2026-12-28b; D-389; Martin's card 19 on the external review of PaperM_JoH v1_14: "Put n in Table 2's header row ... with n from the CSV"): a header entry may be a column spec (a dict: fmt "template" with params), rendered from the sources like a cell, so a header that carries a number is still ASSERTED against the CSV; the header is still only read, never written (the ODT's number in it is a field). A plain string header is compared exactly as 1.15.2 did. Was "1.15.2"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: declared inputs.
+__version__ = "1.17.0"  # 2026-12-28 (changelog 2026-12-28g; D-389; Martin, Paper M Table 3: "the individual figures should be set underneath the TLM depth and MHW and fitted ... as if there was a subtable in that column"): a config may declare header rows above the compared header (cfg["header_rows"], None for a covered cell); each is compared, and the data rows start after the last. A config without the key reads as before. Was "1.16.0"  # 2026-12-28 (changelog 2026-12-28b; D-389; Martin's card 19 on the external review of PaperM_JoH v1_14: "Put n in Table 2's header row ... with n from the CSV"): a header entry may be a column spec (a dict: fmt "template" with params), rendered from the sources like a cell, so a header that carries a number is still ASSERTED against the CSV; the header is still only read, never written (the ODT's number in it is a field). A plain string header is compared exactly as 1.15.2 did. Was "1.15.2"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: declared inputs.
 # 1.15.1  # Hollingham (2026) — 2026-11-24 (2026-11-24j audit). A header cell's paragraphs are found
 #   with a pattern that refuses a self-closing <text:p/>: the old one let an empty paragraph's "body" run into the
 #   next. Here it was harmless (the joined text came out the same); the same pattern deleted two report9 headings in
@@ -558,8 +558,17 @@ def plan(cfg: dict, xml: str):
     # after each "/" in a header cell so LibreOffice wraps "(mm/month)" after the
     # slash instead of mid-word ("(mm/mo" / "nth)", as Table 1.4b rendered on
     # 2026-09-19). The configs stay plain ASCII and the comparison ignores it.
+    # 1.17.0 (D-389; Martin, Paper M Table 3): a table may carry header rows ABOVE the one compared against
+    # cfg["header"] - cfg["header_rows"], a list of rows, each a list of texts with None for a covered cell (a
+    # column or row span). They are compared like the header; the data start after the last header row.
+    extra = cfg.get("header_rows", [])
+    nh = 1 + len(extra)
+    for k, want_row in enumerate(extra):
+        got = [unescape(c[2]).replace("\u200b", "").strip() if c else None for c in rows[k][1]]
+        if got != list(want_row):
+            raise ValueError(f"header row {k + 1} mismatch\n    odt: {got}\n    cfg: {list(want_row)}")
     header = [unescape(c[2]).replace("\u200b", "") if c else None
-              for c in rows[0][1]]
+              for c in rows[nh - 1][1]]
     # A header split across paragraphs joins with a space, and the break does not
     # always fall at one: "I (" + " mm/yr)" reads as "I ( mm/yr)". Where the line
     # falls inside a header is a layout choice, so the COMPARISON ignores it —
@@ -571,7 +580,7 @@ def plan(cfg: dict, xml: str):
     want_header = header_texts(cfg)                # 1.16.0
     if [_h(x) for x in header] != [_h(x) for x in want_header]:
         raise ValueError(f"header mismatch\n    odt: {header}\n    cfg: {want_header}")
-    data = rows[1:]
+    data = rows[nh:]
     grid = expected_grid(cfg)
     if len(data) != len(grid):
         raise ValueError(f"{len(data)} data row(s) in the ODT, {len(grid)} from the CSV")

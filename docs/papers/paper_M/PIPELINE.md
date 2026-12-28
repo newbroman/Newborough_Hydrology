@@ -15,7 +15,7 @@ python3 tools/paper_route.py --paper M --verify   # do the paper's fields recomp
 
 ## Summary
 
-- **461 fields** shown (849 uses in the text, tables and captions): 431 from the outputs of 18 steps, 30 from constants in `src/utils`. A further 91 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
+- **461 fields** shown (847 uses in the text, tables and captions): 431 from the outputs of 18 steps, 30 from constants in `src/utils`. A further 91 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
 - **25 figures** and **6 tables**, each traced to the step that makes it.
 - **The route: 36 of the 70 steps** of a full run (18 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 
@@ -110,8 +110,8 @@ Layers of a figure drawn from a step that is deliberately not on the route. The 
 |---|---|---|---|---|
 | Table 1 | The records used in this paper. | `outputs/48_pastas_crosscheck/48_09_data_sources.csv` | `48_pastas_crosscheck.py` | — |
 | Table 2 | The three models’ coefficients at Newborough, by well set (Section 2), each fitted per well on the comparison window. | `outputs/48_pastas_crosscheck/48_06_wellset_summary.csv`, `outputs/48_pastas_crosscheck/48_report_numbers.csv`, `outputs/50a_record_length/50a_report_numbers.csv` | `48_pastas_crosscheck.py`, `50a_record_length.py` | 48_pastas_crosscheck (4) |
-| Table 3 | Free-running skill of the three models, each fitted per well on the reference well’s 98-month comparison window and scored over the same months. | `outputs/08_model_benchmarking/08_wellset_nse_medians.csv` | `08_model_benchmarking.py` | — |
-| Table 4 | The three models on every test in this paper. | — (fields only) | — | 08_model_benchmarking (8), 39_ccw_hindcast (16), 44_ranwell_hindcast (9), 48_pastas_crosscheck (8), 50a_record_length (7), 50b_datum_bases (6), src/utils/config (1) |
+| Table 3 | Free-running skill of the three models (the fixed floor at both its depths), each fitted per well on the reference well’s 98-month comparison window … | `outputs/08_model_benchmarking/08_wellset_nse_medians.csv` | `08_model_benchmarking.py` | — |
+| Table 4 | The three models (the fixed floor at both its depths) on every test in this paper. | — (fields only) | — | 08_model_benchmarking (8), 39_ccw_hindcast (16), 44_ranwell_hindcast (9), 48_pastas_crosscheck (8), 50a_record_length (7), 50b_datum_bases (6), src/utils/config (1) |
 | Table B1 | The 14 orderings and signs the paper’s conclusions rest on, each tested with Pastas’s own coefficients in place of the fitted-floor model’s (Section … | `outputs/48b_pastas_robustness/50_68_pastas_verdicts.csv` | `48b_pastas_robustness.py` | — |
 | Table C1 | Ranwell’s 1951–53 seasons at every same-basin pairing: the NSE of each model’s free run at the modern well, on coefficients fitted to the comparison … | `outputs/44_ranwell_hindcast/44_04_hindcast_metrics.csv` | `44_ranwell_hindcast.py` | — |
 
@@ -127,7 +127,7 @@ Declared fields (shown in the text, tables and captions, and not), and their use
 | `50a_record_length.py` | 43 | 35 | 51 |
 | `48b_pastas_robustness.py` | 36 | 36 | 38 |
 | `51_cluster_gap_fill.py` | 35 | 33 | 40 |
-| `src/utils/config.py` | 30 | 29 | 95 |
+| `src/utils/config.py` | 30 | 29 | 93 |
 | `08_model_benchmarking.py` | 23 | 16 | 25 |
 | `48c_estimator_synthetic.py` | 17 | 17 | 17 |
 | `47b_hindcast_paper.py` | 16 | 8 | 8 |
@@ -397,7 +397,7 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `DONOR_MIN_OVERLAP_MONTHS_dp0` | 1 | 48 | `config.py` | DONOR_MIN_OVERLAP_MONTHS | src/utils/config.py |
 | `DONOR_MIN_R_dp2` | 1 | 0.95 | `config.py` | DONOR_MIN_R | src/utils/config.py |
 | `DONOR_TWIN_EXCLUDE_M_dp0` | 4 | 50 | `config.py` | DONOR_TWIN_EXCLUDE_M | src/utils/config.py |
-| `DRAINAGE_DATUM_dp1` | 43 | 3.7 | `config.py` | DRAINAGE_DATUM | src/utils/config.py |
+| `DRAINAGE_DATUM_dp1` | 41 | 3.7 | `config.py` | DRAINAGE_DATUM | src/utils/config.py |
 | `GAPFILL_HOLDOUT_MONTHS_dp0` | 1 | 54 | `config.py` | GAPFILL_HOLDOUT_MONTHS | src/utils/config.py |
 | `GAPFILL_MIN_WINDOW_COVER_x100_dp0` | 1 | 80 | `config.py` | GAPFILL_MIN_WINDOW_COVER | src/utils/config.py |
 | `LCSC_DATA_LIMIT_dp0` | 5 | 98 | `config.py` | LCSC_DATA_LIMIT | src/utils/config.py |

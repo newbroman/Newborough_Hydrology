@@ -209,7 +209,7 @@
     "anchor": "Two questions remain, each with",
     "sha": "6c0604ed3f6f"
    },
-   "style": "Heading_20_2",
+   "style": "PH2",
    "text": "5.6 Applying the test elsewhere",
    "heading": 2,
    "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T2, the new §5.6"
@@ -375,7 +375,7 @@
     "anchor": "The headline pairing was chosen by distance before any run.",
     "sha": "1c7495e07cff"
    },
-   "style": "Heading_20_1",
+   "style": "PH1",
    "text": "Appendix D. Supporting details of the tests and projections",
    "heading": 1,
    "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan Appendix C (heading; 'fits' dropped with C.2, the β₃ bound, a low-risk card not applied) Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): card 13 - lettered D"
@@ -387,7 +387,7 @@
     "anchor": "The headline pairing was chosen by distance before any run.",
     "sha": "1c7495e07cff"
    },
-   "style": "Heading_20_2",
+   "style": "PH2",
    "text": "D.1 The projected sustained change",
    "heading": 2,
    "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan C.3 Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): card 13 - lettered D.1"
@@ -410,7 +410,7 @@
     "anchor": "The headline pairing was chosen by distance before any run.",
     "sha": "1c7495e07cff"
    },
-   "style": "Heading_20_2",
+   "style": "PH2",
    "text": "D.2 Three other explanations of the drier-period bias",
    "heading": 2,
    "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan C.5; re-approved (text) Martin 2026-12-27 (chat): \"apply all as drafted\" (Gemini JoH review, working/updates/drafts/joh/PaperM_v1_147_gemini_draft_2026-12-27.md; changelog 2026-12-27i) Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): card 13 - lettered D.2"
@@ -433,7 +433,7 @@
     "anchor": "The headline pairing was chosen by distance before any run.",
     "sha": "1c7495e07cff"
    },
-   "style": "Heading_20_1",
+   "style": "PH1",
    "text": "Appendix E. The forest wells in the {ccw_record_first_month_date_Y}–{ccw_record_last_month_date_y} hindcast",
    "heading": 1,
    "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan Appendix D Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): card 13 - lettered E"

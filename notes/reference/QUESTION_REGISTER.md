@@ -214,6 +214,41 @@ Decisions: the D-number of the 2026-12-28 review round.
 Reopen only if: a referee asks for another error structure or estimator.
 Next action / owner: done by the run; Martin reads Paper M §3.3.
 
+### SQ-09 — Under forest, does the canopy act as a store, or do the trees draw on the water table, in a way the model leaves out, and does either bias β₃ or the floor?
+Status: **proposed**. Not approved, not run. A Paper 1 question.
+Asked by / date: Martin, NRG coordinator chat, 2026-12-28: "But are we missing something underneath the forest? Is
+there a case that in the forest the canopy is acting as another store, which is interfering with the B3 coefficients,
+and it's something that we've not modelled?"; then "As for the forest question, we need to point it out in paper M.
+And yes, it becomes a question really for paper 1."
+The question in full: under forest, does the canopy act as a store (interception filling in a storm and emptying
+between storms, not the fixed fraction of rainfall that β₁ carries), or do the trees draw on the water table (a sink
+that grows in dry spells), in a way the one-store model leaves out, and does either bias β₃ or the floor?
+Why it is here: in the 1989–96 hindcast (Script 39 1.32.1, `outputs/39_ccw_hindcast/`, run from 1930) the
+fitted-floor model is too high at all 4 forest-history wells (NW13, NW11, WMC3, NW9), by 0.35 to 0.52 m
+(`ccw_1930_foresthist_bias_m_{min,max}_B`), and both fixed floors come nearer the readings at all 4
+(`ccw_1930_foresthist_n_both_fixed_closer`). Both fixed floors run lower than the fitted floor at every well, so this
+says where the water stood, not that the fixed floor has skill. Paper 1 already says β₁ beneath the forest carries
+the canopy's interception; Paper M §2.2 says a constant share is absorbed into β₁ and only a varying share reaches β₂.
+Known so far (39_10, form by form; not quoted in any paper): the fitted-floor β₃ at the 4 forest-history wells
+(0.089 to 0.135) lies inside the open-ground range (0.079 to 0.219, 5 wells). Under the fixed floor at 3.7 m, NW11
+(0.076) and NW9 (0.051) lie inside the open-ground range (0.048 to 0.071) and WMC3 (0.039) lies below it. So nothing
+yet shows β₃ biased under trees.
+Limits: 3 of the 4 forest-history wells (NW11, NW13, WMC3) read within 0.1 m of the pipe base in 1989–96
+(`ccw_foresthist_n_dry_margin`), WMC3 for most of the period (40 of its 67 readings, and 15 dry months), so the true
+level there was lower than recorded. WMC3's coefficients come from its record after the December 2017 felling; NW9
+was open in 1989; so only NW11 (under forest) and NW13 (beside it) had the same cover in both periods, and even there
+the canopy has grown and been thinned since 1989–96. Appendix E of Paper M: canopy grown over ground open then would put the hindcast too
+low, so neither mechanism explains NW9.
+Stopping rule (draft, for Martin to fix before any run): one test within Paper 1, on the modern record, where the
+canopy is known: add a canopy store (or a level-dependent root sink) to the one-store model at the forest wells and
+compare split-sample skill and β₃ with and without it. If neither improves the forest wells' split-sample NSE by more
+than the open-ground wells' own spread, or moves β₃ outside its present confidence interval, the idea ends.
+Budget (spent / allowed): 0 / 3.
+Decisions: none yet. Paper M points the question out without testing it (draft in
+`working/updates/drafts/rv14/fig9_dots_draft.md`, second round, 2026-12-28); D-384 bars Paper M from citing Paper 1.
+Reopen only if: a measured interception or sap-flow series at the forest wells becomes available.
+Next action / owner: Martin fixes the stopping rule when Paper 1 is next opened.
+
 ---
 
 ## Process items agreed in chat 2026-12-02 (logged as D-356)

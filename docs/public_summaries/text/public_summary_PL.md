@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/public_summaries/public_summary_PL.odt — do not edit. source-sha256=e3e0d87b8e2df6f9 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/public_summaries/public_summary_PL.odt — do not edit. source-sha256=1b9680c41168d137 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Newborough Warren: co dzieje się z poziomem wód gruntowych w wydmach

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_30.odt — do not edit. source-sha256=c4d097ff8cfccfe6 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_plain_v1_31.odt — do not edit. source-sha256=23ec3e5f242913de pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table: a plain-language guide to the methods paper
@@ -101,7 +101,7 @@ One run of the fitted-floor model for the whole open dune, with a single set of 
 
 For the dry decade of 1989--96 the models are compared first at the 5 wells on open ground, all at least 275 metres from the forest. There the fitted-floor model puts the water table 0.14 metres too high at the median well, with a skill of 0.44. The fixed-floor model is too low: 0.30 metres with its floor at 3.7 metres (a skill of −0.17), and 0.37 metres with its floor at the sea (−0.66). The traditional linear model, which cannot be run from 1930, is 1.47 metres too low when started from the first reading. The wells under the trees are reported separately, because none of the three models knows about a canopy, and under the trees all three fail. One open well, NW13, only 57 metres from the forest edge, behaves like the forest wells: the fitted-floor model scores −1.51 there and is 0.44 metres too high. Across the six open wells, the further a well is from the forest, the better the fit. Taken over all 9 wells together, the fixed-floor model with its floor at 3.7 metres looks closest, only 0.02 metres out, but that is wells too dry on open ground balanced by wells too wet under the trees. At NW11, WMC3 and NW13 the water fell below the bottom of the pipe; the true level was lower still, and every model sits above those readings.
 
-![](Pictures/NRG_plain_v1_20_39_04_hindcast.png){width="420.78pt" height="491.07pt"}
+![](Pictures/NRG_plain_v1_20_39_04_hindcast.png){width="377.02pt" height="440.00pt"}
 
 **Figure 5.** The dry decade, 1989--96, at the 9 wells read then, grouped by what covers the ground: open ground; NW13, open ground beside the forest edge; forest then and now; and NW9, open then and under trees now. Black dots are the readings; the blue line is the fitted-floor model, run from 1930 with today's numbers, and the blue band shows how far it moves with the uncertainty in its rain number; the grey lines are the fixed-floor model with its floor at 3.7 metres (dashed) and at the sea (dash-dot). The dotted line is the bottom of the pipe: at the wells marked \"goes dry\", readings resting on it mean the water had fallen below the pipe. On open ground away from the forest the blue line follows the readings closely; beside and under the trees every model is too wet.
 

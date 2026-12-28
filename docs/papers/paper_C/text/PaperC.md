@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_C/PaperC_v1_17.odt — do not edit. source-sha256=01ea81c91bad7e2a pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_C/PaperC_v1_18.odt — do not edit. source-sha256=d67a7a410c6815c7 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 A wet period drained and a canopy closed: what lowered a coastal dune water table in 2009--10
@@ -172,9 +172,9 @@ The windows before the fall are short (at most 51 months), and the β₁ ratios 
 
 **Figure 1.** The wells, the pine plantation, the 1993 and 2017 fellings, and the digitized coastlines of 2006, 2009, 2017, 2021 and 2026 along the Caernarfon Bay frontage: (a) the frontage, with shore-normal transects coloured by 2006--2026 retreat; (b) the 500 m square where retreat was fastest, the coastlines coloured by year. (Source: 40_08_transect_map.png; plantation and fellings still to be added.)
 
-![](Pictures/1.png){width="6.3in" height="3.4663179916317985in"}
+![](Pictures/1.png){width="385.56pt" height="212.14pt"}
 
-![](Pictures/2.png){width="6.3in" height="5.064640591966174in"}
+![](Pictures/2.png){width="385.56pt" height="309.96pt"}
 
 **Figure 2.** (a) Each well's drainage coefficient β₃ before the fall (2005 to June 2009), beside the winter 2009/10 shortfall. Wells marked "at bound" sit at the model's lower bound on β₃. (b) The fall in the mean spring level, 2006--09 to 2010--25, interpolated between the wells. (Sources: 26d_fall_prefall_beta3_map.png; 26d_fall_2005_09_map.png.)
 

@@ -18,7 +18,11 @@
 # mirrors regenerated before it would be stale the moment it ran.
 #
 # ============================================================================
-# VERSION 1.57.0 - 2026-12-28   D-389 (Martin's cards on the external review of PaperM_JoH v1_14; changelog
+# VERSION 1.58.0 - 2026-12-28   D-390 (Martin 2026-12-28: "the no split rule applies to every document"; changelog
+#                               2026-12-28h): an "exhibit splits" section gates `exhibit_split_lint.py` (--selftest and
+#                               the check) - in the newest ODT of every doc_tier family, no table can break between rows
+#                               and every caption keeps with its exhibit and keeps together. No other gate changes.
+# 1.57.0 - 2026-12-28   D-389 (Martin's cards on the external review of PaperM_JoH v1_14; changelog
 #                               2026-12-28b): a "figure wells" section gates `fig_well_lint.py` (--selftest and the
 #                               check) - the well Script 48 plots in Paper M's Figures 4 and 5 and bolds on Figure 1 is
 #                               the well a field names in their captions and the text; and the artefacts section's
@@ -997,6 +1001,17 @@ section "── figure wells (does the text name the well the figure plots?) ─
 # that well or types another. SKIPs where the outputs or the ODTs are absent.
 selftest_gate tools/fig_well_lint.py --selftest
 python3 tools/fig_well_lint.py || rc=1
+
+echo
+section "── exhibit splits (can a table or figure break across a page, or lose its caption?) ──"
+# 1.58.0 (D-390, 2026-12-28; Martin: "Tables are not allowed to break over pages, nor are figures. Captions are to be
+# kept with the tables and the figures." and "the no split rule applies to every document"). FAILS when, in the
+# newest ODT of any family tools/doc_tier.csv lists, a table style can break between rows, a caption does not keep
+# with its table or figure, or a caption can split across a page. The remedy is tools/exhibit_keep.py --apply.
+# Whether an exhibit FITS one page is the PDF's to show; artefact_lint CHECK D holds frames to the text area.
+# SKIPs where no ODT is present (the public clone).
+selftest_gate tools/exhibit_split_lint.py --selftest
+python3 tools/exhibit_split_lint.py || rc=1
 
 echo
 section "── film text (do the film's three language tables say the same things?) ──"

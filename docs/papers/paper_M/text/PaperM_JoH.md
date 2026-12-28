@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_JoH_v1_20.odt — do not edit. source-sha256=6047fcc1686a69d1 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_JoH_v1_21.odt — do not edit. source-sha256=962993f03bd0c912 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Choosing a head-only groundwater model by its forecast, not its fit: split-sample and historical tests of the drainage floor

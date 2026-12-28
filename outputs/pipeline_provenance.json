@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T14:28:14",
+ "generated": "2026-12-28T17:37:18",
  "orchestrator": "2.41.0",
  "steps": {
   "00_climate_summary.py": {
@@ -1966,7 +1966,7 @@
     "outputs/50b_datum_bases/50_44_cluster_base_summary.csv": "7b3d2a1b94001fafcd3267ec140d806e60ca600df054cdba083fae1038ecd4d6",
     "outputs/50b_datum_bases/50_48_split_series.csv": "cef805ad650eb06b7cf0d550b18d0fb26040c7e3766382fdc70292326ea3fa84",
     "outputs/50b_datum_bases/50_49_split_both_models.png": "93ddc51c412670827b8d4a06565497dd59ff0bf1bde9eb1128b9d1054f454573",
-    "outputs/50b_datum_bases/50_56_split_model_b.png": "b352f85ae16572cc35e1734f37c2ea68c09ddc1448864c6fb481ab5e94981e77",
+    "outputs/50b_datum_bases/50_56_split_model_b.png": "bcf768eb2297521c467053b08570f7769183398c399c02f3edd0d16db9ad9fda",
     "outputs/50b_datum_bases/50_57_split_every_well_coastal_forest.png": "acfbe6c3c5bf1ed387bc506bdc4a8bc6abf1edc9d4fb66fc453e2dad0220f24c",
     "outputs/50b_datum_bases/50_57_split_every_well_main_forest.png": "f548b3d25e868cd51a47aa2efba502ed31f22e79b46cc3e1ac22a53b81370ba0",
     "outputs/50b_datum_bases/50_57_split_every_well_open_dune_part1.png": "b26af6d2d6349868449585474a04c54df1bf1d736ec0e59a689dd42b81ffcbe4",
@@ -2001,13 +2001,12 @@
     "outputs/19_spatial_groundwater/19_scenario_perwell_model_a.csv": "22241c29f54f0095581e39e53a8879c3bfd65e056b57be7a2db92fa37d39b5a5",
     "outputs/39_ccw_hindcast/39_01_hindcast_per_well.csv": "b0a692f7c38282330a6f94d697da0c87dbc17fa318e45c461a5cecd70767eca5",
     "outputs/44_ranwell_hindcast/44_04_hindcast_metrics.csv": "76d49c8ca9e9ab5c71abde31afd5c3d8c5eeee74a129a69ccbc0ad9c79d110f3",
-    "outputs/48_pastas_crosscheck/48_04_model_a_b_diagnostics.csv": "eb1269c66b6cbc08c8b66a8c032ef7882d47d6c87dfca924dca9ab055594f1c4",
-    "outputs/48_pastas_crosscheck/48_report_numbers.csv": "6c23655d37c751f0496fc1d2bbddabf065dd18dcc1cd6196939f0d3a2188a4f6"
+    "outputs/48_pastas_crosscheck/48_04_model_a_b_diagnostics.csv": "eb1269c66b6cbc08c8b66a8c032ef7882d47d6c87dfca924dca9ab055594f1c4"
    },
    "inputs_unresolved": [],
-   "seconds": 1058.8,
-   "started": "2026-12-28T14:02:18",
-   "version": "1.14.0"
+   "seconds": 878.5,
+   "started": "2026-12-28T17:22:39",
+   "version": "1.15.0"
   },
   "50c_transfer.py": {
    "emitted": {

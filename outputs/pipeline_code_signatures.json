@@ -1085,8 +1085,8 @@
    }
   },
   "50b_datum_bases.py": {
-   "recorded": "2026-12-28T14:19:56Z",
-   "sig": "7479a68354d8b1f5",
+   "recorded": "2026-12-28T17:37:18Z",
+   "sig": "ef9a9a7581fdf0f2",
    "utils": {
     "utils/clearfell_common.py": "34a57794e4373b82",
     "utils/cluster_series.py": "8533e8b31421be65",

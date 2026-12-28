@@ -8,7 +8,7 @@ utils/reclen_common.py.
 """
 from __future__ import annotations
 
-__version__ = "1.14.0"  # 2026-12-28 (changelog 2026-12-28a; Martin's coordinator cards on the Gemini review of PaperM_JoH v1_13: P1-P3, keys only, no existing key moves). P1 (Q3): water_balance_report() emits the baseline it already computed - projection_baseline_annual_{p,pet,wb}_mm_yr (2005-04 to 2026-02 monthly climatology) - and projection_<epoch>_annual_{wb,p,pet}_mm_yr. P2 (Q1): method_pass() emits projection_<epoch>_summer_fall_ratio_<method>_to_thornthwaite_I_baseline_model_b_p50. P3 (m7): method_pass() emits projection_<epoch>_summer_fall_p50_vs_central_abs_diff_<form> and projection_summer_fall_p50_vs_central_max_abs_diff_m (+ _where), Figure 14's markers against Table 4. Additive. Was "1.13.0"  # 2026-12-27 (D-387; Martin, 27 Dec: "I prefer to actually interpolate the values across the 1 month dry gap ... Otherwise, I approve of your recommendations"). WHY: a month Script 01 filled (a missed visit or a one-month dry spell) is read by every fit but never scored. E6 and every other split/forecast run through reclen_common.free_run (1.4.0) skip it; split_series() (50_48) marks it in a new column `filled` (appended last), and every score read from 50_48 - the split NSEs of 50_49/50_56/50_57, split_offset_report and its exmsl5 medians - skips the filled rows (_scored). The figures still draw them. The CCW and Ranwell hindcasts read records Script 01 does not fill. Every reclen_common.free_run call passes well= explicitly, so a filled month is masked whatever the series is named. Was "1.12.0"  # 2026-12-27 (changelog 2026-12-27i; Martin 2026-12-27 "apply all as drafted", Gemini review of the Paper M JoH version, H1). WHY: Paper M now says a floor fixed at the fitted floors' median depth forecasts nearly as well as the fitted floor; datum_report() keys the split test's median NSE at DATUM_SPLIT_KEY_DEPTHS_M (1.7 and 1.9 m) beside the supported datum and 3.7 m, from the same 50_07 rows: datum_split_nse_{fwd,rev}_median_at_D1.7 and _D1.9. Additive: no existing key moves. Was "1.11.0"  # 2026-12-26 (Martin, Paper M v1_140 structure review, coordinator cards 5 and 8, NRG coordinator): (1) split_series() keeps the TLM too, form "T" (fit_frame with fixed_beta_3=0 on the same frame, run freely with alpha carried every month, as reclen_common.free_run and Script 48 1.14.0 run it), so 50_48 gains form T rows; plot_split_series (50_49) and its y range keep A, B and M only (50_49 unchanged), and split_offset_report reads A, B and M as before (its exmsl5 loop adds split_nse_median_<dir>_T_main_forest_exmsl5 keys). (2) plot_split_model_b() (50_56, Paper M Figure 8) draws the TLM in every panel, orange dotted (#D55E00, as Script 48 draws it), behind the fixed floors, so Paper M Figure 7 (48_07) can be dropped. (3) plot_projection_by_pet_method() draws 50_61_projection_by_pet_method.png from 50_60 (paths.OUT_50_PROJ_METHODS_FIG): the summer fall, 2050s and 2080s, under the four PET methods, for the fitted floor (green) and the two fixed floors (grey), median with the 10th to 90th percentile over the UKCP18 samples, at the pair wells; cluster-free. Additive: no A, B or M value and no existing report key moves. Was "1.10.2"  # 2026-12-23 (D-383 (3); Martin: approved closing the paper-route gaps, NRG coordinator chat): the inputs are declared by name in this step's SCRIPT_LEDGER Consumes cell, which is what run_analysis records as the step's provenance; the cell said "as 50a, plus ..." and so recorded 3 of the files read here, and not the UKCP18 factor file (paths.UKCP18_SAMPLE_FACTORS) the method pass reads. The cell now names every file the step reads, the factor file included. No code path changes; outputs byte-identical. Was "1.10.1"  # 2026-12-23 (changelog 2026-12-23c, D-383 (5); Martin: "yes, publish the UKCP 18-factor file and its derivation scripts"): the method pass reads the public factor file (paths.UKCP18_SAMPLE_FACTORS, data/ukcp18/, byte-identical to the private copy it was); docstring and skip message say so. No number moves. Was "1.10.0"  # 2026-12-20 (D-382; Martin: "we can see what effect using thornthwaite or oudin would have on future projections"; "the 10 to 90% range should be quoted"): method_pass() - the summer fall on E7's pair wells under each PET method of config.UKCP18_PET_METHODS, p10/p50/p90 over the 3,000 UKCP18 b8110 joint samples (paths.UKCP18_SAMPLE_FACTORS, private), written to 50_60 and as keys projection_<epoch>_summer_fall_<method>_<form>_p<pc>, with the factor percentiles; checked against E7 (projection_check_method_linear_vs_e7). Additive. Was "1.9.0"  # 2026-12-20: scenario_scales_12 moved unchanged to utils.model_utils (Script 48's Oudin pass uses it too). No number moves. Was "1.8.0"  # 2026-12-20 (Martin, Paper M v1_109: "can we add MHW in table 4 projection?"): E7 projects the fixed floor at each well's depth to mean high water too (fall_mhw_m on the project-datum rows, beta_3 identified by the same rule); keys projection_<epoch>_n_wells_pair_mhw and projection_<epoch>_summer_fall_median_mhwset_{mhw,model_a,model_b}. Additive. Was "1.7.0"  # 2026-12-20 (Martin: "Open-dune backward median, 0.81 in §4.2 against 0.80 in Figure 4 lets round up script 50's result"): 50_56's panel titles print Script 48's set median and set size (wellset_nse_<dir>_B_<set>, wellset_n_<set>), the values Paper M §4.2 quotes; own median only as a fallback. Report keys projection_<epoch>_{p,pet}_{winter,summer}_change_pct (the UKCP18 multipliers) and floor_shift_wide_* (two grid steps across mean high water, wider than the LiDAR bias). Additive. Was "1.6.0"  # 2026-12-17 (Martin: "keep the DGPS with the offset sentence"): report keys ground_src_n_{wells,dgps,lidar} over the reference wells and floor_shift_{step_m,split_nse_change,efold_change_months} across mean high water. Additive. Was "1.5.0"  # 2026-12-17 (Martin, Paper M v1_91 review, point 6): report keys split_nse_median_<dir>_<form>_main_forest_exmsl5 and split_n_wells_main_forest_exmsl5. Additive. Was "1.4.0"  # 2026-12-10 (D-373; Martin: "Add the main forest offset to a script so they can be quoted, and draft a sentence for 5.2"): split_offset_report() - the Jan-2018 split test's level offset (model less observed) by direction, form and well set from 50_48, the main forest's reverse offset at the wells beside the clearfell and at the unfelled forest controls, the counts of main-forest wells too high / too low under every form, and the reverse offset's first and last test year. Report numbers only; no existing key or file moves. Was "1.3.1"  # 2026-12-07 (coordinator; D-362, Paper M is cluster-free): 50_56 and 50_57 group the wells by land cover and named location (utils/well_sets.py: open dune, coastal forest, main forest, other pine forest), not by cluster; 50_57 files are named by set; forward is the left column (Paper M 4.2 order); lines break at missing months (_gapped). 50_49 keeps its clusters. Was "1.3.0"  # 2026-12-07 (coordinator; Martin, Paper M fit figures: "Option 1"): plot_split_model_b() draws 50_56 (the Jan-2018 split for Paper M, Model B in front, the fixed-floor forms grey) and plot_split_every_well() draws 50_57_split_every_well_<group>[_partN].png (every well, both directions, for the SM; drawn by hand for the note to Laurence until now). Additive: 50_48 and 50_49 unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3): every fit states its window; the levels come cut at RECORD_FIT_START from reclen_common.load_inputs() 1.1.0, so E6's and the split series' reverse tests score 2010-17, not 2005-17 (forward train 2010-17); the full-record bases are D-347's; the split figure's panel titles say so. Was "1.1.0"  # 2026-11-27 (D-348): the E17 cluster bases, cluster table and per-cluster verdict tests, and the per-cluster e-fold medians from cluster-level wells (site-wide counts keep every well); cluster loop over CLUSTER_LABELS, not range(1, 6). Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
+__version__ = "1.15.0"  # 2026-12-28 (changelog 2026-12-28h; Martin 2026-12-28, NRG coordinator: "yes, errors not levels; make it Figure 7"). WHY: Paper M Figure 7 (50_56, plot_split_model_b) drew one median-NSE well per set, and the open dune's 50 wells tie at the median (CEH18 against D8 forward, D6 against CEH10 back), so the well shown was decided by rounding and showed the best case, not the spread. 50_56 now shows, per set and direction, the error (model less observed, m) across every well per month - the TLM and the fitted floor as median and 10-90 % band, the fixed floors at 3.7 m and mean high water as median dashed lines - and each well's split NSE forward against backward per form (below -1.5 drawn at -1.5, counted in the panel). Same file name; no well picked; no report key moves. Was "1.14.0"  # 2026-12-28 (changelog 2026-12-28a; Martin's coordinator cards on the Gemini review of PaperM_JoH v1_13: P1-P3, keys only, no existing key moves). P1 (Q3): water_balance_report() emits the baseline it already computed - projection_baseline_annual_{p,pet,wb}_mm_yr (2005-04 to 2026-02 monthly climatology) - and projection_<epoch>_annual_{wb,p,pet}_mm_yr. P2 (Q1): method_pass() emits projection_<epoch>_summer_fall_ratio_<method>_to_thornthwaite_I_baseline_model_b_p50. P3 (m7): method_pass() emits projection_<epoch>_summer_fall_p50_vs_central_abs_diff_<form> and projection_summer_fall_p50_vs_central_max_abs_diff_m (+ _where), Figure 14's markers against Table 4. Additive. Was "1.13.0"  # 2026-12-27 (D-387; Martin, 27 Dec: "I prefer to actually interpolate the values across the 1 month dry gap ... Otherwise, I approve of your recommendations"). WHY: a month Script 01 filled (a missed visit or a one-month dry spell) is read by every fit but never scored. E6 and every other split/forecast run through reclen_common.free_run (1.4.0) skip it; split_series() (50_48) marks it in a new column `filled` (appended last), and every score read from 50_48 - the split NSEs of 50_49/50_56/50_57, split_offset_report and its exmsl5 medians - skips the filled rows (_scored). The figures still draw them. The CCW and Ranwell hindcasts read records Script 01 does not fill. Every reclen_common.free_run call passes well= explicitly, so a filled month is masked whatever the series is named. Was "1.12.0"  # 2026-12-27 (changelog 2026-12-27i; Martin 2026-12-27 "apply all as drafted", Gemini review of the Paper M JoH version, H1). WHY: Paper M now says a floor fixed at the fitted floors' median depth forecasts nearly as well as the fitted floor; datum_report() keys the split test's median NSE at DATUM_SPLIT_KEY_DEPTHS_M (1.7 and 1.9 m) beside the supported datum and 3.7 m, from the same 50_07 rows: datum_split_nse_{fwd,rev}_median_at_D1.7 and _D1.9. Additive: no existing key moves. Was "1.11.0"  # 2026-12-26 (Martin, Paper M v1_140 structure review, coordinator cards 5 and 8, NRG coordinator): (1) split_series() keeps the TLM too, form "T" (fit_frame with fixed_beta_3=0 on the same frame, run freely with alpha carried every month, as reclen_common.free_run and Script 48 1.14.0 run it), so 50_48 gains form T rows; plot_split_series (50_49) and its y range keep A, B and M only (50_49 unchanged), and split_offset_report reads A, B and M as before (its exmsl5 loop adds split_nse_median_<dir>_T_main_forest_exmsl5 keys). (2) plot_split_model_b() (50_56, Paper M Figure 8) draws the TLM in every panel, orange dotted (#D55E00, as Script 48 draws it), behind the fixed floors, so Paper M Figure 7 (48_07) can be dropped. (3) plot_projection_by_pet_method() draws 50_61_projection_by_pet_method.png from 50_60 (paths.OUT_50_PROJ_METHODS_FIG): the summer fall, 2050s and 2080s, under the four PET methods, for the fitted floor (green) and the two fixed floors (grey), median with the 10th to 90th percentile over the UKCP18 samples, at the pair wells; cluster-free. Additive: no A, B or M value and no existing report key moves. Was "1.10.2"  # 2026-12-23 (D-383 (3); Martin: approved closing the paper-route gaps, NRG coordinator chat): the inputs are declared by name in this step's SCRIPT_LEDGER Consumes cell, which is what run_analysis records as the step's provenance; the cell said "as 50a, plus ..." and so recorded 3 of the files read here, and not the UKCP18 factor file (paths.UKCP18_SAMPLE_FACTORS) the method pass reads. The cell now names every file the step reads, the factor file included. No code path changes; outputs byte-identical. Was "1.10.1"  # 2026-12-23 (changelog 2026-12-23c, D-383 (5); Martin: "yes, publish the UKCP 18-factor file and its derivation scripts"): the method pass reads the public factor file (paths.UKCP18_SAMPLE_FACTORS, data/ukcp18/, byte-identical to the private copy it was); docstring and skip message say so. No number moves. Was "1.10.0"  # 2026-12-20 (D-382; Martin: "we can see what effect using thornthwaite or oudin would have on future projections"; "the 10 to 90% range should be quoted"): method_pass() - the summer fall on E7's pair wells under each PET method of config.UKCP18_PET_METHODS, p10/p50/p90 over the 3,000 UKCP18 b8110 joint samples (paths.UKCP18_SAMPLE_FACTORS, private), written to 50_60 and as keys projection_<epoch>_summer_fall_<method>_<form>_p<pc>, with the factor percentiles; checked against E7 (projection_check_method_linear_vs_e7). Additive. Was "1.9.0"  # 2026-12-20: scenario_scales_12 moved unchanged to utils.model_utils (Script 48's Oudin pass uses it too). No number moves. Was "1.8.0"  # 2026-12-20 (Martin, Paper M v1_109: "can we add MHW in table 4 projection?"): E7 projects the fixed floor at each well's depth to mean high water too (fall_mhw_m on the project-datum rows, beta_3 identified by the same rule); keys projection_<epoch>_n_wells_pair_mhw and projection_<epoch>_summer_fall_median_mhwset_{mhw,model_a,model_b}. Additive. Was "1.7.0"  # 2026-12-20 (Martin: "Open-dune backward median, 0.81 in §4.2 against 0.80 in Figure 4 lets round up script 50's result"): 50_56's panel titles print Script 48's set median and set size (wellset_nse_<dir>_B_<set>, wellset_n_<set>), the values Paper M §4.2 quotes; own median only as a fallback. Report keys projection_<epoch>_{p,pet}_{winter,summer}_change_pct (the UKCP18 multipliers) and floor_shift_wide_* (two grid steps across mean high water, wider than the LiDAR bias). Additive. Was "1.6.0"  # 2026-12-17 (Martin: "keep the DGPS with the offset sentence"): report keys ground_src_n_{wells,dgps,lidar} over the reference wells and floor_shift_{step_m,split_nse_change,efold_change_months} across mean high water. Additive. Was "1.5.0"  # 2026-12-17 (Martin, Paper M v1_91 review, point 6): report keys split_nse_median_<dir>_<form>_main_forest_exmsl5 and split_n_wells_main_forest_exmsl5. Additive. Was "1.4.0"  # 2026-12-10 (D-373; Martin: "Add the main forest offset to a script so they can be quoted, and draft a sentence for 5.2"): split_offset_report() - the Jan-2018 split test's level offset (model less observed) by direction, form and well set from 50_48, the main forest's reverse offset at the wells beside the clearfell and at the unfelled forest controls, the counts of main-forest wells too high / too low under every form, and the reverse offset's first and last test year. Report numbers only; no existing key or file moves. Was "1.3.1"  # 2026-12-07 (coordinator; D-362, Paper M is cluster-free): 50_56 and 50_57 group the wells by land cover and named location (utils/well_sets.py: open dune, coastal forest, main forest, other pine forest), not by cluster; 50_57 files are named by set; forward is the left column (Paper M 4.2 order); lines break at missing months (_gapped). 50_49 keeps its clusters. Was "1.3.0"  # 2026-12-07 (coordinator; Martin, Paper M fit figures: "Option 1"): plot_split_model_b() draws 50_56 (the Jan-2018 split for Paper M, Model B in front, the fixed-floor forms grey) and plot_split_every_well() draws 50_57_split_every_well_<group>[_partN].png (every well, both directions, for the SM; drawn by hand for the note to Laurence until now). Additive: 50_48 and 50_49 unchanged. Was "1.2.0"  # 2026-11-27 (D-349 (1), A3): every fit states its window; the levels come cut at RECORD_FIT_START from reclen_common.load_inputs() 1.1.0, so E6's and the split series' reverse tests score 2010-17, not 2005-17 (forward train 2010-17); the full-record bases are D-347's; the split figure's panel titles say so. Was "1.1.0"  # 2026-11-27 (D-348): the E17 cluster bases, cluster table and per-cluster verdict tests, and the per-cluster e-fold medians from cluster-level wells (site-wide counts keep every well); cluster loop over CLUSTER_LABELS, not range(1, 6). Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208). Split from Script 50 1.30.0.
 
 import argparse
 import importlib.util
@@ -27,7 +27,7 @@ from utils import paths                                       # noqa: E402
 from utils.paths import (                                     # noqa: E402
     DIR_50B, OUT_50B_REPORT_NUMBERS, OUT_50_PER_WELL, OUT_50_BY_CLUSTER, OUT_50_CCW, OUT_50_STABLE, OUT_50_FIG,
     INT_WELLS_CLEAN, INT_CLIMATE, INT_MASTER_DATA,
-    OUT_03_PER_WELL_WINDOW_SENS, OUT_48_MODEL_AB, OUT_48_REPORT_NUMBERS, OUT_39_PER_WELL,
+    OUT_03_PER_WELL_WINDOW_SENS, OUT_48_MODEL_AB, OUT_39_PER_WELL,
     OUT_03_MODEL_B_PERSISTENCE, OUT_19_SCENARIO_PERWELL_MODEL_A, INT_LOCATIONS, OUT_15_DDP_PER_WELL,
     OUT_50_CCW_DATUM, OUT_50_SPLIT_DATUM, OUT_50_SPLIT_SERIES, OUT_50_SPLIT_FIG, OUT_50_SPLIT_FIG_B, OUT_50_SPLIT_EVERY_WELL,
     OUT_50_NEIGHBOUR, OUT_50_NEIGHBOUR_FIG, OUT_50_TRANSFER_RULE, OUT_50_TRANSFER_FIG, OUT_50_DECISION_FIG,
@@ -465,14 +465,41 @@ def split_offset_report(rr, series: pd.DataFrame) -> None:
         rr.add(f"split_offset_rev_year_{tag}", float(y), unit="year")
 
 
-def plot_split_model_b(series: pd.DataFrame) -> None:
-    """2026-12-07 (Martin: "Option 1"): the January 2018 split for Paper M, Model B in front.
+_FIG7_A_GREY = "#8a8a8a"     # 1.15.0: the fixed floor at 3.7 m, as Script 48 draws it (SPLIT_FIG_FORMS, 48_12)
+_FIG7_M_GREY = "#4d4d4d"     # 1.15.0: the fixed floor at mean high water (no Script 48 figure draws it); darker grey
+_FIG7_FORMS = ((FORM_TLM, "TLM", _TLM_ORANGE, True, "o"),
+               ("A", f"fixed floor, {DRAINAGE_DATUM:g} m", _FIG7_A_GREY, False, "s"),
+               (FORM_MHW, "fixed floor, mean high water", _FIG7_M_GREY, False, "^"),
+               ("B", "fitted floor", _B_COLOUR, True, "D"))
+_FIG7_NSE_FLOOR = -1.5       # 1.15.0: the scatter draws an NSE below this at this value, and says so
 
-    1.3.1 (D-362, Paper M is cluster-free): the rows are the well sets of utils/well_sets.py that Paper M's
-    Section 4.2 reports -- open dune, coastal forest, main forest -- not clusters. The median-NSE well per set, as 50_49 picks per cluster, but Model B is the one coloured line and the two
-    fixed-floor forms are drawn thin and grey behind it, as Paper M's Figure 3 draws them: they are
-    the comparison of Section 7, not a second answer. Each panel states the well's own Model B NSE and
-    the group median; one shared y scale. 50_49 is kept unchanged (Script 50a's audit trail cites it).
+
+def _fig7_error_bands(g: pd.DataFrame) -> pd.DataFrame:
+    """1.15.0: per month, the 10th, 50th and 90th percentiles over the wells of model less observed (m), from the
+    scored rows only (_scored: a month Script 01 filled is not an error). Indexed by month (Period)."""
+    e = _scored(g).assign(err=lambda d: d["predicted_m"] - d["observed_m"]).dropna(subset=["err"])
+    e = e.drop_duplicates(["well", "month"])
+    q = e.groupby("month")["err"].quantile([0.10, 0.50, 0.90]).unstack()
+    q.columns = ["p10", "p50", "p90"]
+    q.index = pd.PeriodIndex(pd.Series(q.index).astype(str), freq="M")
+    q = q.sort_index()
+    return q.reindex(pd.period_range(q.index.min(), q.index.max(), freq="M"))
+
+
+def plot_split_model_b(series: pd.DataFrame) -> None:
+    """Paper M Figure 7 (50_56): the January 2018 split-sample test across every well of each well set.
+
+    1.15.0 (Martin 2026-12-28, coordinator: "yes, errors not levels; make it Figure 7"): the figure no longer plots
+    one median well per set (the open dune's 50 wells tie at the median, so that pick was decided by rounding); it
+    shows the spread. Rows: open dune, coastal forest, main forest (utils/well_sets.py, D-362), each labelled with
+    its well count. Columns: forward (fitted 2010-17, run over 2018-26), backward (fitted 2018-26, run back over
+    2010-17), and each well's NSE forward against backward. The two run panels show, per month, model less
+    observed (m) across the set's wells, from 50_48 with filled months excluded (_scored): the TLM (form T) and the
+    fitted floor (form B) as a median line with a 10-90 % band, the fixed floors at 3.7 m (A) and at mean high
+    water (M) as median dashed lines only; a zero line and one y scale shared by every run panel. The scatter
+    gives each well's split NSE (_split_nse, the same scored months) per form, with a 1:1 line; an NSE below
+    _FIG7_NSE_FLOOR is drawn at it, and the panel says how many. No well is picked, so the file draws nothing that
+    a report key or the text names. Was (1.3.0-1.14.0) the set's median-NSE well, observed and modelled levels.
     """
     if series is None or series.empty:
         return
@@ -480,75 +507,92 @@ def plot_split_model_b(series: pd.DataFrame) -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     import matplotlib.dates as mdates
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
     apply_house_style()
     groups = [(lab, ws) for lab, ws in _split_well_sets(series) if lab != "Pine forest, other"]   # as §4.2 reports
-    fig, axes = plt.subplots(len(groups), 2, figsize=(7.2, 1.75 * len(groups) + 0.5), squeeze=False)
-    # 1.7.0 (Martin 2026-12-20: "lets round up script 50's result"): the group median printed in each title is
-    # Script 48's wellset_nse_<dir>_B_<set> -- the value Paper M's Section 4.2 quotes -- with Script 48's set size,
-    # so the figure and the text cannot disagree in the last digit (they read 0.80 and 0.81). This script's own
-    # median, from its own split series, is used only when Script 48's numbers are absent.
-    _k48 = {"Open dune": "open_dune", "Coastal forest": "coastal_forest", "Main forest": "main_forest"}
-    _n48 = {}
-    if OUT_48_REPORT_NUMBERS.exists():
-        _r = pd.read_csv(OUT_48_REPORT_NUMBERS)
-        _n48 = dict(zip(_r.iloc[:, 0].astype(str), pd.to_numeric(_r.iloc[:, 3], errors="coerce")))
-    picked, vals = {}, []
-    for direction, _ in _SPLIT_PANELS:
-        d = series[(series["direction"] == direction)]
-        for cid, wset in groups:
-            dc = d[d["well"].isin(wset)]
-            per = {w: _split_nse(g) for w, g in dc[dc["form"] == "B"].groupby("well")}
-            if not per:
-                continue
-            med = float(np.median(list(per.values())))
-            _sk = _k48.get(cid)
-            _m48 = _n48.get(f"wellset_nse_{direction}_B_{_sk}")
-            _c48 = _n48.get(f"wellset_n_{_sk}")
-            if _sk and _m48 is not None and np.isfinite(_m48):
-                med = float(_m48)
-            w = min(per, key=lambda k: abs(per[k] - med))
-            picked[(direction, cid)] = (w, per[w], med,
-                                        int(_c48) if _sk and _c48 is not None and np.isfinite(_c48) else len(per))
-            g = dc[dc["well"] == w]
-            vals += [g["observed_m"].min(), g["observed_m"].max(), g["predicted_m"].min(), g["predicted_m"].max()]
-    ylo, yhi = np.floor(min(vals) * 2) / 2, np.ceil(max(vals) * 2) / 2
-    for col, (direction, head) in enumerate(_SPLIT_PANELS):
-        for row, (cid, _ws) in enumerate(groups):
+    s = series[series["form"].isin([f for f, *_ in _FIG7_FORMS])]
+    bands, lo, hi = {}, [], []
+    for lab, ws in groups:
+        for direction, _ in _SPLIT_PANELS:
+            for form, *_r in _FIG7_FORMS:
+                g = s[(s["direction"] == direction) & (s["form"] == form) & s["well"].isin(ws)]
+                if g.empty:
+                    continue
+                q = _fig7_error_bands(g)
+                bands[(lab, direction, form)] = q
+                lo.append(np.nanmin(q.values))
+                hi.append(np.nanmax(q.values))
+    if not bands:
+        return
+    ylo, yhi = np.floor(min(lo) * 2) / 2, np.ceil(max(hi) * 2) / 2
+    fig, axes = plt.subplots(len(groups), 3, figsize=(7.2, 2.05 * len(groups) + 1.0), squeeze=False,
+                             gridspec_kw={"width_ratios": [1.25, 1.25, 1.0]})
+    heads = ["Forward: fitted 2010\u201317,\nrun over 2018\u201326", "Backward: fitted 2018\u201326,\nrun back over 2010\u201317",
+             "Each well's NSE,\nforward against backward"]
+    for row, (lab, ws) in enumerate(groups):
+        n = int(s[s["well"].isin(ws)]["well"].nunique())
+        for col, (direction, _) in enumerate(_SPLIT_PANELS):
             ax = axes[row][col]
-            if (direction, cid) not in picked:
-                ax.set_visible(False)
-                continue
-            w, nse_w, med, n = picked[(direction, cid)]
-            g = series[(series["direction"] == direction) & (series["well"] == w)]
-            # 1.11.0 (coordinator card 8): the TLM, orange dotted as Script 48 draws it, behind the fixed floors
-            t_ = g[g["form"] == FORM_TLM].drop_duplicates("month")
-            if not t_.empty:
-                ax.plot(*_gapped(t_["month"], t_["predicted_m"]), color=_TLM_ORANGE, lw=1.1, ls=":",
-                        label="TLM (free run)", zorder=0.8)
-            for form, ls, lab in (("A", "--", "fixed floor at 3.7 m"), (FORM_MHW, "-.", "fixed floor at mean high water")):
-                f_ = g[g["form"] == form].drop_duplicates("month")
-                if not f_.empty:
-                    ax.plot(*_gapped(f_["month"], f_["predicted_m"]), color=_A_GREY, lw=0.9, ls=ls,
-                            label=lab, zorder=1)
-            b = g[g["form"] == "B"].drop_duplicates("month")
-            ax.plot(*_gapped(b["month"], b["observed_m"]), color="black", lw=1.6, label="observed", zorder=3)
-            ax.plot(*_gapped(b["month"], b["predicted_m"]), color=_B_COLOUR, lw=1.4,
-                    label="fitted-floor model (free run)", zorder=2)
-            ax.axhline(0.0, color="#888888", lw=0.7, ls=":", zorder=0)
+            for form, flab, colour, band, _m in _FIG7_FORMS:
+                q = bands.get((lab, direction, form))
+                if q is None:
+                    continue
+                t = q.index.to_timestamp()
+                if band:
+                    ax.fill_between(t, q["p10"].values, q["p90"].values, color=colour, alpha=0.2, lw=0,
+                                    zorder=1)
+                    ax.plot(t, q["p50"].values, color=colour, lw=1.4, zorder=3)
+                else:
+                    ax.plot(t, q["p50"].values, color=colour, lw=1.0, ls="--", zorder=2)
+            ax.axhline(0.0, color="black", lw=0.7, zorder=0)
             ax.set_ylim(ylo, yhi)
-            ax.set_ylabel("head (m)", fontsize=8)
             ax.tick_params(labelsize=7)
             ax.xaxis.set_major_locator(mdates.YearLocator(2))
             ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
-            ax.set_title((head + "\n" if row == 0 else "")
-                         + f"{cid}, {w}: NSE {nse_w:.2f} (median of {n} wells {med:.2f})",
-                         fontsize=7.5, loc="left")
-    _h = {}
-    for a in axes.ravel():
-        for hh, ll in zip(*a.get_legend_handles_labels()):
-            _h.setdefault(ll, hh)
-    fig.legend(list(_h.values()), list(_h.keys()), loc="lower center", ncol=3, frameon=False, fontsize=8)
-    fig.tight_layout(rect=(0, 0.05, 1, 1))
+            ax.grid(alpha=0.3)
+            if col == 0:
+                ax.set_ylabel(f"{lab} ({n} wells)\nmodel \u2212 observed (m)", fontsize=8)
+            if row == 0:
+                ax.set_title(heads[col], fontsize=8)
+        # the NSE scatter: each well, each form
+        ax = axes[row][2]
+        clipped = 0
+        for form, flab, colour, _b, marker in _FIG7_FORMS:
+            sub = s[(s["form"] == form) & s["well"].isin(ws)]
+            nse = sub.groupby(["well", "direction"]).apply(_split_nse, include_groups=False).unstack("direction")
+            if not {"fwd", "rev"} <= set(nse.columns):
+                continue
+            nse = nse.dropna(subset=["fwd", "rev"])
+            clipped += int(((nse["fwd"] < _FIG7_NSE_FLOOR) | (nse["rev"] < _FIG7_NSE_FLOOR)).sum())
+            ax.scatter(nse["fwd"].clip(lower=_FIG7_NSE_FLOOR), nse["rev"].clip(lower=_FIG7_NSE_FLOOR), s=12,
+                       color=colour, marker=marker, alpha=0.8, lw=0, zorder=3)
+        ax.plot([_FIG7_NSE_FLOOR, 1], [_FIG7_NSE_FLOOR, 1], color="black", lw=0.7, zorder=1)
+        ax.axhline(0, color="#888888", lw=0.5, ls=":")
+        ax.axvline(0, color="#888888", lw=0.5, ls=":")
+        ax.set_xlim(_FIG7_NSE_FLOOR - 0.05, 1.0)
+        ax.set_ylim(_FIG7_NSE_FLOOR - 0.05, 1.0)
+        ax.set_aspect("equal")
+        ax.tick_params(labelsize=7)
+
+        ax.set_ylabel("NSE backward", fontsize=8)
+        ax.grid(alpha=0.3)
+        if row == 0:
+            ax.set_title(heads[2], fontsize=8)
+        fl = f"{_FIG7_NSE_FLOOR:g}".replace("-", "\u2212")
+        ax.set_xlabel("NSE forward\n" + (f"({clipped} below {fl}, drawn at {fl})" if clipped
+                                          else f"(none below {fl})"), fontsize=7.5)
+    h = []
+    for form, flab, colour, band, marker in _FIG7_FORMS:
+        if band:
+            h.append((Line2D([0], [0], color=colour, lw=1.4), f"{flab}: median"))
+            h.append((Patch(color=colour, alpha=0.2, lw=0), f"{flab}: 10\u201390 % of wells"))
+        else:
+            h.append((Line2D([0], [0], color=colour, lw=1.0, ls="--"), f"{flab}: median"))
+    h += [(Line2D([0], [0], color=c, marker=m, lw=0, ms=4), f"{fl_}: one well (NSE panel)")
+          for _f, fl_, c, _b, m in _FIG7_FORMS]
+    fig.legend([a for a, _ in h], [b for _, b in h], loc="lower center", ncol=3, frameon=False, fontsize=7)
+    fig.tight_layout(rect=(0, 0.12, 1, 1), w_pad=0.6, h_pad=0.8)
     render_figure(fig, OUT_50_SPLIT_FIG_B)
     plt.close(fig)
 

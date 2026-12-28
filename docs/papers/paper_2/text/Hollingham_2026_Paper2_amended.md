@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_2/Hollingham_2026_Paper2_amended_v89.odt — do not edit. source-sha256=5104fd3e00a999b0 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_2/Hollingham_2026_Paper2_amended_v90.odt — do not edit. source-sha256=15e2fd9da821595f pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Hydrological response of a coastal dune aquifer to plantation clearfell and dune scraping: a BACI analysis of a 21-year manual record
@@ -145,7 +145,7 @@ The β₁ and β₂ shifts are anti-correlated within the Forest-control tier (r
 
 The two analyses measure different things, and they are not reconciled here. The ANCOVA measures a shift in the level of the gap between the felled well and the Forest control. The decomposition measures changes in each well's response coefficients. At the felled well those changes carry no recharge gain: net of the climate controls its β₁ was 0.92 of its pre-felling value, against 1.32 for a full local return. Because the Forest controls' β₁ did not fall, the decline at the felled well does not cancel in the Forest-control gap. The step is therefore not explained by a change in recharge sensitivity at the felled well, and its size depends on the drift and climate models (−0.090 to +0.108 m; Section 5.2.1). Section 5.3 sets out the one reading consistent with both: a recharge gain that spread beyond a compartment narrower than the drawdown reach, so that little of it stays at the felled well. The decomposition neither confirms the step nor refutes it.
 
-![](Pictures/10000000000003B4000006A4DE419255.jpg){width="5in" height="8.9661in"}
+![](Pictures/10000000000003B4000006A4DE419255.jpg){width="234.22pt" height="420.00pt"}
 
 **Figure 5.** Before- and after-clearfell SSM coefficient estimates for the BACI-network wells, grouped and coloured by tier (measured). Open circles = before felling, filled squares = after, joined by a line; whiskers = 95% CI. β₁ recharge declines at most wells, chiefly in the Edge tier and at the Coastal controls. At the felled Impact well, the unfelled Forest controls and the Climate controls the change is negligible (bottom panel). As a tier mean, β₂ atmospheric draw rises only at the unfelled pine Forest controls --- consistent with canopy maturation or with a fitting artefact; the record does not choose between them (§5.3). It falls at the open-dune controls and the broadleaf well NW10, and at the felled Impact well by less than at the Climate controls. Net of them the felled well's draw rises, by a margin the fits do not distinguish from zero. β₃ drainage changes are small in absolute terms and spatially incoherent. Bottom panel: per-tier mean shift of β₁, β₂ and β₃ as a percentage of the pre-felling value, each with the p of the tier-mean shift against zero. β₃'s proportional swings are large where its pre-felling value is small, and none is significant. Source: 10e_03_coefficient_shifts.
 

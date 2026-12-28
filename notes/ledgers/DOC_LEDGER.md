@@ -5,21 +5,21 @@
 
 *Generated from `docs/PDF_MANIFEST.txt` with the live lag state from `tools/export_lag.py`. Living current-state; regenerate, do not hand-edit. `tools/export_lag.py` is the live authority.*
 
-**13 published PDFs** — 8 version-current, 0 lagging, 5 unversioned (mtime-only, not version-tracked).
+**13 published PDFs** — 0 version-current, 8 lagging, 5 unversioned (mtime-only, not version-tracked).
 
 | Published PDF | Source ODT (recorded) | Built (UTC) | State |
 |---|---|---|---|
-| `docs/academic_summaries/academic_summary.pdf` | `academic_Summary_v1_58.odt` | 2026-12-28T06:07:43Z | current |
-| `docs/academic_summaries/crynodeb_academaidd.pdf` | `crynodeb_academaidd_v1_43.odt` | 2026-12-28T06:07:45Z | current |
-| `docs/papers/paper_1/PAPER1_SI_methods.pdf` | `PAPER1_SI_methods_v1_63.odt` | 2026-12-27T22:05:22Z | current |
-| `docs/papers/paper_1/Paper1.pdf` | `Paper1_v1_206.odt` | 2026-12-27T22:05:20Z | current |
-| `docs/papers/paper_2/Hollingham_2026_Paper2_amended.pdf` | `Hollingham_2026_Paper2_amended_v89.odt` | 2026-12-27T22:05:21Z | current |
+| `docs/academic_summaries/academic_summary.pdf` | `academic_Summary_v1_58.odt` | 2026-12-28T06:07:43Z | **STALE** |
+| `docs/academic_summaries/crynodeb_academaidd.pdf` | `crynodeb_academaidd_v1_43.odt` | 2026-12-28T06:07:45Z | **STALE** |
+| `docs/papers/paper_1/PAPER1_SI_methods.pdf` | `PAPER1_SI_methods_v1_63.odt` | 2026-12-27T22:05:22Z | **STALE** |
+| `docs/papers/paper_1/Paper1.pdf` | `Paper1_v1_206.odt` | 2026-12-27T22:05:20Z | **STALE** |
+| `docs/papers/paper_2/Hollingham_2026_Paper2_amended.pdf` | `Hollingham_2026_Paper2_amended_v89.odt` | 2026-12-27T22:05:21Z | **STALE** |
 | `docs/public_summaries/Newborough_Warren_Podsumowanie.pdf` | `public_summary_PL.odt` | 2026-12-27T22:05:16Z | unversioned |
 | `docs/public_summaries/Newborough_Warren_Public_Summary.pdf` | `public_summary_EN.odt` | 2026-12-27T22:05:15Z | unversioned |
 | `docs/public_summaries/Niwbwrch_Crynodeb_Cyhoeddus.pdf` | `public_summary_CY.odt` | 2026-12-27T22:05:15Z | unversioned |
-| `docs/report/Newborough_Methods_Supplement.pdf` | `Newborough_Methods_Supplement_v2_0_258.odt` | 2026-12-28T11:17:34Z | current |
-| `docs/report/Supplementary_Material.pdf` | `Supplementary_Material_v1_106.odt` | 2026-12-27T22:05:11Z | current |
-| `docs/report/report.pdf` | `report.odm+chapters sha256:addbd913d46478b0` | 2026-12-28T11:18:28Z | current |
+| `docs/report/Newborough_Methods_Supplement.pdf` | `Newborough_Methods_Supplement_v2_0_258.odt` | 2026-12-28T11:17:34Z | **STALE** |
+| `docs/report/Supplementary_Material.pdf` | `Supplementary_Material_v1_106.odt` | 2026-12-27T22:05:11Z | **STALE** |
+| `docs/report/report.pdf` | `report.odm+chapters sha256:addbd913d46478b0` | 2026-12-28T11:18:28Z | **STALE** |
 | `docs/web_tools/NRG_Web_Tools_Technical_Note.pdf` | `NRG_Web_Tools_Technical_Note.odt` | 2026-12-27T22:05:16Z | unversioned |
 | `docs/web_tools/NRG_Web_Tools_User_Manual.pdf` | `NRG_Web_Tools_User_Manual.odt` | 2026-12-27T22:05:16Z | unversioned |
 

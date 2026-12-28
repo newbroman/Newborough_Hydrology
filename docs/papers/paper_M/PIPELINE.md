@@ -15,7 +15,7 @@ python3 tools/paper_route.py --paper M --verify   # do the paper's fields recomp
 
 ## Summary
 
-- **461 fields** shown (847 uses in the text, tables and captions): 431 from the outputs of 18 steps, 30 from constants in `src/utils`. A further 91 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
+- **461 fields** shown (850 uses in the text, tables and captions): 431 from the outputs of 18 steps, 30 from constants in `src/utils`. A further 91 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
 - **25 figures** and **6 tables**, each traced to the step that makes it.
 - **The route: 36 of the 70 steps** of a full run (18 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 
@@ -76,7 +76,7 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | Figure 4 | The four models at CEH18, open dune. | `outputs/48_pastas_crosscheck/48_12_water_budget.png` | `48_pastas_crosscheck.py` | name |
 | Figure 5 | The four models at CEH18, open dune, run from December 1930 on the RAF Valley weather. | `outputs/48_pastas_crosscheck/48_13_open_dune_mean_1930.png` | `48_pastas_crosscheck.py` | name |
 | Figure 6 | The runs Table 3 scores, by well set: the mean observed level (black) against the mean of each model’s free run. | `outputs/08_model_benchmarking/08_lcsc_07_wellset_mean_free_run.png` | `08_model_benchmarking.py` | name |
-| Figure 7 | The split-sample test at January 2018. | `outputs/50b_datum_bases/50_56_split_model_b.png` | `50b_datum_bases.py` | name |
+| Figure 7 | The split-sample test at January 2018, across every well. | `outputs/50b_datum_bases/50_56_split_model_b.png` | `50b_datum_bases.py` | name |
 | Figure 8 | How much record each model needs. | `outputs/50a_record_length/50_06_record_length_paper.png` | `50a_record_length.py` | name |
 | Figure 9 | The per-well hindcast of 1989–96. | `outputs/39_ccw_hindcast/39_04_hindcast.png` | `39_ccw_hindcast.py` | name |
 | Figure 10 | Ranwell’s 1951–53 monthly mean levels at the three headline sites (black) against the free run at the paired well of the fitted-floor model (green) … | `outputs/44_ranwell_hindcast/44_07c_hindcast_paper.png` | `44_ranwell_hindcast.py` | name |
@@ -122,7 +122,7 @@ Declared fields (shown in the text, tables and captions, and not), and their use
 | Source | Fields | Shown | Uses |
 |---|---|---|---|
 | `39_ccw_hindcast.py` | 114 | 74 | 186 |
-| `48_pastas_crosscheck.py` | 100 | 89 | 154 |
+| `48_pastas_crosscheck.py` | 100 | 89 | 157 |
 | `50b_datum_bases.py` | 64 | 61 | 88 |
 | `50a_record_length.py` | 43 | 35 | 51 |
 | `48b_pastas_robustness.py` | 36 | 36 | 38 |
@@ -377,7 +377,7 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `ranwell_hindcast_nse_median_all_pairings_model_a_dp2` | 3 | 0.57 | `44_report_numbers.csv` | ranwell_hindcast_nse_median_all_pairings_model_a | 44_ranwell_hindcast.py |
 | `ranwell_hindcast_nse_median_all_pairings_mhw_dp2` | 3 | 0.73 | `44_report_numbers.csv` | ranwell_hindcast_nse_median_all_pairings_mhw | 44_ranwell_hindcast.py |
 | `CoeffShift_Coastal_Ctrl_mean_db1_pct_of_before_abs_dp0` | 1 | 13 | `10_consolidated_report_numbers.csv` | CoeffShift_Coastal Ctrl_mean_db1_pct_of_before | run_10_clearfell.py |
-| `wellset_n_main_forest_dp0` | 2 | 9 | `48_report_numbers.csv` | wellset_n_main_forest | 48_pastas_crosscheck.py |
+| `wellset_n_main_forest_dp0` | 3 | 9 | `48_report_numbers.csv` | wellset_n_main_forest | 48_pastas_crosscheck.py |
 | `ccw_1930_all_nse_median_A37_dp2` | 0 | −0.28 | `39_report_numbers.csv` | ccw_1930_all_nse_median_A37 | 39_ccw_hindcast.py |
 | `BENCHMARK_MIN_WINDOW_MONTHS_dp0` | 1 | 80 | `config.py` | BENCHMARK_MIN_WINDOW_MONTHS | src/utils/config.py |
 | `wellset_n_all_dp0` | 2 | 66 | `48_report_numbers.csv` | wellset_n_all | 48_pastas_crosscheck.py |
@@ -790,7 +790,7 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `reclen_stable_length_months_B_median_main_forest_dp0` | 1 | 144 | `50a_report_numbers.csv` | reclen_stable_length_months_B_median_main_forest | 50a_record_length.py |
 | `reclen_stable_n_wells_reached_B_main_forest_dp0` | 1 | 7 | `50a_report_numbers.csv` | reclen_stable_n_wells_reached_B_main_forest | 50a_record_length.py |
 | `wbfig_well_text` | 2 | CEH18 | `48_report_numbers.csv` | wbfig_well | 48_pastas_crosscheck.py |
-| `wellset_n_coastal_forest_dp0` | 1 | 5 | `48_report_numbers.csv` | wellset_n_coastal_forest | 48_pastas_crosscheck.py |
-| `wellset_n_open_dune_dp0` | 1 | 50 | `48_report_numbers.csv` | wellset_n_open_dune | 48_pastas_crosscheck.py |
+| `wellset_n_coastal_forest_dp0` | 2 | 5 | `48_report_numbers.csv` | wellset_n_coastal_forest | 48_pastas_crosscheck.py |
+| `wellset_n_open_dune_dp0` | 2 | 50 | `48_report_numbers.csv` | wellset_n_open_dune | 48_pastas_crosscheck.py |
 | `raf_valley_record_first_month_date_B_Y` | 1 | December 1930 | `01_report_numbers.csv` | raf_valley_record_first_month | 01_data_prep.py |
 | `modelab_nse_rev_T_n_negative_all_dp0` | 1 | 40 | `48_report_numbers.csv` | modelab_nse_rev_T_n_negative_all | 48_pastas_crosscheck.py |

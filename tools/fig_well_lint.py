@@ -20,12 +20,13 @@ WHAT IT CHECKS
      caption types a well name outside a field.
   3. The paragraph that introduces the figures (the one citing "Figure 4") carries the same field and types no
      other well name beside it.
-  4. (1.1.0, D-389, Martin's card rv19-02 on the review of PaperM_JoH v1_19) Figure 1's bold set follows its rule:
-     site_map_split_fig_wells (the six wells Script 48 says Figure 7 plots) is what Script 50b's 50_56 plots - its
-     rule recomputed here from 50_48_split_series.csv, the CSV 50_56 is drawn from (per set and direction, the
-     well whose fitted-floor split NSE, filled months unscored, lies nearest Script 48's wellset_nse_<dir>_B_<set>)
-     - and site_map_bold_wells holds every one of them and Figure 4's well. 50_48 absent (50b not yet run) is a
-     SKIP of this check alone, said so.
+  4. (1.2.0, D-391, Martin's card rv22-03 "Use this set") Figure 1's bold set follows its rule, "the well Figures 4
+     and 5 plot and the wells whose runs Sections 4.4, 4.6 and 4.7 discuss by name": site_map_bold_wells is exactly
+     wbfig_well plus site_map_text_wells (Script 48's SITE_MAP_TEXT_WELLS). Figure 7 (Script 50b's 50_56) draws the
+     spread across every well and plots no single well, so 1.1.0's check of the bold set against Figure 7 is dropped.
+  5. (1.2.0, D-391, Martin's card rv22-02 "Fix CEH18") the figure well is the one config.FIGURE_WELL_FIXED records
+     for the open dune - Martin's decision on the open dune's exact tie at the median - read from config, never
+     recomputed here.
 
   Absent outputs or documents (a public clone) are a SKIP, said so. Any disagreement is a FAIL.
 
@@ -35,7 +36,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.1.0"  # 2026-12-28 (changelog 2026-12-28g; D-389; Martin's card rv19-02): check 4, Figure 1's bold set against Figure 7 as 50_56 draws it (site_map_split_fig_wells, site_map_bold_wells; Script 48 1.48.0). Was "1.0.0"  # 2026-12-28 (changelog 2026-12-28b; D-389; Martin's card 1 on the external review of PaperM_JoH v1_14). First issue.
+__version__ = "1.2.0"  # 2026-12-28 (changelog 2026-12-28i; D-391; Martin's cards rv22-02 and rv22-03): check 4 is the bold set against its restated rule (wbfig_well + site_map_text_wells), no longer against Figure 7, which plots no single well since Script 50b 1.15.0; check 5, the figure well is config.FIGURE_WELL_FIXED's. figure7_picks() and the 50_48 read removed. Was "1.1.0"  # 2026-12-28 (changelog 2026-12-28g; D-389; Martin's card rv19-02): check 4, Figure 1's bold set against Figure 7 as 50_56 draws it (site_map_split_fig_wells, site_map_bold_wells; Script 48 1.48.0). Was "1.0.0"  # 2026-12-28 (changelog 2026-12-28b; D-389; Martin's card 1 on the external review of PaperM_JoH v1_14). First issue.
 
 import csv
 import glob
@@ -48,8 +49,6 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 R48 = REPO / "outputs/48_pastas_crosscheck/48_report_numbers.csv"
 PICK = REPO / "outputs/48_pastas_crosscheck/48_07_split_free_run_wells.csv"
-SPLIT = REPO / "outputs/50b_datum_bases/50_48_split_series.csv"
-SPLIT_SETS = ("open_dune", "coastal_forest", "main_forest")
 REGISTER = REPO / "tools/number_fields.csv"
 DOCS = {"PaperM": "docs/papers/paper_M/PaperM_v*.odt", "PaperM_JoH": "docs/papers/paper_M/PaperM_JoH_v*.odt"}
 KEYS = ("wbfig_well", "mean1930_well")
@@ -93,34 +92,19 @@ def check_paragraph(inner: str, well_fields: set[str], well: str) -> list[str]:
     return faults
 
 
-def figure7_picks(split_csv: Path, rep: dict[str, str]) -> list[str]:
-    """Check 4: 50_56's picks recomputed from 50_48 as 'dir:set:WELL', in Script 48's order. The arithmetic is 50b's
-    own (pandas, _scored/_split_nse, min() over the wells in name order), because the open-dune forward pick is a
-    tie to rounding - the median of 50 wells is the mean of the middle two - and a different summation can break it
-    the other way."""
-    import pandas as pd
+def fixed_figure_well() -> str | None:
+    """Check 5: the open-dune figure well as config.FIGURE_WELL_FIXED records it (D-391), upper case; None if unset."""
     sys.path.insert(0, str(REPO / "src"))
-    from utils.config import WELLSET_MAIN_FOREST, WELLSET_COASTAL_FOREST
-    from utils.well_sets import land_cover
-    lc = land_cover()
-    member = {"open_dune": {w for w, c in lc.items() if c == "open"},
-              "main_forest": set(WELLSET_MAIN_FOREST), "coastal_forest": set(WELLSET_COASTAL_FOREST)}
-    series = pd.read_csv(split_csv)
+    try:
+        from utils.config import FIGURE_WELL_FIXED
+    except ImportError:
+        return None
+    w = FIGURE_WELL_FIXED.get("open_dune")
+    return str(w).upper() if w else None
 
-    def nse(g):
-        g = g[~g["filled"].astype(bool)] if "filled" in g.columns else g
-        o, q = g["observed_m"].values, g["predicted_m"].values
-        return float(1 - ((o - q) ** 2).sum() / ((o - o.mean()) ** 2).sum())
-    out = []
-    for d in ("fwd", "rev"):
-        dd = series[(series["direction"] == d) & (series["form"] == "B")]
-        for sk in SPLIT_SETS:
-            med = float(pd.to_numeric(pd.Series([rep.get(f"wellset_nse_{d}_B_{sk}")]), errors="coerce").iloc[0])
-            dc = dd[dd["well"].astype(str).str.lower().isin(member[sk])]
-            per = {w: nse(g) for w, g in dc.groupby("well")}
-            if per:
-                out.append(f"{d}:{sk}:{str(min(per, key=lambda k: abs(per[k] - med))).upper()}")
-    return out
+
+def _wells(v: str) -> set[str]:
+    return {x.strip().upper() for x in (v or "").split(",") if x.strip()}
 
 
 def selftest() -> int:
@@ -183,22 +167,20 @@ def main() -> int:
         for k, n in found.items():
             if n == 0:
                 faults.append(f"{p.name}: {k} not found")
-    # 4. (1.1.0) Figure 1's bold set against Figure 7 as 50_56 draws it
-    n_bold = 0
-    if not SPLIT.exists():
-        print("  check 4 SKIP (inputs absent by design) — no 50_48_split_series.csv (Script 50b not run); "
-              "Figure 1's bold set not checked against Figure 7")
-    else:
-        key = [x.strip() for x in rep.get("site_map_split_fig_wells", "").split(",") if x.strip()]
-        bold = {x.strip().upper() for x in rep.get("site_map_bold_wells", "").split(",") if x.strip()}
-        n_bold = len(bold)
-        want = figure7_picks(SPLIT, rep)
-        if key != want:
-            faults.append(f"Script 48 site_map_split_fig_wells = {key}, but 50_56 (from 50_48) plots {want}")
-        need = {x.rsplit(":", 1)[-1] for x in want} | {well.upper()}
-        if need - bold:
-            faults.append(f"Figure 1 (48_08) does not bold {sorted(need - bold)}, which Figures 4, 5 or 7 plot "
-                          f"(site_map_bold_wells = {sorted(bold)})")
+    # 4. (1.2.0, D-391) Figure 1's bold set: the well Figures 4 and 5 plot + the wells the text discusses by name
+    bold, text_wells = _wells(rep.get("site_map_bold_wells", "")), _wells(rep.get("site_map_text_wells", ""))
+    n_bold = len(bold)
+    if not text_wells:
+        faults.append("Script 48: no site_map_text_wells key (Script 48 >= 1.49.0 writes it)")
+    elif bold != text_wells | {well.upper()}:
+        faults.append(f"Figure 1 (48_08) bolds {sorted(bold)}; its rule gives {sorted(text_wells | {well.upper()})} "
+                      f"(the well Figures 4 and 5 plot and site_map_text_wells)")
+    # 5. (1.2.0, D-391) the figure well is Martin's fixed choice
+    fixed = fixed_figure_well()
+    if fixed is None:
+        faults.append("src/utils/config.py: no FIGURE_WELL_FIXED['open_dune'] (D-391)")
+    elif well.upper() != fixed:
+        faults.append(f"Script 48: wbfig_well = {well!r}, but config.FIGURE_WELL_FIXED['open_dune'] = {fixed!r} (D-391)")
     if n_docs == 0:
         print("fig_well_lint: SKIP (inputs absent by design) — no Paper M ODT. Script 48 checked only.")
     for x in faults:
@@ -208,7 +190,8 @@ def main() -> int:
               f"the well the text names")
         return 1
     print(f"fig_well_lint: OK - Figures 1, 4 and 5 and the text of {n_docs} document(s) all name {well}"
-          + (f"; Figure 1 bolds Figure 7's wells as 50_56 draws them ({n_bold} bold)" if n_bold else ""))
+          + (f"; Figure 1 bolds that well and the wells the text discusses by name ({n_bold} bold)" if n_bold else "")
+          + "; the figure well is config.FIGURE_WELL_FIXED's")
     return 0
 
 

@@ -30,6 +30,37 @@ skipped)
   C1  every caption found by T2 or F1 that stands in its own paragraph carries fo:keep-together="always", so it is
       not split across a page with part of it stranded.
 
+  1.1.0 (D-390 amended, changelog 2026-12-28i; Martin, rv22-04: "if the table font cant be shrunk more than 9pt and
+  the table has to be split make sure the table headings are repeated and the caption"):
+  T3  every paragraph in a table cell (any table in the body, nested ones too) is at most 9 pt (TABLE_MAX_PT), its
+      paragraph style resolved through its parents and the default style (a percentage taken of the parent), and
+      every text span in it whose style sets an absolute size is at most 9 pt.
+  T4  a table may split ONLY if it cannot fit the text block at 9 pt: its estimated height (est_height_pt below, a
+      deliberate LOWER bound) exceeds the text block of the document's Standard page (page height less the top and
+      bottom page margins; header and footer are not subtracted, which again errs towards "fits"). A splittable table
+      that fits is a breach; so is an unsplittable table whose lower-bound height already exceeds the block (it would
+      break anyway, without its headings or caption).
+  T5  a table that splits repeats its heading rows: it has table:table-header-rows holding at least the caption row
+      and one heading row.
+  T6  a captioned table that splits shows its caption again on each later page: the FIRST header row is one cell
+      spanning every column whose text is "<label> (continued)", the label being the caption's own "Table N". The
+      real caption stays above (or below) the table as it was, one caption, so numbering and references are unchanged.
+      LibreOffice repeats header rows at the top of every page the table continues on; the caption row is drawn on
+      the table's first page too, directly under the real caption (a limit of the mechanism: Writer cannot repeat a
+      row on later pages only).
+  THE HEIGHT ESTIMATE (est_height_pt). Each row is as tall as its tallest cell; a cell is the sum over its paragraphs
+  of lines x 1.10 x the paragraph's font size (LibreOffice's single spacing for Times New Roman is about 1.15), and a
+  paragraph's lines are its characters x 0.40 em (Times New Roman averages about 0.45 em) over the cell's width
+  (its spanned columns' share of the table width, padding not taken off), at least one line; the row adds the
+  smallest top-plus-bottom cell padding among its cells (borders not counted); a row's own minimum or fixed
+  height counts if larger. Every factor is chosen to UNDER-state the height, so a table the gate lets split is
+  certainly taller than the block. Calibrated 2026-12-28 against LibreOffice 24.2's layout of every table that
+  rendered across pages (changelog 2026-12-28i). A table whose rendered height exceeds the block but whose lower
+  bound does not is left unsplittable, and LibreOffice breaks it without repeating anything: listed by --tall.
+  PENDING_HANDOVER: families exempt from T3-T6 while another chat holds them (T1, T2, F1 and C1 still apply).
+  Empty: Paper1 and PAPER1_SI_methods were exempt for part of 2026-12-28 while a separate Paper 1 chat was
+  planned, and came back into scope the same session.
+
   Every property is resolved through the style's parents (content.xml's automatic styles, then styles.xml's) and
   the family's default style. A frame with no caption next to it (a logo, an icon in a table cell) is listed as
   uncaptioned and does not fail. A row's own fo:keep-together is not checked: with the table unsplittable no row
@@ -48,7 +79,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.0.0"  # 2026-12-28 (changelog 2026-12-28h; D-390; Martin: "the no split rule applies to every document"). First issue.
+__version__ = "1.1.0"  # 2026-12-28 (changelog 2026-12-28i; D-390 amended; Martin, rv22-04: "if the table font cant be shrunk more than 9pt and the table has to be split make sure the table headings are repeated and the caption"): T3 table text at most 9 pt; T4 a table splits only if its lower-bound height at 9 pt exceeds the text block; T5 a split table repeats its heading rows; T6 and its caption, as a first header row "<Table N> (continued)". PENDING_HANDOVER (empty) can exempt a family held by another chat from T3-T6. --tall lists the estimate per table. Was "1.0.0"  # 2026-12-28 (changelog 2026-12-28h; D-390; Martin: "the no split rule applies to every document"). First issue.
 
 import argparse
 import json
@@ -80,6 +111,20 @@ SNAME = q("text:style-name")
 CAPTION = re.compile(r"^(Figure|Fig\.|Ffigur|Rycina|Rysunek|Rys\.|Ryc\.|Plate|Table|Tabl|Tabela)\s*[A-Z]?\d+(?:\.\d+)*[a-z]?"
                      r"\s*(?:[.:\u2014\u2013-]|\(|$)")
 TABLE_CAP = re.compile(r"^(Table|Tabl|Tabela)\b")
+CAP_LABEL = re.compile(r"^((?:Table|Tabl|Tabela)\s*[A-Z]?\d+(?:\.\d+)*[a-z]?)")
+TABLE_MAX_PT = 9.0                     # rv22-04: table text at most 9 pt
+EST_LINE = 1.10                        # line height / font size (lower bound; LibreOffice ~1.15 for Times New Roman)
+EST_CHAR = 0.40                        # mean character width / font size (lower bound; Times New Roman ~0.45)
+PENDING_HANDOVER: dict[str, str] = {}   # family -> the chat holding it; empty since Paper 1 returned (2026-12-28)
+UNIT = {"pt": 1.0, "in": 72.0, "cm": 72 / 2.54, "mm": 72 / 25.4}
+ROW, CELL, COL, HROWS = q("table:table-row"), q("table:table-cell"), q("table:table-column"), q("table:table-header-rows")
+COVERED = q("table:covered-table-cell")
+SPAN = q("text:span")
+
+
+def length_pt(v: str | None) -> float | None:
+    m = re.fullmatch(r"\s*(-?[\d.]+)(pt|in|cm|mm)\s*", v or "")
+    return float(m.group(1)) * UNIT[m.group(2)] if m else None
 
 
 # ---------------------------------------------------------------------------------------------- style resolution
@@ -118,6 +163,52 @@ class Styles:
 
     def exists(self, fam: str, name: str | None) -> bool:
         return bool(name) and (fam, name) in self.s
+
+    def font_pt(self, fam: str, name: str | None, base: float = 12.0) -> float:
+        """The font size a style resolves to (pt): default style, then parents outward-in; a % of what it inherits."""
+        chain, seen, n = [], set(), name
+        while n and (fam, n) in self.s and n not in seen:
+            seen.add(n)
+            chain.append(n)
+            n = self.s[(fam, n)][0]
+        cur = base
+        for v in [self.default.get(fam, {}).get(q("fo:font-size"))] + \
+                 [self.s[(fam, c)][1].get(q("fo:font-size")) for c in reversed(chain)]:
+            m = re.fullmatch(r"([\d.]+)(pt|in|cm|mm|%)", v or "")
+            if m:
+                cur = cur * float(m.group(1)) / 100 if m.group(2) == "%" else float(m.group(1)) * UNIT[m.group(2)]
+        return cur
+
+    def span_pt(self, name: str | None, para_pt: float) -> float | None:
+        """A text span's size when its style chain sets one (absolute, or a % of the paragraph's); else None."""
+        seen, n, vals = set(), name, []
+        while n and ("text", n) in self.s and n not in seen:
+            seen.add(n)
+            vals.append(self.s[("text", n)][1].get(q("fo:font-size")))
+            n = self.s[("text", n)][0]
+        for v in vals:                                        # nearest setting wins
+            m = re.fullmatch(r"([\d.]+)(pt|in|cm|mm|%)", v or "")
+            if m:
+                return para_pt * float(m.group(1)) / 100 if m.group(2) == "%" else float(m.group(1)) * UNIT[m.group(2)]
+        return None
+
+
+def text_block(styles_xml: bytes) -> tuple[float, float]:
+    """(height, width) in pt of the Standard master page's text block: page less margins (header/footer kept in)."""
+    root = ET.fromstring(styles_xml)
+    layout = None
+    for mp in root.iter(q("style:master-page")):
+        if mp.get(q("style:name")) == "Standard" or layout is None:
+            layout = mp.get(q("style:page-layout-name"))
+            if mp.get(q("style:name")) == "Standard":
+                break
+    for pl in root.iter(q("style:page-layout")):
+        if pl.get(q("style:name")) == layout:
+            pp = pl.find(q("style:page-layout-properties"))
+            g = lambda a: length_pt(pp.get(q(a))) or 0.0      # noqa: E731
+            return (g("fo:page-height") - g("fo:margin-top") - g("fo:margin-bottom"),
+                    g("fo:page-width") - g("fo:margin-left") - g("fo:margin-right"))
+    return 648.0, 468.0
 
 
 # --------------------------------------------------------------------------------------------- body traversal
@@ -187,11 +278,109 @@ def caption_text(b) -> str | None:
     return t if CAPTION.match(t) else None
 
 
-def check_doc(styles_xml: bytes, content_xml: bytes) -> dict:
+def table_rows(tab) -> list:
+    """The table's own rows in order (header rows, row groups and table:table-rows entered; nested tables not)."""
+    out = []
+    for ch in tab:
+        if ch.tag == ROW:
+            out.append(ch)
+        elif ch.tag in (HROWS, q("table:table-rows"), q("table:table-row-group")):
+            out.extend(table_rows(ch))
+    return out
+
+
+def column_widths(tab, st: Styles, block_w: float) -> list[float]:
+    """Each column's width (pt): absolute column widths, else relative ones scaled to the table's width."""
+    cols = []
+
+    def walk(el):
+        for ch in el:
+            if ch.tag == COL:
+                cols.extend([ch.get(q("table:style-name"))] * int(ch.get(q("table:number-columns-repeated"), "1")))
+            elif ch.tag in (q("table:table-columns"), q("table:table-header-columns"), q("table:table-column-group")):
+                walk(ch)
+    walk(tab)
+    tw = length_pt(st.get("table", tab.get(q("table:style-name")), "style:width")) or block_w
+    if not cols:
+        return []
+    absw = [length_pt(st.get("table-column", c, "style:column-width")) for c in cols]
+    rel = [st.get("table-column", c, "style:rel-column-width") for c in cols]
+    if all(r and r.endswith("*") for r in rel):
+        w = [float(r[:-1]) for r in rel]
+        return [tw * x / sum(w) for x in w] if sum(w) else [tw / len(cols)] * len(cols)
+    if all(a for a in absw):
+        return absw
+    return [tw / len(cols)] * len(cols)
+
+
+def est_height_pt(tab, st: Styles, block_w: float) -> float:
+    """A LOWER bound on the table's laid-out height (pt); see THE HEIGHT ESTIMATE in the module docstring."""
+    import math
+    widths = column_widths(tab, st, block_w)
+    ncol = max(len(widths), 1)
+    total = 0.0
+    for row in table_rows(tab):
+        best, ci, pads = 0.0, 0, []
+        for cell in row:
+            if cell.tag == COVERED:
+                ci += 1
+                continue
+            if cell.tag != CELL:
+                continue
+            span = int(cell.get(q("table:number-columns-spanned"), "1"))
+            rspan = int(cell.get(q("table:number-rows-spanned"), "1"))
+            w = sum(widths[ci:ci + span]) if widths else block_w / ncol * span
+            ci += span
+            nested = {id(x) for t in cell.iter(TABLE) for x in t.iter()}
+            h = 0.0
+            for par in cell.iter():
+                if par.tag not in (P, H) or id(par) in nested:
+                    continue
+                size = st.font_pt("paragraph", par.get(SNAME))
+                n = len(text_of(par).strip())
+                breaks = sum(1 for x in par.iter(q("text:line-break")))
+                lines = max(1, math.ceil(n * EST_CHAR * size / w)) if w > 0 else 1
+                h += (lines + breaks) * EST_LINE * size
+            cs = cell.get(q("table:style-name"))
+            pad = sum((length_pt(st.get("table-cell", cs, f"fo:padding-{side}"))
+                       if st.get("table-cell", cs, f"fo:padding-{side}") is not None
+                       else length_pt(st.get("table-cell", cs, "fo:padding"))) or 0.0 for side in ("top", "bottom"))
+            pads.append(pad)
+            best = max(best, h / rspan)
+        rs = row.get(q("table:style-name"))
+        fixed = max(length_pt(st.get("table-row", rs, "style:min-row-height")) or 0.0,
+                    length_pt(st.get("table-row", rs, "style:row-height")) or 0.0)
+        total += max(best + (min(pads) if pads else 0.0), fixed)
+    return total
+
+
+def check_doc(styles_xml: bytes, content_xml: bytes, exempt: bool = False) -> dict:
     st = Styles(styles_xml, content_xml)
     root = ET.fromstring(content_xml)
     breaches, uncaptioned = [], []
     n_tables = n_figs = 0
+    block_h, block_w = text_block(styles_xml)
+    heights = []                                       # (table, estimate pt, splittable, captioned label)
+    # T3 (1.1.0): table text at most TABLE_MAX_PT, every table in the body
+    if not exempt:
+        body = root.find(q("office:body"))
+        seen_p = set()
+        for tab in body.iter(TABLE):
+            tname = tab.get(q("table:name"))
+            for cell in tab.iter(CELL):
+                for par in cell.iter():
+                    if par.tag not in (P, H) or id(par) in seen_p:
+                        continue
+                    seen_p.add(id(par))
+                    pt = st.font_pt("paragraph", par.get(SNAME))
+                    if pt > TABLE_MAX_PT + 0.05:
+                        breaches.append(dict(kind="T3", what=f"table {tname}", style=par.get(SNAME), _el=par,
+                                             _need="font9", detail=f"cell text at {pt:g} pt (at most {TABLE_MAX_PT:g})"))
+                    for sp in par.iter(SPAN):
+                        spt = st.span_pt(sp.get(SNAME), min(pt, TABLE_MAX_PT))
+                        if spt is not None and spt > TABLE_MAX_PT + 0.05:
+                            breaches.append(dict(kind="T3", what=f"table {tname}", style=sp.get(SNAME), _el=sp,
+                                                 _need="font9span", detail=f"span at {spt:g} pt (at most {TABLE_MAX_PT:g})"))
 
     def pstyle(b):
         return b.get(SNAME)
@@ -219,12 +408,6 @@ def check_doc(styles_xml: bytes, content_xml: bytes) -> dict:
                 tname, tst = b.get(q("table:name")), b.get(q("table:style-name"))
                 mb = st.get("table", tst, "style:may-break-between-rows")
                 kt = st.get("table", tst, "fo:keep-together")
-                if not st.exists("table", tst):
-                    breaches.append(dict(kind="T1", what=f"table {tname}", style=tst, _el=b, _need="nosplit",
-                                         detail="no table style: may break between rows"))
-                elif mb != "false" or (kt is not None and kt != "always"):
-                    breaches.append(dict(kind="T1", what=f"table {tname}", style=tst, _el=b, _need="nosplit",
-                                         detail=f"may-break-between-rows={mb!r}" + (f", keep-together={kt!r}" if kt else "")))
                 j = i - 1
                 while j >= 0 and is_empty(blocks[j]):
                     j -= 1
@@ -234,6 +417,39 @@ def check_doc(styles_xml: bytes, content_xml: bytes) -> dict:
                 tc = lambda x: bool(caption_text(x)) and bool(TABLE_CAP.match(caption_text(x)))  # noqa: E731
                 jj = j if j >= 0 and tc(blocks[j]) else None
                 kk = k if k < len(blocks) and tc(blocks[k]) else None
+                splittable = not st.exists("table", tst) or mb != "false" or (kt is not None and kt != "always")
+                est = est_height_pt(b, st, block_w)
+                capb = blocks[jj] if jj is not None else blocks[kk] if kk is not None else None
+                label = CAP_LABEL.match(caption_text(capb)).group(1) if capb is not None else None
+                tall = est > block_h and not exempt
+                heights.append(dict(table=tname, est_pt=round(est), block_pt=round(block_h), splittable=splittable,
+                                    caption=label))
+                if splittable and not tall:
+                    breaches.append(dict(kind="T1", what=f"table {tname}", style=tst, _el=b, _need="nosplit",
+                                         detail=("no table style: may break between rows" if not st.exists("table", tst)
+                                                 else f"may-break-between-rows={mb!r}" + (f", keep-together={kt!r}" if kt else ""))
+                                         + ("" if exempt else f"; fits the {block_h:.0f} pt text block at 9 pt (lower bound {est:.0f} pt)")))
+                elif tall and not splittable:
+                    breaches.append(dict(kind="T4", what=f"table {tname}", style=tst, _el=b, _need="split", _label=label,
+                                         detail=f"taller than the {block_h:.0f} pt text block even at 9 pt (lower bound "
+                                                f"{est:.0f} pt): it breaks anyway, so it must split with repeated heading "
+                                                f"rows{' and its caption' if label else ''}"))
+                elif tall:
+                    hr = b.find(HROWS)
+                    hrows = list(hr.findall(ROW)) if hr is not None else []
+                    if len(hrows) < (2 if label else 1):
+                        breaches.append(dict(kind="T5", what=f"table {tname}", style=tst, _el=b, _need="split", _label=label,
+                                             detail=f"splits but repeats {len(hrows)} header row(s); needs "
+                                                    f"{'the caption row and ' if label else ''}its heading row(s)"))
+                    elif label:
+                        first = [c for c in hrows[0] if c.tag == CELL]
+                        ncol = len(column_widths(b, st, block_w)) or 1
+                        want = f"{label} (continued)"
+                        got = text_of(first[0]).strip() if len(first) == 1 else None
+                        if got != want or int(first[0].get(q("table:number-columns-spanned"), "1")) != ncol:
+                            breaches.append(dict(kind="T6", what=f"table {tname}", style=tst, _el=b, _need="split",
+                                                 _label=label, detail=f"splits but its first header row is not one cell "
+                                                 f"across all {ncol} columns reading {want!r} (got {got!r})"))
                 if jj is not None or kk is not None:
                     items.append(("table", b, blocks, i, jj, kk, f"table {tname}"))
                 continue
@@ -302,7 +518,8 @@ def check_doc(styles_xml: bytes, content_xml: bytes) -> dict:
                                          _el=x, _need="kwn", detail="frame paragraph does not keep with its caption below" if x is b
                                          else f"paragraph between {kind} and caption does not keep with next"))
         need_caption_together(cap, label)
-    return dict(tables=n_tables, figures=n_figs, breaches=breaches, uncaptioned=uncaptioned, _root=root)
+    return dict(tables=n_tables, figures=n_figs, breaches=breaches, uncaptioned=uncaptioned, heights=heights,
+                block_pt=round(block_h, 1), exempt=exempt, _root=root)
 
 
 # ------------------------------------------------------------------------------------------------ documents
@@ -317,17 +534,29 @@ def documents() -> tuple[list[Path], list[str]]:
     return docs, sorted(set(rows) - have)
 
 
+def doc_tier_family(p: Path) -> str:
+    import doc_tier
+    return doc_tier.family(p)
+
+
+def is_exempt(p: Path) -> bool:
+    import doc_tier
+    return doc_tier.family(p) in PENDING_HANDOVER
+
+
 def run(paths: list[Path]) -> dict:
     out = {}
     for p in paths:
         with zipfile.ZipFile(p) as z:
-            out[p] = check_doc(z.read("styles.xml"), z.read("content.xml"))
+            out[p] = check_doc(z.read("styles.xml"), z.read("content.xml"), exempt=is_exempt(p))
     return out
 
 
 # ------------------------------------------------------------------------------------------------- selftest
 _ST = (b'<office:document-styles xmlns:office="%s" xmlns:style="%s" xmlns:fo="%s"><office:styles>'
+       b'<style:default-style style:family="paragraph"><style:text-properties fo:font-size="9pt"/></style:default-style>'
        b'<style:style style:name="Text_20_body" style:family="paragraph"/>'
+       b'<style:style style:name="Big" style:family="paragraph"><style:text-properties fo:font-size="12pt"/></style:style>'
        b'<style:style style:name="Cap" style:family="paragraph" style:parent-style-name="Text_20_body">'
        b'<style:paragraph-properties fo:keep-with-next="always" fo:keep-together="always"/></style:style>'
        b'</office:styles></office:document-styles>') % (NS["office"].encode(), NS["style"].encode(), NS["fo"].encode())
@@ -349,6 +578,13 @@ def selftest() -> int:
             '<style:paragraph-properties fo:keep-with-next="always"/></style:style>')
     TOG = ('<style:style style:name="G" style:family="paragraph" style:parent-style-name="Text_20_body">'
            '<style:paragraph-properties fo:keep-together="always"/></style:style>')
+    TROW = '<table:table-row><table:table-cell><text:p>a row of the tall table</text:p></table:table-cell></table:table-row>'
+    HEAD = '<table:table-row><table:table-cell><text:p>Heading</text:p></table:table-cell></table:table-row>'
+    CONT = ('<table:table-row><table:table-cell table:number-columns-spanned="1"><text:p>Table 4 (continued)</text:p>'
+            '</table:table-cell></table:table-row>')
+    tall = '<table:table table:name="Z" table:style-name="T"><table:table-column/>' + TROW * 80 + '</table:table>'
+    T_SPLITK = ('<style:style style:name="T" style:family="table"><style:table-properties fo:keep-with-next="always" '
+                'style:may-break-between-rows="true"/></style:style>')
     tab = '<table:table table:name="X" table:style-name="T"><table:table-row><table:table-cell><text:p>1</text:p></table:table-cell></table:table-row></table:table>'
     fr = '<draw:frame draw:name="f1" text:anchor-type="as-char"><draw:image xlink:href="Pictures/a.png"/></draw:frame>'
     cases = [
@@ -370,6 +606,20 @@ def selftest() -> int:
         ("Paper M order: caption above each of two tables", T_NOKEEP, '<text:p text:style-name="Cap">Table 1. a</text:p>' + tab
          + '<text:p text:style-name="Cap">Table 2. b</text:p>' + tab.replace('"X"', '"Y"'), []),
         ("body sentence after a table is not a caption", T_NOKEEP, tab + '<text:p>Table 3 shows the rest.</text:p>', []),
+        # 1.1.0: T3-T6
+        ("T3 cell text at 12 pt", T_NOKEEP, tab.replace("<text:p>1", '<text:p text:style-name="Big">1'), ["T3"]),
+        ("T3 span at 10 pt", T_NOKEEP + '<style:style style:name="S10" style:family="text"><style:text-properties '
+         'fo:font-size="10pt"/></style:style>', tab.replace("<text:p>1", '<text:p><text:span text:style-name="S10">1</text:span>'), ["T3"]),
+        ("T4 tall table left unsplittable", T_NOKEEP, '<text:p text:style-name="Cap">Table 4. tall</text:p>' + tall, ["T4"]),
+        ("T5/T6 tall table split, no header rows", T_SPLITK, '<text:p text:style-name="Cap">Table 4. tall</text:p>' + tall, ["T5"]),
+        ("T6 tall table split, header rows, no caption row", T_SPLITK, '<text:p text:style-name="Cap">Table 4. tall</text:p>'
+         + tall.replace(TROW, f"<table:table-header-rows>{HEAD}</table:table-header-rows>" + TROW, 1)
+         .replace(HEAD + TROW, HEAD, 0), ["T5"]),
+        ("tall table split, caption row and heading repeat", T_SPLITK, '<text:p text:style-name="Cap">Table 4. tall</text:p>'
+         + tall.replace("<table:table-column/>", "<table:table-column/><table:table-header-rows>" + CONT + HEAD + "</table:table-header-rows>", 1), []),
+        ("tall table split, wrong caption row", T_SPLITK, '<text:p text:style-name="Cap">Table 4. tall</text:p>'
+         + tall.replace("<table:table-column/>", "<table:table-column/><table:table-header-rows>" + CONT.replace("4 (c", "5 (c") + HEAD + "</table:table-header-rows>", 1), ["T6"]),
+        ("short table split", T_SPLITK, '<text:p text:style-name="Cap">Table 4. short</text:p>' + tab, ["T1"]),
     ]
     miss = 0
     for name, auto, body, want in cases:
@@ -387,6 +637,7 @@ def main() -> int:
     ap.add_argument("--doc", help="one family (doc_tier family name)")
     ap.add_argument("--json", help="write the result as JSON to this path")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--tall", action="store_true", help="list every table's lower-bound height against the block")
     ap.add_argument("--check", action="store_true", help="the gate (the default)")
     a = ap.parse_args()
     if a.selftest:
@@ -408,6 +659,13 @@ def main() -> int:
         print(f"  {verdict} {p.name}: {r['tables']} table(s), {r['figures']} figure(s)"
               + (f"; {len(r['breaches'])} breach(es) " + ", ".join(f"{k} {v}" for k, v in sorted(kinds.items())) if r["breaches"] else "")
               + (f"; {len(r['uncaptioned'])} uncaptioned frame(s)" if r["uncaptioned"] else ""))
+        if r.get("exempt"):
+            print(f"           (T3-T6 exempt: pending handover to {PENDING_HANDOVER[doc_tier_family(p)]})")
+        if a.tall:
+            for t in r["heights"]:
+                if t["est_pt"] > 0.6 * t["block_pt"] or t["splittable"]:
+                    print(f"           {t['table']}: lower bound {t['est_pt']} pt of {t['block_pt']} pt"
+                          f"{' SPLITTABLE' if t['splittable'] else ''} caption={t['caption']}")
         if a.list:
             for b in r["breaches"]:
                 print(f"           {b['kind']} {b['what']} [style {b['style']}]: {b['detail']}")

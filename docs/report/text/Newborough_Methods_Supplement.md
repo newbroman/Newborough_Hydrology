@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_259.odt — do not edit. source-sha256=d3c7b4c56d3417ab pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_261.odt — do not edit. source-sha256=619793e3d2cb1950 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -7,7 +7,7 @@ Hollingham (2026) --- Hydrogeological Dynamics, Behavioural Clustering and Manag
 
 This document accompanies report.pdf and Supplementary_Material.pdf. It is the per-script methodological record of the analytical pipeline.
 
-Document version: 2.0.259 (December 2026).
+Document version: 2.0.261 (December 2026).
 
 ## []{#anchor-2}[]{#anchor-3}[]{#anchor-4}Pipeline at a glance
 
@@ -1778,58 +1778,57 @@ The suite-shared module sits at *src/utils/clearfell_common.py* and provides eve
 
 ### []{#anchor-243}[]{#anchor-244}[]{#anchor-245}Outputs (consolidated)
 
-  ------------ ---------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------
-  Sub-script   Output                                                                                   Description
-  10a          10a_01_ancova_comparison_table.csv                                                       8-row summary: 4 control tiers (Forest, Climate, Combined primary; FarField supplementary) × 2 zones; clearfell step, CI, p, R², N
-  10a          10a_02b_drift_design_equivalence.csv                                                     Coastal vs easting drift-design equivalence check (step, p, AIC per pairing)
-  10a          10a_09_control_well_spread.csv                                                           Section 3c per-control-well spread: single-control-well refits per tier; read by Script 25
-  10a          10a_09_coastal_scale_factor.csv                                                          s_coast per (control, zone): the Script 25 coastal amplitude each pair feels (M14 / D-076)
-  10a          10a_10_coastal_fixed1_sensitivity.csv                                                    Clearfell step with ξ pinned at unity (coastal_fixed1) vs free, per tier and zone
-  10a          10a_19_climate_timescale.csv                                                             Clearfell steps refitted with the climate as weighted means of rainfall less PET and as separate pre-felling models, per specification, tier and era
-  10a          10a_02_ancova_full_coefficients.csv                                                      Full model coefficients per (control, zone)
-  10a          10a_03_baci_timeseries.csv                                                               Raw and climate-corrected BACI displacement timeseries
-  10a          *10a_04..08\*.png*, *10a_S1..S3\*.png*                                                   Forest-control 3-panel BACI figures, CUSUM, climate-sensitivity scatter; supplementary 3-control panels
-  10b          10b_spatial_step_data.csv                                                                Per-well era means, scraping and felling step values, climate-corrected steps
-  10b          *10b_spatial\_\*\_raw.png*, *10b_spatial\_\*\_corrected.png*                             Four spatial step-change maps
-  10c          10c_forest_zone_correlations.csv                                                         β coefficient regression results vs elevation, distance from ridge, distance from coast
-  10c          10c_forest_zone_cluster_summary.csv                                                      C4 vs C3f t-test summary statistics (columns C5\_\* are group 5, C3f)
-  10c          10c_forest_zone_analysis/10c_01..04\*.png/.txt                                           β₁--β₂ scatter, β₂ elevation regression, boundary map, summary
-  10d          10d_01_summer_minima.csv                                                                 Per-well, per-year summer minimum with control centroids; *n_interpolated* column flags rows containing single-month interpolated Jun--Sep cells
-  10d          10d_02_summer_minima_shifts.csv                                                          Per-well pre/post shifts, t-test summary
-  10d          10d_03_mixed_model_results.csv                                                           Mixed-effects pooled step estimates per tier
-  10d          *10d_04_summer_minima_forest_ctrl.png*, *10d_05\_\*climate\*.png*                        4-panel summer-minimum figures
-  10e          10e_01_coefficient_shifts.csv                                                            Per-well Before / After β coefficients and Δβ across the five BACI tiers. Source for *load_clearfell_b2_multiplier()*
-  10e          10e_03_coefficient_shifts.png                                                            Before/after coefficient figure
-  10f          10f_01_ssm_residual_results.csv                                                          Per-well SSM forward-residual step estimates
-  10f          10f_02_synthetic_control_results.csv                                                     Zone-level synthetic-control step estimates
-  10g          10g_01_nw10_broadleaf_trend.csv                                                          NW10 summer-min anomaly trend data
-  10g          *10g_02_clearfell_transect.png*, *10g_03_clearfell_transect_steps.csv*                   Radial transect figure and step-vs-distance data
-  10g          10g_04_rolling_coefficients.csv                                                          48-month rolling SSM coefficients (Impact, C3, C4)
-  10h          10h_01_synthetic_calibration.csv                                                         Donor regression diagnostics (R², RMSE, hindcast)
-  10h          10h_02_ancova_comparison_table.csv                                                       Three variants × three controls ANCOVA results
-  10h          10h_03_ancova_full_coefficients.csv                                                      Full coefficients per (variant, control)
-  10h          10h_04_baci_timeseries.csv                                                               BACI timeseries per variant
-  10h          10h_05..10\*.png                                                                         Donor regression validation, three-panel BACI per variant, CUSUM, sensitivity
-  10i          10i_01_ceh34_hindcast.csv                                                                Spliced CEH34 series with *source* flag (*\'hindcast\'* or *\'observed\'*); consumed by 10a/10b/10e/10h via *apply_ceh34_hindcast()*
-  10i          10i_02_donor_regression.csv                                                              OLS fit parameters (α₀, β) and residual diagnostics for the CEH34 ← CEH9 regression
-  10i          10i_03_hindcast_diagnostic.png                                                           Three-panel donor-regression diagnostic figure
-  10j          10j_01_monthly_contrast_results.csv                                                      One-row summary of the monthly-mean Impact-vs-Edge contrast: coefficients, SE, CI, p, R², N
-  10j          10j_02_summer_contrast_results.csv                                                       One-row summary of the annual-summer-minimum Impact-vs-Edge contrast (measured-only summers): coefficients, SE, CI, p, R², N
-  10j          10j_03_contrast_timeseries.jpg                                                           Two-panel figure: zone centroids and raw Impact-minus-Edge differential
-  10j          10j_04_summer_minima_contrast.jpg                                                        Per-well and tier-mean annual summer-minimum trajectories
-  10k          10k_01_four_zone_results.csv                                                             Three primary zone-vs-Forest monthly felling contrasts: step, SE, CI, p, scraping step, CWB interaction, R², N
-  10k          10k_02_pairwise_contrasts.csv                                                            Six ordered pairwise felling contrasts with a *contrast_type* column segregating primary from derived
-  10k          10k_03_easting_sensitivity.csv                                                           Full model re-fit with and without the easting × time covariate --- robustness diagnostic
-  10k          10k_04..06\*.jpg                                                                         Zone-centroid hydrographs, differential series vs Forest centroid, pairwise-contrast forest-plot
-  10l          10l_01_four_zone_summer_results.csv                                                      Three primary zone-vs-Forest summer-minimum felling contrasts: step, SE, CI, p, well-year counts, R², N
-  10l          10l_02_summer_pairwise_contrasts.csv                                                     Six ordered pairwise summer-minimum contrasts with primary/derived *contrast_type* column
-  10l          10l_03_c3warren_summer_minima.csv                                                        C3/Warren-zone per-well summer-minimum series
-  10l          10l_04..05\*.jpg                                                                         Zone summer-minimum trajectories, summer-minimum pairwise-contrast forest-plot
-  10m          10m_01_wmc3_baci_era_steps.csv                                                           Per-era raw DiD gap steps (WMC3 minus Forest-control mean) for display
-  10m          10m_02_wmc3_baci_dual.png                                                                Dual-panel display figure: WMC3 vs forest-control mean; on-figure 10a ANCOVA headline
-  10m          10m_report_numbers.csv                                                                   Era DiD steps for reference / traceability
-  All          *10\[a,d,e,f,g,h,i,j,k,l\]\_report_numbers.csv* → *10_consolidated_report_numbers.csv*   All citable values from each sub-script, consolidated by *run_10_clearfell.py*
-  ------------ ---------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------
+  ----- ---------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------
+  10a   10a_01_ancova_comparison_table.csv                                                       8-row summary: 4 control tiers (Forest, Climate, Combined primary; FarField supplementary) × 2 zones; clearfell step, CI, p, R², N
+  10a   10a_02b_drift_design_equivalence.csv                                                     Coastal vs easting drift-design equivalence check (step, p, AIC per pairing)
+  10a   10a_09_control_well_spread.csv                                                           Section 3c per-control-well spread: single-control-well refits per tier; read by Script 25
+  10a   10a_09_coastal_scale_factor.csv                                                          s_coast per (control, zone): the Script 25 coastal amplitude each pair feels (M14 / D-076)
+  10a   10a_10_coastal_fixed1_sensitivity.csv                                                    Clearfell step with ξ pinned at unity (coastal_fixed1) vs free, per tier and zone
+  10a   10a_19_climate_timescale.csv                                                             Clearfell steps refitted with the climate as weighted means of rainfall less PET and as separate pre-felling models, per specification, tier and era
+  10a   10a_02_ancova_full_coefficients.csv                                                      Full model coefficients per (control, zone)
+  10a   10a_03_baci_timeseries.csv                                                               Raw and climate-corrected BACI displacement timeseries
+  10a   *10a_04..08\*.png*, *10a_S1..S3\*.png*                                                   Forest-control 3-panel BACI figures, CUSUM, climate-sensitivity scatter; supplementary 3-control panels
+  10b   10b_spatial_step_data.csv                                                                Per-well era means, scraping and felling step values, climate-corrected steps
+  10b   *10b_spatial\_\*\_raw.png*, *10b_spatial\_\*\_corrected.png*                             Four spatial step-change maps
+  10c   10c_forest_zone_correlations.csv                                                         β coefficient regression results vs elevation, distance from ridge, distance from coast
+  10c   10c_forest_zone_cluster_summary.csv                                                      C4 vs C3f t-test summary statistics (columns C5\_\* are group 5, C3f)
+  10c   10c_forest_zone_analysis/10c_01..04\*.png/.txt                                           β₁--β₂ scatter, β₂ elevation regression, boundary map, summary
+  10d   10d_01_summer_minima.csv                                                                 Per-well, per-year summer minimum with control centroids; *n_interpolated* column flags rows containing single-month interpolated Jun--Sep cells
+  10d   10d_02_summer_minima_shifts.csv                                                          Per-well pre/post shifts, t-test summary
+  10d   10d_03_mixed_model_results.csv                                                           Mixed-effects pooled step estimates per tier
+  10d   *10d_04_summer_minima_forest_ctrl.png*, *10d_05\_\*climate\*.png*                        4-panel summer-minimum figures
+  10e   10e_01_coefficient_shifts.csv                                                            Per-well Before / After β coefficients and Δβ across the five BACI tiers. Source for *load_clearfell_b2_multiplier()*
+  10e   10e_03_coefficient_shifts.png                                                            Before/after coefficient figure
+  10f   10f_01_ssm_residual_results.csv                                                          Per-well SSM forward-residual step estimates
+  10f   10f_02_synthetic_control_results.csv                                                     Zone-level synthetic-control step estimates
+  10g   10g_01_nw10_broadleaf_trend.csv                                                          NW10 summer-min anomaly trend data
+  10g   *10g_02_clearfell_transect.png*, *10g_03_clearfell_transect_steps.csv*                   Radial transect figure and step-vs-distance data
+  10g   10g_04_rolling_coefficients.csv                                                          48-month rolling SSM coefficients (Impact, C3, C4)
+  10h   10h_01_synthetic_calibration.csv                                                         Donor regression diagnostics (R², RMSE, hindcast)
+  10h   10h_02_ancova_comparison_table.csv                                                       Three variants × three controls ANCOVA results
+  10h   10h_03_ancova_full_coefficients.csv                                                      Full coefficients per (variant, control)
+  10h   10h_04_baci_timeseries.csv                                                               BACI timeseries per variant
+  10h   10h_05..10\*.png                                                                         Donor regression validation, three-panel BACI per variant, CUSUM, sensitivity
+  10i   10i_01_ceh34_hindcast.csv                                                                Spliced CEH34 series with *source* flag (*\'hindcast\'* or *\'observed\'*); consumed by 10a/10b/10e/10h via *apply_ceh34_hindcast()*
+  10i   10i_02_donor_regression.csv                                                              OLS fit parameters (α₀, β) and residual diagnostics for the CEH34 ← CEH9 regression
+  10i   10i_03_hindcast_diagnostic.png                                                           Three-panel donor-regression diagnostic figure
+  10j   10j_01_monthly_contrast_results.csv                                                      One-row summary of the monthly-mean Impact-vs-Edge contrast: coefficients, SE, CI, p, R², N
+  10j   10j_02_summer_contrast_results.csv                                                       One-row summary of the annual-summer-minimum Impact-vs-Edge contrast (measured-only summers): coefficients, SE, CI, p, R², N
+  10j   10j_03_contrast_timeseries.jpg                                                           Two-panel figure: zone centroids and raw Impact-minus-Edge differential
+  10j   10j_04_summer_minima_contrast.jpg                                                        Per-well and tier-mean annual summer-minimum trajectories
+  10k   10k_01_four_zone_results.csv                                                             Three primary zone-vs-Forest monthly felling contrasts: step, SE, CI, p, scraping step, CWB interaction, R², N
+  10k   10k_02_pairwise_contrasts.csv                                                            Six ordered pairwise felling contrasts with a *contrast_type* column segregating primary from derived
+  10k   10k_03_easting_sensitivity.csv                                                           Full model re-fit with and without the easting × time covariate --- robustness diagnostic
+  10k   10k_04..06\*.jpg                                                                         Zone-centroid hydrographs, differential series vs Forest centroid, pairwise-contrast forest-plot
+  10l   10l_01_four_zone_summer_results.csv                                                      Three primary zone-vs-Forest summer-minimum felling contrasts: step, SE, CI, p, well-year counts, R², N
+  10l   10l_02_summer_pairwise_contrasts.csv                                                     Six ordered pairwise summer-minimum contrasts with primary/derived *contrast_type* column
+  10l   10l_03_c3warren_summer_minima.csv                                                        C3/Warren-zone per-well summer-minimum series
+  10l   10l_04..05\*.jpg                                                                         Zone summer-minimum trajectories, summer-minimum pairwise-contrast forest-plot
+  10m   10m_01_wmc3_baci_era_steps.csv                                                           Per-era raw DiD gap steps (WMC3 minus Forest-control mean) for display
+  10m   10m_02_wmc3_baci_dual.png                                                                Dual-panel display figure: WMC3 vs forest-control mean; on-figure 10a ANCOVA headline
+  10m   10m_report_numbers.csv                                                                   Era DiD steps for reference / traceability
+  All   *10\[a,d,e,f,g,h,i,j,k,l\]\_report_numbers.csv* → *10_consolidated_report_numbers.csv*   All citable values from each sub-script, consolidated by *run_10_clearfell.py*
+  ----- ---------------------------------------------------------------------------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ### []{#anchor-245}[]{#anchor-246}[]{#anchor-247}Where the result appears in the report
 

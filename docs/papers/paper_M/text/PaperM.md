@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_168.odt — do not edit. source-sha256=33d3c74e4a17afeb pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_170.odt — do not edit. source-sha256=a7949f261ee27a83 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
@@ -54,7 +54,7 @@ Newborough Warren (Anglesey, Wales) is a coastal dune system of 865 ha (Figure 1
   RAF Valley (Met Office)                                                  Monthly rainfall and temperature; Thornthwaite PET                                                                 1930--2026     one station                             The forcing of every model and both hindcasts
   RAF Valley, MIDAS Open hourly weather (Met Office)                       Wind, humidity and radiation; Penman--Monteith PET                                                                 1957--2023     one station                             The check on the PET method (Section 4.7); the PET panel of Figure 4; the Penman--Monteith projections (Section 4.8, Figure 14)
   Countryside Council for Wales                                            Monthly water levels at wells the network still reads                                                              1989--96       9 wells                                 The drier-period hindcast (Sections 3.6 and 4.4)
-  Ranwell (1959)                                                           Monthly water levels at slack sites, positions approximate                                                         1951--53       3 sites                                 The seasons hindcast (Sections 3.6 and 4.4)
+  Ranwell (1959)                                                           Monthly water levels at slack sites, positions approximate                                                         1951--53       3 sites                                 The seasons hindcast, at 11 pairings with modern wells (Sections 3.6 and 4.4)
   Differential-GPS survey                                                  Ground elevation at the wells                                                                                      2010           59 of the 66 reference wells            The floor at mean high water (Section 3.2)
   LiDAR terrain model (Natural Resources Wales and the Welsh Government)   Ground elevation at the other wells; the site hillshade                                                            2021--22       7 of the 66 reference wells             The floor at mean high water, the site map and the LiDAR check (Sections 3.2 and 4.7)
   UKCP18 probabilistic projections (Met Office Hadley Centre, 2018)        Seasonal changes in rainfall and temperature, RCP8.5; humidity and radiation for the Penman--Monteith comparison   2050s, 2080s   Wales                                   The projections (Sections 3.8 and 4.8)
@@ -584,7 +584,7 @@ Figure B1 sets each well's coefficients as Pastas fits them beside the fitted-fl
   Projection: summer fall positive, and larger in the 2080s than the 2050s   ---                ---     ---     yes
   -------------------------------------------------------------------------- ------------------ ------- ------- -----
 
-![](Pictures/NRG_v1_153_48_01_pastas_vs_ssm.png){width="277.77pt" height="500.0000pt"}
+![](Pictures/NRG_v1_153_48_01_pastas_vs_ssm.png){width="349.99pt" height="630.0000pt"}
 
 Figure B1. Each well's coefficients as fitted by Pastas, with its autoregressive noise model, against the fitted-floor model's, on the full record, January 2010 to February 2026, coloured by well group. Top: β₁, β₂ and β₃, recovered from Pastas's parameters; below: Pastas's own gain, response time, PET weight *f* and base level. Crosses: main-forest wells whose Pastas response time is not identified, being longer than 0.5 times the months fitted or with a standard error more than 0.5 times its value; they are left out of each panel's ρ. Dashed: 1:1.
 

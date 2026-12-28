@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_JoH_v1_25.odt — do not edit. source-sha256=d130a5fa02cfa154 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_JoH_v1_26.odt — do not edit. source-sha256=3a365a8fbccca6b1 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Choosing a head-only groundwater model by its forecast, not its fit: split-sample and historical tests of the drainage floor
@@ -15,7 +15,7 @@ Draft --- 2026
 
 # []{#anchor}Abstract
 
-Head-only models fitted to monthly dipwell records forecast wetland water tables, and are usually chosen by their fit. Four are compared by how well they forecast unseen months, each adding one assumption about drainage: a water budget, with none; the traditional linear model (TLM), which drains a constant amount; a model draining to a fixed floor; and one that fits its floor, as in Pastas. The tests use 66 dipwells in a Welsh coastal dune aquifer and two historical records. Run freely across a January 2018 split, the TLM fails (median Nash--Sutcliffe efficiency −0.66 forward, −0.17 reverse). The fitted-floor model forecasts best (0.77 and 0.79, against 0.60 and 0.69 with the floor fixed at 3.7 m), scores 0.71 from two years of record, and best reproduces the seasons of 1951--53 at the three nearest pairings (0.83 against 0.46), though not over all 11. Over the drier 1989--96 it puts the open-ground water table 0.14 m too high, higher than any modern span put it. No model forecasts under the main pine forest. A neighbour's coefficients serve nearly as well as a well's own on the open dune (r² 0.82 against 0.83). With Thornthwaite PET, its heat index kept as recorded, the model projects UKCP18 RCP8.5 summer falls of 0.18 m (2050s) and 0.37 m (2080s), as Penman--Monteith does here; Oudin's formula gives two-thirds. A head-only model's forecast should be tested against a climate it was not fitted on.
+Head-only models fitted to monthly dipwell records forecast wetland water tables, and are usually chosen by their fit. Four are compared by how well they forecast unseen months, each adding one assumption about drainage: a water budget, with none; the traditional linear model (TLM), which drains a constant amount; a model draining to a fixed floor; and one that fits its floor, as in Pastas. The tests use 66 dipwells in a Welsh coastal dune aquifer and two historical records. Run freely across a January 2018 split, the TLM fails (median Nash--Sutcliffe efficiency −0.66 forward, −0.17 reverse). The fitted-floor model forecasts best (0.77 and 0.79, against 0.60 and 0.69 with the floor fixed at 3.7 m) and scores 0.71 from two years of record. Of the historical records, Ranwell's 1951--53 readings at three sites are matched best by the fitted-floor model when each site is paired with its nearest modern well (0.83 against 0.46), but not when every well in the same basin is used. Over the drier 1989--96 it puts the open-ground water table 0.14 m too high, higher than any modern span put it. No model forecasts under the main pine forest. A neighbour's coefficients serve nearly as well as a well's own on the open dune (r² 0.82 against 0.83). With Thornthwaite PET, its heat index kept as recorded, the model projects UKCP18 RCP8.5 summer falls of 0.18 m (2050s) and 0.37 m (2080s), as Penman--Monteith does here, though for offsetting reasons; Oudin's formula gives two-thirds. A head-only model's forecast should be tested against a climate it was not fitted on.
 
 **Keywords:** groundwater forecasting; model selection; differential split-sample test; hindcast; drainage base; linear reservoir; Pastas
 
@@ -25,7 +25,7 @@ Head-only models fitted to monthly dipwell records forecast wetland water tables
 -   Fitting the drainage floor forecasts best; fixing it too deep harms the forecast
 -   Two years of record give a usable forecast; a neighbour's fit serves a new well
 -   A drier past period tests the forecast; no model forecasts under the main forest
--   Here, Thornthwaite PET, heat index as recorded, matched the Penman--Monteith fall
+-   PET method sets the projected fall: Oudin gives two-thirds of Penman--Monteith's
 
 # []{#anchor}1. Introduction
 
@@ -48,7 +48,7 @@ The data are those a site manager can readily obtain, so the tests can be repeat
 
 Four general questions are asked. (1) Does choosing a model by its forecast, rather than its fit, change which model is chosen, or how far it can be trusted? (2) Does fitting the drainage floor, rather than fixing it, change the forecast and the response time a projection depends on? (3) How much record does a forecast need, and can a neighbouring well's coefficients stand in for a new well's own? (4) What does a record from a different climate reveal that a split of the modern record does not?
 
-The answer expected to carry beyond this site is a procedure, not a set of coefficients. Fit the floor rather than fixing it. Do not free-run a model whose drainage is constant. Before a model's forecast is trusted, test it against a climate it was not fitted on, with its fitting basis declared. Section 2 describes the site, the record and the fitting bases; Section 3 the models and the tests; Section 4 the results; and Section 5 how the chosen model is used, where it falls short, how the results compare with published work and how the tests can be applied elsewhere. Section 6 concludes.
+The answer expected to carry beyond this site is a procedure, not a set of coefficients. Fit the floor rather than fixing it. Do not trust a model whose drainage is constant to forecast: run freely, it has no level to return to. Before a model's forecast is trusted, test it against a climate it was not fitted on, with its fitting basis declared. Section 2 describes the site, the record and the fitting bases; Section 3 the models and the tests; Section 4 the results; and Section 5 how the chosen model is used, where it falls short, how the results compare with published work and how the tests can be applied elsewhere. Section 6 concludes.
 
 # []{#anchor}2. Site, record and fitting bases
 
@@ -63,7 +63,7 @@ Newborough Warren (Anglesey, Wales) is a coastal dune system of 865 ha (Figure 1
   RAF Valley (Met Office)                                                  Monthly rainfall and temperature; Thornthwaite PET                                                                 1930--2026     one station                             The forcing of every model and both hindcasts
   RAF Valley, MIDAS Open hourly weather (Met Office)                       Wind, humidity and radiation; Penman--Monteith PET                                                                 1957--2023     one station                             The check on the PET method (Section 4.7); the PET panel of Figure 4; the Penman--Monteith projections (Section 4.8, Figure 14)
   Countryside Council for Wales                                            Monthly water levels at wells the network still reads                                                              1989--96       9 wells                                 The drier-period hindcast (Sections 3.6 and 4.4)
-  Ranwell (1959)                                                           Monthly water levels at slack sites, positions approximate                                                         1951--53       3 sites                                 The seasons hindcast (Sections 3.6 and 4.4)
+  Ranwell (1959)                                                           Monthly water levels at slack sites, positions approximate                                                         1951--53       3 sites                                 The seasons hindcast, at 11 pairings with modern wells (Sections 3.6 and 4.4)
   Differential-GPS survey                                                  Ground elevation at the wells                                                                                      2010           59 of the 66 reference wells            The floor at mean high water (Section 3.2)
   LiDAR terrain model (Natural Resources Wales and the Welsh Government)   Ground elevation at the other wells; the site hillshade                                                            2021--22       7 of the 66 reference wells             The floor at mean high water, the site map and the LiDAR check (Sections 3.2 and 4.7)
   UKCP18 probabilistic projections (Met Office Hadley Centre, 2018)        Seasonal changes in rainfall and temperature, RCP8.5; humidity and radiation for the Penman--Monteith comparison   2050s, 2080s   Wales                                   The projections (Sections 3.8 and 4.8)
@@ -620,7 +620,7 @@ Figure B1 sets each well's coefficients as Pastas fits them beside the fitted-fl
   Projection: summer fall positive, and larger in the 2080s than the 2050s   ---                ---     ---     yes
   -------------------------------------------------------------------------- ------------------ ------- ------- -----
 
-![](Pictures/NRG_v1_153_48_01_pastas_vs_ssm.png){width="277.77pt" height="500.0000pt"}
+![](Pictures/NRG_v1_153_48_01_pastas_vs_ssm.png){width="349.99pt" height="630.0000pt"}
 
 Figure B1. Each well's coefficients as fitted by Pastas, with its autoregressive noise model, against the fitted-floor model's, on the full record, January 2010 to February 2026, coloured by well group. Top: β₁, β₂ and β₃, recovered from Pastas's parameters; below: Pastas's own gain, response time, PET weight *f* and base level. Crosses: main-forest wells whose Pastas response time is not identified, being longer than 0.5 times the months fitted or with a standard error more than 0.5 times its value; they are left out of each panel's ρ. Dashed: 1:1.
 

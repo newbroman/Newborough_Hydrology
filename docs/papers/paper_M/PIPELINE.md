@@ -50,7 +50,7 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | 49 | `39_ccw_hindcast.py` | SSM hindcast against the 1989–96 CCW record | 78 field(s); Figure 9; feeds 50a_record_length, 50b_datum_bases, 48b_pastas_robustness | `39_04_hindcast.png`, `39_report_numbers.csv` |
 | 50 | `40_shoreline_retreat.py` | Shoreline retreat from the digitised coastline epochs | feeds 20_spatial_figures, 25_coastal_gradient, 38_coastal_transect, 44_ranwell_hindcast | — |
 | 55 | `43_ranwell_sites.py` | Ranwell Fig 3 water-table sites | feeds 44_ranwell_hindcast | — |
-| 56 | `44_ranwell_hindcast.py` | Ranwell's 1951–53 readings against the SSM hindcast and the modern water-table surface | 11 field(s); Figure 10; Table C1; feeds 50b_datum_bases, 50c_transfer | `44_04_hindcast_metrics.csv`, `44_07c_hindcast_paper.png`, `44_report_numbers.csv` |
+| 56 | `44_ranwell_hindcast.py` | Ranwell's 1951–53 readings against the SSM hindcast and the modern water-table surface | 11 field(s); Figure 10; Table 1; Table C1; feeds 50b_datum_bases, 50c_transfer | `44_04_hindcast_metrics.csv`, `44_07c_hindcast_paper.png`, `44_report_numbers.csv` |
 | 57 | `45_wet_area_model.py` | The Sentinel-2 wet-area model | feeds 46_wet_area_feed | `45_report_numbers.csv` |
 | 58 | `46_wet_area_feed.py` | The public wet-area feed living/wet_area_model.json | feeds 19_spatial_groundwater, 47b_hindcast_paper | — |
 | 59 | `47b_hindcast_paper.py` | The century hindcast's numbers and paper figure without the film | 8 field(s); Figure 13 | `47_06b_free_run_vs_wells_paper.png`, `47_report_numbers.csv` |
@@ -108,7 +108,7 @@ Layers of a figure drawn from a step that is deliberately not on the route. The 
 
 | Table | Caption (first sentence) | Source CSV | Step | Fields in the table, by source |
 |---|---|---|---|---|
-| Table 1 | The records used in this paper. | `outputs/48_pastas_crosscheck/48_09_data_sources.csv` | `48_pastas_crosscheck.py` | — |
+| Table 1 | The records used in this paper. | `outputs/44_ranwell_hindcast/44_report_numbers.csv`, `outputs/48_pastas_crosscheck/48_09_data_sources.csv` | `44_ranwell_hindcast.py`, `48_pastas_crosscheck.py` | — |
 | Table 2 | The three models’ coefficients at Newborough, by well set (Section 2), each fitted per well on the comparison window. | `outputs/48_pastas_crosscheck/48_06_wellset_summary.csv`, `outputs/48_pastas_crosscheck/48_report_numbers.csv`, `outputs/50a_record_length/50a_report_numbers.csv` | `48_pastas_crosscheck.py`, `50a_record_length.py` | 48_pastas_crosscheck (4) |
 | Table 3 | Free-running skill of the three models (the fixed floor at both its depths), each fitted per well on the reference well’s 98-month comparison window … | `outputs/08_model_benchmarking/08_wellset_nse_medians.csv` | `08_model_benchmarking.py` | — |
 | Table 4 | The three models (the fixed floor at both its depths) on every test in this paper. | — (fields only) | — | 08_model_benchmarking (8), 39_ccw_hindcast (16), 44_ranwell_hindcast (9), 48_pastas_crosscheck (8), 50a_record_length (7), 50b_datum_bases (6), src/utils/config (1) |

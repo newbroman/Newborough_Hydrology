@@ -215,7 +215,7 @@
 | `fig_scraping_summer_minima.jpg` | Paper 2 | Figure 2 | CEH36 vs CEH4 paired summer minima |
 | `fig_summer_minima_violin.jpg` | Paper 2 | Figure 4 | Summer-minimum distributions by tier |
 
-## Outputs no exhibit renders (686)
+## Outputs no exhibit renders (690)
 
 *Not a fault on its own — most outputs are intermediates. Listed so that an output which SHOULD be on a page is visible when it is not.*
 
@@ -624,7 +624,7 @@
 
 *Was `VALUE_REGISTER.md` (T-82, 2026-12-08). Derived live from `tools/citation_index.csv` and `tools/symbol_register.csv`. The exhibits above are keyed by output file; so are the VALUES and SYMBOLS here, so one output file's change names every table, figure, cited value and glyph downstream of it.*
 
-**203 output file(s)** supply **4592 cited quantity(ies)**; **52 symbol sense(s)** registered, 29 bound to an output column, 23 not.
+**203 output file(s)** supply **4592 cited quantity(ies)**; **53 symbol sense(s)** registered, 29 bound to an output column, 24 not.
 
 ### Cited quantities by output file
 
@@ -5257,7 +5257,7 @@
 | ψ | `psi_easting` | coefficient on the per-well Easting x Time interaction in th | `10a_01_ancova_comparison_table.csv`, `10a_02_ancova_full_coefficients.csv`, `10a_02b_drift_design_equivalence.csv`, `10a_03_baci_timeseries.csv`, `10a_09_coastal_scale_factor.csv`, `10a_09_control_well_spread.csv` … |
 | ψ | `psi_easting_drift` | coefficient on easting × time in the clearfell ANCOVA-BACI ( | `03_19_per_well_recession_full_record.csv`, `03_master_data.csv`, `07_05_clusters_vs_covariates.csv`, `10a_01_ancova_comparison_table.csv`, `10a_09_coastal_scale_factor.csv`, `10a_09_control_well_spread.csv` … |
 
-### Symbols with no output column (23)
+### Symbols with no output column (24)
 
 *Notation rather than data for most of these. Worth a look when a glyph here is one the pipeline is supposed to compute.*
 
@@ -5272,6 +5272,7 @@
 | I | `I_moran` | Moran's I, the spatial-autocorrelation statistic (standard u |
 | I | `I_roman` | the Roman numeral I numbering a part of a multi-part work, a |
 | L | `L_boussinesq` | flow-path geometry length in the Boussinesq reading of b3 |
+| N | `N_stable_beta3` | months of record needed for a stable β₃ (and so a stable res |
 | c | `c_cluster` | cluster index, paired with w for well index in the per-well  |
 | c | `c_farfield` | far-field asymptote of the coastal decay model |
 | c | `c_intercept` | the fitted intercept of a linear model; zero in the SSM, whi |

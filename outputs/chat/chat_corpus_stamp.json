@@ -1,11 +1,11 @@
 {
- "source_sha256": "370073e2b0ce949149496d817662f1eba2c7f23901bc716246b7453115ba09fd",
+ "source_sha256": "76f61ce4d1ef3563bb5c3bb3f78d955c01e6f55a90fc686160fe7ab014ccee0b",
  "page_sha256": "ae99af87a7d1b7cf419474c22bf063a2522675064cc494d9491aa9b051780a2f",
  "builder": "tools/build_chat_corpus.py 1.3.0",
  "counts": {
-  "sources": 116,
-  "chunks": 1503,
-  "numbers": 13829,
+  "sources": 117,
+  "chunks": 1506,
+  "numbers": 14093,
   "references": 25
  },
  "sources": [
@@ -110,6 +110,7 @@
   "outputs/47_hindcast_film/47_report_numbers.csv",
   "outputs/48_pastas_crosscheck/48_report_numbers.csv",
   "outputs/48b_pastas_robustness/48b_report_numbers.csv",
+  "outputs/48c_estimator_synthetic/48c_report_numbers.csv",
   "outputs/50a_record_length/50a_report_numbers.csv",
   "outputs/50b_datum_bases/50b_report_numbers.csv",
   "outputs/50c_transfer/50c_report_numbers.csv",

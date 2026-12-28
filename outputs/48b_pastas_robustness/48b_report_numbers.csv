@@ -1,5 +1,5 @@
 Parameter,Well,Era,Value,Unit,Note
-pastasrob_check_fall_2050s_ff_minus_50b,,,-5.551115123125783e-17,m,identity: the fitted floor's paper-set fall here less Script 50b's own (expected 0)
+pastasrob_check_fall_2050s_ff_minus_50b,,,0.0,m,identity: the fitted floor's paper-set fall here less Script 50b's own (expected 0)
 pastasrob_check_fall_2080s_ff_minus_50b,,,0.0,m,identity: the fitted floor's paper-set fall here less Script 50b's own (expected 0)
 pastasrob_ident_fwd_n,,,60.0,count,"wells Pastas identifies, fwd training side; split at 2018-01, record from 2010-01"
 pastasrob_ident_fwd_of,,,66.0,count,"wells fitted, fwd training side"
@@ -190,7 +190,7 @@ pastasrob_fall_2050s_n_paper,,,56.0,count,pair wells
 pastasrob_fall_2050s_delta_common,,,0.013230876252068091,m,"Pastas less fitted floor, common set; material beyond 0.02 m"
 pastasrob_fall_2050s_delta_paper,,,0.01671651328139226,m,"Pastas less fitted floor, paper set"
 pastasrob_fall_2050s_material,,,not material,text,"common set, |delta| > 0.02 m"
-pastasrob_fall_2050s_fixed_paper,,,0.2240535556834279,m,fixed floor at 3.7 m (50b_report_numbers model_a p50)
+pastasrob_fall_2050s_fixed_paper,,,0.22405355568342794,m,fixed floor at 3.7 m (50b_report_numbers model_a p50)
 pastasrob_fall_2080s_ff_paper_p10,,,0.1337191890355714,m,"2080s, fitted floor, paper set, 10th percentile of the fall; UKCP18 RCP8.5, thornthwaite_I_baseline PET, the pair wells of 50_08 at 3.7 m; 50th percentile over the samples of the median over wells; a fall quoted positive"
 pastasrob_fall_2080s_ff_paper_p50,,,0.3667819404588426,m,"2080s, fitted floor, paper set, 50th percentile of the fall; UKCP18 RCP8.5, thornthwaite_I_baseline PET, the pair wells of 50_08 at 3.7 m; 50th percentile over the samples of the median over wells; a fall quoted positive"
 pastasrob_fall_2080s_ff_paper_p90,,,0.6022647634294983,m,"2080s, fitted floor, paper set, 90th percentile of the fall; UKCP18 RCP8.5, thornthwaite_I_baseline PET, the pair wells of 50_08 at 3.7 m; 50th percentile over the samples of the median over wells; a fall quoted positive"
@@ -208,7 +208,7 @@ pastasrob_fall_2080s_n_paper,,,56.0,count,pair wells
 pastasrob_fall_2080s_delta_common,,,0.02910677408461615,m,"Pastas less fitted floor, common set; material beyond 0.02 m"
 pastasrob_fall_2080s_delta_paper,,,0.0362982626814678,m,"Pastas less fitted floor, paper set"
 pastasrob_fall_2080s_material,,,material,text,"common set, |delta| > 0.02 m"
-pastasrob_fall_2080s_fixed_paper,,,0.4608979332408209,m,fixed floor at 3.7 m (50b_report_numbers model_a p50)
+pastasrob_fall_2080s_fixed_paper,,,0.46089793324082096,m,fixed floor at 3.7 m (50b_report_numbers model_a p50)
 pastasrob_n_material_common,,,2.0,count,headline medians (common set) differing by more than 0.02
 pastasrob_material_list,,,1989-96 open-ground bias; summer fall 2080s,text,which
 pastasrob_n_orderings_tested,,,14.0,count,"orderings and signs the paper claims, tested"

@@ -1778,7 +1778,7 @@ TABLES = [
             {"col": "source_id", "fmt": "map", "map": {
                 "dipwells": "Every fit, from January 2010, and every test; the 2005–09 readings serve only the gap-fill test (Section 3.6)",  # Martin, Paper M v1_109 edit (2026-12-20)
                 "raf_valley_monthly": "The forcing of every model and both hindcasts",
-                "midas_hourly": "The check on the PET method (Section 4.7); the Penman–Monteith projections (Section 4.8, Figure 14)",  # 2026-12-27i (B4)
+                "midas_hourly": "The check on the PET method (Section 4.7); the PET panel of Figure 4; the Penman–Monteith projections (Section 4.8, Figure 14)",  # 2026-12-27i (B4); 2026-12-28a (Gemini e2: Figure 4's top panel plots Penman–Monteith PET)
                 "ccw": "The drier-period hindcast (Sections 3.5 and 4.4)",  # 2026-12-27i (B1): 84 months, not a decade
                 "ranwell": "The seasons hindcast (Sections 3.5 and 4.4)",
                 "dgps": "The floor at mean high water (Section 3.2)",  # v1_119: the fixed floor is Section 3.2
@@ -1790,7 +1790,7 @@ TABLES = [
         "id": "paperM/Table3",
         "doc": "docs/papers/paper_M/PaperM_v*.odt",
         "table_name": "Table3",
-        "caption": "Paper M - the three models' coefficients, by well set (Script 48 48_06; Script 50a for L_B)",
+        "caption": "Paper M - the three models' coefficients, by well set (Script 48 48_06; Script 50a for N_β3, the record for a stable β₃; D-388)",
         # 2026-12-10 (Paper M v1_71; Martin: "Add the coefficients for the fixed floor and the TLM"): transposed,
         # one table column per well set and one row per model coefficient; per-well medians (Script 48 1.17.0).
         # The drainage share and the mean-reversion times leave with Paper M's Section 6 (v1_71).
@@ -1802,7 +1802,7 @@ TABLES = [
         "header": ["Model and coefficient", "Open dune", "Coastal forest", "Main forest", "All wells"],
         "columns": [
             # 2026-12-17 (audit A7(a); Script 48 1.23.0): the main forest is a range over its wells, never a median
-            # (Paper M Section 5.2); the fitted floor's beta_3 and L_B are not quoted there.
+            # (Paper M Section 5.2); the fitted floor's beta_3 and N_β3 are not quoted there.
             {"label": "Fitted floor: β₁", "col": "beta_1_B", "fmt": "fixed", "dp": 3,
              "unless": {"well_set": ["main_forest"]},
              "else": {"fmt": "template", "template": "{beta_1_B_min:.3f} to {beta_1_B_max:.3f}"}},
@@ -1814,7 +1814,8 @@ TABLES = [
             # recession time -1/ln(1 - beta_3), per well, median over the set; not quoted under the main forest.
             {"label": "Fitted floor: response time (months)", "col": "recession_B_months", "fmt": "fixed", "dp": 1,
              "unless": {"well_set": ["main_forest"]}, "else": "—"},
-            {"label": "Fitted floor: L_B (months)", "fmt": "template", "template": "{b:.0f}",
+            {"label": "Fitted floor: Nβ3 (months)",  # 2026-12-28a (D-388): N with ONE true subscript span "β3" in the ODT (odt_edit.subscript; Martin: the 3 is not double-subscripted); the label is its joined text
+              "fmt": "template", "template": "{b:.0f}",
              "params": {"b": {"source": "r50", "param": "reclen_stable_length_months_B_median_{well_set}"}},
              "unless": {"well_set": ["main_forest"]}, "else": "—"},
             {"label": "Fixed floor: β₁", "col": "beta_1_A", "fmt": "fixed", "dp": 3,

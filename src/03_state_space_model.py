@@ -88,7 +88,7 @@ Full per-script methodology: see chapter S.3 of the Methods Supplement
 (docs/report/Supplementary_Material_Methods.pdf).
 """
 
-__version__ = "1.36.0"  # 2026-12-10 (D-373; Martin: "Paper M version 1-7.1 should report the 0001 limit"): report number model_b_beta3_min, the bound MODEL_B_BETA3_MIN itself, so Paper M quotes it as a field. Additive: no existing key moves. Was "1.35.0"  # 2026-11-27 (D-349): every fit states start=RECORD_FIT_START (_fit_b requires it); the bootstrap, leave-one-out, C1 split and n_wells on cluster-level wells (A6); the m AOD series and mean elevations from cluster-level wells, the scalar from 2010 (A6). Was "1.34.0"  # 2026-11-27 (D-348): centroids, the composition check and the open-dune warren fit from cluster-level members only; 03_master_data.csv carries the D-348 membership columns. Was "1.33.0"  # Hollingham (2026) - 2026-11-22. cluster_well_median_beta_3_drainage per cluster (03_report_numbers):
+__version__ = "1.37.0"  # 2026-12-28 (P4, changelog 2026-12-28a; Martin's coordinator card on the Gemini review of PaperM_JoH v1_13, m4): per_well_window_sensitivity() appends fit_method, n_censored, fit_method_model_a and n_censored_model_a to 03_15 (the path each fit took, read from the fit), and _censored_fit_report_numbers() emits fit_ml_n_wells_<basis>_<form>, fit_ml_n_censored_months_<basis>_<form> and fit_ml_n_wells_fitted_<basis>, the wells named in the note. Additive: no coefficient moves. Was "1.36.0"  # 2026-12-10 (D-373; Martin: "Paper M version 1-7.1 should report the 0001 limit"): report number model_b_beta3_min, the bound MODEL_B_BETA3_MIN itself, so Paper M quotes it as a field. Additive: no existing key moves. Was "1.35.0"  # 2026-11-27 (D-349): every fit states start=RECORD_FIT_START (_fit_b requires it); the bootstrap, leave-one-out, C1 split and n_wells on cluster-level wells (A6); the m AOD series and mean elevations from cluster-level wells, the scalar from 2010 (A6). Was "1.34.0"  # 2026-11-27 (D-348): centroids, the composition check and the open-dune warren fit from cluster-level members only; 03_master_data.csv carries the D-348 membership columns. Was "1.33.0"  # Hollingham (2026) - 2026-11-22. cluster_well_median_beta_3_drainage per cluster (03_report_numbers):
 #   report9 quotes the C4 per-well median beta_3 beside NW10's, and it had no key (Martin: "creae one").
 __version_prev__ = "1.32.0"  # Hollingham (2026) - 2026-11-13 (J-9 phase 3, first step; Martin 2026-11-13 "Yes to both
 #   questions"). Every Model B row also carries se_alpha and corr_alpha_beta_3 (fit_ssm's with_corr, now on for the
@@ -789,8 +789,37 @@ def per_well_window_sensitivity(master_df: pd.DataFrame,
                 "beta_3_significant_positive": bool(
                     fit["beta_3_drainage"] > 0 and fit["pvalue_beta_3"] < 0.05),
                 **_b_extra(fit), **_a_cols(fit_a),
+                # 1.37.0 (P4, changelog 2026-12-28a): which path the fitter took. "censored_ml_ghk" where a month the
+                # well was found dry (model_utils.CENSORED_STATES) falls inside the window and the fit is the censored
+                # maximum likelihood; "ols" otherwise. Read from the fit itself, never re-derived from the dry rule.
+                "fit_method": fit.get("method", "ols"), "n_censored": int(fit.get("n_censored", 0) or 0),
+                "fit_method_model_a": (fit_a.get("method", "ols") if fit_a else ""),
+                "n_censored_model_a": (int(fit_a.get("n_censored", 0) or 0) if fit_a else 0),
             })
     return pd.DataFrame(rows)
+
+
+def _censored_fit_report_numbers(rpt, pw_df: pd.DataFrame) -> None:
+    """1.37.0 (P4, changelog 2026-12-28a; Gemini m4 on PaperM_JoH v1_13: "State how many reference wells, and which
+    fits, actually triggered censoring"). Per basis of 03_15 (the comparison window and the full record) and per form,
+    the number of reference wells whose fit took the censored maximum-likelihood path (fit_method), the wells named,
+    and the dry months entered as bounds. RULE: a well counts when its own fit reports method "censored_ml_ghk",
+    i.e. at least one month in CENSORED_STATES lies inside the window the fit used; a one-month dry spell is filled by
+    Script 01 (D-387) and is no longer a bound. The split tests are not censored (Script 48; D-281 tier 2), so they
+    are not counted here; Script 48's modelab_nsecens_n_wells_dry_train_* count wells with a dry month on a split's
+    training side, a different window."""
+    if pw_df is None or pw_df.empty or "fit_method" not in pw_df.columns:
+        return
+    for basis in ("comparison_window", "full_record"):
+        g = pw_df[pw_df["basis"] == basis]
+        for form, mcol, ncol in (("B", "fit_method", "n_censored"), ("A", "fit_method_model_a", "n_censored_model_a")):
+            ml = g[g[mcol] == "censored_ml_ghk"]
+            rpt.add(f"fit_ml_n_wells_{basis}_{form}", len(ml), unit="count",
+                    note=f"reference wells (of {len(g)}) whose {basis.replace('_', ' ')} Model {form} fit is the censored "
+                         f"maximum likelihood (a dry month inside the window): {', '.join(ml['Name_Original'].astype(str)) or 'none'}")
+            rpt.add(f"fit_ml_n_censored_months_{basis}_{form}", int(pd.to_numeric(ml[ncol], errors="coerce").sum()),
+                    unit="months", note=f"dry months entered as bounds in those fits ({basis}, Model {form})")
+        rpt.add(f"fit_ml_n_wells_fitted_{basis}", len(g), unit="count", note=f"reference wells fitted on the {basis.replace('_', ' ')}")
 
 
 def centroid_window_sensitivity(centroids: dict[int, pd.Series],
@@ -3183,6 +3212,8 @@ def export_regional_averages_maod(cluster_df: pd.DataFrame,
                                 extra["well_opt_df"], maod_fit[_ref].mean(), cluster_df)   # 1.35.0: D-347 window
             _open_dune_r2_report_numbers(rpt, extra["master_df"])
             _model_b_count_report_numbers(rpt, extra["master_df"])
+            if extra.get("pw_df") is not None:
+                _censored_fit_report_numbers(rpt, extra["pw_df"])      # 1.37.0 (P4)
             if extra.get("zero_df") is not None:
                 _datum_zero_report_numbers(rpt, extra["zero_df"])
             if extra.get("win_df") is not None:
@@ -3912,7 +3943,7 @@ def main() -> None:
                                          "zero_df": zero_df, "win_df": win_df,
                                          "part_df": part_df, "aod_df": aod_df,
                                          "confound_df": confound_df,
-                                         "warren_df": warren_df})
+                                         "warren_df": warren_df, "pw_df": pw_df})
     export_cluster_peak_months(centroids)
 
     # ---- Hard halt if centroid sign assertions failed ----

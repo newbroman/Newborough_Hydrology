@@ -2308,9 +2308,9 @@ pastas_vs_ssmB_beta_3_drainage_rho_identified_full,outputs/48_pastas_crosscheck/
 pastas_vs_ssmB_beta_3_drainage_median_ratio_identified_full,outputs/48_pastas_crosscheck/48_report_numbers.csv,docs/report/source/text/report8.md,0.84, 0.97 for β₂ and 0.98 for β₃ --- with Pastas\'s β₃ a median ," of Model B\'s and its response 1.21 times longer, the fitti",high,confirmed
 pastas_vs_ssmB_efold_months_median_ratio_identified_full,outputs/48_pastas_crosscheck/48_report_numbers.csv,docs/report/source/text/report8.md,1.21,h Pastas\'s β₃ a median 0.84 of Model B\'s and its response,"times longer, the fitting approaches differing in what they",high,confirmed
 pastas_vs_ssmA_beta_3_drainage_median_ratio_identified_full,outputs/48_pastas_crosscheck/48_report_numbers.csv,docs/report/source/text/report8.md,1.93,".20 m lower. Against the fixed-floor model, Pastas\'s β₃ is",times larger: the datum. On the comparison window all nine,high,confirmed
-ewi_msl5_rmse_mm_open_dune,outputs/26_van_willegen_msl/26_report_numbers.csv,docs/report/source/text/report10.md,73,ross the open dune (clusters C1--C3) to ," mm RMSE, generalizing to the wells van ",high,confirmed
-ewi_msl5_rmse_mm_open_dune,outputs/26_van_willegen_msl/26_report_numbers.csv,docs/report/source/text/report.md,73,d spring levels across the open dune to ," mm RMSE, generalizing to wells outside ",high,confirmed
-ewi_msl5_rmse_mm_open_dune,outputs/26_van_willegen_msl/26_report_numbers.csv,docs/report/source/text/report12.md,73,reconstructs open-dune spring levels to ," mm RMSE, generalizing beyond the vegeta",high,confirmed
+ewi_msl5_rmse_mm_open_dune,outputs/26_van_willegen_msl/26_report_numbers.csv,docs/report/source/text/report10.md,93,"he open dune (groups C1, C2 and C3o) to "," mm RMSE, and does as well at the wells ",high,confirmed
+ewi_msl5_rmse_mm_open_dune,outputs/26_van_willegen_msl/26_report_numbers.csv,docs/report/source/text/report.md,93,reconstructs open-dune spring levels to ," mm RMSE, and to 92 mm at wells outside ",high,confirmed
+ewi_msl5_rmse_mm_open_dune,outputs/26_van_willegen_msl/26_report_numbers.csv,docs/report/source/text/report12.md,93,reconstructs open-dune spring levels to , mm RMSE; that reconstruction is a usabi,high,confirmed
 C1_halflife_min,outputs/18_wtf_spatial/18_report_numbers.csv,docs/report/source/text/report9.md,1.4,"3.4.5; Table 43); it comes from β₃ alone.
 
 -   C1 Lake Edge ",--2.4 months (mean 1.9): excess storage is mostly gone withi,high,confirmed

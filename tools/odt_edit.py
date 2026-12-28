@@ -52,7 +52,15 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.15.0"  # Hollingham (2026) — 2026-12-26 (D-386, changelog 2026-12-26i). _tier_gate refuses a write
+__version__ = "1.16.0"  # Hollingham (2026) — 2026-12-28 (changelog 2026-12-28a; Martin's coordinator card Q6 on
+#   the Gemini review of PaperM_JoH v1_13: "Build subscript support"). subscript(): each text occurrence of a literal
+#   (e.g. "α_B") becomes a base character followed by a true subscript, an ODF <text:span> in the automatic text style
+#   NRG_Subscript (style:text-position="sub 58%"), declared once. Counted (want per literal, expect in all) and guarded:
+#   identifier boundaries (no match inside "TOL_BIAS"), never inside a field or reference element, a conflicting
+#   NRG_Subscript refused, attribute values left alone and reported, then edit()'s guards and the archive check.
+#   `python3 tools/odt_edit.py --selftest` runs its tests on synthetic ODTs. The __main__ block moved to the end of
+#   the module so the selftest is defined when it runs.
+# 1.15.0 — 2026-12-26 (D-386, changelog 2026-12-26i). _tier_gate refuses a write
 #   to a DERIVED family (one with a recipe in tools/derived/, e.g. PaperM_JoH) unless the caller is tools/derive_doc.py
 #   or a mechanical tool of doc_tier.EXEMPT_TOOLS (field_sync, doc_version_sync, ...). A derived ODT is rebuilt from
 #   its source on every version; a sentence written into it by hand (a review-page edit applied directly, say) would
@@ -462,16 +470,186 @@ def edit(src, dst, subs, expect, allow_tag_change: bool = False) -> bool:
     return ok
 
 
+# 1.16.0 (changelog 2026-12-28a; Martin's coordinator card Q6 on the Gemini review of PaperM_JoH v1_13: "Build
+# subscript support"). A true subscript is an ODF <text:span> whose automatic text style sets
+# style:text-position="sub 58%"; Unicode has no subscript capital letters, so "α_B" could only be typed as ASCII.
+SUB_STYLE = "NRG_Subscript"
+SUB_STYLE_XML = (f'<style:style style:name="{SUB_STYLE}" style:family="text">'
+                 '<style:text-properties style:text-position="sub 58%"/></style:style>')
+# an occurrence inside one of these elements is rewritten by another tool (field_sync, the sequence and reference
+# fields LibreOffice recalculates), so a subscript there would be lost or would corrupt the value: refused
+_SUB_FORBIDDEN_PARENTS = ("text:user-field-get", "text:sequence", "text:sequence-ref", "text:bookmark-ref",
+                          "text:reference-ref", "text:variable-get", "text:expression")
+
+
+def _sub_occurrences(xml: str, literal: str):
+    """(text_offsets, attribute_offsets, forbidden_offsets) of `literal` at identifier boundaries: a match must not
+    be preceded or followed by a letter, digit or underscore, so "L_B" does not match inside "TOL_BIAS"."""
+    pat = re.compile(r"(?<![\w])" + re.escape(literal) + r"(?![\w])")
+    text, attr, bad = [], [], []
+    for m in pat.finditer(xml):
+        lt, gt = xml.rfind("<", 0, m.start()), xml.rfind(">", 0, m.start())
+        if lt > gt:
+            attr.append(m.start())
+            continue
+        # the innermost element still open at this offset
+        stack = []
+        for t in re.finditer(r"<(/?)([\w:.-]+)[^>]*?(/?)>", xml[:m.start()]):
+            if t.group(1):
+                if stack and stack[-1] == t.group(2):
+                    stack.pop()
+            elif not t.group(3):
+                stack.append(t.group(2))
+        (bad if any(e in _SUB_FORBIDDEN_PARENTS for e in stack) else text).append(m.start())
+    return text, attr, bad
+
+
+def subscript(src, dst, items, expect: int) -> bool:
+    """Write true subscripts: each text occurrence of `literal` becomes `base` followed by `sub` in a subscript span.
+
+    items   [(literal, base, sub, want), ...]: e.g. ("α_B", "α", "B", 2) turns "α_B" into α with a subscript B, and
+            ("L_B", "N", "β3", 6) turns "L_B" into N with a subscript β3. `want` counts TEXT occurrences only.
+    expect  total conversions across the batch, a second check.
+
+    Guards, each a refusal that leaves `dst` untouched: a count that differs from `want`; an occurrence inside a
+    field or reference element (field_sync and LibreOffice rewrite those); an existing NRG_Subscript style with a
+    different definition; then edit()'s structural guards (every style declared, spans balanced, no em-space) and
+    the archive check. Occurrences inside attribute values (a field declaration's name or cached value) are left as
+    they are and reported. The subscript style is added to the content's automatic styles if absent. No odfpy."""
+    src, dst = pathlib.Path(src), pathlib.Path(dst)
+    zin = zipfile.ZipFile(src)
+    names = zin.namelist()
+    if names[0] != "mimetype":
+        print(f"  ABORT {src.name}: mimetype is not the first archive entry")
+        zin.close()
+        return False
+    xml = orig_xml = zin.read("content.xml").decode("utf-8")
+    m = re.search(rf'<style:style style:name="{SUB_STYLE}"[^>]*>.*?</style:style>', xml, re.S)
+    if m and m.group(0) != SUB_STYLE_XML:
+        print(f"  ABORT {src.name}: a {SUB_STYLE} style exists with another definition: {m.group(0)[:120]!r}")
+        zin.close()
+        return False
+    total, spans = 0, []
+    for literal, base, sub, want in items:
+        if "_" not in literal and not sub:
+            print(f"  ABORT {src.name}: {literal!r}: nothing to subscript")
+            zin.close()
+            return False
+        text, attr, bad = _sub_occurrences(xml, literal)
+        if bad:
+            print(f"  ABORT {src.name}: {literal!r} sits inside a field or reference element {len(bad)}x "
+                  f"(e.g. ...{xml[max(0, bad[0] - 60):bad[0] + 20]!r}); change it at its source")
+            zin.close()
+            return False
+        if len(text) != want:
+            print(f"  ABORT {src.name}: {literal!r} found {len(text)}x in text, expected {want}x")
+            zin.close()
+            return False
+        if attr:
+            print(f"  note: {literal!r} also in {len(attr)} attribute value(s), left as they are")
+        new = f'{_xesc(base)}<text:span text:style-name="{SUB_STYLE}">{_xesc(sub)}</text:span>'
+        spans += [(o, o + len(literal), new) for o in text]
+        total += len(text)
+        print(f"  {len(text)}x  {literal!r} -> {base} + subscript {sub!r}")
+    if total != expect:
+        print(f"  ABORT {src.name}: {total} subscript(s), expected {expect}")
+        zin.close()
+        return False
+    spans.sort()
+    for (a1, b1, _), (a2, _, _) in zip(spans, spans[1:]):
+        if b1 > a2:
+            print(f"  ABORT {src.name}: overlapping occurrences at {a1}, {a2}")
+            zin.close()
+            return False
+    for a, b, new in reversed(spans):
+        xml = xml[:a] + new + xml[b:]
+    if total and not m:
+        if "<office:automatic-styles/>" in xml:
+            xml = xml.replace("<office:automatic-styles/>",
+                              f"<office:automatic-styles>{SUB_STYLE_XML}</office:automatic-styles>", 1)
+        elif "<office:automatic-styles>" in xml:
+            xml = xml.replace("<office:automatic-styles>", "<office:automatic-styles>" + SUB_STYLE_XML, 1)
+        else:
+            print(f"  ABORT {src.name}: no <office:automatic-styles> to declare {SUB_STYLE} in")
+            zin.close()
+            return False
+    if not _guards(orig_xml, xml, zin, src.name, allow_tag_change=True):
+        zin.close()
+        return False
+    ok = _write(src, dst, xml, zin, names)
+    zin.close()
+    return ok
+
+
+def _selftest_subscript() -> int:
+    """Synthetic ODTs, written to a temp directory; the tier gate and the journal are bypassed for the temp files."""
+    import tempfile as _tf
+    g = globals()
+    saved_gate, saved_journal = g["_tier_gate"], g["_journal"]
+    g["_tier_gate"] = lambda *a, **k: True
+    g["_journal"] = lambda *a, **k: None
+    fails = []
+
+    def mk(path, body, auto="<office:automatic-styles/>"):
+        content = ('<?xml version="1.0" encoding="UTF-8"?><office:document-content '
+                   'xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" '
+                   'xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" '
+                   'xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" office:version="1.3">'
+                   f'{auto}<office:body><office:text>{body}</office:text></office:body></office:document-content>')
+        with zipfile.ZipFile(path, "w") as z:
+            z.writestr(zipfile.ZipInfo("mimetype"), "application/vnd.oasis.opendocument.text")
+            z.writestr("content.xml", content, zipfile.ZIP_DEFLATED)
+            z.writestr("styles.xml", '<office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"/>',
+                       zipfile.ZIP_DEFLATED)
+            z.writestr("META-INF/manifest.xml", "<manifest/>", zipfile.ZIP_DEFLATED)
+
+    def check(name, cond):
+        if not cond:
+            fails.append(name)
+        print(f"  {'ok  ' if cond else 'FAIL'} {name}")
+
+    try:
+        with _tf.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            body = ('<text:user-field-decls><text:user-field-decl office:value-type="string" office:string-value="x" '
+                    'text:name="BASIS_TOL_BIAS_M"/></text:user-field-decls>'
+                    '<text:p>The intercept, α_B = β₃·d, and L_B (months); TOL_BIAS and WL_B2 stay.</text:p>'
+                    '<text:p>Again α_B.</text:p>')
+            mk(d / "a.odt", body)
+            check("count mismatch refused", not subscript(d / "a.odt", d / "b.odt", [("α_B", "α", "B", 1)], 1)
+                  and not (d / "b.odt").exists())
+            check("expect mismatch refused", not subscript(d / "a.odt", d / "b.odt", [("α_B", "α", "B", 2)], 3))
+            check("converts two literals", subscript(d / "a.odt", d / "b.odt",
+                                                     [("α_B", "α", "B", 2), ("L_B", "N", "β3", 1)], 3))
+            x = zipfile.ZipFile(d / "b.odt").read("content.xml").decode("utf-8")
+            check("subscript spans written", x.count(f'<text:span text:style-name="{SUB_STYLE}">B</text:span>') == 2
+                  and f'N<text:span text:style-name="{SUB_STYLE}">β3</text:span> (months)' in x)
+            check("style declared once", x.count(f'style:name="{SUB_STYLE}"') == 1 and SUB_STYLE_XML in x)
+            check("boundaries respected (TOL_BIAS, WL_B2, field name)", "TOL_BIAS and WL_B2" in x
+                  and 'text:name="BASIS_TOL_BIAS_M"' in x)
+            check("readable text", "αB = β₃·d" in read_text(d / "b.odt"))
+            check("idempotent: a second pass finds none", subscript(d / "b.odt", d / "c.odt", [("α_B", "α", "B", 0)], 0))
+            x2 = zipfile.ZipFile(d / "c.odt").read("content.xml").decode("utf-8")
+            check("existing style reused, not duplicated", x2.count(f'style:name="{SUB_STYLE}"') == 1)
+            mk(d / "f.odt", '<text:p>v <text:user-field-get text:name="k">α_B</text:user-field-get></text:p>')
+            check("inside a field refused", not subscript(d / "f.odt", d / "g.odt", [("α_B", "α", "B", 1)], 1))
+            mk(d / "s.odt", "<text:p>α_B</text:p>",
+               auto=f'<office:automatic-styles><style:style style:name="{SUB_STYLE}" style:family="text">'
+                    '<style:text-properties style:text-position="super 58%"/></style:style></office:automatic-styles>')
+            check("conflicting style refused", not subscript(d / "s.odt", d / "t.odt", [("α_B", "α", "B", 1)], 1))
+            with zipfile.ZipFile(d / "b.odt") as z:
+                check("archive: mimetype first and stored", z.namelist()[0] == "mimetype"
+                      and z.getinfo("mimetype").compress_type == zipfile.ZIP_STORED)
+    finally:
+        g["_tier_gate"], g["_journal"] = saved_gate, saved_journal
+    print(f"odt_edit subscript selftest: {'OK' if not fails else 'FAILED ' + ', '.join(fails)}")
+    return 1 if fails else 0
+
+
 def read_text(src) -> str:
     """content.xml with tags stripped — for locating a passage, never for writing."""
     xml = zipfile.ZipFile(src).read("content.xml").decode("utf-8")
     return re.sub(r"<[^>]+>", "", xml)
-
-
-if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    print(read_text(sys.argv[1])[:4000])
 
 
 def edit_entries(src, dst, entry_subs: dict, expect: int) -> bool:
@@ -1366,3 +1544,11 @@ def insert_table(src, dst, before: str, header, rows, template_table: str,
               "and tools/figure_table_manifest.csv; and, for an own-number "
               "caption, reference_lint --kind table --snapshot")
     return ok
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--selftest"]:
+        sys.exit(_selftest_subscript())
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    print(read_text(sys.argv[1])[:4000])

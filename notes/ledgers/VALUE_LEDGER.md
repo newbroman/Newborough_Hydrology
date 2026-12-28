@@ -1453,6 +1453,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | ewi_msl5_forest_holdout_rmse_mm |  |  | `26_report_numbers.csv` | 124.746 | volatile | report9 | ok |
 | ewi_msl5_intercept_a |  |  | `26_report_numbers.csv` | 0.309448 | volatile | Newborough_Methods_Supplement, report9 | ok |
 | ewi_msl5_n_calibration |  |  | `26_report_numbers.csv` | 60 | volatile | Newborough_Methods_Supplement, report9 | ok |
+| ewi_msl5_rmse_mm_open_dune |  |  | `26_report_numbers.csv` | 92.5085 | volatile | report, report12 | ⚠ 2 |
 | ewi_msl5_slope_b |  |  | `26_report_numbers.csv` | 0.964055 | volatile | Newborough_Methods_Supplement, report9 | ok |
 | exp_c_far_well_basis_se_mm_yr |  |  | `25_report_numbers.csv` | 0.619997 | volatile | report10, report12 | ok |
 | fe1 / 2025 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.354667 | volatile | Supplementary_Material | ok |
@@ -1966,6 +1967,8 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | vw_repro_rmse_mm |  |  | `26_report_numbers.csv` | 1.65426 | volatile | report10 | ok |
 | water_balance_P_mean_mm_max |  |  | `16_report_numbers.csv` | 73.9397 | volatile | report9 | ok |
 | water_balance_P_mean_mm_min |  |  | `16_report_numbers.csv` | 73.9397 | volatile | report9 | ok |
+| water_balance_closure_max_pct |  |  | `16_report_numbers.csv` | 0.624933 | volatile | Newborough_Methods_Supplement | ok |
+| water_balance_closure_max_pct_model_a |  |  | `16_report_numbers.csv` | 1.4423 | volatile | Newborough_Methods_Supplement | ok |
 | water_balance_partition_identified · C1 (Lake Edge) |  |  | `16_report_numbers.csv` | 1 | volatile | PaperM_JoH | ok |
 | water_balance_partition_identified · C2 (Dune) |  |  | `16_report_numbers.csv` | 1 | volatile | PaperM_JoH | ok |
 | water_balance_partition_identified · C3f (Western Dune, forest) |  |  | `16_report_numbers.csv` | 1 | volatile | PaperM_JoH | ok |
@@ -2042,5 +2045,5 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 
 *Was build_number_ledger.py's gate (T-82, 2026-12-08). Every committed `*report_numbers*.csv`, keyed by (Parameter, Well, Era). A key emitted with two materially different values by two files is a fault: `--check` fails on it.*
 
-**13604 row(s)** in **82 file(s)**, **11565 distinct key(s)**, **0 collision(s)**.
+**13867 row(s)** in **83 file(s)**, **11828 distinct key(s)**, **0 collision(s)**.
 

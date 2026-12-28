@@ -51,6 +51,16 @@ open_dune_r2_max,,,0.8780683365226475,,"maximum of per-well SSM R2 (comparison w
 model_b_n_wells_beta3_bound,,,0.0,wells,"reference wells whose Model B beta_3 sits at the lower bound 0.0001 (comparison window, 03_master_data; of 66); fit kept"
 model_b_beta3_min,,,0.0001,per month,lower bound on Model B's beta_3 (config MODEL_B_BETA3_MIN; model_utils fit_ssm refits with beta_3 held there when the least-squares estimate falls below it); D-332
 model_b_n_wells_base_above_ground,,,1.0,wells,"reference wells whose Model B implied drainage base (DRAINAGE_DATUM - alpha/beta_3) is not below ground, of 66: ceh14; coefficients published, left out of forward uses"
+fit_ml_n_wells_comparison_window_B,,,15.0,count,"reference wells (of 66) whose comparison window Model B fit is the censored maximum likelihood (a dry month inside the window): nw3, nw5, nw6, nw7, nw10, ceh10, ceh13, ceh14, ceh17, ceh18, ceh20, ceh28, ceh31, wmc3, D7"
+fit_ml_n_censored_months_comparison_window_B,,,83.0,months,"dry months entered as bounds in those fits (comparison_window, Model B)"
+fit_ml_n_wells_comparison_window_A,,,15.0,count,"reference wells (of 66) whose comparison window Model A fit is the censored maximum likelihood (a dry month inside the window): nw3, nw5, nw6, nw7, nw10, ceh10, ceh13, ceh14, ceh17, ceh18, ceh20, ceh28, ceh31, wmc3, D7"
+fit_ml_n_censored_months_comparison_window_A,,,83.0,months,"dry months entered as bounds in those fits (comparison_window, Model A)"
+fit_ml_n_wells_fitted_comparison_window,,,66.0,count,reference wells fitted on the comparison window
+fit_ml_n_wells_full_record_B,,,16.0,count,"reference wells (of 66) whose full record Model B fit is the censored maximum likelihood (a dry month inside the window): nw3, nw5, nw6, nw7, nw10, ceh2, ceh10, ceh13, ceh14, ceh17, ceh18, ceh20, ceh28, ceh31, wmc3, D7"
+fit_ml_n_censored_months_full_record_B,,,165.0,months,"dry months entered as bounds in those fits (full_record, Model B)"
+fit_ml_n_wells_full_record_A,,,16.0,count,"reference wells (of 66) whose full record Model A fit is the censored maximum likelihood (a dry month inside the window): nw3, nw5, nw6, nw7, nw10, ceh2, ceh10, ceh13, ceh14, ceh17, ceh18, ceh20, ceh28, ceh31, wmc3, D7"
+fit_ml_n_censored_months_full_record_A,,,165.0,months,"dry months entered as bounds in those fits (full_record, Model A)"
+fit_ml_n_wells_fitted_full_record,,,66.0,count,reference wells fitted on the full record
 datum0_n_clusters_beta3_negative,,,2.0,count,"cluster centroids with beta_3 < 0 under Model A at DATUM_RAW_DEPTH_M (raw depth, no drainage base): C4, C5 (03_19_datum_zero_fit.csv)"
 datum0_n_clusters_beta3_pos_sig,,,2.0,count,cluster centroids with beta_3 > 0 and p < 0.05 at DATUM_RAW_DEPTH_M (03_19_datum_zero_fit.csv)
 window_beta3_ratio_to_min,C1 (Lake Edge),,32.12582512562539,ratio,"comparison-window centroid beta_3 of this cluster / that of C4 (Main Forest), the smallest (03_14_centroid_window_sensitivity.csv)"

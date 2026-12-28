@@ -17,7 +17,7 @@ python3 tools/paper_route.py --paper U --verify   # do the paper's fields recomp
 
 - **101 fields** shown (170 uses in the text, tables and captions): 88 from the outputs of 10 steps, 13 from constants in `src/utils`. A further 412 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
 - **7 figures** and **2 tables**, each traced to the step that makes it.
-- **The route: 23 of the 69 steps** of a full run (10 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
+- **The route: 23 of the 70 steps** of a full run (10 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 
 ## The run order
 
@@ -47,7 +47,7 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | 49 | `39_ccw_hindcast.py` | SSM hindcast against the 1989–96 CCW record | 3 field(s) | `39_report_numbers.csv` |
 | 50 | `40_shoreline_retreat.py` | Shoreline retreat from the digitised coastline epochs | feeds 20_spatial_figures, 25_coastal_gradient, 38_coastal_transect | `40_report_numbers.csv` |
 | 61 | `48_pastas_crosscheck.py` | Pastas cross-check of the per-well SSM | 4 field(s) | `48_report_numbers.csv` |
-| 68 | `51_cluster_gap_fill.py` *(optin)* | Filling gaps in the record from cluster-mates | 11 field(s) | `51_report_numbers.csv` |
+| 69 | `51_cluster_gap_fill.py` *(optin)* | Filling gaps in the record from cluster-mates | 11 field(s) | `51_report_numbers.csv` |
 
 *(optin)*: an opt-in diagnostic, outside a plain `--full` run but part of `--with-supplementary` and of this route.
 

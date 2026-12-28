@@ -1,9 +1,13 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_JoH_v1_15.odt — do not edit. source-sha256=3156d193ae11d447 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_JoH_v1_16.odt — do not edit. source-sha256=9c23eba0d66ae178 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Choosing a head-only groundwater model by its forecast, not its fit: split-sample and historical tests of the drainage floor
 
 M. Hollingham
+
+Independent researcher, Newborough, UK
+
+E-mail: martin.hollingham@gmail.com
 
 ORCID: https://orcid.org/0000-0003-0253-9301
 

@@ -1,9 +1,13 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_159.odt — do not edit. source-sha256=d35483c9dcd7aedd pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_160.odt — do not edit. source-sha256=57f16605dccc8ed7 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted
 
 M. Hollingham
+
+Independent researcher, Newborough, UK
+
+E-mail: martin.hollingham@gmail.com
 
 ORCID: https://orcid.org/0000-0003-0253-9301
 

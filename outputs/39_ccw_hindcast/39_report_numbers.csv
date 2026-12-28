@@ -215,6 +215,7 @@ ccw_modern_window_months,,,84.0,months,length of each modern window (the CCW rec
 ccw_modern_window_n,,,14.0,windows,modern windows with >= 4 open-ground wells of >= 42 months each
 ccw_modern_window_n_oos,,,6.0,windows,modern windows ending before the fit window
 ccw_modern_window_first_year,,,2005,year,first modern window's start
+ccw_modern_window_last_start_year,,,2018,year,last modern window's start
 ccw_modern_window_oos_last_year,,,2017,year,last year of the last out-of-sample window
 ccw_modern_window_oos_last_start_year,,,2010,year,start year of the last out-of-sample window
 ccw_modern_window_oos_bias_min_m,,,-0.1892750439044627,m,"lowest out-of-sample window: median over the open-ground wells of the Model B free run from the climate record's start, less observed, over 84 months from May (the CCW record's length and start month)"

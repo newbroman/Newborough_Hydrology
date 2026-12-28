@@ -207,6 +207,7 @@ gapfill_late_adopted_to_model_a_msl_err_ratio,,,0.2770286571536473,ratio,"median
 gapfill_best_rule,,,nearest_cluster,text,lowest pooled median |MSL error| (D-275)
 gapfill_distance_rho,,,0.6068917977388052,rho,"Spearman, |MSL error| against donor distance, n 182 (D-275)"
 gapfill_distance_p,,,1.0751634734674824e-19,p,(D-275)
+gapfill_distance_n,,,182.0,misses,"misses the donor-distance Spearman rho is taken over: nearest-well and best-correlated methods, both stretches, twins allowed (D-275)"
 gapfill_n_dist_over_1km_nearest,,,3.0,targets,"nearest, neighbours allowed: targets whose donor is more than 1 km away (Figure 51_10b)"
 gapfill_n_dist_over_1km_nearest_early,,,3.0,targets,"nearest: of those, in the early window"
 gapfill_n_dist_over_1km_best_r,,,6.0,targets,"best_r, neighbours allowed: targets whose donor is more than 1 km away (Figure 51_10b)"

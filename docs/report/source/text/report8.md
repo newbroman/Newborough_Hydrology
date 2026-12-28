@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/source/odt/report8.odt — do not edit. source-sha256=36439a6caba1cab9 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/source/odt/report8.odt — do not edit. source-sha256=35a8affec286c8ef pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Methods
@@ -268,7 +268,7 @@ The intercept form (fitted-floor model) leaves the level free. Its β₃ is then
 
 \(4\) Out of sample, the fitted-floor model forecasts better. Each form was fitted on the record before 2018 and run freely over the years after. The fitted-floor model\'s median Nash--Sutcliffe efficiency is 0.79 against the fixed-floor model\'s 0.61, and the fitted-floor model is better at 88 % of wells. In the reverse direction the figures are 0.78 against 0.67, and 79 % of wells. The advantage is clearest in the open dune (C1 to C3o); at C3f the two forms are close.
 
-The fitted-floor model has a matching weakness. Its intercept and β₃ are almost interchangeable: their estimates correlate at 0.96 at the median well. The level its drainage refers to is therefore fitted rather than physical. It lies near each well\'s mean level, a median 1.6 m below ground, which is the shallow, mean-reversion end of the datum range above. With it, more of the mean loss is booked to atmospheric draw (a drainage share of 45 % against the fixed-floor model\'s 68 %).
+The fitted-floor model has a matching weakness. Its β₃ and its floor trade against each other: on the full record their estimates correlate at 0.79 at the median well, a larger β₃ pairing with a shallower floor. The level its drainage refers to is therefore fitted rather than physical. It lies near each well\'s mean level, a median 1.6 m below ground, which is the shallow, mean-reversion end of the datum range above. With it, more of the mean loss is booked to atmospheric draw (a drainage share of 45 % against the fixed-floor model\'s 68 %).
 
 This is why the fitted-floor model is not used to choose the datum. Adopting its fitted base as the datum would make the fixed-floor model identical to the fitted-floor model, and that base is the level the water table returns to, not where drainage stops.
 

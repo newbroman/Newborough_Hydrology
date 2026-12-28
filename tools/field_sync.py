@@ -31,6 +31,12 @@ HOW
   --check, if the value ever rises past the threshold. At or above it the field renders as any other number.
   An empty `below` changes nothing, which is every row registered before 1.8.0.
 
+  A TEXT field (1.9.0, D-389) has `@text` in `date` and leaves the number columns empty. Its source is a
+  report-numbers row whose Value is a word, not a number or a date - a well's name a script chose, such as
+  Script 48's wbfig_well ("CEH18") - keyed exactly as a date is (texts()). It renders the Value verbatim, so a
+  sentence naming the well a figure plots changes when the script's choice does, and --check fails if the ODT
+  shows another. Martin, 2026-12-28 (card 1 on the external review of PaperM_JoH v1_14): "Name as a field".
+
   A DATE field (1.3.0, J-31) has a format in `date` and leaves the number columns empty. Its source is a
   report-numbers row whose Value is an ISO date — YYYY, YYYY-MM or YYYY-MM-DD — keyed exactly as
   cite_check keys a number (dates()). The format takes %B (January), %b (Jan), %Y (2018), %y (18),
@@ -54,7 +60,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.8.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: declared inputs.
+__version__ = "1.9.0"  # 2026-12-28 (changelog 2026-12-28b; D-389; Martin: "Name as a field (CEH18 now)"): a TEXT field, `@text` in the `date` column, renders a report-numbers row's word Value verbatim (texts()); every other row renders exactly as 1.8.1 (selftest pins it). Was "1.8.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: declared inputs.
 # 1.8.0  # 2026-12-06 (J-51; Martin 2026-12-05 23:38, review-2026-12-05-j51-p-threshold: "1. Add the 'below'
 #   threshold to the field tooling; keep the wording as approved"): a `below` column; render() writes "< 0.001" when
 #   |x| < below. Rows with `below` empty render exactly as 1.7.0 (selftest pins it). Was "1.7.0"  # 2026-12-02 (J-38; Martin, relayed by the coordinator: "yes"): --write --leave-novalue writes every
@@ -232,10 +238,62 @@ def render_date(iso: str, fmt: str) -> str:
 
 
 def is_date(row: dict) -> bool:
+    """True for a date row and (1.9.0) a text row: neither is a number, and every number check skips both."""
     return bool((row.get("date") or "").strip())
 
 
+TEXT_FORMAT = "@text"                            # 1.9.0 (D-389)
+_TEXTS: dict | None = None
+
+
+def is_text(row: dict) -> bool:
+    return (row.get("date") or "").strip() == TEXT_FORMAT
+
+
+def texts() -> dict[tuple[str, str], str]:
+    """1.9.0 (D-389): (source_csv, key) -> a report-numbers row's Value that is neither a number nor an ISO date
+    (a well name), keyed as dates() keys a date. A Value that parses as a number is never a text."""
+    global _TEXTS
+    if _TEXTS is None:
+        import pandas as pd
+        import cite_check as cc
+        _TEXTS = {}
+        for p in sorted(REPO.glob("outputs/**/*report_numbers*.csv")):
+            if any(d in p.parts for d in cc.EXCLUDE_OUTPUT_DIRS):
+                continue
+            try:
+                df = pd.read_csv(p, dtype=str, keep_default_na=False)
+            except Exception:
+                continue
+            cols = {c.lower(): c for c in df.columns}
+            kcol = cols.get("key") or df.columns[0]
+            vcol = cols.get("value")
+            if vcol is None:
+                continue
+            repeated = set(df[kcol][df[kcol].duplicated(keep=False)])
+            qual = [c for c in (cols.get("well"), cols.get("era"), cols.get("control"), cols.get("tier")) if c]
+            rel = str(p.relative_to(REPO))
+            for _, r in df.iterrows():
+                v = str(r[vcol]).strip()
+                if not v or ISO_DATE_RE.fullmatch(v):
+                    continue
+                try:
+                    float(v)
+                    continue
+                except ValueError:
+                    pass
+                lab = str(r[kcol])
+                if lab in repeated:
+                    parts = [str(r[c]).strip() for c in qual if str(r[c]).strip()]
+                    if parts:
+                        lab = " · ".join([lab] + parts)
+                _TEXTS[(rel, lab)] = v
+    return _TEXTS
+
+
 def rendered(row: dict) -> str | None:
+    if is_text(row):                             # 1.9.0 (D-389)
+        return texts().get((row["source_csv"], row["key"]))
     if is_date(row):                             # 1.3.0
         v = dates().get((row["source_csv"], row["key"]))
         return None if v is None else render_date(v, row["date"])
@@ -280,7 +338,12 @@ def selftest() -> int:
             continue
         miss += 1
         print(f"  MISS date {iso!r} {fmt!r}: rendered {got!r}, should have refused")
-    n = len(num) * 2 + len(dat) + len(bad)
+    # 1.9.0 (D-389): a text row is a text row, a date row is not one, an empty `date` is neither
+    for row, want in ((dict(date="@text"), True), (dict(date="%Y"), False), (dict(date=""), False)):
+        if is_text(row) != want:
+            miss += 1
+            print(f"  MISS text {row!r}: is_text {is_text(row)} != {want}")
+    n = len(num) * 2 + len(dat) + len(bad) + 3
     print(f"field_sync selftest: {'OK' if not miss else 'FAIL'} — {n - miss} of {n} case(s)")
     return 0 if not miss else 1
 

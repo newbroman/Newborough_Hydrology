@@ -366,6 +366,9 @@ modelab_drainage_m_month_B_median_all,,,0.10919566683716944,,"median over refere
 modelab_drainage_share_B_median_all,,,0.457557003904138,,"median over reference wells: drainage share of losses, Model B; full record, n = 66"
 modelab_corr_beta_2_beta_3_M_median_all,,,-0.6870494638997016,,"median over reference wells: beta_2 / beta_3 estimates, Model A at the MHW datum; full record, n = 66"
 modelab_base_depth_B_m_median_all,,,1.5093919662205724,,"median over reference wells: Model B fitted base (zero-drainage level), m below ground; full record, n = 66"
+modelab_corr_beta_3_floor_B_median_all,,,0.7908520254676794,,"median over reference wells of the correlation of the beta_3 and floor-level estimates, Model B (delta method from the least-squares covariance; floor = alpha / beta_3 - DRAINAGE_DATUM); full record, n = 66"
+modelab_corr_beta_3_floor_B_n_positive_all,,,65.0,wells,"wells where that correlation is positive (a larger beta_3 with a shallower floor), of 66"
+modelab_corr_beta_3_floor_B_n_all,,,66.0,wells,"wells with a finite beta_3-floor correlation, Model B, full record"
 pastas_version,,,2.0.0,,Pastas release the cross-check ran on
 pastas_n_wells,,,66.0,wells,reference wells with a converged Pastas AR(1) fit
 pastas_n_identified_comparison_window,,,50.0,wells,comparison_window: wells whose response time is identified on the fitted months (e-fold <= 0.5 x n and relative SE <= 0.5)
@@ -877,6 +880,7 @@ wbfig_fit_last_month,,,2026-02-01,date,last month of the window every form in 48
 mean1930_fit_first_month,,,2018-01-01,date,first month of the window every form in 48_13 is fitted on
 mean1930_fit_last_month,,,2026-02-01,date,last month of the window every form in 48_13 is fitted on
 wbfig_well,,,CEH18,well,48_12's well: the open-dune well of 48_07 (Paper M Figure 3)
+site_map_figure_well,,,CEH18,well,1.47.0 (D-389): the well 48_08 (Paper M Figure 1) draws in bold for Figures 4 and 5 - 48_12's well
 wbfig_run_first_month,,,2010-01,date,"48_12: the first reading from RECORD_FIT_START, where every form's free run starts"
 wbfig_nse_water_budget,,,-35.54339226124619,,48_12: NSE of the water_budget free run over every reading from its start to the cutoff; comparison window 2018-01 to 2026-02
 wbfig_nse_window_water_budget,,,-60.81366511944767,,48_12: NSE of the same water_budget free run over the comparison window's readings alone

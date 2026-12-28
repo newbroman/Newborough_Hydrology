@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_257.odt — do not edit. source-sha256=2692954580fa2471 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_258.odt — do not edit. source-sha256=2034796efa8b9f10 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -7,7 +7,7 @@ Hollingham (2026) --- Hydrogeological Dynamics, Behavioural Clustering and Manag
 
 This document accompanies report.pdf and Supplementary_Material.pdf. It is the per-script methodological record of the analytical pipeline.
 
-Document version: 2.0.257 (December 2026).
+Document version: 2.0.258 (December 2026).
 
 ## []{#anchor-2}[]{#anchor-3}[]{#anchor-4}Pipeline at a glance
 
@@ -199,7 +199,7 @@ The headline SSM is Model B, with a free intercept (D-332). It forecasts better 
 
 A fixed-datum form, with drainage to a prescribed base level, was tested as an alternative. It is the more physically motivated of the two, because a fixed base keeps the drainage coefficient positive. Its datum could not be constrained independently, however. Set by cluster, at the best-fit depth, or at mean high water, it forecast no better than the free-intercept form, and the best-fit depth reproduces that form. The two differ mainly in a drier climate: the fixed-datum form placed the 1989--96 level 0.23 m lower at the median well, and it would deepen the projected 2080s summer fall by up to 0.15 m. Both are reported as limitations of the adopted model.
 
-Model B's weakness is that its intercept and β₃ are nearly interchangeable (their estimates correlate at 0.96 at the median well). Its base is therefore fitted rather than physical, and Script 26 carries that covariance into the equilibrium index's standard error.
+Model B's weakness is that its β₃ and its base trade against each other (on the full record their estimates correlate at 0.79 at the median well, a larger β₃ pairing with a shallower base). Its base is therefore fitted rather than physical, and Script 26 carries the covariance of the fitted intercept and β₃ into the equilibrium index's standard error.
 
 ### []{#anchor-36}[]{#anchor-37}[]{#anchor-38}Sanity-check assertions
 

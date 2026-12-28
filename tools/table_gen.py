@@ -54,7 +54,7 @@ USAGE
 """
 from __future__ import annotations
 
-__version__ = "1.15.2"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: declared inputs.
+__version__ = "1.16.0"  # 2026-12-28 (changelog 2026-12-28b; D-389; Martin's card 19 on the external review of PaperM_JoH v1_14: "Put n in Table 2's header row ... with n from the CSV"): a header entry may be a column spec (a dict: fmt "template" with params), rendered from the sources like a cell, so a header that carries a number is still ASSERTED against the CSV; the header is still only read, never written (the ODT's number in it is a field). A plain string header is compared exactly as 1.15.2 did. Was "1.15.2"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: declared inputs.
 # 1.15.1  # Hollingham (2026) — 2026-11-24 (2026-11-24j audit). A header cell's paragraphs are found
 #   with a pattern that refuses a self-closing <text:p/>: the old one let an empty paragraph's "body" run into the
 #   next. Here it was harmless (the joined text came out the same); the same pattern deleted two report9 headings in
@@ -373,6 +373,18 @@ def render(spec: dict, row: dict, sources: dict) -> str:
     return text
 
 
+def header_texts(cfg: dict) -> list[str]:
+    """1.16.0 (D-389): the header row as text. A string entry is itself; a dict entry is a column spec rendered
+    against no row (its params read report numbers), so "Open dune (n = {n:.0f})" reads n from the CSV."""
+    if not any(isinstance(h, dict) for h in cfg["header"]):
+        return list(cfg["header"])
+    sources = {}
+    for alias, path in cfg["sources"].items():
+        with open(REPO / path, newline="", encoding="utf-8") as fh:
+            sources[alias] = list(csv.DictReader(fh))
+    return [render(h, {}, sources) if isinstance(h, dict) else h for h in cfg["header"]]
+
+
 def expected_grid(cfg: dict) -> list[list[str | None]]:
     """The table's data rows as display text; None where a covered cell
     (a continuation of a rowspan) is expected."""
@@ -556,8 +568,9 @@ def plan(cfg: dict, xml: str):
         if t is None:
             return None
         return re.sub(r"\s+", " ", t).replace("( ", "(").replace(" )", ")").strip()
-    if [_h(x) for x in header] != [_h(x) for x in cfg["header"]]:
-        raise ValueError(f"header mismatch\n    odt: {header}\n    cfg: {cfg['header']}")
+    want_header = header_texts(cfg)                # 1.16.0
+    if [_h(x) for x in header] != [_h(x) for x in want_header]:
+        raise ValueError(f"header mismatch\n    odt: {header}\n    cfg: {want_header}")
     data = rows[1:]
     grid = expected_grid(cfg)
     if len(data) != len(grid):

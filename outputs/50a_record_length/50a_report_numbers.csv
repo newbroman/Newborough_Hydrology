@@ -967,6 +967,9 @@ beta3_bound_B_nse_best_reclen_fits,,,0.5220399817283865,,"Model B record-length 
 beta3_bound_B_nse_best_length_reclen_fits,,,24.0,months,"Model B record-length fits (50_01) with beta_3 held at its lower bound 0.0001: the record length of the best-scoring one (well CEH32, hindcast_within)"
 beta3_bound_B_nse_second_reclen_fits,,,-0.7517109276855287,,"Model B record-length fits (50_01) with beta_3 held at its lower bound 0.0001: the next highest NSE (forecast and within-record hindcast; stability fits are not scored); well CEH32, hindcast_within, 60 months"
 beta3_bound_B_n_nse_adequate_reclen_fits,,,1.0,count,Model B record-length fits (50_01) with beta_3 held at its lower bound 0.0001: how many score an NSE of at least RECLEN_NSE_ADEQUATE = 0.5 (forecast and within-record hindcast; stability fits are not scored)
+beta3_bound_B_n_fitted_reclen_fits_forecast,,,375.0,count,"Model B record-length fits made (50_01), experiment forecast; the three sum to beta3_bound_B_n_fitted_reclen_fits"
+beta3_bound_B_n_fitted_reclen_fits_hindcast_within,,,379.0,count,"Model B record-length fits made (50_01), experiment hindcast_within; the three sum to beta3_bound_B_n_fitted_reclen_fits"
+beta3_bound_B_n_fitted_reclen_fits_stability,,,1526.0,count,"Model B record-length fits made (50_01), experiment stability; the three sum to beta3_bound_B_n_fitted_reclen_fits"
 reclen_ranwell_nse_B_median_L100_end,,,0.8565624443565217,,"Ranwell 1951-53 seasons, the fitted-floor model fitted on 100 months from the end of the modern record: median NSE after the mean offset is removed, headline pairings (n = 3); Figure 10, D-375 card paperM-static-warren-draft"
 reclen_ranwell_nse_B_median_L100_end_all_pairings,,,0.6875752118542016,,"as reclen_ranwell_nse_B_median_L100_end, over every same-basin pairing scored (n = 11)"
 reclen_ranwell_n_headline_L100_end,,,3.0,count,headline Ranwell pairings scored on 100 months from the end of the modern record

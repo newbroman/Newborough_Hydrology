@@ -49,6 +49,17 @@ goes red the first time this recurs - at the moment the file is written.
 Both checks read only committed CSVs and source text. No pipeline run, no ODT,
 no network, so this gate works in a bare clone and over the desktop bridge.
 
+CHECK D - A FIGURE TALLER THAN THE PAGE (1.2.0, D-389). A picture frame in a document
+whose height exceeds the text area of its page is cut by LibreOffice's export: the
+bottom of the image, usually the legend, falls off the page. On 2026-12-28 seven
+frames of Paper M (Figure 2, A1-A5, A8: 640 pt against a 604.8 pt text area) lost
+their legends in the PDF, and no gate looked (external review of PaperM_JoH v1_14).
+For the newest ODT of every mirrored family (refresh_mirrors.resolve()), every
+draw:frame's svg:height must not exceed the body height of the document's
+"Standard" master page: page height less the top and bottom margins and the
+header's and footer's minimum height and spacing (styles.xml). A document absent
+from this checkout (the public clone) is skipped; none present is a SKIP.
+
 Usage:
     python3 tools/artefact_lint.py             # both checks
     python3 tools/artefact_lint.py --arithmetic
@@ -57,7 +68,10 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.1.0"  # Hollingham (2026) - 2026-09-01. CHECK C, the
+__version__ = "1.2.0"  # 2026-12-28 (changelog 2026-12-28b; D-389; Martin's card 25 on the external review of
+#   PaperM_JoH v1_14: "add a frame-height check ... so a frame taller than the text area fails check_all"): CHECK D,
+#   a picture frame no taller than the text area of its page (check_frames, --frames). Checks A-C unchanged.
+# 1.1.0  # Hollingham (2026) - 2026-09-01. CHECK C, the
 #   PRODUCER GATE. Two safeguards failed in series on 2026-09-01 and let a
 #   bridge-built PDF into the published corpus: build_pdfs.sh decides staleness
 #   from PDF_MANIFEST.txt, so hand-editing the manifest CERTIFIED the bad build;
@@ -527,18 +541,97 @@ def list_candidates() -> int:
     return 0
 
 
+_LEN_UNIT = {"in": 72.0, "cm": 72 / 2.54, "mm": 72 / 25.4, "pt": 1.0, "pc": 12.0}
+
+
+def _pt(v: str | None) -> float:
+    m = re.fullmatch(r"(-?[\d.]+)(in|cm|mm|pt|pc)", (v or "").strip())
+    return float(m.group(1)) * _LEN_UNIT[m.group(2)] if m else 0.0
+
+
+def _attr(tag: str, name: str) -> str | None:
+    m = re.search(name + r'="([^"]+)"', tag)
+    return m.group(1) if m else None
+
+
+def body_heights(styles: str) -> dict[str, float]:
+    """page-layout name -> height of its text area, pt: page height less the margins and the header's and footer's
+    minimum height and spacing."""
+    out = {}
+    for m in re.finditer(r'<style:page-layout\b[^>]*style:name="([^"]+)"[^>]*>(.*?)</style:page-layout>', styles, re.S):
+        pp = re.search(r"<style:page-layout-properties\b([^>]*)", m.group(2))
+        if not pp:
+            continue
+        h = _pt(_attr(pp.group(1), "fo:page-height")) - _pt(_attr(pp.group(1), "fo:margin-top")) \
+            - _pt(_attr(pp.group(1), "fo:margin-bottom"))
+        for hf, gap in (("header", "fo:margin-bottom"), ("footer", "fo:margin-top")):
+            hm = re.search(rf"<style:{hf}-style>\s*<style:header-footer-properties\b([^>]*)", m.group(2))
+            if hm:
+                h -= _pt(_attr(hm.group(1), "fo:min-height")) + _pt(_attr(hm.group(1), gap))
+        out[m.group(1)] = h
+    return out
+
+
+def check_frames(quiet: bool = False) -> int:
+    """1.2.0 (D-389): no picture frame taller than the text area of the Standard page, in the newest ODT of every
+    mirrored family."""
+    import zipfile
+    sys.path.insert(0, str(ROOT / "tools"))
+    try:
+        import refresh_mirrors as rm
+        docs = [src for src, _dst in rm.resolve()]
+    except Exception as exc:                       # noqa: BLE001 - say so, do not guess
+        print(f"  {RED}NO DOCS{RESET}  refresh_mirrors.resolve() failed: {exc}")
+        print("artefact_lint (frames): FAIL")
+        return 1
+    docs = [d for d in docs if Path(d).exists()]
+    if not docs:
+        print("artefact_lint (frames): SKIP - no document ODT in this checkout")
+        return 0
+    bad, n_frames = [], 0
+    for d in docs:
+        try:
+            with zipfile.ZipFile(d) as z:
+                styles, content = z.read("styles.xml").decode("utf-8"), z.read("content.xml").decode("utf-8")
+        except Exception as exc:                   # noqa: BLE001
+            bad.append((Path(d).name, "(unreadable)", 0.0, 0.0, str(exc)))
+            continue
+        bh = body_heights(styles)
+        mp = {m.group(1): m.group(2) for m in re.finditer(
+            r'<style:master-page\b[^>]*style:name="([^"]+)"[^>]*style:page-layout-name="([^"]+)"', styles)}
+        limit = bh.get(mp.get("Standard", ""))
+        if not limit:
+            continue
+        for m in re.finditer(r"<draw:frame\b([^>]*)>", content):
+            h = _pt(_attr(m.group(1), "svg:height"))
+            n_frames += 1
+            if h > limit + 0.05:
+                bad.append((Path(d).name, _attr(m.group(1), "draw:name") or "?", h, limit, ""))
+    for doc, name, h, limit, why in bad:
+        print(f"  {RED}FRAME{RESET}  {doc}: {name} is {h:.1f} pt tall, the text area {limit:.1f} pt {why}")
+    if bad:
+        print(f"\nartefact_lint (frames): FAIL - {len(bad)} frame(s) taller than the page's text area; the export cuts"
+              f" the bottom off (the legend). Resize the frame, keeping its aspect.")
+        return 1
+    if not quiet:
+        print(f"  {GREEN}OK{RESET}    {n_frames} frame(s) in {len(docs)} document(s), none taller than its text area")
+    print("artefact_lint (frames): OK")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[1])
     ap.add_argument("--arithmetic", action="store_true", help="check A only")
     ap.add_argument("--empty", action="store_true", help="check B only")
     ap.add_argument("--producer", action="store_true", help="check C only")
+    ap.add_argument("--frames", action="store_true", help="check D only (1.2.0)")
     ap.add_argument("--candidates", action="store_true",
                     help="list undeclared candidate columns and exit")
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args()
     if a.candidates:
         return list_candidates()
-    both = not (a.arithmetic or a.empty or a.producer)
+    both = not (a.arithmetic or a.empty or a.producer or a.frames)
     rc = 0
     if a.arithmetic or both:
         rc |= check_arithmetic(a.quiet)
@@ -547,6 +640,8 @@ def main() -> int:
         advise_source(a.quiet)
     if a.producer or both:
         rc |= check_producer(a.quiet)
+    if a.frames or both:
+        rc |= check_frames(a.quiet)
     return rc
 
 

@@ -18,7 +18,13 @@
 # mirrors regenerated before it would be stale the moment it ran.
 #
 # ============================================================================
-# VERSION 1.56.0 - 2026-12-26   D-386 (Martin 2026-12-26: "Build the tool now"; changelog 2026-12-26i): a "derived
+# VERSION 1.57.0 - 2026-12-28   D-389 (Martin's cards on the external review of PaperM_JoH v1_14; changelog
+#                               2026-12-28b): a "figure wells" section gates `fig_well_lint.py` (--selftest and the
+#                               check) - the well Script 48 plots in Paper M's Figures 4 and 5 and bolds on Figure 1 is
+#                               the well a field names in their captions and the text; and the artefacts section's
+#                               artefact_lint gains CHECK D, no picture frame taller than its page's text area (Martin,
+#                               card 25). No other gate changes.
+# 1.56.0 - 2026-12-26   D-386 (Martin 2026-12-26: "Build the tool now"; changelog 2026-12-26i): a "derived
 #                               documents" section gates `derive_doc.py --selftest` and `--check` - every recipe in
 #                               tools/derived/ resolves in its source (a replaced paragraph that changed FAILS, naming
 #                               the card) and the derived ODT is its build (a hand edit FAILS); staleness is a note.
@@ -762,6 +768,8 @@ python3 tools/store_roundtrip_lint.py || rc=1
 
 echo
 section "── artefacts (is a committed output truthful about itself?) ─────────"
+# 1.57.0 (D-389): CHECK D, no picture frame in a document taller than its page's text area (the export cuts the
+# legend off; seven Paper M figures, 2026-12-28).
 # The gate the other fifteen did not cover: an output checked against ITSELF.
 # Row arithmetic (a quantity must be reproduced by the columns that define it)
 # and the empty artefact (a step that could not run must not overwrite its
@@ -979,6 +987,16 @@ section "── derived documents (is each derived version still its source plus
 # SKIPs where neither ODT is present (the public clone). Not rebuilt by a ship (ship_regen_lint EXEMPT).
 selftest_gate tools/derive_doc.py --selftest
 python3 tools/derive_doc.py --check || rc=1
+
+echo
+section "── figure wells (does the text name the well the figure plots?) ──"
+# 1.57.0 (D-389, 2026-12-28): Script 48 chooses the open-dune well of Paper M's Figures 4 and 5 by rule (48_07), and
+# a rerun moved it from D8 to CEH18 under prose that typed D8 (external review of PaperM_JoH v1_14). FAILS when
+# wbfig_well, mean1930_well, site_map_figure_well (Figure 1's bold well) and 48_07's pick disagree, or when the
+# Figure 4 or 5 caption, or the paragraph citing Figure 4, in the newest Paper M or PaperM_JoH lacks the text field on
+# that well or types another. SKIPs where the outputs or the ODTs are absent.
+selftest_gate tools/fig_well_lint.py --selftest
+python3 tools/fig_well_lint.py || rc=1
 
 echo
 section "── film text (do the film's three language tables say the same things?) ──"

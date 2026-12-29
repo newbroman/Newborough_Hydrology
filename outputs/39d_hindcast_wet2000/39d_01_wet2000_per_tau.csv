@@ -1,0 +1,5 @@
+tau_years,gain,gain_at_bound,gain_8996_median_bias_m,gain_0509_alone,level_bias_m_B,level_bias_m,level_narrowed,decay_change_m_B,decay_change_m,decay_narrowed,rmse_8996_m_B,rmse_8996_m,span_abs_bias_max_m_B,span_abs_bias_max_m,modern_rmse_m_B,modern_rmse_m,store_term_0509_median_m,material,spoiled,spoiled_by
+2,1.2,False,0.000344064,0,-0.273043,-0.340179,False,0.484942,0.771402,False,0.221581,0.253216,0.189275,0.231681,0.154171,0.200625,-0.0329438,False,False,
+3,1.35,False,-0.000658256,0,-0.273043,-0.363023,False,0.484942,0.71175,False,0.221581,0.236124,0.189275,0.242264,0.154171,0.180892,-0.0510752,True,True,the modern spans
+5,1.65,False,-0.00238923,0,-0.273043,-0.397077,False,0.484942,0.654319,False,0.221581,0.227677,0.189275,0.264064,0.154171,0.16492,-0.0796697,True,True,the modern spans
+8,2,True,0.0121268,0,-0.273043,-0.42443,False,0.484942,0.628858,False,0.221581,0.227673,0.189275,0.286074,0.154171,0.15554,-0.106127,True,True,the modern spans

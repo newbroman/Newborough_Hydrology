@@ -17,7 +17,7 @@ python3 tools/paper_route.py --paper M --verify   # do the paper's fields recomp
 
 - **473 fields** shown (879 uses in the text, tables and captions): 442 from the outputs of 19 steps, 31 from constants in `src/utils`. A further 92 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
 - **25 figures** and **6 tables**, each traced to the step that makes it.
-- **The route: 37 of the 73 steps** of a full run (19 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
+- **The route: 37 of the 74 steps** of a full run (19 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 
 ## The run order
 
@@ -61,7 +61,7 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | 67 | `48b_pastas_robustness.py` *(optin)* | Paper M's three out-of-sample tests with Pastas's own coefficients, a robustness check | 36 field(s); Table B1; feeds 48c_estimator_synthetic | `48b_report_numbers.csv`, `50_68_pastas_verdicts.csv` |
 | 68 | `48c_estimator_synthetic.py` *(optin)* | The estimator synthetic test | 17 field(s) | `48c_report_numbers.csv` |
 | 69 | `39b_hindcast_2005_09.py` *(optin)* | The 2005–09 hindcast | 7 field(s) | `39b_report_numbers.csv` |
-| 72 | `51_cluster_gap_fill.py` *(optin)* | Filling gaps in the record from cluster-mates | 33 field(s); Figure 11; Figure 12 | `51_10_gap_fill_nearest.png`, `51_11_gap_fill_example.png`, `51_report_numbers.csv` |
+| 73 | `51_cluster_gap_fill.py` *(optin)* | Filling gaps in the record from cluster-mates | 33 field(s); Figure 11; Figure 12 | `51_10_gap_fill_nearest.png`, `51_11_gap_fill_example.png`, `51_report_numbers.csv` |
 
 *(optin)*: an opt-in diagnostic, outside a plain `--full` run but part of `--with-supplementary` and of this route.
 

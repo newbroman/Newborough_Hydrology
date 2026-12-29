@@ -456,8 +456,10 @@ Reopen only if: Martin asks.
 Next action / owner: done by the run; Martin reads `working/updates/drafts/rv14/extremes_results.md`.
 
 ### SQ-13 — Did the wet run of 1998–2002, peaking in 2000, leave water in a slow store that held the open-ground water table up into 2005 and had drained by 2009?
-Status: **open** (registered 2026-12-29, before the first run; the rule below was written here before any number of
-the step was computed. In phase 2 its constants go into `config.WET2000_*` unchanged).
+Status: **not supported** (2026-12-29, Script 39d 1.0.0, `wet2000_verdict`: "not supported: a slow store set on
+1989–96 does not narrow 2005–09"; results note `working/updates/drafts/rv14/sq13_results.md`). Registered 2026-12-29,
+before the first run; the rule below was written here before any number of the step was computed, and went into
+`config.WET2000_*` unchanged.
 Asked by / date: Martin, NRG coordinator chat, 2026-12-29: "I believe there was exceptionally heavy rainfall in 2000."
 then "yes, register the 2000 rainfall test and build it".
 The question in full: run freely from 1930 on its comparison-window coefficients, the fitted-floor model is too low over

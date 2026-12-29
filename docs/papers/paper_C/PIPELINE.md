@@ -17,7 +17,7 @@ python3 tools/paper_route.py --paper C --verify   # do the paper's fields recomp
 
 - **145 fields** shown (162 uses in the text, tables and captions): 138 from the outputs of 6 steps, 7 from constants in `src/utils`. A further 0 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
 - **7 figures** and **1 tables**, each traced to the step that makes it.
-- **The route: 27 of the 73 steps** of a full run (7 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
+- **The route: 27 of the 74 steps** of a full run (7 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 
 ## The run order
 
@@ -50,8 +50,8 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | 52 | `09f_management_effects.py` | Figure: management-interventions + coastal-retreat spatial reach | feeds run_09_scraping | — |
 | 61 | `48_pastas_crosscheck.py` | Pastas cross-check of the per-well SSM | feeds 55_water_balance_drainage | — |
 | 65 | `50d_two_stores.py` *(optin)* | Two stores and non-climatic change | 6 field(s) | `50d_report_numbers.csv` |
-| 75 | `56_forest_warren_divergence.py` *(optin)* | Forest against warren | 2 field(s) | `56_report_numbers.csv` |
-| 76 | `55_water_balance_drainage.py` *(optin)* | The water-balance residual analysis | 10 field(s) | `55_report_numbers.csv` |
+| 76 | `56_forest_warren_divergence.py` *(optin)* | Forest against warren | 2 field(s) | `56_report_numbers.csv` |
+| 77 | `55_water_balance_drainage.py` *(optin)* | The water-balance residual analysis | 10 field(s) | `55_report_numbers.csv` |
 
 *(optin)*: an opt-in diagnostic, outside a plain `--full` run but part of `--with-supplementary` and of this route.
 
@@ -64,7 +64,7 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | Figure 1 | The wells, the pine plantation, the 1993 and 2017 fellings, and the digitized coastlines of 2006, 2009, 2017, 2021 and 2026 along the Caernarfon Bay … | `outputs/40_shoreline_retreat/40_08_transect_map.png` | `40_shoreline_retreat.py` | caption |
 | Figure 2 | (a) Each well’s drainage coefficient β₃ before the fall (2005 to June 2009), beside the winter 2009/10 shortfall. | `outputs/26d_spring_summer_gap/26d_fall_prefall_beta3_map.png` | `26d_spring_summer_gap.py` | picture (mean 1.3, next 36.6 (40_01_alongshore_profile.png)) |
 | Figure 2 | (a) Each well’s drainage coefficient β₃ before the fall (2005 to June 2009), beside the winter 2009/10 shortfall. | `outputs/26d_spring_summer_gap/26d_fall_2005_09_map.png` | `26d_spring_summer_gap.py` | picture (mean 0.0, next 23.9 (07_coeff_04_r2_quality.png)) |
-| Figure 3 | The 2009–10 fall by distance from the shore: (a) the mean spring level, (b) the summer minimum, each over 2005–08 to 2010–13 (the years each well’s … | `outputs/26d_spring_summer_gap/26d_fall_by_band_beta3.png` | `26d_spring_summer_gap.py` | picture (mean 0.5, next 30.4 (28_c3_detrend_panel.png)) |
+| Figure 3 | The 2009–10 fall by distance from the shore: (a) the mean spring level, (b) the summer minimum, each over 2005–08 to 2010–13 (the years each well’s … | `outputs/26d_spring_summer_gap/26d_fall_by_band_beta3.png` | `26d_spring_summer_gap.py` | picture (mean 0.5, next 18.5 (39d_04_wet2000.png)) |
 | Figure 4 | (a) Where a source would explain the timing of the drop: the BIC of a diffusive arrival from each point, less that of a single drop at every well … | `outputs/25_coastal_gradient/25_32_drawdown_source.png` | `25_coastal_gradient.py` | caption |
 | Figure 5 | (a) Recharge per unit of rain after the fall over before it (β₁ ratio; geometric mean and 95% bootstrap interval over wells) under the canopy and in … | `outputs/25_coastal_gradient/25_34_recharge_shift.png` | `25_coastal_gradient.py` | caption |
 | Figure 6 | The trend in the water table from 2010 by distance from the shore: the mean spring level and the summer minimum (means over the wells in each band … | `outputs/25_coastal_gradient/25_35_distance_bands.png` | `25_coastal_gradient.py` | caption |

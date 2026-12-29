@@ -1,0 +1,82 @@
+Parameter,Well,Era,Value,Unit,Note
+wet2000_tol_m,,,0.05,m,"narrowed / spoiled / material tolerance (EXTREMES_NARROW_M, BASIS_TOL_BIAS_M)"
+wet2000_gain_step,,,0.05,,the gain grid's step
+wet2000_gain_max,,,2.0,,the gain grid's top
+wet2000_n_tau,,,4.0,values,"time scales tried, fixed in advance"
+wet2000_8996_n_wells,,,5.0,wells,"open-ground wells scored in 1989–96 (Script 39), which set g"
+wet2000_0509_n_wells,,,16.0,wells,open-ground wells scored in 2005–09 (Script 39b)
+wet2000_0509_n_decay_years,,,5.0,years,scored calendar years 2005–2009 (Script 39c's rule)
+wet2000_rain_mean_mm_yr,,,857.7702127659572,mm/yr,Valley mean calendar-year rainfall over the complete years of the climate record
+wet2000_0509_n_in_open43,,,16.0,wells,"of the 2005–09 wells, those in D-392's open set (open43)"
+wet2000_8996_n_in_open43,,,5.0,wells,"of the 1989–96 wells, those in D-392's open set (open43)"
+wet2000_tau2_gain,,,1.2,,"tau 2 years: g, set on 1989–96 (the open-ground median bias closest to zero)"
+wet2000_tau2_gain_0509_alone,,,0.0,,"tau 2 years: the g 2005–09 alone would ask for (reported, not a test)"
+wet2000_tau2_level_bias_m,,,-0.3401792693772552,m,tau 2 years: L: 2005–09 open-ground median bias with the store
+wet2000_tau2_decay_change_m,,,0.771401956164937,m,"tau 2 years: D: the 2005→2009 change in annual error on the fitted line, with the store"
+wet2000_tau2_rmse_8996_m,,,0.25321610438085557,m,tau 2 years: 1989–96 median RMSE with the store
+wet2000_tau2_span_abs_bias_max_m,,,0.23168056419929467,m,tau 2 years: largest |modern span bias| with the store (Script 39's spans)
+wet2000_tau2_modern_rmse_m,,,0.20062532866490132,m,tau 2 years: median RMSE 2010–26 at the 2005–09 wells with the store
+wet2000_tau2_store_term_0509_median_m,,,-0.03294381510482028,m,"tau 2 years: the store's own term over 2005–09, median well"
+wet2000_tau2_gain_at_bound,,,False,text,tau 2 years: gain at bound (SQ-13 rule)
+wet2000_tau2_level_narrowed,,,False,text,tau 2 years: level narrowed (SQ-13 rule)
+wet2000_tau2_decay_narrowed,,,False,text,tau 2 years: decay narrowed (SQ-13 rule)
+wet2000_tau2_material,,,False,text,tau 2 years: material (SQ-13 rule)
+wet2000_tau2_spoiled,,,False,text,tau 2 years: spoiled (SQ-13 rule)
+wet2000_tau3_gain,,,1.35,,"tau 3 years: g, set on 1989–96 (the open-ground median bias closest to zero)"
+wet2000_tau3_gain_0509_alone,,,0.0,,"tau 3 years: the g 2005–09 alone would ask for (reported, not a test)"
+wet2000_tau3_level_bias_m,,,-0.3630227860794411,m,tau 3 years: L: 2005–09 open-ground median bias with the store
+wet2000_tau3_decay_change_m,,,0.7117496275140129,m,"tau 3 years: D: the 2005→2009 change in annual error on the fitted line, with the store"
+wet2000_tau3_rmse_8996_m,,,0.23612392888060804,m,tau 3 years: 1989–96 median RMSE with the store
+wet2000_tau3_span_abs_bias_max_m,,,0.242263932008194,m,tau 3 years: largest |modern span bias| with the store (Script 39's spans)
+wet2000_tau3_modern_rmse_m,,,0.1808922713344764,m,tau 3 years: median RMSE 2010–26 at the 2005–09 wells with the store
+wet2000_tau3_store_term_0509_median_m,,,-0.051075189055413674,m,"tau 3 years: the store's own term over 2005–09, median well"
+wet2000_tau3_gain_at_bound,,,False,text,tau 3 years: gain at bound (SQ-13 rule)
+wet2000_tau3_level_narrowed,,,False,text,tau 3 years: level narrowed (SQ-13 rule)
+wet2000_tau3_decay_narrowed,,,False,text,tau 3 years: decay narrowed (SQ-13 rule)
+wet2000_tau3_material,,,True,text,tau 3 years: material (SQ-13 rule)
+wet2000_tau3_spoiled,,,True,text,tau 3 years: spoiled (SQ-13 rule)
+wet2000_tau5_gain,,,1.65,,"tau 5 years: g, set on 1989–96 (the open-ground median bias closest to zero)"
+wet2000_tau5_gain_0509_alone,,,0.0,,"tau 5 years: the g 2005–09 alone would ask for (reported, not a test)"
+wet2000_tau5_level_bias_m,,,-0.3970768876623707,m,tau 5 years: L: 2005–09 open-ground median bias with the store
+wet2000_tau5_decay_change_m,,,0.654319056902364,m,"tau 5 years: D: the 2005→2009 change in annual error on the fitted line, with the store"
+wet2000_tau5_rmse_8996_m,,,0.22767665518096575,m,tau 5 years: 1989–96 median RMSE with the store
+wet2000_tau5_span_abs_bias_max_m,,,0.2640637892968587,m,tau 5 years: largest |modern span bias| with the store (Script 39's spans)
+wet2000_tau5_modern_rmse_m,,,0.16492034867464148,m,tau 5 years: median RMSE 2010–26 at the 2005–09 wells with the store
+wet2000_tau5_store_term_0509_median_m,,,-0.07966966203909825,m,"tau 5 years: the store's own term over 2005–09, median well"
+wet2000_tau5_gain_at_bound,,,False,text,tau 5 years: gain at bound (SQ-13 rule)
+wet2000_tau5_level_narrowed,,,False,text,tau 5 years: level narrowed (SQ-13 rule)
+wet2000_tau5_decay_narrowed,,,False,text,tau 5 years: decay narrowed (SQ-13 rule)
+wet2000_tau5_material,,,True,text,tau 5 years: material (SQ-13 rule)
+wet2000_tau5_spoiled,,,True,text,tau 5 years: spoiled (SQ-13 rule)
+wet2000_tau8_gain,,,2.0,,"tau 8 years: g, set on 1989–96 (the open-ground median bias closest to zero)"
+wet2000_tau8_gain_0509_alone,,,0.0,,"tau 8 years: the g 2005–09 alone would ask for (reported, not a test)"
+wet2000_tau8_level_bias_m,,,-0.4244297057543803,m,tau 8 years: L: 2005–09 open-ground median bias with the store
+wet2000_tau8_decay_change_m,,,0.6288579216311067,m,"tau 8 years: D: the 2005→2009 change in annual error on the fitted line, with the store"
+wet2000_tau8_rmse_8996_m,,,0.22767338121637837,m,tau 8 years: 1989–96 median RMSE with the store
+wet2000_tau8_span_abs_bias_max_m,,,0.28607434144452804,m,tau 8 years: largest |modern span bias| with the store (Script 39's spans)
+wet2000_tau8_modern_rmse_m,,,0.15554008906443223,m,tau 8 years: median RMSE 2010–26 at the 2005–09 wells with the store
+wet2000_tau8_store_term_0509_median_m,,,-0.10612664583825955,m,"tau 8 years: the store's own term over 2005–09, median well"
+wet2000_tau8_gain_at_bound,,,True,text,tau 8 years: gain at bound (SQ-13 rule)
+wet2000_tau8_level_narrowed,,,False,text,tau 8 years: level narrowed (SQ-13 rule)
+wet2000_tau8_decay_narrowed,,,False,text,tau 8 years: decay narrowed (SQ-13 rule)
+wet2000_tau8_material,,,True,text,tau 8 years: material (SQ-13 rule)
+wet2000_tau8_spoiled,,,True,text,tau 8 years: spoiled (SQ-13 rule)
+wet2000_level_bias_m_B,,,-0.27304318768810554,m,"2005–09 open-ground median bias, fitted floor (= hc0509_1930_open_bias_m_median_B)"
+wet2000_decay_change_m_B,,,0.4849423148543603,m,"the 2005→2009 change in annual error on the fitted line, fitted floor"
+wet2000_rmse_8996_m_B,,,0.22158065050705064,m,"1989–96 median RMSE, fitted floor"
+wet2000_span_abs_bias_max_m_B,,,0.1892750439044626,m,"largest |modern span bias|, fitted floor"
+wet2000_modern_rmse_m_B,,,0.1541710837087245,m,"median RMSE 2010–26 at the 2005–09 wells, fitted floor"
+wet2000_valley_rain_mm_1997,,,712.5999999999998,mm,"Valley rainfall, calendar year 1997 (01_climate.csv)"
+wet2000_valley_rain_mm_1998,,,935.4999999999997,mm,"Valley rainfall, calendar year 1998 (01_climate.csv)"
+wet2000_valley_rain_mm_1999,,,905.5999999999997,mm,"Valley rainfall, calendar year 1999 (01_climate.csv)"
+wet2000_valley_rain_mm_2000,,,1208.8,mm,"Valley rainfall, calendar year 2000 (01_climate.csv)"
+wet2000_valley_rain_mm_2001,,,737.7999999999997,mm,"Valley rainfall, calendar year 2001 (01_climate.csv)"
+wet2000_valley_rain_mm_2002,,,977.5999999999997,mm,"Valley rainfall, calendar year 2002 (01_climate.csv)"
+wet2000_valley_rain_mm_2003,,,762.5999999999997,mm,"Valley rainfall, calendar year 2003 (01_climate.csv)"
+wet2000_valley_rain_mm_2004,,,803.8,mm,"Valley rainfall, calendar year 2004 (01_climate.csv)"
+wet2000_valley_rain_mm_2005,,,776.2999999999998,mm,"Valley rainfall, calendar year 2005 (01_climate.csv)"
+wet2000_valley_rain_mm_2006,,,953.9999999999998,mm,"Valley rainfall, calendar year 2006 (01_climate.csv)"
+wet2000_valley_rain_mm_2007,,,773.6999999999999,mm,"Valley rainfall, calendar year 2007 (01_climate.csv)"
+wet2000_valley_rain_mm_2008,,,1039.7,mm,"Valley rainfall, calendar year 2008 (01_climate.csv)"
+wet2000_valley_rain_mm_2009,,,871.3,mm,"Valley rainfall, calendar year 2009 (01_climate.csv)"
+wet2000_verdict,,,not supported: a slow store set on 1989–96 does not narrow 2005–09,text,"the SQ-13 rule, fixed in the question register before the first run; a weak test"

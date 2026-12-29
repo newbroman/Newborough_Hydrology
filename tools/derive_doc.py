@@ -60,6 +60,12 @@ THE RECIPE  tools/derived/<family>.json
     renumber  typed "Figure N" / "Table N" (singular and plural      kind, map {"13": "C1", "14": "13"}
               lists), applied once, simultaneously, after the
               structural ops
+    entry     (1.4.0) a counted literal substitution in styles.xml   entry, old, new, count (default 1)
+              or meta.xml, which a build otherwise copies from the
+              source: the footer's short title, dc:title. `old`
+              must occur exactly `count` times in the source's
+              entry, or the op refuses; the derive_doc stamp is
+              never a target
 
   `text` is markup: plain text, {name} for a source field, *x* for italic and **x** for bold when the recipe names
   an italic or a bold style.
@@ -83,6 +89,8 @@ WHAT --check DOES  (a check_all section, "derived documents")
      (1.3.0) or a picture op's image redrawn since the build, or the source's figure on its         --strict (the
      pinned state while its source_output has been redrawn (re-embed it in the source)              submission step)
   5. (1.2.0) a picture in the derived ODT that is not the one built                               FAILS (a hand edit)
+  6. (1.4.0) an entry op's part (styles.xml, meta.xml less the stamp) in the derived ODT is not    FAILS (a hand edit)
+     the source's part with the recipe's entry ops applied, when built from the current source
   A checkout with neither the source nor the derived ODT (the public clone) SKIPs.
 
   Not here, on purpose: the trim's word count. The Journal of Hydrology sets no length for a research article
@@ -104,7 +112,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.3.0"  # 2026-12-27 (changelog 2026-12-27f; Martin 2026-12-27: "build the tool so that the JoH figure is updated with changes in paper M"): the picture op no longer pins the source picture's member NAME or, alone, its bytes. WHY: the member name changes with every Paper M version (NRG_v1_144_... -> NRG_v1_145_...) and the bytes with every legitimate redraw, so each re-embed in Paper M needed a hand edit of the recipe and a --pin (2026-12-27e did both). Now (1) the source picture is found by STRUCTURE, the one image of the frame in the block straight before the anchored, sha-pinned caption; `member` is information only and never compared. (2) The op names `source_output`, the pipeline file Paper M's figure is drawn from: the op ACCEPTS when Paper M's embedded picture is byte-identical to that file as it is now (Paper M is current with the pipeline, and the replacement drawn by the same run is used), or to the pinned state (member_sha; --check notes that Paper M is behind its output, failing with --strict); it REFUSES, saying so, when it matches neither - a hand-swapped or stale picture in Paper M. The caption anchor/sha check is unchanged, and the replacement image is read fresh from its output path at build time. (3) --check: the derived ODT's picture not the one built FAILS (a hand edit, as 1.2.0); the replacement redrawn since the build is stale (a note, FAIL with --strict), as a text op's moved source is. --pin re-pins member_sha from the picture found by structure. Self-test cases added: a pipeline redraw with a Paper M re-embed passes with no re-pin, a hand-swapped Paper M picture is refused, the pinned state is accepted and noted, a hand-swapped derived picture fails, a redrawn replacement is stale. Was "1.2.0"  # 2026-12-27 (changelog 2026-12-27c; Martin 2026-12-27: Figure 15 site-free in the JoH version): op "picture" - a figure's image swapped for another pipeline output. Pinned three ways, so a change in the source underneath refuses as the text ops do: the caption block by anchor and sha, the frame in the block straight before it, and the source picture's own bytes (member_sha, SHA-1 over the member). The derived ODT gets the image as a NEW member (Pictures/<family>_<id><ext>), the frame's href pointed at it and its height set to the image's aspect at the frame's width; the stamp records each picture's SHA-1, --check fails when the derived member no longer matches it and notes staleness when the image on disk has been redrawn since the build. Self-test cases added. Was "1.1.0"  # 2026-12-26 (changelog 2026-12-26j): lists - replace a bulleted list item by item, insert a new one
+__version__ = "1.4.0"  # 2026-12-28 (changelog 2026-12-28j, item 12; Martin 2026-12-28: "yes, change the footer and title to Paper M's own"): op "entry" - a counted literal substitution in styles.xml or meta.xml, the parts a build copies whole from the source. WHY: Paper M v1_174 took its own title in its footer (styles.xml) and dc:title (meta.xml), and every JoH build copied both, so the JoH could not keep its own title. The op refuses unless `old` occurs exactly `count` times in the source's part (resolve, so --check fails on it as on a moved anchor) and never touches the derive_doc stamp; --build applies the entry ops through odt_edit.edit_entries before stamping; --check fails when a derived part, built from the current source, is not the source's part with the ops applied (the stamp masked). Self-test cases added. Was "1.3.0"  # 2026-12-27 (changelog 2026-12-27f; Martin 2026-12-27: "build the tool so that the JoH figure is updated with changes in paper M"): the picture op no longer pins the source picture's member NAME or, alone, its bytes. WHY: the member name changes with every Paper M version (NRG_v1_144_... -> NRG_v1_145_...) and the bytes with every legitimate redraw, so each re-embed in Paper M needed a hand edit of the recipe and a --pin (2026-12-27e did both). Now (1) the source picture is found by STRUCTURE, the one image of the frame in the block straight before the anchored, sha-pinned caption; `member` is information only and never compared. (2) The op names `source_output`, the pipeline file Paper M's figure is drawn from: the op ACCEPTS when Paper M's embedded picture is byte-identical to that file as it is now (Paper M is current with the pipeline, and the replacement drawn by the same run is used), or to the pinned state (member_sha; --check notes that Paper M is behind its output, failing with --strict); it REFUSES, saying so, when it matches neither - a hand-swapped or stale picture in Paper M. The caption anchor/sha check is unchanged, and the replacement image is read fresh from its output path at build time. (3) --check: the derived ODT's picture not the one built FAILS (a hand edit, as 1.2.0); the replacement redrawn since the build is stale (a note, FAIL with --strict), as a text op's moved source is. --pin re-pins member_sha from the picture found by structure. Self-test cases added: a pipeline redraw with a Paper M re-embed passes with no re-pin, a hand-swapped Paper M picture is refused, the pinned state is accepted and noted, a hand-swapped derived picture fails, a redrawn replacement is stale. Was "1.2.0"  # 2026-12-27 (changelog 2026-12-27c; Martin 2026-12-27: Figure 15 site-free in the JoH version): op "picture" - a figure's image swapped for another pipeline output. Pinned three ways, so a change in the source underneath refuses as the text ops do: the caption block by anchor and sha, the frame in the block straight before it, and the source picture's own bytes (member_sha, SHA-1 over the member). The derived ODT gets the image as a NEW member (Pictures/<family>_<id><ext>), the frame's href pointed at it and its height set to the image's aspect at the frame's width; the stamp records each picture's SHA-1, --check fails when the derived member no longer matches it and notes staleness when the image on disk has been redrawn since the build. Self-test cases added. Was "1.1.0"  # 2026-12-26 (changelog 2026-12-26j): lists - replace a bulleted list item by item, insert a new one
 #   ("items"); the Highlights of PaperM_JoH are a list. **bold** markup (styles.bold), for a run-in label such as Keywords:.
 # 1.0.0  # Hollingham (2026) — 2026-12-26 (D-386; changelog 2026-12-26i; Martin: "Build the tool now").
 #   First issue: recipe ops replace / front / drop / move / insert / renumber, content-anchored and sha-pinned;
@@ -127,7 +135,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 RECIPES = REPO / "tools" / "derived"
 STAMP_NAME = "derive_doc"
-OPS = ("replace", "front", "drop", "move", "insert", "renumber", "picture")
+OPS = ("replace", "front", "drop", "move", "insert", "renumber", "picture", "entry")
+ENTRIES = ("styles.xml", "meta.xml")   # 1.4.0: the parts an entry op may change
 ANCHORED = ("replace", "front", "drop", "move", "picture")
 BLOCK_TAGS = ("text:p", "text:h", "text:list", "table:table", "text:section")
 
@@ -414,7 +423,49 @@ def first_section(blocks: list[str]) -> int:
     return len(blocks)
 
 
-def resolve(recipe: dict, content: str, pictures: dict | None = None, notes: list | None = None) -> list[str]:
+def entry_subs(op: dict, where: str) -> tuple[str, str, int]:
+    """1.4.0: an entry op as (old, new, count), refused when malformed."""
+    if op.get("entry") not in ENTRIES:
+        raise Refusal(f"{where}: entry must be one of {', '.join(ENTRIES)}, not {op.get('entry')!r}")
+    old, new, n = op.get("old"), op.get("new"), op.get("count", 1)
+    if not isinstance(old, str) or not old or not isinstance(new, str) or old == new:
+        raise Refusal(f"{where}: an entry op needs a non-empty `old` and a different `new`")
+    if not isinstance(n, int) or n < 1:
+        raise Refusal(f"{where}: count must be a positive integer")
+    if f'meta:name="{STAMP_NAME}"' in old + new:
+        raise Refusal(f"{where}: the derive_doc stamp is not an entry op's target")
+    return old, new, n
+
+
+def entry_check(op: dict, entries: dict, where: str) -> None:
+    old, _new, n = entry_subs(op, where)
+    got = entries.get(op["entry"], "").count(old)
+    if got != n:
+        raise Refusal(f"{where}: the source's {op['entry']} holds {old[:60]!r} {got}x, the op expects {n}x "
+                      f"- the source changed under the card; re-approve it")
+
+
+def apply_entries(recipe: dict, entries: dict) -> dict:
+    """The source's parts with every entry op applied (only the parts an op names)."""
+    out = {}
+    for op in recipe["ops"]:
+        if op.get("op") == "entry":
+            old, new, _n = entry_subs(op, op.get("id", "entry"))
+            out[op["entry"]] = out.get(op["entry"], entries[op["entry"]]).replace(old, new)
+    return out
+
+
+def unstamped(meta: str) -> str:
+    return re.sub(r'<meta:user-defined meta:name="%s"[^>]*>[^<]*</meta:user-defined>' % STAMP_NAME, "", meta)
+
+
+def read_entries(odt: Path) -> dict:
+    with zipfile.ZipFile(odt) as z:
+        return {n: z.read(n).decode("utf-8") for n in ENTRIES if n in z.namelist()}
+
+
+def resolve(recipe: dict, content: str, pictures: dict | None = None, notes: list | None = None,
+            entries: dict | None = None) -> list[str]:
     """Every check that needs only the source and the recipe. Returns the faults, one per op, naming it.
     pictures: the source archive's Pictures/ members (name -> bytes), needed by picture ops (1.2.0).
     notes (1.3.0): if given, collects what is not a fault - a source picture accepted on its pinned state only."""
@@ -446,6 +497,11 @@ def resolve(recipe: dict, content: str, pictures: dict | None = None, notes: lis
                     render(t, fields, styles, where)
                 if kind == "insert" and "items" in op and not op.get("list_style"):
                     raise Refusal(f"{where}: an inserted list needs list_style")
+            if kind == "entry":                          # 1.4.0: counted against the source's part when given
+                if entries is None:
+                    entry_subs(op, where)
+                else:
+                    entry_check(op, entries, where)
             if kind == "renumber" and op.get("kind") not in ("figure", "table"):
                 raise Refusal(f"{where}: renumber kind must be figure or table")
         except KeyError as e:
@@ -455,10 +511,11 @@ def resolve(recipe: dict, content: str, pictures: dict | None = None, notes: lis
     return faults
 
 
-def build_content(recipe: dict, content: str, pictures: dict | None = None) -> tuple[str, list[str]]:
+def build_content(recipe: dict, content: str, pictures: dict | None = None,
+                  entries: dict | None = None) -> tuple[str, list[str]]:
     """(the derived content.xml, the plain texts the read-back must find). Raises Refusal on the first fault.
     1.2.0: a picture op repoints its frame here; the caller adds the image under picture_member(op)."""
-    faults = resolve(recipe, content, pictures)
+    faults = resolve(recipe, content, pictures, entries=entries)
     if faults:
         raise Refusal("\n  ".join(faults))
     head, blocks, tail = split_body(content)
@@ -470,6 +527,8 @@ def build_content(recipe: dict, content: str, pictures: dict | None = None) -> t
         kind = op["op"]
         if kind == "renumber":
             renumbers.append(op); continue
+        if kind == "entry":                              # 1.4.0: applied to styles.xml / meta.xml by cmd_build
+            continue
         if kind in ANCHORED:
             i = find(blocks, op["anchor"], where)
         if kind in ("replace", "front"):
@@ -621,7 +680,8 @@ def cmd_build(family: str, base: str | None, out: str | None, do_readback: bool)
         print(f"derive_doc --build: no source ODT for {recipe['source']}"); return 1
     content = read_content(src)
     try:
-        new, expect = build_content(recipe, content, read_pictures(src))
+        src_entries = read_entries(src)
+        new, expect = build_content(recipe, content, read_pictures(src), src_entries)
     except Refusal as e:
         print(f"derive_doc --build: REFUSED\n  {e}"); return 1
     pics = {picture_member(op): (REPO / op["image"]) for op in picture_ops(recipe)}   # 1.2.0
@@ -658,6 +718,13 @@ def cmd_build(family: str, base: str | None, out: str | None, do_readback: bool)
                 print("derive_doc --build: a picture in the written ODT does not match its image")
     if not ok:
         print("derive_doc --build: odt_edit refused the write (above)"); return 1
+    eops = [op for op in recipe["ops"] if op["op"] == "entry"]          # 1.4.0
+    if eops:
+        esubs: dict = {}
+        for op in eops:
+            esubs.setdefault(op["entry"], []).append(entry_subs(op, op["id"]))
+        if not odt_edit.edit_entries(dst, dst, esubs, expect=sum(n for v in esubs.values() for _o, _n2, n in v)):
+            print("derive_doc --build: an entry op could not be applied (above)"); return 1
     if not odt_edit.edit_entries(dst, dst, {"meta.xml": stamp_subs(dst, stamp)}, expect=1):
         print("derive_doc --build: the stamp could not be written"); return 1
     print(f"derive_doc --build: {dst.name} from {src.name} ({len(recipe['ops'])} op(s); recipe {stamp['recipe_sha']})")
@@ -705,7 +772,8 @@ def check_one(recipe: dict, strict: bool, src: Path | None = None, der: Path | N
         return 1, [f"  FAIL  {fam}: {der.name} is here but no source ODT matches {recipe['source']}"]
     content = read_content(src)
     notes: list[str] = []
-    faults = resolve(recipe, content, read_pictures(src), notes)
+    src_entries = read_entries(src)
+    faults = resolve(recipe, content, read_pictures(src), notes, entries=src_entries)
     lines += [f"  FAIL  {f}" for f in faults]
     if der is None:
         lines.append(f"  FAIL  {fam}: never built from {src.name} - run `derive_doc.py --build {fam}`")
@@ -727,6 +795,16 @@ def check_one(recipe: dict, strict: bool, src: Path | None = None, der: Path | N
         lines += [f"  FAIL  {fam}: {x}" for x in pf]
         faults += ["picture edit"] * len(pf)
         stale += ps
+    if st.get("base") == src.name and not faults:      # 1.4.0: an entry op's part, against the current source
+        want, got = apply_entries(recipe, src_entries), read_entries(der)
+        for part in sorted(want):
+            w, g = want[part], got.get(part, "")
+            if part == "meta.xml":
+                w, g = unstamped(w), unstamped(g)
+            if w != g:
+                lines.append(f"  FAIL  {fam}: {der.name}'s {part} is not the source's with the entry ops applied - "
+                             f"a hand edit is lost at the next build; put it in tools/derived/{fam}.json")
+                faults.append("entry edit")
     if st.get("base") != src.name:
         stale.append(f"built from {st.get('base')}, the source is now {src.name}")
     if st.get("recipe_sha") != recipe_sha(recipe):
@@ -957,6 +1035,23 @@ def selftest() -> int:
        "a field_sync write must not read as a hand edit")
     ok(sha12(masked(built.replace("km away", "miles away"))) != s0, "a hand edit must change the masked sha")
     ok(recipe_sha(R(front)) != recipe_sha(R(dict(front, text="Other"))), "recipe sha must follow the ops")
+    # 1.4.0: entry ops (styles.xml / meta.xml)
+    ents = {"styles.xml": '<style:footer><text:p>Old title · x</text:p></style:footer>',
+            "meta.xml": '<office:meta><dc:title>Old title</dc:title></office:meta>'}
+    eop = {"id": "e1", "op": "entry", "entry": "styles.xml", "old": "Old title · ", "new": "New title · "}
+    out_e, _ = build_content(R(front, eop), src, entries=ents)
+    ok(out_e == build_content(R(front), src)[0], "entry: content.xml untouched by an entry op")
+    ok(apply_entries(R(eop), ents)["styles.xml"].count("New title · ") == 1, "entry: applied to its part")
+    def erefused(recipe, needle, what):
+        faults_ = resolve(recipe, src, entries=ents)
+        ok(any(needle in f for f in faults_), f"{what}: not refused ({faults_})")
+    erefused(R(dict(eop, old="Absent title")), "holds", "entry: old missing")
+    erefused(R(dict(eop, count=2)), "the op expects 2x", "entry: wrong count")
+    erefused(R(dict(eop, entry="content.xml")), "entry must be one of", "entry: content.xml is not an entry")
+    erefused(R(dict(eop, new=eop["old"])), "different `new`", "entry: old == new")
+    erefused(R(dict(eop, entry="meta.xml", old='<meta:user-defined meta:name="derive_doc"')), "stamp", "entry: the stamp")
+    ok(unstamped('<a/><meta:user-defined meta:name="derive_doc" meta:value-type="string">{}</meta:user-defined>')
+       == "<a/>", "entry: the stamp is masked")
     for f in fails:
         print(f"  FAIL  {f}")
     print(f"derive_doc --selftest: {'FAIL' if fails else 'OK'} ({len(fails)} fault(s))")

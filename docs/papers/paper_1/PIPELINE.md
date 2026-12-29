@@ -17,7 +17,7 @@ python3 tools/paper_route.py --paper 1 --verify   # do the paper's fields recomp
 
 - **473 fields** shown (663 uses in the text, tables and captions): 437 from the outputs of 29 steps, 36 from constants in `src/utils`. A further 90 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
 - **19 figures** and **14 tables**, each traced to the step that makes it.
-- **The route: 32 of the 70 steps** of a full run (28 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
+- **The route: 32 of the 72 steps** of a full run (28 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 - **Outside the route, as cross-checks:** `41_canopy_cover.py` (12 field(s)) — see *Cross-checks outside the route*.
 
 ## The run order
@@ -56,8 +56,8 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | 62 | `50a_record_length.py` *(optin)* | What the record length decides | 1 field(s) | `50a_report_numbers.csv` |
 | 65 | `50d_two_stores.py` *(optin)* | Two stores and non-climatic change | 4 field(s) | `50d_report_numbers.csv` |
 | 66 | `50e_drier_epochs.py` *(optin)* | Drier epochs and forcing | 11 field(s); feeds 54_dry_year_hysteresis | `50e_report_numbers.csv` |
-| 71 | `54_dry_year_hysteresis.py` *(optin)* | Does a dry year prime the warren? | 2 field(s) | `54_report_numbers.csv` |
-| 73 | `55_water_balance_drainage.py` *(optin)* | The water-balance residual analysis | 6 field(s); Figure 17; Figure 18 | `55_02_drainage_law.png`, `55_05_et_vs_pet.png`, `55_report_numbers.csv` |
+| 73 | `54_dry_year_hysteresis.py` *(optin)* | Does a dry year prime the warren? | 2 field(s) | `54_report_numbers.csv` |
+| 75 | `55_water_balance_drainage.py` *(optin)* | The water-balance residual analysis | 6 field(s); Figure 17; Figure 18 | `55_02_drainage_law.png`, `55_05_et_vs_pet.png`, `55_report_numbers.csv` |
 
 *(optin)*: an opt-in diagnostic, outside a plain `--full` run but part of `--with-supplementary` and of this route.
 

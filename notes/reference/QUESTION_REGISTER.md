@@ -249,6 +249,100 @@ Decisions: none yet. Paper M points the question out without testing it (draft i
 Reopen only if: a measured interception or sap-flow series at the forest wells becomes available.
 Next action / owner: Martin fixes the stopping rule when Paper 1 is next opened.
 
+### SQ-10 — Does the fitted-floor model, on the coefficients it is given for 2010–26, reproduce 2005–09 at the wells read then?
+Status: **open** (registered 2026-12-28, before the first run; the rule below was written into `config.HC0509_*`
+before any 2005–09 score was computed).
+Asked by / date: Martin, NRG coordinator chat, 2026-12-28, on the held Paper M §2 sentence about the 2005–09 levels:
+"register the 2005–09 hindcast and build it. hold the sentence until the results are in, but we have looked at this
+unusually wet period from 2006-5 and tried to find the cause previously, and we've done quite a few tests on it, and
+we know what it's not. That fall is actually going to be part of paper 1."
+The question in full: Paper M fits every model on January 2010 – February 2026 (D-347) and tests it on years it was
+not fitted on. The network was read from 2005. Run from 1930 at equilibrium on the coefficients Script 39 uses for
+1989–96, does the fitted-floor model reproduce 2005-01..2009-12 at the wells read then, and how does its error there
+compare with the modern 84-month spans and with 1989–96?
+Scope: a test of the MODEL over 2005–09, out of sample (every coefficient is fitted on the comparison window, the last
+98 months to February 2026, inside 2010–26). It does NOT look for the cause of the high stand or of the 2009 fall;
+that is Paper 1's (Script 55 Stage L, Script 25's fall decomposition 25_23..26 and source fit, Script 26d; SQ-01,
+SQ-02), and this step neither repeats nor extends it. Its result says how far the model falls short in those years,
+not why.
+Stopping rule (decision rule, fixed before the first run): Script 39b (changelog 2026-12-28l).
+- Wells: those with at least `HC0509_MIN_MONTHS` (24) read months in 2005-01..2009-12 (a month Script 01 filled is
+  not counted, D-387; a dry month is not a read month) and a defined fitted-floor model (03_16, implied floor below
+  ground). 24 is `RECLEN_MIN_FIT_MONTHS`, the shortest record any fit in the pipeline accepts, two full seasonal
+  cycles; and it falls in a gap in the counts (the reference wells read then have 28 or more months, or 21 or fewer),
+  so the set does not hinge on a month or two. That gives 16 open-ground wells and 7 under forest.
+- Headline: open ground (`in_forest` False, not in `FOREST_EDGE_OPEN_WELLS`), as Script 39's; the forest wells are
+  reported separately and never pooled with it.
+- Scores, as Script 39 scores 1989–96: per well, NSE and bias (predicted less observed) over the read months, the run
+  from 1930 at equilibrium; dry months scored only for the part of the run above the dry bound, never in NSE or bias.
+  Reported beside it, not deciding: the run from each well's first reading in the window, the two fixed floors
+  (3.7 m and mean high water), the forest wells, 1989–96's open-ground medians, and the spans that do not overlap
+  2005–09.
+- Verdict, on the open-ground median bias B and median NSE of the fitted floor run from 1930, against the 14 modern
+  84-month spans' bias range [`ccw_modern_window_bias_min_m`, `ccw_modern_window_bias_max_m`] (Script 39):
+  - B inside the range and NSE > `HC0509_NSE_MIN` (0): **"reproduces 2005–09"**;
+  - B inside the range and NSE <= 0: **"reproduces the level, not the swings"**;
+  - B outside the range: **"does not reproduce 2005–09"**, with the side (below the range: the model runs too low);
+  - fewer than `HC0509_MIN_OPEN_WELLS` (4) open-ground wells: **"not decided"**.
+  The five spans starting 2005–09 contain some of these months, which widens the range toward 2005–09's error; that
+  leans the test toward "reproduces", and is said here before the run. NSE > 0 asks only that the run beat each well's
+  own 2005–09 mean; 1989–96's open-ground median cleared it.
+Budget (spent / allowed): 1 / 1. No follow-up without Martin; any follow-up on the cause belongs to Paper 1.
+What the record shows: see `outputs/39b_hindcast_2005_09/39b_report_numbers.csv` (`hc0509_*`).
+Limits: 2005–09 is 58 months of record (the network was first read in March 2005), shorter than the 84-month spans;
+the comparison window's coefficients are applied unchanged; the forest wells' cover changed in places.
+Decisions: none yet; the held Paper M §2 sentence waits on this result (Martin, 2026-12-28).
+Reopen only if: Martin asks.
+Next action / owner: done by the run; Martin reads the results note and decides on the §2 sentence and §4.7.
+
+### SQ-11 — Do the January 2018 split medians hold at the wells read from January 2010, without the later-starting wells?
+Status: **open** (registered 2026-12-28, before the first run; the rule below was written here, and into
+`config.SPLITEARLY_*`, before any median over the subset was computed).
+Asked by / date: Martin, NRG coordinator chat, 2026-12-28: "Do you think a reviewer is going to ask why we just didn't
+simply start the monitoring period or the record from the start of when we had all the wells? Was that somewhere
+around 2013? Or why we don't omit the later starting wells for the analysis?"; then "Build the register and check the
+January 2018 split medians at the 30 wells with records from January 2010 against all 66."
+The question in full: Paper M uses 66 reference wells, which entered the record between March 2005 and July 2014, so
+before the January 2018 split their records are of uneven length (a median of 91.5 of 96 months, as few as 42). Are
+the split-sample medians the paper quotes a property of the method, or of the mix of record lengths? Computed only at
+the wells first read on or before January 2010, which have the whole 96 months before the split to fit or score on,
+do the medians and the ordering of the models stay as they are at all 66?
+Scope: the split test's existing per-well results (Script 48, `48_04_model_a_b_diagnostics.csv`, `nse_fwd_*`,
+`nse_rev_*`), subset and summarised. Nothing is refitted: each well's fit and score are the same in both sets, so the
+test isolates which wells are counted. Starting every record in July 2014 is a different design (every well fitted on
+42 months before the split); it is not run here, and the record-length test (Script 50a) already speaks to fitting on
+a short record.
+Stopping rule (decision rule, fixed before the first run): Script 48d (changelog 2026-12-28m).
+- Subset: the reference wells whose first reading in the whole record (Script 48's `48_11_well_records.csv`
+  `first_month_read`, the rule behind `refnet_n_wells_first_by_fit_start`) is on or before `config.RECORD_FIT_START`
+  (January 2010). The count is computed, not assumed, and must equal Script 48's `refnet_n_wells_first_by_fit_start`
+  (the paper's 30); the step stops if it does not. No reference well was first read in January 2010 itself, so "by"
+  inclusive and exclusive give the same set.
+- Quantities: the median split NSE, forward (fitted before January 2018, run after) and reverse, for the TLM, the fixed
+  floor at 3.7 m, the fixed floor at mean high water and the fitted floor, over the subset and over all 66 (the
+  published medians), with the wells scored in each.
+- Materiality (`config.SPLITEARLY_TOL` = 0.02, as `PASTAS_ROBUST_TOL`: one digit beyond the 0.01 rounding rule of
+  2026-09-02, at the two decimals these medians are quoted to): a drainage model's subset median (the two fixed floors
+  and the fitted floor) that differs from its all-66 median by more than 0.02, in either direction, is MATERIAL.
+- Ordering: the order of the four models' medians in each direction must be the same in the subset as at all 66.
+- The TLM: the paper's claim is that it fails out of sample, so its subset median must be negative in both
+  directions. Its difference from −0.66 / −0.17 is reported but not held to the tolerance (its per-well NSE is
+  heavy-tailed, so a median over 30 wells moves with a few wells; the paper does not rest a comparison on its size).
+- Outcome: all of the above hold → **"the split result does not depend on the later wells"**; otherwise **"the split
+  result depends on the later wells"**, naming each median, ordering or sign that failed.
+- Reported beside it, not deciding: the subset's medians under the fitted floor's other start (from 1930,
+  `nse1930_*`), the share of wells at which the fitted floor beats the fixed floor at 3.7 m, the 36 later wells' own
+  medians, and the subset's months read before the split.
+Budget (spent / allowed): 1 / 1. No follow-up without Martin.
+What the record shows: see `outputs/48d_split_early_wells/48d_report_numbers.csv` (`splitearly_*`).
+Limits: the subset is smaller (30 against 66) and is not a random draw: the early wells are the 2005–09 transects and
+the earliest modern installations, so its mix of well groups may differ from the 66; a difference could reflect that
+mix as well as record length, and the per-group counts are reported for that reason.
+Decisions: none yet; a Paper M §2 sentence waits on this result (Martin, 2026-12-28).
+Reopen only if: Martin asks.
+Next action / owner: done by the run; Martin reads `working/updates/drafts/rv14/split30_results.md` and decides on the
+§2 sentence.
+
 ---
 
 ## Process items agreed in chat 2026-12-02 (logged as D-356)

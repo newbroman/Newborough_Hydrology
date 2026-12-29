@@ -72,7 +72,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.1.0"  # 2026-12-23 (D-383; Martin 2026-12-23: "add gate checks to the step counts in report 8
+__version__ = "1.2.0"  # 2026-12-28 (changelog 2026-12-28m; SQ-11): number words twenty-one to twenty-nine read as one number, longest alternative first, so report8's "twenty-one diagnostic" (Script 48d) checks as 21, not 20 and 1. Was "1.1.0"  # 2026-12-23 (D-383; Martin 2026-12-23: "add gate checks to the step counts in report 8
 #   and the method supplement and the readme phase table"). report8 said "twelve diagnostic" and "eight (Scripts
 #   24b, 31, 31b, 50, 51, 53, 54 and 55)" opt-in, the Methods Supplement "12 diagnostic" and "8 --- Scripts ...",
 #   while the manifest said 17 and 13: the two shapes 1.0.1 recorded as unregisterable. Now (a) a count may be
@@ -107,7 +107,11 @@ DOC_GLOBS = [MIRROR_ANY, "docs/*/text/*.md", "docs/*/*/text/*.md"]
 _WORDS = {w: i for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
     "fifteen sixteen seventeen eighteen nineteen twenty".split())}
-NUM = re.compile(r"\d+|\b(?:" + "|".join(_WORDS) + r")\b", re.I)
+# 1.2.0: "twenty-one" .. "twenty-nine" are one number (the opt-in diagnostic count reached 21 with Script 48d).
+_UNITS = "one two three four five six seven eight nine".split()
+for _k, _u in enumerate(_UNITS, start=1):
+    _WORDS[f"twenty-{_u}"] = 20 + _k
+NUM = re.compile(r"\d+|\b(?:" + "|".join(sorted(_WORDS, key=len, reverse=True)) + r")\b", re.I)
 SCRIPT_ID = r"\d{1,2}[a-z]?"
 LIST_RE = re.compile(r"\bScripts?\s+(" + SCRIPT_ID + r"(?:(?:\s*,\s*(?:and\s+)?|\s+and\s+|\s*(?:--|\u2013)\s*)"
                      + SCRIPT_ID + r")*)")

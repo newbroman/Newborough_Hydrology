@@ -1,11 +1,11 @@
 {
- "source_sha256": "200d6bd201d5e1a65cd34dd913f12459b6188410a72116344bebbcf1f91e68d4",
+ "source_sha256": "bc38606d14ecce86b68614c1443cd4595187bd2bd5f53e093a37cd81c77fed89",
  "page_sha256": "ae99af87a7d1b7cf419474c22bf063a2522675064cc494d9491aa9b051780a2f",
  "builder": "tools/build_chat_corpus.py 1.3.0",
  "counts": {
-  "sources": 117,
-  "chunks": 1508,
-  "numbers": 14133,
+  "sources": 119,
+  "chunks": 1512,
+  "numbers": 14359,
   "references": 25
  },
  "sources": [
@@ -102,6 +102,7 @@
   "outputs/37b_driver_footing/37b_report_numbers.csv",
   "outputs/38_coastal_transect/38_report_numbers.csv",
   "outputs/39_ccw_hindcast/39_report_numbers.csv",
+  "outputs/39b_hindcast_2005_09/39b_report_numbers.csv",
   "outputs/40_shoreline_retreat/40_report_numbers.csv",
   "outputs/41_canopy_cover/41_report_numbers.csv",
   "outputs/43_ranwell/43_report_numbers.csv",
@@ -111,6 +112,7 @@
   "outputs/48_pastas_crosscheck/48_report_numbers.csv",
   "outputs/48b_pastas_robustness/48b_report_numbers.csv",
   "outputs/48c_estimator_synthetic/48c_report_numbers.csv",
+  "outputs/48d_split_early_wells/48d_report_numbers.csv",
   "outputs/50a_record_length/50a_report_numbers.csv",
   "outputs/50b_datum_bases/50b_report_numbers.csv",
   "outputs/50c_transfer/50c_report_numbers.csv",

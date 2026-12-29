@@ -1,0 +1,119 @@
+Parameter,Well,Era,Value,Unit,Note
+hc0509_window_first_month,,,2005-01,month,first month of the hindcast window (config.HC0509_START)
+hc0509_window_last_month,,,2009-12,month,last month of the hindcast window (config.HC0509_END)
+hc0509_record_first_month,,,2005-03,month,first month a scored well was read in the window (the network's first reading)
+hc0509_min_months,,,24.0,months,config.HC0509_MIN_MONTHS: read months a well needs in the window to be scored (RECLEN_MIN_FIT_MONTHS)
+hc0509_min_open_wells,,,4.0,wells,config.HC0509_MIN_OPEN_WELLS: fewer open-ground wells and the verdict is 'not decided'
+hc0509_nse_min,,,0.0,,config.HC0509_NSE_MIN: the NSE the open-ground median must exceed
+hc0509_n_wells_read,,,35.0,wells,wells with any reading or dry month in the window
+hc0509_n_wells_scored,,,23.0,wells,wells scored: enough read months and a defined fitted floor
+hc0509_n_open,,,16.0,wells,"scored open-ground wells (in_forest False, not beside the forest edge): the headline"
+hc0509_n_forest,,,7.0,wells,"scored wells under forest (in_forest True), reported separately"
+hc0509_n_excluded_short,,,6.0,wells,wells read in the window but with fewer than 24 read months
+hc0509_n_excluded_no_model,,,6.0,wells,"wells read in the window with no defined fitted floor (not a reference well, or its floor not below ground)"
+hc0509_n_read_months_median_open,,,46.0,months,median read months in the window over the scored open-ground wells
+hc0509_n_dry_months,,,3.0,months,dry months at the scored wells in the window (scored as Script 39 scores a reading at the pipe base)
+hc0509_fit_start_first,,,2018-01,month,earliest first month of a scored well's comparison-window fit (03_16 fit_start)
+hc0509_fit_end,,,2026-02,month,last month of the comparison-window fits (03_16 fit_end)
+hc0509_spinup_months,,,888.0,months,months of the run from the climate record's first month before the window opens
+hc0509_1930_open_nse_median_B,,,-0.0976111757795598,,"median per-well NSE over 2005-09, the fitted-floor model (Model B), run from 1930 at its equilibrium; open-ground wells (in_forest False, not beside the forest edge), n = 16"
+hc0509_1930_open_bias_m_median_B,,,-0.27304318768810554,m,"median per-well bias, predicted less observed, over 2005-09, the fitted-floor model (Model B), run from 1930 at its equilibrium; open-ground wells (in_forest False, not beside the forest edge), n = 16"
+hc0509_1930_open_nse_median_A37,,,-1.2234949231954486,,"median per-well NSE over 2005-09, the fixed-floor model at 3.7 m, run from 1930 at its equilibrium; open-ground wells (in_forest False, not beside the forest edge), n = 16"
+hc0509_1930_open_bias_m_median_A37,,,-0.3560402058304428,m,"median per-well bias, predicted less observed, over 2005-09, the fixed-floor model at 3.7 m, run from 1930 at its equilibrium; open-ground wells (in_forest False, not beside the forest edge), n = 16"
+hc0509_1930_open_nse_median_AMHW,,,-2.531653795110114,,"median per-well NSE over 2005-09, the fixed-floor model at mean high water, run from 1930 at its equilibrium; open-ground wells (in_forest False, not beside the forest edge), n = 16"
+hc0509_1930_open_bias_m_median_AMHW,,,-0.47286400443499216,m,"median per-well bias, predicted less observed, over 2005-09, the fixed-floor model at mean high water, run from 1930 at its equilibrium; open-ground wells (in_forest False, not beside the forest edge), n = 16"
+hc0509_1930_forest_nse_median_B,,,-0.6017173584312596,,"median per-well NSE over 2005-09, the fitted-floor model (Model B), run from 1930 at its equilibrium; wells under forest (in_forest True), n = 7"
+hc0509_1930_forest_bias_m_median_B,,,-0.30867501262826685,m,"median per-well bias, predicted less observed, over 2005-09, the fitted-floor model (Model B), run from 1930 at its equilibrium; wells under forest (in_forest True), n = 7"
+hc0509_1930_forest_nse_median_A37,,,-3.282234479092688,,"median per-well NSE over 2005-09, the fixed-floor model at 3.7 m, run from 1930 at its equilibrium; wells under forest (in_forest True), n = 7"
+hc0509_1930_forest_bias_m_median_A37,,,-0.4150578373613727,m,"median per-well bias, predicted less observed, over 2005-09, the fixed-floor model at 3.7 m, run from 1930 at its equilibrium; wells under forest (in_forest True), n = 7"
+hc0509_1930_forest_nse_median_AMHW,,,-4.617704667079549,,"median per-well NSE over 2005-09, the fixed-floor model at mean high water, run from 1930 at its equilibrium; wells under forest (in_forest True), n = 7"
+hc0509_1930_forest_bias_m_median_AMHW,,,-0.4476840421949347,m,"median per-well bias, predicted less observed, over 2005-09, the fixed-floor model at mean high water, run from 1930 at its equilibrium; wells under forest (in_forest True), n = 7"
+hc0509_first_open_nse_median_B,,,0.39596231539805493,,"median per-well NSE over 2005-09, the fitted-floor model (Model B), run from the well's first reading in the window; open-ground wells (in_forest False, not beside the forest edge), n = 16"
+hc0509_first_open_bias_m_median_B,,,-0.16545523800349005,m,"median per-well bias, predicted less observed, over 2005-09, the fitted-floor model (Model B), run from the well's first reading in the window; open-ground wells (in_forest False, not beside the forest edge), n = 16"
+hc0509_first_open_nse_median_A37,,,0.40874087256567965,,"median per-well NSE over 2005-09, the fixed-floor model at 3.7 m, run from the well's first reading in the window; open-ground wells (in_forest False, not beside the forest edge), n = 16"
+hc0509_first_open_bias_m_median_A37,,,-0.1616155547234458,m,"median per-well bias, predicted less observed, over 2005-09, the fixed-floor model at 3.7 m, run from the well's first reading in the window; open-ground wells (in_forest False, not beside the forest edge), n = 16"
+hc0509_first_open_nse_median_AMHW,,,0.3764179730291251,,"median per-well NSE over 2005-09, the fixed-floor model at mean high water, run from the well's first reading in the window; open-ground wells (in_forest False, not beside the forest edge), n = 16"
+hc0509_first_open_bias_m_median_AMHW,,,-0.16908157850034294,m,"median per-well bias, predicted less observed, over 2005-09, the fixed-floor model at mean high water, run from the well's first reading in the window; open-ground wells (in_forest False, not beside the forest edge), n = 16"
+hc0509_first_forest_nse_median_B,,,0.5483898791277748,,"median per-well NSE over 2005-09, the fitted-floor model (Model B), run from the well's first reading in the window; wells under forest (in_forest True), n = 7"
+hc0509_first_forest_bias_m_median_B,,,-0.114225357714189,m,"median per-well bias, predicted less observed, over 2005-09, the fitted-floor model (Model B), run from the well's first reading in the window; wells under forest (in_forest True), n = 7"
+hc0509_first_forest_nse_median_A37,,,0.688671440421317,,"median per-well NSE over 2005-09, the fixed-floor model at 3.7 m, run from the well's first reading in the window; wells under forest (in_forest True), n = 7"
+hc0509_first_forest_bias_m_median_A37,,,-0.05287423259114222,m,"median per-well bias, predicted less observed, over 2005-09, the fixed-floor model at 3.7 m, run from the well's first reading in the window; wells under forest (in_forest True), n = 7"
+hc0509_first_forest_nse_median_AMHW,,,0.5603357138449742,,"median per-well NSE over 2005-09, the fixed-floor model at mean high water, run from the well's first reading in the window; wells under forest (in_forest True), n = 7"
+hc0509_first_forest_bias_m_median_AMHW,,,0.027944065824819012,m,"median per-well bias, predicted less observed, over 2005-09, the fixed-floor model at mean high water, run from the well's first reading in the window; wells under forest (in_forest True), n = 7"
+hc0509_1930_open_bias_m_min_B,,,-0.4641800080039085,m,"smallest open-ground fitted-floor bias over 2005-09, run from 1930"
+hc0509_1930_open_bias_m_max_B,,,-0.0048068749339579735,m,"largest open-ground fitted-floor bias over 2005-09, run from 1930"
+hc0509_1930_open_n_bias_negative_B,,,16.0,wells,"open-ground wells where the fitted floor, run from 1930, runs below the 2005-09 readings on average"
+hc0509_1930_open_n_nse_positive_B,,,7.0,wells,"open-ground wells where the fitted floor's 2005-09 NSE, run from 1930, is above 0"
+hc0509_1930_open_rmse_m_median_B,,,0.33187076965598183,m,"median per-well RMSE over the read months, open ground, fitted floor, run from 1930"
+hc0509_1930_well_nw1_bias_m_B,NW1,,-0.2672801505803346,m,"NW1 (open ground): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_nw1_nse_B,NW1,,-0.01782737341206264,,"NW1 (open ground): nse over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_nw2_bias_m_B,NW2,,-0.3180534102200273,m,"NW2 (open ground): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_nw2_nse_B,NW2,,-0.5398533457183234,,"NW2 (open ground): nse over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_nw3_bias_m_B,NW3,,-0.20911049903905016,m,"NW3 (open ground): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_nw3_nse_B,NW3,,0.28913609620178893,,"NW3 (open ground): nse over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_nw4_bias_m_B,NW4,,-0.16181466307680942,m,"NW4 (open ground): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_nw4_nse_B,NW4,,0.19256474532296486,,"NW4 (open ground): nse over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_nw4b_bias_m_B,NW4B,,-0.13596415552189073,m,"NW4B (open ground): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_nw4b_nse_B,NW4B,,0.4232801065316353,,"NW4B (open ground): nse over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_nw5_bias_m_B,NW5,,-0.3758688231180524,m,"NW5 (open ground): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_nw5_nse_B,NW5,,-0.9619404653717161,,"NW5 (open ground): nse over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_nw6_bias_m_B,NW6,,-0.3114685041782872,m,"NW6 (open ground): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_nw6_nse_B,NW6,,-0.7933755945850669,,"NW6 (open ground): nse over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_nw7_bias_m_B,NW7,,-0.4641800080039085,m,"NW7 (open ground): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_nw7_nse_B,NW7,,-2.547594561748826,,"NW7 (open ground): nse over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_nw9_bias_m_B,NW9,,-0.5796669559695976,m,"NW9 (forest): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_nw9_nse_B,NW9,,-3.855009866940777,,"NW9 (forest): nse over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_nw10_bias_m_B,NW10,,-0.2123660611960615,m,"NW10 (forest): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_nw10_nse_B,NW10,,0.017851399913184962,,"NW10 (forest): nse over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_nw11_bias_m_B,NW11,,-0.12245987752339292,m,"NW11 (forest): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_nw11_nse_B,NW11,,0.5991265507221961,,"NW11 (forest): nse over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh1_bias_m_B,CEH1,,-0.32805938727945483,m,"CEH1 (open ground): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh1_nse_B,CEH1,,-0.17739497814705696,,"CEH1 (open ground): nse over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh2_bias_m_B,CEH2,,-0.30867501262826685,m,"CEH2 (forest): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh2_nse_B,CEH2,,-0.4413474286826051,,"CEH2 (forest): nse over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh4_bias_m_B,CEH4,,-0.4553749183591638,m,"CEH4 (open ground): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh4_nse_B,CEH4,,-3.520208618020014,,"CEH4 (open ground): nse over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh5_bias_m_B,CEH5,,-0.06681320128219398,m,"CEH5 (open ground): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh5_nse_B,CEH5,,0.829154041517199,,"CEH5 (open ground): nse over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh6_bias_m_B,CEH6,,-0.0048068749339579735,m,"CEH6 (open ground): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh6_nse_B,CEH6,,0.8092670894869052,,"CEH6 (open ground): nse over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh9_bias_m_B,CEH9,,-0.27880622479587647,m,"CEH9 (open ground): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh9_nse_B,CEH9,,-0.5566743986671454,,"CEH9 (open ground): nse over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh10_bias_m_B,CEH10,,-0.08306013445404314,m,"CEH10 (open ground): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh10_nse_B,CEH10,,0.7020747533784739,,"CEH10 (open ground): nse over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh11_bias_m_B,CEH11,,-0.05638739017792767,m,"CEH11 (open ground): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh11_nse_B,CEH11,,0.7903109271381678,,"CEH11 (open ground): nse over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh13_bias_m_B,CEH13,,-0.24579649367407788,m,"CEH13 (forest): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh13_nse_B,CEH13,,-0.6017173584312596,,"CEH13 (forest): nse over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh16_bias_m_B,CEH16,,-0.40526584928751863,m,"CEH16 (forest): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh16_nse_B,CEH16,,-2.7255775880620194,,"CEH16 (forest): nse over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh17_bias_m_B,CEH17,,-0.49343387475476236,m,"CEH17 (forest): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh17_nse_B,CEH17,,-3.9975063010571246,,"CEH17 (forest): nse over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh18_bias_m_B,CEH18,,-0.35088463530269814,m,"CEH18 (open ground): bias_m over 2005-09, the fitted floor run from 1930"
+hc0509_1930_well_ceh18_nse_B,CEH18,,-1.0017876433155655,,"CEH18 (open ground): nse over 2005-09, the fitted floor run from 1930"
+hc0509_ref_n_wells,,,66.0,wells,wells in the reference network (a comparison-window fit in 03_16)
+hc0509_ref_n_read_pre2010,,,30.0,wells,reference wells read at any time in 2005-01..2009-12 (a month Script 01 filled not counted)
+hc0509_ref_n_first_read_2010_on,,,36.0,wells,reference wells first read in 2010 or later
+hc0509_ref_n_read_in_2005,,,7.0,wells,reference wells read in at least one month of 2005
+hc0509_ref_n_first_read_2005,,,7.0,wells,reference wells whose first reading falls in 2005
+hc0509_ref_n_read_in_2006,,,19.0,wells,reference wells read in at least one month of 2006
+hc0509_ref_n_first_read_2006,,,12.0,wells,reference wells whose first reading falls in 2006
+hc0509_ref_n_read_in_2007,,,24.0,wells,reference wells read in at least one month of 2007
+hc0509_ref_n_first_read_2007,,,5.0,wells,reference wells whose first reading falls in 2007
+hc0509_ref_n_read_in_2008,,,27.0,wells,reference wells read in at least one month of 2008
+hc0509_ref_n_first_read_2008,,,3.0,wells,reference wells whose first reading falls in 2008
+hc0509_ref_n_read_in_2009,,,30.0,wells,reference wells read in at least one month of 2009
+hc0509_ref_n_first_read_2009,,,3.0,wells,reference wells whose first reading falls in 2009
+hc0509_ref_n_read_in_2010,,,59.0,wells,reference wells read in at least one month of 2010
+hc0509_ref_n_first_read_2010,,,29.0,wells,reference wells whose first reading falls in 2010
+hc0509_verdict,,,does not reproduce 2005-09,text,"config.HC0509_* rule on the open-ground median bias and NSE of the fitted floor run from 1930, against Script 39's ccw_modern_window_bias_min_m..max_m; fixed before the first run"
+hc0509_bias_position,,,below the range,text,where the open-ground median bias lies against the 14 modern spans' range
+hc0509_bias_beyond_range_m,,,0.08376814378364283,m,how far the open-ground median bias lies outside the modern spans' range (0 inside)
+hc0509_modern_nooverlap_n,,,9.0,windows,modern 84-month spans that start after the window ends (none of their months in 2005-09)
+hc0509_modern_nooverlap_first_year,,,2010,year,first such span's start
+hc0509_modern_nooverlap_bias_min_m,,,-0.0290994784985946,m,lowest such span's open-ground median bias (Script 39)
+hc0509_modern_nooverlap_bias_max_m,,,0.0699871662376704,m,highest such span's open-ground median bias (Script 39)
+hc0509_bias_position_nooverlap,,,below the range,text,"where the open-ground median bias lies against the spans that do not overlap 2005-09 (reported, not deciding)"
+hc0509_abs_bias_exceeds_1989_96,,,True,text,is the 2005-09 open-ground median bias larger in size than 1989-96's (ccw_1930_open_bias_m_median_B)
+hc0509_abs_bias_minus_1989_96_m,,,0.13432519368782525,m,size of the 2005-09 open-ground median bias less 1989-96's
+hc0509_nse_minus_1989_96,,,-0.5405265806180826,,2005-09 open-ground median NSE less 1989-96's (ccw_1930_open_nse_median_B)

@@ -169,10 +169,10 @@ Files the route's steps read that no step writes: the record, the weather, the g
 | `data/ccw_1989_1996_code_map.csv` | CCW code to modern well map; M. Hollingham (this project) | CC BY 4.0 | 50a_record_length, 55_water_balance_drainage |
 | `data/ccw_1989_1996_depths.csv` | CCW dipwell readings, 1989–96; Countryside Council for Wales (now Natural Resources Wales) | Open Government Licence v3.0 | 50a_record_length, 55_water_balance_drainage |
 | `data/geo/Features.kml` | Site features (vector); M. Hollingham | CC BY 4.0 | 01b_water_table, 20_spatial_figures, 29_c3_within_variance_check, 40_shoreline_retreat |
-| `data/geo/broadleaf_restock.geojson` | EPSG:27700 reprojections and the forest boundary; M. Hollingham (tools/reproject_kml_to_osgb_geojson.py) | CC BY 4.0 | 01_data_prep |
+| `data/geo/broadleaf_restock.geojson` | EPSG:27700 reprojections and the forest boundary; M. Hollingham (tools/reproject_kml_to_osgb_geojson.py) | CC BY 4.0 | 01_data_prep, 48_pastas_crosscheck |
 | `data/geo/broadleaf_restock.kml` | Management layers digitised by the author (clearfell, broadleaf restock, clay); M. Hollingham (Google Earth / QGIS) | CC BY 4.0 | 20_spatial_figures |
 | `data/geo/clay.kml` | Management layers digitised by the author (clearfell, broadleaf restock, clay); M. Hollingham (Google Earth / QGIS) | CC BY 4.0 | 25_coastal_gradient, 40_shoreline_retreat |
-| `data/geo/clearfell.geojson` | EPSG:27700 reprojections and the forest boundary; M. Hollingham (tools/reproject_kml_to_osgb_geojson.py) | CC BY 4.0 | 01_data_prep, run_10_clearfell, 18_wtf_spatial, 20_spatial_figures, 55_water_balance_drainage |
+| `data/geo/clearfell.geojson` | EPSG:27700 reprojections and the forest boundary; M. Hollingham (tools/reproject_kml_to_osgb_geojson.py) | CC BY 4.0 | 01_data_prep, run_10_clearfell, 18_wtf_spatial, 20_spatial_figures, 48_pastas_crosscheck, 55_water_balance_drainage |
 | `data/geo/clearfell.kml` | Management layers digitised by the author (clearfell, broadleaf restock, clay); M. Hollingham (Google Earth / QGIS) | CC BY 4.0 | 40_shoreline_retreat |
 | `data/geo/coast1899.kml` | 1899 high-water mark and dune edge; M. Hollingham, traced from OS Anglesey XXV.NW (revised 1899) via the National Library of Scotland | CC BY 4.0 (the author's own tracing); National Library of Scotland acknowledged | 40_shoreline_retreat |
 | `data/geo/coast2006.kml` | Dune-edge shorelines traced from aerial imagery; M. Hollingham (Google Earth Pro tracings) | CC BY 4.0 | 40_shoreline_retreat |

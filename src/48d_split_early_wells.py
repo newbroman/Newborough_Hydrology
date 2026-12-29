@@ -52,7 +52,7 @@ OPEN GROUND (1.1.0; question register SQ-11, addition of 2026-12-29)
 """
 from __future__ import annotations
 
-__version__ = "1.1.0"  # 2026-12-29 (changelog 2026-12-28m; SQ-11 addition; Martin 2026-12-29: "Well, to make the comparison proper, you would only use the Open Gene wells and the 30 wells if we were trying to be thorough"): the open-ground comparison, the early open_dune wells against all open_dune wells, under the same rule, with its own verdict; 48d_03_split_open_medians.csv and splitearly_open_* keys. Additive: every 1.0.0 key and value, and 48d_01/48d_02, unchanged. Was "1.0.0"  # Hollingham (2026) - 2026-12-28 (changelog 2026-12-28m; SQ-11; Martin 2026-12-28: "Build the register and check the January 2018 split medians at the 30 wells with records from January 2010 against all 66"). First issue.
+__version__ = "1.2.0"  # 2026-12-29 (changelog 2026-12-29b; D-392 (2), (5); Martin 2026-12-29: "I approve"). WHY: Paper M is defined on the open set config.OPEN_SET_NAME (utils/well_sets.open_set_wells(): open dune, first read in 2010 or before; 43 wells). _open_ground() adds it as a fourth open set, open43, beside open_all, open_early and open_late: its medians for every model and both starts, its difference from all open-dune wells (what dropping the 7 late starters does), its TLM negatives and the share where the fitted floor beats the fixed floor; 48d_03 gains the open43 rows. The 1930-start medians already in 48d_03 are keyed for every open set (splitearly_open_nse1930_*), which the audit of 2026-12-29 found unkeyed. The open43 medians must equal Script 48 1.50.0's wellset_nse_*_open43; the step stops if not. The SQ-11 rule, its checks and both verdicts are untouched (they read open_early and open_all only). Additive. Was "1.1.0"  # 2026-12-29 (changelog 2026-12-28m; SQ-11 addition; Martin 2026-12-29: "Well, to make the comparison proper, you would only use the Open Gene wells and the 30 wells if we were trying to be thorough"): the open-ground comparison, the early open_dune wells against all open_dune wells, under the same rule, with its own verdict; 48d_03_split_open_medians.csv and splitearly_open_* keys. Additive: every 1.0.0 key and value, and 48d_01/48d_02, unchanged. Was "1.0.0"  # Hollingham (2026) - 2026-12-28 (changelog 2026-12-28m; SQ-11; Martin 2026-12-28: "Build the register and check the January 2018 split medians at the 30 wells with records from January 2010 against all 66"). First issue.
 
 import sys
 from pathlib import Path
@@ -85,7 +85,9 @@ OPEN_GROUP = "open_dune"                          # 1.1.0: Script 48's group lab
 OPEN_SETS = ("open_all", "open_early", "open_late")
 OPEN_SET_LABEL = {"open_all": "all open-dune reference wells",
                   "open_early": "open-dune wells first read on or before RECORD_FIT_START",
-                  "open_late": "open-dune wells first read after RECORD_FIT_START"}
+                  "open_late": "open-dune wells first read after RECORD_FIT_START",
+                  config.OPEN_SET_NAME: "the open set (D-392): open-dune wells first read on or before "
+                                        "config.OPEN_SET_FIRST_READ_BY"}
 
 
 def _rn(path) -> pd.Series:
@@ -241,6 +243,9 @@ def _open_ground(df: pd.DataFrame, rn48: pd.Series, rr: ReportNumbers):
     phase(4, "Open ground only: the early open-dune wells against all open-dune wells (SQ-11 addition)")
     op = df[df["group"] == OPEN_GROUP]
     osets = {"open_all": op, "open_early": op[op["early"]], "open_late": op[~op["early"]]}
+    # 1.2.0 (D-392 (2)): the open set Paper M is defined on, a fourth open set (utils/well_sets.open_set_wells())
+    from utils.well_sets import open_set_wells
+    osets[config.OPEN_SET_NAME] = df[df["well"].isin(set(open_set_wells()))]
     want_n = int(float(rn48["wellset_n_open_dune"]))
     if len(op) != want_n:
         raise RuntimeError(f"{len(op)} open_dune wells in 48_11, but Script 48's wellset_n_open_dune is {want_n}")
@@ -270,6 +275,15 @@ def _open_ground(df: pd.DataFrame, rn48: pd.Series, rr: ReportNumbers):
                 raise RuntimeError(f"Script 48's {k} is missing")
             if not np.isclose(float(rn48[k]), med[("first_reading", d, m, "open_all")], atol=1e-9):
                 raise RuntimeError(f"all-open median {med[('first_reading', d, m, 'open_all')]} != Script 48's {k}")
+    # 1.2.0 (D-392): the open set's medians are Script 48's wellset_*_open43 (no M key there)
+    S = config.OPEN_SET_NAME
+    for d in DIRS:
+        for m in ("B", "A", "T"):
+            k = f"wellset_nse_{d}_{m}_{S}"
+            if k not in rn48.index:
+                raise RuntimeError(f"Script 48's {k} is missing (Script 48 1.50.0 emits it)")
+            if not np.isclose(float(rn48[k]), med[("first_reading", d, m, S)], atol=1e-9):
+                raise RuntimeError(f"open-set median {med[('first_reading', d, m, S)]} != Script 48's {k}")
     out.to_csv(OUT_48D_OPEN, index=False, float_format="%.6g"); saved(f"{OUT_48D_OPEN.name} ({len(out)} rows)")
 
     fails, order = [], {}
@@ -307,6 +321,30 @@ def _open_ground(df: pd.DataFrame, rn48: pd.Series, rr: ReportNumbers):
         if r.model == "T":
             rr.add(f"splitearly_open_nse_{r.direction}_T_n_negative_{sfx}", r.n_negative, unit="wells",
                    note=f"wells with negative TLM split NSE, {r.direction}, {OPEN_SET_LABEL[r.well_set]} (of {r.n_wells})")
+    # 1.2.0 (audit 2026-12-29; D-392): the 1930-start medians of 48d_03, keyed for every open set (additive)
+    for r in out[out["start"] == "1930"].itertuples():
+        sfx = r.well_set.replace("open_", "")
+        rr.add(f"splitearly_open_nse1930_{r.direction}_{r.model}_median_{sfx}", r.median_nse, unit="NSE",
+               note=f"median split NSE, {MODEL_LABEL[r.model]}, {DIR_LABEL[r.direction]}, run from 1930 at equilibrium; "
+                    f"{OPEN_SET_LABEL[r.well_set]}, n = {r.n_wells}")
+    S = config.OPEN_SET_NAME
+    rr.add(f"splitearly_open_n_wells_{S}", int(len(osets[S])), unit="wells",
+           note=f"{OPEN_SET_LABEL[S]} with a row in 48_04 (D-392 (2))")
+    for d in DIRS:
+        for sname, sub in osets.items():
+            bb = pd.to_numeric(sub[f"nse_{d}_B"], errors="coerce")
+            aa = pd.to_numeric(sub[f"nse_{d}_A"], errors="coerce")
+            ok = bb.notna() & aa.notna()
+            rr.add(f"splitearly_open_share_B_better_A_{d}_{sname.replace('open_', '')}",
+                   float((bb[ok] > aa[ok]).mean()) if ok.any() else np.nan, unit="fraction",
+                   note=f"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, {d}, "
+                        f"{OPEN_SET_LABEL[sname]}, n = {int(ok.sum())}; 1.2.0")
+        for start, pre in (("first_reading", "nse"), ("1930", "nse1930")):
+            ordd = sorted([m for m in MODELS if np.isfinite(med.get((start, d, m, S), np.nan))],
+                          key=lambda m: -med[(start, d, m, S)])
+            rr.add(f"splitearly_open_order{'' if pre == 'nse' else '1930'}_{d}_{S}", ">".join(ordd), unit="text",
+                   note=f"models by median split NSE, {d}, run from {'the first reading' if pre == 'nse' else '1930'}, "
+                        f"{OPEN_SET_LABEL[S]} (B fitted floor, A fixed 3.7 m, M fixed MHW, T TLM); D-392")
     for d in DIRS:
         for sname in ("open_all", "open_early"):
             rr.add(f"splitearly_open_order_{d}_{sname.replace('open_', '')}", ">".join(order[(d, sname)]), unit="text",

@@ -112,7 +112,7 @@ Outputs (outputs/44_ranwell_hindcast/):
 
 from __future__ import annotations
 
-__version__ = "1.22.0"  # 2026-12-26 (Martin, Paper M v1_137 review Q4: "add both fixed floors to the hindcast figure"): 44_07c_hindcast_paper.png (Paper M Figure 11) also draws the fixed-floor model at DRAINAGE_DATUM (grey, dashed) and at mean high water (grey, dash-dot), each with its own offset removed and capped at the surface, from the series and offsets already in 44_03/44_04; panel titles add their NSEs. Plot only: no CSV or key moves; 44_07 and 44_07b unchanged. Was "1.21.0"  # 2026-12-20 (Martin, Gemini on Paper M v1_108): 44_07c breaks its lines at months with no reading (the 1952 gap at Sites 1 and 4); report keys ranwell_n_readings_site<N>, ranwell_n_months_site<N>, ranwell_last_month_site<N> per headline site. Additive. Was "1.20.0"  # 2026-12-15 (N12b; Martin: "Follow the map for all three blocks"): the replant_1998 group is labelled "2002 replant outline" from document_register.REPLANT_2002_YEAR (NRW FRP Map 2, 2024); group id unchanged. Was "1.19.0"  # 2026-12-07 (coordinator; Martin: "1. Restyle 44_07; add a paper-style copy of 47_06"): plot_hindcast_paper() writes 44_07c_hindcast_paper.png for Paper M in Script 50b's 50_56 style (observed black, fitted-floor model green, no suptitle, 7.2 in wide). Additive: 44_07 and 44_07b, which the MS and report10 embed, unchanged. Was "1.18.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the 44_09 and 44_10 legends name the groups by config.CLUSTER_SHORT (C3o, C3f; D-348). No number moves; report keys unchanged. Was "1.17.0"  # 2026-11-27 (D-349 (1), (8)): every fit states its window - the fixed-floor fits and the "pre2018" / "whole" refits take start=config.RECORD_FIT_START (D-347 (6); no number moves); the open-dune count within the coastal reach is by land cover (01_locations.in_forest, not the group id) with the edge wells out (cluster_series.is_edge: WMC3 left it); the per-cluster slack-floor medians are over cluster-level wells. Was "1.16.0"  # 2026-11-27 (D-348): the inland slack-floor baseline and the per-forest-group summaries (residuals, pre-planting changes) from cluster-level wells; forest groups from FOREST_CIDS; notes name C3o and C3f, C5 keys kept. Was "1.15.0"  # Hollingham (2026) - 2026-11-23 (J-31). Emit-only: 44_report_numbers.csv gains
+__version__ = "1.23.0"  # 2026-12-29 (changelog 2026-12-29b; D-392 (2), (4), (5); Martin 2026-12-29: "I agree with your treatments of NW13 and the Ramwell comparison"). WHY: Paper M is defined on the open set config.OPEN_SET_NAME (utils/well_sets.open_set_wells(): open dune, first read in 2010 or before; 43 wells); its Ranwell medians over every same-basin pairing mixed a forest well (NW11) in. The headline and all-pairings medians (r, NSE after offset, count) are now also taken over the pairings whose well is in the open set PLUS config.OPEN_SET_RANWELL_KEEP (NW13), the named exception of D-392 (4): this test runs back from each well's 2018-26 fit, so a late start does not matter. New keys ranwell_hindcast_*{,_model_a,_mhw}_open43 and ranwell_hindcast_pairings_open43; no existing key, row or figure changes. Was "1.22.0"  # 2026-12-26 (Martin, Paper M v1_137 review Q4: "add both fixed floors to the hindcast figure"): 44_07c_hindcast_paper.png (Paper M Figure 11) also draws the fixed-floor model at DRAINAGE_DATUM (grey, dashed) and at mean high water (grey, dash-dot), each with its own offset removed and capped at the surface, from the series and offsets already in 44_03/44_04; panel titles add their NSEs. Plot only: no CSV or key moves; 44_07 and 44_07b unchanged. Was "1.21.0"  # 2026-12-20 (Martin, Gemini on Paper M v1_108): 44_07c breaks its lines at months with no reading (the 1952 gap at Sites 1 and 4); report keys ranwell_n_readings_site<N>, ranwell_n_months_site<N>, ranwell_last_month_site<N> per headline site. Additive. Was "1.20.0"  # 2026-12-15 (N12b; Martin: "Follow the map for all three blocks"): the replant_1998 group is labelled "2002 replant outline" from document_register.REPLANT_2002_YEAR (NRW FRP Map 2, 2024); group id unchanged. Was "1.19.0"  # 2026-12-07 (coordinator; Martin: "1. Restyle 44_07; add a paper-style copy of 47_06"): plot_hindcast_paper() writes 44_07c_hindcast_paper.png for Paper M in Script 50b's 50_56 style (observed black, fitted-floor model green, no suptitle, 7.2 in wide). Additive: 44_07 and 44_07b, which the MS and report10 embed, unchanged. Was "1.18.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the 44_09 and 44_10 legends name the groups by config.CLUSTER_SHORT (C3o, C3f; D-348). No number moves; report keys unchanged. Was "1.17.0"  # 2026-11-27 (D-349 (1), (8)): every fit states its window - the fixed-floor fits and the "pre2018" / "whole" refits take start=config.RECORD_FIT_START (D-347 (6); no number moves); the open-dune count within the coastal reach is by land cover (01_locations.in_forest, not the group id) with the edge wells out (cluster_series.is_edge: WMC3 left it); the per-cluster slack-floor medians are over cluster-level wells. Was "1.16.0"  # 2026-11-27 (D-348): the inland slack-floor baseline and the per-forest-group summaries (residuals, pre-planting changes) from cluster-level wells; forest groups from FOREST_CIDS; notes name C3o and C3f, C5 keys kept. Was "1.15.0"  # Hollingham (2026) - 2026-11-23 (J-31). Emit-only: 44_report_numbers.csv gains
 #   ranwell_span_first_month and ranwell_span_last_month, ISO dates (config.RANWELL_HINDCAST_SPAN), so the
 #   documents' "1951–53" are date fields (field_sync 1.3.0). No other output moves.
 # 1.14.0  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Script 03 1.31.0 puts Model B in
@@ -252,6 +252,8 @@ from utils.hindcast_utils import compare_offset_censored  # noqa: E402
 from utils.console_utils import banner, phase, step, info, warn, saved, note  # noqa: E402
 from utils.render_utils import apply_house_style, render_figure  # noqa: E402
 from utils.data_utils import normalize_well_name  # noqa: E402  (1.12.1)
+from utils.config import OPEN_SET_NAME, OPEN_SET_RANWELL_KEEP  # noqa: E402  (1.23.0, D-392)
+from utils.well_sets import open_set_wells  # noqa: E402  (1.23.0, D-392)
 
 SCRIPT_ID = "44"
 VERSION = __version__
@@ -1599,6 +1601,33 @@ def main() -> int:
             continue
         hl_ = hlm[hlm[_n].notna()]
         al_ = metrics[metrics[_n].notna()]
+        # 1.23.0 (D-392 (2), (4)): the same medians over the open set's pairings. NW13 is kept here, and only here,
+        # by config.OPEN_SET_RANWELL_KEEP: the Ranwell test runs back from each well's 2018-26 fit, so a record that
+        # starts in 2012 does not matter (Martin, 2026-12-29). Additive keys <key><sfx>_open43.
+        _rset = set(open_set_wells()) | {normalize_well_name(w_) for w_ in OPEN_SET_RANWELL_KEEP}
+        hl43 = hl_[hl_["well"].map(normalize_well_name).isin(_rset)]
+        al43 = al_[al_["well"].map(normalize_well_name).isin(_rset)]
+        _S = OPEN_SET_NAME
+        rn += [
+            (f"ranwell_hindcast_r_median{sfx}_{_S}", float(hl43[_r].median()) if len(hl43) else np.nan, "-",
+             f"{lab}: median r, headline pairings whose well is in the open set or OPEN_SET_RANWELL_KEEP (D-392 (4)), "
+             f"offset removed ({len(hl43)} sites)"),
+            (f"ranwell_hindcast_nse_median{sfx}_{_S}", float(hl43[_n].median()) if len(hl43) else np.nan, "-",
+             f"{lab}: median NSE after offset, headline pairings in the open set + NW13 (D-392 (4)) ({len(hl43)} sites)"),
+            (f"ranwell_hindcast_nse_median_all_pairings{sfx}_{_S}", float(al43[_n].median()) if len(al43) else np.nan,
+             "-", f"{lab}: median NSE after offset over the {len(al43)} same-basin pairings whose well is in the open "
+                  f"set or OPEN_SET_RANWELL_KEEP (NW13; D-392 (4))"),
+            (f"ranwell_hindcast_r_min_all_pairings{sfx}_{_S}", float(al43[_r].min()) if len(al43) else np.nan, "-",
+             f"{lab}: lowest r over those {len(al43)} pairings (D-392)"),
+            (f"ranwell_hindcast_r_max_all_pairings{sfx}_{_S}", float(al43[_r].max()) if len(al43) else np.nan, "-",
+             f"{lab}: highest r over those {len(al43)} pairings (D-392)"),
+            (f"ranwell_hindcast_n_pairings{sfx}_{_S}", int(len(al43)), "count",
+             f"{lab}: same-basin pairings scored whose well is in the open set or OPEN_SET_RANWELL_KEEP (of {len(al_)})"),
+        ]
+        if sfx == "":
+            rn.append((f"ranwell_hindcast_pairings_{_S}",
+                       ", ".join(f"{int(r_.site_no)}:{str(r_.well).upper()}" for r_ in al43.itertuples()) or "none",
+                       "text", "the site:well pairings in the _open43 all-pairings medians, Model B (D-392 (2), (4))"))
         rn += [
             (f"ranwell_hindcast_r_median{sfx}", float(hl_[_r].median()) if len(hl_) else np.nan, "-",
              f"{lab}: median r, headline pairing, offset removed"),

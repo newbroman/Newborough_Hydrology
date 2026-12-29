@@ -455,6 +455,114 @@ Decisions: none.
 Reopen only if: Martin asks.
 Next action / owner: done by the run; Martin reads `working/updates/drafts/rv14/extremes_results.md`.
 
+### SQ-13 — Did the wet run of 1998–2002, peaking in 2000, leave water in a slow store that held the open-ground water table up into 2005 and had drained by 2009?
+Status: **open** (registered 2026-12-29, before the first run; the rule below was written here before any number of
+the step was computed. In phase 2 its constants go into `config.WET2000_*` unchanged).
+Asked by / date: Martin, NRG coordinator chat, 2026-12-29: "I believe there was exceptionally heavy rainfall in 2000."
+then "yes, register the 2000 rainfall test and build it".
+The question in full: run freely from 1930 on its comparison-window coefficients, the fitted-floor model is too low over
+2005–09 at the median open-ground well (`hc0509_1930_open_bias_m_median_B`, Script 39b, SQ-10), and its annual error
+shrinks every year from 2005 to 2009 (`extremes_b_error_m_2005`..`_2009`, Script 39c, SQ-12): an offset draining away,
+not a climate-driven swing. Valley rainfall was high through 1998–2002 and exceptional in 2000 (by a coordinator's
+quick look at the raw Valley file, not a pipeline number: the wettest full calendar year since 1931); there are no
+dipwell readings 1997–2004. Does a slow store, its time scale FIXED IN ADVANCE and its gain set WITHOUT 2005–09,
+recharged by those wet years and added to the fitted-floor run, reproduce the 2005 offset and its decay, without
+spoiling 1989–96 and the modern record?
+Scope: a question for **Paper 1**, beside SQ-12. Paper M may at most say it was checked. It tests one candidate
+mechanism for the 2005–09 offset; it does not decompose the 2009–10 fall (Script 25) or locate the excess (Paper C).
+Why SQ-12's two-store test did not answer it: SQ-12 A fitted Script 50d's slow store per well on the 2018–26
+comparison window, which holds no year like 2000; its share went to about zero, and at all 6 wells where it was
+identified its time scale sat on a `TWO_STORE_SLOW_BOUNDS_DAYS` bound (`extremes_a_n_slow_at_bound`). A window with no
+exceptional year cannot identify a store recharged by one. Here the time scale is not fitted at all, and the gain is set
+on the other extreme.
+Already done, and NOT repeated here: evaporation (D-273, E13); storms, surges and sea level (Script 40 phase 10, Paper
+C, D-353); the 2009–10 fall decomposition (Script 25, `25_23`–`25_26`, D-353); the centroid two-store test (D-231, E8,
+fitted on the modern record, slow share to zero); the early excess as a transient with a non-climatic change term
+(D-232, E8b: at C5 a relaxing drop from 2007-02, e-fold about 20 months); D-347 (every fit starts January 2010; 2005–09
+reported as the high stand). SQ-13 differs from D-231 and SQ-12 A in that nothing is fitted on the modern record, and
+from D-232 in that the input is the climate, not a dated step.
+**Said before the run: this is a weak test.** There are no readings 1997–2004, so the store is never seen filling; the
+whole record contains one exceptional year; and any offset that drained over 2005–09 (D-232's transient, Paper C's
+near-shore excess) leaves the same 2005–09 signature. A pass shows the mechanism is CONSISTENT with the record, not that
+it is the cause. The time-scale grid below was chosen knowing SQ-12's annual errors (−0.60 m in 2005 to −0.12 m in
+2009, an e-folding of a few years) and D-232's 20 months, so the grid is not blind to the decay it is scored on; the
+gain is.
+Method (Script 39d, `src/39d_hindcast_wet2000.py` once registered in phase 2, drafted meanwhile in
+`working/updates/drafts/rv14/sq13/`; Scripts 39, 39b and 39c imported, never copied):
+- **Wells.** As SQ-12, unchanged: Script 39's five open-ground wells for 1989–96 (`39_10`, `_open`: `in_forest`
+  False and not in `FOREST_EDGE_OPEN_WELLS`, datum offsets as Script 39) and Script 39b's sixteen for 2005–09
+  (`39b_01`, group "open ground", at least `HC0509_MIN_MONTHS` read months). Relation to D-392's open set
+  (`open43`, `utils/well_sets.open_set_wells()`): 2005–09 can only be scored at wells read then, so the set is
+  39b's, not the 43; the step reports how many of the sixteen and of the five are in the 43, computed, not assumed.
+  The modern-record guard is scored at the sixteen.
+- **The store.** Per well, an exponential reservoir fed by the fitted floor's OWN forcing, F(t) = β₁P(t) − β₂PET(t)
+  (the well's 03_16 coefficients, the months and lag `simulate_ssm` uses): S(t) = a·S(t−1) + (1 − a)·F(t),
+  a = exp(−1/(12τ)), τ in years, started at the climate record's mean F (as the run starts at equilibrium). Added to the
+  fitted-floor run from 1930 (`hindcast_well`, unchanged): h(t) = h_B(t) + (g/β₃)·(S(t) − mean S), where mean S is S's mean over
+  the comparison window (`COMPARISON_WINDOW_START`..`REFERENCE_CUTOFF_DATE`, the window the fitted floor is fitted on),
+  so the store adds nothing on average there and the level the floor was fitted to is kept. g is dimensionless: the
+  store's long-run response to a sustained change in forcing as a multiple of the fitted floor's own (ΔF/β₃). One g for
+  all wells; it is a network property, as the five 1989–96 wells cannot carry sixteen per-well values.
+- **The time scale, fixed in advance:** τ ∈ {2, 3, 5, 8} years (`WET2000_TAU_YEARS`). Longer than the fitted floor's
+  own response (months) and inside SQ-12's slow bounds (600–10,000 days, 1.6–27 years). Four values: a pass at any one
+  is four chances, said here.
+- **The gain, set on 1989–96 only:** for each τ, g is the value on the grid 0, 0.05, …, 2.0 (`WET2000_GAIN_STEP`,
+  `WET2000_GAIN_MAX`) that brings the open-ground median 1989–96 bias (Script 39's scoring, `three_form_scores`) closest
+  to zero; ties go to the smaller g. So one extreme predicts the other: the store has to make the dry 1989–96 lower and
+  the wet 2005–09 higher with the same gain. g = 0 means 1989–96 does not call for the store (it would push 1989–96 the
+  wrong way); g at 2.0 is reported as at the bound. 2018–26 is not used for g because it has no exceptional year (the
+  reason SQ-12 A could not identify a slow store); 2005–09 is not used because it is the test. Why not a fixed g: there
+  is no physical value to fix it at, and a grid of g would multiply the chances.
+Scores (Script 39's `three_form_scores` and Script 39c's annual error, unchanged; predicted less observed):
+- **The level score, 2005–09:** the open-ground median bias over the sixteen, store against fitted floor.
+- **The decay score:** the annual error (SQ-12's definition: calendar years, a well-year with at least
+  `EXTREMES_MIN_MONTHS_PER_YEAR` read months, a year with at least `EXTREMES_MIN_WELLS` wells, the median of each well's
+  mean error), its least-squares slope over the scored years 2005–2009, times four: the change from 2005 to 2009 on
+  the fitted line (m). At least four scored years, or the decay score is not decided.
+- **Guard, 1989–96:** the median per-well RMSE over the read months at the five wells.
+- **Guard, the modern record:** (i) Script 39's fourteen 84-month modern spans (`modern_window_bias`, its own wells
+  and windows), the largest |span bias|; (ii) the median per-well RMSE at the sixteen over their read months
+  `RECORD_FIT_START`..`REFERENCE_CUTOFF_DATE` (D-347's record; a month Script 01 filled is not scored, D-387).
+Reproduction check: with g = 0 the step must reproduce, or stop: each well's fitted-floor bias in both periods and both
+medians (Scripts 39 and 39b, as Script 39c checks them); the 2005–2009 annual errors (`extremes_b_error_m_<year>`,
+Script 39c); and the modern spans' range (`ccw_modern_window_bias_min_m`, `_max_m`, Script 39).
+Stopping rule (decision rule, fixed before the first run), with `WET2000_TOL_M` = `EXTREMES_NARROW_M` (0.05 m, the
+pipeline's existing tolerance below which two biases are read as the same, `BASIS_TOL_BIAS_M`):
+- For each τ, with its g: the level is narrowed when |level score, store| ≤ |level score, fitted floor| − 0.05;
+  the decay is narrowed when |decay score, store| ≤ |decay score, fitted floor| − 0.05; spoiled when the 1989–96 RMSE, the largest |modern span bias| or the modern RMSE rises by
+  more than 0.05 m over the fitted floor's; material when the store's own term, median over the sixteen wells' 2005–09
+  read months, is at least 0.05 m in size.
+- Verdict, in this order:
+  - fewer than `EXTREMES_MIN_WELLS` (4) wells in either period, or fewer than four scored years in 2005–09:
+    **"not decided"**;
+  - some τ with g > 0, level and decay both narrowed, not spoiled: **"consistent with a slow store recharged by the wet years
+    (τ = …): set on 1989–96, it narrows both the 2005 offset and its decay. A weak test: with no readings 1997–2004 it
+    cannot be told apart from any other offset that drained over 2005–09"**;
+  - else some τ with g > 0 that narrows the level or the decay, not spoiled: **"partly: a slow store set on 1989–96 narrows the
+    2005–09 level only"** / **"… the decay only"** (naming τ);
+  - else g = 0 at every τ: **"not supported: 1989–96 does not call for a slow store of this form"**;
+  - else the store is not material at any τ with g > 0: **"cannot be told apart: a slow store set on 1989–96 moves
+    2005–09 by less than 0.05 m"**;
+  - else, a τ that narrows the level or the decay only by spoiling a guard: **"not supported: it narrows 2005–09 only by spoiling
+    <1989–96 / the modern record>"**; otherwise **"not supported: a slow store set on 1989–96 does not narrow
+    2005–09"**.
+- Reported beside, not deciding: every τ's g, level and decay scores, guards and per-well biases; the g that 2005–09 ALONE would ask for
+  on the same grid (if it agrees with 1989–96's g, that is the strongest the record can say; it is not a test, because
+  it is fitted on the test); the store's term at the median well in each year 1997–2009, the years with no readings
+  included, so the run through the gap can be seen; Valley calendar-year rainfall 1997–2004 from the pipeline's climate
+  record against its mean; the counts in `open43`.
+Budget (spent / allowed): 1 / 1. No follow-up without Martin.
+What the record shows: (phase 2) `outputs/39d_hindcast_wet2000/39d_report_numbers.csv` (`wet2000_*`).
+Limits: no readings 1997–2004 and one exceptional year (above); five open-ground wells set g and they are partly
+different wells from the sixteen it is scored at (four in both, SQ-12); the 1989–96 bias also carries the CCW datum
+offsets (Script 39, at most about 0.06 m at the admitted wells), which the gain absorbs; one g for every well; the
+store is fed by the fitted floor's own forcing, so it inherits its PET and its β₁; a linear store added outside the
+fitted floor's recurrence (as Pastas superposes its stores), not a refit.
+Decisions: none.
+Reopen only if: Martin asks; or a pre-2005 head record for the open ground is found (D-231's revisit list).
+Next action / owner: phase 2 (config, registration, run); Martin reads the results note.
+Approved: Martin, NRG coordinator chat, 2026-12-29: "yes, approve the rule as written" (the rule above, unchanged).
+
 ---
 
 ## Process items agreed in chat 2026-12-02 (logged as D-356)

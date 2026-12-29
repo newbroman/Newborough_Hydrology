@@ -236,6 +236,84 @@ gapfill_pooled_paired_all_nearest_msl_abs_err_median,,,0.0383870009355263,m,pool
 gapfill_pooled_paired_all_best_r_msl_abs_err_median,,,0.03876759094761455,m,pooled: median |MSL error| of best_r over those same targets (51_03)
 gapfill_pooled_paired_all_ssm_model_b_msl_abs_err_median,,,0.09134939084987001,m,pooled: median |MSL error| of ssm_model_b over those same targets (51_03)
 gapfill_pooled_paired_all_ssm_model_a_msl_abs_err_median,,,0.1431084024443593,m,pooled: median |MSL error| of ssm_model_a over those same targets (51_03)
+gapfill_early_best_r_allowed_msl_abs_err_median_open43,,,0.061418128589789824,m,"median |MSL error|, 15 targets in the open set (D-392; D-275)"
+gapfill_early_best_r_allowed_n_open43,,,15.0,wells,open-set targets scored (D-392)
+gapfill_early_best_r_excluded_msl_abs_err_median_open43,,,0.07403170077209198,m,"median |MSL error|, 15 targets in the open set (D-392; D-275)"
+gapfill_early_best_r_excluded_n_open43,,,15.0,wells,open-set targets scored (D-392)
+gapfill_early_cluster_median_excluded_msl_abs_err_median_open43,,,0.06895868725396279,m,"median |MSL error|, 15 targets in the open set (D-392; D-275)"
+gapfill_early_cluster_median_excluded_n_open43,,,15.0,wells,open-set targets scored (D-392)
+gapfill_early_nearest_allowed_msl_abs_err_median_open43,,,0.05361489228368206,m,"median |MSL error|, 14 targets in the open set (D-392; D-275)"
+gapfill_early_nearest_allowed_n_open43,,,14.0,wells,open-set targets scored (D-392)
+gapfill_early_nearest_excluded_msl_abs_err_median_open43,,,0.07577037532944972,m,"median |MSL error|, 14 targets in the open set (D-392; D-275)"
+gapfill_early_nearest_excluded_n_open43,,,14.0,wells,open-set targets scored (D-392)
+gapfill_early_nearest_cluster_allowed_msl_abs_err_median_open43,,,0.04067017770416227,m,"median |MSL error|, 13 targets in the open set (D-392; D-275)"
+gapfill_early_nearest_cluster_allowed_n_open43,,,13.0,wells,open-set targets scored (D-392)
+gapfill_early_nearest_cluster_excluded_msl_abs_err_median_open43,,,0.06066616700422432,m,"median |MSL error|, 13 targets in the open set (D-392; D-275)"
+gapfill_early_nearest_cluster_excluded_n_open43,,,13.0,wells,open-set targets scored (D-392)
+gapfill_early_ssm_model_a_excluded_msl_abs_err_median_open43,,,0.1761401718479388,m,"median |MSL error|, 8 targets in the open set (D-392; D-275)"
+gapfill_early_ssm_model_a_excluded_n_open43,,,8.0,wells,open-set targets scored (D-392)
+gapfill_early_ssm_model_b_excluded_msl_abs_err_median_open43,,,0.1964869399623883,m,"median |MSL error|, 8 targets in the open set (D-392; D-275)"
+gapfill_early_ssm_model_b_excluded_n_open43,,,8.0,wells,open-set targets scored (D-392)
+gapfill_late_best_r_allowed_msl_abs_err_median_open43,,,0.032133987865535896,m,"median |MSL error|, 42 targets in the open set (D-392; D-275)"
+gapfill_late_best_r_allowed_n_open43,,,42.0,wells,open-set targets scored (D-392)
+gapfill_late_best_r_excluded_msl_abs_err_median_open43,,,0.037040312530896,m,"median |MSL error|, 42 targets in the open set (D-392; D-275)"
+gapfill_late_best_r_excluded_n_open43,,,42.0,wells,open-set targets scored (D-392)
+gapfill_late_cluster_median_excluded_msl_abs_err_median_open43,,,0.0470163378038613,m,"median |MSL error|, 42 targets in the open set (D-392; D-275)"
+gapfill_late_cluster_median_excluded_n_open43,,,42.0,wells,open-set targets scored (D-392)
+gapfill_late_nearest_allowed_msl_abs_err_median_open43,,,0.03473748896058741,m,"median |MSL error|, 42 targets in the open set (D-392; D-275)"
+gapfill_late_nearest_allowed_n_open43,,,42.0,wells,open-set targets scored (D-392)
+gapfill_late_nearest_excluded_msl_abs_err_median_open43,,,0.0401627915172119,m,"median |MSL error|, 42 targets in the open set (D-392; D-275)"
+gapfill_late_nearest_excluded_n_open43,,,42.0,wells,open-set targets scored (D-392)
+gapfill_late_nearest_cluster_allowed_msl_abs_err_median_open43,,,0.03473748896058741,m,"median |MSL error|, 42 targets in the open set (D-392; D-275)"
+gapfill_late_nearest_cluster_allowed_n_open43,,,42.0,wells,open-set targets scored (D-392)
+gapfill_late_nearest_cluster_excluded_msl_abs_err_median_open43,,,0.0401627915172119,m,"median |MSL error|, 42 targets in the open set (D-392; D-275)"
+gapfill_late_nearest_cluster_excluded_n_open43,,,42.0,wells,open-set targets scored (D-392)
+gapfill_late_ssm_model_a_excluded_msl_abs_err_median_open43,,,0.14345368180736867,m,"median |MSL error|, 42 targets in the open set (D-392; D-275)"
+gapfill_late_ssm_model_a_excluded_n_open43,,,42.0,wells,open-set targets scored (D-392)
+gapfill_late_ssm_model_b_excluded_msl_abs_err_median_open43,,,0.07787538970764538,m,"median |MSL error|, 42 targets in the open set (D-392; D-275)"
+gapfill_late_ssm_model_b_excluded_n_open43,,,42.0,wells,open-set targets scored (D-392)
+gapfill_pooled_best_r_allowed_msl_abs_err_median_open43,,,0.03491015613523443,m,"median |MSL error|, 57 targets in the open set (D-392; D-275)"
+gapfill_pooled_best_r_allowed_n_open43,,,57.0,wells,open-set targets scored (D-392)
+gapfill_pooled_best_r_excluded_msl_abs_err_median_open43,,,0.04307718300668775,m,"median |MSL error|, 57 targets in the open set (D-392; D-275)"
+gapfill_pooled_best_r_excluded_n_open43,,,57.0,wells,open-set targets scored (D-392)
+gapfill_pooled_cluster_median_excluded_msl_abs_err_median_open43,,,0.05462924874379432,m,"median |MSL error|, 57 targets in the open set (D-392; D-275)"
+gapfill_pooled_cluster_median_excluded_n_open43,,,57.0,wells,open-set targets scored (D-392)
+gapfill_pooled_nearest_allowed_msl_abs_err_median_open43,,,0.035901116146367915,m,"median |MSL error|, 56 targets in the open set (D-392; D-275)"
+gapfill_pooled_nearest_allowed_n_open43,,,56.0,wells,open-set targets scored (D-392)
+gapfill_pooled_nearest_excluded_msl_abs_err_median_open43,,,0.0420245456978014,m,"median |MSL error|, 56 targets in the open set (D-392; D-275)"
+gapfill_pooled_nearest_excluded_n_open43,,,56.0,wells,open-set targets scored (D-392)
+gapfill_pooled_nearest_cluster_allowed_msl_abs_err_median_open43,,,0.035313034114177445,m,"median |MSL error|, 55 targets in the open set (D-392; D-275)"
+gapfill_pooled_nearest_cluster_allowed_n_open43,,,55.0,wells,open-set targets scored (D-392)
+gapfill_pooled_nearest_cluster_excluded_msl_abs_err_median_open43,,,0.041165469428638794,m,"median |MSL error|, 55 targets in the open set (D-392; D-275)"
+gapfill_pooled_nearest_cluster_excluded_n_open43,,,55.0,wells,open-set targets scored (D-392)
+gapfill_pooled_ssm_model_a_excluded_msl_abs_err_median_open43,,,0.1519841833206344,m,"median |MSL error|, 50 targets in the open set (D-392; D-275)"
+gapfill_pooled_ssm_model_a_excluded_n_open43,,,50.0,wells,open-set targets scored (D-392)
+gapfill_pooled_ssm_model_b_excluded_msl_abs_err_median_open43,,,0.08415820095720765,m,"median |MSL error|, 50 targets in the open set (D-392; D-275)"
+gapfill_pooled_ssm_model_b_excluded_n_open43,,,50.0,wells,open-set targets scored (D-392)
+gapfill_early_paired_donor_n_open43,,,14.0,wells,"early: open-set targets scored by every rule of nearest/best_r, neighbours under DONOR_TWIN_EXCLUDE_M left out (51_03; D-392)"
+gapfill_early_paired_donor_nearest_msl_abs_err_median_open43,,,0.07577037532944972,m,early: median |MSL error| of nearest over those same open-set targets (51_03; D-392)
+gapfill_early_paired_donor_best_r_msl_abs_err_median_open43,,,0.06818279866730356,m,early: median |MSL error| of best_r over those same open-set targets (51_03; D-392)
+gapfill_late_paired_donor_n_open43,,,42.0,wells,"late: open-set targets scored by every rule of nearest/best_r, neighbours under DONOR_TWIN_EXCLUDE_M left out (51_03; D-392)"
+gapfill_late_paired_donor_nearest_msl_abs_err_median_open43,,,0.0401627915172119,m,late: median |MSL error| of nearest over those same open-set targets (51_03; D-392)
+gapfill_late_paired_donor_best_r_msl_abs_err_median_open43,,,0.037040312530896,m,late: median |MSL error| of best_r over those same open-set targets (51_03; D-392)
+gapfill_pooled_paired_donor_n_open43,,,56.0,wells,"pooled: open-set targets scored by every rule of nearest/best_r, neighbours under DONOR_TWIN_EXCLUDE_M left out (51_03; D-392)"
+gapfill_pooled_paired_donor_nearest_msl_abs_err_median_open43,,,0.0420245456978014,m,pooled: median |MSL error| of nearest over those same open-set targets (51_03; D-392)
+gapfill_pooled_paired_donor_best_r_msl_abs_err_median_open43,,,0.042878230559799085,m,pooled: median |MSL error| of best_r over those same open-set targets (51_03; D-392)
+gapfill_early_paired_all_n_open43,,,8.0,wells,"early: open-set targets scored by every rule of nearest/best_r/ssm_model_b/ssm_model_a, neighbours under DONOR_TWIN_EXCLUDE_M left out (51_03; D-392)"
+gapfill_early_paired_all_nearest_msl_abs_err_median_open43,,,0.061034538425354126,m,early: median |MSL error| of nearest over those same open-set targets (51_03; D-392)
+gapfill_early_paired_all_best_r_msl_abs_err_median_open43,,,0.06818279866730356,m,early: median |MSL error| of best_r over those same open-set targets (51_03; D-392)
+gapfill_early_paired_all_ssm_model_b_msl_abs_err_median_open43,,,0.1964869399623883,m,early: median |MSL error| of ssm_model_b over those same open-set targets (51_03; D-392)
+gapfill_early_paired_all_ssm_model_a_msl_abs_err_median_open43,,,0.1761401718479388,m,early: median |MSL error| of ssm_model_a over those same open-set targets (51_03; D-392)
+gapfill_late_paired_all_n_open43,,,42.0,wells,"late: open-set targets scored by every rule of nearest/best_r/ssm_model_b/ssm_model_a, neighbours under DONOR_TWIN_EXCLUDE_M left out (51_03; D-392)"
+gapfill_late_paired_all_nearest_msl_abs_err_median_open43,,,0.0401627915172119,m,late: median |MSL error| of nearest over those same open-set targets (51_03; D-392)
+gapfill_late_paired_all_best_r_msl_abs_err_median_open43,,,0.037040312530896,m,late: median |MSL error| of best_r over those same open-set targets (51_03; D-392)
+gapfill_late_paired_all_ssm_model_b_msl_abs_err_median_open43,,,0.07787538970764538,m,late: median |MSL error| of ssm_model_b over those same open-set targets (51_03; D-392)
+gapfill_late_paired_all_ssm_model_a_msl_abs_err_median_open43,,,0.14345368180736867,m,late: median |MSL error| of ssm_model_a over those same open-set targets (51_03; D-392)
+gapfill_pooled_paired_all_n_open43,,,50.0,wells,"pooled: open-set targets scored by every rule of nearest/best_r/ssm_model_b/ssm_model_a, neighbours under DONOR_TWIN_EXCLUDE_M left out (51_03; D-392)"
+gapfill_pooled_paired_all_nearest_msl_abs_err_median_open43,,,0.0401627915172119,m,pooled: median |MSL error| of nearest over those same open-set targets (51_03; D-392)
+gapfill_pooled_paired_all_best_r_msl_abs_err_median_open43,,,0.04102429687069768,m,pooled: median |MSL error| of best_r over those same open-set targets (51_03; D-392)
+gapfill_pooled_paired_all_ssm_model_b_msl_abs_err_median_open43,,,0.08415820095720765,m,pooled: median |MSL error| of ssm_model_b over those same open-set targets (51_03; D-392)
+gapfill_pooled_paired_all_ssm_model_a_msl_abs_err_median_open43,,,0.1519841833206344,m,pooled: median |MSL error| of ssm_model_a over those same open-set targets (51_03; D-392)
 gapfill_wells_filled,,,68.0,wells,wells with at least one month filled (D-275)
 gapfill_gaps_unfilled,,,40.0,gaps,"gaps with no qualifying donor, left empty (D-275)"
 gapfill_months_filled,,,4231.0,months,(D-275)

@@ -52,7 +52,7 @@ OUTPUTS (outputs/48b_pastas_robustness/; the file names are those it had as E20)
 """
 from __future__ import annotations
 
-__version__ = "1.0.0"  # Hollingham (2026) - 2026-12-27 (D-387; Martin 2026-12-27: "If a script needs a new number, we should not just bury it inside an existing script"). First issue as its own step: utils/pastas_robustness.py 1.0.0 (Script 50e 1.4.0's E20) moved here whole, with main() and its own 48b_report_numbers.csv; keys and output file names unchanged. Test 1 no longer scores a month Script 01 filled (D-387), as Script 48 1.46.0's _free_run_nse does not. Was, as the module, "1.0.0"  # 2026-12-27. First issue, Script 50e 1.4.0's E20 (changelog 2026-12-27k; Martin, NRG coordinator chat: "the Pastas re-run becomes a pipeline step"). Ports scratch/pastas_rerun/{common,test1_split,test2_hindcast,test3_projection,summarise}.py and reproduces its numbers; the fixed-floor comparators are read from the committed outputs, not typed.
+__version__ = "1.1.0"  # 2026-12-29 (changelog 2026-12-29b; D-392 (2), (5); Martin 2026-12-29: "I approve"). WHY: Paper M is defined on the open set config.OPEN_SET_NAME (utils/well_sets.open_set_wells(): open dune, first read in 2010 or before; 43 wells). Test 1 gains the open set as a well set (pastasrob_split_*_open43, pastasrob_n_wells_open43) and the common identified set within it (pastasrob_split_{fwd,rev}_{ff,pastas,fixed}_median_common_open43, _n_common_open43, _delta_common_open43); test 3 re-runs the falls over the open-set pair wells (50_66 gains well sets paper_open43 and common_open43; pastasrob_fall_{epoch}_{ff,pastas}_{paper,common}_p{10,50,90}_open43 and their counts). Test 2 is already on open ground (Script 39's). The verdict table, the orderings and every existing key are unchanged: no verdict row is added for the open set. Was "1.0.0"  # Hollingham (2026) - 2026-12-27 (D-387; Martin 2026-12-27: "If a script needs a new number, we should not just bury it inside an existing script"). First issue as its own step: utils/pastas_robustness.py 1.0.0 (Script 50e 1.4.0's E20) moved here whole, with main() and its own 48b_report_numbers.csv; keys and output file names unchanged. Test 1 no longer scores a month Script 01 filled (D-387), as Script 48 1.46.0's _free_run_nse does not. Was, as the module, "1.0.0"  # 2026-12-27. First issue, Script 50e 1.4.0's E20 (changelog 2026-12-27k; Martin, NRG coordinator chat: "the Pastas re-run becomes a pipeline step"). Ports scratch/pastas_rerun/{common,test1_split,test2_hindcast,test3_projection,summarise}.py and reproduces its numbers; the fixed-floor comparators are read from the committed outputs, not typed.
 
 import argparse
 import importlib.util
@@ -78,6 +78,8 @@ from utils.data_utils import normalize_well_name              # noqa: E402
 from utils.hindcast_utils import load_ccw, observed_series, compare_offset_censored  # noqa: E402
 from utils.model_utils import get_metrics, drop_filled        # noqa: E402  (drop_filled: D-387)
 from utils.well_sets import well_sets                         # noqa: E402
+from utils.well_sets import open_set_wells                     # noqa: E402  (1.1.0, D-392)
+from utils.config import OPEN_SET_NAME                        # noqa: E402  (1.1.0, D-392)
 from utils.console_utils import banner, phase, done, step, info, warn, saved, result, track  # noqa: E402
 from utils.report_numbers_utils import ReportNumbers  # noqa: E402
 
@@ -296,9 +298,20 @@ def test3(s50b, fits: pd.DataFrame) -> pd.DataFrame:
     pa = {w: (fi.loc[w, "beta_1"], fi.loc[w, "beta_2"], fi.loc[w, "beta_3"]) for w in pair if w in fi.index}
     ident = [w for w in pair if w in fi.index and bool(fi.loc[w, "identified"])]
     rows = []
+    # 1.1.0 (D-392 (2)): the same falls over the open set's pair wells (well sets paper_open43, common_open43)
+    _o43 = set(open_set_wells())
+    pair43 = [w for w in pair if normalize_well_name(w) in _o43]
+    ident43 = [w for w in ident if normalize_well_name(w) in _o43]
+    S = OPEN_SET_NAME
     for model, wset, coefs, wells in (("fitted_floor", "paper", ff, pair),
                                       ("pastas", "paper", pa, [w for w in pair if w in pa]),
-                                      ("fitted_floor", "common", ff, ident), ("pastas", "common", pa, ident)):
+                                      ("fitted_floor", "common", ff, ident), ("pastas", "common", pa, ident),
+                                      ("fitted_floor", f"paper_{S}", ff, pair43),
+                                      ("pastas", f"paper_{S}", pa, [w for w in pair43 if w in pa]),
+                                      ("fitted_floor", f"common_{S}", ff, ident43),
+                                      ("pastas", f"common_{S}", pa, ident43)):
+        if not wells:
+            continue
         for r in falls(coefs, wells, I_, P12, PET12, sf, s50b):
             rows.append({"model": model, "well_set": wset, **r})
     return pd.DataFrame(rows)
@@ -360,8 +373,25 @@ def summarise(rr, d1: pd.DataFrame, h: pd.DataFrame, p3: pd.DataFrame, cw: pd.Da
         rr.add(f"pastasrob_split_{k}_fixed_median_common", fixc, unit="NSE", note="fixed floor, common set")
         rr.add(f"pastasrob_split_{k}_material", material(dc), unit="text", note=f"common set, |delta| > {TOL:g}")
         rr.add(f"pastasrob_split_{k}_above_fixed", "yes" if holds else "no", unit="text", note="Pastas's common-set median above the fixed floor's, paper and common sets")
-    for name, sub in well_sets(d1, name_col="well"):
-        if name not in SETS:
+    # 1.1.0 (D-392 (2)): the common identified set within the open set, beside the all-wells common set
+    _S = OPEN_SET_NAME
+    d43 = d1[d1["well"].astype(str).map(normalize_well_name).isin(set(open_set_wells()))]
+    for k in DIRS:
+        idf = _bool(d43[f"pastas_identified_{k}"])
+        cs = d43[idf]
+        W = f"{k}; {T1}; the open set (D-392)"
+        rr.add(f"pastasrob_split_{k}_ff_median_common_{_S}", cs[f"nse_{k}_B"].median(), unit="NSE",
+               note=f"fitted floor, the {int(idf.sum())} open-set wells Pastas identifies; {W}")
+        rr.add(f"pastasrob_split_{k}_pastas_median_common_{_S}", cs[f"pastas_nse_{k}"].median(), unit="NSE",
+               note=f"Pastas, the same wells; {W}")
+        rr.add(f"pastasrob_split_{k}_fixed_median_common_{_S}", cs[f"nse_{k}_A"].median(), unit="NSE",
+               note=f"fixed floor at {config.DRAINAGE_DATUM:g} m, the same wells; {W}")
+        rr.add(f"pastasrob_split_{k}_delta_common_{_S}", cs[f"pastas_nse_{k}"].median() - cs[f"nse_{k}_B"].median(),
+               unit="NSE", note=f"Pastas less fitted floor, open-set common set; {W}")
+        rr.add(f"pastasrob_split_{k}_n_common_{_S}", int(idf.sum()), unit="count", note=f"open-set common identified set; {W}")
+        rr.add(f"pastasrob_split_{k}_n_paper_{_S}", len(d43), unit="count", note=f"open-set wells in the split test; {W}")
+    for name, sub in well_sets(d1, name_col="well", with_open_set=True):   # 1.1.0: + the open set
+        if name not in SETS and name != OPEN_SET_NAME:
             continue
         rr.add(f"pastasrob_n_wells_{name}", len(sub), unit="count", note="utils/well_sets.py")
         for k in DIRS:
@@ -374,8 +404,9 @@ def summarise(rr, d1: pd.DataFrame, h: pd.DataFrame, p3: pd.DataFrame, cw: pd.Da
             e = sub[f"pastas_efold_months_{k}"]
             rr.add(f"pastasrob_split_{k}_pastas_efold_min_{name}", e.min(), unit="months", note=f"Pastas response time, shortest in the set; {k} training side")
             rr.add(f"pastasrob_split_{k}_pastas_efold_max_{name}", e.max(), unit="months", note=f"Pastas response time, longest in the set; {k} training side")
-            vrow(1, f"split NSE {k}, {name}", "paper (set)", ffs, pas, len(sub),
-                 note=f"secondary; identified {int(_bool(sub[f'pastas_identified_{k}']).sum())} of {len(sub)}")
+            if name != OPEN_SET_NAME:                    # 1.1.0: the verdict table is unchanged (D-392)
+                vrow(1, f"split NSE {k}, {name}", "paper (set)", ffs, pas, len(sub),
+                     note=f"secondary; identified {int(_bool(sub[f'pastas_identified_{k}']).sum())} of {len(sub)}")
         if name == "main_forest":
             idn = {k: int(_bool(sub[f"pastas_identified_{k}"]).sum()) for k in DIRS}
             mat = [abs(sub[f"pastas_nse_{k}"].median() - sub[f"nse_{k}_B"].median()) > TOL for k in DIRS]
@@ -458,6 +489,19 @@ def summarise(rr, d1: pd.DataFrame, h: pd.DataFrame, p3: pd.DataFrame, cw: pd.Da
         vrow(3, f"summer fall {e}: Pastas below the fixed floor", "paper and common", fix, max(pac, pap), n_p,
              kind="order", holds=bool(max(pac, pap) < fix))
         falls_p[e] = (pac, pap)
+        # 1.1.0 (D-392 (2)): the falls over the open-set pair wells (no verdict row)
+        for m in ("fitted_floor", "pastas"):
+            for s in ("paper", "common"):
+                key_ = (m, f"{s}_{OPEN_SET_NAME}", e)
+                if key_ not in p.index:
+                    continue
+                tag = "ff" if m == "fitted_floor" else "pastas"
+                for pc in (10, 50, 90):
+                    rr.add(f"pastasrob_fall_{e}_{tag}_{s}_p{pc}_{OPEN_SET_NAME}", -p.loc[key_][f"p{100 - pc}"], unit="m",
+                           note=f"{e}, {m.replace('_', ' ')}, {s} set within the open set (D-392), {pc}th percentile of the fall; {T3}")
+                if m == "fitted_floor":
+                    rr.add(f"pastasrob_fall_{e}_n_{s}_{OPEN_SET_NAME}", int(p.loc[key_]["n_wells"]), unit="count",
+                           note=f"open-set pair wells, {s} set (D-392)")
     eps = list(config.UKCP18_SCENARIOS)
     if len(eps) >= 2:
         holds = all(falls_p[eps[i]][j] < falls_p[eps[i + 1]][j] and falls_p[eps[i]][j] > 0

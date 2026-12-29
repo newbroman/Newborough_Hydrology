@@ -371,6 +371,90 @@ here before any open-ground subset median was computed; nothing above is edited.
 - Budget: this addition is the follow-up Martin asked for (1 of 1 used above; this one is his, by his words). No further
   follow-up without Martin.
 
+### SQ-12 — Is there something in the climate record, which the fitted-floor model does not carry, behind its errors in both extremes: too high over the dry 1989–96 and too low over the wet 2005–09?
+Status: **open** (registered 2026-12-29, before the first run; the rule below was written here, and into
+`config.EXTREMES_*`, before any number of the step was computed).
+Asked by / date: Martin, NRG coordinator chat, 2026-12-29: "I guess it also begs the question, is there something in
+the climate record that would point to a larger swing which may affect the extremely wet and extremely dry periods
+that we're not picking up? Is there something that's correlated to them?" … "We have already done this work, looking
+at the tidal surges, and also it's not concentrated at the lake, it's concentrated just on beyond the forest, somewhere
+near about CH1, from my recollection." … "But what we haven't done is look at the 1989 to 96 dry spell along with the
+2005 to 2009 wet spell to see what there might be".
+The question in full: run freely from 1930 on its comparison-window coefficients, the fitted-floor model puts the
+open-ground water table too high over 1989–96 (median bias `ccw_1930_open_bias_m_median_B`, Script 39) and too low
+over 2005–09 (`hc0509_1930_open_bias_m_median_B`, Script 39b, SQ-10); both lie outside the 14 modern spans' range
+(`ccw_modern_window_bias_min_m`..`_max_m`). The model swings less than the water table did. Taking the two periods
+TOGETHER: (A) does a slower store narrow both errors, and (B) does anything in the climate record move with the
+error from year to year in both periods?
+Scope: a question for **Paper 1**. Paper M may at most say that the extremes were checked. It does not look for the
+cause of the 2005–09 high stand or of the 2009–10 fall as such.
+Already done, and NOT repeated here:
+- evaporation: D-273 (E13; Hargreaves, Priestley–Taylor, Makkink, Penman–Monteith in place of Thornthwaite; not
+  supported; the weather of 2006–08 was ordinary on every measure the Valley record holds);
+- storms, surges and sea level: Script 40 1.13.0, phase 10 (`40_12` Holyhead annual mean level and surge residual;
+  `40_13` the winter-by-winter change in the near-shore excess against gale days, the largest Holyhead surge and ERA5
+  wave height; keys `sealevel_*`, `stormexcess_*`; no relation, all p > 0.3), from
+  `working/updates/analysis_2026-11-30/FINDINGS.md` row (c), reported in Paper C (D-353). Sea level and surges are left
+  out of B for that reason;
+- the 2009–10 fall decomposition: Script 25, `25_23`–`25_26` (D-353);
+- a second, slower store at the cluster centroids over the modern record: D-231 (E8, Script 50d; "not resolved", the
+  slow share went to zero). Part A differs from E8 in three ways: it is per well, it is fitted on the comparison window
+  only (as the fitted floor is), and it is scored out of sample on both extremes at once.
+Method (Script 39c, `src/39c_hindcast_extremes.py`; Script 39's, 39b's and 50d's machinery imported, never copied):
+- Wells: the open-ground wells scored in either period, each scored in the period(s) it was scored in: Script 39's
+  five for 1989–96 (`39_10`, `_open`), Script 39b's sixteen for 2005–09 (`39b_01`, group "open ground"). The fitted
+  floor's medians over these wells must equal Script 39's and 39b's keys; the step stops if they do not.
+- **A.** At each well, Pastas with Script 50d's two-store form (`_ts_model`: `DoubleExponential`, linear recharge,
+  `TWO_STORE_*` bounds and starts, no noise model) and, beside it, its single-store form (`Exponential`), fitted on the
+  well's comparison window (03_16 `fit_start`..`fit_end`, the window the fitted floor is fitted on), warmed up over the
+  climate record from its last gap (1941-07, as E8), and run freely over both periods. Scored as Script 39 scores the
+  fitted floor (`three_form_scores`: the read months; a dry month never enters the bias).
+- **B.** Calendar years, because both windows are defined in calendar months (1989-05..1996-04 and 2005-01..2009-12)
+  and a hydrological year (October–September) would leave a part-year at each end of both. A well-year counts with at
+  least `EXTREMES_MIN_MONTHS_PER_YEAR` (6) read months; a year is scored when at least `EXTREMES_MIN_WELLS` (4)
+  open-ground wells count in it. The annual error is the median, over those wells, of each well's mean error (fitted
+  floor, run from 1930, predicted less observed) over its read months in the year. Candidates, five, fixed now:
+  (i) the cumulative departure of Valley rainfall (`01_climate.csv` `P_m`) from the climate record's mean over the
+  12, 24 and 36 months ending in December of the year (three candidates; the baseline does not change r);
+  (ii) the number of months in the year whose rainfall is at or above the `EXTREMES_HEAVY_MONTH_QUANTILE` (0.90)
+  quantile of every month in the climate record;
+  (iii) the winter NAO: Hurrell's station-based DJF index (December of the year before to February), new external data,
+  held in the private repository with its provenance (`data/NAO_PROVENANCE.md`).
+Stopping rule (decision rule, fixed before the first run):
+- **A.** A period's error is narrowed when the two-store model's open-ground median bias is smaller in size than the
+  fitted floor's, over the same wells, by at least `EXTREMES_NARROW_M` (0.05 m): |B₂| ≤ |B_fitted floor| − 0.05.
+  0.05 m is the pipeline's existing tolerance below which two biases are read as the same (`BASIS_TOL_BIAS_M`,
+  `TRANSFER_BIAS_TOL_M`). An overshoot to the other side counts only by its size.
+  - both periods narrowed: **"a slower store narrows both errors"**;
+  - one period: **"a slower store narrows the 1989–96 error only"** / **"… the 2005–09 error only"**;
+  - neither: **"a slower store does not narrow the errors"**;
+  - fewer than `EXTREMES_MIN_WELLS` (4) wells with a two-store fit in either period: **"not decided"**.
+  Reported beside, not deciding: the single-store Pastas medians (if the single store narrows as much, the change
+  comes from the model class, not from the slower store; `extremes_a_slow_store_attributable` asks whether the two-store
+  model also beats the single store by 0.05 m in both periods), the NSE medians, and the slow store's share and
+  e-folding time at each well, with the wells where it is not identified (share below `TWO_STORE_SHARE_MIN`).
+- **B.** A candidate is supported when the Pearson r between it and the annual error over all scored years of both
+  periods is at least `EXTREMES_R_MIN` (0.7) in size AND the r within each period, computed separately, has the same
+  sign as the pooled r. The within-period sign needs at least `EXTREMES_MIN_YEARS_PER_PERIOD` (4) scored years in that
+  period; a period with fewer means the candidate cannot be supported.
+  - at least one candidate supported: **"a common driver is suggested: <candidates> (a weak test)"**;
+  - none: **"no common driver found among the candidates (a weak test)"**;
+  - fewer than `EXTREMES_MIN_YEARS_PER_PERIOD` scored years in either period: **"not decided"**.
+  **This is a weak test, said here before the run.** About twelve years; five candidates, three of them overlapping
+  rainfall windows that are not independent; and the pooled r carries the contrast between a dry period and a wet one,
+  so any quantity that differs between the two periods correlates with an error that changes sign between them. The
+  within-period sign is the guard against that, on five and about seven years. No p-value decides. The candidate with
+  the largest pooled |r| is drawn in the figure, supported or not.
+Budget (spent / allowed): 1 / 1. No follow-up without Martin.
+What the record shows: see `outputs/39c_hindcast_extremes/39c_report_numbers.csv` (`extremes_*`).
+Limits: five open-ground wells in 1989–96 against sixteen in 2005–09, so the two periods' medians rest on different
+wells; Pastas is linear in the forcing and the fitted floor is not, so A compares a model class as well as a store;
+the Pastas warm-up starts in 1941 and the fitted floor's run in 1930; the NAO and Valley rainfall are not independent
+of each other.
+Decisions: none.
+Reopen only if: Martin asks.
+Next action / owner: done by the run; Martin reads `working/updates/drafts/rv14/extremes_results.md`.
+
 ---
 
 ## Process items agreed in chat 2026-12-02 (logged as D-356)

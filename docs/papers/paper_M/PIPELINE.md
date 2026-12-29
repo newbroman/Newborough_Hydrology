@@ -15,9 +15,9 @@ python3 tools/paper_route.py --paper M --verify   # do the paper's fields recomp
 
 ## Summary
 
-- **473 fields** shown (878 uses in the text, tables and captions): 442 from the outputs of 19 steps, 31 from constants in `src/utils`. A further 92 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
+- **473 fields** shown (879 uses in the text, tables and captions): 442 from the outputs of 19 steps, 31 from constants in `src/utils`. A further 92 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
 - **25 figures** and **6 tables**, each traced to the step that makes it.
-- **The route: 37 of the 72 steps** of a full run (19 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
+- **The route: 37 of the 73 steps** of a full run (19 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 
 ## The run order
 
@@ -61,7 +61,7 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | 67 | `48b_pastas_robustness.py` *(optin)* | Paper M's three out-of-sample tests with Pastas's own coefficients, a robustness check | 36 field(s); Table B1; feeds 48c_estimator_synthetic | `48b_report_numbers.csv`, `50_68_pastas_verdicts.csv` |
 | 68 | `48c_estimator_synthetic.py` *(optin)* | The estimator synthetic test | 17 field(s) | `48c_report_numbers.csv` |
 | 69 | `39b_hindcast_2005_09.py` *(optin)* | The 2005–09 hindcast | 7 field(s) | `39b_report_numbers.csv` |
-| 71 | `51_cluster_gap_fill.py` *(optin)* | Filling gaps in the record from cluster-mates | 33 field(s); Figure 11; Figure 12 | `51_10_gap_fill_nearest.png`, `51_11_gap_fill_example.png`, `51_report_numbers.csv` |
+| 72 | `51_cluster_gap_fill.py` *(optin)* | Filling gaps in the record from cluster-mates | 33 field(s); Figure 11; Figure 12 | `51_10_gap_fill_nearest.png`, `51_11_gap_fill_example.png`, `51_report_numbers.csv` |
 
 *(optin)*: an opt-in diagnostic, outside a plain `--full` run but part of `--with-supplementary` and of this route.
 
@@ -128,15 +128,15 @@ Declared fields (shown in the text, tables and captions, and not), and their use
 | `50a_record_length.py` | 43 | 35 | 52 |
 | `48b_pastas_robustness.py` | 36 | 36 | 38 |
 | `51_cluster_gap_fill.py` | 35 | 33 | 40 |
-| `src/utils/config.py` | 31 | 30 | 101 |
+| `src/utils/config.py` | 31 | 30 | 102 |
 | `08_model_benchmarking.py` | 23 | 16 | 25 |
 | `48c_estimator_synthetic.py` | 17 | 17 | 17 |
 | `47b_hindcast_paper.py` | 16 | 8 | 8 |
 | `50c_transfer.py` | 16 | 16 | 18 |
 | `run_10_clearfell.py` | 14 | 14 | 14 |
 | `44_ranwell_hindcast.py` | 11 | 11 | 50 |
-| `01_data_prep.py` | 7 | 7 | 42 |
-| `39b_hindcast_2005_09.py` | 7 | 7 | 10 |
+| `01_data_prep.py` | 7 | 7 | 41 |
+| `39b_hindcast_2005_09.py` | 7 | 7 | 11 |
 | `00_climate_summary.py` | 5 | 2 | 7 |
 | `src/utils/publication.py` | 5 | 1 | 1 |
 | `03_state_space_model.py` | 4 | 4 | 6 |
@@ -523,7 +523,7 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `projection_2080s_summer_fall_median_at_project_abs_dp2` | 2 | 0.47 | `50b_report_numbers.csv` | projection_2080s_summer_fall_median_at_project | 50b_datum_bases.py |
 | `projection_2080s_summer_fall_median_model_b_abs_dp2` | 3 | 0.37 | `50b_report_numbers.csv` | projection_2080s_summer_fall_median_model_b | 50b_datum_bases.py |
 | `raf_valley_distance_km_dp0` | 1 | 16 | `00_report_numbers.csv` | raf_valley_distance_km | 00_climate_summary.py |
-| `raf_valley_record_first_month_date_Y` | 17 | 1930 | `01_report_numbers.csv` | raf_valley_record_first_month | 01_data_prep.py |
+| `raf_valley_record_first_month_date_Y` | 16 | 1930 | `01_report_numbers.csv` | raf_valley_record_first_month | 01_data_prep.py |
 | `ranwell_hindcast_nse_median_all_pairings_dp2` | 3 | 0.67 | `44_report_numbers.csv` | ranwell_hindcast_nse_median_all_pairings | 44_ranwell_hindcast.py |
 | `ranwell_hindcast_nse_median_dp2` | 2 | 0.83 | `44_report_numbers.csv` | ranwell_hindcast_nse_median | 44_ranwell_hindcast.py |
 | `ranwell_hindcast_nse_median_mhw_dp2` | 3 | 0.58 | `44_report_numbers.csv` | ranwell_hindcast_nse_median_mhw | 44_ranwell_hindcast.py |
@@ -739,7 +739,7 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `pastas_vs_ssmB_beta_3_drainage_median_ratio_identified_full_dp2` | 1 | 0.84 | `48_report_numbers.csv` | pastas_vs_ssmB_beta_3_drainage_median_ratio_identified_full | 48_pastas_crosscheck.py |
 | `pastas_vs_ssmB_efold_months_median_ratio_identified_full_dp2` | 1 | 1.21 | `48_report_numbers.csv` | pastas_vs_ssmB_efold_months_median_ratio_identified_full | 48_pastas_crosscheck.py |
 | `CoeffShift_Coastal_Ctrl_mean_db1_p_dp2` | 1 | 0.11 | `10_consolidated_report_numbers.csv` | CoeffShift_Coastal Ctrl_mean_db1_p | run_10_clearfell.py |
-| `RECORD_START_DISPLAY_date_Y` | 5 | 2005 | `config.py` | RECORD_START_DISPLAY | src/utils/config.py |
+| `RECORD_START_DISPLAY_date_Y` | 6 | 2005 | `config.py` | RECORD_START_DISPLAY | src/utils/config.py |
 | `REFERENCE_CUTOFF_DATE_date_yy` | 1 | 26 | `config.py` | REFERENCE_CUTOFF_DATE | src/utils/config.py |
 | `ccw_modern_window_n_dp0` | 2 | 14 | `39_report_numbers.csv` | ccw_modern_window_n | 39_ccw_hindcast.py |
 | `estsyn_L_max_dp0` | 1 | 193 | `48c_report_numbers.csv` | estsyn_L_max | 48c_estimator_synthetic.py |
@@ -802,7 +802,7 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `ccw_1930_foresthist_bias_m_max_B_dp2` | 1 | 0.52 | `39_report_numbers.csv` | ccw_1930_foresthist_bias_m_max_B | 39_ccw_hindcast.py |
 | `ccw_1930_open_n_closest_B_dp0` | 1 | 4 | `39_report_numbers.csv` | ccw_1930_open_n_closest_B | 39_ccw_hindcast.py |
 | `hc0509_window_last_month_date_Y` | 1 | 2009 | `39b_report_numbers.csv` | hc0509_window_last_month | 39b_hindcast_2005_09.py |
-| `hc0509_window_last_month_date_yy` | 3 | 09 | `39b_report_numbers.csv` | hc0509_window_last_month | 39b_hindcast_2005_09.py |
+| `hc0509_window_last_month_date_yy` | 4 | 09 | `39b_report_numbers.csv` | hc0509_window_last_month | 39b_hindcast_2005_09.py |
 | `hc0509_1930_open_bias_m_median_B_abs_dp2` | 2 | 0.27 | `39b_report_numbers.csv` | hc0509_1930_open_bias_m_median_B | 39b_hindcast_2005_09.py |
 | `hc0509_first_open_bias_m_median_B_abs_dp2` | 1 | 0.17 | `39b_report_numbers.csv` | hc0509_first_open_bias_m_median_B | 39b_hindcast_2005_09.py |
 | `hc0509_n_open_dp0` | 1 | 16 | `39b_report_numbers.csv` | hc0509_n_open | 39b_hindcast_2005_09.py |

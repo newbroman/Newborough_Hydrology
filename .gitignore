@@ -331,3 +331,8 @@ data/curreli_2010_nvc_quadrats.txt
 #     PRIVATE repository at the same path (Script 01b reads paths.DATA_TIDAL_LEVELS); data/geo/GEO_PROVENANCE.md says
 #     how a re-runner writes the file. The BODC gauge records in data/tides/ are OGL and stay public.
 data/geo/tidal_levels_caernarfon_bar.csv
+
+# --- Private input (2026-12-29; changelog 2026-12-29a; SQ-12): Hurrell's station-based seasonal NAO index, read by
+#     Script 39c. A new external input lives in the private repository (CLAUDE.md section 4g); data/NAO_PROVENANCE.md
+#     declares it publicly. Tracked by the PRIVATE repository at the same path.
+data/nao/nao_hurrell_station_seasonal.txt

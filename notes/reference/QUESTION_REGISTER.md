@@ -567,6 +567,132 @@ Approved: Martin, NRG coordinator chat, 2026-12-29: "yes, approve the rule as wr
 
 ---
 
+### SQ-14 — Where the water falls below the fitted floor, is the water the model puts back real, or evapotranspiration charged at full rate when the water table is deep?
+Status: **not resolved** (registered 2026-12-29, before the first run).
+Asked by / date: Martin, NRG coordinator thread, 2026-12-29: "we also need to do that test to see if it's
+evapotranspiration as well."
+Known before the run: 23 of the 43 open wells read below their fitted floor at least once since 2010; a one-way floor
+(no drainage below it) scores 0.81 / 0.72 (forward / backward split medians) against 0.80 / 0.81 for the fitted floor
+(exploratory). Script 15 already fits PET fading with depth, exp(-depth/L_E); its beta_3 is identified at only 22 of 66
+wells, so evaporation fading and drainage are hard to tell apart in this record.
+Test A (can it?): the 43 open wells, the January 2018 split and Script 50b's procedure. PET fading at the cluster's
+L_E (Script 15, comparison window; D-280), against the fitted floor. It CAN explain the return if (i) months below the
+floor in the comparison window at least halve, (ii) neither split median falls by more than 0.02, and (iii) with a
+one-way floor added, neither split median is more than 0.02 below the fitted floor's. A pass is not proof, because the
+two terms overlap.
+Test B (does it?): at wells with below-floor months, the coefficients are fitted on the months starting ABOVE the
+floor. In the months starting below it, the unexplained rise is regressed on the depth below the floor, e (inflow: does
+not depend on PET), and on e x PET / mean PET (evaporation overcharged: grows with PET), pooled, 95 % interval from 2,000 bootstrap
+draws of whole calendar months. Only e above zero: inflow. Only e x PET above zero: evapotranspiration. Both: both.
+Neither: cannot be told apart.
+Stopping rule: B decides; A says only whether evapotranspiration is a possible explanation.
+Budget (spent / allowed): 1 / 1. No follow-up without Martin.
+Result (2026-12-29, first run in scratch; now Script 48e, `balance_*`): **cannot be told apart** (test B). A: months below
+the floor 233 -> 96 (22 -> 7 wells); split medians 0.795 / 0.807 -> 0.811 / 0.821, and 0.816 / 0.790 with a one-way floor
+added: evapotranspiration CAN explain the return. All 96 left are at C1, where Script 15 finds no fading
+(best 1/L_E = 0, by a small margin: NSE 0.900 against 0.894 at 1). B: e -0.33 (-0.85 to 0.25), e x PET 0.25 (-0.13 to
+0.58), 233 well-months in 40 calendar months; the two estimates correlate at -0.96.
+Reopen only if: Martin asks; or evaporation or water-chemistry measurements at a slack.
+
+### SQ-15 — Do the wells where the fitted floor returns water lie where the ground or the water table says water should gather?
+Status: **not supported** (registered 2026-12-29, before the first run).
+Asked by / date: Martin, same message: the fitted floor may "help us identify where recharge from other areas might be
+coming from."
+Measure: the share of comparison-window months starting below the fitted floor, at the 43 open wells.
+Test: Spearman partial correlation, holding the well's mean depth to water fixed (a shallow well has a shallow floor
+whatever the cause), with (1) the well's ground less the mean ground within 250 m (negative: a hollow) and (2) the
+curvature of Script 01b's kriged mean water table over 200 m (positive: flow converges). Supported if either has the
+gathering sign at p < 0.025 (two tests). Beside it, not deciding: whether the ten wells with the largest share sit
+closer together than ten drawn at random.
+Limits: it shows where, not from where. A source needs a head gradient, water chemistry or tracers. The kriged surface
+is built from the same wells.
+Stopping rule: neither test passes: the floor is not reported as a map of inflow.
+Budget (spent / allowed): 1 / 1. No follow-up without Martin.
+Result (2026-12-29, first run in scratch; now Script 48e, `balance_*`): **not supported**. Relative ground: partial rho
++0.37, p 0.016, the OPPOSITE sign to gathering (less water returned in the deeper hollows). Curvature: -0.11, p 0.48.
+Beside it: the ten wells sit closer together than chance (mean 680 m against 910 m, p 0.02).
+Reopen only if: Martin asks; or head, chemistry or tracer data that can show a source.
+
+---
+
+### SQ-16 — Is Llyn Rhos-Ddu the drainage base of the lake-edge wells, and does it sustain them in dry months?
+Status: **not supported** as tested; the lake stays a plausible fixed outlet (registered 2026-12-29, before the first run).
+Asked by / date: Martin, NRG coordinator thread, 2026-12-29: "the lake is the obvious drainage base for the wells in
+C1. And it could be sustaining them." Follows SQ-15 (asked for by Martin).
+Wells: the six C1 wells near the lake (CEH5, 6, 23, 25, 26, 27); CEH11, 2.1 km away, is left out (D-029's outlier). Compared
+with the other 36 open wells.
+Test A (direction): the well's head and the lake gauge, m OD, in the same month. The lake can feed a well only in months
+when it stands higher; a difference under 0.10 m counts as level. "Can sustain" needs the lake higher in at least half
+of the well's months below its balance level.
+Test B (base): the fitted floor's constant level replaced by the gauge's level the month before plus a fitted offset
+(the same number of coefficients), on the comparison window and the same months. The lake is supported as the base if the one-month
+error falls at five of the six wells and the median fall is larger than at the other 36.
+Stopping rule: A decides "sustains"; B decides "base".
+Limits: the lake answers the same weather as the wells, which is why B is judged against wells away from it.
+Budget (spent / allowed): 1 / 1. No follow-up without Martin.
+Result (2026-12-29, first run in scratch; now Script 48e, `balance_*`): A, **not supported**: over November 2010 to
+February 2026 the gauge never stood more than 0.10 m above any of the six wells. CEH6 comes level with it (17 of its 21
+months below the balance level); the other five always stood 0.25 to 2.2 m or more above it. B, **not supported**: the
+moving lake level raised the one-month error at all six (median 5 %). Weak test of "base": the gauge varies by only
+0.08 m (standard deviation), so a lake base and a constant are nearly the same. Beside it, noticed after the run: the balance levels
+step up away from the lake, 7.76, 8.22, 8.64, 9.32, 9.79 and 9.90 m OD from 114 to 741 m, CEH6's equal to the gauge's
+mean (7.76). The ground rises the same way, so this is consistent with the lake as the outlet, not proof.
+Reopen only if: Martin asks; or water chemistry or a lake water balance.
+
+---
+
+### SQ-17 — Is there a groundwater dome stretching from Llyn Rhos-Ddu back into the warren, and do the lake-edge wells sit on its flank?
+Status: **finding, on the line tested** (registered 2026-12-29, before the first run).
+Asked by / date: Martin, NRG coordinator thread, 2026-12-29: "There probably is a groundwater dome stretching from the
+lake back into the warren, and the C1 wells will probably reflect that. Remember to drop CH11".
+Method (Script 48e): the line from the lake gauge through the mean position of the six lake-edge wells, carried on to
+the edge of Script 01b's kriged water table, sampled every 20 m in the mean and the dry state; and the measured mean
+heads of the wells within 250 m of the line.
+Rule: a dome on this line if, in both states, the surface rises from the lake to a crest at least 1 m above the lake and
+then falls by at least 1 m beyond it. If it rises and never falls that far, it is one side of a larger mound, not a
+dome of its own. The lake-edge wells are on its lake-facing side if the measured mean head rises from each well to the
+next with distance from the gauge.
+Limits: the kriged surface is an interpolation of the same wells, so the wells' own heads are given beside it.
+Budget (spent / allowed): 1 / 1. No follow-up without Martin.
+Result (Script 48e, `balance_*`): the water table rises 2.6 m (mean state) and 2.1 m (dry state) from the lake to a
+crest 860 and 820 m along the line, then falls 8 m or more towards the shore. The six lake-edge wells climb its lake-facing side,
+each higher than the last. Beside the rule, and looked at only after the first run: across the line the crest falls to
+the south-east but goes on rising to the north-west. Mapped, the crest runs to WMC4 (11.3 m OD) at the forest's eastern
+edge, and the ground water to its west, under the forest, is lower (NW10, CEH2). North of WMC4 the kriged surface rises on
+to the bedrock ridge, but no well stands on that stretch (kriging error 1.2 to 2 m there), so whether the crest is a
+spur of the ridge or a closed dome centred near WMC4 is not settled by the wells; the surface says spur.
+Reopen only if: Martin asks; or new heads between the lake and the crest.
+
+### SQ-18 — Does the sea set the balance level only near the shore, and is that why the floor at mean high water forecasts worse inland?
+Status: **not supported** by its rule; the pattern is described, not tested (registered 2026-12-29, after a first look and before
+the step was built).
+Asked by / date: Martin, NRG coordinator thread, 2026-12-29: "it also explains why the mean high water level doesn't work as
+well within the interior of the warren, but does work better towards the coast"; then "Yes, add the new step."
+Seen before this rule was written: the medians by thirds of distance, and the plain Spearman correlations of the floor's
+split NSE with distance and with the gap. So this confirms a pattern already seen. The spatial correction, the
+partial correlations and the model-free gap had not been computed.
+Wells: the 43 open wells of D-392. Gap: how far mean high water (1.88 m OD) lies below a well's balance level (the
+fitted floor on the comparison window). Shortfall: the fitted floor's split NSE less that of the floor at mean high water.
+Test A: Spearman of the gap with the distance from the high-water line, p on the effective number of wells (Script 26d's
+spatial test).
+Test B: Spearman of the shortfall with the gap with the distance held fixed, p the same way, forward and backward.
+Rule: "supported" if A is positive with p < 0.05 and B is positive with p < 0.025 in both directions; "in part" if only A
+holds, or A and one direction of B; otherwise "not supported".
+Beside the rule: B with the gap measured to the well's mean level read, which no model enters; and the split medians of a
+common fixed depth at the median balance level against 3.7 m.
+Limits: the balance level is fitted on months the split also scores. The sea is one of several outlets.
+Budget (spent / allowed): 1 / 1. No follow-up without Martin.
+Result (Script 48f, `balance_shore_*`): A, rho +0.66, p 0.24; B, partial rho +0.51 forward (p 0.09) and +0.66 backward
+(p 0.12). Neighbouring wells are so alike that 43 wells count as 5 to 13, too few to pass. The pattern itself is plain: from the
+third of wells nearest the shore to the third farthest inland the balance level climbs from 3.5 to 8.5 m OD, and the split
+median of the floor at mean high water falls from 0.64 to 0.46 forward and 0.76 to 0.11 backward, while the fitted
+floor's holds. At CEH21 and CEH4, within 250 m of the high-water line, it is 2.1 and 2.4 m OD and that floor scores 0.85 to 0.88.
+Quote it as a description, with no significance. Beside the rule: one fixed depth at the median balance level, 1.2 m, scores
+0.78 and 0.79, against 0.62 and 0.70 at 3.7 m and 0.79 and 0.81 fitted.
+Reopen only if: Martin asks; or a surveyed drainage base inland.
+
+---
+
 ## Process items agreed in chat 2026-12-02 (logged as D-356)
 
 - Stopping rules and the two-follow-up budget apply to small follow-ups as

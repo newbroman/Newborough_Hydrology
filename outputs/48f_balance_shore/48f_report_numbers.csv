@@ -1,0 +1,54 @@
+Parameter,Well,Era,Value,Unit,Note
+balance_shore_n_wells,,,43.0,wells,"open wells tested (D-392, open43)"
+balance_shore_mhw_mOD,,,1.88,m OD,"mean high water, the floor of Script 50b's elevation form"
+balance_shore_a_rho,,,0.6591664149803684,,"SQ-18 A: Spearman, the depth of mean high water below the balance level against distance from the high-water line"
+balance_shore_a_p,,,0.2374657736816872,,its p on the effective number of wells
+balance_shore_a_neff,,,4.8775156585582735,wells,the effective number of wells
+balance_shore_b_rho_fwd,,,0.511905264078993,,"SQ-18 B, forward: partial Spearman, the shortfall of the floor at mean high water against its depth below the balance level, distance held fixed"
+balance_shore_b_p_fwd,,,0.094346842190141,,its p on the effective number of wells
+balance_shore_b_rho_rev,,,0.6635639718717746,,"SQ-18 B, backward: partial Spearman, the shortfall of the floor at mean high water against its depth below the balance level, distance held fixed"
+balance_shore_b_p_rev,,,0.12368968025110856,,its p on the effective number of wells
+balance_shore_b_mean_level_rho_fwd,,,0.5293942335504995,,"SQ-18 B, forward: partial Spearman, the shortfall of the floor at mean high water against its depth below the mean level read (no model enters), distance held fixed"
+balance_shore_b_mean_level_p_fwd,,,0.0858187378054302,,its p on the effective number of wells
+balance_shore_b_mean_level_rho_rev,,,0.6511367764853866,,"SQ-18 B, backward: partial Spearman, the shortfall of the floor at mean high water against its depth below the mean level read (no model enters), distance held fixed"
+balance_shore_b_mean_level_p_rev,,,0.15121461497629676,,its p on the effective number of wells
+balance_shore_verdict,,,not supported,text,"SQ-18: whether the sea sets the balance level only near the shore, and the floor there fails inland for that reason"
+balance_shore_n_near,,,15.0,wells,the third of wells nearest the shore
+balance_shore_distance_m_near,,,782.7,m,"median of dist_coast_m, the third of wells nearest the shore"
+balance_shore_balance_mOD_near,,,3.47633,m OD,"median of balance_level_mOD, the third of wells nearest the shore"
+balance_shore_gap_m_near,,,1.59633,m,"median of gap_m, the third of wells nearest the shore"
+balance_shore_nse_mhw_fwd_near,,,0.6362152943685377,,"median of nse_mhw_fwd, the third of wells nearest the shore"
+balance_shore_nse_mhw_rev_near,,,0.7622893567192783,,"median of nse_mhw_rev, the third of wells nearest the shore"
+balance_shore_nse_fitted_fwd_near,,,0.759396,,"median of nse_fitted_fwd, the third of wells nearest the shore"
+balance_shore_nse_fitted_rev_near,,,0.811997,,"median of nse_fitted_rev, the third of wells nearest the shore"
+balance_shore_n_middle,,,14.0,wells,the third of wells in the middle
+balance_shore_distance_m_middle,,,1383.85,m,"median of dist_coast_m, the third of wells in the middle"
+balance_shore_balance_mOD_middle,,,6.152793000000001,m OD,"median of balance_level_mOD, the third of wells in the middle"
+balance_shore_gap_m_middle,,,4.272793,m,"median of gap_m, the third of wells in the middle"
+balance_shore_nse_mhw_fwd_middle,,,0.5547820545917421,,"median of nse_mhw_fwd, the third of wells in the middle"
+balance_shore_nse_mhw_rev_middle,,,0.6096847514949346,,"median of nse_mhw_rev, the third of wells in the middle"
+balance_shore_nse_fitted_fwd_middle,,,0.7825610000000001,,"median of nse_fitted_fwd, the third of wells in the middle"
+balance_shore_nse_fitted_rev_middle,,,0.80194,,"median of nse_fitted_rev, the third of wells in the middle"
+balance_shore_n_inland,,,14.0,wells,the third of wells farthest inland
+balance_shore_distance_m_inland,,,1862.15,m,"median of dist_coast_m, the third of wells farthest inland"
+balance_shore_balance_mOD_inland,,,8.4704,m OD,"median of balance_level_mOD, the third of wells farthest inland"
+balance_shore_gap_m_inland,,,6.590400000000001,m,"median of gap_m, the third of wells farthest inland"
+balance_shore_nse_mhw_fwd_inland,,,0.45806457684383306,,"median of nse_mhw_fwd, the third of wells farthest inland"
+balance_shore_nse_mhw_rev_inland,,,0.11221713246348505,,"median of nse_mhw_rev, the third of wells farthest inland"
+balance_shore_nse_fitted_fwd_inland,,,0.832959,,"median of nse_fitted_fwd, the third of wells farthest inland"
+balance_shore_nse_fitted_rev_inland,,,0.8187705000000001,,"median of nse_fitted_rev, the third of wells farthest inland"
+balance_shore_near_n,,,2.0,wells,wells within 250 m of the high-water line
+balance_shore_level_mOD_ceh21,,,2.08315,m OD,"CEH21's balance level, 232 m from the high-water line"
+balance_shore_nse_mhw_fwd_ceh21,,,0.8482612125773203,,"CEH21: split NSE forward, floor at mean high water"
+balance_shore_nse_mhw_rev_ceh21,,,0.8686416851455699,,"CEH21: split NSE backward, floor at mean high water"
+balance_shore_level_mOD_ceh4,,,2.37813,m OD,"CEH4's balance level, 221 m from the high-water line"
+balance_shore_nse_mhw_fwd_ceh4,,,0.8567140752957546,,"CEH4: split NSE forward, floor at mean high water"
+balance_shore_nse_mhw_rev_ceh4,,,0.8776516568974138,,"CEH4: split NSE backward, floor at mean high water"
+balance_shore_balance_depth_median_m,,,1.1677,m,"median balance level, depth below ground"
+balance_shore_common_depth_m,,,1.2,m,the nearest fixed depth Script 50b tested
+balance_shore_nse_common_fwd,,,0.7785804940346466,,"median split NSE forward, the floor fixed at that depth at every open well"
+balance_shore_nse_common_rev,,,0.7866671143932873,,"median split NSE backward, the floor fixed at that depth at every open well"
+balance_shore_nse_deep_fwd,,,0.6197921940811401,,"median split NSE forward, the floor fixed at 3.7 m at every open well"
+balance_shore_nse_deep_rev,,,0.7048170782030668,,"median split NSE backward, the floor fixed at 3.7 m at every open well"
+balance_shore_nse_fitted_fwd,,,0.7947,,"median split NSE forward, the fitted floor"
+balance_shore_nse_fitted_rev,,,0.807182,,"median split NSE backward, the fitted floor"

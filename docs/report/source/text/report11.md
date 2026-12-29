@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/source/odt/report11.odt — do not edit. source-sha256=e2a97a65ade431f2 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/source/odt/report11.odt — do not edit. source-sha256=274baf5b199f2458 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Limitations
@@ -33,7 +33,7 @@ The comparison of NW10 (broadleaf block, established 1993--1995) with adjacent C
 
 ## []{#anchor-5}Spatial analysis --- absence of calibrated continuous-flow modelling
 
-The spatial framework used in this study (Sections 3.8, 4.9) is a per-well SSM scenario aggregator interpolated as a piecewise-linear surface, not a calibrated continuous-flow model. It is well-suited to the questions the paper addresses --- how the per-well β parameterization aggregates spatially under scenarios, and whether the BACI-observed forest response propagates beyond the forest zone --- but cannot represent cluster-to-cluster hydraulic coupling or the diffusive redistribution of localized recharge perturbations. Hydraulic conductivity is constrained by a single tracer test (K = 6.0 m/day; Betson et al., 2002) and aquifer thickness in the western interior is inferred from four borehole logs across 700 ha (Bristow, 2003). These are the same parameter-sparsity constraints that produced calibration difficulties in the Betson et al. (2002) MODFLOW model at this site. The priority field measurements required to enable a calibrated continuous-flow model are identified in Section 5.9.
+The spatial framework used in this study (Sections 3.8, 4.9) is a per-well SSM scenario aggregator interpolated as a piecewise-linear surface, not a calibrated continuous-flow model. It is well-suited to the questions the paper addresses --- how the per-well β parameterization aggregates spatially under scenarios, and whether the BACI-observed forest response propagates beyond the forest zone --- but cannot represent cluster-to-cluster hydraulic coupling or the diffusive redistribution of localized recharge perturbations. Hydraulic conductivity is constrained by a single calibrated value (K = 6.0 m/day, from a groundwater model fitted to heads and checked against one tracer test; Betson et al., 2002) and aquifer thickness in the western interior is inferred from four borehole logs across 700 ha (Bristow, 2003). These are the same parameter-sparsity constraints that produced calibration difficulties in the Betson et al. (2002) MODFLOW model at this site. The priority field measurements required to enable a calibrated continuous-flow model are identified in Section 5.9.
 
 ## []{#anchor-6}BACI experiment --- network design limitations
 

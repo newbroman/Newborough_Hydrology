@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/source/odt/report13.odt — do not edit. source-sha256=41f60d54821fe879 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/source/odt/report13.odt — do not edit. source-sha256=356cc0ceda9baf82 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
@@ -223,7 +223,7 @@ van Willegen, L., Wallace, H., Curreli, A., Dwyer, C., Ratcliffe, J., Jones, D.L
 
 ****Virtanen, P., Gommers, R., Oliphant, T.E., Haberland, M., Reddy, T., Cournapeau, D., \... & van der Walt, S.J. (2020)**** SciPy 1.0: Fundamental algorithms for scientific computing in Python. **Nature Methods**, 17(3), 261--272. [**https://doi.org/10.1038/s41592-020-0772-5**](https://doi.org/10.1038/s41592-020-0772-5)
 
-von Asmuth, J.R., Bierkens, M.F.P. and Maas, K. (2002) Transfer function-noise modelling in continuous time using predefined impulse response functions. Water Resources Research, 38(12), 1287. **doi:10.1029/2001WR001136.**
+von Asmuth, J.R., Bierkens, M.F.P. and Maas, K. (2002) Transfer function-noise modeling in continuous time using predefined impulse response functions. Water Resources Research, 38(12), 1287. **doi:10.1029/2001WR001136.**
 
 Ward, J.H. (1963) Hierarchical grouping to optimize an objective function. Journal of the American Statistical Association, 58(301), pp. 236--244.
 

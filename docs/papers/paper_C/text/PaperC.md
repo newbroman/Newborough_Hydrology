@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_C/PaperC_v1_19.odt — do not edit. source-sha256=db7d061303d2d4bb pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_C/PaperC_v1_20.odt — do not edit. source-sha256=e4474ffda48dea60 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 A wet period drained and a canopy closed: what lowered a coastal dune water table in 2009--10
@@ -200,7 +200,7 @@ During the preparation of this work the author used Anthropic's Claude (successi
 
 # []{#anchor}References
 
-Betson, M., Robins, N.S., Hulme, P.J. (2002) Hydrogeology of the Newborough Warren dune system, Anglesey. British Geological Survey / Environment Agency.
+Betson, M., Connell, L. and Bristow, C. (2002) Groundwater modelling of Newborough Warren. In: Bristow, C. (ed.) The Impact of Forestry on Coastal Geomorphology at Newborough Warren/Ynys Llanddwyn NNR, SSSI, pSAC. Volume 5: Hydrogeology. Report to the Countryside Council for Wales, Contract FC 73-05-18. Department of Geological Sciences, UCL, and School of Earth Sciences, Birkbeck, University of London.
 
 Bloomfield, J.P. and Marchant, B.P. (2013) Analysis of groundwater drought building on the standardised precipitation index approach. *Hydrology and Earth System Sciences* 17, 4769--4787. doi:10.5194/hess-17-4769-2013
 

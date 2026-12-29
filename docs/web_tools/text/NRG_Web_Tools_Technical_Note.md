@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/web_tools/NRG_Web_Tools_Technical_Note.odt — do not edit. source-sha256=5f50ba84826723e7 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/web_tools/NRG_Web_Tools_Technical_Note.odt — do not edit. source-sha256=ec3329505c96774d pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 **Newborough Warren**
@@ -253,7 +253,7 @@ Hollingham, M. (2026) Hydrological response of a coastal dune aquifer to plantat
 
 Hollingham, M. (2026) Hydrogeological Dynamics, Behavioural Clustering and Management Intervention Analysis at Newborough Warren Coastal Sand Dune Aquifer, Wales. Unpublished.
 
-Betson, M., Robins, N.S. and Hulme, P.J. (2002) Hydrogeology of the Newborough Warren dune system, Anglesey. British Geological Survey / Environment Agency.
+Betson, M., Connell, L. and Bristow, C. (2002) Groundwater modelling of Newborough Warren. In: Bristow, C. (ed.) The Impact of Forestry on Coastal Geomorphology at Newborough Warren/Ynys Llanddwyn NNR, SSSI, pSAC. Volume 5: Hydrogeology. Report to the Countryside Council for Wales, Contract FC 73-05-18. Department of Geological Sciences, UCL, and School of Earth Sciences, Birkbeck, University of London.
 
 Curreli, A., Wallace, H., Freeman, C., Hollingham, M., Stratford, C., Johnson, H. and Jones, L. (2013) Eco-hydrological requirements of dune slack vegetation and the implications of climate change. Science of the Total Environment 443, 910--919. https://doi.org/10.1016/j.scitotenv.2012.11.035
 

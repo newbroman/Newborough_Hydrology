@@ -91,7 +91,7 @@ The Eastern and Western blocks are distinguished by a **subsurface till-and-sand
 
 ## Llyn Rhos-Ddu
 
-A small lake acting as a near-fixed head body, receiving groundwater in winter and recharging the aquifer during drier months. C1 (Eastern Block Lake-buffer) wells are hydraulically connected to the lake.
+A small lake acting as a near-fixed head body (mean 7.76 m OD). It receives groundwater from the warren and is the likely outlet of the lake-edge C1 wells (CEH5, CEH6, CEH23, CEH25, CEH26, CEH27); CEH11 shares their behaviour but lies 2.1 km away, on the other side of the warren. In the gauge's record (November 2010 to February 2026, 184 months) five of those six wells stood at least 0.25 m above the lake in every month, and CEH6, the nearest (114 m), stood below it in 8 dry-season months, by at most 0.09 m. So the lake can feed the ground in dry summers only in a narrow strip beside it on this side; no well tests its northern and eastern sides. The account that the lake feeds the groundwater system in summer (Jones and Cherry, 2021, p. 17) repeats Davy et al. (2010) and Stratford, Robins and Hollingham (n.d., about 2009): a conceptual model, made before the gauge record began. The water table rises from the lake into the warren to a crest about 0.9 km south-west of the gauge and falls beyond it towards the shore, in the mean and the dry state. The crest runs north-west to WMC4 at the forest's eastern edge (11.3 m OD), with lower water on its forest side; the kriged surface then carries it north as a spur of the bedrock ridge, but no well stands on that stretch, so a closed dome near WMC4 is not ruled out (Script 48e; question register SQ-16, SQ-17).
 
 ## The Corsican Pine Plantation
 

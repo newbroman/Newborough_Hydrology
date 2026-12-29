@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_2/Hollingham_2026_Paper2_amended_v91.odt — do not edit. source-sha256=893144f568a4005c pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_2/Hollingham_2026_Paper2_amended_v92.odt — do not edit. source-sha256=3e1ef05525cf5f54 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Hydrological response of a coastal dune aquifer to plantation clearfell and dune scraping: a BACI analysis of a 21-year manual record
@@ -396,7 +396,7 @@ During the preparation of this work the author used Anthropic's Claude (successi
 
 # []{#anchor-5}References
 
-Betson, M., Robins, N.S., Hulme, P.J., 2002. Hydrogeology of the Newborough Warren dune system, Anglesey. British Geological Survey / Environment Agency.
+Betson, M., Connell, L. and Bristow, C., 2002. Groundwater modelling of Newborough Warren. In: Bristow, C. (Ed.), The Impact of Forestry on Coastal Geomorphology at Newborough Warren/Ynys Llanddwyn NNR, SSSI, pSAC. Volume 5: Hydrogeology. Report to the Countryside Council for Wales, Contract FC 73-05-18. Department of Geological Sciences, UCL, and School of Earth Sciences, Birkbeck, University of London.
 
 Buglife, 2019. Coastal sand dunes: habitat management guidance. Buglife --- The Invertebrate Conservation Trust, Peterborough.
 

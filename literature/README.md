@@ -22,7 +22,7 @@ from their publishers.
 | `davy_2010_ecohydrological_guidelines_wet_dunes_ea.pdf` | Davy, A.J., Hiscock, K.M., Jones, M.L.M., Low, R., Robins, N.S. & Stratford, C. (2010) *Ecohydrological guidelines for wet dune habitats, Phase 2* — Protecting the plant communities and rare species of dune wetland systems. Environment Agency, Bristol, GEHO0310BSGV-E-P, May 2010. 116 pp. | GOV.UK (assets.publishing.service.gov.uk/…/geho0310bsgv-e-e.pdf); uploaded 2026-09-21 as `geho0310bsgv-e-e.pdf`, renamed | © Environment Agency, "All rights reserved … may be reproduced with prior permission" — NOT open-licensed as the Wanted entry that requested it (since removed) assumed; untracked like the rest |
 | `bristow_2003_v1_forestry_coastal_geomorphology.pdf` | Bristow, C.S. (2003) *The Impact of Forestry on Coastal Geomorphology at Newborough Warren / Ynys Llanddwyn NNR, SSSI, pSAC.* Volume 1 (final report). Contract FC 73-05-18, Countryside Council for Wales. Birkbeck University of London. | supplied by Martin 2026-09-24 (five-volume CCW report; cited in the corpus as Bristow, 2003) | © Countryside Council for Wales / Natural Resources Wales — commissioned report, not open-licensed; untracked |
 | `bristow_2003_v4_boreholes.pdf` | Bristow, C.S. (2003) as above, Volume 4: Boreholes — the four borehole logs behind Supplementary Material Table S2.1. | as above | as above |
-| `bristow_2003_v5_hydrogeology_betson_groundwater_model.pdf` | Bristow, C.S. (ed.) (2003) as above, Volume 5: Hydrogeology — contains Betson, M., Connell, L. and Bristow, C. (2002) *Groundwater Modelling of Newborough Warren* (the K = 6 m/day tracer test and the MODFLOW model the corpus cites as Betson et al., 2002). | as above | as above |
+| `bristow_2003_v5_hydrogeology_betson_groundwater_model.pdf` | Bristow, C.S. (ed.) (2003) as above, Volume 5: Hydrogeology — contains Betson, M., Connell, L. and Bristow, C. (2002) *Groundwater Modelling of Newborough Warren* (the MODFLOW model whose calibration gives K = 6 m/day, and the tracer test used to check it; the corpus cites it as Betson et al., 2002). | as above | as above |
 | `bristow_2003_geophysics.pdf` | Bristow, C.S. (2003) as above, the geophysics volume (*Newborough Warren Geophysics Report*; the cover page carries the Volume 5 template and the text refers to Volume 4 for the boreholes — volume number to confirm from the contents page). | as above | as above |
 | `betson_scholefield_2004_duneland_evapotranspiration_adas.doc` | Betson, M. and Scholefield, P. (2004) *Review of the Evapotranspiration of Herbaceous and Afforested Duneland Ecosystems.* Report to the Countryside Council for Wales, February 2004. ADAS Consulting Ltd. (bibliography: Betson and Scholefield, 2004). | supplied by Martin 2026-09-24 | © CCW / ADAS — commissioned report; untracked |
 | `dynamic_dunescapes_2024_sand_dune_managers_handbook_v2.pdf` | Denning, L., Pugh, M., Pitts, V. and Dynamic Dunescapes partners (2024) *The Sand Dune Managers Handbook.* Version 2, September 2024. Dynamic Dunescapes. Table 2 (p. 12): hydrological guidelines for dune slack communities (MSL, winter/spring maximum, summer/autumn minimum), nine-year averages 2006–2014 at Newborough and Ainsdale after Stratford et al. (2014). Supersedes Version 1 (Jones, Rooney, Rhymes et al., 2021). | https://dynamicdunescapes.co.uk/wp-content/uploads/2024/09/Dynamic-Dunescapes-Sand-Dune-Managers-Handbook-v2.pdf; sent by Laurence Jones 2026-10-06, supplied by Martin the same day | freely downloadable; licence not stated; untracked |
@@ -78,12 +78,11 @@ not Schofield** — a search on the wrong spelling found nothing in the corpus.
 | `Geophys final report2.PDF` | `bristow_2003_geophysics.pdf` |
 | `ADAS_Dune_ET_Report.doc` | `betson_scholefield_2004_duneland_evapotranspiration_adas.doc` |
 
-**K = 6 m/day is a TRACER TEST, not a literature value.** Supplementary Material
-§S2.1: *"The tracer test reported by Betson et al. (2002) provides the single
-direct estimate of hydraulic conductivity for the site, yielding K = 6.0 m/day at
-the central dune plain (range 3.0–9.0 m/day from the sensitivity analysis)."*
-The Methods Supplement symbol table attributes it to *"Betson et al. (2002);
-literature"*, which understates it. A recollection of **12 m/day was checked on
+**K = 6 m/day is a CALIBRATED MODEL VALUE, not a tracer-test result** (corrected 2026-12-29; this note said the
+opposite from 2026-11-07). Volume 5, Section 8, p. 55: the first estimate of 11 m/day "proved too high. A reduced value of
+6 md-1 yielded a much better fit to the target data"; the calibration then used zones of 3 to 9 m/day. The tracer test
+(Section 9, pp. 61 to 65) measured the groundwater's speed, 0.111 to 0.112 m/day, and its direction, and was compared
+with the model. A recollection of **12 m/day was checked on
 2026-11-07 and dropped**: it appears nowhere in the corpus, and Stratford et al.
 (2007) is cited for the geological interpretation, not for a conductivity.
 

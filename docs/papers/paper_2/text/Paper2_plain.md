@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_2/Paper2_plain_v1_17.odt — do not edit. source-sha256=3872048a6f2624d4 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_2/Paper2_plain_v1_18.odt — do not edit. source-sha256=09f1b3123296e910 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 What felling and scraping did to the water table: a plain-language guide to the dune-restoration paper
@@ -246,7 +246,7 @@ The numbers belong to Newborough; the approach travels:
 
 # []{#anchor-2}Further reading
 
-Betson, M., Robins, N.S., Hulme, P.J. (2002) Hydrogeology of the Newborough Warren dune system, Anglesey. British Geological Survey / Environment Agency.
+Betson, M., Connell, L. and Bristow, C. (2002) Groundwater modelling of Newborough Warren. In: Bristow, C. (ed.) The Impact of Forestry on Coastal Geomorphology at Newborough Warren/Ynys Llanddwyn NNR, SSSI, pSAC. Volume 5: Hydrogeology. Report to the Countryside Council for Wales, Contract FC 73-05-18. Department of Geological Sciences, UCL, and School of Earth Sciences, Birkbeck, University of London.
 
 Clarke, D., Sanitwong Na Ayutthaya, S. (2010) Predicted effects of climate change, vegetation and tree cover on dune slack habitats at Ainsdale on the Sefton Coast, UK. *Journal of Coastal Conservation* 14, 115--125.
 

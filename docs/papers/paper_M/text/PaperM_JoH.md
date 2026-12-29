@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_JoH_v1_33.odt — do not edit. source-sha256=202197edb636933b pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_JoH_v1_34.odt — do not edit. source-sha256=99a9dc46c715192a pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Choosing a head-only groundwater model by its forecast, not its fit: split-sample and historical tests of the drainage floor
@@ -414,7 +414,7 @@ Published gap-filling methods are mostly model-based, from transfer-function mod
 
 ## []{#anchor-9}5.5 Open questions
 
-Two questions remain, each with the measurement or test that would settle it. Where is the drainage base? No survey measures it at the wells, but it lies deeper than 3.7 m: at boreholes NH1 and NH2, on the western dune, the sand is saturated for 6.5 m below the water table (Betson et al., 2002). Knowing it would not by itself improve a forecast: the deeper the fixed floor, the slower the model's response (Figure 3b), 15 months at 3.7 m and 29 at mean high water against 5.4 in the observed levels, on the full record, and the lower its split-sample score (Section 4.2). A mapped till surface or an estuary outlet level would give the fixed-floor model a floor set independently of the fit; it would replace the fitted floor only if it did as well on the tests of Section 4. What quantity matters ecologically? The model gives monthly level, depth below ground, seasonal range and recovery time; if what matters for the vegetation is the duration above a threshold, the timing of the spring maximum or the months within reach of the roots, the model should be scored on that.
+Two questions remain, each with the measurement or test that would settle it. Where is the drainage base? No survey measures it at the wells, but it lies deeper than 3.7 m: at boreholes NH1 and NH2, on the western dune, the sand continues to at least 6.5 m below the ground, 5.4 m or more below the water table, without reaching a base (Betson et al., 2002; Bristow, 2003). Knowing it would not by itself improve a forecast: the deeper the fixed floor, the slower the model's response (Figure 3b), 15 months at 3.7 m and 29 at mean high water against 5.4 in the observed levels, on the full record, and the lower its split-sample score (Section 4.2). A mapped till surface or an estuary outlet level would give the fixed-floor model a floor set independently of the fit; it would replace the fitted floor only if it did as well on the tests of Section 4. What quantity matters ecologically? The model gives monthly level, depth below ground, seasonal range and recovery time; if what matters for the vegetation is the duration above a threshold, the timing of the spring maximum or the months within reach of the roots, the model should be scored on that.
 
 ## 5.6 Applying the test elsewhere
 
@@ -484,6 +484,8 @@ Betson, M., Connell, L. and Bristow, C., 2002. Groundwater modelling of Newborou
 Beven, K., 2006. A manifesto for the equifinality thesis. *Journal of Hydrology* 320 (1--2), 18--36. https://doi.org/10.1016/j.jhydrol.2005.07.007.
 
 Brakkee, E., van Huijgevoort, M.H.J. and Bartholomeus, R.P., 2022. Improved understanding of regional groundwater drought development through time series modelling: the 2018--2019 drought in the Netherlands. *Hydrology and Earth System Sciences* 26 (3), 551--569. https://doi.org/10.5194/hess-26-551-2022.
+
+Bristow, C.S., 2003. The Impact of Forestry on Coastal Geomorphology at Newborough Warren/Ynys Llanddwyn NNR, SSSI, pSAC. Volume 4: Boreholes. Report to the Countryside Council for Wales, Contract FC 73-05-18. Birkbeck, University of London.
 
 Collenteur, R.A., Bakker, M., Caljé, R., Klop, S.A. and Schaars, F., 2019. Pastas: open source software for the analysis of groundwater time series. *Groundwater* 57 (6), 877--885. https://doi.org/10.1111/gwat.12925.
 
@@ -555,7 +557,7 @@ van der Spek, J.E. and Bakker, M., 2017. The influence of the length of the cali
 
 van Willegen, L., Wallace, H.L., Curreli, A., Dwyer, C., Ratcliffe, J., Jones, D.L., Williams, G., Hollingham, M. and Jones, L., 2025. Five-year carry-over effects in dune slack vegetation response to hydrology. *Ecological Indicators* 170, 113016. https://doi.org/10.1016/j.ecolind.2024.113016.
 
-von Asmuth, J.R., Bierkens, M.F.P. and Maas, K., 2002. Transfer function-noise modelling in continuous time using predefined impulse response functions. *Water Resources Research* 38 (12), 1287. https://doi.org/10.1029/2001WR001136.
+von Asmuth, J.R., Bierkens, M.F.P. and Maas, K., 2002. Transfer function-noise modeling in continuous time using predefined impulse response functions. *Water Resources Research* 38 (12), 1287. https://doi.org/10.1029/2001WR001136.
 
 # []{#anchor-9}Appendix A. Every well either side of January 2018
 

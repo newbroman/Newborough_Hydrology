@@ -37,10 +37,22 @@ OUTPUTS (outputs/48d_split_early_wells/)
   48d_01_split_subset_medians.csv  model x direction x start x well set: n, median NSE, difference from all wells
   48d_02_subset_wells.csv          each reference well: group, first month read, months before the split, in subset
   48d_report_numbers.csv           the splitearly_* keys
+  48d_03_split_open_medians.csv    (1.1.0) the same at open ground only: model x direction x start x open well set
+
+OPEN GROUND (1.1.0; question register SQ-11, addition of 2026-12-29)
+  Martin, NRG coordinator chat, 2026-12-29: "Well, to make the comparison proper, you would only use the Open Gene wells
+  and the 30 wells if we were trying to be thorough." Land cover confounds the subset (the early wells are more often
+  forest than the 66), so the same comparison is made within open ground: the reference wells whose group in 48_11 is
+  open_dune (Script 48's own label; utils/well_sets.py open_dune), the early ones against all of them. Added AFTER the
+  all-cover result was known; the rule is the same, unchanged (SPLITEARLY_TOL on the drainage medians, the order, the
+  TLM's subset median negative both ways), with its own verdict (splitearly_open_verdict). The all-cover keys and
+  verdict above are untouched. The all-open medians must equal Script 48's wellset_nse_{fwd,rev}_{B,A,T}_open_dune and
+  the all-open count its wellset_n_open_dune; the step stops if not. Reported beside, not deciding: the TLM's sign at
+  all open wells (Script 48 gives its forward median there as positive, known before the addition).
 """
 from __future__ import annotations
 
-__version__ = "1.0.0"  # Hollingham (2026) - 2026-12-28 (changelog 2026-12-28m; SQ-11; Martin 2026-12-28: "Build the register and check the January 2018 split medians at the 30 wells with records from January 2010 against all 66"). First issue.
+__version__ = "1.1.0"  # 2026-12-29 (changelog 2026-12-28m; SQ-11 addition; Martin 2026-12-29: "Well, to make the comparison proper, you would only use the Open Gene wells and the 30 wells if we were trying to be thorough"): the open-ground comparison, the early open_dune wells against all open_dune wells, under the same rule, with its own verdict; 48d_03_split_open_medians.csv and splitearly_open_* keys. Additive: every 1.0.0 key and value, and 48d_01/48d_02, unchanged. Was "1.0.0"  # Hollingham (2026) - 2026-12-28 (changelog 2026-12-28m; SQ-11; Martin 2026-12-28: "Build the register and check the January 2018 split medians at the 30 wells with records from January 2010 against all 66"). First issue.
 
 import sys
 from pathlib import Path
@@ -54,7 +66,7 @@ import pandas as pd                                           # noqa: E402
 
 from utils import config                                      # noqa: E402
 from utils.paths import (                                     # noqa: E402
-    DIR_48D, OUT_48D_MEDIANS, OUT_48D_WELLS, OUT_48D_REPORT_NUMBERS,
+    DIR_48D, OUT_48D_MEDIANS, OUT_48D_WELLS, OUT_48D_REPORT_NUMBERS, OUT_48D_OPEN,
     OUT_48_MODEL_AB, OUT_48_RECORDS, OUT_48_REPORT_NUMBERS,
 )
 from utils.report_numbers_utils import ReportNumbers          # noqa: E402
@@ -69,6 +81,11 @@ DIR_LABEL = {"fwd": "fitted before the split, run after", "rev": "fitted after t
 SETS = ("all", "early", "late")
 SET_LABEL = {"all": "all reference wells", "early": "first read on or before RECORD_FIT_START",
              "late": "first read after RECORD_FIT_START"}
+OPEN_GROUP = "open_dune"                          # 1.1.0: Script 48's group label for open ground (48_11 group)
+OPEN_SETS = ("open_all", "open_early", "open_late")
+OPEN_SET_LABEL = {"open_all": "all open-dune reference wells",
+                  "open_early": "open-dune wells first read on or before RECORD_FIT_START",
+                  "open_late": "open-dune wells first read after RECORD_FIT_START"}
 
 
 def _rn(path) -> pd.Series:
@@ -201,6 +218,7 @@ def main() -> int:
            note=f"drainage-model medians (of {len(DRAINAGE) * len(DIRS)}) whose subset value differs by more than SPLITEARLY_TOL")
     rr.add("splitearly_failures", "; ".join(fails) if fails else "none", unit="text", note="checks that failed under the rule")
     rr.add("splitearly_verdict", verdict, unit="text", note="the SQ-11 rule, fixed before the run (config.SPLITEARLY_TOL)")
+    open_verdict, open_fails, omed = _open_ground(df, rn48, rr)
     rr.save(OUT_48D_REPORT_NUMBERS); saved(f"{OUT_48D_REPORT_NUMBERS.name} ({len(rr.rows)} rows)")
 
     for d in DIRS:
@@ -208,8 +226,110 @@ def main() -> int:
             f"{m}: {med[('first_reading', d, m, 'early')]:.3f} (subset) / {med[('first_reading', d, m, 'all')]:.3f} (all)"
             for m in MODELS))
     result("verdict", verdict + ("" if not fails else ": " + "; ".join(fails)))
+    for d in DIRS:
+        result(f"open ground {d}", ", ".join(
+            f"{m}: {omed[('first_reading', d, m, 'open_early')]:.3f} (early) / {omed[('first_reading', d, m, 'open_all')]:.3f} (all)"
+            for m in MODELS))
+    result("open-ground verdict", open_verdict + ("" if not open_fails else ": " + "; ".join(open_fails)))
     done("48d")
     return 0
+
+
+def _open_ground(df: pd.DataFrame, rn48: pd.Series, rr: ReportNumbers):
+    """1.1.0 (SQ-11 addition, 2026-12-29): the same comparison within open ground, under the same rule. Additive keys
+    splitearly_open_*; writes 48d_03. Returns (verdict, failures, medians)."""
+    phase(4, "Open ground only: the early open-dune wells against all open-dune wells (SQ-11 addition)")
+    op = df[df["group"] == OPEN_GROUP]
+    osets = {"open_all": op, "open_early": op[op["early"]], "open_late": op[~op["early"]]}
+    want_n = int(float(rn48["wellset_n_open_dune"]))
+    if len(op) != want_n:
+        raise RuntimeError(f"{len(op)} open_dune wells in 48_11, but Script 48's wellset_n_open_dune is {want_n}")
+    rows, med = [], {}
+    for start, pre in (("first_reading", "nse"), ("1930", "nse1930")):
+        for d in DIRS:
+            for m in MODELS:
+                col = f"{pre}_{d}_{m}"
+                if col not in df:
+                    continue
+                for sname, sub in osets.items():
+                    v = pd.to_numeric(sub[col], errors="coerce").dropna()
+                    mv = float(v.median()) if len(v) else np.nan
+                    med[(start, d, m, sname)] = mv
+                    rows.append(dict(start=start, direction=d, model=m, model_label=MODEL_LABEL[m], well_set=sname,
+                                     n_wells=int(len(v)), median_nse=mv, n_negative=int((v < 0).sum())))
+    out = pd.DataFrame(rows)
+    allv = out[out["well_set"] == "open_all"].set_index(["start", "direction", "model"])["median_nse"]
+    out["diff_from_open_all"] = [r.median_nse - allv[(r.start, r.direction, r.model)] for r in out.itertuples()]
+    out["material"] = [("" if (r.start != "first_reading" or r.model not in DRAINAGE or r.well_set == "open_all")
+                        else ("yes" if abs(r.diff_from_open_all) > TOL else "no")) for r in out.itertuples()]
+    # the all-open medians are Script 48's published open-dune set medians (no M key there)
+    for d in DIRS:
+        for m in ("B", "A", "T"):
+            k = f"wellset_nse_{d}_{m}_open_dune"
+            if k not in rn48.index:
+                raise RuntimeError(f"Script 48's {k} is missing")
+            if not np.isclose(float(rn48[k]), med[("first_reading", d, m, "open_all")], atol=1e-9):
+                raise RuntimeError(f"all-open median {med[('first_reading', d, m, 'open_all')]} != Script 48's {k}")
+    out.to_csv(OUT_48D_OPEN, index=False, float_format="%.6g"); saved(f"{OUT_48D_OPEN.name} ({len(out)} rows)")
+
+    fails, order = [], {}
+    for d in DIRS:
+        for sname in ("open_all", "open_early"):
+            order[(d, sname)] = sorted(MODELS, key=lambda m: -med[("first_reading", d, m, sname)])
+        if order[(d, "open_early")] != order[(d, "open_all")]:
+            fails.append(f"the order of the models {d} ({'>'.join(order[(d, 'open_early')])} against "
+                         f"{'>'.join(order[(d, 'open_all')])})")
+        for m in DRAINAGE:
+            dv = med[("first_reading", d, m, "open_early")] - med[("first_reading", d, m, "open_all")]
+            if abs(dv) > TOL:
+                fails.append(f"the {MODEL_LABEL[m]} median {d} ({dv:+.3f})")
+        if not med[("first_reading", d, "T", "open_early")] < 0:
+            fails.append(f"the TLM median {d} is not negative")
+    verdict = ("the split result does not depend on the later wells at open ground" if not fails
+               else "the split result depends on the later wells at open ground")
+
+    n_all, n_early = len(op), int(op["early"].sum())
+    rr.add("splitearly_open_group", OPEN_GROUP, unit="text",
+           note="the 48_11 group taken as open ground (Script 48's label; utils/well_sets.py open_dune); SQ-11 addition 2026-12-29")
+    rr.add("splitearly_open_n_wells_all", n_all, unit="wells", note="open-dune reference wells; equals Script 48's wellset_n_open_dune")
+    rr.add("splitearly_open_n_wells_early", n_early, unit="wells",
+           note="open-dune reference wells first read on or before RECORD_FIT_START")
+    rr.add("splitearly_open_n_wells_late", n_all - n_early, unit="wells",
+           note="open-dune reference wells first read after RECORD_FIT_START")
+    for r in out[out["start"] == "first_reading"].itertuples():
+        sfx = r.well_set.replace("open_", "")
+        rr.add(f"splitearly_open_nse_{r.direction}_{r.model}_median_{sfx}", r.median_nse, unit="NSE",
+               note=f"median split NSE, {MODEL_LABEL[r.model]}, {DIR_LABEL[r.direction]}, run from the first reading; "
+                    f"{OPEN_SET_LABEL[r.well_set]}, n = {r.n_wells}")
+        if r.well_set != "open_all":
+            rr.add(f"splitearly_open_nse_{r.direction}_{r.model}_diff_{sfx}", r.diff_from_open_all, unit="NSE",
+                   note=f"that median less the all-open-dune median ({OPEN_SET_LABEL[r.well_set]})")
+        if r.model == "T":
+            rr.add(f"splitearly_open_nse_{r.direction}_T_n_negative_{sfx}", r.n_negative, unit="wells",
+                   note=f"wells with negative TLM split NSE, {r.direction}, {OPEN_SET_LABEL[r.well_set]} (of {r.n_wells})")
+    for d in DIRS:
+        for sname in ("open_all", "open_early"):
+            rr.add(f"splitearly_open_order_{d}_{sname.replace('open_', '')}", ">".join(order[(d, sname)]), unit="text",
+                   note=f"models by median split NSE, {d}, {OPEN_SET_LABEL[sname]} (B fitted floor, A fixed 3.7 m, M fixed MHW, T TLM)")
+        rr.add(f"splitearly_open_order_same_{d}", "yes" if order[(d, "open_early")] == order[(d, "open_all")] else "no",
+               unit="text", note=f"the order of the four models' medians, {d}, the same at the early open-dune wells as at all")
+        for sname in ("open_early", "open_all"):
+            rr.add(f"splitearly_open_T_negative_{d}_{sname.replace('open_', '')}",
+                   "yes" if med[("first_reading", d, "T", sname)] < 0 else "no", unit="text",
+                   note=f"the TLM's median split NSE negative, {d}, {OPEN_SET_LABEL[sname]}"
+                        + (" (the rule's check)" if sname == "open_early" else " (beside the rule, not deciding)"))
+    dmax = max(abs(med[("first_reading", d, m, "open_early")] - med[("first_reading", d, m, "open_all")])
+               for d in DIRS for m in DRAINAGE)
+    rr.add("splitearly_open_drainage_max_abs_diff", dmax, unit="NSE",
+           note="largest |early - all| open-dune median split NSE over the two fixed floors and the fitted floor, both directions")
+    # counted over the early open set only (the "of 6"); the 1.0.0 splitearly_n_material also counts the late rows
+    rr.add("splitearly_open_n_material", int(((out["material"] == "yes") & (out["well_set"] == "open_early")).sum()), unit="count",
+           note=f"drainage-model medians (of {len(DRAINAGE) * len(DIRS)}) whose early open-dune value differs by more than SPLITEARLY_TOL")
+    rr.add("splitearly_open_failures", "; ".join(fails) if fails else "none", unit="text",
+           note="checks that failed under the rule, at open ground")
+    rr.add("splitearly_open_verdict", verdict, unit="text",
+           note="the SQ-11 rule unchanged, applied within open ground (addition of 2026-12-29, made after the all-cover result was known); the all-cover splitearly_verdict stands beside it")
+    return verdict, fails, med
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_263.odt — do not edit. source-sha256=c7330ee32b1a8d97 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_264.odt — do not edit. source-sha256=2072c285e51ec072 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -7,7 +7,7 @@ Hollingham (2026) --- Hydrogeological Dynamics, Behavioural Clustering and Manag
 
 This document accompanies report.pdf and Supplementary_Material.pdf. It is the per-script methodological record of the analytical pipeline.
 
-Document version: 2.0.263 (December 2026).
+Document version: 2.0.264 (December 2026).
 
 ## []{#anchor-2}[]{#anchor-3}[]{#anchor-4}Pipeline at a glance
 
@@ -4561,7 +4561,7 @@ End of chapter S.23.
 
 **Decision rule.** Fixed before the step was first run, in *SPLITEARLY_TOL* of *config.py* and the question register: a drainage model's median moving by more than *SPLITEARLY_TOL* in either direction, a change in the order of the models' medians, or a TLM median that is not negative means the split result depends on the later wells.
 
-**Outputs.** *outputs/48d_split_early_wells/* carries *48d_01_split_subset_medians.csv*, *48d_02_subset_wells.csv* and *48d_report_numbers.csv* (the *splitearly\_* keys).
+**Outputs.** *outputs/48d_split_early_wells/* carries *48d_01_split_subset_medians.csv*, *48d_02_subset_wells.csv* and *48d_report_numbers.csv* (the *splitearly\_* keys). Since version 1.1.0 (2026-12-29) the step also makes the same comparison within open ground alone, the open-dune wells first read on or before January 2010 against every open-dune reference well, under the same rule and with its own verdict, because the early wells are more often forest than the reference wells as a whole; it writes *48d_03_split_open_medians.csv* and the *splitearly_open\_* keys.
 
 ## []{#anchor-650}[]{#anchor-651}[]{#anchor-652}S.24 Appendices
 

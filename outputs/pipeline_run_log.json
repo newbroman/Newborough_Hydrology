@@ -367,7 +367,7 @@
    "step": "68/75  The estimator synthetic test (Gemini M1, SQ-08): head series simulated by the fitted-floor model from known beta_1, beta_2, beta_3 on the real RAF Valley forcing, with AR(1) model error and dipwell reading noise, at record lengths from 24 months to the full record, fitted by OLS on the monthly changes (the paper's estimator) and by Pastas on the levels with AR(1) noise; the bias of each in beta_3 and the response time, judged by a rule fixed before the run. Reads Scripts 03 and 48b. Needs pastas. Opt-in diagnostic"
   },
   "48d_split_early_wells.py": {
-   "last_run": "2026-12-29T02:39:28",
+   "last_run": "2026-12-29T05:25:36",
    "seconds": 0.4,
    "status": "ok",
    "step": "70/75  The January 2018 split at the wells read from January 2010 (SQ-11): Script 48's per-well split NSEs (the TLM, the fixed floor at 3.7 m and at mean high water, the fitted floor, both directions) subset to the reference wells first read on or before RECORD_FIT_START, against all reference wells, by a rule fixed before the run (a median moving more than SPLITEARLY_TOL, the order of the models, the TLM's sign). Nothing is refitted. Reads Script 48. Opt-in diagnostic"
@@ -457,5 +457,5 @@
    "step": "11/75  Clear-fell BACI analysis suite (10a\u201310n)"
   }
  },
- "updated": "2026-12-29T02:40:46"
+ "updated": "2026-12-29T05:25:36"
 }

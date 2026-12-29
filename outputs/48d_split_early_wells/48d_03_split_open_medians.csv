@@ -1,0 +1,43 @@
+start,direction,model,model_label,well_set,n_wells,median_nse,n_negative,diff_from_open_all,material
+first_reading,fwd,B,fitted floor,open_all,50,0.786121,0,0,
+first_reading,fwd,B,fitted floor,open_early,19,0.762992,0,-0.0231289,yes
+first_reading,fwd,B,fitted floor,open_late,31,0.795556,0,0.00943547,no
+first_reading,fwd,A,fixed floor at 3.7 m,open_all,50,0.611637,2,0,
+first_reading,fwd,A,fixed floor at 3.7 m,open_early,19,0.619169,0,0.00753246,no
+first_reading,fwd,A,fixed floor at 3.7 m,open_late,31,0.610836,2,-0.000800387,no
+first_reading,fwd,M,fixed floor at mean high water,open_all,50,0.509683,7,0,
+first_reading,fwd,M,fixed floor at mean high water,open_early,19,0.49561,2,-0.0140725,no
+first_reading,fwd,M,fixed floor at mean high water,open_late,31,0.523755,5,0.0140725,no
+first_reading,fwd,T,TLM,open_all,50,0.0122745,24,0,
+first_reading,fwd,T,TLM,open_early,19,-0.0303882,10,-0.0426627,
+first_reading,fwd,T,TLM,open_late,31,0.016929,14,0.00465451,
+first_reading,rev,B,fitted floor,open_all,50,0.80236,0,0,
+first_reading,rev,B,fitted floor,open_early,19,0.801903,0,-0.000456907,no
+first_reading,rev,B,fitted floor,open_late,31,0.802817,0,0.000456907,no
+first_reading,rev,A,fixed floor at 3.7 m,open_all,50,0.704717,0,0,
+first_reading,rev,A,fixed floor at 3.7 m,open_early,19,0.692992,0,-0.0117249,no
+first_reading,rev,A,fixed floor at 3.7 m,open_late,31,0.704817,0,0.000100485,no
+first_reading,rev,M,fixed floor at mean high water,open_all,50,0.529552,7,0,
+first_reading,rev,M,fixed floor at mean high water,open_early,19,0.607192,2,0.0776403,yes
+first_reading,rev,M,fixed floor at mean high water,open_late,31,0.520143,5,-0.00940957,no
+first_reading,rev,T,TLM,open_all,50,-0.212876,35,0,
+first_reading,rev,T,TLM,open_early,19,-0.145832,10,0.0670433,
+first_reading,rev,T,TLM,open_late,31,-0.265464,25,-0.0525883,
+1930,fwd,B,fitted floor,open_all,50,0.78896,0,0,
+1930,fwd,B,fitted floor,open_early,19,0.761562,0,-0.0273971,
+1930,fwd,B,fitted floor,open_late,31,0.796416,0,0.00745603,
+1930,fwd,A,fixed floor at 3.7 m,open_all,50,0.580143,3,0,
+1930,fwd,A,fixed floor at 3.7 m,open_early,19,0.604706,1,0.0245628,
+1930,fwd,A,fixed floor at 3.7 m,open_late,31,0.561971,2,-0.0181719,
+1930,fwd,M,fixed floor at mean high water,open_all,50,0.448337,10,0,
+1930,fwd,M,fixed floor at mean high water,open_early,19,0.444008,3,-0.00432921,
+1930,fwd,M,fixed floor at mean high water,open_late,31,0.452666,7,0.00432921,
+1930,rev,B,fitted floor,open_all,50,0.801137,0,0,
+1930,rev,B,fitted floor,open_early,19,0.796975,0,-0.00416289,
+1930,rev,B,fitted floor,open_late,31,0.801147,0,9.86733e-06,
+1930,rev,A,fixed floor at 3.7 m,open_all,50,0.678543,0,0,
+1930,rev,A,fixed floor at 3.7 m,open_early,19,0.684452,0,0.00590917,
+1930,rev,A,fixed floor at 3.7 m,open_late,31,0.667215,0,-0.0113277,
+1930,rev,M,fixed floor at mean high water,open_all,50,0.49544,9,0,
+1930,rev,M,fixed floor at mean high water,open_early,19,0.566698,3,0.071258,
+1930,rev,M,fixed floor at mean high water,open_late,31,0.439765,6,-0.0556751,

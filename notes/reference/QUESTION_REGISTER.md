@@ -343,6 +343,34 @@ Reopen only if: Martin asks.
 Next action / owner: done by the run; Martin reads `working/updates/drafts/rv14/split30_results.md` and decides on the
 §2 sentence.
 
+**Addition, 2026-12-29: the same comparison at open ground only (Script 48d 1.1.0, changelog 2026-12-28m).** Recorded
+here before any open-ground subset median was computed; nothing above is edited.
+- Asked by: Martin, NRG coordinator chat, 2026-12-29: "Well, to make the comparison proper, you would only use the Open
+  Gene wells and the 30 wells if we were trying to be thorough." ("Open Gene" is dictation for "open-ground".) The
+  reason: land cover confounds the subset. The 30 early wells are 19 open dune and 11 forest (5 main, 4 coastal, 2
+  other); the 66 are 50 open dune and 16 forest.
+- **This comparison was added AFTER the first result was known** (the all-cover verdict above, "the split result
+  depends on the later wells", failing on the fixed floor at mean high water reverse and the TLM reverse sign). It is
+  therefore a follow-up chosen in the light of a result, and is to be read as such.
+- Sets: the reference wells whose group in `48_11_well_records.csv` is `open_dune` (Script 48's own group label, the
+  set `open_dune` of `utils/well_sets.py`, `Land_Cover == "open"`): the early subset is those first read on or before
+  `config.RECORD_FIT_START` (19, by the counts above), against all of them (50). The step checks that its all-open
+  medians equal Script 48's `wellset_nse_{fwd,rev}_{B,A,T}_open_dune` and stops if not. Script 39's open ground is
+  narrower: it also leaves out the open well beside the forest edge (`config.FOREST_EDGE_OPEN_WELLS`, NW13). NW13 was
+  first read in 2012, so it is not among the 19; it is among the 50. `open_dune` is used, as Script 48's group label
+  gives it; the difference is one well in the reference set and none in the subset.
+- **The rule is the one above, unchanged:** `config.SPLITEARLY_TOL` = 0.02 on each drainage model's median (the two
+  fixed floors and the fitted floor), in either direction; the order of the four models' medians the same in each
+  direction; the TLM's subset median negative in both directions. Outcome wording the same, with "at open ground"
+  added. Its own verdict key: `splitearly_open_verdict`.
+- Known before this addition, and reported beside the verdict, not changing the rule: Script 48 already gives the TLM's
+  median forward split NSE over all 50 open-dune wells as positive (`wellset_nse_fwd_T_open_dune`, about +0.01). A
+  failure of the TLM sign forward among the 19 would then hold at all 50 as well, and would not be a property of the
+  later wells; the step reports the all-50 TLM sign beside the verdict for that reason.
+- **Both verdicts are reported.** The all-cover verdict above stands as it is and is not replaced by this one.
+- Budget: this addition is the follow-up Martin asked for (1 of 1 used above; this one is his, by his words). No further
+  follow-up without Martin.
+
 ---
 
 ## Process items agreed in chat 2026-12-02 (logged as D-356)

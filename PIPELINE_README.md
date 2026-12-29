@@ -1534,7 +1534,7 @@ Step 52 — `09f_management_effects.py` — the spatial-reach synthesis figure (
 
 **Reads.** `48_04_model_a_b_diagnostics.csv`, `48_11_well_records.csv`, `48_report_numbers.csv`. Runs after Script 48.
 
-**Writes.** `outputs/48d_split_early_wells/`: `48d_01_split_subset_medians.csv`, `48d_02_subset_wells.csv`, `48d_report_numbers.csv` (`splitearly_*`).
+**Writes.** `outputs/48d_split_early_wells/`: `48d_01_split_subset_medians.csv`, `48d_02_subset_wells.csv`, `48d_03_split_open_medians.csv` (1.1.0: the same comparison within open ground, group `open_dune`, early open wells against all open wells, same rule, its own verdict), `48d_report_numbers.csv` (`splitearly_*`, `splitearly_open_*`).
 
 ### Phase 20 — Filling Gaps from Cluster-Mates (Script 51)
 

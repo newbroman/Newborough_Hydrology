@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T02:40:47",
+ "generated": "2026-12-29T05:25:36",
  "orchestrator": "2.43.0",
  "steps": {
   "00_climate_summary.py": {
@@ -1950,7 +1950,8 @@
    "emitted": {
     "outputs/48d_split_early_wells/48d_01_split_subset_medians.csv": "89e5513047ff6668c650671e9a09b6d4a7f6b500a27b5d814f9b996a7ccb4001",
     "outputs/48d_split_early_wells/48d_02_subset_wells.csv": "23a96ae138437bb18a4a98f27d340d60c6a792c07e94dac4e65168aa42952864",
-    "outputs/48d_split_early_wells/48d_report_numbers.csv": "bfbf1cf6d54730e1ba9a49d5dd60c21e0361d1bd0da1d3120e4c4836f54fe007"
+    "outputs/48d_split_early_wells/48d_03_split_open_medians.csv": "f30d4d26e7b2baed8d6c3f4fc90baee1a48b1256d04181d31e4e1e541e2d4b7f",
+    "outputs/48d_split_early_wells/48d_report_numbers.csv": "e660aef6bceee6f4ea77bc781c43b86d9755101381d091c01a6f34ad5cb65dfc"
    },
    "fallbacks": [],
    "inputs": {
@@ -1960,8 +1961,8 @@
    },
    "inputs_unresolved": [],
    "seconds": 0.4,
-   "started": "2026-12-29T02:39:27",
-   "version": "1.0.0"
+   "started": "2026-12-29T05:25:35",
+   "version": "1.1.0"
   },
   "50a_record_length.py": {
    "emitted": {

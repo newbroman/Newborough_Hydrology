@@ -1030,6 +1030,13 @@ wbfig_nse_fixed_floor,,,0.8192422512771089,,48_12: NSE of the fixed_floor free r
 wbfig_nse_window_fixed_floor,,,0.7956185987215598,,48_12: NSE of the same fixed_floor free run over the comparison window's readings alone
 wbfig_nse_fitted_floor,,,0.8634865873638449,,48_12: NSE of the fitted_floor free run over every reading from its start to the cutoff; comparison window 2018-01 to 2026-02
 wbfig_nse_window_fitted_floor,,,0.8345671960798356,,48_12: NSE of the same fitted_floor free run over the comparison window's readings alone
+longrec_net36_max_mm_yr,,,416.509406032748,mm/yr,"48_13c: rainfall less PET over 36 months, max, as a yearly mean"
+longrec_net36_max_month,,,1962-09,date,48_13c: the last month of that 36 (max)
+longrec_net36_max_since_1990_mm_yr,,,382.9828627083691,mm/yr,"48_13c: rainfall less PET over 36 months, max since 1990, as a yearly mean"
+longrec_net36_max_since_1990_month,,,2001-02,date,48_13c: the last month of that 36 (max since 1990)
+longrec_net36_min_mm_yr,,,19.516392409794083,mm/yr,"48_13c: rainfall less PET over 36 months, min, as a yearly mean"
+longrec_net36_min_month,,,1998-02,date,48_13c: the last month of that 36 (min)
+longrec_fitted_floor_max_month,,,2000-12,date,"48_13: the month of the balance-level model's highest level at the figure well, run from the record's first month"
 mean1930_run_first_month,,,1930-12,date,"48_13: the first month of the climate record, where every form's free run starts"
 mean1930_well,,,CEH18,well,"48_13's well: 48_12's well, the open-dune well of 48_07 (Paper M Figure 3)"
 mean1930_bias_fitted_floor_m,,,3.943204650526772e-05,m,48_13: mean over the well's readings from RECORD_FIT_START to the cutoff of the fitted_floor run less the observed level; + = too high; comparison window 2018-01 to 2026-02

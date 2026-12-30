@@ -98,5 +98,20 @@ benchmark_wellset_fig_n_wells_coastal_forest,,,5.0,wells,08_lcsc_07: wells avera
 benchmark_wellset_fig_min_wells_read_coastal_forest,,,4.0,wells,08_lcsc_07: fewest coastal_forest wells read in any month of the comparison window
 benchmark_wellset_fig_n_wells_main_forest,,,9.0,wells,08_lcsc_07: wells averaged in the main_forest panel (Table 2's wells of the set)
 benchmark_wellset_fig_min_wells_read_main_forest,,,6.0,wells,08_lcsc_07: fewest main_forest wells read in any month of the comparison window
+benchmark_paperm_n_wells_open43,,,41.0,wells,"08_lcsc_07, Paper M redraft: wells averaged, open dune"
+benchmark_paperm_median_TLM_NSE_open43,,,0.3228643447972932,,"in-sample free-run NSE on the comparison window, median_TLM_NSE, over the open dune wells of the Paper M redraft (D-392, D-393)"
+benchmark_paperm_median_ModelA_NSE_open43,,,0.7671587757207972,,"in-sample free-run NSE on the comparison window, median_ModelA_NSE, over the open dune wells of the Paper M redraft (D-392, D-393)"
+benchmark_paperm_median_ModelB_NSE_open43,,,0.8440097070061381,,"in-sample free-run NSE on the comparison window, median_ModelB_NSE, over the open dune wells of the Paper M redraft (D-392, D-393)"
+benchmark_paperm_median_MHW_NSE_open43,,,0.7053491690433695,,"in-sample free-run NSE on the comparison window, median_MHW_NSE, over the open dune wells of the Paper M redraft (D-392, D-393)"
+benchmark_paperm_n_wells_main_forest_10,,,10.0,wells,"08_lcsc_07, Paper M redraft: wells averaged, main forest"
+benchmark_paperm_median_TLM_NSE_main_forest_10,,,0.43972578104275206,,"in-sample free-run NSE on the comparison window, median_TLM_NSE, over the main forest wells of the Paper M redraft (D-392, D-393)"
+benchmark_paperm_median_ModelA_NSE_main_forest_10,,,0.6738353326668447,,"in-sample free-run NSE on the comparison window, median_ModelA_NSE, over the main forest wells of the Paper M redraft (D-392, D-393)"
+benchmark_paperm_median_ModelB_NSE_main_forest_10,,,0.7002892179883771,,"in-sample free-run NSE on the comparison window, median_ModelB_NSE, over the main forest wells of the Paper M redraft (D-392, D-393)"
+benchmark_paperm_median_MHW_NSE_main_forest_10,,,0.5832924732427068,,"in-sample free-run NSE on the comparison window, median_MHW_NSE, over the main forest wells of the Paper M redraft (D-392, D-393)"
+benchmark_paperm_n_wells_coastal_forest,,,5.0,wells,"08_lcsc_07, Paper M redraft: wells averaged, coastal forest"
+benchmark_paperm_median_TLM_NSE_coastal_forest,,,0.5383870965251834,,"in-sample free-run NSE on the comparison window, median_TLM_NSE, over the coastal forest wells of the Paper M redraft (D-392, D-393)"
+benchmark_paperm_median_ModelA_NSE_coastal_forest,,,0.8205079956562608,,"in-sample free-run NSE on the comparison window, median_ModelA_NSE, over the coastal forest wells of the Paper M redraft (D-392, D-393)"
+benchmark_paperm_median_ModelB_NSE_coastal_forest,,,0.8102764316368831,,"in-sample free-run NSE on the comparison window, median_ModelB_NSE, over the coastal forest wells of the Paper M redraft (D-392, D-393)"
+benchmark_paperm_median_MHW_NSE_coastal_forest,,,0.815843155210435,,"in-sample free-run NSE on the comparison window, median_MHW_NSE, over the coastal forest wells of the Paper M redraft (D-392, D-393)"
 benchmark_wellset_fig_first_month,,,2018-01,date,08_lcsc_07: first month drawn (the comparison window's first month)
 benchmark_wellset_fig_last_month,,,2026-02,date,08_lcsc_07: last month drawn (the cutoff)

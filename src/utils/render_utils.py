@@ -81,7 +81,7 @@ import matplotlib.text as mtext
 from utils import config
 from utils import console_utils
 
-__version__ = "1.4.0"
+__version__ = "1.5.0"  # 2026-12-29 (changelog 2026-12-29e; D-393; Martin 2026-12-29: the paper on the 43 open wells, NW11 in the main forest, "balance level model throughout"): balance_level_names(), and render_figure() also saves the figures of config.PAPER_M_RENAMED_FIGURES as <stem>_balance.png with the fitted-floor model under its new name. The figures as they were are unchanged. Was "1.4.0"
 
 # ── House-style rcParams (relocated from scraping_common.py) ──────────────────
 MPL_DEFAULTS = {
@@ -251,6 +251,22 @@ def bump_label_and_legend_fonts(fig, delta_pt: float) -> None:
                     title.set_fontsize(sz + delta_pt)
 
 
+def balance_level_names(fig) -> dict:
+    """D-393: put Paper M's name on a drawn figure: every "fitted-floor model" becomes "balance-level model" and every
+    "fitted floor" "balance level", in titles, axis labels, legends and annotations. Returns {artist: its text before}."""
+    from matplotlib.text import Text
+    was = {}
+    for t in fig.findobj(Text):
+        s = n = t.get_text()
+        for a, b in (("fitted-floor model's floor", "balance level"), ("fitted-floor", "balance-level"), ("Fitted-floor", "Balance-level"),
+                     ("fitted floor", "balance level"), ("Fitted floor", "Balance level"), ("fitted\nfloor", "balance\nlevel")):
+            n = n.replace(a, b)
+        if n != s:
+            was[t] = s
+            t.set_text(n)
+    return was
+
+
 def render_figure(
     fig,
     out_path,
@@ -345,6 +361,12 @@ def render_figure(
         savefig_kwargs["pil_kwargs"] = {"optimize": True}
 
     fig.savefig(out_path, dpi=dpi, bbox_inches="tight", **savefig_kwargs)
+    if out_path.name in config.PAPER_M_RENAMED_FIGURES:                  # 1.5.0 (D-393)
+        was = balance_level_names(fig)
+        fig.savefig(out_path.with_name(f"{out_path.stem}_balance{out_path.suffix}"), dpi=dpi, bbox_inches="tight",
+                    **savefig_kwargs)
+        for t, s in was.items():
+            t.set_text(s)
 
     # Legibility detector (advisory) — flag figures whose smallest label would
     # print below the threshold once placed. Candidate list for per-figure font

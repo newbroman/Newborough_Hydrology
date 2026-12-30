@@ -18,7 +18,9 @@
 # mirrors regenerated before it would be stale the moment it ran.
 #
 # ============================================================================
-# VERSION 1.58.0 - 2026-12-28   D-390 (Martin 2026-12-28: "the no split rule applies to every document"; changelog
+# VERSION 1.59.0 - 2026-12-30   the geography section gates `make_lake_outlet.py --check` (changelog 2026-12-29e, section E; R22):
+#                               Paper M's site map draws the lake's outlet channel. No other gate changes.
+# 1.58.0 - 2026-12-28   D-390 (Martin 2026-12-28: "the no split rule applies to every document"; changelog
 #                               2026-12-28h): an "exhibit splits" section gates `exhibit_split_lint.py` (--selftest and
 #                               the check) - in the newest ODT of every doc_tier family, no table can break between rows
 #                               and every caption keeps with its exhibit and keeps together. No other gate changes.
@@ -790,6 +792,8 @@ python3 tools/geo_provenance.py || true
 python3 tools/geo_consistency.py || true   # W73: withdrawn geo values must not reappear (advisory)
 # D-204: site_outline.geojson must be the union of the committed site_boundary.kml.
 python3 tools/make_site_outline.py --check || rc=1
+# 1.59.0: lake_outlet.geojson must be the route tools/make_lake_outlet.py cuts from the committed streams.kml (R22).
+python3 tools/make_lake_outlet.py --check || rc=1
 
 echo
 section "── manifest (is the committed one what the orchestrator produces?) ───"

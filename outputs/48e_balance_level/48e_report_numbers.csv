@@ -67,5 +67,11 @@ balance_dome_fall_m_dry,,,7.9692462682724,m,"SQ-17, dry state: the fall beyond i
 balance_dome_cross_nw_change_m_dry,,,1.0260791778564453,m,"SQ-17, dry state, reported beside the rule: the change in level 600 m to the north-west of the crest, across the line"
 balance_dome_cross_se_change_m_dry,,,-2.092257499694824,m,"SQ-17, dry state, reported beside the rule: the change in level 600 m to the south-east of the crest, across the line"
 balance_dome_line_end_m_dry,,,2400.0,m,"SQ-17, dry state: where the surface ends"
+balance_line_n_wells,,,15.0,wells,open wells within the corridor of the line
+balance_line_level_max_mOD,,,10.012743120611514,m OD,their highest balance level
+balance_line_level_min_mOD,,,2.083154438199685,m OD,their lowest balance level
+balance_line_gap_min_m,,,0.09878450829506136,m,least depth of the balance level below the well's own mean head
+balance_line_gap_max_m,,,1.5371263844393193,m,greatest such depth
+balance_line_gap_median_m,,,0.5989682292892784,m,median such depth
 balance_lake_edge_head_rises,,,True,text,SQ-17: the measured mean head rises from each lake-edge well to the next away from the lake
 balance_sq17_verdict,,,"a dome: the water table rises from the lake to a crest and falls again beyond it, in both states",text,SQ-17: whether a dome stretches from the lake into the warren

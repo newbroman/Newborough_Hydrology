@@ -42,7 +42,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.0.15"  # Hollingham (2026) — 2026-12-26 (D-386, changelog 2026-12-26i). derive_doc exempt: its --check judges a derived ODT (PaperM_JoH) against its source and recipe, and the fix for red is a NEW ODT VERSION built by derive_doc --build, which goes to Drive under the doc lock - a person's act, as table_gen's --force write is. Was "1.0.14"  # Hollingham (2026) — 2026-12-08 (T-82): build_value_register and build_number_ledger exempt (retired, as build_table_ledger). Was "1.0.13"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08). doc_paths exempt: its --check
+__version__ = "1.0.16"  # 2026-12-30 (changelog 2026-12-30a): make_lake_outlet exempt. Was "1.0.15"  # Hollingham (2026) — 2026-12-26 (D-386, changelog 2026-12-26i). derive_doc exempt: its --check judges a derived ODT (PaperM_JoH) against its source and recipe, and the fix for red is a NEW ODT VERSION built by derive_doc --build, which goes to Drive under the doc lock - a person's act, as table_gen's --force write is. Was "1.0.14"  # Hollingham (2026) — 2026-12-08 (T-82): build_value_register and build_number_ledger exempt (retired, as build_table_ledger). Was "1.0.13"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08). doc_paths exempt: its --check
 #   lints the code tree for a live report_edits spelling; there is no artefact for a ship to rebuild.
 # 1.0.12  # Hollingham (2026) — 2026-11-24 (D-341 draft). year_field_lint exempt: a frozen inventory.
 # 1.0.11  # Hollingham (2026) — 2026-11-24 (T-187). decision_register exempt: a record compared
@@ -76,6 +76,7 @@ NRG_GIT = REPO / "working" / "nrg_git.sh"
 
 # gate tool -> why the ship does not regenerate what it checks
 EXEMPT = {
+    "make_lake_outlet":      "a line cut once from data/geo/streams.kml, an input: it moves only if that survey does, and then a person redraws and reads it",
     "env_audit":             "checks the machine, not an artefact",
     "freeze_requirements":   "the recorded environment; refreshed deliberately, never by a ship",
     "pipeline_lint":         "the pipeline's own consistency (defaults, deps, run id, literals)",

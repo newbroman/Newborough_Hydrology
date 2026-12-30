@@ -87,7 +87,42 @@ transfer_B_d_abs_bias_m_all,,,0.052231103360720815,m,"median neighbour |bias| le
 transfer_B_shape_holds_all,,,1.0,flag,"1 if the median neighbour r2 is within 0.05 of own (Martin's criterion, 2026-11-20)"
 transfer_B_level_holds_all,,,0.0,flag,1 if the median neighbour |bias| is within 0.05 m of own (Martin's criterion)
 transfer_B_wells_n_all,,,66.0,count,wells in the Model B transfer test (all)
+transfer_B_median_r2_own_open43,,,0.8406446754989246,,"Model B neighbour transfer (T-173): median post-2018 r2, own coefficients (intercept borrowed with the betas); n = 43 wells (open43)"
+transfer_B_median_r2_neighbour_open43,,,0.8232916552195512,,"Model B neighbour transfer (T-173): median post-2018 r2, neighbour coefficients (intercept borrowed with the betas); n = 43 wells (open43)"
+transfer_B_median_r2_centroid_open43,,,0.814061929761245,,"Model B neighbour transfer (T-173): median post-2018 r2, centroid coefficients (intercept borrowed with the betas); n = 43 wells (open43)"
+transfer_B_median_abs_bias_m_own_open43,,,0.06933565474752955,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, own coefficients (intercept borrowed with the betas); n = 43 wells (open43)"
+transfer_B_median_abs_bias_m_neighbour_open43,,,0.09761838295870012,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, neighbour coefficients (intercept borrowed with the betas); n = 43 wells (open43)"
+transfer_B_median_abs_bias_m_centroid_open43,,,0.17582466383230966,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, centroid coefficients (intercept borrowed with the betas); n = 43 wells (open43)"
+transfer_B_d_r2_open43,,,-0.017353020279373466,,"median neighbour r2 less median own r2, Model B (open43)"
+transfer_B_d_abs_bias_m_open43,,,0.028282728211170574,m,"median neighbour |bias| less median own |bias|, Model B (open43)"
+transfer_B_shape_holds_open43,,,1.0,flag,"1 if the median neighbour r2 is within 0.05 of own (Martin's criterion, 2026-11-20)"
+transfer_B_level_holds_open43,,,1.0,flag,1 if the median neighbour |bias| is within 0.05 m of own (Martin's criterion)
+transfer_B_wells_n_open43,,,43.0,count,wells in the Model B transfer test (open43)
+transfer_B_median_r2_own_mainforest10,,,0.6656922316865159,,"Model B neighbour transfer (T-173): median post-2018 r2, own coefficients (intercept borrowed with the betas); n = 10 wells (mainforest10)"
+transfer_B_median_r2_neighbour_mainforest10,,,0.6158185313413678,,"Model B neighbour transfer (T-173): median post-2018 r2, neighbour coefficients (intercept borrowed with the betas); n = 10 wells (mainforest10)"
+transfer_B_median_r2_centroid_mainforest10,,,0.6740359669810165,,"Model B neighbour transfer (T-173): median post-2018 r2, centroid coefficients (intercept borrowed with the betas); n = 10 wells (mainforest10)"
+transfer_B_median_abs_bias_m_own_mainforest10,,,0.25975559870886966,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, own coefficients (intercept borrowed with the betas); n = 10 wells (mainforest10)"
+transfer_B_median_abs_bias_m_neighbour_mainforest10,,,0.22829225691819294,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, neighbour coefficients (intercept borrowed with the betas); n = 10 wells (mainforest10)"
+transfer_B_median_abs_bias_m_centroid_mainforest10,,,0.26039075413820695,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, centroid coefficients (intercept borrowed with the betas); n = 10 wells (mainforest10)"
+transfer_B_d_r2_mainforest10,,,-0.04987370034514815,,"median neighbour r2 less median own r2, Model B (mainforest10)"
+transfer_B_d_abs_bias_m_mainforest10,,,-0.031463341790676724,m,"median neighbour |bias| less median own |bias|, Model B (mainforest10)"
+transfer_B_shape_holds_mainforest10,,,1.0,flag,"1 if the median neighbour r2 is within 0.05 of own (Martin's criterion, 2026-11-20)"
+transfer_B_level_holds_mainforest10,,,1.0,flag,1 if the median neighbour |bias| is within 0.05 m of own (Martin's criterion)
+transfer_B_wells_n_mainforest10,,,10.0,count,wells in the Model B transfer test (mainforest10)
+transfer_B_median_r2_own_coastalforest5,,,0.8037952865058275,,"Model B neighbour transfer (T-173): median post-2018 r2, own coefficients (intercept borrowed with the betas); n = 5 wells (coastalforest5)"
+transfer_B_median_r2_neighbour_coastalforest5,,,0.6996176702017821,,"Model B neighbour transfer (T-173): median post-2018 r2, neighbour coefficients (intercept borrowed with the betas); n = 5 wells (coastalforest5)"
+transfer_B_median_r2_centroid_coastalforest5,,,0.6938259274393418,,"Model B neighbour transfer (T-173): median post-2018 r2, centroid coefficients (intercept borrowed with the betas); n = 5 wells (coastalforest5)"
+transfer_B_median_abs_bias_m_own_coastalforest5,,,0.038879882342086634,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, own coefficients (intercept borrowed with the betas); n = 5 wells (coastalforest5)"
+transfer_B_median_abs_bias_m_neighbour_coastalforest5,,,0.4920062028556698,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, neighbour coefficients (intercept borrowed with the betas); n = 5 wells (coastalforest5)"
+transfer_B_median_abs_bias_m_centroid_coastalforest5,,,0.39002634033820455,m,"Model B neighbour transfer (T-173): median post-2018 |bias|, centroid coefficients (intercept borrowed with the betas); n = 5 wells (coastalforest5)"
+transfer_B_d_r2_coastalforest5,,,-0.10417761630404543,,"median neighbour r2 less median own r2, Model B (coastalforest5)"
+transfer_B_d_abs_bias_m_coastalforest5,,,0.4531263205135832,m,"median neighbour |bias| less median own |bias|, Model B (coastalforest5)"
+transfer_B_shape_holds_coastalforest5,,,0.0,flag,"1 if the median neighbour r2 is within 0.05 of own (Martin's criterion, 2026-11-20)"
+transfer_B_level_holds_coastalforest5,,,0.0,flag,1 if the median neighbour |bias| is within 0.05 m of own (Martin's criterion)
+transfer_B_wells_n_coastalforest5,,,5.0,count,wells in the Model B transfer test (coastalforest5)
 transfer_B_neighbour_distance_median_m,,,122.55654625049569,m,median distance from a well to its borrowed neighbour (nearest other well with a pre-2018 fit)
+transfer_B_neighbour_distance_median_m_open43,,,135.71958811091346,m,"the same, over the 43 open-set targets (D-392)"
+transfer_B_n_donors_outside_open43,,,5.0,wells,open-set targets whose nearest reference well is itself outside the open set (D-392)
 transfer_rho_d_mean_depth_m,,,-0.4279435934310044,,Spearman of this predictor against the change in NSE from borrowing
 transfer_rho_r_records,,,0.09863888792255676,,Spearman of this predictor against the change in NSE from borrowing
 transfer_rho_distance_m,,,-0.13948827378214082,,Spearman of this predictor against the change in NSE from borrowing

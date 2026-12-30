@@ -289,6 +289,10 @@ Stopping rule (decision rule, fixed before the first run): Script 39b (changelog
   own 2005–09 mean; 1989–96's open-ground median cleared it.
 Budget (spent / allowed): 1 / 1. No follow-up without Martin; any follow-up on the cause belongs to Paper 1.
 What the record shows: see `outputs/39b_hindcast_2005_09/39b_report_numbers.csv` (`hc0509_*`).
+Described further, 2026-12-30 (Martin: "treat it the same as the 89 to 96 dry spell"; "Are you sure it's not down to 1 or 2
+wells having unusual readings?"; Script 39b 1.3.0, no new test and no verdict changed): too low at all 16 open-ground and all
+7 forest wells; the median without the two worst wells, the error by year, the levels against each well's own calendar-month
+means since 2010 and the rainfall less PET of the three years to each December are `hc0509_*` keys.
 Limits: 2005–09 is 58 months of record (the network was first read in March 2005), shorter than the 84-month spans;
 the comparison window's coefficients are applied unchanged; the forest wells' cover changed in places.
 Decisions: none yet; the held Paper M §2 sentence waits on this result (Martin, 2026-12-28).
@@ -690,6 +694,112 @@ floor's holds. At CEH21 and CEH4, within 250 m of the high-water line, it is 2.1
 Quote it as a description, with no significance. Beside the rule: one fixed depth at the median balance level, 1.2 m, scores
 0.78 and 0.79, against 0.62 and 0.70 at 3.7 m and 0.79 and 0.81 fitted.
 Reopen only if: Martin asks; or a surveyed drainage base inland.
+
+### SQ-19 — Did the water table rise at the wells beside the compartments felled in 1993, and did the rise take years?
+Status: **consistent with a slow recovery after felling, narrowly** (registered 2026-12-29, after a first look and before the step was built).
+Asked by / date: Martin, NRG coordinator thread, 2026-12-29: "the effect of the forest is not directly measured by the
+canopy. It takes some time for it to affect" the water table, "as shown by NW11"; "There was a compartment that was" felled
+"about 34 meters from NW11. It also affects well 1B" (NW10).
+Seen before this rule was written: the mean level of each well below against the reference wells in all three periods. So the
+rule cannot surprise anyone; it fixes what may be said. The leave-one-out range of the reference wells had not been computed.
+Wells: NW10, NW11, NW9, WMC3 and NW13, the five read in 1989-96 and since that stand in or within about 100 m of a compartment
+felled in 1993. Level: each month's reading less the mean of NW3, NW4, NW5 and NW6 that month, all four read.
+Periods: before (May 1989 to June 1993), after (July 1993 to April 1996), modern (January 2010 to November 2017, before the
+second clearfell). CCW readings flagged at the pipe base count at the pipe base.
+A: the mean rose by nothing from before to after at every well.
+B: the mean rose from before to modern at every well, by more than any one reference well moved against the other three.
+Rule: A and B, "consistent with a slow recovery after felling"; B alone, "higher since, timing not shown"; else "not shown".
+Never an attribution: nothing was read here from 1996 to 2005, the wells are neighbours, and the pine elsewhere grew on.
+Beside the rule: NW8, 157 m from the nearest felled compartment.
+Result (Script 48g, `forest_*`): A and B both hold. Against the reference wells the rise from before to modern is 0.40 m at NW10,
+0.43 at NW11, 0.24 at NW9, 0.32 at NW13 and 0.20 at WMC3; NW8, beside the rule, 0.01. The margin is thin: the largest movement of
+one reference well against the others is 0.199 m, WMC3's rise 0.201 m, and the two records' datums can differ by about 0.06 m.
+Budget (spent / allowed): 1 / 1. No follow-up without Martin.
+Reopen only if: Martin asks; or readings from 1996 to 2005 are found.
+
+### SQ-20 — Does the balance level move with the weather of the years before, and can that movement be predicted?
+Status: **not supported: 2010-26 does not set it** (registered 2026-12-29, before the first run).
+Asked by / date: Martin, NRG coordinator thread, 2026-12-29: "this is the heart of our problem in predicting and it's not a
+two-store problem, it's about the balance level shifting in wetter and drier climates. And what we need to be able to do
+is try and predict that shift if possible."
+Seen before this rule was written: Script 39c's yearly errors against trailing sums of rainfall less evapotranspiration over
+six windows. Over 1989-95 the balance-level model's error followed the 36-month sum best (r -0.92, seven years); over
+2005-09 it ran the other way; over 2010-26 the yearly split errors hardly followed it. So 36 months was chosen with
+1989-96 in view, and a pass there is weaker for it. No fit with a moving level had been made.
+Relation to earlier tests: SQ-12 A and SQ-13 added a slow store outside the model (SQ-13's gain was set on 1989-96 and
+failed on 2005-09). Here the level the drainage term returns to moves, the sensitivity is set on 2010-26, and 1989-96 is the test.
+Model: dh = b1 P - b2 PET - b3 (h - d - k W), W the rainfall less evapotranspiration of the 36 months before, as an annual
+rate, less its 2010-26 mean. k is one number for every well (m of level per m a year); b1, b2, b3 and d are fitted per well.
+Setting k: on 2010-26 only, at the 43 open wells of D-392: the k on a grid from 0 to 5 by 0.1 with the highest median, over
+the wells, of the mean of the forward and backward January 2018 split NSE. Ties go to the smaller k.
+Test: fitted on the comparison window with that k, run from 1930, at Script 39's five open wells over 1989-96.
+Rule: if k is 0, or gains less than 0.01 of NSE over k = 0, "2010-26 does not set it". Otherwise "supported" if the median
+error of 1989-96 shrinks by at least 0.05 m and the median RMSE falls; else "not supported".
+Beside the rule: 2005-09 at Script 39b's sixteen wells, which cannot fail it; windows of 24 and 60 months; the k that 1989-96
+alone would ask for (fitted on the test, so not a test) and what it would add to the projected falls.
+Result (Script 48h, `moving_*`): 2010-26 does not set it: k = 0 at 36, 24 and 60 months, and every movement tried lowers the split
+scores. 1989-96 alone would ask for k = 1.9, which makes 2005-09 worse (0.27 m too low to 0.33 m).
+Explored the same evening at Martin's asking, outside this rule and outside the pipeline (scratch): the level each period asks for,
+and whether a well's shift goes with beta_1 / beta_3. Martin, 22:25: "we need to plan this as a full test"; it gets its own number.
+Budget (spent / allowed): 1 / 1. No follow-up without Martin.
+Reopen only if: Martin asks; or a long record from a drier or wetter period is found.
+
+### SQ-21 — Do beta_1 / beta_3 predict which wells' balance levels shift most, and are past shifts a fair guide to the uncertainty?
+Status: **weak: neither test passed** (registered 2026-12-29, before the first run of either test).
+Asked by / date: Martin, NRG coordinator thread, 2026-12-29: "the loss from 2005 to 2009 was correlated with the map of the B3
+coefficients ... maybe that is something that could be used in the predictions"; "we need to plan this as a full test. Whether it
+becomes part of the pipeline or not depends on the strength of the findings". Plan shown to him; decision card, 22:31: "Run it as written".
+Seen before this rule was written: the shifts of 1989-96 (5 wells) and 2005-09 (16), their scaling with 1 / beta_3, and the fall after
+2005-09 against beta_3 (15 wells). Those periods therefore cannot pass the test. The four modern blocks had not been looked at.
+Common: errors are the mean, over the months read, of the level read less the model run freely from 1930. An extra constant water U
+over the period, run through the well's own beta_1 and beta_3 from the period's first month, moves that mean by U x g; g is per well.
+Test 1. The 43 open wells of D-392; blocks 2010-13, 2014-17, 2018-21, 2022 to February 2026; both models fitted by least squares on the
+months of the other three (January 2010 on; filled months left out); wells with 24 or more months read in the block. Each well's error is
+predicted from the wells more than 200 m away: (1) none; (2) their median error; (3) a least-squares line on distance from the shore; (4) U =
+their median error / g, times the well's g. (4) is judged with the balance-level model; the fixed-floor model's own (1)-(4) stand beside it.
+A block counts if the root-mean-square error under (1) is above 0.05 m; fewer than two, "not testable".
+Pass: over the counting blocks pooled, (4) has a root-mean-square error at least 20 % below both (2) and (3), and the 95 % interval of
+each reduction, wells resampled 5,000 times in clusters linked within 200 m, is above zero.
+Beside it, not counted: 2005-09 at the 16 open wells, 1989-96 at the 5, and 2005-09 at the 7 forest wells with U from the 16.
+Test 2. U for 1989-96, 2005-09 and the four blocks (median over wells). For a period left out, the band is the largest |U| of the others
+times each well's g. For 1951-53, Ranwell's three headline pairings, the largest of all six. Pass: at least 80 % of the errors inside, in
+1989-96 and in 1951-53, and the mean half-width no greater than the single half-width that would hold as many wells.
+Limit noted beforehand: Ranwell's sites are placed approximately and Paper M removes their mean offset, so his level errors include the
+difference between his pipe and the paired well.
+Outcome: both pass, "strong": a step of its own, and a band per well on the projections. Test 1 alone, "partial": a step, one paragraph,
+one band for all wells. Test 1 failed or not testable, "weak": no step, nothing in the paper.
+Result (2026-12-29, one run, outside the pipeline: private `working/updates/drafts/rv15/sq21.py`, `sq21_wells.csv`). Test 1: all four blocks
+count; (4) is 9 % better than the same shift everywhere (95 % interval -3 to 21) and 12 % better than distance from the shore (-3 to 27),
+against the 20 % asked. With the fixed-floor model, 5 % and 7 %. Beside it: 2005-09, errors 0.28 m with no shift, 0.16 same, 0.10 by the shore, 0.14 by
+beta_1 / beta_3; 1989-96, 0.16, 0.20, 0.18, 0.27; the forest wells of 2005-09 0.37 with none and 0.38 with the open wells' U. U is -103 mm a year
+in 1989-96, +116 in 2005-09 and -47 to +46 in the four blocks. Test 2: 4 of 5 wells inside in 1989-96, but a mean half-width of 0.24 m against
+0.17 m for the single band; 0 of 3 at Ranwell's sites, where the pipe-to-well difference is included. Outcome "weak": no step, nothing in the paper.
+Budget (spent / allowed): 1 / 1. No follow-up without Martin.
+Reopen only if: Martin asks; or a record from another dry or wet period is found.
+
+### SQ-22 — With Pastas's own coefficients, are the levels of 2005-09 still put too low, and Ranwell's seasons of 1951-53 still followed?
+Status: **answered in part** (registered 2026-12-30, before the first run).
+Asked by / date: Martin, NRG coordinator thread, 2026-12-30 01:01: "I guess the obvious thing that we haven't done is test the predictions
+with pastas"; told that Script 48b had done so for the 2018 split, 1989-96 and the projections but not for these two; 01:03: "Yes, please add them."
+Why: Paper M 4.7.1 says the model puts 2005-09 0.27 m too low and 1989-96 too high. If Pastas does the same, the misses belong to this form
+of model (one store, drainage to a fixed level), not to the way Paper M fits it.
+Seen before this rule was written: the balance-level and fixed-floor results of both periods, and Pastas's 1989-96 result (+0.11 m). Pastas has
+not been run on either period here.
+Method: Script 48b's Pastas, fitted on the comparison window with its noise model, simulated without it from December 1930. 2005-09: Script 39b's
+readings, dry months and scoring, at its open-ground wells. 1951-53: Script 44's readings, pairings and scoring (mean offset removed, capped at the
+surface, mid-month level), at the 9 open-ground pairings of Paper M (WMC4 and NW11 left out) and the 3 headline ones.
+Rule. (a) 2005-09: the miss belongs to the form if Pastas's median bias over the open-ground wells is also below the lowest modern span
+(ccw_modern_window_bias_min_m, -0.19 m); to the fitting if it is inside the modern range. (b) 1951-53: the seasons are followed if Pastas's median NSE
+stays above both fixed floors' over the 9 pairings and over the 3 headline ones. (c) A median that differs from the balance-level model's by more
+than config.PASTAS_ROBUST_TOL (0.02) is material and is reported as such. Both also on the wells Pastas identifies on the comparison window; if
+that changes a verdict, the result is "not resolved".
+Result (2026-12-30, Script 48i 1.0.0; `outputs/48i_pastas_past_climates/`). (b) Followed: median NSE 0.79 over the 9 open pairings (balance level 0.75,
+fixed floors 0.56 and 0.59) and 0.81 over the 3 headline ones (0.83, 0.46, 0.58); every pairing is identified. (a) Not resolved: over the 16
+open-ground wells Pastas is a median 0.31 m too low (balance level 0.27), below the modern range, and too low at 15; at the 13 it identifies,
+0.183 m (balance level 0.209), 6 mm inside the range. The side of the miss is shared; whether it is outside the usual error is not settled.
+Materiality: both medians differ by more than 0.02 (0.038 m; 0.039 in NSE), and no ordering changes.
+Budget (spent / allowed): 1 / 1. No follow-up without Martin.
+Reopen only if: Martin asks.
 
 ---
 

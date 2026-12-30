@@ -17,6 +17,7 @@ ranwell_hindcast_nse_median_all_pairings_open43,0.754410140567557,-,Model B: med
 ranwell_hindcast_r_min_all_pairings_open43,0.8244241342807288,-,Model B: lowest r over those 9 pairings (D-392)
 ranwell_hindcast_r_max_all_pairings_open43,0.9303849015942361,-,Model B: highest r over those 9 pairings (D-392)
 ranwell_hindcast_n_pairings_open43,9,count,Model B: same-basin pairings scored whose well is in the open set or OPEN_SET_RANWELL_KEEP (of 11)
+ranwell_hindcast_nse_median_all_pairings_nowmc4,0.7127797163052629,-,"Model B: median NSE after offset over the 10 same-basin pairings, WMC4 left out (NW13 stands for the place)"
 ranwell_hindcast_pairings_open43,"1:CEH25, 1:CEH5, 1:CEH6, 1:L7, 4:CEH27, 4:NW13, 4:NW1, 4:NW2, 8:NW5",text,"the site:well pairings in the _open43 all-pairings medians, Model B (D-392 (2), (4))"
 ranwell_hindcast_r_median,0.9289765512203686,-,"Model B: median r, headline pairing, offset removed"
 ranwell_hindcast_r_min,0.9096947957965569,-,Model B: lowest r among the headline pairings
@@ -31,6 +32,7 @@ ranwell_hindcast_nse_median_all_pairings_model_a_open43,0.5589740838221733,-,Mod
 ranwell_hindcast_r_min_all_pairings_model_a_open43,0.6882180494192427,-,Model A at 3.7 m: lowest r over those 9 pairings (D-392)
 ranwell_hindcast_r_max_all_pairings_model_a_open43,0.9141965775170374,-,Model A at 3.7 m: highest r over those 9 pairings (D-392)
 ranwell_hindcast_n_pairings_model_a_open43,9,count,Model A at 3.7 m: same-basin pairings scored whose well is in the open set or OPEN_SET_RANWELL_KEEP (of 11)
+ranwell_hindcast_nse_median_all_pairings_model_a_nowmc4,0.5661594928464038,-,"Model A at 3.7 m: median NSE after offset over the 10 same-basin pairings, WMC4 left out (NW13 stands for the place)"
 ranwell_hindcast_r_median_model_a,0.740060329643476,-,"Model A at 3.7 m: median r, headline pairing, offset removed"
 ranwell_hindcast_r_min_model_a,0.7375092202873815,-,Model A at 3.7 m: lowest r among the headline pairings
 ranwell_hindcast_r_min_all_pairings_model_a,0.6882180494192427,-,"Model A at 3.7 m: lowest r over the 11 same-basin site-well pairings in 44_04 it was run at (headline and alternates), offset removed"
@@ -44,6 +46,7 @@ ranwell_hindcast_nse_median_all_pairings_mhw_open43,0.5888737578076415,-,Model A
 ranwell_hindcast_r_min_all_pairings_mhw_open43,0.6465309944926139,-,Model A at mean high water: lowest r over those 9 pairings (D-392)
 ranwell_hindcast_r_max_all_pairings_mhw_open43,0.9126251941355796,-,Model A at mean high water: highest r over those 9 pairings (D-392)
 ranwell_hindcast_n_pairings_mhw_open43,9,count,Model A at mean high water: same-basin pairings scored whose well is in the open set or OPEN_SET_RANWELL_KEEP (of 11)
+ranwell_hindcast_nse_median_all_pairings_mhw_nowmc4,0.657459531468496,-,"Model A at mean high water: median NSE after offset over the 10 same-basin pairings, WMC4 left out (NW13 stands for the place)"
 ranwell_hindcast_r_median_mhw,0.7821723063165545,-,"Model A at mean high water: median r, headline pairing, offset removed"
 ranwell_hindcast_r_min_mhw,0.6831578383819868,-,Model A at mean high water: lowest r among the headline pairings
 ranwell_hindcast_r_min_all_pairings_mhw,0.6465309944926139,-,"Model A at mean high water: lowest r over the 11 same-basin site-well pairings in 44_04 it was run at (headline and alternates), offset removed"

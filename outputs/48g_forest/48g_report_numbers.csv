@@ -1,0 +1,156 @@
+Parameter,Well,Era,Value,Unit,Note
+forest_main_n,,,10.0,wells,wells in the main forest (D-393)
+forest_main_nse_balance_fwd,,,0.17832202059653854,,"the main forest: median split NSE forward, the balance level"
+forest_main_nse_tlm_fwd,,,-2.1042054239373904,,"the main forest: median split NSE forward, the TLM"
+forest_main_nse_1p7m_fwd,,,0.587158030272944,,"the main forest: median split NSE forward, the floor fixed at 1.7 m"
+forest_main_nse_2p6m_fwd,,,0.44414034173400524,,"the main forest: median split NSE forward, the floor fixed at 2.6 m"
+forest_main_nse_3p7m_fwd,,,0.2044823948764429,,"the main forest: median split NSE forward, the floor fixed at 3.7 m"
+forest_main_n_1p7m_beats_balance_fwd,,,8.0,wells,"the main forest: wells at which the floor fixed at 1.7 m scores above the balance level, forward"
+forest_main_n_2p6m_beats_balance_fwd,,,5.0,wells,"the main forest: wells at which the floor fixed at 2.6 m scores above the balance level, forward"
+forest_main_n_3p7m_beats_balance_fwd,,,3.0,wells,"the main forest: wells at which the floor fixed at 3.7 m scores above the balance level, forward"
+forest_main_nse_balance_rev,,,0.23521365687203022,,"the main forest: median split NSE backward, the balance level"
+forest_main_nse_tlm_rev,,,0.0402769790005301,,"the main forest: median split NSE backward, the TLM"
+forest_main_nse_1p7m_rev,,,0.19096902842401614,,"the main forest: median split NSE backward, the floor fixed at 1.7 m"
+forest_main_nse_2p6m_rev,,,0.2757737728875026,,"the main forest: median split NSE backward, the floor fixed at 2.6 m"
+forest_main_nse_3p7m_rev,,,0.2292094366852336,,"the main forest: median split NSE backward, the floor fixed at 3.7 m"
+forest_main_n_1p7m_beats_balance_rev,,,4.0,wells,"the main forest: wells at which the floor fixed at 1.7 m scores above the balance level, backward"
+forest_main_n_2p6m_beats_balance_rev,,,4.0,wells,"the main forest: wells at which the floor fixed at 2.6 m scores above the balance level, backward"
+forest_main_n_3p7m_beats_balance_rev,,,6.0,wells,"the main forest: wells at which the floor fixed at 3.7 m scores above the balance level, backward"
+forest_coastal_n,,,5.0,wells,wells in the coastal forest
+forest_coastal_nse_balance_fwd,,,0.7772859685144022,,"the coastal forest: median split NSE forward, the balance level"
+forest_coastal_nse_tlm_fwd,,,-1.6384018923616963,,"the coastal forest: median split NSE forward, the TLM"
+forest_coastal_nse_1p7m_fwd,,,0.7463175236406923,,"the coastal forest: median split NSE forward, the floor fixed at 1.7 m"
+forest_coastal_nse_2p6m_fwd,,,0.7588530223606991,,"the coastal forest: median split NSE forward, the floor fixed at 2.6 m"
+forest_coastal_nse_3p7m_fwd,,,0.7390179171235222,,"the coastal forest: median split NSE forward, the floor fixed at 3.7 m"
+forest_coastal_n_1p7m_beats_balance_fwd,,,2.0,wells,"the coastal forest: wells at which the floor fixed at 1.7 m scores above the balance level, forward"
+forest_coastal_n_2p6m_beats_balance_fwd,,,2.0,wells,"the coastal forest: wells at which the floor fixed at 2.6 m scores above the balance level, forward"
+forest_coastal_n_3p7m_beats_balance_fwd,,,0.0,wells,"the coastal forest: wells at which the floor fixed at 3.7 m scores above the balance level, forward"
+forest_coastal_nse_balance_rev,,,0.7948280128000169,,"the coastal forest: median split NSE backward, the balance level"
+forest_coastal_nse_tlm_rev,,,0.048834202581912,,"the coastal forest: median split NSE backward, the TLM"
+forest_coastal_nse_1p7m_rev,,,0.7281229151550102,,"the coastal forest: median split NSE backward, the floor fixed at 1.7 m"
+forest_coastal_nse_2p6m_rev,,,0.761320964846141,,"the coastal forest: median split NSE backward, the floor fixed at 2.6 m"
+forest_coastal_nse_3p7m_rev,,,0.7082140687863434,,"the coastal forest: median split NSE backward, the floor fixed at 3.7 m"
+forest_coastal_n_1p7m_beats_balance_rev,,,0.0,wells,"the coastal forest: wells at which the floor fixed at 1.7 m scores above the balance level, backward"
+forest_coastal_n_2p6m_beats_balance_rev,,,3.0,wells,"the coastal forest: wells at which the floor fixed at 2.6 m scores above the balance level, backward"
+forest_coastal_n_3p7m_beats_balance_rev,,,2.0,wells,"the coastal forest: wells at which the floor fixed at 3.7 m scores above the balance level, backward"
+forest_nw11_nse_balance_fwd,,,0.7007586850517245,,"NW11: split NSE forward, the balance level"
+forest_nw11_nse_3p7m_fwd,,,0.621165138220828,,"NW11: split NSE forward, the floor at 3.7 m"
+forest_main_other9_nse_balance_max_fwd,,,0.5199771064042088,,"the best of the other nine main-forest wells, split NSE forward, the balance level"
+forest_main_n_too_low_fwd,,,10.0,wells,main-forest wells run too low forward by the balance level and both fixed floors
+forest_open_share_balance_beats_3p7m_fwd,,,100.0,%,"the open wells (D-392): share at which the balance level scores above the floor at 3.7 m, forward"
+forest_nw11_nse_balance_rev,,,0.7777490094353573,,"NW11: split NSE backward, the balance level"
+forest_nw11_nse_3p7m_rev,,,0.7790340821643161,,"NW11: split NSE backward, the floor at 3.7 m"
+forest_main_other9_nse_balance_max_rev,,,0.4733050052659854,,"the best of the other nine main-forest wells, split NSE backward, the balance level"
+forest_main_n_too_high_rev,,,9.0,wells,main-forest wells run too high backward by the balance level and both fixed floors
+forest_open_share_balance_beats_3p7m_rev,,,88.37209302325581,%,"the open wells (D-392): share at which the balance level scores above the floor at 3.7 m, backward"
+forest_main_n_beta3_identified_balance_window,,,1.0,wells,"the main forest: wells at which beta_3 is above zero with p < 0.05, the balance level, fitted on the comparison window"
+forest_coastal_n_beta3_identified_balance_window,,,4.0,wells,"the coastal forest: wells at which beta_3 is above zero with p < 0.05, the balance level, fitted on the comparison window"
+forest_main_n_beta3_identified_3p7m_window,,,4.0,wells,"the main forest: wells at which beta_3 is above zero with p < 0.05, the floor at 3.7 m, fitted on the comparison window"
+forest_coastal_n_beta3_identified_3p7m_window,,,5.0,wells,"the coastal forest: wells at which beta_3 is above zero with p < 0.05, the floor at 3.7 m, fitted on the comparison window"
+forest_main_n_beta3_identified_balance_full,,,4.0,wells,"the main forest: wells at which beta_3 is above zero with p < 0.05, the balance level, fitted on the full record"
+forest_coastal_n_beta3_identified_balance_full,,,5.0,wells,"the coastal forest: wells at which beta_3 is above zero with p < 0.05, the balance level, fitted on the full record"
+forest_main_n_beta3_identified_3p7m_full,,,8.0,wells,"the main forest: wells at which beta_3 is above zero with p < 0.05, the floor at 3.7 m, fitted on the full record"
+forest_coastal_n_beta3_identified_3p7m_full,,,5.0,wells,"the coastal forest: wells at which beta_3 is above zero with p < 0.05, the floor at 3.7 m, fitted on the full record"
+forest_main_balance_shift_median_m,,,0.621311802515401,m,the main forest: median distance the balance level moves between the comparison-window and full-record fits
+forest_open_balance_shift_median_m,,,0.11273380541961464,m,the open wells (D-392): the same
+forest_main_beta3_balance_window_min,,,0.0099416273595465,/month,"the nine main-forest wells other than NW11: lowest beta_3, the balance level, comparison window"
+forest_main_beta3_balance_window_max,,,0.0370037859828858,/month,"the nine main-forest wells other than NW11: highest beta_3, the balance level, comparison window"
+forest_nw11_beta3_balance_window,,,0.0924778788297072,/month,"NW11: beta_3, the balance level, comparison window"
+forest_nw11_beta3_balance_full,,,0.1059865137786724,/month,"NW11: beta_3, the balance level, full record"
+forest_main_identified_balance_full_wells,,,"NW10, NW11, CEH2, CEH30",text,the main-forest wells at which the balance level identifies beta_3 on the full record
+forest_ceh14_balance_height_above_ground_m,,,8.253580342419184,m,"CEH14: height of the fitted balance level above the ground, comparison window"
+forest_ceh14_alpha_m_per_month,,,0.1481841239338299,m/month,"CEH14: the constant of the balance-level fit, the rise a month beyond what its rain, evapotranspiration and drainage terms supply"
+forest_main_nse_balance_fwd_fit_60,,,0.20171439458563015,,"the main forest: median forward NSE, the balance level fitted on 60 months before the split (10 wells)"
+forest_main_nse_balance_fwd_fit_80,,,0.32024415828480246,,"the main forest: median forward NSE, the balance level fitted on 80 months before the split (10 wells)"
+forest_main_nse_balance_fwd_fit_full,,,0.17832202059653854,,"the main forest: median forward NSE, the balance level fitted on every month before the split (10 wells)"
+forest_offset_rev_2010_replanted_2002_m,,,0.08315603495110505,m,"the balance-level model run backward: median error (model less observed) in 2010, pine replanted 2002"
+forest_offset_rev_2017_replanted_2002_m,,,0.5259376439536859,m,"the balance-level model run backward: median error (model less observed) in 2017, pine replanted 2002"
+forest_offset_rev_2010_older_pine_m,,,0.12499701380132155,m,"the balance-level model run backward: median error (model less observed) in 2010, older pine"
+forest_offset_rev_2017_older_pine_m,,,0.6905522828840398,m,"the balance-level model run backward: median error (model less observed) in 2017, older pine"
+forest_offset_rev_2010_broadleaf_m,,,0.030808048058679902,m,"the balance-level model run backward: median error (model less observed) in 2010, broadleaf (NW10)"
+forest_offset_rev_2017_broadleaf_m,,,0.6652360666164612,m,"the balance-level model run backward: median error (model less observed) in 2017, broadleaf (NW10)"
+forest_offset_rev_2010_nw11_m,,,0.015456237906216485,m,"the balance-level model run backward: median error (model less observed) in 2010, NW11"
+forest_offset_rev_2017_nw11_m,,,0.19317930924585297,m,"the balance-level model run backward: median error (model less observed) in 2017, NW11"
+forest_offset_rev_2010_main_m,,,0.11936259118424156,m,"the balance-level model run backward: median error (model less observed) in 2010, main"
+forest_offset_rev_2017_main_m,,,0.6722798008383785,m,"the balance-level model run backward: median error (model less observed) in 2017, main"
+forest_offset_rev_2010_coastal_m,,,-0.059600878541290744,m,"the balance-level model run backward: median error (model less observed) in 2010, coastal"
+forest_offset_rev_2017_coastal_m,,,0.14514409690284624,m,"the balance-level model run backward: median error (model less observed) in 2017, coastal"
+forest_offset_rev_2010_open_m,,,-0.001263641011062012,m,"the balance-level model run backward: median error (model less observed) in 2010, open"
+forest_offset_rev_2017_open_m,,,0.12588258501732458,m,"the balance-level model run backward: median error (model less observed) in 2017, open"
+forest_ccw_nse_balance_nw9,,,-2.56725705409336,,"NW9: NSE over 1989-96, coefficients of 2018-26, the balance level"
+forest_ccw_nse_3p7m_nw9,,,-0.2491900359102832,,"NW9: NSE over 1989-96, coefficients of 2018-26, the floor at 3.7 m"
+forest_ccw_nse_mhw_nw9,,,-0.7462515257155147,,"NW9: NSE over 1989-96, coefficients of 2018-26, the floor at mean high water"
+forest_ccw_bias_balance_nw9_m,,,0.3515863763621736,m,"NW9: mean error over 1989-96, the balance level (model less observed)"
+forest_ccw_nse_balance_nw11,,,-3.7760276037897,,"NW11: NSE over 1989-96, coefficients of 2018-26, the balance level"
+forest_ccw_nse_3p7m_nw11,,,-2.6134482037444653,,"NW11: NSE over 1989-96, coefficients of 2018-26, the floor at 3.7 m"
+forest_ccw_nse_mhw_nw11,,,-0.0755391045036051,,"NW11: NSE over 1989-96, coefficients of 2018-26, the floor at mean high water"
+forest_ccw_bias_balance_nw11_m,,,0.5146965627221702,m,"NW11: mean error over 1989-96, the balance level (model less observed)"
+forest_ccw_nse_balance_wmc3,,,-8.976254627395411,,"WMC3: NSE over 1989-96, coefficients of 2018-26, the balance level"
+forest_ccw_nse_3p7m_wmc3,,,-2.3451938526830025,,"WMC3: NSE over 1989-96, coefficients of 2018-26, the floor at 3.7 m"
+forest_ccw_nse_mhw_wmc3,,,-0.1781912519864199,,"WMC3: NSE over 1989-96, coefficients of 2018-26, the floor at mean high water"
+forest_ccw_bias_balance_wmc3_m,,,0.5192557625738434,m,"WMC3: mean error over 1989-96, the balance level (model less observed)"
+forest_ccw_nse_balance_nw13,,,-1.5114727813666309,,"NW13: NSE over 1989-96, coefficients of 2018-26, the balance level"
+forest_ccw_nse_3p7m_nw13,,,-0.2829485845527308,,"NW13: NSE over 1989-96, coefficients of 2018-26, the floor at 3.7 m"
+forest_ccw_nse_mhw_nw13,,,-0.4909786266909328,,"NW13: NSE over 1989-96, coefficients of 2018-26, the floor at mean high water"
+forest_ccw_bias_balance_nw13_m,,,0.443362109607689,m,"NW13: mean error over 1989-96, the balance level (model less observed)"
+forest_fell_before_nw10_m,,,-1.0230102040816327,m,"NW10: mean level against NW3 to NW6, before July 1993"
+forest_fell_after_nw10_m,,,-1.1941666666666668,m,"NW10: mean level against NW3 to NW6, July 1993 to April 1996"
+forest_fell_modern_nw10_m,,,-0.6233869863013698,m,"NW10: mean level against NW3 to NW6, January 2010 to November 2017"
+forest_fell_change_modern_nw10_m,,,0.3996232177802629,m,NW10: rise from before July 1993 to 2010-17 against the open wells
+forest_fell_dist_nw10_m,,,0.0,m,NW10: distance to the nearest compartment felled in 1993 (0 = inside)
+forest_fell_before_nw11_m,,,-0.7344387755102042,m,"NW11: mean level against NW3 to NW6, before July 1993"
+forest_fell_after_nw11_m,,,-0.9047727272727273,m,"NW11: mean level against NW3 to NW6, July 1993 to April 1996"
+forest_fell_modern_nw11_m,,,-0.3069966666666667,m,"NW11: mean level against NW3 to NW6, January 2010 to November 2017"
+forest_fell_change_modern_nw11_m,,,0.4274421088435375,m,NW11: rise from before July 1993 to 2010-17 against the open wells
+forest_fell_dist_nw11_m,,,13.64735808033345,m,NW11: distance to the nearest compartment felled in 1993 (0 = inside)
+forest_fell_before_nw9_m,,,-0.5146428571428572,m,"NW9: mean level against NW3 to NW6, before July 1993"
+forest_fell_after_nw9_m,,,-0.6268939393939394,m,"NW9: mean level against NW3 to NW6, July 1993 to April 1996"
+forest_fell_modern_nw9_m,,,-0.27799666666666667,m,"NW9: mean level against NW3 to NW6, January 2010 to November 2017"
+forest_fell_change_modern_nw9_m,,,0.2366461904761905,m,NW9: rise from before July 1993 to 2010-17 against the open wells
+forest_fell_dist_nw9_m,,,0.0,m,NW9: distance to the nearest compartment felled in 1993 (0 = inside)
+forest_fell_before_wmc3_m,,,-0.9436224489795919,m,"WMC3: mean level against NW3 to NW6, before July 1993"
+forest_fell_after_wmc3_m,,,-1.103560606060606,m,"WMC3: mean level against NW3 to NW6, July 1993 to April 1996"
+forest_fell_modern_wmc3_m,,,-0.7424966216216217,m,"WMC3: mean level against NW3 to NW6, January 2010 to November 2017"
+forest_fell_change_modern_wmc3_m,,,0.20112582735797024,m,WMC3: rise from before July 1993 to 2010-17 against the open wells
+forest_fell_dist_wmc3_m,,,78.80163411341586,m,WMC3: distance to the nearest compartment felled in 1993 (0 = inside)
+forest_fell_before_nw13_m,,,-0.5083163265306122,m,"NW13: mean level against NW3 to NW6, before July 1993"
+forest_fell_after_nw13_m,,,-0.6259848484848486,m,"NW13: mean level against NW3 to NW6, July 1993 to April 1996"
+forest_fell_modern_nw13_m,,,-0.19169339622641507,m,"NW13: mean level against NW3 to NW6, January 2010 to November 2017"
+forest_fell_change_modern_nw13_m,,,0.31662293030419714,m,NW13: rise from before July 1993 to 2010-17 against the open wells
+forest_fell_dist_nw13_m,,,52.1633905304611,m,NW13: distance to the nearest compartment felled in 1993 (0 = inside)
+forest_fell_before_nw8_m,,,-0.917295918367347,m,"NW8: mean level against NW3 to NW6, before July 1993"
+forest_fell_after_nw8_m,,,-1.0559848484848484,m,"NW8: mean level against NW3 to NW6, July 1993 to April 1996"
+forest_fell_modern_nw8_m,,,-0.9051388888888888,m,"NW8: mean level against NW3 to NW6, January 2010 to November 2017"
+forest_fell_change_modern_nw8_m,,,0.012157029478458203,m,NW8: rise from before July 1993 to 2010-17 against the open wells
+forest_fell_dist_nw8_m,,,156.7820056687593,m,NW8: distance to the nearest compartment felled in 1993 (0 = inside)
+forest_fell_before_nw3_m,,,-0.04265306122448977,m,"NW3: mean level against the other three, before July 1993"
+forest_fell_after_nw3_m,,,-0.11868686868686873,m,"NW3: mean level against the other three, July 1993 to April 1996"
+forest_fell_modern_nw3_m,,,-0.027817777777777792,m,"NW3: mean level against the other three, January 2010 to November 2017"
+forest_fell_change_modern_nw3_m,,,0.014835283446711981,m,NW3: rise from before July 1993 to 2010-17 against the open wells
+forest_fell_dist_nw3_m,,,461.2070515185594,m,NW3: distance to the nearest compartment felled in 1993 (0 = inside)
+forest_fell_before_nw4_m,,,0.34564625850340136,m,"NW4: mean level against the other three, before July 1993"
+forest_fell_after_nw4_m,,,0.3180808080808081,m,"NW4: mean level against the other three, July 1993 to April 1996"
+forest_fell_modern_nw4_m,,,0.2248044444444444,m,"NW4: mean level against the other three, January 2010 to November 2017"
+forest_fell_change_modern_nw4_m,,,-0.12084181405895697,m,NW4: rise from before July 1993 to 2010-17 against the open wells
+forest_fell_dist_nw4_m,,,851.3831342466833,m,NW4: distance to the nearest compartment felled in 1993 (0 = inside)
+forest_fell_before_nw5_m,,,-0.09299319727891156,m,"NW5: mean level against the other three, before July 1993"
+forest_fell_after_nw5_m,,,-0.05888888888888888,m,"NW5: mean level against the other three, July 1993 to April 1996"
+forest_fell_modern_nw5_m,,,-0.18550666666666668,m,"NW5: mean level against the other three, January 2010 to November 2017"
+forest_fell_change_modern_nw5_m,,,-0.09251346938775512,m,NW5: rise from before July 1993 to 2010-17 against the open wells
+forest_fell_dist_nw5_m,,,781.9293672084316,m,NW5: distance to the nearest compartment felled in 1993 (0 = inside)
+forest_fell_before_nw6_m,,,-0.21000000000000005,m,"NW6: mean level against the other three, before July 1993"
+forest_fell_after_nw6_m,,,-0.1405050505050505,m,"NW6: mean level against the other three, July 1993 to April 1996"
+forest_fell_modern_nw6_m,,,-0.011479999999999997,m,"NW6: mean level against the other three, January 2010 to November 2017"
+forest_fell_change_modern_nw6_m,,,0.19852000000000006,m,NW6: rise from before July 1993 to 2010-17 against the open wells
+forest_fell_dist_nw6_m,,,388.01045044204403,m,NW6: distance to the nearest compartment felled in 1993 (0 = inside)
+forest_fell_change_modern_min_m,,,0.20112582735797024,m,the smallest rise at the five wells beside a felled compartment
+forest_fell_change_modern_max_m,,,0.4274421088435375,m,the largest
+forest_fell_reference_spread_m,,,0.19852000000000006,m,the most any one reference well moved against the other three over the same years
+forest_fell_dist_max_m,,,78.80163411341586,m,the farthest of the five from a felled compartment
+forest_fell_nw10_n_at_pipe_base,,,63.0,months,"NW10: 1989-96 readings at the pipe base, of 82; its rise is a least value"
+forest_fell_verdict,,,consistent with a slow recovery after felling,text,"SQ-19: whether the level rose beside the 1993 felling, and not at once"
+forest_ceh12_n_months,,,34.0,months,"CEH12, on top of the bedrock ridge: months read"
+forest_ceh12_above_ceh14_min_m,,,19.759,m,the least CEH12's water level stood above CEH14's
+forest_ceh12_above_ceh14_max_m,,,21.098999999999997,m,the most
+forest_ceh12_n_months_both,,,34.0,months,months in which both were read
+forest_ceh12_ceh14_distance_m,,,958.2322265505371,m,distance between CEH12 and CEH14

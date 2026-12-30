@@ -50,7 +50,7 @@ OUTPUTS (outputs/39d_hindcast_wet2000/, paths.DIR_39D; --out writes elsewhere, f
 """
 from __future__ import annotations
 
-__version__ = "1.0.0"  # Hollingham (2026) - 2026-12-29 (changelog 2026-12-29c; SQ-13; Martin, NRG coordinator chat: "yes, register the 2000 rainfall test and build it"). First issue.
+__version__ = "1.1.0"  # 2026-12-30 (changelog 2026-12-29e; Martin 2026-12-29: "98 to 2000 was actually quite wet, and that's where the decline is coming from"): wet2000_net_* keys, the rainfall less PET of 1998-2000 and its rank. Additive; no score moves. Was "1.0.0"  # Hollingham (2026) - 2026-12-29 (changelog 2026-12-29c; SQ-13; Martin, NRG coordinator chat: "yes, register the 2000 rainfall test and build it"). First issue.
 
 import argparse
 import importlib.util
@@ -468,6 +468,14 @@ def main(out_dir: Path | None = None, no_fig: bool = False) -> int:
         if np.isfinite(r.valley_rain_mm) and WET2000_CONTEXT_YEARS[0] <= r.year <= WET2000_CONTEXT_YEARS[1]:
             rn.add(f"wet2000_valley_rain_mm_{r.year}", float(r.valley_rain_mm), unit="mm",
                    note=f"Valley rainfall, calendar year {r.year} (01_climate.csv)")
+    _w = pd.read_csv(paths.INT_CLIMATE, index_col=0, parse_dates=True)
+    _w = (pd.to_numeric(_w["P_m"], errors="coerce") - pd.to_numeric(_w["PET"], errors="coerce")) * 1000.0
+    _n = _w.groupby(_w.index.year).count()
+    _y = _w.groupby(_w.index.year).sum()[_n == 12]
+    _r3 = _y.rolling(3).mean().dropna()
+    rn.add("wet2000_net_mm_yr_1998_2000", float(_y.loc[1998:2000].mean()), unit="mm/yr", note="rainfall less PET, mean of calendar years 1998-2000")
+    rn.add("wet2000_net_3yr_rank_1998_2000", int((_r3 > _r3.loc[2000]).sum() + 1), unit="rank", note=f"its rank among every run of three complete calendar years, {int(_y.index.min())}-{int(_y.index.max())} (1 = wettest)")
+    rn.add("wet2000_net_first_year", int(_y.index.min()), unit="year", note="first complete calendar year of rainfall less PET")
     rn.add("wet2000_verdict", v, unit="text", note="the SQ-13 rule, fixed in the question register before the first run; a weak test")
     rn.save(f_rn)
     saved(f"{f_rn.name} ({len(rn.rows)} rows)")

@@ -79,4 +79,7 @@ wet2000_valley_rain_mm_2006,,,953.9999999999998,mm,"Valley rainfall, calendar ye
 wet2000_valley_rain_mm_2007,,,773.6999999999999,mm,"Valley rainfall, calendar year 2007 (01_climate.csv)"
 wet2000_valley_rain_mm_2008,,,1039.7,mm,"Valley rainfall, calendar year 2008 (01_climate.csv)"
 wet2000_valley_rain_mm_2009,,,871.3,mm,"Valley rainfall, calendar year 2009 (01_climate.csv)"
+wet2000_net_mm_yr_1998_2000,,,372.28073058849697,mm/yr,"rainfall less PET, mean of calendar years 1998-2000"
+wet2000_net_3yr_rank_1998_2000,,,1.0,rank,"its rank among every run of three complete calendar years, 1931-2025 (1 = wettest)"
+wet2000_net_first_year,,,1931.0,year,first complete calendar year of rainfall less PET
 wet2000_verdict,,,not supported: a slow store set on 1989–96 does not narrow 2005–09,text,"the SQ-13 rule, fixed in the question register before the first run; a weak test"

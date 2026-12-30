@@ -22,11 +22,11 @@ No cluster membership is read. A frame's well names are matched case-insensitive
 """
 from __future__ import annotations
 
-__version__ = "1.1.0"  # 2026-12-29 (changelog 2026-12-29b; D-392 (2)-(3)): open_set_wells(), open_set_first_read(), open_set_edge_flags() and an opt-in open43 set in well_sets(); the open set Paper M is defined on, from config.OPEN_SET_*. Additive: well_sets() yields what it did unless with_open_set=True. Was "1.0.0"  # Hollingham (2026) — 2026-12-03. First issue (J-40, D-362).
+__version__ = "1.2.0"  # 2026-12-29 (changelog 2026-12-29e; D-393; Martin 2026-12-29: the paper on the 43 open wells, NW11 in the main forest, "balance level model throughout"): paper_m_sets(), the sets Paper M's redrawn figures use: the open set and the main forest of ten wells. Was "1.1.0"  # 2026-12-29 (changelog 2026-12-29b; D-392 (2)-(3)): open_set_wells(), open_set_first_read(), open_set_edge_flags() and an opt-in open43 set in well_sets(); the open set Paper M is defined on, from config.OPEN_SET_*. Additive: well_sets() yields what it did unless with_open_set=True. Was "1.0.0"  # Hollingham (2026) — 2026-12-03. First issue (J-40, D-362).
 
 import pandas as pd
 
-from utils.config import (WELLSET_MAIN_FOREST, WELLSET_COASTAL_FOREST, OPEN_SET_NAME, OPEN_SET_LAND_COVER,
+from utils.config import (WELLSET_MAIN_FOREST, WELLSET_MAIN_FOREST_10, WELLSET_COASTAL_FOREST, OPEN_SET_NAME, OPEN_SET_LAND_COVER,
                           OPEN_SET_FIRST_READ_BY)
 from utils.paths import INT_MASTER_DATA, INT_WELLS_ALL, INT_OBSERVATION_STATES
 
@@ -96,3 +96,10 @@ def open_set_edge_flags() -> dict[str, bool]:
     the only edge definition the pipeline has; what counts as an edge well for Paper M is left to Martin (D-392 (3))."""
     from utils.cluster_series import is_edge
     return {w: bool(is_edge(w)) for w in open_set_wells()}
+
+
+def paper_m_sets() -> list[tuple[str, tuple[str, ...]]]:
+    """D-393: [(label, wells)] as Paper M's redraft groups them: the open set of D-392, then the forest it is applied to
+    (the main forest of ten wells, NW11 included, and the coastal forest). WMC3, felled in December 2017, is in none."""
+    return [("Open dune", open_set_wells()), ("Main forest", tuple(WELLSET_MAIN_FOREST_10)),
+            ("Coastal forest", tuple(WELLSET_COASTAL_FOREST))]

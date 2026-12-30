@@ -80,7 +80,7 @@ Run directly:  python3 src/51_cluster_gap_fill.py [--no-fig]
 """
 from __future__ import annotations
 
-__version__ = "1.14.0"  # 2026-12-29 (changelog 2026-12-29b; D-392 (2), (5); Martin 2026-12-29: "I approve"). WHY: Paper M is defined on the open set config.OPEN_SET_NAME (utils/well_sets.open_set_wells(): open dune, first read in 2010 or before; 43 wells); its gap-fill misses were medians over every target (88 wells, all covers). report_numbers() adds the hold-out medians over the targets in the open set: per window, rule and twins (gapfill_{window}_{rule}_{twins}_msl_abs_err_median_open43 and _n_open43, no bootstrap interval, so no existing draw moves) and the paired medians (gapfill_{window}_paired_{set}_*_open43). The rule adopted, every existing key, CSV and figure are unchanged. Was "1.13.0"  # 2026-12-28 (changelog 2026-12-28g; D-389; Martin asked the tidying of the external review of PaperM_JoH v1_19 be done and reported, item 4c): in the paper figure 51_10 (Paper M Figure 11(a)) the count printed under each bar sat on the lowest data point (the blue 71 under "best-correlated well"). plot(paper=True) now sets the log axis floor to the smallest miss drawn divided by PAPER_N_LABEL_CLEARANCE (2.5), so the counts, still at 2 % of the axis height, sit below every point. Figure only; no CSV or key moves. Was "1.12.0"  # 2026-12-28 (changelog 2026-12-28b; D-389; Martin's card on the external review of PaperM_JoH v1_14, item 23): gapfill_distance_n, the number of misses the donor-distance Spearman rho is taken over (nearest-well and best-correlated methods pooled, both stretches), so Paper M can state the rho's subset. A count the step already makes (its note carried it); no value moves. Was "1.11.0"  # 2026-12-27 (changelog 2026-12-27h; coordinator, Gemini review of the Paper M JoH version, item B3: Figure 12a's bars are medians over different wells, 19 / 23 / 10 in the early stretch, so a comparison between them needs the paired medians, and every number quoted must be emitted first): report keys gapfill_<early|late|pooled>_paired_<donor|all>_n and gapfill_<w>_paired_<set>_<rule>_msl_abs_err_median - the median spring miss of each rule over the targets every rule of the set scored (donor: nearest and best-correlated; all: those two and both models), neighbours under DONOR_TWIN_EXCLUDE_M left out, read from 51_03. Additive: every existing output, key and value unchanged. Was "1.10.2"  # 2026-12-25 (T-229, D-342; Martin asked for the report's out-of-date figures to be fixed): 51_07_cluster_gap_fill.png panel (a) names the two SSM rules "fitted-floor (SSM)" and "fixed-floor (SSM)", not "ssm model b" / "ssm model a". Figure labels only; every CSV, key and value unchanged. Was "1.10.1"  # 2026-12-23 (Martin approved the Paper M v1_132 caption, which quotes the misses in metres): 51_11_gap_fill_example.png panel titles give the spring miss and the stretch median in m at 3 dp, as the caption does, not mm. Figure only; every CSV, key and value unchanged. Was "1.10.0"  # 2026-12-23 (Martin, Paper M review page, Section 3.6: "i wonder if an example of a filled record using neighbouring values should be shown in the results"): 51_11_gap_fill_example.png and .csv, a worked example of the hold-out test - per window, the target (among those scored by the nearest well, the best-correlated well and the fitted-floor model, neighbours under DONOR_TWIN_EXCLUDE_M left out) whose nearest-well spring miss lies closest to the window's median, ties to the longest read record; its observed level with the hidden months shaded, the three fills over the hidden months (rebuilt as holdout() made them and checked against 51_03), and the hidden springs' means, observed and from the nearest well. Report keys gapfill_example_<early|late>_* (target and donors as text keys, as gapfill_adopted_rule). Additive: every existing output, key and value unchanged. Was "1.9.0"  # 2026-12-20 (Martin, Gemini on Paper M v1_108 Figure 8): 51_10 adds the fixed-floor bar (ssm_model_a, which Section 4.5 quotes), the number of wells under each bar, "absolute miss" on both axes, and panel (b) shades the neighbours under DONOR_TWIN_EXCLUDE_M as context only; report keys gapfill_n_dist_over_1km_<rule> and _window. Figure 51_07 and every existing number unchanged. Was "1.8.1"  # 2026-12-10 (Martin, Paper M Figure 8: "I think it would be better in centimeters"): 51_10 in cm on plain-number log axes, its windows named before / after 2018 with their dates, the model rule named "fitted-floor model" (D-342). 51_07 and every number unchanged. Was "1.8.0"  # 2026-12-10 (D-373; Martin on the plain guide's Figure 8: "shouldn't you say stretch from March 2006, and then for the second one ... from January 2018? That would be clearer"): report numbers gapfill_window_{early,late}_{first,last}_month, the two hold-out stretches as dates, so the captions can name both. Additive. Was "1.7.0"  # 2026-12-03 (J-40, D-362; Martin: "just to adopt the nearest well anyway"): the tested product is also built with the nearest-well rule (no cluster), keys gapfill_nearest_wells_filled / _months_filled / _gaps_unfilled; 51_10_gap_fill_nearest.png is panels (a) and (b) without the cluster rules, for Paper M. The adopted rule, its product and every existing key are unchanged. Was "1.6.0"  # 2026-11-27 (D-349 A10): the CCW test and its control scored against Hydro_Cluster; the control on the modern record from RECORD_FIT_START; extended wells matched to the cluster centroids and given the group of that cluster and their land cover; the SSM rule fits from RECORD_FIT_START. Was "1.5.0"  # 2026-11-27 (D-348): the reference centroids the extended wells are matched to, and the cluster-median donor series, from cluster-level members; every well keeps its membership and is still filled. Was "1.4.1"  # 2026-11-27: Ward on sqrt(2(1 - r)), as Script 02 1.21.0. Was "1.4.0"  # Hollingham (2026) - 2026-11-24 (Paper 1 review). Figure 51_07 panel (c) names the wells in its
+__version__ = "1.15.0"  # 2026-12-30 (changelog 2026-12-29e; Martin: "we should also say how well forecasting and record filling go in the forest compared to the open dune"): the hold-out medians over the ten main-forest and five coastal-forest wells, *_mainforest10 and *_coastalforest5. Additive. Was "1.14.0"  # 2026-12-29 (changelog 2026-12-29b; D-392 (2), (5); Martin 2026-12-29: "I approve"). WHY: Paper M is defined on the open set config.OPEN_SET_NAME (utils/well_sets.open_set_wells(): open dune, first read in 2010 or before; 43 wells); its gap-fill misses were medians over every target (88 wells, all covers). report_numbers() adds the hold-out medians over the targets in the open set: per window, rule and twins (gapfill_{window}_{rule}_{twins}_msl_abs_err_median_open43 and _n_open43, no bootstrap interval, so no existing draw moves) and the paired medians (gapfill_{window}_paired_{set}_*_open43). The rule adopted, every existing key, CSV and figure are unchanged. Was "1.13.0"  # 2026-12-28 (changelog 2026-12-28g; D-389; Martin asked the tidying of the external review of PaperM_JoH v1_19 be done and reported, item 4c): in the paper figure 51_10 (Paper M Figure 11(a)) the count printed under each bar sat on the lowest data point (the blue 71 under "best-correlated well"). plot(paper=True) now sets the log axis floor to the smallest miss drawn divided by PAPER_N_LABEL_CLEARANCE (2.5), so the counts, still at 2 % of the axis height, sit below every point. Figure only; no CSV or key moves. Was "1.12.0"  # 2026-12-28 (changelog 2026-12-28b; D-389; Martin's card on the external review of PaperM_JoH v1_14, item 23): gapfill_distance_n, the number of misses the donor-distance Spearman rho is taken over (nearest-well and best-correlated methods pooled, both stretches), so Paper M can state the rho's subset. A count the step already makes (its note carried it); no value moves. Was "1.11.0"  # 2026-12-27 (changelog 2026-12-27h; coordinator, Gemini review of the Paper M JoH version, item B3: Figure 12a's bars are medians over different wells, 19 / 23 / 10 in the early stretch, so a comparison between them needs the paired medians, and every number quoted must be emitted first): report keys gapfill_<early|late|pooled>_paired_<donor|all>_n and gapfill_<w>_paired_<set>_<rule>_msl_abs_err_median - the median spring miss of each rule over the targets every rule of the set scored (donor: nearest and best-correlated; all: those two and both models), neighbours under DONOR_TWIN_EXCLUDE_M left out, read from 51_03. Additive: every existing output, key and value unchanged. Was "1.10.2"  # 2026-12-25 (T-229, D-342; Martin asked for the report's out-of-date figures to be fixed): 51_07_cluster_gap_fill.png panel (a) names the two SSM rules "fitted-floor (SSM)" and "fixed-floor (SSM)", not "ssm model b" / "ssm model a". Figure labels only; every CSV, key and value unchanged. Was "1.10.1"  # 2026-12-23 (Martin approved the Paper M v1_132 caption, which quotes the misses in metres): 51_11_gap_fill_example.png panel titles give the spring miss and the stretch median in m at 3 dp, as the caption does, not mm. Figure only; every CSV, key and value unchanged. Was "1.10.0"  # 2026-12-23 (Martin, Paper M review page, Section 3.6: "i wonder if an example of a filled record using neighbouring values should be shown in the results"): 51_11_gap_fill_example.png and .csv, a worked example of the hold-out test - per window, the target (among those scored by the nearest well, the best-correlated well and the fitted-floor model, neighbours under DONOR_TWIN_EXCLUDE_M left out) whose nearest-well spring miss lies closest to the window's median, ties to the longest read record; its observed level with the hidden months shaded, the three fills over the hidden months (rebuilt as holdout() made them and checked against 51_03), and the hidden springs' means, observed and from the nearest well. Report keys gapfill_example_<early|late>_* (target and donors as text keys, as gapfill_adopted_rule). Additive: every existing output, key and value unchanged. Was "1.9.0"  # 2026-12-20 (Martin, Gemini on Paper M v1_108 Figure 8): 51_10 adds the fixed-floor bar (ssm_model_a, which Section 4.5 quotes), the number of wells under each bar, "absolute miss" on both axes, and panel (b) shades the neighbours under DONOR_TWIN_EXCLUDE_M as context only; report keys gapfill_n_dist_over_1km_<rule> and _window. Figure 51_07 and every existing number unchanged. Was "1.8.1"  # 2026-12-10 (Martin, Paper M Figure 8: "I think it would be better in centimeters"): 51_10 in cm on plain-number log axes, its windows named before / after 2018 with their dates, the model rule named "fitted-floor model" (D-342). 51_07 and every number unchanged. Was "1.8.0"  # 2026-12-10 (D-373; Martin on the plain guide's Figure 8: "shouldn't you say stretch from March 2006, and then for the second one ... from January 2018? That would be clearer"): report numbers gapfill_window_{early,late}_{first,last}_month, the two hold-out stretches as dates, so the captions can name both. Additive. Was "1.7.0"  # 2026-12-03 (J-40, D-362; Martin: "just to adopt the nearest well anyway"): the tested product is also built with the nearest-well rule (no cluster), keys gapfill_nearest_wells_filled / _months_filled / _gaps_unfilled; 51_10_gap_fill_nearest.png is panels (a) and (b) without the cluster rules, for Paper M. The adopted rule, its product and every existing key are unchanged. Was "1.6.0"  # 2026-11-27 (D-349 A10): the CCW test and its control scored against Hydro_Cluster; the control on the modern record from RECORD_FIT_START; extended wells matched to the cluster centroids and given the group of that cluster and their land cover; the SSM rule fits from RECORD_FIT_START. Was "1.5.0"  # 2026-11-27 (D-348): the reference centroids the extended wells are matched to, and the cluster-median donor series, from cluster-level members; every well keeps its membership and is still filled. Was "1.4.1"  # 2026-11-27: Ward on sqrt(2(1 - r)), as Script 02 1.21.0. Was "1.4.0"  # Hollingham (2026) - 2026-11-24 (Paper 1 review). Figure 51_07 panel (c) names the wells in its
 #   cells (Martin: "might be better to put the well names in the table cells"); the grey still carries the count.
 # "1.3.0"  # Hollingham (2026) - 2026-11-24 (T-220, D-334). Figure 51_07 panel (a) draws the Model B
 #   SSM run and no longer the Model A fixed-floor column; Model A stays in the CSV and report numbers as reference.
@@ -127,7 +127,7 @@ from utils.config import (                                    # noqa: E402
     HYDRO_CLUSTER_LABELS, RECORD_FIT_START, DRAINAGE_DATUM,
 )
 from utils.data_utils import normalize_well_name              # noqa: E402
-from utils.config import OPEN_SET_NAME                         # noqa: E402  (1.14.0, D-392)
+from utils.config import OPEN_SET_NAME, WELLSET_MAIN_FOREST_10, WELLSET_COASTAL_FOREST                         # noqa: E402  (1.14.0, D-392)
 from utils.well_sets import open_set_wells                     # noqa: E402  (1.14.0, D-392)
 from utils.model_utils import fit_ssm, simulate_ssm           # noqa: E402
 from utils.hindcast_utils import load_ccw                     # noqa: E402
@@ -655,30 +655,31 @@ def report_numbers(cd, sc, adopted, best_rule, dr, pairs, recon, pairs_p, recon_
                            note=f"{_w}: median |MSL error| of {_r} over those same targets (51_03)")
     # 1.14.0 (D-392 (2)): the hold-out medians over the targets in the open set (additive; no bootstrap, no rule change)
     if ho is not None and len(ho):
-        _S = OPEN_SET_NAME
-        _o43 = set(open_set_wells())
-        h43 = ho[ho["target"].astype(str).map(normalize_well_name).isin(_o43)]
-        _g43 = list(h43.groupby(["window", "rule", "twins"])) + \
-            [(("pooled", r_, tw_), g_) for (r_, tw_), g_ in h43.groupby(["rule", "twins"])]
-        for (wname, rule, twins), g_ in _g43:
-            x = g_["msl_abs_err"].dropna()
-            key = f"gapfill_{wname}_{rule}_{twins}"
-            rr.add(f"{key}_msl_abs_err_median_{_S}", float(x.median()) if len(x) else np.nan,
-                   note=f"median |MSL error|, {len(x)} targets in the open set (D-392; D-275)")
-            rr.add(f"{key}_n_{_S}", int(len(x)), unit="wells", note="open-set targets scored (D-392)")
-        _ex = h43[h43["twins"] == "excluded"]
-        for _set, _rules in (("donor", ("nearest", "best_r")), ("all", ("nearest", "best_r", "ssm_model_b", "ssm_model_a"))):
-            for _w in ("early", "late", "pooled"):
-                _h = _ex if _w == "pooled" else _ex[_ex["window"] == _w]
-                _p = _h.pivot_table(index=["window", "target"], columns="rule", values="msl_abs_err")
-                _p = _p.reindex(columns=list(_rules)).dropna()
-                rr.add(f"gapfill_{_w}_paired_{_set}_n_{_S}", float(len(_p)), unit="wells",
-                       note=f"{_w}: open-set targets scored by every rule of {'/'.join(_rules)}, neighbours under "
-                            f"DONOR_TWIN_EXCLUDE_M left out (51_03; D-392)")
-                for _r in _rules:
-                    rr.add(f"gapfill_{_w}_paired_{_set}_{_r}_msl_abs_err_median_{_S}",
-                           float(_p[_r].median()) if len(_p) else np.nan,
-                           note=f"{_w}: median |MSL error| of {_r} over those same open-set targets (51_03; D-392)")
+        # 1.15.0: and over Paper M's two forest sets, ten main-forest wells and five coastal (D-393)
+        for _S, _o43 in ((OPEN_SET_NAME, set(open_set_wells())), ("mainforest10", set(WELLSET_MAIN_FOREST_10)),
+                         ("coastalforest5", set(WELLSET_COASTAL_FOREST))):
+            h43 = ho[ho["target"].astype(str).map(normalize_well_name).isin(_o43)]
+            _g43 = list(h43.groupby(["window", "rule", "twins"])) + \
+                [(("pooled", r_, tw_), g_) for (r_, tw_), g_ in h43.groupby(["rule", "twins"])]
+            for (wname, rule, twins), g_ in _g43:
+                x = g_["msl_abs_err"].dropna()
+                key = f"gapfill_{wname}_{rule}_{twins}"
+                rr.add(f"{key}_msl_abs_err_median_{_S}", float(x.median()) if len(x) else np.nan,
+                       note=f"median |MSL error|, {len(x)} targets in the set {_S} (D-392; D-275)")
+                rr.add(f"{key}_n_{_S}", int(len(x)), unit="wells", note=f"targets of the set {_S} scored (D-392)")
+            _ex = h43[h43["twins"] == "excluded"]
+            for _set, _rules in (("donor", ("nearest", "best_r")), ("all", ("nearest", "best_r", "ssm_model_b", "ssm_model_a"))):
+                for _w in ("early", "late", "pooled"):
+                    _h = _ex if _w == "pooled" else _ex[_ex["window"] == _w]
+                    _p = _h.pivot_table(index=["window", "target"], columns="rule", values="msl_abs_err")
+                    _p = _p.reindex(columns=list(_rules)).dropna()
+                    rr.add(f"gapfill_{_w}_paired_{_set}_n_{_S}", float(len(_p)), unit="wells",
+                           note=f"{_w}: {_S} targets scored by every rule of {'/'.join(_rules)}, neighbours under "
+                                f"DONOR_TWIN_EXCLUDE_M left out (51_03; D-392)")
+                    for _r in _rules:
+                        rr.add(f"gapfill_{_w}_paired_{_set}_{_r}_msl_abs_err_median_{_S}",
+                               float(_p[_r].median()) if len(_p) else np.nan,
+                               note=f"{_w}: median |MSL error| of {_r} over those same {_S} targets (51_03; D-392)")
     rr.add("gapfill_wells_filled", int(pairs[pairs["n_filled"] > 0]["well"].nunique()) if len(pairs) else 0, unit="wells",
            note="wells with at least one month filled (D-275)")
     rr.add("gapfill_gaps_unfilled", int((pairs["n_filled"] == 0).sum()) if len(pairs) else 0, unit="gaps",
@@ -783,6 +784,18 @@ def plot(ho, cdt, cd, rules=None, out=None, panel_c=True, paper=False) -> None:
     if not panel_c:
         fig.tight_layout()
         fig.savefig(out, dpi=160)
+        from utils.render_utils import balance_level_names   # 1.15.0: Paper M's copy
+        balance_level_names(fig)
+        for a_ in fig.axes:                              # the tick labels carry the names too
+            if any("floor model" in t_.get_text() for t_ in a_.get_xticklabels()):
+                a_.set_xticks(a_.get_xticks(), [t_.get_text().replace("fitted-floor", "balance-level") for t_ in a_.get_xticklabels()], rotation=20, ha="right")
+        fig.savefig(out.with_name(f"{out.stem}_open43{out.suffix}"), dpi=160)
+        from utils.render_utils import balance_level_names   # 1.15.0: Paper M's copy
+        balance_level_names(fig)
+        for a_ in fig.axes:                              # the tick labels carry the names too
+            if any("floor model" in t_.get_text() for t_ in a_.get_xticklabels()):
+                a_.set_xticks(a_.get_xticks(), [t_.get_text().replace("fitted-floor", "balance-level") for t_ in a_.get_xticklabels()], rotation=20, ha="right")
+        fig.savefig(out.with_name(f"{out.stem}_open43{out.suffix}"), dpi=160)
         plt.close(fig)
         saved(out.name)
         return
@@ -809,6 +822,12 @@ def plot(ho, cdt, cd, rules=None, out=None, panel_c=True, paper=False) -> None:
         a.axis("off")
     fig.tight_layout()
     fig.savefig(out, dpi=160)
+    if out.name in ("51_10_gap_fill_nearest.png", "51_11_gap_fill_example.png"):   # 1.15.0: Paper M's copy
+        from utils.render_utils import balance_level_names
+        balance_level_names(fig)
+        for a_ in fig.axes:
+            a_.set_title(a_.get_title(loc="left").split(" (median of the stretch")[0], loc="left", fontsize=a_._left_title.get_fontsize())
+        fig.savefig(out.with_name(f"{out.stem}_open43{out.suffix}"), dpi=160)
     plt.close(fig)
     saved(out.name)
 
@@ -992,6 +1011,12 @@ def plot_example(meta: dict, df: pd.DataFrame, out=None) -> None:
                  bbox_to_anchor=(1.005, 1.0), frameon=False, borderaxespad=0)
     fig.tight_layout()
     fig.savefig(out, dpi=160)
+    if out.name in ("51_10_gap_fill_nearest.png", "51_11_gap_fill_example.png"):   # 1.15.0: Paper M's copy
+        from utils.render_utils import balance_level_names
+        balance_level_names(fig)
+        for a_ in fig.axes:
+            a_.set_title(a_.get_title(loc="left").split(" (median of the stretch")[0], loc="left", fontsize=a_._left_title.get_fontsize())
+        fig.savefig(out.with_name(f"{out.stem}_open43{out.suffix}"), dpi=160)
     plt.close(fig)
     saved(out.name)
 

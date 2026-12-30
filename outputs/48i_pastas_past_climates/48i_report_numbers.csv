@@ -1,0 +1,52 @@
+Parameter,Well,Era,Value,Unit,Note
+pastaspast_0509_open_n,,,16.0,wells,"2005-09, open wells scored with Pastas"
+pastaspast_0509_open_nse_median_pastas,,,-0.43899251723635935,-,"median NSE over 2005-09, run from December 1930, pastas, the same wells"
+pastaspast_0509_open_bias_m_median_pastas,,,-0.31141777033442575,m,"median bias, model less observed, over 2005-09, pastas, the same wells"
+pastaspast_0509_open_nse_median_B,,,-0.0976112,-,"median NSE over 2005-09, run from December 1930, B, the same wells"
+pastaspast_0509_open_bias_m_median_B,,,-0.27304300000000004,m,"median bias, model less observed, over 2005-09, B, the same wells"
+pastaspast_0509_open_nse_median_A37,,,-1.223495,-,"median NSE over 2005-09, run from December 1930, A37, the same wells"
+pastaspast_0509_open_bias_m_median_A37,,,-0.3560405,m,"median bias, model less observed, over 2005-09, A37, the same wells"
+pastaspast_0509_open_nse_median_AMHW,,,-2.5316549999999998,-,"median NSE over 2005-09, run from December 1930, AMHW, the same wells"
+pastaspast_0509_open_bias_m_median_AMHW,,,-0.47286399999999995,m,"median bias, model less observed, over 2005-09, AMHW, the same wells"
+pastaspast_0509_open_n_bias_negative,,,15.0,wells,wells where Pastas runs below the readings on average
+pastaspast_0509_open_bias_m_min,,,-0.49924872036889695,m,Pastas's lowest well bias
+pastaspast_0509_open_bias_m_max,,,0.0011036604829786892,m,Pastas's highest well bias
+pastaspast_0509_open_identified_n,,,13.0,wells,"2005-09, open identified wells scored with Pastas"
+pastaspast_0509_open_identified_nse_median_pastas,,,0.2046683057124571,-,"median NSE over 2005-09, run from December 1930, pastas, the same wells"
+pastaspast_0509_open_identified_bias_m_median_pastas,,,-0.1830384725113295,m,"median bias, model less observed, over 2005-09, pastas, the same wells"
+pastaspast_0509_open_identified_nse_median_B,,,0.192565,-,"median NSE over 2005-09, run from December 1930, B, the same wells"
+pastaspast_0509_open_identified_bias_m_median_B,,,-0.20911,m,"median bias, model less observed, over 2005-09, B, the same wells"
+pastaspast_0509_open_identified_nse_median_A37,,,-1.1334,-,"median NSE over 2005-09, run from December 1930, A37, the same wells"
+pastaspast_0509_open_identified_bias_m_median_A37,,,-0.366705,m,"median bias, model less observed, over 2005-09, A37, the same wells"
+pastaspast_0509_open_identified_nse_median_AMHW,,,-2.61592,-,"median NSE over 2005-09, run from December 1930, AMHW, the same wells"
+pastaspast_0509_open_identified_bias_m_median_AMHW,,,-0.468622,m,"median bias, model less observed, over 2005-09, AMHW, the same wells"
+pastaspast_0509_open_identified_n_bias_negative,,,12.0,wells,wells where Pastas runs below the readings on average
+pastaspast_0509_open_identified_bias_m_min,,,-0.4483059491895997,m,Pastas's lowest well bias
+pastaspast_0509_open_identified_bias_m_max,,,0.0011036604829786892,m,Pastas's highest well bias
+pastaspast_0509_verdict,,,not resolved,text,"SQ-22 (a), against the modern spans' bias range -0.189..+0.070 m"
+pastaspast_0509_delta_bias_m,,,-0.03837477033442571,m,Pastas's median bias less the balance-level model's
+pastaspast_0509_material,,,yes,text,is that difference beyond PASTAS_ROBUST_TOL
+pastaspast_ranwell_open_n,,,9.0,pairings,"1951-53 pairings, open"
+pastaspast_ranwell_open_nse_median_pastas,,,0.7934108962596704,-,"median NSE after offset, 1951-53, pastas, the same pairings"
+pastaspast_ranwell_open_nse_median_B,,,0.754410140567557,-,"median NSE after offset, 1951-53, B, the same pairings"
+pastaspast_ranwell_open_nse_median_A37,,,0.5589740838221733,-,"median NSE after offset, 1951-53, A37, the same pairings"
+pastaspast_ranwell_open_nse_median_AMHW,,,0.5888737578076415,-,"median NSE after offset, 1951-53, AMHW, the same pairings"
+pastaspast_ranwell_headline_n,,,3.0,pairings,"1951-53 pairings, headline"
+pastaspast_ranwell_headline_nse_median_pastas,,,0.812901073161993,-,"median NSE after offset, 1951-53, pastas, the same pairings"
+pastaspast_ranwell_headline_nse_median_B,,,0.8274843418620722,-,"median NSE after offset, 1951-53, B, the same pairings"
+pastaspast_ranwell_headline_nse_median_A37,,,0.4604974762927704,-,"median NSE after offset, 1951-53, A37, the same pairings"
+pastaspast_ranwell_headline_nse_median_AMHW,,,0.5797076925884634,-,"median NSE after offset, 1951-53, AMHW, the same pairings"
+pastaspast_ranwell_open_identified_n,,,9.0,pairings,"1951-53 pairings, open identified"
+pastaspast_ranwell_open_identified_nse_median_pastas,,,0.7934108962596704,-,"median NSE after offset, 1951-53, pastas, the same pairings"
+pastaspast_ranwell_open_identified_nse_median_B,,,0.754410140567557,-,"median NSE after offset, 1951-53, B, the same pairings"
+pastaspast_ranwell_open_identified_nse_median_A37,,,0.5589740838221733,-,"median NSE after offset, 1951-53, A37, the same pairings"
+pastaspast_ranwell_open_identified_nse_median_AMHW,,,0.5888737578076415,-,"median NSE after offset, 1951-53, AMHW, the same pairings"
+pastaspast_ranwell_headline_identified_n,,,3.0,pairings,"1951-53 pairings, headline identified"
+pastaspast_ranwell_headline_identified_nse_median_pastas,,,0.812901073161993,-,"median NSE after offset, 1951-53, pastas, the same pairings"
+pastaspast_ranwell_headline_identified_nse_median_B,,,0.8274843418620722,-,"median NSE after offset, 1951-53, B, the same pairings"
+pastaspast_ranwell_headline_identified_nse_median_A37,,,0.4604974762927704,-,"median NSE after offset, 1951-53, A37, the same pairings"
+pastaspast_ranwell_headline_identified_nse_median_AMHW,,,0.5797076925884634,-,"median NSE after offset, 1951-53, AMHW, the same pairings"
+pastaspast_ranwell_verdict,,,followed,text,"SQ-22 (b): median NSE above both fixed floors', all open pairings and the headline ones"
+pastaspast_ranwell_delta_nse,,,0.039000755692113476,-,"Pastas's median NSE less the balance-level model's, open pairings"
+pastaspast_ranwell_material,,,yes,text,is that difference beyond PASTAS_ROBUST_TOL
+pastaspast_ranwell_check_max_abs,,,1.7763568394002505e-15,-,identity: the balance-level model's score through this scorer less 44_04's (expected 0)

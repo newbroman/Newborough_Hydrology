@@ -1,18 +1,18 @@
 {
  "scripts": {
   "00_climate_summary.py": {
-   "recorded": "2026-12-29T18:36:52Z",
+   "recorded": "2026-12-30T01:41:05Z",
    "sig": "97cce5be71afd354",
    "utils": {
     "utils/config.py": "d1e8d2a907f6c1cc",
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/paths.py": "e181119c6643f1ac",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "01_data_prep.py": {
-   "recorded": "2026-12-29T18:18:34Z",
+   "recorded": "2026-12-30T01:21:25Z",
    "sig": "ffda0f40ebf20c9f",
    "utils": {
     "utils/buckets.py": "3b07597c66a3bd19",
@@ -24,13 +24,13 @@
     "utils/model_utils.py": "1a29d6dfd83c611a",
     "utils/paths.py": "9f24427c207a2265",
     "utils/pipeline_params.py": "4cc8075b660d0f2c",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
     "utils/site_observations.py": "7b816c89e7e04def"
    }
   },
   "01b_water_table.py": {
-   "recorded": "2026-12-29T18:19:35Z",
+   "recorded": "2026-12-30T01:22:44Z",
    "sig": "8e6d2b6dfe8695b6",
    "utils": {
     "utils/config.py": "21542bba9aee84dd",
@@ -38,13 +38,13 @@
     "utils/kml_io.py": "847160926d675cb0",
     "utils/map_utils.py": "2d790fa4bad38dbe",
     "utils/paths.py": "18f54d66178d24f9",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
     "utils/water_table.py": "fdeeac66f82bca67"
    }
   },
   "02_clustering.py": {
-   "recorded": "2026-12-29T18:21:57Z",
+   "recorded": "2026-12-30T01:25:40Z",
    "sig": "342f1d904e7f1aee",
    "utils": {
     "utils/cluster_series.py": "2afd80aee2b1a60a",
@@ -54,12 +54,12 @@
     "utils/map_utils.py": "a9808c9be7c319dc",
     "utils/paths.py": "64bb0de5e124f2ba",
     "utils/pipeline_params.py": "0161d0282cbd5d8d",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "03_state_space_model.py": {
-   "recorded": "2026-12-29T18:29:07Z",
+   "recorded": "2026-12-30T01:34:02Z",
    "sig": "25b12cc8572bd5c4",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -70,12 +70,12 @@
     "utils/model_utils.py": "dcab4e6f3a49ae18",
     "utils/paths.py": "a35940caadb81ee2",
     "utils/pipeline_params.py": "b285b7ac41f08736",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "04_cluster_visualisations.py": {
-   "recorded": "2026-12-29T18:29:26Z",
+   "recorded": "2026-12-30T01:34:20Z",
    "sig": "1c3733d9fdfdbed9",
    "utils": {
     "utils/config.py": "500bc47f3cd170e3",
@@ -83,11 +83,11 @@
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/map_utils.py": "a9808c9be7c319dc",
     "utils/paths.py": "0fbbffddfa1418d3",
-    "utils/render_utils.py": "a2081811a4b88dbc"
+    "utils/render_utils.py": "9cad6423d68129ae"
    }
   },
   "05_pearson_affinity.py": {
-   "recorded": "2026-12-29T18:29:44Z",
+   "recorded": "2026-12-30T01:34:38Z",
    "sig": "a439fa93deb6a354",
    "utils": {
     "utils/cluster_series.py": "9b7ea41a7f4f8af7",
@@ -96,12 +96,12 @@
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/map_utils.py": "a9808c9be7c319dc",
     "utils/paths.py": "28037fd01f0ab697",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "06_pearson_extended.py": {
-   "recorded": "2026-12-29T18:30:14Z",
+   "recorded": "2026-12-30T01:35:12Z",
    "sig": "22a4b683d404febc",
    "utils": {
     "utils/cluster_series.py": "9b7ea41a7f4f8af7",
@@ -110,12 +110,12 @@
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/map_utils.py": "193d6a34a43848c0",
     "utils/paths.py": "ba55497f0b44ecde",
-    "utils/render_utils.py": "c080a8f37b79ec24",
+    "utils/render_utils.py": "66575743b01fed31",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "07_spatial_coefficients.py": {
-   "recorded": "2026-12-29T18:31:55Z",
+   "recorded": "2026-12-30T01:36:47Z",
    "sig": "e29a0d3530b61da3",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -129,35 +129,35 @@
    }
   },
   "08_model_benchmarking.py": {
-   "recorded": "2026-12-29T18:32:47Z",
-   "sig": "9ecb558d46e7c14a",
+   "recorded": "2026-12-30T01:37:35Z",
+   "sig": "52a51c98b1c10db2",
    "utils": {
     "utils/config.py": "ba87c7198903e67b",
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/map_utils.py": "193d6a34a43848c0",
     "utils/model_utils.py": "6e36f6a3a0f8d8ad",
-    "utils/paths.py": "e2d7305b07af9b22",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/paths.py": "7f6482cdfaf20d21",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
-    "utils/well_sets.py": "bc4d8630a142cae8"
+    "utils/well_sets.py": "cad4b0b08052a9cd"
    }
   },
   "09a_paired_baci.py": {
-   "recorded": "2026-12-29T18:33:06Z",
+   "recorded": "2026-12-30T01:37:51Z",
    "sig": "aa293704e05bd7e2",
    "utils": {
     "utils/config.py": "2168b961579f0f9d",
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/data_utils.py": "f85cf49251bbfc5d",
     "utils/paths.py": "c7bd07516f591856",
-    "utils/render_utils.py": "13882e71ea6dca25",
+    "utils/render_utils.py": "daf0a653941aee97",
     "utils/scraping_common.py": "1ed788893dc1a94f",
     "utils/site_observations.py": "4de1de813c0e6312"
    }
   },
   "09b_scraping_propagation.py": {
-   "recorded": "2026-12-29T18:33:06Z",
+   "recorded": "2026-12-30T01:37:51Z",
    "sig": "2fdb8cb9c604d449",
    "utils": {
     "utils/clearfell_common.py": "5010c8e6d36a6f5c",
@@ -167,25 +167,25 @@
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/model_utils.py": "06acaf05cb21fa9c",
     "utils/paths.py": "d02cbfddf88b57d4",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
     "utils/scraping_common.py": "4db2791e902c363d"
    }
   },
   "09c_summer_minima.py": {
-   "recorded": "2026-12-29T18:33:06Z",
+   "recorded": "2026-12-30T01:37:51Z",
    "sig": "ebe857895e2c65bc",
    "utils": {
     "utils/clearfell_common.py": "708747a3e869128e",
     "utils/config.py": "82e45dbdf14e5116",
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/paths.py": "36b26b2d373d8a7c",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/scraping_common.py": "ebc80eddab80fb84"
    }
   },
   "09d_scenario_comparison.py": {
-   "recorded": "2026-12-29T18:33:06Z",
+   "recorded": "2026-12-30T01:37:51Z",
    "sig": "7eff76f0e7c1eb6e",
    "utils": {
     "utils/clearfell_common.py": "695b4f938ccfda52",
@@ -194,25 +194,25 @@
     "utils/model_utils.py": "271deafe4ad145b7",
     "utils/paths.py": "e1349ab5551d068a",
     "utils/pipeline_params.py": "74ff1858043c0d4a",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
     "utils/scraping_common.py": "21916b1b54efa164",
     "utils/site_observations.py": "cb78f9ae85febcc6"
    }
   },
   "09e_robustness.py": {
-   "recorded": "2026-12-29T18:33:06Z",
+   "recorded": "2026-12-30T01:37:51Z",
    "sig": "d71aa3dce33a6404",
    "utils": {
     "utils/config.py": "91c38e0ea4352db8",
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/paths.py": "a5f0789174040279",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/scraping_common.py": "c5b446933ba12606"
    }
   },
   "09f_management_effects.py": {
-   "recorded": "2026-12-29T18:59:25Z",
+   "recorded": "2026-12-30T02:01:55Z",
    "sig": "0710f53a166a1518",
    "utils": {
     "utils/coastal_utils.py": "16aeaad33a7fd509",
@@ -220,14 +220,14 @@
     "utils/console_utils.py": "e4bc0254a119d46e",
     "utils/paths.py": "c3f21aac8c7e787e",
     "utils/pipeline_params.py": "74ff1858043c0d4a",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
     "utils/scraping_common.py": "c6c17f0842c0aeb5",
     "utils/site_observations.py": "cb78f9ae85febcc6"
    }
   },
   "09g_mechanism_diagrams.py": {
-   "recorded": "2026-12-29T18:59:26Z",
+   "recorded": "2026-12-30T02:01:57Z",
    "sig": "7d84338892502878",
    "utils": {
     "utils/console_utils.py": "c46afb132b492082",
@@ -236,7 +236,7 @@
    }
   },
   "10a_ancova_baci.py": {
-   "recorded": "2026-12-29T18:35:17Z",
+   "recorded": "2026-12-30T01:39:36Z",
    "sig": "8bd945c435eb1fbd",
    "utils": {
     "utils/clearfell_common.py": "a24b715763de31cd",
@@ -245,11 +245,11 @@
     "utils/model_utils.py": "d9289c0ea5ce28b1",
     "utils/paths.py": "e29d097ba6545eb0",
     "utils/pipeline_params.py": "74ff1858043c0d4a",
-    "utils/render_utils.py": "d0922edf110ab2b2"
+    "utils/render_utils.py": "5669da75889458b9"
    }
   },
   "10b_spatial_step_maps.py": {
-   "recorded": "2026-12-29T18:35:17Z",
+   "recorded": "2026-12-30T01:39:36Z",
    "sig": "71e791c62e68c7bd",
    "utils": {
     "utils/clearfell_common.py": "d355e2ed663dfe58",
@@ -258,12 +258,12 @@
     "utils/data_utils.py": "b472aba11051b209",
     "utils/map_utils.py": "efceb7b19a04752a",
     "utils/paths.py": "12a982ca54222599",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "10c_forest_zone_analysis.py": {
-   "recorded": "2026-12-29T18:35:17Z",
+   "recorded": "2026-12-30T01:39:36Z",
    "sig": "c14abf84457e0928",
    "utils": {
     "utils/cluster_series.py": "45ddb1c8c8590c6a",
@@ -271,23 +271,23 @@
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/map_utils.py": "95cd9a2b90d0a274",
     "utils/paths.py": "890f95f48065f7c0",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "10d_summer_minima.py": {
-   "recorded": "2026-12-29T18:35:17Z",
+   "recorded": "2026-12-30T01:39:36Z",
    "sig": "0052ccf686310ede",
    "utils": {
     "utils/clearfell_common.py": "c76e135da3adf280",
     "utils/config.py": "ed4f336e8f6ed167",
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/paths.py": "c3c780f45f5e0067",
-    "utils/render_utils.py": "d0922edf110ab2b2"
+    "utils/render_utils.py": "5669da75889458b9"
    }
   },
   "10e_coefficient_decomposition.py": {
-   "recorded": "2026-12-29T18:35:17Z",
+   "recorded": "2026-12-30T01:39:36Z",
    "sig": "fb69c34bcf90d329",
    "utils": {
     "utils/clearfell_common.py": "47f252630312ba24",
@@ -296,11 +296,11 @@
     "utils/model_utils.py": "06acaf05cb21fa9c",
     "utils/paths.py": "6275abdd13201d89",
     "utils/pipeline_params.py": "dedff19b2abf667e",
-    "utils/render_utils.py": "d0922edf110ab2b2"
+    "utils/render_utils.py": "5669da75889458b9"
    }
   },
   "10f_robustness.py": {
-   "recorded": "2026-12-29T18:35:17Z",
+   "recorded": "2026-12-30T01:39:36Z",
    "sig": "6c78926ffa48880c",
    "utils": {
     "utils/clearfell_common.py": "55bc1c196a9da226",
@@ -311,7 +311,7 @@
    }
   },
   "10g_diagnostics.py": {
-   "recorded": "2026-12-29T18:35:17Z",
+   "recorded": "2026-12-30T01:39:36Z",
    "sig": "9291e94602bdc334",
    "utils": {
     "utils/clearfell_common.py": "8733e8638f4500c4",
@@ -319,77 +319,77 @@
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/model_utils.py": "d9289c0ea5ce28b1",
     "utils/paths.py": "27a03c7b08da4079",
-    "utils/render_utils.py": "d0922edf110ab2b2"
+    "utils/render_utils.py": "5669da75889458b9"
    }
   },
   "10h_synthetic_impact_baci.py": {
-   "recorded": "2026-12-29T18:35:17Z",
+   "recorded": "2026-12-30T01:39:36Z",
    "sig": "9ff5a2a6995cd6dd",
    "utils": {
     "utils/clearfell_common.py": "aa68bc75a8a051e2",
     "utils/config.py": "5708e513b39a8233",
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/paths.py": "248c683336341fe5",
-    "utils/render_utils.py": "d0922edf110ab2b2"
+    "utils/render_utils.py": "5669da75889458b9"
    }
   },
   "10i_ceh34_hindcast.py": {
-   "recorded": "2026-12-29T18:35:17Z",
+   "recorded": "2026-12-30T01:39:36Z",
    "sig": "2e3d5a0c4ef6dbe2",
    "utils": {
     "utils/clearfell_common.py": "e1a3c3d75dbeaaa3",
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/paths.py": "109d0e7f250883e1",
-    "utils/render_utils.py": "d0922edf110ab2b2"
+    "utils/render_utils.py": "5669da75889458b9"
    }
   },
   "10j_impact_edge_contrast.py": {
-   "recorded": "2026-12-29T18:35:17Z",
+   "recorded": "2026-12-30T01:39:36Z",
    "sig": "6dbfc33eeccf0a1d",
    "utils": {
     "utils/clearfell_common.py": "b988556431ce8953",
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/paths.py": "472b4e6f00907634",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/site_observations.py": "4de1de813c0e6312"
    }
   },
   "10k_four_zone_baci.py": {
-   "recorded": "2026-12-29T18:35:17Z",
+   "recorded": "2026-12-30T01:39:36Z",
    "sig": "f91605dc2ebba1dc",
    "utils": {
     "utils/clearfell_common.py": "1c69addf4700e414",
     "utils/config.py": "7199daf6294f59fc",
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/paths.py": "5ef7a96d2d2c71e5",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/site_observations.py": "4de1de813c0e6312"
    }
   },
   "10l_four_zone_summer_minima.py": {
-   "recorded": "2026-12-29T18:35:17Z",
+   "recorded": "2026-12-30T01:39:36Z",
    "sig": "99252808a43e27c9",
    "utils": {
     "utils/clearfell_common.py": "de6aeb1ce00f9bc6",
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/paths.py": "c27c8c0d92c42a26",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/site_observations.py": "4de1de813c0e6312"
    }
   },
   "10m_wmc3_baci_dual.py": {
-   "recorded": "2026-12-29T18:35:17Z",
+   "recorded": "2026-12-30T01:39:36Z",
    "sig": "84ff2f5d1f3b37d5",
    "utils": {
     "utils/clearfell_common.py": "dc3148b256697553",
     "utils/config.py": "35f14e92ed0d185f",
     "utils/console_utils.py": "42b44ca0ed3d3875",
     "utils/paths.py": "2add6bcebea08e05",
-    "utils/render_utils.py": "d0922edf110ab2b2"
+    "utils/render_utils.py": "5669da75889458b9"
    }
   },
   "10n_synthetic_did.py": {
-   "recorded": "2026-12-29T18:35:17Z",
+   "recorded": "2026-12-30T01:39:36Z",
    "sig": "dc93784de72a483c",
    "utils": {
     "utils/clearfell_common.py": "55bc1c196a9da226",
@@ -398,7 +398,7 @@
    }
   },
   "11_forecasting_thresholds.py": {
-   "recorded": "2026-12-29T18:35:32Z",
+   "recorded": "2026-12-30T01:39:47Z",
    "sig": "42eee903f82c2ea4",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -407,11 +407,11 @@
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/model_utils.py": "d540247fd09ccd10",
     "utils/paths.py": "ea6d02227d2067c3",
-    "utils/render_utils.py": "a2081811a4b88dbc"
+    "utils/render_utils.py": "9cad6423d68129ae"
    }
   },
   "11b_spatial_thresholds.py": {
-   "recorded": "2026-12-29T18:36:27Z",
+   "recorded": "2026-12-30T01:40:40Z",
    "sig": "7ea463d2ae356723",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -421,13 +421,13 @@
     "utils/map_utils.py": "5df57e8776a449fd",
     "utils/model_utils.py": "60e2a94e12c4463c",
     "utils/paths.py": "c8297511f8a9c0bb",
-    "utils/render_utils.py": "ef1704b1dbd9339c",
+    "utils/render_utils.py": "81524acbc2fefef9",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
     "utils/self_refs.py": "0a9810a1af81a121"
    }
   },
   "11c_pflood_achievability.py": {
-   "recorded": "2026-12-29T18:36:43Z",
+   "recorded": "2026-12-30T01:40:56Z",
    "sig": "316fd833b29e8e4a",
    "utils": {
     "utils/cluster_series.py": "45ddb1c8c8590c6a",
@@ -436,23 +436,23 @@
     "utils/map_utils.py": "5df57e8776a449fd",
     "utils/paths.py": "2bcb80852802e7dd",
     "utils/pipeline_params.py": "67e95b24bded5510",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "12_figure_site_overview.py": {
-   "recorded": "2026-12-29T18:37:23Z",
+   "recorded": "2026-12-30T01:41:37Z",
    "sig": "800502830800ef40",
    "utils": {
     "utils/config.py": "6a40786335635ffc",
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/map_utils.py": "1c34cb5b8efaf2df",
     "utils/paths.py": "dcd60db0e590da53",
-    "utils/render_utils.py": "d0922edf110ab2b2"
+    "utils/render_utils.py": "5669da75889458b9"
    }
   },
   "13_figure_experimental_design.py": {
-   "recorded": "2026-12-29T18:37:50Z",
+   "recorded": "2026-12-30T01:42:07Z",
    "sig": "d25300464f1d0737",
    "utils": {
     "utils/clearfell_common.py": "01093b8a8b20bc40",
@@ -461,34 +461,34 @@
     "utils/kml_io.py": "847160926d675cb0",
     "utils/map_utils.py": "abad5b6214741b52",
     "utils/paths.py": "e81193d1ac8ff0a0",
-    "utils/render_utils.py": "d0922edf110ab2b2"
+    "utils/render_utils.py": "5669da75889458b9"
    }
   },
   "14_climate_projections.py": {
-   "recorded": "2026-12-29T18:36:56Z",
+   "recorded": "2026-12-30T01:41:09Z",
    "sig": "8a4d3116d69eb232",
    "utils": {
     "utils/cluster_series.py": "c27565a64bf62fcd",
     "utils/config.py": "4174608611cce9bc",
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/paths.py": "6e9d32233d7064df",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
     "utils/self_refs.py": "cfe551cf9994af2d"
    }
   },
   "14b_year_of_crossing.py": {
-   "recorded": "2026-12-27T17:02:47Z",
+   "recorded": "2026-12-30T03:31:39Z",
    "sig": "488b3177f5fcfc4d",
    "utils": {
     "utils/config.py": "74f11856bf671dfd",
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/paths.py": "275f70ecd55835cd",
-    "utils/render_utils.py": "a2081811a4b88dbc"
+    "utils/render_utils.py": "9cad6423d68129ae"
    }
   },
   "15_depth_dependent_pet.py": {
-   "recorded": "2026-12-29T18:38:00Z",
+   "recorded": "2026-12-30T01:42:16Z",
    "sig": "88ea2c36cc9f4538",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -496,12 +496,12 @@
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/model_utils.py": "d45251e800fa183f",
     "utils/paths.py": "d64bdbcf8f393d34",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "16_water_bal.py": {
-   "recorded": "2026-12-29T18:38:14Z",
+   "recorded": "2026-12-30T01:42:28Z",
    "sig": "8571d4f758c09f40",
    "utils": {
     "utils/config.py": "7128181b08a26c04",
@@ -514,18 +514,18 @@
    }
   },
   "17_wtf_specific_yield.py": {
-   "recorded": "2026-12-29T18:38:03Z",
+   "recorded": "2026-12-30T01:42:19Z",
    "sig": "bd5214ac88fbff2a",
    "utils": {
     "utils/config.py": "05a635226544ae6e",
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/paths.py": "1220d2d3e8400517",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "18_wtf_spatial.py": {
-   "recorded": "2026-12-29T18:39:54Z",
+   "recorded": "2026-12-30T01:44:01Z",
    "sig": "e30d279fea9826b4",
    "utils": {
     "utils/cluster_series.py": "66ce2df0eddbf1c8",
@@ -535,12 +535,12 @@
     "utils/map_utils.py": "a06798142226b20c",
     "utils/model_utils.py": "b7bae2e59db353b1",
     "utils/paths.py": "36b322be685f20f1",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "19_spatial_groundwater.py": {
-   "recorded": "2026-12-29T18:40:00Z",
+   "recorded": "2026-12-30T01:44:07Z",
    "sig": "521101f1b7229f41",
    "utils": {
     "utils/clearfell_common.py": "695b4f938ccfda52",
@@ -556,7 +556,7 @@
    }
   },
   "20_spatial_figures.py": {
-   "recorded": "2026-12-29T18:41:28Z",
+   "recorded": "2026-12-30T01:45:34Z",
    "sig": "dcc27bfaa69e466e",
    "utils": {
     "utils/clearfell_common.py": "37b939062bf2400f",
@@ -570,12 +570,12 @@
     "utils/map_utils.py": "a7824ef8d8fa8341",
     "utils/paths.py": "3d2427c501bff46c",
     "utils/pipeline_params.py": "972a867acb6ac0fb",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "21_forestry_scenarios.py": {
-   "recorded": "2026-12-29T18:41:36Z",
+   "recorded": "2026-12-30T01:45:40Z",
    "sig": "a045e32a866c51fb",
    "utils": {
     "utils/clearfell_common.py": "85abc19e8efc0c7c",
@@ -585,13 +585,13 @@
     "utils/model_utils.py": "2f012f32765606de",
     "utils/paths.py": "8ffff8147196931d",
     "utils/pipeline_params.py": "67e95b24bded5510",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
     "utils/scraping_common.py": "abd418b05ca3de27"
    }
   },
   "22_residual_lag_analysis.py": {
-   "recorded": "2026-12-29T18:47:49Z",
+   "recorded": "2026-12-30T01:51:27Z",
    "sig": "8ff3e1e3c7b8d971",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -601,12 +601,12 @@
     "utils/map_utils.py": "a5d899e45682d016",
     "utils/model_utils.py": "2a2de9979f626525",
     "utils/paths.py": "185698da7bb0cf0a",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "23_ridge_recharge_lag_test.py": {
-   "recorded": "2026-12-29T18:47:56Z",
+   "recorded": "2026-12-30T01:51:33Z",
    "sig": "a13a65b24c972847",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -615,12 +615,12 @@
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/map_utils.py": "a5d899e45682d016",
     "utils/paths.py": "4720a1ea08460ffc",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "24_residual_seasonality.py": {
-   "recorded": "2026-12-29T18:48:11Z",
+   "recorded": "2026-12-30T01:51:46Z",
    "sig": "a25d01f64a0b01b7",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -630,12 +630,12 @@
     "utils/map_utils.py": "193d6a34a43848c0",
     "utils/model_utils.py": "2a2de9979f626525",
     "utils/paths.py": "2a5773f674256ad4",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "24b_residual_climatology.py": {
-   "recorded": "2026-12-29T18:55:48Z",
+   "recorded": "2026-12-30T01:58:26Z",
    "sig": "599cedbdb67fa2b1",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -644,11 +644,11 @@
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/kml_io.py": "847160926d675cb0",
     "utils/paths.py": "5f3614a47da24fa4",
-    "utils/render_utils.py": "a2081811a4b88dbc"
+    "utils/render_utils.py": "9cad6423d68129ae"
    }
   },
   "25_coastal_gradient.py": {
-   "recorded": "2026-12-29T18:47:42Z",
+   "recorded": "2026-12-30T01:51:19Z",
    "sig": "fb05e80e2371d937",
    "utils": {
     "utils/clearfell_common.py": "a1c2f40569207913",
@@ -659,12 +659,12 @@
     "utils/kml_io.py": "847160926d675cb0",
     "utils/model_utils.py": "6d687facc286f6d0",
     "utils/paths.py": "b14afd815ca043a6",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/scraping_common.py": "ccd1f3784f273225"
    }
   },
   "26_van_willegen_msl.py": {
-   "recorded": "2026-12-29T18:48:37Z",
+   "recorded": "2026-12-30T01:52:06Z",
    "sig": "9daf25e143fce199",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",
@@ -676,12 +676,12 @@
     "utils/map_utils.py": "5df57e8776a449fd",
     "utils/model_utils.py": "06acaf05cb21fa9c",
     "utils/paths.py": "56cfc4cba34ae9e9",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/scraping_common.py": "b19d8b8d131a6e66"
    }
   },
   "26b_van_willegen_msl_projections.py": {
-   "recorded": "2026-12-29T18:48:41Z",
+   "recorded": "2026-12-30T01:52:10Z",
    "sig": "9c408ec14f5343be",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -689,22 +689,22 @@
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/model_utils.py": "1e6e3a710109eee9",
     "utils/paths.py": "455cf2c2448f664b",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "26c_msl5_report_figures.py": {
-   "recorded": "2026-12-29T18:48:43Z",
+   "recorded": "2026-12-30T01:52:12Z",
    "sig": "216c2b2e40860502",
    "utils": {
     "utils/config.py": "8fee1a58b580b100",
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/paths.py": "841b8d84e26e614f",
-    "utils/render_utils.py": "a2081811a4b88dbc"
+    "utils/render_utils.py": "9cad6423d68129ae"
    }
   },
   "26d_spring_summer_gap.py": {
-   "recorded": "2026-12-29T18:52:02Z",
+   "recorded": "2026-12-30T01:55:03Z",
    "sig": "ea81bb5a2ad19727",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -713,36 +713,36 @@
     "utils/map_utils.py": "efceb7b19a04752a",
     "utils/model_utils.py": "fb8b26efc7902428",
     "utils/paths.py": "06db5e162acee17a",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "28_c3_detrend_check.py": {
-   "recorded": "2026-12-29T18:52:07Z",
+   "recorded": "2026-12-30T01:55:08Z",
    "sig": "975c7c18a866c1e5",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
     "utils/config.py": "dc6e89abf4a11533",
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/paths.py": "91766d4115ace0c6",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "29_c3_within_variance_check.py": {
-   "recorded": "2026-12-29T18:52:10Z",
+   "recorded": "2026-12-30T01:55:11Z",
    "sig": "d429204c61b95c99",
    "utils": {
     "utils/config.py": "f87dfbf460aed2ab",
     "utils/console_utils.py": "2cc1cbf79808083c",
     "utils/kml_io.py": "847160926d675cb0",
     "utils/paths.py": "6c94073ee32cc45c",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "30_c4_drainage_identifiability.py": {
-   "recorded": "2026-12-29T18:52:42Z",
+   "recorded": "2026-12-30T01:55:40Z",
    "sig": "cb2222450705b265",
    "utils": {
     "utils/cluster_series.py": "447fab94fa2cfb75",
@@ -751,12 +751,12 @@
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/model_utils.py": "351b8876400ccfa8",
     "utils/paths.py": "e620c6bb300fce6d",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "31_cluster_validation.py": {
-   "recorded": "2026-12-29T18:55:59Z",
+   "recorded": "2026-12-30T01:58:36Z",
    "sig": "4c7ae8027139d4bd",
    "utils": {
     "utils/config.py": "279698a31af10ad7",
@@ -765,11 +765,11 @@
     "utils/map_utils.py": "2d790fa4bad38dbe",
     "utils/paths.py": "ff8e977dee151978",
     "utils/pipeline_params.py": "c19d508d1f467086",
-    "utils/render_utils.py": "a2081811a4b88dbc"
+    "utils/render_utils.py": "9cad6423d68129ae"
    }
   },
   "31b_separation_vs_recoverability.py": {
-   "recorded": "2026-12-29T18:56:02Z",
+   "recorded": "2026-12-30T01:58:40Z",
    "sig": "e185a7f9e0859874",
    "utils": {
     "utils/config.py": "28ce312c02c5983f",
@@ -777,11 +777,11 @@
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/paths.py": "0395b2a6901a4b43",
     "utils/pipeline_params.py": "7bb97ed4abb9500f",
-    "utils/render_utils.py": "a2081811a4b88dbc"
+    "utils/render_utils.py": "9cad6423d68129ae"
    }
   },
   "32_differential_movement.py": {
-   "recorded": "2026-12-29T18:53:22Z",
+   "recorded": "2026-12-30T01:56:15Z",
    "sig": "e746229ea3572264",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -789,36 +789,36 @@
     "utils/console_utils.py": "94a7331582595003",
     "utils/map_utils.py": "da53367b87e2632b",
     "utils/paths.py": "2450d24eb61e8177",
-    "utils/render_utils.py": "a2081811a4b88dbc"
+    "utils/render_utils.py": "9cad6423d68129ae"
    }
   },
   "33_envelope_amplification.py": {
-   "recorded": "2026-12-29T18:54:07Z",
+   "recorded": "2026-12-30T01:56:56Z",
    "sig": "8bfb2143360ef99f",
    "utils": {
-    "utils/config.py": "9aab20d580ec8e0c",
+    "utils/config.py": "dd8ac3f9ce214b5e",
     "utils/console_utils.py": "94a7331582595003",
     "utils/envelope_metric.py": "c0d687083dbd3f98",
     "utils/map_utils.py": "efceb7b19a04752a",
     "utils/paths.py": "19a45ae3be676543",
     "utils/pipeline_params.py": "0a0420ea6cabbf05",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "34_window_sensitivity.py": {
-   "recorded": "2026-12-29T18:56:05Z",
+   "recorded": "2026-12-30T01:58:43Z",
    "sig": "e1489bfc42a76d62",
    "utils": {
     "utils/config.py": "dab78203ca74f684",
     "utils/console_utils.py": "cc843ef21afe1146",
     "utils/paths.py": "d24672723126f3a3",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "35_per_well_amplification.py": {
-   "recorded": "2026-12-29T18:54:25Z",
+   "recorded": "2026-12-30T01:57:10Z",
    "sig": "1112f54ded31d377",
    "utils": {
     "utils/config.py": "0b08a2870d6523b5",
@@ -826,12 +826,12 @@
     "utils/envelope_metric.py": "c0d687083dbd3f98",
     "utils/map_utils.py": "7893624b966f95b4",
     "utils/paths.py": "1eeb5a4a79c2c939",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "36_absolute_climate_trend.py": {
-   "recorded": "2026-12-29T18:55:18Z",
+   "recorded": "2026-12-30T01:58:00Z",
    "sig": "60b1f5589a825950",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -839,12 +839,12 @@
     "utils/console_utils.py": "4296ae01456a31a3",
     "utils/map_utils.py": "efceb7b19a04752a",
     "utils/paths.py": "fb0b54a1cb66abb4",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "37_driver_validation.py": {
-   "recorded": "2026-12-29T18:55:36Z",
+   "recorded": "2026-12-30T01:58:15Z",
    "sig": "2114a3a5d2e32e78",
    "utils": {
     "utils/clearfell_common.py": "f0f5ee7ad04a45d3",
@@ -853,12 +853,12 @@
     "utils/kml_io.py": "847160926d675cb0",
     "utils/map_utils.py": "7893624b966f95b4",
     "utils/paths.py": "6c63c180895a8e43",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "37b_driver_footing.py": {
-   "recorded": "2026-12-29T18:55:45Z",
+   "recorded": "2026-12-30T01:58:23Z",
    "sig": "d1811f5e342c9bab",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -869,12 +869,12 @@
     "utils/mechanism_fig_utils.py": "8478e7e8a0204a3c",
     "utils/paths.py": "4d00fcb90312dc48",
     "utils/pipeline_params.py": "332ac1f88707bada",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "38_coastal_transect.py": {
-   "recorded": "2026-12-29T18:56:12Z",
+   "recorded": "2026-12-30T01:58:49Z",
    "sig": "b12d552a512e3e07",
    "utils": {
     "utils/config.py": "bf22e0d268bd3899",
@@ -882,12 +882,12 @@
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/fall_decomposition.py": "7638bdbe273c2ef9",
     "utils/paths.py": "0921baa93ae8756a",
-    "utils/render_utils.py": "a2081811a4b88dbc"
+    "utils/render_utils.py": "9cad6423d68129ae"
    }
   },
   "39_ccw_hindcast.py": {
-   "recorded": "2026-12-29T18:56:37Z",
-   "sig": "cf7cbb99be4b34bd",
+   "recorded": "2026-12-30T01:59:17Z",
+   "sig": "c3b5ff9cd8cb41b7",
    "utils": {
     "utils/config.py": "bb0d1eb11ded51e6",
     "utils/console_utils.py": "d72037dc511ba6fa",
@@ -895,26 +895,26 @@
     "utils/hindcast_utils.py": "9ef096091acf7d6e",
     "utils/model_utils.py": "d03e7659f7cb734c",
     "utils/paths.py": "e9ff9736af330512",
-    "utils/render_utils.py": "a2081811a4b88dbc",
+    "utils/render_utils.py": "9cad6423d68129ae",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "39b_hindcast_2005_09.py": {
-   "recorded": "2026-12-29T20:20:40Z",
-   "sig": "f30ce7dd9f5d96fb",
+   "recorded": "2026-12-30T03:19:50Z",
+   "sig": "d5130c42dc79865a",
    "utils": {
-    "utils/config.py": "d8172ddab71caa2e",
+    "utils/config.py": "8e4724bb7846b35d",
     "utils/console_utils.py": "d72037dc511ba6fa",
     "utils/data_utils.py": "abf6466eab534cf2",
-    "utils/hindcast_utils.py": "9bc036b3a9fdfe55",
+    "utils/hindcast_utils.py": "e8535943a5a336ea",
     "utils/model_utils.py": "a29aeb875721dd48",
-    "utils/paths.py": "4f200e3b9fe66f76",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/paths.py": "09e23542d6eb6c6b",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "39c_hindcast_extremes.py": {
-   "recorded": "2026-12-29T20:21:00Z",
+   "recorded": "2026-12-30T03:20:09Z",
    "sig": "60d0cb8bc7064a2f",
    "utils": {
     "utils/config.py": "995f8bd7dad19dd0",
@@ -923,27 +923,27 @@
     "utils/hindcast_utils.py": "4bb96781f45b51bd",
     "utils/pastas_utils.py": "e837d213fabfb905",
     "utils/paths.py": "779f162a532c0e7c",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "39d_hindcast_wet2000.py": {
-   "recorded": "2026-12-29T20:21:11Z",
-   "sig": "04e6d5e30b706788",
+   "recorded": "2026-12-30T03:20:23Z",
+   "sig": "cc56ebe8afa261dd",
    "utils": {
     "utils/config.py": "429b3d8ccf568f6c",
     "utils/console_utils.py": "d72037dc511ba6fa",
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/hindcast_utils.py": "4bb96781f45b51bd",
     "utils/model_utils.py": "8820493d071301ea",
-    "utils/paths.py": "1610af4e63043832",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/paths.py": "900b6a4e4804539f",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
-    "utils/well_sets.py": "7d62986a13e564c5"
+    "utils/well_sets.py": "e07233c725d41046"
    }
   },
   "40_shoreline_retreat.py": {
-   "recorded": "2026-12-29T18:56:48Z",
+   "recorded": "2026-12-30T01:59:29Z",
    "sig": "b7c01cd8ec7a7433",
    "utils": {
     "utils/config.py": "d6ae2616583c325b",
@@ -951,11 +951,11 @@
     "utils/map_utils.py": "0a91f43e8cb3b8bb",
     "utils/paths.py": "255dcd9db0dffe7c",
     "utils/pet_alternatives.py": "fca2c2d1b32ce306",
-    "utils/render_utils.py": "a2081811a4b88dbc"
+    "utils/render_utils.py": "9cad6423d68129ae"
    }
   },
   "41_canopy_cover.py": {
-   "recorded": "2026-12-29T18:59:22Z",
+   "recorded": "2026-12-30T02:01:52Z",
    "sig": "a1462cebd8eb4ed5",
    "utils": {
     "utils/config.py": "7ef16c8e6463da4c",
@@ -964,23 +964,23 @@
     "utils/kml_io.py": "847160926d675cb0",
     "utils/map_utils.py": "906eb4b54b948e9d",
     "utils/paths.py": "f382069fa1fa6bec",
-    "utils/render_utils.py": "a2081811a4b88dbc"
+    "utils/render_utils.py": "9cad6423d68129ae"
    }
   },
   "43_ranwell_sites.py": {
-   "recorded": "2026-12-29T18:59:37Z",
+   "recorded": "2026-12-30T02:02:06Z",
    "sig": "4954dab6e81d0484",
    "utils": {
     "utils/config.py": "55392ab49174ad69",
     "utils/console_utils.py": "2d101996d12651b2",
     "utils/kml_io.py": "847160926d675cb0",
     "utils/paths.py": "6a550bdcda607875",
-    "utils/render_utils.py": "d0922edf110ab2b2"
+    "utils/render_utils.py": "5669da75889458b9"
    }
   },
   "44_ranwell_hindcast.py": {
-   "recorded": "2026-12-29T18:59:57Z",
-   "sig": "2f4a99d1826189c3",
+   "recorded": "2026-12-30T02:02:28Z",
+   "sig": "309cb315e797fd6a",
    "utils": {
     "utils/cluster_series.py": "66ce2df0eddbf1c8",
     "utils/config.py": "46cb97c26d650d28",
@@ -991,13 +991,13 @@
     "utils/kml_io.py": "847160926d675cb0",
     "utils/model_utils.py": "1d45cf9ae55e05a6",
     "utils/paths.py": "b4ff6a4dd3a169af",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/water_table.py": "ca32333dc342e2f6",
-    "utils/well_sets.py": "7d62986a13e564c5"
+    "utils/well_sets.py": "e07233c725d41046"
    }
   },
   "45_wet_area_model.py": {
-   "recorded": "2026-12-29T19:00:02Z",
+   "recorded": "2026-12-30T02:02:33Z",
    "sig": "1d8a449b06737ec6",
    "utils": {
     "utils/buckets.py": "3b07597c66a3bd19",
@@ -1010,7 +1010,7 @@
    }
   },
   "46_wet_area_feed.py": {
-   "recorded": "2026-12-29T19:00:03Z",
+   "recorded": "2026-12-30T02:02:33Z",
    "sig": "f1c89d3ae33e5418",
    "utils": {
     "utils/config.py": "d337a3a35283848c",
@@ -1019,7 +1019,7 @@
    }
   },
   "47_hindcast_film.py": {
-   "recorded": "2026-12-20T16:32:02Z",
+   "recorded": "2026-12-30T03:42:43Z",
    "sig": "7a69bc4b9492f139",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -1029,38 +1029,38 @@
     "utils/hindcast_utils.py": "3cbd034e2e15e18c",
     "utils/model_utils.py": "1a2674de80ffbc3b",
     "utils/paths.py": "b170600f48070a0d",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "47b_hindcast_paper.py": {
-   "recorded": "2026-12-29T19:00:06Z",
+   "recorded": "2026-12-30T02:02:36Z",
    "sig": "ca0bb3574cf0b76b",
    "utils": {
     "utils/console_utils.py": "4358ccf3d7305ac5"
    }
   },
   "48_pastas_crosscheck.py": {
-   "recorded": "2026-12-29T19:03:37Z",
-   "sig": "585d4dcd7106c121",
+   "recorded": "2026-12-30T02:06:09Z",
+   "sig": "243ced602a8aa094",
    "utils": {
     "utils/cluster_series.py": "30124698716afc6d",
-    "utils/config.py": "f8688b7249022f40",
+    "utils/config.py": "d570dacbd1099363",
     "utils/console_utils.py": "7e47b046eb1082d0",
     "utils/data_utils.py": "abf6466eab534cf2",
-    "utils/hindcast_utils.py": "7d914e8ef0f22c2e",
+    "utils/hindcast_utils.py": "4bb96781f45b51bd",
     "utils/map_utils.py": "e80a4dabae4c86a7",
     "utils/model_utils.py": "f4f1b1ef959406e1",
     "utils/pastas_utils.py": "c72e9b64f9313d72",
-    "utils/paths.py": "84b75ebfec617a27",
+    "utils/paths.py": "264340ce20392be9",
     "utils/pet_alternatives.py": "8a27a68102cf0c7e",
-    "utils/render_utils.py": "5e164ff2f141d21a",
+    "utils/render_utils.py": "082ce6ff3e46788c",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
-    "utils/well_sets.py": "239e504866b7bd77"
+    "utils/well_sets.py": "5192ce0fd15798a4"
    }
   },
   "48b_pastas_robustness.py": {
-   "recorded": "2026-12-29T20:16:15Z",
+   "recorded": "2026-12-30T03:10:17Z",
    "sig": "29632e4000fc7cca",
    "utils": {
     "utils/config.py": "c54ba93862262c94",
@@ -1071,11 +1071,11 @@
     "utils/pastas_utils.py": "c72e9b64f9313d72",
     "utils/paths.py": "e3b0c44298fc1c14",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
-    "utils/well_sets.py": "6359c8347de87c5b"
+    "utils/well_sets.py": "0fa0b35cc62a3499"
    }
   },
   "48c_estimator_synthetic.py": {
-   "recorded": "2026-12-29T20:20:32Z",
+   "recorded": "2026-12-30T03:13:57Z",
    "sig": "eac84ec2d4b4cd0c",
    "utils": {
     "utils/config.py": "6bc321e69a0ded90",
@@ -1084,46 +1084,88 @@
     "utils/model_utils.py": "06acaf05cb21fa9c",
     "utils/pastas_utils.py": "c72e9b64f9313d72",
     "utils/paths.py": "4ca4f4c5e38ec4c5",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "48d_split_early_wells.py": {
-   "recorded": "2026-12-29T20:20:41Z",
+   "recorded": "2026-12-30T03:14:07Z",
    "sig": "d322c9af48f8a039",
    "utils": {
     "utils/config.py": "35d6ee40dcac954b",
     "utils/console_utils.py": "f9d839c0e19a63ee",
     "utils/paths.py": "861c4861ce0fd305",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
-    "utils/well_sets.py": "7d62986a13e564c5"
+    "utils/well_sets.py": "e07233c725d41046"
    }
   },
   "48e_balance_level.py": {
-   "recorded": "2026-12-29T20:21:21Z",
-   "sig": "aeaf5ced2c1d1041",
+   "recorded": "2026-12-30T03:14:47Z",
+   "sig": "6523b57a56ae80d5",
    "utils": {
     "utils/config.py": "d5e1867a3d62a56f",
     "utils/console_utils.py": "c22a317c82eee008",
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/model_utils.py": "8703fc547229ce4d",
-    "utils/paths.py": "442f0a25b09693c3",
+    "utils/paths.py": "61ea9ac0ba32bb9b",
     "utils/reclen_common.py": "2db2efe56bd4e538",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
-    "utils/well_sets.py": "7d62986a13e564c5"
+    "utils/well_sets.py": "e07233c725d41046"
    }
   },
   "48f_balance_shore.py": {
-   "recorded": "2026-12-29T20:21:24Z",
+   "recorded": "2026-12-30T03:14:50Z",
    "sig": "cf966d1b8e684500",
    "utils": {
     "utils/config.py": "d0d0397ee350d6bd",
     "utils/console_utils.py": "c22a317c82eee008",
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/paths.py": "c377524d131c765c",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
+   }
+  },
+  "48g_forest.py": {
+   "recorded": "2026-12-30T03:14:52Z",
+   "sig": "31c5f038cdab8cfd",
+   "utils": {
+    "utils/config.py": "ce080b229eec76c0",
+    "utils/console_utils.py": "c22a317c82eee008",
+    "utils/data_utils.py": "abf6466eab534cf2",
+    "utils/paths.py": "88d55cddc2f01e26",
+    "utils/render_utils.py": "5669da75889458b9",
+    "utils/report_numbers_utils.py": "065755c28d02b79e",
+    "utils/well_sets.py": "e07233c725d41046"
+   }
+  },
+  "48h_moving_level.py": {
+   "recorded": "2026-12-30T03:17:06Z",
+   "sig": "66afd78cb4216467",
+   "utils": {
+    "utils/config.py": "22ad19e984e62e52",
+    "utils/console_utils.py": "87224e127016dcac",
+    "utils/data_utils.py": "abf6466eab534cf2",
+    "utils/hindcast_utils.py": "844cdf2bdab7873e",
+    "utils/model_utils.py": "6b395309997549f3",
+    "utils/paths.py": "632373a43cedaec4",
+    "utils/render_utils.py": "5669da75889458b9",
+    "utils/report_numbers_utils.py": "065755c28d02b79e",
+    "utils/well_sets.py": "e07233c725d41046"
+   }
+  },
+  "48i_pastas_past_climates.py": {
+   "recorded": "2026-12-30T03:17:15Z",
+   "sig": "f39423b7b382db3f",
+   "utils": {
+    "utils/config.py": "d62205f5f566ad77",
+    "utils/console_utils.py": "b821f3863b17364f",
+    "utils/data_utils.py": "abf6466eab534cf2",
+    "utils/hindcast_utils.py": "7148d3709fc28ba8",
+    "utils/pastas_utils.py": "c72e9b64f9313d72",
+    "utils/paths.py": "f48f58e008c96d96",
+    "utils/report_numbers_utils.py": "065755c28d02b79e",
+    "utils/well_sets.py": "e07233c725d41046"
    }
   },
   "50_record_length.py": {
@@ -1146,8 +1188,8 @@
    }
   },
   "50a_record_length.py": {
-   "recorded": "2026-12-29T19:05:09Z",
-   "sig": "33f8f758855a2827",
+   "recorded": "2026-12-30T02:07:22Z",
+   "sig": "8c94ac3f42f3cb4b",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -1158,17 +1200,17 @@
     "utils/midas_rain.py": "be2067975a706ee9",
     "utils/model_utils.py": "33b78af69fbce38f",
     "utils/pastas_utils.py": "e837d213fabfb905",
-    "utils/paths.py": "ee0e5d4685c37e47",
+    "utils/paths.py": "ca9ba00cf6cafc75",
     "utils/pet_alternatives.py": "35bb9070197a8978",
     "utils/reclen_common.py": "581122e1737a8ff8",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
-    "utils/well_sets.py": "6359c8347de87c5b"
+    "utils/well_sets.py": "0fa0b35cc62a3499"
    }
   },
   "50b_datum_bases.py": {
-   "recorded": "2026-12-29T19:21:58Z",
-   "sig": "378d7f4bb8f08796",
+   "recorded": "2026-12-30T02:20:04Z",
+   "sig": "d0ddb5eccb6decbc",
    "utils": {
     "utils/clearfell_common.py": "34a57794e4373b82",
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -1179,36 +1221,37 @@
     "utils/midas_rain.py": "be2067975a706ee9",
     "utils/model_utils.py": "b56f314b8728d645",
     "utils/pastas_utils.py": "e837d213fabfb905",
-    "utils/paths.py": "7a5c313a318a64d9",
+    "utils/paths.py": "e74a46c13d0d52f8",
     "utils/pet_alternatives.py": "35bb9070197a8978",
     "utils/reclen_common.py": "b3b8f21927aa15d5",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
-    "utils/well_sets.py": "6359c8347de87c5b"
+    "utils/well_sets.py": "ddc8690dc84c118a"
    }
   },
   "50c_transfer.py": {
-   "recorded": "2026-12-29T19:22:35Z",
-   "sig": "ae4543d3cfa01c39",
+   "recorded": "2026-12-30T02:20:35Z",
+   "sig": "a41c9ffdf797c431",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",
     "utils/cluster_series.py": "30124698716afc6d",
-    "utils/config.py": "51156801dea8bfb1",
+    "utils/config.py": "cd35a6ebbf6e5a9d",
     "utils/console_utils.py": "7e47b046eb1082d0",
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/hindcast_utils.py": "c9200a5782a20bf8",
     "utils/midas_rain.py": "be2067975a706ee9",
     "utils/model_utils.py": "6579f5c3109dd823",
     "utils/pastas_utils.py": "e837d213fabfb905",
-    "utils/paths.py": "451bd6c4b7250992",
+    "utils/paths.py": "7eee2e67027fdf57",
     "utils/pet_alternatives.py": "35bb9070197a8978",
     "utils/reclen_common.py": "dbcfa15193239265",
-    "utils/render_utils.py": "d0922edf110ab2b2",
-    "utils/report_numbers_utils.py": "065755c28d02b79e"
+    "utils/render_utils.py": "5669da75889458b9",
+    "utils/report_numbers_utils.py": "065755c28d02b79e",
+    "utils/well_sets.py": "e07233c725d41046"
    }
   },
   "50d_two_stores.py": {
-   "recorded": "2026-12-29T20:14:34Z",
+   "recorded": "2026-12-30T03:08:50Z",
    "sig": "81968e3b3272846d",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",
@@ -1223,12 +1266,12 @@
     "utils/paths.py": "e1be3a38f13c1bc8",
     "utils/pet_alternatives.py": "35bb9070197a8978",
     "utils/reclen_common.py": "dbcfa15193239265",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "50e_drier_epochs.py": {
-   "recorded": "2026-12-29T20:15:28Z",
+   "recorded": "2026-12-30T03:09:36Z",
    "sig": "fb27b8137ad5f953",
    "utils": {
     "utils/clearfell_common.py": "47000681cc25a619",
@@ -1243,28 +1286,28 @@
     "utils/paths.py": "943ad3cf20f9c486",
     "utils/pet_alternatives.py": "35bb9070197a8978",
     "utils/reclen_common.py": "dbcfa15193239265",
-    "utils/render_utils.py": "d0922edf110ab2b2",
+    "utils/render_utils.py": "5669da75889458b9",
     "utils/report_numbers_utils.py": "065755c28d02b79e"
    }
   },
   "51_cluster_gap_fill.py": {
-   "recorded": "2026-12-29T20:22:21Z",
-   "sig": "c29edae0b4206933",
+   "recorded": "2026-12-30T03:18:08Z",
+   "sig": "6073158e30cbd154",
    "utils": {
     "utils/cluster_series.py": "9b7ea41a7f4f8af7",
-    "utils/config.py": "10d93a402388a5f3",
+    "utils/config.py": "5497843677de20e6",
     "utils/console_utils.py": "b821f3863b17364f",
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/hindcast_utils.py": "844cdf2bdab7873e",
     "utils/model_utils.py": "c16cb7d655667348",
     "utils/paths.py": "5b03765b4da6dd77",
-    "utils/render_utils.py": "e4dcd94759c58330",
+    "utils/render_utils.py": "b2355de7497bfa22",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
-    "utils/well_sets.py": "7d62986a13e564c5"
+    "utils/well_sets.py": "e07233c725d41046"
    }
   },
   "53_ccw_forest_drift.py": {
-   "recorded": "2026-12-29T20:22:25Z",
+   "recorded": "2026-12-30T03:18:13Z",
    "sig": "184b83397450769b",
    "utils": {
     "utils/config.py": "03a81cb9c2ab3cf0",
@@ -1276,7 +1319,7 @@
    }
   },
   "54_dry_year_hysteresis.py": {
-   "recorded": "2026-12-29T20:22:28Z",
+   "recorded": "2026-12-30T03:18:16Z",
    "sig": "6462419d07a4575b",
    "utils": {
     "utils/cluster_series.py": "8533e8b31421be65",
@@ -1291,7 +1334,7 @@
    }
   },
   "55_water_balance_drainage.py": {
-   "recorded": "2026-12-29T20:22:49Z",
+   "recorded": "2026-12-30T03:18:35Z",
    "sig": "baa35badd62c5d4a",
    "utils": {
     "utils/cluster_series.py": "96c7d0458d95f4f7",
@@ -1305,11 +1348,11 @@
     "utils/pet_alternatives.py": "76e73039bd75fd49",
     "utils/render_utils.py": "e4dcd94759c58330",
     "utils/report_numbers_utils.py": "065755c28d02b79e",
-    "utils/well_sets.py": "6359c8347de87c5b"
+    "utils/well_sets.py": "0fa0b35cc62a3499"
    }
   },
   "56_forest_warren_divergence.py": {
-   "recorded": "2026-12-29T20:22:29Z",
+   "recorded": "2026-12-30T03:18:18Z",
    "sig": "4cd1ba7473af4492",
    "utils": {
     "utils/config.py": "10ffdc1545f60ae3",
@@ -1319,14 +1362,14 @@
    }
   },
   "run_09_scraping.py": {
-   "recorded": "2026-12-29T18:33:06Z",
+   "recorded": "2026-12-30T01:37:51Z",
    "sig": "6f348ee1900c82fc",
    "utils": {
     "utils/console_utils.py": "2cc1cbf79808083c"
    }
   },
   "run_10_clearfell.py": {
-   "recorded": "2026-12-29T18:35:17Z",
+   "recorded": "2026-12-30T01:39:36Z",
    "sig": "a1f8de10824a25d5",
    "utils": {
     "utils/console_utils.py": "397ca4551f9b01c2",

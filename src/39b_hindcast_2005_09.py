@@ -53,11 +53,16 @@ OUTPUTS (outputs/39b_hindcast_2005_09/)
   39b_01_hindcast_per_well.csv   one row per scored or excluded well x form: n read, n dry, NSE, bias, RMSE, from 1930
                                  and from the first reading; the coefficients and floor used
   39b_02_hindcast_bias.png       each scored well's 2005-09 mean error, three forms, over the modern spans' range
+  39b_03_hindcast_bias_open.png  39b_02 at the open-ground wells alone
+  39b_04_hindcast_open.csv/.png  the readings and the three runs month by month, open ground, one panel a well (as 39_04)
+  39b_05_long_record.csv/.png    (a) Script 48's four models at one well from 1930 (48_13) and (b) HC0509_BOTH_WELL, read
+                                 in 1989-96 and since 2005, against its fitted-floor run from 1930, twelve-month means;
+                                 the periods the paper uses are shaded on both
   39b_report_numbers.csv         the hc0509_* keys
 """
 from __future__ import annotations
 
-__version__ = "1.1.0"  # 2026-12-28 (changelog 2026-12-28l; Martin 2026-12-28: "And the unequal records length is also a reason why we started from 2010"): hc0509_ref_* keys, how many reference wells (03_16) were read before 2010, by year and by first reading. Additive counts; no score moves. Was "1.0.0"  # Hollingham (2026) - 2026-12-28 (changelog 2026-12-28l; SQ-10; Martin, NRG coordinator chat: "register the 2005-09 hindcast and build it"). First issue.
+__version__ = "1.3.0"  # 2026-12-30 (changelog 2026-12-30a; Martin 2026-12-30: "We need to treat it the same as the 89 to 96 dry spell, and present the evidence the same way, only we've got slightly more wells"): 39b_04, every open-ground well's readings against its three runs, laid out as Script 39's 39_04 is for 1989-96, with the same beta_1 range; 39b_05, the long record with its periods marked and one well read in both past periods; the hc0509_beta1_*, _anom_*, _net36_*, forest per-well and _open_n_closest_* keys. Additive; no score moves. Was "1.2.1"  # 2026-12-30 (changelog 2026-12-30a; the third outside review of the Paper M redraft, Martin 2026-12-30): 39b_03's axis ends at +0.12 m. Figure only; no value moves. Was "1.2.0"  # 2026-12-30 (changelog 2026-12-29e; the outside review of the Paper M redraft: 2005-09 is not a wet period): hc0509_net_mm_yr. Additive; no score moves. Was "1.1.0"  # 2026-12-28 (changelog 2026-12-28l; Martin 2026-12-28: "And the unequal records length is also a reason why we started from 2010"): hc0509_ref_* keys, how many reference wells (03_16) were read before 2010, by year and by first reading. Additive counts; no score moves. Was "1.0.0"  # Hollingham (2026) - 2026-12-28 (changelog 2026-12-28l; SQ-10; Martin, NRG coordinator chat: "register the 2005-09 hindcast and build it"). First issue.
 
 import argparse
 import importlib.util
@@ -92,6 +97,7 @@ LABEL = {"B": "the fitted-floor model (Model B)", "A_3.7": f"the fixed-floor mod
          "A_MHW": "the fixed-floor model at mean high water"}
 GREEN = "#1f7a4d"
 GREY = "#6e6e6e"
+BOTH_WELL = "nw3"      # 39b_05 (b): the well read in both past periods whose two mean errors lie nearest the two medians
 XLIM_M = 1.0          # the figure's x range, +-1 m: a form whose run is off it is drawn at the edge with its value
 
 
@@ -147,11 +153,13 @@ def verdict(b: float, nse: float, lo: float, hi: float, n_open: int) -> tuple[st
     return ("reproduces 2005-09" if nse > config.HC0509_NSE_MIN else "reproduces the level, not the swings"), side
 
 
-def plot(tab: pd.DataFrame, band: tuple, fig_path) -> None:
+def plot(tab: pd.DataFrame, band: tuple, fig_path, open_only: bool = False) -> None:
     """Each scored well's mean 2005-09 error for the three forms, open ground above the line, over the grey band of
     the modern spans' range. Values come in; nothing is computed here."""
     apply_house_style()
     sc = tab[tab["scored"]]
+    if open_only:                                        # 1.2.0: Paper M's copy
+        sc = sc[sc["group"] == "open ground"]
     order = (sc.drop_duplicates("well").sort_values(["group_rank", "well"])["well"].tolist())
     piv = sc.pivot_table(index="well", columns="form", values="bias_m", aggfunc="first")
     grp = sc.drop_duplicates("well").set_index("well")["group"]
@@ -182,9 +190,154 @@ def plot(tab: pd.DataFrame, band: tuple, fig_path) -> None:
     ax.set_yticklabels([w.upper() for w in order], fontsize=8)
     ax.set_ylim(-0.6, len(order) - 0.4)
     ax.set_xlabel("mean error 2005\u201309 (m), model less observed: positive = model too high", fontsize=8.5)
-    ax.set_title("Each well's mean error, 2005\u201309, run from 1930 (open ground above the line, forest below)",
+    ax.set_title("Each open-ground well's mean error, 2005\u201309, run from 1930" if open_only else
+                 "Each well's mean error, 2005\u201309, run from 1930 (open ground above the line, forest below)",
                  fontsize=9.5, loc="left")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.11), ncol=2, fontsize=8, frameon=False)
+    if open_only:
+        from utils.render_utils import balance_level_names
+        ax.set_xlim(-0.8, 0.12)   # 1.2.1: every error is negative; the band ends at +0.07 m
+        balance_level_names(fig)
+        for t_ in ax.get_legend().get_texts():
+            t_.set_text(t_.get_text().replace("mean error over the modern seven-year spans (open-ground median), range", "range of the median open-ground error over the 14 modern seven-year spans"))
+    fig.tight_layout()
+    render_figure(fig, fig_path)
+    plt.close(fig)
+
+
+def beta1_runs(cl, b, d, p_mean, pet_mean) -> dict:
+    """The fitted floor's 2005-09 run at each beta_1 scaling of config.CCW_BETA1_SCALINGS, started at the unscaled
+    equilibrium, exactly as Script 39 draws its 1989-96 band."""
+    h0 = equilibrium_depth(b, p_mean, pet_mean, drainage_datum=d)
+    return {s: hindcast_well(cl, b, h0, T0, T1, s, drainage_datum=d)[0] for s in config.CCW_BETA1_SCALINGS} if np.isfinite(h0) else {}
+
+
+def plot_panels(ser: pd.DataFrame, tab: pd.DataFrame, band: tuple, fig_path) -> None:
+    """39_04's layout for 2005-09: one panel an open-ground well, then each well's mean error. Values come in."""
+    from matplotlib.dates import YearLocator, DateFormatter
+    from matplotlib.ticker import FuncFormatter
+    from utils.render_utils import balance_level_names
+    apply_house_style()
+    minus = FuncFormatter(lambda v, _p: f"{v:g}".replace("-", "\u2212"))
+    wells = list(dict.fromkeys(ser["well"]))
+    ncol = 3
+    nrow = int(np.ceil((len(wells) + 2) / ncol))              # the error panel takes the last two slots
+    fig, axes = plt.subplots(nrow, ncol, figsize=(9.0, 1.62 * nrow + 1.5), sharex=True, sharey=True)
+    ax_ = axes.ravel()
+    for i, w in enumerate(wells):
+        ax, g = ax_[i], ser[ser["well"] == w]
+        ax.fill_between(g["month"], g["pred_B_lo"], g["pred_B_hi"], color=GREEN, alpha=0.20, lw=0,
+                        label=r"fitted-floor model, $\beta_1$ range")
+        ax.plot(g["month"], g["pred_B"], "-", lw=1.4, color=GREEN, label="fitted-floor model")
+        ax.plot(g["month"], g["pred_A_3.7"], "--", lw=0.8, color="#8a8a8a", label=f"fixed-floor model at {config.DRAINAGE_DATUM:g} m")
+        ax.plot(g["month"], g["pred_A_MHW"], "-.", lw=0.8, color="#8a8a8a", label="fixed-floor model at mean high water")
+        ax.plot(g["month"], g["observed_m"], "o-", ms=2.2, lw=0.9, color="#1b1b1b", label="readings")
+        ax.axhline(0.0, color="#777777", lw=0.6, ls=":", label="ground surface")
+        ax.set_title(w.upper(), fontsize=9.5, loc="left", pad=2)
+        ax.tick_params(labelsize=8)
+        ax.xaxis.set_major_locator(YearLocator())
+        ax.xaxis.set_major_formatter(DateFormatter("%Y"))
+        ax.yaxis.set_major_formatter(minus)
+    ax_[0].set_xlim(pd.Timestamp("2005-01-01"), pd.Timestamp("2010-01-15"))
+    for ax in ax_[len(wells) - ncol + 1: len(wells)]:         # the panels with nothing drawn beneath keep their dates
+        ax.tick_params(labelbottom=True)
+    gs = axes[-1, 0].get_gridspec()
+    r0, c0 = divmod(len(wells), ncol)
+    for ax in ax_[len(wells):]:
+        ax.remove()
+    axd = fig.add_subplot(gs[r0, c0:])
+    sc = tab[tab["scored"] & tab["group"].eq("open ground")]
+    piv = sc.pivot_table(index="well", columns="form", values="bias_m", aggfunc="first").reindex(wells)
+    x = np.arange(len(wells)).astype(float)
+    if all(np.isfinite(band)):
+        axd.axhspan(band[0], band[1], color="#bdbdbd", alpha=0.45, lw=0,
+                    label="range of the median open-ground error over the 14 modern seven-year spans")
+    axd.axhline(0.0, color="#1b1b1b", lw=0.7)
+    for form, mk, off, col, fill, lab in (("B", "o", 0.0, GREEN, True, "fitted-floor model: each well's mean error"),
+                                          ("A_3.7", "s", 0.2, GREY, False, f"fixed-floor model at {config.DRAINAGE_DATUM:g} m: each well's mean error"),
+                                          ("A_MHW", "^", -0.2, GREY, False, "fixed-floor model at mean high water: each well's mean error")):
+        axd.plot(x + off, piv[form].astype(float), mk, ls="none", ms=4, color=col, mfc=(col if fill else "white"), mew=0.9, label=lab)
+    axd.set_xticks(x)
+    axd.set_xticklabels([w.upper() for w in wells], fontsize=7, rotation=60)
+    axd.tick_params(axis="y", labelsize=8)
+    axd.yaxis.set_major_formatter(minus)
+    axd.set_title("Each well's mean error (m), model less readings: negative = model too low", fontsize=9, loc="left", pad=2)
+    h, l = ax_[0].get_legend_handles_labels()
+    h2, l2 = axd.get_legend_handles_labels()
+    fig.legend(h + h2, l + l2, loc="lower center", ncol=2, fontsize=8.5, frameon=False, bbox_to_anchor=(0.5, 0.0))
+    fig.supylabel("water table (m; 0 = ground, negative below)", fontsize=9)
+    fig.suptitle("The 2005\u201309 readings and the hindcast. Coefficients fitted on the comparison window, January 2018 to February 2026", fontsize=9)
+    balance_level_names(fig)
+    fig.tight_layout(rect=(0, 1.2 / fig.get_size_inches()[1], 1, 1), h_pad=0.5)
+    render_figure(fig, fig_path)
+    plt.close(fig)
+
+
+def long_record(s39, cl, mb, wells_clean, p_mean, pet_mean) -> pd.DataFrame | None:
+    """39b_05: Script 48's four runs at one well (48_13), and BOTH_WELL's readings, old and new, against its
+    fitted-floor run from 1930. Twelve-month means: the run needs 11 of the 12 months, the readings 9."""
+    from utils.hindcast_utils import load_ccw, observed_series
+    if not paths.OUT_48_OPEN_DUNE_MEAN_1930.exists() or BOTH_WELL not in mb:
+        warn("48_13 is absent, or 39b_05's well has no fitted floor; 39b_05 is not drawn")
+        return None
+    a = pd.read_csv(paths.OUT_48_OPEN_DUNE_MEAN_1930, parse_dates=["month"]).set_index("month")
+    p39 = pd.read_csv(paths.OUT_39_PER_WELL)
+    p39 = p39[p39["well"].map(normalize_well_name) == BOTH_WELL].iloc[0]
+    old, _n = observed_series(load_ccw()[0], p39["code"], p39["datum_offset_m"])
+    col = {normalize_well_name(c): c for c in wells_clean.columns}[BOTH_WELL]
+    new = drop_filled(_month_start(pd.to_numeric(wells_clean[col], errors="coerce").dropna()).rename(col), col)
+    ob = pd.concat([old, new]); ob = ob.groupby(ob.index).mean()
+    b, d = mb[BOTH_WELL]
+    run, _s = hindcast_well(cl, b, equilibrium_depth(b, p_mean, pet_mean, drainage_datum=d), cl.index.min(),
+                            cl.index.max(), 1.0, drainage_datum=d)
+    idx = pd.date_range(cl.index.min(), pd.Timestamp(config.REFERENCE_CUTOFF_DATE), freq="MS")
+    out = a.reindex(idx).rename(columns={"observed_m": "a_observed_m"})
+    out["b_observed_m"], out["b_fitted_floor_m"] = ob.reindex(idx), run.reindex(idx)
+    out["b_observed_12m"] = out["b_observed_m"].rolling(12, min_periods=9).mean()
+    out["b_fitted_floor_12m"] = out["b_fitted_floor_m"].rolling(12, min_periods=11).mean()
+    out.index.name = "month"
+    return out
+
+
+def plot_long_record(lr: pd.DataFrame, well_a: str, fig_path) -> None:
+    from matplotlib.ticker import FuncFormatter
+    from matplotlib.dates import YearLocator, DateFormatter
+    from utils.hindcast_utils import load_ccw
+    apply_house_style()
+    minus = FuncFormatter(lambda v, _p: f"{v:g}".replace("-", "\u2212"))
+    T, end = pd.Timestamp, pd.offsets.MonthEnd(0)
+    ccw = load_ccw()[0]["month"]
+    r0, r1 = (pd.Period(x, "M").to_timestamp() for x in config.RANWELL_HINDCAST_SPAN)
+    spans = [("Ranwell\n1951\u201353", r0, r1 + end, "#9ecae1"), ("CCW\n1989\u201396", ccw.min(), ccw.max() + end, "#fdd0a2"),
+             ("wet\n1998\u2013\n2000", T("1998-01-01"), T("2000-12-31"), "#6baed6"),
+             ("network\nstarts\n2005\u201309", T("2005-03-01"), T1 + end, "#b2dfa8"),
+             ("models\nfitted\n2018\u201326", T(config.COMPARISON_WINDOW_START), T(config.REFERENCE_CUTOFF_DATE), "0.85")]
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(7.2, 5.8), sharex=True)
+    for ax in (a1, a2):
+        for _t, s_, e_, c_ in spans:
+            ax.axvspan(s_, e_, color=c_, alpha=0.5, lw=0, zorder=0)
+        ax.grid(True, ls="--", alpha=0.35, lw=0.5)
+        ax.tick_params(labelsize=8)
+        ax.yaxis.set_major_formatter(minus)
+    for t_, s_, e_, _c in spans:
+        a1.annotate(t_, (s_ + (e_ - s_) / 2, 1), xycoords=("data", "axes fraction"), xytext=(0, 3), textcoords="offset points",
+                    ha="center", va="bottom", fontsize=7.5, linespacing=1.05)
+    for c_, lab, col, ls in (("water_budget_m", "water budget", "#7b3294", "-."), ("tlm_m", "TLM", "#d95f02", ":"),
+                             ("fixed_floor_m", f"fixed-floor model, {config.DRAINAGE_DATUM:g} m", "0.5", "--"),
+                             ("fitted_floor_m", "balance-level model", GREEN, "-"), ("a_observed_m", "readings", "black", "-")):
+        a1.plot(lr.index, lr[c_], color=col, ls=ls, lw=1.0, label=lab)
+    a1.set_ylim(bottom=-14.5)
+    a1.legend(loc="upper left", fontsize=7.5, frameon=False)
+    a1.set_title(f"(a) The four models at {well_a.upper()}, month by month", fontsize=8.5, loc="left", y=0.02, x=0.008)
+    a2.plot(lr.index, lr["b_fitted_floor_12m"], color=GREEN, lw=1.6, label="balance-level model")
+    a2.plot(lr.index, lr["b_observed_12m"], color="black", lw=1.8, label="readings")
+    a2.set_ylim(-1.45, 0.15)
+    a2.legend(loc="upper left", fontsize=7.5, frameon=False, ncol=2)
+    a2.set_title(f"(b) {BOTH_WELL.upper()}, mean of the last twelve months", fontsize=8.5, loc="left", y=0.02, x=0.008)
+    fig.supylabel("water table (m; 0 = ground, negative below)", fontsize=8.5)
+    a2.set_xlim(T("1930-01-01"), T("2027-06-01"))
+    a2.xaxis.set_major_locator(YearLocator(10))
+    a2.xaxis.set_major_formatter(DateFormatter("%Y"))
     fig.tight_layout()
     render_figure(fig, fig_path)
     plt.close(fig)
@@ -213,6 +366,7 @@ def main(no_fig: bool = False) -> int:
 
     phase(2, "Each well read in 2005-09: admit, run from 1930 and from its first reading, score")
     rows, n_read_any = [], 0
+    series, b1_bias = [], []
     for col in wells_clean.columns:
         k = normalize_well_name(col)
         ob = well_obs(wells_clean, col, k)
@@ -264,6 +418,19 @@ def main(no_fig: bool = False) -> int:
                 continue
             preds[f], spin = hindcast_well(cl, b, h0, T0, T1, 1.0, drainage_datum=d)
         sc1930 = {r["form"]: r for r in s39.three_form_scores(ob, k, 0.0, preds)}
+        by_b1 = beta1_runs(cl, bb, db, p_mean, pet_mean)                 # 1.3.0: 39_04's green band
+        for s_, p_ in by_b1.items():
+            b1_bias.append(dict(well=k, group=group, scaling=s_, bias_m=next(
+                r["bias_m"] for r in s39.three_form_scores(ob, k, 0.0, {"B": p_}))))
+        if group == "open ground":
+            t_ = pd.date_range(T0, T1, freq="MS")
+            rd = ob.loc[~ob["censored_at_pipe_base"]].set_index("month")["depth_m_bg"]
+            band_ = pd.concat(list(by_b1.values()), axis=1)
+            series.append(pd.DataFrame({"well": k, "month": t_, "observed_m": rd.reindex(t_).values,
+                                        "pred_B": preds["B"].reindex(t_).values, "pred_B_lo": band_.min(axis=1).reindex(t_).values,
+                                        "pred_B_hi": band_.max(axis=1).reindex(t_).values,
+                                        **{f"pred_{f}": (preds[f].reindex(t_).values if preds.get(f) is not None else np.nan)
+                                           for f in ("A_3.7", "A_MHW")}}))
         first = s39.from_first_reading(ob, k, 0.0, cl, T1, {f: ((*coefs[f][0], coefs[f][1], 0.0) if f in coefs
                                                                 else None) for f in FORMS})
         scf = {r["form"]: r for r in s39.three_form_scores(ob, k, 0.0, first)}
@@ -284,8 +451,19 @@ def main(no_fig: bool = False) -> int:
     tab = pd.DataFrame(rows)
     tab.to_csv(OUT_39B_PER_WELL, index=False, float_format="%.6g")
     saved(f"{OUT_39B_PER_WELL.name} ({len(tab)} rows)")
+    ser = pd.concat(series, ignore_index=True)
+    ser.to_csv(paths.OUT_39B_OPEN_SERIES, index=False, float_format="%.5g")
+    saved(f"{paths.OUT_39B_OPEN_SERIES.name} ({ser['well'].nunique()} wells)")
+    lr = long_record(s39, cl, mb, wells_clean, p_mean, pet_mean)
+    if lr is not None:
+        lr.to_csv(paths.OUT_39B_LONG_RECORD, float_format="%.5g")
+        saved(paths.OUT_39B_LONG_RECORD.name)
     if not no_fig:
+        plot_panels(ser, tab, (lo, hi), paths.OUT_39B_OPEN_SERIES_FIG)
+        if lr is not None:
+            plot_long_record(lr, config.FIGURE_WELL_FIXED["open_dune"], paths.OUT_39B_LONG_RECORD_FIG)
         plot(tab, (lo, hi), OUT_39B_FIG)
+        plot(tab, (lo, hi), paths.OUT_39B_FIG_OPEN, open_only=True)
         saved(OUT_39B_FIG.name)
 
     phase(3, "Report numbers and the verdict")
@@ -298,6 +476,8 @@ def main(no_fig: bool = False) -> int:
     rr.add("hc0509_window_last_month", f"{T1:%Y-%m}", unit="month", note="last month of the hindcast window (config.HC0509_END)")
     rr.add("hc0509_record_first_month", f"{wl['first_read'].min():%Y-%m}", unit="month",
            note="first month a scored well was read in the window (the network's first reading)")
+    _net = (cl["P_m"] - cl["PET"]) * 1000.0
+    rr.add("hc0509_net_mm_yr", float(_net.loc[T0:T1].mean() * 12), unit="mm/yr", note="rainfall less PET over the window, mm a year")
     rr.add("hc0509_min_months", config.HC0509_MIN_MONTHS, unit="months",
            note="config.HC0509_MIN_MONTHS: read months a well needs in the window to be scored (RECLEN_MIN_FIT_MONTHS)")
     rr.add("hc0509_min_open_wells", config.HC0509_MIN_OPEN_WELLS, unit="wells",
@@ -344,6 +524,47 @@ def main(no_fig: bool = False) -> int:
         for q, u in (("bias_m", "m"), ("nse", "")):
             rr.add(f"hc0509_1930_well_{r.well}_{q}_B", float(getattr(r, q)), unit=u, well=r.well.upper(),
                    note=f"{r.well.upper()} ({r.group}): {q} over 2005-09, the fitted floor run from 1930")
+    # 1.3.0 (Martin 2026-12-30: "treat it the same as the 89 to 96 dry spell"): the beta_1 range, which form comes nearest,
+    # the weather of the three years before, and how high the wells stood.
+    b1 = pd.DataFrame(b1_bias)
+    b1 = b1[b1["group"].eq("open ground")].groupby("scaling")["bias_m"].median()
+    s_max = max(config.CCW_BETA1_SCALINGS)
+    rr.add("hc0509_beta1_max_pct", (s_max - 1.0) * 100.0, unit="%", note="largest beta_1 scaling run (config.CCW_BETA1_SCALINGS), percent above the fitted value")
+    rr.add("hc0509_beta1_max_open_bias_m_median_B", float(b1.loc[s_max]), unit="m",
+           note="median open-ground bias over 2005-09, the fitted floor run from 1930 with beta_1 at that scaling")
+    ye = ser.assign(e=ser["pred_B"] - ser["observed_m"], y=ser["month"].dt.year).pivot_table(index="well", columns="y", values="e")
+    full_ = ye[ye[T0.year].notna()]
+    for y in range(T0.year, T1.year + 1):
+        rr.add(f"hc0509_1930_open_bias_m_{y}_B", float(ye[y].median()), unit="m", note=f"median over the {int(ye[y].notna().sum())} open-ground wells read in {y} of each well's mean error that year, fitted floor run from 1930")
+        rr.add(f"hc0509_1930_open_bias_m_{y}_firstwells_B", float(full_[y].median()), unit="m", note=f"the same at the {len(full_)} wells read from {T0.year}")
+    bw_ = sc[sel["open"] & sc["form"].eq("B")]["bias_m"]
+    rr.add("hc0509_1930_open_n_bias_within_10cm_B", int((bw_.abs() < 0.1).sum()), unit="wells", note="open-ground wells whose mean error over 2005-09 is under 0.1 m in size, fitted floor run from 1930")
+    rr.add("hc0509_1930_open_bias_m_median_less2_B", float(bw_.sort_values().iloc[2:].median()), unit="m", note="the open-ground median error with the two wells of largest error left out")
+    for grp, m in sel.items():
+        q_ = sc[m].pivot_table(index="well", columns="form", values="bias_m", aggfunc="first").abs()
+        for f in FORMS:
+            rr.add(f"hc0509_1930_{grp}_n_closest_{SLUG[f]}", int((q_.idxmin(axis=1) == f).sum()), unit="wells",
+                   note=f"{grp} wells where {LABEL[f]}, run from 1930, has the smallest mean error of the three over 2005-09")
+    for r in sc[sel["forest"] & sc["form"].ne("B")].itertuples():
+        rr.add(f"hc0509_1930_well_{r.well}_nse_{SLUG[r.form]}", float(r.nse), unit="", well=r.well.upper(),
+               note=f"{r.well.upper()} (forest): NSE over 2005-09, {LABEL[r.form]}, run from 1930")
+        rr.add(f"hc0509_1930_well_{r.well}_bias_m_{SLUG[r.form]}", float(r.bias_m), unit="m", well=r.well.upper(),
+               note=f"{r.well.upper()} (forest): mean error over 2005-09, {LABEL[r.form]}, run from 1930")
+    n36 = _net.reindex(pd.date_range(cl.index.min(), cl.index.max(), freq="MS")).rolling(36, min_periods=35).mean() * 12
+    for y in range(T0.year, T1.year + 1):
+        rr.add(f"hc0509_net36_to_{y}_mm_yr", float(n36.loc[f"{y}-12-01"]), unit="mm/yr", note=f"rainfall less PET over the three years {y - 2}-{y}, mm a year")
+    ow = {normalize_well_name(c): c for c in wells_clean.columns}
+    lv = pd.DataFrame({k: drop_filled(_month_start(pd.to_numeric(wells_clean[ow[k]], errors="coerce").dropna()).rename(ow[k]), ow[k])
+                       for k in wl.loc[wl["group"].eq("open ground"), "well"]})
+    ref_ = lv.loc[pd.Timestamp(config.RECORD_FIT_START):pd.Timestamp(config.REFERENCE_CUTOFF_DATE)]
+    clim = ref_.groupby(ref_.index.month).mean()
+    an = lv - clim.reindex(lv.index.month).set_index(lv.index)
+    amed = an.median(axis=1)
+    for y in range(T0.year, T1.year + 2):
+        rr.add(f"hc0509_anom_m_{y}", float(amed.loc[str(y)].mean()), unit="m",
+               note=f"{y}: median over the scored open-ground wells read each month of the level less that well's own mean for the calendar month since {config.RECORD_FIT_START}, averaged over the year")
+    rr.add("hc0509_anom_m_max_year_since_2010", float(amed.loc[pd.Timestamp(config.RECORD_FIT_START):].groupby(lambda t: t.year).mean().max()), unit="m",
+           note="the same, the highest calendar year since the fit record begins")
     # 1.1.0 (Martin 2026-12-28: "And the unequal records length is also a reason why we started from 2010"): how many
     # of the reference network (the wells with a comparison-window fit, 03_16) were read before 2010. A read month is a
     # reading Script 01 did not fill (D-387), as above. Additive; counts only, no score.

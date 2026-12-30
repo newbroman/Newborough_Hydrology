@@ -2,6 +2,7 @@ Parameter,Well,Era,Value,Unit,Note
 hc0509_window_first_month,,,2005-01,month,first month of the hindcast window (config.HC0509_START)
 hc0509_window_last_month,,,2009-12,month,last month of the hindcast window (config.HC0509_END)
 hc0509_record_first_month,,,2005-03,month,first month a scored well was read in the window (the network's first reading)
+hc0509_net_mm_yr,,,233.30567510191065,mm/yr,"rainfall less PET over the window, mm a year"
 hc0509_min_months,,,24.0,months,config.HC0509_MIN_MONTHS: read months a well needs in the window to be scored (RECLEN_MIN_FIT_MONTHS)
 hc0509_min_open_wells,,,4.0,wells,config.HC0509_MIN_OPEN_WELLS: fewer open-ground wells and the verdict is 'not decided'
 hc0509_nse_min,,,0.0,,config.HC0509_NSE_MIN: the NSE the open-ground median must exceed
@@ -91,6 +92,66 @@ hc0509_1930_well_ceh17_bias_m_B,CEH17,,-0.49343387475476236,m,"CEH17 (forest): b
 hc0509_1930_well_ceh17_nse_B,CEH17,,-3.9975063010571246,,"CEH17 (forest): nse over 2005-09, the fitted floor run from 1930"
 hc0509_1930_well_ceh18_bias_m_B,CEH18,,-0.35088463530269814,m,"CEH18 (open ground): bias_m over 2005-09, the fitted floor run from 1930"
 hc0509_1930_well_ceh18_nse_B,CEH18,,-1.0017876433155655,,"CEH18 (open ground): nse over 2005-09, the fitted floor run from 1930"
+hc0509_beta1_max_pct,,,10.000000000000009,%,"largest beta_1 scaling run (config.CCW_BETA1_SCALINGS), percent above the fitted value"
+hc0509_beta1_max_open_bias_m_median_B,,,-0.04175706027871713,m,"median open-ground bias over 2005-09, the fitted floor run from 1930 with beta_1 at that scaling"
+hc0509_1930_open_bias_m_2005_B,,,-0.5431316009796548,m,"median over the 7 open-ground wells read in 2005 of each well's mean error that year, fitted floor run from 1930"
+hc0509_1930_open_bias_m_2005_firstwells_B,,,-0.5431316009796548,m,the same at the 7 wells read from 2005
+hc0509_1930_open_bias_m_2006_B,,,-0.38275129468298413,m,"median over the 15 open-ground wells read in 2006 of each well's mean error that year, fitted floor run from 1930"
+hc0509_1930_open_bias_m_2006_firstwells_B,,,-0.4472702758804719,m,the same at the 7 wells read from 2005
+hc0509_1930_open_bias_m_2007_B,,,-0.2551723140851565,m,"median over the 16 open-ground wells read in 2007 of each well's mean error that year, fitted floor run from 1930"
+hc0509_1930_open_bias_m_2007_firstwells_B,,,-0.27646211013416877,m,the same at the 7 wells read from 2005
+hc0509_1930_open_bias_m_2008_B,,,-0.1379888927947644,m,"median over the 16 open-ground wells read in 2008 of each well's mean error that year, fitted floor run from 1930"
+hc0509_1930_open_bias_m_2008_firstwells_B,,,-0.14729127906110162,m,the same at the 7 wells read from 2005
+hc0509_1930_open_bias_m_2009_B,,,-0.12052711152583115,m,"median over the 16 open-ground wells read in 2009 of each well's mean error that year, fitted floor run from 1930"
+hc0509_1930_open_bias_m_2009_firstwells_B,,,-0.12804331305431974,m,the same at the 7 wells read from 2005
+hc0509_1930_open_n_bias_within_10cm_B,,,4.0,wells,"open-ground wells whose mean error over 2005-09 is under 0.1 m in size, fitted floor run from 1930"
+hc0509_1930_open_bias_m_median_less2_B,,,-0.23819532480969238,m,the open-ground median error with the two wells of largest error left out
+hc0509_1930_open_n_closest_B,,,15.0,wells,"open wells where the fitted-floor model (Model B), run from 1930, has the smallest mean error of the three over 2005-09"
+hc0509_1930_open_n_closest_A37,,,1.0,wells,"open wells where the fixed-floor model at 3.7 m, run from 1930, has the smallest mean error of the three over 2005-09"
+hc0509_1930_open_n_closest_AMHW,,,0.0,wells,"open wells where the fixed-floor model at mean high water, run from 1930, has the smallest mean error of the three over 2005-09"
+hc0509_1930_forest_n_closest_B,,,6.0,wells,"forest wells where the fitted-floor model (Model B), run from 1930, has the smallest mean error of the three over 2005-09"
+hc0509_1930_forest_n_closest_A37,,,1.0,wells,"forest wells where the fixed-floor model at 3.7 m, run from 1930, has the smallest mean error of the three over 2005-09"
+hc0509_1930_forest_n_closest_AMHW,,,0.0,wells,"forest wells where the fixed-floor model at mean high water, run from 1930, has the smallest mean error of the three over 2005-09"
+hc0509_1930_well_nw9_nse_A37,NW9,,-5.0216129486136,,"NW9 (forest): NSE over 2005-09, the fixed-floor model at 3.7 m, run from 1930"
+hc0509_1930_well_nw9_bias_m_A37,NW9,,-0.6395769092506995,m,"NW9 (forest): mean error over 2005-09, the fixed-floor model at 3.7 m, run from 1930"
+hc0509_1930_well_nw9_nse_AMHW,NW9,,-4.676596536295304,,"NW9 (forest): NSE over 2005-09, the fixed-floor model at mean high water, run from 1930"
+hc0509_1930_well_nw9_bias_m_AMHW,NW9,,-0.6216800269989432,m,"NW9 (forest): mean error over 2005-09, the fixed-floor model at mean high water, run from 1930"
+hc0509_1930_well_nw10_nse_A37,NW10,,0.424701523179313,,"NW10 (forest): NSE over 2005-09, the fixed-floor model at 3.7 m, run from 1930"
+hc0509_1930_well_nw10_bias_m_A37,NW10,,-0.14007365465659005,m,"NW10 (forest): mean error over 2005-09, the fixed-floor model at 3.7 m, run from 1930"
+hc0509_1930_well_nw10_nse_AMHW,NW10,,-1.0977771931442204,,"NW10 (forest): NSE over 2005-09, the fixed-floor model at mean high water, run from 1930"
+hc0509_1930_well_nw10_bias_m_AMHW,NW10,,-0.3588624380586552,m,"NW10 (forest): mean error over 2005-09, the fixed-floor model at mean high water, run from 1930"
+hc0509_1930_well_nw11_nse_A37,NW11,,0.5223429345322486,,"NW11 (forest): NSE over 2005-09, the fixed-floor model at 3.7 m, run from 1930"
+hc0509_1930_well_nw11_bias_m_A37,NW11,,-0.13361899520165435,m,"NW11 (forest): mean error over 2005-09, the fixed-floor model at 3.7 m, run from 1930"
+hc0509_1930_well_nw11_nse_AMHW,NW11,,-0.8271666410528407,,"NW11 (forest): NSE over 2005-09, the fixed-floor model at mean high water, run from 1930"
+hc0509_1930_well_nw11_bias_m_AMHW,NW11,,-0.33464076808741827,m,"NW11 (forest): mean error over 2005-09, the fixed-floor model at mean high water, run from 1930"
+hc0509_1930_well_ceh2_nse_A37,CEH2,,-1.2959261244094291,,"CEH2 (forest): NSE over 2005-09, the fixed-floor model at 3.7 m, run from 1930"
+hc0509_1930_well_ceh2_bias_m_A37,CEH2,,-0.4150578373613727,m,"CEH2 (forest): mean error over 2005-09, the fixed-floor model at 3.7 m, run from 1930"
+hc0509_1930_well_ceh2_nse_AMHW,CEH2,,-6.135553165520847,,"CEH2 (forest): NSE over 2005-09, the fixed-floor model at mean high water, run from 1930"
+hc0509_1930_well_ceh2_bias_m_AMHW,CEH2,,-0.8056766082836898,m,"CEH2 (forest): mean error over 2005-09, the fixed-floor model at mean high water, run from 1930"
+hc0509_1930_well_ceh13_nse_A37,CEH13,,-33.16402595954159,,"CEH13 (forest): NSE over 2005-09, the fixed-floor model at 3.7 m, run from 1930"
+hc0509_1930_well_ceh13_bias_m_A37,CEH13,,1.5239276935706507,m,"CEH13 (forest): mean error over 2005-09, the fixed-floor model at 3.7 m, run from 1930"
+hc0509_1930_well_ceh13_nse_AMHW,CEH13,,-232090.33552359673,,"CEH13 (forest): NSE over 2005-09, the fixed-floor model at mean high water, run from 1930"
+hc0509_1930_well_ceh13_bias_m_AMHW,CEH13,,126.71669643948916,m,"CEH13 (forest): mean error over 2005-09, the fixed-floor model at mean high water, run from 1930"
+hc0509_1930_well_ceh16_nse_A37,CEH16,,-3.282234479092688,,"CEH16 (forest): NSE over 2005-09, the fixed-floor model at 3.7 m, run from 1930"
+hc0509_1930_well_ceh16_bias_m_A37,CEH16,,-0.4328684782310249,m,"CEH16 (forest): mean error over 2005-09, the fixed-floor model at 3.7 m, run from 1930"
+hc0509_1930_well_ceh16_nse_AMHW,CEH16,,-3.578551654629444,,"CEH16 (forest): NSE over 2005-09, the fixed-floor model at mean high water, run from 1930"
+hc0509_1930_well_ceh16_bias_m_AMHW,CEH16,,-0.4476840421949347,m,"CEH16 (forest): mean error over 2005-09, the fixed-floor model at mean high water, run from 1930"
+hc0509_1930_well_ceh17_nse_A37,CEH17,,-4.376451153031281,,"CEH17 (forest): NSE over 2005-09, the fixed-floor model at 3.7 m, run from 1930"
+hc0509_1930_well_ceh17_bias_m_A37,CEH17,,-0.5072617213392289,m,"CEH17 (forest): mean error over 2005-09, the fixed-floor model at 3.7 m, run from 1930"
+hc0509_1930_well_ceh17_nse_AMHW,CEH17,,-4.617704667079549,,"CEH17 (forest): NSE over 2005-09, the fixed-floor model at mean high water, run from 1930"
+hc0509_1930_well_ceh17_bias_m_AMHW,CEH17,,-0.5170906998990235,m,"CEH17 (forest): mean error over 2005-09, the fixed-floor model at mean high water, run from 1930"
+hc0509_net36_to_2005_mm_yr,,,126.88179763052355,mm/yr,"rainfall less PET over the three years 2003-2005, mm a year"
+hc0509_net36_to_2006_mm_yr,,,187.27297101514117,mm/yr,"rainfall less PET over the three years 2004-2006, mm a year"
+hc0509_net36_to_2007_mm_yr,,,182.6019197789446,mm/yr,"rainfall less PET over the three years 2005-2007, mm a year"
+hc0509_net36_to_2008_mm_yr,,,274.1474707266427,mm/yr,"rainfall less PET over the three years 2006-2008, mm a year"
+hc0509_net36_to_2009_mm_yr,,,252.10997529557284,mm/yr,"rainfall less PET over the three years 2007-2009, mm a year"
+hc0509_anom_m_2005,,,0.33550462962962957,m,"2005: median over the scored open-ground wells read each month of the level less that well's own mean for the calendar month since 2010-01-01, averaged over the year"
+hc0509_anom_m_2006,,,0.33385813492063493,m,"2006: median over the scored open-ground wells read each month of the level less that well's own mean for the calendar month since 2010-01-01, averaged over the year"
+hc0509_anom_m_2007,,,0.24045931529663148,m,"2007: median over the scored open-ground wells read each month of the level less that well's own mean for the calendar month since 2010-01-01, averaged over the year"
+hc0509_anom_m_2008,,,0.29718693887811537,m,"2008: median over the scored open-ground wells read each month of the level less that well's own mean for the calendar month since 2010-01-01, averaged over the year"
+hc0509_anom_m_2009,,,0.14797514117826616,m,"2009: median over the scored open-ground wells read each month of the level less that well's own mean for the calendar month since 2010-01-01, averaged over the year"
+hc0509_anom_m_2010,,,0.016132557189542474,m,"2010: median over the scored open-ground wells read each month of the level less that well's own mean for the calendar month since 2010-01-01, averaged over the year"
+hc0509_anom_m_max_year_since_2010,,,0.32984274334733893,m,"the same, the highest calendar year since the fit record begins"
 hc0509_ref_n_wells,,,66.0,wells,wells in the reference network (a comparison-window fit in 03_16)
 hc0509_ref_n_read_pre2010,,,30.0,wells,reference wells read at any time in 2005-01..2009-12 (a month Script 01 filled not counted)
 hc0509_ref_n_first_read_2010_on,,,36.0,wells,reference wells first read in 2010 or later

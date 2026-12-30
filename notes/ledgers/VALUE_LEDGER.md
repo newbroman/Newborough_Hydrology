@@ -780,7 +780,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | Edge · P_value | p | significance probability | `10f_02_synthetic_control_results.csv` | 0.1891 | volatile | report9 | ok |
 | Edge · R2 | R² | coefficient of determination | `10l_01_four_zone_summer_results.csv` | 0.7242 | volatile | Newborough_Methods_Supplement, report9 | ok |
 | Edge · clearfell_p |  |  | `10l_01_four_zone_summer_results.csv` | 0.162246 | volatile | Newborough_Methods_Supplement | ok |
-| Elevation_m · C4_max |  |  | `10c_forest_zone_cluster_summary.csv` | 14.42 | volatile | Newborough_Methods_Supplement, Supplementary_Material, report9, site_geography | ok |
+| Elevation_m · C4_max |  |  | `10c_forest_zone_cluster_summary.csv` | 14.42 | volatile | Newborough_Methods_Supplement, Supplementary_Material, report9 | ok |
 | Elevation_m · C4_mean |  |  | `10c_forest_zone_cluster_summary.csv` | 10.601 | volatile | Paper1, report9 | ok |
 | FALL_WIN_MIN_LATE |  |  | `config.py` | 1 | constant | PaperM_JoH | ok |
 | FE1 · EWI_m_bg |  |  | `26_ewi_msl5_comparison.csv` | -0.857198 | volatile | Supplementary_Material | ok |
@@ -1453,7 +1453,7 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 | ewi_msl5_forest_holdout_rmse_mm |  |  | `26_report_numbers.csv` | 124.746 | volatile | report9 | ok |
 | ewi_msl5_intercept_a |  |  | `26_report_numbers.csv` | 0.309448 | volatile | Newborough_Methods_Supplement, report9 | ok |
 | ewi_msl5_n_calibration |  |  | `26_report_numbers.csv` | 60 | volatile | Newborough_Methods_Supplement, report9 | ok |
-| ewi_msl5_rmse_mm_open_dune |  |  | `26_report_numbers.csv` | 92.5085 | volatile | report, report12 | ⚠ 2 |
+| ewi_msl5_rmse_mm_open_dune |  |  | `26_report_numbers.csv` | 92.5085 | volatile | report, report10, report12 | ok |
 | ewi_msl5_slope_b |  |  | `26_report_numbers.csv` | 0.964055 | volatile | Newborough_Methods_Supplement, report9 | ok |
 | exp_c_far_well_basis_se_mm_yr |  |  | `25_report_numbers.csv` | 0.619997 | volatile | report10, report12 | ok |
 | fe1 / 2025 · MSL5_m_bg |  |  | `26_msl_5yr_per_well.csv` | -0.354667 | volatile | Supplementary_Material | ok |
@@ -2045,5 +2045,5 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 
 *Was build_number_ledger.py's gate (T-82, 2026-12-08). Every committed `*report_numbers*.csv`, keyed by (Parameter, Well, Era). A key emitted with two materially different values by two files is a fault: `--check` fails on it.*
 
-**13867 row(s)** in **83 file(s)**, **11828 distinct key(s)**, **0 collision(s)**.
+**15800 row(s)** in **92 file(s)**, **13739 distinct key(s)**, **0 collision(s)**.
 

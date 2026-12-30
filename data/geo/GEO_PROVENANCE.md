@@ -628,6 +628,8 @@ so each file states its own origin:
 | `site_outline.geojson` | `tools/make_site_outline.py` — the exact union of `site_boundary.kml` (D-204, 2026-09-27) | yes | `map_utils.load_site_outline` → `11b`, `18`/IDW maps, `19`, `20`, `40`, `41`, `45` |
 | `streams.kml` | plain KML, no tool signature — written by `mask_streams_to_land.py` | yes | `20`, `map_utils`, `living/` |
 | `streams_raw.kml` | GRASS `r.watershed` + `r.to.vect` from `newborough_dem.tif`, exported by `v.out.ogr` (regenerated 2026-09-27) | yes | `mask_streams_to_land` |
+| `lake_outlet.geojson` | `tools/make_lake_outlet.py` (2026-12-30) — the route along `streams.kml` from Llyn Rhos-Ddu to the tidal ground of the Afon Braint (below mean high water springs); traced on the LiDAR, not surveyed; Martin asked 2026-12-30 whether it follows the ditch | yes | `48` (Paper M's site map) |
+| `locator_coast.geojson` | Natural Earth 1:10m coastline (public domain, naturalearthdata.com), clipped to 6.2-2.2 W, 51.2-54.4 N, 2026-12-30 | yes | `48` (the locator inset) |
 | `Features.kml` | plain KML, no tool signature | yes | `19`, `20`, `24b`, `29`, `31`, `11b`, `living/` |
 | `forest_boundary.geojson` | GeoJSON | yes | `paths.py` (`DATA_FOREST_BOUNDARY`) |
 | `clearfell.kml` | **QGIS export** | yes | `13`, `19`, `11b`, `map_utils`, `living/` |

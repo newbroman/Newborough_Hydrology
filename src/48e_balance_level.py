@@ -30,7 +30,7 @@ OUTPUTS (outputs/48e_balance_level/, paths.DIR_48E; --out writes elsewhere, for 
 """
 from __future__ import annotations
 
-__version__ = "1.0.0"  # Hollingham (2026) - 2026-12-29 (changelog 2026-12-29d; SQ-14 to SQ-17; Martin, NRG coordinator thread: "Yes, build the one pipeline step"). First issue.
+__version__ = "1.1.0"  # 2026-12-30 (changelog 2026-12-29e; Martin 2026-12-29: the map of the dome "which showed the positions of the wells around the lake and how they fit the surface", and "the map needs to draw the KMLs of the lake"): 48e_06, the dome with each open well's balance level, and balance_line_* keys. No existing number moves. Was "1.0.0"  # Hollingham (2026) - 2026-12-29 (changelog 2026-12-29d; SQ-14 to SQ-17; Martin, NRG coordinator thread: "Yes, build the one pipeline step"). First issue.
 
 import argparse
 import sys
@@ -194,6 +194,137 @@ def plot(t, lk, tr, tw, edge, fig_path) -> None:
     bx.set_title("(b) From Llyn Rhos-Ddu into the warren", fontsize=9, loc="left")
     bx.legend(fontsize=6.8, frameon=False)
     fig.tight_layout()
+    render_figure(fig, fig_path)
+    plt.close(fig)
+
+
+def _dome_crest(r_, z_, tr_mean, crest_m):
+    """The crest of the mean water table, by eye-free search: at every 40 m along the normal to the section line through its
+    highest point, the highest surface value within 500 m parallel to the line. Returns the smoothed line and where it leaves
+    the wells (north-westward it is drawn dashed). For the figure only."""
+    a, b = tr_mean.iloc[0], tr_mean.iloc[-1]
+    u = np.array([b.E - a.E, b.N - a.N], float)
+    u /= np.hypot(*u)
+    v = np.array([u[1], -u[0]])
+    v *= np.sign(v[1])
+    c = tr_mean.loc[(tr_mean["distance_m"] - crest_m).abs().idxmin(), ["E", "N"]].to_numpy(float)
+    rows = []
+    for s in range(-1100, 1000, 40):
+        pr = [(sample(r_, z_, *(c + s * v + k * u)), k) for k in range(-500, 501, 20)]
+        pr = [q for q in pr if np.isfinite(q[0])]
+        if pr:
+            k = max(pr)[1]
+            rows.append((s, *(c + s * v + k * u)))
+    q = pd.DataFrame(rows, columns=["s", "E", "N"])
+    sm = q[["E", "N"]].rolling(7, center=True, min_periods=1).mean()
+    solid = sm[q["s"] <= 360]
+    far = q[(q["s"] >= 360) & (q["s"] <= 900)]
+    slope = np.polyfit(far["N"] - far["N"].iloc[0], far["E"], 1)
+    n_ = np.array([solid["N"].iloc[-1], 364950.0])
+    e_ = np.array([solid["E"].iloc[-1], np.polyval(slope, n_[1] - far["N"].iloc[0])])
+    return solid, e_, n_
+
+
+def plot_dome(lk, tr, tw, maod, loc, lake_name, dome_mean, fig_path) -> None:
+    """Paper M (Martin, 2026-12-29): (a) the kriged mean water table with its crest, the flow, the wells and the lake from its
+    outline in Features.kml; (b) the section from the lake over the crest to the shore with each open well's balance level.
+    Values come in; nothing is computed here but the crest line and the arrows."""
+    import json
+    import geopandas as gpd
+    import matplotlib.patheffects as pe
+    from matplotlib.colors import LightSource
+    from rasterio.enums import Resampling
+    apply_house_style()
+    e0, e1, n0, n1 = 240800, 243500, 362500, 365250
+    navy, red, halo = "#123f66", "#b00020", [pe.withStroke(linewidth=2.2, foreground="white")]
+    r_, z_ = raster(paths.out_01b_surface("mean"))
+    z = np.where(np.isfinite(z_), z_, np.nan).astype(float)
+    dx = r_.res[0]
+    x = r_.bounds.left + dx * (np.arange(z.shape[1]) + 0.5)
+    y = r_.bounds.top - dx * (np.arange(z.shape[0]) + 0.5)
+    fig, (ax, bx) = plt.subplots(2, 1, figsize=(7.4, 10.2), gridspec_kw={"height_ratios": [2.35, 1]})
+    with rasterio.open(paths.DATA_DEM) as d:
+        w = rasterio.windows.from_bounds(max(e0, d.bounds.left), max(n0, d.bounds.bottom), min(e1, d.bounds.right), min(n1, d.bounds.top), d.transform)
+        f = d.res[0] / 5.0
+        hh = d.read(1, window=w, out_shape=(int(w.height * f), int(w.width * f)), resampling=Resampling.average).astype(float)
+        hb = rasterio.windows.bounds(w, d.transform)
+    hh[hh < -50] = np.nan
+    ax.imshow(LightSource(315, 40).hillshade(np.nan_to_num(hh), vert_exag=3, dx=5, dy=5), extent=(hb[0], hb[2], hb[1], hb[3]), cmap="gray", alpha=0.45, vmin=0, vmax=1)
+    cf = ax.contourf(x, y, z, levels=np.arange(1, 14.1, 0.5), cmap="YlGnBu", alpha=0.55, extend="both")
+    c1 = ax.contour(x, y, z, levels=np.arange(1, 25, 1), colors=navy, linewidths=1.2)
+    ax.contour(x, y, z, levels=np.arange(1.5, 14, 1), colors=navy, linewidths=0.45)
+    for q in ax.clabel(c1, fmt="%g", fontsize=8):
+        q.set_path_effects(halo)
+    forest = gpd.read_file(paths.DATA_FOREST_BOUNDARY)
+    forest = forest.set_crs(4326, allow_override=True) if abs(forest.total_bounds).max() < 200 else forest.set_crs(27700, allow_override=True)
+    forest.to_crs(27700).boundary.plot(ax=ax, color="#2e6b2e", lw=1.8, zorder=3)
+    ax.plot([], [], color="#2e6b2e", lw=1.8, label="forest boundary")
+    feat = gpd.read_file(paths.DATA_KML_FEATURES).to_crs(27700)
+    feat[feat["Name"].fillna("").str.contains("rhos", case=False)].plot(ax=ax, facecolor="#1c6fd0", edgecolor="#0d4a94", linewidth=1.0, alpha=0.9, zorder=6)
+    g = loc.loc[lake_name]
+    ax.plot(g["E"], g["N"], "+", ms=6, mew=1.3, color="white", zorder=8)
+    ax.annotate(f"Llyn Rhos-Ddu\n{maod[lake_name].mean():.1f} m (gauge: +)", (242600, 364900), xytext=(10, 6), textcoords="offset points", fontsize=8, weight="bold", color="#0d4a94", path_effects=halo, zorder=8)
+    named = {"ceh6": (5, 3), "ceh25": (5, 3), "ceh5": (5, 3), "ceh23": (-52, 6), "ceh26": (7, -4), "ceh27": (-24, 8), "ceh9": (5, 3), "nw5": (5, 3), "nw6": (5, 3), "ceh21": (5, 3),
+             "nw11": (5, 3), "nw13": (7, -3), "ceh28": (5, 3), "d6": (5, 3), "d15": (5, -9), "nw3": (5, 3)}
+    edge = list(lk.index[lk["lake_edge"]])
+    for w_ in maod.columns:
+        if w_ == lake_name or w_ not in loc.index or maod[w_].notna().sum() < 12:
+            continue
+        a_, b_ = loc.loc[w_, "E"], loc.loc[w_, "N"]
+        if not (e0 < a_ < e1 and n0 < b_ < n1):
+            continue
+        near = w_ in edge
+        ax.plot(a_, b_, "o", ms=6 if near else 4, mfc="#e07b00" if near else "white", mec="k", mew=0.8, zorder=6)
+        if w_ in named:
+            ax.annotate(f"{w_.upper()} {maod[w_].mean():.1f}", (a_, b_), xytext=named[w_], textcoords="offset points", fontsize=6.8, path_effects=halo, zorder=7, weight="bold" if near else None)
+    m, dr = tr[tr["state"] == "mean"].reset_index(drop=True), tr[tr["state"] == "dry"]
+    ax.plot(m["E"], m["N"], "--", color=red, lw=1.4, label="section line from the lake", zorder=5)
+    solid, e_, n_ = _dome_crest(r_, z_, m, dome_mean["crest_m"])
+    ax.plot(solid["E"], solid["N"], color=red, lw=3.2, alpha=0.85, label="crest (groundwater divide), between wells", zorder=5)
+    ax.plot(e_, n_, color=red, lw=2.8, ls=(0, (1.6, 1.2)), alpha=0.85, label="crest northward: inferred, no wells there", zorder=5)
+    gy, gx = np.gradient(z, -dx, dx)
+    mg = np.hypot(gx, gy)
+    mg[mg == 0] = np.nan
+    xx, yy = np.meshgrid(x, y)
+    st = slice(None, None, 9)
+    ax.quiver(xx[st, st], yy[st, st], (-gx / mg)[st, st], (-gy / mg)[st, st], color="#333333", alpha=0.55, scale=42, width=0.0017, zorder=4)
+    ax.plot([], [], "o", mfc="#e07b00", mec="k", label=f"the {len(edge)} wells nearest the lake")
+    ax.plot([], [], "o", ms=4, mfc="white", mec="k", label="other wells")
+    ax.plot([242950, 243450], [362600] * 2, "k-", lw=3)
+    ax.text(243200, 362630, "500 m", ha="center", fontsize=8, path_effects=halo)
+    ax.set_xlim(e0, e1)
+    ax.set_ylim(n0, n1)
+    ax.set_aspect("equal")
+    ax.ticklabel_format(style="plain", useOffset=False)
+    ax.tick_params(labelsize=7)
+    ax.set_xlabel("")
+    ax.set_ylabel("")
+    ax.set_title("(a) Mean water table (m above Ordnance Datum), January 2010 to February 2026; arrows: direction of flow", fontsize=8.5, loc="left")
+    ax.legend(fontsize=7, loc="lower left", framealpha=0.92)
+    fig.colorbar(cf, ax=ax, shrink=0.7, pad=0.015).set_label("water table, m OD", fontsize=8)
+    rn1 = pd.read_csv(paths.OUT_01B_REPORT_NUMBERS)
+    mhw = float(rn1.loc[rn1["Parameter"] == "tide_mhw_m", "Value"].iloc[0])
+    j = tw.merge(lk["balance_level_mOD"].reset_index(), on="well", how="inner")
+    bx.plot(m["distance_m"], m["head_mOD"], color="#2a6fa8", lw=1.7, label="water table along the line, mean")
+    bx.plot(dr["distance_m"], dr["head_mOD"], color="#c08a1e", lw=1.2, label="the same, dry state")
+    bx.vlines(j["along_m"], j["balance_level_mOD"], j["mean_head_mOD"], color="#777777", lw=0.8)
+    bx.plot(j["along_m"], j["mean_head_mOD"], "o", ms=4.5, mfc="white", mec="k", label=f"open-dune wells within {config.BALANCE_DOME_CORRIDOR_M:g} m of the line, mean level")
+    bx.plot(j["along_m"], j["balance_level_mOD"], "v", ms=6, color=GREEN, label="their balance level")
+    bx.axhline(mhw, color="#555555", lw=1, ls=(0, (5, 2, 1, 2)), label="mean high water at the shore")
+    off = {"ceh23": (3, -11), "ceh26": (-6, -13), "ceh27": (-12, -21), "ceh28": (9, -9), "d6": (-1, -11), "nw3": (4, 7), "d5": (-10, -11), "d15": (6, -5)}
+    for q in j.itertuples():
+        bx.annotate(q.well.upper(), (q.along_m, q.mean_head_mOD if q.well == "nw3" else q.balance_level_mOD), xytext=off.get(q.well, (5, -9)), textcoords="offset points", fontsize=6.5, path_effects=halo)
+    lake = float(maod[lake_name].mean())
+    bx.plot(0, lake, "s", ms=8, mfc="#1c6fd0", mec="#0d4a94", zorder=7)
+    bx.annotate("Llyn\nRhos-Ddu", (0, lake), xytext=(-4, -26), textcoords="offset points", fontsize=7, color="#0d4a94", weight="bold")
+    bx.set_xlim(-60, float(m["distance_m"].max()) + 50)
+    bx.set_ylim(1, 11.6)
+    bx.set_xlabel("distance along the line from the lake (m)", fontsize=8.5)
+    bx.set_ylabel("m above Ordnance Datum", fontsize=8.5)
+    bx.tick_params(labelsize=7.5)
+    bx.set_title("(b) Section along the dashed line", fontsize=8.5, loc="left")
+    bx.legend(fontsize=7, loc="lower left", bbox_to_anchor=(0.12, 0.03), framealpha=0.9)
+    fig.tight_layout(h_pad=0.4)
     render_figure(fig, fig_path)
     plt.close(fig)
 
@@ -370,6 +501,8 @@ def main(out_dir: Path | None = None, no_fig: bool = False) -> int:
     if not no_fig:
         plot(t, lk, tr, tw, edge, f_fig)
         saved(f_fig.name)
+        plot_dome(lk, tr, tw, maod, loc, lake_name, dome["mean"], out / paths.OUT_48E_DOME_FIG.name)
+        saved(paths.OUT_48E_DOME_FIG.name)
 
     phase(6, "Report numbers")
     rn = ReportNumbers()
@@ -421,6 +554,12 @@ def main(out_dir: Path | None = None, no_fig: bool = False) -> int:
         for side, nm in (("nw", "north-west"), ("se", "south-east")):
             add(f"dome_cross_{side}_change_m_{s}", r[side], "m", f"SQ-17, {s} state, reported beside the rule: the change in level {config.BALANCE_DOME_CROSS_M:g} m to the {nm} of the crest, across the line")
         add(f"dome_line_end_m_{s}", r["end_m"], "m", f"SQ-17, {s} state: where the surface ends")
+    _j = tw.set_index("well").join(lk["balance_level_mOD"], how="inner")
+    _g = _j["mean_head_mOD"] - _j["balance_level_mOD"]
+    for _k, _v, _u, _nt in (("line_n_wells", len(_j), "wells", "open wells within the corridor of the line"), ("line_level_max_mOD", _j["balance_level_mOD"].max(), "m OD", "their highest balance level"),
+                            ("line_level_min_mOD", _j["balance_level_mOD"].min(), "m OD", "their lowest balance level"), ("line_gap_min_m", _g.min(), "m", "least depth of the balance level below the well's own mean head"),
+                            ("line_gap_max_m", _g.max(), "m", "greatest such depth"), ("line_gap_median_m", _g.median(), "m", "median such depth")):
+        add(_k, float(_v), _u, _nt)
     add("lake_edge_head_rises", str(flank), "text", "SQ-17: the measured mean head rises from each lake-edge well to the next away from the lake")
     add("sq17_verdict", v17, "text", "SQ-17: whether a dome stretches from the lake into the warren")
     rn.save(f_rn)

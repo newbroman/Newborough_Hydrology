@@ -86,6 +86,8 @@ projection_ddp_n_sets_excluded_datum,,,2.0,count,"15_05 per-well depth-dependent
 projection_check_ddp_k0_vs_closed_form,,,1.2045031638763248e-11,m,"identity check: the depth-dependent sustained response at 1/L_E = 0 less the closed form, max over a coefficient grid (expected 0 to 1e-9)"
 projection_baseline_annual_p_mm_yr,,,890.1790476190474,mm/yr,annual rainfall of the modern monthly climatology the projections scale (2005-04 to 2026-02): sum of the 12 calendar-month means
 projection_baseline_annual_pet_mm_yr,,,652.4736446913925,mm/yr,annual Thornthwaite PET of the same climatology (2005-04 to 2026-02)
+projection_baseline_winter_pet_mm,,,114.34382314150274,mm,"Thornthwaite PET of the same climatology over the winter months (11, 12, 1, 2, 3) (2005-04 to 2026-02)"
+projection_baseline_summer_pet_mm,,,441.7393513712935,mm,"Thornthwaite PET of the same climatology over the summer months (5, 6, 7, 8, 9) (2005-04 to 2026-02)"
 projection_baseline_annual_wb_mm_yr,,,237.705402927655,mm/yr,annual P - PET of the same climatology (2005-04 to 2026-02): the baseline every projection_<epoch>_annual_wb_shift is measured from
 projection_2050s_annual_wb_mm_yr,,,121.07794852618377,mm/yr,"UKCP18 2050s: annual P - PET of the modern climatology (2005-04 to 2026-02) under the scenario's multipliers (1.14.0, P1)"
 projection_2050s_annual_p_mm_yr,,,889.8127276190475,mm/yr,"UKCP18 2050s: annual rainfall of the modern climatology under the scenario's multipliers (1.14.0, P1)"

@@ -558,13 +558,13 @@
    }
   },
   "20_spatial_figures.py": {
-   "recorded": "2027-01-02T03:11:28Z",
+   "recorded": "2027-01-02T11:59:22Z",
    "sig": "9c827f688a84f8ed",
    "utils": {
     "utils/clearfell_common.py": "37b939062bf2400f",
     "utils/cluster_series.py": "a5886f214c49836f",
     "utils/coastal_utils.py": "16aeaad33a7fd509",
-    "utils/config.py": "3ff2061ca9ebda3a",
+    "utils/config.py": "db27d7e6bed8752e",
     "utils/console_utils.py": "3992178ae2d89c4d",
     "utils/data_utils.py": "abf6466eab534cf2",
     "utils/kml_io.py": "847160926d675cb0",

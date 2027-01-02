@@ -282,9 +282,9 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `drawdown_lambda_at_K_min_dpm1` | 1 | 110 | `20_report_numbers.csv` | drawdown_lambda_at_K_min | 20_spatial_figures.py |
 | `drawdown_lambda_at_K_max_dpm1` | 1 | 360 | `20_report_numbers.csv` | drawdown_lambda_at_K_max | 20_spatial_figures.py |
 | `DRAWDOWN_B_RANGE_M_0_dp0` | 1 | 3 | `config.py` | DRAWDOWN_B_RANGE_M[0] | src/utils/config.py |
-| `DRAWDOWN_B_RANGE_M_1_dp0` | 1 | 8 | `config.py` | DRAWDOWN_B_RANGE_M[1] | src/utils/config.py |
+| `DRAWDOWN_B_RANGE_M_1_dp0` | 1 | 20 | `config.py` | DRAWDOWN_B_RANGE_M[1] | src/utils/config.py |
 | `drawdown_lambda_at_b_min_dpm1` | 1 | 130 | `20_report_numbers.csv` | drawdown_lambda_at_b_min | 20_spatial_figures.py |
-| `drawdown_lambda_at_b_max_dpm1` | 1 | 220 | `20_report_numbers.csv` | drawdown_lambda_at_b_max | 20_spatial_figures.py |
+| `drawdown_lambda_at_b_max_dpm1` | 1 | 340 | `20_report_numbers.csv` | drawdown_lambda_at_b_max | 20_spatial_figures.py |
 | `forest_free_2014_02_2026_02_L_m_dp0` | 0 | 555 | `25_12_window_sweep.csv` | forest_free / 2014-02 / 2026-02 · L_m | 25_coastal_gradient.py |
 | `forest_free_2005_05_2026_02_L_m_dp0` | 0 | 897 | `25_12_window_sweep.csv` | forest_free / 2005-05 / 2026-02 · L_m | 25_coastal_gradient.py |
 | `PUB_YEAR_PAPERC_dp0` | 9 | 2026 | `publication.py` | PUB_YEAR_PAPERC | src/utils/publication.py |

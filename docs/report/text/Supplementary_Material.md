@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Supplementary_Material_v1_111.odt — do not edit. source-sha256=6c6d4ebea0d3d82e pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Supplementary_Material_v1_112.odt — do not edit. source-sha256=4bdd5c4c323acb54 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Supplementary Material
@@ -26,12 +26,12 @@ The available borehole evidence is confined to four locations documented in Bets
   ---------------- ------------------ ------------------- -------------------- ----------------------
   Borehole         Easting (OSGB36)   Northing (OSGB36)   Sat. thickness (m)   Source
   Water borehole   241,721            364,133             12.8 (min.)          Betson et al. (2002)
-  NH1              241,734            363,306             6.5                  Betson et al. (2002)
-  NH2              242,024            363,107             6.5                  Betson et al. (2002)
-  Borehole 3       242,837            363,288             3.65                 Betson et al. (2002)
+  NH1              241,734            363,306             6.5 (min.)           Betson et al. (2002)
+  NH2              242,024            363,107             6.5 (min.)           Betson et al. (2002)
+  Borehole 3       242,837            363,288             3.65 (min.)          Betson et al. (2002)
   ---------------- ------------------ ------------------- -------------------- ----------------------
 
-**Table S2.1.*** Borehole constraints on saturated thickness from Betson et al. (2002). Values represent confirmed minimum depth to the low-permeability substrate (glacial till or bedrock). The Water borehole value of 12.8 m is a minimum --- drilling did not reach the substrate. The eastern borehole (Borehole 3) shows progressive thinning toward the Menai Strait. These four boreholes constitute the only direct subsurface lithological evidence available for the 700 ha dune system and represent the most important data gap for any future spatially explicit groundwater model.*
+**Table S2.1.*** Borehole constraints on saturated thickness from Betson et al. (2002). Every value is a minimum: each hole was stopped in sand, before it reached the low-permeability substrate (glacial till or bedrock), so the differences between them do not show the sand thinning. Betson et al. (2002) put the average thickness over most of the aquifer at about 20 m. These four boreholes, with one in the forest that met bedrock at 7 m, constitute the only direct subsurface lithological evidence available for the 700 ha dune system and represent the most important data gap for any future spatially explicit groundwater model.*
 
 The groundwater model of Betson et al. (2002) provides the single calibrated estimate of hydraulic conductivity for the site, K = 6.0 m/day (3.0--9.0 m/day across the model's calibrated zones), fitted to heads. A tracer test measured the groundwater's speed, not its conductivity, and was used as an independent check on the model. This value is used as the site-wide K constant in the drawdown-propagation construction. It does NOT enter the flow arrows of §4.9.5 (Figure 59), which are the kriged head gradient and are independent of both K and aquifer thickness --- as stated four paragraphs below. The range provides the basis for the exploratory uncertainty envelope noted in the figure annotations.
 
@@ -41,16 +41,16 @@ The physical interpretation of β₁ is the fraction of a unit rainfall pulse th
 
 The Eastern Block (C1: β₁ = 3.381; C2: β₁ = 3.166) and Western Dune open wells (C3o: β₁ = 2.871) contrast is consistent with the geological interpretation of Stratford et al. (2007): the Eastern Block sits on shallow till and estuarine deposits, producing a thin, storage-limited aquifer with a flashy response; the Western Dune occupies deep, clean aeolian sand, producing a capacious, buffered aquifer with an attenuated response. The Main Forest cluster (C4: β₁ = 2.264) is anomalously low even relative to C3o, reflecting canopy interception rather than additional aquifer depth --- consistent with the depth-dependent PET analysis (Script 15), which finds only weak depth coupling at C4 (best 1/L_E = 0.20 m⁻¹, against 0.55 and 1.05 m⁻¹ at C3o and C3f, and 0.00 m⁻¹ at C1). At C4 that best fit holds β₃ at its lower bound, so the record does not separate depth coupling from drainage there, and the result cannot rule capillary disconnection in or out. C3f (Western Dune, forest: β₁ = 2.167) shows a comparable value to C4, consistent with both clusters carrying the same Corsican pine canopy on the same deep sand substrate.
 
-  --------- ---------------------------- ------- ------- ------- -----------------------------------------------------------------------------------
+  --------- ---------------------------- ------- ------- ------- ----------------------------------------------------------------------------
   Cluster   Label                        β₁      β₂      β₃      Geological context
-  C1        Lake Edge                    3.381   2.929   0.362   Shallow till/estuarine substrate (NH1, NH2 boreholes: 6.5 m); rapid lake exchange
+  C1        Lake Edge                    3.381   2.929   0.362   Shallow till/estuarine substrate (no borehole); rapid lake exchange
   C2        Dune                         3.166   2.378   0.175   Shallow till substrate consistent with C1; mature open dune
   C3        C3o (Western Dune, open)     2.871   1.718   0.079   Deep aeolian sand; Water borehole ≥12.8 m; DEM ridge geometry
   C4        Main Forest                  2.264   2.319   0.007   Same deep sand substrate as C3; low β₁ reflects 24% canopy interception
   C5        C3f (Western Dune, forest)   2.167   1.128   0.072   Pine canopy on coastal sand; geomorphological thinning toward Menai Strait
-  --------- ---------------------------- ------- ------- ------- -----------------------------------------------------------------------------------
+  --------- ---------------------------- ------- ------- ------- ----------------------------------------------------------------------------
 
-**Table S2.2.*** Cluster mechanistic coefficients (from Table 5, displacement-formulation SSM) and geological context. The β₁ contrast between Eastern Block (C1/C2) and the Western Dune (C3) is consistent with the stratigraphic interpretation of Stratford et al. (2007). C3 and C4 share the same deep aeolian sand body, confirmed by β₁ similarity after correcting for canopy interception and by Pearson affinity persistence post-felling. Borehole 3 (3.65 m, eastern margin) confirms progressive thinning toward the coast.*
+**Table S2.2.*** Cluster mechanistic coefficients (from Table 5, displacement-formulation SSM) and geological context. The β₁ contrast between Eastern Block (C1/C2) and the Western Dune (C3) is consistent with the stratigraphic interpretation of Stratford et al. (2007). C3 and C4 share the same deep aeolian sand body, confirmed by β₁ similarity after correcting for canopy interception and by Pearson affinity persistence post-felling.*
 
 ### ***S2.2.1 Aquifer Thickness Surface (Developed for the PDE Model)***
 

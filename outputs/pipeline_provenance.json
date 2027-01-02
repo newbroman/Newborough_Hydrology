@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T11:35:52",
+ "generated": "2027-01-02T11:59:22",
  "orchestrator": "2.69.0",
  "steps": {
   "00_climate_summary.py": {
@@ -731,7 +731,7 @@
     "outputs/20_spatial_figures/20_net_state_map.png": "8eb06d6b203cedefb0fcbce87788f3776d17718281b4d381187959e4db56286a",
     "outputs/20_spatial_figures/20_observed_change_2012_2026.png": "644c65ed18bc144186dbbeed69ba7fc50180515ad75da0f3fda2aabf80369e88",
     "outputs/20_spatial_figures/20_public_drivers_panel.png": "529e8d3f7f4f66c86a044208ee16c09bc4a1f2b48ed1d96a2f79e12b13aa60cb",
-    "outputs/20_spatial_figures/20_report_numbers.csv": "a0ebba19cb6d81b945a88e0bde3de2020be7b7d587a9e5352da22328b5294e46",
+    "outputs/20_spatial_figures/20_report_numbers.csv": "7830c0fe404cc77744c3f4b316951c8b4f3e0c6708fad55d7168c628541afaed",
     "outputs/20_spatial_figures/20_residual_perwell.csv": "f6b424be3b00ee9942fe8b840ca6b48a2c58935f4b1c1e5f0852a44cd577667e",
     "outputs/20_spatial_figures/20_residual_report_numbers.csv": "ddefdebf3d7bc479d8341258245211fbb1805b26ec04937f357e9d283ade9f4d",
     "outputs/20_spatial_figures/20_residual_ssm.png": "03f45127bad6e4393b84118aa490b22236bd2fa9a7c09875d3efeabb44823d8c",
@@ -773,8 +773,8 @@
    "inputs_unresolved": [
     "17_wtf_well_sy.csv"
    ],
-   "seconds": 93.8,
-   "started": "2027-01-02T03:09:54",
+   "seconds": 85.9,
+   "started": "2027-01-02T11:57:56",
    "version": "1.75.1"
   },
   "21_forestry_scenarios.py": {

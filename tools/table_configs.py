@@ -877,7 +877,7 @@ TABLES = [
             {"col": "beta_2_atmospheric_draw", "fmt": "fixed", "dp": 3},
             {"col": "beta_3_drainage", "fmt": "fixed", "dp": 3},
             # the geological context is prose, keyed on the cluster, not a pipeline value
-            {"col": "Cluster", "fmt": "map", "map": {"1": "Shallow till/estuarine substrate (NH1, NH2 boreholes: 6.5 m); rapid lake exchange", "2": "Shallow till substrate consistent with C1; mature open dune", "3": "Deep aeolian sand; Water borehole ≥12.8 m; DEM ridge geometry", "4": "Same deep sand substrate as C3; low β₁ reflects 24% canopy interception", "5": "Pine canopy on coastal sand; geomorphological thinning toward Menai Strait"}},
+            {"col": "Cluster", "fmt": "map", "map": {"1": "Shallow till/estuarine substrate (no borehole); rapid lake exchange", "2": "Shallow till substrate consistent with C1; mature open dune", "3": "Deep aeolian sand; Water borehole ≥12.8 m; DEM ridge geometry", "4": "Same deep sand substrate as C3; low β₁ reflects 24% canopy interception", "5": "Pine canopy on coastal sand; geomorphological thinning toward Menai Strait"}},
         ],
     },
     # ── 2026-09-26: Supplementary Material Table S7.2 (Script 26 Pass 7b; T-57, D-189) ─

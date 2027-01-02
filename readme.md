@@ -52,13 +52,13 @@ All documents are in [`docs/`](docs/) and linked from the
 
 | Option | Description |
 |--------|-------------|
-| **1 — Run full pipeline** | Runs the default pass (<!--PL:default-->57<!--/PL:default--> of <!--PL:total-->97<!--/PL:total--> registered steps) in order from the beginning |
+| **1 — Run full pipeline** | Runs the default pass (<!--PL:default-->57<!--/PL:default--> of <!--PL:total-->104<!--/PL:total--> registered steps) in order from the beginning |
 | **2 — Resume from step** | Skips completed steps; useful after a partial run |
 | **3 — Run a single step** | Runs one script in isolation for debugging or re-running |
 | **4 — Prepare scenario viewer** | Runs script 19 to build the self-contained HTML viewer |
 | **5 — Run supplementary diagnostics** | Runs scripts 22–24 (residual lag, ridge recharge, seasonality) |
 | **6 — Convert figures to greyscale** | Journal-ready B&W conversion (sub-options 6a quick / 6b full B&W re-run / 6h help) |
-| **7 — Show step list** | Lists all <!--PL:total-->97<!--/PL:total--> registered steps with script names and availability status |
+| **7 — Show step list** | Lists all <!--PL:total-->104<!--/PL:total--> registered steps with script names and availability status |
 
 For non-interactive use (e.g. in a batch job):
 
@@ -103,7 +103,7 @@ Newborough_Hydrology/
 │   │   └── scenario_viewer.html        ← self-contained interactive viewer (standalone)
 │   ├── outputs_bw/                      ← greyscale figure tree (Script 27, on demand; local only, not committed)
 │   └── [other output directories]
-├── src/                         Analysis scripts (<!--PL:total-->97<!--/PL:total--> steps; script 19 also builds the viewer)
+├── src/                         Analysis scripts (<!--PL:total-->104<!--/PL:total--> steps; script 19 also builds the viewer)
 │   ├── utils/
 │   │   ├── config.py            Cluster colours, labels, DRAINAGE_DATUM, HEADLINE_LAG, FOREST_INTERCEPTION
 │   │   ├── data_utils.py        Cleaning and normalisation helpers
@@ -144,14 +144,14 @@ Newborough_Hydrology/
 
 ## Pipeline Phases
 
-The pipeline comprises **<!--PL:total-->97<!--/PL:total--> registered steps across <!--PL:phases-->22<!--/PL:phases--> phases** (the committed
+The pipeline comprises **<!--PL:total-->104<!--/PL:total--> registered steps across <!--PL:phases-->22<!--/PL:phases--> phases** (the committed
 `outputs/pipeline_manifest.json` is the count; these numbers are stamped from it by
 `tools/sync_index_counts.py`). Those steps are classified two independent ways: by
 tier — <!--PL:analytical-->46<!--/PL:analytical--> analytical, <!--PL:display-->10<!--/PL:display--> display/utility
-(Scripts <!--PL:display_scripts-->09f, 09g, 26c, 27, 43, 45, 46, 47, 47b and 47c<!--/PL:display_scripts-->) and <!--PL:diagnostic-->41<!--/PL:diagnostic--> diagnostic; and by execution — <!--PL:default-->57<!--/PL:default--> run in a
-default pass, <!--PL:optin-->37<!--/PL:optin--> (Scripts <!--PL:optin_scripts-->24b, 26e, 31, 31b, 39b–39d, 48b–48u, 50a–50e, 51, 53, 54, 55 and 56<!--/PL:optin_scripts-->) only under `--with-supplementary`, and <!--PL:ondemand-->3<!--/PL:ondemand-->
+(Scripts <!--PL:display_scripts-->09f, 09g, 26c, 27, 43, 45, 46, 47, 47b and 47c<!--/PL:display_scripts-->) and <!--PL:diagnostic-->48<!--/PL:diagnostic--> diagnostic; and by execution — <!--PL:default-->57<!--/PL:default--> run in a
+default pass, <!--PL:optin-->44<!--/PL:optin--> (Scripts <!--PL:optin_scripts-->24b, 26e, 31, 31b, 31c, 39b–39d, 48b–48z, 50a–50e, 51, 53, 54, 55, 56 and 57<!--/PL:optin_scripts-->) only under `--with-supplementary`, and <!--PL:ondemand-->3<!--/PL:ondemand-->
 (Scripts <!--PL:ondemand_scripts-->14b, 27 and 47<!--/PL:ondemand_scripts-->) only on demand.
-The two breakdowns each account for the same <!--PL:total-->97<!--/PL:total--> steps and are not additive with
+The two breakdowns each account for the same <!--PL:total-->104<!--/PL:total--> steps and are not additive with
 one another. Current values are written to `outputs/pipeline_manifest.json` on
 every run — cite that file if it disagrees with this text. Validation
 checkpoints run after Phases 1, 3, 9, and 10.
@@ -197,7 +197,7 @@ colours and labels are centralised in `src/utils/config.py`.
 | 12 | 22–24 | 28–30 | Supplementary diagnostics: residual lag structure, ridge recharge hypothesis test, residual seasonality |
 | 13 | 26, 26b, 26c, 26d (van Willegen MSL) | 31–34 | Van Willegen et al. (2025) MSL analyses: 5-year observational aggregation with the equilibrium wetness index and Ellenberg-F cross-validation (26), UKCP18 climate projections as the sustained level response on the fitted-floor model, C4 withheld (26b, D-216), report-format MSL5 figures for §4.8.3 / §4.13.1 (26c), and the spring level against the summer minimum that follows it, from 2010 (26d, D-347) |
 | 14 | 28, 29, 30 (cluster framework diagnostics) | 35–37 | C3 detrend check (28), within-C3 variance attribution (29), and the C4 drainage identifiability diagnostic (30, `30_c4_drainage_identifiability.py`; the constrained-β₃ triangulation it replaced is retired, D-001) — post-review additions supporting §5.1.1 / §4.2.2 of the main report |
-| 15 | 32, 33, 35, 36, 37, 37b (observed differential change, envelope, and driver validation) | 38–43 | Secular differential water-table drift (32, report Fig 74); climate-swing amplification + drought-floor surface (33, report Figs 76 and 59); per-well climate-sensitivity coefficient (35); absolute climate-removed per-well secular trend (36, Figure 75); predicted-vs-observed driver validation (37); comparative driver footing across forest/scrape/coast on common currencies (37b) — all analytical-default |
+| 15 | 32, 33, 35, 36, 37, 37b (observed differential change, envelope, and driver validation) | 38–43 | Secular differential water-table drift (32, report Fig 76); climate-swing amplification + drought-floor surface (33, report Figs 78 and 59); per-well climate-sensitivity coefficient (35); absolute climate-removed per-well secular trend (36, Figure 77); predicted-vs-observed driver validation (37); comparative driver footing across forest/scrape/coast on common currencies (37b) — all analytical-default |
 | 16 | 24b, 31, 31b (opt-in), 34, 38, 39, 40, 41 (analytical-default) | 44–51 | Cluster-stratified residual climatology (24b), independent k=4 partition validation (31, D-348) and its separation-vs-recoverability companion (31b) — opt-in supplementary diagnostics; the MSL5 two-window sensitivity demonstration figure for §5.7.5 (34), the coast-to-inland MAM transect observational δ₀ diagnostic for §4.10.4 (38), the SSM hindcast against the 1989–96 CCW record (39), shoreline retreat from the digitised coastline epochs (40) and canopy-cover change from the dated aerial series (41) — analytical-default |
 | 17 | 09f, 09g, 27, 43, 44 | 52–56 | Management-interventions-vs-coastal-retreat spatial-reach synthesis figure for §5.8 (09f, display/utility, two-pass — reads Scripts 20/25/09d/10a); mechanism grid + coastal reach for §5.8 (09g, display/utility — reads 09f/10m/10a); greyscale figure conversion utility (27, journal-ready B&W, on demand); Ranwell's 1959 water-table sites placed and basin-tested (43, display/utility) and his 1951–53 record set against the modern network and the SSM hindcast (44, analytical) |
 | 18 | 45, 46, 47b, 47, 47c, 47d | 57–62 | The depth to the water table at its wettest and driest on LiDAR heights (47c, display), and whether it says which slack floors the satellite sees wet (47d, SQ-35, analytical); the Sentinel-2 wet-area model (D-178), all display tier: the two Band-8 slack-floor area curves against the median well level (45), its public feed `living/wet_area_model.json` (46), the century hindcast's numbers and paper figure without the film, inside every full run (47b, D-383), and the century hindcast film rendered on demand (47) — an illustration of the area–level relationship, not a flood map |
@@ -221,10 +221,10 @@ drainage identifiability diagnostic (Script 30, step 37) testing whether C4's lo
 β₃ is a β₂/β₃ degeneracy artefact — it is not; the constrained-β₃ triangulation
 this script replaced is retired (D-001) — where the unconstrained monthly
 fit is degenerate. Phase 15 runs the observed-change figure suite: secular
-differential water-table drift (Script 32, step 38, report Fig 74), climate-swing
-amplification and drought-floor surface (Script 33, step 39, report Figs 76 and 59), the
+differential water-table drift (Script 32, step 38, report Fig 76), climate-swing
+amplification and drought-floor surface (Script 33, step 39, report Figs 78 and 59), the
 per-well climate-sensitivity coefficient (Script 35, step 40), the absolute
-climate-removed secular trend map (Script 36, step 41, Figure 75), the
+climate-removed secular trend map (Script 36, step 41, Figure 77), the
 predicted-vs-observed driver-change validation (Script 37, step 42), and the
 comparative driver footing across forest/scrape/coast on common currencies
 (Script 37b, step 43). All six run at analytical-default tier.

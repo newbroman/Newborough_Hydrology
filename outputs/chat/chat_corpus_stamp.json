@@ -1,11 +1,11 @@
 {
- "source_sha256": "f22a8ee01bbae58a06d3bcf47bf960ba782c01daa24ceb706aef942d93968173",
+ "source_sha256": "b1e72a800613eae9c4f52e9d8ec26b09028b41d499b16c9e92aa6c51664d3549",
  "page_sha256": "ae99af87a7d1b7cf419474c22bf063a2522675064cc494d9491aa9b051780a2f",
  "builder": "tools/build_chat_corpus.py 1.3.0",
  "counts": {
-  "sources": 145,
-  "chunks": 1567,
-  "numbers": 20063,
+  "sources": 148,
+  "chunks": 1575,
+  "numbers": 20506,
   "references": 25
  },
  "sources": [
@@ -139,6 +139,8 @@
   "outputs/48v_forest_level/48v_report_numbers.csv",
   "outputs/48w_weather_level/48w_report_numbers.csv",
   "outputs/48x_benchmark_scores/48x_report_numbers.csv",
+  "outputs/48y_spring_level/48y_report_numbers.csv",
+  "outputs/48z_ceiling_ahead/48z_report_numbers.csv",
   "outputs/50a_record_length/50a_report_numbers.csv",
   "outputs/50b_datum_bases/50b_report_numbers.csv",
   "outputs/50c_transfer/50c_report_numbers.csv",
@@ -149,6 +151,7 @@
   "outputs/54_dry_year_hysteresis/54_report_numbers.csv",
   "outputs/55_water_balance_drainage/55_report_numbers.csv",
   "outputs/56_forest_warren_divergence/56_report_numbers.csv",
+  "outputs/57_level_past_periods/57_report_numbers.csv",
   "tools/figure_map.csv",
   "outputs/02_cluster_stats.csv",
   "outputs/pipeline_manifest.json",

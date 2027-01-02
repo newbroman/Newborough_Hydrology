@@ -74,9 +74,12 @@ floor3_dNSE_vs_beta3_p_model_a,,,1.0716426112068069e-08,,"p-value, Model A's ΔN
 floor3_dNSE_vs_beta2_r_model_a,,,-0.5408875075943296,,"Pearson r, Model A's ΔNSE vs beta_2_atmospheric_draw_model_a, n=64"
 floor3_dNSE_vs_beta2_p_model_a,,,3.945946745224888e-06,,"p-value, Model A's ΔNSE vs beta_2_atmospheric_draw_model_a, n=64"
 floor3_benchmark_paperm_median_ModelA_NSE_open43,,,0.8661386110123829,,"in-sample free-run NSE on the comparison window, median_ModelA_NSE, over the open dune wells of the Paper M redraft (D-392, D-393)"
+floor3_benchmark_paperm_n_positive_ModelA_NSE_open43,,,41.0,wells,"in-sample free-run NSE on the comparison window, n_positive_ModelA_NSE (wells with it above zero), over the open dune wells of the Paper M redraft (D-392, D-393)"
 floor3_benchmark_paperm_median_ModelA_NSE_main_forest_10,,,0.8228298848680704,,"in-sample free-run NSE on the comparison window, median_ModelA_NSE, over the main forest wells of the Paper M redraft (D-392, D-393)"
 floor3_benchmark_paperm_median_ModelB_NSE_main_forest_10,,,0.8305116583917963,,"in-sample free-run NSE on the comparison window, median_ModelB_NSE, over the main forest wells of the Paper M redraft (D-392, D-393)"
+floor3_benchmark_paperm_n_positive_ModelA_NSE_main_forest_10,,,9.0,wells,"in-sample free-run NSE on the comparison window, n_positive_ModelA_NSE (wells with it above zero), over the main forest wells of the Paper M redraft (D-392, D-393)"
 floor3_benchmark_paperm_median_ModelA_NSE_coastal_forest,,,0.8737185323167933,,"in-sample free-run NSE on the comparison window, median_ModelA_NSE, over the coastal forest wells of the Paper M redraft (D-392, D-393)"
+floor3_benchmark_paperm_n_positive_ModelA_NSE_coastal_forest,,,5.0,wells,"in-sample free-run NSE on the comparison window, n_positive_ModelA_NSE (wells with it above zero), over the coastal forest wells of the Paper M redraft (D-392, D-393)"
 floor3_pearson_r_median,,,0.7650657268241748,,"observed vs predicted, all wells, Model B (the forecaster, D-332)"
 floor3_pearson_r_min,,,0.5517028427860529,,"all wells, Model B (the forecaster, D-332)"
 floor3_nse_median,,,-1.248554755756198,,"median per-well NSE over 1989-96 (the 'skill' of Scenario 2), Model B (the forecaster, D-332)"
@@ -421,6 +424,7 @@ floor3_ranwell_hindcast_r_min_all_pairings_model_a_open43,,,0.7067630475230138,-
 floor3_ranwell_hindcast_r_max_all_pairings_model_a_open43,,,0.9278418322893948,-,Model A at 3.0 m: highest r over those 9 pairings (D-392)
 floor3_ranwell_hindcast_n_pairings_model_a_open43,,,9.0,count,Model A at 3.0 m: same-basin pairings scored whose well is in the open set or OPEN_SET_RANWELL_KEEP (of 11)
 floor3_ranwell_hindcast_nse_median_all_pairings_model_a_nowmc4,,,0.5737311272775878,-,"Model A at 3.0 m: median NSE after offset over the 10 same-basin pairings, WMC4 left out (NW13 stands for the place)"
+floor3_ranwell_hindcast_n_pairings_model_a_nowmc4,,,10.0,count,"Model A at 3.0 m: same-basin pairings scored, WMC4 left out"
 floor3_ranwell_hindcast_r_median_model_a,,,0.7634854759713955,-,"Model A at 3.0 m: median r, headline pairing, offset removed"
 floor3_ranwell_hindcast_r_min_model_a,,,0.7382965737458517,-,Model A at 3.0 m: lowest r among the headline pairings
 floor3_ranwell_hindcast_r_min_all_pairings_model_a,,,0.7067630475230138,-,"Model A at 3.0 m: lowest r over the 11 same-basin site-well pairings in 44_04 it was run at (headline and alternates), offset removed"

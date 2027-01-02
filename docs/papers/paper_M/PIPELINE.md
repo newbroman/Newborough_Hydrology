@@ -7,7 +7,7 @@ Paper M has no pipeline of its own (D-383). Every number in it is an ODF field s
 **To reproduce the paper's numbers:**
 
 ```bash
-python3 run_analysis.py --paper M            # the 41 steps below, in pipeline order
+python3 run_analysis.py --paper M            # the 42 steps below, in pipeline order
 python3 tools/paper_route.py --paper M --verify   # do the paper's fields recompute from the CSVs the run wrote?
 ```
 
@@ -15,9 +15,9 @@ python3 tools/paper_route.py --paper M --verify   # do the paper's fields recomp
 
 ## Summary
 
-- **138 fields** shown (264 uses in the text, tables and captions): 113 from the outputs of 15 steps, 25 from constants in `src/utils`. A further 0 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
+- **140 fields** shown (268 uses in the text, tables and captions): 115 from the outputs of 15 steps, 25 from constants in `src/utils`. A further 0 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
 - **36 figures** and **21 tables**, each traced to the step that makes it.
-- **The route: 41 of the 101 steps** of a full run (21 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
+- **The route: 42 of the 102 steps** of a full run (23 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 
 ## The run order
 
@@ -31,7 +31,7 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | 4 | `03_state_space_model.py` | State-space regression + LCSC | 4 field(s); feeds 01_data_prep, 07_spatial_coefficients, 08_model_benchmarking, run_10_clearfell, 15_depth_dependent_pet, 16_water_bal, 18_wtf_spatial, 19_spatial_groundwater, 20_spatial_figures, 25_coastal_gradient, 26_van_willegen_msl, 26b_van_willegen_msl_projections, 26d_spring_summer_gap, 38_coastal_transect, 39_ccw_hindcast, 44_ranwell_hindcast, 45_wet_area_model, 47b_hindcast_paper, 48_pastas_crosscheck, 50a_record_length, 50b_datum_bases, 50c_transfer, 48b_pastas_robustness, 39b_hindcast_2005_09, 48e_balance_level, 48j_rain_gauges, 51_cluster_gap_fill | `03_report_numbers.csv` |
 | 7 | `06_pearson_extended.py` | Pearson extended network integration | feeds 01_data_prep, run_10_clearfell, 25_coastal_gradient, 26_van_willegen_msl, 51_cluster_gap_fill | — |
 | 8 | `07_spatial_coefficients.py` | Spatial coefficient mapping | feeds run_10_clearfell | — |
-| 9 | `08_model_benchmarking.py` | Model benchmarking | feeds 18_wtf_spatial, 48_pastas_crosscheck, 50a_record_length | — |
+| 9 | `08_model_benchmarking.py` | Model benchmarking | Table 3; Table 4; feeds 18_wtf_spatial, 48_pastas_crosscheck, 50a_record_length | `08_report_numbers.csv` |
 | 11 | `run_10_clearfell.py` | Clear-fell BACI analysis suite | 5 field(s); feeds 01_data_prep, 19_spatial_groundwater, 20_spatial_figures, 25_coastal_gradient | `10_consolidated_report_numbers.csv` |
 | 15 | `00_climate_summary.py` | Climate summary outputs | 1 field(s); feeds 14_climate_projections | `00_report_numbers.csv` |
 | 16 | `14_climate_projections.py` | Figure: Climate trajectory projections | feeds 25_coastal_gradient | — |
@@ -49,68 +49,69 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | 49 | `39_ccw_hindcast.py` | SSM hindcast against the 1989–96 CCW record | 21 field(s); feeds 50a_record_length, 50b_datum_bases, 48b_pastas_robustness, 39b_hindcast_2005_09 | `39_report_numbers.csv` |
 | 50 | `40_shoreline_retreat.py` | Shoreline retreat from the digitised coastline epochs | feeds 20_spatial_figures, 25_coastal_gradient, 38_coastal_transect, 44_ranwell_hindcast | — |
 | 55 | `43_ranwell_sites.py` | Ranwell Fig 3 water-table sites | feeds 44_ranwell_hindcast | — |
-| 56 | `44_ranwell_hindcast.py` | Ranwell's 1951–53 readings against the SSM hindcast and the modern water-table surface | 5 field(s); feeds 50b_datum_bases, 50c_transfer | `44_report_numbers.csv` |
+| 56 | `44_ranwell_hindcast.py` | Ranwell's 1951–53 readings against the SSM hindcast and the modern water-table surface | 5 field(s); Table 1; feeds 50b_datum_bases, 50c_transfer | `44_report_numbers.csv` |
 | 57 | `45_wet_area_model.py` | The Sentinel-2 wet-area model | feeds 46_wet_area_feed | — |
 | 58 | `46_wet_area_feed.py` | The public wet-area feed living/wet_area_model.json | feeds 19_spatial_groundwater, 47b_hindcast_paper | — |
-| 59 | `47b_hindcast_paper.py` | The century hindcast's numbers and paper figure without the film | 2 field(s) | `47_report_numbers.csv` |
-| 63 | `48_pastas_crosscheck.py` | Pastas cross-check of the per-well SSM | 15 field(s); Figure 1; Figure 2; feeds 50a_record_length, 50b_datum_bases, 50c_transfer, 48b_pastas_robustness | `48_08_site_map_open43.png`, `48_11_well_records_open43.png`, `48_report_numbers.csv` |
-| 64 | `50a_record_length.py` *(optin)* | What the record length decides | 9 field(s); feeds 50c_transfer | `50a_report_numbers.csv` |
-| 65 | `50b_datum_bases.py` *(optin)* | Which datum and drainage base the record supports | 11 field(s); Figure A3; Figure A4; Figure A5; Figure A6; Figure A7; Figure A9; feeds 50c_transfer, 48b_pastas_robustness | `50_57b_split_every_well_main_forest_part1.png`, `50_57b_split_every_well_main_forest_part2.png`, `50_57b_split_every_well_open_dune_part3.png`, `50_57b_split_every_well_open_dune_part4.png`, `50_57b_split_every_well_open_dune_part5.png`, `50_57b_split_every_well_wmc3.png`, `50b_report_numbers.csv` |
+| 59 | `47b_hindcast_paper.py` | The century hindcast's numbers and paper figure without the film | 2 field(s); Figure H1 | `47_06b_free_run_vs_wells_paper_balance.png`, `47_report_numbers.csv` |
+| 63 | `48_pastas_crosscheck.py` | Pastas cross-check of the per-well SSM | 16 field(s); Figure 1; Figure 2; Figure B1; Table 1; Table 3; Table 4; feeds 50a_record_length, 50b_datum_bases, 50c_transfer, 48b_pastas_robustness | `48_01_pastas_vs_ssm_open43.png`, `48_08_site_map_open43.png`, `48_09_data_sources.csv`, `48_11_well_records_open43.png`, `48_report_numbers.csv` |
+| 64 | `50a_record_length.py` *(optin)* | What the record length decides | 9 field(s); Table 3; Table 4; feeds 50c_transfer | `50a_report_numbers.csv` |
+| 65 | `50b_datum_bases.py` *(optin)* | Which datum and drainage base the record supports | 11 field(s); Figure A1; Figure A2; Figure A3; Figure A4; Figure A5; Figure A6; Figure A7; Figure A8; Figure A9; feeds 50c_transfer, 48b_pastas_robustness | `50_57b_split_every_well_coastal_forest.png`, `50_57b_split_every_well_main_forest_part1.png`, `50_57b_split_every_well_main_forest_part2.png`, `50_57b_split_every_well_open_dune_part1.png`, `50_57b_split_every_well_open_dune_part2.png`, `50_57b_split_every_well_open_dune_part3.png`, `50_57b_split_every_well_open_dune_part4.png`, `50_57b_split_every_well_open_dune_part5.png`, `50_57b_split_every_well_wmc3.png`, `50b_report_numbers.csv` |
 | 66 | `50c_transfer.py` *(optin)* | Transfer between wells | feeds 48r_transfer_distance | — |
-| 69 | `48b_pastas_robustness.py` *(optin)* | Paper M's three out-of-sample tests with Pastas's own coefficients, a robustness check | 5 field(s) | `48b_report_numbers.csv` |
-| 71 | `39b_hindcast_2005_09.py` *(optin)* | The 2005–09 hindcast | 3 field(s) | `39b_report_numbers.csv` |
+| 69 | `48b_pastas_robustness.py` *(optin)* | Paper M's three out-of-sample tests with Pastas's own coefficients, a robustness check | 5 field(s); Table B4 | `48b_report_numbers.csv` |
+| 71 | `39b_hindcast_2005_09.py` *(optin)* | The 2005–09 hindcast | 4 field(s) | `39b_report_numbers.csv` |
 | 75 | `48e_balance_level.py` *(optin)* | The fitted level as the place where inflow equals outflow | Figure 13 | `48e_06_dome_balance.png` |
-| 80 | `48j_rain_gauges.py` *(optin)* | The rain gauges within 30 km against RAF Valley | Figure D1 | `48j_06_rain_gauges.png` |
+| 80 | `48j_rain_gauges.py` *(optin)* | The rain gauges within 30 km against RAF Valley | Figure D1; Table 1 | `48j_06_rain_gauges.png`, `48j_report_numbers.csv` |
+| 83 | `48l_paper_floor.py` *(optin)* | Paper M's tests with its fixed floor at 3.0 m, just below the deepest level read | Figure 4; Figure 5; Figure 6; Figure 7; Figure 8; Figure 9; Figure 10; Figure 11; Figure 12; Figure 14; Figure 16; Figure G1; Figure I1; Figure I2; Table 3; Table 4; Table B4; Table C1 | `48l_08_lcsc_07_wellset_mean_free_run_forest.png`, `48l_08_lcsc_07_wellset_mean_free_run_open43.png`, `48l_39_04_hindcast_forest_link.png`, `48l_39_04_hindcast_open_ground.png`, `48l_39b_04_hindcast_open.png`, `48l_39b_05_long_record.png`, `48l_44_04_hindcast_metrics.csv`, `48l_44_07c_hindcast_paper_open43.png`, `48l_48_12_water_budget_balance.png`, `48l_48_14_floor_depth_open43.png`, `48l_50_06_record_length_paper_open43.png`, `48l_50_56_split_model_b_forest.png`, `48l_50_56_split_model_b_open43.png`, `48l_50_61_projection_by_pet_method_open43.png`, `48l_50_68_pastas_verdicts.csv`, `48l_51_10_gap_fill_nearest_open43.png`, `48l_report_numbers.csv` |
 | 84 | `48m_dome_level.py` *(optin)* | A fitted level that carries a share of the groundwater dome's own movement | Figure E1; Figure E2 | `48m_07_errors_and_projection.png`, `48m_08_dome_2080s.png` |
 | 87 | `48p_test_period_weather.py` *(optin)* | The rainfall and PET of each period the forecasts are fitted on or tested against, by year and by summer | Figure 3 | `48p_03_weather.png` |
 | 89 | `48r_transfer_distance.py` *(optin)* | Borrowed fitted-level coefficients against the distance to the donor, every open-dune well as a donor | Figure 17; Figure G3 | `48r_03_transfer_distance.png`, `48r_05_decision_tree.png` |
 | 92 | `48u_learnt_models.py` *(optin)* | A lagged-weather regression and an average with random trees, against the fitted-level model | Figure 15 | `48u_05_forecast_2026.png` |
-| 100 | `51_cluster_gap_fill.py` *(optin)* | Filling gaps in the record from cluster-mates | 25 field(s) | `51_report_numbers.csv` |
+| 101 | `51_cluster_gap_fill.py` *(optin)* | Filling gaps in the record from cluster-mates | 25 field(s); Figure G2 | `51_11_gap_fill_example_open43.png`, `51_report_numbers.csv` |
 
 *(optin)*: an opt-in diagnostic, outside a plain `--full` run but part of `--with-supplementary` and of this route.
 
 ## Figures
 
-*Identified by*: how the embedded picture was tied to its output — its file **name** (the output's name, or its stem as a JPEG), the **caption** (which names the file), or the **picture** itself (its pixels against every picture output of the same shape; the mean difference, 0–255, and the runner-up's are given). Whether the embedded copy is current is `--verify`'s question. Here: 16 by picture, 20 by unidentified:.
+*Identified by*: how the embedded picture was tied to its output — its file **name** (the output's name, or its stem as a JPEG), the **caption** (which names the file), or the **picture** itself (its pixels against every picture output of the same shape; the mean difference, 0–255, and the runner-up's are given). Whether the embedded copy is current is `--verify`'s question. Here: 35 by name, 1 by picture.
 
 | Figure | Caption (first sentence) | Output | Step | Identified by |
 |---|---|---|---|---|
-| Figure 1 | The reference wells by group: the 43 open-dune wells the models are compared on, the 7 open-dune wells first read after 2010, the main forest, the … | `outputs/48_pastas_crosscheck/48_08_site_map_open43.png` | `48_pastas_crosscheck.py` | picture (mean 0.0, next 39.5 (25_12_window_sweep.png)) |
-| Figure 2 | Each reference well’s modern record, from the network’s first reading in March 2005 to February 2026, by well group, with wells ordered by first … | `outputs/48_pastas_crosscheck/48_11_well_records_open43.png` | `48_pastas_crosscheck.py` | picture (mean 0.0, next 124.0 (25_13_rolling_window.png)) |
-| Figure 3 | The weather behind the readings: rainfall less PET in each year, 1931–2025, (a) over the whole year and (b) from May to September. | `outputs/48p_test_period_weather/48p_03_weather.png` | `48p_test_period_weather.py` | picture (mean 0.0, next 29.7 (24b_04_cluster_climatology.png)) |
-| Figure 4 | The long record and the periods this paper uses. | `179_39b_05_long_record.png` (not found) | — | unidentified: no unique match (48l_39b_05_long_record.png: mean 0.0, next 0.0 (39b_05_long_record.png)) |
-| Figure 5 | The four models at CEH18, open dune. | `179_48_12_water_budget_balance.png` (not found) | — | unidentified: no unique match (48l_48_12_water_budget_balance.png: mean 0.0, next 0.1 (48_12_water_budget.png)) |
-| Figure 6 | The runs Table 4 scores: the mean observed level (black) against the mean of each model’s free run, over the 41 open-dune wells. | `179_08_lcsc_07_wellset_mean_free_run_open43.png` (not found) | — | unidentified: no unique match (48l_08_lcsc_07_wellset_mean_free_run_open43.png: mean 0.0, next 0.9 (08_lcsc_07_wellset_mean_free_run_open43.png)) |
-| Figure 7 | At each floor depth from 0.5 to 8.0 m below ground, the fixed-floor model is fitted separately to each of the 43 open-dune wells, on the comparison … | `179_48_14_floor_depth_open43.png` (not found) | — | unidentified: no unique match (48l_48_14_floor_depth_open43.png: mean 0.0, next 0.6 (48_14_floor_depth_open43.png)) |
-| Figure 8 | The split-sample test at January 2018, at the 43 open-dune wells. | `179_50_56_split_model_b_open43.png` (not found) | — | unidentified: no unique match (48l_50_56_split_model_b_open43.png: mean 0.0, next 0.1 (50_56_split_model_b_open43.png)) |
-| Figure 9 | How much record each model needs, at the 43 open-dune wells. | `179_50_06_record_length_paper_open43.png` (not found) | — | unidentified: no unique match (48l_50_06_record_length_paper_open43.png: mean 0.0, next 0.3 (50_06_record_length_paper_open43.png)) |
-| Figure 10 | The per-well hindcast of 1989–96 at the 5 wells on open ground. | `179_39_04_hindcast_open_ground.png` (not found) | — | unidentified: no unique match (48l_39_04_hindcast_open_ground.png: mean 5.5, next 5.6 (39_04_hindcast_open_ground.png)) |
-| Figure 11 | The per-well hindcast of 2005–09, laid out as Figure 10 is, at the 16 open-ground wells with at least 24 monthly readings in the period. | `179_39b_04_hindcast_open.png` (not found) | — | unidentified: no unique match (48l_39b_04_hindcast_open.png: mean 0.0, next 0.2 (39b_04_hindcast_open.png)) |
-| Figure 12 | Ranwell’s 1951–53 monthly mean levels at the three headline sites (black) against the free run at the paired well of the fitted-level model (green) … | `179_44_07c_hindcast_paper_open43.png` (not found) | — | unidentified: no unique match (48l_44_07c_hindcast_paper_open43.png: mean 0.0, next 0.1 (44_07c_hindcast_paper_open43.png)) |
+| Figure 1 | The reference wells by group: the 43 open-dune wells the models are compared on, the 7 open-dune wells first read after 2010, the main forest, the … | `outputs/48_pastas_crosscheck/48_08_site_map_open43.png` | `48_pastas_crosscheck.py` | name and bytes |
+| Figure 2 | Each reference well’s modern record, from the network’s first reading in March 2005 to February 2026, by well group, with wells ordered by first … | `outputs/48_pastas_crosscheck/48_11_well_records_open43.png` | `48_pastas_crosscheck.py` | name and bytes |
+| Figure 3 | The weather behind the readings: rainfall less PET in each year, 1931–2025, (a) over the whole year and (b) from May to September. | `outputs/48p_test_period_weather/48p_03_weather.png` | `48p_test_period_weather.py` | name and bytes |
+| Figure 4 | The long record and the periods this paper uses. | `outputs/48l_paper_floor/48l_39b_05_long_record.png` | `48l_paper_floor.py` | name and bytes |
+| Figure 5 | The four models at CEH18, open dune. | `outputs/48l_paper_floor/48l_48_12_water_budget_balance.png` | `48l_paper_floor.py` | name and bytes |
+| Figure 6 | The runs Table 4 scores: the mean observed level (black) against the mean of each model’s free run, over the 41 open-dune wells. | `outputs/48l_paper_floor/48l_08_lcsc_07_wellset_mean_free_run_open43.png` | `48l_paper_floor.py` | name and bytes |
+| Figure 7 | At each floor depth from 0.5 to 8.0 m below ground, the fixed-floor model is fitted separately to each of the 43 open-dune wells, on the comparison … | `outputs/48l_paper_floor/48l_48_14_floor_depth_open43.png` | `48l_paper_floor.py` | name and bytes |
+| Figure 8 | The split-sample test at January 2018, at the 43 open-dune wells. | `outputs/48l_paper_floor/48l_50_56_split_model_b_open43.png` | `48l_paper_floor.py` | name and bytes |
+| Figure 9 | How much record each model needs, at the 43 open-dune wells. | `outputs/48l_paper_floor/48l_50_06_record_length_paper_open43.png` | `48l_paper_floor.py` | name and bytes |
+| Figure 10 | The per-well hindcast of 1989–96 at the 5 wells on open ground. | `outputs/48l_paper_floor/48l_39_04_hindcast_open_ground.png` | `48l_paper_floor.py` | name and bytes |
+| Figure 11 | The per-well hindcast of 2005–09, laid out as Figure 10 is, at the 16 open-ground wells with at least 24 monthly readings in the period. | `outputs/48l_paper_floor/48l_39b_04_hindcast_open.png` | `48l_paper_floor.py` | name and bytes |
+| Figure 12 | Ranwell’s 1951–53 monthly mean levels at the three headline sites (black) against the free run at the paired well of the fitted-level model (green) … | `outputs/48l_paper_floor/48l_44_07c_hindcast_paper_open43.png` | `48l_paper_floor.py` | name and bytes |
 | Figure 13 | The water-table dome and the fitted level. | `outputs/48e_balance_level/48e_06_dome_balance.png` | `48e_balance_level.py` | picture (mean 0.0, next 46.1 (47d_03_depth_against_sentinel.png)) |
-| Figure 14 | The projected summer fall of the water table on the open dune under UKCP18 RCP8.5, in the 2050s (left) and the 2080s (right), with PET worked out … | `179_50_61_projection_by_pet_method_open43.png` (not found) | — | unidentified: no unique match (48l_50_61_projection_by_pet_method_open43.png: mean 0.0, next 0.1 (50_61_projection_by_pet_method_open43.png)) |
-| Figure 15 | A forecast of 2026, and a learnt model’s use in another climate. | `outputs/48u_learnt_models/48u_05_forecast_2026.png` | `48u_learnt_models.py` | picture (mean 0.0, next 27.4 (10k_05_contrast_forest.jpg)) |
-| Figure 16 | As Figure 8, for the main forest (10 wells, top) and the coastal forest (5 wells, bottom). | `179_50_56_split_model_b_forest.png` (not found) | — | unidentified: no unique match (48l_50_56_split_model_b_forest.png: mean 0.0, next 0.1 (50_56_split_model_b_forest.png)) |
-| Figure 17 | What the model lets you predict (Section 6.3). | `outputs/48r_transfer_distance/48r_05_decision_tree.png` | `48r_transfer_distance.py` | picture (mean 0.0, next 21.1 (50_55c_decision_tree_generic_open43.png)) |
-| Figure A1 | Open dune, part 1 of 5. | `179_50_57b_split_every_well_open_dune_part1.png` (not found) | — | unidentified: no unique match (50_57b_split_every_well_open_dune_part1.png: mean 0.0, next 0.0 (50_57_split_every_well_open_dune_part1.png)) |
-| Figure A2 | Open dune, part 2 of 5. | `179_50_57b_split_every_well_open_dune_part2.png` (not found) | — | unidentified: no unique match (50_57b_split_every_well_open_dune_part2.png: mean 0.0, next 0.0 (50_57_split_every_well_open_dune_part2.png)) |
-| Figure A3 | Open dune, part 3 of 5. | `outputs/50b_datum_bases/50_57b_split_every_well_open_dune_part3.png` | `50b_datum_bases.py` | picture (mean 0.0, next 1.9 (50_57_split_every_well_open_dune_part3.png)) |
-| Figure A4 | Open dune, part 4 of 5. | `outputs/50b_datum_bases/50_57b_split_every_well_open_dune_part4.png` | `50b_datum_bases.py` | picture (mean 0.0, next 5.7 (50_57_split_every_well_open_dune_part4.png)) |
-| Figure A5 | Open dune, part 5 of 5. | `outputs/50b_datum_bases/50_57b_split_every_well_open_dune_part5.png` | `50b_datum_bases.py` | picture (mean 0.0, next 49.2 (48e_06_dome_balance.png)) |
-| Figure A6 | Main forest, part 1 of 2. | `outputs/50b_datum_bases/50_57b_split_every_well_main_forest_part1.png` | `50b_datum_bases.py` | picture (mean 0.0, next 5.4 (50_57_split_every_well_main_forest.png)) |
-| Figure A7 | Main forest, part 2 of 2. | `outputs/50b_datum_bases/50_57b_split_every_well_main_forest_part2.png` | `50b_datum_bases.py` | picture (mean 0.0, next 6.8 (50_57b_split_every_well_wmc3.png)) |
-| Figure A8 | Coastal forest. | `179_50_57b_split_every_well_coastal_forest.png` (not found) | — | unidentified: no unique match (50_57_split_every_well_coastal_forest.png: mean 0.0, next 0.0 (50_57b_split_every_well_coastal_forest.png)) |
-| Figure A9 | WMC3, felled in December 2017. | `outputs/50b_datum_bases/50_57b_split_every_well_wmc3.png` | `50b_datum_bases.py` | picture (mean 0.0, next 6.8 (50_57b_split_every_well_main_forest_part2.png)) |
-| Figure B1 | Each well’s coefficients as fitted by Pastas, with its autoregressive noise model, against the fitted-level model’s, on the full record, January 2010 … | `179_48_01_pastas_vs_ssm_open43.png` (not found) | — | unidentified: no unique match (48_01_pastas_vs_ssm_open43.png: mean 0.0, next 0.4 (48_01_pastas_vs_ssm.png)) |
-| Figure D1 | The public rain gauges around the warren. | `outputs/48j_rain_gauges/48j_06_rain_gauges.png` | `48j_rain_gauges.py` | picture (mean 0.0, next 22.8 (39_04_hindcast.png)) |
-| Figure E1 | A fitted level that moves with the dome. | `outputs/48m_dome_level/48m_07_errors_and_projection.png` | `48m_dome_level.py` | picture (mean 0.0, next 10.7 (48h_03_moving_level.png)) |
-| Figure E2 | The fitted level today and in the 2080s, if it moves with the dome (the first moving form, the middle column of Table E1). | `outputs/48m_dome_level/48m_08_dome_2080s.png` | `48m_dome_level.py` | picture (mean 0.0, next 13.8 (26e_05_fall_origin.png)) |
-| Figure G1 | Filling gaps from neighbouring wells (Section 4.6). | `179_51_10_gap_fill_nearest_open43.png` (not found) | — | unidentified: no unique match (48l_51_10_gap_fill_nearest_open43.png: mean 0.0, next 0.4 (51_10_gap_fill_nearest.png)) |
-| Figure G2 | What a filled record looks like: one well from each test stretch of Figure G1, its readings hidden and refilled as the test does. | `179_51_11_gap_fill_example_open43.png` (not found) | — | unidentified: no unique match (51_11_gap_fill_example_open43.png: mean 0.0, next 0.3 (51_11_gap_fill_example.png)) |
-| Figure G3 | How far out a borrowed level is, by the distance to the neighbour it comes from, at the 43 open-dune wells. | `outputs/48r_transfer_distance/48r_03_transfer_distance.png` | `48r_transfer_distance.py` | picture (mean 0.9, next 13.6 (25_06_baci_corroboration_chart.jpg)) |
-| Figure H1 | The open-dune rule run freely from 1930 (green), against the median of the 37 open-dune wells the rule is fitted on, in months with at least 20 of … | `179_47_06b_free_run_vs_wells_paper_balance.png` (not found) | — | unidentified: no unique match (47_06b_free_run_vs_wells_paper_balance.png: mean 0.0, next 0.1 (47_06b_free_run_vs_wells_paper.png)) |
-| Figure I1 | As Figure 6, for the main forest (10 wells, at least 7 read each month) and the coastal forest (5 wells, at least 4). | `179_08_lcsc_07_wellset_mean_free_run_forest.png` (not found) | — | unidentified: no unique match (48l_08_lcsc_07_wellset_mean_free_run_forest.png: mean 0.0, next 0.5 (08_lcsc_07_wellset_mean_free_run_forest.png)) |
-| Figure I2 | The hindcast of 1989–96 at the 4 wells with a forest link, drawn as Figure 10 is: NW13, open ground 57 m from the forest edge; NW11, forest then and … | `179_39_04_hindcast_forest_link.png` (not found) | — | unidentified: no unique match (48l_39_04_hindcast_forest_link.png: mean 4.7, next 4.9 (39_04_hindcast_forest_link.png)) |
+| Figure 14 | The projected summer fall of the water table on the open dune under UKCP18 RCP8.5, in the 2050s (left) and the 2080s (right), with PET worked out … | `outputs/48l_paper_floor/48l_50_61_projection_by_pet_method_open43.png` | `48l_paper_floor.py` | name and bytes |
+| Figure 15 | A forecast of 2026, and a learnt model’s use in another climate. | `outputs/48u_learnt_models/48u_05_forecast_2026.png` | `48u_learnt_models.py` | name and bytes |
+| Figure 16 | As Figure 8, for the main forest (10 wells, top) and the coastal forest (5 wells, bottom). | `outputs/48l_paper_floor/48l_50_56_split_model_b_forest.png` | `48l_paper_floor.py` | name and bytes |
+| Figure 17 | What the model lets you predict (Section 6.3). | `outputs/48r_transfer_distance/48r_05_decision_tree.png` | `48r_transfer_distance.py` | name and bytes |
+| Figure A1 | Open dune, part 1 of 5. | `outputs/50b_datum_bases/50_57b_split_every_well_open_dune_part1.png` | `50b_datum_bases.py` | name and bytes |
+| Figure A2 | Open dune, part 2 of 5. | `outputs/50b_datum_bases/50_57b_split_every_well_open_dune_part2.png` | `50b_datum_bases.py` | name and bytes |
+| Figure A3 | Open dune, part 3 of 5. | `outputs/50b_datum_bases/50_57b_split_every_well_open_dune_part3.png` | `50b_datum_bases.py` | name and bytes |
+| Figure A4 | Open dune, part 4 of 5. | `outputs/50b_datum_bases/50_57b_split_every_well_open_dune_part4.png` | `50b_datum_bases.py` | name and bytes |
+| Figure A5 | Open dune, part 5 of 5. | `outputs/50b_datum_bases/50_57b_split_every_well_open_dune_part5.png` | `50b_datum_bases.py` | name and bytes |
+| Figure A6 | Main forest, part 1 of 2. | `outputs/50b_datum_bases/50_57b_split_every_well_main_forest_part1.png` | `50b_datum_bases.py` | name and bytes |
+| Figure A7 | Main forest, part 2 of 2. | `outputs/50b_datum_bases/50_57b_split_every_well_main_forest_part2.png` | `50b_datum_bases.py` | name and bytes |
+| Figure A8 | Coastal forest. | `outputs/50b_datum_bases/50_57b_split_every_well_coastal_forest.png` | `50b_datum_bases.py` | name and bytes |
+| Figure A9 | WMC3, felled in December 2017. | `outputs/50b_datum_bases/50_57b_split_every_well_wmc3.png` | `50b_datum_bases.py` | name and bytes |
+| Figure B1 | Each well’s coefficients as fitted by Pastas, with its autoregressive noise model, against the fitted-level model’s, on the full record, January 2010 … | `outputs/48_pastas_crosscheck/48_01_pastas_vs_ssm_open43.png` | `48_pastas_crosscheck.py` | name and bytes |
+| Figure D1 | The public rain gauges around the warren. | `outputs/48j_rain_gauges/48j_06_rain_gauges.png` | `48j_rain_gauges.py` | name and bytes |
+| Figure E1 | A fitted level that moves with the dome. | `outputs/48m_dome_level/48m_07_errors_and_projection.png` | `48m_dome_level.py` | name and bytes |
+| Figure E2 | The fitted level today and in the 2080s, if it moves with the dome (the first moving form, the middle column of Table E1). | `outputs/48m_dome_level/48m_08_dome_2080s.png` | `48m_dome_level.py` | name and bytes |
+| Figure G1 | Filling gaps from neighbouring wells (Section 4.6). | `outputs/48l_paper_floor/48l_51_10_gap_fill_nearest_open43.png` | `48l_paper_floor.py` | name and bytes |
+| Figure G2 | What a filled record looks like: one well from each test stretch of Figure G1, its readings hidden and refilled as the test does. | `outputs/51_cluster_gap_fill/51_11_gap_fill_example_open43.png` | `51_cluster_gap_fill.py` | name and bytes |
+| Figure G3 | How far out a borrowed level is, by the distance to the neighbour it comes from, at the 43 open-dune wells. | `outputs/48r_transfer_distance/48r_03_transfer_distance.png` | `48r_transfer_distance.py` | name and bytes |
+| Figure H1 | The open-dune rule run freely from 1930 (green), against the median of the 37 open-dune wells the rule is fitted on, in months with at least 20 of … | `outputs/47_hindcast_film/47_06b_free_run_vs_wells_paper_balance.png` | `47b_hindcast_paper.py` | name and bytes |
+| Figure I1 | As Figure 6, for the main forest (10 wells, at least 7 read each month) and the coastal forest (5 wells, at least 4). | `outputs/48l_paper_floor/48l_08_lcsc_07_wellset_mean_free_run_forest.png` | `48l_paper_floor.py` | name and bytes |
+| Figure I2 | The hindcast of 1989–96 at the 4 wells with a forest link, drawn as Figure 10 is: NW13, open ground 57 m from the forest edge; NW11, forest then and … | `outputs/48l_paper_floor/48l_39_04_hindcast_forest_link.png` | `48l_paper_floor.py` | name and bytes |
 
 ## Cross-checks outside the route
 
@@ -118,18 +119,18 @@ Layers of a figure drawn from a step that is deliberately not on the route. The 
 
 | Figure | Layer | Read by | From | Made by | Why it is outside the route |
 |---|---|---|---|---|---|
-| `48_12_water_budget.png` | the Penman–Monteith PET line | `48_pastas_crosscheck.py` | `outputs/50e_drier_epochs/50_31_pet_alternatives_monthly.csv` | `50e_drier_epochs.py` | 50e's upstream includes Script 41's canopy index, built from Google Earth imagery that is not public, so a reviewer could not regenerate it. The line is a cross-check on the models' Thornthwaite forcing; no number in the paper is computed from it. |
+| Figure 5 | the Penman–Monteith PET line | `48_pastas_crosscheck.py` | `outputs/50e_drier_epochs/50_31_pet_alternatives_monthly.csv` | `50e_drier_epochs.py` | 50e's upstream includes Script 41's canopy index, built from Google Earth imagery that is not public, so a reviewer could not regenerate it. The line is a cross-check on the models' Thornthwaite forcing; no number in the paper is computed from it. |
 
 ## Tables
 
-*typed*: 21 table(s) with no source CSV in `tools/table_configs.py` and no field — typed text, nothing in them set from a CSV, so they bring no step into the route.
+*typed*: 16 table(s) with no source CSV in `tools/table_configs.py` and no field — typed text, nothing in them set from a CSV, so they bring no step into the route.
 
 | Table | Caption (first sentence) | Source CSV | Step | Fields in the table, by source |
 |---|---|---|---|---|
-| Table 1 | The records used in this paper. | *typed* | — | — |
+| Table 1 | The records used in this paper. | `outputs/44_ranwell_hindcast/44_report_numbers.csv`, `outputs/48_pastas_crosscheck/48_09_data_sources.csv`, `outputs/48_pastas_crosscheck/48_report_numbers.csv`, `outputs/48j_rain_gauges/48j_report_numbers.csv` | `44_ranwell_hindcast.py`, `48_pastas_crosscheck.py`, `48j_rain_gauges.py` | — |
 | Table 2 | The weather of the periods the models are fitted on and tested against, in mm a year: the warren rain record and Thornthwaite PET. | *typed* | — | — |
-| Table 3 | The three models’ coefficients on the open dune, each fitted per well on the comparison window: the median over the 43 wells, and the range. | *typed* | — | — |
-| Table 4 | Free-running skill of the TLM, the fixed floor at both its depths and the fitted level on the open dune, each fitted per well on the comparison … | *typed* | — | — |
+| Table 3 | The three models’ coefficients on the open dune, each fitted per well on the comparison window: the median over the 43 wells, and the range. | `outputs/08_model_benchmarking/08_report_numbers.csv`, `outputs/48_pastas_crosscheck/48_report_numbers.csv`, `outputs/48l_paper_floor/48l_report_numbers.csv`, `outputs/50a_record_length/50a_report_numbers.csv` | `08_model_benchmarking.py`, `48_pastas_crosscheck.py`, `50a_record_length.py`, `48l_paper_floor.py` | — |
+| Table 4 | Free-running skill of the TLM, the fixed floor at both its depths and the fitted level on the open dune, each fitted per well on the comparison … | `outputs/08_model_benchmarking/08_report_numbers.csv`, `outputs/48_pastas_crosscheck/48_report_numbers.csv`, `outputs/48l_paper_floor/48l_report_numbers.csv`, `outputs/50a_record_length/50a_report_numbers.csv` | `08_model_benchmarking.py`, `48_pastas_crosscheck.py`, `50a_record_length.py`, `48l_paper_floor.py` | — |
 | Table 5 | The three model forms, the fixed floor at two depths, on every open-dune test in this paper. | *typed* | — | — |
 | Table 6 | The three models’ coefficients at the forest wells, fitted on the comparison window. | *typed* | — | — |
 | Table 7 | The three models’ median skill at the forest wells: in-sample over the comparison window, and across the January 2018 split, as in Tables 4 and 5. | *typed* | — | — |
@@ -137,8 +138,8 @@ Layers of a figure drawn from a step that is deliberately not on the route. The 
 | Table B1 | Pastas’s four numbers and the same quantities in the fitted-level model. | *typed* | — | — |
 | Table B2 | The β₃ each method gave back, as a multiple of the β₃ the invented records were made with: 1.00 is exactly right. | *typed* | — | — |
 | Table B3 | The three past periods on open ground, run with the fitted-level model, with Pastas and with the floor fixed at 3.0 m, all fitted on the comparison … | *typed* | — | — |
-| Table B4 | Fourteen orderings and signs, each tested with Pastas’s own coefficients in place of the fitted-level model’s (Section 4.8.3). | *typed* | — | — |
-| Table C1 | Ranwell’s 1951–53 seasons at every same-basin pairing: the NSE of each model’s free run at the modern well, on coefficients fitted to the comparison … | *typed* | — | — |
+| Table B4 | Fourteen orderings and signs, each tested with Pastas’s own coefficients in place of the fitted-level model’s (Section 4.8.3). | `outputs/48b_pastas_robustness/48b_report_numbers.csv`, `outputs/48l_paper_floor/48l_50_68_pastas_verdicts.csv`, `outputs/48l_paper_floor/48l_report_numbers.csv` | `48b_pastas_robustness.py`, `48l_paper_floor.py` | — |
+| Table C1 | Ranwell’s 1951–53 seasons at every same-basin pairing: the NSE of each model’s free run at the modern well, on coefficients fitted to the comparison … | `outputs/48l_paper_floor/48l_44_04_hindcast_metrics.csv` | `48l_paper_floor.py` | — |
 | Table D1 | The gauges used, and those they were checked against. | *typed* | — | — |
 | Table D2 | The same tests on three rain records. | *typed* | — | — |
 | Table D3 | The hindcast of 1951–53 on four rain records. | *typed* | — | — |
@@ -157,7 +158,7 @@ Declared fields (shown in the text, tables and captions, and not), and their use
 | `51_cluster_gap_fill.py` | 25 | 25 | 33 |
 | `src/utils/config.py` | 25 | 25 | 39 |
 | `39_ccw_hindcast.py` | 21 | 21 | 61 |
-| `48_pastas_crosscheck.py` | 15 | 15 | 37 |
+| `48_pastas_crosscheck.py` | 16 | 16 | 40 |
 | `50b_datum_bases.py` | 11 | 11 | 15 |
 | `50a_record_length.py` | 9 | 9 | 9 |
 | `44_ranwell_hindcast.py` | 5 | 5 | 17 |
@@ -165,7 +166,7 @@ Declared fields (shown in the text, tables and captions, and not), and their use
 | `run_10_clearfell.py` | 5 | 5 | 6 |
 | `01_data_prep.py` | 4 | 4 | 24 |
 | `03_state_space_model.py` | 4 | 4 | 6 |
-| `39b_hindcast_2005_09.py` | 3 | 3 | 4 |
+| `39b_hindcast_2005_09.py` | 4 | 4 | 5 |
 | `01b_water_table.py` | 2 | 2 | 2 |
 | `47b_hindcast_paper.py` | 2 | 2 | 2 |
 | `00_climate_summary.py` | 1 | 1 | 3 |
@@ -363,6 +364,7 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `gapfill_window_early_first_month_date_B_Y` | 2 | March 2006 | `51_report_numbers.csv` | gapfill_window_early_first_month | 51_cluster_gap_fill.py |
 | `gapfill_window_late_last_month_date_B_Y` | 2 | February 2026 | `51_report_numbers.csv` | gapfill_window_late_last_month | 51_cluster_gap_fill.py |
 | `hc0509_1930_open_bias_m_median_B_abs_dp2` | 1 | 0.13 | `39b_report_numbers.csv` | hc0509_1930_open_bias_m_median_B | 39b_hindcast_2005_09.py |
+| `hc0509_both_well_text` | 1 | NW3 | `39b_report_numbers.csv` | hc0509_both_well | 39b_hindcast_2005_09.py |
 | `hc0509_n_open_dp0` | 2 | 16 | `39b_report_numbers.csv` | hc0509_n_open | 39b_hindcast_2005_09.py |
 | `hc0509_ref_n_read_pre2010_dp0` | 1 | 30 | `39b_report_numbers.csv` | hc0509_ref_n_read_pre2010 | 39b_hindcast_2005_09.py |
 | `lidar_dgps_bias_m_open_dp2` | 1 | 0.37 | `01b_report_numbers.csv` | lidar_dgps_bias_m_open | 01b_water_table.py |
@@ -408,5 +410,6 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `study_area_ha_dp0` | 1 | 865 | `12_report_numbers.csv` | study_area_ha | 12_figure_site_overview.py |
 | `tide_mhw_m_dp2` | 1 | 1.88 | `01b_report_numbers.csv` | tide_mhw_m | 01b_water_table.py |
 | `warren_open_n_wells_dp0` | 3 | 37 | `03_report_numbers.csv` | warren_open_n_wells | 03_state_space_model.py |
+| `wbfig_well_text` | 3 | CEH18 | `48_report_numbers.csv` | wbfig_well | 48_pastas_crosscheck.py |
 | `wells_classified_n_dp0` | 3 | 88 | `01_report_numbers.csv` | wells_classified_n | 01_data_prep.py |
 | `wellset_nse_rev_B_main_forest_dp2` | 2 | 0.50 | `48_report_numbers.csv` | wellset_nse_rev_B_main_forest | 48_pastas_crosscheck.py |

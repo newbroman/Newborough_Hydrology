@@ -1,0 +1,11 @@
+source_id,gauge,km_word,km_src,km_key,label,record,used_for
+dipwells,,,,,Dipwell network,"Water levels, read at the end of each month","Every fit, from January 2010, and every test; the 2005–09 readings serve the gap-fill test (Section 3.7) and the 2005–09 hindcast (Sections 3.6 and 4.5)"
+raf_valley_monthly,,one station,r48,raf_valley_distance_refnet_km,RAF Valley (Met Office),"Monthly temperature, for Thornthwaite PET; monthly rainfall, scaled to the warren",The PET of every model; the rain before July 1991 and after December 2025; the comparison of rain records (Section 4.7)
+llanfaglan,llanfaglan,one gauge,r48j,raingauge_llanfaglan_km_warren,"Llanfaglan, MIDAS Open daily rainfall (Met Office)",Monthly rainfall,The rain of every model from July 1991 to December 2025 (Section 2.2)
+newborough,newborough,one gauge,r48j,raingauge_newborough_km_warren,"Newborough Forest, MIDAS Open daily rainfall (Met Office)",Monthly rainfall,"The total the rain is scaled to (Section 2.2, Appendix D)"
+midas_hourly,,,,,"RAF Valley, MIDAS Open hourly weather (Met Office)","Wind, humidity and radiation; Penman–Monteith PET","The check on the PET method (Section 4.8); the PET panel of Figure 5; the Penman–Monteith projections (Section 4.9, Figure 14)"
+ccw,,,,,Countryside Council for Wales,Monthly water levels at wells the network still reads,The drier-period hindcast (Sections 3.6 and 4.5)
+ranwell,,,,,Ranwell (1959),"Monthly water levels at slack sites, positions approximate","The seasons hindcast, at {npair:.0f} pairings with modern wells (Sections 3.6 and 4.5)"
+dgps,,,,,Differential-GPS survey,Ground elevation at the wells,The floor at mean high water (Section 3.2)
+lidar,,,,,LiDAR terrain model (Natural Resources Wales and the Welsh Government),Ground elevation at the other wells; the site hillshade,"The floor at mean high water, the site map and the LiDAR check (Section 3.2, Appendix H)"
+ukcp18,,,,,"UKCP18 probabilistic projections (Met Office Hadley Centre, 2018)","Seasonal changes in rainfall and temperature, RCP8.5; humidity and radiation for the Penman–Monteith comparison",The projections (Sections 3.8 and 4.9)

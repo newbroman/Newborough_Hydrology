@@ -1587,5 +1587,5 @@ Drift agrees with `cite_check --index-only` by construction. `⚠` marks a CONFI
 
 *Was build_number_ledger.py's gate (T-82, 2026-12-08). Every committed `*report_numbers*.csv`, keyed by (Parameter, Well, Era). A key emitted with two materially different values by two files is a fault: `--check` fails on it.*
 
-**20277 row(s)** in **115 file(s)**, **18212 distinct key(s)**, **0 collision(s)**.
+**20297 row(s)** in **115 file(s)**, **18229 distinct key(s)**, **0 collision(s)**.
 

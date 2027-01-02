@@ -17,7 +17,7 @@ python3 tools/paper_route.py --paper 2 --verify   # do the paper's fields recomp
 
 - **298 fields** shown (455 uses in the text, tables and captions): 273 from the outputs of 19 steps, 25 from constants in `src/utils`. A further 35 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
 - **8 figures** and **3 tables**, each traced to the step that makes it.
-- **The route: 32 of the 101 steps** of a full run (19 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
+- **The route: 32 of the 102 steps** of a full run (19 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 
 ## The run order
 

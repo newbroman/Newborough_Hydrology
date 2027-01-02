@@ -54,7 +54,7 @@ USAGE
 """
 from __future__ import annotations
 
-__version__ = "1.17.0"  # 2026-12-28 (changelog 2026-12-28g; D-389; Martin, Paper M Table 3: "the individual figures should be set underneath the TLM depth and MHW and fitted ... as if there was a subtable in that column"): a config may declare header rows above the compared header (cfg["header_rows"], None for a covered cell); each is compared, and the data rows start after the last. A config without the key reads as before. Was "1.16.0"  # 2026-12-28 (changelog 2026-12-28b; D-389; Martin's card 19 on the external review of PaperM_JoH v1_14: "Put n in Table 2's header row ... with n from the CSV"): a header entry may be a column spec (a dict: fmt "template" with params), rendered from the sources like a cell, so a header that carries a number is still ASSERTED against the CSV; the header is still only read, never written (the ODT's number in it is a field). A plain string header is compared exactly as 1.15.2 did. Was "1.15.2"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: declared inputs.
+__version__ = "1.18.0"  # 2027-01-02 (changelog 2027-01-02e): a params entry's "source" may be a template ("{src}"), for a table whose rows read different report numbers (Paper M Tables 3 and 4). Was "1.17.0"  # 2026-12-28 (changelog 2026-12-28g; D-389; Martin, Paper M Table 3: "the individual figures should be set underneath the TLM depth and MHW and fitted ... as if there was a subtable in that column"): a config may declare header rows above the compared header (cfg["header_rows"], None for a covered cell); each is compared, and the data rows start after the last. A config without the key reads as before. Was "1.16.0"  # 2026-12-28 (changelog 2026-12-28b; D-389; Martin's card 19 on the external review of PaperM_JoH v1_14: "Put n in Table 2's header row ... with n from the CSV"): a header entry may be a column spec (a dict: fmt "template" with params), rendered from the sources like a cell, so a header that carries a number is still ASSERTED against the CSV; the header is still only read, never written (the ODT's number in it is a field). A plain string header is compared exactly as 1.15.2 did. Was "1.15.2"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: declared inputs.
 # 1.15.1  # Hollingham (2026) — 2026-11-24 (2026-11-24j audit). A header cell's paragraphs are found
 #   with a pattern that refuses a self-closing <text:p/>: the old one let an empty paragraph's "body" run into the
 #   next. Here it was harmless (the joined text came out the same); the same pattern deleted two report9 headings in
@@ -264,9 +264,11 @@ def render(spec: dict, row: dict, sources: dict) -> str:
         row = dict(row)
         for name, p in spec["params"].items():
             want = p["param"].format(**row)
+            if "param_re" in p:                          # 1.18.0: a key built from part of a cell
+                want = re.sub(p["param_re"][0], p["param_re"][1], want)
             kcol, vcol = p.get("key", "Parameter"), p.get("col", "Value")
             where = {c: t.format(**row) for c, t in p.get("where", {}).items()}   # 1.13.0
-            hits = [r for r in sources[p["source"]]
+            hits = [r for r in sources[p["source"].format(**row)]   # 1.18.0: the row may name its source
                     if r[kcol] == want and all(r.get(c) == w for c, w in where.items())]
             if len(hits) != 1:
                 raise ValueError(f"params {name}: {len(hits)} match(es) for {kcol}={want!r}")

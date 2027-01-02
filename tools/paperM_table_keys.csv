@@ -1,0 +1,18 @@
+table,order,model,quantity,src,dp,key,key_lo,key_hi,src_count,key_count,has_range,dash
+Table_3,1,Fitted level,β₁,r48,3,wellset_beta_1_B_open43,wellset_beta_1_B_min_open43,wellset_beta_1_B_max_open43,,,yes,—
+Table_3,2,,β₂,r48,3,wellset_beta_2_B_open43,wellset_beta_2_B_min_open43,wellset_beta_2_B_max_open43,,,yes,—
+Table_3,3,,β₃,r48,3,wellset_beta_3_B_open43,wellset_beta_3_B_min_open43,wellset_beta_3_B_max_open43,,,yes,—
+Table_3,4,,tR (months),r48,1,wellset_recession_B_months_open43,wellset_recession_B_months_min_open43,wellset_recession_B_months_max_open43,,,yes,—
+Table_3,5,,Nβ3 (months),r50,0,reclen_stable_length_months_B_median_open43,,,,,,—
+Table_3,6,"Fixed floor, 3.0 m",β₁,r48l,3,floor3_wellset_beta_1_A_open43,floor3_wellset_beta_1_A_min_open43,floor3_wellset_beta_1_A_max_open43,,,yes,—
+Table_3,7,,β₂,r48l,3,floor3_wellset_beta_2_A_open43,floor3_wellset_beta_2_A_min_open43,floor3_wellset_beta_2_A_max_open43,,,yes,—
+Table_3,8,,β₃,r48l,3,floor3_wellset_beta_3_A_open43,floor3_wellset_beta_3_A_min_open43,floor3_wellset_beta_3_A_max_open43,,,yes,—
+Table_3,9,,tR (months),r48l,1,floor3_wellset_recession_A_months_open43,floor3_wellset_recession_A_months_min_open43,floor3_wellset_recession_A_months_max_open43,,,yes,—
+Table_3,10,,Nβ3 (months),r48l,0,floor3_reclen_stable_length_months_A_median_open43,,,,,,—
+Table_3,11,TLM,β₁,r48,3,wellset_beta_1_T_open43,wellset_beta_1_T_min_open43,wellset_beta_1_T_max_open43,,,yes,—
+Table_3,12,,β₂,r48,3,wellset_beta_2_T_open43,wellset_beta_2_T_min_open43,wellset_beta_2_T_max_open43,,,yes,—
+Table_3,13,,"α₀, change in level (mm a month)",r48,0,wellset_alpha_T_mm_open43,wellset_alpha_T_mm_min_open43,wellset_alpha_T_mm_max_open43,,,yes,—
+Table_4,1,TLM,,r08,3,benchmark_paperm_median_TLM_NSE_open43,,,r08,benchmark_paperm_n_positive_TLM_NSE_open43,,—
+Table_4,2,"Fixed floor, 3.0 m",,r48l,3,floor3_benchmark_paperm_median_ModelA_NSE_open43,,,r48l,floor3_benchmark_paperm_n_positive_ModelA_NSE_open43,,—
+Table_4,3,"Fixed floor, mean high water",,r08,3,benchmark_paperm_median_MHW_NSE_open43,,,r08,benchmark_paperm_n_positive_MHW_NSE_open43,,—
+Table_4,4,Fitted level,,r08,3,benchmark_paperm_median_ModelB_NSE_open43,,,r08,benchmark_paperm_n_positive_ModelB_NSE_open43,,—

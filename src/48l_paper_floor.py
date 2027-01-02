@@ -25,7 +25,7 @@ RUN     python3 src/48l_paper_floor.py            (--reuse reads the last workin
 """
 from __future__ import annotations
 
-__version__ = "1.0.1"  # 2026-12-31 (changelog 2026-12-31j; D-400): the text it writes says "fitted level", not "balance level"; earlier: 2026-12-30 (SQ-27). First issue.
+__version__ = "1.1.0"  # 2027-01-02 (changelog 2027-01-02e): Script 39b runs after Script 48, whose 48_13 it draws (until now 39b_05 (a) drew the published 3.7 m run under a 3.0 m label); the fixed floor's count of wells with NSE above zero is kept. Was "1.0.1"  # 2026-12-31 (changelog 2026-12-31j; D-400): the text it writes says "fitted level", not "balance level"; earlier: 2026-12-30 (SQ-27). First issue.
 
 import os
 import shutil
@@ -51,11 +51,11 @@ SCRIPT_ID = "48l"
 WORK = REPO / "scratch" / "paper_floor"
 # Each stage waits for the one before it; the steps inside a stage do not read one another.
 STAGES = (("03_state_space_model.py",), ("39_ccw_hindcast.py", "44_ranwell_hindcast.py"),
-          ("39b_hindcast_2005_09.py", "50a_record_length.py", "50b_datum_bases.py"), ("48_pastas_crosscheck.py",),
-          ("08_model_benchmarking.py", "50c_transfer.py", "48d_split_early_wells.py"),
+          ("50a_record_length.py", "50b_datum_bases.py"), ("48_pastas_crosscheck.py",),
+          ("39b_hindcast_2005_09.py", "08_model_benchmarking.py", "50c_transfer.py", "48d_split_early_wells.py"),
           ("48e_balance_level.py", "48f_balance_shore.py", "48g_forest.py", "51_cluster_gap_fill.py", "48b_pastas_robustness.py"),
           ("48k_rain_check.py",))
-FIXED = ("_model_a", "a37", "3p7m", "fixed", "floor", "_a_", "model_a")        # a key that names the fixed floor is kept even where it did not move
+FIXED = ("_model_a", "n_positive_modela", "a37", "3p7m", "fixed", "floor", "_a_", "model_a")        # a key that names the fixed floor is kept even where it did not move
 STILL = 5e-4                                                                    # the balance level's own results may differ by rounding only
 
 

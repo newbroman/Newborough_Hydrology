@@ -6,6 +6,7 @@ hc0509_net_mm_yr,,,407.2838721512023,mm/yr,"rainfall less PET over the window, m
 hc0509_min_months,,,24.0,months,config.HC0509_MIN_MONTHS: read months a well needs in the window to be scored (RECLEN_MIN_FIT_MONTHS)
 hc0509_min_open_wells,,,4.0,wells,config.HC0509_MIN_OPEN_WELLS: fewer open-ground wells and the verdict is 'not decided'
 hc0509_nse_min,,,0.0,,config.HC0509_NSE_MIN: the NSE the open-ground median must exceed
+hc0509_both_well,,,NW3,well,"39b_05 (b): the well drawn, read in both 1989-96 and 2005-09"
 hc0509_n_wells_read,,,35.0,wells,wells with any reading or dry month in the window
 hc0509_n_wells_scored,,,23.0,wells,wells scored: enough read months and a defined fitted floor
 hc0509_n_open,,,16.0,wells,"scored open-ground wells (in_forest False, not beside the forest edge): the headline"

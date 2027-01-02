@@ -115,7 +115,7 @@ SCHEMA (one dict per table)
 """
 from __future__ import annotations
 
-__version__ = "1.60.0"  # 2026-12-31 (changelog 2026-12-31j; D-400): "fitted-level model" in the headers. Was "1.59.0"  # 2026-12-30 (changelog 2026-12-30b; D-397): "balance-level model" in the headers of report9 Tables 1.10, 1.11 and 1.15. Was "1.58.0"  # 2026-12-29 (changelog 2026-12-28l, item G; Martin 2026-12-29 approving the 2005-09 hindcast passages): paperM/TableSources, the Dipwell network's Used-for cell names the 2005-09 hindcast (Section 4.7.1) beside the gap-fill test. Was "1.57.0"  # 2026-12-28 (changelog 2026-12-28j; Martin 2026-12-28: "because actually Runwell had more wells than just the 3 sites, and there's a danger that we'll confuse this. The tables are supposed to be saying what information is available from which source. So by including 11 wells in the Ranwell row, we're confusing things. Unless you want to put that in the used for section, the 11 wells."): paperM/TableSources' Used-for cell for Ranwell reads "The seasons hindcast, at {n} pairings with modern wells (Sections 3.6 and 4.4)", n from Script 44's report key ranwell_hindcast_n_pairings (a second source, rn44, read through params); the Wells cell stays "3 sites". No value moves. Was "1.56.0"  # 2026-12-28 (changelog 2026-12-28i; D-390 amended; Martin, rv22-04: "if the table font cant be shrunk more than 9pt and the table has to be split make sure the table headings are repeated and the caption"): sm/TableS41, sm/TableS71, sm/TableS72 and sm/TableS73 - each taller than the Supplementary Material's text block even at 9 pt - carry a first header row "Table S<n> (continued)" across every column (table_gen 1.17.0 header_rows), repeated by LibreOffice on each page the table continues on (Supplementary Material v1_109). No cell moves. Was "1.55.0"  # 2026-12-28 (changelog 2026-12-28g; D-389; the tidying of the external review of PaperM_JoH v1_19 that Martin asked be done and reported, item 4a, and Martin's Table 3 sub-table): paperM/Table1 (the paper's Table 3) splits "NSE > 0 (TLM / depth / MHW / fitted)" into four count columns under a two-row header (table_gen 1.17.0 header_rows); paperM/Table3 (the paper's Table 2) header template " (n = {n})" takes no-break spaces either side of "=", so the PDF no longer breaks "All wells (n = / 66)"; the ODT's four header cells carry the same (Paper M v1_164). No value moves. Was "1.54.0"  # 2026-12-28 (changelog 2026-12-28b; D-389; Martin's cards on the external review of PaperM_JoH v1_14): paperM/Table3 (the paper's Table 2) carries each set's n in its header (card 19; table_gen 1.16.0); new paperM/TableB1, the 14 orderings and signs of Section 4.7.4 (card 14), and paperM/TableC1, the 11 Ranwell pairings (card 13); paperM/TableSources' section numbers follow the new Section 3.4 (card 6). Was "1.53.0"  # 2026-12-27 (changelog 2026-12-27i; Martin 2026-12-27 "apply all as drafted", Gemini review of the Paper M JoH version, B1 and B4): paperM/TableSources - the CCW row is "The drier-period hindcast" (1989-96 is 84 months, not a decade); the MIDAS row is also used for the Penman-Monteith projections (Section 4.8, Figure 14); the UKCP18 row names the humidity and radiation Section 3.7's Penman-Monteith comparison uses. Labels only; no number moves. Was "1.52.0"  # 2026-12-26 (changelog 2026-12-26g; Martin, Paper M structure review card 10): paperM/TableSources names the LiDAR terrain model as the Acknowledgements do, "LiDAR terrain model (Natural Resources Wales and the Welsh Government)" (was "Welsh Government LiDAR terrain model"). Was "1.51.0"  # 2026-12-26 (changelog 2026-12-26d; Paper M v1_138, Martin Q8: "response time everywhere (including Table 3's recession time)"): paperM/Table3 row labels "Fitted floor: response time (months)" and "Fixed floor: response time (months)", was "recession time". Labels only; no cell moves. Was "1.50.0"  # 2026-12-22 (changelog 2026-12-22h; Paper M v1_126, Martin: "approve the six water-budget changes"): paperM/Table1 (the paper's Table 2) drops the water-budget column and its n+ entry. Was "1.49.0"  # 2026-12-22 (changelog 2026-12-22g; Paper M v1_125, Martin: "add the recession rows"): paperM/Table3 gains the fitted- and fixed-floor recession times (Script 48 1.38.0). Was "1.48.0"  # 2026-12-22 (changelog 2026-12-22f; Paper M v1_124, Martin: "Table 1 needs moving up in the text"): TableSources' LiDAR row says "the site map", not "Figure 1", because Table 1 now comes before the figures and would otherwise cite the site map ahead of Figure 1. Was "1.47.0"  # 2026-12-21 (changelog 2026-12-21k; Paper M v1_119): paperM/Table1 gains the water budget (median_WB_NSE after n, positive_WB_NSE last); paperM/TableSources points the floor at mean high water at Section 3.2 (the fixed floor, after the restructure). Was "1.46.0"  # 2026-12-21 (D-382; Martin card r7 "Update, and give it a CSV"): ms/Table49 (S.19 preset table) and ms/Table72 (S.18b.3.2 multipliers) from Script 19's 19_scenario_presets.csv; the interception column gives C4 and C3f. Was "1.45.0"  # 2026-12-21 (D-382; Martin 2026-12-21 approved the projection draft §7): paperM/TableSources UKCP18 row "UKCP18 probabilistic projections (Met Office Hadley Centre, 2018)", record "Seasonal changes in rainfall and temperature, RCP8.5". Was "1.44.0"  # 2026-12-16 (report N26b; card report-N21-N28-draft): report9/Table10 re-described as easting x time - header "Easting separation (m)" and "ψ (mm yr⁻¹ km⁻¹)", drift_scale at 0 dp, baci_coef and its SE scaled by 1.2e7 at 0 dp; caption string follows. Was "1.43.0"  # 2026-12-15 (D-374): report9/TableDepthPET prints "none" for L_E wherever Script 15's best 1/L_E is 0 (was C1 by name; after D-374 C2 also takes no attenuation). Was "1.42.0"  # 2026-12-11 (changelog 2026-12-11b, D-342 names in the report): report9/Table5 AET, Pᵢ + AET and drainage headers, report9/Table3 drainage-fraction header and report9/TableGapFill row label say "fitted-floor model" for "Model B", as report9 now prints them. Was "1.41.0"  # 2026-12-10 (Paper M v1_71): paperM/Table1 all three models (fixed floor at depth and MHW); paperM/Table3 transposed, the three models' coefficients; paperM/Table2 retired with Section 6. Was "1.40.0"  # 2026-12-06 (J-54, T-234, D-365): paper1/Table3 header "Pᵢ", "Pᵢ + AET" (was "I", "I + AET"), as Paper 1 v1_165 prints them. Was "1.39.0"  # 2026-12-05 (J-16, D-348; Martin 13:58 card review-2026-12-05-report-relabel "1. All as recommended"): report9 Table4/Table5 Cluster cell C3o/C3f for groups 3/5 and the Label regex takes C3o/C3f (was printing "C3 | C3o (Western Dune, open)"); TableClearfellAffinity best/next C3o/C3f; TableBenchmarkCluster/TableDepthPET C3o/C3f row labels. Was "1.38.0"  # 2026-12-04 (J-49, D-348): ms/Table71 Block labels C3o Western Dune, open and C3f Western Dune, forest (group ids 3 and 5), as MS v2_0_187 prints them. Was "1.37.0"  # 2026-12-04 (J-16 window 2): report9 caption numbers after the renumber (38-43 -> 39, 40, 41, 44, 45, 46; Tables C, D, E -> 1.38, 1.42, 1.43). Was "1.36.0"  # 2026-12-04 (J-16, §4.9 Q13): report9/TableHalfLifeByGroup (18_wtf_08). Was "1.35.0"  # 2026-12-04 (J-16, §4.8 Q10/Q11): report9/TableTrendsByGroup (Script 14 summer + winter trends), report9/TableIndexPrecision (26_index_precision_by_cluster, reference scope). Was "1.34.0"  # 2026-12-04 (J-16; Martin Q2 "yes" and "Leave the names as they are (Western Dune); add the C3 row"): report9/Table14 and Table15 Block labels C1 Lake Edge … C3f (Western Dune, forest), plus the combined C3 row Western_Dune_all; report9/Table17 Cluster cell C3o/C3f for groups 3/5. Was "1.33.0"  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). report9/Table3 "AET = summer − winter".
+__version__ = "1.61.0"  # 2027-01-02 (changelog 2027-01-02e): Paper M v1_180's Tables 1, 3, 4, B4 and C1 in place of five configs whose tables the redraft renamed. Was "1.60.0"  # 2026-12-31 (changelog 2026-12-31j; D-400): "fitted-level model" in the headers. Was "1.59.0"  # 2026-12-30 (changelog 2026-12-30b; D-397): "balance-level model" in the headers of report9 Tables 1.10, 1.11 and 1.15. Was "1.58.0"  # 2026-12-29 (changelog 2026-12-28l, item G; Martin 2026-12-29 approving the 2005-09 hindcast passages): paperM/TableSources, the Dipwell network's Used-for cell names the 2005-09 hindcast (Section 4.7.1) beside the gap-fill test. Was "1.57.0"  # 2026-12-28 (changelog 2026-12-28j; Martin 2026-12-28: "because actually Runwell had more wells than just the 3 sites, and there's a danger that we'll confuse this. The tables are supposed to be saying what information is available from which source. So by including 11 wells in the Ranwell row, we're confusing things. Unless you want to put that in the used for section, the 11 wells."): paperM/TableSources' Used-for cell for Ranwell reads "The seasons hindcast, at {n} pairings with modern wells (Sections 3.6 and 4.4)", n from Script 44's report key ranwell_hindcast_n_pairings (a second source, rn44, read through params); the Wells cell stays "3 sites". No value moves. Was "1.56.0"  # 2026-12-28 (changelog 2026-12-28i; D-390 amended; Martin, rv22-04: "if the table font cant be shrunk more than 9pt and the table has to be split make sure the table headings are repeated and the caption"): sm/TableS41, sm/TableS71, sm/TableS72 and sm/TableS73 - each taller than the Supplementary Material's text block even at 9 pt - carry a first header row "Table S<n> (continued)" across every column (table_gen 1.17.0 header_rows), repeated by LibreOffice on each page the table continues on (Supplementary Material v1_109). No cell moves. Was "1.55.0"  # 2026-12-28 (changelog 2026-12-28g; D-389; the tidying of the external review of PaperM_JoH v1_19 that Martin asked be done and reported, item 4a, and Martin's Table 3 sub-table): paperM/Table1 (the paper's Table 3) splits "NSE > 0 (TLM / depth / MHW / fitted)" into four count columns under a two-row header (table_gen 1.17.0 header_rows); paperM/Table3 (the paper's Table 2) header template " (n = {n})" takes no-break spaces either side of "=", so the PDF no longer breaks "All wells (n = / 66)"; the ODT's four header cells carry the same (Paper M v1_164). No value moves. Was "1.54.0"  # 2026-12-28 (changelog 2026-12-28b; D-389; Martin's cards on the external review of PaperM_JoH v1_14): paperM/Table3 (the paper's Table 2) carries each set's n in its header (card 19; table_gen 1.16.0); new paperM/TableB1, the 14 orderings and signs of Section 4.7.4 (card 14), and paperM/TableC1, the 11 Ranwell pairings (card 13); paperM/TableSources' section numbers follow the new Section 3.4 (card 6). Was "1.53.0"  # 2026-12-27 (changelog 2026-12-27i; Martin 2026-12-27 "apply all as drafted", Gemini review of the Paper M JoH version, B1 and B4): paperM/TableSources - the CCW row is "The drier-period hindcast" (1989-96 is 84 months, not a decade); the MIDAS row is also used for the Penman-Monteith projections (Section 4.8, Figure 14); the UKCP18 row names the humidity and radiation Section 3.7's Penman-Monteith comparison uses. Labels only; no number moves. Was "1.52.0"  # 2026-12-26 (changelog 2026-12-26g; Martin, Paper M structure review card 10): paperM/TableSources names the LiDAR terrain model as the Acknowledgements do, "LiDAR terrain model (Natural Resources Wales and the Welsh Government)" (was "Welsh Government LiDAR terrain model"). Was "1.51.0"  # 2026-12-26 (changelog 2026-12-26d; Paper M v1_138, Martin Q8: "response time everywhere (including Table 3's recession time)"): paperM/Table3 row labels "Fitted floor: response time (months)" and "Fixed floor: response time (months)", was "recession time". Labels only; no cell moves. Was "1.50.0"  # 2026-12-22 (changelog 2026-12-22h; Paper M v1_126, Martin: "approve the six water-budget changes"): paperM/Table1 (the paper's Table 2) drops the water-budget column and its n+ entry. Was "1.49.0"  # 2026-12-22 (changelog 2026-12-22g; Paper M v1_125, Martin: "add the recession rows"): paperM/Table3 gains the fitted- and fixed-floor recession times (Script 48 1.38.0). Was "1.48.0"  # 2026-12-22 (changelog 2026-12-22f; Paper M v1_124, Martin: "Table 1 needs moving up in the text"): TableSources' LiDAR row says "the site map", not "Figure 1", because Table 1 now comes before the figures and would otherwise cite the site map ahead of Figure 1. Was "1.47.0"  # 2026-12-21 (changelog 2026-12-21k; Paper M v1_119): paperM/Table1 gains the water budget (median_WB_NSE after n, positive_WB_NSE last); paperM/TableSources points the floor at mean high water at Section 3.2 (the fixed floor, after the restructure). Was "1.46.0"  # 2026-12-21 (D-382; Martin card r7 "Update, and give it a CSV"): ms/Table49 (S.19 preset table) and ms/Table72 (S.18b.3.2 multipliers) from Script 19's 19_scenario_presets.csv; the interception column gives C4 and C3f. Was "1.45.0"  # 2026-12-21 (D-382; Martin 2026-12-21 approved the projection draft §7): paperM/TableSources UKCP18 row "UKCP18 probabilistic projections (Met Office Hadley Centre, 2018)", record "Seasonal changes in rainfall and temperature, RCP8.5". Was "1.44.0"  # 2026-12-16 (report N26b; card report-N21-N28-draft): report9/Table10 re-described as easting x time - header "Easting separation (m)" and "ψ (mm yr⁻¹ km⁻¹)", drift_scale at 0 dp, baci_coef and its SE scaled by 1.2e7 at 0 dp; caption string follows. Was "1.43.0"  # 2026-12-15 (D-374): report9/TableDepthPET prints "none" for L_E wherever Script 15's best 1/L_E is 0 (was C1 by name; after D-374 C2 also takes no attenuation). Was "1.42.0"  # 2026-12-11 (changelog 2026-12-11b, D-342 names in the report): report9/Table5 AET, Pᵢ + AET and drainage headers, report9/Table3 drainage-fraction header and report9/TableGapFill row label say "fitted-floor model" for "Model B", as report9 now prints them. Was "1.41.0"  # 2026-12-10 (Paper M v1_71): paperM/Table1 all three models (fixed floor at depth and MHW); paperM/Table3 transposed, the three models' coefficients; paperM/Table2 retired with Section 6. Was "1.40.0"  # 2026-12-06 (J-54, T-234, D-365): paper1/Table3 header "Pᵢ", "Pᵢ + AET" (was "I", "I + AET"), as Paper 1 v1_165 prints them. Was "1.39.0"  # 2026-12-05 (J-16, D-348; Martin 13:58 card review-2026-12-05-report-relabel "1. All as recommended"): report9 Table4/Table5 Cluster cell C3o/C3f for groups 3/5 and the Label regex takes C3o/C3f (was printing "C3 | C3o (Western Dune, open)"); TableClearfellAffinity best/next C3o/C3f; TableBenchmarkCluster/TableDepthPET C3o/C3f row labels. Was "1.38.0"  # 2026-12-04 (J-49, D-348): ms/Table71 Block labels C3o Western Dune, open and C3f Western Dune, forest (group ids 3 and 5), as MS v2_0_187 prints them. Was "1.37.0"  # 2026-12-04 (J-16 window 2): report9 caption numbers after the renumber (38-43 -> 39, 40, 41, 44, 45, 46; Tables C, D, E -> 1.38, 1.42, 1.43). Was "1.36.0"  # 2026-12-04 (J-16, §4.9 Q13): report9/TableHalfLifeByGroup (18_wtf_08). Was "1.35.0"  # 2026-12-04 (J-16, §4.8 Q10/Q11): report9/TableTrendsByGroup (Script 14 summer + winter trends), report9/TableIndexPrecision (26_index_precision_by_cluster, reference scope). Was "1.34.0"  # 2026-12-04 (J-16; Martin Q2 "yes" and "Leave the names as they are (Western Dune); add the C3 row"): report9/Table14 and Table15 Block labels C1 Lake Edge … C3f (Western Dune, forest), plus the combined C3 row Western_Dune_all; report9/Table17 Cluster cell C3o/C3f for groups 3/5. Was "1.33.0"  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). report9/Table3 "AET = summer − winter".
 # 1.32.0  # Hollingham (2026) — 2026-12-04 (J-46, D-365 Note). paper1/Table2 "Drain % / AET %", paper1/Table3 "AET", "I + AET".
 # 1.31.0  # Hollingham (2026) — 2026-12-03 (J-43, D-365 Note: actual ET is AET). report9/Table5 headers AET, Pᵢ + AET.
 # 1.30.0  # Hollingham (2026) — 2026-12-03 (J-43, D-365). report9/Table5 headers write interception as Pᵢ,
@@ -1713,174 +1713,97 @@ TABLES = [
         ],
     },
     # 2026-10-08 (D-244): paper1/Table5 (the TLM/SSM benchmark summary) moved to Paper M as paperM/Table1.
-    {
-        "id": "paperM/Table1",
-        "doc": "docs/papers/paper_M/PaperM_v*.odt",
-        "table_name": "Table1",
-        "caption": "Paper M - free-running skill of the TLM, the fixed floor (depth, MHW) and the fitted floor, by well set (Script 08)",
-        # 2026-12-03 (J-40, D-362): rows are well sets, not clusters (utils/well_sets.py). The coastal forest is the
-        # named set of five; the two boundary forest wells (NW11, WMC3) are in All wells only, so the rows do not sum.
-        # 2026-12-10 (Paper M v1_71; Martin: "a table which describes how accurate their NSE ratings are for the
-        # different models"): all three models, the fixed floor at both of its depths. The depth itself is a field in
-        # the caption, not a number in the header.
-        "sources": {"nse": "outputs/08_model_benchmarking/08_wellset_nse_medians.csv"},
-        "rows": {"source": "nse", "filter": {"well_set": ["open_dune", "coastal_forest", "main_forest", "all"]},
-                 "order": {"col": "well_set", "values": ["open_dune", "coastal_forest", "main_forest", "all"]}},
-        # 2026-12-21 (Paper M v1_119; Martin: "fit the pure water budget model as well", "approve all three, push
-        # both and build v1_119"): the water budget (the TLM without its constant) after n, its n+ last.
-        # 2026-12-22 (Paper M v1_126; Martin: "approve the six water-budget changes"): the water budget is set aside
-        # in the Results opening and leaves the table.
-        # 2026-12-28g (D-389; Martin: the counts "set underneath the TLM depth and MHW and fitted ... as if there was a
-        # subtable"): two header rows (table_gen 1.17.0) - "Median NSE" and "Wells with NSE > 0" each span four model
-        # columns, Well set and n span both rows - and one count per cell.
-        "header_rows": [["Well set", "n", "Median NSE", None, None, None, "Wells with NSE > 0", None, None, None]],
-        "header": [None, None, "TLM", "Fixed floor, depth", "Fixed floor, MHW", "Fitted floor",
-                   "TLM", "Depth", "MHW", "Fitted"],
-        "columns": [
-            {"col": "well_set", "fmt": "map", "map": {
-                "open_dune": "Open dune", "coastal_forest": "Coastal forest",
-                "main_forest": "Main forest", "all": "All wells"}},
-            {"col": "n",                   "fmt": "int"},
-            {"col": "median_TLM_NSE",      "fmt": "fixed", "dp": 3},
-            {"col": "median_ModelA_NSE",   "fmt": "fixed", "dp": 3},
-            {"col": "median_MHW_NSE",      "fmt": "fixed", "dp": 3},
-            {"col": "median_ModelB_NSE",   "fmt": "fixed", "dp": 3},
-            {"col": "positive_TLM_NSE",    "fmt": "int"},
-            {"col": "positive_ModelA_NSE", "fmt": "int"},
-            {"col": "positive_MHW_NSE",    "fmt": "int"},
-            {"col": "positive_ModelB_NSE", "fmt": "int"},
-        ],
-    },
     # 2026-12-20 (Paper M v1_107; Martin: "approve the restructure"): Paper M's data-sources table, Table 1 of the
     # paper. The periods and counts are Script 48 1.27.0's 48_09 (read from the scripts that load each record); the
     # labels and roles are fixed here, by source_id.
+    # 2027-01-02e: Paper M v1_180's tables, re-pointed after the redraft renamed and rebuilt them. Tables 3 and 4 show one
+    # report number a cell, and tools/paperM_table_keys.csv names the key of each; tools/paperM_table1_rows.csv holds Table
+    # 1's words. The old configs (Table1, TableSources, Table3, TableB1, TableC1 of v1_178 and before) are in git at 37c692c3.
     {
-        "id": "paperM/TableSources",
+        "id": "paperM/Table_1",
         "doc": "docs/papers/paper_M/PaperM_v*.odt",
-        "table_name": "TableSources",
-        "caption": "Paper M - the records used: period and wells, by source (Script 48 48_09)",
-        "sources": {"ds": "outputs/48_pastas_crosscheck/48_09_data_sources.csv",
-                    "rn44": "outputs/44_ranwell_hindcast/44_report_numbers.csv"},   # 1.57.0: the Ranwell pairings
-        "rows": {"source": "ds",
-                 "order": {"col": "source_id", "values": ["dipwells", "raf_valley_monthly", "midas_hourly", "ccw",
-                                                          "ranwell", "dgps", "lidar", "ukcp18"]}},
+        "table_name": "Table_1",
+        "caption": "Paper M - the records used: period and wells, by source (Script 48 48_09; the two daily gauges, Script 48j)",
+        "sources": {"k": "tools/paperM_table1_rows.csv", "ds": "outputs/48_pastas_crosscheck/48_09_data_sources.csv",
+                    "r48": "outputs/48_pastas_crosscheck/48_report_numbers.csv",
+                    "r48j": "outputs/48j_rain_gauges/48j_report_numbers.csv",
+                    "rn44": "outputs/44_ranwell_hindcast/44_report_numbers.csv"},
+        "rows": {"source": "k"},
         "header": ["Source", "Record", "Period", "Wells", "Used for"],
         "columns": [
-            {"col": "source_id", "fmt": "map", "map": {
-                "dipwells": "Dipwell network",
-                "raf_valley_monthly": "RAF Valley (Met Office)",
-                "midas_hourly": "RAF Valley, MIDAS Open hourly weather (Met Office)",
-                "ccw": "Countryside Council for Wales",
-                "ranwell": "Ranwell (1959)",
-                "dgps": "Differential-GPS survey",
-                "lidar": "LiDAR terrain model (Natural Resources Wales and the Welsh Government)",  # Martin, card 10 (2026-12-26g): as the Acknowledgements
-                "ukcp18": "UKCP18 probabilistic projections (Met Office Hadley Centre, 2018)"}},  # D-382, Martin 2026-12-21
-            {"col": "source_id", "fmt": "map", "map": {
-                "dipwells": "Water levels, read at the end of each month",
-                "raf_valley_monthly": "Monthly rainfall and temperature; Thornthwaite PET",
-                "midas_hourly": "Wind, humidity and radiation; Penman–Monteith PET",
-                "ccw": "Monthly water levels at wells the network still reads",
-                "ranwell": "Monthly water levels at slack sites, positions approximate",
-                "dgps": "Ground elevation at the wells",
-                "lidar": "Ground elevation at the other wells; the site hillshade",
-                "ukcp18": "Seasonal changes in rainfall and temperature, RCP8.5; humidity and radiation for the Penman–Monteith comparison"}},  # D-382: PET computed from projected temperature; 2026-12-27i (B4): the humidity and radiation of Section 3.7's comparison
-            {"col": "period", "fmt": "text"},
-            {"col": "count", "fmt": "text"},
-            {"col": "source_id", "fmt": "map",
-             # 1.57.0 (changelog 2026-12-28j; Martin 2026-12-28: "... Unless you want to put that in the used for section,
-             # the 11 wells."): the Ranwell row names the same-basin pairings Script 44 scores (Table C1), read from its
-             # report key, never typed; the Wells cell stays "3 sites" (what the source holds)
-             "params": {"npair": {"source": "rn44", "param": "ranwell_hindcast_n_pairings", "key": "key", "col": "value"}},
-             "map": {
-                "dipwells": "Every fit, from January 2010, and every test; the 2005–09 readings serve the gap-fill test (Section 3.7) and the 2005–09 hindcast (Section 4.7.1)",  # 1.58.0 (changelog 2026-12-28l item G; Martin 2026-12-29, the 2005-09 hindcast approved): "and the 2005–09 hindcast (Section 4.7.1)"; the years stay typed, as before (Script 39b writes the window as months, not a year key); Martin, Paper M v1_109 edit (2026-12-20); 2026-12-28b (D-389): Section 3.6 -> 3.7, the shared fitting subsection 3.4 inserted
-                "raf_valley_monthly": "The forcing of every model and both hindcasts",
-                "midas_hourly": "The check on the PET method (Section 4.7); the PET panel of Figure 4; the Penman–Monteith projections (Section 4.8, Figure 14)",  # 2026-12-27i (B4); 2026-12-28a (Gemini e2: Figure 4's top panel plots Penman–Monteith PET)
-                "ccw": "The drier-period hindcast (Sections 3.6 and 4.4)",  # 2026-12-28b (D-389): 3.5 -> 3.6  # 2026-12-27i (B1): 84 months, not a decade
-                "ranwell": "The seasons hindcast, at {npair:.0f} pairings with modern wells (Sections 3.6 and 4.4)",
-                "dgps": "The floor at mean high water (Section 3.2)",  # v1_119: the fixed floor is Section 3.2
-                "lidar": "The floor at mean high water, the site map and the LiDAR check (Sections 3.2 and 4.7)",  # v1_124: Table 1 now precedes the figures
-                "ukcp18": "The projections (Sections 3.8 and 4.8)"}},  # 2026-12-28b (D-389): 3.7 -> 3.8
+            {"col": "label", "fmt": "text"},
+            {"col": "record", "fmt": "text"},
+            {"lookup": {"source": "ds", "key": "source_id", "col": "period"}, "fmt": "text", "when": {"gauge": [""]},
+             "else": {"fmt": "template", "template": "{a}–{b}", "re": [[r"^(\d\d)(\d\d)–\1(\d\d)$", r"\1\2–\3"]],
+                      "params": {"a": {"source": "r48j", "param": "raingauge_{gauge}_first_year"},
+                                 "b": {"source": "r48j", "param": "raingauge_{gauge}_last_year"}}}},
+            {"lookup": {"source": "ds", "key": "source_id", "col": "count"}, "fmt": "text", "when": {"km_word": [""]},
+             "else": {"fmt": "template", "template": "{km_word}, {km:.0f} km away",
+                      "params": {"km": {"source": "{km_src}", "param": "{km_key}"}}}},
+            {"col": "used_for", "fmt": "text", "unless": {"source_id": ["ranwell"]},
+             "else": {"fmt": "template", "template": "The seasons hindcast, at {npair:.0f} pairings with modern wells (Sections 3.6 and 4.5)",
+                      "params": {"npair": {"source": "rn44", "param": "ranwell_hindcast_n_pairings_nowmc4", "key": "key", "col": "value"}}}},
         ],
     },
     {
-        "id": "paperM/Table3",
+        "id": "paperM/Table_3",
         "doc": "docs/papers/paper_M/PaperM_v*.odt",
-        "table_name": "Table3",
-        "caption": "Paper M - the three models' coefficients, by well set (Script 48 48_06; Script 50a for N_β3, the record for a stable β₃; D-388)",
-        # 2026-12-10 (Paper M v1_71; Martin: "Add the coefficients for the fixed floor and the TLM"): transposed,
-        # one table column per well set and one row per model coefficient; per-well medians (Script 48 1.17.0).
-        # The drainage share and the mean-reversion times leave with Paper M's Section 6 (v1_71).
-        "sources": {"ws": "outputs/48_pastas_crosscheck/48_06_wellset_summary.csv",
-                    "r50": "outputs/50a_record_length/50a_report_numbers.csv",
-                    "r48": "outputs/48_pastas_crosscheck/48_report_numbers.csv"},
-        "rows": {"source": "ws", "filter": {"well_set": ["open_dune", "coastal_forest", "main_forest", "all"]},
-                 "order": {"col": "well_set", "values": ["open_dune", "coastal_forest", "main_forest", "all"]}},
-        "transpose": True,
-        # 2026-12-28b (D-389; Martin's card 19 on the external review of PaperM_JoH v1_14): each set's n in the header,
-        # read from Script 48's wellset_n_* (table_gen 1.16.0 header specs); in the ODT the n is a field.
-        "header": ["Model and coefficient"] + [
-            # 2026-12-28g (D-389; review of PaperM_JoH v1_19, item 4a): no-break spaces, so "(n = 66)" never splits
-            {"fmt": "template", "template": lab + " (n\u00a0=\u00a0{n:.0f})",
-             "params": {"n": {"source": "r48", "param": "wellset_n_" + ws}}}
-            for lab, ws in (("Open dune", "open_dune"), ("Coastal forest", "coastal_forest"),
-                            ("Main forest", "main_forest"), ("All wells", "all"))],
+        "table_name": "Table_3",
+        "caption": "Paper M - the three models' coefficients over the open dune (Script 48; the fixed floor at 3.0 m, Script 48l; N_β3, Script 50a)",
+        "sources": {"k": "tools/paperM_table_keys.csv", "r08": "outputs/08_model_benchmarking/08_report_numbers.csv",
+                    "r48": "outputs/48_pastas_crosscheck/48_report_numbers.csv",
+                    "r48l": "outputs/48l_paper_floor/48l_report_numbers.csv",
+                    "r50": "outputs/50a_record_length/50a_report_numbers.csv"},
+        "rows": {"source": "k", "filter": {"table": ["Table_3"]}},
+        "header": ["Model", "Quantity", "Median", "Range over the wells"],
         "columns": [
-            # 2026-12-17 (audit A7(a); Script 48 1.23.0): the main forest is a range over its wells, never a median
-            # (Paper M Section 5.2); the fitted floor's beta_3 and N_β3 are not quoted there.
-            {"label": "Fitted floor: β₁", "col": "beta_1_B", "fmt": "fixed", "dp": 3,
-             "unless": {"well_set": ["main_forest"]},
-             "else": {"fmt": "template", "template": "{beta_1_B_min:.3f} to {beta_1_B_max:.3f}"}},
-            {"label": "Fitted floor: β₂", "col": "beta_2_B", "fmt": "fixed", "dp": 3,
-             "unless": {"well_set": ["main_forest"]},
-             "else": {"fmt": "template", "template": "{beta_2_B_min:.3f} to {beta_2_B_max:.3f}"}},
-            {"label": "Fitted floor: β₃", "col": "beta_3_B", "fmt": "fixed", "dp": 3, "unless": {"well_set": ["main_forest"]}, "else": "—"},
-            # 2026-12-22 (Paper M v1_125; Martin: "approve both, add the recession rows"; Script 48 1.38.0): the
-            # recession time -1/ln(1 - beta_3), per well, median over the set; not quoted under the main forest.
-            {"label": "Fitted floor: response time (months)", "col": "recession_B_months", "fmt": "fixed", "dp": 1,
-             "unless": {"well_set": ["main_forest"]}, "else": "—"},
-            {"label": "Fitted floor: Nβ3 (months)",  # 2026-12-28a (D-388): N with ONE true subscript span "β3" in the ODT (odt_edit.subscript; Martin: the 3 is not double-subscripted); the label is its joined text
-              "fmt": "template", "template": "{b:.0f}",
-             "params": {"b": {"source": "r50", "param": "reclen_stable_length_months_B_median_{well_set}"}},
-             "unless": {"well_set": ["main_forest"]}, "else": "—"},
-            {"label": "Fixed floor: β₁", "col": "beta_1_A", "fmt": "fixed", "dp": 3,
-             "unless": {"well_set": ["main_forest"]},
-             "else": {"fmt": "template", "template": "{beta_1_A_min:.3f} to {beta_1_A_max:.3f}"}},
-            {"label": "Fixed floor: β₂", "col": "beta_2_A", "fmt": "fixed", "dp": 3,
-             "unless": {"well_set": ["main_forest"]},
-             "else": {"fmt": "template", "template": "{beta_2_A_min:.3f} to {beta_2_A_max:.3f}"}},
-            {"label": "Fixed floor: β₃", "col": "beta_3_A", "fmt": "fixed", "dp": 3,
-             "unless": {"well_set": ["main_forest"]},
-             "else": {"fmt": "template", "template": "{beta_3_A_min:.3f} to {beta_3_A_max:.3f}"}},
-            {"label": "Fixed floor: response time (months)", "col": "recession_A_months", "fmt": "fixed", "dp": 1,
-             "unless": {"well_set": ["main_forest"]}, "else": "—"},
-            {"label": "TLM: β₁", "col": "beta_1_T", "fmt": "fixed", "dp": 3,
-             "unless": {"well_set": ["main_forest"]},
-             "else": {"fmt": "template", "template": "{beta_1_T_min:.3f} to {beta_1_T_max:.3f}"}},
-            {"label": "TLM: β₂", "col": "beta_2_T", "fmt": "fixed", "dp": 3,
-             "unless": {"well_set": ["main_forest"]},
-             "else": {"fmt": "template", "template": "{beta_2_T_min:.3f} to {beta_2_T_max:.3f}"}},
-            {"label": "TLM: α₀ (mm)", "col": "alpha_T_mm", "fmt": "fixed", "dp": 0,
-             "unless": {"well_set": ["main_forest"]},
-             "else": {"fmt": "template", "template": "{alpha_T_mm_min:.0f} to {alpha_T_mm_max:.0f}"}},
+            {"col": "model", "fmt": "text"},
+            {"col": "quantity", "fmt": "text"},
+            {"fmt": "template", "template": "{v:.{dp}f}", "params": {"v": {"source": "{src}", "param": "{key}"}}},
+            {"fmt": "text", "col": "dash", "unless": {"has_range": ["yes"]},
+             "else": {"fmt": "template", "template": "{lo:.{dp}f} to {hi:.{dp}f}",
+                      "params": {"lo": {"source": "{src}", "param": "{key_lo}"}, "hi": {"source": "{src}", "param": "{key_hi}"}}}},
+        ],
+    },
+    {
+        "id": "paperM/Table_4",
+        "doc": "docs/papers/paper_M/PaperM_v*.odt",
+        "table_name": "Table_4",
+        "caption": "Paper M - the models' NSE over the comparison window, open dune (Script 08; the fixed floor at 3.0 m, Script 48l)",
+        "sources": {"k": "tools/paperM_table_keys.csv", "r08": "outputs/08_model_benchmarking/08_report_numbers.csv",
+                    "r48": "outputs/48_pastas_crosscheck/48_report_numbers.csv",
+                    "r48l": "outputs/48l_paper_floor/48l_report_numbers.csv",
+                    "r50": "outputs/50a_record_length/50a_report_numbers.csv"},
+        "rows": {"source": "k", "filter": {"table": ["Table_4"]}},
+        "header": ["Model", "Median NSE",
+                   {"fmt": "template", "template": "Wells with NSE above zero, of {n:.0f}",
+                    "params": {"n": {"source": "r08", "param": "benchmark_paperm_n_wells_open43"}}}],
+        "columns": [
+            {"col": "model", "fmt": "text"},
+            {"fmt": "template", "template": "{v:.{dp}f}", "params": {"v": {"source": "{src}", "param": "{key}"}}},
+            {"fmt": "template", "template": "{v:.0f}", "params": {"v": {"source": "{src_count}", "param": "{key_count}"}}},
         ],
     },
     {
         # 2026-12-28b (D-389; Martin's card 14 on the external review of PaperM_JoH v1_14: "Appendix table of the 14
         # orderings and signs of Section 4.7.4"): Script 48b's verdict rows that carry ordering_holds, in CSV order.
-        "id": "paperM/TableB1",
+        "id": "paperM/Table_B4",
         "doc": "docs/papers/paper_M/PaperM_v*.odt",
-        "table_name": "TableB1",
-        "caption": "Paper M - the orderings and signs re-tested with Pastas's own coefficients (Script 48b 50_68)",
-        "sources": {"v": "outputs/48b_pastas_robustness/50_68_pastas_verdicts.csv"},
+        "table_name": "Table_B4",
+        "caption": "Paper M - the orderings and signs re-tested with Pastas's own coefficients (Script 48b 50_68 with the fixed floor at 3.0 m, Script 48l)",
+        # 2027-01-02e: the two split rows show the open-dune medians (43 wells), as the text and the caption do
+        "sources": {"v": "outputs/48l_paper_floor/48l_50_68_pastas_verdicts.csv",
+                    "r48l": "outputs/48l_paper_floor/48l_report_numbers.csv",
+                    "r48b": "outputs/48b_pastas_robustness/48b_report_numbers.csv"},
         "rows": {"source": "v", "require": ["ordering_holds"]},
         "header": ["Ordering or sign", "Compared with", "Its value", "Pastas", "Holds"],
         "columns": [
             {"col": "quantity", "fmt": "map", "map": {
-                "split NSE fwd: Pastas above the fixed floor at 3.7 m": "Split, forward: Pastas’s NSE above the fixed floor’s",
-                "split NSE rev: Pastas above the fixed floor at 3.7 m": "Split, reverse: Pastas’s NSE above the fixed floor’s",
+                "split NSE fwd: Pastas above the fixed floor at 3.0 m": "Split, forward: Pastas’s NSE above the fixed floor’s",
+                "split NSE rev: Pastas above the fixed floor at 3.0 m": "Split, reverse: Pastas’s NSE above the fixed floor’s",
                 "1989-96 open ground: Pastas bias positive (too high)": "Hindcast, open ground: Pastas’s bias positive (too high)",
                 "1989-96 open ground: Pastas NSE positive": "Hindcast, open ground: Pastas’s NSE positive",
-                "1989-96 open ground: Pastas NSE above the fixed floor at 3.7 m": "Hindcast, open ground: Pastas’s NSE above the fixed floor’s",
+                "1989-96 open ground: Pastas NSE above the fixed floor at 3.0 m": "Hindcast, open ground: Pastas’s NSE above the fixed floor’s",
                 "1989-96 nw11: fixed floor at mean high water above Pastas": "Hindcast, NW11: the fixed floor at MHW scores above Pastas",
                 "1989-96 nw11: bias sign unchanged": "Hindcast, NW11: sign of the bias unchanged",
                 "1989-96 nw13: bias sign unchanged": "Hindcast, NW13: sign of the bias unchanged",
@@ -1891,35 +1814,41 @@ TABLES = [
                 "summer fall 2080s: Pastas below the fixed floor": "Projection, 2080s: Pastas’s summer fall below the fixed floor’s",
                 "summer fall: positive, and growing epoch on epoch": "Projection: summer fall positive, and larger in the 2080s than the 2050s"}},
             {"col": "quantity", "fmt": "map", "map": {
-                "split NSE fwd: Pastas above the fixed floor at 3.7 m": "Fixed floor",
-                "split NSE rev: Pastas above the fixed floor at 3.7 m": "Fixed floor",
+                "split NSE fwd: Pastas above the fixed floor at 3.0 m": "Fixed floor",
+                "split NSE rev: Pastas above the fixed floor at 3.0 m": "Fixed floor",
                 "1989-96 open ground: Pastas bias positive (too high)": "—",
                 "1989-96 open ground: Pastas NSE positive": "—",
-                "1989-96 open ground: Pastas NSE above the fixed floor at 3.7 m": "Fixed floor",
+                "1989-96 open ground: Pastas NSE above the fixed floor at 3.0 m": "Fixed floor",
                 "1989-96 nw11: fixed floor at mean high water above Pastas": "Fixed floor, MHW",
-                "1989-96 nw11: bias sign unchanged": "Fitted floor",
-                "1989-96 nw13: bias sign unchanged": "Fitted floor",
-                "1989-96 nw9: bias sign unchanged": "Fitted floor",
+                "1989-96 nw11: bias sign unchanged": "Fitted level",
+                "1989-96 nw13: bias sign unchanged": "Fitted level",
+                "1989-96 nw9: bias sign unchanged": "Fitted level",
                 "1989-96 wmc3: fixed floor at mean high water above Pastas": "Fixed floor, MHW",
-                "1989-96 wmc3: bias sign unchanged": "Fitted floor",
+                "1989-96 wmc3: bias sign unchanged": "Fitted level",
                 "summer fall 2050s: Pastas below the fixed floor": "Fixed floor",
                 "summer fall 2080s: Pastas below the fixed floor": "Fixed floor",
                 "summer fall: positive, and growing epoch on epoch": "—"}},
-            {"col": "fitted_floor", "fmt": "fixed", "dp": 2, "re": ["^$", "—"]},
-            {"col": "pastas", "fmt": "fixed", "dp": 2, "re": ["^$", "—"]},
-            {"col": "ordering_holds", "fmt": "map", "map": {"True": "yes", "False": "no"}},
+            {"col": "fitted_floor", "fmt": "fixed", "dp": 2, "re": ["^$", "—"], "unless": {"test": ["1"]},
+             "else": {"fmt": "template", "template": "{v:.2f}",
+                      "params": {"v": {"source": "r48l", "param": "floor3_pastasrob_split_{quantity:.13}_fixed_median_common_open43", "param_re": ["split NSE (fwd|rev)", r"\1"]}}}},
+            {"col": "pastas", "fmt": "fixed", "dp": 2, "re": ["^$", "—"], "unless": {"test": ["1"]},
+             "else": {"fmt": "template", "template": "{v:.2f}",
+                      "params": {"v": {"source": "r48b", "param": "pastasrob_split_{quantity:.13}_pastas_median_common_open43", "param_re": ["split NSE (fwd|rev)", r"\1"]}}}},
+            # 2027-01-02e: the two projection rows are equal at the two decimals shown (2080s 0.369 v 0.371), so they say "level"
+            {"col": "ordering_holds", "fmt": "map", "map": {"True": "yes", "False": "no"},
+             "unless": {"quantity": ["summer fall 2050s: Pastas below the fixed floor", "summer fall 2080s: Pastas below the fixed floor"]}, "else": "level"},
         ],
     },
     {
         # 2026-12-28b (D-389; Martin's card 13: "Appendix table of the 11 Ranwell same-basin pairings, from the existing
         # CSV"): Script 44's per-pairing metrics, in CSV order (site, then distance).
-        "id": "paperM/TableC1",
+        "id": "paperM/Table_C1",
         "doc": "docs/papers/paper_M/PaperM_v*.odt",
-        "table_name": "TableC1",
-        "caption": "Paper M - Ranwell's 1951-53 seasons at every same-basin pairing (Script 44 44_04)",
-        "sources": {"h": "outputs/44_ranwell_hindcast/44_04_hindcast_metrics.csv"},
-        "rows": {"source": "h"},
-        "header": ["Site", "Well", "Distance (m)", "Headline", "Fitted floor", "Fixed floor", "Fixed floor, MHW"],
+        "table_name": "Table_C1",
+        "caption": "Paper M - Ranwell's 1951-53 seasons at every same-basin pairing (Script 44 44_04 with the fixed floor at 3.0 m, Script 48l)",
+        "sources": {"h": "outputs/48l_paper_floor/48l_44_04_hindcast_metrics.csv"},
+        "rows": {"source": "h", "exclude": [{"well": ["wmc4"]}]},   # WMC4 stands about 1 m from NW13, which stands for the place
+        "header": ["Site", "Well", "Distance (m)", "Headline", "Fitted level", "Fixed floor", "Fixed floor, MHW"],
         "columns": [
             {"fmt": "template", "template": "{site_no}, {sketch_slack}",
              "re": [["PL$", "Penlon slack"], ["CG$", "Clwt Gwlyb"], ["AS$", "the coastal slack"]]},

@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_179.odt — do not edit. source-sha256=d5d015a86700b801 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/papers/paper_M/PaperM_v1_180.odt — do not edit. source-sha256=430963394c623164 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Forecasting a dune water table from monthly dipwell records: why the drainage level should be fitted
@@ -317,7 +317,7 @@ The model with the smallest mean error is the fitted level at 2 of the 5 wells, 
 
 The fitted-level model's score is the same if each run starts from the first reading instead of in 1930. The TLM started from the first reading is 1.03 m too low, with NSE −16.
 
-![](Pictures/NRG_179_39_04_hindcast_open_ground.png){width="468.00pt" height="376.73pt"}
+![](Pictures/NRG_179_39_04_hindcast_open_ground.png){width="468.00pt" height="377.13pt"}
 
 Figure 10. The per-well hindcast of 1989--96 at the 5 wells on open ground. Each well free-runs from 1930 on fitted-level coefficients fitted on the comparison window, which does not overlap the period, and is compared with the Countryside Council for Wales readings. The 4 wells in or beside the forest are in Figure I2. The grey lines are the fixed-floor model of Section 3.2, with the floor at 3.0 m (dashed) and at each well's depth to mean high water (dash-dot). They are the other candidate's answer in a drier climate. The green band is the fitted-level model with β₁ raised by up to 10 %, allowing for a stronger response to rain in 1989--96 than now. The dotted line is the bottom of the dipwell. The last panel gives each well's mean error over 1989--96, the model less the readings, so a positive error is a model too high: the fitted-level model (green dots) and the fixed-floor model at 3.0 m (open squares) and at mean high water (open triangles). The grey band is the range of the fitted-level model's error at the median open-ground well over the 14 spans of 84 months in the modern record (Section 4.8.1). The 8 latest spans overlap the months the model was fitted on, so for them the error is partly in-sample; the other 6 give −0.13 to +0.02 m.
 
@@ -976,7 +976,7 @@ Figure E2. The fitted level today and in the 2080s, if it moves with the dome (t
 
 ## []{#anchor-22}E.2 What the movement does and does not show
 
-The movement is not made by the method. Of 200 artificial records made with the level held still, with the model's own errors added in runs of one year or of three, none gave a share as large as the real one. But it need not be the dome's. A single slow store shared by every well does as well (error over the split 0.140 m for both), with a half-life of 6 to 12 months. What the readings show is that the aquifer remembers past rain and evaporation for longer than each well's own store does, and that this longer memory is shared across the warren.
+The movement is not made by the method. Of 200 artificial records made with the level held still, with the model's own errors added in runs of one year or of three, none gave a share as large as the real one. But it need not be the dome's. A single slow store shared by every well, which empties by half in 6 to 12 months, does as well (error over the split 0.140 m for both). What the readings show is that the aquifer remembers past rain and evaporation for longer than each well's own store does, and that this longer memory is shared across the warren.
 
 Nor is flooding shown to set the ceiling. In 2015--16 the first form was as far out at the 10 wells that did not flood (0.13 m) as at the 32 that did (0.11 m). Letting each well drain faster near the ground did not mend those years, and a ceiling set at a winter high water lost most of the gain. Models whose regime changes at a drainage level exist (Knotters and De Gooijer, 1999; Berendrecht et al., 2004), but there the level is a drain's. Here the ceiling is the average of the fitted level since 2018, and it may have stood higher in wetter times, such as 2000--01, when no well was read. That matters little to the projections: in the climate of the 2080s the level would seldom rise to it.
 
@@ -1038,7 +1038,7 @@ The test set beforehand used the neighbour's level uncorrected and scored every 
 
 Each well was then run on every other well's coefficients (Figure G3). With the level corrected, the median miss is 0.07 to 0.09 m at any distance up to 1 km, and 0.15 m beyond. Uncorrected, it is 0.08 to 0.18 m up to 1 km and 0.24 m beyond, and five wells (NW1, L7, NW7, CEH10 and CEH21) are more than 0.5 m out on a typical neighbour. The rise and fall of the water is followed almost as well at any distance: the median r² is 0.88 to 0.89 within 300 m and 0.85 beyond 1 km, against 0.89 on a well's own coefficients.
 
-![](Pictures/NRG_179_48r_03_transfer_distance.png){width="468.00pt" height="258.43pt"}
+![](Pictures/NRG_179_48r_03_transfer_distance.png){width="468.00pt" height="256.44pt"}
 
 Figure G3. How far out a borrowed level is, by the distance to the neighbour it comes from, at the 43 open-dune wells. Sand: the neighbour's fitted level as it stands. Blue: the same level corrected by one reading taken at both wells in the same month. Each circle is the median over the wells that have a neighbour at that distance (number in brackets), and the bar behind it spans the middle half of them. Dashed: the median on a well's own coefficients. Coefficients were fitted before 2018 and run after it.
 
@@ -1101,7 +1101,7 @@ At CEH14 a fixed floor fails altogether. Over the comparison window the fit need
 
 ## []{#anchor-40}I.2 The hindcasts at wells with a forest link
 
-![](Pictures/NRG_179_39_04_hindcast_forest_link.png){width="468.00pt" height="259.92pt"}
+![](Pictures/NRG_179_39_04_hindcast_forest_link.png){width="468.00pt" height="260.19pt"}
 
 Figure I2. The hindcast of 1989--96 at the 4 wells with a forest link, drawn as Figure 10 is: NW13, open ground 57 m from the forest edge; NW11, forest then and now; WMC3, forest then and clear-felled in December 2017, run on coefficients fitted to January 2010 to December 2017; and NW9, open then and under canopy now. Flat stretches at the dotted line are readings at the bottom of the dipwell: the water was lower still. NW11 also levels off at about 1.87 m, just above the bottom.
 

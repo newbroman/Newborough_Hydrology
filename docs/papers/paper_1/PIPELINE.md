@@ -17,7 +17,7 @@ python3 tools/paper_route.py --paper 1 --verify   # do the paper's fields recomp
 
 - **517 fields** shown (714 uses in the text, tables and captions): 481 from the outputs of 34 steps, 36 from constants in `src/utils`. A further 97 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
 - **20 figures** and **14 tables**, each traced to the step that makes it.
-- **The route: 37 of the 101 steps** of a full run (33 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
+- **The route: 37 of the 102 steps** of a full run (33 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 - **Outside the route, as cross-checks:** `41_canopy_cover.py` (12 field(s)) — see *Cross-checks outside the route*.
 
 ## The run order
@@ -61,8 +61,8 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | 75 | `48e_balance_level.py` *(optin)* | The fitted level as the place where inflow equals outflow | 1 field(s) | `48e_report_numbers.csv` |
 | 80 | `48j_rain_gauges.py` *(optin)* | The rain gauges within 30 km against RAF Valley | 1 field(s) | `48j_report_numbers.csv` |
 | 94 | `48w_weather_level.py` *(optin)* | Open-dune level on the weather alone, from 1931 | 15 field(s); Figure 20 | `48w_03_weather_level.png`, `48w_report_numbers.csv` |
-| 102 | `54_dry_year_hysteresis.py` *(optin)* | Does a dry year prime the warren? | 1 field(s) | `54_report_numbers.csv` |
-| 104 | `55_water_balance_drainage.py` *(optin)* | The water-balance residual analysis | 6 field(s); Figure 17; Figure 18 | `55_02_drainage_law.png`, `55_05_et_vs_pet.png`, `55_report_numbers.csv` |
+| 103 | `54_dry_year_hysteresis.py` *(optin)* | Does a dry year prime the warren? | 1 field(s) | `54_report_numbers.csv` |
+| 105 | `55_water_balance_drainage.py` *(optin)* | The water-balance residual analysis | 6 field(s); Figure 17; Figure 18 | `55_02_drainage_law.png`, `55_05_et_vs_pet.png`, `55_report_numbers.csv` |
 
 *(optin)*: an opt-in diagnostic, outside a plain `--full` run but part of `--with-supplementary` and of this route.
 

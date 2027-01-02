@@ -17,7 +17,7 @@ python3 tools/paper_route.py --paper C --verify   # do the paper's fields recomp
 
 - **145 fields** shown (166 uses in the text, tables and captions): 138 from the outputs of 7 steps, 7 from constants in `src/utils`. A further 6 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
 - **7 figures** and **1 tables**, each traced to the step that makes it.
-- **The route: 28 of the 101 steps** of a full run (8 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
+- **The route: 28 of the 102 steps** of a full run (8 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 
 ## The run order
 
@@ -51,8 +51,8 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | 63 | `48_pastas_crosscheck.py` | Pastas cross-check of the per-well SSM | feeds 55_water_balance_drainage | — |
 | 67 | `50d_two_stores.py` *(optin)* | Two stores and non-climatic change | 6 field(s) | `50d_report_numbers.csv` |
 | 80 | `48j_rain_gauges.py` *(optin)* | The rain gauges within 30 km against RAF Valley | 1 field(s) | `48j_report_numbers.csv` |
-| 103 | `56_forest_warren_divergence.py` *(optin)* | Forest against warren | 2 field(s) | `56_report_numbers.csv` |
-| 104 | `55_water_balance_drainage.py` *(optin)* | The water-balance residual analysis | 10 field(s) | `55_report_numbers.csv` |
+| 104 | `56_forest_warren_divergence.py` *(optin)* | Forest against warren | 2 field(s) | `56_report_numbers.csv` |
+| 105 | `55_water_balance_drainage.py` *(optin)* | The water-balance residual analysis | 10 field(s) | `55_report_numbers.csv` |
 
 *(optin)*: an opt-in diagnostic, outside a plain `--full` run but part of `--with-supplementary` and of this route.
 

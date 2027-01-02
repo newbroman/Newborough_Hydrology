@@ -17,7 +17,7 @@ python3 tools/paper_route.py --paper U --verify   # do the paper's fields recomp
 
 - **108 fields** shown (179 uses in the text, tables and captions): 95 from the outputs of 13 steps, 13 from constants in `src/utils`. A further 411 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
 - **7 figures** and **2 tables**, each traced to the step that makes it.
-- **The route: 26 of the 101 steps** of a full run (13 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
+- **The route: 26 of the 102 steps** of a full run (13 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 
 ## The run order
 
@@ -50,7 +50,7 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | 75 | `48e_balance_level.py` *(optin)* | The fitted level as the place where inflow equals outflow | 1 field(s) | `48e_report_numbers.csv` |
 | 80 | `48j_rain_gauges.py` *(optin)* | The rain gauges within 30 km against RAF Valley | 1 field(s) | `48j_report_numbers.csv` |
 | 96 | `31c_tree_order.py` *(optin)* | How firm the first split of the cluster tree is | 1 field(s) | `31c_report_numbers.csv` |
-| 100 | `51_cluster_gap_fill.py` *(optin)* | Filling gaps in the record from cluster-mates | 11 field(s) | `51_report_numbers.csv` |
+| 101 | `51_cluster_gap_fill.py` *(optin)* | Filling gaps in the record from cluster-mates | 11 field(s) | `51_report_numbers.csv` |
 
 *(optin)*: an opt-in diagnostic, outside a plain `--full` run but part of `--with-supplementary` and of this route.
 

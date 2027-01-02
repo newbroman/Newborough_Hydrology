@@ -52,7 +52,7 @@ USAGE
 """
 from __future__ import annotations
 
-__version__ = "1.4.1"  # Hollingham (2026) — 2026-12-26 (D-386, changelog 2026-12-26i): the selftest family table gains docs/papers/paper_M/PaperM_JoH_v1_1.odt -> no paper, guarding the anchored prefix: the derived Journal of Hydrology version must never be read as Paper M's newest ODT. Its route is Paper M's (its fields are a subset, and its Data availability keeps run_analysis.py --paper M), so PAPERS is unchanged. Was "1.4.0"  # Hollingham (2026) — 2026-12-24 (Martin's data-licensing card on Script 41's Google Earth captures, NRG coordinator chat: "Mark it as a cross-check, as Paper M does"): CROSS_CHECK_STEPS names whole steps a paper takes numbers from but deliberately leaves outside its route, as 1.2.0's CROSS_CHECKS does for a figure layer. Paper 1 takes 12 fields from Script 41, whose canopy index is measured on Google Earth captures that cannot be redistributed (D-081): 41 leaves the Paper 1 route (33 -> 32 steps), the page lists it under "Cross-checks outside the route" with what the paper takes from it and why, the summary names it, and --list prints it; --verify still checks its fields against the committed CSV. --check fails if a cross-check step has left the run order, if a route step reads its outputs, or if the paper takes nothing from it. split_targets() is the direct/outside split, with three selftest cases. Was "1.3.0"  # Hollingham (2026) — 2026-12-24 (D-383 Note 2026-12-24, "every paper gets its route"; Martin, NRG coordinator chat: "Yes to card 5"). PAPERS is one table of the series (D-384: M, U, 1, C, 2), built by _paper(); a companion submitted with a paper joins its route (Paper 1's SI: its fields, figures and tables, under its label). --paper defaults to all, so --check (check_all) and --write (check_all --fix, ship_regenerate) cover every paper. A figure is identified by name, then by its caption's "Source:" marker, then by its pixels (identify_picture); the page says which. A caption may share its picture's paragraph (Paper 1's Figures 8-10 were taking the next figure's caption); a table caption belongs to one table, and a table straight after another with no paragraph between continues it; a table with no CSV and no field is listed as typed, not a fault. The Paper M page gains the "Identified by" column and names --paper M on the --verify line. Was "1.2.0"  # Hollingham (2026) — 2026-12-23 (Martin: "leave the 50e line as a cross-check"): CROSS_CHECKS names what a paper figure draws from a step deliberately left outside the route, and the page says so in its own section ("Cross-checks outside the route"): Figure 5's Penman-Monteith line, read by Script 48 from Script 50e's 50_31_pet_alternatives_monthly.csv, which is not declared, because declaring it would bring in 50e and its upstream Script 41 (the canopy index, from Google Earth imagery a reviewer cannot download). --check fails if a listed file is missing from outputs/. Was "1.1.0"  # Hollingham (2026) — 2026-12-23 (D-383 (3); Martin approved closing the three gaps 1.0.0 left
+__version__ = "1.5.0"  # 2027-01-02 (changelog 2027-01-02e): a picture a builder embedded under its own prefix (Paper M: NRG_179_) is named by the output with the same bytes, Script 48l's 3.0 m copies included. Was "1.4.1"  # Hollingham (2026) — 2026-12-26 (D-386, changelog 2026-12-26i): the selftest family table gains docs/papers/paper_M/PaperM_JoH_v1_1.odt -> no paper, guarding the anchored prefix: the derived Journal of Hydrology version must never be read as Paper M's newest ODT. Its route is Paper M's (its fields are a subset, and its Data availability keeps run_analysis.py --paper M), so PAPERS is unchanged. Was "1.4.0"  # Hollingham (2026) — 2026-12-24 (Martin's data-licensing card on Script 41's Google Earth captures, NRG coordinator chat: "Mark it as a cross-check, as Paper M does"): CROSS_CHECK_STEPS names whole steps a paper takes numbers from but deliberately leaves outside its route, as 1.2.0's CROSS_CHECKS does for a figure layer. Paper 1 takes 12 fields from Script 41, whose canopy index is measured on Google Earth captures that cannot be redistributed (D-081): 41 leaves the Paper 1 route (33 -> 32 steps), the page lists it under "Cross-checks outside the route" with what the paper takes from it and why, the summary names it, and --list prints it; --verify still checks its fields against the committed CSV. --check fails if a cross-check step has left the run order, if a route step reads its outputs, or if the paper takes nothing from it. split_targets() is the direct/outside split, with three selftest cases. Was "1.3.0"  # Hollingham (2026) — 2026-12-24 (D-383 Note 2026-12-24, "every paper gets its route"; Martin, NRG coordinator chat: "Yes to card 5"). PAPERS is one table of the series (D-384: M, U, 1, C, 2), built by _paper(); a companion submitted with a paper joins its route (Paper 1's SI: its fields, figures and tables, under its label). --paper defaults to all, so --check (check_all) and --write (check_all --fix, ship_regenerate) cover every paper. A figure is identified by name, then by its caption's "Source:" marker, then by its pixels (identify_picture); the page says which. A caption may share its picture's paragraph (Paper 1's Figures 8-10 were taking the next figure's caption); a table caption belongs to one table, and a table straight after another with no paragraph between continues it; a table with no CSV and no field is listed as typed, not a fault. The Paper M page gains the "Identified by" column and names --paper M on the --verify line. Was "1.2.0"  # Hollingham (2026) — 2026-12-23 (Martin: "leave the 50e line as a cross-check"): CROSS_CHECKS names what a paper figure draws from a step deliberately left outside the route, and the page says so in its own section ("Cross-checks outside the route"): Figure 5's Penman-Monteith line, read by Script 48 from Script 50e's 50_31_pet_alternatives_monthly.csv, which is not declared, because declaring it would bring in 50e and its upstream Script 41 (the canopy index, from Google Earth imagery a reviewer cannot download). --check fails if a listed file is missing from outputs/. Was "1.1.0"  # Hollingham (2026) — 2026-12-23 (D-383 (3); Martin approved closing the three gaps 1.0.0 left
 #   open, NRG coordinator chat). (1) Each raw input's source and licence on the page, from data/INPUT_SOURCES.csv; a raw
 #   input matching no row is a trace fault, so --check fails. (2) Script 50b's UKCP18 factor file now reaches the page:
 #   50b's SCRIPT_LEDGER Consumes cell names it (50b 1.10.2), so run_analysis records it; likewise the MIDAS Valley hourly weather that Scripts 40 and 48 read, declared as a glob (run_analysis 2.38.0). The Raw inputs table puts a directory of 20 or more files under one registry row on one line (raw_groups). (3) --verify
@@ -203,7 +203,7 @@ def table_sources(key: str, table_doc: str | None = None) -> dict[str, list[str]
     want = table_doc or PAPERS[key]["table_doc"]
     for t in tc.TABLES:
         if t.get("doc") == want:
-            out[t["table_name"]] = sorted(set((t.get("sources") or {}).values()))
+            out[t["table_name"]] = sorted({c for c in (t.get("sources") or {}).values() if not c.startswith("tools/")})   # a list of row labels is not an output
     return out
 
 
@@ -348,6 +348,7 @@ def raw_groups(raw, hit: dict) -> list[tuple[str, list[str]]]:
 # Nothing here is listed by hand. Whether the embedded copy is CURRENT is --verify's question, not this one's.
 IMG_RE = re.compile(r"\.(png|jpe?g)$", re.I)
 SOURCE_RE = re.compile(r"Source:\s*([\w.\-]+?)(?:\.(png|jpe?g))?(?=[\s).;,]|$)", re.I)
+PREFIX_RE = re.compile(r"^NRG_\d+_")      # build_odt179.py names a picture NRG_179_<output>
 ID_WIDTH = 256
 ID_MEAN_TOL = 8.0
 ID_MARGIN = 1.5
@@ -432,6 +433,13 @@ def resolve_figure(f: dict, g: "Graph", data: bytes | None) -> tuple[list[str], 
     hits = _by_stem(g, _stem(f["output"]))
     if hits:
         return hits, "name"
+    # 1.5.0: a builder's prefix ("NRG_179_"); Script 48l's copy and its source share a name, so the bytes decide
+    m = PREFIX_RE.match(f.get("member", ""))
+    if m and data is not None:
+        stem = _stem(f["member"][m.end():])
+        same = [p for s in (stem, "48l_" + stem) for p in _by_stem(g, s) if (REPO / p).exists() and (REPO / p).read_bytes() == data]
+        if same:
+            return same[:1], "name and bytes"
     for m in SOURCE_RE.finditer(f.get("caption_full", "")):
         name = m.group(1) + (f".{m.group(2)}" if m.group(2) else "")
         hits = sorted(g.by_name.get(name, set())) or _by_stem(g, _stem(name))
@@ -578,7 +586,7 @@ def trace(key: str, doc: pathlib.Path | None = None, graph: Graph | None = None)
     for c in CROSS_CHECKS.get(key, []):
         if not (REPO / c["file"]).exists():
             faults.append(f"cross-check {c['file']} ({c['layer']}): no such file — CROSS_CHECKS is out of date")
-        if c["figure_output"] not in {f["output"] for f in paper["figures"]}:
+        if c["figure_output"] not in {f["output"] for f in paper["figures"]} | {pathlib.PurePosixPath(p).name for f in paper["figures"] for p in f["paths"]}:
             faults.append(f"cross-check {c['figure_output']}: the paper embeds no such figure — CROSS_CHECKS is out of date")
     return {"key": key, "sources": sources, "doc": doc, "docs": docs, "graph": g, "paper": paper, "fields": fields, "direct": dict(direct),
             "outside": dict(outside), "route": ordered, "feeds": {k: sorted(v, key=lambda s: g.pos.get(s, 999)) for k, v in feeds.items()},
@@ -589,7 +597,7 @@ def trace(key: str, doc: pathlib.Path | None = None, graph: Graph | None = None)
 # as a cross-check"). The figure's own output stays on the route; only the named layer does not reproduce from it.
 CROSS_CHECKS = {
     "M": [
-        {"figure_output": "48_12_water_budget.png",
+        {"figure_output": "48l_48_12_water_budget_balance.png",
          "layer": "the Penman–Monteith PET line",
          "reader": "48_pastas_crosscheck.py",
          "file": "outputs/50e_drier_epochs/50_31_pet_alternatives_monthly.csv",
@@ -764,7 +772,7 @@ def render_page(tr: dict, src: str | None = None) -> str:
         L += ["Layers of a figure drawn from a step that is deliberately not on the route. The figure itself is made "
               f"on the route; these layers will not regenerate from a `--paper {key}` run.", "",
               "| Figure | Layer | Read by | From | Made by | Why it is outside the route |", "|---|---|---|---|---|---|"]
-        labels = {o: f["label"] for f in paper["figures"] for o in [f["output"]]}
+        labels = {o: f["label"] for f in paper["figures"] for o in [f["output"], *(pathlib.PurePosixPath(p).name for p in f["paths"])]}
         for c in xc:
             L.append(f"| {labels.get(c['figure_output'], '`' + c['figure_output'] + '`')} | {c['layer']} | "
                      f"`{c['reader']}` | `{c['file']}` | `{c['writer']}` | {_cell(c['why'])} |")

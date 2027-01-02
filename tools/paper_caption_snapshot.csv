@@ -35,25 +35,6 @@ paper2,figure,7,The reach of the existing plantation (illustrative). Forest-
 paper2,figure,8,Modelled steady-state drawdown field around the mapped scrap
 paper2,table,1,Three-counterfactual ANCOVA-BACI clearfell-step estimates (m
 paper2,table,2,"Smallest step a felling trial could detect (α = 0.05, power "
-paperM_JoH,figure,1,"The reference wells by well group: the open dune, the coasta"
-paperM_JoH,figure,2,"Each reference well’s record, January 2010 to February 2026,"
-paperM_JoH,figure,3,The fixed-floor model refitted at each of the 66 reference w
-paperM_JoH,figure,4,"The four models at CEH18, open dune. Top: monthly rainfall a"
-paperM_JoH,figure,5,"The four models at CEH18, open dune, run from December 1930 "
-paperM_JoH,figure,6,"The runs Table 3 scores, by well set: the mean observed leve"
-paperM_JoH,figure,7,"The split-sample test at January 2018, across every well. Ro"
-paperM_JoH,figure,8,How much record each model needs. (a) The median NSE of the 
-paperM_JoH,figure,9,The per-well hindcast of 1989–96. Each well free-runs from 1
-paperM_JoH,figure,10,Ranwell’s 1951–53 monthly mean levels at the three headline 
-paperM_JoH,figure,11,Filling gaps from neighbouring wells (Section 4.5). (a) How 
-paperM_JoH,figure,12,What a filled record looks like: one well from each test str
-paperM_JoH,figure,13,The open-dune rule (Section 3.6) run freely from 1930 on the
-paperM_JoH,figure,14,The projected summer fall of the water table under UKCP18 RC
-paperM_JoH,figure,15,What the model lets you predict (Section 5.3). Each path fro
-paperM_JoH,table,1,The records used in this paper. Periods are calendar years. 
-paperM_JoH,table,2,"The three models’ coefficients at Newborough, by well set (S"
-paperM_JoH,table,3,Free-running skill of the three models (the fixed floor at b
-paperM_JoH,table,4,The three models (the fixed floor at both its depths) on eve
 paperU,figure,1,"Site topography, geology and monitoring network at Newboroug"
 paperU,figure,2,Hierarchical clustering of hydrograph dynamics: Ward's dendr
 paperU,figure,3,"Cluster membership by consensus margin, reference network (6"
@@ -92,3 +73,28 @@ paperM,table,5,"The three model forms, the fixed floor at two depths, on eve"
 paperM,table,6,"The three models’ coefficients at the forest wells, fitted o"
 paperM,table,7,The three models’ median skill at the forest wells: in-sampl
 paperM,table,8,What works where: median skill on the open dune and in the f
+paperM_JoH,figure,1,The reference wells by group: the 43 open-dune wells the mod
+paperM_JoH,figure,2,"Each reference well’s modern record, from the network’s firs"
+paperM_JoH,figure,3,The weather behind the readings: rainfall less PET in each y
+paperM_JoH,figure,4,The long record and the periods this paper uses. Shaded: Ran
+paperM_JoH,figure,5,"The four models at CEH18, open dune. Top: monthly rainfall, "
+paperM_JoH,figure,6,The runs Table 4 scores: the mean observed level (black) aga
+paperM_JoH,figure,7,"At each floor depth from 0.5 to 8.0 m below ground, the fixe"
+paperM_JoH,figure,8,"The split-sample test at January 2018, at the 43 open-dune w"
+paperM_JoH,figure,9,"How much record each model needs, at the 43 open-dune wells."
+paperM_JoH,figure,10,The per-well hindcast of 1989–96 at the 5 wells on open grou
+paperM_JoH,figure,11,"The per-well hindcast of 2005–09, laid out as Figure 10 is, "
+paperM_JoH,figure,12,Ranwell’s 1951–53 monthly mean levels at the three headline 
+paperM_JoH,figure,13,The water-table dome and the fitted level. (a) The mean wate
+paperM_JoH,figure,14,The projected summer fall of the water table on the open dun
+paperM_JoH,figure,15,"A forecast of 2026, and a learnt model’s use in another clim"
+paperM_JoH,figure,16,"As Figure 8, for the main forest (10 wells, top) and the coa"
+paperM_JoH,figure,17,What the model lets you predict (Section 6.3). The first que
+paperM_JoH,table,1,The records used in this paper. Periods are calendar years. 
+paperM_JoH,table,2,The weather of the periods the models are fitted on and test
+paperM_JoH,table,3,"The three models’ coefficients on the open dune, each fitted"
+paperM_JoH,table,4,"Free-running skill of the TLM, the fixed floor at both its d"
+paperM_JoH,table,5,"The three model forms, the fixed floor at two depths, on eve"
+paperM_JoH,table,6,"The three models’ coefficients at the forest wells, fitted o"
+paperM_JoH,table,7,The three models’ median skill at the forest wells: in-sampl
+paperM_JoH,table,8,What works where: median skill on the open dune and in the f

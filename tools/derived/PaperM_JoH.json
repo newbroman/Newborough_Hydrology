@@ -3,7 +3,7 @@
  "source": "docs/papers/paper_M/PaperM_v*.odt",
  "out_dir": "docs/papers/paper_M",
  "decision": "D-386",
- "why": "The Journal of Hydrology version of Paper M (D-386), built from the full Paper M line by tools/derive_doc.py so that every fix to Paper M flows into it. Only these operations are its own. The trim cards (working/updates/drafts/joh/PaperM_JoH_plan_2026-12-26.md, Part 3) and the transferability drafts are encoded here once Martin approves them; until then the recipe is the one approved operation, the title.",
+ "why": "The Journal of Hydrology version of Paper M (D-386), built from the full Paper M line by tools/derive_doc.py so that every fix to Paper M flows into it. Rebuilt on Paper M v1_179 (changelog 2027-01-02c). Paper M itself carries the Regional Studies front matter and Martin now leans to that journal, so this is the spare: only the title, the one-paragraph abstract and the keywords are its own. The introduction, trims and appendices it used to replace were written for the old Paper M; v1_179 is already shorter and general in its introduction. The old recipe is kept at working/updates/drafts/joh/PaperM_JoH_recipe_v1_34_superseded_2027-01-02.json.",
  "styles": {
   "italic": "T2",
   "bold": "T1"
@@ -13,302 +13,57 @@
    "id": "front-title",
    "op": "front",
    "anchor": "Forecasting a dune water table from monthly dipwell records",
-   "sha": "1980156c9c32",
-   "text": "Choosing a head-only groundwater model by its forecast, not its fit: split-sample and historical tests of the drainage floor",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan JoH-3, title option 2"
+   "sha": "1064e538aca7",
+   "text": "Choosing a head-only groundwater model by its forecast, not its fit: split-sample and historical tests of the drainage level",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan JoH-3, title option 2. Martin 2027-01-02 09:38 UTC (project chat): \"let's update the remaining paper M versions\"; 'floor' became 'level' (D-400)"
   },
   {
    "id": "footer-title",
    "op": "entry",
    "entry": "styles.xml",
-   "old": "<text:p text:style-name=\"MP1\">Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted · ",
+   "old": "<text:p text:style-name=\"MP1\">Forecasting a dune water table from monthly dipwell records: why the drainage level should be fitted · ",
    "new": "<text:p text:style-name=\"MP1\">Choosing a head-only groundwater model by its forecast, not its fit · ",
    "count": 1,
-   "approved": "Martin 2026-12-28 (coordinator chat; D-389; changelog 2026-12-28j, item 12): \"yes, change the footer and title to Paper M's own\" - Paper M v1_174 carries its own title in its footer and dc:title; each paper keeps its own, so the JoH puts back its title (derive_doc 1.4.0 entry op)"
+   "approved": "Martin 2026-12-28 (coordinator chat; D-389; changelog 2026-12-28j, item 12): \"yes, change the footer and title to Paper M's own\" - Paper M v1_174 carries its own title in its footer and dc:title; each paper keeps its own, so the JoH puts back its title (derive_doc 1.4.0 entry op). Martin 2027-01-02 09:38 UTC (project chat): \"let's update the remaining paper M versions\"; the source's title says 'level' (D-400)"
   },
   {
    "id": "meta-title",
    "op": "entry",
    "entry": "meta.xml",
-   "old": "<dc:title>Forecasting a dune water table from monthly dipwell records: why the drainage floor should be fitted</dc:title>",
+   "old": "<dc:title>Forecasting a dune water table from monthly dipwell records: why the drainage level should be fitted</dc:title>",
    "new": "<dc:title>Choosing a head-only groundwater model by its forecast, not its fit</dc:title>",
    "count": 1,
-   "approved": "Martin 2026-12-28 (coordinator chat; D-389; changelog 2026-12-28j, item 12): \"yes, change the footer and title to Paper M's own\" - Paper M v1_174 carries its own title in its footer and dc:title; each paper keeps its own, so the JoH puts back its title (derive_doc 1.4.0 entry op)"
+   "approved": "Martin 2026-12-28 (coordinator chat; D-389; changelog 2026-12-28j, item 12): \"yes, change the footer and title to Paper M's own\" - Paper M v1_174 carries its own title in its footer and dc:title; each paper keeps its own, so the JoH puts back its title (derive_doc 1.4.0 entry op). Martin 2027-01-02 09:38 UTC (project chat): \"let's update the remaining paper M versions\"; the source's title says 'level' (D-400)"
   },
   {
    "id": "front-abstract",
    "op": "front",
    "anchor": "Study region:",
-   "sha": "62ed9299a444",
-   "text": "Head-only models fitted to monthly dipwell records forecast wetland water tables, and are usually chosen by their fit. Four are compared by how well they forecast unseen months, each adding one assumption about drainage: a water budget, with none; the traditional linear model (TLM), which drains a constant amount; a model draining to a fixed floor; and one that fits its floor, as in Pastas. The tests use {pastas_n_wells_dp0} dipwells in a Welsh coastal dune aquifer and two historical records. Run freely across a {modelab_split_date_date_B_Y} split, the TLM fails (median Nash–Sutcliffe efficiency {modelab_nse_fwd_T_median_all_dp2} forward, {modelab_nse_rev_T_median_all_dp2} reverse). The fitted-floor model forecasts best ({modelab_nse_fwd_B_median_all_dp2} and {modelab_nse_rev_B_median_all_dp2}, against {modelab_nse_fwd_A_median_all_dp2} and {modelab_nse_rev_A_median_all_dp2} with the floor fixed at {DRAINAGE_DATUM_dp1} m) and scores {reclen_nse_fwd_B_median_L24_all_dp2} from two years of record. Of the historical records, Ranwell’s {ranwell_span_first_month_date_Y}–{ranwell_span_last_month_date_yy} readings at three sites are matched best by the fitted-floor model when each site is paired with its nearest modern well ({ranwell_nse_median_model_b_dp2} against {ranwell_hindcast_nse_median_model_a_dp2}), but not when every well in the same basin is used. Run back over the drier {ccw_record_first_month_date_Y}–{ccw_record_last_month_date_y} it puts the open-ground water table {ccw_1930_open_bias_m_median_B_dp2} m too high, and over the wetter {RECORD_START_DISPLAY_date_Y}–{hc0509_window_last_month_date_yy} {hc0509_1930_open_bias_m_median_B_abs_dp2} m too low, further out each time than over any modern span. No model forecasts under the main pine forest. A neighbour’s coefficients serve nearly as well as a well’s own on the open dune (r² {transfer_B_median_r2_neighbour_open_dune_dp2} against {transfer_B_median_r2_own_open_dune_dp2}). With Thornthwaite PET, its heat index kept as recorded, the model projects UKCP18 RCP8.5 summer falls of {projection_2050s_summer_fall_median_model_b_abs_dp2} m (2050s) and {projection_2080s_summer_fall_median_model_b_abs_dp2} m (2080s), as Penman–Monteith does here, though for offsetting reasons; Oudin’s formula gives two-thirds. A head-only model’s forecast should be tested against a climate it was not fitted on.",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan JoH-4, the plain abstract (242 words); re-approved (text) Martin 2026-12-27 (chat): \"apply all as drafted\" (Gemini JoH review, working/updates/drafts/joh/PaperM_v1_147_gemini_draft_2026-12-27.md; changelog 2026-12-27i); Re-approved Martin 2026-12-28 (coordinator cards, Gemini review of JoH v1_13; changelog 2026-12-28a; D-388): Q1 \"two-thirds\" Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): card 4 - passive voice, forward/reverse, open dune, UKCP18; trimmed 'one climate station and', 'Pastas's exponential response' -> 'as in Pastas', 'months they have not seen' -> 'unseen months' (249 words) Re-approved Martin 2026-12-28 (final check of v1_18, card 1, A5; changelog 2026-12-28f): 'above its error over any modern span' -> 'higher than any modern span put it'; card rv18-12 'All four': 'a model that fits' -> 'one that fits', '; a shallower fixed floor comes close' deleted, 'Over the drier period of' -> 'Over the drier', 'does at this site' -> 'does here' Re-approved Martin 2026-12-28 (coordinator chat; changelog 2026-12-28j, item 8): \"yes, use that wording in the abstract\" - the Ranwell clause made its own sentence ('Of the historical records, Ranwell’s 1951–53 readings at three sites are matched best by the fitted-floor model when each site is paired with its nearest modern well (...), but not when every well in the same basin is used.'); field ranwell_hindcast_n_pairings_dp0 no longer used here Re-approved Martin 2026-12-28 (coordinator chat; changelog 2026-12-28j, item 8): \"yes, add though for offsetting reasons\" - 'as Penman–Monteith does here; Oudin’s' -> 'as Penman–Monteith does here, though for offsetting reasons; Oudin’s' Re-approved Martin 2026-12-29 (coordinator chat; changelog 2026-12-28l, item G): \"The abstract and conclusion should present both periods together\" - the 1989–96 sentence now gives 2005–09 beside it, in the wording Paper M v1_176's abstract takes"
+   "sha": "fa43f8c5e75a",
+   "text": "Wetland managers need water-table forecasts, often from monthly dipwell readings and public weather records, but models are commonly chosen by how well they fit. Here four models, differing only in drainage (none, constant, towards a fixed level, or towards one fitted to the record), are compared by forecasting withheld months. Tests used 43 open-dune wells at Newborough Warren, a coastal dune aquifer in Wales, and three earlier periods; the best model was then applied to the wells under pine forest. The deeper a fixed level was set, the worse the forecast, so wells do not simply drain to a base below. Fixed at 3.0 m, just below the deepest reading, it came close to the fitted level on eight years of record (median Nash–Sutcliffe efficiency 0.85 against 0.87), but not on two (0.77 against 0.86) or on the seasons of 1951–53; in 1989–96 it did better. Most main-forest wells could be forecast (median 0.72), but not projected into another climate. The fitted level is where groundwater arriving matches groundwater leaving, not a fixed base, so a drier climate may lower that level itself. Open-dune summer levels could then fall 0.64 to 0.83 m by the 2080s (UKCP18 RCP8.5), against 0.35 m if it stays where it is.",
+   "approved": "Martin 2027-01-02 09:38 UTC (project chat): \"let's update the remaining paper M versions\"; Paper M v1_179's own abstract (approved 2026-12-31 22:12 UTC) run into one paragraph, with the site named in the third sentence"
   },
   {
    "id": "front-abstract-focus",
    "op": "drop",
    "anchor": "Study focus:",
-   "sha": "c397d9561e96",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan JoH-4 (the structured abstract's second heading)"
+   "sha": "26ab3dd45443",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan JoH-4. Re-pinned: Martin 2027-01-02 09:38 UTC (project chat): \"let's update the remaining paper M versions\""
   },
   {
    "id": "front-abstract-insights",
    "op": "drop",
    "anchor": "New hydrological insights",
-   "sha": "8b2d2de40178",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan JoH-4 (the structured abstract's third heading); re-pinned to Paper M v1_147 (its source paragraph moved) Martin 2026-12-27 (chat): \"apply all as drafted\" (Gemini JoH review, working/updates/drafts/joh/PaperM_v1_147_gemini_draft_2026-12-27.md; changelog 2026-12-27i) Re-pinned Martin 2026-12-28 (coordinator chat; changelog 2026-12-28j, item 9): \"Paper M, bring everything in line with the Journal of Hydrology paper\" - Paper M v1_171 takes the JoH's approved wording in this source block; this op's own text is unchanged Re-pinned Martin 2026-12-28 (coordinator chat, on the alignment audit; changelog 2026-12-28j, item 11): \"So carry point 1\" - Paper M v1_173 adds ', higher than any modern span put it' to this source block (CARRY 1); this op's own text is unchanged Re-approved Martin 2026-12-29 (coordinator chat; changelog 2026-12-28l, item G): \"The abstract and conclusion should present both periods together\" - Paper M v1_176 gives both periods in this source block; this op's own text is unchanged"
+   "sha": "24cf74c30255",
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan JoH-4. Re-pinned: Martin 2027-01-02 09:38 UTC (project chat): \"let's update the remaining paper M versions\""
   },
   {
    "id": "front-keywords",
    "op": "front",
    "anchor": "Keywords:",
-   "sha": "7d27ca495ea6",
+   "sha": "5ad7b9eb69a8",
    "text": "**Keywords:** groundwater forecasting; model selection; differential split-sample test; hindcast; drainage base; linear reservoir; Pastas",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T4, the seven JoH keywords"
-  },
-  {
-   "id": "intro-p1",
-   "op": "replace",
-   "anchor": "Shallow groundwater governs",
-   "sha": "040861026faf",
-   "text": "Head-only models simulate a groundwater level from the weather alone. They are fitted to a well’s observed heads, with no recharge, drainage or evapotranspiration measured, and then run forward. They are used to forecast and repair head records wherever those fluxes go unmeasured, from wetland monitoring networks to regional drought analysis (Brakkee et al., 2022; Marchant et al., 2022). Transfer-function-noise models represent the level as the convolution of each driver with an impulse response, the simplest being the exponential response of a single linear reservoir (von Asmuth et al., 2002; Knotters and Bierkens, 2000). They are implemented in open software, notably Pastas (Collenteur et al., 2019) and HydroSight (Peterson and Western, 2014), and have been applied to shallow unconfined aquifers in a range of settings (Obergfell et al., 2019; Bakker and Schaars, 2019). State-space or difference-equation forms write the same reservoir directly as a monthly balance, with a drainage loss proportional to the head above a base (Knotters and van Walsum, 1997; Peters et al., 2003). Their appeal is that they need only what a monitoring programme already holds: heads read about once a month, and the rainfall and temperature recorded at a nearby weather station.",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T1 1.p1"
-  },
-  {
-   "id": "intro-p2",
-   "op": "replace",
-   "anchor": "Head-only models of this kind",
-   "sha": "9b533f744114",
-   "text": "Such models are usually chosen, and judged, by how well they fit the record. Comparisons between them are scored inside the climate the models were fitted on. In a recent challenge of fifteen teams, lumped models with a handful of parameters forecast heads as well as machine-learning models, but on test periods within the recorded climate (Collenteur et al., 2024). A good fit does not settle which model forecasts best. A model with one more coefficient fits better whether or not it forecasts better. And a model that fits well can carry a structural assumption that shows only when the climate moves outside what it was fitted on: conceptual models whose stores return within a season cannot follow multiyear declines (Fowler et al., 2020).",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T1 1.p2"
-  },
-  {
-   "id": "intro-p3",
-   "op": "replace",
-   "anchor": "Such models are usually judged",
-   "sha": "85e31e06c8f2",
-   "text": "One such assumption is the drainage base. A linear reservoir drains towards a base level. In a head-only model that base is a constant: either fitted with the other coefficients, or set by the modeller at a level judged physical, such as a drain, the sea or a fixed depth below ground. The choice is commonly made on physical grounds or for convenience, and its effect on forecasts is seldom tested. The two options are not equivalent. Setting the base also sets how fast the water table returns towards equilibrium, the response time on which a projection’s carry-over from one dry summer to the next depends. The traditional linear model (TLM), which drains a constant amount whatever the level, has no equilibrium at all. A floor chosen for its fit or its physical plausibility can therefore build into a projection a bias that the fit does not reveal.",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T1 1.p3"
-  },
-  {
-   "id": "intro-p4",
-   "op": "replace",
-   "anchor": "This paper uses both tests",
-   "sha": "bb7336b7984e",
-   "text": "A forecast cannot be checked until the future arrives. What can be checked before then is how a model behaves on months it has not seen. Those can be recent years held back from the fit, or records from a past climate unlike the one the model was fitted on. The second is the differential split-sample test of Klemeš (1986). It has long been recommended as the nearer stand-in for a changed climate (Refsgaard et al., 2014; Thirel et al., 2015), and in catchment modelling it has shown that models fitted in one climate are biased in another (Coron et al., 2012). For head-only groundwater models it is rarely applied. It needs readings from before the modern monitoring network, in a different climate, at wells that are still read.",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T1 1.p4"
-  },
-  {
-   "id": "intro-p5",
-   "op": "insert",
-   "after": {
-    "anchor": "This paper uses both tests",
-    "sha": "bb7336b7984e"
-   },
-   "style": "Text_20_body",
-   "text": "This paper applies both tests to four head-only models that differ in one thing only, how the water table drains: a water budget, with no drainage; the TLM, which drains a constant amount; a model draining to a floor set in advance; and a model that fits its floor, the monthly form of the exponential response used by Pastas. The test bed is Newborough Warren, a coastal dune aquifer in Wales. Its value lies in assets that are rare together:",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T1 1.p5"
-  },
-  {
-   "id": "intro-p5-assets",
-   "op": "insert",
-   "after": {
-    "anchor": "This paper uses both tests",
-    "sha": "bb7336b7984e"
-   },
-   "style": "PHL",
-   "list_style": "LHL",
-   "items": [
-    "a network of {wells_classified_n_dp0} dipwells read by hand each month, {reference_n_wells_dp0} of which form a reference network read from {refnet_record_first_month_date_B_Y} to {comparison_window_end_date_B_Y};",
-    "a single climate station whose temperature record begins in {raf_valley_record_first_month_date_Y};",
-    "two independent historical epochs: monthly readings from {ccw_record_first_month_date_Y} to {ccw_record_last_month_date_y} at {n_wells_admitted_dp0} wells the network still reads, in a period {ccw_epoch_annual_wb_shift_mm_yr_abs_dp0} mm a year drier in rainfall less PET than the modern record, and Ranwell’s seasons of {ranwell_span_first_month_date_Y}–{ranwell_span_last_month_date_yy};",
-    "a block of forest clear-felled in {clearfell_month_date_B_Y}, a month before the split of the modern record, which lets a change in the land be told apart from an error in the model."
-   ],
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T1 1.p5, the four assets (bulleted, as drafted); re-approved (text) Martin 2026-12-27 (chat): \"fix the two leftovers\" (changelog 2026-12-27j)"
-  },
-  {
-   "id": "intro-p5-close",
-   "op": "insert",
-   "after": {
-    "anchor": "This paper uses both tests",
-    "sha": "bb7336b7984e"
-   },
-   "style": "Text_20_body",
-   "text": "The data are those a site manager can readily obtain, so the tests can be repeated wherever such a record exists.",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T1 1.p5"
-  },
-  {
-   "id": "intro-p6-questions",
-   "op": "insert",
-   "after": {
-    "anchor": "This paper uses both tests",
-    "sha": "bb7336b7984e"
-   },
-   "style": "Text_20_body",
-   "text": "Four general questions are asked. (1) Does choosing a model by its forecast, rather than its fit, change which model is chosen, or how far it can be trusted? (2) Does fitting the drainage floor, rather than fixing it, change the forecast and the response time a projection depends on? (3) How much record does a forecast need, and can a neighbouring well’s coefficients stand in for a new well’s own? (4) What does a record from a different climate reveal that a split of the modern record does not?",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T1 1.p6 (the numbered questions run in)"
-  },
-  {
-   "id": "intro-p6",
-   "op": "insert",
-   "after": {
-    "anchor": "This paper uses both tests",
-    "sha": "bb7336b7984e"
-   },
-   "style": "Text_20_body",
-   "text": "The answer expected to carry beyond this site is a procedure, not a set of coefficients. Fit the floor rather than fixing it. Do not trust a model whose drainage is constant to forecast: run freely, it has no level to return to. Before a model’s forecast is relied on, test it against a climate it was not fitted on, with its fitting basis declared. Section 2 describes the site, the record and the fitting bases; Section 3 the models and the tests; Section 4 the results; and Section 5 how the chosen model is used, where it falls short, how the results compare with published work and how the tests can be applied elsewhere. Section 6 concludes.",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T1 1.p6 Re-approved Martin 2026-12-28 (coordinator chat; changelog 2026-12-28j, item 8): \"b\" (option B of the coordinator's two drafts) - 'Do not free-run a model whose drainage is constant.' -> 'Do not trust a model whose drainage is constant to forecast: run freely, it has no level to return to.' Re-approved Martin 2026-12-28 (coordinator chat; changelog 2026-12-28j, item 9): \"Section 1, change to relied on\" - 'Before a model’s forecast is trusted,' -> 'Before a model’s forecast is relied on,'"
-  },
-  {
-   "id": "cut-3.3p2",
-   "op": "replace",
-   "anchor": "This is, written one month at a time",
-   "sha": "78f2288c24bd",
-   "text": "This is, written one month at a time, the exponential-response model of Pastas (Collenteur et al., 2019), widely used open-source software for groundwater records, which is usually run daily. Pastas’s response time *a* is the response time of Section 3.2, so β₃ = 1 − exp(−1/*a*); its gain and PET weight are combinations of β₁, β₂ and β₃ (Appendix B). Run at every well on the RAF Valley weather, the two forms give identical levels.",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan §3.3p2 (Pastas algebra to Appendix B) Re-pinned Martin 2026-12-28 (coordinator chat, on the alignment audit; changelog 2026-12-28j, item 11): \"Approve change number 3\" - Paper M v1_173 takes 'which is usually run daily' in this source block (CARRY 3); this op's own text is unchanged"
-  },
-  {
-   "id": "cut-3.7p3",
-   "op": "replace",
-   "anchor": "The change in level is worked out",
-   "sha": "5316f2275d3d",
-   "text": "The change in level is worked out at each well from its fitted coefficients, without refitting. The sustained change in each calendar month is the level the model settles to once the changed climate has held for long enough, and the summer fall is its mean over May to September. For calendar month *m* (Appendix D.1):",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan §3.7p3 (algebra to Appendix C; lettered C.1, the plan's C.1, C.2 and C.4 being low-risk cards not applied); re-pinned to Paper M v1_147 (its source paragraph moved) Martin 2026-12-27 (chat): \"apply all as drafted\" (Gemini JoH review, working/updates/drafts/joh/PaperM_v1_147_gemini_draft_2026-12-27.md; changelog 2026-12-27i) Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): card 9 - the sustained change is Equation (5), which stays in the text; its terms in Appendix D.1 (was C.1)"
-  },
-  {
-   "id": "s44-beta1-band",
-   "op": "replace",
-   "anchor": "Over {ccw_record_first_month_date_Y}–{ccw_record_last_month_date_y}, with each well’s coefficients",
-   "sha": "90189e0ebd7e",
-   "text": "Over {ccw_record_first_month_date_Y}–{ccw_record_last_month_date_y}, with each well’s coefficients fitted to its last {LCSC_DATA_LIMIT_dp0} months of record up to {comparison_window_end_date_B_Y}, the models are compared at the {ccw_open_n_wells_dp0} wells on open ground (Figure 9); the wells under forest, and NW13, open but {ccw_forestedge_dist_nw13_m_dp0} m from the forest edge, are reported separately, because none of the three models represents what the trees do to the water, and under forest all three fail. On open ground the fitted-floor model puts the water table {ccw_1930_open_bias_m_median_B_dp2} m too high at the median well, with NSE {ccw_1930_open_nse_median_B_dp2}. The fixed-floor model at {DRAINAGE_DATUM_dp1} m is {ccw_1930_open_bias_m_median_A37_abs_dp2} m too low, with NSE {ccw_1930_open_nse_median_A37_dp2}, and at mean high water {ccw_1930_open_bias_m_median_AMHW_abs_dp2} m too low, with NSE {ccw_1930_open_nse_median_AMHW_dp2}. The green band in Figure 9 reruns the fitted-floor model with β₁ raised by up to {ccw_beta1_scaling_max_pct_dp0} %, a range set before the run because the rainfall response fell beside the felling and at the coastal controls (Appendix D.2), so β₁ was plausibly larger in {ccw_record_first_month_date_Y}–{ccw_record_last_month_date_y} than now.",
-   "approved": "Martin 2026-12-28 (final check of v1_18, card 5, A4; changelog 2026-12-28f): 'the rainfall response fell across the network after the clearfell' -> 'fell beside the felling and at the coastal controls (Appendix D.2)'; Paper M v1_163 carries the same words with (Section 4.7.1)"
-  },
-  {
-   "id": "cut-4.4p4",
-   "op": "replace",
-   "anchor": "Under forest the order reverses",
-   "sha": "c9c4fb5c1dfd",
-   "text": "Under forest the order reverses (every forest well in Appendix E). At NW11, forest throughout, and WMC3, forest in {ccw_record_first_month_date_Y}–{ccw_record_last_month_date_y} and clear-felled in {clearfell_month_date_B_Y}, the fixed-floor model at mean high water scores {ccw_1930_well_nw11_nse_AMHW_dp2} and {ccw_1930_well_wmc3_nse_AMHW_dp2}, and the fitted-floor model {ccw_1930_well_nw11_nse_B_dp2} and {ccw_1930_well_wmc3_nse_B_dp2}, {ccw_1930_well_nw11_bias_m_B_dp2} m and {ccw_1930_well_wmc3_bias_m_B_dp2} m too high. NW9, open in {ccw_record_first_month_date_Y} and under canopy now, and NW13, beside the forest edge, are also too high under the fitted floor, and across the open wells, NW13 included, its score rises with distance from the forest edge (Spearman ρ = {ccw_1930_forestdist_nse_rho_B_dp2}, p = {ccw_1930_forestdist_nse_p_B_dp3}). At the {ccw_foresthist_n_wells_dp0} wells with a forest history both fixed floors come nearer the readings than the fitted floor, which is {ccw_1930_foresthist_bias_m_min_B_dp2} to {ccw_1930_foresthist_bias_m_max_B_dp2} m too high there (Figure 9, last panel), but {ccw_foresthist_n_dry_margin_dp0} of them read at the bottom of the dipwell at times, WMC3 for most of the period, so the comparison there is less certain. The fixed floors run lower than the fitted floor at every well, so they land nearer where the water stood lower than the modern record puts it, as under the trees; on open ground the fitted floor is the nearest at {ccw_1930_open_n_closest_B_dp0} of the {ccw_open_n_wells_dp0} wells. Pooled over all {n_wells_admitted_dp0} wells, the fixed-floor model at {DRAINAGE_DATUM_dp1} m is only {bias_median_m_model_a_dp2} m out at the median, but that is wells too dry on open ground balanced by wells too wet under forest.",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan §4.4p4 (forest wells to Appendix D); re-pinned to Paper M v1_147 (its source paragraph moved) Martin 2026-12-27 (chat): \"apply all as drafted\" (Gemini JoH review, working/updates/drafts/joh/PaperM_v1_147_gemini_draft_2026-12-27.md; changelog 2026-12-27i) Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): card 13 - Paper M's new Appendix C (the Ranwell pairings) moves this version's appendices on a letter Re-approved Martin 2026-12-28 (coordinator chat, Figure 9 dots panel; changelog 2026-12-28j): \"approve the sentence, use the shorter passage, and push both\" - Paper M v1_167's new Section 4.4 sentence on the forest-history wells (working/updates/drafts/rv14/fig9_dots_draft.md, (d) Final) added after the Spearman sentence, as in Paper M; re-pinned to Paper M v1_167 Re-approved Martin 2026-12-28 (coordinator chat; changelog 2026-12-28j, item 5): \"make both changes, then push both and archive\" - Paper M v1_168 deletes its older sentence 'At NW11, WMC3 and NW13 a reading lies within ... m of the bottom of the dipwell: ...' from this paragraph; this op's text never carried it and is unchanged; re-pinned to Paper M v1_168"
-  },
-  {
-   "id": "cut-4.7.1p3",
-   "op": "replace",
-   "anchor": "Three other explanations were checked",
-   "sha": "d2b10be2f03d",
-   "text": "Three other explanations were checked, and none is shown to account for the bias (Appendix D.2). A change in the coefficients since then was tested at {CoeffShift_Network_n_wells_dp0} wells fitted either side of the {clearfell_month_date_B_Y} clearfell. Where felling reached a well it would set the hindcast too high, the direction of the bias, but the open-ground wells are all at least {ccw_open_forestdist_min_m_dp0} m from the forest. The rainfall response also fell, by {CoeffShift_Coastal_Ctrl_mean_db1_pct_of_before_abs_dp0} % on average, at the {CoeffShift_Coastal_Ctrl_n_wells_dp0} coastal controls, CEH17 and CEH19, away from the felling (p = {CoeffShift_Coastal_Ctrl_mean_db1_p_dp2}, not significant), so the coefficients are not shown to hold everywhere. Penman–Monteith in place of Thornthwaite would raise the modelled level further, by about a tenth of the bias. The retreat of the coast would leave the model too low nearest the sea, but its error shows no trend with distance from the coast (Spearman ρ = {ccw_1930_coast_bias_rho_B_dp2}, p = {ccw_1930_coast_bias_p_B_dp2}).",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan §4.7.1p3 (to Appendix C; lettered C.2); re-approved (text) Martin 2026-12-27 (chat): \"apply all as drafted\" (Gemini JoH review, working/updates/drafts/joh/PaperM_v1_147_gemini_draft_2026-12-27.md; changelog 2026-12-27i); re-pinned to Paper M v1_147 (its source paragraph moved) Martin 2026-12-27 (chat): \"apply all as drafted\" (Gemini JoH review, working/updates/drafts/joh/PaperM_v1_147_gemini_draft_2026-12-27.md; changelog 2026-12-27i); Re-approved Martin 2026-12-28 (coordinator cards, Gemini review of JoH v1_13; changelog 2026-12-28a; D-388): m3 Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): card 13 - appendix letters Re-pinned Martin 2026-12-28 (coordinator chat, on the alignment audit; changelog 2026-12-28j, item 11): \"approve 4\" - Paper M v1_173 takes 'not significant' and 'the coefficients are not shown to hold everywhere' in this source block (CARRY 4); this op's own text is unchanged"
-  },
-  {
-   "id": "cut-4.7.3p1",
-   "op": "replace",
-   "anchor": "The split test’s largest disagreement is in the main forest.",
-   "sha": "f839ceef73be",
-   "text": "The split test’s largest disagreement is in the main forest. Run back over {split_offset_rev_year_first_dp0}–{split_offset_rev_year_last_dp0} on coefficients fitted after the split, the fitted-floor model puts its wells a median {split_offset_m_rev_B_main_forest_dp2} m too high, and run forward it puts them {split_offset_m_fwd_B_main_forest_abs_dp2} m too low, against no more than {split_offset_m_rev_B_open_dune_dp2} m on the open dune and {split_offset_m_fwd_B_coastal_forest_abs_dp2} m in the coastal forest. All {split_offset_n_wells_main_forest_fwd_low_all_forms_dp0} main-forest wells are too low going forward under every model, and {split_offset_n_wells_main_forest_rev_high_all_forms_dp0} of the {split_offset_n_wells_main_forest_dp0} too high going back. The main forest therefore stood lower for its weather before {modelab_split_date_date_Y} than after, and the gap widened through the earlier years, from {split_offset_m_rev_B_main_forest_year_first_dp2} m in {split_offset_rev_year_first_dp0} to {split_offset_m_rev_B_main_forest_year_last_dp2} m in {split_offset_rev_year_last_dp0}. It is not the {clearfell_month_date_B_Y} clearfell. The offset is the same at the {split_offset_n_wells_main_forest_edge_dp0} main-forest wells beside the felling ({split_offset_m_rev_B_main_forest_edge_dp2} m) as at the {split_offset_n_wells_main_forest_forest_ctrl_dp0} unfelled forest controls ({split_offset_m_rev_B_main_forest_forest_ctrl_dp2} m); CEH13 and CEH14 are not among the clearfell test’s wells, and the clearfell test (Section 4.7.1; Appendix D.2) finds the rainfall response unchanged at those controls. Its cause is not identified here, and the record cannot separate four explanations, each of which records this paper does not use could test: a change in the canopy’s interception or transpiration, through thinning, windthrow or age, where the model holds a fixed share (Section 2); a change in drainage within the forest, such as ditches cleared or blocked; movement of the dipwells or of the levels they are read from; and storage that carries over several years, below the water table or at the forest’s boundaries, longer than one store can represent. The long response times Pastas fits there (Section 4.7.4) are consistent with the last. For the model, it means that a fit made on one side of a shift in the forest’s base level misplaces the other side by about that much.",
-   "approved": "Martin 2026-12-27 (coordinator cards): JoH 13; the JoH version's §4.7.3 points to the clearfell test by place, Section 4.7.1 and Appendix C.2, not \"above\"; Re-approved Martin 2026-12-28 (coordinator cards, Gemini review of JoH v1_13; changelog 2026-12-28a; D-388): Q4 (ii), the four hypotheses Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): card 23 - why CEH13 and CEH14 drop out of the felling comparison; card 13 - appendix letters"
-  },
-  {
-   "id": "app-B1",
-   "op": "insert",
-   "after": {
-    "anchor": "Appendix B. Pastas",
-    "sha": "66645993d5ac"
-   },
-   "style": "First_20_paragraph",
-   "text": "The fitted-floor model is, written one month at a time, the model used by Pastas (Collenteur et al., 2019), which is usually run daily. Pastas reports the same model with three different numbers, each a combination of ours. Its response time *a* is the one defined in Section 3.2, the time a departure from the base takes to fall to about a third, so β₃ = 1 − exp(−1/*a*). Its gain *A* is how far a month’s rain would raise the level once the water table had settled to it: held steady, the fitted-floor model settles where drainage balances the inputs, β₃·(h − *d*) = β₁·P − β₂·PET, so 1 mm of rain held every month raises the settled level by β₁/β₃, and 1 mm of PET lowers it by β₂/β₃. Pastas’s gain *A* is the first of these, *A* = β₁/β₃, and it carries PET through *f*, the weight of PET against rain, *f* = −β₂/β₁, negative because PET lowers the level, so that *A*·*f* = −β₂/β₃. Each of Pastas’s numbers carries β₃ because its gain describes the settled level, which depends on how fast the water drains as well as on what rain adds; going back, β₁ = *A*·β₃ and β₂ = −*f*·*A*·β₃, and those are the values compared in Figure B1. Pastas writes the model the other way round, as rain and PET combined into one input, P + *f*·PET, whose effect builds up towards *A* times that input over a response time *a*, because it is designed for daily and irregular records; on monthly data the two are one equation. Run at every well on the RAF Valley weather, the two forms give identical levels.",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan B.1 (from §3.3p2), with v1_142's italics"
-  },
-  {
-   "id": "app-C-heading",
-   "op": "insert",
-   "after": {
-    "anchor": "The headline pairing was chosen by distance before any run.",
-    "sha": "1c7495e07cff"
-   },
-   "style": "PH1",
-   "text": "Appendix D. Supporting details of the tests and projections",
-   "heading": 1,
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan Appendix C (heading; 'fits' dropped with C.2, the β₃ bound, a low-risk card not applied) Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): card 13 - lettered D"
-  },
-  {
-   "id": "app-C1-heading",
-   "op": "insert",
-   "after": {
-    "anchor": "The headline pairing was chosen by distance before any run.",
-    "sha": "1c7495e07cff"
-   },
-   "style": "PH2",
-   "text": "D.1 The projected sustained change",
-   "heading": 2,
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan C.3 Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): card 13 - lettered D.1"
-  },
-  {
-   "id": "app-C1",
-   "op": "insert",
-   "after": {
-    "anchor": "The headline pairing was chosen by distance before any run.",
-    "sha": "1c7495e07cff"
-   },
-   "style": "First_20_paragraph",
-   "text": "Each calendar month’s mean rainfall and PET over the record from {RECORD_START_DISPLAY_date_B_Y} to {REFERENCE_CUTOFF_DATE_date_B_Y} are multiplied by the sample’s multipliers. The month’s change in forcing, Δ*q*, is then β₁ times the change in its rainfall less β₂ times the change in its PET. Repeated every year, that change moves the level until drainage takes it up. The sustained change in each calendar month, Equation (5), is the sum of the last twelve months’ changes in forcing, each weighted by (1 − β₃) raised to its age in months, divided by 1 − (1 − β₃)¹². The month index *m* − *k* wraps modulo 12, so that the month before January is December.",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan C.3 (from §3.7p3); its first sentence, the multiplier, stays in §3.7p2, which is not cut; re-approved (text) Martin 2026-12-27 (chat): \"apply all as drafted\" (Gemini JoH review, working/updates/drafts/joh/PaperM_v1_147_gemini_draft_2026-12-27.md; changelog 2026-12-27i) Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): card 9 (the formula is Equation 5 in Section 3.8) and card 24 (the index wraps modulo 12); lettered D.1. The review's March count checked: April 2005 to February 2026 holds 20 Marches and 21 of every other month, which no monthly mean is affected by, so no text Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): card 13 - anchored after Paper M's Appendix C"
-  },
-  {
-   "id": "app-C2-heading",
-   "op": "insert",
-   "after": {
-    "anchor": "The headline pairing was chosen by distance before any run.",
-    "sha": "1c7495e07cff"
-   },
-   "style": "PH2",
-   "text": "D.2 Three other explanations of the drier-period bias",
-   "heading": 2,
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan C.5; re-approved (text) Martin 2026-12-27 (chat): \"apply all as drafted\" (Gemini JoH review, working/updates/drafts/joh/PaperM_v1_147_gemini_draft_2026-12-27.md; changelog 2026-12-27i) Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): card 13 - lettered D.2"
-  },
-  {
-   "id": "app-C2",
-   "op": "insert",
-   "after": {
-    "anchor": "The headline pairing was chosen by distance before any run.",
-    "sha": "1c7495e07cff"
-   },
-   "style": "First_20_paragraph",
-   "text": "The clearfell test fitted {CoeffShift_Network_n_wells_dp0} wells separately before and after the {clearfell_month_date_B_Y} clearfell: the felled well, {CoeffShift_Edge_n_wells_dp0} beside the felling, and {CoeffShift_Forest_Ctrl_n_wells_dp0} forest, {CoeffShift_Climate_Ctrl_n_wells_dp0} climate and {CoeffShift_Coastal_Ctrl_n_wells_dp0} coastal control wells. Across all of them the rainfall response, β₁, fell by {CoeffShift_Network_mean_db1_pct_of_before_abs_dp1} %. It fell by {CoeffShift_Edge_mean_db1_pct_of_before_abs_dp0} % beside the felling (p = {CoeffShift_Edge_mean_db1_p_dp3}), changed by {CoeffShift_Forest_Ctrl_mean_db1_pct_of_before_dp1} % and {CoeffShift_Climate_Ctrl_mean_db1_pct_of_before_dp1} % at the forest and climate controls (p = {CoeffShift_Forest_Ctrl_mean_db1_p_dp2} and {CoeffShift_Climate_Ctrl_mean_db1_p_dp2}), and fell by {CoeffShift_Coastal_Ctrl_mean_db1_pct_of_before_abs_dp0} % at the coastal controls. Penman–Monteith, computed from the station’s full weather record, puts the demand of {ccw_record_first_month_date_Y}–{ccw_record_last_month_date_y} lower relative to the fitting window than Thornthwaite does. The {n_wells_admitted_dp0} wells of the hindcast lie {ccw_coast_dist_min_m_x0p001_dp1} to {ccw_coast_dist_max_m_x0p001_dp1} km from the coast.",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan C.5 (§4.7.1p3 word for word); re-approved (text) Martin 2026-12-27 (chat): \"apply all as drafted\" (Gemini JoH review, working/updates/drafts/joh/PaperM_v1_147_gemini_draft_2026-12-27.md; changelog 2026-12-27i); Re-approved Martin 2026-12-28 (coordinator cards, Gemini review of JoH v1_13; changelog 2026-12-28a; D-388): m3 Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): card 10 - trimmed to what Section 4.7.1 does not already say; triage 2.15b - the edge and control p-values; lettered D.2 Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): card 13 - anchored after Paper M's Appendix C"
-  },
-  {
-   "id": "app-D-heading",
-   "op": "insert",
-   "after": {
-    "anchor": "The headline pairing was chosen by distance before any run.",
-    "sha": "1c7495e07cff"
-   },
-   "style": "PH1",
-   "text": "Appendix E. The forest wells in the {ccw_record_first_month_date_Y}–{ccw_record_last_month_date_y} hindcast",
-   "heading": 1,
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan Appendix D Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): card 13 - lettered E"
-  },
-  {
-   "id": "app-D",
-   "op": "insert",
-   "after": {
-    "anchor": "The headline pairing was chosen by distance before any run.",
-    "sha": "1c7495e07cff"
-   },
-   "style": "First_20_paragraph",
-   "text": "At NW11 and WMC3 the fixed-floor model at {DRAINAGE_DATUM_dp1} m scores {ccw_1930_well_nw11_nse_A37_dp2} and {ccw_1930_well_wmc3_nse_A37_dp2}. WMC3’s coefficients are fitted to its record after the felling, so its hindcast runs a felled well back over a forested one. Fitted instead to its record before the felling, the fitted-floor model scores {ccw_fitwin_wmc3_pre2018_nse_B_dp2} at WMC3 and is {ccw_fitwin_wmc3_pre2018_bias_m_B_dp2} m too high, and the fixed-floor model at {DRAINAGE_DATUM_dp1} m scores {ccw_fitwin_wmc3_pre2018_nse_A_dp2} and is {ccw_fitwin_wmc3_pre2018_bias_m_A_abs_dp2} m out. NW9, in the coastal forest, was open ground in {ccw_record_first_month_date_Y} and stands under poplar and birch today, so its coefficients come from a record under trees run back over an open one. There the fitted-floor model scores {ccw_1930_well_nw9_nse_B_dp2}, {ccw_1930_well_nw9_bias_m_B_dp2} m too high, and the fixed-floor model at {DRAINAGE_DATUM_dp1} m {ccw_1930_well_nw9_nse_A37_dp2}, although across the {modelab_split_date_date_B_Y} split the coastal forest forecasts as well as the open dune (Section 4.2). Canopy now over ground open then would be expected to put the hindcast too low, not too high, so the growth of the canopy does not explain this error, and its cause is not known. NW13 behaves as the forest wells do: the fitted-floor model scores {ccw_1930_well_nw13_nse_B_dp2} there and is {ccw_1930_well_nw13_bias_m_B_dp2} m too high. The nearest of the five open-ground wells to the forest, NW6, is {ccw_open_forestdist_min_m_dp0} m from its edge.",
-   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): plan Appendix D (from §4.4p4); re-approved (text) Martin 2026-12-27 (chat): \"apply all as drafted\" (Gemini JoH review, working/updates/drafts/joh/PaperM_v1_147_gemini_draft_2026-12-27.md; changelog 2026-12-27i) Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): card 24 - 'a broadleaf canopy' -> 'poplar and birch' Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): card 13 - anchored after Paper M's Appendix C Re-approved Martin 2026-12-28 (coordinator chat; changelog 2026-12-28j, item 6): \"yes, remove the Appendix E copy too\" - the sentence 'At NW11, WMC3 and NW13 a reading lies within {ccw_dry_margin_m_dp1} m of the bottom of the dipwell: ...' removed from this insert (Section 4.4's forest-history sentence now says it)"
-  },
-  {
-   "id": "fig15-generic",
-   "op": "picture",
-   "anchor": "Figure 15. What the model lets you predict (Section 5.3).",
-   "sha": "afc0272a0cbd",
-   "source_output": "outputs/50c_transfer/50_55_decision_tree_wells.png",
-   "member_sha": "8e5ed5c98105",
-   "image": "outputs/50c_transfer/50_55b_decision_tree_generic.png",
-   "approved": "Martin 2026-12-27 (chat): Figure 15 site-free in the JoH version - top box \"A well's record\", red box \"Drainage not identified: no prediction\", right column \"Neighbour's coefficients\"; values unchanged (Script 50c 1.14.0); Martin 2026-12-27 (chat, changelog 2026-12-27e): \"split the tree that way, both figures\" - the record box splits to the stop box and \"Drainage identified\", which leads to the two choices (Script 50c 1.16.0); member repointed to Paper M v1_145's and member_sha re-pinned Re-approved Martin 2026-12-28 (coordinator cards on the external review of PaperM_JoH v1_14; changelog 2026-12-28b; D-389): card 3 (Script 50c's 'ordinary error' relabelled; the r² box says open dune, card 23): caption re-pinned",
-   "migrated": "derive_doc 1.3.0 (changelog 2026-12-27f; Martin 2026-12-27: \"build the tool so that the JoH figure is updated with changes in paper M\"): the source picture is found by structure (the frame before the caption) and accepted when it is byte-identical to source_output as it is now; member dropped (its name changes with every Paper M version); member_sha kept as the pinned state (Paper M v1_145, Script 50c 1.16.0)",
-   "member": "Pictures/NRG_v1_159_50_55_decision_tree_wells.png"
+   "approved": "Martin 2026-12-26 22:38-22:42 UTC (coordinator cards): T4, the seven JoH keywords. Re-pinned: Martin 2027-01-02 09:38 UTC (project chat): \"let's update the remaining paper M versions\""
   }
  ]
 }

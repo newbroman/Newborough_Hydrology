@@ -13,214 +13,214 @@ splitearly_n_wells_coastal_forest,,,4.0,wells,subset wells in group coastal_fore
 splitearly_n_wells_main_forest,,,5.0,wells,subset wells in group main_forest (of 9)
 splitearly_n_wells_open_dune,,,19.0,wells,subset wells in group open_dune (of 50)
 splitearly_n_wells_other_forest,,,2.0,wells,subset wells in group other_forest (of 2)
-splitearly_nse_fwd_B_median_all,,,0.7690144791313694,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from the first reading; all reference wells, n = 66"
-splitearly_nse_fwd_B_median_early,,,0.7509099276516804,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from the first reading; first read on or before RECORD_FIT_START, n = 30"
-splitearly_nse_fwd_B_diff_early,,,-0.018104551479689035,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
-splitearly_nse_fwd_B_median_late,,,0.7876875711364961,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from the first reading; first read after RECORD_FIT_START, n = 36"
-splitearly_nse_fwd_B_diff_late,,,0.01867309200512668,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
-splitearly_nse_fwd_A_median_all,,,0.6024871155296437,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from the first reading; all reference wells, n = 66"
-splitearly_nse_fwd_A_median_early,,,0.6120878565141955,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from the first reading; first read on or before RECORD_FIT_START, n = 30"
-splitearly_nse_fwd_A_diff_early,,,0.00960074098455177,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
-splitearly_nse_fwd_A_median_late,,,0.5755958051251924,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from the first reading; first read after RECORD_FIT_START, n = 36"
-splitearly_nse_fwd_A_diff_late,,,-0.026891310404451363,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
-splitearly_nse_fwd_M_median_all,,,0.4540607155104549,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from the first reading; all reference wells, n = 66"
-splitearly_nse_fwd_M_median_early,,,0.4504492651124896,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from the first reading; first read on or before RECORD_FIT_START, n = 30"
-splitearly_nse_fwd_M_diff_early,,,-0.003611450397965288,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
-splitearly_nse_fwd_M_median_late,,,0.45815758149762703,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from the first reading; first read after RECORD_FIT_START, n = 36"
-splitearly_nse_fwd_M_diff_late,,,0.004096865987172127,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
-splitearly_nse_fwd_T_median_all,,,-0.6610497556923545,NSE,"median split NSE, TLM, fitted before the split, run after, run from the first reading; all reference wells, n = 66"
-splitearly_nse_fwd_T_n_negative_all,,,39.0,wells,"wells with negative TLM split NSE, fwd, all reference wells (of 66)"
-splitearly_nse_fwd_T_median_early,,,-0.740162970852322,NSE,"median split NSE, TLM, fitted before the split, run after, run from the first reading; first read on or before RECORD_FIT_START, n = 30"
-splitearly_nse_fwd_T_diff_early,,,-0.0791132151599675,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
-splitearly_nse_fwd_T_n_negative_early,,,20.0,wells,"wells with negative TLM split NSE, fwd, first read on or before RECORD_FIT_START (of 30)"
-splitearly_nse_fwd_T_median_late,,,-0.3915433857631827,NSE,"median split NSE, TLM, fitted before the split, run after, run from the first reading; first read after RECORD_FIT_START, n = 36"
-splitearly_nse_fwd_T_diff_late,,,0.26950636992917176,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
-splitearly_nse_fwd_T_n_negative_late,,,19.0,wells,"wells with negative TLM split NSE, fwd, first read after RECORD_FIT_START (of 36)"
-splitearly_nse_rev_B_median_all,,,0.7936350680913486,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from the first reading; all reference wells, n = 66"
-splitearly_nse_rev_B_median_early,,,0.7862885111176872,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from the first reading; first read on or before RECORD_FIT_START, n = 30"
-splitearly_nse_rev_B_diff_early,,,-0.007346556973661489,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
-splitearly_nse_rev_B_median_late,,,0.796461643956422,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from the first reading; first read after RECORD_FIT_START, n = 36"
-splitearly_nse_rev_B_diff_late,,,0.0028265758650733996,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
-splitearly_nse_rev_A_median_all,,,0.6880277367310559,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from the first reading; all reference wells, n = 66"
-splitearly_nse_rev_A_median_early,,,0.6915333158990244,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from the first reading; first read on or before RECORD_FIT_START, n = 30"
-splitearly_nse_rev_A_diff_early,,,0.0035055791679685644,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
-splitearly_nse_rev_A_median_late,,,0.6858321061952813,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from the first reading; first read after RECORD_FIT_START, n = 36"
-splitearly_nse_rev_A_diff_late,,,-0.00219563053577454,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
-splitearly_nse_rev_M_median_all,,,0.5159397215203522,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from the first reading; all reference wells, n = 66"
-splitearly_nse_rev_M_median_early,,,0.540665624015257,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from the first reading; first read on or before RECORD_FIT_START, n = 30"
-splitearly_nse_rev_M_diff_early,,,0.024725902494904806,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
-splitearly_nse_rev_M_median_late,,,0.47696489976012996,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from the first reading; first read after RECORD_FIT_START, n = 36"
-splitearly_nse_rev_M_diff_late,,,-0.03897482176022221,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
-splitearly_nse_rev_T_median_all,,,-0.16873277332154873,NSE,"median split NSE, TLM, fitted after the split, run back, run from the first reading; all reference wells, n = 66"
-splitearly_nse_rev_T_n_negative_all,,,40.0,wells,"wells with negative TLM split NSE, rev, all reference wells (of 66)"
-splitearly_nse_rev_T_median_early,,,0.015603376025033049,NSE,"median split NSE, TLM, fitted after the split, run back, run from the first reading; first read on or before RECORD_FIT_START, n = 30"
-splitearly_nse_rev_T_diff_early,,,0.1843361493465818,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
-splitearly_nse_rev_T_n_negative_early,,,14.0,wells,"wells with negative TLM split NSE, rev, first read on or before RECORD_FIT_START (of 30)"
-splitearly_nse_rev_T_median_late,,,-0.17454775869114492,NSE,"median split NSE, TLM, fitted after the split, run back, run from the first reading; first read after RECORD_FIT_START, n = 36"
-splitearly_nse_rev_T_diff_late,,,-0.005814985369596182,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
-splitearly_nse_rev_T_n_negative_late,,,26.0,wells,"wells with negative TLM split NSE, rev, first read after RECORD_FIT_START (of 36)"
-splitearly_nse1930_fwd_B_median_all,,,0.7647449177862838,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from 1930 at equilibrium; all reference wells, n = 66"
-splitearly_nse1930_fwd_B_median_early,,,0.751069102374279,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from 1930 at equilibrium; first read on or before RECORD_FIT_START, n = 30"
-splitearly_nse1930_fwd_B_diff_early,,,-0.0136758154120048,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
-splitearly_nse1930_fwd_B_median_late,,,0.7897090394661379,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from 1930 at equilibrium; first read after RECORD_FIT_START, n = 36"
-splitearly_nse1930_fwd_B_diff_late,,,0.024964121679854068,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
-splitearly_nse1930_fwd_A_median_all,,,0.5675540416894027,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from 1930 at equilibrium; all reference wells, n = 65"
-splitearly_nse1930_fwd_A_median_early,,,0.6047056656868575,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from 1930 at equilibrium; first read on or before RECORD_FIT_START, n = 29"
-splitearly_nse1930_fwd_A_diff_early,,,0.03715162399745475,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
-splitearly_nse1930_fwd_A_median_late,,,0.5395864401594407,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from 1930 at equilibrium; first read after RECORD_FIT_START, n = 36"
-splitearly_nse1930_fwd_A_diff_late,,,-0.027967601529962027,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
-splitearly_nse1930_fwd_M_median_all,,,0.3806574657592307,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from 1930 at equilibrium; all reference wells, n = 65"
-splitearly_nse1930_fwd_M_median_early,,,0.4009369028770677,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from 1930 at equilibrium; first read on or before RECORD_FIT_START, n = 29"
-splitearly_nse1930_fwd_M_diff_early,,,0.020279437117836974,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
-splitearly_nse1930_fwd_M_median_late,,,0.3726798888865146,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from 1930 at equilibrium; first read after RECORD_FIT_START, n = 36"
-splitearly_nse1930_fwd_M_diff_late,,,-0.007977576872716108,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
-splitearly_nse1930_rev_B_median_all,,,0.7869408755920837,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from 1930 at equilibrium; all reference wells, n = 66"
-splitearly_nse1930_rev_B_median_early,,,0.7761565614342407,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from 1930 at equilibrium; first read on or before RECORD_FIT_START, n = 30"
-splitearly_nse1930_rev_B_diff_early,,,-0.010784314157842978,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
-splitearly_nse1930_rev_B_median_late,,,0.7970623007503415,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from 1930 at equilibrium; first read after RECORD_FIT_START, n = 36"
-splitearly_nse1930_rev_B_diff_late,,,0.010121425158257757,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
-splitearly_nse1930_rev_A_median_all,,,0.6639008444656345,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from 1930 at equilibrium; all reference wells, n = 65"
-splitearly_nse1930_rev_A_median_early,,,0.6726339912813979,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from 1930 at equilibrium; first read on or before RECORD_FIT_START, n = 29"
-splitearly_nse1930_rev_A_diff_early,,,0.008733146815763426,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
-splitearly_nse1930_rev_A_median_late,,,0.6630569403321862,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from 1930 at equilibrium; first read after RECORD_FIT_START, n = 36"
-splitearly_nse1930_rev_A_diff_late,,,-0.0008439041334482589,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
-splitearly_nse1930_rev_M_median_all,,,0.4397651769983954,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from 1930 at equilibrium; all reference wells, n = 65"
-splitearly_nse1930_rev_M_median_early,,,0.5461289720461078,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from 1930 at equilibrium; first read on or before RECORD_FIT_START, n = 29"
-splitearly_nse1930_rev_M_diff_early,,,0.10636379504771237,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
-splitearly_nse1930_rev_M_median_late,,,0.4158198036488423,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from 1930 at equilibrium; first read after RECORD_FIT_START, n = 36"
-splitearly_nse1930_rev_M_diff_late,,,-0.0239453733495531,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
-splitearly_share_B_better_A_fwd_all,,,0.9545454545454546,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, fwd, all reference wells"
-splitearly_share_B_better_A_fwd_early,,,0.9666666666666667,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, fwd, first read on or before RECORD_FIT_START"
-splitearly_share_B_better_A_fwd_late,,,0.9444444444444444,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, fwd, first read after RECORD_FIT_START"
+splitearly_nse_fwd_B_median_all,,,0.85376628805815,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from the first reading; all reference wells, n = 66"
+splitearly_nse_fwd_B_median_early,,,0.8377546330771058,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from the first reading; first read on or before RECORD_FIT_START, n = 30"
+splitearly_nse_fwd_B_diff_early,,,-0.016011654981044177,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
+splitearly_nse_fwd_B_median_late,,,0.8643859420628137,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from the first reading; first read after RECORD_FIT_START, n = 36"
+splitearly_nse_fwd_B_diff_late,,,0.010619654004663692,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
+splitearly_nse_fwd_A_median_all,,,0.8302731758988608,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from the first reading; all reference wells, n = 66"
+splitearly_nse_fwd_A_median_early,,,0.8420375884949841,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from the first reading; first read on or before RECORD_FIT_START, n = 30"
+splitearly_nse_fwd_A_diff_early,,,0.011764412596123264,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
+splitearly_nse_fwd_A_median_late,,,0.826089972383916,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from the first reading; first read after RECORD_FIT_START, n = 36"
+splitearly_nse_fwd_A_diff_late,,,-0.004183203514944833,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
+splitearly_nse_fwd_M_median_all,,,0.7906789342996053,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from the first reading; all reference wells, n = 66"
+splitearly_nse_fwd_M_median_early,,,0.8231711432799951,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from the first reading; first read on or before RECORD_FIT_START, n = 30"
+splitearly_nse_fwd_M_diff_early,,,0.032492208980389736,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
+splitearly_nse_fwd_M_median_late,,,0.7667564970557201,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from the first reading; first read after RECORD_FIT_START, n = 36"
+splitearly_nse_fwd_M_diff_late,,,-0.02392243724388521,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
+splitearly_nse_fwd_T_median_all,,,0.0819232518255967,NSE,"median split NSE, TLM, fitted before the split, run after, run from the first reading; all reference wells, n = 66"
+splitearly_nse_fwd_T_n_negative_all,,,31.0,wells,"wells with negative TLM split NSE, fwd, all reference wells (of 66)"
+splitearly_nse_fwd_T_median_early,,,0.24018037214841842,NSE,"median split NSE, TLM, fitted before the split, run after, run from the first reading; first read on or before RECORD_FIT_START, n = 30"
+splitearly_nse_fwd_T_diff_early,,,0.15825712032282171,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
+splitearly_nse_fwd_T_n_negative_early,,,13.0,wells,"wells with negative TLM split NSE, fwd, first read on or before RECORD_FIT_START (of 30)"
+splitearly_nse_fwd_T_median_late,,,0.008842247710631,NSE,"median split NSE, TLM, fitted before the split, run after, run from the first reading; first read after RECORD_FIT_START, n = 36"
+splitearly_nse_fwd_T_diff_late,,,-0.07308100411496571,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
+splitearly_nse_fwd_T_n_negative_late,,,18.0,wells,"wells with negative TLM split NSE, fwd, first read after RECORD_FIT_START (of 36)"
+splitearly_nse_rev_B_median_all,,,0.8167960444139148,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from the first reading; all reference wells, n = 66"
+splitearly_nse_rev_B_median_early,,,0.8130692672547488,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from the first reading; first read on or before RECORD_FIT_START, n = 30"
+splitearly_nse_rev_B_diff_early,,,-0.003726777159166028,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
+splitearly_nse_rev_B_median_late,,,0.8167960444139148,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from the first reading; first read after RECORD_FIT_START, n = 36"
+splitearly_nse_rev_B_diff_late,,,0.0,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
+splitearly_nse_rev_A_median_all,,,0.7644673214950846,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from the first reading; all reference wells, n = 66"
+splitearly_nse_rev_A_median_early,,,0.7679772629875508,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from the first reading; first read on or before RECORD_FIT_START, n = 30"
+splitearly_nse_rev_A_diff_early,,,0.0035099414924661954,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
+splitearly_nse_rev_A_median_late,,,0.7603887639539932,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from the first reading; first read after RECORD_FIT_START, n = 36"
+splitearly_nse_rev_A_diff_late,,,-0.004078557541091321,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
+splitearly_nse_rev_M_median_all,,,0.6792241829587217,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from the first reading; all reference wells, n = 66"
+splitearly_nse_rev_M_median_early,,,0.6824869085545566,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from the first reading; first read on or before RECORD_FIT_START, n = 30"
+splitearly_nse_rev_M_diff_early,,,0.003262725595834959,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
+splitearly_nse_rev_M_median_late,,,0.6617524152181146,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from the first reading; first read after RECORD_FIT_START, n = 36"
+splitearly_nse_rev_M_diff_late,,,-0.017471767740607103,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
+splitearly_nse_rev_T_median_all,,,-0.33198231767215414,NSE,"median split NSE, TLM, fitted after the split, run back, run from the first reading; all reference wells, n = 66"
+splitearly_nse_rev_T_n_negative_all,,,37.0,wells,"wells with negative TLM split NSE, rev, all reference wells (of 66)"
+splitearly_nse_rev_T_median_early,,,-0.33955011627219656,NSE,"median split NSE, TLM, fitted after the split, run back, run from the first reading; first read on or before RECORD_FIT_START, n = 30"
+splitearly_nse_rev_T_diff_early,,,-0.007567798600042419,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
+splitearly_nse_rev_T_n_negative_early,,,17.0,wells,"wells with negative TLM split NSE, rev, first read on or before RECORD_FIT_START (of 30)"
+splitearly_nse_rev_T_median_late,,,-0.3174400790355937,NSE,"median split NSE, TLM, fitted after the split, run back, run from the first reading; first read after RECORD_FIT_START, n = 36"
+splitearly_nse_rev_T_diff_late,,,0.014542238636560456,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
+splitearly_nse_rev_T_n_negative_late,,,20.0,wells,"wells with negative TLM split NSE, rev, first read after RECORD_FIT_START (of 36)"
+splitearly_nse1930_fwd_B_median_all,,,0.8467380863047986,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from 1930 at equilibrium; all reference wells, n = 66"
+splitearly_nse1930_fwd_B_median_early,,,0.8308634063664435,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from 1930 at equilibrium; first read on or before RECORD_FIT_START, n = 30"
+splitearly_nse1930_fwd_B_diff_early,,,-0.01587467993835512,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
+splitearly_nse1930_fwd_B_median_late,,,0.8580792205013577,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from 1930 at equilibrium; first read after RECORD_FIT_START, n = 36"
+splitearly_nse1930_fwd_B_diff_late,,,0.011341134196559022,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
+splitearly_nse1930_fwd_A_median_all,,,0.7926818334665273,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from 1930 at equilibrium; all reference wells, n = 65"
+splitearly_nse1930_fwd_A_median_early,,,0.8423457720442312,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from 1930 at equilibrium; first read on or before RECORD_FIT_START, n = 29"
+splitearly_nse1930_fwd_A_diff_early,,,0.0496639385777039,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
+splitearly_nse1930_fwd_A_median_late,,,0.7709088943565132,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from 1930 at equilibrium; first read after RECORD_FIT_START, n = 36"
+splitearly_nse1930_fwd_A_diff_late,,,-0.0217729391100141,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
+splitearly_nse1930_fwd_M_median_all,,,0.749867825364706,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from 1930 at equilibrium; all reference wells, n = 65"
+splitearly_nse1930_fwd_M_median_early,,,0.8319849335514055,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from 1930 at equilibrium; first read on or before RECORD_FIT_START, n = 29"
+splitearly_nse1930_fwd_M_diff_early,,,0.08211710818669948,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
+splitearly_nse1930_fwd_M_median_late,,,0.7038351329972384,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from 1930 at equilibrium; first read after RECORD_FIT_START, n = 36"
+splitearly_nse1930_fwd_M_diff_late,,,-0.04603269236746754,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
+splitearly_nse1930_rev_B_median_all,,,0.8088362027962452,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from 1930 at equilibrium; all reference wells, n = 66"
+splitearly_nse1930_rev_B_median_early,,,0.7952580728564538,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from 1930 at equilibrium; first read on or before RECORD_FIT_START, n = 30"
+splitearly_nse1930_rev_B_diff_early,,,-0.013578129939791461,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
+splitearly_nse1930_rev_B_median_late,,,0.8110401610066864,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from 1930 at equilibrium; first read after RECORD_FIT_START, n = 36"
+splitearly_nse1930_rev_B_diff_late,,,0.0022039582104411704,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
+splitearly_nse1930_rev_A_median_all,,,0.7290426929734515,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from 1930 at equilibrium; all reference wells, n = 65"
+splitearly_nse1930_rev_A_median_early,,,0.7611901548462555,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from 1930 at equilibrium; first read on or before RECORD_FIT_START, n = 29"
+splitearly_nse1930_rev_A_diff_early,,,0.03214746187280404,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
+splitearly_nse1930_rev_A_median_late,,,0.7181861630350994,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from 1930 at equilibrium; first read after RECORD_FIT_START, n = 36"
+splitearly_nse1930_rev_A_diff_late,,,-0.010856529938352066,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
+splitearly_nse1930_rev_M_median_all,,,0.6510513453508457,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from 1930 at equilibrium; all reference wells, n = 65"
+splitearly_nse1930_rev_M_median_early,,,0.7006799428642647,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from 1930 at equilibrium; first read on or before RECORD_FIT_START, n = 29"
+splitearly_nse1930_rev_M_diff_early,,,0.04962859751341897,NSE,that median less the all-wells median (first read on or before RECORD_FIT_START)
+splitearly_nse1930_rev_M_median_late,,,0.6165760155081903,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from 1930 at equilibrium; first read after RECORD_FIT_START, n = 36"
+splitearly_nse1930_rev_M_diff_late,,,-0.034475329842655444,NSE,that median less the all-wells median (first read after RECORD_FIT_START)
+splitearly_share_B_better_A_fwd_all,,,0.6060606060606061,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, fwd, all reference wells"
+splitearly_share_B_better_A_fwd_early,,,0.43333333333333335,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, fwd, first read on or before RECORD_FIT_START"
+splitearly_share_B_better_A_fwd_late,,,0.75,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, fwd, first read after RECORD_FIT_START"
 splitearly_order_fwd_all,,,B>A>M>T,text,"models by median split NSE, fwd, all reference wells (B fitted floor, A fixed 3.7 m, M fixed MHW, T TLM)"
-splitearly_order_fwd_early,,,B>A>M>T,text,"models by median split NSE, fwd, first read on or before RECORD_FIT_START (B fitted floor, A fixed 3.7 m, M fixed MHW, T TLM)"
-splitearly_order_same_fwd,,,yes,text,"the order of the four models' medians, fwd, the same in the subset as at all wells"
-splitearly_share_B_better_A_rev_all,,,0.7878787878787878,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, rev, all reference wells"
-splitearly_share_B_better_A_rev_early,,,0.6666666666666666,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, rev, first read on or before RECORD_FIT_START"
-splitearly_share_B_better_A_rev_late,,,0.8888888888888888,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, rev, first read after RECORD_FIT_START"
+splitearly_order_fwd_early,,,A>B>M>T,text,"models by median split NSE, fwd, first read on or before RECORD_FIT_START (B fitted floor, A fixed 3.7 m, M fixed MHW, T TLM)"
+splitearly_order_same_fwd,,,no,text,"the order of the four models' medians, fwd, the same in the subset as at all wells"
+splitearly_share_B_better_A_rev_all,,,0.7424242424242424,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, rev, all reference wells"
+splitearly_share_B_better_A_rev_early,,,0.7,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, rev, first read on or before RECORD_FIT_START"
+splitearly_share_B_better_A_rev_late,,,0.7777777777777778,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, rev, first read after RECORD_FIT_START"
 splitearly_order_rev_all,,,B>A>M>T,text,"models by median split NSE, rev, all reference wells (B fitted floor, A fixed 3.7 m, M fixed MHW, T TLM)"
 splitearly_order_rev_early,,,B>A>M>T,text,"models by median split NSE, rev, first read on or before RECORD_FIT_START (B fitted floor, A fixed 3.7 m, M fixed MHW, T TLM)"
 splitearly_order_same_rev,,,yes,text,"the order of the four models' medians, rev, the same in the subset as at all wells"
-splitearly_drainage_max_abs_diff,,,0.024725902494904806,NSE,"largest |subset - all| median split NSE over the two fixed floors and the fitted floor, both directions"
-splitearly_n_material,,,3.0,count,drainage-model medians (of 6) whose subset value differs by more than SPLITEARLY_TOL
-splitearly_failures,,,the fixed floor at mean high water median rev (+0.025); the TLM median rev is not negative,text,checks that failed under the rule
+splitearly_drainage_max_abs_diff,,,0.032492208980389736,NSE,"largest |subset - all| median split NSE over the two fixed floors and the fitted floor, both directions"
+splitearly_n_material,,,2.0,count,drainage-model medians (of 6) whose subset value differs by more than SPLITEARLY_TOL
+splitearly_failures,,,the order of the models fwd (A>B>M>T against B>A>M>T); the fixed floor at mean high water median fwd (+0.032); the TLM median fwd is not negative,text,checks that failed under the rule
 splitearly_verdict,,,the split result depends on the later wells,text,"the SQ-11 rule, fixed before the run (config.SPLITEARLY_TOL)"
 splitearly_open_group,,,open_dune,text,the 48_11 group taken as open ground (Script 48's label; utils/well_sets.py open_dune); SQ-11 addition 2026-12-29
 splitearly_open_n_wells_all,,,50.0,wells,open-dune reference wells; equals Script 48's wellset_n_open_dune
 splitearly_open_n_wells_early,,,19.0,wells,open-dune reference wells first read on or before RECORD_FIT_START
 splitearly_open_n_wells_late,,,31.0,wells,open-dune reference wells first read after RECORD_FIT_START
-splitearly_open_nse_fwd_B_median_all,,,0.7861208776325416,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from the first reading; all open-dune reference wells, n = 50"
-splitearly_open_nse_fwd_B_median_early,,,0.7629919456681632,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from the first reading; open-dune wells first read on or before RECORD_FIT_START, n = 19"
-splitearly_open_nse_fwd_B_diff_early,,,-0.023128931964378374,NSE,that median less the all-open-dune median (open-dune wells first read on or before RECORD_FIT_START)
-splitearly_open_nse_fwd_B_median_late,,,0.7955563514828637,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from the first reading; open-dune wells first read after RECORD_FIT_START, n = 31"
-splitearly_open_nse_fwd_B_diff_late,,,0.009435473850322174,NSE,that median less the all-open-dune median (open-dune wells first read after RECORD_FIT_START)
-splitearly_open_nse_fwd_B_median_open43,,,0.7946998240732318,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from the first reading; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
-splitearly_open_nse_fwd_B_diff_open43,,,0.008578946440690238,NSE,that median less the all-open-dune median (the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY)
-splitearly_open_nse_fwd_A_median_all,,,0.6116368044682998,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from the first reading; all open-dune reference wells, n = 50"
-splitearly_open_nse_fwd_A_median_early,,,0.6191692675063885,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from the first reading; open-dune wells first read on or before RECORD_FIT_START, n = 19"
-splitearly_open_nse_fwd_A_diff_early,,,0.007532463038088633,NSE,that median less the all-open-dune median (open-dune wells first read on or before RECORD_FIT_START)
-splitearly_open_nse_fwd_A_median_late,,,0.6108364177408103,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from the first reading; open-dune wells first read after RECORD_FIT_START, n = 31"
-splitearly_open_nse_fwd_A_diff_late,,,-0.0008003867274894993,NSE,that median less the all-open-dune median (open-dune wells first read after RECORD_FIT_START)
-splitearly_open_nse_fwd_A_median_open43,,,0.6197921940811401,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from the first reading; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
-splitearly_open_nse_fwd_A_diff_open43,,,0.008155389612840236,NSE,that median less the all-open-dune median (the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY)
-splitearly_open_nse_fwd_M_median_all,,,0.5096825531706053,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from the first reading; all open-dune reference wells, n = 50"
-splitearly_open_nse_fwd_M_median_early,,,0.4956100804260192,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from the first reading; open-dune wells first read on or before RECORD_FIT_START, n = 19"
-splitearly_open_nse_fwd_M_diff_early,,,-0.014072472744586118,NSE,that median less the all-open-dune median (open-dune wells first read on or before RECORD_FIT_START)
-splitearly_open_nse_fwd_M_median_late,,,0.5237550259151915,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from the first reading; open-dune wells first read after RECORD_FIT_START, n = 31"
-splitearly_open_nse_fwd_M_diff_late,,,0.014072472744586229,NSE,that median less the all-open-dune median (open-dune wells first read after RECORD_FIT_START)
-splitearly_open_nse_fwd_M_median_open43,,,0.5354718543572659,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from the first reading; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
-splitearly_open_nse_fwd_M_diff_open43,,,0.025789301186660563,NSE,that median less the all-open-dune median (the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY)
-splitearly_open_nse_fwd_T_median_all,,,0.01227445406745755,NSE,"median split NSE, TLM, fitted before the split, run after, run from the first reading; all open-dune reference wells, n = 50"
-splitearly_open_nse_fwd_T_n_negative_all,,,24.0,wells,"wells with negative TLM split NSE, fwd, all open-dune reference wells (of 50)"
-splitearly_open_nse_fwd_T_median_early,,,-0.0303882251171434,NSE,"median split NSE, TLM, fitted before the split, run after, run from the first reading; open-dune wells first read on or before RECORD_FIT_START, n = 19"
-splitearly_open_nse_fwd_T_diff_early,,,-0.042662679184600955,NSE,that median less the all-open-dune median (open-dune wells first read on or before RECORD_FIT_START)
-splitearly_open_nse_fwd_T_n_negative_early,,,10.0,wells,"wells with negative TLM split NSE, fwd, open-dune wells first read on or before RECORD_FIT_START (of 19)"
-splitearly_open_nse_fwd_T_median_late,,,0.0169289591772473,NSE,"median split NSE, TLM, fitted before the split, run after, run from the first reading; open-dune wells first read after RECORD_FIT_START, n = 31"
-splitearly_open_nse_fwd_T_diff_late,,,0.00465450510978975,NSE,that median less the all-open-dune median (open-dune wells first read after RECORD_FIT_START)
-splitearly_open_nse_fwd_T_n_negative_late,,,14.0,wells,"wells with negative TLM split NSE, fwd, open-dune wells first read after RECORD_FIT_START (of 31)"
-splitearly_open_nse_fwd_T_median_open43,,,0.1011864782013002,NSE,"median split NSE, TLM, fitted before the split, run after, run from the first reading; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
-splitearly_open_nse_fwd_T_diff_open43,,,0.08891202413384264,NSE,that median less the all-open-dune median (the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY)
-splitearly_open_nse_fwd_T_n_negative_open43,,,17.0,wells,"wells with negative TLM split NSE, fwd, the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY (of 43)"
-splitearly_open_nse_rev_B_median_all,,,0.8023603648279769,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from the first reading; all open-dune reference wells, n = 50"
-splitearly_open_nse_rev_B_median_early,,,0.8019034577164443,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from the first reading; open-dune wells first read on or before RECORD_FIT_START, n = 19"
-splitearly_open_nse_rev_B_diff_early,,,-0.00045690711153256736,NSE,that median less the all-open-dune median (open-dune wells first read on or before RECORD_FIT_START)
-splitearly_open_nse_rev_B_median_late,,,0.8028172719395094,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from the first reading; open-dune wells first read after RECORD_FIT_START, n = 31"
-splitearly_open_nse_rev_B_diff_late,,,0.00045690711153245633,NSE,that median less the all-open-dune median (open-dune wells first read after RECORD_FIT_START)
-splitearly_open_nse_rev_B_median_open43,,,0.807181902827629,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from the first reading; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
-splitearly_open_nse_rev_B_diff_open43,,,0.004821537999652126,NSE,that median less the all-open-dune median (the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY)
-splitearly_open_nse_rev_A_median_all,,,0.7047165934250672,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from the first reading; all open-dune reference wells, n = 50"
-splitearly_open_nse_rev_A_median_early,,,0.6929916704698219,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from the first reading; open-dune wells first read on or before RECORD_FIT_START, n = 19"
-splitearly_open_nse_rev_A_diff_early,,,-0.011724922955245298,NSE,that median less the all-open-dune median (open-dune wells first read on or before RECORD_FIT_START)
-splitearly_open_nse_rev_A_median_late,,,0.7048170782030668,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from the first reading; open-dune wells first read after RECORD_FIT_START, n = 31"
-splitearly_open_nse_rev_A_diff_late,,,0.00010048477799962097,NSE,that median less the all-open-dune median (open-dune wells first read after RECORD_FIT_START)
-splitearly_open_nse_rev_A_median_open43,,,0.7048170782030668,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from the first reading; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
-splitearly_open_nse_rev_A_diff_open43,,,0.00010048477799962097,NSE,that median less the all-open-dune median (the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY)
-splitearly_open_nse_rev_M_median_all,,,0.529552190049865,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from the first reading; all open-dune reference wells, n = 50"
-splitearly_open_nse_rev_M_median_early,,,0.6071924537156442,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from the first reading; open-dune wells first read on or before RECORD_FIT_START, n = 19"
-splitearly_open_nse_rev_M_diff_early,,,0.07764026366577925,NSE,that median less the all-open-dune median (open-dune wells first read on or before RECORD_FIT_START)
-splitearly_open_nse_rev_M_median_late,,,0.5201426171547363,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from the first reading; open-dune wells first read after RECORD_FIT_START, n = 31"
-splitearly_open_nse_rev_M_diff_late,,,-0.00940957289512867,NSE,that median less the all-open-dune median (open-dune wells first read after RECORD_FIT_START)
-splitearly_open_nse_rev_M_median_open43,,,0.5339961761611016,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from the first reading; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
-splitearly_open_nse_rev_M_diff_open43,,,0.004443986111236642,NSE,that median less the all-open-dune median (the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY)
-splitearly_open_nse_rev_T_median_all,,,-0.21287557633907989,NSE,"median split NSE, TLM, fitted after the split, run back, run from the first reading; all open-dune reference wells, n = 50"
+splitearly_open_nse_fwd_B_median_all,,,0.8658262013277949,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from the first reading; all open-dune reference wells, n = 50"
+splitearly_open_nse_fwd_B_median_early,,,0.86585628524082,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from the first reading; open-dune wells first read on or before RECORD_FIT_START, n = 19"
+splitearly_open_nse_fwd_B_diff_early,,,3.008391302516955e-05,NSE,that median less the all-open-dune median (open-dune wells first read on or before RECORD_FIT_START)
+splitearly_open_nse_fwd_B_median_late,,,0.8657961174147697,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from the first reading; open-dune wells first read after RECORD_FIT_START, n = 31"
+splitearly_open_nse_fwd_B_diff_late,,,-3.008391302516955e-05,NSE,that median less the all-open-dune median (open-dune wells first read after RECORD_FIT_START)
+splitearly_open_nse_fwd_B_median_open43,,,0.8686007652907903,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from the first reading; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
+splitearly_open_nse_fwd_B_diff_open43,,,0.002774563962995469,NSE,that median less the all-open-dune median (the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY)
+splitearly_open_nse_fwd_A_median_all,,,0.8326946405396052,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from the first reading; all open-dune reference wells, n = 50"
+splitearly_open_nse_fwd_A_median_early,,,0.8469911635691565,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from the first reading; open-dune wells first read on or before RECORD_FIT_START, n = 19"
+splitearly_open_nse_fwd_A_diff_early,,,0.014296523029551311,NSE,that median less the all-open-dune median (open-dune wells first read on or before RECORD_FIT_START)
+splitearly_open_nse_fwd_A_median_late,,,0.8288366608798388,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from the first reading; open-dune wells first read after RECORD_FIT_START, n = 31"
+splitearly_open_nse_fwd_A_diff_late,,,-0.0038579796597664195,NSE,that median less the all-open-dune median (open-dune wells first read after RECORD_FIT_START)
+splitearly_open_nse_fwd_A_median_open43,,,0.831709690917883,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from the first reading; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
+splitearly_open_nse_fwd_A_diff_open43,,,-0.000984949621722131,NSE,that median less the all-open-dune median (the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY)
+splitearly_open_nse_fwd_M_median_all,,,0.7920286668122232,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from the first reading; all open-dune reference wells, n = 50"
+splitearly_open_nse_fwd_M_median_early,,,0.8264591691668813,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from the first reading; open-dune wells first read on or before RECORD_FIT_START, n = 19"
+splitearly_open_nse_fwd_M_diff_early,,,0.034430502354658166,NSE,that median less the all-open-dune median (open-dune wells first read on or before RECORD_FIT_START)
+splitearly_open_nse_fwd_M_median_late,,,0.7676732896279642,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from the first reading; open-dune wells first read after RECORD_FIT_START, n = 31"
+splitearly_open_nse_fwd_M_diff_late,,,-0.024355377184258953,NSE,that median less the all-open-dune median (open-dune wells first read after RECORD_FIT_START)
+splitearly_open_nse_fwd_M_median_open43,,,0.7954250262882203,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from the first reading; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
+splitearly_open_nse_fwd_M_diff_open43,,,0.003396359475997146,NSE,that median less the all-open-dune median (the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY)
+splitearly_open_nse_fwd_T_median_all,,,-0.08461642939939759,NSE,"median split NSE, TLM, fitted before the split, run after, run from the first reading; all open-dune reference wells, n = 50"
+splitearly_open_nse_fwd_T_n_negative_all,,,29.0,wells,"wells with negative TLM split NSE, fwd, all open-dune reference wells (of 50)"
+splitearly_open_nse_fwd_T_median_early,,,-0.2846468244693287,NSE,"median split NSE, TLM, fitted before the split, run after, run from the first reading; open-dune wells first read on or before RECORD_FIT_START, n = 19"
+splitearly_open_nse_fwd_T_diff_early,,,-0.20003039506993112,NSE,that median less the all-open-dune median (open-dune wells first read on or before RECORD_FIT_START)
+splitearly_open_nse_fwd_T_n_negative_early,,,11.0,wells,"wells with negative TLM split NSE, fwd, open-dune wells first read on or before RECORD_FIT_START (of 19)"
+splitearly_open_nse_fwd_T_median_late,,,-0.0433454369018884,NSE,"median split NSE, TLM, fitted before the split, run after, run from the first reading; open-dune wells first read after RECORD_FIT_START, n = 31"
+splitearly_open_nse_fwd_T_diff_late,,,0.04127099249750919,NSE,that median less the all-open-dune median (open-dune wells first read after RECORD_FIT_START)
+splitearly_open_nse_fwd_T_n_negative_late,,,18.0,wells,"wells with negative TLM split NSE, fwd, open-dune wells first read after RECORD_FIT_START (of 31)"
+splitearly_open_nse_fwd_T_median_open43,,,-0.333549649861049,NSE,"median split NSE, TLM, fitted before the split, run after, run from the first reading; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
+splitearly_open_nse_fwd_T_diff_open43,,,-0.24893322046165142,NSE,that median less the all-open-dune median (the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY)
+splitearly_open_nse_fwd_T_n_negative_open43,,,28.0,wells,"wells with negative TLM split NSE, fwd, the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY (of 43)"
+splitearly_open_nse_rev_B_median_all,,,0.8212032436838808,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from the first reading; all open-dune reference wells, n = 50"
+splitearly_open_nse_rev_B_median_early,,,0.8392797427714035,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from the first reading; open-dune wells first read on or before RECORD_FIT_START, n = 19"
+splitearly_open_nse_rev_B_diff_early,,,0.018076499087522735,NSE,that median less the all-open-dune median (open-dune wells first read on or before RECORD_FIT_START)
+splitearly_open_nse_rev_B_median_late,,,0.8207390557273548,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from the first reading; open-dune wells first read after RECORD_FIT_START, n = 31"
+splitearly_open_nse_rev_B_diff_late,,,-0.0004641879565259188,NSE,that median less the all-open-dune median (open-dune wells first read after RECORD_FIT_START)
+splitearly_open_nse_rev_B_median_open43,,,0.8211553275630245,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from the first reading; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
+splitearly_open_nse_rev_B_diff_open43,,,-4.7916120856306144e-05,NSE,that median less the all-open-dune median (the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY)
+splitearly_open_nse_rev_A_median_all,,,0.7829755737824458,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from the first reading; all open-dune reference wells, n = 50"
+splitearly_open_nse_rev_A_median_early,,,0.7971196919741043,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from the first reading; open-dune wells first read on or before RECORD_FIT_START, n = 19"
+splitearly_open_nse_rev_A_diff_early,,,0.014144118191658506,NSE,that median less the all-open-dune median (open-dune wells first read on or before RECORD_FIT_START)
+splitearly_open_nse_rev_A_median_late,,,0.7703139486341533,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from the first reading; open-dune wells first read after RECORD_FIT_START, n = 31"
+splitearly_open_nse_rev_A_diff_late,,,-0.012661625148292499,NSE,that median less the all-open-dune median (open-dune wells first read after RECORD_FIT_START)
+splitearly_open_nse_rev_A_median_open43,,,0.7679044019349343,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from the first reading; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
+splitearly_open_nse_rev_A_diff_open43,,,-0.0150711718475115,NSE,that median less the all-open-dune median (the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY)
+splitearly_open_nse_rev_M_median_all,,,0.6866569399135469,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from the first reading; all open-dune reference wells, n = 50"
+splitearly_open_nse_rev_M_median_early,,,0.6899390345531451,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from the first reading; open-dune wells first read on or before RECORD_FIT_START, n = 19"
+splitearly_open_nse_rev_M_diff_early,,,0.0032820946395981654,NSE,that median less the all-open-dune median (open-dune wells first read on or before RECORD_FIT_START)
+splitearly_open_nse_rev_M_median_late,,,0.6769685352720137,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from the first reading; open-dune wells first read after RECORD_FIT_START, n = 31"
+splitearly_open_nse_rev_M_diff_late,,,-0.0096884046415332,NSE,that median less the all-open-dune median (open-dune wells first read after RECORD_FIT_START)
+splitearly_open_nse_rev_M_median_open43,,,0.6833748452739487,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from the first reading; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
+splitearly_open_nse_rev_M_diff_open43,,,-0.0032820946395982764,NSE,that median less the all-open-dune median (the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY)
+splitearly_open_nse_rev_T_median_all,,,-0.711530244299045,NSE,"median split NSE, TLM, fitted after the split, run back, run from the first reading; all open-dune reference wells, n = 50"
 splitearly_open_nse_rev_T_n_negative_all,,,35.0,wells,"wells with negative TLM split NSE, rev, all open-dune reference wells (of 50)"
-splitearly_open_nse_rev_T_median_early,,,-0.1458322394205229,NSE,"median split NSE, TLM, fitted after the split, run back, run from the first reading; open-dune wells first read on or before RECORD_FIT_START, n = 19"
-splitearly_open_nse_rev_T_diff_early,,,0.06704333691855699,NSE,that median less the all-open-dune median (open-dune wells first read on or before RECORD_FIT_START)
-splitearly_open_nse_rev_T_n_negative_early,,,10.0,wells,"wells with negative TLM split NSE, rev, open-dune wells first read on or before RECORD_FIT_START (of 19)"
-splitearly_open_nse_rev_T_median_late,,,-0.2654639220824846,NSE,"median split NSE, TLM, fitted after the split, run back, run from the first reading; open-dune wells first read after RECORD_FIT_START, n = 31"
-splitearly_open_nse_rev_T_diff_late,,,-0.05258834574340471,NSE,that median less the all-open-dune median (open-dune wells first read after RECORD_FIT_START)
-splitearly_open_nse_rev_T_n_negative_late,,,25.0,wells,"wells with negative TLM split NSE, rev, open-dune wells first read after RECORD_FIT_START (of 31)"
-splitearly_open_nse_rev_T_median_open43,,,-0.1992988896666105,NSE,"median split NSE, TLM, fitted after the split, run back, run from the first reading; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
-splitearly_open_nse_rev_T_diff_open43,,,0.01357668667246939,NSE,that median less the all-open-dune median (the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY)
-splitearly_open_nse_rev_T_n_negative_open43,,,31.0,wells,"wells with negative TLM split NSE, rev, the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY (of 43)"
-splitearly_open_nse1930_fwd_B_median_all,,,0.7889595394330484,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from 1930 at equilibrium; all open-dune reference wells, n = 50"
-splitearly_open_nse1930_fwd_B_median_early,,,0.7615624199670765,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from 1930 at equilibrium; open-dune wells first read on or before RECORD_FIT_START, n = 19"
-splitearly_open_nse1930_fwd_B_median_late,,,0.7964155660502344,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from 1930 at equilibrium; open-dune wells first read after RECORD_FIT_START, n = 31"
-splitearly_open_nse1930_fwd_B_median_open43,,,0.7964155660502344,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from 1930 at equilibrium; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
-splitearly_open_nse1930_fwd_A_median_all,,,0.5801428879082269,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from 1930 at equilibrium; all open-dune reference wells, n = 50"
-splitearly_open_nse1930_fwd_A_median_early,,,0.6047056656868575,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from 1930 at equilibrium; open-dune wells first read on or before RECORD_FIT_START, n = 19"
-splitearly_open_nse1930_fwd_A_median_late,,,0.5619710330691247,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from 1930 at equilibrium; open-dune wells first read after RECORD_FIT_START, n = 31"
-splitearly_open_nse1930_fwd_A_median_open43,,,0.5942236375467795,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from 1930 at equilibrium; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
-splitearly_open_nse1930_fwd_M_median_all,,,0.448337263430919,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from 1930 at equilibrium; all open-dune reference wells, n = 50"
-splitearly_open_nse1930_fwd_M_median_early,,,0.4440080512433807,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from 1930 at equilibrium; open-dune wells first read on or before RECORD_FIT_START, n = 19"
-splitearly_open_nse1930_fwd_M_median_late,,,0.4526664756184573,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from 1930 at equilibrium; open-dune wells first read after RECORD_FIT_START, n = 31"
-splitearly_open_nse1930_fwd_M_median_open43,,,0.5004368716621312,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from 1930 at equilibrium; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
-splitearly_open_nse1930_rev_B_median_all,,,0.8011374496519484,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from 1930 at equilibrium; all open-dune reference wells, n = 50"
-splitearly_open_nse1930_rev_B_median_early,,,0.7969745589332373,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from 1930 at equilibrium; open-dune wells first read on or before RECORD_FIT_START, n = 19"
-splitearly_open_nse1930_rev_B_median_late,,,0.8011473169858065,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from 1930 at equilibrium; open-dune wells first read after RECORD_FIT_START, n = 31"
-splitearly_open_nse1930_rev_B_median_open43,,,0.8104948677332925,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from 1930 at equilibrium; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
-splitearly_open_nse1930_rev_A_median_all,,,0.6785431612988011,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from 1930 at equilibrium; all open-dune reference wells, n = 50"
-splitearly_open_nse1930_rev_A_median_early,,,0.6844523313162043,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from 1930 at equilibrium; open-dune wells first read on or before RECORD_FIT_START, n = 19"
-splitearly_open_nse1930_rev_A_median_late,,,0.6672154459149384,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from 1930 at equilibrium; open-dune wells first read after RECORD_FIT_START, n = 31"
-splitearly_open_nse1930_rev_A_median_open43,,,0.6844523313162043,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from 1930 at equilibrium; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
-splitearly_open_nse1930_rev_M_median_all,,,0.4954402693919119,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from 1930 at equilibrium; all open-dune reference wells, n = 50"
-splitearly_open_nse1930_rev_M_median_early,,,0.5666982912800465,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from 1930 at equilibrium; open-dune wells first read on or before RECORD_FIT_START, n = 19"
-splitearly_open_nse1930_rev_M_median_late,,,0.4397651769983954,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from 1930 at equilibrium; open-dune wells first read after RECORD_FIT_START, n = 31"
-splitearly_open_nse1930_rev_M_median_open43,,,0.5461942724301194,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from 1930 at equilibrium; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
+splitearly_open_nse_rev_T_median_early,,,-0.7719704101793128,NSE,"median split NSE, TLM, fitted after the split, run back, run from the first reading; open-dune wells first read on or before RECORD_FIT_START, n = 19"
+splitearly_open_nse_rev_T_diff_early,,,-0.06044016588026779,NSE,that median less the all-open-dune median (open-dune wells first read on or before RECORD_FIT_START)
+splitearly_open_nse_rev_T_n_negative_early,,,15.0,wells,"wells with negative TLM split NSE, rev, open-dune wells first read on or before RECORD_FIT_START (of 19)"
+splitearly_open_nse_rev_T_median_late,,,-0.6078468293569019,NSE,"median split NSE, TLM, fitted after the split, run back, run from the first reading; open-dune wells first read after RECORD_FIT_START, n = 31"
+splitearly_open_nse_rev_T_diff_late,,,0.10368341494214306,NSE,that median less the all-open-dune median (open-dune wells first read after RECORD_FIT_START)
+splitearly_open_nse_rev_T_n_negative_late,,,20.0,wells,"wells with negative TLM split NSE, rev, open-dune wells first read after RECORD_FIT_START (of 31)"
+splitearly_open_nse_rev_T_median_open43,,,-0.829346419000875,NSE,"median split NSE, TLM, fitted after the split, run back, run from the first reading; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
+splitearly_open_nse_rev_T_diff_open43,,,-0.11781617470183003,NSE,that median less the all-open-dune median (the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY)
+splitearly_open_nse_rev_T_n_negative_open43,,,35.0,wells,"wells with negative TLM split NSE, rev, the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY (of 43)"
+splitearly_open_nse1930_fwd_B_median_all,,,0.8619459632446403,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from 1930 at equilibrium; all open-dune reference wells, n = 50"
+splitearly_open_nse1930_fwd_B_median_early,,,0.8619128018838584,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from 1930 at equilibrium; open-dune wells first read on or before RECORD_FIT_START, n = 19"
+splitearly_open_nse1930_fwd_B_median_late,,,0.8619791246054223,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from 1930 at equilibrium; open-dune wells first read after RECORD_FIT_START, n = 31"
+splitearly_open_nse1930_fwd_B_median_open43,,,0.8643862120371877,NSE,"median split NSE, fitted floor, fitted before the split, run after, run from 1930 at equilibrium; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
+splitearly_open_nse1930_fwd_A_median_all,,,0.7864799353648271,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from 1930 at equilibrium; all open-dune reference wells, n = 50"
+splitearly_open_nse1930_fwd_A_median_early,,,0.8325684263663269,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from 1930 at equilibrium; open-dune wells first read on or before RECORD_FIT_START, n = 19"
+splitearly_open_nse1930_fwd_A_median_late,,,0.773032038951116,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from 1930 at equilibrium; open-dune wells first read after RECORD_FIT_START, n = 31"
+splitearly_open_nse1930_fwd_A_median_open43,,,0.7874441466723637,NSE,"median split NSE, fixed floor at 3.7 m, fitted before the split, run after, run from 1930 at equilibrium; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
+splitearly_open_nse1930_fwd_M_median_all,,,0.7098720495879107,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from 1930 at equilibrium; all open-dune reference wells, n = 50"
+splitearly_open_nse1930_fwd_M_median_early,,,0.7992837742235304,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from 1930 at equilibrium; open-dune wells first read on or before RECORD_FIT_START, n = 19"
+splitearly_open_nse1930_fwd_M_median_late,,,0.7018430712878803,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from 1930 at equilibrium; open-dune wells first read after RECORD_FIT_START, n = 31"
+splitearly_open_nse1930_fwd_M_median_open43,,,0.7226300307536195,NSE,"median split NSE, fixed floor at mean high water, fitted before the split, run after, run from 1930 at equilibrium; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
+splitearly_open_nse1930_rev_B_median_all,,,0.8159828639489786,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from 1930 at equilibrium; all open-dune reference wells, n = 50"
+splitearly_open_nse1930_rev_B_median_early,,,0.8271806643886415,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from 1930 at equilibrium; open-dune wells first read on or before RECORD_FIT_START, n = 19"
+splitearly_open_nse1930_rev_B_median_late,,,0.8130042726339489,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from 1930 at equilibrium; open-dune wells first read after RECORD_FIT_START, n = 31"
+splitearly_open_nse1930_rev_B_median_open43,,,0.8155003600442796,NSE,"median split NSE, fitted floor, fitted after the split, run back, run from 1930 at equilibrium; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
+splitearly_open_nse1930_rev_A_median_all,,,0.7472283482600288,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from 1930 at equilibrium; all open-dune reference wells, n = 50"
+splitearly_open_nse1930_rev_A_median_early,,,0.7651747995101509,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from 1930 at equilibrium; open-dune wells first read on or before RECORD_FIT_START, n = 19"
+splitearly_open_nse1930_rev_A_median_late,,,0.7290426929734515,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from 1930 at equilibrium; open-dune wells first read after RECORD_FIT_START, n = 31"
+splitearly_open_nse1930_rev_A_median_open43,,,0.7314594499920486,NSE,"median split NSE, fixed floor at 3.7 m, fitted after the split, run back, run from 1930 at equilibrium; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
+splitearly_open_nse1930_rev_M_median_all,,,0.6550222496497725,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from 1930 at equilibrium; all open-dune reference wells, n = 50"
+splitearly_open_nse1930_rev_M_median_early,,,0.7006799428642647,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from 1930 at equilibrium; open-dune wells first read on or before RECORD_FIT_START, n = 19"
+splitearly_open_nse1930_rev_M_median_late,,,0.6355705944091423,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from 1930 at equilibrium; open-dune wells first read after RECORD_FIT_START, n = 31"
+splitearly_open_nse1930_rev_M_median_open43,,,0.6521381654745506,NSE,"median split NSE, fixed floor at mean high water, fitted after the split, run back, run from 1930 at equilibrium; the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43"
 splitearly_open_n_wells_open43,,,43.0,wells,the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY with a row in 48_04 (D-392 (2))
-splitearly_open_share_B_better_A_fwd_all,,,1.0,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, fwd, all open-dune reference wells, n = 50; 1.2.0"
-splitearly_open_share_B_better_A_fwd_early,,,1.0,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, fwd, open-dune wells first read on or before RECORD_FIT_START, n = 19; 1.2.0"
-splitearly_open_share_B_better_A_fwd_late,,,1.0,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, fwd, open-dune wells first read after RECORD_FIT_START, n = 31; 1.2.0"
-splitearly_open_share_B_better_A_fwd_open43,,,1.0,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, fwd, the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43; 1.2.0"
+splitearly_open_share_B_better_A_fwd_all,,,0.78,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, fwd, all open-dune reference wells, n = 50; 1.2.0"
+splitearly_open_share_B_better_A_fwd_early,,,0.631578947368421,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, fwd, open-dune wells first read on or before RECORD_FIT_START, n = 19; 1.2.0"
+splitearly_open_share_B_better_A_fwd_late,,,0.8709677419354839,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, fwd, open-dune wells first read after RECORD_FIT_START, n = 31; 1.2.0"
+splitearly_open_share_B_better_A_fwd_open43,,,0.7674418604651163,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, fwd, the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43; 1.2.0"
 splitearly_open_order_fwd_open43,,,B>A>M>T,text,"models by median split NSE, fwd, run from the first reading, the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY (B fitted floor, A fixed 3.7 m, M fixed MHW, T TLM); D-392"
 splitearly_open_order1930_fwd_open43,,,B>A>M,text,"models by median split NSE, fwd, run from 1930, the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY (B fitted floor, A fixed 3.7 m, M fixed MHW, T TLM); D-392"
-splitearly_open_share_B_better_A_rev_all,,,0.88,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, rev, all open-dune reference wells, n = 50; 1.2.0"
-splitearly_open_share_B_better_A_rev_early,,,0.7894736842105263,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, rev, open-dune wells first read on or before RECORD_FIT_START, n = 19; 1.2.0"
-splitearly_open_share_B_better_A_rev_late,,,0.9354838709677419,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, rev, open-dune wells first read after RECORD_FIT_START, n = 31; 1.2.0"
-splitearly_open_share_B_better_A_rev_open43,,,0.8837209302325582,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, rev, the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43; 1.2.0"
+splitearly_open_share_B_better_A_rev_all,,,0.82,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, rev, all open-dune reference wells, n = 50; 1.2.0"
+splitearly_open_share_B_better_A_rev_early,,,0.8421052631578947,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, rev, open-dune wells first read on or before RECORD_FIT_START, n = 19; 1.2.0"
+splitearly_open_share_B_better_A_rev_late,,,0.8064516129032258,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, rev, open-dune wells first read after RECORD_FIT_START, n = 31; 1.2.0"
+splitearly_open_share_B_better_A_rev_open43,,,0.8372093023255814,fraction,"share of wells where the fitted floor's split NSE beats the fixed floor's at 3.7 m, rev, the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY, n = 43; 1.2.0"
 splitearly_open_order_rev_open43,,,B>A>M>T,text,"models by median split NSE, rev, run from the first reading, the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY (B fitted floor, A fixed 3.7 m, M fixed MHW, T TLM); D-392"
 splitearly_open_order1930_rev_open43,,,B>A>M,text,"models by median split NSE, rev, run from 1930, the open set (D-392): open-dune wells first read on or before config.OPEN_SET_FIRST_READ_BY (B fitted floor, A fixed 3.7 m, M fixed MHW, T TLM); D-392"
 splitearly_open_order_fwd_all,,,B>A>M>T,text,"models by median split NSE, fwd, all open-dune reference wells (B fitted floor, A fixed 3.7 m, M fixed MHW, T TLM)"
 splitearly_open_order_fwd_early,,,B>A>M>T,text,"models by median split NSE, fwd, open-dune wells first read on or before RECORD_FIT_START (B fitted floor, A fixed 3.7 m, M fixed MHW, T TLM)"
 splitearly_open_order_same_fwd,,,yes,text,"the order of the four models' medians, fwd, the same at the early open-dune wells as at all"
 splitearly_open_T_negative_fwd_early,,,yes,text,"the TLM's median split NSE negative, fwd, open-dune wells first read on or before RECORD_FIT_START (the rule's check)"
-splitearly_open_T_negative_fwd_all,,,no,text,"the TLM's median split NSE negative, fwd, all open-dune reference wells (beside the rule, not deciding)"
+splitearly_open_T_negative_fwd_all,,,yes,text,"the TLM's median split NSE negative, fwd, all open-dune reference wells (beside the rule, not deciding)"
 splitearly_open_order_rev_all,,,B>A>M>T,text,"models by median split NSE, rev, all open-dune reference wells (B fitted floor, A fixed 3.7 m, M fixed MHW, T TLM)"
 splitearly_open_order_rev_early,,,B>A>M>T,text,"models by median split NSE, rev, open-dune wells first read on or before RECORD_FIT_START (B fitted floor, A fixed 3.7 m, M fixed MHW, T TLM)"
 splitearly_open_order_same_rev,,,yes,text,"the order of the four models' medians, rev, the same at the early open-dune wells as at all"
 splitearly_open_T_negative_rev_early,,,yes,text,"the TLM's median split NSE negative, rev, open-dune wells first read on or before RECORD_FIT_START (the rule's check)"
 splitearly_open_T_negative_rev_all,,,yes,text,"the TLM's median split NSE negative, rev, all open-dune reference wells (beside the rule, not deciding)"
-splitearly_open_drainage_max_abs_diff,,,0.07764026366577925,NSE,"largest |early - all| open-dune median split NSE over the two fixed floors and the fitted floor, both directions"
-splitearly_open_n_material,,,2.0,count,drainage-model medians (of 6) whose early open-dune value differs by more than SPLITEARLY_TOL
-splitearly_open_failures,,,the fitted floor median fwd (-0.023); the fixed floor at mean high water median rev (+0.078),text,"checks that failed under the rule, at open ground"
+splitearly_open_drainage_max_abs_diff,,,0.034430502354658166,NSE,"largest |early - all| open-dune median split NSE over the two fixed floors and the fitted floor, both directions"
+splitearly_open_n_material,,,1.0,count,drainage-model medians (of 6) whose early open-dune value differs by more than SPLITEARLY_TOL
+splitearly_open_failures,,,the fixed floor at mean high water median fwd (+0.034),text,"checks that failed under the rule, at open ground"
 splitearly_open_verdict,,,the split result depends on the later wells at open ground,text,"the SQ-11 rule unchanged, applied within open ground (addition of 2026-12-29, made after the all-cover result was known); the all-cover splitearly_verdict stands beside it"

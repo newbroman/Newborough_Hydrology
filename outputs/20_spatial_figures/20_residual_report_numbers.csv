@@ -1,51 +1,51 @@
 Parameter,Well,Era,Value,Unit,Note
-residual_max,NW3,,0.02138209067807706,m/month,largest individual SSM water-balance residual α
-residual_n_excluded_datum,,,1.0,wells,wells with no Model B residual: implied base DRAINAGE_DATUM - alpha/beta_3 not below ground (D-332) (CEH14 -8.25 m)
-residual_ceh14_model_a,CEH14,,-0.007729382712683641,m/month,ridge-flank residual under Model A at DRAINAGE_DATUM (cited in §4.9)
-residual_c4_median_beta3_model_a,,,0.0189928212199306,1/month,"C4 per-well median Model A beta_3, substituted in the CEH14 check"
-residual_ceh14_b3_c4median_model_a,CEH14,,0.10488062375092863,m/month,"CEH14 Model A residual recomputed with the C4 median Model A beta_3, every other term unchanged (beta_3 independence check)"
+residual_max,NW3,,0.020411278439180947,m/month,largest individual SSM water-balance residual α
+residual_n_excluded_datum,,,1.0,wells,wells with no Model B residual: implied base DRAINAGE_DATUM - alpha/beta_3 not below ground (D-332) (CEH14 -13.72 m)
+residual_ceh14_model_a,CEH14,,-0.009225442592962207,m/month,ridge-flank residual under Model A at DRAINAGE_DATUM (cited in §4.9)
+residual_c4_median_beta3_model_a,,,0.0264579765882104,1/month,"C4 per-well median Model A beta_3, substituted in the CEH14 check"
+residual_ceh14_b3_c4median_model_a,CEH14,,0.10573474016762027,m/month,"CEH14 Model A residual recomputed with the C4 median Model A beta_3, every other term unchanged (beta_3 independence check)"
 residual_n_gt_0p02,,,1.0,wells,wells with residual > +0.02 m/month (strong positive band)
 residual_band_wells,,,NW3,,identity of wells with residual > +0.02 m/month
-residual_min,CEH25,,-0.01141680533383338,m/month,most negative SSM water-balance residual α
-residual_median,,,-0.005026315082428151,m/month,median α over the wells
-residual_mean,,,-0.0029503467179045396,m/month,mean α over the wells
+residual_min,CEH25,,-0.012939087364089441,m/month,most negative SSM water-balance residual α
+residual_median,,,-0.005529853018264835,m/month,median α over the wells
+residual_mean,,,-0.0036562823117169854,m/month,mean α over the wells
 residual_n_wells,,,65.0,wells,wells carrying a residual
 residual_close_band_m,,,0.01,m/month,the |α| band residual_n_within_0p01 counts within
-residual_n_within_0p01,,,61.0,wells,wells with |α| <= 0.01 m/month
-residual_n_negative,,,49.0,wells,wells with α < 0
-residual_n_positive,,,16.0,wells,wells with α > 0
-residual_rank_pos_1,NW3,,0.02138209067807706,m/month,1. largest positive α
-residual_rank_neg_1,CEH25,,-0.01141680533383338,m/month,1. most negative α
-residual_rank_pos_2,CEH4,,0.011680968513154116,m/month,2. largest positive α
-residual_rank_neg_2,T41B,,-0.009811236720940864,m/month,2. most negative α
-residual_rank_pos_3,NW6,,0.0116345042707644,m/month,3. largest positive α
-residual_rank_neg_3,CEH27,,-0.009519660667822394,m/month,3. most negative α
-residual_cluster_median,C1 (Lake Edge),,-0.0035166754793136967,m/month,median α over the group's 6 cluster-level wells (D-348)
-residual_cluster_mean,C1 (Lake Edge),,-0.005164240093429977,m/month,mean α over the group's 6 cluster-level wells (D-348)
-residual_cluster_median,C2 (Dune),,-0.006594233404290939,m/month,median α over the group's 19 cluster-level wells (D-348)
-residual_cluster_mean,C2 (Dune),,-0.004069624045559018,m/month,mean α over the group's 19 cluster-level wells (D-348)
-residual_cluster_median,"C3o (Western Dune, open)",,-0.0007566531980102431,m/month,median α over the group's 12 cluster-level wells (D-348)
-residual_cluster_mean,"C3o (Western Dune, open)",,0.000687325925409823,m/month,mean α over the group's 12 cluster-level wells (D-348)
-residual_cluster_median,C4 (Main Forest),,-0.005476996052137154,m/month,median α over the group's 8 cluster-level wells (D-348)
-residual_cluster_mean,C4 (Main Forest),,-0.0053578643231606896,m/month,mean α over the group's 8 cluster-level wells (D-348)
-residual_cluster_median,"C3f (Western Dune, forest)",,0.002767511363152342,m/month,median α over the group's 5 cluster-level wells (D-348)
-residual_cluster_mean,"C3f (Western Dune, forest)",,0.00256713541401801,m/month,mean α over the group's 5 cluster-level wells (D-348)
-residual_vs_wb16_gap,C1 (Lake Edge),,0.004715240093429977,m/month,"|cluster-mean residual field α − Script 16 Residual_B_m_month| (Model B, D-332)"
-residual_vs_wb16_gap,C2 (Dune),,0.005355624045559018,m/month,"|cluster-mean residual field α − Script 16 Residual_B_m_month| (Model B, D-332)"
-residual_vs_wb16_gap,"C3o (Western Dune, open)",,0.00020467407459017698,m/month,"|cluster-mean residual field α − Script 16 Residual_B_m_month| (Model B, D-332)"
-residual_vs_wb16_gap,C4 (Main Forest),,0.00646286432316069,m/month,"|cluster-mean residual field α − Script 16 Residual_B_m_month| (Model B, D-332)"
-residual_vs_wb16_gap,"C3f (Western Dune, forest)",,0.00277713541401801,m/month,"|cluster-mean residual field α − Script 16 Residual_B_m_month| (Model B, D-332)"
-residual_vs_wb16_gap_max,C4 (Main Forest),,0.00646286432316069,m/month,largest cluster disagreement between the residual field and Script 16
-residual_spearman_abs_easting_rho,,,0.13203671328671326,,"Spearman ρ, |α| against E, n=65"
-residual_spearman_abs_easting_p,,,0.29442775028715285,,p for the row above
-residual_spearman_abs_northing_rho,,,-0.14593531468531468,,"Spearman ρ, |α| against N, n=65"
-residual_spearman_abs_northing_p,,,0.24606449644209885,,p for the row above
-residual_spearman_signed_easting_rho,,,-0.3871940559440559,,"Spearman ρ, α against E, n=65"
-residual_spearman_signed_easting_p,,,0.0014407298143254317,,p for the row above
-residual_spearman_signed_northing_rho,,,-0.062062937062937064,,"Spearman ρ, α against N, n=65"
-residual_spearman_signed_northing_p,,,0.6233327021289427,,p for the row above
+residual_n_within_0p01,,,57.0,wells,wells with |α| <= 0.01 m/month
+residual_n_negative,,,50.0,wells,wells with α < 0
+residual_n_positive,,,15.0,wells,wells with α > 0
+residual_rank_pos_1,NW3,,0.020411278439180947,m/month,1. largest positive α
+residual_rank_neg_1,CEH25,,-0.012939087364089441,m/month,1. most negative α
+residual_rank_pos_2,CEH4,,0.012840259672387833,m/month,2. largest positive α
+residual_rank_neg_2,CEH27,,-0.010913300573384022,m/month,2. most negative α
+residual_rank_pos_3,NW6,,0.011290486861113669,m/month,3. largest positive α
+residual_rank_neg_3,T41A,,-0.010629518380314285,m/month,3. most negative α
+residual_cluster_median,C1 (Lake Edge),,-0.0046968958019754925,m/month,median α over the group's 6 cluster-level wells (D-348)
+residual_cluster_mean,C1 (Lake Edge),,-0.0062707924459935544,m/month,mean α over the group's 6 cluster-level wells (D-348)
+residual_cluster_median,C2 (Dune),,-0.007640784949510038,m/month,median α over the group's 19 cluster-level wells (D-348)
+residual_cluster_mean,C2 (Dune),,-0.00499892796633597,m/month,mean α over the group's 19 cluster-level wells (D-348)
+residual_cluster_median,"C3o (Western Dune, open)",,-0.001438720371610025,m/month,median α over the group's 12 cluster-level wells (D-348)
+residual_cluster_mean,"C3o (Western Dune, open)",,0.00021165343609892465,m/month,mean α over the group's 12 cluster-level wells (D-348)
+residual_cluster_median,C4 (Main Forest),,-0.00605961814482972,m/month,median α over the group's 8 cluster-level wells (D-348)
+residual_cluster_mean,C4 (Main Forest),,-0.005921444505061525,m/month,mean α over the group's 8 cluster-level wells (D-348)
+residual_cluster_median,"C3f (Western Dune, forest)",,0.0019002390776132472,m/month,median α over the group's 5 cluster-level wells (D-348)
+residual_cluster_mean,"C3f (Western Dune, forest)",,0.001861736496195332,m/month,mean α over the group's 5 cluster-level wells (D-348)
+residual_vs_wb16_gap,C1 (Lake Edge),,0.006011792445993555,m/month,"|cluster-mean residual field α − Script 16 Residual_B_m_month| (Model B, D-332)"
+residual_vs_wb16_gap,C2 (Dune),,0.00646392796633597,m/month,"|cluster-mean residual field α − Script 16 Residual_B_m_month| (Model B, D-332)"
+residual_vs_wb16_gap,"C3o (Western Dune, open)",,0.0008443465639010754,m/month,"|cluster-mean residual field α − Script 16 Residual_B_m_month| (Model B, D-332)"
+residual_vs_wb16_gap,C4 (Main Forest),,0.007153444505061526,m/month,"|cluster-mean residual field α − Script 16 Residual_B_m_month| (Model B, D-332)"
+residual_vs_wb16_gap,"C3f (Western Dune, forest)",,0.0019477364961953318,m/month,"|cluster-mean residual field α − Script 16 Residual_B_m_month| (Model B, D-332)"
+residual_vs_wb16_gap_max,C4 (Main Forest),,0.007153444505061526,m/month,largest cluster disagreement between the residual field and Script 16
+residual_spearman_abs_easting_rho,,,0.21704545454545454,,"Spearman ρ, |α| against E, n=65"
+residual_spearman_abs_easting_p,,,0.08244160203362831,,p for the row above
+residual_spearman_abs_northing_rho,,,-0.056468531468531466,,"Spearman ρ, |α| against N, n=65"
+residual_spearman_abs_northing_p,,,0.6550288191150737,,p for the row above
+residual_spearman_signed_easting_rho,,,-0.41896853146853147,,"Spearman ρ, α against E, n=65"
+residual_spearman_signed_easting_p,,,0.0005135812860374352,,p for the row above
+residual_spearman_signed_northing_rho,,,-0.10327797202797202,,"Spearman ρ, α against N, n=65"
+residual_spearman_signed_northing_p,,,0.41296331698607786,,p for the row above
 residual_window_first_month,,,2005-03-01,date,first month of the averaging window (the mean-head record's first month)
 residual_window_last_month,,,2026-02-01,date,last month of the averaging window
 residual_window_months,,2005-03 to 2026-02,252.0,months,"climate months in the averaging window, first to last month of the mean-head record"
-residual_p_bar_mm,,2005-03 to 2026-02,74.11150793650792,mm/month,mean monthly rainfall P̄ over the averaging window
+residual_p_bar_mm,,2005-03 to 2026-02,85.36260636712743,mm/month,mean monthly rainfall P̄ over the averaging window
 residual_pet_bar_mm,,2005-03 to 2026-02,54.38821035826871,mm/month,mean monthly Thornthwaite PET̄ over the averaging window

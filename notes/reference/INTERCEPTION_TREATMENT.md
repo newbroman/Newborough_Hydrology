@@ -136,10 +136,10 @@ df["net_R_forest_corr"] = df["P_m"] * (1 - FOREST_INTERCEPTION) - df["PET"]
 
 No β is involved, so nothing here knows about the canopy and the correction must
 be explicit. Uncorrected, the method attributes intercepted rainfall to recharge
-and inflates apparent Sy: raw forest medians (C4 0.318, C3f 0.364) sit in the
-upper part of the open-dune range (C1 0.207 to C3o 0.369; C3f at its top), and
-correction lowers them to C4 0.260 and C3f 0.326, beside C2 (0.251) and below
-C3o (0.369).
+and inflates apparent Sy: raw forest medians (C4 0.382, C3f 0.401) sit in the
+upper part of the open-dune range (C1 0.231 to C3o 0.402; C3f at its top), and
+correction lowers them to C4 0.289 and C3f 0.359, either side of C2 (0.327) and
+below C3o (0.402).
 
 > **Amended 2026-12-27** (changelog 2026-12-27o; Martin's card "Apply A–D as drafted",
 > after the D-387 full run). Until this date the paragraph above said the raw forest
@@ -188,10 +188,10 @@ event pool is filtered to 0.01 < Sy < 0.50 on plausibility grounds, and under
 gross rainfall a forest month with strongly suppressed Δh returns an
 implausibly high Sy and is thrown out. The correction pulls those months back
 inside the filter. So the corrected pool is *larger* than the uncorrected one —
-today 51 events against 39 at C4, 40 against 28 at C3f — and the median moves by
+today 47 events against 31 at C4, 32 against 16 at C3f — and the median moves by
 a competition between two effects: downward from the smaller numerator, upward
 from the recovered events. In April the recovery won at C4 (0.215 → 0.227);
-under the current partition the numerator wins (0.318 → 0.260). Both are the
+under the current partition the numerator wins (0.382 → 0.289). Both are the
 same mechanism. Which way it resolves depends on how many events sit near the
 0.50 clip, which is exactly why C3f — where a majority of rising limbs are
 clip-constrained — is reported as only weakly corroborative.
@@ -215,6 +215,11 @@ clip-constrained — is reported as only weakly corroborative.
 > 53/42 → 51/39); C3f unchanged (0.364 raw, 0.326 corrected, events 40/28). The subsection's figures above are these.
 > **For Martin:** C4's raw median, 0.318, now lies inside the open-dune range (C1 0.207, C2 0.251, C3o 0.369), so
 > "at or above the open-dune range" holds for C3f but no longer for C4; the sentence is left as written.
+>
+> **Note, 2026-12-30 (D-394, the warren's own rain record; changelog 2026-12-30b).** Re-read from
+> `17_wtf_01_sy_estimates.csv` after the full run on the new rain: C4 0.318 → 0.382 raw and 0.260 → 0.289 corrected
+> (events 51/39 → 47/31); C3f 0.364 → 0.401 raw and 0.326 → 0.359 corrected (events 40/28 → 32/16); open dune C1 0.231,
+> C2 0.327, C3o 0.402. The subsection's figures above are these. Its reading is unchanged.
 
 ### (d) The Script 16 figure — two panels, two different treatments
 

@@ -1,0 +1,21 @@
+Parameter,Well,Era,Value,Unit,Note
+weatherlevel_n_wells,,,43.0,,open-dune wells whose modelled levels are averaged
+weatherlevel_wet_first_year,,,1957.0,,first of the shallowest five years between 1951 and 1996
+weatherlevel_wet_last_year,,,1961.0,,last of the same five years
+weatherlevel_wet_depth_m,,,0.3642477381888464,m,"their mean modelled level, metres below ground, fitted-level model on the weather alone"
+weatherlevel_wet_balance_mm,,,523.2777350603737,mm/yr,their mean rain less PET
+weatherlevel_dry_first_year,,,1972.0,,first of the deepest following five years between 1951 and 1996
+weatherlevel_dry_last_year,,,1976.0,,last of the same five years
+weatherlevel_dry_depth_m,,,0.7933083314792347,m,"their mean modelled level, metres below ground, fitted-level model on the weather alone"
+weatherlevel_dry_balance_mm,,,265.1226771183856,mm/yr,their mean rain less PET
+weatherlevel_fall_m,,,0.4290605932903884,m,"the fall from the wet five years to the dry five, mean of the wells"
+weatherlevel_fall_min_m,,,0.1832517908047379,m,"the same, smallest of the wells"
+weatherlevel_fall_max_m,,,1.0595387357632118,m,"the same, largest of the wells"
+weatherlevel_fall_years,,,15.0,years,between the middle years of the two spells
+weatherlevel_all_years_depth_m,,,0.6098091475712849,m,"the mean modelled level over every whole year, metres below ground"
+weatherlevel_1970_1979_depth_m,,,0.7233092124600251,m,"mean modelled level of 1970-1979, metres below ground"
+weatherlevel_1970_1979_balance_mm,,,298.7894372288902,mm/yr,mean rain less PET of 1970-1979
+weatherlevel_1980_1989_depth_m,,,0.5802985057268597,m,"mean modelled level of 1980-1989, metres below ground"
+weatherlevel_1980_1989_balance_mm,,,361.51885788376285,mm/yr,mean rain less PET of 1980-1989
+weatherlevel_1990_1997_depth_m,,,0.756076421606046,m,"mean modelled level of 1990-1997, metres below ground"
+weatherlevel_1990_1997_balance_mm,,,270.02298492018633,mm/yr,mean rain less PET of 1990-1997

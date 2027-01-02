@@ -1,0 +1,94 @@
+Parameter,Well,Era,Value,Unit,Note
+dome_n_wells,,,43.0,wells,open wells the share is set at
+dome_diffusivity_m2_month,,,23618.88816190009,m2/month,"the model dome's one number, set on the section wells' mean levels over the comparison window (SQ-28)"
+dome_response_months,,,24.709461926378648,months,the model dome's slowest response time
+dome_section_miss_m,,,0.37057879847458075,m,"model dome against the mean level, median size at the 17 section wells"
+dome_share_dome,,,0.35,,"SQ-29, share of the dome's shift: the share set on 2010-26"
+dome_share_dome_1017,,,0.35,,"SQ-29, share of the dome's shift: the share set on 2010-17 alone"
+dome_share_dome_1826,,,0.35,,"SQ-29, share of the dome's shift: the share set on 2018-26 alone"
+dome_share_same,,,0.35,,"SQ-29, same shift at every well: the share set on 2010-26"
+dome_share_same_1017,,,0.3,,"SQ-29, same shift at every well: the share set on 2010-17 alone"
+dome_share_same_1826,,,0.4,,"SQ-29, same shift at every well: the share set on 2018-26 alone"
+dome_nse_fwd_still,,,0.8686007652907907,,"level held still: median NSE, January 2018 split, forward, share set on the fitting half"
+dome_nse_rev_still,,,0.821155327563013,,"level held still: median NSE, January 2018 split, backward, share set on the fitting half"
+dome_nse_ranwell_still,,,0.8225712599841876,,"level held still: median NSE, Ranwell's three headline pairings, 1951-53"
+dome_bias_8996_still_m,,,0.1792616891600107,m,"level held still: median mean error (model less observed), 1989-96"
+dome_abs_8996_still_m,,,0.1792616891600107,m,"level held still: median size of the mean error, 1989-96"
+dome_bias_0509_still_m,,,-0.1290625029646728,m,"level held still: median mean error (model less observed), 2005-09"
+dome_abs_0509_still_m,,,0.1290625029646728,m,"level held still: median size of the mean error, 2005-09"
+dome_bias_1112_still_m,,,0.12055518794937091,m,"level held still: median mean error (model less observed), 2011-12 (inside the record that set the share)"
+dome_abs_1112_still_m,,,0.12055518794937091,m,"level held still: median size of the mean error, 2011-12"
+dome_nse_fwd_dome,,,0.8845929916140454,,"share of the dome's shift: median NSE, January 2018 split, forward, share set on the fitting half"
+dome_nse_rev_dome,,,0.8380256670240175,,"share of the dome's shift: median NSE, January 2018 split, backward, share set on the fitting half"
+dome_nse_ranwell_dome,,,0.84003779168987,,"share of the dome's shift: median NSE, Ranwell's three headline pairings, 1951-53"
+dome_bias_8996_dome_m,,,0.08073294160611046,m,"share of the dome's shift: median mean error (model less observed), 1989-96"
+dome_abs_8996_dome_m,,,0.08073294160611046,m,"share of the dome's shift: median size of the mean error, 1989-96"
+dome_n_closer_8996_dome,,,4.0,wells,"share of the dome's shift: wells closer to the readings than with the level held still, 1989-96"
+dome_bias_0509_dome_m,,,-0.12113831995329297,m,"share of the dome's shift: median mean error (model less observed), 2005-09"
+dome_abs_0509_dome_m,,,0.12113831995329297,m,"share of the dome's shift: median size of the mean error, 2005-09"
+dome_n_closer_0509_dome,,,12.0,wells,"share of the dome's shift: wells closer to the readings than with the level held still, 2005-09"
+dome_bias_1112_dome_m,,,0.04519705449895085,m,"share of the dome's shift: median mean error (model less observed), 2011-12 (inside the record that set the share)"
+dome_abs_1112_dome_m,,,0.05170918004877403,m,"share of the dome's shift: median size of the mean error, 2011-12"
+dome_n_closer_1112_dome,,,35.0,wells,"share of the dome's shift: wells closer to the readings than with the level held still, 2011-12"
+dome_nse_fwd_same,,,0.8885786845207915,,"same shift at every well: median NSE, January 2018 split, forward, share set on the fitting half"
+dome_nse_rev_same,,,0.8342545749771195,,"same shift at every well: median NSE, January 2018 split, backward, share set on the fitting half"
+dome_nse_ranwell_same,,,0.8341586793308238,,"same shift at every well: median NSE, Ranwell's three headline pairings, 1951-53"
+dome_bias_8996_same_m,,,0.11168585861898656,m,"same shift at every well: median mean error (model less observed), 1989-96"
+dome_abs_8996_same_m,,,0.11168585861898656,m,"same shift at every well: median size of the mean error, 1989-96"
+dome_n_closer_8996_same,,,3.0,wells,"same shift at every well: wells closer to the readings than with the level held still, 1989-96"
+dome_bias_0509_same_m,,,-0.12398801567973947,m,"same shift at every well: median mean error (model less observed), 2005-09"
+dome_abs_0509_same_m,,,0.12398801567973947,m,"same shift at every well: median size of the mean error, 2005-09"
+dome_n_closer_0509_same,,,11.0,wells,"same shift at every well: wells closer to the readings than with the level held still, 2005-09"
+dome_bias_1112_same_m,,,0.06589574220147358,m,"same shift at every well: median mean error (model less observed), 2011-12 (inside the record that set the share)"
+dome_abs_1112_same_m,,,0.0687442334476462,m,"same shift at every well: median size of the mean error, 2011-12"
+dome_n_closer_1112_same,,,33.0,wells,"same shift at every well: wells closer to the readings than with the level held still, 2011-12"
+dome_n_wells_8996,,,5.0,wells,open wells scored in 1989-96
+dome_n_wells_0509,,,16.0,wells,open wells scored in 2005-09
+dome_n_wells_1112,,,39.0,wells,open wells scored in 2011-12
+dome_mark_1,,,1.0,flag,SQ-29 mark 1 passed
+dome_mark_2,,,1.0,flag,SQ-29 mark 2 passed
+dome_mark_3,,,1.0,flag,SQ-29 mark 3 passed
+dome_mark_4,,,1.0,flag,SQ-29 mark 4 passed
+dome_mark_5,,,1.0,flag,SQ-29 mark 5 passed
+dome_mark_6,,,1.0,flag,SQ-29 mark 6 passed
+dome_verdict,,,"supported, weakly for 1989-96 and 2005-09",text,SQ-29 by its rule
+dome_height_r2,,,0.9317913629469485,,share of all movement at the open wells since 2010 held by one height a month
+dome_height_rmse_m,,,0.09834742753322485,m,typical miss of mean + swing x height
+dome_height_min_m,,,-0.672170958032163,m,"lowest monthly height at the median well, August 2011"
+dome_height_max_m,,,0.738589607722924,m,"highest monthly height at the median well, February 2021"
+dome_height_12m_min_m,,,-0.42598602332514535,m,lowest twelve-month mean height at the median well
+dome_height_12m_max_m,,,0.3353571487448299,m,highest twelve-month mean height at the median well
+dome_swing_middle_over_edge,,,1.1300859462803288,,movement of the middle third of the wells for each metre at the edge third (regression)
+dome_loop_m,,,0.05093907237740271,m,"hysteresis: the middle's level at the same edge level, falling less rising"
+dome_memory_half_life_months,,,5.0,months,half-life of fading rainfall less PET that follows the height best
+dome_memory_r,,,0.944178581689037,,its correlation with the height
+dome_crest_wet_m_od,,,10.8756679204701,m OD,"crest of the section curve, 12 wettest months"
+dome_crest_wet_at_m,,,780.0,m,"its distance from the lake, 12 wettest months"
+dome_crest_mean_m_od,,,10.237459974743992,m OD,"crest of the section curve, mean, 2010-2026"
+dome_crest_mean_at_m,,,720.0,m,"its distance from the lake, mean, 2010-2026"
+dome_crest_dry_m_od,,,9.609791569059585,m OD,"crest of the section curve, 12 driest months"
+dome_crest_dry_at_m,,,660.0,m,"its distance from the lake, 12 driest months"
+dome_summer_2050s_still_m,,,-0.16829567919831484,m,"UKCP18 2050s, sustained summer change, level held still, comparison-window fits: median open well"
+dome_summer_2050s_dome_m,,,-0.31236982694862303,m,"UKCP18 2050s, the same with the level carrying its share of the dome's change; a consequence, not tested"
+dome_annual_2050s_still_m,,,-0.12442626484260326,m,"UKCP18 2050s, sustained change of the yearly mean, level held still: median open well"
+dome_annual_2050s_dome_m,,,-0.26440135411710264,m,"UKCP18 2050s, the same with the level carrying its share; a consequence, not tested"
+dome_level_shift_2050s_edge_m,,,-0.08403772408147754,m,"UKCP18 2050s: the movement of the fitted level, median of the edge third of the wells"
+dome_level_shift_2050s_middle_m,,,-0.17411673948032677,m,"UKCP18 2050s: the movement of the fitted level, median of the middle third of the wells"
+dome_level_shift_2050s_m,,,-0.14757636933767249,m,"UKCP18 2050s: the movement of the fitted level itself, median open well"
+dome_forcing_change_2050s_mm_month,,,-22.008498400400253,mm/month,UKCP18 2050s: change of the median open well's mean forcing (b1 P - b2 PET)
+dome_summer_2080s_still_m,,,-0.34338027067838406,m,"UKCP18 2080s, sustained summer change, level held still, comparison-window fits: median open well"
+dome_summer_2080s_dome_m,,,-0.6388642987351577,m,"UKCP18 2080s, the same with the level carrying its share of the dome's change; a consequence, not tested"
+dome_annual_2080s_still_m,,,-0.2556383938212418,m,"UKCP18 2080s, sustained change of the yearly mean, level held still: median open well"
+dome_annual_2080s_dome_m,,,-0.5417165695282525,m,"UKCP18 2080s, the same with the level carrying its share; a consequence, not tested"
+dome_level_shift_2080s_edge_m,,,-0.17248281120479408,m,"UKCP18 2080s: the movement of the fitted level, median of the edge third of the wells"
+dome_level_shift_2080s_middle_m,,,-0.35736888723567783,m,"UKCP18 2080s: the movement of the fitted level, median of the middle third of the wells"
+dome_level_shift_2080s_m,,,-0.3029183411912343,m,"UKCP18 2080s: the movement of the fitted level itself, median open well"
+dome_forcing_change_2080s_mm_month,,,-45.130208777527464,mm/month,UKCP18 2080s: change of the median open well's mean forcing (b1 P - b2 PET)
+dome_balance_depth_still_m,,,1.3218477043868422,m,"today's fitted level below ground, level held still: median open well (the fit trades it against beta_3)"
+dome_beta_3_still,,,0.1779346104555548,1/month,"median beta_3, level held still"
+dome_balance_depth_dome_m,,,0.7356707730001322,m,"today's fitted level below ground, level carrying its share: median open well (the fit trades it against beta_3)"
+dome_beta_3_dome,,,0.28279359313417163,1/month,"median beta_3, level carrying its share"
+dome_balance_depth_2080s_m,,,1.0405340993718226,m,"the 2080s fitted level below ground, level carrying its share: median open well"
+dome_crest_2080s_still_m_od,,,10.01698305832187,m OD,"crest of the section curve, yearly mean, 2080s, fitted level held still; the lake and the shore held at today's levels"
+dome_crest_2080s_dome_m_od,,,9.744682701903805,m OD,"crest of the section curve, yearly mean, 2080s, fitted level sinks with the dome; the lake and the shore held at today's levels"
+dome_forcing_24m_lowest_mm_month,,,-51.40368895741321,mm/month,"the driest 24 months since 2010, less the mean of all 24-month spells, in the same units"

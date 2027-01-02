@@ -7,7 +7,7 @@ Paper C has no pipeline of its own (D-383, extended to every paper of the series
 **To reproduce the paper's numbers:**
 
 ```bash
-python3 run_analysis.py --paper C            # the 27 steps below, in pipeline order
+python3 run_analysis.py --paper C            # the 28 steps below, in pipeline order
 python3 tools/paper_route.py --paper C --verify   # do the paper's fields recompute from the CSVs the run wrote?
 ```
 
@@ -15,9 +15,9 @@ python3 tools/paper_route.py --paper C --verify   # do the paper's fields recomp
 
 ## Summary
 
-- **145 fields** shown (162 uses in the text, tables and captions): 138 from the outputs of 6 steps, 7 from constants in `src/utils`. A further 0 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
+- **145 fields** shown (166 uses in the text, tables and captions): 138 from the outputs of 7 steps, 7 from constants in `src/utils`. A further 6 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
 - **7 figures** and **1 tables**, each traced to the step that makes it.
-- **The route: 27 of the 79 steps** of a full run (7 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
+- **The route: 28 of the 101 steps** of a full run (8 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 
 ## The run order
 
@@ -25,10 +25,10 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 
 | Step | Script | What it does | In the route because | Outputs the paper uses |
 |---|---|---|---|---|
-| 1 | `01_data_prep.py` | Data preparation | feeds 01b_water_table, 02_clustering, 03_state_space_model, 06_pearson_extended, 07_spatial_coefficients, 08_model_benchmarking, run_09_scraping, run_10_clearfell, 00_climate_summary, 14_climate_projections, 15_depth_dependent_pet, 17_wtf_specific_yield, 16_water_bal, 18_wtf_spatial, 20_spatial_figures, 25_coastal_gradient, 22_residual_lag_analysis, 26_van_willegen_msl, 26d_spring_summer_gap, 38_coastal_transect, 40_shoreline_retreat, 48_pastas_crosscheck, 56_forest_warren_divergence, 55_water_balance_drainage | — |
+| 1 | `01_data_prep.py` | Data preparation | feeds 01b_water_table, 02_clustering, 03_state_space_model, 06_pearson_extended, 07_spatial_coefficients, 08_model_benchmarking, run_09_scraping, run_10_clearfell, 00_climate_summary, 14_climate_projections, 15_depth_dependent_pet, 17_wtf_specific_yield, 16_water_bal, 18_wtf_spatial, 20_spatial_figures, 25_coastal_gradient, 22_residual_lag_analysis, 26_van_willegen_msl, 26d_spring_summer_gap, 38_coastal_transect, 40_shoreline_retreat, 48_pastas_crosscheck, 48j_rain_gauges, 56_forest_warren_divergence, 55_water_balance_drainage | — |
 | 2 | `01b_water_table.py` | The water table | feeds 08_model_benchmarking, 20_spatial_figures, 48_pastas_crosscheck | — |
 | 3 | `02_clustering.py` | Behavioural clustering | feeds 03_state_space_model, 06_pearson_extended, 08_model_benchmarking, run_10_clearfell, 14_climate_projections, 15_depth_dependent_pet, 18_wtf_spatial, 25_coastal_gradient, 22_residual_lag_analysis, 26_van_willegen_msl, 26d_spring_summer_gap, 56_forest_warren_divergence, 55_water_balance_drainage | — |
-| 4 | `03_state_space_model.py` | State-space regression + LCSC | feeds 01_data_prep, 07_spatial_coefficients, 08_model_benchmarking, run_09_scraping, run_10_clearfell, 15_depth_dependent_pet, 17_wtf_specific_yield, 16_water_bal, 18_wtf_spatial, 20_spatial_figures, 25_coastal_gradient, 26_van_willegen_msl, 26d_spring_summer_gap, 38_coastal_transect, 09f_management_effects, 48_pastas_crosscheck, 55_water_balance_drainage | — |
+| 4 | `03_state_space_model.py` | State-space regression + LCSC | feeds 01_data_prep, 07_spatial_coefficients, 08_model_benchmarking, run_09_scraping, run_10_clearfell, 15_depth_dependent_pet, 17_wtf_specific_yield, 16_water_bal, 18_wtf_spatial, 20_spatial_figures, 25_coastal_gradient, 26_van_willegen_msl, 26d_spring_summer_gap, 38_coastal_transect, 09f_management_effects, 48_pastas_crosscheck, 48j_rain_gauges, 55_water_balance_drainage | — |
 | 7 | `06_pearson_extended.py` | Pearson extended network integration | feeds 01_data_prep, run_10_clearfell, 25_coastal_gradient, 26_van_willegen_msl | — |
 | 8 | `07_spatial_coefficients.py` | Spatial coefficient mapping | feeds run_10_clearfell | — |
 | 9 | `08_model_benchmarking.py` | Model benchmarking | feeds 18_wtf_spatial, 48_pastas_crosscheck | — |
@@ -41,17 +41,18 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | 22 | `16_water_bal.py` | Water balance decomposition | feeds 20_spatial_figures | — |
 | 23 | `18_wtf_spatial.py` | WTF spatial analysis and Sy mapping | feeds 01_data_prep, run_09_scraping, 20_spatial_figures, 55_water_balance_drainage | — |
 | 25 | `20_spatial_figures.py` | Spatial paper figures | feeds run_09_scraping, run_10_clearfell, 25_coastal_gradient, 09f_management_effects | — |
-| 27 | `25_coastal_gradient.py` | Coastal-retreat gradient analysis | 106 field(s); Figure 4; Figure 5; Figure 6; feeds run_09_scraping, run_10_clearfell, 20_spatial_figures, 26d_spring_summer_gap, 38_coastal_transect, 40_shoreline_retreat, 09f_management_effects, 55_water_balance_drainage | `25_03_cluster_partition.csv`, `25_12_window_sweep.csv`, `25_32_drawdown_source.png`, `25_34_recharge_shift.png`, `25_35_distance_bands.png`, `25_report_numbers.csv` |
+| 27 | `25_coastal_gradient.py` | Coastal-retreat gradient analysis | 108 field(s); Figure 4; Figure 5; Figure 6; feeds run_09_scraping, run_10_clearfell, 20_spatial_figures, 26d_spring_summer_gap, 38_coastal_transect, 40_shoreline_retreat, 09f_management_effects, 55_water_balance_drainage | `25_03_cluster_partition.csv`, `25_12_window_sweep.csv`, `25_32_drawdown_source.png`, `25_34_recharge_shift.png`, `25_35_distance_bands.png`, `25_report_numbers.csv` |
 | 28 | `22_residual_lag_analysis.py` | Residual lag structure analysis | feeds 56_forest_warren_divergence | — |
 | 31 | `26_van_willegen_msl.py` | Van Willegen 5-year MSL aggregation | feeds 20_spatial_figures, 26d_spring_summer_gap | — |
-| 34 | `26d_spring_summer_gap.py` | Spring level against the summer minimum that follows it, from 2010 | 12 field(s); Figure 2; Figure 2; Figure 3; feeds 40_shoreline_retreat | `26d_fall_2005_09_map.png`, `26d_fall_by_band_beta3.png`, `26d_fall_prefall_beta3_map.png`, `26d_report_numbers.csv` |
+| 34 | `26d_spring_summer_gap.py` | Spring level against the summer minimum that follows it, from 2010 | 9 field(s); Figure 2; Figure 2; Figure 3; feeds 40_shoreline_retreat | `26d_fall_2005_09_map.png`, `26d_fall_by_band_beta3.png`, `26d_fall_prefall_beta3_map.png`, `26d_report_numbers.csv` |
 | 48 | `38_coastal_transect.py` | Coast-to-inland MAM transect | feeds 40_shoreline_retreat | — |
 | 50 | `40_shoreline_retreat.py` | Shoreline retreat from the digitised coastline epochs | Figure 1; feeds 20_spatial_figures, 25_coastal_gradient, 38_coastal_transect | `40_08_transect_map.png` |
 | 52 | `09f_management_effects.py` | Figure: management-interventions + coastal-retreat spatial reach | feeds run_09_scraping | — |
-| 61 | `48_pastas_crosscheck.py` | Pastas cross-check of the per-well SSM | feeds 55_water_balance_drainage | — |
-| 65 | `50d_two_stores.py` *(optin)* | Two stores and non-climatic change | 6 field(s) | `50d_report_numbers.csv` |
-| 81 | `56_forest_warren_divergence.py` *(optin)* | Forest against warren | 2 field(s) | `56_report_numbers.csv` |
-| 82 | `55_water_balance_drainage.py` *(optin)* | The water-balance residual analysis | 10 field(s) | `55_report_numbers.csv` |
+| 63 | `48_pastas_crosscheck.py` | Pastas cross-check of the per-well SSM | feeds 55_water_balance_drainage | — |
+| 67 | `50d_two_stores.py` *(optin)* | Two stores and non-climatic change | 6 field(s) | `50d_report_numbers.csv` |
+| 80 | `48j_rain_gauges.py` *(optin)* | The rain gauges within 30 km against RAF Valley | 1 field(s) | `48j_report_numbers.csv` |
+| 103 | `56_forest_warren_divergence.py` *(optin)* | Forest against warren | 2 field(s) | `56_report_numbers.csv` |
+| 104 | `55_water_balance_drainage.py` *(optin)* | The water-balance residual analysis | 10 field(s) | `55_report_numbers.csv` |
 
 *(optin)*: an opt-in diagnostic, outside a plain `--full` run but part of `--with-supplementary` and of this route.
 
@@ -62,9 +63,9 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | Figure | Caption (first sentence) | Output | Step | Identified by |
 |---|---|---|---|---|
 | Figure 1 | The wells, the pine plantation, the 1993 and 2017 fellings, and the digitized coastlines of 2006, 2009, 2017, 2021 and 2026 along the Caernarfon Bay … | `outputs/40_shoreline_retreat/40_08_transect_map.png` | `40_shoreline_retreat.py` | caption |
-| Figure 2 | (a) Each well’s drainage coefficient β₃ before the fall (2005 to June 2009), beside the winter 2009/10 shortfall. | `outputs/26d_spring_summer_gap/26d_fall_prefall_beta3_map.png` | `26d_spring_summer_gap.py` | picture (mean 1.3, next 36.6 (40_01_alongshore_profile.png)) |
-| Figure 2 | (a) Each well’s drainage coefficient β₃ before the fall (2005 to June 2009), beside the winter 2009/10 shortfall. | `outputs/26d_spring_summer_gap/26d_fall_2005_09_map.png` | `26d_spring_summer_gap.py` | picture (mean 0.0, next 23.9 (07_coeff_04_r2_quality.png)) |
-| Figure 3 | The 2009–10 fall by distance from the shore: (a) the mean spring level, (b) the summer minimum, each over 2005–08 to 2010–13 (the years each well’s … | `outputs/26d_spring_summer_gap/26d_fall_by_band_beta3.png` | `26d_spring_summer_gap.py` | picture (mean 0.5, next 18.5 (39d_04_wet2000.png)) |
+| Figure 2 | (a) Each well’s drainage coefficient β₃ before the fall (2005 to June 2009), beside the winter 2009/10 shortfall. | `outputs/26d_spring_summer_gap/26d_fall_prefall_beta3_map.png` | `26d_spring_summer_gap.py` | picture (mean 0.0, next 36.5 (40_01_alongshore_profile.png)) |
+| Figure 2 | (a) Each well’s drainage coefficient β₃ before the fall (2005 to June 2009), beside the winter 2009/10 shortfall. | `outputs/26d_spring_summer_gap/26d_fall_2005_09_map.png` | `26d_spring_summer_gap.py` | picture (mean 0.0, next 16.8 (26d_fall_2009_step_map.png)) |
+| Figure 3 | The 2009–10 fall by distance from the shore: (a) the mean spring level, (b) the summer minimum, each over 2005–08 to 2010–13 (the years each well’s … | `outputs/26d_spring_summer_gap/26d_fall_by_band_beta3.png` | `26d_spring_summer_gap.py` | picture (mean 0.0, next 18.3 (39d_04_wet2000.png)) |
 | Figure 4 | (a) Where a source would explain the timing of the drop: the BIC of a diffusive arrival from each point, less that of a single drop at every well … | `outputs/25_coastal_gradient/25_32_drawdown_source.png` | `25_coastal_gradient.py` | caption |
 | Figure 5 | (a) Recharge per unit of rain after the fall over before it (β₁ ratio; geometric mean and 95% bootstrap interval over wells) under the canopy and in … | `outputs/25_coastal_gradient/25_34_recharge_shift.png` | `25_coastal_gradient.py` | caption |
 | Figure 6 | The trend in the water table from 2010 by distance from the shore: the mean spring level and the summer minimum (means over the wells in each band … | `outputs/25_coastal_gradient/25_35_distance_bands.png` | `25_coastal_gradient.py` | caption |
@@ -83,13 +84,14 @@ Declared fields (shown in the text, tables and captions, and not), and their use
 
 | Source | Fields | Shown | Uses |
 |---|---|---|---|
-| `25_coastal_gradient.py` | 106 | 106 | 119 |
-| `26d_spring_summer_gap.py` | 12 | 12 | 12 |
+| `25_coastal_gradient.py` | 111 | 108 | 125 |
+| `26d_spring_summer_gap.py` | 12 | 9 | 9 |
 | `55_water_balance_drainage.py` | 10 | 10 | 12 |
 | `50d_two_stores.py` | 6 | 6 | 6 |
 | `src/utils/config.py` | 5 | 5 | 6 |
 | `56_forest_warren_divergence.py` | 2 | 2 | 2 |
 | `run_09_scraping.py` | 2 | 2 | 2 |
+| `48j_rain_gauges.py` | 1 | 1 | 1 |
 | `src/utils/document_register.py` | 1 | 1 | 1 |
 | `src/utils/publication.py` | 1 | 1 | 2 |
 
@@ -129,6 +131,8 @@ Files the route's steps read that no step writes: the record, the weather, the g
 | `data/geo/streams.kml` | Stream network from the DEM; this project (GRASS r.watershed; src/utils/mask_streams_to_land.py) | CC BY 4.0 | 01b_water_table |
 | `data/geo/study_area.geojson` | The study area on the DEM's catchments; M. Hollingham (tools/make_study_area.py) | CC BY 4.0 (the author's own work) | 01b_water_table |
 | `data/geo/tidal_levels_caernarfon_bar.csv` | Admiralty tidal levels, Caernarfon Bar; UK Hydrographic Office | © Crown copyright, UK Hydrographic Office (not OGL); not redistributed: held in the private repository | 01b_water_table |
+| `data/midas_rain/gauges_monthly_v202607.csv` | MIDAS Open: UK daily rainfall data, v202407 (Valley 01145, Llyn Alaw 01146) and v202607 (monthly totals of 90 gauges near the warren); Met Office, via CEDA | Open Government Licence v3.0 | 48j_rain_gauges |
+| `data/midas_rain/gauges_stations_v202607.csv` | MIDAS Open: UK daily rainfall data, v202407 (Valley 01145, Llyn Alaw 01146) and v202607 (monthly totals of 90 gauges near the warren); Met Office, via CEDA | Open Government Licence v3.0 | 48j_rain_gauges |
 | `data/midas_weather/valley_01145/hourly_weather/` — 67 files, `midas-open_uk-hourly-weather-obs_dv-202407_gwynedd_01145_valley_qcv-1_1957.csv.gz` … `midas-open_uk-hourly-weather-obs_dv-202407_gwynedd_01145_valley_qcv-1_2023.csv.gz` | MIDAS Open: UK hourly weather observation data and UK hourly solar radiation data, v202407, Valley (src_id 01145); Met Office, via CEDA | Open Government Licence v3.0 | 40_shoreline_retreat, 48_pastas_crosscheck |
 | `data/sentinel/sentinel_scene_manifest.csv` | Sentinel-2 L2A wet-area series, scene manifest and fit; derived from Copernicus Sentinel-2 data (ESA; scenes via Earth Search) | Copernicus Sentinel data licence | 01b_water_table |
 | `data/waves/era5_waves_frontage_hourly.csv.gz` | ERA5 hourly wave fields off the Newborough frontage (reanalysis-era5-single-levels), 2004–2023; Copernicus Climate Change Service (C3S) / ECMWF; read from Google's public ARCO-ERA5 copy | Licence to use Copernicus Products | 40_shoreline_retreat |
@@ -142,6 +146,7 @@ Files the route's steps read that no step writes: the record, the weather, the g
 | Well positions, ground and pipe-top elevations | M. Hollingham (the author) | CC BY 4.0 | this repository | LICENSE-docs (data the author collected) | DEM_Ground_Elev is sampled from the NRW LiDAR DTM (OGL) |
 | Met Office Historic Station Data, Valley (monthly) | Met Office | Open Government Licence v3.0 | https://www.metoffice.gov.uk/pub/data/weather/uk/climate/stationdata/valleydata.txt | data/CLIMATE_PROVENANCE.md; LICENSE-docs | © Crown copyright. Historic Station Data, not MIDAS Open (CLIMATE_PROVENANCE.md); the MIDAS Open files are data/midas_weather/ |
 | MIDAS Open: UK hourly weather observation data and UK hourly solar radiation data, v202407, Valley (src_id 01145) | Met Office, via CEDA | Open Government Licence v3.0 | CEDA badc/ukmo-midas-open, doi:10.5285/c50776e4903942cdb329589da70b83fe (hourly weather), doi:10.5285/0afba628c2f4462da68b0a81ebf1ff4c (radiation) | data/MIDAS_WEATHER_PROVENANCE.md | © Crown copyright, Met Office; stored gzipped, content unchanged |
+| MIDAS Open: UK daily rainfall data, v202407 (Valley 01145, Llyn Alaw 01146) and v202607 (monthly totals of 90 gauges near the warren) | Met Office, via CEDA | Open Government Licence v3.0 | CEDA badc/ukmo-midas-open, doi:10.5285/8606115371e44b079e25d479cfec465c (v202407); doi:10.5285/88b5bdf6131e4c1cb7acb8bde984deda (v202607) | data/MIDAS_RAIN_PROVENANCE.md | © Crown copyright, Met Office |
 | ERA5 hourly wave fields off the Newborough frontage (reanalysis-era5-single-levels), 2004–2023 | Copernicus Climate Change Service (C3S) / ECMWF; read from Google's public ARCO-ERA5 copy | Licence to use Copernicus Products | doi:10.24381/cds.adbb2d47 (Hersbach et al. 2023) | data/WAVES_PROVENANCE.md | acknowledge: Generated using Copernicus Climate Change Service information [2026] |
 | CCW dipwell readings, 1989–96 | Countryside Council for Wales (now Natural Resources Wales) | Open Government Licence v3.0 | transcribed from the CCW block of the author's workbook (data/CCW_1989_1996_PROVENANCE.md) | data/CCW_1989_1996_PROVENANCE.md; LICENSE-docs; readme.md; Paper M Data availability | — |
 | CCW code to modern well map | M. Hollingham (this project) | CC BY 4.0 | this repository | data/CCW_1989_1996_PROVENANCE.md (the code map is this project's own work, CC BY 4.0) | — |
@@ -172,144 +177,150 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 | `REPLANT_2002_YEAR_dp0` | 1 | 2002 | `document_register.py` | REPLANT_2002_YEAR | src/utils/document_register.py |
 | `FALL_WB_NEAR_FOREST_M_dp0` | 2 | 300 | `config.py` | FALL_WB_NEAR_FOREST_M | src/utils/config.py |
 | `FALL_WB_ALPHA_dp2` | 1 | 0.05 | `config.py` | FALL_WB_ALPHA | src/utils/config.py |
-| `fall_win_all_wet_msl_sim_share_pct_dp0` | 1 | nan | `25_report_numbers.csv` | fall_win_all_wet_msl_sim_share_pct | 25_coastal_gradient.py |
-| `fall_thalf_n_dp0` | 1 | 20 | `25_report_numbers.csv` | fall_thalf_n | 25_coastal_gradient.py |
+| `fall_win_all_wet_msl_sim_share_pct_dp0` | 1 | 41 | `25_report_numbers.csv` | fall_win_all_wet_msl_sim_share_pct | 25_coastal_gradient.py |
+| `fall_thalf_n_dp0` | 1 | 18 | `25_report_numbers.csv` | fall_thalf_n | 25_coastal_gradient.py |
 | `FALL_HALF_MIN_DROP_M_dp2` | 1 | 0.10 | `config.py` | FALL_HALF_MIN_DROP_M | src/utils/config.py |
 | `fall_diffusion_D_km2_yr_dp3` | 1 | 0.044 | `25_report_numbers.csv` | fall_diffusion_D_km2_yr | 25_coastal_gradient.py |
-| `wb_fall_excess_winter_mm_p_forest_dp2` | 2 | 0.29 | `55_report_numbers.csv` | wb_fall_excess_winter_mm_p_forest | 55_water_balance_drainage.py |
-| `forest_free_2007_08_2026_02_L_m_dp0` | 1 | 792 | `25_12_window_sweep.csv` | forest_free / 2007-08 / 2026-02 · L_m | 25_coastal_gradient.py |
-| `forest_free_2007_09_2026_02_L_m_dp0` | 1 | 540 | `25_12_window_sweep.csv` | forest_free / 2007-09 / 2026-02 · L_m | 25_coastal_gradient.py |
-| `window_sweep_L_median_after_2007_08_dp0` | 1 | 524 | `25_report_numbers.csv` | window_sweep_L_median_after_2007_08 | 25_coastal_gradient.py |
-| `fall_recharge_post_implied_interception_x100_dp0` | 1 | 49 | `25_report_numbers.csv` | fall_recharge_post_implied_interception | 25_coastal_gradient.py |
+| `wb_fall_excess_winter_mm_p_forest_dp2` | 2 | 0.40 | `55_report_numbers.csv` | wb_fall_excess_winter_mm_p_forest | 55_water_balance_drainage.py |
+| `forest_free_2007_08_2026_02_L_m_dp0` | 0 | 806 | `25_12_window_sweep.csv` | forest_free / 2007-08 / 2026-02 · L_m | 25_coastal_gradient.py |
+| `forest_free_2007_09_2026_02_L_m_dp0` | 0 | 805 | `25_12_window_sweep.csv` | forest_free / 2007-09 / 2026-02 · L_m | 25_coastal_gradient.py |
+| `window_sweep_L_median_after_2007_08_dp0` | 1 | 501 | `25_report_numbers.csv` | window_sweep_L_median_after_2007_08 | 25_coastal_gradient.py |
+| `fall_recharge_post_implied_interception_x100_dp0` | 1 | 48 | `25_report_numbers.csv` | fall_recharge_post_implied_interception | 25_coastal_gradient.py |
 | `fall_recharge_post_implied_interception_lo_x100_dp0` | 1 | 39 | `25_report_numbers.csv` | fall_recharge_post_implied_interception_lo | 25_coastal_gradient.py |
-| `fall_recharge_post_implied_interception_hi_x100_dp0` | 1 | 58 | `25_report_numbers.csv` | fall_recharge_post_implied_interception_hi | 25_coastal_gradient.py |
-| `fall_recharge_post_implied_interception_uncontrolled_x100_dp0` | 1 | 39 | `25_report_numbers.csv` | fall_recharge_post_implied_interception_uncontrolled | 25_coastal_gradient.py |
+| `fall_recharge_post_implied_interception_hi_x100_dp0` | 1 | 56 | `25_report_numbers.csv` | fall_recharge_post_implied_interception_hi | 25_coastal_gradient.py |
+| `fall_recharge_post_implied_interception_uncontrolled_x100_dp0` | 1 | 34 | `25_report_numbers.csv` | fall_recharge_post_implied_interception_uncontrolled | 25_coastal_gradient.py |
 | `forest_free_2005_03_2026_02_L_m_dpm1` | 1 | 900 | `25_12_window_sweep.csv` | forest_free / 2005-03 / 2026-02 · L_m | 25_coastal_gradient.py |
-| `window_sweep_L_median_after_2007_08_dpm1` | 1 | 520 | `25_report_numbers.csv` | window_sweep_L_median_after_2007_08 | 25_coastal_gradient.py |
+| `window_sweep_L_median_after_2007_08_dpm1` | 1 | 500 | `25_report_numbers.csv` | window_sweep_L_median_after_2007_08 | 25_coastal_gradient.py |
 | `Headline_fit_L_dpm1` | 1 | 480 | `25_report_numbers.csv` | Headline_fit_L | 25_coastal_gradient.py |
 | `fall_prefall_b3_n_months_max_dp0` | 1 | 51 | `26d_report_numbers.csv` | fall_prefall_b3_n_months_max | 26d_spring_summer_gap.py |
-| `C3o_Western_Dune_open_coastal_gradient_mm_yr_dp1` | 1 | −7.3 | `25_03_cluster_partition.csv` | C3o (Western Dune, open) · coastal_gradient_mm_yr | 25_coastal_gradient.py |
+| `C3o_Western_Dune_open_coastal_gradient_mm_yr_dp1` | 1 | −7.2 | `25_03_cluster_partition.csv` | C3o (Western Dune, open) · coastal_gradient_mm_yr | 25_coastal_gradient.py |
 | `C3o_Western_Dune_open_observed_balanced_annual_mean_mm_yr_dp1` | 1 | −4.9 | `25_03_cluster_partition.csv` | C3o (Western Dune, open) · observed_balanced_annual_mean_mm_yr | 25_coastal_gradient.py |
 | `CEH36_raw_BACI_step_after_2012_dp2` | 1 | 0.12 | `09e_report_numbers.csv` | CEH36_raw_BACI_step_after_2012 | run_09_scraping.py |
 | `CEH36_raw_BACI_step_dp2` | 1 | 0.13 | `09e_report_numbers.csv` | CEH36_raw_BACI_step | run_09_scraping.py |
 | `FALL_NEAR_MAX_M_dp0` | 1 | 600 | `config.py` | FALL_NEAR_MAX_M | src/utils/config.py |
-| `Headline_coastal_rate_at_ref_abs_dp1` | 1 | 16.1 | `25_report_numbers.csv` | Headline_coastal_rate_at_ref | 25_coastal_gradient.py |
-| `Headline_fit_L_dp0` | 2 | 483 | `25_report_numbers.csv` | Headline_fit_L | 25_coastal_gradient.py |
-| `L_well_basis_ci_hi_m_dp0` | 1 | 543 | `25_report_numbers.csv` | L_well_basis_ci_hi_m | 25_coastal_gradient.py |
-| `L_well_basis_ci_lo_m_dp0` | 1 | 423 | `25_report_numbers.csv` | L_well_basis_ci_lo_m | 25_coastal_gradient.py |
+| `Headline_coastal_rate_at_ref_abs_dp1` | 1 | 17.5 | `25_report_numbers.csv` | Headline_coastal_rate_at_ref | 25_coastal_gradient.py |
+| `Headline_fit_L_dp0` | 2 | 478 | `25_report_numbers.csv` | Headline_fit_L | 25_coastal_gradient.py |
+| `L_well_basis_ci_hi_m_dp0` | 3 | 711 | `25_report_numbers.csv` | L_well_basis_ci_hi_m | 25_coastal_gradient.py |
+| `L_well_basis_ci_lo_m_dp0` | 3 | 246 | `25_report_numbers.csv` | L_well_basis_ci_lo_m | 25_coastal_gradient.py |
 | `SOURCE_BIC_STRONG_dp0` | 1 | 10 | `config.py` | SOURCE_BIC_STRONG | src/utils/config.py |
-| `delta_ref_well_basis_ci_hi_mm_yr_abs_dp1` | 1 | 9.3 | `25_report_numbers.csv` | delta_ref_well_basis_ci_hi_mm_yr | 25_coastal_gradient.py |
-| `delta_ref_well_basis_ci_lo_mm_yr_abs_dp1` | 1 | 22.9 | `25_report_numbers.csv` | delta_ref_well_basis_ci_lo_mm_yr | 25_coastal_gradient.py |
+| `delta_ref_well_basis_ci_hi_mm_yr_abs_dp1` | 1 | 9.5 | `25_report_numbers.csv` | delta_ref_well_basis_ci_hi_mm_yr | 25_coastal_gradient.py |
+| `delta_ref_well_basis_ci_lo_mm_yr_abs_dp1` | 1 | 25.5 | `25_report_numbers.csv` | delta_ref_well_basis_ci_lo_mm_yr | 25_coastal_gradient.py |
 | `e8d_event_share_pctl_2006_dp0` | 1 | 86 | `50d_report_numbers.csv` | e8d_event_share_pctl_2006 | 50d_two_stores.py |
 | `e8d_event_share_pctl_2007_dp0` | 1 | 76 | `50d_report_numbers.csv` | e8d_event_share_pctl_2007 | 50d_two_stores.py |
 | `e8d_event_share_pctl_2008_dp0` | 1 | 62 | `50d_report_numbers.csv` | e8d_event_share_pctl_2008 | 50d_two_stores.py |
 | `e8d_event_share_pctl_2014_dp0` | 1 | 79 | `50d_report_numbers.csv` | e8d_event_share_pctl_2014 | 50d_two_stores.py |
 | `e8d_event_share_pctl_2016_dp0` | 1 | 79 | `50d_report_numbers.csv` | e8d_event_share_pctl_2016 | 50d_two_stores.py |
 | `e8d_long_event_threshold_mm_dp0` | 1 | 48 | `50d_report_numbers.csv` | e8d_long_event_threshold_mm | 50d_two_stores.py |
-| `fall_bias_early_mean_m_dp2` | 1 | −0.19 | `25_report_numbers.csv` | fall_bias_early_mean_m | 25_coastal_gradient.py |
-| `fall_bias_late_mean_m_dp2_plus` | 1 | +0.04 | `25_report_numbers.csv` | fall_bias_late_mean_m | 25_coastal_gradient.py |
+| `fall_bias_early_mean_m_dp2` | 1 | −0.15 | `25_report_numbers.csv` | fall_bias_early_mean_m | 25_coastal_gradient.py |
+| `fall_bias_late_mean_m_dp2_plus` | 1 | +0.01 | `25_report_numbers.csv` | fall_bias_late_mean_m | 25_coastal_gradient.py |
 | `fall_diffusion_delay_500m_yr_dp1` | 1 | 1.4 | `25_report_numbers.csv` | fall_diffusion_delay_500m_yr | 25_coastal_gradient.py |
 | `fall_diffusion_delay_900m_yr_dp1` | 1 | 4.6 | `25_report_numbers.csv` | fall_diffusion_delay_900m_yr | 25_coastal_gradient.py |
-| `fall_excess_beta3_p_dp2` | 1 | 0.88 | `25_report_numbers.csv` | fall_excess_beta3_p | 25_coastal_gradient.py |
+| `fall_excess_beta3_p_dp2` | 1 | 0.60 | `25_report_numbers.csv` | fall_excess_beta3_p | 25_coastal_gradient.py |
 | `fall_n_wells_dp0` | 1 | 23 | `25_report_numbers.csv` | fall_n_wells | 25_coastal_gradient.py |
 | `fall_obs_mean_m_dp2` | 1 | 0.40 | `25_report_numbers.csv` | fall_obs_mean_m | 25_coastal_gradient.py |
-| `fall_post_near_max_mm_yr_dp1` | 1 | −11.3 | `25_report_numbers.csv` | fall_post_near_max_mm_yr | 25_coastal_gradient.py |
-| `fall_post_near_min_mm_yr_dp1` | 1 | −29.8 | `25_report_numbers.csv` | fall_post_near_min_mm_yr | 25_coastal_gradient.py |
-| `fall_post_rho_dist_dp2` | 1 | 0.55 | `25_report_numbers.csv` | fall_post_rho_dist | 25_coastal_gradient.py |
-| `fall_post_rho_dist_p_dp3` | 1 | 0.004 | `25_report_numbers.csv` | fall_post_rho_dist_p | 25_coastal_gradient.py |
+| `fall_post_near_max_mm_yr_dp1` | 1 | −4.0 | `25_report_numbers.csv` | fall_post_near_max_mm_yr | 25_coastal_gradient.py |
+| `fall_post_near_min_mm_yr_dp1` | 1 | −28.1 | `25_report_numbers.csv` | fall_post_near_min_mm_yr | 25_coastal_gradient.py |
+| `fall_post_rho_dist_dp2` | 1 | 0.43 | `25_report_numbers.csv` | fall_post_rho_dist | 25_coastal_gradient.py |
+| `fall_post_rho_dist_p_dp3` | 1 | 0.030 | `25_report_numbers.csv` | fall_post_rho_dist_p | 25_coastal_gradient.py |
 | `fall_pre_b3_winter_2010_b3_given_forest_partial_dp2` | 1 | 0.70 | `26d_report_numbers.csv` | fall_pre_b3_winter_2010_b3_given_forest_partial | 26d_spring_summer_gap.py |
 | `fall_pre_b3_winter_2010_b3_given_forest_partial_p_spatial_dp3` | 1 | 0.001 | `26d_report_numbers.csv` | fall_pre_b3_winter_2010_b3_given_forest_partial_p_spatial | 26d_spring_summer_gap.py |
-| `fall_pre_b3_winter_2010_forest_given_b3_partial_dp2` | 1 | 0.36 | `26d_report_numbers.csv` | fall_pre_b3_winter_2010_forest_given_b3_partial | 26d_spring_summer_gap.py |
+| `fall_pre_b3_winter_2010_forest_given_b3_partial_dp2` | 1 | 0.37 | `26d_report_numbers.csv` | fall_pre_b3_winter_2010_forest_given_b3_partial | 26d_spring_summer_gap.py |
 | `fall_pre_b3_winter_2010_forest_given_b3_partial_p_spatial_dp2` | 1 | 0.11 | `26d_report_numbers.csv` | fall_pre_b3_winter_2010_forest_given_b3_partial_p_spatial | 26d_spring_summer_gap.py |
 | `fall_pre_b3_winter_2010_r_detrended_dp2` | 1 | 0.74 | `26d_report_numbers.csv` | fall_pre_b3_winter_2010_r_detrended | 26d_spring_summer_gap.py |
 | `fall_pre_b3_winter_2010_rho_dp2` | 1 | 0.83 | `26d_report_numbers.csv` | fall_pre_b3_winter_2010_rho | 26d_spring_summer_gap.py |
 | `fall_prefall_b3_n_wells_dp0` | 1 | 25 | `26d_report_numbers.csv` | fall_prefall_b3_n_wells | 26d_spring_summer_gap.py |
-| `fall_recharge_late_forest_over_open_dp2` | 2 | 0.65 | `25_report_numbers.csv` | fall_recharge_late_forest_over_open | 25_coastal_gradient.py |
-| `fall_recharge_late_forest_over_open_hi_dp2` | 1 | 0.80 | `25_report_numbers.csv` | fall_recharge_late_forest_over_open_hi | 25_coastal_gradient.py |
-| `fall_recharge_late_forest_over_open_lo_dp2` | 1 | 0.52 | `25_report_numbers.csv` | fall_recharge_late_forest_over_open_lo | 25_coastal_gradient.py |
+| `fall_recharge_late_forest_over_open_dp2` | 2 | 0.62 | `25_report_numbers.csv` | fall_recharge_late_forest_over_open | 25_coastal_gradient.py |
+| `fall_recharge_late_forest_over_open_hi_dp2` | 1 | 0.77 | `25_report_numbers.csv` | fall_recharge_late_forest_over_open_hi | 25_coastal_gradient.py |
+| `fall_recharge_late_forest_over_open_lo_dp2` | 1 | 0.50 | `25_report_numbers.csv` | fall_recharge_late_forest_over_open_lo | 25_coastal_gradient.py |
 | `fall_recharge_late_p_dp3` | 1 | 0.001 | `25_report_numbers.csv` | fall_recharge_late_p | 25_coastal_gradient.py |
-| `fall_recharge_post_forest_over_open_dp2` | 4 | 0.67 | `25_report_numbers.csv` | fall_recharge_post_forest_over_open | 25_coastal_gradient.py |
+| `fall_recharge_post_forest_over_open_dp2` | 4 | 0.68 | `25_report_numbers.csv` | fall_recharge_post_forest_over_open | 25_coastal_gradient.py |
 | `fall_recharge_post_forest_over_open_hi_dp2` | 2 | 0.81 | `25_report_numbers.csv` | fall_recharge_post_forest_over_open_hi | 25_coastal_gradient.py |
-| `fall_recharge_post_forest_over_open_lo_dp2` | 2 | 0.55 | `25_report_numbers.csv` | fall_recharge_post_forest_over_open_lo | 25_coastal_gradient.py |
-| `fall_recharge_post_gmean_forest_dp2` | 1 | 0.81 | `25_report_numbers.csv` | fall_recharge_post_gmean_forest | 25_coastal_gradient.py |
-| `fall_recharge_post_gmean_forest_hi_dp2` | 1 | 0.92 | `25_report_numbers.csv` | fall_recharge_post_gmean_forest_hi | 25_coastal_gradient.py |
-| `fall_recharge_post_gmean_forest_lo_dp2` | 1 | 0.71 | `25_report_numbers.csv` | fall_recharge_post_gmean_forest_lo | 25_coastal_gradient.py |
-| `fall_recharge_post_gmean_open_dp2` | 1 | 1.20 | `25_report_numbers.csv` | fall_recharge_post_gmean_open | 25_coastal_gradient.py |
-| `fall_recharge_post_gmean_open_hi_dp2` | 1 | 1.39 | `25_report_numbers.csv` | fall_recharge_post_gmean_open_hi | 25_coastal_gradient.py |
-| `fall_recharge_post_gmean_open_lo_dp2` | 1 | 1.05 | `25_report_numbers.csv` | fall_recharge_post_gmean_open_lo | 25_coastal_gradient.py |
+| `fall_recharge_post_forest_over_open_lo_dp2` | 2 | 0.58 | `25_report_numbers.csv` | fall_recharge_post_forest_over_open_lo | 25_coastal_gradient.py |
+| `fall_recharge_post_gmean_forest_dp2` | 1 | 0.87 | `25_report_numbers.csv` | fall_recharge_post_gmean_forest | 25_coastal_gradient.py |
+| `fall_recharge_post_gmean_forest_hi_dp2` | 1 | 0.96 | `25_report_numbers.csv` | fall_recharge_post_gmean_forest_hi | 25_coastal_gradient.py |
+| `fall_recharge_post_gmean_forest_lo_dp2` | 1 | 0.78 | `25_report_numbers.csv` | fall_recharge_post_gmean_forest_lo | 25_coastal_gradient.py |
+| `fall_recharge_post_gmean_open_dp2` | 1 | 1.27 | `25_report_numbers.csv` | fall_recharge_post_gmean_open | 25_coastal_gradient.py |
+| `fall_recharge_post_gmean_open_hi_dp2` | 1 | 1.46 | `25_report_numbers.csv` | fall_recharge_post_gmean_open_hi | 25_coastal_gradient.py |
+| `fall_recharge_post_gmean_open_lo_dp2` | 1 | 1.11 | `25_report_numbers.csv` | fall_recharge_post_gmean_open_lo | 25_coastal_gradient.py |
 | `fall_recharge_post_n_forest_dp0` | 1 | 8 | `25_report_numbers.csv` | fall_recharge_post_n_forest | 25_coastal_gradient.py |
 | `fall_recharge_post_n_open_dp0` | 1 | 19 | `25_report_numbers.csv` | fall_recharge_post_n_open | 25_coastal_gradient.py |
-| `fall_recharge_post_p_dp3` | 1 | 0.002 | `25_report_numbers.csv` | fall_recharge_post_p | 25_coastal_gradient.py |
-| `fall_recharge_within_late_forest_over_open_dp2` | 2 | 0.78 | `25_report_numbers.csv` | fall_recharge_within_late_forest_over_open | 25_coastal_gradient.py |
-| `fall_recharge_within_late_forest_over_open_hi_dp2` | 1 | 0.95 | `25_report_numbers.csv` | fall_recharge_within_late_forest_over_open_hi | 25_coastal_gradient.py |
-| `fall_recharge_within_late_forest_over_open_lo_dp2` | 1 | 0.66 | `25_report_numbers.csv` | fall_recharge_within_late_forest_over_open_lo | 25_coastal_gradient.py |
-| `fall_recharge_within_late_p_dp3` | 1 | 0.024 | `25_report_numbers.csv` | fall_recharge_within_late_p | 25_coastal_gradient.py |
-| `fall_recharge_within_post_forest_over_open_dp2` | 1 | 0.78 | `25_report_numbers.csv` | fall_recharge_within_post_forest_over_open | 25_coastal_gradient.py |
-| `fall_recharge_within_post_forest_over_open_hi_dp2` | 1 | 0.91 | `25_report_numbers.csv` | fall_recharge_within_post_forest_over_open_hi | 25_coastal_gradient.py |
-| `fall_recharge_within_post_forest_over_open_lo_dp2` | 1 | 0.68 | `25_report_numbers.csv` | fall_recharge_within_post_forest_over_open_lo | 25_coastal_gradient.py |
+| `fall_recharge_post_p_dp3` | 1 | 0.001 | `25_report_numbers.csv` | fall_recharge_post_p | 25_coastal_gradient.py |
+| `fall_recharge_within_late_forest_over_open_dp2` | 2 | 0.76 | `25_report_numbers.csv` | fall_recharge_within_late_forest_over_open | 25_coastal_gradient.py |
+| `fall_recharge_within_late_forest_over_open_hi_dp2` | 1 | 0.88 | `25_report_numbers.csv` | fall_recharge_within_late_forest_over_open_hi | 25_coastal_gradient.py |
+| `fall_recharge_within_late_forest_over_open_lo_dp2` | 1 | 0.65 | `25_report_numbers.csv` | fall_recharge_within_late_forest_over_open_lo | 25_coastal_gradient.py |
+| `fall_recharge_within_late_p_dp3` | 1 | 0.014 | `25_report_numbers.csv` | fall_recharge_within_late_p | 25_coastal_gradient.py |
+| `fall_recharge_within_post_forest_over_open_dp2` | 1 | 0.76 | `25_report_numbers.csv` | fall_recharge_within_post_forest_over_open | 25_coastal_gradient.py |
+| `fall_recharge_within_post_forest_over_open_hi_dp2` | 1 | 0.89 | `25_report_numbers.csv` | fall_recharge_within_post_forest_over_open_hi | 25_coastal_gradient.py |
+| `fall_recharge_within_post_forest_over_open_lo_dp2` | 1 | 0.64 | `25_report_numbers.csv` | fall_recharge_within_post_forest_over_open_lo | 25_coastal_gradient.py |
 | `fall_recharge_within_post_n_forest_dp0` | 2 | 4 | `25_report_numbers.csv` | fall_recharge_within_post_n_forest | 25_coastal_gradient.py |
 | `fall_recharge_within_post_n_open_dp0` | 1 | 8 | `25_report_numbers.csv` | fall_recharge_within_post_n_open | 25_coastal_gradient.py |
 | `fall_recharge_within_post_p_dp3` | 1 | 0.024 | `25_report_numbers.csv` | fall_recharge_within_post_p | 25_coastal_gradient.py |
-| `fall_resid_beta3_p_dp2` | 2 | 0.09 | `25_report_numbers.csv` | fall_resid_beta3_p | 25_coastal_gradient.py |
-| `fall_resid_const_m_dp2` | 1 | 0.47 | `25_report_numbers.csv` | fall_resid_const_m | 25_coastal_gradient.py |
-| `fall_resid_slope_m_per_km_abs_dp2` | 1 | 0.16 | `25_report_numbers.csv` | fall_resid_slope_m_per_km | 25_coastal_gradient.py |
-| `fall_resid_slope_p_dp3` | 1 | 0.001 | `25_report_numbers.csv` | fall_resid_slope_p | 25_coastal_gradient.py |
-| `fall_rho_obs_sim_nondeg_dp2` | 1 | 0.58 | `25_report_numbers.csv` | fall_rho_obs_sim_nondeg | 25_coastal_gradient.py |
-| `fall_sim_share_pct_dp0` | 1 | 23 | `25_report_numbers.csv` | fall_sim_share_pct | 25_coastal_gradient.py |
+| `fall_resid_beta3_p_dp2` | 2 | 0.54 | `25_report_numbers.csv` | fall_resid_beta3_p | 25_coastal_gradient.py |
+| `fall_resid_const_m_dp2` | 1 | 0.32 | `25_report_numbers.csv` | fall_resid_const_m | 25_coastal_gradient.py |
+| `fall_resid_slope_m_per_km_abs_dp2` | 1 | 0.15 | `25_report_numbers.csv` | fall_resid_slope_m_per_km | 25_coastal_gradient.py |
+| `fall_resid_slope_p_dp3` | 0 | 0.000 | `25_report_numbers.csv` | fall_resid_slope_p | 25_coastal_gradient.py |
+| `fall_rho_obs_sim_nondeg_dp2` | 1 | 0.68 | `25_report_numbers.csv` | fall_rho_obs_sim_nondeg | 25_coastal_gradient.py |
+| `fall_sim_share_pct_dp0` | 1 | 59 | `25_report_numbers.csv` | fall_sim_share_pct | 25_coastal_gradient.py |
 | `fall_smin_n_dry_late_dp0` | 1 | 8 | `25_report_numbers.csv` | fall_smin_n_dry_late | 25_coastal_gradient.py |
 | `fall_smin_n_wells_dp0` | 1 | 27 | `25_report_numbers.csv` | fall_smin_n_wells | 25_coastal_gradient.py |
 | `fall_smin_obs_mean_m_dp2` | 1 | 0.39 | `25_report_numbers.csv` | fall_smin_obs_mean_m | 25_coastal_gradient.py |
-| `fall_smin_rho_obs_sim_nondeg_dp2` | 1 | 0.68 | `25_report_numbers.csv` | fall_smin_rho_obs_sim_nondeg | 25_coastal_gradient.py |
-| `fall_smin_sim_share_pct_dp0` | 1 | 54 | `25_report_numbers.csv` | fall_smin_sim_share_pct | 25_coastal_gradient.py |
-| `fall_src_edge_band_inside_median_m_dp2` | 1 | 0.30 | `25_report_numbers.csv` | fall_src_edge_band_inside_median_m | 25_coastal_gradient.py |
+| `fall_smin_rho_obs_sim_nondeg_dp2` | 1 | 0.75 | `25_report_numbers.csv` | fall_smin_rho_obs_sim_nondeg | 25_coastal_gradient.py |
+| `fall_smin_sim_share_pct_dp0` | 1 | 77 | `25_report_numbers.csv` | fall_smin_sim_share_pct | 25_coastal_gradient.py |
+| `fall_src_edge_band_inside_median_m_dp2` | 1 | 0.23 | `25_report_numbers.csv` | fall_src_edge_band_inside_median_m | 25_coastal_gradient.py |
 | `fall_src_edge_band_inside_n_dp0` | 1 | 6 | `25_report_numbers.csv` | fall_src_edge_band_inside_n | 25_coastal_gradient.py |
-| `fall_src_edge_band_open_0_300_median_m_dp2` | 1 | 0.41 | `25_report_numbers.csv` | fall_src_edge_band_open_0_300_median_m | 25_coastal_gradient.py |
+| `fall_src_edge_band_open_0_300_median_m_dp2` | 1 | 0.27 | `25_report_numbers.csv` | fall_src_edge_band_open_0_300_median_m | 25_coastal_gradient.py |
 | `fall_src_edge_band_open_0_300_n_dp0` | 1 | 8 | `25_report_numbers.csv` | fall_src_edge_band_open_0_300_n | 25_coastal_gradient.py |
-| `fall_src_edge_band_open_1000_plus_median_m_dp2` | 1 | 0.08 | `25_report_numbers.csv` | fall_src_edge_band_open_1000_plus_median_m | 25_coastal_gradient.py |
-| `fall_src_edge_band_open_300_1000_median_m_dp2` | 1 | 0.25 | `25_report_numbers.csv` | fall_src_edge_band_open_300_1000_median_m | 25_coastal_gradient.py |
-| `fall_src_felling_1998_dbic_dp1_plus` | 1 | +5.8 | `25_report_numbers.csv` | fall_src_felling_1998_dbic | 25_coastal_gradient.py |
-| `fall_src_forest_edge_dbic_dp1_plus` | 1 | +6.0 | `25_report_numbers.csv` | fall_src_forest_edge_dbic | 25_coastal_gradient.py |
-| `fall_src_null_prho_amp_forest_edge_given_shore_dp2` | 1 | −0.60 | `25_report_numbers.csv` | fall_src_null_prho_amp_forest_edge_given_shore | 25_coastal_gradient.py |
-| `fall_src_null_prho_amp_shore_given_forest_edge_dp2` | 1 | −0.42 | `25_report_numbers.csv` | fall_src_null_prho_amp_shore_given_forest_edge | 25_coastal_gradient.py |
-| `fall_src_null_rho_amp_felling_1998_dp2` | 1 | −0.67 | `25_report_numbers.csv` | fall_src_null_rho_amp_felling_1998 | 25_coastal_gradient.py |
-| `fall_src_null_rho_amp_forest_edge_dp2` | 2 | −0.72 | `25_report_numbers.csv` | fall_src_null_rho_amp_forest_edge | 25_coastal_gradient.py |
-| `fall_src_null_rho_amp_shore_dp2` | 2 | −0.63 | `25_report_numbers.csv` | fall_src_null_rho_amp_shore | 25_coastal_gradient.py |
-| `fall_src_null_t0_dp1` | 2 | 2009.7 | `25_report_numbers.csv` | fall_src_null_t0 | 25_coastal_gradient.py |
-| `fall_src_null_w_yr_dp1` | 1 | 1.1 | `25_report_numbers.csv` | fall_src_null_w_yr | 25_coastal_gradient.py |
-| `fall_src_point_dbic_dp1_plus` | 1 | +15.9 | `25_report_numbers.csv` | fall_src_point_dbic | 25_coastal_gradient.py |
-| `fall_src_shore_dbic_dp1_plus` | 1 | +6.2 | `25_report_numbers.csv` | fall_src_shore_dbic | 25_coastal_gradient.py |
-| `fall_src_well_ceh10_A_null_m_dp2` | 1 | 0.11 | `25_report_numbers.csv` | fall_src_well_ceh10_A_null_m | 25_coastal_gradient.py |
+| `fall_src_edge_band_open_1000_plus_median_m_dp2` | 1 | 0.02 | `25_report_numbers.csv` | fall_src_edge_band_open_1000_plus_median_m | 25_coastal_gradient.py |
+| `fall_src_edge_band_open_300_1000_median_m_dp2` | 1 | 0.16 | `25_report_numbers.csv` | fall_src_edge_band_open_300_1000_median_m | 25_coastal_gradient.py |
+| `fall_src_felling_1998_dbic_dp1_plus` | 1 | +5.3 | `25_report_numbers.csv` | fall_src_felling_1998_dbic | 25_coastal_gradient.py |
+| `fall_src_forest_edge_dbic_dp1_plus` | 1 | +5.6 | `25_report_numbers.csv` | fall_src_forest_edge_dbic | 25_coastal_gradient.py |
+| `fall_src_null_prho_amp_forest_edge_given_shore_dp2` | 1 | −0.61 | `25_report_numbers.csv` | fall_src_null_prho_amp_forest_edge_given_shore | 25_coastal_gradient.py |
+| `fall_src_null_prho_amp_shore_given_forest_edge_dp2` | 1 | −0.39 | `25_report_numbers.csv` | fall_src_null_prho_amp_shore_given_forest_edge | 25_coastal_gradient.py |
+| `fall_src_null_rho_amp_felling_1998_dp2` | 1 | −0.68 | `25_report_numbers.csv` | fall_src_null_rho_amp_felling_1998 | 25_coastal_gradient.py |
+| `fall_src_null_rho_amp_forest_edge_dp2` | 2 | −0.73 | `25_report_numbers.csv` | fall_src_null_rho_amp_forest_edge | 25_coastal_gradient.py |
+| `fall_src_null_rho_amp_shore_dp2` | 2 | −0.61 | `25_report_numbers.csv` | fall_src_null_rho_amp_shore | 25_coastal_gradient.py |
+| `fall_src_null_t0_dp1` | 2 | 2010.2 | `25_report_numbers.csv` | fall_src_null_t0 | 25_coastal_gradient.py |
+| `fall_src_null_w_yr_dp1` | 1 | 1.0 | `25_report_numbers.csv` | fall_src_null_w_yr | 25_coastal_gradient.py |
+| `fall_src_point_dbic_dp1_plus` | 1 | +10.0 | `25_report_numbers.csv` | fall_src_point_dbic | 25_coastal_gradient.py |
+| `fall_src_shore_dbic_dp1_plus` | 1 | +3.4 | `25_report_numbers.csv` | fall_src_shore_dbic | 25_coastal_gradient.py |
+| `fall_src_well_ceh10_A_null_m_dp2` | 1 | 0.05 | `25_report_numbers.csv` | fall_src_well_ceh10_A_null_m | 25_coastal_gradient.py |
 | `fall_src_well_ceh10_dist_coast_m_dp0` | 1 | 1123 | `25_report_numbers.csv` | fall_src_well_ceh10_dist_coast_m | 25_coastal_gradient.py |
 | `fall_src_well_ceh10_dist_forest_edge_m_dp0` | 1 | 1263 | `25_report_numbers.csv` | fall_src_well_ceh10_dist_forest_edge_m | 25_coastal_gradient.py |
-| `fall_src_well_ceh3_A_null_m_dp2` | 1 | 0.50 | `25_report_numbers.csv` | fall_src_well_ceh3_A_null_m | 25_coastal_gradient.py |
+| `fall_src_well_ceh3_A_null_m_dp2` | 1 | 0.46 | `25_report_numbers.csv` | fall_src_well_ceh3_A_null_m | 25_coastal_gradient.py |
 | `fall_src_well_ceh3_dist_coast_m_dp0` | 1 | 176 | `25_report_numbers.csv` | fall_src_well_ceh3_dist_coast_m | 25_coastal_gradient.py |
-| `fall_src_well_nw1_A_null_m_dp2` | 1 | 0.43 | `25_report_numbers.csv` | fall_src_well_nw1_A_null_m | 25_coastal_gradient.py |
+| `fall_src_well_nw1_A_null_m_dp2` | 1 | 0.27 | `25_report_numbers.csv` | fall_src_well_nw1_A_null_m | 25_coastal_gradient.py |
 | `fall_src_well_nw1_dist_coast_m_dp0` | 1 | 1317 | `25_report_numbers.csv` | fall_src_well_nw1_dist_coast_m | 25_coastal_gradient.py |
 | `fall_src_well_nw1_dist_forest_edge_m_dp0` | 1 | 50 | `25_report_numbers.csv` | fall_src_well_nw1_dist_forest_edge_m | 25_coastal_gradient.py |
-| `fall_src_well_nw2_A_null_m_dp2` | 1 | 0.43 | `25_report_numbers.csv` | fall_src_well_nw2_A_null_m | 25_coastal_gradient.py |
+| `fall_src_well_nw2_A_null_m_dp2` | 1 | 0.27 | `25_report_numbers.csv` | fall_src_well_nw2_A_null_m | 25_coastal_gradient.py |
 | `fall_src_well_nw2_dist_coast_m_dp0` | 1 | 1282 | `25_report_numbers.csv` | fall_src_well_nw2_dist_coast_m | 25_coastal_gradient.py |
 | `fall_src_well_nw2_dist_forest_edge_m_dp0` | 1 | 47 | `25_report_numbers.csv` | fall_src_well_nw2_dist_forest_edge_m | 25_coastal_gradient.py |
-| `fall_thalf_max_decimal_dp1` | 1 | 2011.2 | `25_report_numbers.csv` | fall_thalf_max_decimal | 25_coastal_gradient.py |
-| `fall_thalf_min_decimal_dp1` | 1 | 2008.8 | `25_report_numbers.csv` | fall_thalf_min_decimal | 25_coastal_gradient.py |
-| `fall_thalf_slope_p_dp2` | 1 | 0.19 | `25_report_numbers.csv` | fall_thalf_slope_p | 25_coastal_gradient.py |
-| `fall_thalf_slope_yr_per_km_dp1` | 1 | 0.5 | `25_report_numbers.csv` | fall_thalf_slope_yr_per_km | 25_coastal_gradient.py |
-| `fall_win_all_wet_smin_sim_share_pct_dp0` | 1 | 74 | `25_report_numbers.csv` | fall_win_all_wet_smin_sim_share_pct | 25_coastal_gradient.py |
-| `forest_free_2005_03_2026_02_L_m_dp0` | 1 | 902 | `25_12_window_sweep.csv` | forest_free / 2005-03 / 2026-02 · L_m | 25_coastal_gradient.py |
+| `fall_thalf_max_decimal_dp1` | 1 | 2011.5 | `25_report_numbers.csv` | fall_thalf_max_decimal | 25_coastal_gradient.py |
+| `fall_thalf_min_decimal_dp1` | 1 | 2007.8 | `25_report_numbers.csv` | fall_thalf_min_decimal | 25_coastal_gradient.py |
+| `fall_thalf_slope_p_dp2` | 1 | 0.15 | `25_report_numbers.csv` | fall_thalf_slope_p | 25_coastal_gradient.py |
+| `fall_thalf_slope_yr_per_km_dp1` | 1 | 0.9 | `25_report_numbers.csv` | fall_thalf_slope_yr_per_km | 25_coastal_gradient.py |
+| `fall_win_all_wet_smin_sim_share_pct_dp0` | 1 | 99 | `25_report_numbers.csv` | fall_win_all_wet_smin_sim_share_pct | 25_coastal_gradient.py |
+| `forest_free_2005_03_2026_02_L_m_dp0` | 1 | 898 | `25_12_window_sweep.csv` | forest_free / 2005-03 / 2026-02 · L_m | 25_coastal_gradient.py |
 | `fw_r1b_max_abs_excess_c3f_c3o_dp2` | 1 | 0.08 | `56_report_numbers.csv` | fw_r1b_max_abs_excess_c3f_c3o | 56_forest_warren_divergence.py |
 | `fw_r1b_max_abs_excess_c4_dune_dp2` | 1 | 0.26 | `56_report_numbers.csv` | fw_r1b_max_abs_excess_c4_dune | 56_forest_warren_divergence.py |
 | `scrapefree_n_wells_near_dp0` | 1 | 10 | `25_report_numbers.csv` | scrapefree_n_wells_near | 25_coastal_gradient.py |
-| `scrapefree_network_no_scrape_near_rate_ref_mm_yr_dp1` | 1 | −4.0 | `25_report_numbers.csv` | scrapefree_network_no_scrape_near_rate_ref_mm_yr | 25_coastal_gradient.py |
-| `scrapefree_network_no_scrape_near_rate_ref_se_dp1` | 1 | 4.8 | `25_report_numbers.csv` | scrapefree_network_no_scrape_near_rate_ref_se | 25_coastal_gradient.py |
-| `wb_fall_excess_summer_mm_p_forest_dp2` | 1 | 0.90 | `55_report_numbers.csv` | wb_fall_excess_summer_mm_p_forest | 55_water_balance_drainage.py |
-| `wb_fall_excess_summer_mm_rho_forest_dp2` | 1 | 0.03 | `55_report_numbers.csv` | wb_fall_excess_summer_mm_rho_forest | 55_water_balance_drainage.py |
-| `wb_fall_excess_summer_mm_rho_shore_dp2` | 1 | 0.11 | `55_report_numbers.csv` | wb_fall_excess_summer_mm_rho_shore | 55_water_balance_drainage.py |
-| `wb_fall_excess_winter_mm_rho_forest_dp2` | 2 | −0.21 | `55_report_numbers.csv` | wb_fall_excess_winter_mm_rho_forest | 55_water_balance_drainage.py |
-| `wb_fall_excess_winter_mm_rho_shore_dp2` | 1 | −0.01 | `55_report_numbers.csv` | wb_fall_excess_winter_mm_rho_shore | 55_water_balance_drainage.py |
-| `wb_fall_near_forest_summer_median_mm_dp0` | 1 | 12 | `55_report_numbers.csv` | wb_fall_near_forest_summer_median_mm | 55_water_balance_drainage.py |
-| `wb_fall_near_forest_winter_median_mm_dp0` | 1 | 35 | `55_report_numbers.csv` | wb_fall_near_forest_winter_median_mm | 55_water_balance_drainage.py |
-| `wb_fall_volume_fall_mm_rho_forest_dp2` | 1 | −0.71 | `55_report_numbers.csv` | wb_fall_volume_fall_mm_rho_forest | 55_water_balance_drainage.py |
-| `wb_fall_volume_fall_mm_rho_shore_dp2` | 1 | −0.67 | `55_report_numbers.csv` | wb_fall_volume_fall_mm_rho_shore | 55_water_balance_drainage.py |
-| `fall_pre_b3_winter_2010_rho_bound_order_max_dp2` | 1 | 0.83 | `26d_report_numbers.csv` | fall_pre_b3_winter_2010_rho_bound_order_max | 26d_spring_summer_gap.py |
-| `fall_pre_b3_winter_2010_rho_bound_order_min_dp2` | 1 | 0.82 | `26d_report_numbers.csv` | fall_pre_b3_winter_2010_rho_bound_order_min | 26d_spring_summer_gap.py |
-| `fall_pre_b3_winter_2010_rho_without_bound_dp2` | 1 | 0.78 | `26d_report_numbers.csv` | fall_pre_b3_winter_2010_rho_without_bound | 26d_spring_summer_gap.py |
-| `fall_prefall_b3_n_at_bound_dp0` | 1 | 3 | `26d_report_numbers.csv` | fall_prefall_b3_n_at_bound | 26d_spring_summer_gap.py |
+| `scrapefree_network_no_scrape_near_rate_ref_mm_yr_dp1` | 1 | 0.1 | `25_report_numbers.csv` | scrapefree_network_no_scrape_near_rate_ref_mm_yr | 25_coastal_gradient.py |
+| `scrapefree_network_no_scrape_near_rate_ref_se_dp1` | 1 | 3.2 | `25_report_numbers.csv` | scrapefree_network_no_scrape_near_rate_ref_se | 25_coastal_gradient.py |
+| `wb_fall_excess_summer_mm_p_forest_dp2` | 1 | 0.95 | `55_report_numbers.csv` | wb_fall_excess_summer_mm_p_forest | 55_water_balance_drainage.py |
+| `wb_fall_excess_summer_mm_rho_forest_dp2` | 1 | 0.01 | `55_report_numbers.csv` | wb_fall_excess_summer_mm_rho_forest | 55_water_balance_drainage.py |
+| `wb_fall_excess_summer_mm_rho_shore_dp2` | 1 | 0.22 | `55_report_numbers.csv` | wb_fall_excess_summer_mm_rho_shore | 55_water_balance_drainage.py |
+| `wb_fall_excess_winter_mm_rho_forest_dp2` | 2 | −0.17 | `55_report_numbers.csv` | wb_fall_excess_winter_mm_rho_forest | 55_water_balance_drainage.py |
+| `wb_fall_excess_winter_mm_rho_shore_dp2` | 1 | 0.00 | `55_report_numbers.csv` | wb_fall_excess_winter_mm_rho_shore | 55_water_balance_drainage.py |
+| `wb_fall_near_forest_summer_median_mm_dp0` | 1 | −9 | `55_report_numbers.csv` | wb_fall_near_forest_summer_median_mm | 55_water_balance_drainage.py |
+| `wb_fall_near_forest_winter_median_mm_dp0` | 1 | 14 | `55_report_numbers.csv` | wb_fall_near_forest_winter_median_mm | 55_water_balance_drainage.py |
+| `wb_fall_volume_fall_mm_rho_forest_dp2` | 1 | −0.66 | `55_report_numbers.csv` | wb_fall_volume_fall_mm_rho_forest | 55_water_balance_drainage.py |
+| `wb_fall_volume_fall_mm_rho_shore_dp2` | 1 | −0.70 | `55_report_numbers.csv` | wb_fall_volume_fall_mm_rho_shore | 55_water_balance_drainage.py |
+| `fall_pre_b3_winter_2010_rho_bound_order_max_dp2` | 0 | 0.83 | `26d_report_numbers.csv` | fall_pre_b3_winter_2010_rho_bound_order_max | 26d_spring_summer_gap.py |
+| `fall_pre_b3_winter_2010_rho_bound_order_min_dp2` | 0 | 0.83 | `26d_report_numbers.csv` | fall_pre_b3_winter_2010_rho_bound_order_min | 26d_spring_summer_gap.py |
+| `fall_pre_b3_winter_2010_rho_without_bound_dp2` | 1 | 0.80 | `26d_report_numbers.csv` | fall_pre_b3_winter_2010_rho_without_bound | 26d_spring_summer_gap.py |
+| `fall_prefall_b3_n_at_bound_dp0` | 0 | 1 | `26d_report_numbers.csv` | fall_prefall_b3_n_at_bound | 26d_spring_summer_gap.py |
+| `raingauge_total_ratio_dp2` | 1 | 1.16 | `48j_report_numbers.csv` | raingauge_total_ratio | 48j_rain_gauges.py |
+| `fall_resid_slope_p_dp3_below0p001` | 1 | < 0.001 | `25_report_numbers.csv` | fall_resid_slope_p | 25_coastal_gradient.py |
+| `fall_smin_resid_beta3_p_dp3` | 1 | 0.016 | `25_report_numbers.csv` | fall_smin_resid_beta3_p | 25_coastal_gradient.py |
+| `fall_src_shore_delay_1km_yr_dp1` | 1 | 0.4 | `25_report_numbers.csv` | fall_src_shore_delay_1km_yr | 25_coastal_gradient.py |
+| `forest_free_2008_04_2026_02_L_m_dp0` | 1 | 790 | `25_12_window_sweep.csv` | forest_free / 2008-04 / 2026-02 · L_m | 25_coastal_gradient.py |
+| `forest_free_2008_05_2026_02_L_m_dp0` | 1 | 539 | `25_12_window_sweep.csv` | forest_free / 2008-05 / 2026-02 · L_m | 25_coastal_gradient.py |

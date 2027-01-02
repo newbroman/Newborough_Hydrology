@@ -1,2 +1,4 @@
 Parameter,Well,Era,Value,Unit,Note
-scrape_head_at_wmc3_mm,WMC3,,-35.771730864061695,mm,"modelled steady-state scrape head (09f_01 scrape_head_mm) interpolated at the CEH36 -> WMC3 distance, 262.4 m (09b dist_m); modelled, not measured (D-200)"
+scrape_head_at_wmc3_mm,WMC3,,-35.25228116070088,mm,"modelled steady-state scrape head (09f_01 scrape_head_mm) interpolated at the CEH36 -> WMC3 distance, 262.4 m (09b dist_m); modelled, not measured (D-200)"
+relaxation_thalf_c3f_months,,,9.30839025145805,months,"half-life -ln2/ln(1 - beta_3) of panel (b)'s C3f curve, fitted-level model, cluster centroid (03_03 beta_3_drainage)"
+relaxation_thalf_c3o_months,,,8.382573011468168,months,"half-life -ln2/ln(1 - beta_3) of panel (b)'s C3o curve, fitted-level model, cluster centroid (03_03 beta_3_drainage)"

@@ -8,21 +8,21 @@ SECTION 1: MECHANISTIC STATE-SPACE EQUATIONS  (Model B: dh = alpha + b1*P - b2*P
   Cluster-centroid SSM coefficients from Script 03
   Source: 03_03_cluster_mechanistic_coefficients.csv
 
-  C1 (Lake Edge):  dh = +1.0857 + (0.003791*P) - (0.003089*PET) - (0.3597*(3.7 + h_prev))   |  R2 = 0.817   n = 193
-        = (0.003791*P) - (0.003089*PET) - (0.3597*(z + h_prev)),  z = 3.7 - alpha/b3 = 0.682 m below ground
-        p-values:  P = 2.1250e-47   PET = 6.4788e-19   h_prev = 3.8318e-28   alpha = 7.4517e-19
-  C2 (Dune):  dh = +0.4439 + (0.003513*P) - (0.002568*PET) - (0.1780*(3.7 + h_prev))   |  R2 = 0.819   n = 193
-        = (0.003513*P) - (0.002568*PET) - (0.1780*(z + h_prev)),  z = 3.7 - alpha/b3 = 1.206 m below ground
-        p-values:  P = 2.7902e-48   PET = 3.8564e-21   h_prev = 4.1719e-15   alpha = 7.4508e-08
-  C3o (Western Dune, open):  dh = +0.1252 + (0.003130*P) - (0.001920*PET) - (0.0863*(3.7 + h_prev))   |  R2 = 0.836   n = 193
-        = (0.003130*P) - (0.001920*PET) - (0.0863*(z + h_prev)),  z = 3.7 - alpha/b3 = 2.249 m below ground
-        p-values:  P = 6.1894e-56   PET = 1.2477e-21   h_prev = 1.5321e-07   alpha = 2.4289e-02
-  C4 (Main Forest):  dh = -0.0097 + (0.002407*P) - (0.002484*PET) - (0.0144*(3.7 + h_prev))   |  R2 = 0.734   n = 193
-        = (0.002407*P) - (0.002484*PET) - (0.0144*(z + h_prev)),  z = 3.7 - alpha/b3 = 4.376 m below ground
-        p-values:  P = 1.0921e-32   PET = 3.3669e-26   h_prev = 3.2138e-01   alpha = 8.1898e-01
-  C3f (Western Dune, forest):  dh = +0.0891 + (0.002352*P) - (0.001288*PET) - (0.0807*(3.7 + h_prev))   |  R2 = 0.774   n = 193
-        = (0.002352*P) - (0.001288*PET) - (0.0807*(z + h_prev)),  z = 3.7 - alpha/b3 = 2.596 m below ground
-        p-values:  P = 1.2682e-45   PET = 5.6525e-14   h_prev = 2.2742e-05   alpha = 9.1682e-02
+  C1 (Lake Edge):  dh = +1.0813 + (0.003381*P) - (0.002929*PET) - (0.3623*(3.7 + h_prev))   |  R2 = 0.828   n = 193
+        = (0.003381*P) - (0.002929*PET) - (0.3623*(z + h_prev)),  z = 3.7 - alpha/b3 = 0.716 m below ground
+        p-values:  P = 6.3287e-50   PET = 4.5913e-18   h_prev = 9.1661e-30   alpha = 1.1245e-19
+  C2 (Dune):  dh = +0.4184 + (0.003166*P) - (0.002378*PET) - (0.1753*(3.7 + h_prev))   |  R2 = 0.837   n = 193
+        = (0.003166*P) - (0.002378*PET) - (0.1753*(z + h_prev)),  z = 3.7 - alpha/b3 = 1.314 m below ground
+        p-values:  P = 1.5439e-52   PET = 5.0883e-20   h_prev = 5.2449e-16   alpha = 9.6000e-08
+  C3o (Western Dune, open):  dh = +0.0838 + (0.002871*P) - (0.001718*PET) - (0.0794*(3.7 + h_prev))   |  R2 = 0.871   n = 193
+        = (0.002871*P) - (0.001718*PET) - (0.0794*(z + h_prev)),  z = 3.7 - alpha/b3 = 2.644 m below ground
+        p-values:  P = 7.0958e-66   PET = 1.5099e-21   h_prev = 5.8185e-08   alpha = 9.0083e-02
+  C4 (Main Forest):  dh = -0.0481 + (0.002264*P) - (0.002319*PET) - (0.0070*(3.7 + h_prev))   |  R2 = 0.773   n = 193
+        = (0.002264*P) - (0.002319*PET) - (0.0070*(z + h_prev)),  z = 3.7 - alpha/b3 = 10.566 m below ground
+        p-values:  P = 4.2802e-39   PET = 3.9002e-26   h_prev = 6.0249e-01   alpha = 2.2769e-01
+  C3f (Western Dune, forest):  dh = +0.0504 + (0.002167*P) - (0.001128*PET) - (0.0718*(3.7 + h_prev))   |  R2 = 0.810   n = 193
+        = (0.002167*P) - (0.001128*PET) - (0.0718*(z + h_prev)),  z = 3.7 - alpha/b3 = 2.998 m below ground
+        p-values:  P = 6.9207e-53   PET = 8.9602e-13   h_prev = 4.0240e-05   alpha = 3.0042e-01
   [OK] combined C3 centroid (Western_Dune_all): 17 wells from groups [3, 5]; Script 03's C3o and C3f centroids reproduced exactly
 
 ======================================================================
@@ -32,34 +32,34 @@ SECTION 2: PEAK FLOOD TRANSFER FUNCTIONS  (h_peak = a_P·P_winter + a_h·h_min +
   Blocks (one per cluster-level group, D-348): Lake_Edge (C1), Eastern_Block (C2), Western_Block (C3o), Forest (C4), Coastal_Forest (C3f).
 
   Lake_Edge:
-    h_peak = (0.00114·P_winter) + (0.395·h_min) - 0.173
-    R² = 0.544   |   n = 20 hydrological years
-    p-values:  P_winter = 0.0005   h_min = 0.0413   intercept = 0.3536
+    h_peak = (0.00094·P_winter) + (0.407·h_min) - 0.141
+    R² = 0.513   |   n = 20 hydrological years
+    p-values:  P_winter = 0.0009   h_min = 0.0427   intercept = 0.4558
 
   Eastern_Block:
-    h_peak = (0.00175·P_winter) + (0.493·h_min) - 0.532
-    R² = 0.700   |   n = 21 hydrological years
-    p-values:  P_winter = 0.0000   h_min = 0.0010   intercept = 0.0092
+    h_peak = (0.00124·P_winter) + (0.415·h_min) - 0.457
+    R² = 0.568   |   n = 21 hydrological years
+    p-values:  P_winter = 0.0006   h_min = 0.0120   intercept = 0.0561
 
   Western_Block:
-    h_peak = (0.00293·P_winter) + (0.854·h_min) - 0.929
-    R² = 0.774   |   n = 21 hydrological years
-    p-values:  P_winter = 0.0000   h_min = 0.0001   intercept = 0.0013
+    h_peak = (0.00225·P_winter) + (0.747·h_min) - 0.902
+    R² = 0.711   |   n = 21 hydrological years
+    p-values:  P_winter = 0.0000   h_min = 0.0010   intercept = 0.0048
 
   Forest:
-    h_peak = (0.00347·P_winter) + (0.704·h_min) - 1.574
-    R² = 0.612   |   n = 20 hydrological years
-    p-values:  P_winter = 0.0004   h_min = 0.0023   intercept = 0.0035
+    h_peak = (0.00274·P_winter) + (0.633·h_min) - 1.562
+    R² = 0.568   |   n = 20 hydrological years
+    p-values:  P_winter = 0.0009   h_min = 0.0067   intercept = 0.0063
 
   Coastal_Forest:
-    h_peak = (0.00262·P_winter) + (1.130·h_min) - 0.596
-    R² = 0.869   |   n = 20 hydrological years
-    p-values:  P_winter = 0.0000   h_min = 0.0000   intercept = 0.0299
+    h_peak = (0.00211·P_winter) + (1.089·h_min) - 0.577
+    R² = 0.846   |   n = 20 hydrological years
+    p-values:  P_winter = 0.0000   h_min = 0.0000   intercept = 0.0518
 
   Western_Dune_all:
-    h_peak = (0.00292·P_winter) + (0.960·h_min) - 0.870
-    R² = 0.816   |   n = 21 hydrological years
-    p-values:  P_winter = 0.0000   h_min = 0.0000   intercept = 0.0017
+    h_peak = (0.00225·P_winter) + (0.855·h_min) - 0.856
+    R² = 0.764   |   n = 21 hydrological years
+    p-values:  P_winter = 0.0000   h_min = 0.0001   intercept = 0.0056
 
 
 ======================================================================
@@ -69,34 +69,34 @@ SECTION 4: SUMMER DROUGHT TRANSFER FUNCTIONS  (h_min = a_P·P_summer + a_h·h_ma
   Predicting summer minimum from antecedent winter peak and summer rain.
 
   Lake_Edge:
-    h_min_summer = (0.00153·P_summer) + (0.471·h_max_winter) - 1.442
-    R² = 0.457   |   n = 19 hydrological years
-    p-values:  P_summer = 0.0030   h_max_winter = 0.0249   intercept = 0.0000
+    h_min_summer = (0.00160·P_summer) + (0.467·h_max_winter) - 1.533
+    R² = 0.600   |   n = 19 hydrological years
+    p-values:  P_summer = 0.0002   h_max_winter = 0.0097   intercept = 0.0000
 
   Eastern_Block:
-    h_min_summer = (0.00215·P_summer) + (0.696·h_max_winter) - 1.685
-    R² = 0.556   |   n = 20 hydrological years
-    p-values:  P_summer = 0.0019   h_max_winter = 0.0010   intercept = 0.0000
+    h_min_summer = (0.00226·P_summer) + (0.747·h_max_winter) - 1.811
+    R² = 0.645   |   n = 20 hydrological years
+    p-values:  P_summer = 0.0003   h_max_winter = 0.0002   intercept = 0.0000
 
   Western_Block:
-    h_min_summer = (0.00130·P_summer) + (0.606·h_max_winter) - 1.362
-    R² = 0.784   |   n = 20 hydrological years
-    p-values:  P_summer = 0.0048   h_max_winter = 0.0000   intercept = 0.0000
+    h_min_summer = (0.00137·P_summer) + (0.622·h_max_winter) - 1.437
+    R² = 0.820   |   n = 20 hydrological years
+    p-values:  P_summer = 0.0009   h_max_winter = 0.0000   intercept = 0.0000
 
   Forest:
-    h_min_summer = (0.00133·P_summer) + (0.749·h_max_winter) - 1.472
-    R² = 0.931   |   n = 19 hydrological years
-    p-values:  P_summer = 0.0025   h_max_winter = 0.0000   intercept = 0.0000
+    h_min_summer = (0.00135·P_summer) + (0.758·h_max_winter) - 1.519
+    R² = 0.940   |   n = 19 hydrological years
+    p-values:  P_summer = 0.0008   h_max_winter = 0.0000   intercept = 0.0000
 
   Coastal_Forest:
-    h_min_summer = (0.00080·P_summer) + (0.532·h_max_winter) - 1.330
-    R² = 0.900   |   n = 19 hydrological years
-    p-values:  P_summer = 0.0204   h_max_winter = 0.0000   intercept = 0.0000
+    h_min_summer = (0.00046·P_summer) + (0.527·h_max_winter) - 1.223
+    R² = 0.874   |   n = 19 hydrological years
+    p-values:  P_summer = 0.1789   h_max_winter = 0.0000   intercept = 0.0000
 
   Western_Dune_all:
-    h_min_summer = (0.00124·P_summer) + (0.646·h_max_winter) - 1.335
-    R² = 0.854   |   n = 20 hydrological years
-    p-values:  P_summer = 0.0031   h_max_winter = 0.0000   intercept = 0.0000
+    h_min_summer = (0.00120·P_summer) + (0.649·h_max_winter) - 1.368
+    R² = 0.863   |   n = 20 hydrological years
+    p-values:  P_summer = 0.0017   h_max_winter = 0.0000   intercept = 0.0000
 
 
 ======================================================================
@@ -108,62 +108,62 @@ SECTION 3: CRITICAL RAINFALL THRESHOLD EQUATIONS  (P_flood - iterated)
   C1 (Lake Edge)
     h_0 = -0.727 m  (long-term mean of month-of-minimum)
     horizon: [10, 11, 12, 1]  (n = 4 months, peak = month 1)
-    z = 0.682 m below ground (Model B implied datum, D - α_B/β₃; α_B = +1.0857 m/month)
-    ρ = 1 - β₃ = 0.6403   ρⁿ = 0.1680
-    S_P =   220.0 mm    S_E =    53.5 mm
-    climatological totals: P = 400 mm   PET = 113 mm
-    λ = 1.025
-    P_flood (iterated)    =   410 mm    [1.02x climatology]
-    P_flood (old 1-step)  =   188 mm    [reference only]
-    Collapsed form:  P_flood =  80.52 * d + 351.03   (d in m below ground)
+    z = 0.716 m below ground (Model B implied datum, D - α_B/β₃; α_B = +1.0813 m/month)
+    ρ = 1 - β₃ = 0.6377   ρⁿ = 0.1653
+    S_P =   260.1 mm    S_E =    53.2 mm
+    climatological totals: P = 468 mm   PET = 113 mm
+    λ = 0.993
+    P_flood (iterated)    =   465 mm    [0.99x climatology]
+    P_flood (old 1-step)  =   214 mm    [reference only]
+    Collapsed form:  P_flood =  87.99 * d + 400.81   (d in m below ground)
 
   C2 (Dune)
     h_0 = -0.868 m  (long-term mean of month-of-minimum)
-    horizon: [10, 11, 12, 1, 2]  (n = 5 months, peak = month 2)
-    z = 1.206 m below ground (Model B implied datum, D - α_B/β₃; α_B = +0.4439 m/month)
-    ρ = 1 - β₃ = 0.8220   ρⁿ = 0.3753
-    S_P =   306.5 mm    S_E =    84.5 mm
-    climatological totals: P = 461 mm   PET = 132 mm
-    λ = 1.204
-    P_flood (iterated)    =   555 mm    [1.20x climatology]
-    P_flood (old 1-step)  =   264 mm    [reference only]
-    Collapsed form:  P_flood = 160.56 * d + 415.19   (d in m below ground)
+    horizon: [10, 11, 12, 1]  (n = 4 months, peak = month 1)
+    z = 1.314 m below ground (Model B implied datum, D - α_B/β₃; α_B = +0.4184 m/month)
+    ρ = 1 - β₃ = 0.8247   ρⁿ = 0.4625
+    S_P =   353.5 mm    S_E =    79.0 mm
+    climatological totals: P = 468 mm   PET = 113 mm
+    λ = 1.158
+    P_flood (iterated)    =   542 mm    [1.16x climatology]
+    P_flood (old 1-step)  =   299 mm    [reference only]
+    Collapsed form:  P_flood = 193.40 * d + 373.76   (d in m below ground)
 
   C3o (Western Dune, open)
     h_0 = -1.026 m  (long-term mean of month-of-minimum)
     horizon: [10, 11, 12, 1, 2]  (n = 5 months, peak = month 2)
-    z = 2.249 m below ground (Model B implied datum, D - α_B/β₃; α_B = +0.1252 m/month)
-    ρ = 1 - β₃ = 0.9137   ρⁿ = 0.6370
-    S_P =   378.5 mm    S_E =   106.6 mm
-    climatological totals: P = 461 mm   PET = 132 mm
-    λ = 1.413
-    P_flood (iterated)    =   651 mm    [1.41x climatology]
-    P_flood (old 1-step)  =   361 mm    [reference only]
-    Collapsed form:  P_flood = 247.65 * d + 396.97   (d in m below ground)
+    z = 2.644 m below ground (Model B implied datum, D - α_B/β₃; α_B = +0.0838 m/month)
+    ρ = 1 - β₃ = 0.9206   ρⁿ = 0.6614
+    S_P =   456.1 mm    S_E =   108.5 mm
+    climatological totals: P = 544 mm   PET = 132 mm
+    λ = 1.344
+    P_flood (iterated)    =   731 mm    [1.34x climatology]
+    P_flood (old 1-step)  =   402 mm    [reference only]
+    Collapsed form:  P_flood = 274.79 * d + 449.50   (d in m below ground)
 
   C4 (Main Forest)
     h_0 = -1.638 m  (long-term mean of month-of-minimum)
     horizon: [10, 11, 12, 1, 2]  (n = 5 months, peak = month 2)
-    z = 4.376 m below ground (Model B implied datum, D - α_B/β₃; α_B = -0.0097 m/month)
-    ρ = 1 - β₃ = 0.9856   ρⁿ = 0.9302
-    S_P =   445.9 mm    S_E =   127.8 mm
-    climatological totals: P = 461 mm   PET = 132 mm
-    λ = 2.000
-    P_flood (iterated)    =   921 mm    [2.00x climatology]
-    P_flood (old 1-step)  =   697 mm    [reference only]
-    Collapsed form:  P_flood = 399.15 * d + 267.27   (d in m below ground)
+    z = 10.566 m below ground (Model B implied datum, D - α_B/β₃; α_B = -0.0481 m/month)
+    ρ = 1 - β₃ = 0.9930   ρⁿ = 0.9654
+    S_P =   535.8 mm    S_E =   130.2 mm
+    climatological totals: P = 544 mm   PET = 132 mm
+    λ = 1.853
+    P_flood (iterated)    =  1008 mm    [1.85x climatology]
+    P_flood (old 1-step)  =   751 mm    [reference only]
+    Collapsed form:  P_flood = 433.07 * d + 299.17   (d in m below ground)
 
   C3f (Western Dune, forest)
     h_0 = -1.397 m  (long-term mean of month-of-minimum)
     horizon: [10, 11, 12, 1, 2]  (n = 5 months, peak = month 2)
-    z = 2.596 m below ground (Model B implied datum, D - α_B/β₃; α_B = +0.0891 m/month)
-    ρ = 1 - β₃ = 0.9193   ρⁿ = 0.6566
-    S_P =   383.4 mm    S_E =   108.1 mm
-    climatological totals: P = 461 mm   PET = 132 mm
-    λ = 2.161
-    P_flood (iterated)    =   995 mm    [2.16x climatology]
-    P_flood (old 1-step)  =   635 mm    [reference only]
-    Collapsed form:  P_flood = 335.48 * d + 526.57   (d in m below ground)
+    z = 2.998 m below ground (Model B implied datum, D - α_B/β₃; α_B = +0.0504 m/month)
+    ρ = 1 - β₃ = 0.9282   ρⁿ = 0.6891
+    S_P =   464.0 mm    S_E =   110.6 mm
+    climatological totals: P = 544 mm   PET = 132 mm
+    λ = 2.009
+    P_flood (iterated)    =  1093 mm    [2.01x climatology]
+    P_flood (old 1-step)  =   698 mm    [reference only]
+    Collapsed form:  P_flood = 372.99 * d + 571.91   (d in m below ground)
 
 Model B (D-332): every threshold is run at the cluster's implied datum z; 0 cluster(s) left out with z not below ground.
 Note: P_flood_new supersedes the single-step formulation in prior drafts.
@@ -178,29 +178,29 @@ SECTION 5: SPRING MSL TRANSFER FUNCTIONS  (MSL_y from winter peak and Oct-Apr fo
   Predicting next-year MSL from antecedent winter peak.
 
   Lake_Edge:
-    MSL_y = (+0.336·h_max_winter) + (+0.00101·P_win_to_spr) + (-0.00090·PET_win_to_spr) + -0.570
-    R² = 0.770   |   n = 19 hydro years
-    p-values:  h_max_winter = 0.0487   P = 0.0011   PET = 0.4925   intercept = 0.0574
+    MSL_y = (+0.460·h_max_winter) + (+0.00061·P_win_to_spr) + (-0.00091·PET_win_to_spr) + -0.407
+    R² = 0.644   |   n = 19 hydro years
+    p-values:  h_max_winter = 0.0309   P = 0.0394   PET = 0.5814   intercept = 0.2467
 
   Eastern_Block:
-    MSL_y = (+0.717·h_max_winter) + (+0.00076·P_win_to_spr) + (-0.00142·PET_win_to_spr) + -0.286
-    R² = 0.910   |   n = 20 hydro years
-    p-values:  h_max_winter = 0.0000   P = 0.0051   PET = 0.2277   intercept = 0.2775
+    MSL_y = (+0.762·h_max_winter) + (+0.00051·P_win_to_spr) + (-0.00145·PET_win_to_spr) + -0.185
+    R² = 0.890   |   n = 20 hydro years
+    p-values:  h_max_winter = 0.0000   P = 0.0292   PET = 0.2686   intercept = 0.5101
 
   Western_Block:
-    MSL_y = (+0.832·h_max_winter) + (+0.00067·P_win_to_spr) + (-0.00132·PET_win_to_spr) + -0.288
-    R² = 0.953   |   n = 20 hydro years
-    p-values:  h_max_winter = 0.0000   P = 0.0141   PET = 0.2653   intercept = 0.2972
+    MSL_y = (+0.855·h_max_winter) + (+0.00045·P_win_to_spr) + (-0.00138·PET_win_to_spr) + -0.186
+    R² = 0.945   |   n = 20 hydro years
+    p-values:  h_max_winter = 0.0000   P = 0.0680   PET = 0.2907   intercept = 0.5243
 
   Forest:
-    MSL_y = (+0.886·h_max_winter) + (+0.00075·P_win_to_spr) + (-0.00051·PET_win_to_spr) + -0.494
-    R² = 0.981   |   n = 19 hydro years
-    p-values:  h_max_winter = 0.0000   P = 0.0021   PET = 0.6435   intercept = 0.0622
+    MSL_y = (+0.916·h_max_winter) + (+0.00038·P_win_to_spr) + (-0.00046·PET_win_to_spr) + -0.302
+    R² = 0.970   |   n = 19 hydro years
+    p-values:  h_max_winter = 0.0000   P = 0.1241   PET = 0.7484   intercept = 0.3379
 
   Coastal_Forest:
-    MSL_y = (+0.798·h_max_winter) + (+0.00050·P_win_to_spr) + (-0.00131·PET_win_to_spr) + -0.315
-    R² = 0.977   |   n = 19 hydro years
-    p-values:  h_max_winter = 0.0000   P = 0.0094   PET = 0.2004   intercept = 0.1933
+    MSL_y = (+0.808·h_max_winter) + (+0.00028·P_win_to_spr) + (-0.00141·PET_win_to_spr) + -0.192
+    R² = 0.968   |   n = 19 hydro years
+    p-values:  h_max_winter = 0.0000   P = 0.1186   PET = 0.2384   intercept = 0.4755
 
   Spring transfer table → 11_forecast_spring_transfer_functions.csv
   ✓ Saved: 11_forecast_02_spring_calibration.png  (145 dpi)

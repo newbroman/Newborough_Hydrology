@@ -26,7 +26,7 @@ tools/odt_edit.py as the next version. Numbers are fields: the page says so, and
 """
 from __future__ import annotations
 
-__version__ = "1.5.0"  # 2026-12-08 (Martin: "In the review artifacts can we add a voice dictation button so that I can dictate notes to paragrapghs?"): the template gains a 🎤 Dictate note button on every paragraph and caption (the page declares the dictation capability; hidden where the browser does not offer it); notes are a textarea. Was "1.4.0"  # 2026-12-08 (Martin: "paper M review doesnt have figures within the text"): --figures-inline moves each figure and its caption, on the PAGE only, to follow the first paragraph that cites it - for a document whose ODT keeps its figures in an end section (journal layout). blocks_src and every id are unchanged, so edits still apply to the ODT as before. Was "1.3.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: the usage error.
+__version__ = "1.5.1"  # 2027-01-01 (changelog 2027-01-01h; Martin): a paragraph that opens "Table 3 gives" is a paragraph, not a caption. Was "1.5.0"  # 2026-12-08 (Martin: "In the review artifacts can we add a voice dictation button so that I can dictate notes to paragrapghs?"): the template gains a 🎤 Dictate note button on every paragraph and caption (the page declares the dictation capability; hidden where the browser does not offer it); notes are a textarea. Was "1.4.0"  # 2026-12-08 (Martin: "paper M review doesnt have figures within the text"): --figures-inline moves each figure and its caption, on the PAGE only, to follow the first paragraph that cites it - for a document whose ODT keeps its figures in an end section (journal layout). blocks_src and every id are unchanged, so edits still apply to the ODT as before. Was "1.3.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: the usage error.
 # 1.3.0  # 2026-11-30 (Martin: "no figures or table headings in the paper c review doc"): tables are read from the ODT with their header rows (pandoc's ODT reader drops them from the mirror); odt_tables(), table_text(). Was "1.2.0"  # Hollingham (2026) — 2026-11-26 (Martin: "change the existing editing document to include the
 #   new drafts, so I can review them in place"). --compare-to CURRENT_MIRROR: the page is built from a DRAFT mirror and
 #   every block that differs from the current one is marked - "chg": "changed" (with "was", the current text, shown
@@ -118,7 +118,8 @@ def parse(md: str) -> list[dict]:
             for item in re.split(r"\n(?=-   )", t):
                 add("li", plain(item[4:]), item)
             continue
-        if re.match(r"^\*{0,3}(Figure|Table)\s*[\d.:]", t) or re.match(r"^\*{0,3}Figure\b", t):
+        prose = re.match(r"^(Figure|Table)s?\s+[A-Z]?\d+[a-z]?\s+[a-z]", t)   # "Table 3 gives ...": a paragraph, not a caption
+        if not prose and (re.match(r"^\*{0,3}(Figure|Table)\s*[A-Z]?[\d.:]", t) or re.match(r"^\*{0,3}Figure\b", t)):
             add("cap", plain(t), t)        # a caption the mirror keeps as its own paragraph
             continue
         add("p", plain(t), t)

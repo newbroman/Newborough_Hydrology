@@ -34,7 +34,7 @@ Outputs (outputs/26d_spring_summer_gap/):
 """
 from __future__ import annotations
 
-__version__ = "1.13.0"  # 2026-12-17 (Martin, Paper C v1_13: "approve"): fall_pre_b3_winter_2010_rho_bound_order_{min,max}, _rho_without_bound and _n_without_bound - the 2009/10 rank correlation over every order of the pre-fall fits at the beta_3 bound, and without them. Additive: no existing key moves. Was "1.12.0"  # 2026-12-10 (Martin: "add the pre-fall test"): the pre-fall drainage ranking without the model: each well's lag-1 autocorrelation of the calendar-month anomaly over FALL_PREFALL_WINDOW (utils.model_utils.model_free_efold), ranked against the 2009/10 winter shortfall and against Paper C's excess that drained (Script 25 25_31c A_null_m), each with the spatial test; columns rho1_pre, efold_mf_pre, n_mf_pre_pairs, A_null_m in 26d_fall_prefall_beta3.csv; fall_prefall_mf_* keys. Additive. Was "1.11.0"  # 2026-12-05 (J-42; Martin, cards review-2026-12-05-paperC-fig5-fall-panel "2. A separate figure for the fall" and review-2026-12-05-paperC-b3-fall "coloured by β₃"): 26d_fall_by_band_beta3.png, the 2009 fall by shore band (Script 25's 25_23/25_24), observed against the wells' own models, wells coloured by pre-fall beta_3. Plotting only. Was "1.10.3"  # 2026-11-29 (Martin: "every number should be a field"): fall_first_short_winter_start/_end and gap_window_start (dates). Additive. Was "1.10.2"  # 2026-11-29 (Martin: "1- correct"): spatial_partial_test(), fall_pre_b3_winter_2010_{b3_given_forest,forest_given_b3}_partial_{neff,p_spatial}. Additive. Was "1.10.1"  # 2026-11-29 (Martin: "are we sure the b3 map and the fall arent auto correlated?"; "use the corrected p-value"): spatial_rank_test(), fall_pre_b3_winter_2010_{moran_*, neff, p_spatial, r_detrended, p_detrended, r_within, p_within}. Additive. Was "1.10.0"  # 2026-11-29 (Martin: "why is fig 21 panel a and fig 19d ... cropped so it doesnt extend to all the wells in the forest?"; "perhaps the clue for the drop is the b3 map"; "Agree to the fix for the cropped surfaces ... and agree to your pre-fall B3 analysis"): a well found dry enters the winter-shortfall and spring-2012 surfaces by its bound (spring_bound, model_utils.dry_bounds), the triangles resting on a bound hatched; fall_low_n_dry_bound; beta_3 fitted before the fall (2005-01..2009-06) and from RECORD_FIT_START against the shortfall, 26d_fall_prefall_beta3.csv, 26d_fall_prefall_beta3_map.png, fall_prefall_b3_* and fall_{pre,post}_b3_winter_* keys. Additive. Was "1.9.0"  # 2026-11-29 (Martin: "I'd like to see a map of the timescales of the lowering of the drop"; then "it doesn't include all the wells that are monitored during that time"): 26d_fall_2009_step_window.csv, every well read through 2007-2011 given Script 25's step model with the shift searched in 2008-07..2010-06, and 26d_fall_2009_step_map.png, the month of each step mapped with the wells that did not step; fall_step_window_* keys, with a sensitivity (the search opened six months earlier) counting the wells whose month moves; then ("go ahead with the winter shortfall map ... Keep the step map"; "Make the maps surface maps") 26d_fall_winter_peaks.csv and 26d_fall_winter_shortfall_map.png (linear surfaces); then ("trace the lake catchment and go ahead") the ridge (DEM >= 20 m) outside the lake's DEM catchment against the plantation edge, 26d_fall_ridge_distances.csv, 26d_fall_ridge_catchment_map.png and fall_ridge_* / fall_winter_*_{ridge,forest}_* keys, each well's winter peak in 2008/09-2011/12 against its 2006/07-2008/09 mean, every well read then; fall_winter_* keys. Additive. Was "1.8.0"  # 2026-11-29 (Martin: "Add the pipeline number"): 26d_fall_2009_step_order.csv and fall_step_order_* keys: the 2009 step dates (Script 25's 25_21) against distance from Llyn Rhos Ddu, the coast and beta_3. Additive. Was "1.7.0"  # 2026-11-29 (Martin: "include why we can rule out measurement error"; "show me a map of the drop"): fall_wet_gap_m / fall_dry_gap_m, fall_net_{ceh,nw}_* (the gradient within each set of wells), fall_step_from_protocol_start_* (the step from 2007, one reading a month), and 26d_fall_2005_09_panels.png (the drop into 2012, what remains, the climate excess). Additive. Was "1.6.0"  # 2026-11-29 (Martin: "list what we have tried to explain this phenomena and why it is unexplained"): phase 6d, the tests the write-up rests on: the step against easting and distance from the shore (fall_map_step_east_*, _r2_*); winter effective rainfall before and after (fall_winter_er_*); each well's post-2010 rain relation predicting its 2006-09 springs (26d_fall_2005_09_climate.csv, fall_climate_*); wet and dry springs after the lowest (fall_wet_*, fall_dry_*). Additive. Was "1.5.0"  # 2026-11-29 (Martin: "the high period is not uniform and ... the wells behind the coast recover. ... write this up"): phase 6c, the fall-map wells year by year as departures from their own 2006-09 mean (26d_fall_2005_09_by_year.csv, 26d_fall_2005_09_timeline.png), and the recovery after the lowest spring (fall_low_*_half_m, fall_after_low_* keys). Additive. Was "1.4.1"  # 2026-11-29: the fall map's subtitle names the spring as the MSL of van Willegen et al. (2025), not "readings dated March-May" (the MSL is the mean of the levels closing February, March and April, read at the turns of Feb/Mar, Mar/Apr and Apr/May; D-189). Was "1.4.0"  # 2026-11-28 (Martin: "a map of the fall of 2005 to 2010 ... as a surface map"): 26d_fall_2005_09_per_well.csv and 26d_fall_2005_09_map.png, the step in the mean spring level at every well with springs in both blocks, linearly interpolated; fall_map_* keys. Additive. Was "1.3.0"  # 2026-11-28 (Martin: the 2005-09 fall "increased nearer the coast. Is this true?"): the long-record step against distance from the coast (Spearman, and the nearer and farther halves), gap_long_*_step_coast_* and *_half_m keys; per-well table in 26d_results.txt. Additive. Was "1.2.0"  # 2026-11-28: 26d_table.csv, Paper 1 Table 7 (each group over 2010-2025 and without its lowest and highest spring years). Was "1.1.0"  # 2026-11-28 (Martin: "shouldnt it be the post 2010 record?"): the robustness tests (all years; without the lowest spring; without the lowest and highest; from y0+3) for every group on its cluster-level wells, and counts of falling and significantly falling wells; network rows and keys unchanged. Was "1.0.0"  # 2026-11-27 (D-347 (4) Note; Martin 2026-11-27 "include the numbers, add a pipeline step"). First issue.
+__version__ = "1.14.1"  # 2026-12-30 (changelog 2026-12-30b): the surface test is Paper 1's Section 3.7 (was labelled 3.9). Labels only. Was "1.14.0"  # 2026-12-30 (D-394): the step group is read as text and the step-order test needs three wells, because on the warren's own rain record few wells keep a 2009 step; the step tests' climate term is Script 25's fading memory (D-395). Was "1.13.0"  # 2026-12-17 (Martin, Paper C v1_13: "approve"): fall_pre_b3_winter_2010_rho_bound_order_{min,max}, _rho_without_bound and _n_without_bound - the 2009/10 rank correlation over every order of the pre-fall fits at the beta_3 bound, and without them. Additive: no existing key moves. Was "1.12.0"  # 2026-12-10 (Martin: "add the pre-fall test"): the pre-fall drainage ranking without the model: each well's lag-1 autocorrelation of the calendar-month anomaly over FALL_PREFALL_WINDOW (utils.model_utils.model_free_efold), ranked against the 2009/10 winter shortfall and against Paper C's excess that drained (Script 25 25_31c A_null_m), each with the spatial test; columns rho1_pre, efold_mf_pre, n_mf_pre_pairs, A_null_m in 26d_fall_prefall_beta3.csv; fall_prefall_mf_* keys. Additive. Was "1.11.0"  # 2026-12-05 (J-42; Martin, cards review-2026-12-05-paperC-fig5-fall-panel "2. A separate figure for the fall" and review-2026-12-05-paperC-b3-fall "coloured by β₃"): 26d_fall_by_band_beta3.png, the 2009 fall by shore band (Script 25's 25_23/25_24), observed against the wells' own models, wells coloured by pre-fall beta_3. Plotting only. Was "1.10.3"  # 2026-11-29 (Martin: "every number should be a field"): fall_first_short_winter_start/_end and gap_window_start (dates). Additive. Was "1.10.2"  # 2026-11-29 (Martin: "1- correct"): spatial_partial_test(), fall_pre_b3_winter_2010_{b3_given_forest,forest_given_b3}_partial_{neff,p_spatial}. Additive. Was "1.10.1"  # 2026-11-29 (Martin: "are we sure the b3 map and the fall arent auto correlated?"; "use the corrected p-value"): spatial_rank_test(), fall_pre_b3_winter_2010_{moran_*, neff, p_spatial, r_detrended, p_detrended, r_within, p_within}. Additive. Was "1.10.0"  # 2026-11-29 (Martin: "why is fig 21 panel a and fig 19d ... cropped so it doesnt extend to all the wells in the forest?"; "perhaps the clue for the drop is the b3 map"; "Agree to the fix for the cropped surfaces ... and agree to your pre-fall B3 analysis"): a well found dry enters the winter-shortfall and spring-2012 surfaces by its bound (spring_bound, model_utils.dry_bounds), the triangles resting on a bound hatched; fall_low_n_dry_bound; beta_3 fitted before the fall (2005-01..2009-06) and from RECORD_FIT_START against the shortfall, 26d_fall_prefall_beta3.csv, 26d_fall_prefall_beta3_map.png, fall_prefall_b3_* and fall_{pre,post}_b3_winter_* keys. Additive. Was "1.9.0"  # 2026-11-29 (Martin: "I'd like to see a map of the timescales of the lowering of the drop"; then "it doesn't include all the wells that are monitored during that time"): 26d_fall_2009_step_window.csv, every well read through 2007-2011 given Script 25's step model with the shift searched in 2008-07..2010-06, and 26d_fall_2009_step_map.png, the month of each step mapped with the wells that did not step; fall_step_window_* keys, with a sensitivity (the search opened six months earlier) counting the wells whose month moves; then ("go ahead with the winter shortfall map ... Keep the step map"; "Make the maps surface maps") 26d_fall_winter_peaks.csv and 26d_fall_winter_shortfall_map.png (linear surfaces); then ("trace the lake catchment and go ahead") the ridge (DEM >= 20 m) outside the lake's DEM catchment against the plantation edge, 26d_fall_ridge_distances.csv, 26d_fall_ridge_catchment_map.png and fall_ridge_* / fall_winter_*_{ridge,forest}_* keys, each well's winter peak in 2008/09-2011/12 against its 2006/07-2008/09 mean, every well read then; fall_winter_* keys. Additive. Was "1.8.0"  # 2026-11-29 (Martin: "Add the pipeline number"): 26d_fall_2009_step_order.csv and fall_step_order_* keys: the 2009 step dates (Script 25's 25_21) against distance from Llyn Rhos Ddu, the coast and beta_3. Additive. Was "1.7.0"  # 2026-11-29 (Martin: "include why we can rule out measurement error"; "show me a map of the drop"): fall_wet_gap_m / fall_dry_gap_m, fall_net_{ceh,nw}_* (the gradient within each set of wells), fall_step_from_protocol_start_* (the step from 2007, one reading a month), and 26d_fall_2005_09_panels.png (the drop into 2012, what remains, the climate excess). Additive. Was "1.6.0"  # 2026-11-29 (Martin: "list what we have tried to explain this phenomena and why it is unexplained"): phase 6d, the tests the write-up rests on: the step against easting and distance from the shore (fall_map_step_east_*, _r2_*); winter effective rainfall before and after (fall_winter_er_*); each well's post-2010 rain relation predicting its 2006-09 springs (26d_fall_2005_09_climate.csv, fall_climate_*); wet and dry springs after the lowest (fall_wet_*, fall_dry_*). Additive. Was "1.5.0"  # 2026-11-29 (Martin: "the high period is not uniform and ... the wells behind the coast recover. ... write this up"): phase 6c, the fall-map wells year by year as departures from their own 2006-09 mean (26d_fall_2005_09_by_year.csv, 26d_fall_2005_09_timeline.png), and the recovery after the lowest spring (fall_low_*_half_m, fall_after_low_* keys). Additive. Was "1.4.1"  # 2026-11-29: the fall map's subtitle names the spring as the MSL of van Willegen et al. (2025), not "readings dated March-May" (the MSL is the mean of the levels closing February, March and April, read at the turns of Feb/Mar, Mar/Apr and Apr/May; D-189). Was "1.4.0"  # 2026-11-28 (Martin: "a map of the fall of 2005 to 2010 ... as a surface map"): 26d_fall_2005_09_per_well.csv and 26d_fall_2005_09_map.png, the step in the mean spring level at every well with springs in both blocks, linearly interpolated; fall_map_* keys. Additive. Was "1.3.0"  # 2026-11-28 (Martin: the 2005-09 fall "increased nearer the coast. Is this true?"): the long-record step against distance from the coast (Spearman, and the nearer and farther halves), gap_long_*_step_coast_* and *_half_m keys; per-well table in 26d_results.txt. Additive. Was "1.2.0"  # 2026-11-28: 26d_table.csv, Paper 1 Table 7 (each group over 2010-2025 and without its lowest and highest spring years). Was "1.1.0"  # 2026-11-28 (Martin: "shouldnt it be the post 2010 record?"): the robustness tests (all years; without the lowest spring; without the lowest and highest; from y0+3) for every group on its cluster-level wells, and counts of falling and significantly falling wells; network rows and keys unchanged. Was "1.0.0"  # 2026-11-27 (D-347 (4) Note; Martin 2026-11-27 "include the numbers, add a pipeline step"). First issue.
 SCRIPT_ID = "26d"
 VERSION = __version__
 
@@ -502,7 +502,7 @@ def plot_ridge_map(wp, ridge, cat, rfeed, forest, lake, out_path) -> None:
 
 
 def loo_linear(d: pd.DataFrame, col: str) -> tuple[float, float]:
-    """1.9.0: the test every surface in Paper 1 passes (Section 3.9): each well left out and predicted from the rest,
+    """1.9.0: the test every surface in Paper 1 passes (Section 3.7): each well left out and predicted from the rest,
     by the linear surface (nearest well outside the hull) and by the network mean. Returns the two median absolute
     errors; a surface is drawn only if the first is the smaller."""
     from scipy.interpolate import LinearNDInterpolator, NearestNDInterpolator
@@ -577,9 +577,9 @@ def plot_winter_shortfall_map(wp: pd.DataFrame, winter_wb: dict, lake, out_path)
         v = d[f"shortfall_{y}_m"]; ok = v.notna()
         e_s, e_m = loo_linear(d, f"shortfall_{y}_m")
         # Every panel is a surface (Martin, 2026-11-29: "make the 2008-2009 surface map coloured ... flag it as an
-        # exception in 3.9"); a panel that fails the Section 3.9 test says so on its face.
+        # exception in 3.7"); a panel that fails the Section 3.7 test says so on its face.
         # 1.10.0: a dry well enters the surface by its bound, so the surface reaches every well read that winter; the
-        # triangles it rests on are hatched (the fall there is at least as deep). The Section 3.9 test stays on the
+        # triangles it rests on are hatched (the fall there is at least as deep). The Section 3.7 test stays on the
         # wells read (loo_linear above).
         ds = d.assign(_v=v.fillna(d[f"shortfall_{y}_bound_m"]), _b=v.isna() & d[f"shortfall_{y}_bound_m"].notna())
         ds = ds[ds["_v"].notna()]
@@ -591,7 +591,7 @@ def plot_winter_shortfall_map(wp: pd.DataFrame, winter_wb: dict, lake, out_path)
                          alpha=0.7, zorder=3)
         ax.clabel(cl_, fmt="%.1f", fontsize=7, colors="white")
         if not e_s < e_m:
-            ax.text(0.99, 0.01, f"exception to the Section 3.9 test: the surface does not beat the network mean\n"
+            ax.text(0.99, 0.01, f"exception to the Section 3.7 test: the surface does not beat the network mean\n"
                     f"(left-out error {e_s:.2f} m against {e_m:.2f} m); drawn to show that nothing changed",
                     transform=ax.transAxes, ha="right", va="bottom", fontsize=8,
                     bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="#888888", alpha=0.9), zorder=6)
@@ -1380,7 +1380,7 @@ def main() -> int:
     import statsmodels.formula.api as smf
     from utils.map_utils import _safe_read_kml
     t21 = pd.read_csv(paths.DIR_25 / "25_21_step_vs_trend.csv")
-    so = t21[t21["first_step_group"].astype(str) == "2009"][["well", "dist_coast_m", "step_date", "step_date_decimal",
+    so = t21[t21["first_step_group"].astype(str).str.replace(".0", "", regex=False) == "2009"][["well", "dist_coast_m", "step_date", "step_date_decimal",
                                                                "step_size_mm"]].copy()
     feats = _safe_read_kml(paths.DATA_KML_FEATURES)
     feats = feats.set_crs(epsg=4326, allow_override=True).to_crs("EPSG:27700")
@@ -1398,7 +1398,8 @@ def main() -> int:
     _wc = pd.read_csv(paths.INT_WELLS_CLEAN, index_col=0, parse_dates=True)
     _cl = pd.read_csv(paths.INT_CLIMATE, index_col=0, parse_dates=True)
     _wb = (pd.to_numeric(_cl["P_m"], errors="coerce") - pd.to_numeric(_cl["PET"], errors="coerce")).dropna() * 1000.0
-    _cwb = (_wb - _wb.mean()).cumsum()                     # = Script 25's load_cwb()
+    _phi = 0.5 ** (1.0 / config.COASTAL_RAIN_MEMORY_HALF_LIFE_MO)      # D-395: Script 25's published_covariate(), up to
+    _cwb = ((_wb - _wb.mean()).ewm(alpha=1.0 - _phi, adjust=False).mean() / (1.0 - _phi))     # a constant and its start
     sw = windowed_steps(_wc, _cwb)
     _m = sw.merge(L[["E", "N", "dist_coast_m"]].reset_index().rename(columns={"w": "well"}), on="well", how="left")
     _cs = pd.read_csv(paths.INT_CLUSTER_STATS)
@@ -1413,7 +1414,7 @@ def main() -> int:
     _dm = _m[_m["step"] & (_m["step_size_mm"] < 0)].assign(months=lambda x: (x["step_date_decimal"] - 2009.0) * 12.0)
     _es, _em = loo_linear(_dm, "months")
     rpt.add("fall_step_window_loo_surface_months", _es, unit="months", note="median left-out error of the step-month "
-            "surface (Paper 1 Section 3.9 test), wells that step down")
+            "surface (Paper 1 Section 3.7 test), wells that step down")
     rpt.add("fall_step_window_loo_mean_months", _em, unit="months", note="median left-out error of the mean step month")
     _dn = _m[_m["step"] & (_m["step_size_mm"] < 0)]
     nw_ = (f"every well read through {FALL_STEP_FIT_WINDOW[0][:7]}..{FALL_STEP_FIT_WINDOW[1][:7]} ({FALL_STEP_MIN_SIDE}+ "
@@ -1479,7 +1480,7 @@ def main() -> int:
                          + (", ".join(_ws) or "none") + "; " + nwp)
         _es, _em = loo_linear(wp, col)
         rpt.add(f"fall_winter_{y}_loo_surface_m", _es, unit="m",
-                note="median left-out error of the linear surface (Paper 1 Section 3.9 test); " + nwp)
+                note="median left-out error of the linear surface (Paper 1 Section 3.7 test); " + nwp)
         rpt.add(f"fall_winter_{y}_loo_mean_m", _em, unit="m", note="median left-out error of the network mean; " + nwp)
         if y == min(yy for yy in FALL_WINTER_SHOW if float(wp[f"shortfall_{yy}_m"].median()) < -0.1):
             # 1.10.3 (Martin, 2026-11-29: "every number should be a field"; the highlight "a step in winter 2009/10"):
@@ -1653,34 +1654,37 @@ def main() -> int:
     result("2009 fall by winter", "; ".join(f"{y - 1}/{str(y)[2:]} median {wp[f'shortfall_{y}_m'].median():+.2f} m"
                                           for y in FALL_WINTER_SHOW))
     s_ = so.dropna(subset=["dist_lake_m", "step_date_decimal"])
-    r_d, p_d = stats.spearmanr(s_["dist_lake_m"], s_["step_date_decimal"])
-    r_s, p_s = stats.spearmanr(s_["dist_lake_m"], s_["step_size_mm"])
-    r_c, p_c = stats.spearmanr(s_["dist_coast_m"], s_["step_date_decimal"])
     nso = (f"Script 25's 2009 steps (25_21, first_step_group 2009), {len(s_)} wells; distance from Llyn Rhos Ddu "
            "(data/geo/Features.kml)")
     rpt.add("fall_step_order_n_wells", len(s_), unit="wells", note=nso)
-    rpt.add("fall_step_order_lake_rho", float(r_d), unit="", note="Spearman, step date against distance from the lake; " + nso)
-    rpt.add("fall_step_order_lake_p", float(p_d), unit="", note="its p; " + nso)
-    rpt.add("fall_step_order_size_lake_rho", float(r_s), unit="", note="Spearman, step size (mm, negative = drop) against distance from the lake; " + nso)
-    rpt.add("fall_step_order_size_lake_p", float(p_s), unit="", note="its p; " + nso)
-    rpt.add("fall_step_order_coast_rho", float(r_c), unit="", note="Spearman, step date against distance from the coast; " + nso)
-    rpt.add("fall_step_order_first_month", str(s_.sort_values("step_date_decimal")["step_date"].iloc[0]), unit="date",
-            note="earliest 2009 step: " + ", ".join(s_.loc[s_["step_date_decimal"] == s_["step_date_decimal"].min(), "well"].str.upper()))
-    rpt.add("fall_step_order_last_month", str(s_.sort_values("step_date_decimal")["step_date"].iloc[-1]), unit="date",
-            note="latest 2009 step: " + ", ".join(s_.loc[s_["step_date_decimal"] == s_["step_date_decimal"].max(), "well"].str.upper()))
-    rpt.add("fall_step_order_size_min_m", float(s_["step_size_mm"].abs().min()) / 1000.0, unit="m", note="smallest 2009 step; " + nso)
-    rpt.add("fall_step_order_size_max_m", float(s_["step_size_mm"].abs().max()) / 1000.0, unit="m", note="largest 2009 step; " + nso)
-    sb = s_.dropna(subset=["beta_3_drainage"])
-    if len(sb) >= 6:
-        z = lambda x: (x - x.mean()) / x.std()
-        f_ = smf.ols("d ~ zl + zb", data=pd.DataFrame({"d": sb["step_date_decimal"], "zl": z(sb["dist_lake_m"]),
-                                                      "zb": z(sb["beta_3_drainage"])})).fit()
-        nb = f"OLS of step date on standardized distance from the lake and beta_3, {len(sb)} wells with a beta_3; " + nso
-        rpt.add("fall_step_order_ols_n_wells", len(sb), unit="wells", note=nb)
-        rpt.add("fall_step_order_ols_lake_p", float(f_.pvalues["zl"]), unit="", note="p of the lake term; " + nb)
-        rpt.add("fall_step_order_ols_beta3_p", float(f_.pvalues["zb"]), unit="", note="p of the beta_3 term; " + nb)
-    result("2009 step order", f"{len(s_)} wells: date against distance from the lake rho {r_d:+.2f} (p {p_d:.4f}), size "
-           f"{r_s:+.2f}; against the coast {r_c:+.2f}")
+    if len(s_) >= 3:   # with too few 2009 steps there is no order to test (D-394: none on the warren's own rain record)
+        r_d, p_d = stats.spearmanr(s_["dist_lake_m"], s_["step_date_decimal"])
+        r_s, p_s = stats.spearmanr(s_["dist_lake_m"], s_["step_size_mm"])
+        r_c, p_c = stats.spearmanr(s_["dist_coast_m"], s_["step_date_decimal"])
+        rpt.add("fall_step_order_lake_rho", float(r_d), unit="", note="Spearman, step date against distance from the lake; " + nso)
+        rpt.add("fall_step_order_lake_p", float(p_d), unit="", note="its p; " + nso)
+        rpt.add("fall_step_order_size_lake_rho", float(r_s), unit="", note="Spearman, step size (mm, negative = drop) against distance from the lake; " + nso)
+        rpt.add("fall_step_order_size_lake_p", float(p_s), unit="", note="its p; " + nso)
+        rpt.add("fall_step_order_coast_rho", float(r_c), unit="", note="Spearman, step date against distance from the coast; " + nso)
+        rpt.add("fall_step_order_first_month", str(s_.sort_values("step_date_decimal")["step_date"].iloc[0]), unit="date",
+                note="earliest 2009 step: " + ", ".join(s_.loc[s_["step_date_decimal"] == s_["step_date_decimal"].min(), "well"].str.upper()))
+        rpt.add("fall_step_order_last_month", str(s_.sort_values("step_date_decimal")["step_date"].iloc[-1]), unit="date",
+                note="latest 2009 step: " + ", ".join(s_.loc[s_["step_date_decimal"] == s_["step_date_decimal"].max(), "well"].str.upper()))
+        rpt.add("fall_step_order_size_min_m", float(s_["step_size_mm"].abs().min()) / 1000.0, unit="m", note="smallest 2009 step; " + nso)
+        rpt.add("fall_step_order_size_max_m", float(s_["step_size_mm"].abs().max()) / 1000.0, unit="m", note="largest 2009 step; " + nso)
+        sb = s_.dropna(subset=["beta_3_drainage"])
+        if len(sb) >= 6:
+            z = lambda x: (x - x.mean()) / x.std()
+            f_ = smf.ols("d ~ zl + zb", data=pd.DataFrame({"d": sb["step_date_decimal"], "zl": z(sb["dist_lake_m"]),
+                                                          "zb": z(sb["beta_3_drainage"])})).fit()
+            nb = f"OLS of step date on standardized distance from the lake and beta_3, {len(sb)} wells with a beta_3; " + nso
+            rpt.add("fall_step_order_ols_n_wells", len(sb), unit="wells", note=nb)
+            rpt.add("fall_step_order_ols_lake_p", float(f_.pvalues["zl"]), unit="", note="p of the lake term; " + nb)
+            rpt.add("fall_step_order_ols_beta3_p", float(f_.pvalues["zb"]), unit="", note="p of the beta_3 term; " + nb)
+        result("2009 step order", f"{len(s_)} wells: date against distance from the lake rho {r_d:+.2f} (p {p_d:.4f}), size "
+               f"{r_s:+.2f}; against the coast {r_c:+.2f}")
+    else:
+        result("2009 step order", f"{len(s_)} wells with a 2009 step: no order to test")
     result("2005-09 fall: measurement", f"gap wet {gap_w:+.2f} / dry {gap_d:+.2f} m; step from {FALL_PROTOCOL_START} "
            f"{st7.median():+.2f} m ({len(st7)} wells)")
     result("2005-09 fall: tests", f"easting rho {rho_e:+.2f} against shore {rho:+.2f} (R2 {_r2(['E']):.2f} / "

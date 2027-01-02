@@ -1,0 +1,25 @@
+fall,source,n_wells,loo_rmse_m,centre_E,centre_N
+as read,mean only,21,0.166,,
+as read,shore,21,0.1123,,
+as read,forest edge,21,0.1287,,
+as read,lake,21,0.1377,,
+as read,ridge,21,0.1605,,
+as read,free centre,21,0.0749,239500.0,363150.0
+"climate taken off, Thornthwaite",mean only,21,0.1706,,
+"climate taken off, Thornthwaite",shore,21,0.1226,,
+"climate taken off, Thornthwaite",forest edge,21,0.137,,
+"climate taken off, Thornthwaite",lake,21,0.142,,
+"climate taken off, Thornthwaite",ridge,21,0.1527,,
+"climate taken off, Thornthwaite",free centre,21,0.0748,239500.0,363450.0
+"climate taken off, Penman-Monteith",mean only,21,0.1856,,
+"climate taken off, Penman-Monteith",shore,21,0.141,,
+"climate taken off, Penman-Monteith",forest edge,21,0.1435,,
+"climate taken off, Penman-Monteith",lake,21,0.1554,,
+"climate taken off, Penman-Monteith",ridge,21,0.1636,,
+"climate taken off, Penman-Monteith",free centre,21,0.0983,239500.0,363600.0
+as read,"free centre on the site, log",21,0.0962,240100.0,363450.0
+as read,"free centre on the site, straight",21,0.0718,240700.0,363450.0
+"climate taken off, Thornthwaite","free centre on the site, log",21,0.079,240100.0,363600.0
+"climate taken off, Thornthwaite","free centre on the site, straight",21,0.0794,240100.0,363450.0
+"climate taken off, Penman-Monteith","free centre on the site, log",21,0.1057,240100.0,363750.0
+"climate taken off, Penman-Monteith","free centre on the site, straight",21,0.081,240100.0,363450.0

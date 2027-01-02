@@ -7,7 +7,7 @@ Paper M has no pipeline of its own (D-383). Every number in it is an ODF field s
 **To reproduce the paper's numbers:**
 
 ```bash
-python3 run_analysis.py --paper M            # the 37 steps below, in pipeline order
+python3 run_analysis.py --paper M            # the 41 steps below, in pipeline order
 python3 tools/paper_route.py --paper M --verify   # do the paper's fields recompute from the CSVs the run wrote?
 ```
 
@@ -15,9 +15,9 @@ python3 tools/paper_route.py --paper M --verify   # do the paper's fields recomp
 
 ## Summary
 
-- **473 fields** shown (879 uses in the text, tables and captions): 442 from the outputs of 19 steps, 31 from constants in `src/utils`. A further 92 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
-- **25 figures** and **6 tables**, each traced to the step that makes it.
-- **The route: 37 of the 79 steps** of a full run (19 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
+- **138 fields** shown (264 uses in the text, tables and captions): 113 from the outputs of 15 steps, 25 from constants in `src/utils`. A further 0 are declared in the paper but not shown; they are listed below with 0 uses and bring no step into the route.
+- **36 figures** and **21 tables**, each traced to the step that makes it.
+- **The route: 41 of the 101 steps** of a full run (21 write something the paper uses; the rest are upstream of them, through the inputs each step declares).
 
 ## The run order
 
@@ -25,18 +25,18 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 
 | Step | Script | What it does | In the route because | Outputs the paper uses |
 |---|---|---|---|---|
-| 1 | `01_data_prep.py` | Data preparation | 7 field(s); feeds 01b_water_table, 02_clustering, 03_state_space_model, 06_pearson_extended, 07_spatial_coefficients, 08_model_benchmarking, run_10_clearfell, 00_climate_summary, 14_climate_projections, 12_figure_site_overview, 15_depth_dependent_pet, 16_water_bal, 18_wtf_spatial, 19_spatial_groundwater, 20_spatial_figures, 25_coastal_gradient, 26_van_willegen_msl, 26b_van_willegen_msl_projections, 26d_spring_summer_gap, 30_c4_drainage_identifiability, 38_coastal_transect, 39_ccw_hindcast, 40_shoreline_retreat, 43_ranwell_sites, 44_ranwell_hindcast, 45_wet_area_model, 47b_hindcast_paper, 48_pastas_crosscheck, 50a_record_length, 50b_datum_bases, 50c_transfer, 48b_pastas_robustness, 48c_estimator_synthetic, 39b_hindcast_2005_09, 51_cluster_gap_fill | `01_report_numbers.csv` |
-| 2 | `01b_water_table.py` | The water table | 3 field(s); feeds 08_model_benchmarking, 19_spatial_groundwater, 20_spatial_figures, 44_ranwell_hindcast, 48_pastas_crosscheck, 50a_record_length, 50b_datum_bases, 39b_hindcast_2005_09 | `01b_report_numbers.csv` |
-| 3 | `02_clustering.py` | Behavioural clustering | feeds 03_state_space_model, 06_pearson_extended, 08_model_benchmarking, run_10_clearfell, 14_climate_projections, 15_depth_dependent_pet, 18_wtf_spatial, 19_spatial_groundwater, 25_coastal_gradient, 26_van_willegen_msl, 26d_spring_summer_gap, 30_c4_drainage_identifiability, 44_ranwell_hindcast, 51_cluster_gap_fill | — |
-| 4 | `03_state_space_model.py` | State-space regression + LCSC | 4 field(s); feeds 01_data_prep, 07_spatial_coefficients, 08_model_benchmarking, run_10_clearfell, 15_depth_dependent_pet, 16_water_bal, 18_wtf_spatial, 19_spatial_groundwater, 20_spatial_figures, 25_coastal_gradient, 26_van_willegen_msl, 26b_van_willegen_msl_projections, 26d_spring_summer_gap, 38_coastal_transect, 39_ccw_hindcast, 44_ranwell_hindcast, 45_wet_area_model, 47b_hindcast_paper, 48_pastas_crosscheck, 50a_record_length, 50b_datum_bases, 50c_transfer, 48b_pastas_robustness, 48c_estimator_synthetic, 39b_hindcast_2005_09, 51_cluster_gap_fill | `03_report_numbers.csv` |
+| 1 | `01_data_prep.py` | Data preparation | 4 field(s); feeds 01b_water_table, 02_clustering, 03_state_space_model, 06_pearson_extended, 07_spatial_coefficients, 08_model_benchmarking, run_10_clearfell, 00_climate_summary, 14_climate_projections, 12_figure_site_overview, 15_depth_dependent_pet, 16_water_bal, 18_wtf_spatial, 19_spatial_groundwater, 20_spatial_figures, 25_coastal_gradient, 26_van_willegen_msl, 26b_van_willegen_msl_projections, 26d_spring_summer_gap, 38_coastal_transect, 39_ccw_hindcast, 40_shoreline_retreat, 43_ranwell_sites, 44_ranwell_hindcast, 45_wet_area_model, 47b_hindcast_paper, 48_pastas_crosscheck, 50a_record_length, 50b_datum_bases, 50c_transfer, 48b_pastas_robustness, 39b_hindcast_2005_09, 48e_balance_level, 48j_rain_gauges, 48p_test_period_weather, 51_cluster_gap_fill | `01_report_numbers.csv` |
+| 2 | `01b_water_table.py` | The water table | 2 field(s); feeds 08_model_benchmarking, 19_spatial_groundwater, 20_spatial_figures, 44_ranwell_hindcast, 48_pastas_crosscheck, 50a_record_length, 50b_datum_bases, 39b_hindcast_2005_09, 48e_balance_level | `01b_report_numbers.csv` |
+| 3 | `02_clustering.py` | Behavioural clustering | feeds 03_state_space_model, 06_pearson_extended, 08_model_benchmarking, run_10_clearfell, 14_climate_projections, 15_depth_dependent_pet, 18_wtf_spatial, 19_spatial_groundwater, 25_coastal_gradient, 26_van_willegen_msl, 26d_spring_summer_gap, 44_ranwell_hindcast, 51_cluster_gap_fill | — |
+| 4 | `03_state_space_model.py` | State-space regression + LCSC | 4 field(s); feeds 01_data_prep, 07_spatial_coefficients, 08_model_benchmarking, run_10_clearfell, 15_depth_dependent_pet, 16_water_bal, 18_wtf_spatial, 19_spatial_groundwater, 20_spatial_figures, 25_coastal_gradient, 26_van_willegen_msl, 26b_van_willegen_msl_projections, 26d_spring_summer_gap, 38_coastal_transect, 39_ccw_hindcast, 44_ranwell_hindcast, 45_wet_area_model, 47b_hindcast_paper, 48_pastas_crosscheck, 50a_record_length, 50b_datum_bases, 50c_transfer, 48b_pastas_robustness, 39b_hindcast_2005_09, 48e_balance_level, 48j_rain_gauges, 51_cluster_gap_fill | `03_report_numbers.csv` |
 | 7 | `06_pearson_extended.py` | Pearson extended network integration | feeds 01_data_prep, run_10_clearfell, 25_coastal_gradient, 26_van_willegen_msl, 51_cluster_gap_fill | — |
 | 8 | `07_spatial_coefficients.py` | Spatial coefficient mapping | feeds run_10_clearfell | — |
-| 9 | `08_model_benchmarking.py` | Model benchmarking | 16 field(s); Figure 6; Table 3; feeds 18_wtf_spatial, 48_pastas_crosscheck, 50a_record_length | `08_lcsc_07_wellset_mean_free_run.png`, `08_perwell_nse.csv`, `08_report_numbers.csv`, `08_wellset_nse_medians.csv` |
-| 11 | `run_10_clearfell.py` | Clear-fell BACI analysis suite | 14 field(s); feeds 01_data_prep, 19_spatial_groundwater, 20_spatial_figures, 25_coastal_gradient | `10_consolidated_report_numbers.csv` |
-| 15 | `00_climate_summary.py` | Climate summary outputs | 2 field(s); feeds 14_climate_projections | `00_report_numbers.csv` |
+| 9 | `08_model_benchmarking.py` | Model benchmarking | feeds 18_wtf_spatial, 48_pastas_crosscheck, 50a_record_length | — |
+| 11 | `run_10_clearfell.py` | Clear-fell BACI analysis suite | 5 field(s); feeds 01_data_prep, 19_spatial_groundwater, 20_spatial_figures, 25_coastal_gradient | `10_consolidated_report_numbers.csv` |
+| 15 | `00_climate_summary.py` | Climate summary outputs | 1 field(s); feeds 14_climate_projections | `00_report_numbers.csv` |
 | 16 | `14_climate_projections.py` | Figure: Climate trajectory projections | feeds 25_coastal_gradient | — |
 | 18 | `12_figure_site_overview.py` | Figure: DEM site overview | 1 field(s) | `12_report_numbers.csv` |
-| 20 | `15_depth_dependent_pet.py` | Depth-dependent PET analysis | feeds 16_water_bal, 19_spatial_groundwater, 50b_datum_bases | — |
+| 20 | `15_depth_dependent_pet.py` | Depth-dependent PET analysis | feeds 16_water_bal, 19_spatial_groundwater, 50b_datum_bases, 48e_balance_level | — |
 | 22 | `16_water_bal.py` | Water balance decomposition | feeds 20_spatial_figures | — |
 | 23 | `18_wtf_spatial.py` | WTF spatial analysis and Sy mapping | feeds 01_data_prep, 19_spatial_groundwater, 20_spatial_figures | — |
 | 24 | `19_spatial_groundwater.py` | Spatial groundwater analysis | feeds 50b_datum_bases | — |
@@ -45,57 +45,72 @@ Step numbers are the pipeline's own (`python3 run_analysis.py --step sN`). *In t
 | 31 | `26_van_willegen_msl.py` | Van Willegen 5-year MSL aggregation | feeds 20_spatial_figures, 26b_van_willegen_msl_projections, 26d_spring_summer_gap, 44_ranwell_hindcast | — |
 | 32 | `26b_van_willegen_msl_projections.py` | UKCP18 MSL5 climate projections | feeds 19_spatial_groundwater | — |
 | 34 | `26d_spring_summer_gap.py` | Spring level against the summer minimum that follows it, from 2010 | feeds 40_shoreline_retreat | — |
-| 37 | `30_c4_drainage_identifiability.py` | Cluster framework diagnostic | 4 field(s) | `30_c4_report_numbers.csv` |
 | 48 | `38_coastal_transect.py` | Coast-to-inland MAM transect | feeds 40_shoreline_retreat | — |
-| 49 | `39_ccw_hindcast.py` | SSM hindcast against the 1989–96 CCW record | 78 field(s); Figure 9; feeds 50a_record_length, 50b_datum_bases, 48b_pastas_robustness, 39b_hindcast_2005_09 | `39_04_hindcast.png`, `39_report_numbers.csv` |
+| 49 | `39_ccw_hindcast.py` | SSM hindcast against the 1989–96 CCW record | 21 field(s); feeds 50a_record_length, 50b_datum_bases, 48b_pastas_robustness, 39b_hindcast_2005_09 | `39_report_numbers.csv` |
 | 50 | `40_shoreline_retreat.py` | Shoreline retreat from the digitised coastline epochs | feeds 20_spatial_figures, 25_coastal_gradient, 38_coastal_transect, 44_ranwell_hindcast | — |
 | 55 | `43_ranwell_sites.py` | Ranwell Fig 3 water-table sites | feeds 44_ranwell_hindcast | — |
-| 56 | `44_ranwell_hindcast.py` | Ranwell's 1951–53 readings against the SSM hindcast and the modern water-table surface | 11 field(s); Figure 10; Table 1; Table C1; feeds 50b_datum_bases, 50c_transfer | `44_04_hindcast_metrics.csv`, `44_07c_hindcast_paper.png`, `44_report_numbers.csv` |
-| 57 | `45_wet_area_model.py` | The Sentinel-2 wet-area model | feeds 46_wet_area_feed | `45_report_numbers.csv` |
+| 56 | `44_ranwell_hindcast.py` | Ranwell's 1951–53 readings against the SSM hindcast and the modern water-table surface | 5 field(s); feeds 50b_datum_bases, 50c_transfer | `44_report_numbers.csv` |
+| 57 | `45_wet_area_model.py` | The Sentinel-2 wet-area model | feeds 46_wet_area_feed | — |
 | 58 | `46_wet_area_feed.py` | The public wet-area feed living/wet_area_model.json | feeds 19_spatial_groundwater, 47b_hindcast_paper | — |
-| 59 | `47b_hindcast_paper.py` | The century hindcast's numbers and paper figure without the film | 8 field(s); Figure 13 | `47_06b_free_run_vs_wells_paper.png`, `47_report_numbers.csv` |
-| 61 | `48_pastas_crosscheck.py` | Pastas cross-check of the per-well SSM | 89 field(s); Figure 1; Figure 2; Figure 3; Figure 4; Figure 5; Figure B1; Table 1; Table 2; feeds 50a_record_length, 50b_datum_bases, 50c_transfer, 48b_pastas_robustness | `48_01_pastas_vs_ssm.png`, `48_06_wellset_summary.csv`, `48_08_site_map.png`, `48_09_data_sources.csv`, `48_11_well_records.png`, `48_12_water_budget.png`, `48_13_open_dune_mean_1930.png`, `48_14_floor_depth.png`, `48_report_numbers.csv` |
-| 62 | `50a_record_length.py` *(optin)* | What the record length decides | 35 field(s); Figure 8; Table 2; feeds 50c_transfer | `50_06_record_length_paper.png`, `50a_report_numbers.csv` |
-| 63 | `50b_datum_bases.py` *(optin)* | Which datum and drainage base the record supports | 61 field(s); Figure 7; Figure 14; Figure A1; Figure A2; Figure A3; Figure A4; Figure A5; Figure A6; Figure A7; Figure A8; Figure A9; feeds 50c_transfer, 48b_pastas_robustness | `50_56_split_model_b.png`, `50_57_split_every_well_coastal_forest.png`, `50_57_split_every_well_main_forest.png`, `50_57_split_every_well_open_dune_part1.png`, `50_57_split_every_well_open_dune_part2.png`, `50_57_split_every_well_open_dune_part3.png`, `50_57_split_every_well_open_dune_part4.png`, `50_57_split_every_well_open_dune_part5.png`, `50_57_split_every_well_open_dune_part6.png`, `50_57_split_every_well_pine_forest_other.png`, `50_61_projection_by_pet_method.png`, `50b_report_numbers.csv` |
-| 64 | `50c_transfer.py` *(optin)* | Transfer between wells | 16 field(s); Figure 15 | `50_55_decision_tree_wells.png`, `50c_report_numbers.csv` |
-| 67 | `48b_pastas_robustness.py` *(optin)* | Paper M's three out-of-sample tests with Pastas's own coefficients, a robustness check | 36 field(s); Table B1; feeds 48c_estimator_synthetic | `48b_report_numbers.csv`, `50_68_pastas_verdicts.csv` |
-| 68 | `48c_estimator_synthetic.py` *(optin)* | The estimator synthetic test | 17 field(s) | `48c_report_numbers.csv` |
-| 69 | `39b_hindcast_2005_09.py` *(optin)* | The 2005–09 hindcast | 7 field(s) | `39b_report_numbers.csv` |
-| 78 | `51_cluster_gap_fill.py` *(optin)* | Filling gaps in the record from cluster-mates | 33 field(s); Figure 11; Figure 12 | `51_10_gap_fill_nearest.png`, `51_11_gap_fill_example.png`, `51_report_numbers.csv` |
+| 59 | `47b_hindcast_paper.py` | The century hindcast's numbers and paper figure without the film | 2 field(s) | `47_report_numbers.csv` |
+| 63 | `48_pastas_crosscheck.py` | Pastas cross-check of the per-well SSM | 15 field(s); Figure 1; Figure 2; feeds 50a_record_length, 50b_datum_bases, 50c_transfer, 48b_pastas_robustness | `48_08_site_map_open43.png`, `48_11_well_records_open43.png`, `48_report_numbers.csv` |
+| 64 | `50a_record_length.py` *(optin)* | What the record length decides | 9 field(s); feeds 50c_transfer | `50a_report_numbers.csv` |
+| 65 | `50b_datum_bases.py` *(optin)* | Which datum and drainage base the record supports | 11 field(s); Figure A3; Figure A4; Figure A5; Figure A6; Figure A7; Figure A9; feeds 50c_transfer, 48b_pastas_robustness | `50_57b_split_every_well_main_forest_part1.png`, `50_57b_split_every_well_main_forest_part2.png`, `50_57b_split_every_well_open_dune_part3.png`, `50_57b_split_every_well_open_dune_part4.png`, `50_57b_split_every_well_open_dune_part5.png`, `50_57b_split_every_well_wmc3.png`, `50b_report_numbers.csv` |
+| 66 | `50c_transfer.py` *(optin)* | Transfer between wells | feeds 48r_transfer_distance | — |
+| 69 | `48b_pastas_robustness.py` *(optin)* | Paper M's three out-of-sample tests with Pastas's own coefficients, a robustness check | 5 field(s) | `48b_report_numbers.csv` |
+| 71 | `39b_hindcast_2005_09.py` *(optin)* | The 2005–09 hindcast | 3 field(s) | `39b_report_numbers.csv` |
+| 75 | `48e_balance_level.py` *(optin)* | The fitted level as the place where inflow equals outflow | Figure 13 | `48e_06_dome_balance.png` |
+| 80 | `48j_rain_gauges.py` *(optin)* | The rain gauges within 30 km against RAF Valley | Figure D1 | `48j_06_rain_gauges.png` |
+| 84 | `48m_dome_level.py` *(optin)* | A fitted level that carries a share of the groundwater dome's own movement | Figure E1; Figure E2 | `48m_07_errors_and_projection.png`, `48m_08_dome_2080s.png` |
+| 87 | `48p_test_period_weather.py` *(optin)* | The rainfall and PET of each period the forecasts are fitted on or tested against, by year and by summer | Figure 3 | `48p_03_weather.png` |
+| 89 | `48r_transfer_distance.py` *(optin)* | Borrowed fitted-level coefficients against the distance to the donor, every open-dune well as a donor | Figure 17; Figure G3 | `48r_03_transfer_distance.png`, `48r_05_decision_tree.png` |
+| 92 | `48u_learnt_models.py` *(optin)* | A lagged-weather regression and an average with random trees, against the fitted-level model | Figure 15 | `48u_05_forecast_2026.png` |
+| 100 | `51_cluster_gap_fill.py` *(optin)* | Filling gaps in the record from cluster-mates | 25 field(s) | `51_report_numbers.csv` |
 
 *(optin)*: an opt-in diagnostic, outside a plain `--full` run but part of `--with-supplementary` and of this route.
 
 ## Figures
 
-*Identified by*: how the embedded picture was tied to its output — its file **name** (the output's name, or its stem as a JPEG), the **caption** (which names the file), or the **picture** itself (its pixels against every picture output of the same shape; the mean difference, 0–255, and the runner-up's are given). Whether the embedded copy is current is `--verify`'s question. Here: 25 by name.
+*Identified by*: how the embedded picture was tied to its output — its file **name** (the output's name, or its stem as a JPEG), the **caption** (which names the file), or the **picture** itself (its pixels against every picture output of the same shape; the mean difference, 0–255, and the runner-up's are given). Whether the embedded copy is current is `--verify`'s question. Here: 16 by picture, 20 by unidentified:.
 
 | Figure | Caption (first sentence) | Output | Step | Identified by |
 |---|---|---|---|---|
-| Figure 1 | The reference wells by well group: the open dune, the coastal forest, the main forest and the two other forest wells. | `outputs/48_pastas_crosscheck/48_08_site_map.png` | `48_pastas_crosscheck.py` | name |
-| Figure 2 | Each reference well’s record, January 2010 to February 2026, by well group, with wells ordered by first reading. | `outputs/48_pastas_crosscheck/48_11_well_records.png` | `48_pastas_crosscheck.py` | name |
-| Figure 3 | The fixed-floor model refitted at each of the 66 reference wells with its floor at every depth from 0.5 to 8.0 m below ground, on the comparison … | `outputs/48_pastas_crosscheck/48_14_floor_depth.png` | `48_pastas_crosscheck.py` | name |
-| Figure 4 | The four models at CEH18, open dune. | `outputs/48_pastas_crosscheck/48_12_water_budget.png` | `48_pastas_crosscheck.py` | name |
-| Figure 5 | The four models at CEH18, open dune, run from December 1930 on the RAF Valley weather. | `outputs/48_pastas_crosscheck/48_13_open_dune_mean_1930.png` | `48_pastas_crosscheck.py` | name |
-| Figure 6 | The runs Table 3 scores, by well set: the mean observed level (black) against the mean of each model’s free run. | `outputs/08_model_benchmarking/08_lcsc_07_wellset_mean_free_run.png` | `08_model_benchmarking.py` | name |
-| Figure 7 | The split-sample test at January 2018, across every well. | `outputs/50b_datum_bases/50_56_split_model_b.png` | `50b_datum_bases.py` | name |
-| Figure 8 | How much record each model needs. | `outputs/50a_record_length/50_06_record_length_paper.png` | `50a_record_length.py` | name |
-| Figure 9 | The per-well hindcast of 1989–96. | `outputs/39_ccw_hindcast/39_04_hindcast.png` | `39_ccw_hindcast.py` | name |
-| Figure 10 | Ranwell’s 1951–53 monthly mean levels at the three headline sites (black) against the free run at the paired well of the fitted-floor model (green) … | `outputs/44_ranwell_hindcast/44_07c_hindcast_paper.png` | `44_ranwell_hindcast.py` | name |
-| Figure 11 | Filling gaps from neighbouring wells (Section 4.5). | `outputs/51_cluster_gap_fill/51_10_gap_fill_nearest.png` | `51_cluster_gap_fill.py` | name |
-| Figure 12 | What a filled record looks like: one well from each test stretch of Figure 11, its readings hidden and refilled as the test does. | `outputs/51_cluster_gap_fill/51_11_gap_fill_example.png` | `51_cluster_gap_fill.py` | name |
-| Figure 13 | The open-dune rule (Section 3.6) run freely from 1930 on the RAF Valley weather (green), against the median of the 37 open-dune wells the rule is … | `outputs/47_hindcast_film/47_06b_free_run_vs_wells_paper.png` | `47b_hindcast_paper.py` | name |
-| Figure 14 | The projected summer fall of the water table under UKCP18 RCP8.5, in the 2050s (left) and the 2080s (right), with PET worked out four ways: by … | `outputs/50b_datum_bases/50_61_projection_by_pet_method.png` | `50b_datum_bases.py` | name |
-| Figure 15 | What the model lets you predict (Section 5.3). | `outputs/50c_transfer/50_55_decision_tree_wells.png` | `50c_transfer.py` | name |
-| Figure A1 | Open dune, part 1 of 6. | `outputs/50b_datum_bases/50_57_split_every_well_open_dune_part1.png` | `50b_datum_bases.py` | name |
-| Figure A2 | Open dune, part 2 of 6. | `outputs/50b_datum_bases/50_57_split_every_well_open_dune_part2.png` | `50b_datum_bases.py` | name |
-| Figure A3 | Open dune, part 3 of 6. | `outputs/50b_datum_bases/50_57_split_every_well_open_dune_part3.png` | `50b_datum_bases.py` | name |
-| Figure A4 | Open dune, part 4 of 6. | `outputs/50b_datum_bases/50_57_split_every_well_open_dune_part4.png` | `50b_datum_bases.py` | name |
-| Figure A5 | Open dune, part 5 of 6. | `outputs/50b_datum_bases/50_57_split_every_well_open_dune_part5.png` | `50b_datum_bases.py` | name |
-| Figure A6 | Open dune, part 6 of 6. | `outputs/50b_datum_bases/50_57_split_every_well_open_dune_part6.png` | `50b_datum_bases.py` | name |
-| Figure A7 | Coastal forest. | `outputs/50b_datum_bases/50_57_split_every_well_coastal_forest.png` | `50b_datum_bases.py` | name |
-| Figure A8 | Main forest. | `outputs/50b_datum_bases/50_57_split_every_well_main_forest.png` | `50b_datum_bases.py` | name |
-| Figure A9 | Other pine-forest wells. | `outputs/50b_datum_bases/50_57_split_every_well_pine_forest_other.png` | `50b_datum_bases.py` | name |
-| Figure B1 | Each well’s coefficients as fitted by Pastas, with its autoregressive noise model, against the fitted-floor model’s, on the full record, January 2010 … | `outputs/48_pastas_crosscheck/48_01_pastas_vs_ssm.png` | `48_pastas_crosscheck.py` | name |
+| Figure 1 | The reference wells by group: the 43 open-dune wells the models are compared on, the 7 open-dune wells first read after 2010, the main forest, the … | `outputs/48_pastas_crosscheck/48_08_site_map_open43.png` | `48_pastas_crosscheck.py` | picture (mean 0.0, next 39.5 (25_12_window_sweep.png)) |
+| Figure 2 | Each reference well’s modern record, from the network’s first reading in March 2005 to February 2026, by well group, with wells ordered by first … | `outputs/48_pastas_crosscheck/48_11_well_records_open43.png` | `48_pastas_crosscheck.py` | picture (mean 0.0, next 124.0 (25_13_rolling_window.png)) |
+| Figure 3 | The weather behind the readings: rainfall less PET in each year, 1931–2025, (a) over the whole year and (b) from May to September. | `outputs/48p_test_period_weather/48p_03_weather.png` | `48p_test_period_weather.py` | picture (mean 0.0, next 29.7 (24b_04_cluster_climatology.png)) |
+| Figure 4 | The long record and the periods this paper uses. | `179_39b_05_long_record.png` (not found) | — | unidentified: no unique match (48l_39b_05_long_record.png: mean 0.0, next 0.0 (39b_05_long_record.png)) |
+| Figure 5 | The four models at CEH18, open dune. | `179_48_12_water_budget_balance.png` (not found) | — | unidentified: no unique match (48l_48_12_water_budget_balance.png: mean 0.0, next 0.1 (48_12_water_budget.png)) |
+| Figure 6 | The runs Table 4 scores: the mean observed level (black) against the mean of each model’s free run, over the 41 open-dune wells. | `179_08_lcsc_07_wellset_mean_free_run_open43.png` (not found) | — | unidentified: no unique match (48l_08_lcsc_07_wellset_mean_free_run_open43.png: mean 0.0, next 0.9 (08_lcsc_07_wellset_mean_free_run_open43.png)) |
+| Figure 7 | At each floor depth from 0.5 to 8.0 m below ground, the fixed-floor model is fitted separately to each of the 43 open-dune wells, on the comparison … | `179_48_14_floor_depth_open43.png` (not found) | — | unidentified: no unique match (48l_48_14_floor_depth_open43.png: mean 0.0, next 0.6 (48_14_floor_depth_open43.png)) |
+| Figure 8 | The split-sample test at January 2018, at the 43 open-dune wells. | `179_50_56_split_model_b_open43.png` (not found) | — | unidentified: no unique match (48l_50_56_split_model_b_open43.png: mean 0.0, next 0.1 (50_56_split_model_b_open43.png)) |
+| Figure 9 | How much record each model needs, at the 43 open-dune wells. | `179_50_06_record_length_paper_open43.png` (not found) | — | unidentified: no unique match (48l_50_06_record_length_paper_open43.png: mean 0.0, next 0.3 (50_06_record_length_paper_open43.png)) |
+| Figure 10 | The per-well hindcast of 1989–96 at the 5 wells on open ground. | `179_39_04_hindcast_open_ground.png` (not found) | — | unidentified: no unique match (48l_39_04_hindcast_open_ground.png: mean 5.5, next 5.6 (39_04_hindcast_open_ground.png)) |
+| Figure 11 | The per-well hindcast of 2005–09, laid out as Figure 10 is, at the 16 open-ground wells with at least 24 monthly readings in the period. | `179_39b_04_hindcast_open.png` (not found) | — | unidentified: no unique match (48l_39b_04_hindcast_open.png: mean 0.0, next 0.2 (39b_04_hindcast_open.png)) |
+| Figure 12 | Ranwell’s 1951–53 monthly mean levels at the three headline sites (black) against the free run at the paired well of the fitted-level model (green) … | `179_44_07c_hindcast_paper_open43.png` (not found) | — | unidentified: no unique match (48l_44_07c_hindcast_paper_open43.png: mean 0.0, next 0.1 (44_07c_hindcast_paper_open43.png)) |
+| Figure 13 | The water-table dome and the fitted level. | `outputs/48e_balance_level/48e_06_dome_balance.png` | `48e_balance_level.py` | picture (mean 0.0, next 46.1 (47d_03_depth_against_sentinel.png)) |
+| Figure 14 | The projected summer fall of the water table on the open dune under UKCP18 RCP8.5, in the 2050s (left) and the 2080s (right), with PET worked out … | `179_50_61_projection_by_pet_method_open43.png` (not found) | — | unidentified: no unique match (48l_50_61_projection_by_pet_method_open43.png: mean 0.0, next 0.1 (50_61_projection_by_pet_method_open43.png)) |
+| Figure 15 | A forecast of 2026, and a learnt model’s use in another climate. | `outputs/48u_learnt_models/48u_05_forecast_2026.png` | `48u_learnt_models.py` | picture (mean 0.0, next 27.4 (10k_05_contrast_forest.jpg)) |
+| Figure 16 | As Figure 8, for the main forest (10 wells, top) and the coastal forest (5 wells, bottom). | `179_50_56_split_model_b_forest.png` (not found) | — | unidentified: no unique match (48l_50_56_split_model_b_forest.png: mean 0.0, next 0.1 (50_56_split_model_b_forest.png)) |
+| Figure 17 | What the model lets you predict (Section 6.3). | `outputs/48r_transfer_distance/48r_05_decision_tree.png` | `48r_transfer_distance.py` | picture (mean 0.0, next 21.1 (50_55c_decision_tree_generic_open43.png)) |
+| Figure A1 | Open dune, part 1 of 5. | `179_50_57b_split_every_well_open_dune_part1.png` (not found) | — | unidentified: no unique match (50_57b_split_every_well_open_dune_part1.png: mean 0.0, next 0.0 (50_57_split_every_well_open_dune_part1.png)) |
+| Figure A2 | Open dune, part 2 of 5. | `179_50_57b_split_every_well_open_dune_part2.png` (not found) | — | unidentified: no unique match (50_57b_split_every_well_open_dune_part2.png: mean 0.0, next 0.0 (50_57_split_every_well_open_dune_part2.png)) |
+| Figure A3 | Open dune, part 3 of 5. | `outputs/50b_datum_bases/50_57b_split_every_well_open_dune_part3.png` | `50b_datum_bases.py` | picture (mean 0.0, next 1.9 (50_57_split_every_well_open_dune_part3.png)) |
+| Figure A4 | Open dune, part 4 of 5. | `outputs/50b_datum_bases/50_57b_split_every_well_open_dune_part4.png` | `50b_datum_bases.py` | picture (mean 0.0, next 5.7 (50_57_split_every_well_open_dune_part4.png)) |
+| Figure A5 | Open dune, part 5 of 5. | `outputs/50b_datum_bases/50_57b_split_every_well_open_dune_part5.png` | `50b_datum_bases.py` | picture (mean 0.0, next 49.2 (48e_06_dome_balance.png)) |
+| Figure A6 | Main forest, part 1 of 2. | `outputs/50b_datum_bases/50_57b_split_every_well_main_forest_part1.png` | `50b_datum_bases.py` | picture (mean 0.0, next 5.4 (50_57_split_every_well_main_forest.png)) |
+| Figure A7 | Main forest, part 2 of 2. | `outputs/50b_datum_bases/50_57b_split_every_well_main_forest_part2.png` | `50b_datum_bases.py` | picture (mean 0.0, next 6.8 (50_57b_split_every_well_wmc3.png)) |
+| Figure A8 | Coastal forest. | `179_50_57b_split_every_well_coastal_forest.png` (not found) | — | unidentified: no unique match (50_57_split_every_well_coastal_forest.png: mean 0.0, next 0.0 (50_57b_split_every_well_coastal_forest.png)) |
+| Figure A9 | WMC3, felled in December 2017. | `outputs/50b_datum_bases/50_57b_split_every_well_wmc3.png` | `50b_datum_bases.py` | picture (mean 0.0, next 6.8 (50_57b_split_every_well_main_forest_part2.png)) |
+| Figure B1 | Each well’s coefficients as fitted by Pastas, with its autoregressive noise model, against the fitted-level model’s, on the full record, January 2010 … | `179_48_01_pastas_vs_ssm_open43.png` (not found) | — | unidentified: no unique match (48_01_pastas_vs_ssm_open43.png: mean 0.0, next 0.4 (48_01_pastas_vs_ssm.png)) |
+| Figure D1 | The public rain gauges around the warren. | `outputs/48j_rain_gauges/48j_06_rain_gauges.png` | `48j_rain_gauges.py` | picture (mean 0.0, next 22.8 (39_04_hindcast.png)) |
+| Figure E1 | A fitted level that moves with the dome. | `outputs/48m_dome_level/48m_07_errors_and_projection.png` | `48m_dome_level.py` | picture (mean 0.0, next 10.7 (48h_03_moving_level.png)) |
+| Figure E2 | The fitted level today and in the 2080s, if it moves with the dome (the first moving form, the middle column of Table E1). | `outputs/48m_dome_level/48m_08_dome_2080s.png` | `48m_dome_level.py` | picture (mean 0.0, next 13.8 (26e_05_fall_origin.png)) |
+| Figure G1 | Filling gaps from neighbouring wells (Section 4.6). | `179_51_10_gap_fill_nearest_open43.png` (not found) | — | unidentified: no unique match (48l_51_10_gap_fill_nearest_open43.png: mean 0.0, next 0.4 (51_10_gap_fill_nearest.png)) |
+| Figure G2 | What a filled record looks like: one well from each test stretch of Figure G1, its readings hidden and refilled as the test does. | `179_51_11_gap_fill_example_open43.png` (not found) | — | unidentified: no unique match (51_11_gap_fill_example_open43.png: mean 0.0, next 0.3 (51_11_gap_fill_example.png)) |
+| Figure G3 | How far out a borrowed level is, by the distance to the neighbour it comes from, at the 43 open-dune wells. | `outputs/48r_transfer_distance/48r_03_transfer_distance.png` | `48r_transfer_distance.py` | picture (mean 0.9, next 13.6 (25_06_baci_corroboration_chart.jpg)) |
+| Figure H1 | The open-dune rule run freely from 1930 (green), against the median of the 37 open-dune wells the rule is fitted on, in months with at least 20 of … | `179_47_06b_free_run_vs_wells_paper_balance.png` (not found) | — | unidentified: no unique match (47_06b_free_run_vs_wells_paper_balance.png: mean 0.0, next 0.1 (47_06b_free_run_vs_wells_paper.png)) |
+| Figure I1 | As Figure 6, for the main forest (10 wells, at least 7 read each month) and the coastal forest (5 wells, at least 4). | `179_08_lcsc_07_wellset_mean_free_run_forest.png` (not found) | — | unidentified: no unique match (48l_08_lcsc_07_wellset_mean_free_run_forest.png: mean 0.0, next 0.5 (08_lcsc_07_wellset_mean_free_run_forest.png)) |
+| Figure I2 | The hindcast of 1989–96 at the 4 wells with a forest link, drawn as Figure 10 is: NW13, open ground 57 m from the forest edge; NW11, forest then and … | `179_39_04_hindcast_forest_link.png` (not found) | — | unidentified: no unique match (48l_39_04_hindcast_forest_link.png: mean 4.7, next 4.9 (39_04_hindcast_forest_link.png)) |
 
 ## Cross-checks outside the route
 
@@ -103,18 +118,35 @@ Layers of a figure drawn from a step that is deliberately not on the route. The 
 
 | Figure | Layer | Read by | From | Made by | Why it is outside the route |
 |---|---|---|---|---|---|
-| Figure 4 | the Penman–Monteith PET line | `48_pastas_crosscheck.py` | `outputs/50e_drier_epochs/50_31_pet_alternatives_monthly.csv` | `50e_drier_epochs.py` | 50e's upstream includes Script 41's canopy index, built from Google Earth imagery that is not public, so a reviewer could not regenerate it. The line is a cross-check on the models' Thornthwaite forcing; no number in the paper is computed from it. |
+| `48_12_water_budget.png` | the Penman–Monteith PET line | `48_pastas_crosscheck.py` | `outputs/50e_drier_epochs/50_31_pet_alternatives_monthly.csv` | `50e_drier_epochs.py` | 50e's upstream includes Script 41's canopy index, built from Google Earth imagery that is not public, so a reviewer could not regenerate it. The line is a cross-check on the models' Thornthwaite forcing; no number in the paper is computed from it. |
 
 ## Tables
 
+*typed*: 21 table(s) with no source CSV in `tools/table_configs.py` and no field — typed text, nothing in them set from a CSV, so they bring no step into the route.
+
 | Table | Caption (first sentence) | Source CSV | Step | Fields in the table, by source |
 |---|---|---|---|---|
-| Table 1 | The records used in this paper. | `outputs/44_ranwell_hindcast/44_report_numbers.csv`, `outputs/48_pastas_crosscheck/48_09_data_sources.csv` | `44_ranwell_hindcast.py`, `48_pastas_crosscheck.py` | — |
-| Table 2 | The three models’ coefficients at Newborough, by well set (Section 2), each fitted per well on the comparison window. | `outputs/48_pastas_crosscheck/48_06_wellset_summary.csv`, `outputs/48_pastas_crosscheck/48_report_numbers.csv`, `outputs/50a_record_length/50a_report_numbers.csv` | `48_pastas_crosscheck.py`, `50a_record_length.py` | 48_pastas_crosscheck (4) |
-| Table 3 | Free-running skill of the three models (the fixed floor at both its depths), each fitted per well on the reference well’s 98-month comparison window … | `outputs/08_model_benchmarking/08_wellset_nse_medians.csv` | `08_model_benchmarking.py` | — |
-| Table 4 | The three models (the fixed floor at both its depths) on every test in this paper. | — (fields only) | — | 08_model_benchmarking (8), 39_ccw_hindcast (16), 44_ranwell_hindcast (9), 48_pastas_crosscheck (8), 50a_record_length (7), 50b_datum_bases (6), src/utils/config (1) |
-| Table B1 | The 14 orderings and signs the paper’s conclusions rest on, each tested with Pastas’s own coefficients in place of the fitted-floor model’s (Section … | `outputs/48b_pastas_robustness/50_68_pastas_verdicts.csv` | `48b_pastas_robustness.py` | — |
-| Table C1 | Ranwell’s 1951–53 seasons at every same-basin pairing: the NSE of each model’s free run at the modern well, on coefficients fitted to the comparison … | `outputs/44_ranwell_hindcast/44_04_hindcast_metrics.csv` | `44_ranwell_hindcast.py` | — |
+| Table 1 | The records used in this paper. | *typed* | — | — |
+| Table 2 | The weather of the periods the models are fitted on and tested against, in mm a year: the warren rain record and Thornthwaite PET. | *typed* | — | — |
+| Table 3 | The three models’ coefficients on the open dune, each fitted per well on the comparison window: the median over the 43 wells, and the range. | *typed* | — | — |
+| Table 4 | Free-running skill of the TLM, the fixed floor at both its depths and the fitted level on the open dune, each fitted per well on the comparison … | *typed* | — | — |
+| Table 5 | The three model forms, the fixed floor at two depths, on every open-dune test in this paper. | *typed* | — | — |
+| Table 6 | The three models’ coefficients at the forest wells, fitted on the comparison window. | *typed* | — | — |
+| Table 7 | The three models’ median skill at the forest wells: in-sample over the comparison window, and across the January 2018 split, as in Tables 4 and 5. | *typed* | — | — |
+| Table 8 | What works where: median skill on the open dune and in the forest. | *typed* | — | — |
+| Table B1 | Pastas’s four numbers and the same quantities in the fitted-level model. | *typed* | — | — |
+| Table B2 | The β₃ each method gave back, as a multiple of the β₃ the invented records were made with: 1.00 is exactly right. | *typed* | — | — |
+| Table B3 | The three past periods on open ground, run with the fitted-level model, with Pastas and with the floor fixed at 3.0 m, all fitted on the comparison … | *typed* | — | — |
+| Table B4 | Fourteen orderings and signs, each tested with Pastas’s own coefficients in place of the fitted-level model’s (Section 4.8.3). | *typed* | — | — |
+| Table C1 | Ranwell’s 1951–53 seasons at every same-basin pairing: the NSE of each model’s free run at the modern well, on coefficients fitted to the comparison … | *typed* | — | — |
+| Table D1 | The gauges used, and those they were checked against. | *typed* | — | — |
+| Table D2 | The same tests on three rain records. | *typed* | — | — |
+| Table D3 | The hindcast of 1951–53 on four rain records. | *typed* | — | — |
+| Table E1 | The fitted-level model with its level held still, moving with the dome, and sinking with the dome without rising above its recent average. | *typed* | — | — |
+| Table H1 | The two drainage models scored against three yardsticks: the NSE, whose yardstick is the mean of the readings tested; the TLM held level over the … | *typed* | — | — |
+| Table I1 | NSE of each model’s run at the wells with a forest link read in 1989–96 (4 wells) and in 2005–09 (7 wells), on coefficients fitted to 2018–26 (WMC3 … | *typed* | — | — |
+| Table I2 | NSE of the fitted-level model at the wells in and beside the block felled in December 2017, with WMC3, the main forest and the open dune for … | *typed* | — | — |
+| Table K1 | Median NSE of the fitted-level model and the two learnt models. | *typed* | — | — |
 
 ## Fields by source
 
@@ -122,29 +154,22 @@ Declared fields (shown in the text, tables and captions, and not), and their use
 
 | Source | Fields | Shown | Uses |
 |---|---|---|---|
-| `39_ccw_hindcast.py` | 119 | 78 | 194 |
-| `48_pastas_crosscheck.py` | 100 | 89 | 159 |
-| `50b_datum_bases.py` | 64 | 61 | 86 |
-| `50a_record_length.py` | 43 | 35 | 52 |
-| `48b_pastas_robustness.py` | 36 | 36 | 38 |
-| `51_cluster_gap_fill.py` | 35 | 33 | 40 |
-| `src/utils/config.py` | 31 | 30 | 102 |
-| `08_model_benchmarking.py` | 23 | 16 | 25 |
-| `48c_estimator_synthetic.py` | 17 | 17 | 17 |
-| `47b_hindcast_paper.py` | 16 | 8 | 8 |
-| `50c_transfer.py` | 16 | 16 | 18 |
-| `run_10_clearfell.py` | 14 | 14 | 14 |
-| `44_ranwell_hindcast.py` | 11 | 11 | 50 |
-| `01_data_prep.py` | 7 | 7 | 41 |
-| `39b_hindcast_2005_09.py` | 7 | 7 | 11 |
-| `00_climate_summary.py` | 5 | 2 | 7 |
-| `src/utils/publication.py` | 5 | 1 | 1 |
+| `51_cluster_gap_fill.py` | 25 | 25 | 33 |
+| `src/utils/config.py` | 25 | 25 | 39 |
+| `39_ccw_hindcast.py` | 21 | 21 | 61 |
+| `48_pastas_crosscheck.py` | 15 | 15 | 37 |
+| `50b_datum_bases.py` | 11 | 11 | 15 |
+| `50a_record_length.py` | 9 | 9 | 9 |
+| `44_ranwell_hindcast.py` | 5 | 5 | 17 |
+| `48b_pastas_robustness.py` | 5 | 5 | 5 |
+| `run_10_clearfell.py` | 5 | 5 | 6 |
+| `01_data_prep.py` | 4 | 4 | 24 |
 | `03_state_space_model.py` | 4 | 4 | 6 |
-| `30_c4_drainage_identifiability.py` | 4 | 4 | 4 |
-| `01b_water_table.py` | 3 | 3 | 5 |
-| `45_wet_area_model.py` | 3 | 0 | 0 |
+| `39b_hindcast_2005_09.py` | 3 | 3 | 4 |
+| `01b_water_table.py` | 2 | 2 | 2 |
+| `47b_hindcast_paper.py` | 2 | 2 | 2 |
+| `00_climate_summary.py` | 1 | 1 | 3 |
 | `12_figure_site_overview.py` | 1 | 1 | 1 |
-| `src/utils/document_register.py` | 1 | 0 | 0 |
 
 ## Raw inputs
 
@@ -180,7 +205,7 @@ Files the route's steps read that no step writes: the record, the weather, the g
 | `data/geo/forest_boundary.geojson` | EPSG:27700 reprojections and the forest boundary; M. Hollingham (tools/reproject_kml_to_osgb_geojson.py) | CC BY 4.0 | 01_data_prep, 25_coastal_gradient |
 | `data/geo/lidar_wg_2020_22_10m.tif` | Welsh Government LiDAR DTM 2020–22, averaged to 10 m; Welsh Government, via DataMapWales | Open Government Licence v3.0 | 01b_water_table, 26d_spring_summer_gap |
 | `data/geo/lidar_wg_2020_22_tiles.csv` | The LiDAR tile list: survey date, URL and SHA-256 per tile; this project (tools/build_wide_dem.py) | CC BY 4.0 | 01b_water_table |
-| `data/geo/newborough_dem.tif` | LiDAR DTM, 2 m (2021–22 survey, March 2023 release); Natural Resources Wales / Welsh Government, via DataMapWales | Open Government Licence v3.0 | 01b_water_table, 20_spatial_figures, 25_coastal_gradient, 26d_spring_summer_gap, 40_shoreline_retreat, 43_ranwell_sites, 44_ranwell_hindcast |
+| `data/geo/newborough_dem.tif` | LiDAR DTM, 2 m (2021–22 survey, March 2023 release); Natural Resources Wales / Welsh Government, via DataMapWales | Open Government Licence v3.0 | 01b_water_table, 20_spatial_figures, 25_coastal_gradient, 26d_spring_summer_gap, 40_shoreline_retreat, 43_ranwell_sites, 44_ranwell_hindcast, 48e_balance_level |
 | `data/geo/ranwell_1959_control.csv` | Ranwell (1959) Fig. 3: control points and pipe-site positions; M. Hollingham, read from Ranwell (1959) Fig. 3 | CC BY 4.0 (the author's own digitising); positions cited from Ranwell (1959) | 43_ranwell_sites |
 | `data/geo/ranwell_1959_sites_georef_px.csv` | Ranwell (1959) Fig. 3: control points and pipe-site positions; M. Hollingham, read from Ranwell (1959) Fig. 3 | CC BY 4.0 (the author's own digitising); positions cited from Ranwell (1959) | 43_ranwell_sites |
 | `data/geo/ranwell_1959_sites_martin.csv` | Ranwell (1959) Fig. 3: control points and pipe-site positions; M. Hollingham, read from Ranwell (1959) Fig. 3 | CC BY 4.0 (the author's own digitising); positions cited from Ranwell (1959) | 43_ranwell_sites |
@@ -191,6 +216,8 @@ Files the route's steps read that no step writes: the record, the weather, the g
 | `data/geo/streams.kml` | Stream network from the DEM; this project (GRASS r.watershed; src/utils/mask_streams_to_land.py) | CC BY 4.0 | 01b_water_table |
 | `data/geo/study_area.geojson` | The study area on the DEM's catchments; M. Hollingham (tools/make_study_area.py) | CC BY 4.0 (the author's own work) | 01b_water_table, 12_figure_site_overview, 19_spatial_groundwater |
 | `data/geo/tidal_levels_caernarfon_bar.csv` | Admiralty tidal levels, Caernarfon Bar; UK Hydrographic Office | © Crown copyright, UK Hydrographic Office (not OGL); not redistributed: held in the private repository | 01b_water_table |
+| `data/midas_rain/gauges_monthly_v202607.csv` | MIDAS Open: UK daily rainfall data, v202407 (Valley 01145, Llyn Alaw 01146) and v202607 (monthly totals of 90 gauges near the warren); Met Office, via CEDA | Open Government Licence v3.0 | 48j_rain_gauges |
+| `data/midas_rain/gauges_stations_v202607.csv` | MIDAS Open: UK daily rainfall data, v202407 (Valley 01145, Llyn Alaw 01146) and v202607 (monthly totals of 90 gauges near the warren); Met Office, via CEDA | Open Government Licence v3.0 | 48j_rain_gauges |
 | `data/midas_weather/valley_01145/hourly_weather/` — 67 files, `midas-open_uk-hourly-weather-obs_dv-202407_gwynedd_01145_valley_qcv-1_1957.csv.gz` … `midas-open_uk-hourly-weather-obs_dv-202407_gwynedd_01145_valley_qcv-1_2023.csv.gz` | MIDAS Open: UK hourly weather observation data and UK hourly solar radiation data, v202407, Valley (src_id 01145); Met Office, via CEDA | Open Government Licence v3.0 | 40_shoreline_retreat, 48_pastas_crosscheck |
 | `data/ranwell_1950_53_parc_mawr_rain.csv` | Ranwell's 1950–53 readings and rainfall, digitised from his figures; Ranwell (1959), J. Ecol. 47(3), 571–601 | cited from Ranwell (1959); the values are facts read from his published figures, and the paper itself keeps its copyright and is not reproduced | 44_ranwell_hindcast |
 | `data/ranwell_1951_53_monthly_ranges.csv` | Ranwell's 1950–53 readings and rainfall, digitised from his figures; Ranwell (1959), J. Ecol. 47(3), 571–601 | cited from Ranwell (1959); the values are facts read from his published figures, and the paper itself keeps its copyright and is not reproduced | 44_ranwell_hindcast |
@@ -213,6 +240,7 @@ Files the route's steps read that no step writes: the record, the weather, the g
 | Forest ground preparation per well | M. Hollingham (site history) | CC BY 4.0 | this repository | LICENSE-docs (data the author collected) | the source column names each row's informant and date |
 | Met Office Historic Station Data, Valley (monthly) | Met Office | Open Government Licence v3.0 | https://www.metoffice.gov.uk/pub/data/weather/uk/climate/stationdata/valleydata.txt | data/CLIMATE_PROVENANCE.md; LICENSE-docs | © Crown copyright. Historic Station Data, not MIDAS Open (CLIMATE_PROVENANCE.md); the MIDAS Open files are data/midas_weather/ |
 | MIDAS Open: UK hourly weather observation data and UK hourly solar radiation data, v202407, Valley (src_id 01145) | Met Office, via CEDA | Open Government Licence v3.0 | CEDA badc/ukmo-midas-open, doi:10.5285/c50776e4903942cdb329589da70b83fe (hourly weather), doi:10.5285/0afba628c2f4462da68b0a81ebf1ff4c (radiation) | data/MIDAS_WEATHER_PROVENANCE.md | © Crown copyright, Met Office; stored gzipped, content unchanged |
+| MIDAS Open: UK daily rainfall data, v202407 (Valley 01145, Llyn Alaw 01146) and v202607 (monthly totals of 90 gauges near the warren) | Met Office, via CEDA | Open Government Licence v3.0 | CEDA badc/ukmo-midas-open, doi:10.5285/8606115371e44b079e25d479cfec465c (v202407); doi:10.5285/88b5bdf6131e4c1cb7acb8bde984deda (v202607) | data/MIDAS_RAIN_PROVENANCE.md | © Crown copyright, Met Office |
 | ERA5 hourly wave fields off the Newborough frontage (reanalysis-era5-single-levels), 2004–2023 | Copernicus Climate Change Service (C3S) / ECMWF; read from Google's public ARCO-ERA5 copy | Licence to use Copernicus Products | doi:10.24381/cds.adbb2d47 (Hersbach et al. 2023) | data/WAVES_PROVENANCE.md | acknowledge: Generated using Copernicus Climate Change Service information [2026] |
 | CCW dipwell readings, 1989–96 | Countryside Council for Wales (now Natural Resources Wales) | Open Government Licence v3.0 | transcribed from the CCW block of the author's workbook (data/CCW_1989_1996_PROVENANCE.md) | data/CCW_1989_1996_PROVENANCE.md; LICENSE-docs; readme.md; Paper M Data availability | — |
 | CCW code to modern well map | M. Hollingham (this project) | CC BY 4.0 | this repository | data/CCW_1989_1996_PROVENANCE.md (the code map is this project's own work, CC BY 4.0) | — |
@@ -244,568 +272,141 @@ In the order the paper declares them. *Value* is the field as the committed CSV 
 
 | Field | Uses | Value | Source CSV | Key | Step |
 |---|---|---|---|---|---|
-| `pastasrob_cw_ratio_beta_3_median_dp2` | 1 | 0.82 | `48b_report_numbers.csv` | pastasrob_cw_ratio_beta_3_median | 48b_pastas_robustness.py |
-| `pastasrob_cw_ratio_efold_median_dp2` | 1 | 1.24 | `48b_report_numbers.csv` | pastasrob_cw_ratio_efold_median | 48b_pastas_robustness.py |
-| `pastasrob_cw_ratio_gain_median_dp2` | 1 | 1.26 | `48b_report_numbers.csv` | pastasrob_cw_ratio_gain_median | 48b_pastas_robustness.py |
-| `pastasrob_fall_2050s_ff_paper_p50_dp2` | 1 | 0.18 | `48b_report_numbers.csv` | pastasrob_fall_2050s_ff_paper_p50 | 48b_pastas_robustness.py |
-| `pastasrob_fall_2050s_pastas_paper_p50_dp2` | 1 | 0.19 | `48b_report_numbers.csv` | pastasrob_fall_2050s_pastas_paper_p50 | 48b_pastas_robustness.py |
-| `pastasrob_fall_2080s_ff_paper_p50_dp2` | 1 | 0.37 | `48b_report_numbers.csv` | pastasrob_fall_2080s_ff_paper_p50 | 48b_pastas_robustness.py |
-| `pastasrob_fall_2080s_n_common_dp0` | 1 | 50 | `48b_report_numbers.csv` | pastasrob_fall_2080s_n_common | 48b_pastas_robustness.py |
-| `pastasrob_fall_2080s_pastas_common_p50_dp2` | 1 | 0.39 | `48b_report_numbers.csv` | pastasrob_fall_2080s_pastas_common_p50 | 48b_pastas_robustness.py |
-| `pastasrob_fall_2080s_pastas_paper_p50_dp2` | 1 | 0.40 | `48b_report_numbers.csv` | pastasrob_fall_2080s_pastas_paper_p50 | 48b_pastas_robustness.py |
-| `pastasrob_hind_open_bias_ff_common_dp2_plus` | 1 | +0.14 | `48b_report_numbers.csv` | pastasrob_hind_open_bias_ff_common | 48b_pastas_robustness.py |
-| `pastasrob_hind_open_bias_pastas_common_dp2_plus` | 1 | +0.11 | `48b_report_numbers.csv` | pastasrob_hind_open_bias_pastas_common | 48b_pastas_robustness.py |
-| `pastasrob_hind_open_nse_ff_common_dp2` | 1 | 0.44 | `48b_report_numbers.csv` | pastasrob_hind_open_nse_ff_common | 48b_pastas_robustness.py |
-| `pastasrob_hind_open_nse_pastas_common_dp2` | 1 | 0.45 | `48b_report_numbers.csv` | pastasrob_hind_open_nse_pastas_common | 48b_pastas_robustness.py |
-| `pastasrob_ident_cw_n_dp0` | 1 | 50 | `48b_report_numbers.csv` | pastasrob_ident_cw_n | 48b_pastas_robustness.py |
-| `pastasrob_n_orderings_tested_dp0` | 2 | 14 | `48b_report_numbers.csv` | pastasrob_n_orderings_tested | 48b_pastas_robustness.py |
-| `pastasrob_n_wells_main_forest_dp0` | 2 | 9 | `48b_report_numbers.csv` | pastasrob_n_wells_main_forest | 48b_pastas_robustness.py |
-| `pastasrob_split_fwd_delta_common_abs_dp3` | 1 | 0.000 | `48b_report_numbers.csv` | pastasrob_split_fwd_delta_common | 48b_pastas_robustness.py |
-| `pastasrob_split_fwd_ff_median_common_dp2` | 1 | 0.77 | `48b_report_numbers.csv` | pastasrob_split_fwd_ff_median_common | 48b_pastas_robustness.py |
-| `pastasrob_split_fwd_ff_median_main_forest_dp2` | 1 | 0.13 | `48b_report_numbers.csv` | pastasrob_split_fwd_ff_median_main_forest | 48b_pastas_robustness.py |
-| `pastasrob_split_fwd_ident_main_forest_dp0` | 1 | 3 | `48b_report_numbers.csv` | pastasrob_split_fwd_ident_main_forest | 48b_pastas_robustness.py |
-| `pastasrob_split_fwd_n_common_dp0` | 1 | 60 | `48b_report_numbers.csv` | pastasrob_split_fwd_n_common | 48b_pastas_robustness.py |
-| `pastasrob_split_fwd_n_paper_dp0` | 1 | 66 | `48b_report_numbers.csv` | pastasrob_split_fwd_n_paper | 48b_pastas_robustness.py |
-| `pastasrob_split_fwd_pastas_efold_max_main_forest_dp0` | 1 | 329 | `48b_report_numbers.csv` | pastasrob_split_fwd_pastas_efold_max_main_forest | 48b_pastas_robustness.py |
-| `pastasrob_split_fwd_pastas_efold_min_main_forest_dp0` | 1 | 20 | `48b_report_numbers.csv` | pastasrob_split_fwd_pastas_efold_min_main_forest | 48b_pastas_robustness.py |
-| `pastasrob_split_fwd_pastas_median_common_dp2` | 1 | 0.77 | `48b_report_numbers.csv` | pastasrob_split_fwd_pastas_median_common | 48b_pastas_robustness.py |
-| `pastasrob_split_fwd_pastas_median_main_forest_dp2` | 1 | 0.44 | `48b_report_numbers.csv` | pastasrob_split_fwd_pastas_median_main_forest | 48b_pastas_robustness.py |
-| `pastasrob_split_fwd_pastas_median_paper_dp2` | 1 | 0.77 | `48b_report_numbers.csv` | pastasrob_split_fwd_pastas_median_paper | 48b_pastas_robustness.py |
-| `pastasrob_split_rev_delta_common_abs_dp3` | 1 | 0.001 | `48b_report_numbers.csv` | pastasrob_split_rev_delta_common | 48b_pastas_robustness.py |
-| `pastasrob_split_rev_ff_median_common_dp2` | 1 | 0.81 | `48b_report_numbers.csv` | pastasrob_split_rev_ff_median_common | 48b_pastas_robustness.py |
-| `pastasrob_split_rev_ff_median_main_forest_dp2` | 1 | 0.22 | `48b_report_numbers.csv` | pastasrob_split_rev_ff_median_main_forest | 48b_pastas_robustness.py |
-| `pastasrob_split_rev_ident_main_forest_dp0` | 1 | 0 | `48b_report_numbers.csv` | pastasrob_split_rev_ident_main_forest | 48b_pastas_robustness.py |
-| `pastasrob_split_rev_n_common_dp0` | 1 | 50 | `48b_report_numbers.csv` | pastasrob_split_rev_n_common | 48b_pastas_robustness.py |
-| `pastasrob_split_rev_pastas_median_common_dp2` | 1 | 0.81 | `48b_report_numbers.csv` | pastasrob_split_rev_pastas_median_common | 48b_pastas_robustness.py |
-| `pastasrob_split_rev_pastas_median_main_forest_dp2` | 1 | 0.45 | `48b_report_numbers.csv` | pastasrob_split_rev_pastas_median_main_forest | 48b_pastas_robustness.py |
-| `pastasrob_split_rev_pastas_median_paper_dp2` | 1 | 0.79 | `48b_report_numbers.csv` | pastasrob_split_rev_pastas_median_paper | 48b_pastas_robustness.py |
-| `benchmark_wellset_fig_min_wells_read_coastal_forest_dp0` | 1 | 4 | `08_report_numbers.csv` | benchmark_wellset_fig_min_wells_read_coastal_forest | 08_model_benchmarking.py |
-| `benchmark_wellset_fig_min_wells_read_main_forest_dp0` | 1 | 6 | `08_report_numbers.csv` | benchmark_wellset_fig_min_wells_read_main_forest | 08_model_benchmarking.py |
-| `benchmark_wellset_fig_min_wells_read_open_dune_dp0` | 1 | 43 | `08_report_numbers.csv` | benchmark_wellset_fig_min_wells_read_open_dune | 08_model_benchmarking.py |
-| `benchmark_wellset_fig_n_wells_coastal_forest_dp0` | 1 | 5 | `08_report_numbers.csv` | benchmark_wellset_fig_n_wells_coastal_forest | 08_model_benchmarking.py |
-| `benchmark_wellset_fig_n_wells_main_forest_dp0` | 1 | 9 | `08_report_numbers.csv` | benchmark_wellset_fig_n_wells_main_forest | 08_model_benchmarking.py |
-| `benchmark_wellset_fig_n_wells_open_dune_dp0` | 1 | 48 | `08_report_numbers.csv` | benchmark_wellset_fig_n_wells_open_dune | 08_model_benchmarking.py |
-| `comparison_window_end_date_yy` | 1 | 26 | `01_report_numbers.csv` | comparison_window_end | 01_data_prep.py |
-| `reclen_ccw_n_B_L24_end_open_dp0` | 2 | 3 | `50a_report_numbers.csv` | reclen_ccw_n_B_L24_end_open | 50a_record_length.py |
-| `wellset_main_forest_median_ModelA_NSE_dp2` | 0 | 0.64 | `08_wellset_nse_medians.csv` | main_forest · median_ModelA_NSE | 08_model_benchmarking.py |
-| `wellset_main_forest_median_ModelB_NSE_dp2` | 0 | 0.69 | `08_wellset_nse_medians.csv` | main_forest · median_ModelB_NSE | 08_model_benchmarking.py |
-| `CEH14_WB_NSE_dp2` | 0 | −0.30 | `08_perwell_nse.csv` | CEH14 · WB_NSE | 08_model_benchmarking.py |
-| `benchmark_median_NSE_WB_dp2` | 0 | −8.38 | `08_report_numbers.csv` | benchmark_median_NSE_WB | 08_model_benchmarking.py |
-| `benchmark_positive_NSE_WB_dp0` | 0 | 7 | `08_report_numbers.csv` | benchmark_positive_NSE_WB | 08_model_benchmarking.py |
-| `ccw_1930_open_bias_m_median_TLM_abs_dp2` | 1 | 6.29 | `39_report_numbers.csv` | ccw_1930_open_bias_m_median_TLM | 39_ccw_hindcast.py |
-| `ccw_1930_open_bias_m_median_WB_dp2` | 1 | 12.80 | `39_report_numbers.csv` | ccw_1930_open_bias_m_median_WB | 39_ccw_hindcast.py |
-| `ccw_1930_open_nse_median_TLM_dp0` | 1 | −552 | `39_report_numbers.csv` | ccw_1930_open_nse_median_TLM | 39_ccw_hindcast.py |
-| `ccw_1930_open_nse_median_WB_dp0_th` | 1 | −1,872 | `39_report_numbers.csv` | ccw_1930_open_nse_median_WB | 39_ccw_hindcast.py |
-| `ccw_beta_3_median_model_b_dp3` | 1 | 0.100 | `39_report_numbers.csv` | ccw_beta_3_median_model_b | 39_ccw_hindcast.py |
-| `ccw_climate_first_month_date_B_Y` | 2 | December 1930 | `39_report_numbers.csv` | ccw_climate_first_month | 39_ccw_hindcast.py |
-| `ccw_climate_last_month_date_B_Y` | 1 | February 2026 | `39_report_numbers.csv` | ccw_climate_last_month | 39_ccw_hindcast.py |
-| `ccw_climate_mean_p_mm_month_dp1` | 1 | 71.5 | `39_report_numbers.csv` | ccw_climate_mean_p_mm_month | 39_ccw_hindcast.py |
-| `ccw_climate_mean_pet_mm_month_dp1` | 1 | 53.0 | `39_report_numbers.csv` | ccw_climate_mean_pet_mm_month | 39_ccw_hindcast.py |
-| `ccw_first_forest1989_nse_median_WB_dp2` | 0 | −1.73 | `39_report_numbers.csv` | ccw_first_forest1989_nse_median_WB | 39_ccw_hindcast.py |
-| `ccw_first_open_bias_m_median_WB_abs_dp2` | 0 | 0.15 | `39_report_numbers.csv` | ccw_first_open_bias_m_median_WB | 39_ccw_hindcast.py |
-| `ccw_first_open_bias_m_median_WB_dp2` | 0 | −0.15 | `39_report_numbers.csv` | ccw_first_open_bias_m_median_WB | 39_ccw_hindcast.py |
-| `ccw_first_open_nse_median_WB_dp2` | 0 | 0.45 | `39_report_numbers.csv` | ccw_first_open_nse_median_WB | 39_ccw_hindcast.py |
-| `ccw_h0_probe_offset_m_dp0` | 1 | 1 | `39_report_numbers.csv` | ccw_h0_probe_offset_m | 39_ccw_hindcast.py |
-| `comparison_window_end_date_Y` | 1 | 2026 | `01_report_numbers.csv` | comparison_window_end | 01_data_prep.py |
-| `midas_weather_last_year_dp0` | 1 | 2023 | `48_report_numbers.csv` | midas_weather_last_year | 48_pastas_crosscheck.py |
-| `modelab_nse_fwd_W_median_all_dp2` | 0 | −5.55 | `48_report_numbers.csv` | modelab_nse_fwd_W_median_all | 48_pastas_crosscheck.py |
-| `modelab_nse_fwd_W_n_negative_all_dp0` | 0 | 55 | `48_report_numbers.csv` | modelab_nse_fwd_W_n_negative_all | 48_pastas_crosscheck.py |
-| `modelab_nse_rev_W_median_all_dp2` | 0 | −13.29 | `48_report_numbers.csv` | modelab_nse_rev_W_median_all | 48_pastas_crosscheck.py |
-| `modelab_nse_rev_W_n_negative_all_dp0` | 0 | 65 | `48_report_numbers.csv` | modelab_nse_rev_W_n_negative_all | 48_pastas_crosscheck.py |
-| `refnet_latest_first_month_date_B_Y` | 1 | July 2014 | `48_report_numbers.csv` | refnet_latest_first_month | 48_pastas_crosscheck.py |
-| `refnet_n_wells_first_after_fit_start_year_dp0` | 1 | 7 | `48_report_numbers.csv` | refnet_n_wells_first_after_fit_start_year | 48_pastas_crosscheck.py |
-| `refnet_n_wells_first_by_fit_start_dp0` | 1 | 30 | `48_report_numbers.csv` | refnet_n_wells_first_by_fit_start | 48_pastas_crosscheck.py |
-| `refnet_n_wells_first_in_fit_start_year_dp0` | 1 | 29 | `48_report_numbers.csv` | refnet_n_wells_first_in_fit_start_year | 48_pastas_crosscheck.py |
-| `refnet_n_wells_latest_first_month_dp0` | 1 | 3 | `48_report_numbers.csv` | refnet_n_wells_latest_first_month | 48_pastas_crosscheck.py |
-| `refnet_presplit_months_median_dp1` | 1 | 91.5 | `48_report_numbers.csv` | refnet_presplit_months_median | 48_pastas_crosscheck.py |
-| `refnet_presplit_months_min_dp0` | 1 | 42 | `48_report_numbers.csv` | refnet_presplit_months_min | 48_pastas_crosscheck.py |
-| `refnet_presplit_months_total_dp0` | 1 | 96 | `48_report_numbers.csv` | refnet_presplit_months_total | 48_pastas_crosscheck.py |
-| `refnet_record_first_month_date_Y` | 1 | 2010 | `48_report_numbers.csv` | refnet_record_first_month | 48_pastas_crosscheck.py |
-| `wellset_main_forest_median_TLM_NSE_dp2` | 0 | 0.44 | `08_wellset_nse_medians.csv` | main_forest · median_TLM_NSE | 08_model_benchmarking.py |
-| `wellset_main_forest_median_WB_NSE_dp2` | 0 | 0.40 | `08_wellset_nse_medians.csv` | main_forest · median_WB_NSE | 08_model_benchmarking.py |
-| `projection_2080s_n_samples_dp0_th` | 2 | 3,000 | `50b_report_numbers.csv` | projection_2080s_n_samples | 50b_datum_bases.py |
-| `UKCP18_BASELINE_FIRST_YEAR_dp0` | 1 | 1981 | `config.py` | UKCP18_BASELINE_FIRST_YEAR | src/utils/config.py |
-| `UKCP18_BASELINE_LAST_YEAR_dp0` | 1 | 2010 | `config.py` | UKCP18_BASELINE_LAST_YEAR | src/utils/config.py |
-| `projection_2050s_summer_fall_thornthwaite_I_baseline_model_b_p90_abs_dp2` | 1 | 0.03 | `50b_report_numbers.csv` | projection_2050s_summer_fall_thornthwaite_I_baseline_model_b_p90 | 50b_datum_bases.py |
-| `projection_2050s_summer_fall_thornthwaite_I_baseline_model_b_p10_abs_dp2` | 1 | 0.33 | `50b_report_numbers.csv` | projection_2050s_summer_fall_thornthwaite_I_baseline_model_b_p10 | 50b_datum_bases.py |
-| `projection_2080s_summer_fall_thornthwaite_I_baseline_model_b_p90_abs_dp2` | 1 | 0.13 | `50b_report_numbers.csv` | projection_2080s_summer_fall_thornthwaite_I_baseline_model_b_p90 | 50b_datum_bases.py |
-| `projection_2080s_summer_fall_thornthwaite_I_baseline_model_b_p10_abs_dp2` | 1 | 0.60 | `50b_report_numbers.csv` | projection_2080s_summer_fall_thornthwaite_I_baseline_model_b_p10 | 50b_datum_bases.py |
-| `projection_2050s_summer_fall_pm_model_b_p50_abs_dp2` | 1 | 0.17 | `50b_report_numbers.csv` | projection_2050s_summer_fall_pm_model_b_p50 | 50b_datum_bases.py |
-| `projection_2080s_summer_fall_pm_model_b_p50_abs_dp2` | 1 | 0.37 | `50b_report_numbers.csv` | projection_2080s_summer_fall_pm_model_b_p50 | 50b_datum_bases.py |
-| `projection_2050s_summer_fall_oudin_model_b_p50_abs_dp2` | 1 | 0.12 | `50b_report_numbers.csv` | projection_2050s_summer_fall_oudin_model_b_p50 | 50b_datum_bases.py |
-| `projection_2080s_summer_fall_oudin_model_b_p50_abs_dp2` | 1 | 0.24 | `50b_report_numbers.csv` | projection_2080s_summer_fall_oudin_model_b_p50 | 50b_datum_bases.py |
-| `projection_2050s_summer_fall_thornthwaite_I_recomputed_model_b_p50_abs_dp2` | 1 | 0.10 | `50b_report_numbers.csv` | projection_2050s_summer_fall_thornthwaite_I_recomputed_model_b_p50 | 50b_datum_bases.py |
-| `projection_2080s_summer_fall_thornthwaite_I_recomputed_model_b_p50_abs_dp2` | 1 | 0.22 | `50b_report_numbers.csv` | projection_2080s_summer_fall_thornthwaite_I_recomputed_model_b_p50 | 50b_datum_bases.py |
-| `PASTAS_IDENT_EFOLD_WINDOW_FRAC_dp1` | 2 | 0.5 | `config.py` | PASTAS_IDENT_EFOLD_WINDOW_FRAC | src/utils/config.py |
-| `PASTAS_IDENT_MAX_REL_SE_dp1` | 2 | 0.5 | `config.py` | PASTAS_IDENT_MAX_REL_SE | src/utils/config.py |
-| `projection_2080s_p_summer_change_pct_dp0` | 1 | −24 | `50b_report_numbers.csv` | projection_2080s_p_summer_change_pct | 50b_datum_bases.py |
-| `projection_2080s_pet_summer_change_pct_dp0_plus` | 2 | +34 | `50b_report_numbers.csv` | projection_2080s_pet_summer_change_pct | 50b_datum_bases.py |
-| `wellset_n_beta3_identified_A_main_forest_dp0` | 1 | 3 | `48_report_numbers.csv` | wellset_n_beta3_identified_A_main_forest | 48_pastas_crosscheck.py |
-| `floor_shift_wide_step_m_dp2` | 1 | 0.50 | `50b_report_numbers.csv` | floor_shift_wide_step_m | 50b_datum_bases.py |
-| `floor_shift_wide_split_nse_change_dp2` | 1 | 0.02 | `50b_report_numbers.csv` | floor_shift_wide_split_nse_change | 50b_datum_bases.py |
-| `floor_shift_wide_efold_change_months_dp1` | 1 | 1.9 | `50b_report_numbers.csv` | floor_shift_wide_efold_change_months | 50b_datum_bases.py |
-| `pet_oudin_nse_fwd_B_oudin_open_dune_dp2` | 1 | 0.78 | `48_report_numbers.csv` | pet_oudin_nse_fwd_B_oudin_open_dune | 48_pastas_crosscheck.py |
-| `pet_oudin_nse_rev_B_oudin_open_dune_dp2` | 1 | 0.80 | `48_report_numbers.csv` | pet_oudin_nse_rev_B_oudin_open_dune | 48_pastas_crosscheck.py |
-| `pet_oudin_nse_fwd_B_thorn_open_dune_dp2` | 1 | 0.79 | `48_report_numbers.csv` | pet_oudin_nse_fwd_B_thorn_open_dune | 48_pastas_crosscheck.py |
-| `pet_oudin_nse_rev_B_thorn_open_dune_dp2` | 1 | 0.80 | `48_report_numbers.csv` | pet_oudin_nse_rev_B_thorn_open_dune | 48_pastas_crosscheck.py |
-| `pet_oudin_summer_fall_2080s_oudin_open_dune_abs_dp2` | 0 | 0.34 | `48_report_numbers.csv` | pet_oudin_summer_fall_2080s_oudin_open_dune | 48_pastas_crosscheck.py |
-| `pet_oudin_summer_fall_2080s_thornthwaite_open_dune_abs_dp2` | 0 | 0.35 | `48_report_numbers.csv` | pet_oudin_summer_fall_2080s_thornthwaite_open_dune | 48_pastas_crosscheck.py |
-| `free_run_resid_open_mean_m_abs_dp2` | 1 | 0.01 | `47_report_numbers.csv` | free_run_resid_open_mean_m | 47b_hindcast_paper.py |
-| `free_run_resid_open_peak_a_mean_m_dp2` | 1 | 0.11 | `47_report_numbers.csv` | free_run_resid_open_peak_a_mean_m | 47b_hindcast_paper.py |
-| `free_run_resid_open_peak_b_mean_m_dp2` | 1 | 0.12 | `47_report_numbers.csv` | free_run_resid_open_peak_b_mean_m | 47b_hindcast_paper.py |
-| `free_run_resid_open_rho_wb12_dp2` | 1 | −0.14 | `47_report_numbers.csv` | free_run_resid_open_rho_wb12 | 47b_hindcast_paper.py |
-| `warren_open_n_wells_dp0` | 3 | 37 | `03_report_numbers.csv` | warren_open_n_wells | 03_state_space_model.py |
-| `free_run_resid_open_first_year_date_Y` | 1 | 2010 | `47_report_numbers.csv` | free_run_resid_open_first_year | 47b_hindcast_paper.py |
-| `free_run_resid_open_last_year_date_yy` | 1 | 26 | `47_report_numbers.csv` | free_run_resid_open_last_year | 47b_hindcast_paper.py |
-| `free_run_resid_open_peak_a_year_date_Y` | 1 | 2012 | `47_report_numbers.csv` | free_run_resid_open_peak_a_year | 47b_hindcast_paper.py |
-| `free_run_resid_open_peak_b_year_date_Y` | 1 | 2019 | `47_report_numbers.csv` | free_run_resid_open_peak_b_year | 47b_hindcast_paper.py |
-| `ccw_beta1_scaling_max_pct_dp0` | 2 | 10 | `39_report_numbers.csv` | ccw_beta1_scaling_max_pct | 39_ccw_hindcast.py |
-| `ranwell_n_months_site8_dp0` | 1 | 10 | `44_report_numbers.csv` | ranwell_n_months_site8 | 44_ranwell_hindcast.py |
-| `reclen_ranwell_nse_B_median_L24_end_dp2` | 1 | 0.80 | `50a_report_numbers.csv` | reclen_ranwell_nse_B_median_L24_end | 50a_record_length.py |
-| `transfer_ccw_B_median_abs_bias_m_neighbour_open_dp2` | 1 | 0.12 | `50c_report_numbers.csv` | transfer_ccw_B_median_abs_bias_m_neighbour_open | 50c_transfer.py |
-| `transfer_ccw_B_median_abs_bias_m_own_open_dp2` | 1 | 0.14 | `50c_report_numbers.csv` | transfer_ccw_B_median_abs_bias_m_own_open | 50c_transfer.py |
-| `transfer_ccw_B_median_nse_neighbour_open_dp2` | 1 | 0.46 | `50c_report_numbers.csv` | transfer_ccw_B_median_nse_neighbour_open | 50c_transfer.py |
-| `transfer_ccw_B_median_nse_own_open_dp2` | 1 | 0.44 | `50c_report_numbers.csv` | transfer_ccw_B_median_nse_own_open | 50c_transfer.py |
-| `transfer_ccw_B_neighbour_distance_median_m_open_dp0` | 1 | 210 | `50c_report_numbers.csv` | transfer_ccw_B_neighbour_distance_median_m_open | 50c_transfer.py |
-| `projection_2050s_summer_fall_median_mhwset_mhw_abs_dp2` | 2 | 0.29 | `50b_report_numbers.csv` | projection_2050s_summer_fall_median_mhwset_mhw | 50b_datum_bases.py |
-| `projection_2080s_summer_fall_median_mhwset_mhw_abs_dp2` | 2 | 0.58 | `50b_report_numbers.csv` | projection_2080s_summer_fall_median_mhwset_mhw | 50b_datum_bases.py |
-| `refnet_record_first_month_date_B_Y` | 5 | January 2010 | `48_report_numbers.csv` | refnet_record_first_month | 48_pastas_crosscheck.py |
-| `refnet_record_months_total_dp0` | 1 | 194 | `48_report_numbers.csv` | refnet_record_months_total | 48_pastas_crosscheck.py |
-| `refnet_record_months_median_dp0` | 1 | 189 | `48_report_numbers.csv` | refnet_record_months_median | 48_pastas_crosscheck.py |
-| `refnet_record_months_min_dp0` | 1 | 140 | `48_report_numbers.csv` | refnet_record_months_min | 48_pastas_crosscheck.py |
-| `refnet_record_months_max_dp0` | 1 | 194 | `48_report_numbers.csv` | refnet_record_months_max | 48_pastas_crosscheck.py |
-| `midas_weather_first_year_dp0` | 1 | 1957 | `48_report_numbers.csv` | midas_weather_first_year | 48_pastas_crosscheck.py |
-| `ranwell_hindcast_n_pairings_dp0` | 5 | 11 | `44_report_numbers.csv` | ranwell_hindcast_n_pairings | 44_ranwell_hindcast.py |
-| `ranwell_hindcast_nse_median_all_pairings_model_a_dp2` | 3 | 0.57 | `44_report_numbers.csv` | ranwell_hindcast_nse_median_all_pairings_model_a | 44_ranwell_hindcast.py |
-| `ranwell_hindcast_nse_median_all_pairings_mhw_dp2` | 3 | 0.73 | `44_report_numbers.csv` | ranwell_hindcast_nse_median_all_pairings_mhw | 44_ranwell_hindcast.py |
-| `CoeffShift_Coastal_Ctrl_mean_db1_pct_of_before_abs_dp0` | 1 | 13 | `10_consolidated_report_numbers.csv` | CoeffShift_Coastal Ctrl_mean_db1_pct_of_before | run_10_clearfell.py |
-| `wellset_n_main_forest_dp0` | 3 | 9 | `48_report_numbers.csv` | wellset_n_main_forest | 48_pastas_crosscheck.py |
-| `ccw_1930_all_nse_median_A37_dp2` | 0 | −0.28 | `39_report_numbers.csv` | ccw_1930_all_nse_median_A37 | 39_ccw_hindcast.py |
 | `BENCHMARK_MIN_WINDOW_MONTHS_dp0` | 1 | 80 | `config.py` | BENCHMARK_MIN_WINDOW_MONTHS | src/utils/config.py |
-| `wellset_n_all_dp0` | 2 | 66 | `48_report_numbers.csv` | wellset_n_all | 48_pastas_crosscheck.py |
-| `reclen_ccw_bias_m_B_median_L48_start_dp2` | 0 | 0.17 | `50a_report_numbers.csv` | reclen_ccw_bias_m_B_median_L48_start | 50a_record_length.py |
-| `reclen_ccw_bias_m_B_median_L36_end_dp2` | 0 | 0.45 | `50a_report_numbers.csv` | reclen_ccw_bias_m_B_median_L36_end | 50a_record_length.py |
-| `CEH14_MHW_NSE_dp2` | 2 | 0.06 | `08_perwell_nse.csv` | CEH14 · MHW_NSE | 08_model_benchmarking.py |
-| `CEH14_ModelB_NSE_dp2` | 2 | 0.50 | `08_perwell_nse.csv` | CEH14 · ModelB_NSE | 08_model_benchmarking.py |
-| `CEH14_SSM_NSE_model_a_dp2` | 2 | −10.95 | `08_perwell_nse.csv` | CEH14 · SSM_NSE_model_a | 08_model_benchmarking.py |
-| `CEH14_TLM_NSE_dp2` | 2 | 0.39 | `08_perwell_nse.csv` | CEH14 · TLM_NSE | 08_model_benchmarking.py |
-| `CoeffShift_Climate_Ctrl_mean_db1_pct_of_before_dp1` | 1 | −0.3 | `10_consolidated_report_numbers.csv` | CoeffShift_Climate Ctrl_mean_db1_pct_of_before | run_10_clearfell.py |
-| `CoeffShift_Edge_mean_db1_pct_of_before_abs_dp0` | 1 | 13 | `10_consolidated_report_numbers.csv` | CoeffShift_Edge_mean_db1_pct_of_before | run_10_clearfell.py |
-| `CoeffShift_Forest_Ctrl_mean_db1_pct_of_before_dp1` | 1 | −0.8 | `10_consolidated_report_numbers.csv` | CoeffShift_Forest Ctrl_mean_db1_pct_of_before | run_10_clearfell.py |
-| `CoeffShift_Network_mean_db1_pct_of_before_abs_dp1` | 1 | 4.7 | `10_consolidated_report_numbers.csv` | CoeffShift_Network_mean_db1_pct_of_before | run_10_clearfell.py |
+| `CoeffShift_Edge_mean_db1_p_dp3` | 1 | 0.058 | `10_consolidated_report_numbers.csv` | CoeffShift_Edge_mean_db1_p | run_10_clearfell.py |
+| `CoeffShift_Edge_mean_db1_pct_of_before_abs_dp0` | 1 | 11 | `10_consolidated_report_numbers.csv` | CoeffShift_Edge_mean_db1_pct_of_before | run_10_clearfell.py |
+| `CoeffShift_Edge_n_wells_dp0` | 1 | 4 | `10_consolidated_report_numbers.csv` | CoeffShift_Edge_n_wells | run_10_clearfell.py |
+| `CoeffShift_Network_mean_db1_pct_of_before_abs_dp1` | 2 | 4.4 | `10_consolidated_report_numbers.csv` | CoeffShift_Network_mean_db1_pct_of_before | run_10_clearfell.py |
 | `CoeffShift_Network_n_wells_dp0` | 1 | 17 | `10_consolidated_report_numbers.csv` | CoeffShift_Network_n_wells | run_10_clearfell.py |
 | `DATUM_SWEEP_MAX_M_dp1` | 2 | 8.0 | `config.py` | DATUM_SWEEP_MAX_M | src/utils/config.py |
 | `DATUM_SWEEP_MIN_M_dp1` | 2 | 0.5 | `config.py` | DATUM_SWEEP_MIN_M | src/utils/config.py |
 | `DONOR_MIN_OVERLAP_MONTHS_dp0` | 1 | 48 | `config.py` | DONOR_MIN_OVERLAP_MONTHS | src/utils/config.py |
 | `DONOR_MIN_R_dp2` | 1 | 0.95 | `config.py` | DONOR_MIN_R | src/utils/config.py |
 | `DONOR_TWIN_EXCLUDE_M_dp0` | 4 | 50 | `config.py` | DONOR_TWIN_EXCLUDE_M | src/utils/config.py |
-| `DRAINAGE_DATUM_dp1` | 41 | 3.7 | `config.py` | DRAINAGE_DATUM | src/utils/config.py |
+| `DRAWDOWN_B_M_dp1` | 1 | 6.5 | `config.py` | DRAWDOWN_B_BY_CLUSTER[3] | src/utils/config.py |
+| `FOREST_INTERCEPTION_x100_dp0` | 1 | 24 | `config.py` | FOREST_INTERCEPTION | src/utils/config.py |
 | `GAPFILL_HOLDOUT_MONTHS_dp0` | 1 | 54 | `config.py` | GAPFILL_HOLDOUT_MONTHS | src/utils/config.py |
 | `GAPFILL_MIN_WINDOW_COVER_x100_dp0` | 1 | 80 | `config.py` | GAPFILL_MIN_WINDOW_COVER | src/utils/config.py |
-| `LCSC_DATA_LIMIT_dp0` | 5 | 98 | `config.py` | LCSC_DATA_LIMIT | src/utils/config.py |
-| `LIDAR_DTM_RESOLUTION_M_dp0` | 0 | 2 | `document_register.py` | LIDAR_DTM_RESOLUTION_M | src/utils/document_register.py |
+| `LCSC_DATA_LIMIT_dp0` | 1 | 98 | `config.py` | LCSC_DATA_LIMIT | src/utils/config.py |
 | `MIN_RECORD_MONTHS_dp0` | 1 | 100 | `config.py` | MIN_RECORD_MONTHS | src/utils/config.py |
-| `PUB_YEAR_PAPERU_dp0` | 0 | 2026 | `publication.py` | PUB_YEAR_PAPERU | src/utils/publication.py |
-| `PUB_YEAR_PAPERM_dp0` | 1 | 2026 | `publication.py` | PUB_YEAR_PAPERM | src/utils/publication.py |
-| `PUB_YEAR_PAPER2_dp0` | 0 | 2026 | `publication.py` | PUB_YEAR_PAPER2 | src/utils/publication.py |
-| `PUB_YEAR_PAPERC_dp0` | 0 | 2026 | `publication.py` | PUB_YEAR_PAPERC | src/utils/publication.py |
-| `PUB_YEAR_REPORT_dp0` | 0 | 2026 | `publication.py` | PUB_YEAR_REPORT | src/utils/publication.py |
+| `PASTAS_IDENT_EFOLD_WINDOW_FRAC_dp1` | 2 | 0.5 | `config.py` | PASTAS_IDENT_EFOLD_WINDOW_FRAC | src/utils/config.py |
+| `PASTAS_IDENT_MAX_REL_SE_dp1` | 2 | 0.5 | `config.py` | PASTAS_IDENT_MAX_REL_SE | src/utils/config.py |
 | `QMAP_MIN_WELLS_dp0` | 1 | 20 | `config.py` | QMAP_MIN_WELLS | src/utils/config.py |
-| `RECLEN_MIN_FIT_MONTHS_dp0` | 11 | 24 | `config.py` | RECLEN_MIN_FIT_MONTHS | src/utils/config.py |
+| `RANWELL_SURFACE_CENSOR_M_dp2` | 2 | 0.05 | `config.py` | RANWELL_SURFACE_CENSOR_M | src/utils/config.py |
+| `RECLEN_LENGTHS_MONTHS_0_dp0` | 1 | 24 | `config.py` | RECLEN_LENGTHS_MONTHS[0] | src/utils/config.py |
+| `RECLEN_MIN_FIT_MONTHS_dp0` | 6 | 24 | `config.py` | RECLEN_MIN_FIT_MONTHS | src/utils/config.py |
 | `RECLEN_STABLE_TOL_x100_dp0` | 2 | 20 | `config.py` | RECLEN_STABLE_TOL | src/utils/config.py |
-| `TRANSFER_BIAS_TOL_M_dp2` | 2 | 0.05 | `config.py` | TRANSFER_BIAS_TOL_M | src/utils/config.py |
+| `RECORD_START_DISPLAY_date_B_Y` | 1 | April 2005 | `config.py` | RECORD_START_DISPLAY | src/utils/config.py |
+| `REFERENCE_CUTOFF_DATE_date_B_Y` | 1 | February 2026 | `config.py` | REFERENCE_CUTOFF_DATE | src/utils/config.py |
+| `TRANSFER_BIAS_TOL_M_dp2` | 1 | 0.05 | `config.py` | TRANSFER_BIAS_TOL_M | src/utils/config.py |
 | `TRANSFER_R2_TOL_dp2` | 1 | 0.05 | `config.py` | TRANSFER_R2_TOL | src/utils/config.py |
-| `benchmark_median_NSE_MHW_dp2` | 2 | 0.70 | `08_report_numbers.csv` | benchmark_median_NSE_MHW | 08_model_benchmarking.py |
-| `benchmark_median_NSE_ModelB_dp2` | 2 | 0.83 | `08_report_numbers.csv` | benchmark_median_NSE_ModelB | 08_model_benchmarking.py |
-| `benchmark_median_NSE_SSM_model_a_dp2` | 2 | 0.76 | `08_report_numbers.csv` | benchmark_median_NSE_SSM_model_a | 08_model_benchmarking.py |
-| `benchmark_median_NSE_TLM_dp2` | 2 | 0.39 | `08_report_numbers.csv` | benchmark_median_NSE_TLM | 08_model_benchmarking.py |
-| `benchmark_n_wells_dp0` | 2 | 64 | `08_report_numbers.csv` | benchmark_n_wells | 08_model_benchmarking.py |
-| `benchmark_negative_NSE_TLM_dp0` | 1 | 8 | `08_report_numbers.csv` | benchmark_negative_NSE_TLM | 08_model_benchmarking.py |
-| `beta3_bound_B_n_ccw_by_length_dp0` | 0 | 0 | `50a_report_numbers.csv` | beta3_bound_B_n_ccw_by_length | 50a_record_length.py |
-| `beta3_bound_B_n_fitted_ccw_by_length_dp0` | 0 | 145 | `50a_report_numbers.csv` | beta3_bound_B_n_fitted_ccw_by_length | 50a_record_length.py |
+| `UKCP18_BASELINE_FIRST_YEAR_dp0` | 1 | 1981 | `config.py` | UKCP18_BASELINE_FIRST_YEAR | src/utils/config.py |
+| `UKCP18_BASELINE_LAST_YEAR_dp0` | 1 | 2010 | `config.py` | UKCP18_BASELINE_LAST_YEAR | src/utils/config.py |
+| `beta3_bound_B_max_length_reclen_fits_dp0` | 1 | 144 | `50a_report_numbers.csv` | beta3_bound_B_max_length_reclen_fits | 50a_record_length.py |
 | `beta3_bound_B_n_fitted_reclen_fits_dp0_th` | 1 | 2,280 | `50a_report_numbers.csv` | beta3_bound_B_n_fitted_reclen_fits | 50a_record_length.py |
-| `beta3_bound_B_n_reclen_fits_dp0` | 1 | 47 | `50a_report_numbers.csv` | beta3_bound_B_n_reclen_fits | 50a_record_length.py |
-| `bias_median_m_dp1` | 0 | 0.2 | `39_report_numbers.csv` | bias_median_m | 39_ccw_hindcast.py |
-| `bias_median_m_dp2` | 0 | 0.24 | `39_report_numbers.csv` | bias_median_m | 39_ccw_hindcast.py |
-| `bias_median_m_dp2_plus` | 0 | +0.24 | `39_report_numbers.csv` | bias_median_m | 39_ccw_hindcast.py |
-| `bias_median_m_mhw_abs_dp2` | 0 | 0.18 | `39_report_numbers.csv` | bias_median_m_mhw | 39_ccw_hindcast.py |
-| `bias_median_m_mhw_dp2` | 0 | −0.18 | `39_report_numbers.csv` | bias_median_m_mhw | 39_ccw_hindcast.py |
-| `bias_median_m_model_a_dp2` | 1 | 0.02 | `39_report_numbers.csv` | bias_median_m_model_a | 39_ccw_hindcast.py |
-| `bias_median_m_model_a_dp2_plus` | 0 | +0.02 | `39_report_numbers.csv` | bias_median_m_model_a | 39_ccw_hindcast.py |
-| `ccw_1930_coast_bias_p_B_dp2` | 1 | 0.68 | `39_report_numbers.csv` | ccw_1930_coast_bias_p_B | 39_ccw_hindcast.py |
-| `ccw_1930_coast_bias_rho_B_dp2` | 1 | 0.17 | `39_report_numbers.csv` | ccw_1930_coast_bias_rho_B | 39_ccw_hindcast.py |
-| `ccw_1930_notdry_flag_bias_m_median_B_dp2` | 0 | 0.21 | `39_report_numbers.csv` | ccw_1930_notdry_flag_bias_m_median_B | 39_ccw_hindcast.py |
-| `ccw_1930_notdry_flag_nse_median_B_dp2` | 0 | −0.03 | `39_report_numbers.csv` | ccw_1930_notdry_flag_nse_median_B | 39_ccw_hindcast.py |
-| `ccw_1930_notdry_margin_bias_m_median_A37_abs_dp2` | 0 | 0.26 | `39_report_numbers.csv` | ccw_1930_notdry_margin_bias_m_median_A37 | 39_ccw_hindcast.py |
-| `ccw_1930_notdry_margin_bias_m_median_A37_dp2` | 0 | −0.26 | `39_report_numbers.csv` | ccw_1930_notdry_margin_bias_m_median_A37 | 39_ccw_hindcast.py |
-| `ccw_1930_notdry_margin_bias_m_median_AMHW_dp2` | 0 | −0.27 | `39_report_numbers.csv` | ccw_1930_notdry_margin_bias_m_median_AMHW | 39_ccw_hindcast.py |
-| `ccw_1930_notdry_margin_bias_m_median_B_dp2` | 0 | 0.15 | `39_report_numbers.csv` | ccw_1930_notdry_margin_bias_m_median_B | 39_ccw_hindcast.py |
-| `ccw_1930_notdry_margin_bias_m_median_B_dp2_plus` | 0 | +0.15 | `39_report_numbers.csv` | ccw_1930_notdry_margin_bias_m_median_B | 39_ccw_hindcast.py |
-| `ccw_1930_notdry_margin_nse_median_A37_dp2` | 0 | −0.21 | `39_report_numbers.csv` | ccw_1930_notdry_margin_nse_median_A37 | 39_ccw_hindcast.py |
-| `ccw_1930_notdry_margin_nse_median_AMHW_dp2` | 0 | −0.71 | `39_report_numbers.csv` | ccw_1930_notdry_margin_nse_median_AMHW | 39_ccw_hindcast.py |
-| `ccw_1930_notdry_margin_nse_median_B_dp2` | 0 | 0.32 | `39_report_numbers.csv` | ccw_1930_notdry_margin_nse_median_B | 39_ccw_hindcast.py |
+| `beta3_bound_B_n_fitted_reclen_fits_forecast_dp0_th` | 1 | 375 | `50a_report_numbers.csv` | beta3_bound_B_n_fitted_reclen_fits_forecast | 50a_record_length.py |
+| `beta3_bound_B_n_fitted_reclen_fits_hindcast_within_dp0_th` | 1 | 379 | `50a_report_numbers.csv` | beta3_bound_B_n_fitted_reclen_fits_hindcast_within | 50a_record_length.py |
+| `beta3_bound_B_n_fitted_reclen_fits_stability_dp0_th` | 1 | 1,526 | `50a_report_numbers.csv` | beta3_bound_B_n_fitted_reclen_fits_stability | 50a_record_length.py |
+| `beta3_bound_B_n_reclen_fits_dp0` | 1 | 83 | `50a_report_numbers.csv` | beta3_bound_B_n_reclen_fits | 50a_record_length.py |
+| `beta3_bound_B_n_reclen_fits_main_forest_dp0` | 1 | 70 | `50a_report_numbers.csv` | beta3_bound_B_n_reclen_fits_main_forest | 50a_record_length.py |
+| `ccw_1930_coast_bias_rho_B_dp2` | 1 | 0.20 | `39_report_numbers.csv` | ccw_1930_coast_bias_rho_B | 39_ccw_hindcast.py |
+| `ccw_1930_open_bias_m_median_B_dp2` | 3 | 0.18 | `39_report_numbers.csv` | ccw_1930_open_bias_m_median_B | 39_ccw_hindcast.py |
+| `ccw_1930_open_nse_median_B_dp2` | 1 | 0.30 | `39_report_numbers.csv` | ccw_1930_open_nse_median_B | 39_ccw_hindcast.py |
+| `ccw_beta1_scaling_max_pct_dp0` | 2 | 10 | `39_report_numbers.csv` | ccw_beta1_scaling_max_pct | 39_ccw_hindcast.py |
+| `ccw_climate_first_month_date_B_Y` | 2 | December 1930 | `39_report_numbers.csv` | ccw_climate_first_month | 39_ccw_hindcast.py |
+| `ccw_climate_last_month_date_B_Y` | 1 | February 2026 | `39_report_numbers.csv` | ccw_climate_last_month | 39_ccw_hindcast.py |
+| `ccw_climate_mean_p_mm_month_dp1` | 1 | 82.9 | `39_report_numbers.csv` | ccw_climate_mean_p_mm_month | 39_ccw_hindcast.py |
 | `ccw_coast_dist_max_m_x0p001_dp1` | 1 | 1.5 | `39_report_numbers.csv` | ccw_coast_dist_max_m | 39_ccw_hindcast.py |
 | `ccw_coast_dist_min_m_x0p001_dp1` | 1 | 0.4 | `39_report_numbers.csv` | ccw_coast_dist_min_m | 39_ccw_hindcast.py |
-| `ccw_dry_margin_m_dp1` | 0 | 0.1 | `39_report_numbers.csv` | ccw_dry_margin_m | 39_ccw_hindcast.py |
-| `ccw_epoch_annual_wb_shift_mm_yr_abs_dp0` | 2 | 110 | `50b_report_numbers.csv` | ccw_epoch_annual_wb_shift_mm_yr | 50b_datum_bases.py |
-| `ccw_first_all_bias_m_median_TLM_abs_dp2` | 0 | 1.38 | `39_report_numbers.csv` | ccw_first_all_bias_m_median_TLM | 39_ccw_hindcast.py |
-| `ccw_first_all_bias_m_median_TLM_dp2` | 0 | −1.38 | `39_report_numbers.csv` | ccw_first_all_bias_m_median_TLM | 39_ccw_hindcast.py |
-| `ccw_first_all_nse_median_A37_dp2` | 0 | −0.18 | `39_report_numbers.csv` | ccw_first_all_nse_median_A37 | 39_ccw_hindcast.py |
-| `ccw_first_all_nse_median_B_dp2` | 0 | −0.22 | `39_report_numbers.csv` | ccw_first_all_nse_median_B | 39_ccw_hindcast.py |
-| `ccw_first_all_nse_median_TLM_dp0` | 0 | −32 | `39_report_numbers.csv` | ccw_first_all_nse_median_TLM | 39_ccw_hindcast.py |
-| `ccw_first_notdry_margin_bias_m_median_TLM_dp2` | 0 | −1.37 | `39_report_numbers.csv` | ccw_first_notdry_margin_bias_m_median_TLM | 39_ccw_hindcast.py |
-| `ccw_first_notdry_margin_nse_median_A37_dp2` | 0 | −0.02 | `39_report_numbers.csv` | ccw_first_notdry_margin_nse_median_A37 | 39_ccw_hindcast.py |
-| `ccw_first_notdry_margin_nse_median_B_dp2` | 0 | 0.32 | `39_report_numbers.csv` | ccw_first_notdry_margin_nse_median_B | 39_ccw_hindcast.py |
-| `ccw_first_notdry_margin_nse_median_TLM_dp0` | 0 | −28 | `39_report_numbers.csv` | ccw_first_notdry_margin_nse_median_TLM | 39_ccw_hindcast.py |
-| `ccw_notdry_flag_n_wells_dp0` | 0 | 8 | `39_report_numbers.csv` | ccw_notdry_flag_n_wells | 39_ccw_hindcast.py |
-| `ccw_notdry_margin_n_wells_dp0` | 0 | 6 | `39_report_numbers.csv` | ccw_notdry_margin_n_wells | 39_ccw_hindcast.py |
-| `ccw_record_first_month_date_Y` | 44 | 1989 | `39_report_numbers.csv` | ccw_record_first_month | 39_ccw_hindcast.py |
-| `ccw_record_last_month_date_y` | 40 | 96 | `39_report_numbers.csv` | ccw_record_last_month | 39_ccw_hindcast.py |
-| `clearfell_month_date_B_Y` | 6 | December 2017 | `01_report_numbers.csv` | clearfell_month | 01_data_prep.py |
-| `comparison_window_end_date_B_Y` | 13 | February 2026 | `01_report_numbers.csv` | comparison_window_end | 01_data_prep.py |
-| `fit_open_water_rho_dp2` | 0 | 0.80 | `45_report_numbers.csv` | fit_open_water_rho | 45_wet_area_model.py |
-| `fit_wet_floor_n_scenes_dp0` | 0 | 43 | `45_report_numbers.csv` | fit_wet_floor_n_scenes | 45_wet_area_model.py |
-| `fit_wet_floor_rho_dp2` | 0 | 0.85 | `45_report_numbers.csv` | fit_wet_floor_rho | 45_wet_area_model.py |
-| `gapfill_distance_rho_dp2` | 1 | 0.61 | `51_report_numbers.csv` | gapfill_distance_rho | 51_cluster_gap_fill.py |
-| `gapfill_early_nearest_excluded_msl_abs_err_median_dp3` | 1 | 0.075 | `51_report_numbers.csv` | gapfill_early_nearest_excluded_msl_abs_err_median | 51_cluster_gap_fill.py |
-| `gapfill_early_ssm_model_b_excluded_msl_abs_err_median_dp3` | 0 | 0.207 | `51_report_numbers.csv` | gapfill_early_ssm_model_b_excluded_msl_abs_err_median | 51_cluster_gap_fill.py |
-| `gapfill_late_nearest_excluded_msl_abs_err_median_dp3` | 1 | 0.037 | `51_report_numbers.csv` | gapfill_late_nearest_excluded_msl_abs_err_median | 51_cluster_gap_fill.py |
-| `gapfill_late_ssm_model_b_excluded_msl_abs_err_median_dp3` | 0 | 0.082 | `51_report_numbers.csv` | gapfill_late_ssm_model_b_excluded_msl_abs_err_median | 51_cluster_gap_fill.py |
+| `ccw_epoch_annual_wb_shift_mm_yr_abs_dp0` | 1 | 89 | `50b_report_numbers.csv` | ccw_epoch_annual_wb_shift_mm_yr | 50b_datum_bases.py |
+| `ccw_forestedge_dist_nw13_m_dp0` | 1 | 57 | `39_report_numbers.csv` | ccw_forestedge_dist_nw13_m | 39_ccw_hindcast.py |
+| `ccw_foresthist_n_wells_dp0` | 1 | 4 | `39_report_numbers.csv` | ccw_foresthist_n_wells | 39_ccw_hindcast.py |
+| `ccw_h0_probe_offset_m_dp0` | 1 | 1 | `39_report_numbers.csv` | ccw_h0_probe_offset_m | 39_ccw_hindcast.py |
+| `ccw_modern_window_months_dp0` | 1 | 84 | `39_report_numbers.csv` | ccw_modern_window_months | 39_ccw_hindcast.py |
+| `ccw_modern_window_n_dp0` | 1 | 14 | `39_report_numbers.csv` | ccw_modern_window_n | 39_ccw_hindcast.py |
+| `ccw_modern_window_oos_bias_max_m_dp2` | 1 | 0.02 | `39_report_numbers.csv` | ccw_modern_window_oos_bias_max_m | 39_ccw_hindcast.py |
+| `ccw_modern_window_oos_bias_min_m_abs_dp2` | 2 | 0.13 | `39_report_numbers.csv` | ccw_modern_window_oos_bias_min_m | 39_ccw_hindcast.py |
+| `ccw_open_forestdist_min_m_dp0` | 2 | 275 | `39_report_numbers.csv` | ccw_open_forestdist_min_m | 39_ccw_hindcast.py |
+| `ccw_open_n_wells_dp0` | 8 | 5 | `39_report_numbers.csv` | ccw_open_n_wells | 39_ccw_hindcast.py |
+| `ccw_record_first_month_date_Y` | 17 | 1989 | `39_report_numbers.csv` | ccw_record_first_month | 39_ccw_hindcast.py |
+| `ccw_record_last_month_date_y` | 11 | 96 | `39_report_numbers.csv` | ccw_record_last_month | 39_ccw_hindcast.py |
+| `clearfell_month_date_B_Y` | 7 | December 2017 | `01_report_numbers.csv` | clearfell_month | 01_data_prep.py |
+| `comparison_window_end_date_B_Y` | 10 | February 2026 | `01_report_numbers.csv` | comparison_window_end | 01_data_prep.py |
+| `datum_split_nse_fwd_median_at_D1_7_dp2` | 1 | 0.85 | `50b_report_numbers.csv` | datum_split_nse_fwd_median_at_D1.7 | 50b_datum_bases.py |
+| `fit_ml_n_wells_comparison_window_B_dp0` | 1 | 15 | `03_report_numbers.csv` | fit_ml_n_wells_comparison_window_B | 03_state_space_model.py |
+| `fit_ml_n_wells_full_record_B_dp0` | 1 | 16 | `03_report_numbers.csv` | fit_ml_n_wells_full_record_B | 03_state_space_model.py |
+| `free_run_resid_open_first_year_date_Y` | 1 | 2010 | `47_report_numbers.csv` | free_run_resid_open_first_year | 47b_hindcast_paper.py |
+| `free_run_resid_open_rho_wb12_dp2` | 1 | −0.07 | `47_report_numbers.csv` | free_run_resid_open_rho_wb12 | 47b_hindcast_paper.py |
+| `gapfill_distance_n_dp0` | 1 | 182 | `51_report_numbers.csv` | gapfill_distance_n | 51_cluster_gap_fill.py |
+| `gapfill_early_paired_all_best_r_msl_abs_err_median_dp3` | 1 | 0.078 | `51_report_numbers.csv` | gapfill_early_paired_all_best_r_msl_abs_err_median | 51_cluster_gap_fill.py |
+| `gapfill_early_paired_all_n_dp0` | 3 | 10 | `51_report_numbers.csv` | gapfill_early_paired_all_n | 51_cluster_gap_fill.py |
+| `gapfill_early_paired_all_nearest_msl_abs_err_median_dp3` | 2 | 0.084 | `51_report_numbers.csv` | gapfill_early_paired_all_nearest_msl_abs_err_median | 51_cluster_gap_fill.py |
+| `gapfill_early_paired_all_ssm_model_b_msl_abs_err_median_dp3` | 2 | 0.152 | `51_report_numbers.csv` | gapfill_early_paired_all_ssm_model_b_msl_abs_err_median | 51_cluster_gap_fill.py |
+| `gapfill_early_paired_donor_n_dp0` | 1 | 19 | `51_report_numbers.csv` | gapfill_early_paired_donor_n | 51_cluster_gap_fill.py |
+| `gapfill_early_paired_donor_nearest_msl_abs_err_median_dp3` | 1 | 0.075 | `51_report_numbers.csv` | gapfill_early_paired_donor_nearest_msl_abs_err_median | 51_cluster_gap_fill.py |
+| `gapfill_example_early_dist_m_best_r_dp0` | 1 | 402 | `51_report_numbers.csv` | gapfill_example_early_dist_m_best_r | 51_cluster_gap_fill.py |
+| `gapfill_example_early_dist_m_nearest_dp0` | 1 | 314 | `51_report_numbers.csv` | gapfill_example_early_dist_m_nearest | 51_cluster_gap_fill.py |
+| `gapfill_example_early_msl_abs_err_best_r_dp3` | 1 | 0.116 | `51_report_numbers.csv` | gapfill_example_early_msl_abs_err_best_r | 51_cluster_gap_fill.py |
+| `gapfill_example_early_msl_abs_err_model_b_dp3` | 1 | 0.166 | `51_report_numbers.csv` | gapfill_example_early_msl_abs_err_model_b | 51_cluster_gap_fill.py |
+| `gapfill_example_early_msl_abs_err_nearest_dp3` | 1 | 0.083 | `51_report_numbers.csv` | gapfill_example_early_msl_abs_err_nearest | 51_cluster_gap_fill.py |
+| `gapfill_example_late_dist_m_nearest_dp0` | 1 | 70 | `51_report_numbers.csv` | gapfill_example_late_dist_m_nearest | 51_cluster_gap_fill.py |
+| `gapfill_example_late_msl_abs_err_model_b_dp3` | 1 | 0.118 | `51_report_numbers.csv` | gapfill_example_late_msl_abs_err_model_b | 51_cluster_gap_fill.py |
+| `gapfill_example_late_msl_abs_err_nearest_dp3` | 1 | 0.037 | `51_report_numbers.csv` | gapfill_example_late_msl_abs_err_nearest | 51_cluster_gap_fill.py |
+| `gapfill_late_paired_all_n_dp0` | 1 | 69 | `51_report_numbers.csv` | gapfill_late_paired_all_n | 51_cluster_gap_fill.py |
+| `gapfill_late_paired_all_ssm_model_b_msl_abs_err_median_dp3` | 1 | 0.116 | `51_report_numbers.csv` | gapfill_late_paired_all_ssm_model_b_msl_abs_err_median | 51_cluster_gap_fill.py |
 | `gapfill_nearest_gaps_unfilled_dp0` | 1 | 28 | `51_report_numbers.csv` | gapfill_nearest_gaps_unfilled | 51_cluster_gap_fill.py |
 | `gapfill_nearest_months_filled_dp0_th` | 1 | 4,721 | `51_report_numbers.csv` | gapfill_nearest_months_filled | 51_cluster_gap_fill.py |
 | `gapfill_nearest_wells_filled_dp0` | 1 | 72 | `51_report_numbers.csv` | gapfill_nearest_wells_filled | 51_cluster_gap_fill.py |
 | `gapfill_pooled_best_r_excluded_msl_abs_err_median_dp3` | 1 | 0.043 | `51_report_numbers.csv` | gapfill_pooled_best_r_excluded_msl_abs_err_median | 51_cluster_gap_fill.py |
-| `gapfill_pooled_nearest_excluded_msl_abs_err_median_dp3` | 1 | 0.041 | `51_report_numbers.csv` | gapfill_pooled_nearest_excluded_msl_abs_err_median | 51_cluster_gap_fill.py |
-| `gapfill_pooled_ssm_model_a_excluded_msl_abs_err_median_dp3` | 1 | 0.143 | `51_report_numbers.csv` | gapfill_pooled_ssm_model_a_excluded_msl_abs_err_median | 51_cluster_gap_fill.py |
-| `gapfill_pooled_ssm_model_b_excluded_msl_abs_err_median_dp3` | 1 | 0.091 | `51_report_numbers.csv` | gapfill_pooled_ssm_model_b_excluded_msl_abs_err_median | 51_cluster_gap_fill.py |
+| `gapfill_pooled_nearest_excluded_msl_abs_err_median_dp3` | 2 | 0.041 | `51_report_numbers.csv` | gapfill_pooled_nearest_excluded_msl_abs_err_median | 51_cluster_gap_fill.py |
+| `gapfill_pooled_ssm_model_b_excluded_msl_abs_err_median_dp3` | 2 | 0.122 | `51_report_numbers.csv` | gapfill_pooled_ssm_model_b_excluded_msl_abs_err_median | 51_cluster_gap_fill.py |
 | `gapfill_window_early_first_month_date_B_Y` | 2 | March 2006 | `51_report_numbers.csv` | gapfill_window_early_first_month | 51_cluster_gap_fill.py |
-| `gapfill_window_early_last_month_date_B_Y` | 2 | August 2010 | `51_report_numbers.csv` | gapfill_window_early_last_month | 51_cluster_gap_fill.py |
-| `gapfill_window_late_first_month_date_B_Y` | 2 | September 2021 | `51_report_numbers.csv` | gapfill_window_late_first_month | 51_cluster_gap_fill.py |
 | `gapfill_window_late_last_month_date_B_Y` | 2 | February 2026 | `51_report_numbers.csv` | gapfill_window_late_last_month | 51_cluster_gap_fill.py |
-| `model_b_beta3_min_dp4` | 1 | 0.0001 | `03_report_numbers.csv` | model_b_beta3_min | 03_state_space_model.py |
-| `modelab_base_depth_B_m_median_all_dp1` | 0 | 1.5 | `48_report_numbers.csv` | modelab_base_depth_B_m_median_all | 48_pastas_crosscheck.py |
-| `modelab_corr_alpha_beta_3_B_median_all_dp2` | 0 | 0.96 | `48_report_numbers.csv` | modelab_corr_alpha_beta_3_B_median_all | 48_pastas_crosscheck.py |
-| `modelab_datum_mhw_max_all_dp1` | 1 | 12.5 | `48_report_numbers.csv` | modelab_datum_mhw_max_all | 48_pastas_crosscheck.py |
-| `modelab_datum_mhw_min_all_dp1` | 1 | 1.7 | `48_report_numbers.csv` | modelab_datum_mhw_min_all | 48_pastas_crosscheck.py |
-| `modelab_nse1930_fwd_A_median_all_dp2` | 1 | 0.57 | `48_report_numbers.csv` | modelab_nse1930_fwd_A_median_all | 48_pastas_crosscheck.py |
-| `modelab_nse1930_fwd_B_median_all_dp2` | 1 | 0.77 | `48_report_numbers.csv` | modelab_nse1930_fwd_B_median_all | 48_pastas_crosscheck.py |
-| `modelab_nse1930_fwd_share_B_better_all_x100_dp0` | 1 | 94 | `48_report_numbers.csv` | modelab_nse1930_fwd_share_B_better_all | 48_pastas_crosscheck.py |
-| `modelab_nse1930_max_median_shift_all_dp2` | 1 | 0.03 | `48_report_numbers.csv` | modelab_nse1930_max_median_shift_all | 48_pastas_crosscheck.py |
-| `modelab_nse1930_rev_A_median_all_dp2` | 1 | 0.66 | `48_report_numbers.csv` | modelab_nse1930_rev_A_median_all | 48_pastas_crosscheck.py |
-| `modelab_nse1930_rev_B_median_all_dp2` | 1 | 0.79 | `48_report_numbers.csv` | modelab_nse1930_rev_B_median_all | 48_pastas_crosscheck.py |
-| `modelab_nse1930_rev_share_B_better_all_x100_dp0` | 1 | 83 | `48_report_numbers.csv` | modelab_nse1930_rev_share_B_better_all | 48_pastas_crosscheck.py |
-| `modelab_nse_fwd_A_median_all_dp2` | 3 | 0.60 | `48_report_numbers.csv` | modelab_nse_fwd_A_median_all | 48_pastas_crosscheck.py |
-| `modelab_nse_fwd_B_median_all_dp2` | 5 | 0.77 | `48_report_numbers.csv` | modelab_nse_fwd_B_median_all | 48_pastas_crosscheck.py |
-| `modelab_nse_fwd_M_median_all_dp2` | 2 | 0.45 | `48_report_numbers.csv` | modelab_nse_fwd_M_median_all | 48_pastas_crosscheck.py |
-| `modelab_nse_fwd_T_median_all_dp2` | 5 | −0.66 | `48_report_numbers.csv` | modelab_nse_fwd_T_median_all | 48_pastas_crosscheck.py |
-| `modelab_nse_fwd_T_n_negative_all_dp0` | 1 | 39 | `48_report_numbers.csv` | modelab_nse_fwd_T_n_negative_all | 48_pastas_crosscheck.py |
-| `modelab_nse_fwd_share_B_better_all_x100_dp0` | 1 | 95 | `48_report_numbers.csv` | modelab_nse_fwd_share_B_better_all | 48_pastas_crosscheck.py |
-| `modelab_nse_rev_A_median_all_dp2` | 3 | 0.69 | `48_report_numbers.csv` | modelab_nse_rev_A_median_all | 48_pastas_crosscheck.py |
-| `modelab_nse_rev_B_median_all_dp2` | 4 | 0.79 | `48_report_numbers.csv` | modelab_nse_rev_B_median_all | 48_pastas_crosscheck.py |
-| `modelab_nse_rev_M_median_all_dp2` | 2 | 0.52 | `48_report_numbers.csv` | modelab_nse_rev_M_median_all | 48_pastas_crosscheck.py |
-| `modelab_nse_rev_T_median_all_dp2` | 3 | −0.17 | `48_report_numbers.csv` | modelab_nse_rev_T_median_all | 48_pastas_crosscheck.py |
-| `modelab_nse_rev_share_B_better_all_x100_dp0` | 1 | 79 | `48_report_numbers.csv` | modelab_nse_rev_share_B_better_all | 48_pastas_crosscheck.py |
-| `modelab_split_date_date_B_Y` | 20 | January 2018 | `48_report_numbers.csv` | modelab_split_date | 48_pastas_crosscheck.py |
-| `modelab_split_date_date_Y` | 11 | 2018 | `48_report_numbers.csv` | modelab_split_date | 48_pastas_crosscheck.py |
-| `n_wells_admitted_dp0` | 4 | 9 | `39_report_numbers.csv` | n_wells_admitted | 39_ccw_hindcast.py |
-| `nse_median_dp2` | 0 | −0.26 | `39_report_numbers.csv` | nse_median | 39_ccw_hindcast.py |
-| `nse_median_model_a_dp2` | 0 | −0.28 | `39_report_numbers.csv` | nse_median_model_a | 39_ccw_hindcast.py |
-| `pastas_n_identified_full_record_dp0` | 1 | 63 | `48_report_numbers.csv` | pastas_n_identified_full_record | 48_pastas_crosscheck.py |
-| `pastas_n_wells_dp0` | 1 | 66 | `48_report_numbers.csv` | pastas_n_wells | 48_pastas_crosscheck.py |
-| `pastas_vs_ssmB_beta_1_recharge_rho_identified_full_dp2` | 1 | 1.00 | `48_report_numbers.csv` | pastas_vs_ssmB_beta_1_recharge_rho_identified_full | 48_pastas_crosscheck.py |
-| `pastas_vs_ssmB_beta_2_atmospheric_draw_rho_identified_full_dp2` | 1 | 0.97 | `48_report_numbers.csv` | pastas_vs_ssmB_beta_2_atmospheric_draw_rho_identified_full | 48_pastas_crosscheck.py |
-| `pastas_vs_ssmB_beta_3_drainage_rho_identified_full_dp2` | 1 | 0.98 | `48_report_numbers.csv` | pastas_vs_ssmB_beta_3_drainage_rho_identified_full | 48_pastas_crosscheck.py |
-| `projection_2050s_annual_wb_shift_mm_yr_abs_dp0` | 1 | 117 | `50b_report_numbers.csv` | projection_2050s_annual_wb_shift_mm_yr | 50b_datum_bases.py |
-| `projection_2050s_n_wells_pair_dp0` | 4 | 56 | `50b_report_numbers.csv` | projection_2050s_n_wells_pair | 50b_datum_bases.py |
-| `projection_2050s_summer_fall_median_at_project_abs_dp2` | 2 | 0.23 | `50b_report_numbers.csv` | projection_2050s_summer_fall_median_at_project | 50b_datum_bases.py |
-| `projection_2050s_summer_fall_median_model_b_abs_dp2` | 3 | 0.18 | `50b_report_numbers.csv` | projection_2050s_summer_fall_median_model_b | 50b_datum_bases.py |
-| `projection_2080s_annual_wb_shift_mm_yr_abs_dp0` | 1 | 238 | `50b_report_numbers.csv` | projection_2080s_annual_wb_shift_mm_yr | 50b_datum_bases.py |
-| `projection_2080s_summer_fall_median_at_project_abs_dp2` | 2 | 0.47 | `50b_report_numbers.csv` | projection_2080s_summer_fall_median_at_project | 50b_datum_bases.py |
-| `projection_2080s_summer_fall_median_model_b_abs_dp2` | 3 | 0.37 | `50b_report_numbers.csv` | projection_2080s_summer_fall_median_model_b | 50b_datum_bases.py |
-| `raf_valley_distance_km_dp0` | 1 | 16 | `00_report_numbers.csv` | raf_valley_distance_km | 00_climate_summary.py |
-| `raf_valley_record_first_month_date_Y` | 16 | 1930 | `01_report_numbers.csv` | raf_valley_record_first_month | 01_data_prep.py |
-| `ranwell_hindcast_nse_median_all_pairings_dp2` | 3 | 0.67 | `44_report_numbers.csv` | ranwell_hindcast_nse_median_all_pairings | 44_ranwell_hindcast.py |
-| `ranwell_hindcast_nse_median_dp2` | 2 | 0.83 | `44_report_numbers.csv` | ranwell_hindcast_nse_median | 44_ranwell_hindcast.py |
-| `ranwell_hindcast_nse_median_mhw_dp2` | 3 | 0.58 | `44_report_numbers.csv` | ranwell_hindcast_nse_median_mhw | 44_ranwell_hindcast.py |
-| `ranwell_hindcast_nse_median_model_a_dp2` | 4 | 0.46 | `44_report_numbers.csv` | ranwell_hindcast_nse_median_model_a | 44_ranwell_hindcast.py |
-| `ranwell_nse_median_model_b_dp2` | 3 | 0.83 | `50b_report_numbers.csv` | ranwell_nse_median_model_b | 50b_datum_bases.py |
-| `ranwell_span_first_month_date_Y` | 13 | 1951 | `44_report_numbers.csv` | ranwell_span_first_month | 44_ranwell_hindcast.py |
-| `ranwell_span_last_month_date_Y` | 1 | 1953 | `44_report_numbers.csv` | ranwell_span_last_month | 44_ranwell_hindcast.py |
-| `ranwell_span_last_month_date_yy` | 12 | 53 | `44_report_numbers.csv` | ranwell_span_last_month | 44_ranwell_hindcast.py |
-| `reclen_ccw_bias_m_B_median_L100_start_dp2` | 0 | 0.24 | `50a_report_numbers.csv` | reclen_ccw_bias_m_B_median_L100_start | 50a_record_length.py |
-| `reclen_ccw_bias_m_B_median_L36_start_dp2` | 0 | 0.26 | `50a_report_numbers.csv` | reclen_ccw_bias_m_B_median_L36_start | 50a_record_length.py |
-| `reclen_identified_share_B_median_L24_all_x100_dp0` | 1 | 50 | `50a_report_numbers.csv` | reclen_identified_share_B_median_L24_all | 50a_record_length.py |
-| `reclen_nse_fwd_A_median_L24_all_dp2` | 2 | −0.09 | `50a_report_numbers.csv` | reclen_nse_fwd_A_median_L24_all | 50a_record_length.py |
-| `reclen_nse_fwd_B_median_L24_all_dp2` | 4 | 0.71 | `50a_report_numbers.csv` | reclen_nse_fwd_B_median_L24_all | 50a_record_length.py |
-| `reclen_nse_fwd_B_median_Lfull_all_dp2` | 1 | 0.77 | `50a_report_numbers.csv` | reclen_nse_fwd_B_median_Lfull_all | 50a_record_length.py |
-| `reclen_nse_fwd_M_median_L24_all_dp2` | 2 | −0.97 | `50a_report_numbers.csv` | reclen_nse_fwd_M_median_L24_all | 50a_record_length.py |
-| `reclen_nse_fwd_T_median_L24_all_dp1` | 2 | −6.1 | `50a_report_numbers.csv` | reclen_nse_fwd_T_median_L24_all | 50a_record_length.py |
-| `reclen_stable_length_months_A_median_all_dp0` | 3 | 36 | `50a_report_numbers.csv` | reclen_stable_length_months_A_median_all | 50a_record_length.py |
-| `reclen_stable_length_months_B_median_C4_dp0` | 0 | 144 | `50a_report_numbers.csv` | reclen_stable_length_months_B_median_C4 | 50a_record_length.py |
-| `reclen_stable_length_months_B_median_all_dp0` | 4 | 60 | `50a_report_numbers.csv` | reclen_stable_length_months_B_median_all | 50a_record_length.py |
-| `reclen_stable_length_months_M_median_all_dp0` | 2 | 36 | `50a_report_numbers.csv` | reclen_stable_length_months_M_median_all | 50a_record_length.py |
-| `reclen_stable_n_wells_reached_B_C4_dp0` | 0 | 7 | `50a_report_numbers.csv` | reclen_stable_n_wells_reached_B_C4 | 50a_record_length.py |
-| `reclen_stable_n_wells_reached_B_all_dp0` | 1 | 63 | `50a_report_numbers.csv` | reclen_stable_n_wells_reached_B_all | 50a_record_length.py |
-| `reference_n_wells_dp0` | 6 | 66 | `00_report_numbers.csv` | reference_n_wells | 00_climate_summary.py |
-| `reference_record_months_max_dp0` | 0 | 252 | `00_report_numbers.csv` | reference_record_months_max | 00_climate_summary.py |
-| `reference_record_months_median_dp0` | 0 | 192 | `00_report_numbers.csv` | reference_record_months_median | 00_climate_summary.py |
-| `reference_record_months_min_dp0` | 0 | 140 | `00_report_numbers.csv` | reference_record_months_min | 00_climate_summary.py |
-| `split_offset_m_fwd_B_coastal_forest_abs_dp2` | 1 | 0.04 | `50b_report_numbers.csv` | split_offset_m_fwd_B_coastal_forest | 50b_datum_bases.py |
-| `split_offset_m_fwd_B_main_forest_abs_dp2` | 1 | 0.28 | `50b_report_numbers.csv` | split_offset_m_fwd_B_main_forest | 50b_datum_bases.py |
-| `split_offset_m_rev_B_main_forest_dp2` | 1 | 0.26 | `50b_report_numbers.csv` | split_offset_m_rev_B_main_forest | 50b_datum_bases.py |
-| `split_offset_m_rev_B_main_forest_edge_dp2` | 1 | 0.27 | `50b_report_numbers.csv` | split_offset_m_rev_B_main_forest_edge | 50b_datum_bases.py |
-| `split_offset_m_rev_B_main_forest_forest_ctrl_dp2` | 1 | 0.24 | `50b_report_numbers.csv` | split_offset_m_rev_B_main_forest_forest_ctrl | 50b_datum_bases.py |
-| `split_offset_m_rev_B_main_forest_year_first_dp2` | 1 | 0.12 | `50b_report_numbers.csv` | split_offset_m_rev_B_main_forest_year_first | 50b_datum_bases.py |
-| `split_offset_m_rev_B_main_forest_year_last_dp2` | 1 | 0.68 | `50b_report_numbers.csv` | split_offset_m_rev_B_main_forest_year_last | 50b_datum_bases.py |
-| `split_offset_m_rev_B_open_dune_dp2` | 1 | 0.09 | `50b_report_numbers.csv` | split_offset_m_rev_B_open_dune | 50b_datum_bases.py |
-| `split_offset_n_wells_main_forest_dp0` | 1 | 9 | `50b_report_numbers.csv` | split_offset_n_wells_main_forest | 50b_datum_bases.py |
-| `split_offset_n_wells_main_forest_edge_dp0` | 1 | 2 | `50b_report_numbers.csv` | split_offset_n_wells_main_forest_edge | 50b_datum_bases.py |
-| `split_offset_n_wells_main_forest_forest_ctrl_dp0` | 1 | 5 | `50b_report_numbers.csv` | split_offset_n_wells_main_forest_forest_ctrl | 50b_datum_bases.py |
-| `split_offset_n_wells_main_forest_fwd_low_all_forms_dp0` | 1 | 9 | `50b_report_numbers.csv` | split_offset_n_wells_main_forest_fwd_low_all_forms | 50b_datum_bases.py |
-| `split_offset_n_wells_main_forest_rev_high_all_forms_dp0` | 1 | 8 | `50b_report_numbers.csv` | split_offset_n_wells_main_forest_rev_high_all_forms | 50b_datum_bases.py |
-| `split_offset_rev_year_first_dp0` | 2 | 2010 | `50b_report_numbers.csv` | split_offset_rev_year_first | 50b_datum_bases.py |
-| `split_offset_rev_year_last_dp0` | 2 | 2017 | `50b_report_numbers.csv` | split_offset_rev_year_last | 50b_datum_bases.py |
-| `study_area_ha_dp0` | 1 | 865 | `12_report_numbers.csv` | study_area_ha | 12_figure_site_overview.py |
-| `tide_mhw_m_dp2` | 2 | 1.88 | `01b_report_numbers.csv` | tide_mhw_m | 01b_water_table.py |
-| `transfer_B_d_abs_bias_m_forest_dp3` | 1 | 0.045 | `50c_report_numbers.csv` | transfer_B_d_abs_bias_m_forest | 50c_transfer.py |
-| `transfer_B_median_abs_bias_m_neighbour_forest_dp2` | 1 | 0.22 | `50c_report_numbers.csv` | transfer_B_median_abs_bias_m_neighbour_forest | 50c_transfer.py |
-| `transfer_B_median_abs_bias_m_neighbour_open_dune_dp2` | 1 | 0.10 | `50c_report_numbers.csv` | transfer_B_median_abs_bias_m_neighbour_open_dune | 50c_transfer.py |
-| `transfer_B_median_abs_bias_m_own_forest_dp2` | 1 | 0.18 | `50c_report_numbers.csv` | transfer_B_median_abs_bias_m_own_forest | 50c_transfer.py |
-| `transfer_B_median_abs_bias_m_own_open_dune_dp2` | 1 | 0.07 | `50c_report_numbers.csv` | transfer_B_median_abs_bias_m_own_open_dune | 50c_transfer.py |
-| `transfer_B_median_r2_neighbour_forest_dp2` | 1 | 0.68 | `50c_report_numbers.csv` | transfer_B_median_r2_neighbour_forest | 50c_transfer.py |
-| `transfer_B_median_r2_neighbour_open_dune_dp2` | 2 | 0.82 | `50c_report_numbers.csv` | transfer_B_median_r2_neighbour_open_dune | 50c_transfer.py |
-| `transfer_B_median_r2_own_forest_dp2` | 1 | 0.69 | `50c_report_numbers.csv` | transfer_B_median_r2_own_forest | 50c_transfer.py |
-| `transfer_B_median_r2_own_open_dune_dp2` | 2 | 0.83 | `50c_report_numbers.csv` | transfer_B_median_r2_own_open_dune | 50c_transfer.py |
-| `transfer_B_neighbour_distance_median_m_dp0` | 1 | 123 | `50c_report_numbers.csv` | transfer_B_neighbour_distance_median_m | 50c_transfer.py |
-| `wells_classified_n_dp0` | 3 | 88 | `01_report_numbers.csv` | wells_classified_n | 01_data_prep.py |
-| `wellset_nse_fwd_B_coastal_forest_dp2` | 1 | 0.78 | `48_report_numbers.csv` | wellset_nse_fwd_B_coastal_forest | 48_pastas_crosscheck.py |
-| `wellset_nse_fwd_B_main_forest_dp2` | 2 | 0.13 | `48_report_numbers.csv` | wellset_nse_fwd_B_main_forest | 48_pastas_crosscheck.py |
-| `wellset_nse_fwd_B_open_dune_dp2` | 1 | 0.79 | `48_report_numbers.csv` | wellset_nse_fwd_B_open_dune | 48_pastas_crosscheck.py |
-| `wellset_nse_fwd_T_main_forest_dp2` | 1 | −2.15 | `48_report_numbers.csv` | wellset_nse_fwd_T_main_forest | 48_pastas_crosscheck.py |
-| `wellset_nse_rev_B_coastal_forest_dp2` | 1 | 0.79 | `48_report_numbers.csv` | wellset_nse_rev_B_coastal_forest | 48_pastas_crosscheck.py |
-| `wellset_nse_rev_B_main_forest_dp2` | 1 | 0.22 | `48_report_numbers.csv` | wellset_nse_rev_B_main_forest | 48_pastas_crosscheck.py |
-| `wellset_nse_rev_B_open_dune_dp2` | 1 | 0.80 | `48_report_numbers.csv` | wellset_nse_rev_B_open_dune | 48_pastas_crosscheck.py |
-| `wellset_nse_rev_T_main_forest_dp2` | 1 | 0.03 | `48_report_numbers.csv` | wellset_nse_rev_T_main_forest | 48_pastas_crosscheck.py |
-| `ccw_open_n_wells_dp0` | 10 | 5 | `39_report_numbers.csv` | ccw_open_n_wells | 39_ccw_hindcast.py |
-| `ccw_forest_n_wells_dp0` | 0 | 3 | `39_report_numbers.csv` | ccw_forest_n_wells | 39_ccw_hindcast.py |
-| `ccw_1930_open_bias_m_median_B_dp2` | 3 | 0.14 | `39_report_numbers.csv` | ccw_1930_open_bias_m_median_B | 39_ccw_hindcast.py |
-| `ccw_1930_open_nse_median_B_dp2` | 2 | 0.44 | `39_report_numbers.csv` | ccw_1930_open_nse_median_B | 39_ccw_hindcast.py |
-| `ccw_1930_open_bias_m_median_A37_abs_dp2` | 1 | 0.30 | `39_report_numbers.csv` | ccw_1930_open_bias_m_median_A37 | 39_ccw_hindcast.py |
-| `ccw_1930_open_nse_median_A37_dp2` | 3 | −0.17 | `39_report_numbers.csv` | ccw_1930_open_nse_median_A37 | 39_ccw_hindcast.py |
-| `ccw_1930_forest_nse_median_B_dp2` | 0 | −3.78 | `39_report_numbers.csv` | ccw_1930_forest_nse_median_B | 39_ccw_hindcast.py |
-| `ccw_1930_open_bias_m_median_AMHW_abs_dp2` | 1 | 0.37 | `39_report_numbers.csv` | ccw_1930_open_bias_m_median_AMHW | 39_ccw_hindcast.py |
-| `ccw_1930_open_nse_median_AMHW_dp2` | 2 | −0.66 | `39_report_numbers.csv` | ccw_1930_open_nse_median_AMHW | 39_ccw_hindcast.py |
-| `ccw_1930_forest_nse_median_AMHW_dp2` | 0 | −0.18 | `39_report_numbers.csv` | ccw_1930_forest_nse_median_AMHW | 39_ccw_hindcast.py |
-| `ccw_1930_forest_nse_median_A37_dp2` | 0 | −2.35 | `39_report_numbers.csv` | ccw_1930_forest_nse_median_A37 | 39_ccw_hindcast.py |
-| `ccw_1930_forest_bias_m_median_B_dp2` | 0 | 0.51 | `39_report_numbers.csv` | ccw_1930_forest_bias_m_median_B | 39_ccw_hindcast.py |
-| `ccw_first_open_nse_median_B_dp2` | 1 | 0.44 | `39_report_numbers.csv` | ccw_first_open_nse_median_B | 39_ccw_hindcast.py |
-| `ccw_first_open_nse_median_A37_dp2` | 1 | 0.07 | `39_report_numbers.csv` | ccw_first_open_nse_median_A37 | 39_ccw_hindcast.py |
-| `ccw_first_open_bias_m_median_TLM_abs_dp2` | 1 | 1.47 | `39_report_numbers.csv` | ccw_first_open_bias_m_median_TLM | 39_ccw_hindcast.py |
-| `ccw_first_open_nse_median_TLM_dp0` | 2 | −35 | `39_report_numbers.csv` | ccw_first_open_nse_median_TLM | 39_ccw_hindcast.py |
-| `ccw_1930_open_bias_m_median_B_dp2_plus` | 1 | +0.14 | `39_report_numbers.csv` | ccw_1930_open_bias_m_median_B | 39_ccw_hindcast.py |
-| `ccw_1930_open_bias_m_median_A37_dp2` | 1 | −0.30 | `39_report_numbers.csv` | ccw_1930_open_bias_m_median_A37 | 39_ccw_hindcast.py |
-| `ccw_1930_open_bias_m_median_AMHW_dp2` | 1 | −0.37 | `39_report_numbers.csv` | ccw_1930_open_bias_m_median_AMHW | 39_ccw_hindcast.py |
-| `ccw_first_open_bias_m_median_TLM_dp2` | 1 | −1.47 | `39_report_numbers.csv` | ccw_first_open_bias_m_median_TLM | 39_ccw_hindcast.py |
-| `ccw_first_forest_nse_median_TLM_dp0` | 0 | −22 | `39_report_numbers.csv` | ccw_first_forest_nse_median_TLM | 39_ccw_hindcast.py |
-| `ccw_forest1989_n_wells_dp0` | 3 | 2 | `39_report_numbers.csv` | ccw_forest1989_n_wells | 39_ccw_hindcast.py |
-| `ccw_1930_well_nw11_nse_B_dp2` | 1 | −3.78 | `39_report_numbers.csv` | ccw_1930_well_nw11_nse_B | 39_ccw_hindcast.py |
-| `ccw_1930_well_wmc3_nse_B_dp2` | 1 | −8.98 | `39_report_numbers.csv` | ccw_1930_well_wmc3_nse_B | 39_ccw_hindcast.py |
-| `ccw_1930_well_nw11_nse_AMHW_dp2` | 1 | −0.08 | `39_report_numbers.csv` | ccw_1930_well_nw11_nse_AMHW | 39_ccw_hindcast.py |
-| `ccw_1930_well_wmc3_nse_AMHW_dp2` | 1 | −0.18 | `39_report_numbers.csv` | ccw_1930_well_wmc3_nse_AMHW | 39_ccw_hindcast.py |
-| `ccw_1930_well_nw11_nse_A37_dp2` | 1 | −2.61 | `39_report_numbers.csv` | ccw_1930_well_nw11_nse_A37 | 39_ccw_hindcast.py |
-| `ccw_1930_well_wmc3_nse_A37_dp2` | 1 | −2.35 | `39_report_numbers.csv` | ccw_1930_well_wmc3_nse_A37 | 39_ccw_hindcast.py |
-| `ccw_1930_well_nw11_bias_m_B_dp2` | 1 | 0.51 | `39_report_numbers.csv` | ccw_1930_well_nw11_bias_m_B | 39_ccw_hindcast.py |
-| `ccw_1930_well_wmc3_bias_m_B_dp2` | 1 | 0.52 | `39_report_numbers.csv` | ccw_1930_well_wmc3_bias_m_B | 39_ccw_hindcast.py |
-| `ccw_1930_well_nw9_nse_B_dp2` | 1 | −2.57 | `39_report_numbers.csv` | ccw_1930_well_nw9_nse_B | 39_ccw_hindcast.py |
-| `ccw_1930_well_nw9_bias_m_B_dp2` | 1 | 0.35 | `39_report_numbers.csv` | ccw_1930_well_nw9_bias_m_B | 39_ccw_hindcast.py |
-| `ccw_1930_well_nw9_nse_A37_dp2` | 1 | −0.25 | `39_report_numbers.csv` | ccw_1930_well_nw9_nse_A37 | 39_ccw_hindcast.py |
-| `ccw_1930_forest1989_nse_median_B_dp2` | 1 | −6.38 | `39_report_numbers.csv` | ccw_1930_forest1989_nse_median_B | 39_ccw_hindcast.py |
-| `ccw_1930_forest1989_nse_median_A37_dp2` | 1 | −2.48 | `39_report_numbers.csv` | ccw_1930_forest1989_nse_median_A37 | 39_ccw_hindcast.py |
-| `ccw_1930_forest1989_nse_median_AMHW_dp2` | 1 | −0.13 | `39_report_numbers.csv` | ccw_1930_forest1989_nse_median_AMHW | 39_ccw_hindcast.py |
-| `ccw_first_forest1989_nse_median_TLM_dp0` | 2 | −25 | `39_report_numbers.csv` | ccw_first_forest1989_nse_median_TLM | 39_ccw_hindcast.py |
-| `free_run_resid_first_year_date_Y` | 0 | 2007 | `47_report_numbers.csv` | free_run_resid_first_year | 47b_hindcast_paper.py |
-| `free_run_resid_last_year_date_y` | 0 | 26 | `47_report_numbers.csv` | free_run_resid_last_year | 47b_hindcast_paper.py |
-| `free_run_resid_mean_m_dp2` | 0 | 0.10 | `47_report_numbers.csv` | free_run_resid_mean_m | 47b_hindcast_paper.py |
-| `free_run_resid_peak_a_mean_m_dp2` | 0 | 0.25 | `47_report_numbers.csv` | free_run_resid_peak_a_mean_m | 47b_hindcast_paper.py |
-| `free_run_resid_peak_b_mean_m_dp2` | 0 | 0.26 | `47_report_numbers.csv` | free_run_resid_peak_b_mean_m | 47b_hindcast_paper.py |
-| `free_run_resid_peak_a_year_date_Y` | 0 | 2012 | `47_report_numbers.csv` | free_run_resid_peak_a_year | 47b_hindcast_paper.py |
-| `free_run_resid_peak_b_year_date_Y` | 0 | 2019 | `47_report_numbers.csv` | free_run_resid_peak_b_year | 47b_hindcast_paper.py |
-| `free_run_resid_rho_wb12_dp2` | 0 | −0.28 | `47_report_numbers.csv` | free_run_resid_rho_wb12 | 47b_hindcast_paper.py |
-| `ccw_modern_window_months_dp0` | 4 | 84 | `39_report_numbers.csv` | ccw_modern_window_months | 39_ccw_hindcast.py |
-| `ccw_modern_window_oos_bias_min_m_abs_dp2` | 1 | 0.19 | `39_report_numbers.csv` | ccw_modern_window_oos_bias_min_m | 39_ccw_hindcast.py |
-| `ccw_modern_window_oos_bias_max_m_dp2` | 2 | 0.05 | `39_report_numbers.csv` | ccw_modern_window_oos_bias_max_m | 39_ccw_hindcast.py |
-| `ccw_modern_window_oos_wb_rel_abs_max_mm_dp0` | 1 | 46 | `39_report_numbers.csv` | ccw_modern_window_oos_wb_rel_abs_max_mm | 39_ccw_hindcast.py |
-| `ccw_modern_window_oos_abs_bias_max_m_dp2` | 2 | 0.19 | `39_report_numbers.csv` | ccw_modern_window_oos_abs_bias_max_m | 39_ccw_hindcast.py |
-| `ccw_modern_window_driest2_bias_m_abs_dp2` | 1 | 0.19 | `39_report_numbers.csv` | ccw_modern_window_driest2_bias_m | 39_ccw_hindcast.py |
-| `ccw_modern_window_driest1_bias_m_abs_dp2` | 1 | 0.01 | `39_report_numbers.csv` | ccw_modern_window_driest1_bias_m | 39_ccw_hindcast.py |
-| `BASIS_TOL_BIAS_M_dp2` | 0 | 0.05 | `config.py` | BASIS_TOL_BIAS_M | src/utils/config.py |
-| `reclen_ccw_bias_m_B_open_short_min_abs_dp2` | 1 | 0.12 | `50a_report_numbers.csv` | reclen_ccw_bias_m_B_open_short_min | 50a_record_length.py |
-| `reclen_ccw_bias_m_B_open_short_max_dp2` | 1 | 0.21 | `50a_report_numbers.csv` | reclen_ccw_bias_m_B_open_short_max | 50a_record_length.py |
-| `reclen_ccw_bias_m_B_open_short_n_within_ordinary_dp0` | 3 | 15 | `50a_report_numbers.csv` | reclen_ccw_bias_m_B_open_short_n_within_ordinary | 50a_record_length.py |
-| `reclen_ccw_bias_m_B_open_short_n_dp0` | 3 | 16 | `50a_report_numbers.csv` | reclen_ccw_bias_m_B_open_short_n | 50a_record_length.py |
-| `ccw_1930_forestdist_nse_rho_B_dp2` | 1 | 0.94 | `39_report_numbers.csv` | ccw_1930_forestdist_nse_rho_B | 39_ccw_hindcast.py |
-| `ccw_1930_forestdist_nse_p_B_dp3` | 1 | 0.017 | `39_report_numbers.csv` | ccw_1930_forestdist_nse_p_B | 39_ccw_hindcast.py |
-| `ccw_forestedge_dist_nw13_m_dp0` | 2 | 57 | `39_report_numbers.csv` | ccw_forestedge_dist_nw13_m | 39_ccw_hindcast.py |
-| `ccw_open_forestdist_min_m_dp0` | 2 | 275 | `39_report_numbers.csv` | ccw_open_forestdist_min_m | 39_ccw_hindcast.py |
-| `ccw_1930_well_nw13_nse_B_dp2` | 1 | −1.51 | `39_report_numbers.csv` | ccw_1930_well_nw13_nse_B | 39_ccw_hindcast.py |
-| `ccw_1930_well_nw13_bias_m_B_dp2` | 1 | 0.44 | `39_report_numbers.csv` | ccw_1930_well_nw13_bias_m_B | 39_ccw_hindcast.py |
-| `c4_exmsl5_beta3_max_dp3` | 1 | 0.037 | `30_c4_report_numbers.csv` | c4_exmsl5_beta3_max | 30_c4_drainage_identifiability.py |
-| `c4_exmsl5_beta3_max_model_a_dp3` | 1 | 0.039 | `30_c4_report_numbers.csv` | c4_exmsl5_beta3_max_model_a | 30_c4_drainage_identifiability.py |
-| `c4_exmsl5_beta3_min_dp3` | 1 | 0.011 | `30_c4_report_numbers.csv` | c4_exmsl5_beta3_min | 30_c4_drainage_identifiability.py |
-| `c4_exmsl5_beta3_min_model_a_dp3` | 1 | 0.010 | `30_c4_report_numbers.csv` | c4_exmsl5_beta3_min_model_a | 30_c4_drainage_identifiability.py |
-| `ccw_fitwin_wmc3_pre2018_bias_m_A_abs_dp2` | 1 | 0.03 | `39_report_numbers.csv` | ccw_fitwin_wmc3_pre2018_bias_m_A | 39_ccw_hindcast.py |
-| `ccw_fitwin_wmc3_pre2018_bias_m_B_dp2` | 1 | 0.35 | `39_report_numbers.csv` | ccw_fitwin_wmc3_pre2018_bias_m_B | 39_ccw_hindcast.py |
-| `ccw_fitwin_wmc3_pre2018_nse_A_dp2` | 1 | 0.26 | `39_report_numbers.csv` | ccw_fitwin_wmc3_pre2018_nse_A | 39_ccw_hindcast.py |
-| `ccw_fitwin_wmc3_pre2018_nse_B_dp2` | 1 | −4.02 | `39_report_numbers.csv` | ccw_fitwin_wmc3_pre2018_nse_B | 39_ccw_hindcast.py |
-| `modelab_efold_A_months_median_all_dp0` | 1 | 15 | `48_report_numbers.csv` | modelab_efold_A_months_median_all | 48_pastas_crosscheck.py |
-| `modelab_efold_B_months_median_all_dp1` | 2 | 6.4 | `48_report_numbers.csv` | modelab_efold_B_months_median_all | 48_pastas_crosscheck.py |
-| `modelab_efold_M_months_median_all_dp0` | 1 | 29 | `48_report_numbers.csv` | modelab_efold_M_months_median_all | 48_pastas_crosscheck.py |
-| `modelab_efold_obs_months_median_all_dp1` | 2 | 5.4 | `48_report_numbers.csv` | modelab_efold_obs_months_median_all | 48_pastas_crosscheck.py |
-| `reclen_first_len_nse_fwd_adequate_A_all_dp0` | 1 | 80 | `50a_report_numbers.csv` | reclen_first_len_nse_fwd_adequate_A_all | 50a_record_length.py |
-| `reclen_nse_adequate_dp1` | 1 | 0.5 | `50a_report_numbers.csv` | reclen_nse_adequate | 50a_record_length.py |
-| `reclen_nse_fwd_A_median_Lfull_all_dp2` | 1 | 0.60 | `50a_report_numbers.csv` | reclen_nse_fwd_A_median_Lfull_all | 50a_record_length.py |
-| `reclen_nse_fwd_M_median_max_all_dp2` | 1 | 0.45 | `50a_report_numbers.csv` | reclen_nse_fwd_M_median_max_all | 50a_record_length.py |
-| `split_nse_median_fwd_A_main_forest_exmsl5_dp2` | 1 | 0.22 | `50b_report_numbers.csv` | split_nse_median_fwd_A_main_forest_exmsl5 | 50b_datum_bases.py |
-| `split_nse_median_fwd_B_main_forest_exmsl5_dp2` | 1 | 0.23 | `50b_report_numbers.csv` | split_nse_median_fwd_B_main_forest_exmsl5 | 50b_datum_bases.py |
-| `split_nse_median_rev_A_main_forest_exmsl5_dp2` | 1 | 0.25 | `50b_report_numbers.csv` | split_nse_median_rev_A_main_forest_exmsl5 | 50b_datum_bases.py |
-| `split_nse_median_rev_B_main_forest_exmsl5_dp2` | 1 | 0.25 | `50b_report_numbers.csv` | split_nse_median_rev_B_main_forest_exmsl5 | 50b_datum_bases.py |
-| `floor_shift_efold_change_months_dp1` | 0 | 1.1 | `50b_report_numbers.csv` | floor_shift_efold_change_months | 50b_datum_bases.py |
-| `floor_shift_split_nse_change_dp2` | 0 | 0.01 | `50b_report_numbers.csv` | floor_shift_split_nse_change | 50b_datum_bases.py |
-| `floor_shift_step_m_dp2` | 0 | 0.25 | `50b_report_numbers.csv` | floor_shift_step_m | 50b_datum_bases.py |
-| `ground_src_n_dgps_dp0` | 2 | 59 | `50b_report_numbers.csv` | ground_src_n_dgps | 50b_datum_bases.py |
-| `ground_src_n_lidar_dp0` | 2 | 7 | `50b_report_numbers.csv` | ground_src_n_lidar | 50b_datum_bases.py |
-| `ground_src_n_wells_dp0` | 2 | 66 | `50b_report_numbers.csv` | ground_src_n_wells | 50b_datum_bases.py |
-| `lidar_dgps_bias_m_open_dp2` | 1 | 0.37 | `01b_report_numbers.csv` | lidar_dgps_bias_m_open | 01b_water_table.py |
-| `lidar_dgps_survey_year_dp0` | 2 | 2010 | `01b_report_numbers.csv` | lidar_dgps_survey_year | 01b_water_table.py |
-| `wellset_beta_3_A_min_main_forest_dp3` | 0 | −0.024 | `48_report_numbers.csv` | wellset_beta_3_A_min_main_forest | 48_pastas_crosscheck.py |
-| `beta3_bound_B_max_length_reclen_fits_dp0` | 1 | 80 | `50a_report_numbers.csv` | beta3_bound_B_max_length_reclen_fits | 50a_record_length.py |
-| `beta3_bound_B_n_reclen_fits_main_forest_dp0` | 1 | 42 | `50a_report_numbers.csv` | beta3_bound_B_n_reclen_fits_main_forest | 50a_record_length.py |
-| `beta3_bound_B_n_wells_reclen_fits_main_forest_dp0` | 1 | 9 | `50a_report_numbers.csv` | beta3_bound_B_n_wells_reclen_fits_main_forest | 50a_record_length.py |
-| `pastas_a_max_days_dp0_th` | 0 | 10,000 | `48_report_numbers.csv` | pastas_a_max_days | 48_pastas_crosscheck.py |
-| `pastas_beta3_min_implied_dp4` | 0 | 0.0030 | `48_report_numbers.csv` | pastas_beta3_min_implied | 48_pastas_crosscheck.py |
-| `RECORD_START_DISPLAY_date_B_Y` | 2 | April 2005 | `config.py` | RECORD_START_DISPLAY | src/utils/config.py |
-| `REFERENCE_CUTOFF_DATE_date_B_Y` | 2 | February 2026 | `config.py` | REFERENCE_CUTOFF_DATE | src/utils/config.py |
-| `floordepth_base_depth_B_m_median_cw_dp1` | 5 | 1.7 | `48_report_numbers.csv` | floordepth_base_depth_B_m_median_cw | 48_pastas_crosscheck.py |
-| `floordepth_n_wells_cw_dp0` | 1 | 66 | `48_report_numbers.csv` | floordepth_n_wells_cw | 48_pastas_crosscheck.py |
-| `floordepth_nse_best_depth_m_cw_dp1` | 2 | 1.7 | `48_report_numbers.csv` | floordepth_nse_best_depth_m_cw | 48_pastas_crosscheck.py |
-| `floordepth_wt_bottom_m_max_cw_dp2` | 1 | 2.57 | `48_report_numbers.csv` | floordepth_wt_bottom_m_max_cw | 48_pastas_crosscheck.py |
-| `floordepth_wt_bottom_m_median_cw_dp2` | 3 | 1.29 | `48_report_numbers.csv` | floordepth_wt_bottom_m_median_cw | 48_pastas_crosscheck.py |
-| `gapfill_example_early_dist_m_best_r_dp0` | 1 | 402 | `51_report_numbers.csv` | gapfill_example_early_dist_m_best_r | 51_cluster_gap_fill.py |
-| `gapfill_example_early_dist_m_nearest_dp0` | 1 | 314 | `51_report_numbers.csv` | gapfill_example_early_dist_m_nearest | 51_cluster_gap_fill.py |
-| `gapfill_example_early_msl_abs_err_best_r_dp3` | 1 | 0.116 | `51_report_numbers.csv` | gapfill_example_early_msl_abs_err_best_r | 51_cluster_gap_fill.py |
-| `gapfill_example_early_msl_abs_err_model_b_dp3` | 1 | 0.245 | `51_report_numbers.csv` | gapfill_example_early_msl_abs_err_model_b | 51_cluster_gap_fill.py |
-| `gapfill_example_early_msl_abs_err_nearest_dp3` | 1 | 0.083 | `51_report_numbers.csv` | gapfill_example_early_msl_abs_err_nearest | 51_cluster_gap_fill.py |
-| `gapfill_example_late_dist_m_nearest_dp0` | 1 | 70 | `51_report_numbers.csv` | gapfill_example_late_dist_m_nearest | 51_cluster_gap_fill.py |
-| `gapfill_example_late_msl_abs_err_model_b_dp3` | 1 | 0.060 | `51_report_numbers.csv` | gapfill_example_late_msl_abs_err_model_b | 51_cluster_gap_fill.py |
-| `gapfill_example_late_msl_abs_err_nearest_dp3` | 1 | 0.037 | `51_report_numbers.csv` | gapfill_example_late_msl_abs_err_nearest | 51_cluster_gap_fill.py |
-| `floordepth_drainage_mm_median_at_datum_cw_dp0` | 1 | 206 | `48_report_numbers.csv` | floordepth_drainage_mm_median_at_datum_cw | 48_pastas_crosscheck.py |
-| `floordepth_fitted_floor_drainage_mm_median_cw_dp0` | 1 | 112 | `48_report_numbers.csv` | floordepth_fitted_floor_drainage_mm_median_cw | 48_pastas_crosscheck.py |
-| `wellset_beta_3_A_open_dune_dp3` | 1 | 0.070 | `48_report_numbers.csv` | wellset_beta_3_A_open_dune | 48_pastas_crosscheck.py |
-| `wellset_beta_3_B_open_dune_dp3` | 1 | 0.158 | `48_report_numbers.csv` | wellset_beta_3_B_open_dune | 48_pastas_crosscheck.py |
-| `wellset_recession_A_months_open_dune_dp1` | 1 | 13.7 | `48_report_numbers.csv` | wellset_recession_A_months_open_dune | 48_pastas_crosscheck.py |
-| `wellset_recession_B_months_open_dune_dp1` | 1 | 5.8 | `48_report_numbers.csv` | wellset_recession_B_months_open_dune | 48_pastas_crosscheck.py |
-| `FOREST_INTERCEPTION_x100_dp0` | 1 | 24 | `config.py` | FOREST_INTERCEPTION | src/utils/config.py |
-| `mean1930_max_water_budget_m_dp2` | 1 | 16.87 | `48_report_numbers.csv` | mean1930_max_water_budget_m | 48_pastas_crosscheck.py |
-| `mean1930_min_tlm_m_abs_dp2` | 1 | 11.48 | `48_report_numbers.csv` | mean1930_min_tlm_m | 48_pastas_crosscheck.py |
-| `mean1930_nse_window_fitted_floor_dp2` | 2 | 0.83 | `48_report_numbers.csv` | mean1930_nse_window_fitted_floor | 48_pastas_crosscheck.py |
-| `mean1930_nse_window_fixed_floor_dp2` | 2 | 0.80 | `48_report_numbers.csv` | mean1930_nse_window_fixed_floor | 48_pastas_crosscheck.py |
-| `CLEARFELL_DATE_ISO_date_Y` | 1 | 2017 | `config.py` | CLEARFELL_DATE_ISO | src/utils/config.py |
-| `DRAWDOWN_B_M_dp1` | 1 | 6.5 | `config.py` | DRAWDOWN_B_BY_CLUSTER[3] | src/utils/config.py |
-| `RECLEN_LENGTHS_MONTHS_0_dp0` | 1 | 24 | `config.py` | RECLEN_LENGTHS_MONTHS[0] | src/utils/config.py |
-| `projection_2080s_pet_winter_change_pct_dp0_plus` | 2 | +44 | `50b_report_numbers.csv` | projection_2080s_pet_winter_change_pct | 50b_datum_bases.py |
-| `reclen_ranwell_nse_B_median_L24_start_dp2` | 1 | 0.81 | `50a_report_numbers.csv` | reclen_ranwell_nse_B_median_L24_start | 50a_record_length.py |
-| `CoeffShift_Climate_Ctrl_n_wells_dp0` | 1 | 5 | `10_consolidated_report_numbers.csv` | CoeffShift_Climate Ctrl_n_wells | run_10_clearfell.py |
-| `CoeffShift_Coastal_Ctrl_n_wells_dp0` | 1 | 2 | `10_consolidated_report_numbers.csv` | CoeffShift_Coastal Ctrl_n_wells | run_10_clearfell.py |
-| `CoeffShift_Edge_n_wells_dp0` | 1 | 4 | `10_consolidated_report_numbers.csv` | CoeffShift_Edge_n_wells | run_10_clearfell.py |
-| `CoeffShift_Forest_Ctrl_n_wells_dp0` | 1 | 5 | `10_consolidated_report_numbers.csv` | CoeffShift_Forest Ctrl_n_wells | run_10_clearfell.py |
-| `beta3_bound_B_nse_best_length_reclen_fits_dp0` | 1 | 24 | `50a_report_numbers.csv` | beta3_bound_B_nse_best_length_reclen_fits | 50a_record_length.py |
-| `beta3_bound_B_nse_best_reclen_fits_dp2` | 1 | 0.52 | `50a_report_numbers.csv` | beta3_bound_B_nse_best_reclen_fits | 50a_record_length.py |
-| `beta3_bound_B_nse_second_reclen_fits_dp2` | 1 | −0.75 | `50a_report_numbers.csv` | beta3_bound_B_nse_second_reclen_fits | 50a_record_length.py |
-| `reclen_ccw_bias_m_B_median_L24_end_open_dp2` | 1 | 0.02 | `50a_report_numbers.csv` | reclen_ccw_bias_m_B_median_L24_end_open | 50a_record_length.py |
-| `transfer_ccw_B_median_bias_m_neighbour_open_dp2` | 1 | 0.04 | `50c_report_numbers.csv` | transfer_ccw_B_median_bias_m_neighbour_open | 50c_transfer.py |
-| `RANWELL_SURFACE_CENSOR_M_dp2` | 2 | 0.05 | `config.py` | RANWELL_SURFACE_CENSOR_M | src/utils/config.py |
-| `ccw_modern_window_first_year_dp0` | 2 | 2005 | `39_report_numbers.csv` | ccw_modern_window_first_year | 39_ccw_hindcast.py |
-| `ccw_modern_window_n_oos_dp0` | 2 | 6 | `39_report_numbers.csv` | ccw_modern_window_n_oos | 39_ccw_hindcast.py |
-| `ccw_modern_window_oos_last_start_year_dp0` | 1 | 2010 | `39_report_numbers.csv` | ccw_modern_window_oos_last_start_year | 39_ccw_hindcast.py |
-| `ccw_modern_window_oos_last_year_dp0` | 1 | 2017 | `39_report_numbers.csv` | ccw_modern_window_oos_last_year | 39_ccw_hindcast.py |
-| `datum_split_nse_fwd_median_at_D1_7_dp2` | 1 | 0.74 | `50b_report_numbers.csv` | datum_split_nse_fwd_median_at_D1.7 | 50b_datum_bases.py |
-| `datum_split_nse_rev_median_at_D1_7_dp2` | 1 | 0.78 | `50b_report_numbers.csv` | datum_split_nse_rev_median_at_D1.7 | 50b_datum_bases.py |
-| `gapfill_early_paired_all_best_r_msl_abs_err_median_dp3` | 1 | 0.078 | `51_report_numbers.csv` | gapfill_early_paired_all_best_r_msl_abs_err_median | 51_cluster_gap_fill.py |
-| `gapfill_early_paired_all_n_dp0` | 2 | 10 | `51_report_numbers.csv` | gapfill_early_paired_all_n | 51_cluster_gap_fill.py |
-| `gapfill_early_paired_all_nearest_msl_abs_err_median_dp3` | 2 | 0.084 | `51_report_numbers.csv` | gapfill_early_paired_all_nearest_msl_abs_err_median | 51_cluster_gap_fill.py |
-| `gapfill_early_paired_all_ssm_model_b_msl_abs_err_median_dp3` | 2 | 0.207 | `51_report_numbers.csv` | gapfill_early_paired_all_ssm_model_b_msl_abs_err_median | 51_cluster_gap_fill.py |
-| `gapfill_early_paired_donor_n_dp0` | 1 | 19 | `51_report_numbers.csv` | gapfill_early_paired_donor_n | 51_cluster_gap_fill.py |
-| `gapfill_early_paired_donor_nearest_msl_abs_err_median_dp3` | 1 | 0.075 | `51_report_numbers.csv` | gapfill_early_paired_donor_nearest_msl_abs_err_median | 51_cluster_gap_fill.py |
-| `pastas_vs_ssmB_beta_3_drainage_median_ratio_identified_full_dp2` | 1 | 0.84 | `48_report_numbers.csv` | pastas_vs_ssmB_beta_3_drainage_median_ratio_identified_full | 48_pastas_crosscheck.py |
-| `pastas_vs_ssmB_efold_months_median_ratio_identified_full_dp2` | 1 | 1.21 | `48_report_numbers.csv` | pastas_vs_ssmB_efold_months_median_ratio_identified_full | 48_pastas_crosscheck.py |
-| `CoeffShift_Coastal_Ctrl_mean_db1_p_dp2` | 1 | 0.11 | `10_consolidated_report_numbers.csv` | CoeffShift_Coastal Ctrl_mean_db1_p | run_10_clearfell.py |
-| `RECORD_START_DISPLAY_date_Y` | 6 | 2005 | `config.py` | RECORD_START_DISPLAY | src/utils/config.py |
-| `REFERENCE_CUTOFF_DATE_date_yy` | 1 | 26 | `config.py` | REFERENCE_CUTOFF_DATE | src/utils/config.py |
-| `ccw_modern_window_n_dp0` | 2 | 14 | `39_report_numbers.csv` | ccw_modern_window_n | 39_ccw_hindcast.py |
-| `estsyn_L_max_dp0` | 1 | 193 | `48c_report_numbers.csv` | estsyn_L_max | 48c_estimator_synthetic.py |
-| `estsyn_beta3_true_p10_dp2` | 1 | 0.09 | `48c_report_numbers.csv` | estsyn_beta3_true_p10 | 48c_estimator_synthetic.py |
-| `estsyn_beta3_true_p90_dp2` | 1 | 0.26 | `48c_report_numbers.csv` | estsyn_beta3_true_p90 | 48c_estimator_synthetic.py |
-| `estsyn_n_reps_dp0` | 1 | 100 | `48c_report_numbers.csv` | estsyn_n_reps | 48c_estimator_synthetic.py |
-| `estsyn_n_wells_identified_dp0` | 1 | 56 | `48c_report_numbers.csv` | estsyn_n_wells_identified | 48c_estimator_synthetic.py |
-| `estsyn_obs_ratio_beta_3_cw_dp2` | 1 | 0.82 | `48c_report_numbers.csv` | estsyn_obs_ratio_beta_3_cw | 48c_estimator_synthetic.py |
-| `estsyn_ols_ratio_beta_3_median_L98_p50_dp2` | 1 | 1.20 | `48c_report_numbers.csv` | estsyn_ols_ratio_beta_3_median_L98_p50 | 48c_estimator_synthetic.py |
-| `estsyn_ols_ratio_beta_3_median_Lfull_p50_dp2` | 1 | 1.16 | `48c_report_numbers.csv` | estsyn_ols_ratio_beta_3_median_Lfull_p50 | 48c_estimator_synthetic.py |
-| `estsyn_ols_ratio_efold_median_L98_p50_dp2` | 1 | 0.82 | `48c_report_numbers.csv` | estsyn_ols_ratio_efold_median_L98_p50 | 48c_estimator_synthetic.py |
-| `estsyn_pastas_ratio_beta_3_median_L98_p50_dp2` | 1 | 1.01 | `48c_report_numbers.csv` | estsyn_pastas_ratio_beta_3_median_L98_p50 | 48c_estimator_synthetic.py |
-| `estsyn_pastas_ratio_beta_3_median_Lfull_p50_dp2` | 1 | 1.01 | `48c_report_numbers.csv` | estsyn_pastas_ratio_beta_3_median_Lfull_p50 | 48c_estimator_synthetic.py |
-| `estsyn_pastas_ratio_efold_median_L98_p50_dp2` | 1 | 0.99 | `48c_report_numbers.csv` | estsyn_pastas_ratio_efold_median_L98_p50 | 48c_estimator_synthetic.py |
-| `estsyn_read_round_m_dp2` | 1 | 0.01 | `48c_report_numbers.csv` | estsyn_read_round_m | 48c_estimator_synthetic.py |
-| `estsyn_resid_ar1_dp2` | 1 | −0.17 | `48c_report_numbers.csv` | estsyn_resid_ar1 | 48c_estimator_synthetic.py |
-| `estsyn_resid_sd_m_dp2` | 1 | 0.10 | `48c_report_numbers.csv` | estsyn_resid_sd_m | 48c_estimator_synthetic.py |
-| `estsyn_share_of_offset_explained_pct_dp0` | 1 | 71 | `48c_report_numbers.csv` | estsyn_share_of_offset_explained_pct | 48c_estimator_synthetic.py |
-| `estsyn_syn_ratio_beta_3_cw_dp2` | 1 | 0.87 | `48c_report_numbers.csv` | estsyn_syn_ratio_beta_3_cw | 48c_estimator_synthetic.py |
-| `fit_ml_n_wells_comparison_window_B_dp0` | 1 | 15 | `03_report_numbers.csv` | fit_ml_n_wells_comparison_window_B | 03_state_space_model.py |
-| `fit_ml_n_wells_full_record_B_dp0` | 1 | 16 | `03_report_numbers.csv` | fit_ml_n_wells_full_record_B | 03_state_space_model.py |
-| `gapfill_early_paired_all_ssm_model_a_msl_abs_err_median_dp3` | 1 | 0.183 | `51_report_numbers.csv` | gapfill_early_paired_all_ssm_model_a_msl_abs_err_median | 51_cluster_gap_fill.py |
-| `modelab_nsecens_fwd_B_median_all_dp2` | 1 | 0.76 | `48_report_numbers.csv` | modelab_nsecens_fwd_B_median_all | 48_pastas_crosscheck.py |
-| `modelab_nsecens_rev_B_median_all_dp2` | 1 | 0.80 | `48_report_numbers.csv` | modelab_nsecens_rev_B_median_all | 48_pastas_crosscheck.py |
-| `projection_2050s_summer_fall_ratio_oudin_to_thornthwaite_I_baseline_model_b_p50_dp2` | 1 | 0.67 | `50b_report_numbers.csv` | projection_2050s_summer_fall_ratio_oudin_to_thornthwaite_I_baseline_model_b_p50 | 50b_datum_bases.py |
-| `projection_2050s_summer_fall_ratio_thornthwaite_I_recomputed_to_thornthwaite_I_baseline_model_b_p50_dp2` | 1 | 0.54 | `50b_report_numbers.csv` | projection_2050s_summer_fall_ratio_thornthwaite_I_recomputed_to_thornthwaite_I_baseline_model_b_p50 | 50b_datum_bases.py |
-| `projection_2080s_n_wells_pair_mhw_dp0` | 3 | 55 | `50b_report_numbers.csv` | projection_2080s_n_wells_pair_mhw | 50b_datum_bases.py |
-| `projection_2080s_pet_summer_change_pct_pm_p50_dp0_plus` | 1 | +40 | `50b_report_numbers.csv` | projection_2080s_pet_summer_change_pct_pm_p50 | 50b_datum_bases.py |
-| `projection_2080s_pet_winter_change_pct_pm_p50_dp0_plus` | 1 | +17 | `50b_report_numbers.csv` | projection_2080s_pet_winter_change_pct_pm_p50 | 50b_datum_bases.py |
-| `projection_2080s_summer_fall_ratio_oudin_to_thornthwaite_I_baseline_model_b_p50_dp2` | 1 | 0.67 | `50b_report_numbers.csv` | projection_2080s_summer_fall_ratio_oudin_to_thornthwaite_I_baseline_model_b_p50 | 50b_datum_bases.py |
-| `projection_2080s_summer_fall_ratio_thornthwaite_I_recomputed_to_thornthwaite_I_baseline_model_b_p50_dp2` | 1 | 0.59 | `50b_report_numbers.csv` | projection_2080s_summer_fall_ratio_thornthwaite_I_recomputed_to_thornthwaite_I_baseline_model_b_p50 | 50b_datum_bases.py |
-| `projection_baseline_annual_wb_mm_yr_dp0` | 1 | 238 | `50b_report_numbers.csv` | projection_baseline_annual_wb_mm_yr | 50b_datum_bases.py |
-| `projection_summer_fall_p50_vs_central_max_abs_diff_m_dp2` | 2 | 0.03 | `50b_report_numbers.csv` | projection_summer_fall_p50_vs_central_max_abs_diff_m | 50b_datum_bases.py |
-| `CoeffShift_Climate_Ctrl_mean_db1_p_dp2` | 1 | 0.94 | `10_consolidated_report_numbers.csv` | CoeffShift_Climate Ctrl_mean_db1_p | run_10_clearfell.py |
-| `CoeffShift_Edge_mean_db1_p_dp3` | 1 | 0.060 | `10_consolidated_report_numbers.csv` | CoeffShift_Edge_mean_db1_p | run_10_clearfell.py |
-| `CoeffShift_Forest_Ctrl_mean_db1_p_dp2` | 1 | 0.99 | `10_consolidated_report_numbers.csv` | CoeffShift_Forest Ctrl_mean_db1_p | run_10_clearfell.py |
-| `beta3_bound_B_n_fitted_reclen_fits_forecast_dp0_th` | 1 | 375 | `50a_report_numbers.csv` | beta3_bound_B_n_fitted_reclen_fits_forecast | 50a_record_length.py |
-| `beta3_bound_B_n_fitted_reclen_fits_hindcast_within_dp0_th` | 1 | 379 | `50a_report_numbers.csv` | beta3_bound_B_n_fitted_reclen_fits_hindcast_within | 50a_record_length.py |
-| `beta3_bound_B_n_fitted_reclen_fits_stability_dp0_th` | 1 | 1,526 | `50a_report_numbers.csv` | beta3_bound_B_n_fitted_reclen_fits_stability | 50a_record_length.py |
-| `ccw_modern_window_last_start_year_dp0` | 1 | 2018 | `39_report_numbers.csv` | ccw_modern_window_last_start_year | 39_ccw_hindcast.py |
-| `gapfill_distance_n_dp0` | 1 | 182 | `51_report_numbers.csv` | gapfill_distance_n | 51_cluster_gap_fill.py |
-| `gapfill_late_paired_all_n_dp0` | 1 | 69 | `51_report_numbers.csv` | gapfill_late_paired_all_n | 51_cluster_gap_fill.py |
-| `gapfill_late_paired_all_nearest_msl_abs_err_median_dp3` | 1 | 0.037 | `51_report_numbers.csv` | gapfill_late_paired_all_nearest_msl_abs_err_median | 51_cluster_gap_fill.py |
-| `gapfill_late_paired_all_ssm_model_b_msl_abs_err_median_dp3` | 1 | 0.082 | `51_report_numbers.csv` | gapfill_late_paired_all_ssm_model_b_msl_abs_err_median | 51_cluster_gap_fill.py |
-| `mean1930_well_text` | 1 | CEH18 | `48_report_numbers.csv` | mean1930_well | 48_pastas_crosscheck.py |
-| `modelab_corr_beta_3_floor_B_median_all_dp2` | 1 | 0.79 | `48_report_numbers.csv` | modelab_corr_beta_3_floor_B_median_all | 48_pastas_crosscheck.py |
-| `modelab_corr_beta_3_floor_B_n_all_dp0` | 1 | 66 | `48_report_numbers.csv` | modelab_corr_beta_3_floor_B_n_all | 48_pastas_crosscheck.py |
-| `modelab_corr_beta_3_floor_B_n_positive_all_dp0` | 1 | 65 | `48_report_numbers.csv` | modelab_corr_beta_3_floor_B_n_positive_all | 48_pastas_crosscheck.py |
-| `pastasrob_fall_2080s_n_paper_dp0` | 1 | 56 | `48b_report_numbers.csv` | pastasrob_fall_2080s_n_paper | 48b_pastas_robustness.py |
-| `reclen_stable_length_months_B_median_main_forest_dp0` | 1 | 144 | `50a_report_numbers.csv` | reclen_stable_length_months_B_median_main_forest | 50a_record_length.py |
-| `reclen_stable_n_wells_reached_B_main_forest_dp0` | 1 | 7 | `50a_report_numbers.csv` | reclen_stable_n_wells_reached_B_main_forest | 50a_record_length.py |
-| `wbfig_well_text` | 2 | CEH18 | `48_report_numbers.csv` | wbfig_well | 48_pastas_crosscheck.py |
-| `wellset_n_coastal_forest_dp0` | 2 | 5 | `48_report_numbers.csv` | wellset_n_coastal_forest | 48_pastas_crosscheck.py |
-| `wellset_n_open_dune_dp0` | 2 | 50 | `48_report_numbers.csv` | wellset_n_open_dune | 48_pastas_crosscheck.py |
-| `raf_valley_record_first_month_date_B_Y` | 1 | December 1930 | `01_report_numbers.csv` | raf_valley_record_first_month | 01_data_prep.py |
-| `modelab_nse_rev_T_n_negative_all_dp0` | 1 | 40 | `48_report_numbers.csv` | modelab_nse_rev_T_n_negative_all | 48_pastas_crosscheck.py |
-| `ccw_foresthist_n_dry_margin_dp0` | 1 | 3 | `39_report_numbers.csv` | ccw_foresthist_n_dry_margin | 39_ccw_hindcast.py |
-| `ccw_foresthist_n_wells_dp0` | 1 | 4 | `39_report_numbers.csv` | ccw_foresthist_n_wells | 39_ccw_hindcast.py |
-| `ccw_1930_foresthist_bias_m_min_B_dp2` | 1 | 0.35 | `39_report_numbers.csv` | ccw_1930_foresthist_bias_m_min_B | 39_ccw_hindcast.py |
-| `ccw_1930_foresthist_bias_m_max_B_dp2` | 1 | 0.52 | `39_report_numbers.csv` | ccw_1930_foresthist_bias_m_max_B | 39_ccw_hindcast.py |
-| `ccw_1930_open_n_closest_B_dp0` | 1 | 4 | `39_report_numbers.csv` | ccw_1930_open_n_closest_B | 39_ccw_hindcast.py |
-| `hc0509_window_last_month_date_Y` | 1 | 2009 | `39b_report_numbers.csv` | hc0509_window_last_month | 39b_hindcast_2005_09.py |
-| `hc0509_window_last_month_date_yy` | 4 | 09 | `39b_report_numbers.csv` | hc0509_window_last_month | 39b_hindcast_2005_09.py |
-| `hc0509_1930_open_bias_m_median_B_abs_dp2` | 2 | 0.27 | `39b_report_numbers.csv` | hc0509_1930_open_bias_m_median_B | 39b_hindcast_2005_09.py |
-| `hc0509_first_open_bias_m_median_B_abs_dp2` | 1 | 0.17 | `39b_report_numbers.csv` | hc0509_first_open_bias_m_median_B | 39b_hindcast_2005_09.py |
-| `hc0509_n_open_dp0` | 1 | 16 | `39b_report_numbers.csv` | hc0509_n_open | 39b_hindcast_2005_09.py |
+| `hc0509_1930_open_bias_m_median_B_abs_dp2` | 1 | 0.13 | `39b_report_numbers.csv` | hc0509_1930_open_bias_m_median_B | 39b_hindcast_2005_09.py |
+| `hc0509_n_open_dp0` | 2 | 16 | `39b_report_numbers.csv` | hc0509_n_open | 39b_hindcast_2005_09.py |
 | `hc0509_ref_n_read_pre2010_dp0` | 1 | 30 | `39b_report_numbers.csv` | hc0509_ref_n_read_pre2010 | 39b_hindcast_2005_09.py |
-| `hc0509_ref_n_first_read_2005_dp0` | 1 | 7 | `39b_report_numbers.csv` | hc0509_ref_n_first_read_2005 | 39b_hindcast_2005_09.py |
-| `RECORD_FIT_START_date_Y` | 2 | 2010 | `config.py` | RECORD_FIT_START | src/utils/config.py |
+| `lidar_dgps_bias_m_open_dp2` | 1 | 0.37 | `01b_report_numbers.csv` | lidar_dgps_bias_m_open | 01b_water_table.py |
+| `mean1930_nse_window_fitted_floor_dp2` | 2 | 0.89 | `48_report_numbers.csv` | mean1930_nse_window_fitted_floor | 48_pastas_crosscheck.py |
+| `model_b_beta3_min_dp4` | 1 | 0.0001 | `03_report_numbers.csv` | model_b_beta3_min | 03_state_space_model.py |
+| `modelab_split_date_date_B_Y` | 12 | January 2018 | `48_report_numbers.csv` | modelab_split_date | 48_pastas_crosscheck.py |
+| `modelab_split_date_date_Y` | 7 | 2018 | `48_report_numbers.csv` | modelab_split_date | 48_pastas_crosscheck.py |
+| `n_wells_admitted_dp0` | 2 | 9 | `39_report_numbers.csv` | n_wells_admitted | 39_ccw_hindcast.py |
+| `pastas_n_identified_full_record_dp0` | 1 | 64 | `48_report_numbers.csv` | pastas_n_identified_full_record | 48_pastas_crosscheck.py |
+| `pastas_vs_ssmB_beta_1_recharge_rho_identified_full_dp2` | 1 | 1.00 | `48_report_numbers.csv` | pastas_vs_ssmB_beta_1_recharge_rho_identified_full | 48_pastas_crosscheck.py |
+| `pastas_vs_ssmB_beta_2_atmospheric_draw_rho_identified_full_dp2` | 2 | 0.95 | `48_report_numbers.csv` | pastas_vs_ssmB_beta_2_atmospheric_draw_rho_identified_full | 48_pastas_crosscheck.py |
+| `pastas_vs_ssmB_beta_3_drainage_median_ratio_identified_full_dp2` | 1 | 0.80 | `48_report_numbers.csv` | pastas_vs_ssmB_beta_3_drainage_median_ratio_identified_full | 48_pastas_crosscheck.py |
+| `pastas_vs_ssmB_beta_3_drainage_rho_identified_full_dp2` | 1 | 0.98 | `48_report_numbers.csv` | pastas_vs_ssmB_beta_3_drainage_rho_identified_full | 48_pastas_crosscheck.py |
+| `pastas_vs_ssmB_efold_months_median_ratio_identified_full_dp2` | 1 | 1.27 | `48_report_numbers.csv` | pastas_vs_ssmB_efold_months_median_ratio_identified_full | 48_pastas_crosscheck.py |
+| `pastasrob_cw_ratio_beta_3_median_dp2` | 1 | 0.81 | `48b_report_numbers.csv` | pastasrob_cw_ratio_beta_3_median | 48b_pastas_robustness.py |
+| `pastasrob_cw_ratio_efold_median_dp2` | 1 | 1.25 | `48b_report_numbers.csv` | pastasrob_cw_ratio_efold_median | 48b_pastas_robustness.py |
+| `pastasrob_cw_ratio_gain_median_dp2` | 1 | 1.25 | `48b_report_numbers.csv` | pastasrob_cw_ratio_gain_median | 48b_pastas_robustness.py |
+| `pastasrob_split_fwd_ff_median_main_forest_dp2` | 1 | 0.70 | `48b_report_numbers.csv` | pastasrob_split_fwd_ff_median_main_forest | 48b_pastas_robustness.py |
+| `pastasrob_split_rev_pastas_median_main_forest_dp2` | 1 | 0.62 | `48b_report_numbers.csv` | pastasrob_split_rev_pastas_median_main_forest | 48b_pastas_robustness.py |
+| `pet_oudin_nse_fwd_B_oudin_open_dune_dp2` | 1 | 0.87 | `48_report_numbers.csv` | pet_oudin_nse_fwd_B_oudin_open_dune | 48_pastas_crosscheck.py |
+| `pet_oudin_nse_rev_B_oudin_open_dune_dp2` | 1 | 0.82 | `48_report_numbers.csv` | pet_oudin_nse_rev_B_oudin_open_dune | 48_pastas_crosscheck.py |
+| `pet_oudin_nse_rev_B_thorn_open_dune_dp2` | 1 | 0.82 | `48_report_numbers.csv` | pet_oudin_nse_rev_B_thorn_open_dune | 48_pastas_crosscheck.py |
+| `projection_2050s_annual_wb_shift_mm_yr_abs_dp0` | 1 | 114 | `50b_report_numbers.csv` | projection_2050s_annual_wb_shift_mm_yr | 50b_datum_bases.py |
+| `projection_2080s_n_samples_dp0_th` | 2 | 3,000 | `50b_report_numbers.csv` | projection_2080s_n_samples | 50b_datum_bases.py |
+| `projection_2080s_p_summer_change_pct_dp0` | 1 | −24 | `50b_report_numbers.csv` | projection_2080s_p_summer_change_pct | 50b_datum_bases.py |
+| `projection_2080s_pet_summer_change_pct_dp0_plus` | 2 | +34 | `50b_report_numbers.csv` | projection_2080s_pet_summer_change_pct | 50b_datum_bases.py |
+| `projection_2080s_pet_summer_change_pct_pm_p50_dp0_plus` | 1 | +40 | `50b_report_numbers.csv` | projection_2080s_pet_summer_change_pct_pm_p50 | 50b_datum_bases.py |
+| `projection_2080s_pet_winter_change_pct_dp0_plus` | 2 | +44 | `50b_report_numbers.csv` | projection_2080s_pet_winter_change_pct | 50b_datum_bases.py |
+| `projection_2080s_pet_winter_change_pct_pm_p50_dp0_plus` | 1 | +17 | `50b_report_numbers.csv` | projection_2080s_pet_winter_change_pct_pm_p50 | 50b_datum_bases.py |
+| `raf_valley_record_first_month_date_Y` | 4 | 1930 | `01_report_numbers.csv` | raf_valley_record_first_month | 01_data_prep.py |
+| `ranwell_hindcast_nse_median_dp2` | 1 | 0.82 | `44_report_numbers.csv` | ranwell_hindcast_nse_median | 44_ranwell_hindcast.py |
+| `ranwell_hindcast_nse_median_mhw_dp2` | 2 | 0.53 | `44_report_numbers.csv` | ranwell_hindcast_nse_median_mhw | 44_ranwell_hindcast.py |
+| `ranwell_n_months_site8_dp0` | 1 | 10 | `44_report_numbers.csv` | ranwell_n_months_site8 | 44_ranwell_hindcast.py |
+| `ranwell_nse_median_model_b_dp2` | 2 | 0.82 | `50b_report_numbers.csv` | ranwell_nse_median_model_b | 50b_datum_bases.py |
+| `ranwell_span_first_month_date_Y` | 7 | 1951 | `44_report_numbers.csv` | ranwell_span_first_month | 44_ranwell_hindcast.py |
+| `ranwell_span_last_month_date_yy` | 6 | 53 | `44_report_numbers.csv` | ranwell_span_last_month | 44_ranwell_hindcast.py |
+| `reclen_ccw_bias_m_B_open_short_min_abs_dp2` | 1 | 0.04 | `50a_report_numbers.csv` | reclen_ccw_bias_m_B_open_short_min | 50a_record_length.py |
+| `reclen_ccw_n_B_L24_end_open_dp0` | 1 | 3 | `50a_report_numbers.csv` | reclen_ccw_n_B_L24_end_open | 50a_record_length.py |
+| `reference_n_wells_dp0` | 3 | 66 | `00_report_numbers.csv` | reference_n_wells | 00_climate_summary.py |
+| `refnet_record_first_month_date_B_Y` | 3 | January 2010 | `48_report_numbers.csv` | refnet_record_first_month | 48_pastas_crosscheck.py |
+| `refnet_record_months_median_dp0` | 1 | 189 | `48_report_numbers.csv` | refnet_record_months_median | 48_pastas_crosscheck.py |
+| `split_offset_m_rev_B_main_forest_forest_ctrl_dp2` | 1 | 0.17 | `50b_report_numbers.csv` | split_offset_m_rev_B_main_forest_forest_ctrl | 50b_datum_bases.py |
+| `study_area_ha_dp0` | 1 | 865 | `12_report_numbers.csv` | study_area_ha | 12_figure_site_overview.py |
+| `tide_mhw_m_dp2` | 1 | 1.88 | `01b_report_numbers.csv` | tide_mhw_m | 01b_water_table.py |
+| `warren_open_n_wells_dp0` | 3 | 37 | `03_report_numbers.csv` | warren_open_n_wells | 03_state_space_model.py |
+| `wells_classified_n_dp0` | 3 | 88 | `01_report_numbers.csv` | wells_classified_n | 01_data_prep.py |
+| `wellset_nse_rev_B_main_forest_dp2` | 2 | 0.50 | `48_report_numbers.csv` | wellset_nse_rev_B_main_forest | 48_pastas_crosscheck.py |

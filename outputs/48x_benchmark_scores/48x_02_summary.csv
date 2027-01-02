@@ -1,0 +1,4 @@
+test,wells,n,rmse_tlm_m,rmse_usual_m,rmse_fitted_m,nse_fitted,vs_tlm_fitted,vs_usual_fitted,rmse_fixed_m,nse_fixed,vs_tlm_fixed,vs_usual_fixed,n_fitted_nearer_than_tlm,n_fitted_nearer_than_usual,n_fixed_nearer_than_tlm,n_fixed_nearer_than_usual
+1989-96,5,82,0.3586,0.3642,0.24783,0.30311,0.39132,0.584,0.19594,0.5644,0.61954,0.71956,5,5,5,5
+2005-09,16,46,0.90798,0.32202,0.17918,0.60778,0.95376,0.57721,0.18136,0.60661,0.95343,0.50528,16,16,16,16
+2010-17,43,91,0.57733,0.27396,0.14625,0.81553,0.93742,0.70109,0.1825,0.75813,0.90293,0.61663,43,43,43,38

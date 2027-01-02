@@ -32,7 +32,7 @@ OUTPUTS (outputs/48i_pastas_past_climates/)
 """
 from __future__ import annotations
 
-__version__ = "1.0.0"  # 2026-12-30 (changelog 2026-12-30a; SQ-22; Martin 2026-12-30): first issue.
+__version__ = "1.0.1"  # 2026-12-31 (changelog 2026-12-31j; D-400): the text it writes says "fitted level", not "balance level"; earlier: 2026-12-30 (changelog 2026-12-30a; SQ-22; Martin 2026-12-30): first issue.
 
 import argparse
 import importlib.util
@@ -135,7 +135,7 @@ def summarise(rr, a: pd.DataFrame, b: pd.DataFrame, lo: float, hi: float) -> Non
     va = v if v == vi else "not resolved"
     rr.add("pastaspast_0509_verdict", va, unit="text", note=f"SQ-22 (a), against the modern spans' bias range {lo:+.3f}..{hi:+.3f} m")
     d_ = op["bias_pastas"].median() - op["bias_B"].median()
-    rr.add("pastaspast_0509_delta_bias_m", d_, unit="m", note="Pastas's median bias less the balance-level model's")
+    rr.add("pastaspast_0509_delta_bias_m", d_, unit="m", note="Pastas's median bias less the fitted-level model's")
     rr.add("pastaspast_0509_material", "yes" if abs(d_) > TOL else "no", unit="text", note="is that difference beyond PASTAS_ROBUST_TOL")
     ob = b[b["open"] & b["nse_pastas"].notna()]
     ok = {}
@@ -148,11 +148,11 @@ def summarise(rr, a: pd.DataFrame, b: pd.DataFrame, lo: float, hi: float) -> Non
     vb = ("followed" if v else "not followed") if v == vi else "not resolved"
     rr.add("pastaspast_ranwell_verdict", vb, unit="text", note="SQ-22 (b): median NSE above both fixed floors', all open pairings and the headline ones")
     d_ = ob["nse_pastas"].median() - ob["nse_B"].median()
-    rr.add("pastaspast_ranwell_delta_nse", d_, unit="-", note="Pastas's median NSE less the balance-level model's, open pairings")
+    rr.add("pastaspast_ranwell_delta_nse", d_, unit="-", note="Pastas's median NSE less the fitted-level model's, open pairings")
     rr.add("pastaspast_ranwell_material", "yes" if abs(d_) > TOL else "no", unit="text", note="is that difference beyond PASTAS_ROBUST_TOL")
-    rr.add("pastaspast_ranwell_check_max_abs", float((b["check_nse_B"] - b["nse_B"]).abs().max()), unit="-", note="identity: the balance-level model's score through this scorer less 44_04's (expected 0)")
-    result("2005-09", f"median bias Pastas {op['bias_pastas'].median():+.3f} m, balance level {op['bias_B'].median():+.3f} m (n {len(op)}); {va}")
-    result("1951-53", f"median NSE Pastas {ob['nse_pastas'].median():.3f}, balance level {ob['nse_B'].median():.3f} (n {len(ob)}); {vb}")
+    rr.add("pastaspast_ranwell_check_max_abs", float((b["check_nse_B"] - b["nse_B"]).abs().max()), unit="-", note="identity: the fitted-level model's score through this scorer less 44_04's (expected 0)")
+    result("2005-09", f"median bias Pastas {op['bias_pastas'].median():+.3f} m, fitted level {op['bias_B'].median():+.3f} m (n {len(op)}); {va}")
+    result("1951-53", f"median NSE Pastas {ob['nse_pastas'].median():.3f}, fitted level {ob['nse_B'].median():.3f} (n {len(ob)}); {vb}")
 
 
 def main() -> int:
@@ -187,7 +187,7 @@ def main() -> int:
     phase(4, "1951-53, by Script 44's readings, pairings and scoring")
     b = past_1951_53(s48b, models, ident, months)
     if (b["check_nse_B"] - b["nse_B"]).abs().max() > 1e-6:
-        raise SystemExit("48i: the balance-level model's 1951-53 score is not reproduced; the scorer or the inputs differ from Script 44's")
+        raise SystemExit("48i: the fitted-level model's 1951-53 score is not reproduced; the scorer or the inputs differ from Script 44's")
     step(f"{int(a['nse_pastas'].notna().sum())} of {len(a)} wells and {int(b['nse_pastas'].notna().sum())} of {len(b)} pairings scored")
 
     phase(5, "Write")

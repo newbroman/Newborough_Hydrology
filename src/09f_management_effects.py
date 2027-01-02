@@ -81,7 +81,7 @@ is retired by D-200 (T-88): the raw WMC3 step is within the record's noise.
 ====================================================================================
 """
 
-__version__ = "1.15.0"  # 2026-12-25 (R10-fig84, D-342, D-357; Martin, coordinator page 2026-12-25: "Redraw on the fixed-floor model; relabel panel (a)'s point as the inconclusive step range"): panel (b)'s three relaxation curves use the fixed-floor beta_3 (beta_3_drainage_model_a of 03_03: C3f 14, C4 39, C3o 13 months; were the fitted-floor beta_3_drainage, 9, 49 and 8) and the legend says "(fixed-floor)", matching report10 Figure 84's caption; panel (a)'s "observed clearfell drawdown" point is replaced by a vertical bar spanning the clearfell step range across the drift and climate models (10a_report_numbers.csv Canopy_clim_Impact_ewma_3_12_post_step to ANCOVA_Forest_Impact_clearfell_step, drawn as canopy drawdown, -step), labelled "clearfell step range (inconclusive)". 09f_01 and 09f_report_numbers.csv do not carry the half-lives or the clearfell value, so no CSV value changes. Was "1.14.1"  # 2026-12-25 (T-229, D-357, D-342; Martin asked for the report's out-of-date figures to be fixed): 09f_management_effects.png panel (b) no longer plots "observed clearfell = 78% of 150 mm at 8 yr" on the forest band (the clearfell is an inconclusive trial and the report's caption says it is not a point on the band), and its legend names the form its half-lives come from: "(fitted-floor)", beta_3_drainage of 03_03 (C3f 9, C4 49, C3o 8 months); the caption's fixed-floor values (~14, ~39, ~13) are beta_3_drainage_model_a, not what the figure draws. Figure labels only; every CSV, key and value unchanged. Was "1.14.0"  # 2026-11-27 (D-349 B2): reads 09d_01's renamed column Delta_storage_sustained_mm (every 09d bar now a sustained level, mm w.e.). Was "1.13.0"  # 2026-11-27 (D-348): the forest half-life band names C3f fast and C4 slow, the scrape curve C3o; β3 from Script 03's cluster-level centroids. Was "1.12.0"  # Hollingham (2026) — 2026-11-23 (J-33, Martin: "option 2"). The single coastal event is
+__version__ = "1.17.1"  # 2026-12-31 (changelog 2026-12-31j; D-400): the text it writes says "fitted level", not "balance level"; earlier: 2026-12-31 (changelog 2026-12-31d, D-399; Martin 2026-12-31: "Yes, apply the correction."): the half-life t½ is -ln(2)/ln(1 - beta_3), exact for the monthly step (utils.model_utils.half_life_from_beta3), no longer ln(2)/beta_3. Column and key names unchanged. Was "1.16.0"  # 2026-12-30 (D-397; Martin: "Really the report should reflect paper M"): panel (b)'s half-lives come from the balance-level model (beta_3_drainage of 03_03), and the forest relaxation is C3f's alone: the record does not identify C4's drainage, so no C4 curve is drawn. New keys relaxation_thalf_c3f_months, relaxation_thalf_c3o_months. Panel (a) unchanged. Was "1.15.0"  # 2026-12-25 (R10-fig84, D-342, D-357; Martin, coordinator page 2026-12-25: "Redraw on the fixed-floor model; relabel panel (a)'s point as the inconclusive step range"): panel (b)'s three relaxation curves use the fixed-floor beta_3 (beta_3_drainage_model_a of 03_03: C3f 14, C4 39, C3o 13 months; were the fitted-floor beta_3_drainage, 9, 49 and 8) and the legend says "(fixed-floor)", matching report10 Figure 84's caption; panel (a)'s "observed clearfell drawdown" point is replaced by a vertical bar spanning the clearfell step range across the drift and climate models (10a_report_numbers.csv Canopy_clim_Impact_ewma_3_12_post_step to ANCOVA_Forest_Impact_clearfell_step, drawn as canopy drawdown, -step), labelled "clearfell step range (inconclusive)". 09f_01 and 09f_report_numbers.csv do not carry the half-lives or the clearfell value, so no CSV value changes. Was "1.14.1"  # 2026-12-25 (T-229, D-357, D-342; Martin asked for the report's out-of-date figures to be fixed): 09f_management_effects.png panel (b) no longer plots "observed clearfell = 78% of 150 mm at 8 yr" on the forest band (the clearfell is an inconclusive trial and the report's caption says it is not a point on the band), and its legend names the form its half-lives come from: "(fitted-floor)", beta_3_drainage of 03_03 (C3f 9, C4 49, C3o 8 months); the caption's fixed-floor values (~14, ~39, ~13) are beta_3_drainage_model_a, not what the figure draws. Figure labels only; every CSV, key and value unchanged. Was "1.14.0"  # 2026-11-27 (D-349 B2): reads 09d_01's renamed column Delta_storage_sustained_mm (every 09d bar now a sustained level, mm w.e.). Was "1.13.0"  # 2026-11-27 (D-348): the forest half-life band names C3f fast and C4 slow, the scrape curve C3o; β3 from Script 03's cluster-level centroids. Was "1.12.0"  # Hollingham (2026) — 2026-11-23 (J-33, Martin: "option 2"). The single coastal event is
 #   MEASURED (coastal_utils.load_measured_event_retreat: Script 40's 2019-20 winter median), not config's
 #   6 m exemplar. 09f_01's column coastal_6m_storm_head_mm is renamed coastal_storm_head_mm.
 # 1.11.0  # Hollingham (2026) — 2026-10-17. T-125 (spec NRG_spec_paper2_emit_keys_2026-10-17,
@@ -126,6 +126,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
+from utils.model_utils import half_life_from_beta3  # noqa: E402  (1.17.0)
 from utils.paths import (
     make_all_dirs,
     OUT_09D_SCENARIO_CSV, OUT_09B_INDIVIDUAL,
@@ -138,8 +139,7 @@ from utils.console_utils import banner, phase, info, warn, saved
 from utils.site_observations import load_site_observation
 from utils.scraping_common import MPL_DEFAULTS
 from utils.config import (SCRAPE_RISE_BUFFER_M,
-                          DRAWDOWN_H0_MM, COAST_CHRONIC_YEARS,
-                          FOREST_CIDS)
+                          DRAWDOWN_H0_MM, COAST_CHRONIC_YEARS)
 from utils.pipeline_params import default_value
 from utils.coastal_utils import coastal_edge_h0, load_measured_event_retreat
 _EVENT_M, _EVENT_PROV = load_measured_event_retreat(quiet=True)   # J-33: measured, not config 6 m
@@ -306,49 +306,50 @@ def _load_wmc3_distance():
 # 1.15.0 (R10-fig84, D-342; Martin 2026-12-25 "Redraw on the fixed-floor model"): panel (b)'s half-lives come
 # from the fixed-floor beta_3 (Model A), the values report10 Figure 84's caption quotes; 1.14.1 drew the
 # fitted-floor beta_3_drainage and only labelled it.
-B3_COL = "beta_3_drainage_model_a"
-B3_FORM = "fixed-floor"
+# 1.16.0 (D-397): the balance-level model's beta_3 instead, the model every half-life in the report comes from.
+B3_COL = "beta_3_drainage"
+B3_FORM = "fitted-level model"
 
 
 def _load_forest_beta3_range():
     """Forest-cluster drainage coefficient β₃ (per month) and the implied
-    approach-to-equilibrium half-life t½ = ln2/β₃ (months), on the fixed-floor form
-    (B3_COL, 1.15.0).
+    approach-to-equilibrium half-life t½ = −ln2/ln(1 − β₃) (months), on the balance-level model
+    (B3_COL, 1.16.0).
 
-    Returns (b3_fast, b3_slow, thalf_fast_mo, thalf_slow_mo) spanning the forest
-    groups C4/C3f (FOREST_CIDS, D-348; the groups the clearfell/broadleaf drivers act on). Live
+    Returns (b3_fast, b3_slow, thalf_fast_mo, thalf_slow_mo) , C3f alone since 1.16.0
+    (C4 has no identified β₃). Live
     from the committed mechanistic table; falls back to the documented default
     β₃ on a first-pass run before Script 03 has executed.
     """
     try:
         m = pd.read_csv(OUT_03_MECHANISTIC_TABLE)
-        b3 = m[m["Cluster"].isin(FOREST_CIDS)][B3_COL].astype(float)   # 1.15.0: fixed-floor
+        b3 = m[m["Cluster"] == 5][B3_COL].astype(float)   # 1.16.0: C3f; C4's beta_3 is not identified
         b3_fast, b3_slow = float(b3.max()), float(b3.min())   # fast = larger β₃
         return (b3_fast, b3_slow,
-                np.log(2) / b3_fast, np.log(2) / b3_slow)
+                float(half_life_from_beta3(b3_fast)), float(half_life_from_beta3(b3_slow)))
     except (FileNotFoundError, KeyError, IndexError, ValueError):
         b3 = float(default_value("beta_3"))
         warn(f"03 mechanistic table unavailable — forest β₃ half-life from "
              f"default β₃ = {b3:.3f}/mo (run Script 03 for live values).")
-        th = np.log(2) / b3
+        th = float(half_life_from_beta3(b3))
         return b3, b3, th, th
 
 
 def _load_c3_beta3():
     """C3 (Western Residual, open-dune) drainage coefficient β₃ (per month) and
-    half-life t½ = ln2/β₃ (months). C3 is the propagation medium a scrape or a
+    half-life t½ = −ln2/ln(1 − β₃) (months). C3 is the propagation medium a scrape or a
     storm-retreat step relaxes through (same cluster Script 20's λ uses), so it
     sets the timescale for the scrape/storm relaxation curve. Live from the
     committed mechanistic table; first-pass fallback to the default β₃."""
     try:
         m = pd.read_csv(OUT_03_MECHANISTIC_TABLE)
-        b3 = float(m[m["Cluster"] == 3][B3_COL].iloc[0])   # 1.15.0: fixed-floor
-        return b3, np.log(2) / b3
+        b3 = float(m[m["Cluster"] == 3][B3_COL].iloc[0])
+        return b3, float(half_life_from_beta3(b3))
     except (FileNotFoundError, KeyError, IndexError, ValueError):
         b3 = float(default_value("beta_3"))
         warn(f"03 mechanistic table unavailable — C3 β₃ from default "
              f"{b3:.3f}/mo (run Script 03 for the live value).")
-        return b3, np.log(2) / b3
+        return b3, float(half_life_from_beta3(b3))
 
 
 def _coastal_retreat_edge_head(delta0_abs, L):
@@ -510,9 +511,8 @@ def _plot_timescale(ax, forest_h0_mm, clearfell_measured_mm,
     Three timescale logics, three curve shapes:
       • Forest canopy operations (clearfell / thinning), β₃-governed RELAXATION
         on the FOREST clusters: 1 − e^(−β₃·t), a saturating exponential drawn as
-        a BAND spanning the forest half-life range (C3f fast ↔ C4 slow); both edges
-        labelled with their t½ (beta_3_drainage_model_a of 03_03, the fixed-floor
-        form, 1.15.0; 1.14.1 drew the fitted-floor beta_3_drainage). No clearfell point is drawn on the band (1.14.1, D-357:
+        ONE curve for C3f (1.16.0; beta_3_drainage of 03_03); C4's drainage is not
+        identified, so it has none. No clearfell point is drawn on the band (1.14.1, D-357:
         the clearfell is an inconclusive trial, its step a range, not an observed
         fraction of the equilibrium).
       • Scrape / storm-retreat event, RELAXATION on the C3 open-dune medium
@@ -529,6 +529,7 @@ def _plot_timescale(ax, forest_h0_mm, clearfell_measured_mm,
     """
     t = np.linspace(0, 15, 300)
     tm = t * 12.0                                  # months
+    # 1.17.0: the continuous decay rate with the same half-life, -ln(1 - beta_3), so the curves pass 50 % at t½
     b3_forest_slow = np.log(2) / thalf_forest_slow_mo
     b3_forest_fast = np.log(2) / thalf_forest_fast_mo
     b3_c3          = np.log(2) / thalf_c3_mo
@@ -545,13 +546,10 @@ def _plot_timescale(ax, forest_h0_mm, clearfell_measured_mm,
     ax.text(14.8, 103, "100% = equilibrium (relaxations) / 5-yr chronic (coastal)",
             fontsize=7, color="0.4", style="italic", ha="right")
 
-    # Forest canopy-operations band (clearfell / thinning) — C3f fast ↔ C4 slow (D-348: C3f was C5).
-    ax.fill_between(t, f_slow, f_fast, color="#1b5e2a", alpha=0.16, zorder=2,
-                    label="Forest ops (clearfell/thinning) relaxation band")
-    ax.plot(t, f_fast, color="#1b5e2a", lw=1.6, zorder=3,
-            label=f"  fast edge: C3f t\u00bd = {thalf_forest_fast_mo:.0f} mo ({B3_FORM})")   # 1.15.0 (R10-fig84, D-342)
-    ax.plot(t, f_slow, color="#1b5e2a", lw=1.6, ls="--", zorder=3,
-            label=f"  slow edge: C4 t\u00bd = {thalf_forest_slow_mo:.0f} mo ({B3_FORM})")
+    # Forest canopy operations (clearfell / thinning), C3f. C4 has no curve: its drainage is not identified.
+    # 1.16.0: one curve, C3f; f_slow and f_fast coincide
+    ax.plot(t, f_fast, color="#1b5e2a", lw=2.0, zorder=3,
+            label=f"Forest operations at C3f (t\u00bd = {thalf_forest_fast_mo:.0f} mo, {B3_FORM})")
 
     # Scrape / storm-retreat event — one C3 relaxation curve (coincide in %).
     ax.plot(t, c3_relax, color="#c1272d", lw=2.0, zorder=4,
@@ -629,7 +627,7 @@ def main():
     info(f"coast-edge \u03b4\u2080 = {coast_d0:.1f} mm/yr (CI {coast_lo:.1f}, {coast_hi:.1f}), L = {coast_L:.0f} m")
     info(f"coastal {_EVENT_M:.1f} m event edge = {coast_edge_6m:.1f} mm; 5-year (5\u00d7\u03b4\u2080) edge = {coast_edge_5yr:.1f} mm")
     info(f"WMC3 raw 2015 step = {wmc3_step:.1f} \u00b1 {wmc3_se:.1f} mm at {wmc3_dist:.0f} m (not resolved)")
-    info(f"forest t\u00bd (C4\u2013C3f, {B3_FORM}) = {thalf_slow:.0f}\u2013{thalf_fast:.0f} mo; "
+    info(f"forest t\u00bd (C3f, {B3_FORM}) = {thalf_fast:.1f} mo; "
          f"C3o t\u00bd = {thalf_c3:.0f} mo")
 
     phase(2, "Plotting reach + timescale figure (stacked)")
@@ -659,6 +657,9 @@ def main():
     rpt.add("scrape_head_at_wmc3_mm", scrape_at_wmc3, unit="mm", well="WMC3",
             note=f"modelled steady-state scrape head (09f_01 scrape_head_mm) interpolated at the "
                  f"CEH36 -> WMC3 distance, {wmc3_dist:.1f} m (09b dist_m); modelled, not measured (D-200)")
+    for _k, _v, _c in (("c3f", thalf_fast, "C3f"), ("c3o", thalf_c3, "C3o")):   # 1.16.0
+        rpt.add(f"relaxation_thalf_{_k}_months", float(_v), unit="months",
+                note=f"half-life -ln2/ln(1 - beta_3) of panel (b)'s {_c} curve, fitted-level model, cluster centroid (03_03 beta_3_drainage)")
     rpt.save(OUT_09F_REPORT)
     saved(OUT_09F_REPORT.name)
     print("\nDone.")

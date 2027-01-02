@@ -46,7 +46,11 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.2.2"  # Hollingham (2026) — 2026-12-24 (Daily Integrity Check, HANDOVER_NOTE 2026-12-23/24: "2
+__version__ = "1.3.0"  # Hollingham (2026) — 2026-12-30 (D-397). The dry run also lists every embedded picture that is no
+#   current output (line UNMATCHED). A caption that names its source as a pattern (07_coeff_01–04_*.png) or carries a typed
+#   letter (Figure 1.12b) is never declared, so its picture was never compared: report9's coefficient atlas showed maps drawn
+#   before the balance-level model. Information only; what is replaced is unchanged.
+# "1.2.2"  # Hollingham (2026) — 2026-12-24 (Daily Integrity Check, HANDOVER_NOTE 2026-12-23/24: "2
 #   check(s) could not answer", unidentified). history_ids() resolves each revision with git rev-parse, so walking a
 #   figure's history reads trees and never fetches a blob: in a --filter=blob:none clone the dry run took 132 s cold (past
 #   task_lint's 120 s, T-228 and T-229 both) and 3 s warm. Verdicts unchanged.
@@ -207,6 +211,20 @@ def plan_for(odt: Path, srcidx, figsrc, skip) -> tuple[list, list]:
     return jobs, problems
 
 
+def unmatched(odt: Path, current: set, claimed: set) -> list:
+    """1.3.0: (picture, start of the text after it) for each embedded raster picture that is no current output."""
+    z = zipfile.ZipFile(odt)
+    xml = z.read("content.xml").decode("utf-8")
+    out = []
+    for m in re.finditer(r'xlink:href="(Pictures/[^"]+\.(?:png|jpe?g))"', xml):
+        if m[1] in claimed or m[1] not in z.namelist() or blob_id(z.read(m[1])) in current:
+            continue
+        t = re.sub(r"\s+", " ", re.sub("<[^>]+>", "", xml[m.end():m.end() + 6000]))
+        i = t.find("Figure")
+        out.append((m[1], t[i:i + 70] if i >= 0 else ""))
+    return out
+
+
 ASPECT_TOL = 0.005
 
 
@@ -282,6 +300,7 @@ def main() -> int:
 
     srcidx, figsrc, skip = outputs_index(), fig_sources_by_doc(), set(args.skip)
     total = 0
+    current = {blob_id(p.read_bytes()) for p in srcidx.values()} if args.dry_run else set()
     for name, rel in ODTS.items():
         if args.only and args.only.lower() not in name.lower():
             continue
@@ -289,9 +308,12 @@ def main() -> int:
         if odt.suffix not in (".odt", ".odm") or not odt.exists():
             continue
         jobs, problems = plan_for(odt, srcidx, figsrc, skip)
-        if not jobs and not problems:
+        odd = unmatched(odt, current, {j["entry"] for j in jobs}) if args.dry_run and name.startswith("report") else []
+        if not jobs and not problems and not odd:
             continue
         print(f"\n  {odt.name}")
+        for pic, cap in odd:
+            print(f"      UNMATCHED {pic[9:29]}…  no current output has these bytes: {cap}")
         for j in sorted(jobs, key=lambda d: int(d["fig"]) if str(d["fig"]).isdigit() else 999):
             dim = ""
             if j["old_dim"] and j["new_dim"] and j["old_dim"] != j["new_dim"]:

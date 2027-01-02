@@ -102,7 +102,8 @@ Full options:
 #     (_cluster_region_colours), not restated here. The KML is generated from
 #     config.py CLUSTER_COLOURS and carries them with it, so this script
 #     mirrors no constant and the two cannot drift.
-__version__ = "1.8.2"  # Hollingham (2026) - 2026-12-05. The flood outlook starts on a fresh page and its table
+__version__ = "1.8.3"  # Hollingham (2026) - 2026-12-30. The flood outlook counts the warren's rain, on which the
+# pipeline's flood equations are now fitted (D-394): RAF Valley's live month times 1.16. Was 1.8.2, 2026-12-05. The flood outlook starts on a fresh page and its table
 #   is kept whole with its caption (Martin: "flood outlook for coming winter needs to start on a fresh
 #   page. The table shouldnt be split"); it says how much rain is still to fall and in how many years of
 #   the RAF Valley record the remaining months brought that much (Martin: "how does it compare to the
@@ -1573,6 +1574,7 @@ def create_annual_minima_chart(decade, year, month, filepath):
 # ───────────────────────── flood outlook (Martin, 2026-11-06) ───────────────
 FLOOD_EQ_CSV = 'outputs/11_forecasting_thresholds/11_forecast_pflood_threshold_equations.csv'
 FLOOD_WELLS_CSV = 'outputs/11b_spatial_thresholds/11b_03_pflood_per_well.csv'
+RAIN_RECORD_CSV = 'outputs/01_rain_record.csv'      # the rain the flood equations were fitted on (D-394)
 
 
 def cluster_changes(results, coords,
@@ -1886,7 +1888,7 @@ def _flood_record_prose(near, flood):
     verdict = ("so flooding there this winter looks unlikely" if h <= 0.2 * n else
                "so it would take a wetter than usual winter" if h <= 0.5 * n else
                "so an ordinary winter would be enough")
-    out = (f" That leaves {near['rest_mm']:.0f} mm to fall in {span}. In the RAF Valley record, "
+    out = (f" That leaves {near['rest_mm']:.0f} mm to fall in {span}. In the rainfall record, "
            f"{span} brought that much in {h} of {n} years{_last}, {verdict}.")
     others = [f for f in flood if f is not near and f.get('hist_n')]
     if others and all(f['hist_hits'] <= f['hist_n'] * 0.05 for f in others):
@@ -1945,6 +1947,17 @@ def flood_outlook(wells_path, valley_df, year, month,
                 rain[(int(r['year']), int(r['month']))] = float(r['rain'])
         except (TypeError, ValueError):
             continue
+
+    # The flood equations are fitted on the warren's rain, not RAF Valley's (D-394): a month the pipeline's record holds takes its
+    # value, and a later month is RAF Valley's times the same factor. Without the file the equations predate the change.
+    try:
+        rr = pd.read_csv(RAIN_RECORD_CSV, parse_dates=['Date']).dropna(subset=['P_m', 'valley_m'])
+        v = rr[rr['source'].str.startswith('RAF Valley')]
+        factor = v['P_m'].sum() / v['valley_m'].sum()
+        rain = {k: x * factor for k, x in rain.items()}
+        rain.update({(d.year, d.month): p * 1000.0 for d, p in zip(rr['Date'], rr['P_m'])})
+    except FileNotFoundError:
+        pass
 
     out = []
     for _, e in eq.iterrows():
@@ -2828,7 +2841,7 @@ def generate_pdf_report(output_dir, year, month, met_text,
             "water table to reach the surface there; below 1, an average season would do "
             "it. The \u2018typical\u2019 figure is the climatological total for that same "
             "window, so the two are like for like. \u2018Still to fall\u2019 is what the rest of the "
-            "window must bring; \u2018years wet enough\u2019 counts the years in the RAF Valley record "
+            "window must bring; \u2018years wet enough\u2019 counts the years in the rainfall record "
             "whose same remaining months brought at least that much. These are rainfall thresholds "
             "and a count from the record, not probabilities.", style_caption)]))
 

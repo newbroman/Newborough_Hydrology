@@ -1,43 +1,43 @@
 block,series,metric,value,n,unit
 open_dune_plane,corrected,n,48.0,48,wells
-open_dune_plane,corrected,r2,0.6184414278931403,48,-
-open_dune_plane,corrected,const,0.2768625121313948,48,S_a
-open_dune_plane,corrected,coef_E_per_km,-0.0581766128004307,48,S_a/km
-open_dune_plane,corrected,p_E,1.3968875444394228e-07,48,p
-open_dune_plane,corrected,coef_N_per_km,-0.04191249439716111,48,S_a/km
-open_dune_plane,corrected,p_N,2.6139876701468876e-05,48,p
-open_dune_plane,corrected,grad_per_km,0.07170199065244492,48,S_a/km
-open_dune_plane,corrected,azimuth_deg,234.22968461857562,48,degrees
-open_dune_plane,corrected,resid_sd,0.031406081846769164,48,S_a
+open_dune_plane,corrected,r2,0.5277746006404189,48,-
+open_dune_plane,corrected,const,0.3299193561234932,48,S_a
+open_dune_plane,corrected,coef_E_per_km,-0.04585044949214737,48,S_a/km
+open_dune_plane,corrected,p_E,5.2510986967387175e-05,48,p
+open_dune_plane,corrected,coef_N_per_km,-0.04584875800648636,48,S_a/km
+open_dune_plane,corrected,p_N,2.82257955882548e-05,48,p
+open_dune_plane,corrected,grad_per_km,0.0648411314627475,48,S_a/km
+open_dune_plane,corrected,azimuth_deg,225.0010568792481,48,degrees
+open_dune_plane,corrected,resid_sd,0.03452846185596667,48,S_a
 open_dune_plane,corrected,centroid_E,242227.2219583333,48,m
 open_dune_plane,corrected,centroid_N,363646.8153958333,48,m
-forest_corr,corrected,r_vs_Elevation,-0.9063628748093339,16,Pearson r
-forest_corr,corrected,p_vs_Elevation,1.317248410954937e-06,16,p
-forest_corr,corrected,r_vs_Dist_from_ridge,0.876913883414743,16,Pearson r
-forest_corr,corrected,p_vs_Dist_from_ridge,8.239475069250733e-06,16,p
-forest_corr,corrected,r_vs_Easting,-0.7432860790077405,16,Pearson r
-forest_corr,corrected,p_vs_Easting,0.0009677123507788769,16,p
-forest_corr,uncorrected,r_vs_Elevation,-0.8610161705348374,16,Pearson r
-forest_corr,uncorrected,p_vs_Elevation,1.845272172595158e-05,16,p
-forest_corr,uncorrected,r_vs_Dist_from_ridge,0.740407369868437,16,Pearson r
-forest_corr,uncorrected,p_vs_Dist_from_ridge,0.00103750723529408,16,p
-forest_corr,uncorrected,r_vs_Easting,-0.5861898786889945,16,Pearson r
-forest_corr,uncorrected,p_vs_Easting,0.017014195831734084,16,p
-forest_corr,corrected_drop_ceh14,r_vs_Elevation,-0.8998839904961005,15,Pearson r
-forest_corr,corrected_drop_ceh14,p_vs_Elevation,4.907413027724476e-06,15,p
-forest_corr,corrected_drop_ceh14,r_vs_Dist_from_ridge,0.8590883557023337,15,Pearson r
-forest_corr,corrected_drop_ceh14,p_vs_Dist_from_ridge,4.086910186321482e-05,15,p
-forest_corr,corrected_drop_ceh14,r_vs_Easting,-0.744798677678247,15,Pearson r
-forest_corr,corrected_drop_ceh14,p_vs_Easting,0.0014443372578840864,15,p
-forest_corr,corrected_drop_ceh13,r_vs_Elevation,-0.9018185323125878,15,Pearson r
-forest_corr,corrected_drop_ceh13,p_vs_Elevation,4.343658900520301e-06,15,p
-forest_corr,corrected_drop_ceh13,r_vs_Dist_from_ridge,0.8996460088911769,15,Pearson r
-forest_corr,corrected_drop_ceh13,p_vs_Dist_from_ridge,4.98079167900708e-06,15,p
-forest_corr,corrected_drop_ceh13,r_vs_Easting,-0.8255458548615637,15,Pearson r
-forest_corr,corrected_drop_ceh13,p_vs_Easting,0.00015036523487735142,15,p
-forest_corr,corrected_drop_ceh13_ceh14,r_vs_Elevation,-0.8917643393721336,14,Pearson r
-forest_corr,corrected_drop_ceh13_ceh14,p_vs_Elevation,1.8314357425683446e-05,14,p
-forest_corr,corrected_drop_ceh13_ceh14,r_vs_Dist_from_ridge,0.8846975374074717,14,Pearson r
-forest_corr,corrected_drop_ceh13_ceh14,p_vs_Dist_from_ridge,2.6346584310793206e-05,14,p
-forest_corr,corrected_drop_ceh13_ceh14,r_vs_Easting,-0.8421495869631198,14,Pearson r
-forest_corr,corrected_drop_ceh13_ceh14,p_vs_Easting,0.00015752279061763202,14,p
+forest_corr,corrected,r_vs_Elevation,-0.9448441605477012,16,Pearson r
+forest_corr,corrected,p_vs_Elevation,3.596593625671872e-08,16,p
+forest_corr,corrected,r_vs_Dist_from_ridge,0.8691908792215695,16,Pearson r
+forest_corr,corrected,p_vs_Dist_from_ridge,1.2348865641543263e-05,16,p
+forest_corr,corrected,r_vs_Easting,-0.6692921290623464,16,Pearson r
+forest_corr,corrected,p_vs_Easting,0.004573785362316478,16,p
+forest_corr,uncorrected,r_vs_Elevation,-0.8127292568527396,16,Pearson r
+forest_corr,uncorrected,p_vs_Elevation,0.00012993285150355628,16,p
+forest_corr,uncorrected,r_vs_Dist_from_ridge,0.7477735080573358,16,Pearson r
+forest_corr,uncorrected,p_vs_Dist_from_ridge,0.000866612260263814,16,p
+forest_corr,uncorrected,r_vs_Easting,-0.5687384088514627,16,Pearson r
+forest_corr,uncorrected,p_vs_Easting,0.021506019672711294,16,p
+forest_corr,corrected_drop_ceh14,r_vs_Elevation,-0.9244715233175381,15,Pearson r
+forest_corr,corrected_drop_ceh14,p_vs_Elevation,8.349615674936443e-07,15,p
+forest_corr,corrected_drop_ceh14,r_vs_Dist_from_ridge,0.8631867347104253,15,Pearson r
+forest_corr,corrected_drop_ceh14,p_vs_Dist_from_ridge,3.408488913734078e-05,15,p
+forest_corr,corrected_drop_ceh14,r_vs_Easting,-0.7014429075752193,15,Pearson r
+forest_corr,corrected_drop_ceh14,p_vs_Easting,0.003566822327895341,15,p
+forest_corr,corrected_drop_ceh13,r_vs_Elevation,-0.9434199616081387,15,Pearson r
+forest_corr,corrected_drop_ceh13,p_vs_Elevation,1.3378222803321444e-07,15,p
+forest_corr,corrected_drop_ceh13,r_vs_Dist_from_ridge,0.8824706211860079,15,Pearson r
+forest_corr,corrected_drop_ceh13,p_vs_Dist_from_ridge,1.3325903074808007e-05,15,p
+forest_corr,corrected_drop_ceh13,r_vs_Easting,-0.7297680406725153,15,Pearson r
+forest_corr,corrected_drop_ceh13,p_vs_Easting,0.0020131540058593,15,p
+forest_corr,corrected_drop_ceh13_ceh14,r_vs_Elevation,-0.9193045799483854,14,Pearson r
+forest_corr,corrected_drop_ceh13_ceh14,p_vs_Elevation,3.3440688116810652e-06,14,p
+forest_corr,corrected_drop_ceh13_ceh14,r_vs_Dist_from_ridge,0.8851634670345148,14,Pearson r
+forest_corr,corrected_drop_ceh13_ceh14,p_vs_Dist_from_ridge,2.5741108990099897e-05,14,p
+forest_corr,corrected_drop_ceh13_ceh14,r_vs_Easting,-0.7889901170192989,14,Pearson r
+forest_corr,corrected_drop_ceh13_ceh14,p_vs_Easting,0.0007950474397992483,14,p

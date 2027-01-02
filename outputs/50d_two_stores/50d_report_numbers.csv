@@ -1,100 +1,100 @@
 Parameter,Well,Era,Value,Unit,Note
 two_store_verdict,,,0.0,code,"not resolved (2 regional field, 1 two stores supported, 0 not resolved; the rule fixed before the run, D-231)"
-two_store_C1_slow_share,,,3.800680850512955e-13,,"C1: share of the recharge through the slow store, double exponential (E8, D-231)"
-two_store_C1_slow_efold_months,,,,months,"C1: slow store's e-folding time, double exponential; blank where the store carries under 0.01 of the response (not identified, D-266) (E8, D-231)"
-two_store_C1_bic_double_minus_single,,,11.187007786974164,,"C1: BIC, double minus single (negative favours two stores) (E8, D-231)"
-two_store_C1_split_nse_single,,,0.8714976496331595,,"C1: median split-test NSE, single exponential (E8, D-231)"
-two_store_C1_split_nse_double,,,0.8684199513232768,,"C1: median split-test NSE, double exponential (E8, D-231)"
-two_store_C1_early_resid_single_m,,,0.08092025915050406,m,"C1: mean residual 2006-2008, single (E8, D-231)"
-two_store_C1_early_resid_double_m,,,0.0810527229624088,m,"C1: mean residual 2006-2008, double (E8, D-231)"
+two_store_C1_slow_share,,,0.7299311286225652,,"C1: share of the recharge through the slow store, double exponential (E8, D-231)"
+two_store_C1_slow_efold_months,,,19.712525667351173,months,"C1: slow store's e-folding time, double exponential; blank where the store carries under 0.01 of the response (not identified, D-266) (E8, D-231)"
+two_store_C1_bic_double_minus_single,,,-18.86675931898651,,"C1: BIC, double minus single (negative favours two stores) (E8, D-231)"
+two_store_C1_split_nse_single,,,0.872239478936552,,"C1: median split-test NSE, single exponential (E8, D-231)"
+two_store_C1_split_nse_double,,,0.8788702604983547,,"C1: median split-test NSE, double exponential (E8, D-231)"
+two_store_C1_early_resid_single_m,,,0.06691263658365892,m,"C1: mean residual 2006-2008, single (E8, D-231)"
+two_store_C1_early_resid_double_m,,,0.050238643422328505,m,"C1: mean residual 2006-2008, double (E8, D-231)"
 two_store_C1_ccw_bias_single_m,,,,m,"C1: median CCW 1989-96 bias at the cluster's CCW wells, single (E8, D-231)"
 two_store_C1_ccw_bias_double_m,,,,m,"C1: median CCW 1989-96 bias at the cluster's CCW wells, double (E8, D-231)"
-two_store_C1_test1,,,0.0,flag,"C1: test 1 passed (1) or not (0) (E8, D-231)"
+two_store_C1_test1,,,1.0,flag,"C1: test 1 passed (1) or not (0) (E8, D-231)"
 two_store_C1_test4,,,0.0,flag,"C1: test 4 passed (1) or not (0) (E8, D-231)"
-two_store_C2_slow_share,,,1.802508985085176e-19,,"C2: share of the recharge through the slow store, double exponential (E8, D-231)"
-two_store_C2_slow_efold_months,,,,months,"C2: slow store's e-folding time, double exponential; blank where the store carries under 0.01 of the response (not identified, D-266) (E8, D-231)"
-two_store_C2_bic_double_minus_single,,,11.174660333256043,,"C2: BIC, double minus single (negative favours two stores) (E8, D-231)"
-two_store_C2_split_nse_single,,,0.7552756844797673,,"C2: median split-test NSE, single exponential (E8, D-231)"
-two_store_C2_split_nse_double,,,0.7430591237669879,,"C2: median split-test NSE, double exponential (E8, D-231)"
-two_store_C2_early_resid_single_m,,,0.21883719756917475,m,"C2: mean residual 2006-2008, single (E8, D-231)"
-two_store_C2_early_resid_double_m,,,0.2189480034606611,m,"C2: mean residual 2006-2008, double (E8, D-231)"
-two_store_C2_ccw_bias_single_m,,,0.16590551626954161,m,"C2: median CCW 1989-96 bias at the cluster's CCW wells, single (E8, D-231)"
-two_store_C2_ccw_bias_double_m,,,0.16628859007613128,m,"C2: median CCW 1989-96 bias at the cluster's CCW wells, double (E8, D-231)"
+two_store_C2_slow_share,,,0.3638956214535028,,"C2: share of the recharge through the slow store, double exponential (E8, D-231)"
+two_store_C2_slow_efold_months,,,19.712525667351162,months,"C2: slow store's e-folding time, double exponential; blank where the store carries under 0.01 of the response (not identified, D-266) (E8, D-231)"
+two_store_C2_bic_double_minus_single,,,10.147467140792969,,"C2: BIC, double minus single (negative favours two stores) (E8, D-231)"
+two_store_C2_split_nse_single,,,0.8379063421719259,,"C2: median split-test NSE, single exponential (E8, D-231)"
+two_store_C2_split_nse_double,,,0.8026845968220879,,"C2: median split-test NSE, double exponential (E8, D-231)"
+two_store_C2_early_resid_single_m,,,0.14705006486388972,m,"C2: mean residual 2006-2008, single (E8, D-231)"
+two_store_C2_early_resid_double_m,,,0.1470235470044353,m,"C2: mean residual 2006-2008, double (E8, D-231)"
+two_store_C2_ccw_bias_single_m,,,0.16695817638471377,m,"C2: median CCW 1989-96 bias at the cluster's CCW wells, single (E8, D-231)"
+two_store_C2_ccw_bias_double_m,,,0.15257348512236235,m,"C2: median CCW 1989-96 bias at the cluster's CCW wells, double (E8, D-231)"
 two_store_C2_test1,,,0.0,flag,"C2: test 1 passed (1) or not (0) (E8, D-231)"
 two_store_C2_test4,,,0.0,flag,"C2: test 4 passed (1) or not (0) (E8, D-231)"
-two_store_C3_slow_share,,,7.235029449586533e-27,,"C3: share of the recharge through the slow store, double exponential (E8, D-231)"
+two_store_C3_slow_share,,,1.808612216347582e-06,,"C3: share of the recharge through the slow store, double exponential (E8, D-231)"
 two_store_C3_slow_efold_months,,,,months,"C3: slow store's e-folding time, double exponential; blank where the store carries under 0.01 of the response (not identified, D-266) (E8, D-231)"
-two_store_C3_bic_double_minus_single,,,11.057831775823388,,"C3: BIC, double minus single (negative favours two stores) (E8, D-231)"
-two_store_C3_split_nse_single,,,0.629018296767769,,"C3: median split-test NSE, single exponential (E8, D-231)"
-two_store_C3_split_nse_double,,,0.6110201308644143,,"C3: median split-test NSE, double exponential (E8, D-231)"
-two_store_C3_early_resid_single_m,,,0.2931960061410287,m,"C3: mean residual 2006-2008, single (E8, D-231)"
-two_store_C3_early_resid_double_m,,,0.29363513139742226,m,"C3: mean residual 2006-2008, double (E8, D-231)"
-two_store_C3_ccw_bias_single_m,,,0.20164861245202398,m,"C3: median CCW 1989-96 bias at the cluster's CCW wells, single (E8, D-231)"
-two_store_C3_ccw_bias_double_m,,,0.19979324773552595,m,"C3: median CCW 1989-96 bias at the cluster's CCW wells, double (E8, D-231)"
+two_store_C3_bic_double_minus_single,,,11.255901287673964,,"C3: BIC, double minus single (negative favours two stores) (E8, D-231)"
+two_store_C3_split_nse_single,,,0.8505493085612897,,"C3: median split-test NSE, single exponential (E8, D-231)"
+two_store_C3_split_nse_double,,,0.8034816235807007,,"C3: median split-test NSE, double exponential (E8, D-231)"
+two_store_C3_early_resid_single_m,,,0.17560754796744504,m,"C3: mean residual 2006-2008, single (E8, D-231)"
+two_store_C3_early_resid_double_m,,,0.1757558520886949,m,"C3: mean residual 2006-2008, double (E8, D-231)"
+two_store_C3_ccw_bias_single_m,,,0.14193846101526572,m,"C3: median CCW 1989-96 bias at the cluster's CCW wells, single (E8, D-231)"
+two_store_C3_ccw_bias_double_m,,,0.14296822939504544,m,"C3: median CCW 1989-96 bias at the cluster's CCW wells, double (E8, D-231)"
 two_store_C3_test1,,,0.0,flag,"C3: test 1 passed (1) or not (0) (E8, D-231)"
 two_store_C3_test4,,,0.0,flag,"C3: test 4 passed (1) or not (0) (E8, D-231)"
-two_store_C4_slow_share,,,1.1701808328251746e-21,,"C4: share of the recharge through the slow store, double exponential (E8, D-231)"
-two_store_C4_slow_efold_months,,,,months,"C4: slow store's e-folding time, double exponential; blank where the store carries under 0.01 of the response (not identified, D-266) (E8, D-231)"
-two_store_C4_bic_double_minus_single,,,10.78716925181675,,"C4: BIC, double minus single (negative favours two stores) (E8, D-231)"
-two_store_C4_split_nse_single,,,0.47450494482069755,,"C4: median split-test NSE, single exponential (E8, D-231)"
-two_store_C4_split_nse_double,,,-1.5119645794309362,,"C4: median split-test NSE, double exponential (E8, D-231)"
-two_store_C4_early_resid_single_m,,,0.5169332873616831,m,"C4: mean residual 2006-2008, single (E8, D-231)"
-two_store_C4_early_resid_double_m,,,0.5194794906660274,m,"C4: mean residual 2006-2008, double (E8, D-231)"
+two_store_C4_slow_share,,,0.9999999987712179,,"C4: share of the recharge through the slow store, double exponential (E8, D-231)"
+two_store_C4_slow_efold_months,,,28.2133752576666,months,"C4: slow store's e-folding time, double exponential; blank where the store carries under 0.01 of the response (not identified, D-266) (E8, D-231)"
+two_store_C4_bic_double_minus_single,,,10.94837057201562,,"C4: BIC, double minus single (negative favours two stores) (E8, D-231)"
+two_store_C4_split_nse_single,,,0.727748796874745,,"C4: median split-test NSE, single exponential (E8, D-231)"
+two_store_C4_split_nse_double,,,0.7284078083532897,,"C4: median split-test NSE, double exponential (E8, D-231)"
+two_store_C4_early_resid_single_m,,,0.314414165256579,m,"C4: mean residual 2006-2008, single (E8, D-231)"
+two_store_C4_early_resid_double_m,,,0.31472657160064965,m,"C4: mean residual 2006-2008, double (E8, D-231)"
 two_store_C4_ccw_bias_single_m,,,,m,"C4: median CCW 1989-96 bias at the cluster's CCW wells, single (E8, D-231)"
 two_store_C4_ccw_bias_double_m,,,,m,"C4: median CCW 1989-96 bias at the cluster's CCW wells, double (E8, D-231)"
 two_store_C4_test1,,,0.0,flag,"C4: test 1 passed (1) or not (0) (E8, D-231)"
 two_store_C4_test4,,,0.0,flag,"C4: test 4 passed (1) or not (0) (E8, D-231)"
-two_store_C5_slow_share,,,4.7086684626941716e-17,,"C5: share of the recharge through the slow store, double exponential (E8, D-231)"
+two_store_C5_slow_share,,,5.070495351300666e-10,,"C5: share of the recharge through the slow store, double exponential (E8, D-231)"
 two_store_C5_slow_efold_months,,,,months,"C5: slow store's e-folding time, double exponential; blank where the store carries under 0.01 of the response (not identified, D-266) (E8, D-231)"
-two_store_C5_bic_double_minus_single,,,11.004494538186236,,"C5: BIC, double minus single (negative favours two stores) (E8, D-231)"
-two_store_C5_split_nse_single,,,-0.15149734744043497,,"C5: median split-test NSE, single exponential (E8, D-231)"
-two_store_C5_split_nse_double,,,-0.15270436182166058,,"C5: median split-test NSE, double exponential (E8, D-231)"
-two_store_C5_early_resid_single_m,,,0.7272186500025235,m,"C5: mean residual 2006-2008, single (E8, D-231)"
-two_store_C5_early_resid_double_m,,,0.7275219680585486,m,"C5: mean residual 2006-2008, double (E8, D-231)"
-two_store_C5_ccw_bias_single_m,,,0.5951106050315877,m,"C5: median CCW 1989-96 bias at the cluster's CCW wells, single (E8, D-231)"
-two_store_C5_ccw_bias_double_m,,,0.5942158027683448,m,"C5: median CCW 1989-96 bias at the cluster's CCW wells, double (E8, D-231)"
+two_store_C5_bic_double_minus_single,,,10.993736119978394,,"C5: BIC, double minus single (negative favours two stores) (E8, D-231)"
+two_store_C5_split_nse_single,,,0.021044987070151955,,"C5: median split-test NSE, single exponential (E8, D-231)"
+two_store_C5_split_nse_double,,,-0.0797525195500619,,"C5: median split-test NSE, double exponential (E8, D-231)"
+two_store_C5_early_resid_single_m,,,0.6057280588290798,m,"C5: mean residual 2006-2008, single (E8, D-231)"
+two_store_C5_early_resid_double_m,,,0.6057339191259011,m,"C5: mean residual 2006-2008, double (E8, D-231)"
+two_store_C5_ccw_bias_single_m,,,0.48102123041118694,m,"C5: median CCW 1989-96 bias at the cluster's CCW wells, single (E8, D-231)"
+two_store_C5_ccw_bias_double_m,,,0.48030441127358336,m,"C5: median CCW 1989-96 bias at the cluster's CCW wells, double (E8, D-231)"
 two_store_C5_test1,,,0.0,flag,"C5: test 1 passed (1) or not (0) (E8, D-231)"
 two_store_C5_test4,,,0.0,flag,"C5: test 4 passed (1) or not (0) (E8, D-231)"
 two_store_nw9_winter2007_max_observed_m,,,0.571,m,"nw9: highest level, winter ending 2007 (observed; E8, D-231)"
-two_store_nw9_winter2007_max_single_m,,,-0.42128216425361253,m,"nw9: highest level, winter ending 2007 (single; E8, D-231)"
-two_store_nw9_winter2007_max_double_m,,,-0.421623999739254,m,"nw9: highest level, winter ending 2007 (double; E8, D-231)"
+two_store_nw9_winter2007_max_single_m,,,-0.3417908634590824,m,"nw9: highest level, winter ending 2007 (single; E8, D-231)"
+two_store_nw9_winter2007_max_double_m,,,-0.34182682505117723,m,"nw9: highest level, winter ending 2007 (double; E8, D-231)"
 two_store_nw9_winter2009_max_observed_m,,,0.021,m,"nw9: highest level, winter ending 2009 (observed; E8, D-231)"
-two_store_nw9_winter2009_max_single_m,,,-0.4034697134672117,m,"nw9: highest level, winter ending 2009 (single; E8, D-231)"
-two_store_nw9_winter2009_max_double_m,,,-0.40322534338375815,m,"nw9: highest level, winter ending 2009 (double; E8, D-231)"
+two_store_nw9_winter2009_max_single_m,,,-0.21699322571458068,m,"nw9: highest level, winter ending 2009 (single; E8, D-231)"
+two_store_nw9_winter2009_max_double_m,,,-0.2165971229512852,m,"nw9: highest level, winter ending 2009 (double; E8, D-231)"
 two_store_nw9_winter2014_max_observed_m,,,-0.149,m,"nw9: highest level, winter ending 2014 (observed; E8, D-231)"
-two_store_nw9_winter2014_max_single_m,,,-0.24165173351378633,m,"nw9: highest level, winter ending 2014 (single; E8, D-231)"
-two_store_nw9_winter2014_max_double_m,,,-0.24135590253966333,m,"nw9: highest level, winter ending 2014 (double; E8, D-231)"
+two_store_nw9_winter2014_max_single_m,,,-0.05539598818108693,m,"nw9: highest level, winter ending 2014 (single; E8, D-231)"
+two_store_nw9_winter2014_max_double_m,,,-0.05535577510789558,m,"nw9: highest level, winter ending 2014 (double; E8, D-231)"
 two_store_nw9_winter2016_max_observed_m,,,-0.239,m,"nw9: highest level, winter ending 2016 (observed; E8, D-231)"
-two_store_nw9_winter2016_max_single_m,,,-0.19373708472878703,m,"nw9: highest level, winter ending 2016 (single; E8, D-231)"
-two_store_nw9_winter2016_max_double_m,,,-0.19393415850966045,m,"nw9: highest level, winter ending 2016 (double; E8, D-231)"
+two_store_nw9_winter2016_max_single_m,,,-0.09088152164655827,m,"nw9: highest level, winter ending 2016 (single; E8, D-231)"
+two_store_nw9_winter2016_max_double_m,,,-0.09065100497549172,m,"nw9: highest level, winter ending 2016 (double; E8, D-231)"
 two_store_nw9_winter2024_max_observed_m,,,-0.269,m,"nw9: highest level, winter ending 2024 (observed; E8, D-231)"
-two_store_nw9_winter2024_max_single_m,,,-0.2494134216746392,m,"nw9: highest level, winter ending 2024 (single; E8, D-231)"
-two_store_nw9_winter2024_max_double_m,,,-0.24909102256039117,m,"nw9: highest level, winter ending 2024 (double; E8, D-231)"
+two_store_nw9_winter2024_max_single_m,,,-0.2441540618568644,m,"nw9: highest level, winter ending 2024 (single; E8, D-231)"
+two_store_nw9_winter2024_max_double_m,,,-0.24356104493251107,m,"nw9: highest level, winter ending 2024 (double; E8, D-231)"
 two_store_nw9_single_pass,,,0.0,flag,nw9 winters reproduced by the C5 single model (test 4b)
 two_store_nw9_double_pass,,,0.0,flag,nw9 winters reproduced by the C5 double model (test 4b)
 change_verdict,,,1.0,code,"cluster-specific change (2 site-wide, 1 cluster-specific, 0 none; E8b, rule fixed before the run, D-232)"
 change_common_date,,,,month,midpoint of the overlap of the change dates' 95% intervals across the clusters that need a term (E8b)
 change_C1_earns,,,0.0,flag,C1: a non-climatic term earns its place (E8b)
-change_C1_tstart,,,2009-09,month,"C1: fitted change date, best form step (E8b)"
+change_C1_tstart,,,2011-04,month,"C1: fitted change date, best form step (E8b)"
 change_C2_earns,,,0.0,flag,C2: a non-climatic term earns its place (E8b)
-change_C2_tstart,,,2005-06,month,"C2: fitted change date, best form trend (E8b)"
+change_C2_tstart,,,2009-01,month,"C2: fitted change date, best form step (E8b)"
 change_C3_earns,,,0.0,flag,C3: a non-climatic term earns its place (E8b)
-change_C3_tstart,,,2005-12,month,"C3: fitted change date, best form trend (E8b)"
+change_C3_tstart,,,2006-09,month,"C3: fitted change date, best form trend (E8b)"
 change_C4_earns,,,0.0,flag,C4: a non-climatic term earns its place (E8b)
 change_C4_tstart,,,2006-09,month,"C4: fitted change date, best form trend (E8b)"
 change_C5_earns,,,1.0,flag,C5: a non-climatic term earns its place (E8b)
 change_C5_tstart,,,2007-02,month,"C5: fitted change date, best form relax (E8b)"
 surface_verdict,,,0.0,code,"not supported (1 supported at a majority of clusters, 0 not; E8c, D-232)"
 surface_C1_passes,,,0.0,flag,C1: surface flow passes tests 1-3 (E8c)
-surface_C1_threshold_m,,,0.15305118578376578,m,"C1: fitted surface-flow threshold, best form tarso, level relative to ground (E8c)"
+surface_C1_threshold_m,,,0.08072304883249513,m,"C1: fitted surface-flow threshold, best form tarso, level relative to ground (E8c)"
 surface_C2_passes,,,0.0,flag,C2: surface flow passes tests 1-3 (E8c)
-surface_C2_threshold_m,,,-0.16613383610224383,m,"C2: fitted surface-flow threshold, best form tarso, level relative to ground (E8c)"
+surface_C2_threshold_m,,,0.020863634998855955,m,"C2: fitted surface-flow threshold, best form tarso, level relative to ground (E8c)"
 surface_C3_passes,,,0.0,flag,C3: surface flow passes tests 1-3 (E8c)
-surface_C3_threshold_m,,,-0.45,m,"C3: fitted surface-flow threshold, best form threshold, level relative to ground (E8c)"
+surface_C3_threshold_m,,,-0.5974407295469968,m,"C3: fitted surface-flow threshold, best form tarso, level relative to ground (E8c)"
 surface_C4_passes,,,0.0,flag,C4: surface flow passes tests 1-3 (E8c)
-surface_C4_threshold_m,,,-0.85,m,"C4: fitted surface-flow threshold, best form threshold, level relative to ground (E8c)"
+surface_C4_threshold_m,,,-0.6,m,"C4: fitted surface-flow threshold, best form threshold, level relative to ground (E8c)"
 surface_C5_passes,,,0.0,flag,C5: surface flow passes tests 1-3 (E8c)
-surface_C5_threshold_m,,,-0.7835724821110609,m,"C5: fitted surface-flow threshold, best form tarso, level relative to ground (E8c)"
+surface_C5_threshold_m,,,-0.7,m,"C5: fitted surface-flow threshold, best form threshold, level relative to ground (E8c)"
 e8d_verdict,,,0.0,code,"not supported (2 supported, 1 unusual rain but no explanation, 0 not supported; E8d, D-234)"
 e8d_long_event_threshold_mm,,,48.4,mm,"long-event threshold at alaw_01146: the 90th percentile of multi-day event totals, baseline to 2005"
 e8d_event_share_2006,,,0.5357094821788837,fraction,share of the 2005/06 winter's rain in long events at alaw_01146
@@ -111,44 +111,44 @@ e8d_test1_unusual,,,0.0,flag,E8d test 1: 2005-08 winters unusual in event share
 e8d_test2_later_lower,,,0.0,flag,E8d test 2: later wet winters below 2006/07
 e8d_clusters_earning,,,0.0,count,"E8d test 3: clusters (of 4, C2, C3o, C4, C3f) where the long-event stress earns its place"
 e8d_check_gauge_agrees,,,1.0,flag,"valley_01145 points the same way on the test winters (reported, not the rule)"
-e8e_verdict,,,1.0,code,"consistent in place, timing not resolved (2 supported, 1 place only, 0 not supported; E8e, D-235)"
+e8e_verdict,,,0.0,code,"not supported (2 supported, 1 place only, 0 not supported; E8e, D-235)"
 e8e_n_wells,,,29.0,count,wells with at least 12 readings in 2006-08 and a single-store fit
-e8e_rho_felling,,,-0.8907500991323931,rho,"Spearman rho, 2006-08 excess against distance to the nearest of the 1993 fellings"
-e8e_p_felling,,,9.591928713077935e-11,p,its p-value
-e8e_rho_coast,,,-0.786206896551724,rho,"Spearman rho, 2006-08 excess against distance to the coast"
-e8e_p_coast,,,4.303881259060025e-07,p,its p-value
-e8e_median_near_m,,,0.4199816710408013,m,"median 2006-08 excess, wells within 250 m of one of the 1993 fellings (n 10)"
-e8e_median_rest_m,,,0.22652209027632875,m,"median 2006-08 excess, the other wells (n 19)"
-e8e_mw_p,,,7.67432325656018e-05,p,"Mann-Whitney, near greater than the rest (reported, not the rule)"
-e8e_median_far_open_m,,,0.13511641466234459,m,"median 2006-08 excess, open-dune wells beyond 500 m (n 11; test 3, reported)"
+e8e_rho_felling,,,-0.8153713573363442,rho,"Spearman rho, 2006-08 excess against distance to the nearest of the 1993 fellings"
+e8e_p_felling,,,7.156263013256371e-08,p,its p-value
+e8e_rho_coast,,,-0.8167487684729062,rho,"Spearman rho, 2006-08 excess against distance to the coast"
+e8e_p_coast,,,6.524784669329725e-08,p,its p-value
+e8e_median_near_m,,,0.2719148058897963,m,"median 2006-08 excess, wells within 250 m of one of the 1993 fellings (n 10)"
+e8e_median_rest_m,,,0.08291538990353348,m,"median 2006-08 excess, the other wells (n 19)"
+e8e_mw_p,,,0.00043967570091766564,p,"Mann-Whitney, near greater than the rest (reported, not the rule)"
+e8e_median_far_open_m,,,0.0685715283518984,m,"median 2006-08 excess, open-dune wells beyond 500 m (n 11; test 3, reported)"
 e8e_rho_between_distances,,,0.6412119767814213,rho,"Spearman rho between the two distances over the same wells (check, not the rule)"
-e8e_partial_felling,,,-0.8153154977116565,rho,excess against felling distance with coast distance held fixed (Spearman partial; check)
-e8e_partial_coast,,,-0.6166021343353171,rho,excess against coast distance with felling distance held fixed (Spearman partial; check)
-e8e_rho_open_felling,,,-0.8586466165413533,rho,"excess against felling distance, open-dune wells only (n 20; check)"
+e8e_partial_felling,,,-0.6587309188656894,rho,excess against felling distance with coast distance held fixed (Spearman partial; check)
+e8e_partial_coast,,,-0.6616065890636397,rho,excess against coast distance with felling distance held fixed (Spearman partial; check)
+e8e_rho_open_felling,,,-0.9082706766917292,rho,"excess against felling distance, open-dune wells only (n 20; check)"
 e8e_nw9_half_year,,,2009.0,year,first year NW9's annual mean residual is below half its 2006-07 mean
 e8e_canopy_half_year,,,2017.2967468172412,year,year felling_1998_1's canopy ratio (vp1) is halfway from its first frame to its highest
 e8e_timing_gap_years,,,-7.796746817241228,years,NW9 half year (mid-year) minus the canopy half year
-e8f_verdict,,,0.0,code,"site-wide shift (2 step at the controls, 1 none, 0 site-wide shift; E8f, D-236)"
+e8f_verdict,,,2.0,code,"clearance step at the controls (2 step at the controls, 1 none, 0 site-wide shift; E8f, D-236)"
 e8f_n_near,,,12.0,count,wells within 500 m of the shore clearance that could be tested
 e8f_near_with_step,,,9.0,count,"of those, wells with a step by the rule"
 e8f_near_step_wide_in_window,,,0.0,count,"of the near wells with a step, those whose step date profiled over 2008-2020 still lands in the clearance window (check, not the rule)"
-e8f_near_step2,,,3.0,count,"near wells with a clearance-window step IN ADDITION to their wide-window step (check, not the rule)"
+e8f_near_step2,,,4.0,count,"near wells with a clearance-window step IN ADDITION to their wide-window step (check, not the rule)"
 e8f_controls_step2,,,1.0,count,"of ceh19, ceh17, ceh4: controls with that additional step (check, not the rule)"
 e8f_n_placebo,,,34.0,count,placebo wells beyond 1000 m that could be tested
-e8f_placebo_frac_with_step,,,0.23529411764705882,fraction,share of placebo wells with a step (test 2)
-e8f_rho_step_distance,,,0.6923076923076924,rho,"Spearman rho, step size against distance to the clearance, near wells (reported)"
-e8f_step_ceh19_m,,,-0.20209859895527849,m,ceh19: fitted step at 2012-06 (95% -0.236 to -0.168 m)
+e8f_placebo_frac_with_step,,,0.08823529411764706,fraction,share of placebo wells with a step (test 2)
+e8f_rho_step_distance,,,0.7692307692307694,rho,"Spearman rho, step size against distance to the clearance, near wells (reported)"
+e8f_step_ceh19_m,,,-0.18691509476483972,m,ceh19: fitted step at 2014-03 (95% -0.213 to -0.161 m)
 e8f_has_step_ceh19,,,1.0,flag,ceh19: step by the rule (BIC and interval)
-e8f_step_ceh17_m,,,-0.3251512096978369,m,ceh17: fitted step at 2012-06 (95% -0.376 to -0.274 m)
+e8f_step_ceh17_m,,,-0.26128902091672024,m,ceh17: fitted step at 2014-02 (95% -0.296 to -0.227 m)
 e8f_has_step_ceh17,,,1.0,flag,ceh17: step by the rule (BIC and interval)
-e8f_step_ceh4_m,,,-0.3363457023383825,m,ceh4: fitted step at 2012-06 (95% -0.379 to -0.294 m)
+e8f_step_ceh4_m,,,-0.2947149852316314,m,ceh4: fitted step at 2012-06 (95% -0.327 to -0.263 m)
 e8f_has_step_ceh4,,,1.0,flag,ceh4: step by the rule (BIC and interval)
-e8f_step_wmc3_m,,,0.06616039463995864,m,WMC3 (clearfell impact): fitted step in the clearance window (reported)
+e8f_step_wmc3_m,,,-0.054065142143156435,m,WMC3 (clearfell impact): fitted step in the clearance window (reported)
 precanopy_verdict_C4,,,0.0,code,"C4: not supported (2 supported, 1 not resolved, 0 not supported); a store drawn down by the plantation, pre-canopy test E8g, strict rule fixed before the run (T-121, D-255)"
 precanopy_n_cases_pass_C4,,,0.0,count,"C4: cases (of 6, planting year x closure age) in which the pre-canopy two-store fit passes all three tests (E8g)"
-precanopy_dbic_min_C4,,,-10.794997674848503,BIC,"C4: smallest BIC gain of the pre-canopy two-store fit over the forest-throughout fit, across the cases (E8g; positive favours the pre-canopy fit)"
-precanopy_dbic_max_C4,,,21.440253651195178,BIC,C4: largest BIC gain of the pre-canopy two-store fit over the forest-throughout fit (E8g)
+precanopy_dbic_min_C4,,,-10.939263729574577,BIC,"C4: smallest BIC gain of the pre-canopy two-store fit over the forest-throughout fit, across the cases (E8g; positive favours the pre-canopy fit)"
+precanopy_dbic_max_C4,,,-2.213851644504075,BIC,C4: largest BIC gain of the pre-canopy two-store fit over the forest-throughout fit (E8g)
 precanopy_verdict_C5,,,0.0,code,"C5: not supported (2 supported, 1 not resolved, 0 not supported); a store drawn down by the plantation, pre-canopy test E8g, strict rule fixed before the run (T-121, D-255)"
 precanopy_n_cases_pass_C5,,,0.0,count,"C5: cases (of 6, planting year x closure age) in which the pre-canopy two-store fit passes all three tests (E8g)"
-precanopy_dbic_min_C5,,,-10.996011190979175,BIC,"C5: smallest BIC gain of the pre-canopy two-store fit over the forest-throughout fit, across the cases (E8g; positive favours the pre-canopy fit)"
-precanopy_dbic_max_C5,,,-10.986493313511346,BIC,C5: largest BIC gain of the pre-canopy two-store fit over the forest-throughout fit (E8g)
+precanopy_dbic_min_C5,,,-11.00912447091605,BIC,"C5: smallest BIC gain of the pre-canopy two-store fit over the forest-throughout fit, across the cases (E8g; positive favours the pre-canopy fit)"
+precanopy_dbic_max_C5,,,-10.952045087733154,BIC,C5: largest BIC gain of the pre-canopy two-store fit over the forest-throughout fit (E8g)

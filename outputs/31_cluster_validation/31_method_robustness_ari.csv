@@ -3,4 +3,4 @@ Pearson,ward,reproduction,4,66,0.946
 Pearson,average,alt linkage,4,66,0.757
 Pearson,complete,alt linkage,4,66,0.716
 Spearman,ward,alt distance,4,66,0.813
-DTW,ward,alt distance,4,66,0.499
+DTW,ward,alt distance,4,66,0.427

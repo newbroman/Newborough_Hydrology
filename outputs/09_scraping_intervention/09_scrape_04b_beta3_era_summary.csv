@@ -1,16 +1,16 @@
 Well,Role,Era,beta_3,CI_95,p_value,Sig
-CEH36,Impact (scraped),Baseline,0.10494021313893274,"[0.026, 0.184]",0.0103,*
-CEH36,Impact (scraped),Pure Scraping,0.15093069535442766,"[0.071, 0.231]",<0.001,***
-CEH36,Impact (scraped),Felling Pulse,0.13865922619847562,"[0.082, 0.195]",<0.001,***
-CEH4,Control (paired),Baseline,0.08123641982295098,"[0.038, 0.125]",<0.001,***
-CEH4,Control (paired),Pure Scraping,0.1681111887941864,"[0.088, 0.249]",<0.001,***
-CEH4,Control (paired),Felling Pulse,0.13022039040850136,"[0.081, 0.179]",<0.001,***
-CEH18,Impact (boundary),Baseline,0.0893491667192927,"[0.051, 0.127]",<0.001,***
-CEH18,Impact (boundary),Felling Pulse,0.12166637955113396,"[0.044, 0.200]",0.0027,**
-CEH18,Impact (boundary),After Scraping,0.15732928970638976,"[0.026, 0.289]",0.0210,*
-CEH21,Impact (coastal),Baseline,0.11387690118662833,"[0.063, 0.164]",<0.001,***
-CEH21,Impact (coastal),Coastal Drawdown,0.07367348166953819,"[0.016, 0.132]",0.0136,*
-CEH21,Impact (coastal),After Scraping,0.1084144267970334,"[-0.002, 0.219]",0.0550,ns
-CEH22,Control (coastal),Baseline,0.16806744611406027,"[0.119, 0.218]",<0.001,***
-CEH22,Control (coastal),Coastal Drawdown,0.19780417343024861,"[0.120, 0.276]",<0.001,***
-CEH22,Control (coastal),After Scraping,0.1916473391667203,"[0.056, 0.327]",0.0076,**
+CEH36,Impact (scraped),Baseline,0.10669422854343533,"[0.039, 0.174]",0.0026,**
+CEH36,Impact (scraped),Pure Scraping,0.14335539419529814,"[0.073, 0.214]",<0.001,***
+CEH36,Impact (scraped),Felling Pulse,0.13375745448554568,"[0.078, 0.189]",<0.001,***
+CEH4,Control (paired),Baseline,0.0984202461803121,"[0.053, 0.144]",<0.001,***
+CEH4,Control (paired),Pure Scraping,0.16178982370927125,"[0.102, 0.222]",<0.001,***
+CEH4,Control (paired),Felling Pulse,0.14307286570123234,"[0.094, 0.193]",<0.001,***
+CEH18,Impact (boundary),Baseline,0.08276506878095519,"[0.050, 0.116]",<0.001,***
+CEH18,Impact (boundary),Felling Pulse,0.11860763452312664,"[0.047, 0.191]",0.0016,**
+CEH18,Impact (boundary),After Scraping,0.18337163489748792,"[0.048, 0.319]",0.0100,**
+CEH21,Impact (coastal),Baseline,0.10566834393588304,"[0.056, 0.155]",<0.001,***
+CEH21,Impact (coastal),Coastal Drawdown,0.06945083928837555,"[0.021, 0.118]",0.0057,**
+CEH21,Impact (coastal),After Scraping,0.11834988779196084,"[0.017, 0.219]",0.0234,*
+CEH22,Control (coastal),Baseline,0.17144189049852426,"[0.123, 0.220]",<0.001,***
+CEH22,Control (coastal),Coastal Drawdown,0.19160368991978247,"[0.124, 0.259]",<0.001,***
+CEH22,Control (coastal),After Scraping,0.18961174385072257,"[0.055, 0.324]",0.0079,**

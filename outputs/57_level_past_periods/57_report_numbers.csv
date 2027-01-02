@@ -1,0 +1,118 @@
+Parameter,Well,Era,Value,Unit,Note
+levelperiod_1989_96_shift_m,,,-0.1654434213759605,m,"1989-96: shift of the fitted level from its 2010-26 value, median of 5 open wells"
+levelperiod_1989_96_readings_b3_shift_m,,,-0.1745489225239473,m,1989-96: the same with beta_3 set from the readings alone
+levelperiod_1989_96_n_wells,,,5.0,wells,1989-96: wells with enough months
+levelperiod_1989_96_n_wells_up,,,2.0,wells,1989-96: wells whose shift is above zero
+levelperiod_1989_96_still_low_m,,,-0.10563951810155953,m,1989-96: 2.5th percentile of the median shift in records whose level is still
+levelperiod_1989_96_still_high_m,,,0.08662848684061816,m,1989-96: 97.5th percentile of the same
+levelperiod_1989_96_surplus_mm_yr,,,275.93398769338097,mm/yr,1989-96: rainfall less PET
+levelperiod_1989_92_shift_m,,,-0.21063732020064854,m,"1989-92: shift of the fitted level from its 2010-26 value, median of 5 open wells"
+levelperiod_1989_92_readings_b3_shift_m,,,-0.22723949524859668,m,1989-92: the same with beta_3 set from the readings alone
+levelperiod_1989_92_n_wells,,,5.0,wells,1989-92: wells with enough months
+levelperiod_1989_92_n_wells_up,,,2.0,wells,1989-92: wells whose shift is above zero
+levelperiod_1989_92_still_low_m,,,-0.13605387176873449,m,1989-92: 2.5th percentile of the median shift in records whose level is still
+levelperiod_1989_92_still_high_m,,,0.10540117936477335,m,1989-92: 97.5th percentile of the same
+levelperiod_1989_92_surplus_mm_yr,,,270.20907673745126,mm/yr,1989-92: rainfall less PET
+levelperiod_1993_96_shift_m,,,-0.11668158317037598,m,"1993-96: shift of the fitted level from its 2010-26 value, median of 5 open wells"
+levelperiod_1993_96_readings_b3_shift_m,,,-0.1176985677420888,m,1993-96: the same with beta_3 set from the readings alone
+levelperiod_1993_96_n_wells,,,5.0,wells,1993-96: wells with enough months
+levelperiod_1993_96_n_wells_up,,,1.0,wells,1993-96: wells whose shift is above zero
+levelperiod_1993_96_still_low_m,,,-0.11458494534662944,m,1993-96: 2.5th percentile of the median shift in records whose level is still
+levelperiod_1993_96_still_high_m,,,0.11088050946784302,m,1993-96: 97.5th percentile of the same
+levelperiod_1993_96_surplus_mm_yr,,,281.6588986493107,mm/yr,1993-96: rainfall less PET
+levelperiod_2005_09_shift_m,,,0.11373711073600913,m,"2005-09: shift of the fitted level from its 2010-26 value, median of 16 open wells"
+levelperiod_2005_09_readings_b3_shift_m,,,0.15145993367969127,m,2005-09: the same with beta_3 set from the readings alone
+levelperiod_2005_09_n_wells,,,16.0,wells,2005-09: wells with enough months
+levelperiod_2005_09_n_wells_up,,,15.0,wells,2005-09: wells whose shift is above zero
+levelperiod_2005_09_still_low_m,,,-0.1161156872378633,m,2005-09: 2.5th percentile of the median shift in records whose level is still
+levelperiod_2005_09_still_high_m,,,0.12347696296509478,m,2005-09: 97.5th percentile of the same
+levelperiod_2005_09_surplus_mm_yr,,,407.2838721512022,mm/yr,2005-09: rainfall less PET
+levelperiod_2005_06_shift_m,,,0.16021938000994398,m,"2005-06: shift of the fitted level from its 2010-26 value, median of 8 open wells"
+levelperiod_2005_06_readings_b3_shift_m,,,0.2332236986239699,m,2005-06: the same with beta_3 set from the readings alone
+levelperiod_2005_06_n_wells,,,8.0,wells,2005-06: wells with enough months
+levelperiod_2005_06_n_wells_up,,,8.0,wells,2005-06: wells whose shift is above zero
+levelperiod_2005_06_still_low_m,,,-0.21758081955972722,m,2005-06: 2.5th percentile of the median shift in records whose level is still
+levelperiod_2005_06_still_high_m,,,0.1958261301031776,m,2005-06: 97.5th percentile of the same
+levelperiod_2005_06_surplus_mm_yr,,,413.02742950210325,mm/yr,2005-06: rainfall less PET
+levelperiod_2007_shift_m,,,0.09734258744649382,m,"2007: shift of the fitted level from its 2010-26 value, median of 15 open wells"
+levelperiod_2007_readings_b3_shift_m,,,0.13825773612038328,m,2007: the same with beta_3 set from the readings alone
+levelperiod_2007_n_wells,,,15.0,wells,2007: wells with enough months
+levelperiod_2007_n_wells_up,,,13.0,wells,2007: wells whose shift is above zero
+levelperiod_2007_still_low_m,,,-0.2129908352463378,m,2007: 2.5th percentile of the median shift in records whose level is still
+levelperiod_2007_still_high_m,,,0.2061830216039466,m,2007: 97.5th percentile of the same
+levelperiod_2007_surplus_mm_yr,,,305.65601108768914,mm/yr,2007: rainfall less PET
+levelperiod_2008_shift_m,,,0.09155159231388876,m,"2008: shift of the fitted level from its 2010-26 value, median of 16 open wells"
+levelperiod_2008_readings_b3_shift_m,,,0.13155129607821894,m,2008: the same with beta_3 set from the readings alone
+levelperiod_2008_n_wells,,,16.0,wells,2008: wells with enough months
+levelperiod_2008_n_wells_up,,,15.0,wells,2008: wells whose shift is above zero
+levelperiod_2008_still_low_m,,,-0.19852927989420335,m,2008: 2.5th percentile of the median shift in records whose level is still
+levelperiod_2008_still_high_m,,,0.22122137125037877,m,2008: 97.5th percentile of the same
+levelperiod_2008_surplus_mm_yr,,,547.5274673798955,mm/yr,2008: rainfall less PET
+levelperiod_2009_shift_m,,,-0.002049499058933458,m,"2009: shift of the fitted level from its 2010-26 value, median of 15 open wells"
+levelperiod_2009_readings_b3_shift_m,,,0.04545926325135866,m,2009: the same with beta_3 set from the readings alone
+levelperiod_2009_n_wells,,,15.0,wells,2009: wells with enough months
+levelperiod_2009_n_wells_up,,,7.0,wells,2009: wells whose shift is above zero
+levelperiod_2009_still_low_m,,,-0.22913751846053568,m,2009: 2.5th percentile of the median shift in records whose level is still
+levelperiod_2009_still_high_m,,,0.20756197232067464,m,2009: 97.5th percentile of the same
+levelperiod_2009_surplus_mm_yr,,,357.18102328422003,mm/yr,2009: rainfall less PET
+levelperiod_2011_12_shift_m,,,-0.03431733795965039,m,"2011-12: shift of the fitted level from its 2010-26 value, median of 14 open wells"
+levelperiod_2011_12_readings_b3_shift_m,,,-0.06772298851675781,m,2011-12: the same with beta_3 set from the readings alone
+levelperiod_2011_12_n_wells,,,14.0,wells,2011-12: wells with enough months
+levelperiod_2011_12_n_wells_up,,,5.0,wells,2011-12: wells whose shift is above zero
+levelperiod_2011_12_still_low_m,,,-0.18151433521838126,m,2011-12: 2.5th percentile of the median shift in records whose level is still
+levelperiod_2011_12_still_high_m,,,0.13039475614424953,m,2011-12: 97.5th percentile of the same
+levelperiod_2011_12_surplus_mm_yr,,,368.96974200959977,mm/yr,2011-12: rainfall less PET
+levelperiod_2013_14_shift_m,,,-0.0007559177111750875,m,"2013-14: shift of the fitted level from its 2010-26 value, median of 17 open wells"
+levelperiod_2013_14_readings_b3_shift_m,,,0.019538738230605625,m,2013-14: the same with beta_3 set from the readings alone
+levelperiod_2013_14_n_wells,,,17.0,wells,2013-14: wells with enough months
+levelperiod_2013_14_n_wells_up,,,8.0,wells,2013-14: wells whose shift is above zero
+levelperiod_2013_14_still_low_m,,,-0.11989099563131557,m,2013-14: 2.5th percentile of the median shift in records whose level is still
+levelperiod_2013_14_still_high_m,,,0.14532858471639024,m,2013-14: 97.5th percentile of the same
+levelperiod_2013_14_surplus_mm_yr,,,355.5694288930838,mm/yr,2013-14: rainfall less PET
+levelperiod_2015_16_shift_m,,,-0.06539501661674163,m,"2015-16: shift of the fitted level from its 2010-26 value, median of 17 open wells"
+levelperiod_2015_16_readings_b3_shift_m,,,-0.050249438471487926,m,2015-16: the same with beta_3 set from the readings alone
+levelperiod_2015_16_n_wells,,,17.0,wells,2015-16: wells with enough months
+levelperiod_2015_16_n_wells_up,,,0.0,wells,2015-16: wells whose shift is above zero
+levelperiod_2015_16_still_low_m,,,-0.13727895902385087,m,2015-16: 2.5th percentile of the median shift in records whose level is still
+levelperiod_2015_16_still_high_m,,,0.15123596373981388,m,2015-16: 97.5th percentile of the same
+levelperiod_2015_16_surplus_mm_yr,,,383.8783395887848,mm/yr,2015-16: rainfall less PET
+levelperiod_2017_19_shift_m,,,-0.026697076618690963,m,"2017-19: shift of the fitted level from its 2010-26 value, median of 17 open wells"
+levelperiod_2017_19_readings_b3_shift_m,,,-0.045377552743522793,m,2017-19: the same with beta_3 set from the readings alone
+levelperiod_2017_19_n_wells,,,17.0,wells,2017-19: wells with enough months
+levelperiod_2017_19_n_wells_up,,,3.0,wells,2017-19: wells whose shift is above zero
+levelperiod_2017_19_still_low_m,,,-0.12302099328539104,m,2017-19: 2.5th percentile of the median shift in records whose level is still
+levelperiod_2017_19_still_high_m,,,0.08432423857574346,m,2017-19: 97.5th percentile of the same
+levelperiod_2017_19_surplus_mm_yr,,,297.8118529374319,mm/yr,2017-19: rainfall less PET
+levelperiod_2020_21_shift_m,,,0.09230476543778215,m,"2020-21: shift of the fitted level from its 2010-26 value, median of 17 open wells"
+levelperiod_2020_21_readings_b3_shift_m,,,0.10458849745507277,m,2020-21: the same with beta_3 set from the readings alone
+levelperiod_2020_21_n_wells,,,17.0,wells,2020-21: wells with enough months
+levelperiod_2020_21_n_wells_up,,,17.0,wells,2020-21: wells whose shift is above zero
+levelperiod_2020_21_still_low_m,,,-0.11611458284946628,m,2020-21: 2.5th percentile of the median shift in records whose level is still
+levelperiod_2020_21_still_high_m,,,0.1590528836578956,m,2020-21: 97.5th percentile of the same
+levelperiod_2020_21_surplus_mm_yr,,,500.2851920835507,mm/yr,2020-21: rainfall less PET
+levelperiod_2022_23_shift_m,,,-0.04091717747146106,m,"2022-23: shift of the fitted level from its 2010-26 value, median of 17 open wells"
+levelperiod_2022_23_readings_b3_shift_m,,,-0.041334724646807694,m,2022-23: the same with beta_3 set from the readings alone
+levelperiod_2022_23_n_wells,,,17.0,wells,2022-23: wells with enough months
+levelperiod_2022_23_n_wells_up,,,3.0,wells,2022-23: wells whose shift is above zero
+levelperiod_2022_23_still_low_m,,,-0.14126193391424363,m,2022-23: 2.5th percentile of the median shift in records whose level is still
+levelperiod_2022_23_still_high_m,,,0.14934327932696081,m,2022-23: 97.5th percentile of the same
+levelperiod_2022_23_surplus_mm_yr,,,330.85506848408517,mm/yr,2022-23: rainfall less PET
+levelperiod_2024_25_shift_m,,,0.07438299247884818,m,"2024-25: shift of the fitted level from its 2010-26 value, median of 17 open wells"
+levelperiod_2024_25_readings_b3_shift_m,,,0.07194639380125274,m,2024-25: the same with beta_3 set from the readings alone
+levelperiod_2024_25_n_wells,,,17.0,wells,2024-25: wells with enough months
+levelperiod_2024_25_n_wells_up,,,17.0,wells,2024-25: wells whose shift is above zero
+levelperiod_2024_25_still_low_m,,,-0.14186145418363982,m,2024-25: 2.5th percentile of the median shift in records whose level is still
+levelperiod_2024_25_still_high_m,,,0.1286690939798678,m,2024-25: 97.5th percentile of the same
+levelperiod_2024_25_surplus_mm_yr,,,348.26373550996834,mm/yr,2024-25: rainfall less PET
+levelperiod_1989_96_nw3_shift_m,,,-0.33794192055429767,m,1989-96: shift at NW3
+levelperiod_1989_96_nw4_shift_m,,,-0.1654434213759605,m,1989-96: shift at NW4
+levelperiod_1989_96_nw5_shift_m,,,0.02753201777298764,m,1989-96: shift at NW5
+levelperiod_1989_96_nw6_shift_m,,,-0.43564421113700275,m,1989-96: shift at NW6
+levelperiod_1989_96_wmc2_shift_m,,,0.002501388608054701,m,1989-96: shift at WMC2
+levelperiod_now_surplus_mm_yr,,,361.98571424311126,mm/yr,"rainfall less PET, January 2010 to the cutoff"
+levelperiod_2050s_surplus_mm_yr,,,250.5238673184478,mm/yr,rainfall less PET of 2010-26 with the UKCP18 2050s factors
+levelperiod_2050s_scaled_shift_m,,,-0.21429702863013272,m,"UKCP18 2050s: the 1989-96 shift scaled by the fall in rainfall less PET, a straight line"
+levelperiod_2050s_scaled_summer_m,,,-0.3825930286301327,m,UKCP18 2050s: that shift added to the summer change with the level held still (Script 48m)
+levelperiod_2080s_surplus_mm_yr,,,133.73249849861025,mm/yr,rainfall less PET of 2010-26 with the UKCP18 2080s factors
+levelperiod_2080s_scaled_shift_m,,,-0.438840619089866,m,"UKCP18 2080s: the 1989-96 shift scaled by the fall in rainfall less PET, a straight line"
+levelperiod_2080s_scaled_summer_m,,,-0.782220619089866,m,UKCP18 2080s: that shift added to the summer change with the level held still (Script 48m)

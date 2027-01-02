@@ -19,7 +19,7 @@ OUTPUTS (outputs/48h_moving_level/, paths.DIR_48H; --out writes elsewhere, for a
 """
 from __future__ import annotations
 
-__version__ = "1.0.0"  # Hollingham (2026) - 2026-12-29 (changelog 2026-12-29e; SQ-20; Martin, NRG coordinator thread). First issue.
+__version__ = "1.0.1"  # 2026-12-31 (changelog 2026-12-31j; D-400): the text it writes says "fitted level", not "balance level"; earlier: Hollingham (2026) - 2026-12-29 (changelog 2026-12-29e; SQ-20; Martin, NRG coordinator thread). First issue.
 
 import argparse
 import importlib.util
@@ -140,7 +140,7 @@ def plot(g: pd.DataFrame, k_mod: float, fig_path) -> None:
     bx.set_title("(b) What it does to the past periods", fontsize=9, loc="left")
     for a in (ax, bx):
         a.axvline(k_mod, color="#c98b2b", lw=1, ls=":", label=f"set on 2010–26, {k_mod:g}")
-        a.set_xlabel("movement of the balance level (m for each m a year of past weather)", fontsize=8.5)
+        a.set_xlabel("movement of the fitted level (m for each m a year of past weather)", fontsize=8.5)
         a.legend(fontsize=7.5, frameon=False)
     fig.tight_layout()
     render_figure(fig, fig_path)
@@ -148,7 +148,7 @@ def plot(g: pd.DataFrame, k_mod: float, fig_path) -> None:
 
 
 def main(out_dir: Path | None = None, no_fig: bool = False) -> int:
-    banner(SCRIPT_ID, "A balance level that moves with the weather of the years before (SQ-20)", __version__)
+    banner(SCRIPT_ID, "A fitted level that moves with the weather of the years before (SQ-20)", __version__)
     out = Path(out_dir) if out_dir else DIR_48H
     out.mkdir(parents=True, exist_ok=True)
     f_grid, f_well, f_fig, f_rn = (out / p.name for p in (OUT_48H_GRID, OUT_48H_PER_WELL, OUT_48H_FIG, OUT_48H_REPORT_NUMBERS))
@@ -233,7 +233,7 @@ def main(out_dir: Path | None = None, no_fig: bool = False) -> int:
                 bad += [f"{r.well} {r.period}: {r.bias_m:+.5f} against {ref[r.period][r.well]:+.5f}" for r in e.itertuples()
                         if abs(r.bias_m - ref[r.period][r.well]) > MATCH_TOL]
                 if bad:
-                    raise SystemExit("48h: k = 0 does not reproduce the balance-level model:\n  " + "\n  ".join(bad[:12]))
+                    raise SystemExit("48h: k = 0 does not reproduce the fitted-level model:\n  " + "\n  ".join(bad[:12]))
                 info("k = 0 reproduces Scripts 48, 39 and 39b")
     g, per = pd.DataFrame(rows), pd.concat(per, ignore_index=True)
 
@@ -272,7 +272,7 @@ def main(out_dir: Path | None = None, no_fig: bool = False) -> int:
         n50 = pd.read_csv(paths.OUT_50B_REPORT_NUMBERS).set_index("Parameter")["Value"]
         for scen in config.UKCP18_SCENARIOS:
             sh = float(n50[f"projection_{scen}_annual_wb_mm_yr"]) - float(n50["projection_baseline_annual_wb_mm_yr"])
-            add(f"extra_fall_{scen}_own_m", -k_own * sh / 1000, "m", f"UKCP18 {scen}: the fall of the balance level itself at the sensitivity 1989-96 alone asks for, over the sustained annual change of {sh:.0f} mm/yr; illustrative, not a forecast")
+            add(f"extra_fall_{scen}_own_m", -k_own * sh / 1000, "m", f"UKCP18 {scen}: the fall of the fitted level itself at the sensitivity 1989-96 alone asks for, over the sustained annual change of {sh:.0f} mm/yr; illustrative, not a forecast")
     g.to_csv(f_grid, index=False, float_format="%.6g")
     keep = per[per["k"].isin([0.0]) | per["k"].eq(float(g[g["months"].eq(config.MOVING_MONTHS)].reset_index(drop=True).pipe(lambda q: q.loc[q["nse_mean"].idxmax(), "k"]))) | per["k"].eq(k_own)]
     keep[["months", "period", "well", "k", "bias_m", "rmse_m"]].to_csv(f_well, index=False, float_format="%.6g")
@@ -290,7 +290,7 @@ def main(out_dir: Path | None = None, no_fig: bool = False) -> int:
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="A balance level that moves with the weather of the years before (SQ-20)")
+    ap = argparse.ArgumentParser(description="A fitted level that moves with the weather of the years before (SQ-20)")
     ap.add_argument("--out", type=Path, default=None, help="write here instead of DIR_48H (a trial)")
     ap.add_argument("--no-fig", action="store_true", help="write the CSVs only, no figure")
     args = ap.parse_args()

@@ -112,7 +112,7 @@ Outputs (outputs/44_ranwell_hindcast/):
 
 from __future__ import annotations
 
-__version__ = "1.24.0"  # 2026-12-30 (changelog 2026-12-29e; Martin 2026-12-29: "we should just stick with NW13"): ranwell_hindcast_nse_median_all_pairings*_nowmc4. Additive. Was "1.23.0"  # 2026-12-29 (changelog 2026-12-29b; D-392 (2), (4), (5); Martin 2026-12-29: "I agree with your treatments of NW13 and the Ramwell comparison"). WHY: Paper M is defined on the open set config.OPEN_SET_NAME (utils/well_sets.open_set_wells(): open dune, first read in 2010 or before; 43 wells); its Ranwell medians over every same-basin pairing mixed a forest well (NW11) in. The headline and all-pairings medians (r, NSE after offset, count) are now also taken over the pairings whose well is in the open set PLUS config.OPEN_SET_RANWELL_KEEP (NW13), the named exception of D-392 (4): this test runs back from each well's 2018-26 fit, so a late start does not matter. New keys ranwell_hindcast_*{,_model_a,_mhw}_open43 and ranwell_hindcast_pairings_open43; no existing key, row or figure changes. Was "1.22.0"  # 2026-12-26 (Martin, Paper M v1_137 review Q4: "add both fixed floors to the hindcast figure"): 44_07c_hindcast_paper.png (Paper M Figure 11) also draws the fixed-floor model at DRAINAGE_DATUM (grey, dashed) and at mean high water (grey, dash-dot), each with its own offset removed and capped at the surface, from the series and offsets already in 44_03/44_04; panel titles add their NSEs. Plot only: no CSV or key moves; 44_07 and 44_07b unchanged. Was "1.21.0"  # 2026-12-20 (Martin, Gemini on Paper M v1_108): 44_07c breaks its lines at months with no reading (the 1952 gap at Sites 1 and 4); report keys ranwell_n_readings_site<N>, ranwell_n_months_site<N>, ranwell_last_month_site<N> per headline site. Additive. Was "1.20.0"  # 2026-12-15 (N12b; Martin: "Follow the map for all three blocks"): the replant_1998 group is labelled "2002 replant outline" from document_register.REPLANT_2002_YEAR (NRW FRP Map 2, 2024); group id unchanged. Was "1.19.0"  # 2026-12-07 (coordinator; Martin: "1. Restyle 44_07; add a paper-style copy of 47_06"): plot_hindcast_paper() writes 44_07c_hindcast_paper.png for Paper M in Script 50b's 50_56 style (observed black, fitted-floor model green, no suptitle, 7.2 in wide). Additive: 44_07 and 44_07b, which the MS and report10 embed, unchanged. Was "1.18.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the 44_09 and 44_10 legends name the groups by config.CLUSTER_SHORT (C3o, C3f; D-348). No number moves; report keys unchanged. Was "1.17.0"  # 2026-11-27 (D-349 (1), (8)): every fit states its window - the fixed-floor fits and the "pre2018" / "whole" refits take start=config.RECORD_FIT_START (D-347 (6); no number moves); the open-dune count within the coastal reach is by land cover (01_locations.in_forest, not the group id) with the edge wells out (cluster_series.is_edge: WMC3 left it); the per-cluster slack-floor medians are over cluster-level wells. Was "1.16.0"  # 2026-11-27 (D-348): the inland slack-floor baseline and the per-forest-group summaries (residuals, pre-planting changes) from cluster-level wells; forest groups from FOREST_CIDS; notes name C3o and C3f, C5 keys kept. Was "1.15.0"  # Hollingham (2026) - 2026-11-23 (J-31). Emit-only: 44_report_numbers.csv gains
+__version__ = "1.24.4"  # 2026-12-31 (changelog 2026-12-31j; D-400): the text it writes says "fitted level", not "balance level"; earlier: 2026-12-30 (changelog 2026-12-30b; D-393, D-397): chart labels say "balance-level model" (was "fitted-floor model"). Labels only; no value moves. Was "1.24.2"  # 2026-12-30 (changelog 2026-12-30b; SQ-27): the fixed floor's depth in every label is read from DRAINAGE_DATUM, to one decimal, so that Script 48l can run this script at 3.0 m. No value moves. Was "1.24.1"  # 2026-12-30 (changelog 2026-12-30b): the title names the warren climate record. Figure only; no value moves. Was "1.24.0"  # 2026-12-30 (changelog 2026-12-29e; Martin 2026-12-29: "we should just stick with NW13"): ranwell_hindcast_nse_median_all_pairings*_nowmc4. Additive. Was "1.23.0"  # 2026-12-29 (changelog 2026-12-29b; D-392 (2), (4), (5); Martin 2026-12-29: "I agree with your treatments of NW13 and the Ramwell comparison"). WHY: Paper M is defined on the open set config.OPEN_SET_NAME (utils/well_sets.open_set_wells(): open dune, first read in 2010 or before; 43 wells); its Ranwell medians over every same-basin pairing mixed a forest well (NW11) in. The headline and all-pairings medians (r, NSE after offset, count) are now also taken over the pairings whose well is in the open set PLUS config.OPEN_SET_RANWELL_KEEP (NW13), the named exception of D-392 (4): this test runs back from each well's 2018-26 fit, so a late start does not matter. New keys ranwell_hindcast_*{,_model_a,_mhw}_open43 and ranwell_hindcast_pairings_open43; no existing key, row or figure changes. Was "1.22.0"  # 2026-12-26 (Martin, Paper M v1_137 review Q4: "add both fixed floors to the hindcast figure"): 44_07c_hindcast_paper.png (Paper M Figure 11) also draws the fixed-floor model at DRAINAGE_DATUM (grey, dashed) and at mean high water (grey, dash-dot), each with its own offset removed and capped at the surface, from the series and offsets already in 44_03/44_04; panel titles add their NSEs. Plot only: no CSV or key moves; 44_07 and 44_07b unchanged. Was "1.21.0"  # 2026-12-20 (Martin, Gemini on Paper M v1_108): 44_07c breaks its lines at months with no reading (the 1952 gap at Sites 1 and 4); report keys ranwell_n_readings_site<N>, ranwell_n_months_site<N>, ranwell_last_month_site<N> per headline site. Additive. Was "1.20.0"  # 2026-12-15 (N12b; Martin: "Follow the map for all three blocks"): the replant_1998 group is labelled "2002 replant outline" from document_register.REPLANT_2002_YEAR (NRW FRP Map 2, 2024); group id unchanged. Was "1.19.0"  # 2026-12-07 (coordinator; Martin: "1. Restyle 44_07; add a paper-style copy of 47_06"): plot_hindcast_paper() writes 44_07c_hindcast_paper.png for Paper M in Script 50b's 50_56 style (observed black, fitted-floor model green, no suptitle, 7.2 in wide). Additive: 44_07 and 44_07b, which the MS and report10 embed, unchanged. Was "1.18.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the 44_09 and 44_10 legends name the groups by config.CLUSTER_SHORT (C3o, C3f; D-348). No number moves; report keys unchanged. Was "1.17.0"  # 2026-11-27 (D-349 (1), (8)): every fit states its window - the fixed-floor fits and the "pre2018" / "whole" refits take start=config.RECORD_FIT_START (D-347 (6); no number moves); the open-dune count within the coastal reach is by land cover (01_locations.in_forest, not the group id) with the edge wells out (cluster_series.is_edge: WMC3 left it); the per-cluster slack-floor medians are over cluster-level wells. Was "1.16.0"  # 2026-11-27 (D-348): the inland slack-floor baseline and the per-forest-group summaries (residuals, pre-planting changes) from cluster-level wells; forest groups from FOREST_CIDS; notes name C3o and C3f, C5 keys kept. Was "1.15.0"  # Hollingham (2026) - 2026-11-23 (J-31). Emit-only: 44_report_numbers.csv gains
 #   ranwell_span_first_month and ranwell_span_last_month, ISO dates (config.RANWELL_HINDCAST_SPAN), so the
 #   documents' "1951–53" are date fields (field_sync 1.3.0). No other output moves.
 # 1.14.0  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Script 03 1.31.0 puts Model B in
@@ -484,7 +484,7 @@ def plot_hindcast(series: pd.DataFrame, metrics: pd.DataFrame, fig_path, report:
                     label="Ranwell 1951–53, monthly mean of readings")
             if capped_b is not None:
                 ax.plot(t, capped_b, "-", lw=1.4, color="#2b6cb0",
-                        label="Model B (fitted intercept), own offset removed, capped at the surface")
+                        label="fitted-level model, own offset removed, capped at the surface")
             ax.set_title(f"Ranwell Site {s} ({SLACK_NAMES.get(m['sketch_slack'], m['sketch_slack'])}), "
                          f"paired with {m['well']} \u2014 {_off}", fontsize=9, loc="left")
             ax.set_ylabel("Water-table level (m OD)", fontsize=9)
@@ -508,11 +508,11 @@ def plot_hindcast(series: pd.DataFrame, metrics: pd.DataFrame, fig_path, report:
             _h, _l = hh, ll
     fig.legend(_h, _l, loc="lower center", ncol=2, fontsize=8.5, frameon=False, bbox_to_anchor=(0.5, 0.0))
     if not report:
-        fig.suptitle("Ranwell's 1951\u201353 series driven by RAF Valley climate: Model B (fitted intercept), "
+        fig.suptitle("Ranwell's 1951\u201353 series driven by the warren climate record: fitted-level model, "
                      "coefficients fitted on the last 100 months\n(2017\u201311 to 2026\u201302); its own "
                      "offset removed, so only SHAPE is scored", fontsize=9)
     else:
-        fig.suptitle("Ranwell's 1951\u201353 series: Model B (fitted intercept), coefficients fitted on the "
+        fig.suptitle("Ranwell's 1951\u201353 series: fitted-level model, coefficients fitted on the "
                      "last 100 months (2017\u201311 to 2026\u201302)\nits own offset removed \u2014 only "
                      "SHAPE is scored here", fontsize=9)
     fig.tight_layout(rect=(0, 0.45 / fig.get_size_inches()[1], 1, 1))
@@ -553,7 +553,7 @@ def plot_hindcast_paper(series: pd.DataFrame, metrics: pd.DataFrame, fig_path) -
         fixed_nse = []
         for col, off_c, nse_c, ls, lab in (
                 ("model_level_m_od", "offset_m", "nse_after_offset", "--",
-                 f"fixed-floor model, floor at {DATUM:g} m, own offset removed, capped at the surface"),
+                 f"fixed-floor model, floor at {DATUM:.1f} m, own offset removed, capped at the surface"),
                 ("model_mhw_level_m_od", "offset_m_mhw", "nse_after_offset_mhw", "-.",
                  "fixed-floor model, floor at mean high water, own offset removed, capped at the surface")):
             if col in sub and sub[col].notna().any() and np.isfinite(m.get(off_c, np.nan)):
@@ -565,13 +565,13 @@ def plot_hindcast_paper(series: pd.DataFrame, metrics: pd.DataFrame, fig_path) -
         if has_b:
             capped_b = np.minimum(sub["model_b_level_m_od"] + m["offset_m_modelB"], m["ground_m_od"])
             ax.plot(t, capped_b, "-", lw=1.3, color="#1f7a4d",
-                    label="fitted-floor model (free run), own offset removed, capped at the surface", zorder=2)
+                    label="fitted-level model (free run), own offset removed, capped at the surface", zorder=2)
             ttl = (f"Site {s} ({SLACK_NAMES.get(m['sketch_slack'], m['sketch_slack'])}), {m['well']}: "
                    f"NSE {m['nse_after_offset_modelB']:.2f} after an offset of "
                    + f"{m['offset_m_modelB']:+.2f} m".replace("-", "\u2212"))
             if np.isfinite(fixed_nse).any():      # 1.22.0: the fixed floors' NSE after their own offsets
                 ttl += ("; fixed floor " + ", ".join(f"{v:.2f}" for v in fixed_nse if np.isfinite(v))
-                        + f" ({DATUM:g} m, mean high water)").replace("-", "\u2212")
+                        + f" ({DATUM:.1f} m, mean high water)").replace("-", "\u2212")
         else:
             ttl = f"Site {s} ({SLACK_NAMES.get(m['sketch_slack'], m['sketch_slack'])}), {m['well']}: no model"
         ax.set_title(ttl, fontsize=7.5, loc="left")
@@ -595,7 +595,7 @@ def plot_hindcast_paper(series: pd.DataFrame, metrics: pd.DataFrame, fig_path) -
         ax.set_ylim(lo_, hi_ + 0.08 * (hi_ - lo_))
         ax.lines[-1].set(color="#444444", lw=1.0)
     fig.legends[0].remove()
-    fig.legend(_h + [axes[0].lines[-1]], [x_.replace("fitted-floor", "balance-level") for x_ in _l] + ["ground surface"], loc="lower center", ncol=1, fontsize=7.5, frameon=False)
+    fig.legend(_h + [axes[0].lines[-1]], [x_.replace("fitted-floor", "fitted-level") for x_ in _l] + ["ground surface"], loc="lower center", ncol=1, fontsize=7.5, frameon=False)
     fig.set_size_inches(fig.get_size_inches()[0], fig.get_size_inches()[1] + 0.15)
     fig.tight_layout(rect=(0, 0.98 / fig.get_size_inches()[1], 1, 1))
     render_figure(fig, fig_path.with_name(f"{fig_path.stem}_open43{fig_path.suffix}"))
@@ -1607,7 +1607,7 @@ def main() -> int:
         ]
     # 1.13.0 (D-332): the hindcast keys keep their names and carry Model B (the forecaster); Model A at
     # the fixed floor follows as <key>_model_a and Model A at mean high water as <key>_mhw (Scenario 3).
-    for sfx, csfx, lab in (("", "_modelB", "Model B"), ("_model_a", "", f"Model A at {DATUM:g} m"),
+    for sfx, csfx, lab in (("", "_modelB", "Model B"), ("_model_a", "", f"Model A at {DATUM:.1f} m"),
                            ("_mhw", "_mhw", "Model A at mean high water")):
         _r, _n = f"r{csfx}", f"nse_after_offset{csfx}"
         if _n not in metrics.columns:
@@ -1692,7 +1692,7 @@ def main() -> int:
     ]
     # 1.13.0 (D-332): the climate-only expectation and everything built on it carry Model B; Model A's
     # values follow as <key>_model_a. The error terms do not depend on the model and have no twin.
-    for sfx, lab in (("", "Model B"), ("_model_a", f"Model A at {DATUM:g} m")):
+    for sfx, lab in (("", "Model B"), ("_model_a", f"Model A at {DATUM:.1f} m")):
         _ce = lc.loc[lc["row"] == "site", f"climate_expectation_m{sfx}"].abs()
         rn.append((f"ranwell_climate_expectation_abs_max_m{sfx}", float(_ce.max()) if _ce.notna().any() else np.nan, "m",
                    f"{lab}: largest magnitude of the climate-only expectation (1951-53 against the modern hindcast) "
@@ -1700,7 +1700,7 @@ def main() -> int:
     for r in lc[lc["row"] == "site"].itertuples():
         rn.append((f"ranwell_delta_m_site{int(r.site_no)}", r.delta_m, "m", f"site {int(r.site_no)} ({r.sketch_slack}): modern minus 1951-53, climate-corrected (Model B)"))
         rn.append((f"ranwell_delta_m_site{int(r.site_no)}_model_a", r.delta_m_model_a, "m",
-                   f"site {int(r.site_no)}: the same, climate-corrected with Model A at {DATUM:g} m"))
+                   f"site {int(r.site_no)}: the same, climate-corrected with Model A at {DATUM:.1f} m"))
         rn.append((f"ranwell_sigma_m_site{int(r.site_no)}", r.sigma_total_m, "m", f"site {int(r.site_no)}: four-term error"))
     # T-96: each compared site's distance to the nearest in_forest well (placed position,
     # the easting/northing every other site distance here uses).
@@ -1735,7 +1735,7 @@ def main() -> int:
         if c:
             k = c["row"].lower()
             rn.append((f"ranwell_sigma_m_{k}", c["sigma_total_m"], "m", f"{c['row']}: standard error"))
-            for sfx, lab in (("", "Model B"), ("_model_a", f"Model A at {DATUM:g} m")):
+            for sfx, lab in (("", "Model B"), ("_model_a", f"Model A at {DATUM:.1f} m")):
                 rn += [(f"ranwell_delta_m_{k}{sfx}", c[f"delta_m{sfx}"], "m", f"{c['row']}: inverse-variance mean over {c['n_contributing']} sites ({lab})"),
                        (f"ranwell_chi2_dof_{k}{sfx}", c[f"chi2_per_dof{sfx}"], "-", f"{c['row']}: chi-square per degree of freedom ({lab})"),
                        (f"ranwell_rate_mm_yr_{k}{sfx}", c[f"rate_mm_per_year{sfx}"], "mm/yr", f"{c['row']}: delta over the interval ({lab})"),
@@ -1799,7 +1799,7 @@ def main() -> int:
                (f"ranwell_depth_change_site{s_}_m", getattr(r, "depth_change_m", np.nan), "m",
                 f"site {s_}: modern depth below the local floor (kriged mean level, climate-adjusted with Model B) minus his 1951-53 mean depth below his floor (positive = deeper now)"),
                (f"ranwell_depth_change_site{s_}_m_model_a", getattr(r, "depth_change_m_model_a", np.nan), "m",
-                f"site {s_}: the same, climate-adjusted with Model A at {DATUM:g} m")]
+                f"site {s_}: the same, climate-adjusted with Model A at {DATUM:.1f} m")]
         if r.well:
             rn += [(f"ranwell_pairedwell_floor_lowering_site{s_}_m", r.pairedwell_floor_lowering_m, "m", f"site {s_} vs {r.well} (diagnostic): Ranwell's floor minus the headline well's floor"),
                    (f"ranwell_pairedwell_depth_change_mean_site{s_}_m", r.pairedwell_depth_change_mean_m, "m", f"site {s_} vs {r.well} (diagnostic): modern mean depth minus 1951-53 mean depth, floor to floor"),
@@ -1808,7 +1808,7 @@ def main() -> int:
     for col, key, lab, sfx in (("slack_floor_lowering_m", "ranwell_floor_lowering_inland", "floor lowering, his floor minus the local floor", ""),
                                ("depth_change_m", "ranwell_depth_change_inland", "depth change below the floor, climate-adjusted (Model B)", ""),
                                ("depth_change_m_model_a", "ranwell_depth_change_inland",
-                                f"depth change below the floor, climate-adjusted with Model A at {DATUM:g} m", "_model_a")):
+                                f"depth change below the floor, climate-adjusted with Model A at {DATUM:.1f} m", "_model_a")):
         v = inland[col].dropna()
         rn += [(f"{key}_median_m{sfx}", float(v.median()) if len(v) else np.nan, "m", f"median over the {len(v)} sites beyond L: {lab}"),
                (f"{key}_mad_m{sfx}", float((v - v.median()).abs().median()) if len(v) else np.nan, "m", f"median absolute deviation over the sites beyond L: {lab}"),
@@ -1854,7 +1854,7 @@ def main() -> int:
         rn.append(("forest_floor_preplant_window", f"{config.PREPLANT_WINDOW[0]} to {config.PREPLANT_WINDOW[1]}", "-", "the pre-planting window the climate-only hindcast is compared over (config)"))
         # 1.13.0 (D-332): Model B (03_16 own coefficients or centroids, each at its implied datum) under
         # the existing keys; Model A (master store, 03_03 centroids, the 3.7 m floor) as <key>_model_a
-        for sfx, lab in (("", "Model B"), ("_model_a", f"Model A at {DATUM:g} m")):
+        for sfx, lab in (("", "Model B"), ("_model_a", f"Model A at {DATUM:.1f} m")):
             rn += [(f"forest_floor_climate_change_since_preplant_mean_median_C4_m{sfx}", float(c4[f"climate_change_since_preplant_mean_m{sfx}"].median()), "m",
                     f"C4: median climate-only change in the mean level, pre-planting window minus the well's record (own or cluster coefficients driven by RAF Valley from 1930; + = the window stood higher); {lab}"),
                    (f"forest_floor_climate_change_since_preplant_min_median_C4_m{sfx}", float(c4[f"climate_change_since_preplant_min_m{sfx}"].median()), "m", f"C4: the same for the annual minimum; {lab}"),

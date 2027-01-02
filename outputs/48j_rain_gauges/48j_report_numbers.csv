@@ -1,0 +1,125 @@
+Parameter,Well,Era,Value,Unit,Note
+raingauge_n_gauges,,,79.0,gauges,MIDAS Open daily gauges within 30 km with 36 months or more shared with RAF Valley
+raingauge_valley_km,,,16.411018953259028,km,RAF Valley to the middle of the reference wells
+raingauge_newborough_ratio,,,1.1297509683944937,ratio,"Newborough Forest: ratio, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_newborough_ratio_lo,,,1.0879664604652544,ratio,"Newborough Forest: ratio_lo, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_newborough_ratio_hi,,,1.171574856070576,ratio,"Newborough Forest: ratio_hi, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_newborough_km_warren,,,3.2786332717290385,km,"Newborough Forest: km_warren, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_newborough_n_months,,,254,months,"Newborough Forest: n_months, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_newborough_r_monthly,,,0.9439446073329364,-,"Newborough Forest: r_monthly, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_newborough_first_year,,,1961,year,"Newborough Forest: first_year, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_newborough_last_year,,,1983,year,"Newborough Forest: last_year, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_llanfaglan_ratio,,,1.266270417911251,ratio,"Llanfaglan: ratio, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_llanfaglan_ratio_lo,,,1.2395858890606626,ratio,"Llanfaglan: ratio_lo, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_llanfaglan_ratio_hi,,,1.294458011602201,ratio,"Llanfaglan: ratio_hi, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_llanfaglan_km_warren,,,6.17908966467859,km,"Llanfaglan: km_warren, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_llanfaglan_n_months,,,411,months,"Llanfaglan: n_months, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_llanfaglan_r_monthly,,,0.9252801224783638,-,"Llanfaglan: r_monthly, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_llanfaglan_first_year,,,1991,year,"Llanfaglan: first_year, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_llanfaglan_last_year,,,2025,year,"Llanfaglan: last_year, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_cefni_ratio,,,1.276764814701196,ratio,"Cefni reservoir: ratio, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_cefni_ratio_lo,,,1.2538830331767155,ratio,"Cefni reservoir: ratio_lo, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_cefni_ratio_hi,,,1.2981054493117583,ratio,"Cefni reservoir: ratio_hi, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_cefni_km_warren,,,13.614342333354141,km,"Cefni reservoir: km_warren, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_cefni_n_months,,,756,months,"Cefni reservoir: n_months, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_cefni_r_monthly,,,0.940940304417122,-,"Cefni reservoir: r_monthly, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_cefni_first_year,,,1961,year,"Cefni reservoir: first_year, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_cefni_last_year,,,2025,year,"Cefni reservoir: last_year, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_bangor_ratio,,,1.3210168712663297,ratio,"Bangor: ratio, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_bangor_ratio_lo,,,1.2921215901253993,ratio,"Bangor: ratio_lo, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_bangor_ratio_hi,,,1.3517314557372817,ratio,"Bangor: ratio_hi, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_bangor_km_warren,,,15.638637577450634,km,"Bangor: km_warren, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_bangor_n_months,,,441,months,"Bangor: n_months, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_bangor_r_monthly,,,0.8856670330565252,-,"Bangor: r_monthly, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_bangor_first_year,,,1961,year,"Bangor: first_year, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_bangor_last_year,,,1997,year,"Bangor: last_year, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_bangor_town_ratio,,,1.2923736261896592,ratio,"Bangor Town Hall: ratio, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_bangor_town_ratio_lo,,,1.2446434658499597,ratio,"Bangor Town Hall: ratio_lo, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_bangor_town_ratio_hi,,,1.3365580127624277,ratio,"Bangor Town Hall: ratio_hi, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_bangor_town_km_warren,,,18.058469874770864,km,"Bangor Town Hall: km_warren, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_bangor_town_n_months,,,171,months,"Bangor Town Hall: n_months, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_bangor_town_r_monthly,,,0.8830074227058369,-,"Bangor Town Hall: r_monthly, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_bangor_town_first_year,,,1961,year,"Bangor Town Hall: first_year, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_bangor_town_last_year,,,1977,year,"Bangor Town Hall: last_year, months shared with RAF Valley (ratio: total over Valley's; interval 95%, whole years resampled)"
+raingauge_n_low,,,36.0,gauges,"of those, at 60 m OD or lower"
+raingauge_low_ratio_min,,,1.0417060491493382,ratio,lowest ratio among them (11459 ANGLESEY: CEMAES BAY)
+raingauge_low_ratio_max,,,2.6199941821002617,ratio,highest ratio among them (BEDDGELERT)
+raingauge_ratio_max,,,5.404849924595284,ratio,"highest ratio of all (CRIB GOCH, 713 m)"
+raingauge_period_1961_83_median,,,0.9993033372840902,ratio,"1961-83: median over 16 gauges of the period's ratio to Valley over the gauge's own ratio, all years (above 1: Valley caught less than usual)"
+raingauge_period_1961_83_n,,,16.0,gauges,gauges behind it
+raingauge_period_1961_83_n_above,,,1.0,gauges,"of those, above 1"
+raingauge_period_1989_96_median,,,1.03102360515942,ratio,"1989-96: median over 22 gauges of the period's ratio to Valley over the gauge's own ratio, all years (above 1: Valley caught less than usual)"
+raingauge_period_1989_96_n,,,22.0,gauges,gauges behind it
+raingauge_period_1989_96_n_above,,,20.0,gauges,"of those, above 1"
+raingauge_period_1998_2000_median,,,0.9835666358725361,ratio,"1998-2000: median over 15 gauges of the period's ratio to Valley over the gauge's own ratio, all years (above 1: Valley caught less than usual)"
+raingauge_period_1998_2000_n,,,15.0,gauges,gauges behind it
+raingauge_period_1998_2000_n_above,,,2.0,gauges,"of those, above 1"
+raingauge_period_2005_09_median,,,1.0153345669832459,ratio,"2005-09: median over 12 gauges of the period's ratio to Valley over the gauge's own ratio, all years (above 1: Valley caught less than usual)"
+raingauge_period_2005_09_n,,,12.0,gauges,gauges behind it
+raingauge_period_2005_09_n_above,,,10.0,gauges,"of those, above 1"
+raingauge_period_2010_17_median,,,0.9746525512952502,ratio,"2010-17: median over 15 gauges of the period's ratio to Valley over the gauge's own ratio, all years (above 1: Valley caught less than usual)"
+raingauge_period_2010_17_n,,,15.0,gauges,gauges behind it
+raingauge_period_2010_17_n_above,,,5.0,gauges,"of those, above 1"
+raingauge_period_2018_25_median,,,1.0299511551223857,ratio,"2018-25: median over 20 gauges of the period's ratio to Valley over the gauge's own ratio, all years (above 1: Valley caught less than usual)"
+raingauge_period_2018_25_n,,,20.0,gauges,gauges behind it
+raingauge_period_2018_25_n_above,,,16.0,gauges,"of those, above 1"
+raingauge_total_ratio,,,1.1607051991978208,ratio,"Newborough Forest's rain over RAF Valley's, 192 months to 1976: the total of the warren's rain record"
+raingauge_total_ratio_lo,,,1.1201465362430987,ratio,"its 95% interval, whole years resampled"
+raingauge_total_ratio_hi,,,1.2050083648563608,ratio,"its 95% interval, whole years resampled"
+raingauge_total_n_months,,,192.0,months,months behind it
+raingauge_timing_n_months,,,411.0,months,"months timed by Llanfaglan, July 1991 to December 2025"
+raingauge_site_late_n,,,6.0,gauges,gauges at 60 m OD or lower sharing 36 months or more with Newborough Forest both before and after the end of 1976
+raingauge_site_late_n_low,,,6.0,gauges,"of those, against which Newborough Forest reads lower after it than before"
+raingauge_site_late_median_pct,,,-12.633735301890582,%,median change of Newborough Forest's rain against them
+raingauge_home_ratio,,,1.0444260477705631,ratio,"the author's weather station at Newborough village, 2012-20, against RAF Valley (interval 95%, whole years resampled)"
+raingauge_home_ratio_lo,,,0.907790104426818,ratio,"the author's weather station at Newborough village, 2012-20, against RAF Valley (interval 95%, whole years resampled)"
+raingauge_home_ratio_hi,,,1.1855399943906912,ratio,"the author's weather station at Newborough village, 2012-20, against RAF Valley (interval 95%, whole years resampled)"
+raingauge_home_n_months,,,92.0,months,"the author's weather station at Newborough village, 2012-20, against RAF Valley (interval 95%, whole years resampled)"
+raingauge_home_r_monthly,,,0.7489492803431701,ratio,"the author's weather station at Newborough village, 2012-20, against RAF Valley (interval 95%, whole years resampled)"
+raingauge_early_ratio,,,1.2488408676933267,ratio,"the same station, on the same roof, October 2000 to December 2007, against RAF Valley (interval 95%, whole years resampled)"
+raingauge_early_ratio_lo,,,1.1350384938669502,ratio,"the same station, on the same roof, October 2000 to December 2007, against RAF Valley (interval 95%, whole years resampled)"
+raingauge_early_ratio_hi,,,1.354987044526419,ratio,"the same station, on the same roof, October 2000 to December 2007, against RAF Valley (interval 95%, whole years resampled)"
+raingauge_early_n_months,,,68.0,months,"the same station, on the same roof, October 2000 to December 2007, against RAF Valley (interval 95%, whole years resampled)"
+raingauge_early_r_monthly,,,0.9088916273370434,ratio,"the same station, on the same roof, October 2000 to December 2007, against RAF Valley (interval 95%, whole years resampled)"
+raingauge_ranwell_ratio,,,1.0209437733553488,ratio,"Ranwell's gauge at Parc Mawr nursery, 1950-53, against RAF Valley (interval 95%, whole years resampled)"
+raingauge_ranwell_ratio_lo,,,0.9155676234807344,ratio,"Ranwell's gauge at Parc Mawr nursery, 1950-53, against RAF Valley (interval 95%, whole years resampled)"
+raingauge_ranwell_ratio_hi,,,1.1529294369208838,ratio,"Ranwell's gauge at Parc Mawr nursery, 1950-53, against RAF Valley (interval 95%, whole years resampled)"
+raingauge_ranwell_n_months,,,48.0,months,"Ranwell's gauge at Parc Mawr nursery, 1950-53, against RAF Valley (interval 95%, whole years resampled)"
+raingauge_ranwell_r_monthly,,,0.8954577705545174,ratio,"Ranwell's gauge at Parc Mawr nursery, 1950-53, against RAF Valley (interval 95%, whole years resampled)"
+raingauge_early_v_llanfaglan_ratio,,,0.9750198478332784,ratio,"the station's months to 2007 against Llanfaglan, the 67 months all three hold (9 in 2005); interval 95%, whole years resampled"
+raingauge_early_v_llanfaglan_ratio_lo,,,0.9069535270290242,ratio,"the station's months to 2007 against Llanfaglan, the 67 months all three hold (9 in 2005); interval 95%, whole years resampled"
+raingauge_early_v_llanfaglan_ratio_hi,,,1.0329890945142102,ratio,"the station's months to 2007 against Llanfaglan, the 67 months all three hold (9 in 2005); interval 95%, whole years resampled"
+raingauge_early_v_llanfaglan_r_monthly,,,0.9321198636210043,-,"the station's months to 2007 against Llanfaglan, the 67 months all three hold (9 in 2005); interval 95%, whole years resampled"
+raingauge_early_v_llanfaglan_2005_ratio,,,0.9730363607744372,ratio,"the station's months to 2007 against Llanfaglan, the 67 months all three hold (9 in 2005); interval 95%, whole years resampled"
+raingauge_early_v_valley_ratio,,,1.2485110979329046,ratio,"the station's months to 2007 against RAF Valley, the 67 months all three hold (9 in 2005); interval 95%, whole years resampled"
+raingauge_early_v_valley_ratio_lo,,,1.1333014803186374,ratio,"the station's months to 2007 against RAF Valley, the 67 months all three hold (9 in 2005); interval 95%, whole years resampled"
+raingauge_early_v_valley_ratio_hi,,,1.3608905028573142,ratio,"the station's months to 2007 against RAF Valley, the 67 months all three hold (9 in 2005); interval 95%, whole years resampled"
+raingauge_early_v_valley_r_monthly,,,0.9077135126606742,-,"the station's months to 2007 against RAF Valley, the 67 months all three hold (9 in 2005); interval 95%, whole years resampled"
+raingauge_early_v_valley_2005_ratio,,,1.4946083172147,ratio,"the station's months to 2007 against RAF Valley, the 67 months all three hold (9 in 2005); interval 95%, whole years resampled"
+raingauge_early_n_common,,,67.0,months,"months to 2007 the station, RAF Valley and Llanfaglan all hold"
+raingauge_site_valley_rmse_mm,,,14.354712927872555,mm,"root-mean-square departure of a month at Newborough Forest from RAF Valley's scaled rain, 1961-83, the scored year left out of the scale"
+raingauge_site_valley_r,,,0.9439446073329364,-,"correlation of the months, 1961-83, the scored year left out of the scale"
+raingauge_site_valley_year_rms_mm,,,88.68853179136536,mm,"the same of a full year's total, 1961-83, the scored year left out of the scale"
+raingauge_site_valley_year_rms_pct,,,9.64795964851259,%,"the same as a share of the year's rain, 1961-83, the scored year left out of the scale"
+raingauge_site_valley_year_max_abs_mm,,,208.1047179709621,mm,"the largest of the full years, either way, 1961-83, the scored year left out of the scale"
+raingauge_site_valley_year_of_max,,,1979,year,"the year it fell in, 1961-83, the scored year left out of the scale"
+raingauge_site_valley_n_months,,,254,months,"months compared, 1961-83, the scored year left out of the scale"
+raingauge_site_valley_n_full_years,,,19,years,"full years compared, 1961-83, the scored year left out of the scale"
+raingauge_site_mean_month_mm,,,80.03307086614174,mm,mean month at Newborough Forest
+raingauge_standin_n_tried,,,36.0,gauges,gauges sharing 60 months or more with Newborough Forest
+raingauge_standin_n_better,,,3.0,gauges,"of those, standing in for the warren better than RAF Valley by SQ-24's rule"
+raingauge_standin_names,,,ANGLESEY: LLWYDIARTH ESGOB; ANGLESEY: CEFNI RESR; ANGLESEY: LLYN ALAW,text,which
+raingauge_standin_cefni_rmse_mm,,,12.388162357528042,mm,Cefni reservoir standing in for Newborough Forest: rmse_mm
+raingauge_standin_cefni_rmse_valley_same_months_mm,,,14.305405613857594,mm,Cefni reservoir standing in for Newborough Forest: rmse_valley_same_months_mm
+raingauge_standin_cefni_n_months,,,241,months,Cefni reservoir standing in for Newborough Forest: n_months
+raingauge_standin_bangor_rmse_mm,,,16.23177551483678,mm,Bangor standing in for Newborough Forest: rmse_mm
+raingauge_standin_bangor_rmse_valley_same_months_mm,,,14.354712927872555,mm,Bangor standing in for Newborough Forest: rmse_valley_same_months_mm
+raingauge_standin_bangor_n_months,,,254,months,Bangor standing in for Newborough Forest: n_months
+raingauge_standin_bangor_town_rmse_mm,,,18.446522692308537,mm,Bangor Town Hall standing in for Newborough Forest: rmse_mm
+raingauge_standin_bangor_town_rmse_valley_same_months_mm,,,13.740198353930246,mm,Bangor Town Hall standing in for Newborough Forest: rmse_valley_same_months_mm
+raingauge_standin_bangor_town_n_months,,,171,months,Bangor Town Hall standing in for Newborough Forest: n_months
+raingauge_level_rms_m,,,0.13905810754966086,m,"median over 43 open-dune wells of the root-mean-square difference between the fitted-level run on Newborough Forest's rain and on RAF Valley's, both at the warren record's total, 1961-01..1983-06"
+raingauge_level_max_month_m,,,0.5268532552941738,m,"largest monthly difference of the median well (1980-02, -0.527 m)"
+raingauge_level_max_year_m,,,0.30734844183295185,m,"largest yearly mean difference (1980, -0.307 m)"
+raingauge_level_max_year,,,1980.0,year,the year it fell in
+raingauge_level_n_wells,,,43.0,wells,open-dune wells run

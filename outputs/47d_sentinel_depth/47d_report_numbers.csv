@@ -1,0 +1,64 @@
+Parameter,Well,Era,Value,Unit,Note
+sentineldepth_n_cells,,,24552.0,cells,slack-floor cells tested
+sentineldepth_n_wet,,,8979.0,cells,"of them, seen wet at least once"
+sentineldepth_n_blocks,,,79.0,squares,250 m squares drawn whole
+sentineldepth_depth_auc,,,0.7785821046499997,,"depth to the wettest water table, LiDAR heights: area under the ROC curve"
+sentineldepth_depth_auc_lo,,,0.7439445815208694,,"depth to the wettest water table, LiDAR heights: its lower 95 % bound"
+sentineldepth_depth_auc_hi,,,0.8141413293910028,,"depth to the wettest water table, LiDAR heights: its upper 95 % bound"
+sentineldepth_depth_rho_switching,,,0.24956226756769803,,"depth to the wettest water table, LiDAR heights: rank correlation with the switching level, wet cells"
+sentineldepth_depth_rho_lo,,,0.1119880939734674,,"depth to the wettest water table, LiDAR heights: its lower 95 % bound"
+sentineldepth_depth_rho_hi,,,0.3938612622608666,,"depth to the wettest water table, LiDAR heights: its upper 95 % bound"
+sentineldepth_relief_auc,,,0.6325970097668692,,height above the mean ground around: area under the ROC curve
+sentineldepth_relief_auc_lo,,,0.5854026533169328,,height above the mean ground around: its lower 95 % bound
+sentineldepth_relief_auc_hi,,,0.6789815906639954,,height above the mean ground around: its upper 95 % bound
+sentineldepth_relief_rho_switching,,,-0.018417875003391808,,"height above the mean ground around: rank correlation with the switching level, wet cells"
+sentineldepth_relief_rho_lo,,,-0.16703171706392822,,height above the mean ground around: its lower 95 % bound
+sentineldepth_relief_rho_hi,,,0.13176826337550332,,height above the mean ground around: its upper 95 % bound
+sentineldepth_relief_depth_gain,,,0.1459850948831305,,height above the mean ground around: AUC of the LiDAR depth less this one's
+sentineldepth_relief_gain_lo,,,0.09113234267488958,,height above the mean ground around: lower 95 % bound
+sentineldepth_relief_gain_hi,,,0.203356247881053,,height above the mean ground around: upper 95 % bound
+sentineldepth_height_auc,,,0.5942448910110949,,height above sea level: area under the ROC curve
+sentineldepth_height_auc_lo,,,0.5494530487366105,,height above sea level: its lower 95 % bound
+sentineldepth_height_auc_hi,,,0.6448514746721561,,height above sea level: its upper 95 % bound
+sentineldepth_height_rho_switching,,,-0.04082807984887207,,"height above sea level: rank correlation with the switching level, wet cells"
+sentineldepth_height_rho_lo,,,-0.17053283561725313,,height above sea level: its lower 95 % bound
+sentineldepth_height_rho_hi,,,0.11162113785022731,,height above sea level: its upper 95 % bound
+sentineldepth_height_depth_gain,,,0.18433721363890476,,height above sea level: AUC of the LiDAR depth less this one's
+sentineldepth_height_gain_lo,,,0.13388844609634304,,height above sea level: lower 95 % bound
+sentineldepth_height_gain_hi,,,0.2333144463182658,,height above sea level: upper 95 % bound
+sentineldepth_depth_survey_auc,,,0.7822444884078389,,"depth to the wettest water table, surveyed heights: area under the ROC curve"
+sentineldepth_depth_survey_auc_lo,,,0.7463292513738952,,"depth to the wettest water table, surveyed heights: its lower 95 % bound"
+sentineldepth_depth_survey_auc_hi,,,0.8192620172167658,,"depth to the wettest water table, surveyed heights: its upper 95 % bound"
+sentineldepth_depth_survey_rho_switching,,,0.20583214586019966,,"depth to the wettest water table, surveyed heights: rank correlation with the switching level, wet cells"
+sentineldepth_depth_survey_rho_lo,,,0.05525110598425414,,"depth to the wettest water table, surveyed heights: its lower 95 % bound"
+sentineldepth_depth_survey_rho_hi,,,0.3501910887339376,,"depth to the wettest water table, surveyed heights: its upper 95 % bound"
+sentineldepth_depth_survey_depth_gain,,,-0.003662383757839227,,"depth to the wettest water table, surveyed heights: AUC of the LiDAR depth less this one's"
+sentineldepth_depth_survey_gain_lo,,,-0.014026884530197946,,"depth to the wettest water table, surveyed heights: lower 95 % bound"
+sentineldepth_depth_survey_gain_hi,,,0.007470374040060667,,"depth to the wettest water table, surveyed heights: upper 95 % bound"
+sentineldepth_share_above_pct,,,68.45704516312865,%,"share of cells seen wet, depth class above ground m"
+sentineldepth_share_half_pct,,,33.1390032007316,%,"share of cells seen wet, depth class 0-0.5 m"
+sentineldepth_share_one_pct,,,19.582417582417584,%,"share of cells seen wet, depth class 0.5-1 m"
+sentineldepth_share_three_pct,,,3.576341127922971,%,"share of cells seen wet, depth class 2-3 m"
+sentineldepth_share_deep_pct,,,0.0,%,"share of cells seen wet, depth class over 3 m"
+sentineldepth_above_open_pct,,,34.29263427838723,%,cells with the wettest water table above the ground: share ever seen as open water
+sentineldepth_below_open_pct,,,7.58569554554269,%,the other cells: share ever seen as open water
+sentineldepth_wet_unexplained_pct,,,4.276645506181089,%,share of the wet cells where the map puts the wettest water table over 1 m down
+sentineldepth_n_wet_in_driest_scene,,,1045.0,cells,cells already wet in the scene of the lowest water table
+sentineldepth_driest_depth_first_m,,,0.8435583710670471,m,median depth to the driest water table at those cells
+sentineldepth_driest_depth_never_m,,,1.6107820272445679,m,the same at cells never seen wet
+sentineldepth_aerial_wet_near_pct,,,77.50519210799584,%,"seen wet, water within 0.5 m: share of cells mostly wet on the 24 March 2021 image"
+sentineldepth_aerial_wet_deep_pct,,,49.568627450980394,%,"seen wet, water deeper: share of cells mostly wet on the 24 March 2021 image"
+sentineldepth_aerial_dry_near_pct,,,15.688949522510232,%,"never seen wet, water within 0.5 m: share of cells mostly wet on the 24 March 2021 image"
+sentineldepth_aerial_dry_deep_pct,,,2.343541944074567,%,"never seen wet, water deeper: share of cells mostly wet on the 24 March 2021 image"
+sentineldepth_aerial_missed_pct,,,10.044753853804078,%,"of the cells wet on the image, share where the map puts the water over 0.5 m down"
+sentineldepth_aerial_n_cells,,,8044.0,cells,slack-floor cells mostly wet on the image
+sentineldepth_aerial_auc,,,0.8200140737634313,,AUC of the depth against the image (after the test)
+sentineldepth_aerial_n_wells,,,72.0,wells,wells read in March 2021
+sentineldepth_aerial_level_gap_m,,,0.015833333333333033,m,"March 2021 level less the wettest state, median well"
+sentineldepth_patch_n_cells,,,194.0,cells,largest patch seen wet where the map puts the water over 0.5 m down
+sentineldepth_patch_wet_pct,,,71.5463917525773,%,share of that patch wet on the image
+sentineldepth_patch_depth_m,,,0.7782484889030457,m,median mapped depth to the wettest water table there
+sentineldepth_patch_well_m,,,220.63961953690807,m,from the middle of the patch to the nearest well used
+sentineldepth_mark_a,,,1.0,flag,SQ-35 (A)
+sentineldepth_mark_b,,,1.0,flag,SQ-35 (B)
+sentineldepth_mark_c,,,0.0,flag,SQ-35 (C)

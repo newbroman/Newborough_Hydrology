@@ -73,7 +73,8 @@ Hollingham (2026), §4.6.  Part of the Script 10 clearfell analysis suite.
 ====================================================================================
 """
 
-__version__ = "1.24.0"  # 2026-12-26 (Martin, Paper M v1_139 Gemini card 13: "Script 10 (the 10e stage) must emit the per-group well counts as report-number values"): CoeffShift_<tier>_n_wells for Impact, Edge, Forest Ctrl, Coastal Ctrl and Climate Ctrl, the wells per BACI-network tier in 10e_01_coefficient_shifts.csv (until now only inside note strings, "n_wells=4"), so Paper M section 4.7 can bind them. Additive: no existing key moves.
+__version__ = "1.25.0"  # 2026-12-30 (changelog 2026-12-30b): CoeffShift_Network_mean_db1_p, the two-sided z-test of the network-mean change in beta_1
+# 1.24.0: 2026-12-26 (Martin, Paper M v1_139 Gemini card 13: "Script 10 (the 10e stage) must emit the per-group well counts as report-number values"): CoeffShift_<tier>_n_wells for Impact, Edge, Forest Ctrl, Coastal Ctrl and Climate Ctrl, the wells per BACI-network tier in 10e_01_coefficient_shifts.csv (until now only inside note strings, "n_wells=4"), so Paper M section 4.7 can bind them. Additive: no existing key moves.
 # "1.23.0"  # 2026-11-27 (D-349 (1)): every fit states its window - the shielding fit start=RECORD_FIT_START, the era fits start=None (their eras start in 2011). No number moves.
 # "1.22.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
 #   replaces this script's inline rcParams dict, so MPL_DEFAULTS (fonts, T-176's hinting pins) reaches its figures;
@@ -608,6 +609,11 @@ def main():
                 well="Network", era="Delta",
                 note=f"mean db1 across n={n_net} BACI-network wells "
                      f"(excl. Far-field Ctrl), n_decline={n_decline_net}")
+        # 1.25.0: is the mean change over the whole network told from zero? (Paper M 4.7.1)
+        rpt.add("CoeffShift_Network_mean_db1_p", tier_shift_p(network_data, "b1"), "",
+                well="Network",
+                note="two-sided z-test of the network-mean shift against zero, SE = sqrt(sum(SE_before^2 + "
+                     f"SE_after^2))/n from the per-well fits (independent windows), n_wells={n_net}")
         # T-96: the count itself, as a Value (report9 Section 4.6.4).
         rpt.add("CoeffShift_Network_n_wells", float(n_net), "wells",
                 well="Network",

@@ -18,33 +18,33 @@ boundary_kept_lake,,,1.0,,"near-boundary LOO 0.094 m against 0.088 m, 30 wells"
 boundary_kept_ridge_well_ceh12,,,1.0,,"near-boundary LOO 0.089 m against 0.094 m, 30 wells"
 boundary_kept_ridge_line,,,0.0,,"near-boundary LOO 0.223 m against 0.089 m, 30 wells"
 ridge_well_head_m,,,33.665029411764706,m,"ceh12, mean of its record"
-ridge_well_error_without_boundary_m,,,-25.22955272101799,m,kriged surface without the boundary minus the ridge well's head
+ridge_well_error_without_boundary_m,,,-25.229555881180968,m,kriged surface without the boundary minus the ridge well's head
 drift_selected,,,o,,ordinary kriging (no drift)
 coastal_head_m,,,1.8749164882028226,m,"fitted to the coastal wells in [mean tide level, MHW]"
 coastal_head_flat,,,0.0,,True: the coastal wells could not choose and the midpoint is used
-loo_median_abs_wet_m,,wet,0.1667664179615329,m,
-loo_bias_wet_m,,wet,-0.011666420613430262,m,
-loo_median_abs_mean_m,,mean,0.14125344794028294,m,
-loo_bias_mean_m,,mean,-0.005470548304295164,m,
+loo_median_abs_wet_m,,wet,0.16677565144139095,m,
+loo_bias_wet_m,,wet,-0.011691174384363734,m,
+loo_median_abs_mean_m,,mean,0.14125710649677892,m,
+loo_bias_mean_m,,mean,-0.005470612079855108,m,
 loo_median_abs_dry_m,,dry,0.1381971935011812,m,
 loo_bias_dry_m,,dry,0.0008738572622783991,m,
 n_coastal_wells,,,17.0,wells,
 n_wells_kriged,,dry,83.0,wells,distinct wells in the leave-one-out frame (01b_02_loo_per_well.csv)
 n_wells_kriged,,mean,83.0,wells,distinct wells in the leave-one-out frame (01b_02_loo_per_well.csv)
 n_wells_kriged,,wet,83.0,wells,distinct wells in the leave-one-out frame (01b_02_loo_per_well.csv)
-loo_p90_abs_mean_m,,mean,0.6763999424707314,m,"90th percentile of absolute leave-one-out error, mean-state surface, selected drift, over the 83 wells of 01b_02_loo_per_well.csv. report9 §4.9.5"
+loo_p90_abs_mean_m,,mean,0.6763900244178466,m,"90th percentile of absolute leave-one-out error, mean-state surface, selected drift, over the 83 wells of 01b_02_loo_per_well.csv. report9 §4.9.5"
 wet_high_E,,,241292.0,m,
 wet_high_N,,,364488.0,m,
 wet_high_head_m,ceh14,wet,14.119047619047619,m,"highest dipwell, wet state"
-head_dem_r_raw,,,0.7577022204230642,,"kriged mean-state water table against the LiDAR DEM at the 20 m grid nodes inside the convex hull of the reference network; DEM smoothed by a square mean filter of the stated width (0 = native). T-66, re-based on 01b (D-205)."
-head_dem_slope_raw,,,0.6611685456645158,m/m,"kriged mean-state water table against the LiDAR DEM at the 20 m grid nodes inside the convex hull of the reference network; DEM smoothed by a square mean filter of the stated width (0 = native). T-66, re-based on 01b (D-205)."
+head_dem_r_raw,,,0.7576981637474508,,"kriged mean-state water table against the LiDAR DEM at the 20 m grid nodes inside the convex hull of the reference network; DEM smoothed by a square mean filter of the stated width (0 = native). T-66, re-based on 01b (D-205)."
+head_dem_slope_raw,,,0.661164461528186,m/m,"kriged mean-state water table against the LiDAR DEM at the 20 m grid nodes inside the convex hull of the reference network; DEM smoothed by a square mean filter of the stated width (0 = native). T-66, re-based on 01b (D-205)."
 head_dem_n_nodes,,,7939.0,nodes,"kriged mean-state water table against the LiDAR DEM at the 20 m grid nodes inside the convex hull of the reference network; DEM smoothed by a square mean filter of the stated width (0 = native). T-66, re-based on 01b (D-205)."
 head_dem_headline_smoothing_m,,,300.0,m,config.HEAD_DEM_HEADLINE_SMOOTHING_M
-head_dem_r_smoothed,,,0.9231075902671838,,"kriged mean-state water table against the LiDAR DEM at the 20 m grid nodes inside the convex hull of the reference network; DEM smoothed by a square mean filter of the stated width (0 = native). T-66, re-based on 01b (D-205)."
-head_dem_slope_smoothed,,,1.0141810809437124,m/m,"kriged mean-state water table against the LiDAR DEM at the 20 m grid nodes inside the convex hull of the reference network; DEM smoothed by a square mean filter of the stated width (0 = native). T-66, re-based on 01b (D-205)."
-wells_wt_ground_slope,,,0.9768047350932366,m/m,"mean-state head on surveyed ground at the reference wells: the slack-formation relation, not topographic control. T-66."
-wells_wt_ground_intercept,,,-0.5692756737158929,m,"mean-state head on surveyed ground at the reference wells: the slack-formation relation, not topographic control. T-66."
-wells_wt_ground_r,,,0.9858126232213945,,"mean-state head on surveyed ground at the reference wells: the slack-formation relation, not topographic control. T-66."
+head_dem_r_smoothed,,,0.9231025074869121,,"kriged mean-state water table against the LiDAR DEM at the 20 m grid nodes inside the convex hull of the reference network; DEM smoothed by a square mean filter of the stated width (0 = native). T-66, re-based on 01b (D-205)."
+head_dem_slope_smoothed,,,1.0141746617933582,m/m,"kriged mean-state water table against the LiDAR DEM at the 20 m grid nodes inside the convex hull of the reference network; DEM smoothed by a square mean filter of the stated width (0 = native). T-66, re-based on 01b (D-205)."
+wells_wt_ground_slope,,,0.9768032177009753,m/m,"mean-state head on surveyed ground at the reference wells: the slack-formation relation, not topographic control. T-66."
+wells_wt_ground_intercept,,,-0.5692269179723546,m,"mean-state head on surveyed ground at the reference wells: the slack-formation relation, not topographic control. T-66."
+wells_wt_ground_r,,,0.9858104316777317,,"mean-state head on surveyed ground at the reference wells: the slack-formation relation, not topographic control. T-66."
 wells_wt_ground_n,,,66.0,wells,"mean-state head on surveyed ground at the reference wells: the slack-formation relation, not topographic control. T-66."
 well_spacing_median_m,,,122.55654625049569,m,median nearest-neighbour spacing of the reference wells: the finest relief the surface can carry
 head_dem_first_width_slope_1_m,,,300.0,m,first smoothing width at which the slope of water table on ground reaches 1
@@ -378,13 +378,13 @@ lidar_dgps_gap_years_max,,,12.0,years,"latest WG flight year minus the DGPS surv
 lidar_dgps_outlier_threshold_m,,,1.0,m,config.LIDAR_DGPS_OUTLIER_M
 lidar_dgps_within_015_threshold_m,,,0.15,m,config.LIDAR_DGPS_WITHIN_M
 lidar_dgps_within_030_threshold_m,,,0.3,m,config.LIDAR_DGPS_WITHIN_M
-sentinel_offset_m,,,0.3183322186506788,m,"median cell-minus-well head offset at 58 wells, in-range months"
+sentinel_offset_m,,,0.31841768873614895,m,"median cell-minus-well head offset at 58 wells, in-range months"
 sentinel_offset_wells,,,58.0,wells,
 shadow_sun_elevation_min_deg,,,12.607037471800098,deg,scene 2020-01-03
 shadow_sun_azimuth_deg,,,164.39256516248798,deg,
 shadow_sun_elevation_max_deg,,,44.52446219519969,deg,
 shadow_winter_scenes,,,43.0,scenes,
-edge_slope_deg,,,7.014387903569973,deg,90th percentile of the consistent cells' mean slope
+edge_slope_deg,,,7.017670919788909,deg,90th percentile of the consistent cells' mean slope
 sentinel_share_consistent,,,0.5617252066115702,,share of 11616 ever-wet cells with a surface
 sentinel_cells_consistent,,,6525.0,cells,
 sentinel_share_unconstrained,,,0.22727272727272727,,share of 11616 ever-wet cells with a surface
@@ -410,45 +410,45 @@ damping_partial_p_south_west,,,1.0834524138777099e-05,,
 ground_partial_rho_south_west,,,-0.2739353669586228,,distance from HWM partialled out
 ground_partial_p_south_west,,,0.07547642599080366,,
 nearest_well_to_hwm_south_west_m,,,145.13312900018863,m,
-damping_rho_east,,,-0.2632270168855535,,"Spearman, wet-dry range vs distance from HWM, n=40"
-damping_p_east,,,0.10077882744936612,,
-damping_partial_rho_east,,,-0.14953095684803003,,ground height partialled out
-damping_partial_p_east,,,0.35709201170605653,,
-ground_partial_rho_east,,,0.021013133208255163,,distance from HWM partialled out
-ground_partial_p_east,,,0.8975961492126338,,
+damping_rho_east,,,-0.2641651031894935,,"Spearman, wet-dry range vs distance from HWM, n=40"
+damping_p_east,,,0.09952622187948605,,
+damping_partial_rho_east,,,-0.14934333958724202,,ground height partialled out
+damping_partial_p_east,,,0.35770252804603747,,
+ground_partial_rho_east,,,0.015196998123827393,,distance from HWM partialled out
+ground_partial_p_east,,,0.9258465618850202,,
 nearest_well_to_hwm_east_m,,,524.1265614795323,m,
-damping_rho_all,,,0.307711682968809,,"Spearman, wet-dry range vs distance from HWM, n=83"
-damping_p_all,,,0.004656546697835634,,
-damping_partial_rho_all,,,0.10734226103018343,,ground height partialled out
-damping_partial_p_all,,,0.33409525058888806,,
-ground_partial_rho_all,,,0.19585659712018805,,distance from HWM partialled out
-ground_partial_p_all,,,0.07597931351669175,,
+damping_rho_all,,,0.3094958230133075,,"Spearman, wet-dry range vs distance from HWM, n=83"
+damping_p_all,,,0.0044113884849839935,,
+damping_partial_rho_all,,,0.11097351076780991,,ground height partialled out
+damping_partial_p_all,,,0.3179045986303459,,
+ground_partial_rho_all,,,0.19377859871541916,,distance from HWM partialled out
+ground_partial_p_all,,,0.0792058600320072,,
 nearest_well_to_hwm_all_m,,,145.13312900018863,m,
 ceh14_d_hwm_km,ceh14,,1.4002445410494069,km,"distance from the high-water mark of the south-west sector's farthest well (01b_09 d_hwm_m / 1000), the inland end of the wet-to-dry damping gradient. report9 §4.9.5"
 unexplained_cells_south_west,,,34.0,cells,
 unexplained_floor_minus_well_wet_south_west_m,,,1.5090331256779306,m,"unexplained-cell floor minus the nearest well's wet-state head, cell-weighted mean"
 unexplained_cells_east,,,128.0,cells,
-unexplained_floor_minus_well_wet_east_m,,,0.9549370428468515,m,"unexplained-cell floor minus the nearest well's wet-state head, cell-weighted mean"
+unexplained_floor_minus_well_wet_east_m,,,0.9547373900690738,m,"unexplained-cell floor minus the nearest well's wet-state head, cell-weighted mean"
 arrows_wet,,wet,822.0,arrows,
-median_gradient_wet,,wet,0.007084336061384746,m/m,
+median_gradient_wet,,wet,0.007084321136515442,m/m,
 arrows_mean,,mean,822.0,arrows,
-median_gradient_mean,,mean,0.0066490082052869225,m/m,
+median_gradient_mean,,mean,0.006645338358369965,m/m,
 arrows_dry,,dry,821.0,arrows,
 median_gradient_dry,,dry,0.0062152603082412695,m/m,
 n_slacks,,,118.0,slacks,connected ever-wet cells passing the Sentinel check
 slacks_turning,,,0.0,slacks,wet-to-dry direction change > 45 deg
-median_turn_wet_dry_deg,,,4.724348952678184,deg,
+median_turn_wet_dry_deg,,,4.804708295562932,deg,
 n_slacks_with_turn,,,116.0,slacks,slacks with a direction in both the wet and the dry state (turn_wet_dry_deg defined); the base of slacks_turning and median_turn_wet_dry_deg. report9 §4.9.5
 n_slacks_turn_over_report_deg,,20 deg,7.0,slacks,"slacks whose wet-to-dry direction change exceeds SLACK_FLOW_TURN_REPORT_DEG (20 deg), of n_slacks_with_turn. report9 §4.9.5"
-sens_head_0_m_angle_deg,,,0.9676104556710357,deg,
-sens_head_mean_tide_level_angle_deg,,,0.8675769320455657,deg,
-sens_head_midpoint_angle_deg,,,0.4520415040697401,deg,
-sens_head_MHW_angle_deg,,,0.0028928931091911636,deg,
-sens_runner_up_drift_s_angle_deg,,,18.569140435933605,deg,
-sens_ridge_line_0_m_below_ground_angle_deg,,,2.739946971226402,deg,
-sens_ridge_line_1_m_below_ground_angle_deg,,,2.256388916801896,deg,
-sens_ridge_line_2_m_below_ground_angle_deg,,,1.7008221163735158,deg,
-sens_no_landward_boundary_angle_deg,,,2.048519148897597,deg,
+sens_head_0_m_angle_deg,,,0.9675879508089338,deg,
+sens_head_mean_tide_level_angle_deg,,,0.8674014551447442,deg,
+sens_head_midpoint_angle_deg,,,0.4519994166354593,deg,
+sens_head_MHW_angle_deg,,,0.0028928905998952814,deg,
+sens_runner_up_drift_s_angle_deg,,,18.570082217257067,deg,
+sens_ridge_line_0_m_below_ground_angle_deg,,,2.7399711174703327,deg,
+sens_ridge_line_1_m_below_ground_angle_deg,,,2.256380848522852,deg,
+sens_ridge_line_2_m_below_ground_angle_deg,,,1.7008190893775037,deg,
+sens_no_landward_boundary_angle_deg,,,2.0485196683844578,deg,
 n_coast_normal_transects,,,4.0,transects,
 radial_merged,,,1.0,,
 wells_on_transects,,,45.0,wells,

@@ -49,11 +49,11 @@ Bootstrap / verify from an already-rendered forecaster.html (path or URL):
 
     python3 src/utils/forecaster_engine.py --from-html outputs/11b_spatial_thresholds/forecaster.html
 
-__version__ : 1.2.0
+__version__ : 1.3.0
 """
 from __future__ import annotations
 
-__version__ = "1.2.0"  # Hollingham (2026) — 2026-08-29. _hash() now
+__version__ = "1.3.0"  # 2026-12-30 (D-394): ENGINE_KEYS gains valley_rain_factor. Was "1.2.0"  # Hollingham (2026) — 2026-08-29. _hash() now
 #   normalises through the serialised form before hashing. Integer month keys
 #   sort numerically in memory and lexicographically after a JSON round-trip,
 #   so a live run and any reader of the file hashed different canonical strings
@@ -72,7 +72,7 @@ from pathlib import Path
 # constant of the monthly recurrence the app runs, not a page detail, so the app
 # must be able to read it from the feed. Adding it moves `last_changed` once.
 ENGINE_KEYS = ("cluster_coeffs", "block_tf", "P_clim",
-               "PET_clim", "winter_climatology_mm", "wells", "drainage_datum")
+               "PET_clim", "winter_climatology_mm", "valley_rain_factor", "wells", "drainage_datum")
 SCHEMA = "nw-engine-1"
 
 # All I/O via paths.py. The feed is a LIVING artefact: the code is pipeline

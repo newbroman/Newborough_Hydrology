@@ -50,7 +50,7 @@ OUTPUTS (outputs/39d_hindcast_wet2000/, paths.DIR_39D; --out writes elsewhere, f
 """
 from __future__ import annotations
 
-__version__ = "1.1.0"  # 2026-12-30 (changelog 2026-12-29e; Martin 2026-12-29: "98 to 2000 was actually quite wet, and that's where the decline is coming from"): wet2000_net_* keys, the rainfall less PET of 1998-2000 and its rank. Additive; no score moves. Was "1.0.0"  # Hollingham (2026) - 2026-12-29 (changelog 2026-12-29c; SQ-13; Martin, NRG coordinator chat: "yes, register the 2000 rainfall test and build it"). First issue.
+__version__ = "1.1.2"  # 2026-12-31 (changelog 2026-12-31j; D-400): the text it writes says "fitted level", not "balance level"; earlier: 2026-12-30 (changelog 2026-12-30b; D-393, D-397): chart labels say "balance-level model" (was "fitted-floor model"). Labels only; no value moves. Was "1.1.0"  # 2026-12-30 (changelog 2026-12-29e; Martin 2026-12-29: "98 to 2000 was actually quite wet, and that's where the decline is coming from"): wet2000_net_* keys, the rainfall less PET of 1998-2000 and its rank. Additive; no score moves. Was "1.0.0"  # Hollingham (2026) - 2026-12-29 (changelog 2026-12-29c; SQ-13; Martin, NRG coordinator chat: "yes, register the 2000 rainfall test and build it"). First issue.
 
 import argparse
 import importlib.util
@@ -180,7 +180,7 @@ def plot(yr: pd.DataFrame, taus, gains: dict, fig_path) -> None:
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(9.6, 4.2))
     d = yr[(yr["year"] >= WET2000_DECAY_YEARS[0]) & (yr["year"] <= WET2000_DECAY_YEARS[1])]
     ax.axhline(0.0, color="#1b1b1b", lw=0.7)
-    ax.plot(d["year"], d["error_m_B"], "o-", color=GREEN, lw=1.6, label="fitted-floor model")
+    ax.plot(d["year"], d["error_m_B"], "o-", color=GREEN, lw=1.6, label="fitted-level model")
     for i, t in enumerate(taus):
         ax.plot(d["year"], d[f"error_m_tau{t:g}"], "--", lw=1.0, color=plt.cm.Greys(0.45 + 0.15 * i),
                 label=f"with the store, \u03c4 = {t:g} y, g = {gains[t]:.2f}")

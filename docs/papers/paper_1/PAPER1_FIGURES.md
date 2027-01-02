@@ -23,7 +23,7 @@ committed tree.*
 | 7 | `07_coeff_01_beta1_recharge.png` | `07_spatial_coefficients/07_coeff_maps_data.csv` | 07 | β₁ recharge-sensitivity surface (was row 11 until the D-380 split; T-217 2026-12-25) | modelled |
 | 8 | `07_coeff_02_beta2_atm_draw.png` | `07_spatial_coefficients/07_coeff_maps_data.csv` | 07 | β₂ atmospheric-draw surface (was row 12 until the D-380 split; T-217 2026-12-25) | modelled |
 | 9 | `07_coeff_03_beta3_drainage.png` | `07_spatial_coefficients/07_coeff_maps_data.csv` | 07 | β₃ drainage-rate surface (was row 13 until the D-380 split; T-217 2026-12-25) | modelled |
-| 10 | `18_wtf_spatial/18_wtf_06_mean_reversion_atlas.png` | `18_wtf_spatial/18_wtf_05_storage_drainage_index.csv` (`recip_beta3_months` via Script 18) | 18 | Mean-reversion time 1/β₃ under Model B, atlas style, C4 marked (2026-11-22) (was row 14 until the D-380 split; T-217 2026-12-25) | modelled |
+| 10 | `18_wtf_spatial/18_wtf_06_mean_reversion_atlas.png` | `18_wtf_spatial/18_wtf_05_storage_drainage_index.csv` (`recip_beta3_months` via Script 18) | 18 | Mean-reversion time t_R = −1/ln(1 − β₃) under Model B, atlas style, C4 marked (2026-11-22) (was row 14 until the D-380 split; T-217 2026-12-25) | modelled |
 | 11 | `01b_01_water_table_flow.png` | `01b_report_numbers.csv`, `01b_water_table_{wet,mean,dry}.tif` (kriged from the dipwells) | 01b | Kriged water table + flow arrows sized by gradient (the Delaunay `20_head_surface_streams.png` retired 2026-09-27, D-205, T-89; swapped into the Paper 1 ODT in v1_61, T-90) (was row 15 until the D-380 split; T-217 2026-12-25) | modelled |
 | 12 | `20_residual_ssm.png` | `20_spatial_figures/20_residual_perwell.csv` | 20 | SSM water-balance residual at the wells (was row 16 until the D-380 split; T-217 2026-12-25) | modelled |
 | 13 | `26d_spring_summer_gap/26d_fall_2005_09_map.png` | `26d_spring_summer_gap/26d_fall_2005_09_per_well.csv` | 26d | Change in the mean spring level, 2010–2025 against 2006–2009 (was row 17 until the D-380 split; T-217 2026-12-25) | measured |
@@ -33,11 +33,12 @@ committed tree.*
 | 17 | `55_water_balance_drainage/55_02_drainage_law.png` | `55_water_balance_drainage/55_02_drainage_law_per_well.csv`, `55_03_drainage_law_by_cluster.csv` | 55 | The residual drainage law: k above the threshold against h₀, and the share of wells where the threshold form wins (row corrected 2026-12-17, T-217: the register still named the 26d panels, which moved to Figure 23) (was row 21 until the D-380 split; T-217 2026-12-25) | modelled |
 | 18 | `55_water_balance_drainage/55_05_et_vs_pet.png` | `55_water_balance_drainage/55_05_winter_law_et.csv` | 55 | Evapotranspiration from the winter drainage law as a fraction of PET, summer against annual (row added 2026-12-17, T-217) (was row 22 until the D-380 split; T-217 2026-12-25) | modelled |
 | 19 | `26d_spring_summer_gap/26d_fall_2005_09_panels.png` | `26d_spring_summer_gap/26d_fall_2005_09_climate.csv` | 26d | The drop (spring 2012, dry wells by their bound), what remains, the excess over the rain (was row 21 until 2026-12-17, T-217) (was row 23 until the D-380 split; T-217 2026-12-25) | measured |
+| 20 | `48w_weather_level/48w_03_weather_level.png` | `48w_weather_level/48w_01_years.csv`, `48w_weather_level/48w_02_spells.csv` | 48w | The open dune's level on the weather alone, 1931–2025 (Section 5.5; row added 2027-01-01, changelog 2027-01-01i) | modelled |
 
 ## Reading the sources
 
 **Figure 14 (Figure 15 before v1_124) — read `half_life_months`.** It plots the drainage decay half-life
-t½ = ln(2)/β₃, which is specific-yield-independent. The source CSV also carries
+t½ = −ln(2)/ln(1 − β₃) (D-399), which is specific-yield-independent. The source CSV also carries
 `storage_drainage_index_months`, the storage–drainage index τ = Sy/β₃, which is a
 diagnostic composite and *not* what the figure shows.
 

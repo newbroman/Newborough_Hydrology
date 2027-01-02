@@ -7,10 +7,10 @@
 
 | Parameter | Value |
 |---|---|
-| δ₀ (coast-edge slope) | **-33.24 mm/yr** |
-| L (decay length)      | **483 m** |
-| Sensitivity δ₀ (full fit) | -33.19 mm/yr |
-| Sensitivity L (full fit)  | 521 m |
+| δ₀ (coast-edge slope) | **-33.21 mm/yr** |
+| L (decay length)      | **478 m** |
+| Sensitivity δ₀ (full fit) | -32.87 mm/yr |
+| Sensitivity L (full fit)  | 520 m |
 
 ## Headline result — C3 hydrographs after forest-free monthly-uniform de-trending
 

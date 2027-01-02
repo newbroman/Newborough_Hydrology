@@ -9,9 +9,9 @@ Outputs:
     18_wtf_02_spatial_sy_map.png         — point map (plot_metric_map, as script 04)
     18_wtf_03_sy_contour.png             — IDW contour surface, reference wells only
     18_wtf_04_sy_contour_extended.png    — IDW contour surface, reference + extended wells
-    18_wtf_05_halflife_map.png           — IDW contour of t½ = ln(2)/β₃ (months)
+    18_wtf_05_halflife_map.png           — IDW contour of t½ = −ln(2)/ln(1 − β₃) (months)
     18_wtf_06_mean_reversion_atlas.png   — 1.21.0: 1/β₃ (months, the mean-reversion time) in Script 07's atlas style, C4 marked (Paper 1 Fig 14)
-    18_wtf_05a_recip_beta3_map.png       — IDW contour of t_R = 1/β₃ (months)
+    18_wtf_05a_recip_beta3_map.png       — IDW contour of t_R = −1/ln(1 − β₃) (months)
     18_wtf_05_storage_drainage_index.csv — per-well storage–drainage index
                                            τ = S_a/β₃ with S_a, β₃, t½, cluster
                                            (diagnostic only — see note below)
@@ -23,7 +23,7 @@ Notes:
     - τ = S_a/β₃ (`storage_drainage_index_months`) is the STORAGE–DRAINAGE INDEX.
       It has units of months but is NOT a decay timescale and must never be
       cited as a duration or used to compute a decay fraction. The decay
-      quantities are t_R = 1/β₃ (e-folding) and t½ = ln(2)/β₃ (half-life), both
+      quantities are t_R = −1/ln(1 − β₃) (e-folding) and t½ = −ln(2)/ln(1 − β₃) (half-life), both
       specific-yield-independent and related by t½ = 0.693·t_R. τ correlates
       with t½ at r = 0.98 across the network, so the two produce near-identical
       spatial patterns, but differ in absolute value by roughly 2.5×. τ is
@@ -58,7 +58,7 @@ References:
     Freeman, S. (2008) Hydrological impact of Corsican pine at Newborough Warren.
 """
 
-__version__ = "1.28.1"  # 2026-12-25 (T-229, D-342; Martin asked for the report's out-of-date figures to be fixed): 18_wtf_05_halflife_map.png drops "(D-192)" from its title, and its CEH14 note reads "fitted floor not defined (implied floor above ground)" in place of "Model B not defined (implied base above ground)" (translated at the plot; the CSV Exclude_Reason text is unchanged). Figure labels only; every CSV, key and value unchanged. Was "1.28.0"  # 2026-12-10 (Martin: "panel b to the supplementary"): Paper 1 Figure 14 (18_wtf_06_mean_reversion_atlas.png) is the model-free map alone; the SSM e-folding map with its lower bounds is 18_wtf_06b_mean_reversion_ssm.png (Supplementary Material), same colour scale; the per-well values of both are 18_wtf_06c_mean_reversion_per_well.csv. Keys unchanged. Was "1.27.0"  # 2026-12-10 (Martin, audit A9b: "do both - model-free panel and lower bounds"): Paper 1 Figure 14 (18_wtf_06_mean_reversion_atlas.png) becomes two panels on one colour scale: (a) the model-free mean-reversion time at every reference well (utils/model_utils.model_free_efold, as Script 48 publishes it); (b) the SSM e-folding time -1/ln(1 - beta_3) on the full record (03_19), each well whose beta_3 is not significantly positive drawn at -1/ln(1 - (beta_3 + 1.96 SE)), ringed and labelled ">=": the shortest time its record allows. CEH13 is now drawn (a lower bound) instead of left out; a well whose Model B is not defined (CEH14) is still crossed. Was 1/beta_3; the e-folding form is the one Paper 1 section 3.5 defines. New keys fig14_*. Additive: no existing key moves. Was "1.26.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): group 5's per-cluster recession keys are renamed C5_* -> C3f_* (C3f_halflife_min, _max, _mean, C3f_recip_b3_mean; D-348). Values unchanged; report9's bound fields follow. Was "1.25.2"  # 2026-11-28: the five map titles name the fit window from RECORD_FIT_START (D-347), not "2005"; no number changes. Was "1.25.1"  # 2026-11-28 (D-320 Note, Martin: "use apparent specific yield everywhere"): S_a is labelled the apparent specific yield (Healy and Cook, 2002) in figure titles, axis labels and the banner; no number changes. Was "1.25.0"  # 2026-11-27 (D-349 rule 4, A13; D-349 (1)): the per-well canopy correction (reference, windowed and extended wells) is keyed on the well's Land_Cover (the polygon; 01_locations.in_forest for an extended well), not its group, and a well inside the 2017 clearfell is not corrected from CLEARFELL_DATE_ISO on; the open-dune plane is the open wells less the land-cover edge wells (Edge), and the within-forest correlations select forest by Land_Cover; the extended wells are cut at RECORD_FIT_START as the reference wells are (D-347). Was "1.24.0"  # 2026-11-27 (D-348): cluster summaries of per-well values (t½ ranges and Table 6 summary, cluster-mean Sy, synthesis-figure cluster means) from cluster-level wells; per-well maps and tables keep every well; text names C3f. Was "1.23.0"  # Hollingham (2026) — 2026-11-26 (D-347): WTF S_a events are read from config.RECORD_FIT_START (January 2010).
+__version__ = "1.30.0"  # 2026-12-31 (changelog 2026-12-31d, D-399; Martin 2026-12-31: "Yes, apply the correction."): the half-life t½ is -ln(2)/ln(1 - beta_3), exact for the monthly step (utils.model_utils.half_life_from_beta3), no longer ln(2)/beta_3. Column and key names unchanged. Was "1.29.0"  # 2026-12-31 (changelog 2026-12-31c; Martin 2026-12-31: "go ahead with T-R on that basis and correct the 1/B3 [approximations] where necessary"): the per-well recession times, their group means and the correlation with S_a: t_R is -1/ln(1 - beta_3), the exact monthly e-folding time (utils.model_utils.efold_from_beta3), no longer its small-beta_3 approximation 1/beta_3. Column and key names unchanged. Was "1.28.1"  # 2026-12-25 (T-229, D-342; Martin asked for the report's out-of-date figures to be fixed): 18_wtf_05_halflife_map.png drops "(D-192)" from its title, and its CEH14 note reads "fitted floor not defined (implied floor above ground)" in place of "Model B not defined (implied base above ground)" (translated at the plot; the CSV Exclude_Reason text is unchanged). Figure labels only; every CSV, key and value unchanged. Was "1.28.0"  # 2026-12-10 (Martin: "panel b to the supplementary"): Paper 1 Figure 14 (18_wtf_06_mean_reversion_atlas.png) is the model-free map alone; the SSM e-folding map with its lower bounds is 18_wtf_06b_mean_reversion_ssm.png (Supplementary Material), same colour scale; the per-well values of both are 18_wtf_06c_mean_reversion_per_well.csv. Keys unchanged. Was "1.27.0"  # 2026-12-10 (Martin, audit A9b: "do both - model-free panel and lower bounds"): Paper 1 Figure 14 (18_wtf_06_mean_reversion_atlas.png) becomes two panels on one colour scale: (a) the model-free mean-reversion time at every reference well (utils/model_utils.model_free_efold, as Script 48 publishes it); (b) the SSM e-folding time -1/ln(1 - beta_3) on the full record (03_19), each well whose beta_3 is not significantly positive drawn at -1/ln(1 - (beta_3 + 1.96 SE)), ringed and labelled ">=": the shortest time its record allows. CEH13 is now drawn (a lower bound) instead of left out; a well whose Model B is not defined (CEH14) is still crossed. Was 1/beta_3; the e-folding form is the one Paper 1 section 3.5 defines. New keys fig14_*. Additive: no existing key moves. Was "1.26.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): group 5's per-cluster recession keys are renamed C5_* -> C3f_* (C3f_halflife_min, _max, _mean, C3f_recip_b3_mean; D-348). Values unchanged; report9's bound fields follow. Was "1.25.2"  # 2026-11-28: the five map titles name the fit window from RECORD_FIT_START (D-347), not "2005"; no number changes. Was "1.25.1"  # 2026-11-28 (D-320 Note, Martin: "use apparent specific yield everywhere"): S_a is labelled the apparent specific yield (Healy and Cook, 2002) in figure titles, axis labels and the banner; no number changes. Was "1.25.0"  # 2026-11-27 (D-349 rule 4, A13; D-349 (1)): the per-well canopy correction (reference, windowed and extended wells) is keyed on the well's Land_Cover (the polygon; 01_locations.in_forest for an extended well), not its group, and a well inside the 2017 clearfell is not corrected from CLEARFELL_DATE_ISO on; the open-dune plane is the open wells less the land-cover edge wells (Edge), and the within-forest correlations select forest by Land_Cover; the extended wells are cut at RECORD_FIT_START as the reference wells are (D-347). Was "1.24.0"  # 2026-11-27 (D-348): cluster summaries of per-well values (t½ ranges and Table 6 summary, cluster-mean Sy, synthesis-figure cluster means) from cluster-level wells; per-well maps and tables keep every well; text names C3f. Was "1.23.0"  # Hollingham (2026) — 2026-11-26 (D-347): WTF S_a events are read from config.RECORD_FIT_START (January 2010).
 # 1.22.0  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
 #   replaces this script's inline rcParams dict, so MPL_DEFAULTS (fonts, T-176's hinting pins) reaches its figures;
 #   only the keys where it departs from the house are set after it. Figures move on the next run.
@@ -181,6 +181,7 @@ from utils.paths import (
     OUT_18_WELL_SY_BY_WINDOW,
 )
 from utils.report_numbers_utils import ReportNumbers
+from utils.model_utils import efold_from_beta3, half_life_from_beta3  # 1.29.0
 from utils.config import (
     CLUSTER_LABELS, CLUSTER_COLOURS, CLUSTER_MARKERS,
     FOREST_INTERCEPTION, FOREST_CIDS,
@@ -1020,7 +1021,7 @@ def compute_storage_drainage_index(well_results):
     NOT a drainage timescale. τ weights the reciprocal drainage coefficient by
     storage capacity, expressing the ratio of stored water volume to drainage
     flux. It has units of months but is not a decay time: the decay quantities
-    are t_R = 1/β₃ and t½ = ln(2)/β₃, both S_a-independent. Both τ and t½ are
+    are t_R = −1/ln(1 − β₃) and t½ = −ln(2)/ln(1 − β₃), both S_a-independent. Both τ and t½ are
     emitted here; only t½ is mapped, and only t½ / t_R may be cited as durations.
 
     Joins WTF-derived S_a (from well_results) with the per-well SSM β₃ on the
@@ -1076,7 +1077,7 @@ def compute_storage_drainage_index(well_results):
 
     # Compute τ and t½ for non-excluded wells.
     # τ = Sy/β₃ is the storage–drainage index: a storage-weighted composite
-    # diagnostic, NOT a residence time. t½ = ln(2)/β₃ is the drainage decay
+    # diagnostic, NOT a residence time. t½ = −ln(2)/ln(1 − β₃) is the drainage decay
     # half-life — Sy CANCELS, so it is specific-yield-independent, and it is the
     # quantity reported in the manuscripts (Paper 1 Table 6, Figures 14 and 15).
     # Both are emitted so the committed CSV is self-describing; previously t½ was
@@ -1088,7 +1089,7 @@ def compute_storage_drainage_index(well_results):
         merged.loc[valid, "Sy_median"] / merged.loc[valid, "beta_3_drainage"]
     )
     merged.loc[valid, "half_life_months"] = (
-        np.log(2) / merged.loc[valid, "beta_3_drainage"]
+        half_life_from_beta3(merged.loc[valid, "beta_3_drainage"])
     )
 
     # Tidy up output columns. t½ precedes the storage–drainage index so the
@@ -1175,8 +1176,8 @@ def compute_recip_beta3():
     rb3_df["recip_beta3_months"] = np.nan
     rb3_df["half_life_months"]   = np.nan
     valid = ~rb3_df["Excluded"]
-    rb3_df.loc[valid, "recip_beta3_months"] = 1.0 / rb3_df.loc[valid, "beta_3"]
-    rb3_df.loc[valid, "half_life_months"]   = np.log(2) / rb3_df.loc[valid, "beta_3"]
+    rb3_df.loc[valid, "recip_beta3_months"] = efold_from_beta3(rb3_df.loc[valid, "beta_3"])
+    rb3_df.loc[valid, "half_life_months"]   = half_life_from_beta3(rb3_df.loc[valid, "beta_3"])
 
     rb3_df = rb3_df.rename(columns={"beta_3_drainage": "beta_3"})
     rb3_df = rb3_df[[
@@ -1189,7 +1190,7 @@ def compute_recip_beta3():
     n_valid = valid.sum()
     n_excl = rb3_df["Excluded"].sum()
     excl_wells = rb3_df.loc[rb3_df["Excluded"], "Well"].tolist()
-    print(f"  1/β₃ computed for {n_valid} wells; {n_excl} excluded "
+    print(f"  t_R computed for {n_valid} wells; {n_excl} excluded "
           f"({', '.join(w.upper() for w in excl_wells)})")
 
     for cid in sorted(rb3_df.loc[~rb3_df["Excluded"], "Cluster"].unique()):
@@ -1199,14 +1200,14 @@ def compute_recip_beta3():
         rb3 = pd.to_numeric(sub["recip_beta3_months"], errors="coerce").dropna()
         print(f"    {label}: t½ = {hl.mean():.1f} months "
               f"(range {hl.min():.1f}–{hl.max():.1f}), "
-              f"1/β₃ = {rb3.mean():.1f} months")
+              f"t_R = {rb3.mean():.1f} months")
 
     return rb3_df
 
 
 def plot_halflife_map(rb3_df, out_path):
     """
-    Linear griddata surface of drainage decay half-life t½ = ln(2)/β₃ (months).
+    Linear griddata surface of drainage decay half-life t½ = −ln(2)/ln(1 − β₃) (months).
 
     Fig 46. The half-life is the time for excess groundwater storage above the
     drainage datum to drain to half its initial value through natural discharge
@@ -1261,7 +1262,7 @@ def plot_halflife_map(rb3_df, out_path):
 
     # Colourbar
     cbar = fig.colorbar(mesh, ax=ax, fraction=0.025, pad=0.01, shrink=0.75)
-    cbar.set_label("Drainage decay half-life  t½ = ln(2)/β₃  (months)",
+    cbar.set_label("Drainage decay half-life  t½ = −ln(2)/ln(1 − β₃)  (months)",
                    fontsize=10, labelpad=10)
 
     # ── Well markers ──────────────────────────────────────────────────────────
@@ -1323,7 +1324,7 @@ def plot_halflife_map(rb3_df, out_path):
                   framealpha=0.95, edgecolor="#CCCCCC")
 
     ax.set_title(
-        f"Drainage Decay Half-life  t½ = ln(2)/β₃  — Newborough Warren {_START_YEAR}–{_END_YEAR}\n"
+        f"Drainage Decay Half-life  t½ = −ln(2)/ln(1 − β₃)  — Newborough Warren {_START_YEAR}–{_END_YEAR}\n"
         f"Linear griddata interpolation  |  β₃ from the SSM per-well fit, "
         f"{PER_WELL_RECESSION_BASIS.replace('_', ' ')} basis\n"   # 1.28.1 (T-229): no D-number in a title
         "High t½ (red): excess groundwater persists longer after recharge  |  "
@@ -1343,7 +1344,7 @@ def plot_halflife_map(rb3_df, out_path):
 
 def plot_aquifer_diagnostic_synthesis(rb3_df, out_path):
     """
-    Scatter plot of drainage decay half-life (t½ = ln(2)/β₃) vs iterative NSE
+    Scatter plot of drainage decay half-life (t½ = −ln(2)/ln(1 − β₃)) vs iterative NSE
     improvement (ΔNSE = NSE_SSM − NSE_TLM), with points coloured by cluster
     and sized by WTF-derived S_a.
 
@@ -1474,7 +1475,7 @@ def plot_aquifer_diagnostic_synthesis(rb3_df, out_path):
 
     # ── Axes and labels ───────────────────────────────────────────────────────
     ax.set_xlabel("ΔNSE  (iterative NSE improvement: SSM − TLM)", fontsize=11)
-    ax.set_ylabel("Drainage decay half-life  t½ = ln(2)/β₃  (months)", fontsize=11)
+    ax.set_ylabel("Drainage decay half-life  t½ = −ln(2)/ln(1 − β₃)  (months)", fontsize=11)
     ax.set_title(
         f"Aquifer Diagnostic Synthesis — Newborough Warren {_START_YEAR}–{_END_YEAR}\n"
         "Three independently derived parameters triangulate aquifer architecture\n"
@@ -1576,8 +1577,8 @@ def main(supplementary=True):
         else:
             print("  Skipping extended contour map — no extended well results")
 
-        # ── Drainage decay half-life map (t½ = ln(2)/β₃) — report Fig 49 ──
-        print("\nComputing drainage decay half-life (t½ = ln(2)/β₃)...")
+        # ── Drainage decay half-life map (t½ = −ln(2)/ln(1 − β₃)) — report Fig 49 ──
+        print("\nComputing drainage decay half-life (t½ = −ln(2)/ln(1 − β₃))...")
         rb3_df = compute_recip_beta3()
 
         print("\nGenerating half-life map...")
@@ -1750,7 +1751,7 @@ def main(supplementary=True):
         for _, wr in rb3_df[(rb3_df["Cluster"] == 4) & (~rb3_df["Excluded"])].iterrows():
             rpt.add(f"halflife_{wr['Well'].lower()}", float(wr["half_life_months"]),
                     unit="months", well=str(wr["Well"]).upper(),
-                    note=f"t½ = ln(2)/β₃ at the well, basis {PER_WELL_RECESSION_BASIS} (D-192)")
+                    note=f"t½ = −ln(2)/ln(1 − β₃) at the well, basis {PER_WELL_RECESSION_BASIS} (D-192)")
 
         # Per-cluster t½ min/max
         rb3_ok = rb3_df[~rb3_df["Excluded"]]
@@ -1769,7 +1770,7 @@ def main(supplementary=True):
                 rpt.add(f"{_k}_halflife_mean", float(hl.mean()), unit="months",
                         note=f"mean t½, {_k}, cluster-level reference wells, n={n}, basis {PER_WELL_RECESSION_BASIS} (D-192)")
                 rpt.add(f"{_k}_recip_b3_mean", float(rb3.mean()), unit="months",
-                        note=f"mean 1/β₃, {_k}, cluster-level reference wells, n={n}, basis {PER_WELL_RECESSION_BASIS} (D-192)")
+                        note=f"mean t_R = −1/ln(1 − β₃), {_k}, cluster-level reference wells, n={n}, basis {PER_WELL_RECESSION_BASIS} (D-192)")
 
         # The other basis, where the documents quote it (T-84). The window
         # values are what the report sets against the full record to show the
@@ -1780,23 +1781,23 @@ def main(supplementary=True):
         _m = pd.read_csv(INT_MASTER_DATA)
         _m["_w"] = _m["Name_Original"].str.lower().str.strip()
         _c4 = _m[(_m["Cluster"] == 4) & (~_m["_w"].isin(_excl)) & (_m["beta_3_drainage"] > 0)]
-        _hl_w = np.log(2) / _c4["beta_3_drainage"]
+        _hl_w = pd.Series(half_life_from_beta3(_c4["beta_3_drainage"]))
         for _stat, _v in (("min", _hl_w.min()), ("max", _hl_w.max()), ("mean", _hl_w.mean())):
             rpt.add(f"C4_halflife_{_stat}_window", float(_v), unit="months",
-                    note=f"{_stat} t½ = ln(2)/β₃, C4, basis comparison_window (03_master_data.csv), "
+                    note=f"{_stat} t½ = −ln(2)/ln(1 − β₃), C4, basis comparison_window (03_master_data.csv), "
                          f"n={len(_hl_w)}, {', '.join(sorted(w.upper() for w in _excl))} excluded")
         _m13 = _m[_m["_w"] == "ceh13"]
         if len(_m13) and float(_m13["beta_3_drainage"].iloc[0]) > 0:
-            rpt.add("halflife_ceh13_window", float(np.log(2) / _m13["beta_3_drainage"].iloc[0]),
+            rpt.add("halflife_ceh13_window", float(half_life_from_beta3(_m13["beta_3_drainage"].iloc[0])),
                     unit="months", well="CEH13", era="excluded",
-                    note="t½ = ln(2)/β₃, basis comparison_window (03_master_data.csv); excluded from the map")
+                    note="t½ = −ln(2)/ln(1 − β₃), basis comparison_window (03_master_data.csv); excluded from the map")
         if OUT_03_PER_WELL_RECESSION.exists():
             _rec = pd.read_csv(OUT_03_PER_WELL_RECESSION)
             _r13 = _rec[_rec["Name_Original"].str.lower().str.strip() == "ceh13"]
             if len(_r13):
                 rpt.add("halflife_ceh13_full_record", float(_r13["t_half_months"].iloc[0]),
                         unit="months", well="CEH13", era="excluded",
-                        note="t½ = ln(2)/β₃, basis full_record (03_19); excluded from the map")
+                        note="t½ = −ln(2)/ln(1 − β₃), basis full_record (03_19); excluded from the map")
                 rpt.add("beta3_pvalue_ceh13_full_record", float(_r13["pvalue_beta_3"].iloc[0]),
                         well="CEH13", era="excluded",
                         note="p-value of β₃ on the full record (03_19): whether CEH13's drainage term is identified")
@@ -1816,10 +1817,10 @@ def main(supplementary=True):
         # their independence is a separate, genuine spatial-correlation
         # question; computed here from sdi_df (already in memory, reference
         # network, non-excluded wells) rather than re-reading a CSV.
-        _recip_b3 = 1.0 / valid_sdi["beta_3"]
+        _recip_b3 = efold_from_beta3(valid_sdi["beta_3"])
         _r, _p = scipy_stats.pearsonr(valid_sdi["Sy_median"], _recip_b3)
         rpt.add("sy_recip_beta3_correlation_r", float(_r), unit="",
-                note=f"Pearson r(Sy_median, 1/β₃) over the reference network, "
+                note=f"Pearson r(Sy_median, t_R = −1/ln(1 − β₃)) over the reference network, "
                      f"non-excluded wells (n={len(valid_sdi)}), basis "
                      f"{PER_WELL_RECESSION_BASIS} (D-192); from sdi_df "
                      "(compute_storage_drainage_index)")
@@ -1831,7 +1832,7 @@ def main(supplementary=True):
                                          valid_sdi["storage_drainage_index_months"])
         rpt.add("sdi_vs_halflife_correlation_r", float(_r_tau), unit="",
                 note=f"Pearson r between the per-well storage-drainage index τ = S_a/β₃ and "
-                     f"t½ = ln(2)/β₃, same wells (n={len(valid_sdi)}), basis {PER_WELL_RECESSION_BASIS}")
+                     f"t½ = −ln(2)/ln(1 − β₃), same wells (n={len(valid_sdi)}), basis {PER_WELL_RECESSION_BASIS}")
 
         # 1.16.0 (T-96 batch 3): rising-limb events per reference well (report9 §4.2.4)
         _ne = well_results["n_events"].dropna()

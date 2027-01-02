@@ -81,7 +81,7 @@ import matplotlib.text as mtext
 from utils import config
 from utils import console_utils
 
-__version__ = "1.5.0"  # 2026-12-29 (changelog 2026-12-29e; D-393; Martin 2026-12-29: the paper on the 43 open wells, NW11 in the main forest, "balance level model throughout"): balance_level_names(), and render_figure() also saves the figures of config.PAPER_M_RENAMED_FIGURES as <stem>_balance.png with the fitted-floor model under its new name. The figures as they were are unchanged. Was "1.4.0"
+__version__ = "1.5.1"  # 2026-12-31 (changelog 2026-12-31j; D-400): the text it writes says "fitted level", not "balance level"; earlier: 2026-12-29 (changelog 2026-12-29e; D-393; Martin 2026-12-29: the paper on the 43 open wells, NW11 in the main forest, "balance level model throughout"): balance_level_names(), and render_figure() also saves the figures of config.PAPER_M_RENAMED_FIGURES as <stem>_balance.png with the fitted-floor model under its new name. The figures as they were are unchanged. Was "1.4.0"
 
 # ── House-style rcParams (relocated from scraping_common.py) ──────────────────
 MPL_DEFAULTS = {
@@ -258,8 +258,8 @@ def balance_level_names(fig) -> dict:
     was = {}
     for t in fig.findobj(Text):
         s = n = t.get_text()
-        for a, b in (("fitted-floor model's floor", "balance level"), ("fitted-floor", "balance-level"), ("Fitted-floor", "Balance-level"),
-                     ("fitted floor", "balance level"), ("Fitted floor", "Balance level"), ("fitted\nfloor", "balance\nlevel")):
+        for a, b in (("fitted-floor model's floor", "fitted level"), ("fitted-floor", "fitted-level"), ("Fitted-floor", "Fitted-level"),
+                     ("fitted floor", "fitted level"), ("Fitted floor", "Fitted level"), ("fitted\nfloor", "fitted\nlevel")):
             n = n.replace(a, b)
         if n != s:
             was[t] = s

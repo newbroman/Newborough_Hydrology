@@ -78,7 +78,7 @@ This is a supplementary diagnostic (Phase 14, opt-in). It does NOT revise the
 canonical C4 coefficients; nothing downstream reads its outputs.
 """
 from __future__ import annotations
-__version__ = "2.14.0"  # 2026-12-17 (Martin, Paper M v1_91 review): report keys c4_exmsl5_* - per-well β₃ range and significant count under both floors over the C4 wells other than CEH13/CEH14. Additive. Was "2.13.0"  # 2026-12-10 (Martin, audit A9b: "get script 30 to do the difference tests"): the Main Forest's drainage is not identified as a value (C4 centroid beta_3 p 0.37) but can be identified as the SLOWEST - each other cluster centroid's Model B beta_3 minus C4's, SE = sqrt(se_k^2 + se_C4^2) (the two fits treated as independent; the centroids share the climate and their residuals correlate positively, so this SE is conservative), z and the one-sided p that the other cluster drains faster: c4_beta3_diff_{C1,C2,C3o,C3f}{,_se,_z,_p}; c4_beta3_upper95 (C4 beta_3 + 1.96 SE) and its e-folding time c4_efold_lower95_months (-1/ln(1 - upper)); c4_beta3_n_faster_sig (clusters whose beta_3 exceeds C4's at one-sided p < 0.05). Additive. Was "2.12.0"  # 2026-11-27 (D-349 (1), A5 / N5): every fit states start=RECORD_FIT_START (D-347), and the centroid frames for tests A-D (VIF, corr, cond, hd_sd, the recession test, the closure means) and the per-well panel's frame are cut at RECORD_FIT_START with the fit, so diagnostics and fit share one sample. Was "2.11.0"  # 2026-11-27 (D-348): the centroids and the C4 exclusion sensitivity from cluster-level members (In_Cluster_Level), as Script 03 1.34.0 builds them. Was "2.10.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
+__version__ = "2.16.0"  # 2026-12-31 (changelog 2026-12-31d, D-399; Martin 2026-12-31: "Yes, apply the correction."): the half-life t½ is -ln(2)/ln(1 - beta_3), exact for the monthly step (utils.model_utils.half_life_from_beta3), no longer ln(2)/beta_3. Column and key names unchanged. Was "2.15.0"  # 2026-12-31 (changelog 2026-12-31c; Martin 2026-12-31: "go ahead with T-R on that basis and correct the 1/B3 [approximations] where necessary"): the centroid recession times: t_R is -1/ln(1 - beta_3), the exact monthly e-folding time (utils.model_utils.efold_from_beta3), no longer its small-beta_3 approximation 1/beta_3. Column and key names unchanged. Was "2.14.0"  # 2026-12-17 (Martin, Paper M v1_91 review): report keys c4_exmsl5_* - per-well β₃ range and significant count under both floors over the C4 wells other than CEH13/CEH14. Additive. Was "2.13.0"  # 2026-12-10 (Martin, audit A9b: "get script 30 to do the difference tests"): the Main Forest's drainage is not identified as a value (C4 centroid beta_3 p 0.37) but can be identified as the SLOWEST - each other cluster centroid's Model B beta_3 minus C4's, SE = sqrt(se_k^2 + se_C4^2) (the two fits treated as independent; the centroids share the climate and their residuals correlate positively, so this SE is conservative), z and the one-sided p that the other cluster drains faster: c4_beta3_diff_{C1,C2,C3o,C3f}{,_se,_z,_p}; c4_beta3_upper95 (C4 beta_3 + 1.96 SE) and its e-folding time c4_efold_lower95_months (-1/ln(1 - upper)); c4_beta3_n_faster_sig (clusters whose beta_3 exceeds C4's at one-sided p < 0.05). Additive. Was "2.12.0"  # 2026-11-27 (D-349 (1), A5 / N5): every fit states start=RECORD_FIT_START (D-347), and the centroid frames for tests A-D (VIF, corr, cond, hd_sd, the recession test, the closure means) and the per-well panel's frame are cut at RECORD_FIT_START with the fit, so diagnostics and fit share one sample. Was "2.11.0"  # 2026-11-27 (D-348): the centroids and the C4 exclusion sensitivity from cluster-level members (In_Cluster_Level), as Script 03 1.34.0 builds them. Was "2.10.0"  # Hollingham (2026) — 2026-11-24 (T-178, D-317). The house style: render_utils.apply_house_style()
 #   replaces this script's inline rcParams dict, so MPL_DEFAULTS (fonts, T-176's hinting pins) reaches its figures;
 #   only the keys where it departs from the house are set after it. Figures move on the next run.
 # "2.9.0"  # Hollingham (2026) - 2026-11-18 (J-16). The canonical fits reproduce Script 03 again. Since
@@ -155,7 +155,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from utils.console_utils import banner, phase, step, info, warn, saved
 from utils.render_utils import apply_house_style  # noqa: E402  (T-178)
-from utils.model_utils import fit_ssm, build_ssm_frame, dry_bounds, LCSC_DATA_LIMIT
+from utils.model_utils import efold_from_beta3, half_life_from_beta3, fit_ssm, build_ssm_frame, dry_bounds, LCSC_DATA_LIMIT
 from utils.data_utils import normalize_well_name
 from utils.config import (HEADLINE_LAG, DRAINAGE_DATUM, CLUSTER_LABELS,
                           CLUSTER_COLOURS, MSL5_EXCLUDED_WELLS, SSM_MIN_OBS)
@@ -303,8 +303,8 @@ def _c4_centroid_fit(members, wells_clean, well_col_lookup, climate, intercept=T
         beta_2_atmospheric_draw=f["beta_2_atmospheric_draw"],
         beta_3_drainage=b3, se_beta_3=f["se_beta_3"],
         pvalue_beta_3=f["pvalue_beta_3"],
-        recession_1_over_b3_months=(1.0 / b3 if b3 > 0 else np.nan),
-        half_life_months=(np.log(2.0) / b3 if b3 > 0 else np.nan),
+        recession_1_over_b3_months=float(efold_from_beta3(b3)),
+        half_life_months=float(half_life_from_beta3(b3)),
         R2=f["R2"],
     )
 
@@ -613,21 +613,21 @@ def main():
             note="C4 centroid β₃ excluding MSL5_EXCLUDED_WELLS — sensitivity, "
                  "not the headline")
     rpt.add("c4_centroid_halflife_excl", t_excl, unit="months",
-            note="C4 t½ = ln(2)/β₃ under the same exclusion — sensitivity, "
+            note="C4 t½ = −ln(2)/ln(1 − β₃) under the same exclusion — sensitivity, "
                  "not the headline")
     rpt.add("c4_centroid_beta3_excl_model_a", float(_ex["beta_3_drainage_model_a"]), unit="per month",
             note=f"as c4_centroid_beta3_excl; {_MA}")
     rpt.add("c4_centroid_halflife_excl_model_a", float(_ex["half_life_months_model_a"]), unit="months",
             note=f"as c4_centroid_halflife_excl; {_MA}")
-    # T-91: centroid recession times t_R = 1/β₃, every cluster (report10 §5.2.3).
+    # T-91: centroid recession times t_R = −1/ln(1 − β₃), every cluster (report10 §5.2.3).
     for _, _r in ident.iterrows():
-        rpt.add("centroid_recession_time_months", 1.0 / float(_r["beta3"]),
+        rpt.add("centroid_recession_time_months", float(efold_from_beta3(_r["beta3"])),
                 unit="months", well=_r["cluster"],
-                note="t_R = 1/β₃ at the cluster centroid (canonical Model B fit, "
+                note="t_R = −1/ln(1 − β₃) at the cluster centroid (canonical Model B fit, "
                      "30_c4_identifiability_by_cluster.csv beta3)")
-        rpt.add("centroid_recession_time_months_model_a", 1.0 / float(_r["beta3_model_a"]),
+        rpt.add("centroid_recession_time_months_model_a", float(efold_from_beta3(_r["beta3_model_a"])),
                 unit="months", well=_r["cluster"],
-                note=f"t_R = 1/β₃ at the cluster centroid (beta3_model_a); {_MA}")
+                note=f"t_R = −1/ln(1 − β₃) at the cluster centroid (beta3_model_a); {_MA}")
     # T-96: median per-well VIF on the comparison window, every cluster
     # (report9 §4.2.2). A per-well quantity summarised per cluster, NOT the
     # centroid c4_vif above.
@@ -641,7 +641,7 @@ def main():
                 SENS.loc[SENS["basis"] == "drop_msl5_excluded",
                          "recession_1_over_b3_months"].iloc[0]),
             unit="months",
-            note="C4 t_R = 1/β₃ excluding MSL5_EXCLUDED_WELLS — sensitivity, "
+            note="C4 t_R = −1/ln(1 − β₃) excluding MSL5_EXCLUDED_WELLS — sensitivity, "
                  "not the headline")
     rpt.add("c4_centroid_recession_time_excl_model_a", float(_ex["recession_1_over_b3_months_model_a"]),
             unit="months", note=f"as c4_centroid_recession_time_excl; {_MA}")

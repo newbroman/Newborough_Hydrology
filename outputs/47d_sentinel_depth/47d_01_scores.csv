@@ -1,0 +1,5 @@
+measure,what,auc,auc_lo,auc_hi,rho_switching,rho_lo,rho_hi,depth_gain,gain_lo,gain_hi
+depth,"depth to the wettest water table, LiDAR heights",0.778582,0.743945,0.814141,0.249562,0.111988,0.393861,0,0,0
+relief,height above the mean ground around,0.632597,0.585403,0.678982,-0.0184179,-0.167032,0.131768,0.145985,0.0911323,0.203356
+height,height above sea level,0.594245,0.549453,0.644851,-0.0408281,-0.170533,0.111621,0.184337,0.133888,0.233314
+depth_survey,"depth to the wettest water table, surveyed heights",0.782244,0.746329,0.819262,0.205832,0.0552511,0.350191,-0.00366238,-0.0140269,0.00747037

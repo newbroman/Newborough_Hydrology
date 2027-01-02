@@ -150,7 +150,7 @@ EPSG:27700. See data/COASTLINE_PROVENANCE.md.
 
 from __future__ import annotations
 
-__version__ = "1.55.0"  # 2026-12-19 (changelog 2026-12-19h): ForestFree_ref_mam_minus_allseason_lincap and C3only_minus_ForestFree_ref_lincap, the two reference-distance contrasts the Methods Supplement stated in words. Was "1.54.0"  # 2026-12-16 (2026-12-16q, NRG coordinator): the Era of the rows built on the headline fits is read from the fit window (headline_era), not typed "2005-2026", which it has not been since 1.48.0 (D-354). Label only; no value changes. Was "1.53.0"  # 2026-12-10 (N31, Martin: "Fix labels, keep ids"): 25_32 panel (a) names the sources by fall_decomposition.SOURCE_LABEL ("1993 fellings", "plantation edge"), not by their ids. Figure text only. Was "1.52.1"  # 2026-12-03 (J-48; Martin: "Drop the sign reason; AIC alone carries it"): the Headline_DeltaAIC_lincap_vs_exp note no longer gives the far-field sign ground, false on the 2010 window (exp c +6.80 vs observed +4.19). Note text only; no value changes. Was "1.52.0"  # 2026-12-03 (Martin, coordinator page: "Approve the test"): the recharge shift within the Western Dune cluster, C3f against C3o (fdec.recharge_within_cluster; keys fall_recharge_within_*); 25_32 panel (a) on a sequential scale; 25_35 the distance bands as a graph (b0064). Was "1.51.0"  # 2026-12-01 (Martin: "the interception graphs don't look that much different between periods.... They need to be averaged"): 25_34 leads with the group averages (geometric mean ratio, 95% bootstrap over wells, forest over open), the wells behind them in panel (b). Was "1.50.0"  # 2026-11-30 (Martin: "Could it be increased interception"; "make it a pipeline test. The only things I can see is that the canopy started to close around those dates"): 25_33/25_34 the recharge shift (fdec.recharge_shift: beta_1 after the fall over before it, forest against open, rule RECHARGE_* fixed before the run). Was "1.49.0"  # 2026-11-30 (Martin: "start with CEH11 and the source fit"): 25_30 reference check (fdec.reference_check: is each inland reference coast-affected?); 25_31/25_31b/25_31c/25_32 the 2009 drawdown as a diffusive arrival from the shore, the plantation edge, the 1998 fellings or a free point, against one drop everywhere at once (fdec.source_fit). Was "1.48.0"  # 2026-11-30 (D-354, Martin: "yes move to the 2010 window"): the headline coastal fits (full, forest-free, C3-only, canopy-controlled) and everything built on them - delete-one-well errors, covariate range, seasonality, cluster partition, distance bands - start at COASTAL_FIT_START (= RECORD_FIT_START, D-347). The window sweep, rolling windows, before/after-2011 split and step tests keep the whole record (their subject is the window or the step). Was "1.47.0"  # 2026-11-30 (Martin: "Could we shorten the comparison window to only where all wells have water in them during the summer"): the fall window sensitivity, 25_29 (utils/fall_decomposition 1.4.0 window_sensitivity; keys fall_win_*, fall_dry_summer_wells_*, fall_smin_n_dry_*). Additive. Was "1.46.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall decomposition (25_23/25_24, utils/fall_decomposition 1.2.0) is on the mean spring level; distance_band_decomposition takes a metric, and the spring band table is written beside the summer one (25_17c; keys band_spring_*). The summer tables and keys are unchanged. Was "1.45.0"  # 2026-11-30 (Martin: "Add every number marked into the pipeline"; the replacement Paper C): the 2009 fall decomposed by each well's own Model B run forward from its first reading (utils/fall_decomposition.py): 25_23 per well, 25_24 by distance band, 25_25 the monthly residual and its near-minus-far series (Script 40 reads it), 25_26 the headline panel fit with a per-well memory covariate; report keys fall_* and memcov_*. Was "1.44.0"  # 2026-11-29 (Martin: Paper 2's coastal section, "we need to do option A and option B"): the cluster partition is also written on the D-347 window (25_03_cluster_partition_from_2010.csv and the spring twin): the forest-free headline refitted, and the per-well and balanced-mean trends recomputed, from RECORD_FIT_START; the 2005-2025 partition is unchanged. Additive. Was "1.43.0"  # 2026-11-27 (D-348; Martin: "report 'not estimable'"): a partition row needs PARTITION_MIN_WELLS = 3 panel wells; C3f has two (NW9, NW11: four of its six wells are in the BACI clearfell zone) and is written not estimable. Was "1.42.0"  # 2026-11-27 (D-348): cluster partition rows (25_03 and the record-length table) and the C3-only fit from cluster-level wells (boundary and set-aside reference wells out); per-well panels keep every well; C5 rows annotated as C3f. Was "1.41.1"  # Hollingham (2026) — 2026-11-26 (D-347 (5)): the before/after-step fits keep the
+__version__ = "1.56.1"  # 2026-12-30 (D-395): the decomposition bars stack by sign, legend below; three figure labels no longer say the far-field constant and the climate term are not separately identified: on the fading memory they do not offset each other (25_13). No value moves. Was "1.56.0"  # 2026-12-30 (D-395; Martin: "Yes, use a rain memory that fades"): published_covariate(), the water-balance anomaly with an 8-month half-life, replaces the cumulative water balance in every published fit. Was "1.55.0"  # 2026-12-19 (changelog 2026-12-19h): ForestFree_ref_mam_minus_allseason_lincap and C3only_minus_ForestFree_ref_lincap, the two reference-distance contrasts the Methods Supplement stated in words. Was "1.54.0"  # 2026-12-16 (2026-12-16q, NRG coordinator): the Era of the rows built on the headline fits is read from the fit window (headline_era), not typed "2005-2026", which it has not been since 1.48.0 (D-354). Label only; no value changes. Was "1.53.0"  # 2026-12-10 (N31, Martin: "Fix labels, keep ids"): 25_32 panel (a) names the sources by fall_decomposition.SOURCE_LABEL ("1993 fellings", "plantation edge"), not by their ids. Figure text only. Was "1.52.1"  # 2026-12-03 (J-48; Martin: "Drop the sign reason; AIC alone carries it"): the Headline_DeltaAIC_lincap_vs_exp note no longer gives the far-field sign ground, false on the 2010 window (exp c +6.80 vs observed +4.19). Note text only; no value changes. Was "1.52.0"  # 2026-12-03 (Martin, coordinator page: "Approve the test"): the recharge shift within the Western Dune cluster, C3f against C3o (fdec.recharge_within_cluster; keys fall_recharge_within_*); 25_32 panel (a) on a sequential scale; 25_35 the distance bands as a graph (b0064). Was "1.51.0"  # 2026-12-01 (Martin: "the interception graphs don't look that much different between periods.... They need to be averaged"): 25_34 leads with the group averages (geometric mean ratio, 95% bootstrap over wells, forest over open), the wells behind them in panel (b). Was "1.50.0"  # 2026-11-30 (Martin: "Could it be increased interception"; "make it a pipeline test. The only things I can see is that the canopy started to close around those dates"): 25_33/25_34 the recharge shift (fdec.recharge_shift: beta_1 after the fall over before it, forest against open, rule RECHARGE_* fixed before the run). Was "1.49.0"  # 2026-11-30 (Martin: "start with CEH11 and the source fit"): 25_30 reference check (fdec.reference_check: is each inland reference coast-affected?); 25_31/25_31b/25_31c/25_32 the 2009 drawdown as a diffusive arrival from the shore, the plantation edge, the 1998 fellings or a free point, against one drop everywhere at once (fdec.source_fit). Was "1.48.0"  # 2026-11-30 (D-354, Martin: "yes move to the 2010 window"): the headline coastal fits (full, forest-free, C3-only, canopy-controlled) and everything built on them - delete-one-well errors, covariate range, seasonality, cluster partition, distance bands - start at COASTAL_FIT_START (= RECORD_FIT_START, D-347). The window sweep, rolling windows, before/after-2011 split and step tests keep the whole record (their subject is the window or the step). Was "1.47.0"  # 2026-11-30 (Martin: "Could we shorten the comparison window to only where all wells have water in them during the summer"): the fall window sensitivity, 25_29 (utils/fall_decomposition 1.4.0 window_sensitivity; keys fall_win_*, fall_dry_summer_wells_*, fall_smin_n_dry_*). Additive. Was "1.46.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"): the fall decomposition (25_23/25_24, utils/fall_decomposition 1.2.0) is on the mean spring level; distance_band_decomposition takes a metric, and the spring band table is written beside the summer one (25_17c; keys band_spring_*). The summer tables and keys are unchanged. Was "1.45.0"  # 2026-11-30 (Martin: "Add every number marked into the pipeline"; the replacement Paper C): the 2009 fall decomposed by each well's own Model B run forward from its first reading (utils/fall_decomposition.py): 25_23 per well, 25_24 by distance band, 25_25 the monthly residual and its near-minus-far series (Script 40 reads it), 25_26 the headline panel fit with a per-well memory covariate; report keys fall_* and memcov_*. Was "1.44.0"  # 2026-11-29 (Martin: Paper 2's coastal section, "we need to do option A and option B"): the cluster partition is also written on the D-347 window (25_03_cluster_partition_from_2010.csv and the spring twin): the forest-free headline refitted, and the per-well and balanced-mean trends recomputed, from RECORD_FIT_START; the 2005-2025 partition is unchanged. Additive. Was "1.43.0"  # 2026-11-27 (D-348; Martin: "report 'not estimable'"): a partition row needs PARTITION_MIN_WELLS = 3 panel wells; C3f has two (NW9, NW11: four of its six wells are in the BACI clearfell zone) and is written not estimable. Was "1.42.0"  # 2026-11-27 (D-348): cluster partition rows (25_03 and the record-length table) and the C3-only fit from cluster-level wells (boundary and set-aside reference wells out); per-well panels keep every well; C5 rows annotated as C3f. Was "1.41.1"  # Hollingham (2026) — 2026-11-26 (D-347 (5)): the before/after-step fits keep the
 #   whole record (start=None); their subject is the 2009 step. Nothing else changes.
 # 1.41.0  # Hollingham (2026) - 2026-11-25 (later; Martin, Paper C). (1) THE RIDGE BUFFER ("We do have a
 #   ridge outline - it's the 20 m contour. Use 200 m from the 20 m contour"): ridge_distances() takes the bedrock ridge as
@@ -719,7 +719,7 @@ from utils.fall_decomposition import SOURCE_LABEL as _fdec_label  # noqa: E402  
 from utils.config import (  # noqa: E402
     CLUSTER_COLOURS, CLUSTER_LABELS, FOREST_CIDS,
     MSL_SPRING_MONTHS, MSL_MIN_MONTHS_PER_SPRING,
-    COASTAL_REFERENCE_DISTANCE_M, COASTAL_GRADIENT_EXCLUDED_WELLS,
+    COASTAL_REFERENCE_DISTANCE_M, COASTAL_RAIN_MEMORY_HALF_LIFE_MO, COASTAL_GRADIENT_EXCLUDED_WELLS,
     ROLLING_WINDOW_YEARS, ROLLING_WINDOW_STEP_MONTHS,
     COVARIATE_SWEEP_HALF_LIVES_MO, RECORD_FIT_START, COASTAL_FIT_START,
 )
@@ -1050,6 +1050,14 @@ def accumulator_covariate(half_life_months: float) -> pd.Series:
     return out
 
 
+def published_covariate() -> pd.Series:
+    """The climate covariate of every published coastal fit (1.56.0, D-395): the water-balance anomaly with a memory
+    that fades, half of it gone in COASTAL_RAIN_MEMORY_HALF_LIFE_MO months. Until 1.55.0 it was load_cwb(), whose memory
+    never fades: on the warren's own rain (D-394) that total falls steadily after 2010 while the wells do not, and the
+    fit answered with a false rise of about 20 mm/yr everywhere, which moved the rate at the reference distance."""
+    return accumulator_covariate(COASTAL_RAIN_MEMORY_HALF_LIFE_MO)
+
+
 def beta3_recursion_covariate(panel_wells) -> tuple[pd.Series, dict]:
     """The project's own SSM stepped forward on climate alone, mm.
 
@@ -1111,20 +1119,16 @@ def covariate_specification_range(long: pd.DataFrame, decay_func, p0, bounds,
                                   spec_label: str) -> pd.DataFrame:
     """Refit ONE specification against a family of climate covariates (W136).
 
-    The published coastal fit conditions on the cumulative water balance. That
-    is a choice, and δ₀ and L move when it is made differently — by about 10%
-    and about 17% respectively. The report's wording covers that spread, but
+    The published coastal fit conditions on the water-balance anomaly with a fading memory (D-395; until 1.55.0, on the
+    cumulative water balance). That is a choice, and δ₀ and L move when it is made differently. The report's wording covers that spread, but
     until this function existed the spread itself came from a working note and
     no script could regenerate it, so it went stale on every run that touched
     the fit and nothing could see that it had (W136; D-006 makes a sensitivity
     citable only once it is a pipeline output).
 
-    NOTHING HERE IS ADOPTED. The published covariate stays the published
-    covariate; this measures how much the published parameters depend on it.
-    The alternatives fit the panel far better on AIC — by thousands — and that
-    is deliberately NOT a selection criterion, because the covariate that wins
-    such a search wins it partly on the 2005–2010 window, which every honest
-    covariate leaves where it was (see the covariate note behind W103).
+    This measures how much the published parameters depend on the choice. D-395 (Martin, 2026-12-30) adopted the
+    8-month half-life, the best on AIC of the family on the window the headline is fitted on (from 2010, so the
+    2005–2010 objection behind W103 no longer applies), and kept the cumulative balance here as an alternative.
 
     Returns one row per covariate plus a final `specification_range` row
     carrying the min and max of δ₀ and L across the family, which is the
@@ -1132,12 +1136,13 @@ def covariate_specification_range(long: pd.DataFrame, decay_func, p0, bounds,
     """
     panel_wells = set(long["well"].unique())
     covariates: list[tuple[str, str, pd.Series, dict]] = [
-        ("cumulative_water_balance", "published",
+        ("cumulative_water_balance", "alternative",
          load_cwb(), {}),
     ]
     for hl in COVARIATE_SWEEP_HALF_LIVES_MO:
         covariates.append(
-            (f"accumulator_half_life_{hl:g}mo", "alternative",
+            (f"accumulator_half_life_{hl:g}mo",
+             "published" if float(hl) == float(COASTAL_RAIN_MEMORY_HALF_LIFE_MO) else "alternative",
              accumulator_covariate(hl), {"half_life_months": float(hl)}))
     _rec, _basis = beta3_recursion_covariate(panel_wells)
     covariates.append(("beta3_recursion", "alternative", _rec, _basis))
@@ -2342,7 +2347,7 @@ def plot_rolling_window(rolling: pd.DataFrame, fig_path: Path,
         ("c_mm_yr", "#1f4e79", r"far-field constant $c$"),
         ("climate_term_mm_yr", "#c1440e",
          r"climate term  $\beta_{\mathrm{cwb}}\cdot$d(CWB)/d$t$"),
-        ("identified_sum_mm_yr", "#222222", "sum (the identified quantity)"),
+        ("identified_sum_mm_yr", "#222222", "sum of the two"),
     ]
 
     # 2.95 rather than 2.6: each panel now carries a bold label plus two
@@ -3076,7 +3081,7 @@ def plot_fit_diagnostic(per_well: pd.DataFrame,
     #   text spends a subsection denying. Summed, it says what the analysis
     #   actually supports.
     comps = [(cli + off, "#4488cc",
-              "Climate + far-field (not separately identified)"),
+              "Climate + far-field offset"),
              (grad, "#cc5500", "Coastal-retreat gradient"),
              (unx,  "#bbbbbb", "Unexplained")]
     pos_base = np.zeros(len(p))
@@ -3201,25 +3206,22 @@ def plot_cluster_decomposition(partition: pd.DataFrame, fig_path: Path,
         "unexpl":   "#888888",
     }
     bar_h = 0.55
-    running = np.zeros(len(clusters))
+    # Terms of opposite sign stack away from zero on their own side (1.56.1): a single running
+    # total draws one bar over another as soon as the signs differ.
+    pos = np.zeros(len(clusters))
+    neg = np.zeros(len(clusters))
     c_label = (f"Climate (CWB trend, {clim[0]:+.1f} mm/yr)"
                if len(clim) else "Climate (CWB trend)")
     o_label = (f"Far-field offset c ({offset[0]:+.1f} mm/yr; "
-               f"not separately identified from the CWB trend)"
+               f"a value that depends on the years fitted)"
                if len(offset) else "Far-field offset c")
-    ax.barh(y, clim,  height=bar_h, color=COLOURS["climate"],
-            label=c_label, edgecolor="white", linewidth=0.6)
-    running += clim
-    ax.barh(y, coast, height=bar_h, color=COLOURS["coastal"],
-            label="Coastal-retreat gradient", left=running,
-            edgecolor="white", linewidth=0.6)
-    running += coast
-    ax.barh(y, offset, height=bar_h, color=COLOURS["offset"],
-            label=o_label, left=running, edgecolor="white", linewidth=0.6)
-    running += offset
-    ax.barh(y, unexpl, height=bar_h, color=COLOURS["unexpl"],
-            label="Unexplained", left=running,
-            edgecolor="white", linewidth=0.6)
+    for vals, colour, label in ((clim, "climate", c_label), (coast, "coastal", "Coastal-retreat gradient"),
+                                (offset, "offset", o_label), (unexpl, "unexpl", "Unexplained")):
+        v = np.nan_to_num(np.asarray(vals, dtype=float))
+        ax.barh(y, v, height=bar_h, color=COLOURS[colour], label=label,
+                left=np.where(v >= 0, pos, neg), edgecolor="white", linewidth=0.6)
+        pos += np.clip(v, 0, None)
+        neg += np.clip(v, None, 0)
 
     ax.scatter(obs, y, marker="D", color="black", s=85, zorder=5,
                 label="Observed balanced annual mean")
@@ -3232,7 +3234,7 @@ def plot_cluster_decomposition(partition: pd.DataFrame, fig_path: Path,
     ax.set_title(figlabels["decomp_title"],
                   fontsize=11)
     ax.grid(axis="x", alpha=0.3, linewidth=0.4)
-    ax.legend(loc="lower right", fontsize=8.5, framealpha=0.95)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, fontsize=8.5, frameon=False)
 
     # Right-side per-cluster annotation: mean dist_coast and n
     for i, r in df.iterrows():
@@ -4022,9 +4024,9 @@ def build_report_numbers(fits: dict,
                     "Value": float(_r[_col]),
                     "Unit": _unit,
                     "Note": (f"{_end} of the fitted value across {_n_cov} "
-                             f"climate covariates (the published cumulative "
-                             f"water balance, {_n_cov - 2} decayed-memory "
-                             f"accumulators and the SSM forward recursion), "
+                             f"climate covariates (a water balance with a "
+                             f"running total, {_n_cov - 2} fading memories "
+                             f"(one of them published) and the SSM recursion), "
                              f"forest-free linear-capped "
                              f"specification. NOT an uncertainty on the "
                              f"published fit and not a confidence interval: "
@@ -5303,7 +5305,7 @@ def memory_covariate_fit(distances: pd.DataFrame, fdec) -> tuple[list[dict], pd.
         L0 = long[long["well"].isin(have)]
         for cname, cmap in [("common_cwb", None)] + list(cov.items()):
             if cmap is None:
-                df = build_design(L0, load_cwb())
+                df = build_design(L0, published_covariate())
             else:
                 parts = []
                 for w, g in L0.groupby("well"):
@@ -5526,7 +5528,7 @@ def main() -> None:
           f"d range {distances['dist_coast_m'].min():.0f}–"
           f"{distances['dist_coast_m'].max():.0f} m)")
 
-    cwb = load_cwb()
+    cwb = published_covariate()
 
     # ── Fits ──
     # 1.48.0 (D-354, Martin 2026-11-30: "yes move to the 2010 window"): every headline fit, and everything built on it,
@@ -5837,8 +5839,8 @@ def main() -> None:
     # ── Climate-covariate specification range (25_15, W136) ──
     # How far the published δ₀ and L depend on the CHOICE of climate covariate,
     # measured on the specification the documents quote (forest-free,
-    # linear-capped, all-season). Nothing here is adopted; the CWB stays the
-    # published covariate. The point is that the spread is now a committed
+    # linear-capped, all-season). The published covariate is the fading
+    # memory of D-395. The point is that the spread is now a committed
     # number that moves with the fit, instead of a working-note table that went
     # stale on every run and that no gate could see.
     print("\n  Climate-covariate specification range (forest-free lin-cap) ...")

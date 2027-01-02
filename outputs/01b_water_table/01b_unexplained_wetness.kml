@@ -70,22 +70,22 @@
 <Placemark><name>unexplained: +1.06 m</name><Point><coordinates>-4.3601102,53.1549771,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.30 m</name><Point><coordinates>-4.3599607,53.1549800,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.07 m</name><Point><coordinates>-4.3598113,53.1549830,0</coordinates></Point></Placemark>
-<Placemark><name>unexplained: +1.20 m</name><Point><coordinates>-4.3596619,53.1549859,0</coordinates></Point></Placemark>
+<Placemark><name>unexplained: +1.21 m</name><Point><coordinates>-4.3596619,53.1549859,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.18 m</name><Point><coordinates>-4.3599558,53.1548902,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.19 m</name><Point><coordinates>-4.3598064,53.1548932,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.04 m</name><Point><coordinates>-4.3596570,53.1548961,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.04 m</name><Point><coordinates>-4.3599509,53.1548004,0</coordinates></Point></Placemark>
-<Placemark><name>unexplained: +1.00 m</name><Point><coordinates>-4.3596521,53.1548063,0</coordinates></Point></Placemark>
+<Placemark><name>unexplained: +1.01 m</name><Point><coordinates>-4.3596521,53.1548063,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.05 m</name><Point><coordinates>-4.3587507,53.1547343,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.41 m</name><Point><coordinates>-4.3521716,53.1547746,0</coordinates></Point></Placemark>
-<Placemark><name>reached by well: +1.17 m</name><Point><coordinates>-4.3520124,53.1545979,0</coordinates></Point></Placemark>
+<Placemark><name>reached by well: +1.18 m</name><Point><coordinates>-4.3520124,53.1545979,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.09 m</name><Point><coordinates>-4.3520074,53.1545081,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.48 m</name><Point><coordinates>-4.3480884,53.1539561,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.27 m</name><Point><coordinates>-4.3485317,53.1538574,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.08 m</name><Point><coordinates>-4.3489751,53.1537588,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.01 m</name><Point><coordinates>-4.3495580,53.1534775,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.42 m</name><Point><coordinates>-4.3480639,53.1535070,0</coordinates></Point></Placemark>
-<Placemark><name>reached by well: +1.10 m</name><Point><coordinates>-4.3495531,53.1533877,0</coordinates></Point></Placemark>
+<Placemark><name>reached by well: +1.11 m</name><Point><coordinates>-4.3495531,53.1533877,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.06 m</name><Point><coordinates>-4.3494037,53.1533907,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.62 m</name><Point><coordinates>-4.3483578,53.1534113,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.94 m</name><Point><coordinates>-4.3482084,53.1534142,0</coordinates></Point></Placemark>
@@ -120,7 +120,7 @@
 <Placemark><name>reached by well: +1.48 m</name><Point><coordinates>-4.3477455,53.1531536,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.33 m</name><Point><coordinates>-4.3671633,53.1526791,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.51 m</name><Point><coordinates>-4.3670139,53.1526821,0</coordinates></Point></Placemark>
-<Placemark><name>unexplained: +1.46 m</name><Point><coordinates>-4.3514757,53.1529901,0</coordinates></Point></Placemark>
+<Placemark><name>unexplained: +1.47 m</name><Point><coordinates>-4.3514757,53.1529901,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.53 m</name><Point><coordinates>-4.3492346,53.1530343,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.71 m</name><Point><coordinates>-4.3490852,53.1530373,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +2.09 m</name><Point><coordinates>-4.3484876,53.1530491,0</coordinates></Point></Placemark>
@@ -133,7 +133,7 @@
 <Placemark><name>reached by well: +1.98 m</name><Point><coordinates>-4.3484827,53.1529593,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.27 m</name><Point><coordinates>-4.3483333,53.1529622,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.37 m</name><Point><coordinates>-4.3495236,53.1528488,0</coordinates></Point></Placemark>
-<Placemark><name>reached by well: +1.35 m</name><Point><coordinates>-4.3493742,53.1528518,0</coordinates></Point></Placemark>
+<Placemark><name>reached by well: +1.36 m</name><Point><coordinates>-4.3493742,53.1528518,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.54 m</name><Point><coordinates>-4.3492248,53.1528547,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.08 m</name><Point><coordinates>-4.3490754,53.1528577,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.20 m</name><Point><coordinates>-4.3484778,53.1528695,0</coordinates></Point></Placemark>
@@ -188,7 +188,7 @@
 <Placemark><name>reached by well: +1.29 m</name><Point><coordinates>-4.3490460,53.1523188,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.65 m</name><Point><coordinates>-4.3488966,53.1523217,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.71 m</name><Point><coordinates>-4.3487472,53.1523247,0</coordinates></Point></Placemark>
-<Placemark><name>reached by well: +1.63 m</name><Point><coordinates>-4.3481495,53.1523365,0</coordinates></Point></Placemark>
+<Placemark><name>reached by well: +1.64 m</name><Point><coordinates>-4.3481495,53.1523365,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.13 m</name><Point><coordinates>-4.3496387,53.1522172,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.35 m</name><Point><coordinates>-4.3493399,53.1522231,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.40 m</name><Point><coordinates>-4.3491905,53.1522260,0</coordinates></Point></Placemark>
@@ -203,7 +203,7 @@
 <Placemark><name>reached by well: +1.03 m</name><Point><coordinates>-4.3487374,53.1521451,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.48 m</name><Point><coordinates>-4.3493301,53.1520434,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.57 m</name><Point><coordinates>-4.3491807,53.1520464,0</coordinates></Point></Placemark>
-<Placemark><name>reached by well: +1.62 m</name><Point><coordinates>-4.3490313,53.1520493,0</coordinates></Point></Placemark>
+<Placemark><name>reached by well: +1.63 m</name><Point><coordinates>-4.3490313,53.1520493,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.07 m</name><Point><coordinates>-4.3488819,53.1520523,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.05 m</name><Point><coordinates>-4.3694400,53.1505659,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.13 m</name><Point><coordinates>-4.3498001,53.1496965,0</coordinates></Point></Placemark>
@@ -212,7 +212,7 @@
 <Placemark><name>shadow: +1.25 m</name><Point><coordinates>-4.3499446,53.1496037,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +2.46 m</name><Point><coordinates>-4.3496458,53.1496096,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.05 m</name><Point><coordinates>-4.3489943,53.1486335,0</coordinates></Point></Placemark>
-<Placemark><name>reached by well: +1.18 m</name><Point><coordinates>-4.3491388,53.1485407,0</coordinates></Point></Placemark>
+<Placemark><name>reached by well: +1.19 m</name><Point><coordinates>-4.3491388,53.1485407,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.11 m</name><Point><coordinates>-4.3491339,53.1484509,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.06 m</name><Point><coordinates>-4.3688187,53.1474314,0</coordinates></Point></Placemark>
 <Placemark><name>floor edge: +1.65 m</name><Point><coordinates>-4.3492440,53.1477294,0</coordinates></Point></Placemark>
@@ -225,12 +225,12 @@
 <Placemark><name>unexplained: +1.10 m</name><Point><coordinates>-4.3699989,53.1471381,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.49 m</name><Point><coordinates>-4.3698495,53.1471411,0</coordinates></Point></Placemark>
 <Placemark><name>floor edge: +1.29 m</name><Point><coordinates>-4.3691026,53.1471560,0</coordinates></Point></Placemark>
-<Placemark><name>unexplained: +1.05 m</name><Point><coordinates>-4.3607370,53.1473222,0</coordinates></Point></Placemark>
+<Placemark><name>unexplained: +1.04 m</name><Point><coordinates>-4.3607370,53.1473222,0</coordinates></Point></Placemark>
 <Placemark><name>floor edge: +1.44 m</name><Point><coordinates>-4.3493836,53.1475469,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.40 m</name><Point><coordinates>-4.3490848,53.1475528,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.07 m</name><Point><coordinates>-4.3487860,53.1475587,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.22 m</name><Point><coordinates>-4.3486367,53.1475616,0</coordinates></Point></Placemark>
-<Placemark><name>unexplained: +1.34 m</name><Point><coordinates>-4.3484873,53.1475646,0</coordinates></Point></Placemark>
+<Placemark><name>unexplained: +1.35 m</name><Point><coordinates>-4.3484873,53.1475646,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.47 m</name><Point><coordinates>-4.3701434,53.1470454,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.06 m</name><Point><coordinates>-4.3693964,53.1470602,0</coordinates></Point></Placemark>
 <Placemark><name>floor edge: +1.37 m</name><Point><coordinates>-4.3692471,53.1470632,0</coordinates></Point></Placemark>
@@ -262,7 +262,7 @@
 <Placemark><name>floor edge: +1.94 m</name><Point><coordinates>-4.3447085,53.1468299,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.58 m</name><Point><coordinates>-4.3666631,53.1463054,0</coordinates></Point></Placemark>
 <Placemark><name>floor edge: +1.45 m</name><Point><coordinates>-4.3665137,53.1463084,0</coordinates></Point></Placemark>
-<Placemark><name>shadow: +1.19 m</name><Point><coordinates>-4.3541149,53.1465543,0</coordinates></Point></Placemark>
+<Placemark><name>shadow: +1.18 m</name><Point><coordinates>-4.3541149,53.1465543,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.33 m</name><Point><coordinates>-4.3466456,53.1467018,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.39 m</name><Point><coordinates>-4.3464962,53.1467047,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.74 m</name><Point><coordinates>-4.3463468,53.1467077,0</coordinates></Point></Placemark>
@@ -273,16 +273,16 @@
 <Placemark><name>unexplained: +1.36 m</name><Point><coordinates>-4.3464913,53.1466149,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.41 m</name><Point><coordinates>-4.3461926,53.1466208,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.58 m</name><Point><coordinates>-4.3460432,53.1466237,0</coordinates></Point></Placemark>
-<Placemark><name>floor edge: +1.89 m</name><Point><coordinates>-4.3458938,53.1466267,0</coordinates></Point></Placemark>
+<Placemark><name>floor edge: +1.90 m</name><Point><coordinates>-4.3458938,53.1466267,0</coordinates></Point></Placemark>
 <Placemark><name>floor edge: +1.39 m</name><Point><coordinates>-4.3472334,53.1465104,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.25 m</name><Point><coordinates>-4.3467852,53.1465192,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.25 m</name><Point><coordinates>-4.3466358,53.1465221,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.80 m</name><Point><coordinates>-4.3464864,53.1465251,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.80 m</name><Point><coordinates>-4.3460383,53.1465339,0</coordinates></Point></Placemark>
-<Placemark><name>shadow: +1.12 m</name><Point><coordinates>-4.3543989,53.1462789,0</coordinates></Point></Placemark>
+<Placemark><name>shadow: +1.11 m</name><Point><coordinates>-4.3543989,53.1462789,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.18 m</name><Point><coordinates>-4.3472285,53.1464205,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.22 m</name><Point><coordinates>-4.3638001,53.1459128,0</coordinates></Point></Placemark>
-<Placemark><name>unexplained: +1.04 m</name><Point><coordinates>-4.3640890,53.1457272,0</coordinates></Point></Placemark>
+<Placemark><name>unexplained: +1.03 m</name><Point><coordinates>-4.3640890,53.1457272,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.12 m</name><Point><coordinates>-4.3666235,53.1455869,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.17 m</name><Point><coordinates>-4.3652742,53.1455238,0</coordinates></Point></Placemark>
 <Placemark><name>floor edge: +1.27 m</name><Point><coordinates>-4.3654186,53.1454310,0</coordinates></Point></Placemark>
@@ -299,23 +299,23 @@
 <Placemark><name>unexplained: +1.01 m</name><Point><coordinates>-4.3648063,53.1451735,0</coordinates></Point></Placemark>
 <Placemark><name>floor edge: +1.28 m</name><Point><coordinates>-4.3646569,53.1451764,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.02 m</name><Point><coordinates>-4.3604743,53.1452595,0</coordinates></Point></Placemark>
-<Placemark><name>unexplained: +2.21 m</name><Point><coordinates>-4.3595780,53.1452772,0</coordinates></Point></Placemark>
+<Placemark><name>unexplained: +2.20 m</name><Point><coordinates>-4.3595780,53.1452772,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.93 m</name><Point><coordinates>-4.3701789,53.1449767,0</coordinates></Point></Placemark>
 <Placemark><name>floor edge: +1.23 m</name><Point><coordinates>-4.3600212,53.1451785,0</coordinates></Point></Placemark>
-<Placemark><name>floor edge: +1.98 m</name><Point><coordinates>-4.3598719,53.1451815,0</coordinates></Point></Placemark>
+<Placemark><name>floor edge: +1.97 m</name><Point><coordinates>-4.3598719,53.1451815,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +3.23 m</name><Point><coordinates>-4.3470252,53.1454355,0</coordinates></Point></Placemark>
 <Placemark><name>floor edge: +2.24 m</name><Point><coordinates>-4.3755515,53.1447797,0</coordinates></Point></Placemark>
 <Placemark><name>floor edge: +1.20 m</name><Point><coordinates>-4.3649458,53.1449909,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.83 m</name><Point><coordinates>-4.3630039,53.1450295,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.04 m</name><Point><coordinates>-4.3601657,53.1450858,0</coordinates></Point></Placemark>
-<Placemark><name>floor edge: +1.50 m</name><Point><coordinates>-4.3600163,53.1450887,0</coordinates></Point></Placemark>
+<Placemark><name>floor edge: +1.49 m</name><Point><coordinates>-4.3600163,53.1450887,0</coordinates></Point></Placemark>
 <Placemark><name>floor edge: +2.11 m</name><Point><coordinates>-4.3756960,53.1446869,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.39 m</name><Point><coordinates>-4.3755466,53.1446898,0</coordinates></Point></Placemark>
-<Placemark><name>unexplained: +1.01 m</name><Point><coordinates>-4.3604595,53.1449900,0</coordinates></Point></Placemark>
-<Placemark><name>unexplained: +1.33 m</name><Point><coordinates>-4.3601608,53.1449960,0</coordinates></Point></Placemark>
+<Placemark><name>unexplained: +1.00 m</name><Point><coordinates>-4.3604595,53.1449900,0</coordinates></Point></Placemark>
+<Placemark><name>unexplained: +1.32 m</name><Point><coordinates>-4.3601608,53.1449960,0</coordinates></Point></Placemark>
 <Placemark><name>floor edge: +1.93 m</name><Point><coordinates>-4.3756910,53.1445971,0</coordinates></Point></Placemark>
-<Placemark><name>unexplained: +1.12 m</name><Point><coordinates>-4.3603052,53.1449032,0</coordinates></Point></Placemark>
-<Placemark><name>unexplained: +1.67 m</name><Point><coordinates>-4.3601558,53.1449061,0</coordinates></Point></Placemark>
+<Placemark><name>unexplained: +1.11 m</name><Point><coordinates>-4.3603052,53.1449032,0</coordinates></Point></Placemark>
+<Placemark><name>unexplained: +1.66 m</name><Point><coordinates>-4.3601558,53.1449061,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +2.00 m</name><Point><coordinates>-4.3758354,53.1445043,0</coordinates></Point></Placemark>
 <Placemark><name>floor edge: +2.59 m</name><Point><coordinates>-4.3759798,53.1444115,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.14 m</name><Point><coordinates>-4.3674654,53.1445811,0</coordinates></Point></Placemark>
@@ -334,29 +334,29 @@
 <Placemark><name>unexplained: +1.25 m</name><Point><coordinates>-4.3765476,53.1438607,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.71 m</name><Point><coordinates>-4.3759501,53.1438726,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.14 m</name><Point><coordinates>-4.3744464,53.1437228,0</coordinates></Point></Placemark>
-<Placemark><name>unexplained: +1.23 m</name><Point><coordinates>-4.3563673,53.1439922,0</coordinates></Point></Placemark>
-<Placemark><name>floor edge: +1.26 m</name><Point><coordinates>-4.3562179,53.1439952,0</coordinates></Point></Placemark>
+<Placemark><name>unexplained: +1.22 m</name><Point><coordinates>-4.3563673,53.1439922,0</coordinates></Point></Placemark>
+<Placemark><name>floor edge: +1.25 m</name><Point><coordinates>-4.3562179,53.1439952,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +2.27 m</name><Point><coordinates>-4.3769758,53.1434925,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.04 m</name><Point><coordinates>-4.3745859,53.1435402,0</coordinates></Point></Placemark>
-<Placemark><name>unexplained: +1.40 m</name><Point><coordinates>-4.3565117,53.1438994,0</coordinates></Point></Placemark>
+<Placemark><name>unexplained: +1.39 m</name><Point><coordinates>-4.3565117,53.1438994,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.47 m</name><Point><coordinates>-4.3563624,53.1439024,0</coordinates></Point></Placemark>
-<Placemark><name>unexplained: +1.15 m</name><Point><coordinates>-4.3562130,53.1439053,0</coordinates></Point></Placemark>
+<Placemark><name>unexplained: +1.14 m</name><Point><coordinates>-4.3562130,53.1439053,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.62 m</name><Point><coordinates>-4.3566562,53.1438067,0</coordinates></Point></Placemark>
-<Placemark><name>unexplained: +1.44 m</name><Point><coordinates>-4.3563574,53.1438126,0</coordinates></Point></Placemark>
-<Placemark><name>unexplained: +1.48 m</name><Point><coordinates>-4.3562081,53.1438155,0</coordinates></Point></Placemark>
+<Placemark><name>unexplained: +1.43 m</name><Point><coordinates>-4.3563574,53.1438126,0</coordinates></Point></Placemark>
+<Placemark><name>unexplained: +1.47 m</name><Point><coordinates>-4.3562081,53.1438155,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.15 m</name><Point><coordinates>-4.3560587,53.1438185,0</coordinates></Point></Placemark>
-<Placemark><name>unexplained: +1.88 m</name><Point><coordinates>-4.3563525,53.1437228,0</coordinates></Point></Placemark>
+<Placemark><name>unexplained: +1.87 m</name><Point><coordinates>-4.3563525,53.1437228,0</coordinates></Point></Placemark>
 <Placemark><name>floor edge: +1.09 m</name><Point><coordinates>-4.3562031,53.1437257,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.20 m</name><Point><coordinates>-4.3424606,53.1439970,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.20 m</name><Point><coordinates>-4.3423112,53.1439999,0</coordinates></Point></Placemark>
-<Placemark><name>unexplained: +1.90 m</name><Point><coordinates>-4.3563476,53.1436329,0</coordinates></Point></Placemark>
+<Placemark><name>unexplained: +1.89 m</name><Point><coordinates>-4.3563476,53.1436329,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.10 m</name><Point><coordinates>-4.3427545,53.1439013,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.15 m</name><Point><coordinates>-4.3426051,53.1439042,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.06 m</name><Point><coordinates>-4.3424557,53.1439072,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.21 m</name><Point><coordinates>-4.3423063,53.1439101,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.13 m</name><Point><coordinates>-4.3428989,53.1438085,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.07 m</name><Point><coordinates>-4.3427496,53.1438115,0</coordinates></Point></Placemark>
-<Placemark><name>reached by well: +1.10 m</name><Point><coordinates>-4.3426002,53.1438144,0</coordinates></Point></Placemark>
+<Placemark><name>reached by well: +1.11 m</name><Point><coordinates>-4.3426002,53.1438144,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.53 m</name><Point><coordinates>-4.3424508,53.1438174,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.73 m</name><Point><coordinates>-4.3423014,53.1438203,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.09 m</name><Point><coordinates>-4.3647026,53.1432874,0</coordinates></Point></Placemark>
@@ -382,7 +382,7 @@
 <Placemark><name>reached by well: +1.07 m</name><Point><coordinates>-4.3446621,53.1432344,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.15 m</name><Point><coordinates>-4.3443633,53.1432402,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.18 m</name><Point><coordinates>-4.3442140,53.1432432,0</coordinates></Point></Placemark>
-<Placemark><name>reached by well: +1.04 m</name><Point><coordinates>-4.3446572,53.1431445,0</coordinates></Point></Placemark>
+<Placemark><name>reached by well: +1.05 m</name><Point><coordinates>-4.3446572,53.1431445,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.18 m</name><Point><coordinates>-4.3445078,53.1431475,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.14 m</name><Point><coordinates>-4.3443585,53.1431504,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.31 m</name><Point><coordinates>-4.3442091,53.1431534,0</coordinates></Point></Placemark>
@@ -428,7 +428,7 @@
 <Placemark><name>shadow: +1.60 m</name><Point><coordinates>-4.3754728,53.1406453,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.32 m</name><Point><coordinates>-4.3757666,53.1405495,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.61 m</name><Point><coordinates>-4.3756172,53.1405525,0</coordinates></Point></Placemark>
-<Placemark><name>shadow: +1.46 m</name><Point><coordinates>-4.3677010,53.1407103,0</coordinates></Point></Placemark>
+<Placemark><name>shadow: +1.47 m</name><Point><coordinates>-4.3677010,53.1407103,0</coordinates></Point></Placemark>
 <Placemark><name>floor edge: +1.25 m</name><Point><coordinates>-4.3733520,53.1401482,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +1.24 m</name><Point><coordinates>-4.3711067,53.1401030,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.09 m</name><Point><coordinates>-4.3746814,53.1398519,0</coordinates></Point></Placemark>
@@ -461,7 +461,7 @@
 <Placemark><name>shadow: +1.57 m</name><Point><coordinates>-4.3689711,53.1393363,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.87 m</name><Point><coordinates>-4.3729988,53.1391662,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.74 m</name><Point><coordinates>-4.3728495,53.1391692,0</coordinates></Point></Placemark>
-<Placemark><name>shadow: +1.24 m</name><Point><coordinates>-4.3727001,53.1391721,0</coordinates></Point></Placemark>
+<Placemark><name>shadow: +1.25 m</name><Point><coordinates>-4.3727001,53.1391721,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.34 m</name><Point><coordinates>-4.3725508,53.1391751,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.75 m</name><Point><coordinates>-4.3724014,53.1391781,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.79 m</name><Point><coordinates>-4.3692649,53.1392406,0</coordinates></Point></Placemark>
@@ -477,8 +477,8 @@
 <Placemark><name>shadow: +2.93 m</name><Point><coordinates>-4.3693450,53.1379802,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +1.09 m</name><Point><coordinates>-4.3590396,53.1381850,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +2.87 m</name><Point><coordinates>-4.3694894,53.1378874,0</coordinates></Point></Placemark>
-<Placemark><name>reached by well: +1.75 m</name><Point><coordinates>-4.3676725,53.1374741,0</coordinates></Point></Placemark>
-<Placemark><name>unexplained: +2.37 m</name><Point><coordinates>-4.3676676,53.1373842,0</coordinates></Point></Placemark>
+<Placemark><name>reached by well: +1.76 m</name><Point><coordinates>-4.3676725,53.1374741,0</coordinates></Point></Placemark>
+<Placemark><name>unexplained: +2.38 m</name><Point><coordinates>-4.3676676,53.1373842,0</coordinates></Point></Placemark>
 <Placemark><name>shadow: +2.49 m</name><Point><coordinates>-4.3678120,53.1372915,0</coordinates></Point></Placemark>
 <Placemark><name>unexplained: +2.69 m</name><Point><coordinates>-4.3676626,53.1372944,0</coordinates></Point></Placemark>
 <Placemark><name>reached by well: +1.98 m</name><Point><coordinates>-4.3675133,53.1372974,0</coordinates></Point></Placemark>

@@ -44,7 +44,7 @@ PIPELINE_RELEASE_DATE = "2026-10-02"    # ISO date this release string was cut
 #   result as a literal — "NSE -3.21" — against the no-hardcoded-values rule,
 #   and it had drifted. The reason string now names the condition without the
 #   number; the value lives in 08_perwell_nse.csv. Behaviour unchanged.
-__version__ = "1.173.0"  # 2026-12-29 (changelog 2026-12-29e; D-393, SQ-19, SQ-20; Martin 2026-12-29: "NW11 is on the border, but it's still within the main forest. I don't agree with it being left out."): WELLSET_MAIN_FOREST_10 (NW11 added) and FOREST_*, Script 48g; MOVING_*, Script 48h. Additive: WELLSET_MAIN_FOREST keeps its nine wells until the Paper M redraft enters the document. Was "1.172.0"  # 2026-12-29 (changelog 2026-12-29d; SQ-18; Martin 2026-12-29: "Yes, add the new step"): BALANCE_SHORE_*, Script 48f. Additive; no value moves. Was "1.171.0"  # 2026-12-29 (changelog 2026-12-29d; SQ-14 to SQ-17; Martin 2026-12-29: "Yes, build the one pipeline step covering the one-way flow and the vapor transpiration and lake checks"): BALANCE_*, Script 48e's rules, fixed in the question register before each test was first run. Additive; no value moves. Was "1.170.0"  # 2026-12-29 (changelog 2026-12-29c; SQ-13; Martin 2026-12-29: "yes, register the 2000 rainfall test and build it", then "yes, approve the rule as written"): WET2000_*, Script 39d's decision rule, fixed in the question register before the step was first run. Additive; no value moves. Was "1.169.0"  # 2026-12-29 (changelog 2026-12-29b; D-392 (2); Martin 2026-12-29: "I think we do drop the 7 late starters"): OPEN_SET_NAME, OPEN_SET_LAND_COVER, OPEN_SET_FIRST_READ_BY and OPEN_SET_RANWELL_KEEP, the one open-set rule Paper M is defined on (utils/well_sets.open_set_wells() applies it; Scripts 44, 48, 48b, 48d, 50a, 50b and 51 read it). Additive; no value moves. Was "1.168.0"  # 2026-12-29 (changelog 2026-12-29a; SQ-12; Martin 2026-12-29: "But what we haven't done is look at the 1989 to 96 dry spell along with the 2005 to 2009 wet spell to see what there might be"): EXTREMES_*, Script 39c's decision rule, fixed before the step was first run. Additive; no value moves. Was "1.167.0"  # 2026-12-28 (changelog 2026-12-28m; SQ-11; Martin 2026-12-28: "Build the register and check the January 2018 split medians at the 30 wells with records from January 2010 against all 66"): SPLITEARLY_TOL, Script 48d's materiality tolerance, fixed before the step was first run. Additive; no value moves. Was "1.166.0"  # 2026-12-28 (changelog 2026-12-28l; SQ-10; Martin 2026-12-28: "register the 2005-09 hindcast and build it"): HC0509_START, HC0509_END, HC0509_MIN_MONTHS, HC0509_MIN_OPEN_WELLS and HC0509_NSE_MIN, Script 39b's window and decision rule, fixed before the step was first run. Additive; no value moves. Was "1.165.0"  # 2026-12-28 (changelog 2026-12-28i; D-391; Martin's coordinator card rv22-02, "Fix CEH18"): FIGURE_WELL_FIXED and FIGURE_WELL_TIE_TOL, the figure well Script 48 draws for a set whose median-nearest rule ties (the open dune: CEH18 and D8 equidistant from the median of 50), fixed here as CEH18 by Martin's decision, so Script 48 and tools/fig_well_lint.py read one documented choice and nothing recomputes the tie. Additive; no value moves. Was "1.164.0"  # 2026-12-28 (changelog 2026-12-28a; Martin's coordinator card on the Gemini review of PaperM_JoH v1_13, Q7: "Add it and build the synthetic test"): ESTSYN_* for the new Script 48c, the estimator synthetic test (OLS on monthly changes against Pastas levels + AR(1)), with its materiality and attribution rule fixed before the step was first run. Additive. Was "1.163.0"  # 2026-12-27 (D-387): the PASTAS_ROBUST_TOL comment names Script 48b, the Pastas robustness check's own step (it was Script 50e's E20). Comment only; no value moves. Was "1.162.0"  # 2026-12-27 (changelog 2026-12-27k; Martin, NRG coordinator chat: "the Pastas re-run becomes a pipeline step"): PASTAS_ROBUST_TOL = 0.02 for Script 50e's E20 (utils/pastas_robustness.py), the materiality rule fixed in scratch/pastas_rerun/PLAN.md before any Pastas number was seen. Additive. Was "1.161.0"  # 2026-12-26 (Martin, Paper M v1_137 review Q3: "correct the raw CCW CSV rows"): CCW_CORRECTED_READINGS retired; the WMC3 and NW8 1995-05 1 m errors are corrected in data/ccw_1989_1996_depths.csv itself (data/CCW_1989_1996_PROVENANCE.md), so the correction is applied once. No value moves. Was "1.160.1"  # 2026-12-23 (changelog 2026-12-23c, D-383 (5); Martin: "yes, publish the UKCP 18-factor file and its derivation scripts"): comments only - the per-sample factor file is public (data/ukcp18/, paths.UKCP18_SAMPLE_FACTORS) and its derivation is in tools/ukcp18/ (data/ukcp18/README.md). No value moves. Was "1.160.0"  # 2026-12-21 (D-382; Martin approved the Paper M projection draft): UKCP18_BASELINE_FIRST_YEAR/LAST_YEAR (b8110: 1981-2010), Paper M §3.7 fields. Additive. Was "1.159.0"  # 2026-12-20 (Martin, Paper M Table 1: "approve the Table 1 cells, bind 16 km"): LIDAR_DTM_FLOWN_FIRST_YEAR/LAST_YEAR (NRW 2 m DTM, flown 2021-22, report8 §3.1.2); RAF_VALLEY_OSGB_* now read by Script 48. Additive. Was "1.158.0"  # 2026-12-20 (D-382; Martin: "let's not recompute the heat index"): UKCP18_SCENARIOS re-derived from UKCP18 land-prob (Wales, RCP8.5, b8110, Nov-Mar/May-Sep, p50) with Thornthwaite PET at the baseline heat index; UKCP18_PET_METHODS added for Script 50b's method comparison. Was "1.157.0"  # 2026-12-19 (D-379): BOUNDARY_ONE_SIDED_LEVEL = 0.95, CONSENSUS_JACK_N_BOOT = 1000, CONSENSUS_JACK_SEED = 1000 (Script 02's boundary rule: margin significantly above zero by a leave-one-year-out jackknife). BOUNDARY_GAP_BELOW_QUANTILE stays for Script 07's cutoff sweep and the informational gap. Was "1.156.0"  # 2026-12-07 (J-58, T-181; Martin q-2026-12-07-01b-lidar-design "2. As 1, but the 2020-22 WG DTM is the headline (its date is known) and newborough_dem.tif the second row"): LIDAR_DGPS_* for Script 01b's LiDAR-against-DGPS measurement (the DEMs, sampling, outlier and within-tolerance thresholds, the 2010 DGPS survey year of D-182). Additive. Was "1.155.0"  # 2026-12-06 (J-55, T-185/T-180; Martin q-2026-12-06-j55-borehole-b "1. B: C3 = 6.5 m (NH1/NH2), the per-cluster set above; T-180 wedge along the borehole plane"): DRAWDOWN_BOREHOLES, DRAWDOWN_B_BY_CLUSTER (C1 6.5 assigned, C2 3.65 measured, C3 6.5 measured, C4 12.8 assigned lower bound) and DRAWDOWN_B_PROFILE (the 15 -> 2 m wedge, a labelled sensitivity). DRAWDOWN_B_M is now DRAWDOWN_B_BY_CLUSTER[3], the C3 value lambda is built from: 5.0 -> 6.5. Was "1.154.0"  # 2026-12-05 (J-42, card review-2026-12-05-paperC-four-edits): SOURCE_EDGE_BANDS_OPEN_M, SOURCE_EDGE_QUOTE_WELLS (the drained excess by signed distance from the plantation edge, D-356 method note beside them). Additive. Was "1.153.0"  # 2026-12-03 (Martin, coordinator page 07:09Z: "Approve the test"): RECHARGE_WITHIN_FOREST_LABEL, RECHARGE_WITHIN_OPEN_LABEL, the recharge shift within the Western Dune cluster (C3f against C3o). Additive. Was "1.152.0"  # 2026-12-03 (J-40, D-362; Martin: "we need to calculate a per-well value"; "yes, 8 months is fine"): REC_PER_WELL_MIN_FALLS for Script 16's per-well recession ratio; WELLSET_MAIN_FOREST and WELLSET_COASTAL_FOREST, the two forest well sets Paper M names by location (D-362 (3), R3). Additive. Was "1.151.0"  # 2026-12-02 (Martin: "c4 findings should be a pipeline step even if its a sentence, all numbers have to be traceable fields"; J-36): FW_* for Script 56, forest against warren, the rule fixed before the run. Additive. Was "1.150.0"  # 2026-12-01 (Martin: "the interception graphs don't look that much different between periods.... They need to be averaged"): RECHARGE_BOOT, RECHARGE_SEED for the group averages. Additive. Was "1.149.0"  # 2026-11-30 (Martin: "make it a pipeline test. The only things I can see is that the canopy started to close around those dates"): RECHARGE_* for the recharge-shift test (beta_1 before and after the fall, forest against open; the increased-interception reading). Additive. Was "1.148.0"  # 2026-11-30 (Martin: "extend water balance back over the fall"): FALL_WB_* for Script 55 Stage L, the water balance over the 2009 fall, with the forest and boundary rules fixed before the run. Additive. Was "1.147.0"  # 2026-11-30 (Martin: "start with CEH11 and the source fit"): REF_CHECK_* (is an inland reference coast-affected?) and SOURCE_* (where the 2009 drawdown came from: diffusive arrival from the shore, the plantation edge, the 1998 fellings or a free point, against one drop everywhere at once). Additive. Was "1.146.0"  # 2026-11-30 (Martin: "CEH10 is not the best well. It is topped up when the NW4 slack tops up. Ceh8 or ceh9, or 11 would be better"; chose CEH11): CASE_REFERENCES ceh10 -> ceh11 (Script 38 case study). Was "1.145.0"  # 2026-11-30 (D-354, Martin: "Easting"): BACI_DRIFT_DESIGN coastal_free -> easting; the 2010 coastal fit gives no Impact-Forest coastal differential. Was "1.144.0"  # 2026-11-30 (D-354): COASTAL_FIT_START = RECORD_FIT_START, Script 25's headline coastal fit window. Was "1.143.0"  # 2026-11-30 (Martin: "shorten the comparison window to only where all wells have water in them during the summer"): FALL_SENSITIVITY_WINDOWS, FALL_WET_SEARCH_*, FALL_DRY_COUNT_YEARS, FALL_WIN_MIN_* (Script 25, 25_29). Additive. Was "1.142.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"; then "present both, which is more honest"): the fall on the mean spring level (MSL_SPRING_MONTHS, MSL_MIN_MONTHS_PER_SPRING, FALL_MIN_SPRINGS) and on the summer minimum beside it (FALL_SUMMER_MONTHS, FALL_MIN_SUMMERS). Was "1.141.0"  # 2026-11-30 (Martin: "Add every number marked into the pipeline"; Paper C replacement): the FALL_* constants of utils/fall_decomposition.py (Script 25 25_23..25_26). Was "1.140.0"  # 2026-11-29 (D-352): BOUNDARY_MARGIN and CORE_MARGIN retired; BOUNDARY_GAP_BELOW_QUANTILE = 0.5 bounds the search for the gap in the consensus margins that sets the boundary wells (Script 02). Was "1.139.0"  # 2026-11-28 (D-348 (4), Martin: "Move the threshold to 0.4"): BOUNDARY_MARGIN 0.25 -> 0.40; CORE_MARGIN = 0.70 marks the core wells on the membership map (Script 02, Paper 1 Figure 5). Was "1.138.0"  # 2026-11-27 (D-347 (4) Note): SPRING_SUMMER_GAP_MIN_YEARS, _LONG_START, _LONG_MIN_YEARS for Script 26d. Was "1.137.0"  # 2026-11-27 (D-349 (12)): PRECANOPY_ANALOGUE {4: 3, 5: 3} (C3f -> C3o). Was "1.136.0"  # 2026-11-27 (D-349 (8)): LANDCOVER_EDGE_M = 50 and LANDCOVER_EDGE_POLYGONS replace LANDCOVER_SET_ASIDE_WELLS (the edge rule). Was "1.135.0"  # 2026-11-27 (D-348): four hydrogeological clusters; five cluster-level groups (C3o, C3f); HYDRO_CLUSTER_LABELS, CLUSTER_SHORT, GROUP_HYDRO_CLUSTER, BOUNDARY_MARGIN, CONSENSUS_*, CLUSTER_SUBGROUP_K, LANDCOVER_SET_ASIDE_WELLS. Was "1.134.0"  # Hollingham (2026) - 2026-11-26 (D-347). RECORD_FIT_START = 2010-01-01: one record window for
+__version__ = "1.189.0"  # 2027-01-01 (changelog 2027-01-01e; SQ-42; Martin, NRG coordinator thread, 13:58 UTC): WEATHER_LEVEL_SPAN, Script 48w. Was "1.188.0"  # 2027-01-01 (changelog 2027-01-01c; SQ-41; Martin, NRG coordinator thread, 13:28 UTC): the FOREST_LEVEL_* settings of Script 48v. Was "1.187.0"  # 2026-12-31 (changelog 2026-12-31k; SQ-39, SQ-40; Martin, NRG coordinator thread, 19:44 UTC): the FORECAST_2026_* and LEARNT_* settings of Scripts 48t and 48u. Was "1.186.0"  # 2026-12-31 (changelog 2026-12-31i; SQ-38; Martin, NRG coordinator thread, 19:11 and 19:14 UTC): FELLED_BLOCK_WELLS and FELLED_BLOCK_SPLIT, for Scripts 48 and 48s. Additive. Was "1.185.0"  # 2026-12-31 (changelog 2026-12-31h; SQ-37; Martin, NRG coordinator thread, 16:21 and 18:54 UTC): TRANSFER_DISTANCE_BANDS_M and TRANSFER_CORRECTION_MONTHS, for Script 48r. Additive. Was "1.184.0"  # 2026-12-31 (changelog 2026-12-31g; SQ-36; Martin, NRG coordinator thread, 16:06 and 16:10 UTC): RANWELL_PRINTED_ANNUAL_MM, for Script 48q. Additive. Was "1.183.0"  # 2026-12-31 (changelog 2026-12-31f): PAPER_M_FLOOR_FILES takes the 1989-96 figure as two (open ground, forest link). Was "1.182.0"  # 2026-12-31 (changelog 2026-12-31e; Martin, NRG coordinator thread, 14:05 and 14:09 UTC): WEATHER_* for Script 48p, the weather of the test periods. Additive. Was "1.181.0"  # 2026-12-31 (changelog 2026-12-31a; Martin, NRG coordinator thread, 10:12 UTC: "Yes, please add it."): FLOOD_OUTLINE_* for Script 47d's check against the aerial flood outlines. Was "1.180.0"  # 2026-12-31 (changelog 2026-12-31a; Martin, NRG coordinator thread, 07:35 UTC): DEPTH_WATER_* for Scripts 47c and 47d (SQ-35). Was "1.179.0"  # 2026-12-30 (changelog 2026-12-30b; SQ-34; Gemini's review sent by Martin 23:03 UTC): DOME_STORE_* and DOME_SPILL_* for Script 48o. Was "1.178.0"  # 2026-12-30 (changelog 2026-12-30b; SQ-30 to SQ-33; Martin, NRG coordinator thread: "We shouldn't be hiding weaknesses, we should be exploring them"): DOME_JOIN_MAX_M, DOME_CHECK_*, DOME_HOLDOUT_*, DOME_CEILING*, DOME_FRESH_*. Was "1.177.0"  # 2026-12-30 (changelog 2026-12-30b; SQ-28, SQ-29; Martin, NRG coordinator thread: "It needs adding to the pipeline so we can recover it should we need it later"): DOME_*, Script 48m. Additive; no value moves. Was "1.176.0"  # 2026-12-30 (changelog 2026-12-30b; SQ-27; Martin, NRG coordinator thread: "Let's use 3 meters instead of 3.7 meters"): DRAINAGE_DATUM can be set for one process by NRG_FIXED_FLOOR_M; PAPER_M_FLOOR_M (Script 48l). Was "1.175.0"  # 2026-12-30 (changelog 2026-12-30b; SQ-26; Martin, NRG coordinator thread: "it should be a proper test"): FALL_ORIGIN_* (Script 26e). Was "1.174.0"  # 2026-12-30 (D-395: COASTAL_RAIN_MEMORY_HALF_LIFE_MO; changelog 2026-12-30b; SQ-23 to SQ-25; Martin 2026-12-30: "we need to use the clan, faglan rainfall throughout the corpus"): WARREN_RAIN_*, the record that drives every model (utils/warren_rain.py); RAIN_GAUGE_*, Script 48j; RAIN_CHECK_* and RAIN_PEAKS_*, Script 48k. Was "1.173.0"  # 2026-12-29 (changelog 2026-12-29e; D-393, SQ-19, SQ-20; Martin 2026-12-29: "NW11 is on the border, but it's still within the main forest. I don't agree with it being left out."): WELLSET_MAIN_FOREST_10 (NW11 added) and FOREST_*, Script 48g; MOVING_*, Script 48h. Additive: WELLSET_MAIN_FOREST keeps its nine wells until the Paper M redraft enters the document. Was "1.172.0"  # 2026-12-29 (changelog 2026-12-29d; SQ-18; Martin 2026-12-29: "Yes, add the new step"): BALANCE_SHORE_*, Script 48f. Additive; no value moves. Was "1.171.0"  # 2026-12-29 (changelog 2026-12-29d; SQ-14 to SQ-17; Martin 2026-12-29: "Yes, build the one pipeline step covering the one-way flow and the vapor transpiration and lake checks"): BALANCE_*, Script 48e's rules, fixed in the question register before each test was first run. Additive; no value moves. Was "1.170.0"  # 2026-12-29 (changelog 2026-12-29c; SQ-13; Martin 2026-12-29: "yes, register the 2000 rainfall test and build it", then "yes, approve the rule as written"): WET2000_*, Script 39d's decision rule, fixed in the question register before the step was first run. Additive; no value moves. Was "1.169.0"  # 2026-12-29 (changelog 2026-12-29b; D-392 (2); Martin 2026-12-29: "I think we do drop the 7 late starters"): OPEN_SET_NAME, OPEN_SET_LAND_COVER, OPEN_SET_FIRST_READ_BY and OPEN_SET_RANWELL_KEEP, the one open-set rule Paper M is defined on (utils/well_sets.open_set_wells() applies it; Scripts 44, 48, 48b, 48d, 50a, 50b and 51 read it). Additive; no value moves. Was "1.168.0"  # 2026-12-29 (changelog 2026-12-29a; SQ-12; Martin 2026-12-29: "But what we haven't done is look at the 1989 to 96 dry spell along with the 2005 to 2009 wet spell to see what there might be"): EXTREMES_*, Script 39c's decision rule, fixed before the step was first run. Additive; no value moves. Was "1.167.0"  # 2026-12-28 (changelog 2026-12-28m; SQ-11; Martin 2026-12-28: "Build the register and check the January 2018 split medians at the 30 wells with records from January 2010 against all 66"): SPLITEARLY_TOL, Script 48d's materiality tolerance, fixed before the step was first run. Additive; no value moves. Was "1.166.0"  # 2026-12-28 (changelog 2026-12-28l; SQ-10; Martin 2026-12-28: "register the 2005-09 hindcast and build it"): HC0509_START, HC0509_END, HC0509_MIN_MONTHS, HC0509_MIN_OPEN_WELLS and HC0509_NSE_MIN, Script 39b's window and decision rule, fixed before the step was first run. Additive; no value moves. Was "1.165.0"  # 2026-12-28 (changelog 2026-12-28i; D-391; Martin's coordinator card rv22-02, "Fix CEH18"): FIGURE_WELL_FIXED and FIGURE_WELL_TIE_TOL, the figure well Script 48 draws for a set whose median-nearest rule ties (the open dune: CEH18 and D8 equidistant from the median of 50), fixed here as CEH18 by Martin's decision, so Script 48 and tools/fig_well_lint.py read one documented choice and nothing recomputes the tie. Additive; no value moves. Was "1.164.0"  # 2026-12-28 (changelog 2026-12-28a; Martin's coordinator card on the Gemini review of PaperM_JoH v1_13, Q7: "Add it and build the synthetic test"): ESTSYN_* for the new Script 48c, the estimator synthetic test (OLS on monthly changes against Pastas levels + AR(1)), with its materiality and attribution rule fixed before the step was first run. Additive. Was "1.163.0"  # 2026-12-27 (D-387): the PASTAS_ROBUST_TOL comment names Script 48b, the Pastas robustness check's own step (it was Script 50e's E20). Comment only; no value moves. Was "1.162.0"  # 2026-12-27 (changelog 2026-12-27k; Martin, NRG coordinator chat: "the Pastas re-run becomes a pipeline step"): PASTAS_ROBUST_TOL = 0.02 for Script 50e's E20 (utils/pastas_robustness.py), the materiality rule fixed in scratch/pastas_rerun/PLAN.md before any Pastas number was seen. Additive. Was "1.161.0"  # 2026-12-26 (Martin, Paper M v1_137 review Q3: "correct the raw CCW CSV rows"): CCW_CORRECTED_READINGS retired; the WMC3 and NW8 1995-05 1 m errors are corrected in data/ccw_1989_1996_depths.csv itself (data/CCW_1989_1996_PROVENANCE.md), so the correction is applied once. No value moves. Was "1.160.1"  # 2026-12-23 (changelog 2026-12-23c, D-383 (5); Martin: "yes, publish the UKCP 18-factor file and its derivation scripts"): comments only - the per-sample factor file is public (data/ukcp18/, paths.UKCP18_SAMPLE_FACTORS) and its derivation is in tools/ukcp18/ (data/ukcp18/README.md). No value moves. Was "1.160.0"  # 2026-12-21 (D-382; Martin approved the Paper M projection draft): UKCP18_BASELINE_FIRST_YEAR/LAST_YEAR (b8110: 1981-2010), Paper M §3.7 fields. Additive. Was "1.159.0"  # 2026-12-20 (Martin, Paper M Table 1: "approve the Table 1 cells, bind 16 km"): LIDAR_DTM_FLOWN_FIRST_YEAR/LAST_YEAR (NRW 2 m DTM, flown 2021-22, report8 §3.1.2); RAF_VALLEY_OSGB_* now read by Script 48. Additive. Was "1.158.0"  # 2026-12-20 (D-382; Martin: "let's not recompute the heat index"): UKCP18_SCENARIOS re-derived from UKCP18 land-prob (Wales, RCP8.5, b8110, Nov-Mar/May-Sep, p50) with Thornthwaite PET at the baseline heat index; UKCP18_PET_METHODS added for Script 50b's method comparison. Was "1.157.0"  # 2026-12-19 (D-379): BOUNDARY_ONE_SIDED_LEVEL = 0.95, CONSENSUS_JACK_N_BOOT = 1000, CONSENSUS_JACK_SEED = 1000 (Script 02's boundary rule: margin significantly above zero by a leave-one-year-out jackknife). BOUNDARY_GAP_BELOW_QUANTILE stays for Script 07's cutoff sweep and the informational gap. Was "1.156.0"  # 2026-12-07 (J-58, T-181; Martin q-2026-12-07-01b-lidar-design "2. As 1, but the 2020-22 WG DTM is the headline (its date is known) and newborough_dem.tif the second row"): LIDAR_DGPS_* for Script 01b's LiDAR-against-DGPS measurement (the DEMs, sampling, outlier and within-tolerance thresholds, the 2010 DGPS survey year of D-182). Additive. Was "1.155.0"  # 2026-12-06 (J-55, T-185/T-180; Martin q-2026-12-06-j55-borehole-b "1. B: C3 = 6.5 m (NH1/NH2), the per-cluster set above; T-180 wedge along the borehole plane"): DRAWDOWN_BOREHOLES, DRAWDOWN_B_BY_CLUSTER (C1 6.5 assigned, C2 3.65 measured, C3 6.5 measured, C4 12.8 assigned lower bound) and DRAWDOWN_B_PROFILE (the 15 -> 2 m wedge, a labelled sensitivity). DRAWDOWN_B_M is now DRAWDOWN_B_BY_CLUSTER[3], the C3 value lambda is built from: 5.0 -> 6.5. Was "1.154.0"  # 2026-12-05 (J-42, card review-2026-12-05-paperC-four-edits): SOURCE_EDGE_BANDS_OPEN_M, SOURCE_EDGE_QUOTE_WELLS (the drained excess by signed distance from the plantation edge, D-356 method note beside them). Additive. Was "1.153.0"  # 2026-12-03 (Martin, coordinator page 07:09Z: "Approve the test"): RECHARGE_WITHIN_FOREST_LABEL, RECHARGE_WITHIN_OPEN_LABEL, the recharge shift within the Western Dune cluster (C3f against C3o). Additive. Was "1.152.0"  # 2026-12-03 (J-40, D-362; Martin: "we need to calculate a per-well value"; "yes, 8 months is fine"): REC_PER_WELL_MIN_FALLS for Script 16's per-well recession ratio; WELLSET_MAIN_FOREST and WELLSET_COASTAL_FOREST, the two forest well sets Paper M names by location (D-362 (3), R3). Additive. Was "1.151.0"  # 2026-12-02 (Martin: "c4 findings should be a pipeline step even if its a sentence, all numbers have to be traceable fields"; J-36): FW_* for Script 56, forest against warren, the rule fixed before the run. Additive. Was "1.150.0"  # 2026-12-01 (Martin: "the interception graphs don't look that much different between periods.... They need to be averaged"): RECHARGE_BOOT, RECHARGE_SEED for the group averages. Additive. Was "1.149.0"  # 2026-11-30 (Martin: "make it a pipeline test. The only things I can see is that the canopy started to close around those dates"): RECHARGE_* for the recharge-shift test (beta_1 before and after the fall, forest against open; the increased-interception reading). Additive. Was "1.148.0"  # 2026-11-30 (Martin: "extend water balance back over the fall"): FALL_WB_* for Script 55 Stage L, the water balance over the 2009 fall, with the forest and boundary rules fixed before the run. Additive. Was "1.147.0"  # 2026-11-30 (Martin: "start with CEH11 and the source fit"): REF_CHECK_* (is an inland reference coast-affected?) and SOURCE_* (where the 2009 drawdown came from: diffusive arrival from the shore, the plantation edge, the 1998 fellings or a free point, against one drop everywhere at once). Additive. Was "1.146.0"  # 2026-11-30 (Martin: "CEH10 is not the best well. It is topped up when the NW4 slack tops up. Ceh8 or ceh9, or 11 would be better"; chose CEH11): CASE_REFERENCES ceh10 -> ceh11 (Script 38 case study). Was "1.145.0"  # 2026-11-30 (D-354, Martin: "Easting"): BACI_DRIFT_DESIGN coastal_free -> easting; the 2010 coastal fit gives no Impact-Forest coastal differential. Was "1.144.0"  # 2026-11-30 (D-354): COASTAL_FIT_START = RECORD_FIT_START, Script 25's headline coastal fit window. Was "1.143.0"  # 2026-11-30 (Martin: "shorten the comparison window to only where all wells have water in them during the summer"): FALL_SENSITIVITY_WINDOWS, FALL_WET_SEARCH_*, FALL_DRY_COUNT_YEARS, FALL_WIN_MIN_* (Script 25, 25_29). Additive. Was "1.142.0"  # 2026-11-30 (Martin: "The fall should be indexed by msl as summer minima are incomplete"; then "present both, which is more honest"): the fall on the mean spring level (MSL_SPRING_MONTHS, MSL_MIN_MONTHS_PER_SPRING, FALL_MIN_SPRINGS) and on the summer minimum beside it (FALL_SUMMER_MONTHS, FALL_MIN_SUMMERS). Was "1.141.0"  # 2026-11-30 (Martin: "Add every number marked into the pipeline"; Paper C replacement): the FALL_* constants of utils/fall_decomposition.py (Script 25 25_23..25_26). Was "1.140.0"  # 2026-11-29 (D-352): BOUNDARY_MARGIN and CORE_MARGIN retired; BOUNDARY_GAP_BELOW_QUANTILE = 0.5 bounds the search for the gap in the consensus margins that sets the boundary wells (Script 02). Was "1.139.0"  # 2026-11-28 (D-348 (4), Martin: "Move the threshold to 0.4"): BOUNDARY_MARGIN 0.25 -> 0.40; CORE_MARGIN = 0.70 marks the core wells on the membership map (Script 02, Paper 1 Figure 5). Was "1.138.0"  # 2026-11-27 (D-347 (4) Note): SPRING_SUMMER_GAP_MIN_YEARS, _LONG_START, _LONG_MIN_YEARS for Script 26d. Was "1.137.0"  # 2026-11-27 (D-349 (12)): PRECANOPY_ANALOGUE {4: 3, 5: 3} (C3f -> C3o). Was "1.136.0"  # 2026-11-27 (D-349 (8)): LANDCOVER_EDGE_M = 50 and LANDCOVER_EDGE_POLYGONS replace LANDCOVER_SET_ASIDE_WELLS (the edge rule). Was "1.135.0"  # 2026-11-27 (D-348): four hydrogeological clusters; five cluster-level groups (C3o, C3f); HYDRO_CLUSTER_LABELS, CLUSTER_SHORT, GROUP_HYDRO_CLUSTER, BOUNDARY_MARGIN, CONSENSUS_*, CLUSTER_SUBGROUP_K, LANDCOVER_SET_ASIDE_WELLS. Was "1.134.0"  # Hollingham (2026) - 2026-11-26 (D-347). RECORD_FIT_START = 2010-01-01: one record window for
 #   every partition and model fit (fit_ssm's default, model_utils 1.15.0; Script 02's clustering; the full-record
 #   cluster and water-balance series). CLUSTER_HYDRO_WINDOW_START follows it. CLUSTER_LABELS[3] is "C3 (Western Dune)"
 #   (Martin: "c3, rename to western dune"); ids and colours unchanged.
@@ -759,6 +759,10 @@ OPEN_SET_RANWELL_KEEP = ("nw13",)         # D-392 (4): Script 44's Ranwell compa
 # record and the sweep no longer reproduces it. Read the value from here, the
 # reasoning from D-007 / D-109, the numbers from 03_18_datum_invariance.csv.
 DRAINAGE_DATUM = 3.7  # metres below ground surface
+# Script 48l sets NRG_FIXED_FLOOR_M for the scripts it runs in its own working copy, and nothing else does.
+if _os.environ.get("NRG_FIXED_FLOOR_M"):
+    DRAINAGE_DATUM = float(_os.environ["NRG_FIXED_FLOOR_M"])
+PAPER_M_FLOOR_M = 3.0   # Paper M's fixed floor: just below the deepest level read at any reference well since 2010 (2.87 m, CEH32, June 2012)
 
 # The datum sweep behind 03_08 (centroids) and 03_09 (per well): DATUM_SWEEP_MIN_M
 # to DATUM_SWEEP_MAX_M inclusive in steps of DATUM_SWEEP_STEP_M, metres below
@@ -949,6 +953,51 @@ MOVING_MIN_MONTHS_SHARE         = 0.8                   # of those months that m
 MOVING_GRID                     = (0.0, 5.0, 0.1)       # the sensitivity tried: m of level per m a year
 MOVING_NSE_GAIN                 = 0.01                  # the split gain below which 2010-26 does not call for it (= BALANCE_NSE_TOL)
 MOVING_NARROW_M                 = 0.05                  # 1989-96's error must shrink by this (= EXTREMES_NARROW_M)
+# Script 48m (SQ-28, SQ-29): a balance level that carries one share of the groundwater dome's own movement
+DOME_LINE_M                     = 2400.0                # lake to shore along Script 48e's section
+DOME_LAKE_M_OD                  = 7.76                  # the lake's mean level (Script 48e), held at that end
+DOME_SHORE_M_OD                 = 1.88                  # mean high water (Script 39, Scripts 48e and 48f), held at the other end
+DOME_CELLS                      = 121                   # one every 20 m
+DOME_D_BOUNDS                   = (2.0e3, 2.0e5)        # m2 a month: where the dome's one number is looked for
+DOME_SHARE_GRID                 = (0.0, 1.5, 0.05)      # SQ-29: the shares tried
+DOME_DROUGHT                    = ("2011-01-01", "2012-12-01")   # SQ-28 (5): Martin's two dry years
+DOME_DROUGHT_MIN_MONTHS         = 18                    # readings a well needs in them
+DOME_8996_MAX_M                 = 0.10                  # SQ-29 (2): the median size of error allowed
+DOME_8996_MIN_CLOSER            = 4                     # SQ-29 (2): of 5 wells
+DOME_0509_MIN_CLOSER            = 11                    # SQ-29 (3): of 16 wells
+DOME_RANWELL_NSE_MIN            = 0.80                  # SQ-29 (4)
+DOME_SPLIT_TOL                  = 0.01                  # SQ-29 (5)
+DOME_MOVE_MIN_M                 = 0.03                  # a month counts as rising or falling
+DOME_EXTREME_MONTHS             = 12                    # the wettest and driest months the section is drawn for
+DOME_HALF_LIVES_MO              = (1, 2, 3, 4, 5, 6, 8, 10, 12, 18, 24, 36)   # fading rainfall less PET tried against the height
+DOME_SUSTAINED_YEARS            = 60                    # years a changed climate is repeated before the change is read
+DOME_JOIN_MAX_M                 = 150.0                 # a well farther from the section line than this is drawn, not joined
+# Script 48n (SQ-30): can the record tell a level that moves from one held still?
+DOME_CHECK_RECORDS              = 200                   # artificial records in each case
+DOME_CHECK_BLOCKS_MO            = (12, 36)              # the model's own errors are drawn in runs of this many months
+DOME_CHECK_SEED                 = 20261230
+DOME_HOLDOUT_YEARS              = tuple((y, y + 1) for y in range(2011, 2025, 2))   # SQ-31: the two-year blocks left out in turn
+DOME_HOLDOUT_MIN_MONTHS         = 18                    # SQ-31: readings a well needs in a block
+DOME_HOLDOUT_MIN_BLOCKS         = 6                     # SQ-31: of the 7 blocks
+DOME_CEILINGS_M                 = tuple(round(0.1 * i, 1) for i in range(11)) + (float("inf"),)   # SQ-32: the most a level may rise above its recent mean, m of the whole shift
+DOME_CEILING_WET                = "2015-16"             # SQ-32 (2): the wet years left out
+DOME_FRESH_NSE_TOL              = 0.01                  # SQ-33 (1), (2): the loss of NSE allowed
+DOME_FRESH_RMSE_CUT             = 0.02                  # SQ-33 (2): the share by which the pooled error must shrink
+DOME_CEILING_TOL_M              = 0.01                  # SQ-32 (2), (3): how much worse than the still level is allowed
+DOME_CHECK_MAX_SHARE            = 0.05                  # SQ-30: of the still-level records that may give a share as large as the wells'
+DOME_STORE_HALF_LIVES_MO        = (6, 12, 18, 24, 36, 48, 72)   # SQ-34: the memory of the store the wells share
+DOME_STORE_MAX_SHARE            = 1.0
+DOME_STORE_TOL_M                = 0.005                 # SQ-34 (A), (B): mean block error, metres
+DOME_STORE_TOL_POOLED           = 0.02                  # SQ-34 (A): pooled split error, as a share
+DOME_SPILL_DEPTHS_M             = (0.0, 0.1, 0.2, 0.3, 0.4, 0.5)   # SQ-34 (B): depth below ground from which a well may drain faster
+DOME_SPILL_SHARES               = (0.0, 0.8, 0.1)       # SQ-34 (B): shares of the dome's shift tried with it
+DOME_SPILL_MIN_MONTHS           = 6                     # readings above the threshold before a well's extra drainage is fitted
+DOME_SPILL_TOL_M                = 0.01                  # SQ-34 (B): in the wet and in the dry years
+DOME_HIGH_WATER_PCT             = 90.0                  # SQ-34 (C): the ceiling set at a winter high water, not chosen
+DOME_WELL_HIGH_PCT              = 95.0                  # SQ-34 (C), beside the rule: a well's own high water
+DOME_SHAPE_BINS                 = 8                     # equal groups of months, driest to wettest
+DOME_SHAPE_LAGS_MO              = (1, 6, 12)
+DOME_SHAPE_BOOT                 = 2000                  # years drawn whole
 # Split-sample test of Model A against Model B (Script 48 1.4.0, D-217): each form is fitted
 # on the months before the split and free-run over the months after it from the first
 # reading there, and the reverse; a direction is scored only with at least
@@ -960,6 +1009,10 @@ MODEL_AB_MIN_TEST_MONTHS       = 24
 # the median |bias| is within TRANSFER_BIAS_TOL_M of own (Script 50, transfer_B_*_holds_*).
 TRANSFER_R2_TOL                = 0.05
 TRANSFER_BIAS_TOL_M            = 0.05
+# Script 48r (2026-12-31, SQ-37): the distances, m, that borrowed coefficients are grouped by; the last edge is beyond the widest
+# open-dune pair (2.1 km), so the last band is drawn as "over 1000".
+TRANSFER_DISTANCE_BANDS_M      = (0, 100, 200, 300, 500, 1000, 5000)
+TRANSFER_CORRECTION_MONTHS     = (1, 3, 6, 12)   # shared months a borrowed balance level is corrected by; the first is the method, the rest are shown beside it
 # D-332 (J-9 phase 2, Martin 2026-11-12: "the bound as you propose"): Model B's drainage coefficient is
 # bounded below. Wherever the free-intercept form is fitted (fit_ssm(intercept=True), the censored fit
 # with an intercept, fit_ssm_intercept), a β₃ that would fall below this is held AT it and the others are
@@ -1565,6 +1618,11 @@ SHORE_GENERALISATION_TOLERANCE_M = 5.0
 # leaves the reference outside the data — the value must not be trusted blind
 # if the near-shore wells change.
 COASTAL_REFERENCE_DISTANCE_M = 150.0
+
+# --- The rain memory of the coastal fit (Script 25, D-395) ---------------------
+# Half-life, in months, of the water-balance anomaly the coastal panel conditions on. Chosen on AIC over
+# COVARIATE_SWEEP_HALF_LIVES_MO on the headline window (25_15_covariate_specification_range.csv holds the family).
+COASTAL_RAIN_MEMORY_HALF_LIFE_MO = 8.0
 
 # --- Wells outside the coastal-gradient population (Script 25) -----------------
 # Excluded from EVERY coastal-retreat gradient specification, on the grounds that
@@ -2991,6 +3049,30 @@ WELLSET_COASTAL_FOREST       = ("nw9", "ceh16", "ceh17", "ceh19", "ceh31")
 # WELLSET_MAIN_FOREST above is what Paper M v1_178's numbers and figures were computed on, and is retired, with its
 # readers moved here, when the redraft enters the document.
 WELLSET_MAIN_FOREST_10       = ("nw10", "nw11") + WELLSET_MAIN_FOREST[1:]
+# 2026-12-31 (SQ-38): the wells put in for the December 2017 felling, in or beside its block; outside the reference network (Script 01).
+FELLED_BLOCK_WELLS           = ("fe1", "fe2", "fe3", "fe4", "lis1")
+FELLED_BLOCK_SPLIT           = "2022-01-01"   # Script 48s: the comparison window in two halves of four years
+# 2026-12-31 (SQ-39, SQ-40): the plans' settings for Scripts 48t and 48u, written before either was run.
+FORECAST_2026_MIN_MONTHS     = 6              # months read, of those the weather is published for, before a well is scored
+FORECAST_2026_FLOOR_MARGIN_M = 0.03           # mark 3 of SQ-39
+LEARNT_HALF_LIVES_MO         = (1, 2, 4, 8, 16, 32)
+LEARNT_PENALTIES             = (3.0, 10.0, 30.0, 100.0, 300.0)
+LEARNT_TREES                 = 200
+LEARNT_LEAF                  = 5              # readings, the fewest in a leaf
+LEARNT_GAIN                  = 0.10           # mark 1 of SQ-40: how much smaller the RMSE must be
+LEARNT_SHARE                 = 2.0 / 3.0      # mark 1: and at what share of the wells
+LEARNT_RANWELL_MARGIN        = 0.02           # mark 2
+
+# Script 48v (SQ-41, 2027-01-01): the moving level at the wells with a forest link, 1989-96
+FOREST_LEVEL_UNDER_TREES     = ("nw11", "wmc3")      # under trees in 1989-96: they carry the marks
+FOREST_LEVEL_BESIDE          = ("nw13", "nw9")       # open then, beside the forest or under trees now: reported
+FOREST_LEVEL_FITTED_EARLY    = ("wmc3",)             # fitted on 2010-17, before the felling
+FOREST_LEVEL_START_YEARS     = (1989, 1990)
+FOREST_LEVEL_DRY_YEARS       = (1992, 1994)
+FOREST_LEVEL_CUT             = 0.5                   # mark 1: the share of the build-up that must go
+
+# Script 48w (SQ-42): the span searched for the wettest and driest five years, Ranwell's first readings to the CCW survey's last
+WEATHER_LEVEL_SPAN           = (1951, 1996)
 # Script 48g (forest section of Paper M). The stands by what stood or was planted there (Natural Resources Wales 2024,
 # Forest Resource Plan Map 2; NW10's block broadleaf, Martin 2026-12-29).
 # The figures Paper M keeps as they are but for the model's name (utils/render_utils.render_figure saves each a second
@@ -3185,6 +3267,23 @@ FILM_TITLE_PHOTO_FEATHER     = 0.07       # its left edge feathered into the gro
 # committed inputs from the Copernicus scenes), so they live here once rather
 # than being defined in each of the three.
 WET_AREA_GRID = dict(left=239770, bottom=362090, right=244360, top=364940, res=10)  # OSGB, 10 m
+# Script 47c (2026-12-31): the wettest and driest water tables on LiDAR heights, on WET_AREA_GRID.
+DEPTH_WATER_LOO_WORSE_M = 1.0   # a well is left out when its LiDAR-based level misses its neighbours by this much more than its surveyed level does
+DEPTH_WATER_REACH_M    = 300    # farther than this from any well used, the maps are drawn pale and no share is counted
+DEPTH_WATER_MIN_DEM_M  = 2.5    # ground lower than this (the beach) is not counted
+DEPTH_WATER_BREAKS_M   = (0.0, 0.5, 1.0, 2.0, 3.0, 5.0, 10.0)   # the map's depth classes
+# Script 47d (2026-12-31, SQ-35): the depth map against the Sentinel wet cells. The marks were fixed before the run.
+DEPTH_WATER_BLOCK_M    = 250    # squares drawn whole for the intervals
+DEPTH_WATER_DRAWS      = 1000
+DEPTH_WATER_SEED       = 35
+DEPTH_WATER_AUC_MIN    = 0.70   # (A)
+DEPTH_WATER_AUC_LO_MIN = 0.60   # (A), the lower bound
+DEPTH_WATER_RHO_MIN    = 0.30   # (C)
+# Script 47d, the check made after the test: the flood outlines vetted by Martin on the 24 March 2021 imagery (D-169).
+FLOOD_OUTLINE_MONTH    = "2021-03-01"   # the month of the image, as a bucket
+FLOOD_OUTLINE_SHARE    = 0.5    # a cell is wet on the photograph when this share of it lies inside the outlines
+FLOOD_OUTLINE_FINE     = 5      # each 10 m cell is read on this many by this many points
+FLOOD_OUTLINE_DRAW_M2  = 100    # smaller bodies count but are not drawn
 NIR_BLACK_RATIO  = 0.50   # B8 <= this x the scene's clear-floor median = open water
 NIR_DARK_RATIO   = 0.80   # B8 <= this (and above BLACK) = wet floor
 CELL_MIN_SCENES  = 10     # a cell seen in fewer scenes gets no switching level
@@ -4250,3 +4349,97 @@ FW_PAIRS = (
     ("c3f_c3o", "C3f", "C3o"),
     ("forestnoedge_warren", "forest_noedge", "warren"),
 )
+
+# Script 48k's winter peaks (SQ-23): the first month scored, and the readings October to March a winter's peak needs.
+RAIN_PEAKS_START = "2010-01-01"
+RAIN_PEAKS_MIN_MONTHS = 4
+
+# Script 48j (SQ-24, 2026-12-30): the rain gauges within 30 km against RAF Valley. Months, periods and the stand-in rule are
+# those the question register fixed before the first run. RAIN_GAUGE_KEYED names the gauges Paper M names (src_id: key, name).
+RAIN_GAUGE_SITE = "11446"              # Newborough Forest, the longest rain record on the warren
+RAIN_GAUGE_SITE_END = "1983-12-31"
+RAIN_GAUGE_KEYED = {"11446": ("newborough", "Newborough Forest"), "11423": ("llanfaglan", "Llanfaglan"), "11441": ("cefni", "Cefni reservoir"),
+                    "01165": ("bangor", "Bangor"), "11471": ("bangor_town", "Bangor Town Hall")}
+RAIN_GAUGE_MIN_MONTHS = 36             # months shared with Valley a gauge needs to enter the table
+RAIN_GAUGE_STANDIN_MONTHS = 60         # months shared with Newborough Forest a stand-in needs
+RAIN_GAUGE_BETTER_BY = 0.10            # the rule's cut in the monthly error
+RAIN_GAUGE_YEAR_MONTHS = 10            # shared months a plotted year needs
+RAIN_GAUGE_LOW_M = 60.0                # m OD: the low-ground gauges
+RAIN_GAUGE_PERIODS = {"1961-83": ("1961-01-01", "1983-12-31"), "1989-96": ("1989-01-01", "1996-12-31"), "1998-2000": ("1998-01-01", "2000-12-31"),
+                      "2005-09": ("2005-01-01", "2009-12-31"), "2010-17": ("2010-01-01", "2017-12-31"), "2018-25": ("2018-01-01", "2025-12-31")}
+RAIN_GAUGE_PERIOD_SHARE = 2 / 3
+RAIN_GAUGE_HOME_SHARE = 0.9            # days a month needs at the author's station IANGLESE3 (D-278) to be compared
+RAIN_GAUGE_N_BOOT = 2000
+RAIN_GAUGE_SEED = 24
+
+# The rain that drives every model (utils/warren_rain.py): MIDAS src_ids of the gauge that times it and the one that sets its total.
+WARREN_RAIN_TIMING = "11423"           # Llanfaglan
+WARREN_RAIN_TOTAL = "11446"            # Newborough Forest
+WARREN_RAIN_TOTAL_END = "1976-12-31"   # from 1977 it reads low against every neighbour (Martin, 2026-12-30), so its later years are not used
+
+# Script 48k (SQ-25, 2026-12-30): the main tests re-run on two other rains: RAF Valley's as it stands (None), and Cefni
+# reservoir's (MIDAS src_id), the check that a result does not hang on one gauge. The tolerances are SQ-25's rule.
+RAIN_CHECKS = {"valley": None, "cefni": "11441"}
+RAIN_CHECK_TOL = 0.02
+RAIN_CHECK_AGAINST = 0.05
+RAIN_CHECK_OPEN_1989 = ("nw3", "nw4", "nw5", "nw6", "wmc2")      # the open wells of the 1989-96 record that the hindcast scores
+RAIN_CHECK_FOREST_1989 = ("nw9", "nw11", "wmc3")                 # and the forest ones
+
+# Script 26e (SQ-26, 2026-12-30): where the 2009 fall started, and the 2008 erosion. The rules are the register's.
+FALL_ORIGIN_MIN_DIST_M = 50.0              # distances are floored here before the log
+FALL_ORIGIN_GRID_M = 150.0                 # spacing of the grid the free centre is looked for on
+FALL_ORIGIN_GRID_BOX = (239500, 243600, 361800, 366000)    # its limits (E, E, N, N; British National Grid)
+FALL_ORIGIN_POST_YEAR = 2010               # the springs after the fall begin here
+FALL_ORIGIN_MIN_POST_SPRINGS = 8           # and a well needs this many
+FALL_ORIGIN_LASTING_M = 0.2                # a lasting fall: this far below the same month's mean of 2006-08,
+FALL_ORIGIN_LASTING_N = 6                  # at this many readings running
+FALL_ORIGIN_MIN_DATES = 8                  # wells a dating needs
+FALL_ORIGIN_GAIN = 0.10                    # a source beats another if its left-out error is this much smaller
+FALL_ORIGIN_BOOT, FALL_ORIGIN_SEED = 1000, 2609
+FALL_ORIGIN_NAMED_WELL = "ceh3"            # the well Martin named the place by
+FALL_ORIGIN_SHORE_HALF_M = 150.0           # the shore beside a place: this far either side of its nearest point
+FALL_ORIGIN_BETWEEN_M = 600.0              # wells between the centre and the shore are looked for within this distance
+FALL_ORIGIN_SEEN_BY = "2010-04-30"         # the fall was there by the spring of 2010
+FALL_ORIGIN_CLEARED_FROM = "2012-05-26"    # the last image that still shows the shore forest standing (Script 50d)
+
+# Script 48l (SQ-27, 2026-12-30): Paper M's tests with the fixed floor at PAPER_M_FLOOR_M. Each test: its name, its unit (m = a level
+# error, judged by size) and the report-number keys of the balance level, the fixed floor and the floor at mean high water.
+PAPER_M_FLOOR_TESTS = (
+    ("fitted before 2018, run after", "NSE", "modelab_nse_fwd_B_median_open43", "modelab_nse_fwd_A_median_open43", "modelab_nse_fwd_M_median_open43"),
+    ("fitted from 2018, run before", "NSE", "modelab_nse_rev_B_median_open43", "modelab_nse_rev_A_median_open43", "modelab_nse_rev_M_median_open43"),
+    ("fitted on 24 months before 2018", "NSE", "reclen_nse_fwd_B_median_L24_open43", "reclen_nse_fwd_A_median_L24_open43", "reclen_nse_fwd_M_median_L24_open43"),
+    ("fitted on 24 months after 2018, run before", "NSE", "reclen_nse_rev_B_median_L24_open43", "reclen_nse_rev_A_median_L24_open43", "reclen_nse_rev_M_median_L24_open43"),
+    ("1989-96", "NSE", "ccw_1930_open_nse_median_B", "ccw_1930_open_nse_median_A37", "ccw_1930_open_nse_median_AMHW"),
+    ("1989-96, level", "m", "ccw_1930_open_bias_m_median_B", "ccw_1930_open_bias_m_median_A37", "ccw_1930_open_bias_m_median_AMHW"),
+    ("2005-09", "NSE", "hc0509_1930_open_nse_median_B", "hc0509_1930_open_nse_median_A37", "hc0509_1930_open_nse_median_AMHW"),
+    ("2005-09, level", "m", "hc0509_1930_open_bias_m_median_B", "hc0509_1930_open_bias_m_median_A37", "hc0509_1930_open_bias_m_median_AMHW"),
+    ("Ranwell 1951-53, three headline pairings", "NSE", "ranwell_hindcast_nse_median_open43", "ranwell_hindcast_nse_median_model_a_open43", "ranwell_hindcast_nse_median_mhw_open43"),
+    ("Ranwell 1951-53, open-ground pairings", "NSE", "ranwell_hindcast_nse_median_all_pairings_open43", "ranwell_hindcast_nse_median_all_pairings_model_a_open43", "ranwell_hindcast_nse_median_all_pairings_mhw_open43"),
+)
+PAPER_M_FLOOR_RULE = ("fitted on 24 months before 2018", "2005-09, level", "Ranwell 1951-53, three headline pairings", "Ranwell 1951-53, open-ground pairings")
+PAPER_M_FLOOR_SWEEP = (1.3, 2.2, 2.7, 3.0, 3.7, 6.0)      # depths whose split scores the paper quotes (Script 50b's sweep)
+PAPER_M_FLOOR_LEVEL = 0.03      # two results this close are level (NSE, or metres)
+PAPER_M_FLOOR_FILES = (         # the tables and figures Paper M shows from the working copy; the figures are those that draw the fixed floor
+    "08_lcsc_model_stats.csv", "08_perwell_nse.csv", "44_04_hindcast_metrics.csv", "48g_01_forest_per_well.csv", "50_68_pastas_verdicts.csv",
+    "08_lcsc_07_wellset_mean_free_run_open43.png", "08_lcsc_07_wellset_mean_free_run_forest.png", "39_04_hindcast_open_ground.png", "39_04_hindcast_forest_link.png", "39b_04_hindcast_open.png",
+    "39b_05_long_record.png", "44_07c_hindcast_paper_open43.png", "48_12_water_budget_balance.png", "48_14_floor_depth_open43.png",
+    "50_06_record_length_paper_open43.png", "50_56_split_model_b_open43.png", "50_56_split_model_b_forest.png", "50_61_projection_by_pet_method_open43.png",
+    "51_10_gap_fill_nearest_open43.png",
+)
+
+# Script 48q (2026-12-31, SQ-36): the yearly rainfall Ranwell (1959, Fig. 2) prints beside his bars, mm, against which the values read off the
+# bars are checked (data/RANWELL_PROVENANCE.md).
+RANWELL_PRINTED_ANNUAL_MM = {1950: 1037.0, 1951: 987.0, 1952: 707.0, 1953: 690.0}
+
+# Script 48p (2026-12-31): the periods whose weather Paper M sets out before its results. Key: (label, first month, last month, shade). The
+# shades are those of Script 39b's long-record figure, so that the two can be read together.
+WEATHER_PERIODS = {
+    "ranwell":   ("1951\u201353", "1951-01", "1953-12", "#9ecae1"),
+    "ccw":       ("1989\u201396", "1989-01", "1996-12", "#fdd0a2"),
+    "start":     ("2005\u201309", "2005-03", "2009-12", "#b2dfa8"),
+    "before2018": ("2010\u201317", "2010-01", "2017-12", "0.93"),
+    "after2018": ("2018\u201326", "2018-01", "2026-02", "0.80"),
+}
+WEATHER_WINTER_MONTHS = (11, 12, 1, 2, 3)      # as the UKCP18 seasons of the projections are applied
+WEATHER_SUMMER_MONTHS = (5, 6, 7, 8, 9)
+WEATHER_DRIEST_SUMMERS_N = 8                   # how many of the driest summers are looked up by period (as many as 1989-96 has years)

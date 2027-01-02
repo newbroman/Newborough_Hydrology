@@ -35,6 +35,7 @@ Outputs:
     - outputs/07_spatial_coefficients/07_coeff_03_beta3_drainage.png
     - outputs/07_spatial_coefficients/07_coeff_04_r2_quality.png
     - outputs/07_spatial_coefficients/07_coeff_maps_data.csv
+    - outputs/07_spatial_coefficients/07_coeff_06_balance_level.png  (balance level per well; report Section 4.9.1)
     - outputs/07_spatial_coefficients/07_coeff_05_cluster_ranges.csv  (per-cluster beta ranges; Paper 1 Table 5)
     - outputs/07_spatial_coefficients/07_cluster_coeff_means.csv  (per-cluster mean β₁/β₂/β₃; §4.9)
     - outputs/07_spatial_coefficients/07_report_numbers.csv
@@ -44,7 +45,7 @@ Outputs:
 ====================================================================================
 """
 
-__version__ = "1.14.0"  # 2026-12-19 (J-63, Paper U editor; D-380 split): new keys coeff_cluster_<test>[_all_wells]_n_wells (07_06 n_wells) and cluster_n_members (here, not in Script 02, so the change does not reach Script 03), so Paper U's "52 of the 66" and "51 cluster-level wells" are fields ("31 cutoffs" already has coeff_cluster_sweep_n_cutoffs). Additive. Was "1.13.0"  # 2026-12-03 (J-48, finding 6; Martin: "Add B to Script 7 and write the sentence as proposed"): 07_05 gains three rows, panel all_landuse_label - land use as a label beside the clusters, tested against the five continuous covariates; the six existing rows are unchanged. Was "1.12.0"  # 2026-11-29 (D-352): 07_07_coeff_cluster_sweep.csv, the coefficient test and the group coefficient means at every boundary cutoff (every distinct margin from 0 to the network median); coeff_cluster_{loo,ari}_sweep_min/_max and the sweep's extent as keys. Additive. Was "1.11.0"  # 2026-11-27 (D-349 A7, B9): the cluster summary, ranges and means on In_Cluster_Level wells;
+__version__ = "1.15.1"  # 2026-12-31 (changelog 2026-12-31j; D-400): the text it writes says "fitted level", not "balance level"; earlier: 2026-12-30 (D-397): 07_coeff_06_balance_level.png, the balance level of each well (03_master_data implied_datum_m) at the wells alone, for the report's Section 4.9.1, and the keys balance_level_m_median[_<cluster>]. Additive; the four coefficient maps are unchanged. Was "1.14.0"  # 2026-12-19 (J-63, Paper U editor; D-380 split): new keys coeff_cluster_<test>[_all_wells]_n_wells (07_06 n_wells) and cluster_n_members (here, not in Script 02, so the change does not reach Script 03), so Paper U's "52 of the 66" and "51 cluster-level wells" are fields ("31 cutoffs" already has coeff_cluster_sweep_n_cutoffs). Additive. Was "1.13.0"  # 2026-12-03 (J-48, finding 6; Martin: "Add B to Script 7 and write the sentence as proposed"): 07_05 gains three rows, panel all_landuse_label - land use as a label beside the clusters, tested against the five continuous covariates; the six existing rows are unchanged. Was "1.12.0"  # 2026-11-29 (D-352): 07_07_coeff_cluster_sweep.csv, the coefficient test and the group coefficient means at every boundary cutoff (every distinct margin from 0 to the network median); coeff_cluster_{loo,ari}_sweep_min/_max and the sweep's extent as keys. Additive. Was "1.11.0"  # 2026-11-27 (D-349 A7, B9): the cluster summary, ranges and means on In_Cluster_Level wells;
 #   the coefficient test and the F-test against Hydro_Cluster (the four clusters); the test's headline on the
 #   cluster-level wells, the every-well value beside it (07_06 basis column; coeff_cluster_*_all_wells).
 # 1.10.0  # Hollingham (2026) — 2026-11-26 (D-347 (3)). coeff_cluster_test(): the wells grouped
@@ -168,6 +169,7 @@ OUT_BETA1_MAP    = DIR_07 / "07_coeff_01_beta1_recharge.png"
 OUT_BETA2_MAP    = DIR_07 / "07_coeff_02_beta2_atm_draw.png"
 OUT_BETA3_MAP    = DIR_07 / "07_coeff_03_beta3_drainage.png"
 OUT_R2_MAP       = DIR_07 / "07_coeff_04_r2_quality.png"
+OUT_BALANCE_MAP  = DIR_07 / "07_coeff_06_balance_level.png"
 OUT_MAPS_DATA    = DIR_07 / "07_coeff_maps_data.csv"
 OUT_CLUSTER_RANGES = DIR_07 / "07_coeff_05_cluster_ranges.csv"
 
@@ -722,7 +724,7 @@ if __name__ == "__main__":
             df, "beta_1_recharge",
             title=(
                 "β₁ Recharge Sensitivity (mm water-table rise per mm rainfall)\n"
-                "Per-well SSM coefficient (Model B) — Newborough Warren"
+                "Per-well SSM coefficient (fitted-level model) — Newborough Warren"
             ),
             output_path=OUT_BETA1_MAP,
             cmap=get_cmap("YlGnBu"),
@@ -737,7 +739,7 @@ if __name__ == "__main__":
             df, "beta_2_atmospheric_draw",
             title=(
                 "β₂ Atmospheric Draw (mm water-table decline per mm PET)\n"
-                "Per-well SSM coefficient (Model B) — Newborough Warren"
+                "Per-well SSM coefficient (fitted-level model) — Newborough Warren"
             ),
             output_path=OUT_BETA2_MAP,
             cmap=get_cmap("YlOrRd"),
@@ -752,7 +754,7 @@ if __name__ == "__main__":
             df, "beta_3_pct",
             title=(
                 "β₃ Drainage Rate (% head drained / month, log scale)\n"
-                "Per-well SSM coefficient (Model B) — Newborough Warren"
+                "Per-well SSM coefficient (fitted-level model) — Newborough Warren"
             ),
             output_path=OUT_BETA3_MAP,
             cmap=get_cmap("plasma"),
@@ -767,7 +769,7 @@ if __name__ == "__main__":
         ("R² model quality", lambda: make_coefficient_map(
             df, "Model_R2",
             title=(
-                "Per-Well SSM Fit Quality (R², Model B)\n"
+                "Per-Well SSM Fit Quality (R², fitted-level model)\n"
                 "Newborough Warren"
             ),
             output_path=OUT_R2_MAP,
@@ -778,6 +780,16 @@ if __name__ == "__main__":
             contour_levels=np.arange(0.50, 0.90, 0.10),
             contour_fmt="%.2f",
             surface=False,   # 1.5.0: R² has no spatial skill (D-206)
+        )),
+        ("fitted level map", lambda: make_coefficient_map(   # 1.15.0 (D-397)
+            df[df["implied_datum_m"] > 0],   # a level above ground (CEH14) is not a level the well settles to
+            value_col="implied_datum_m",
+            title="Fitted level: where drainage is zero (m below ground)",
+            output_path=OUT_BALANCE_MAP,
+            cmap=get_cmap("viridis_r"),
+            cbar_label="Fitted level (m below ground; colour capped at 5 m)",
+            vmin=0.0, vmax=5.0,
+            surface=False,
         )),
     ]
     for _label, _build in track(map_builders, lambda b: b[0], lines=True):
@@ -895,6 +907,16 @@ if __name__ == "__main__":
     for _t in ("loo", "ari"):
         rpt.add(f"coeff_cluster_{_t}_sweep_min", float(sweep[_t].min()), unit="", note=f"lowest {_t}; " + _ns)
         rpt.add(f"coeff_cluster_{_t}_sweep_max", float(sweep[_t].max()), unit="", note=f"highest {_t}; " + _ns)
+    # 1.15.0 (D-397): the balance level, the depth at which the fitted drainage is zero (comparison-window fits)
+    _bl = pd.to_numeric(df["implied_datum_m"], errors="coerce")
+    rpt.add("balance_level_m_median_all", float(_bl.median()), unit="m",
+            note=f"median fitted level, m below ground, {int(_bl.notna().sum())} reference wells (03_master_data implied_datum_m)")
+    for _cid, _grp in df_lvl.groupby("Cluster_ID"):
+        _k = {1: "c1", 2: "c2", 3: "c3o", 4: "c4", 5: "c3f"}.get(int(_cid), f"g{int(_cid)}")
+        rpt.add(f"balance_level_m_median_{_k}", float(_grp["implied_datum_m"].median()), unit="m",
+                note=f"the same, the {len(_grp)} cluster-level wells of {CLUSTER_LABELS.get(int(_cid), _cid)}")
+    rpt.add("balance_level_m_max_c4", float(df.loc[df["Cluster_ID"] == 4, "implied_datum_m"].max()), unit="m",
+            note="the deepest at any C4 well, where the record does not fix it")
     rpt.add("cluster_n_members", int((~df["Boundary"].astype(bool)).sum()), unit="wells",
             note=f"reference wells that are members of their cluster, not boundary wells (D-379), of {len(df)}; J-63")
     rpt.add("coeff_cluster_sweep_n_cutoffs", len(sweep), unit="cutoffs", note=_ns)

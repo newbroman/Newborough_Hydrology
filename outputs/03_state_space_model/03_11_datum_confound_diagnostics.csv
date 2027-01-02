@@ -1,17 +1,16 @@
 block,metric,value,n,unit
-corr_datum_meandepth,r,0.589816,66,Pearson r
+corr_datum_meandepth,r,0.651888,66,Pearson r
 corr_datum_meandepth,p,0.0,66,p
-datum_vs_easting,slope_m_per_km,-1.127791,66,m/km
-datum_vs_easting,p,5e-06,66,p
-datum_vs_easting,r2,0.279251,66,-
-datum_vs_easting_ctrl,slope_m_per_km,-0.550297,66,m/km
-datum_vs_easting_ctrl,p,0.047641,66,p
-datum_vs_easting_ctrl,p_mean_wt_depth,0.001421,66,p
-datum_vs_easting_ctrl,r2,0.387551,66,-
-datum_vs_elevation,slope_base_on_ground,0.822706,66,m/m
+datum_vs_easting,slope_m_per_km,-1.584323,66,m/km
+datum_vs_easting,p,0.0,66,p
+datum_vs_easting,r2,0.351376,66,-
+datum_vs_easting_ctrl,slope_m_per_km,-0.800715,66,m/km
+datum_vs_easting_ctrl,p,0.013446,66,p
+datum_vs_easting_ctrl,p_mean_wt_depth,0.000222,66,p
+datum_vs_easting_ctrl,r2,0.478504,66,-
+datum_vs_elevation,slope_base_on_ground,0.774561,66,m/m
 datum_vs_elevation,p,0.0,66,p
-datum_vs_elevation,r2,0.734766,66,-
+datum_vs_elevation,r2,0.611179,66,-
 datum_vs_elevation,ground_elev_range_m,10.886,66,m
-below_mean_wt,n_below,65.0,66,wells
+below_mean_wt,n_below,66.0,66,wells
 below_mean_wt,n_total,66.0,66,wells
-below_mean_wt,exception_ceh13_pvalue_beta_3_at_max,0.715648,66,p

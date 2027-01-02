@@ -11,43 +11,43 @@ msl5_change_ceh21,CEH21,,-212.66666666666657,mm,raw below-ground MSL5 change 201
 msl5_change_ceh18,CEH18,,-144.6666666666667,mm,raw below-ground MSL5 change 2017->2023
 msl5_change_ceh25,CEH25,,-10.666666666666796,mm,raw below-ground MSL5 change 2017->2023
 msl5_change_c4_mean,C4,,-137.80952380952382,mm,"cluster mean of raw below-ground MSL5 change 2017->2023, n=7 wells"
-check1_spring_rainfall_mm,,2007,94.4,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
-check1_spring_rainfall_rank,,2007,18.0,rank,rank among the 19 springs of the gap series (1 = wettest)
-check1_spring_rainfall_mm,,2008,185.0,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
-check1_spring_rainfall_rank,,2008,7.0,rank,rank among the 19 springs of the gap series (1 = wettest)
-check1_spring_rainfall_mm,,2009,86.39999999999999,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
+check1_spring_rainfall_mm,,2007,152.2527343762604,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
+check1_spring_rainfall_rank,,2007,14.0,rank,rank among the 19 springs of the gap series (1 = wettest)
+check1_spring_rainfall_mm,,2008,202.48422049196822,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
+check1_spring_rainfall_rank,,2008,10.0,rank,rank among the 19 springs of the gap series (1 = wettest)
+check1_spring_rainfall_mm,,2009,120.0789175393744,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
 check1_spring_rainfall_rank,,2009,19.0,rank,rank among the 19 springs of the gap series (1 = wettest)
-check1_spring_rainfall_mm,,2010,130.8,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
-check1_spring_rainfall_rank,,2010,14.0,rank,rank among the 19 springs of the gap series (1 = wettest)
-check1_spring_rainfall_mm,,2011,146.4,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
-check1_spring_rainfall_rank,,2011,13.0,rank,rank among the 19 springs of the gap series (1 = wettest)
-check1_spring_rainfall_mm,,2012,121.7999999999999,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
-check1_spring_rainfall_rank,,2012,17.0,rank,rank among the 19 springs of the gap series (1 = wettest)
-check1_spring_rainfall_mm,,2013,182.5999999999998,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
-check1_spring_rainfall_rank,,2013,8.0,rank,rank among the 19 springs of the gap series (1 = wettest)
-check1_spring_rainfall_mm,,2014,192.6,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
-check1_spring_rainfall_rank,,2014,6.0,rank,rank among the 19 springs of the gap series (1 = wettest)
-check1_spring_rainfall_mm,,2015,129.0,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
+check1_spring_rainfall_mm,,2010,122.18717334350089,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
+check1_spring_rainfall_rank,,2010,18.0,rank,rank among the 19 springs of the gap series (1 = wettest)
+check1_spring_rainfall_mm,,2011,124.5704190351221,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
+check1_spring_rainfall_rank,,2011,17.0,rank,rank among the 19 springs of the gap series (1 = wettest)
+check1_spring_rainfall_mm,,2012,154.9109699553763,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
+check1_spring_rainfall_rank,,2012,13.0,rank,rank among the 19 springs of the gap series (1 = wettest)
+check1_spring_rainfall_mm,,2013,162.7940133968925,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
+check1_spring_rainfall_rank,,2013,12.0,rank,rank among the 19 springs of the gap series (1 = wettest)
+check1_spring_rainfall_mm,,2014,275.44820397390873,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
+check1_spring_rainfall_rank,,2014,2.0,rank,rank among the 19 springs of the gap series (1 = wettest)
+check1_spring_rainfall_mm,,2015,147.6695695846812,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
 check1_spring_rainfall_rank,,2015,15.0,rank,rank among the 19 springs of the gap series (1 = wettest)
-check1_spring_rainfall_mm,,2016,218.79999999999998,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
-check1_spring_rainfall_rank,,2016,3.0,rank,rank among the 19 springs of the gap series (1 = wettest)
-check1_spring_rainfall_mm,,2017,197.79999999999998,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
+check1_spring_rainfall_mm,,2016,232.5497815247275,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
+check1_spring_rainfall_rank,,2016,4.0,rank,rank among the 19 springs of the gap series (1 = wettest)
+check1_spring_rainfall_mm,,2017,218.3419706708321,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
 check1_spring_rainfall_rank,,2017,5.0,rank,rank among the 19 springs of the gap series (1 = wettest)
-check1_spring_rainfall_mm,,2018,221.8,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
-check1_spring_rainfall_rank,,2018,2.0,rank,rank among the 19 springs of the gap series (1 = wettest)
-check1_spring_rainfall_mm,,2019,213.60000000000002,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
-check1_spring_rainfall_rank,,2019,4.0,rank,rank among the 19 springs of the gap series (1 = wettest)
-check1_spring_rainfall_mm,,2020,157.20000000000002,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
-check1_spring_rainfall_rank,,2020,10.0,rank,rank among the 19 springs of the gap series (1 = wettest)
-check1_spring_rainfall_mm,,2021,147.2,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
-check1_spring_rainfall_rank,,2021,12.0,rank,rank among the 19 springs of the gap series (1 = wettest)
-check1_spring_rainfall_mm,,2022,164.1999999999999,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
-check1_spring_rainfall_rank,,2022,9.0,rank,rank among the 19 springs of the gap series (1 = wettest)
-check1_spring_rainfall_mm,,2023,155.79999999999987,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
-check1_spring_rainfall_rank,,2023,11.0,rank,rank among the 19 springs of the gap series (1 = wettest)
-check1_spring_rainfall_mm,,2024,265.7999999999999,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
+check1_spring_rainfall_mm,,2018,216.05038827504254,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
+check1_spring_rainfall_rank,,2018,6.0,rank,rank among the 19 springs of the gap series (1 = wettest)
+check1_spring_rainfall_mm,,2019,239.7911818954227,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
+check1_spring_rainfall_rank,,2019,3.0,rank,rank among the 19 springs of the gap series (1 = wettest)
+check1_spring_rainfall_mm,,2020,214.30878565424237,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
+check1_spring_rainfall_rank,,2020,7.0,rank,rank among the 19 springs of the gap series (1 = wettest)
+check1_spring_rainfall_mm,,2021,212.6588463292739,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
+check1_spring_rainfall_rank,,2021,8.0,rank,rank among the 19 springs of the gap series (1 = wettest)
+check1_spring_rainfall_mm,,2022,176.2685178841353,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
+check1_spring_rainfall_rank,,2022,11.0,rank,rank among the 19 springs of the gap series (1 = wettest)
+check1_spring_rainfall_mm,,2023,203.3802050971879,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
+check1_spring_rainfall_rank,,2023,9.0,rank,rank among the 19 springs of the gap series (1 = wettest)
+check1_spring_rainfall_mm,,2024,280.031368765488,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
 check1_spring_rainfall_rank,,2024,1.0,rank,rank among the 19 springs of the gap series (1 = wettest)
-check1_spring_rainfall_mm,,2025,128.2,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
+check1_spring_rainfall_mm,,2025,136.39498419739633,mm,"RAF Valley rainfall summed over months (2, 3, 4)"
 check1_spring_rainfall_rank,,2025,16.0,rank,rank among the 19 springs of the gap series (1 = wettest)
 check1_spring_gap_baseline_mean,,2013-2017,-567.3333333333333,mm,"mean spring gap over the MSL5 window ending 2017; Forest ctrl (CEH32, CEH34, CEH33, NW10, CEH2) minus Climate ctrl (CEH9, NW7, NW6, NW5, WMC2), group means of per-well annual spring means (26_msl_annual_per_well.csv, valid years)"
 check1_spring_gap_post_mean,,2018-2025,-550.0,mm,"mean spring gap, springs after 2017, all post-felling springs; n=8"
@@ -119,11 +119,11 @@ check1_gap_on_site_level_r2,,2013-2025,0.601774713076878,,"OLS of the spring gap
 check1_gap_on_site_level_n,,2013-2025,13.0,springs,"OLS of the spring gap on the site-mean spring level (mean of every valid well's annual spring mean) of the same year and the preceding year, with intercept, n=13 springs"
 check1_msl5_window_predicted_excess,,window-end 2023,-46.57197535975282,mm,"contemporaneous and carry-over coefficients times the change in mean site-mean spring level, springs 2019-2023 vs 2013-2017"
 check1_msl5_window_predicted_excess,,window-end 2025,28.41886529557478,mm,"contemporaneous and carry-over coefficients times the change in mean site-mean spring level, springs 2021-2025 vs 2013-2017"
-check1_model_b_halflife_centroid,C4 (Main Forest),full_record,48.24558001206247,months,Model B t½ = ln(2)/β₃ at the cluster centroid (03_16_model_b_persistence.csv; β₃ p = 0.321)
-check1_model_b_halflife_median_well,C4 (Main Forest),comparison_window,29.773438302722774,months,median over n=9 member wells of Model B t½ (03_16_model_b_persistence.csv)
-check1_model_b_halflife_centroid,"C3o (Western Dune, open)",full_record,8.035839176598836,months,Model B t½ = ln(2)/β₃ at the cluster centroid (03_16_model_b_persistence.csv; β₃ p = 0.000)
-check1_model_b_halflife_median_well,"C3o (Western Dune, open)",comparison_window,6.071476175292212,months,median over n=17 member wells of Model B t½ (03_16_model_b_persistence.csv)
-recession_time_group_mean_of_per_well,Forest ctrl,,58.003617954211265,months,"mean over n=5 wells of per-well 1/β₃ (03_master_data.csv, comparison-window basis)"
-recession_time_group_reciprocal_mean_beta3,Forest ctrl,,46.69145335988579,months,"1 / (mean per-well β₃), n=5 wells — the alternative aggregation, shown beside the mean of per-well 1/β₃"
-recession_time_group_mean_of_per_well,Climate ctrl,,13.300713521765289,months,"mean over n=5 wells of per-well 1/β₃ (03_master_data.csv, comparison-window basis)"
-recession_time_group_reciprocal_mean_beta3,Climate ctrl,,12.400725604551429,months,"1 / (mean per-well β₃), n=5 wells — the alternative aggregation, shown beside the mean of per-well 1/β₃"
+check1_model_b_halflife_centroid,C4 (Main Forest),full_record,98.54621656015544,months,Model B t½ = −ln(2)/ln(1 − β₃) at the cluster centroid (03_16_model_b_persistence.csv; β₃ p = 0.602)
+check1_model_b_halflife_median_well,C4 (Main Forest),comparison_window,32.539079861460195,months,median over n=9 member wells of Model B t½ (03_16_model_b_persistence.csv)
+check1_model_b_halflife_centroid,"C3o (Western Dune, open)",full_record,8.382573011468157,months,Model B t½ = −ln(2)/ln(1 − β₃) at the cluster centroid (03_16_model_b_persistence.csv; β₃ p = 0.000)
+check1_model_b_halflife_median_well,"C3o (Western Dune, open)",comparison_window,5.25545781287464,months,median over n=17 member wells of Model B t½ (03_16_model_b_persistence.csv)
+recession_time_group_mean_of_per_well,Forest ctrl,,75.67065319783856,months,"mean over n=5 wells of per-well t_R = −1/ln(1 − β₃) (03_master_data.csv, comparison-window basis)"
+recession_time_group_reciprocal_mean_beta3,Forest ctrl,,54.935271354652656,months,"t_R of the mean per-well β₃, n=5 wells — the alternative aggregation, shown beside the mean of per-well 1/β₃"
+recession_time_group_mean_of_per_well,Climate ctrl,,12.209764878088649,months,"mean over n=5 wells of per-well t_R = −1/ln(1 − β₃) (03_master_data.csv, comparison-window basis)"
+recession_time_group_reciprocal_mean_beta3,Climate ctrl,,11.296890502243613,months,"t_R of the mean per-well β₃, n=5 wells — the alternative aggregation, shown beside the mean of per-well 1/β₃"

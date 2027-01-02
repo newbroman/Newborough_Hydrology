@@ -15,6 +15,9 @@ That is enough to run just what a change reaches - IF the propagation follows wh
              most SETTLE_MAX_PASSES (run_analysis), exactly as the full run settles.
     REFUSAL  a scoped run that would re-run Script 01 or 03 - the data preparation and the model every later step
              rests on - refuses and says to run the full pipeline (--allow-core overrides, on Martin's word).
+    NEW      a registered step with no record is a seed: it runs in its place in the order, whatever it writes counts as
+             changed, and the steps that read it are woken like any other (1.1.0). A step that has been REMOVED from the
+             list still refuses: nothing says what its old outputs fed.
     SHARED   a file written by more than one step (the site-observations ledger, the scenario-params ledger) is a
              record of the pass, not a dependency, and never wakes a step.
 
@@ -30,7 +33,10 @@ sections judge the result exactly as they judge a full run's.
 """
 from __future__ import annotations
 
-__version__ = "1.0.2"  # Hollingham (2026) — 2026-11-24. A step whose own output it also reads (run_10 over
+__version__ = "1.1.0"  # Hollingham (2026) — 2026-12-30 (changelog 2026-12-30b; Martin, NRG coordinator thread: "Is there a way of
+#   modularizing the pipeline so that only the scripts that need to be run ... are run?"). A new step is run as a seed instead
+#   of refusing the whole scoped run; a removed step refuses.
+# 1.0.2  # Hollingham (2026) — 2026-11-24. A step whose own output it also reads (run_10 over
 #   10a_report_numbers.csv) settles once more when that output changed, as the full run's settle does. 1.0.1 skipped it,
 #   and check_all's step provenance caught it on the first real scoped run ("produced from ... which has since changed").
 # 1.0.1  # Hollingham (2026) — 2026-11-24. An "ondemand" step (27_greyscale_figures.py) is left out of
@@ -151,6 +157,15 @@ def stale_seeds(steps: dict, order: list[str], root: pathlib.Path = REPO) -> dic
                 out[s] = f"input changed since it ran: {f}"
                 break
     return out
+
+
+def new_steps(steps: dict, order: list[str]) -> dict[str, str]:
+    return {s: "new step: no record of a run" for s in order if s not in steps}
+
+
+def removed_steps(steps: dict, src: str | None = None) -> list[str]:
+    src = src if src is not None else RUNNER.read_text(encoding="utf-8")
+    return sorted(set(steps) - set(re.findall(r'Step\("([^"]+\.py)"', src)))
 
 
 def resolve(keys: list[str], order: list[str]) -> dict[str, str]:
@@ -285,6 +300,10 @@ def selftest() -> int:
         reach, loops = static_reach({"02_b.py"}, st, order)
         ok &= reach == ["02_b.py", "03_c.py"] and loops == [("01_a.py", "03_c.py", "c.csv")]
 
+        # a new step (1.1.0): a seed, and what it writes wakes its reader; a removed one is named
+        two = {k: v for k, v in st.items() if k != "02_b.py"}
+        ok &= set(new_steps(two, order)) == {"02_b.py"} and removed_steps({**st, "05_x.py": {}}, src) == ["05_x.py"]
+
         def fake(changes):
             done = set()                   # a deterministic step writes the same bytes the second time
 
@@ -344,7 +363,7 @@ def main() -> int:
         return selftest()
     order = pipeline_order()
     steps = load_prov()
-    seeds = {**stale_seeds(steps, order), **code_seeds(order), **resolve(a.changed, order)}
+    seeds = {**new_steps(steps, order), **stale_seeds(steps, order), **code_seeds(order), **resolve(a.changed, order)}
     reach, loops = static_reach(set(seeds), steps, order)
     print(f"run_scope {__version__}: {len(seeds)} seed step(s); static reach {len(reach)} of {len(order)} steps, "
           f"~{minutes(steps, reach):.0f} of ~{minutes(steps, order):.0f} min (an upper bound: assumes every output of "
@@ -362,14 +381,13 @@ def main() -> int:
     core = sorted(CORE & set(reach))
     if core:
         print(f"  NOTE: {', '.join(core)} in the reach — a run will refuse there unless --allow-core")
-    unrecorded = [s for s in order if s not in steps]
-    if unrecorded:
-        print(f"  NOTE: {len(unrecorded)} registered step(s) have no provenance record ({', '.join(unrecorded[:5])}"
-              f"{'…' if len(unrecorded) > 5 else ''}) — the plan cannot see what they read; a run refuses (D-340 rule 2)")
+    gone = removed_steps(steps)
+    if gone:
+        print(f"  NOTE: {len(gone)} recorded step(s) are no longer registered ({', '.join(gone[:5])}) — a run refuses")
     if not a.run:
         return 0
-    if unrecorded:
-        print("run_scope: REFUSED — the step list has changed since the last full run; run the full pipeline")
+    if gone:
+        print("run_scope: REFUSED — a step has been removed since the last full run; run the full pipeline")
         return 1
     if not seeds:
         print("run_scope: nothing to run")

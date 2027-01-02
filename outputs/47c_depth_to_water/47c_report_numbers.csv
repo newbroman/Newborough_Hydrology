@@ -1,0 +1,24 @@
+Parameter,Well,Era,Value,Unit,Note
+depthwater_n_wells,,,80.0,wells,wells whose LiDAR-based levels make the surfaces
+depthwater_n_left_out,,,3.0,wells,"left out, the DEM at the well contradicted by its neighbours: CEH30, CEH34, FE1"
+depthwater_dem_less_survey_median_m,,,0.22249986648559528,m,"DEM height at the well less its surveyed ground, median of all wells"
+depthwater_reproduces_01b_worst_m,,,9.502703939290313e-07,m,largest difference from Script 01b's surfaces when kriged on the surveyed levels
+depthwater_n_months_wet,,,26.0,months,"months averaged, wettest (Nov 2005 to Feb 2026)"
+depthwater_median_wet_m,,,1.0178020018458387,m,"median depth to water, wettest, ground within 300 m of a well"
+depthwater_above_ground_wet_pct,,,13.99405106810368,%,"share of that ground with the water table above it, wettest"
+depthwater_within_half_m_wet_pct,,,34.41039904199019,%,"share with water within 0.5 m of the surface or above it, wettest"
+depthwater_map_less_reading_wet_m,,,0.0,m,"map less reading at the wells used, median, wettest"
+depthwater_loo_lidar_wet_m,,,0.161494526610642,m,"median leave-one-out miss on lidar levels, all wells, wettest"
+depthwater_loo_survey_wet_m,,,0.16627447690331998,m,"median leave-one-out miss on survey levels, all wells, wettest"
+depthwater_n_months_dry,,,26.0,months,"months averaged, driest (Jul 2011 to Oct 2025)"
+depthwater_median_dry_m,,,2.1159244975707097,m,"median depth to water, driest, ground within 300 m of a well"
+depthwater_above_ground_dry_pct,,,1.9571213350330283,%,"share of that ground with the water table above it, driest"
+depthwater_within_half_m_dry_pct,,,4.581913701858076,%,"share with water within 0.5 m of the surface or above it, driest"
+depthwater_map_less_reading_dry_m,,,-1.3322676295501878e-15,m,"map less reading at the wells used, median, driest"
+depthwater_loo_lidar_dry_m,,,0.15856244725870194,m,"median leave-one-out miss on lidar levels, all wells, driest"
+depthwater_loo_survey_dry_m,,,0.143705894048054,m,"median leave-one-out miss on survey levels, all wells, driest"
+depthwater_drop_p25_m,,,0.9151111383426156,m,fall of the water table from wettest to driest over that ground
+depthwater_drop_median_m,,,1.0915121914571602,m,fall of the water table from wettest to driest over that ground
+depthwater_drop_p75_m,,,1.2193318482026032,m,fall of the water table from wettest to driest over that ground
+depthwater_drop_max_m,CEH10,,1.577537080405933,m,largest measured fall at a well
+depthwater_drop_min_m,CEH3,,0.5486311775656039,m,smallest measured fall at a well

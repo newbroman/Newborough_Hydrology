@@ -1,6 +1,6 @@
 Cluster,Label,Horizon,P_flood_equation,Sum_P_clim_mm,Spreadsheet_formula
-C1,C1 (Lake Edge),Oct–Jan (4 mo),80.52·d + 351.03,400.0,=(80.52*A2+351.03)
-C2,C2 (Dune),Oct–Feb (5 mo),160.56·d + 415.19,461.0,=(160.56*A2+415.19)
-C3,"C3o (Western Dune, open)",Oct–Feb (5 mo),247.65·d + 396.97,461.0,=(247.65*A2+396.97)
-C4,C4 (Main Forest),Oct–Feb (5 mo),399.15·d + 267.27,461.0,=(399.15*A2+267.27)
-C5,"C3f (Western Dune, forest)",Oct–Feb (5 mo),335.48·d + 526.57,461.0,=(335.48*A2+526.57)
+C1,C1 (Lake Edge),Oct–Jan (4 mo),87.99·d + 400.81,468.0,=(87.99*A2+400.81)
+C2,C2 (Dune),Oct–Jan (4 mo),193.40·d + 373.76,468.0,=(193.40*A2+373.76)
+C3,"C3o (Western Dune, open)",Oct–Feb (5 mo),274.79·d + 449.50,544.0,=(274.79*A2+449.50)
+C4,C4 (Main Forest),Oct–Feb (5 mo),433.07·d + 299.17,544.0,=(433.07*A2+299.17)
+C5,"C3f (Western Dune, forest)",Oct–Feb (5 mo),372.99·d + 571.91,544.0,=(372.99*A2+571.91)

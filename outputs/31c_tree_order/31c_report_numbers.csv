@@ -1,0 +1,133 @@
+Parameter,Well,Era,Value,Unit,Note
+treeorder_full_n,,,1.0,count,"full record: n, of 1 trees"
+treeorder_full_nearer_forest_first,,,1.0,count,"full record: nearer forest first, of 1 trees"
+treeorder_full_nearer_forest_first_pct,,,100.0,%,full record: share of 1 trees
+treeorder_full_nearer_east_west,,,0.0,count,"full record: nearer east west, of 1 trees"
+treeorder_full_nearer_east_west_pct,,,0.0,%,full record: share of 1 trees
+treeorder_full_forest_first_within_3,,,1.0,count,"full record: forest first within 3, of 1 trees"
+treeorder_full_forest_first_within_3_pct,,,100.0,%,full record: share of 1 trees
+treeorder_full_east_west_within_3,,,0.0,count,"full record: east west within 3, of 1 trees"
+treeorder_full_east_west_within_3_pct,,,0.0,%,full record: share of 1 trees
+treeorder_full_forest_first_within_5,,,1.0,count,"full record: forest first within 5, of 1 trees"
+treeorder_full_forest_first_within_5_pct,,,100.0,%,full record: share of 1 trees
+treeorder_full_east_west_within_5,,,0.0,count,"full record: east west within 5, of 1 trees"
+treeorder_full_east_west_within_5_pct,,,0.0,%,full record: share of 1 trees
+treeorder_full_forest_first_within_8,,,1.0,count,"full record: forest first within 8, of 1 trees"
+treeorder_full_forest_first_within_8_pct,,,100.0,%,full record: share of 1 trees
+treeorder_full_east_west_within_8,,,0.0,count,"full record: east west within 8, of 1 trees"
+treeorder_full_east_west_within_8_pct,,,0.0,%,full record: share of 1 trees
+treeorder_full_forest_first_within_10,,,1.0,count,"full record: forest first within 10, of 1 trees"
+treeorder_full_forest_first_within_10_pct,,,100.0,%,full record: share of 1 trees
+treeorder_full_east_west_within_10,,,0.0,count,"full record: east west within 10, of 1 trees"
+treeorder_full_east_west_within_10_pct,,,0.0,%,full record: share of 1 trees
+treeorder_full_height_ratio_picks_k2,,,0.0,count,"full record: height ratio picks k2, of 1 trees"
+treeorder_full_height_ratio_picks_k2_pct,,,0.0,%,full record: share of 1 trees
+treeorder_full_height_ratio_picks_k3,,,1.0,count,"full record: height ratio picks k3, of 1 trees"
+treeorder_full_height_ratio_picks_k3_pct,,,100.0,%,full record: share of 1 trees
+treeorder_full_height_ratio_picks_k4,,,0.0,count,"full record: height ratio picks k4, of 1 trees"
+treeorder_full_height_ratio_picks_k4_pct,,,0.0,%,full record: share of 1 trees
+treeorder_full_height_ratio_picks_k5,,,0.0,count,"full record: height ratio picks k5, of 1 trees"
+treeorder_full_height_ratio_picks_k5_pct,,,0.0,%,full record: share of 1 trees
+treeorder_full_height_ratio_picks_k6,,,0.0,count,"full record: height ratio picks k6, of 1 trees"
+treeorder_full_height_ratio_picks_k6_pct,,,0.0,%,full record: share of 1 trees
+treeorder_full_height_ratio_picks_k7,,,0.0,count,"full record: height ratio picks k7, of 1 trees"
+treeorder_full_height_ratio_picks_k7_pct,,,0.0,%,full record: share of 1 trees
+treeorder_blocks_n,,,1000.0,count,"12-month blocks: n, of 1000 trees"
+treeorder_blocks_nearer_forest_first,,,337.0,count,"12-month blocks: nearer forest first, of 1000 trees"
+treeorder_blocks_nearer_forest_first_pct,,,33.7,%,12-month blocks: share of 1000 trees
+treeorder_blocks_nearer_east_west,,,663.0,count,"12-month blocks: nearer east west, of 1000 trees"
+treeorder_blocks_nearer_east_west_pct,,,66.3,%,12-month blocks: share of 1000 trees
+treeorder_blocks_forest_first_within_3,,,301.0,count,"12-month blocks: forest first within 3, of 1000 trees"
+treeorder_blocks_forest_first_within_3_pct,,,30.1,%,12-month blocks: share of 1000 trees
+treeorder_blocks_east_west_within_3,,,110.0,count,"12-month blocks: east west within 3, of 1000 trees"
+treeorder_blocks_east_west_within_3_pct,,,11.0,%,12-month blocks: share of 1000 trees
+treeorder_blocks_forest_first_within_5,,,301.0,count,"12-month blocks: forest first within 5, of 1000 trees"
+treeorder_blocks_forest_first_within_5_pct,,,30.1,%,12-month blocks: share of 1000 trees
+treeorder_blocks_east_west_within_5,,,264.0,count,"12-month blocks: east west within 5, of 1000 trees"
+treeorder_blocks_east_west_within_5_pct,,,26.4,%,12-month blocks: share of 1000 trees
+treeorder_blocks_forest_first_within_8,,,302.0,count,"12-month blocks: forest first within 8, of 1000 trees"
+treeorder_blocks_forest_first_within_8_pct,,,30.2,%,12-month blocks: share of 1000 trees
+treeorder_blocks_east_west_within_8,,,550.0,count,"12-month blocks: east west within 8, of 1000 trees"
+treeorder_blocks_east_west_within_8_pct,,,55.0,%,12-month blocks: share of 1000 trees
+treeorder_blocks_forest_first_within_10,,,331.0,count,"12-month blocks: forest first within 10, of 1000 trees"
+treeorder_blocks_forest_first_within_10_pct,,,33.1,%,12-month blocks: share of 1000 trees
+treeorder_blocks_east_west_within_10,,,626.0,count,"12-month blocks: east west within 10, of 1000 trees"
+treeorder_blocks_east_west_within_10_pct,,,62.6,%,12-month blocks: share of 1000 trees
+treeorder_blocks_height_ratio_picks_k2,,,486.0,count,"12-month blocks: height ratio picks k2, of 1000 trees"
+treeorder_blocks_height_ratio_picks_k2_pct,,,48.6,%,12-month blocks: share of 1000 trees
+treeorder_blocks_height_ratio_picks_k3,,,283.0,count,"12-month blocks: height ratio picks k3, of 1000 trees"
+treeorder_blocks_height_ratio_picks_k3_pct,,,28.3,%,12-month blocks: share of 1000 trees
+treeorder_blocks_height_ratio_picks_k4,,,177.0,count,"12-month blocks: height ratio picks k4, of 1000 trees"
+treeorder_blocks_height_ratio_picks_k4_pct,,,17.7,%,12-month blocks: share of 1000 trees
+treeorder_blocks_height_ratio_picks_k5,,,52.0,count,"12-month blocks: height ratio picks k5, of 1000 trees"
+treeorder_blocks_height_ratio_picks_k5_pct,,,5.2,%,12-month blocks: share of 1000 trees
+treeorder_blocks_height_ratio_picks_k6,,,2.0,count,"12-month blocks: height ratio picks k6, of 1000 trees"
+treeorder_blocks_height_ratio_picks_k6_pct,,,0.2,%,12-month blocks: share of 1000 trees
+treeorder_blocks_height_ratio_picks_k7,,,0.0,count,"12-month blocks: height ratio picks k7, of 1000 trees"
+treeorder_blocks_height_ratio_picks_k7_pct,,,0.0,%,12-month blocks: share of 1000 trees
+treeorder_month_out_n,,,194.0,count,"one month left out: n, of 194 trees"
+treeorder_month_out_nearer_forest_first,,,130.0,count,"one month left out: nearer forest first, of 194 trees"
+treeorder_month_out_nearer_forest_first_pct,,,67.01030927835052,%,one month left out: share of 194 trees
+treeorder_month_out_nearer_east_west,,,64.0,count,"one month left out: nearer east west, of 194 trees"
+treeorder_month_out_nearer_east_west_pct,,,32.98969072164948,%,one month left out: share of 194 trees
+treeorder_month_out_forest_first_within_3,,,130.0,count,"one month left out: forest first within 3, of 194 trees"
+treeorder_month_out_forest_first_within_3_pct,,,67.01030927835052,%,one month left out: share of 194 trees
+treeorder_month_out_east_west_within_3,,,25.0,count,"one month left out: east west within 3, of 194 trees"
+treeorder_month_out_east_west_within_3_pct,,,12.88659793814433,%,one month left out: share of 194 trees
+treeorder_month_out_forest_first_within_5,,,130.0,count,"one month left out: forest first within 5, of 194 trees"
+treeorder_month_out_forest_first_within_5_pct,,,67.01030927835052,%,one month left out: share of 194 trees
+treeorder_month_out_east_west_within_5,,,29.0,count,"one month left out: east west within 5, of 194 trees"
+treeorder_month_out_east_west_within_5_pct,,,14.948453608247423,%,one month left out: share of 194 trees
+treeorder_month_out_forest_first_within_8,,,130.0,count,"one month left out: forest first within 8, of 194 trees"
+treeorder_month_out_forest_first_within_8_pct,,,67.01030927835052,%,one month left out: share of 194 trees
+treeorder_month_out_east_west_within_8,,,63.0,count,"one month left out: east west within 8, of 194 trees"
+treeorder_month_out_east_west_within_8_pct,,,32.47422680412371,%,one month left out: share of 194 trees
+treeorder_month_out_forest_first_within_10,,,130.0,count,"one month left out: forest first within 10, of 194 trees"
+treeorder_month_out_forest_first_within_10_pct,,,67.01030927835052,%,one month left out: share of 194 trees
+treeorder_month_out_east_west_within_10,,,63.0,count,"one month left out: east west within 10, of 194 trees"
+treeorder_month_out_east_west_within_10_pct,,,32.47422680412371,%,one month left out: share of 194 trees
+treeorder_month_out_height_ratio_picks_k2,,,3.0,count,"one month left out: height ratio picks k2, of 194 trees"
+treeorder_month_out_height_ratio_picks_k2_pct,,,1.5463917525773196,%,one month left out: share of 194 trees
+treeorder_month_out_height_ratio_picks_k3,,,132.0,count,"one month left out: height ratio picks k3, of 194 trees"
+treeorder_month_out_height_ratio_picks_k3_pct,,,68.04123711340206,%,one month left out: share of 194 trees
+treeorder_month_out_height_ratio_picks_k4,,,59.0,count,"one month left out: height ratio picks k4, of 194 trees"
+treeorder_month_out_height_ratio_picks_k4_pct,,,30.412371134020617,%,one month left out: share of 194 trees
+treeorder_month_out_height_ratio_picks_k5,,,0.0,count,"one month left out: height ratio picks k5, of 194 trees"
+treeorder_month_out_height_ratio_picks_k5_pct,,,0.0,%,one month left out: share of 194 trees
+treeorder_month_out_height_ratio_picks_k6,,,0.0,count,"one month left out: height ratio picks k6, of 194 trees"
+treeorder_month_out_height_ratio_picks_k6_pct,,,0.0,%,one month left out: share of 194 trees
+treeorder_month_out_height_ratio_picks_k7,,,0.0,count,"one month left out: height ratio picks k7, of 194 trees"
+treeorder_month_out_height_ratio_picks_k7_pct,,,0.0,%,one month left out: share of 194 trees
+treeorder_well_out_n,,,66.0,count,"one well left out: n, of 66 trees"
+treeorder_well_out_nearer_forest_first,,,38.0,count,"one well left out: nearer forest first, of 66 trees"
+treeorder_well_out_nearer_forest_first_pct,,,57.57575757575758,%,one well left out: share of 66 trees
+treeorder_well_out_nearer_east_west,,,28.0,count,"one well left out: nearer east west, of 66 trees"
+treeorder_well_out_nearer_east_west_pct,,,42.42424242424242,%,one well left out: share of 66 trees
+treeorder_well_out_forest_first_within_3,,,38.0,count,"one well left out: forest first within 3, of 66 trees"
+treeorder_well_out_forest_first_within_3_pct,,,57.57575757575758,%,one well left out: share of 66 trees
+treeorder_well_out_east_west_within_3,,,7.0,count,"one well left out: east west within 3, of 66 trees"
+treeorder_well_out_east_west_within_3_pct,,,10.606060606060606,%,one well left out: share of 66 trees
+treeorder_well_out_forest_first_within_5,,,38.0,count,"one well left out: forest first within 5, of 66 trees"
+treeorder_well_out_forest_first_within_5_pct,,,57.57575757575758,%,one well left out: share of 66 trees
+treeorder_well_out_east_west_within_5,,,22.0,count,"one well left out: east west within 5, of 66 trees"
+treeorder_well_out_east_west_within_5_pct,,,33.333333333333336,%,one well left out: share of 66 trees
+treeorder_well_out_forest_first_within_8,,,38.0,count,"one well left out: forest first within 8, of 66 trees"
+treeorder_well_out_forest_first_within_8_pct,,,57.57575757575758,%,one well left out: share of 66 trees
+treeorder_well_out_east_west_within_8,,,27.0,count,"one well left out: east west within 8, of 66 trees"
+treeorder_well_out_east_west_within_8_pct,,,40.90909090909091,%,one well left out: share of 66 trees
+treeorder_well_out_forest_first_within_10,,,38.0,count,"one well left out: forest first within 10, of 66 trees"
+treeorder_well_out_forest_first_within_10_pct,,,57.57575757575758,%,one well left out: share of 66 trees
+treeorder_well_out_east_west_within_10,,,27.0,count,"one well left out: east west within 10, of 66 trees"
+treeorder_well_out_east_west_within_10_pct,,,40.90909090909091,%,one well left out: share of 66 trees
+treeorder_well_out_height_ratio_picks_k2,,,5.0,count,"one well left out: height ratio picks k2, of 66 trees"
+treeorder_well_out_height_ratio_picks_k2_pct,,,7.575757575757576,%,one well left out: share of 66 trees
+treeorder_well_out_height_ratio_picks_k3,,,49.0,count,"one well left out: height ratio picks k3, of 66 trees"
+treeorder_well_out_height_ratio_picks_k3_pct,,,74.24242424242425,%,one well left out: share of 66 trees
+treeorder_well_out_height_ratio_picks_k4,,,9.0,count,"one well left out: height ratio picks k4, of 66 trees"
+treeorder_well_out_height_ratio_picks_k4_pct,,,13.636363636363637,%,one well left out: share of 66 trees
+treeorder_well_out_height_ratio_picks_k5,,,3.0,count,"one well left out: height ratio picks k5, of 66 trees"
+treeorder_well_out_height_ratio_picks_k5_pct,,,4.545454545454546,%,one well left out: share of 66 trees
+treeorder_well_out_height_ratio_picks_k6,,,0.0,count,"one well left out: height ratio picks k6, of 66 trees"
+treeorder_well_out_height_ratio_picks_k6_pct,,,0.0,%,one well left out: share of 66 trees
+treeorder_well_out_height_ratio_picks_k7,,,0.0,count,"one well left out: height ratio picks k7, of 66 trees"
+treeorder_well_out_height_ratio_picks_k7_pct,,,0.0,%,one well left out: share of 66 trees

@@ -5,11 +5,11 @@ This document describes the data flow between the pipeline scripts: which files 
 
 **Generated from automated I/O audit of `src/` against GitHub `main`.**
 
-**Run order:** 01 → 01b (water table) → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 09 (suite a–e) → 10 (suite i, a, b, c, d, e, f, g, h, j, k, l, m, n) → 11 → 11b → 11c → 00 → 14 → 14b → 12 → 13 → 15 → 17 → 16 → 18 → 19 → 20 → 21 → 25 (coastal) → 22 → 23 → 24 → 26 (van Willegen MSL) → 26b (UKCP18 MSL projection) → 26c (MSL5 report figures) → 28 (C3 detrend check) → 29 (within-C3 variance) → 30 (C4 drainage identifiability) → 32 (differential movement) → 33 (envelope amplification) → 35 (per-well amplification) → 36 (absolute climate trend) → 37 (driver validation) → 37b (driver footing) → 24b (residual climatology) → 31 (cluster validation) → 31b (separation vs recoverability) → 34 (window sensitivity) → 38 (coastal transect) → 39 (CCW hindcast) → 40 (shoreline retreat) → 41 (canopy cover) → 09f (management-effects synthesis) → 09g (mechanism diagrams) → 27 (greyscale, on demand) → 43 (Ranwell sites) → 44 (Ranwell hindcast) → 45 (wet-area model) → 46 (wet-area feed) → 47 (hindcast film, on demand) → 48 (Pastas cross-check) → 50 (record length, opt-in) → 48b (Pastas robustness check, opt-in) → 48c (estimator synthetic test, opt-in) → 39b (2005–09 hindcast, opt-in) → 48d (split at the early wells, opt-in) → 39c (the two extremes together, opt-in) → 39d (the wet run of 1998–2002, opt-in) → 48e (the fitted floor as a balance level, opt-in) → 48f (the balance level from the shore inland, opt-in) → 48g (the two models under the forest, opt-in) → 48h (a balance level that moves with earlier weather, opt-in) → 48i (Pastas on 2005–09 and 1951–53, opt-in)
+**Run order:** 01 → 01b (water table) → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 09 (suite a–e) → 10 (suite i, a, b, c, d, e, f, g, h, j, k, l, m, n) → 11 → 11b → 11c → 00 → 14 → 14b → 12 → 13 → 15 → 17 → 16 → 18 → 19 → 20 → 21 → 25 (coastal) → 22 → 23 → 24 → 26 (van Willegen MSL) → 26b (UKCP18 MSL projection) → 26c (MSL5 report figures) → 28 (C3 detrend check) → 29 (within-C3 variance) → 30 (C4 drainage identifiability) → 32 (differential movement) → 33 (envelope amplification) → 35 (per-well amplification) → 36 (absolute climate trend) → 37 (driver validation) → 37b (driver footing) → 24b (residual climatology) → 31 (cluster validation) → 31b (separation vs recoverability) → 34 (window sensitivity) → 38 (coastal transect) → 39 (CCW hindcast) → 40 (shoreline retreat) → 41 (canopy cover) → 09f (management-effects synthesis) → 09g (mechanism diagrams) → 27 (greyscale, on demand) → 43 (Ranwell sites) → 44 (Ranwell hindcast) → 45 (wet-area model) → 46 (wet-area feed) → 47 (hindcast film, on demand) → 47c (depth to water at its wettest and driest) → 47d (that depth against the satellite) → 48 (Pastas cross-check) → 50 (record length, opt-in) → 48b (Pastas robustness check, opt-in) → 48c (estimator synthetic test, opt-in) → 39b (2005–09 hindcast, opt-in) → 48d (split at the early wells, opt-in) → 39c (the two extremes together, opt-in) → 39d (the wet run of 1998–2002, opt-in) → 48e (the fitted floor as a balance level, opt-in) → 48f (the balance level from the shore inland, opt-in) → 48g (the two models under the forest, opt-in) → 48h (a balance level that moves with earlier weather, opt-in) → 48i (Pastas on 2005–09 and 1951–53, opt-in) → 48j (the rain gauges against RAF Valley, opt-in) → 48k (the main tests on other rain, opt-in) → 26e (where the 2009 fall started, opt-in) → 48l (Paper M's fixed floor at 3.0 m, opt-in) → 48m (the dome's share of the balance level, opt-in) → 48n (can the record tell a moving level from a still one, opt-in) → 48o (is it the dome, and is it flooding, opt-in) → 48p (the weather of the test periods, opt-in) → 48q (Ranwell's seasons on his own rain, opt-in) → 48r (borrowed coefficients against distance, opt-in) → 48s (the wells by the felled block, opt-in) → 48t (the 2026 forecast test, opt-in) → 48u (two learnt models, opt-in) → 48v (a moving level near the forest, opt-in) → 48w (the weather alone, opt-in) → 48x (two other yardsticks, opt-in) → 31c (how firm the cluster tree is, opt-in) → 48y (the mean spring level from a short record, opt-in) → 48z (the fitted level's ceiling in a drier climate, opt-in) → 57 (the fitted level in 1989-96 and 2005-09, opt-in)
 
-**<!--PL:total-->82<!--/PL:total--> registered pipeline steps across <!--PL:phases-->22<!--/PL:phases--> phases** (canonical count: `pipeline_manifest.json`, stamped here by `tools/sync_index_counts.py`). By tier: <!--PL:analytical-->45<!--/PL:analytical--> analytical, <!--PL:display-->9<!--/PL:display--> display/utility, <!--PL:diagnostic-->28<!--/PL:diagnostic--> diagnostic. By execution: <!--PL:default-->55<!--/PL:default--> in a default pass, <!--PL:optin-->24<!--/PL:optin--> opt-in, and 2 on demand (Scripts 27 and 47). The two breakdowns partition the same steps on different axes and are not additive with one another.
+**<!--PL:total-->97<!--/PL:total--> registered pipeline steps across <!--PL:phases-->22<!--/PL:phases--> phases** (canonical count: `pipeline_manifest.json`, stamped here by `tools/sync_index_counts.py`). By tier: <!--PL:analytical-->46<!--/PL:analytical--> analytical, <!--PL:display-->10<!--/PL:display--> display/utility, <!--PL:diagnostic-->41<!--/PL:diagnostic--> diagnostic. By execution: <!--PL:default-->57<!--/PL:default--> in a default pass, <!--PL:optin-->37<!--/PL:optin--> opt-in, and 2 on demand (Scripts 27 and 47). The two breakdowns partition the same steps on different axes and are not additive with one another.
 
-Phases 1–11 produce the main analytical results documented in the report. Phase 12 (Scripts 22–24) runs supplementary diagnostics. Phase 13 runs the van Willegen et al. (2025) MSL analyses — observational 5-year MSL aggregation (Script 26, step 31), the UKCP18 RCP8.5 climate-projection companion (Script 26b, step 32), and the report-format MSL5 figures cited in §4.8.3 and §4.13.1 of the main report (Script 26c, step 33). Phase 14 runs the cluster framework diagnostics: the C3 detrend check (Script 28, step 35, validating the aquifer-architecture framing of §5.1 by testing whether C3 ≠ C2 + coastal drift) and the within-C3 variance attribution (Script 29, step 36, characterising the hydrogeological structure within C3 by regressing per-well metrics against five spatial/hydrogeological predictors), and the C4 drainage identifiability diagnostic (Script 30, step 37, testing directly whether C4's low β₃ is a β₂/β₃ degeneracy artefact and finding it is not — the centroid β₃ is cleanly identified, the low value is real) — documented in §5.1.1 and §4.2.2 of the main report and §S.19 of the Methods Supplement. Phase 15 runs six observed-change/envelope/driver-validation scripts, all analytical-default: secular differential water-table drift (Script 32, step 38, report Fig 74), climate-swing amplification and drought-floor surface (Script 33, step 39, report Figs 76 and 59), the per-well climate-sensitivity coefficient (Script 35, step 40), the absolute climate-removed secular trend map (Script 36, step 41, Figure 75), the predicted-vs-observed driver-change validation (Script 37, step 42), and the comparative driver footing across forest/scrape/coast on common currencies (Script 37b, step 43). Phase 16 runs the MSL5 two-window sensitivity demonstration for §5.7.5 (Script 34, step 47), the coast-to-inland MAM transect observational δ₀ diagnostic for §4.10.4 (Script 38, step 48) and the SSM hindcast against the 1989–96 CCW record (Script 39, step 49) — all three analytical-default — alongside its remaining opt-in supplementary diagnostics: cluster-stratified residual climatology (Script 24b, step 44), independent k=5 partition validation (Script 31, step 45) and its separation-vs-recoverability companion (Script 31b, step 46), which run only with `--with-supplementary`. Phase 17 runs two synthesis figures and the greyscale figure-conversion utility. Script 09f (step 52) is a display/utility synthesis figure — the spatial-reach comparison of management interventions and coastal retreat cited in §5.8 of the main report; it reads outputs produced earlier in the same pass (Scripts 20, 25, 09d, 10a) and runs late so those already exist, falling back to documented defaults with warnings only on a partial run (see the two-pass note). Script 09g (step 53) is the mechanism-diagram grid plus the coastal reach schematic for §5.8 (display/utility; schematic, not to scale) — it reads the 09f reach profile emitted moments earlier in the same pass, the 10m WMC3 BACI and the 10a clearfell steps, with the same first-pass fallback pattern. The greyscale figure-conversion utility (Script 27, step 54) then converts all colour figures — including 09f's and 09g's — to journal-ready greyscale as a callable post-processing step, retained in `run_analysis.py` but not treated as an analytical phase. Phase 18 (Scripts 45–47, steps 57–60) is the Sentinel-2 wet-area line, all display tier (D-178): `45_wet_area_model.py` (step 57) fits the two Band-8 area curves — open water and wet floor, each area = a·exp(b·h) against the reference-network median well level — from the committed 43-scene series in `data/sentinel/` and drives phase-27's monthly recurrence level through them; `46_wet_area_feed.py` (step 58) assembles those curves, the per-cell switching levels and the level history into the public feed `living/wet_area_model.json` (schema nw-wet-area-1) that the forecaster and scenario viewer read, fitting nothing; `47_hindcast_film.py` (step 60) renders the century hindcast film, on demand only (`--hindcast-film`), one frame per month of the RAF Valley record. The line is an illustration of the area–level relationship on the Sentinel grid, not a flood map (D-177).
+Phases 1–11 produce the main analytical results documented in the report. Phase 12 (Scripts 22–24) runs supplementary diagnostics. Phase 13 runs the van Willegen et al. (2025) MSL analyses — observational 5-year MSL aggregation (Script 26, step 31), the UKCP18 RCP8.5 climate-projection companion (Script 26b, step 32), and the report-format MSL5 figures cited in §4.8.3 and §4.13.1 of the main report (Script 26c, step 33). Phase 14 runs the cluster framework diagnostics: the C3 detrend check (Script 28, step 35, validating the aquifer-architecture framing of §5.1 by testing whether C3 ≠ C2 + coastal drift) and the within-C3 variance attribution (Script 29, step 36, characterising the hydrogeological structure within C3 by regressing per-well metrics against five spatial/hydrogeological predictors), and the C4 drainage identifiability diagnostic (Script 30, step 37, testing directly whether C4's low β₃ is a β₂/β₃ degeneracy artefact and finding it is not — the centroid β₃ is cleanly identified, the low value is real) — documented in §5.1.1 and §4.2.2 of the main report and §S.19 of the Methods Supplement. Phase 15 runs six observed-change/envelope/driver-validation scripts, all analytical-default: secular differential water-table drift (Script 32, step 38, report Fig 74), climate-swing amplification and drought-floor surface (Script 33, step 39, report Figs 76 and 59), the per-well climate-sensitivity coefficient (Script 35, step 40), the absolute climate-removed secular trend map (Script 36, step 41, Figure 75), the predicted-vs-observed driver-change validation (Script 37, step 42), and the comparative driver footing across forest/scrape/coast on common currencies (Script 37b, step 43). Phase 16 runs the MSL5 two-window sensitivity demonstration for §5.7.5 (Script 34, step 47), the coast-to-inland MAM transect observational δ₀ diagnostic for §4.10.4 (Script 38, step 48) and the SSM hindcast against the 1989–96 CCW record (Script 39, step 49) — all three analytical-default — alongside its remaining opt-in supplementary diagnostics: cluster-stratified residual climatology (Script 24b, step 44), independent k=5 partition validation (Script 31, step 45) and its separation-vs-recoverability companion (Script 31b, step 46), which run only with `--with-supplementary`. Phase 17 runs two synthesis figures and the greyscale figure-conversion utility. Script 09f (step 52) is a display/utility synthesis figure — the spatial-reach comparison of management interventions and coastal retreat cited in §5.8 of the main report; it reads outputs produced earlier in the same pass (Scripts 20, 25, 09d, 10a) and runs late so those already exist, falling back to documented defaults with warnings only on a partial run (see the two-pass note). Script 09g (step 53) is the mechanism-diagram grid plus the coastal reach schematic for §5.8 (display/utility; schematic, not to scale) — it reads the 09f reach profile emitted moments earlier in the same pass, the 10m WMC3 BACI and the 10a clearfell steps, with the same first-pass fallback pattern. The greyscale figure-conversion utility (Script 27, step 54) then converts all colour figures — including 09f's and 09g's — to journal-ready greyscale as a callable post-processing step, retained in `run_analysis.py` but not treated as an analytical phase. Phase 18 (Scripts 45–47, steps 57–62) is the Sentinel-2 wet-area line, all display tier (D-178): `45_wet_area_model.py` (step 57) fits the two Band-8 area curves — open water and wet floor, each area = a·exp(b·h) against the reference-network median well level — from the committed 43-scene series in `data/sentinel/` and drives phase-27's monthly recurrence level through them; `46_wet_area_feed.py` (step 58) assembles those curves, the per-cell switching levels and the level history into the public feed `living/wet_area_model.json` (schema nw-wet-area-1) that the forecaster and scenario viewer read, fitting nothing; `47_hindcast_film.py` (step 60) renders the century hindcast film, on demand only (`--hindcast-film`), one frame per month of the RAF Valley record. The line is an illustration of the area–level relationship on the Sentinel grid, not a flood map (D-177).
 
 The main analytical script for Phase 11 (step 27) is `25_coastal_gradient.py`. Phase 13 contains three scripts: `26_van_willegen_msl.py` (step 31, observational MSL5 aggregation, the report's §4.8.3 monitoring metric), `26b_van_willegen_msl_projections.py` (step 32, the sustained MSL5 response to UKCP18 RCP8.5 50th-percentile scenarios on each cluster's Model B coefficients, D-216; C4 withheld as not identified), and `26c_msl5_report_figures.py` (step 33, report-format MSL5 figures for §4.8.3 and §4.13.1 of the main report — a display-only companion that reads only canonical outputs from Scripts 26, 26b and 19). Phase 14 contains three scripts: `28_c3_detrend_check.py` (step 35, the H0 test that C3 wells de-trended against the Script 25 forest-free linear-capped gradient remain C3 rather than collapsing to C2), `29_c3_within_variance_check.py` (step 36, the within-C3 panel regression of nine per-well behavioural metrics against five spatial and hydrogeological predictors), and `30_c4_drainage_identifiability.py` (step 37, the C4 drainage identifiability diagnostic — collinearity/VIF, displacement-signal, recession and water-balance-closure tests plus a per-well panel, establishing that C4's low centroid β₃ is real rather than a β₂/β₃ degeneracy artefact). Phase 15 adds six observed-change/envelope/driver-validation scripts, all analytical-default: `32_differential_movement.py` (step 38, report Fig 74), `33_envelope_amplification.py` (step 39, report Figs 76 and 59), `35_per_well_amplification.py` (step 40, the per-well climate-sensitivity coefficient — Paper 1 aquifer characterisation), `36_absolute_climate_trend.py` (step 41, the absolute climate-removed per-well secular trend map, Figure 75), `37_driver_validation.py` (step 42, the per-driver scale-factor regression validating Script 20's modelled fields against Script 36's climate-corrected trends), and `37b_driver_footing.py` (step 43, the Part B comparative footing of forest/scrape/coast on common currencies). Phase 16 contains eight steps that regenerate with the pipeline (Scripts 40 and 41, steps 49 and 50, are described below with the rest of Phase 16): `24b_residual_climatology.py` (step 44, opt-in, cluster-stratified residual climatology), `31_cluster_validation.py` (step 45, opt-in, independent k=5 partition validation), `31b_separation_vs_recoverability.py` (step 46, opt-in, the separation-vs-recoverability companion), `34_window_sensitivity.py` (step 47, analytical-default, the §5.7.5 all-pairs MSL5 two-window sensitivity demonstration figure), `38_coastal_transect.py` (step 48, analytical-default, the §4.10.4 coast-to-inland MAM transect observational δ₀ diagnostic), and `39_ccw_hindcast.py` (step 49, analytical-default, the SSM hindcast against the 1989–96 CCW dipwell record — the pipeline's only out-of-sample validation of the state-space model, and the one step that reads a raw input no earlier step produces). The synthesis figures for Phase 17 are `09f_management_effects.py` (step 52, the management-vs-coastal spatial-reach figure for §5.8; two-pass, reading Scripts 20/25/09d/10a with documented fallbacks) and `09g_mechanism_diagrams.py` (step 53, the mechanism grid + coastal reach schematic for §5.8; reads 09f_01/10m/10a via `utils/mechanism_fig_utils.py` with the same fallback pattern); the greyscale utility for Phase 17 (step 54) is `27_greyscale_figures.py`. Two further diagnostics sit inside earlier phases as successors to their data source: `11c_pflood_achievability.py` (Phase 3, step 14, the per-well categorical priority map for §5.9 / Conclusion 6 reading Script 11b's per-well m_P table) and `14b_year_of_crossing.py` (Phase 4, step 17, the bootstrap year-of-crossing diagnostic for §7 Conclusion 13 reading Script 14's annual summer-min series). References to "Script 25" mean coastal-gradient; "Script 26" means van Willegen MSL and the equilibrium wetness index; "Script 26b" means UKCP18 MSL projection; "Script 26c" means MSL5 report-format figures; "Script 09f" means management-vs-coastal spatial-reach synthesis; "Script 09g" means the mechanism-diagram grid + coastal reach; "Script 27" means greyscale post-processing; "Script 28" means C3 detrend check; "Script 29" means within-C3 variance attribution; "Script 30" means C4 drainage identifiability; "Script 36" means absolute climate-removed secular trend; "Script 37" means driver validation; "Script 37b" means comparative driver footing; "Script 38" means coast-to-inland MAM transect; "Script 39" means the CCW 1989–96 hindcast; "Script 11c" means P_flood achievability map; "Script 14b" means bootstrap year-of-crossing.
 
@@ -17,7 +17,7 @@ Note on Script 11 (forecasting thresholds, Phase 3 / step 12). Section 5 of that
 
 Script 09 is a modular suite orchestrated by `run_09_scraping.py` (09a → 09b → 09c → 09d → 09e). Script 10 is a modular suite orchestrated by `run_10_clearfell.py`. The full sub-script set is 10a–10n (`run_10_clearfell.py` `SUBSCRIPTS`; the manifest's `clearfell_substeps`); 10i (CEH34 donor-regression hindcast) runs first as a prerequisite for 10a/10b/10e/10h, 10j (direct Impact-vs-Edge contrast) runs after 10d's summer-minima output is available, 10k/10l (the four-zone pooled-panel BACI at monthly and summer-minimum resolution) run next — 10l reads 10d's summer-minima frame — and 10m (the WMC3-versus-forest-control dual-panel intervention figure) runs last as a display figure, reading the 10a ANCOVA clearfell headline (`10a_report_numbers.csv`) live for its on-figure reconciliation note. Within the suite, 10c (forest zone spatial analysis) is treated as supplementary and 10m is a display figure, while the other twelve sub-scripts (10n, the forest-normalised synthetic control, runs after 10f) contribute to the primary report results. All sub-modules can be run independently provided their upstream Phase 1–2 outputs exist.
 
-> **Step numbering convention.** The canonical step numbers are those reported by `run_analysis.py` (1–<!--PL:total-->82<!--/PL:total-->; the manifest's `index`). Two of those steps — Step 10 (`run_09_scraping.py`) and Step 11 (`run_10_clearfell.py`) — are wrapper scripts that invoke a fixed ordered set of sub-scripts. Section headings and inline annotations under those two steps use a stable sub-step label (e.g. `Step 9.2` for `09b_scraping_propagation`, `Step 10.5` for `10d_summer_minima`). Sub-step labels are stable: adding a new sub-script appends at the end of the suite rather than renumbering downstream steps. Note that the wrapper-script label strings printed by `run_analysis.py` (e.g. `"Clear-fell BACI analysis suite (10a–10j)"`) are console banners only and may lag the live sub-script set; the authoritative sub-script set is the one run by the wrapper itself (`run_10_clearfell.py`) and documented per-script below.
+> **Step numbering convention.** The canonical step numbers are those reported by `run_analysis.py` (1–<!--PL:total-->97<!--/PL:total-->; the manifest's `index`). Two of those steps — Step 10 (`run_09_scraping.py`) and Step 11 (`run_10_clearfell.py`) — are wrapper scripts that invoke a fixed ordered set of sub-scripts. Section headings and inline annotations under those two steps use a stable sub-step label (e.g. `Step 9.2` for `09b_scraping_propagation`, `Step 10.5` for `10d_summer_minima`). Sub-step labels are stable: adding a new sub-script appends at the end of the suite rather than renumbering downstream steps. Note that the wrapper-script label strings printed by `run_analysis.py` (e.g. `"Clear-fell BACI analysis suite (10a–10j)"`) are console banners only and may lag the live sub-script set; the authoritative sub-script set is the one run by the wrapper itself (`run_10_clearfell.py`) and documented per-script below.
 
 ## Two-pass execution (recommended for new datasets)
 
@@ -212,6 +212,7 @@ src/
 | `Newborough_Cleaned_For_Model.csv` | Raw dipwell records | 01 |
 | `well_metadata.csv` | Well coordinates, ground (DEM and DGPS) and pipe-top elevations, upstands, distance to coast | 01 |
 | `RAF_Valley_Climate.csv` | Monthly P, max/min T, sun hours | 01 |
+| `data/midas_rain/gauges_monthly_v202607.csv` | Monthly rain at public gauges within 30 km. Llanfaglan's months, scaled to 1.161 × RAF Valley, are the rain of `01_climate.csv` from July 1991 to December 2025; RAF Valley's × 1.161 elsewhere (D-394; `src/utils/warren_rain.py`; `01_rain_record.csv` shows each month's source) | 01, 48j |
 | `newborough_dem.tif` | LiDAR DEM | 04, 05, 06, 07, 08, 12, 13, 19, 20 (via `map_utils.load_dem_hillshade`) |
 | `Features.kml` | Site features (slack boundaries, broadleaf restock, etc.) | 04, 06, 07, 08, 12, 13 (via `map_utils.add_kml_features`) |
 | `streams.kml` | DEM surface routing (GRASS r.watershed); drawn only beside the groundwater flow field (D-215) | 01b, 20 |
@@ -966,7 +967,7 @@ Two guards are worth knowing about. **Only covered decades are ranked** — the 
 
 #### Step 23 — 18_wtf_spatial
 
-**Purpose.** Per-well Sy via WTF, IDW spatial interpolation of Sy, contour maps, drainage decay half-life map (t½ = ln(2)/β₃ — report Figure 55), the recession e-folding time map (t_R = 1/β₃), and the aquifer diagnostic synthesis scatter (t½ vs ΔNSE vs Sy — a diagnostic output, not used in the report, D-199). The storage–drainage index τ = Sy/β₃ is emitted as a **diagnostic CSV only**: it is a storage-weighted composite, **not** a residence time or drainage timescale, and must never be cited as a duration or used to compute a decay fraction. The Sy-independent decay quantities are t_R = 1/β₃ (e-folding) and t½ = ln(2)/β₃ (half-life), related by t½ = 0.693·t_R. τ and t½ correlate at r = 0.98 across the network — so they produce near-identical spatial patterns — but differ by roughly 2.5× in absolute value, which means a τ-for-t½ substitution survives a plausibility check and must be caught arithmetically. τ is legitimate where it **ranks** wells; it is wrong wherever an absolute duration is asserted. No τ map is produced (removed v1.5.0) and no τ scalars are exported to `18_report_numbers.csv` (dropped v1.8.0).
+**Purpose.** Per-well Sy via WTF, IDW spatial interpolation of Sy, contour maps, drainage decay half-life map (t½ = −ln(2)/ln(1 − β₃) — report Figure 55), the recession e-folding time map (t_R = −1/ln(1 − β₃)), and the aquifer diagnostic synthesis scatter (t½ vs ΔNSE vs Sy — a diagnostic output, not used in the report, D-199). The storage–drainage index τ = Sy/β₃ is emitted as a **diagnostic CSV only**: it is a storage-weighted composite, **not** a residence time or drainage timescale, and must never be cited as a duration or used to compute a decay fraction. The Sy-independent decay quantities are t_R = −1/ln(1 − β₃) (e-folding) and t½ = ln(2)/β₃ (half-life), related by t½ = 0.693·t_R. τ and t½ correlate at r = 0.98 across the network — so they produce near-identical spatial patterns — but differ by roughly 2.5× in absolute value, which means a τ-for-t½ substitution survives a plausibility check and must be caught arithmetically. τ is legitimate where it **ranks** wells; it is wrong wherever an absolute duration is asserted. No τ map is produced (removed v1.5.0) and no τ scalars are exported to `18_report_numbers.csv` (dropped v1.8.0).
 
 **Reads.**
 
@@ -991,7 +992,7 @@ Two guards are worth knowing about. **Only covered decades are ranked** — the 
 - `18_wtf_05a_recip_beta3_map.png` (supplementary)
 - `18_wtf_05_storage_drainage_index.csv` (supplementary) — per-well t½ and τ = Sy/β₃ with Sy, β₃, cluster, exclusion flags
 - `18_wtf_06_aquifer_diagnostic_synthesis.png` (supplementary) — diagnostic only, not used in the report (D-199)
-- `18_report_numbers.csv` — per-cluster t½ and 1/β₃ min/max/mean (τ scalars deliberately not exported)
+- `18_report_numbers.csv` — per-cluster t½ and t_R min/max/mean (τ scalars deliberately not exported)
 
 **Other.**
 
@@ -1398,7 +1399,7 @@ Phase 14 contains three diagnostic scripts that test post-Script-25 implications
 
 #### Script 29 — 29_c3_within_variance_check (step 36)
 
-**Purpose.** Characterises the within-cluster heterogeneity for C3 once cluster identity is validated (Script 28). Regresses nine per-well behavioural metrics — slope_m_yr, β₁, β₂, β₃, recession e-folding time t_R = 1/β₃ (`recession_time_months`), long-term mean head, summer-min depth, winter-max depth, seasonal amplitude — against five spatial and hydrogeological predictors (Script 25 exponential coastal predictor, distance to CEH36, distance to forest edge, ground elevation, depth-to-water). Reports R² per metric (univariate and full model) and drop-one unique contributions to identify which predictors carry distinct signal. Headline finding: ~70–80% of within-C3 variance in the SSM coefficients is explained by spatial position, with distance to CEH36 emerging as the strongest unique predictor across β₁/β₂/β₃/t_R — a hydrogeological axis within C3 anchored near the SW interior, distinct from coastal proximity.
+**Purpose.** Characterises the within-cluster heterogeneity for C3 once cluster identity is validated (Script 28). Regresses nine per-well behavioural metrics — slope_m_yr, β₁, β₂, β₃, recession e-folding time t_R = −1/ln(1 − β₃) (`recession_time_months`), long-term mean head, summer-min depth, winter-max depth, seasonal amplitude — against five spatial and hydrogeological predictors (Script 25 exponential coastal predictor, distance to CEH36, distance to forest edge, ground elevation, depth-to-water). Reports R² per metric (univariate and full model) and drop-one unique contributions to identify which predictors carry distinct signal. Headline finding: ~70–80% of within-C3 variance in the SSM coefficients is explained by spatial position, with distance to CEH36 emerging as the strongest unique predictor across β₁/β₂/β₃/t_R — a hydrogeological axis within C3 anchored near the SW interior, distinct from coastal proximity.
 
 **Reads.**
 
@@ -1488,9 +1489,23 @@ Step 52 — `09f_management_effects.py` — the spatial-reach synthesis figure (
 
 ---
 
-### Phase 19 — Independent Checks of the Per-Well SSM (Scripts 48, 50, 48b, 48c, 39b, 48d, 39c, 39d, 48e, 48f, 48g, 48h, 48i)
+#### Step 59 — 47c_depth_to_water
+**Purpose.** How deep the water table lies at its wettest and at its driest: the 2 m LiDAR ground less Script 01b's surfaces, kriged again with every well's level measured from the LiDAR ground at the well. Saved on the Sentinel wet-area grid so that the two can be compared cell for cell. A display step: it draws no finding.
 
-#### Step 59 — 48_pastas_crosscheck
+**Reads.** Script 01b's outputs, 01_wells_all.csv and 01_well_elevations.csv (through utils.water_table), the 2 m DEM, Features.kml.
+
+**Writes.** `outputs/47c_depth_to_water/`: 47c_01_wells.csv, 47c_02_sentinel_grid_10m.tif, 47c_03_depth_wettest_2m.tif, 47c_04_depth_driest_2m.tif, 47c_report_numbers.csv (depthwater_*), and two maps.
+
+#### Step 60 — 47d_sentinel_depth (SQ-35)
+**Purpose.** Whether the depth to the wettest water table says which slack-floor cells Sentinel-2 has ever seen wet, whether it does better than the ground alone, and whether the shallowest cells are the first to wet. The rule was written before the run. A check added afterwards, with no verdict, sets the map against the wet ground vetted on the 24 March 2021 imagery.
+
+**Reads.** 47c_01_wells.csv, 47c_02_sentinel_grid_10m.tif, data/sentinel/cell_thresholds.npz, data/geo/flood_extent_2021-03-24_vetted.kml, data/geo/warren.kml, 01_wells_clean.csv, the 2 m DEM; imports Script 47c.
+
+**Writes.** `outputs/47d_sentinel_depth/`: 47d_01_scores.csv, 47d_02_wet_share_by_depth.csv, 47d_04_aerial_check.csv, 47d_report_numbers.csv (sentineldepth_*), `47d_03_depth_against_sentinel.png` and `47d_05_aerial_check.png`.
+
+### Phase 19 — Independent Checks of the Per-Well SSM (Scripts 48, 50, 48b, 48c, 39b, 48d, 39c, 39d, 48e, 48f, 48g, 48h, 48i, 48j, 48k, 26e, 48l, 48m, 48n, 48o, 48p, 48q, 48r, 48s, 48t, 48u, 48v, 48w, 48x, 31c, 48y, 48z, 57)
+
+#### Step 61 — 48_pastas_crosscheck
 **Purpose.** Fit Pastas (exponential response, with and without AR(1) noise) at every reference well on the comparison window and the full record and set its parameters beside both SSM forms; and (1.4.0–1.5.0, D-217) compare the forms directly. Pastas fits a free base level as Model B does, so its agreement with Model B is a check of the implementation, not independent support for either form (D-217).
 
 **Model A against Model B (`48_04_model_a_b_diagnostics.csv`, `modelab_*` report numbers).** Per reference well, full record: split-sample skill (each form fitted on one side of `config.MODEL_AB_SPLIT_DATE` and free-run over the other, NSE on at least `MODEL_AB_MIN_TEST_MONTHS` observed months, both directions); model-free memory (e-fold of the lag-1 autocorrelation of the observed deseasonalized level) beside each form's −1/ln(1 − β₃); the β₂/β₃ and intercept/β₃ estimate correlations (`fit_ssm(with_corr=True)`); and the loss partition each form implies. Form M (1.5.0) is Model A with each well's datum at its depth to mean high water (`01_well_elevations.csv` ground level less `tide_mhw_m` from Script 01b): a physically anchored datum, which reproduces the 3.7 m partition but carries a longer memory and poorer out-of-sample skill (D-217).
@@ -1499,7 +1514,7 @@ Step 52 — `09f_management_effects.py` — the spatial-reach synthesis figure (
 
 **Writes.** `48_01_pastas_per_well.csv`, `48_02_pastas_agreement.csv`, `48_03_synthetic_recovery.csv`, `48_04_model_a_b_diagnostics.csv`, `48_01_pastas_vs_ssm.png`, `48_report_numbers.csv`.
 
-#### Step 60 — 50_record_length (opt-in diagnostic, D-222)
+#### Step 62 — 50_record_length (opt-in diagnostic, D-222)
 **Purpose.** What the record length decides. At every reference well Model A (no intercept, at `DRAINAGE_DATUM`) and Model B (free intercept, run at its fitted datum) are refitted on records of each length in `config.RECLEN_LENGTHS_MONTHS` and on the full record (a length counts fitted monthly changes). Four experiments: **forecast** (fitted on the months before `MODEL_AB_SPLIT_DATE`, free-run after it), **within-record hindcast** (fitted from the split, free-run before it), **CCW 1989–96 hindcast** (at the wells Script 39 admits, fitted on the first or last months of the modern record and run through Script 39's hindcast, now shared as `utils/hindcast_utils.py`), and **stability** (every non-overlapping placement of each length; a well's stable length is the shortest from which the median |β₃(L)/β₃(full) − 1| stays below `RECLEN_STABLE_TOL`, also in Model B mean-reversion times). On the full record it also emits both forms' expected spring persistence (1 − β₃)¹² (D-221) and, for T-103, the per-well comparison-window/full-record β₃ ratio from 03_15. Two identities are computed on every run and emitted (`reclen_check_*`): the full-length forecast and hindcast reproduce Script 48's split-sample NSE, and the CCW hindcast on the last `LCSC_DATA_LIMIT` months reproduces Script 39.
 
 **Which datum the drier past supports (1.1.0, D-225).** Model A is refitted at every datum of Script 03's sweep (`DATUM_SWEEP_MIN_M` to `DATUM_SWEEP_MAX_M`) and run through three experiments: the CCW hindcast (comparison window and full record; all admitted wells and the open-ground wells), Script 48's split test, and the UKCP18 sustained projection with the room left above the datum (forest withheld, D-224). The supported datum maximizes the median CCW NSE and its band is every datum within `RECLEN_DATUM_NSE_TOL` of it, a rule fixed before the run. Identity checks: the project datum's CCW row reproduces Script 39, the split rows Script 48, and the projection Script 19's Model A rows. D-226: the coefficients stay at `DRAINAGE_DATUM`; projections are quoted at the supported datum beside Model B.
@@ -1508,86 +1523,226 @@ Step 52 — `09f_management_effects.py` — the spatial-reach synthesis figure (
 
 **Writes.** `50_01_record_length_per_well.csv`, `50_02_record_length_by_cluster.csv`, `50_03_ccw_hindcast_by_length.csv`, `50_05_stable_length_per_well.csv`, `50_04_record_length.png`, the report numbers (since J-15, 2026-11-24: one file per suite step, `50a_report_numbers.csv` to `50e_report_numbers.csv`, each step in its own folder); from 1.1.0 `50_06_ccw_hindcast_by_datum.csv`, `50_07_split_by_datum.csv`, `50_08_projection_by_datum.csv` and `50_09_datum_against_the_drier_past.png`.
 
-#### Step 61 — 48b_pastas_robustness (opt-in diagnostic, D-387)
+#### Step 63 — 48b_pastas_robustness (opt-in diagnostic, D-387)
 **Purpose.** A robustness check: Paper M's three out-of-sample tests (the January 2018 split both ways, the 1989–96 CCW hindcast from 1930, and the 2050s/2080s summer fall at the pair wells over the UKCP18 samples) repeated with Pastas's own coefficients, fitted afresh on each window, and set beside the fitted-floor model on the same wells. A Pastas median is material if it differs from the fitted floor's by more than `config.PASTAS_ROBUST_TOL` (0.02, in NSE or metres), and every ordering or sign the paper states is tested for reversal; the rule was fixed before the run. The verdict is read on the wells Pastas identifies on the fitting window (Script 48's rule). Scores skip every month Script 01 filled across a one-month gap (D-387). Until 2026-12-27 this was Script 50e's E20; Martin: "If a script needs a new number, we should not just bury it inside an existing script."
 
 **Reads.** `01_wells_all.csv`, `01_observation_states.csv`, `01_climate.csv`, `03_master_data.csv`, `03_16_model_b_persistence.csv`, `03_15_per_well_window_sensitivity.csv`, `48_04_model_a_b_diagnostics.csv`, `39_01_hindcast_per_well.csv`, `39_10_three_forms_per_well.csv`, the CCW 1989–96 depths and code map, `50_08_projection_by_datum.csv`, `50b_report_numbers.csv`, `01_locations.csv`, `data/ukcp18/ukcp18_b8110_sample_factors.csv`. Needs `pastas`; runs after Scripts 39, 48 and 50b.
 
 **Writes.** `outputs/48b_pastas_robustness/`: `50_64_pastas_split_per_well.csv`, `50_65_pastas_hindcast_per_well.csv`, `50_66_pastas_projection.csv`, `50_67_pastas_cw_fits.csv`, `50_68_pastas_verdicts.csv`, `48b_report_numbers.csv` (`pastasrob_*`).
 
-#### Step 62 — 48c_estimator_synthetic (opt-in diagnostic, D-388)
+#### Step 64 — 48c_estimator_synthetic (opt-in diagnostic, D-388)
 **Purpose.** Which estimator returns the coefficients that made a record: least squares on the monthly changes (the fitted-floor model's fit, `fit_ssm`) or Pastas on the levels with its AR(1) noise model (Script 48's `fit_pastas`). Records are simulated from known fitted-floor coefficients — five β₃ values at `config.ESTSYN_BETA3_PCTLS` of the wells identified on the comparison window, with their median β₁, β₂ and implied floor — forced by the RAF Valley climate, with AR(1) model error whose SD and lag-one correlation are the identified wells' own comparison-window residuals, reading noise `ESTSYN_READ_SD_M` rounded to `ESTSYN_READ_ROUND_M`, at the lengths `ESTSYN_LENGTHS_MONTHS`, the comparison window and the full record, `ESTSYN_N_REPS` records per value (seed `ESTSYN_SEED`), each fitted both ways. The materiality rule was fixed in `config.py` before the run: an estimator is biased where its median recovered/true β₃ departs from 1 by more than `ESTSYN_BIAS_TOL`; the synthetic Pastas/least-squares ratio is set against the observed one (Script 48b) and "explains most" of the offset from `ESTSYN_EXPLAIN_MOST`, "part" from `ESTSYN_EXPLAIN_PART`. Registered first as SQ-08 (`notes/reference/QUESTION_REGISTER.md`); Martin, coordinator card Q7 (2026-12-28).
 
 **Reads.** `03_15_per_well_window_sensitivity.csv`, `01_wells_clean.csv`, `01_climate.csv`, `48b_report_numbers.csv`. Needs `pastas`; runs after Script 48b.
 
 **Writes.** `outputs/48c_estimator_synthetic/`: `48c_01_estimator_runs.csv`, `48c_02_estimator_summary.csv`, `48c_03_estimator_bias.png`, `48c_report_numbers.csv` (`estsyn_*`).
 
-#### Step 63 — 39b_hindcast_2005_09 (opt-in diagnostic, SQ-10)
+#### Step 65 — 39b_hindcast_2005_09 (opt-in diagnostic, SQ-10)
 **Purpose.** A test of the model on the years before any fit: the fitted-floor model and the two fixed floors, on the comparison-window coefficients Script 39 uses for 1989–96, run from 1930 at equilibrium and scored over 2005-01..2009-12 against each modern well's own readings (filled months not scored, D-387; dry months scored as Script 39 scores a reading at the pipe base). Wells with at least `HC0509_MIN_MONTHS` read months and a defined fitted floor; open ground the headline, forest wells separate. The verdict compares the open-ground median bias with the modern 84-month spans' bias range (Script 39) and asks for a median NSE above `HC0509_NSE_MIN`, by a rule fixed in `config.HC0509_*` before the first run. It does not look for the cause of the 2005–09 high stand or the 2009 fall.
 
 **Reads.** `01_climate.csv`, `01_locations.csv`, `01_wells_clean.csv`, `03_master_data.csv`, `03_16_model_b_persistence.csv`, `01b_report_numbers.csv`, `39_report_numbers.csv`, Script 01's dry-month intermediates (via `model_utils.dry_bounds`), the CCW 1989–96 files (through Script 39's loader). Imports Script 39; runs after it.
 
 **Writes.** `outputs/39b_hindcast_2005_09/`: `39b_01_hindcast_per_well.csv`, `39b_02_hindcast_bias.png`, `39b_03_hindcast_bias_open.png`, `39b_04_hindcast_open.csv`, `39b_04_hindcast_open.png`, `39b_05_long_record.csv`, `39b_05_long_record.png`, `39b_report_numbers.csv` (`hc0509_*`).
 
-#### Step 64 — 48d_split_early_wells (opt-in diagnostic, SQ-11)
+#### Step 66 — 48d_split_early_wells (opt-in diagnostic, SQ-11)
 **Purpose.** Whether the January 2018 split medians depend on the wells that started later: Script 48's per-well split-sample NSE (the TLM, the fixed floor at 3.7 m and at mean high water, the fitted floor; forward and reverse) summarised over the reference wells first read on or before `config.RECORD_FIT_START`, beside every reference well. Nothing is refitted, so only which wells are counted changes. The rule, fixed before the run (question register SQ-11): a drainage model's median moving by more than `config.SPLITEARLY_TOL`, a change in the models' order, or a TLM median that is not negative means the result depends on the later wells. The subset count must equal Script 48's `refnet_n_wells_first_by_fit_start`.
 
 **Reads.** `48_04_model_a_b_diagnostics.csv`, `48_11_well_records.csv`, `48_report_numbers.csv`. Runs after Script 48.
 
 **Writes.** `outputs/48d_split_early_wells/`: `48d_01_split_subset_medians.csv`, `48d_02_subset_wells.csv`, `48d_03_split_open_medians.csv` (1.1.0: the same comparison within open ground, group `open_dune`, early open wells against all open wells, same rule, its own verdict), `48d_report_numbers.csv` (`splitearly_*`, `splitearly_open_*`).
 
-#### Step 65 — 39c_hindcast_extremes (opt-in diagnostic, SQ-12)
+#### Step 67 — 39c_hindcast_extremes (opt-in diagnostic, SQ-12)
 **Purpose.** The fitted floor, run freely from 1930, runs too high over the dry 1989–96 (Script 39) and too low over the wet 2005–09 (Script 39b). Taking the two periods together at the open-ground wells scored in either: (A) Script 50d's two-store Pastas form, with its single-store form beside it, fitted at each well on the comparison window (03_16 `fit_start`..`fit_end`) and run freely over both periods, against the fitted floor; a period's error is narrowed when the two-store median bias is smaller in size by `config.EXTREMES_NARROW_M`. (B) The fitted floor's annual error (calendar years, median open-ground well) against Valley rainfall's cumulative departure over 12, 24 and 36 months, the count of heavy-rain months (`EXTREMES_HEAVY_MONTH_QUANTILE`) and Hurrell's winter NAO; a candidate is supported at |r| >= `EXTREMES_R_MIN` with the same sign within each period. A weak test (about twelve years). The rule was fixed before the run (question register SQ-12). The fitted floor re-scored here must reproduce Scripts 39 and 39b, or the step stops. Evaporation, storms, surges and sea level are not repeated.
 
 **Reads.** `01_climate.csv`, `01_locations.csv`, `01_wells_clean.csv`, `03_master_data.csv`, `03_16_model_b_persistence.csv`, `39_01_hindcast_per_well.csv`, `39_10_three_forms_per_well.csv`, `39_report_numbers.csv`, `39b_01_hindcast_per_well.csv`, `39b_report_numbers.csv`, the CCW 1989–96 files, and `data/nao/nao_hurrell_station_seasonal.txt` (private, `data/NAO_PROVENANCE.md`; the NAO candidate is skipped without it). Imports Scripts 39, 39b and 50d; runs after them.
 
 **Writes.** `outputs/39c_hindcast_extremes/`: `39c_01_extremes_per_year.csv`, `39c_02_extremes_per_well.csv`, `39c_03_extremes_driver.png`, `39c_report_numbers.csv` (`extremes_*`).
 
-#### Step 66 — 39d_hindcast_wet2000 (opt-in diagnostic, SQ-13)
+#### Step 68 — 39d_hindcast_wet2000 (opt-in diagnostic, SQ-13)
 **Purpose.** The fitted floor, run freely from 1930, is too low over 2005–09 (Script 39b) and its annual error shrinks every year to 2009 (Script 39c); Valley rainfall was high through 1998–2002 and exceptional in 2000, and no well was read 1997–2004. At each open-ground well an exponential store fed by the fitted floor's own forcing (beta_1 P - beta_2 PET) is added to the 1930 run as (g / beta_3)(S - mean S over the comparison window); its time scale takes each of `config.WET2000_TAU_YEARS`, fixed in advance, and one gain g for every well is set on 1989–96 alone (`WET2000_GAIN_STEP`, `WET2000_GAIN_MAX`). Scored on the 2005–09 median bias and the 2005→2009 change in the annual error, with the 1989–96 RMSE, Script 39's modern spans and the 2010–26 RMSE as guards (`WET2000_TOL_M`). The rule was fixed before the run (question register SQ-13). With no store the step must reproduce Scripts 39, 39b and 39c, or it stops. A weak test: no readings 1997–2004.
 
 **Reads.** `01_climate.csv`, `01_locations.csv`, `01_wells_clean.csv`, `03_master_data.csv`, `03_16_model_b_persistence.csv`, `39_01_hindcast_per_well.csv`, `39_10_three_forms_per_well.csv`, `39_report_numbers.csv`, `39b_01_hindcast_per_well.csv`, `39b_report_numbers.csv`, `39c_report_numbers.csv`, the CCW 1989–96 files. Imports Scripts 39, 39b and 39c; runs after them.
 
 **Writes.** `outputs/39d_hindcast_wet2000/`: `39d_01_wet2000_per_tau.csv`, `39d_02_wet2000_per_well.csv`, `39d_03_wet2000_per_year.csv`, `39d_04_wet2000.png`, `39d_report_numbers.csv` (`wet2000_*`).
 
-#### Step 67 — 48e_balance_level (opt-in diagnostic, SQ-14 to SQ-17)
+#### Step 69 — 48e_balance_level (opt-in diagnostic, SQ-14 to SQ-17)
 **Purpose.** At some open wells the water sometimes stands below the fitted floor, and there the drainage term returns water. Four tests at the 43 open wells (D-392): the January 2018 split with a one-way floor; whether the return can be, and is, evapotranspiration charged at full rate when the water is deep (PET fading with depth at Script 15's cluster L_E, and a pooled regression of the unexplained rise); whether the wells concerned lie in hollows or where Script 01b's water table converges; whether Llyn Rhos-Ddu feeds the lake-edge wells or serves as their base (C1 wells within `config.BALANCE_LAKE_MAX_DIST_M` of the gauge, so not CEH11); and whether a groundwater dome stretches from the lake into the warren. The rules (`config.BALANCE_*`) were fixed in the question register before each test was run.
 
 **Reads.** `01_climate.csv`, `01_wells_clean.csv`, `01_wells_clean_maod.csv`, `01_well_elevations.csv`, `03_master_data.csv`, `15_05_ddp_per_well.csv`, `01b_water_table_mean.tif`, `01b_water_table_dry.tif`, the site DEM.
 
 **Writes.** `outputs/48e_balance_level/`: `48e_01_balance_per_well.csv`, `48e_02_lake_wells.csv`, `48e_03_lake_transect.csv`, `48e_04_transect_wells.csv`, `48e_05_balance_level.png`, `48e_report_numbers.csv` (`balance_*`).
 
-#### Step 68 — 48f_balance_shore (opt-in diagnostic, SQ-18)
+#### Step 70 — 48f_balance_shore (opt-in diagnostic, SQ-18)
 **Purpose.** Whether the sea sets the balance level only near the shore. At the open wells (D-392): how far mean high water lies below each well's balance level (Script 48e) against the distance from the high-water line, and the forecast lost by a floor set at mean high water (Script 50b) against that depth with the distance held fixed. The p-values are on the effective number of wells (Script 26d's spatial tests). Beside it, one fixed depth at the median balance level against 3.7 m. The rule (`config.BALANCE_SHORE_*`) is SQ-18's.
 
 **Reads.** `48e_01_balance_per_well.csv`, `50_41_elevation_datum_by_test.csv`, `50_07_split_by_datum.csv`, `01_well_elevations.csv`, `01_wells_clean_maod.csv`.
 
 **Writes.** `outputs/48f_balance_shore/`: `48f_01_balance_shore_per_well.csv`, `48f_02_balance_shore.png`, `48f_report_numbers.csv` (`balance_shore_*`).
 
-#### Step 69 — 48g_forest (opt-in diagnostic, SQ-19)
+#### Step 71 — 48g_forest (opt-in diagnostic, SQ-19)
 **Purpose.** The numbers of Paper M's forest section, at the ten main-forest wells (`config.WELLSET_MAIN_FOREST_10`, D-393) and the five coastal-forest wells: the January 2018 split by floor, whether each record identifies the drainage, how far the balance level moves between the comparison window and the full record, the reverse run's error by stand and year, and the four forest-linked wells of the 1989–96 hindcast. SQ-19 sets the level against four open wells before and after the 1993 felling and since. No fit is made.
 
 **Reads.** `48_04_model_a_b_diagnostics.csv`, `50_07_split_by_datum.csv`, `50_48_split_series.csv`, `50_01_record_length_per_well.csv`, `03_master_data.csv`, `39_10_three_forms_per_well.csv`, `01_locations.csv`, `01_wells_all.csv`, `01_well_elevations.csv`, the CCW depths and code map, and the felling and restock geojsons in `data/`.
 
 **Writes.** `outputs/48g_forest/`: `48g_01_forest_per_well.csv`, `48g_02_reverse_offsets.csv`, `48g_03_before_after_1993.csv`, `48g_04_forest.png`, `48g_report_numbers.csv` (`forest_*`).
 
-#### Step 70 — 48h_moving_level (opt-in diagnostic, SQ-20)
+#### Step 72 — 48h_moving_level (opt-in diagnostic, SQ-20)
 **Purpose.** Whether the balance level moves with the rainfall less evapotranspiration of the years before. One sensitivity is shared by the 43 open wells, set on the 2018 split of 2010–26 and then tested on the 1989–96 and 2005–09 hindcasts, which it was not set on (`config.MOVING_*`). At a sensitivity of zero it reproduces Scripts 48, 39 and 39b.
 
 **Reads.** `01_wells_clean.csv`, `01_climate.csv`, `48_04_model_a_b_diagnostics.csv`, `39_01_hindcast_per_well.csv`, `39_10_three_forms_per_well.csv`, `39b_01_hindcast_per_well.csv`, `50b_report_numbers.csv`, and the CCW depths and code map. Imports 39 and 39b.
 
 **Writes.** `outputs/48h_moving_level/`: `48h_01_sensitivity_grid.csv`, `48h_02_past_periods_per_well.csv`, `48h_03_moving_level.png`, `48h_report_numbers.csv` (`moving_*`).
 
-#### Step 71 — 48i_pastas_past_climates (opt-in diagnostic, SQ-22)
+#### Step 73 — 48i_pastas_past_climates (opt-in diagnostic, SQ-22)
 **Purpose.** Whether Pastas's own coefficients repeat what the balance-level model does on the two past periods Script 48b left out: the high levels of 2005–09 (Script 39b's readings and scoring) and Ranwell's readings of 1951–53 (Script 44's readings, pairings and scoring). Pastas is fitted on the comparison window with its noise model and simulated without it from December 1930. The other models' scores are read, not computed again.
 
 **Reads.** `01_wells_all.csv`, `01_wells_clean.csv`, `01_climate.csv`, `03_16_model_b_persistence.csv`, `39b_01_hindcast_per_well.csv`, `39_report_numbers.csv`, `44_03_hindcast_series.csv`, `44_04_hindcast_metrics.csv`. Imports 39, 39b, 48 and 48b.
 
 **Writes.** `outputs/48i_pastas_past_climates/`: `48i_01_2005_09_per_well.csv`, `48i_02_ranwell_per_pairing.csv`, `48i_report_numbers.csv` (`pastaspast_*`).
 
+#### Step 74 — 48j_rain_gauges (opt-in diagnostic, SQ-24)
+**Purpose.** How far the rain at the warren departs from RAF Valley's. Every daily gauge of MIDAS Open within 30 km with three years or more shared with Valley is compared with it, over all years and by period. Newborough Forest is the longest rain record on the warren: each other gauge is tried as a stand-in for it, and the balance-level model is run on its rain and on Valley's to give the difference in water level.
+
+**Reads.** `data/midas_rain/gauges_monthly_v202607.csv` and `gauges_stations_v202607.csv` (made from the daily files by `tools/midas_monthly.py`), `01_climate.csv`, `01_rain_record.csv`, `03_master_data.csv`, `03_16_model_b_persistence.csv`. Imports 39.
+
+**Writes.** `outputs/48j_rain_gauges/`: `48j_01_gauges.csv`, `48j_02_ratio_by_period.csv`, `48j_03_stand_ins.csv`, `48j_04_yearly.csv`, `48j_05_level_difference.csv`, `48j_06_rain_gauges.png`, `48j_report_numbers.csv` (`raingauge_*`).
+
+#### Step 75 — 48k_rain_check (opt-in diagnostic, SQ-25)
+**Purpose.** What the choice of rain record does to the main tests. The models run on the warren record (`src/utils/warren_rain.py`: Llanfaglan's months at Newborough's total, RAF Valley corrected elsewhere). This step copies the tables of `outputs/` to a working folder, replaces the rain, and runs the main tests again on RAF Valley's rain as published and on Cefni reservoir's (`paths.OUT_DIR` honours `NRG_OUT_DIR`). `outputs/` itself is not touched. About 15 minutes; `--reuse` rebuilds the comparison from the last run's working copies.
+
+**Reads.** gauges_monthly_v202607.csv, 01_climate.csv, 01_rain_record.csv, 01_wells_clean.csv, and what Scripts 03, 39, 39b, 44 and 48 read.
+
+**Writes.** `outputs/48k_rain_check/`: `48k_01_tests_by_rain.csv`, `48k_02_rain_series.csv`, `48k_03_error_by_year.csv`, `48k_04_2005_09_by_year.csv`, `48k_report_numbers.csv` (`raincheck_*`).
+
+#### Step 76 — 26e_fall_origin (opt-in diagnostic, SQ-26)
+**Purpose.** Whether the fall of the water table in 2009 started from one place just outside the forest, and whether the coastal erosion of 2008 explains it. Each well's fall is set against its distance from the shore, the forest edge, the lake, the ridge and a free centre, by the error at wells left out; the dates the wells fell are set against the same distances; and the retreat of 2006 to April 2009 is turned into the fall it could cause.
+
+**Reads.** 26d_fall_2005_09_per_well.csv, 26d_fall_ridge_distances.csv, 26d_fall_2005_09_climate.csv, 26d_fall_2009_step_window.csv, 26d_fall_2009_step_order.csv, 40_10_storm_events.csv, 20_report_numbers.csv, 01_climate.csv, 01_wells_clean.csv, the digitized shorelines and the MIDAS weather data. Imports 40.
+
+**Writes.** `outputs/26e_fall_origin/`: `26e_01_falls_per_well.csv`, `26e_02_place.csv`, `26e_03_order.csv`, `26e_04_shore_retreat.csv`, `26e_05_fall_origin.png`, `26e_report_numbers.csv` (`fall_origin_*`).
+
+#### Step 77 — 48l_paper_floor (opt-in diagnostic, SQ-27)
+**Purpose.** Paper M compares a level fitted to each well with a level fixed in advance, and fixes it at 3.0 m, just below the deepest level read. The rest of the project keeps 3.7 m as the fixed-floor model's reference depth. This step repeats every script whose fixed-floor results Paper M uses, in a working copy, with that one depth changed, and keeps the results under their own names.
+
+**Reads.** every table of outputs/ that Scripts 03, 08, 39, 39b, 44, 48, 48b, 48d, 48e, 48f, 48g, 48k, 50a, 50b, 50c and 51 read, and their *_report_numbers.csv.
+
+**Writes.** `outputs/48l_paper_floor/`: `48l_01_depths.csv`, `48l_report_numbers.csv` (`floor3_*`), and Paper M's tables and figures from the working copy, each under its own name with `48l_` in front.
+
+#### Step 78 — 48m_dome_level (opt-in diagnostic, SQ-28 and SQ-29)
+**Purpose.** The balance level reflects the shape of the groundwater dome, so it should stand lower in a run of dry years and higher in a run of wet ones. This step models the dome on a line from the lake to the shore, gives every well's level one shared share of the dome's movement, sets that share on 2010-26 and tests it on earlier periods. It also measures the dome's shape and height from the wells alone.
+
+**Reads.** the levels, climate and locations of Script 01, and Scripts 39, 39b, 44, 48 and 48e's tables (39 per well and forms, 39b per well, 44_03, 44_04, 48_04, 48e_04).
+
+**Writes.** `outputs/48m_dome_level/`: 48m_01_share_grid.csv, 48m_02_scores_per_well.csv, 48m_03_measured_dome_wells.csv, 48m_04_measured_dome_height.csv, 48m_06_projection_per_well.csv, 48m_09_shift_series.csv, 48m_report_numbers.csv (dome_*), `48m_05_measured_dome.png`, `48m_07_errors_and_projection.png` and `48m_08_dome_2080s.png`.
+
+#### Step 79 — 48n_level_check (opt-in diagnostic, SQ-30 to SQ-33)
+**Purpose.** Script 48m finds that the balance level moves, and that a model which holds it still is fitted about half a metre deeper. This step asks whether the method alone could give that: it makes artificial records with the level still and with it moving and fits them the same way. It also leaves two-year blocks out of the modern record and predicts them with the level still, moving, and moving but not rising above a ceiling (the slacks flood).
+
+**Reads.** the levels and climate of Script 01 (through Script 48e's loader) and Script 48m's shift series, projection and shares (48m_09, 48m_06, 48m_report_numbers), and Scripts 39 and 39b's per-well tables and Script 44's series.
+
+**Writes.** `outputs/48n_level_check/`: 48n_01_artificial_records.csv, 48n_03_years_left_out.csv, 48n_04_past_periods.csv, 48n_05_fresh_tests.csv, 48n_report_numbers.csv (levelcheck_*), and `48n_02_share_recovered.png`.
+
+#### Step 80 — 48o_level_shape (opt-in diagnostic, SQ-34)
+**Purpose.** Scripts 48m and 48n let the balance level move with a modelled groundwater dome, and stop rising at a ceiling. This step asks whether a slow store shared by every well does as well without the dome, and whether a spill at each well, as from a flooded slack, explains the ceiling. It also shows where the still level's error bends as the ground gets wetter or drier.
+
+**Reads.** the levels and climate of Script 01 (through Script 48e's loader) and Script 48m's shift series (48m_09).
+
+**Writes.** `outputs/48o_level_shape/`: 48o_01_scores_per_well.csv, 48o_03_error_against_wetness.csv, 48o_04_forms.csv, 48o_report_numbers.csv (levelshape_*), and `48o_02_error_against_wetness.png`.
+
+#### Step 81 — 48p_test_period_weather (opt-in diagnostic)
+**Purpose.** How the weather of each period the forecasts are fitted on or tested against compares with the whole record since 1930: rainfall, PET and their difference, for the year, the winter and the summer. Description only; no model is run.
+
+**Reads.** 01_climate.csv.
+
+**Writes.** `outputs/48p_test_period_weather/`: 48p_01_periods.csv, 48p_02_years.csv, 48p_report_numbers.csv (weather_*), and `48p_03_weather.png`.
+
+#### Step 82 — 48q_ranwell_rain (opt-in diagnostic)
+**Purpose.** What the choice of rain does to the 1951–53 test (SQ-36): Script 44's pairings, coefficients and scoring, with the rain of 1950–53 taken from Ranwell's own gauge, and with RAF Valley's months corrected calendar month by calendar month. A check added after the result was known; no verdict.
+
+**Reads.** the climate, rain record, wells and locations of Script 01, 03_16, 43_01, 43_07, 44_04, 44_report_numbers.csv, data/ranwell_1951_53_water_levels.csv, data/ranwell_1950_53_parc_mawr_rain.csv.
+
+**Writes.** `outputs/48q_ranwell_rain/`: 48q_01_scores_per_pairing.csv, 48q_02_gauges_by_year.csv, 48q_report_numbers.csv (ranwellrain_*).
+
+#### Step 83 — 48r_transfer_distance (opt-in diagnostic)
+**Purpose.** How far away a well's coefficients can be borrowed from (SQ-37): Script 50c's neighbour test with every open-dune well as a donor for every other, by distance, and with the borrowed balance level corrected by one reading taken at both wells in the same month. A description added after the result was known; no verdict.
+
+**Reads.** the climate, wells and locations of Script 01 and the master table of Script 03 as Script 50c loads them, 50_50_neighbour_transfer.csv.
+
+**Writes.** `outputs/48r_transfer_distance/`: 48r_01_pairs.csv, 48r_02_by_distance.csv, 48r_03_transfer_distance.png, 48r_04_nearest_donor.csv, 48r_report_numbers.csv (transferdist_*).
+
+#### Step 84 — 48s_felled_block (opt-in diagnostic)
+**Purpose.** The balance-level model at FE1 to FE4 and LIS1, first read between 2015 and 2017 in and beside the block felled in December 2017 and so outside the reference network (SQ-38): fitted on the comparison window, and on each half of it and run over the other, with WMC3, the main forest and the open dune run the same way. A description; no verdict.
+
+**Reads.** the climate, wells and locations of Script 01 and the master table of Script 03 as Script 50c loads them, 03_16.
+
+**Writes.** `outputs/48s_felled_block/`: 48s_01_per_well.csv, 48s_report_numbers.csv (felledblock_*).
+
+#### Step 85 — 48t_forecast_2026 (opt-in diagnostic)
+**Purpose.** Each well's coefficients on the comparison window, started from the February 2026 reading and run freely on the weather since, are scored on the readings of March to November 2026, beside each well's calendar-month mean and the same month of 2025. The marks, and the range of error an ordinary year brings, were fixed before the readings were opened (SQ-39).
+
+**Reads.** the climate, rain record, wells and locations of Script 01, 03_16, data/RAF_Valley_Climate.csv, data/forecast_test_2026_weather.csv and data/forecast_test_2026_readings.csv.
+
+**Writes.** `outputs/48t_forecast_2026/`: 48t_01_forecasts.csv, 48t_02_ordinary_years.csv, 48t_03_scores.csv, 48t_report_numbers.csv (forecast26_*).
+
+#### Step 86 — 48u_learnt_models (opt-in diagnostic)
+**Purpose.** Two models learnt from the data and driven by weather alone, a ridge regression on lagged rain and PET at each well and the average of the fitted-level run with extremely randomized trees, against the fitted-level model on every test of the paper, on the 2026 readings and, for the regression, on the 2050s and 2080s climates (SQ-40).
+
+**Reads.** 01_climate, 01_wells_clean, 03_16, 39_02, 39b_04, 44_04 with Script 44's inputs, 50_08, 50_48, 48t_01 and the 2026 readings.
+
+**Writes.** `outputs/48u_learnt_models/`: 48u_01_scores_per_well.csv, 48u_02_forecasts_2026.csv, 48u_03_summary.csv, 48u_04_projection_per_well.csv, 48u_report_numbers.csv (learnt_*) and `48u_05_forecast_2026.png`.
+
+#### Step 87 — 48v_forest_level (opt-in diagnostic)
+**Purpose.** The nine wells read in 1989-96 run from 1930 with the fitted level held still, moving with the dome (Script 48m) and sinking with it without rising above its recent average (Script 48n), to see whether a moving level removes the error that builds up under the forest (SQ-41).
+
+**Reads.** the climate, wells and locations of Scripts 01 and 03 as Script 48e loads them, 39_01, 39_08, 48m_09, the report numbers of 48m and 48n, and the 1989-96 readings.
+
+**Writes.** `outputs/48v_forest_level/`: 48v_01_per_well.csv, 48v_02_error_by_year.csv, 48v_report_numbers.csv (forestlevel_*) and `48v_03_error_by_year.png`.
+
+#### Step 88 — 48w_weather_level (opt-in diagnostic)
+**Purpose.** The fitted-level model at the 43 open-dune wells, run from 1930 on the recorded weather alone: the wettest five years between 1951 and 1996, the driest that follow, and the modelled fall between them (SQ-42).
+
+**Reads.** the climate and wells of Scripts 01 and 03 as Script 48e loads them, and Script 48's per-well fits.
+
+**Writes.** `outputs/48w_weather_level/`: 48w_01_years.csv, 48w_02_spells.csv, 48w_report_numbers.csv (weatherlevel_*) and `48w_03_weather_level.png`.
+
+#### Step 89 — 48x_benchmark_scores (opt-in diagnostic)
+**Purpose.** The two drainage models scored against a TLM made level from 1930 to February 2026 and against each well's usual level for the month, over 1989-96, 2005-09 and 2010-17 (SQ-43).
+
+**Reads.** the climate and wells of Scripts 01 and 03 as Script 48e loads them, Scripts 48 and 08's per-well fits, 39_01 and the 1989-96 readings.
+
+**Writes.** `outputs/48x_benchmark_scores/`: 48x_01_per_well.csv, 48x_02_summary.csv, 48x_report_numbers.csv (benchmark_*).
+
+#### Step 90 — 31c_tree_order (opt-in diagnostic)
+**Purpose.** How firm the first split of the cluster tree is: the tree redrawn on 12-month blocks of the record, and with each month and each well left out (SQ-44).
+
+**Reads.** Script 01's reference wells through Script 02's clustering_frame(), and the published groups in 02_cluster_stats.
+
+**Writes.** `outputs/31c_tree_order/`: 31c_01_top_split.csv, 31c_report_numbers.csv (treeorder_*).
+
+#### Step 91 — 48y_spring_level (opt-in diagnostic)
+**Purpose.** Whether 24 months of readings, through the fitted-level model, give a well's mean spring level (the handbook's MSL9) better than those months' own springs do (SQ-45).
+
+**Reads.** 01_climate.csv, 01_wells_clean.csv, 01_locations.csv, 03_master_data.csv, 39_01 and the 1989-96 readings.
+
+**Writes.** `outputs/48y_spring_level/`: 48y_01_per_well.csv, 48y_02_summary.csv, 48y_report_numbers.csv (spring_*) and `48y_03_spring_level.png`.
+
+#### Step 92 — 48z_ceiling_ahead (opt-in diagnostic)
+**Purpose.** How often the fitted level reaches its ceiling now and in the UKCP18 2050s and 2080s, and what raising the ceiling does to the projected summer fall (SQ-46).
+
+**Reads.** the levels and climate of Script 01 (through Script 48e's loader), 48m_09, 48m_06 and the report numbers of Scripts 48m and 48n.
+
+**Writes.** `outputs/48z_ceiling_ahead/`: 48z_01_ceiling_ahead.csv, 48z_report_numbers.csv (ceilahead_*) and `48z_02_ceiling_ahead.png`.
+
+#### Step 93 — 57_level_past_periods (opt-in diagnostic)
+**Purpose.** How far the fitted level would have to shift to explain each period's readings, 1989-96 to 2025, against records whose level is still, and what the 1989-96 shift would mean in the UKCP18 2080s (SQ-47).
+
+**Reads.** the levels and climate of Script 01 (through Script 48e's loader), the 1989-96 readings (hindcast_utils.load_ccw), Scripts 39's and 39b's per-well tables and 48m_09.
+
+**Writes.** `outputs/57_level_past_periods/`: 57_01_shift_by_period.csv, 57_02_shift_per_well.csv, 57_report_numbers.csv (levelperiod_*) and `57_03_shift_by_period.png`.
+
 ### Phase 20 — Filling Gaps from Cluster-Mates (Script 51)
 
-#### Step 72 — 51_cluster_gap_fill (opt-in diagnostic, D-275)
+#### Step 94 — 51_cluster_gap_fill (opt-in diagnostic, D-275)
 **Purpose.** Clustering says which wells move together; a straight-line regression over the months two wells were both read carries one well's measured record into the other's missing months. **Part 1:** the CCW wells read in 1989–96 that are now in the network are clustered on 1989–96 alone (Script 02's method) and compared with the modern clusters (adjusted Rand index against `GAPFILL_N_PERM` permutations; the share of same-cluster pairs kept together; durable by the rule fixed before the run), with Martin's own chart groups (`data/ccw_similarity_groups_martin.csv`) beside it and, outside the rule, the same wells clustered on their modern record as a control. **Part 2:** two windows of `GAPFILL_HOLDOUT_MONTHS` (from `GAPFILL_EARLY_START`, and ending at `REFERENCE_CUTOFF_DATE`) are hidden in turn and every well read through `GAPFILL_MIN_WINDOW_COVER` of a window is filled under five rules — nearest well with r ≥ `DONOR_MIN_R`, best-correlated, nearest cluster-mate, cluster median, and Model A as reference — with cluster membership recomputed without the hidden months and twins (`DONOR_TWIN_EXCLUDE_M`) excluded from the headline; the rule adopted is chosen by a rule fixed before the run (`GAPFILL_RULE_ORDER`). **Part 3:** every well's gaps filled gap by gap with the adopted rule: the tested product (donor read in `GAPFILL_MIN_WINDOW_COVER` of the gap) and the partial product (adds `GAPFILL_PRODUCT_PARTIAL_COVER` donors for gaps the tested rule leaves empty, never replacing a tested fill). Reconstructed levels feed no other step.
 
 **Reads.** `01_wells_reference.csv`, `01_wells_extended.csv`, `01_climate.csv`, `06_pear_membership_audit_sitewide.csv`, `data/well_metadata.csv`, the CCW 1989–96 depths and code map, `data/ccw_similarity_groups_martin.csv`.
@@ -1596,14 +1751,14 @@ Step 52 — `09f_management_effects.py` — the spatial-reach synthesis figure (
 
 ### Phase 21 — Testing the Departures from the Climate Model (Scripts 53, 54)
 
-#### Step 73 — 53_ccw_forest_drift (opt-in diagnostic, D-276)
+#### Step 95 — 53_ccw_forest_drift (opt-in diagnostic, D-276)
 **Purpose.** E14: did the water table near the forest fall relative to the climate model through the CCW epoch? The Script 39 hindcast is rebuilt on both coefficient bases (reproducing `39_02` on the headline basis), each admitted well's residual slope over `E14_SPAN` is set against its distance to today's forest edge, and a rule fixed before the run judges it: rank correlation by exact permutation at `E8E_P`, near (`E14_NEAR_M`) against far with a bootstrap interval, leave-one-out (`E14_LOO_MIN_PASS`), and the full-record basis. Verdict: not supported.
 
 **Reads.** `03_master_data.csv`, `03_15_per_well_window_sensitivity.csv`, `01_climate.csv`, `39_02_hindcast_series.csv`, the CCW 1989–96 depths and code map, `data/well_metadata.csv`, `data/geo/forest_boundary.geojson`.
 
 **Writes.** `53_01_per_well_slopes.csv`, `53_02_tests.csv`, `53_03_leave_one_out.csv`, `53_04_dating_profile.csv`, `53_05_forest_side_drift.png`, `53_report_numbers.csv`.
 
-#### Step 74 — 54_dry_year_hysteresis (opt-in diagnostic, D-277)
+#### Step 96 — 54_dry_year_hysteresis (opt-in diagnostic, D-277)
 **Purpose.** E15: does a dry year prime the warren, and is that the 2006–08 excess? Dry-to-wet sequences and control wet years are chosen from the climate alone (`E15_DRY_PCTL`, `E15_WET_PCTL`, `E15_LAG_YEARS`); the response is E13's free-running single store (reproducing `e13_excess_thornthwaite_full_C*`), measured over `E15_WINDOW_MONTHS` against every month in no window; a later sequence replicates if it shows `E15_SHARE` of the 2005 response at `E15_MIN_CLUSTERS` of `E15_CLUSTERS_JUDGED`. Verdict: not supported. Moves into Script 52 at the Script 50 split.
 
 **Reads.** `01_climate.csv`, `01_wells_reference.csv`, `01_wells_extended.csv`, `03_master_data.csv`, `50_32_e13_pet_by_cluster.csv` (from 1.1.0; written by Script 50e since J-15).
@@ -1612,7 +1767,7 @@ Step 52 — `09f_management_effects.py` — the spatial-reach synthesis figure (
 
 ### Phase 22 — The Water-Balance Residual Analysis (Script 55)
 
-#### Step 75 — 55_water_balance_drainage (opt-in diagnostic, D-303)
+#### Step 97 — 55_water_balance_drainage (opt-in diagnostic, D-303)
 **Purpose.** A fourth reading of the loss split Paper M §7.1 leaves open. Rainfall less PET, with the storage change taken as the water table through Script 18's **fixed** per-well `Sy_median` (`WB_*` in `config.py`), so the remainder is drainage: `D = P_eff − PET − Sy·Δh`. That residual is regressed on the previous month's head as a line and as a threshold above `h₀`, the threshold adopted only at `ΔBIC < −WB_BIC_MARGIN` with `h₀` counted as a third parameter (D6), and `k = c/Sy` reported. The law refitted on `WB_WINTER_MONTHS` backs AET out of every month, giving AET/PET and the per-well drainage share of the annual loss — the §7.1 basis — across the Sy bracket of a winter joint fit that borrows no Sy at all (D11). Also a closure scan of the canopy interception fraction (`FOREST_INTERCEPTION` unchanged, D4), a split-sample forecast on Script 48's rule with Script 18's **windowed** Sy (D8), the CCW 1989–96 hindcast on Script 39's codes and censoring, and the dry-month law, selected on rainfall alone (D9). Not a forecaster: a diagnostic (D-303). Two-pass — it reads Scripts 18, 48 and 39.
 
 **Reads.** `01_climate.csv`, `01_wells_reference.csv`, `18_wtf_01_well_sy_estimates.csv`, `18_wtf_06_well_sy_by_window.csv`, `17_wtf_01_sy_estimates.csv`, `48_04_model_a_b_diagnostics.csv`, `03_master_data.csv`, the CCW 1989–96 depths and code map.

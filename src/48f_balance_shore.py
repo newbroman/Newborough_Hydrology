@@ -22,7 +22,7 @@ OUTPUTS (outputs/48f_balance_shore/, paths.DIR_48F; --out writes elsewhere, for 
 """
 from __future__ import annotations
 
-__version__ = "1.0.0"  # Hollingham (2026) - 2026-12-29 (changelog 2026-12-29d; SQ-18; Martin, NRG coordinator thread: "Yes, add the new step"). First issue.
+__version__ = "1.0.1"  # 2026-12-31 (changelog 2026-12-31j; D-400): the text it writes says "fitted level", not "balance level"; earlier: Hollingham (2026) - 2026-12-29 (changelog 2026-12-29d; SQ-18; Martin, NRG coordinator thread: "Yes, add the new step"). First issue.
 
 import argparse
 import importlib.util
@@ -73,11 +73,11 @@ def plot(t: pd.DataFrame, mhw: float, fig_path) -> None:
     ax.axhline(mhw, color=BLUE, lw=1.3, label=f"mean high water, {mhw:.2f} m OD")
     ax.vlines(t["dist_coast_m"], mhw, t["balance_level_mOD"], color="#cfd8dc", lw=1)
     ax.plot(t["dist_coast_m"], t["mean_level_mOD"], "o", ms=4, mfc="white", mec=GREY, label="mean water level read")
-    ax.plot(t["dist_coast_m"], t["balance_level_mOD"], "v", ms=5, color=GREEN, label="balance level")
+    ax.plot(t["dist_coast_m"], t["balance_level_mOD"], "v", ms=5, color=GREEN, label="fitted level")
     ax.set_ylim(0, None)
     ax.set_xlabel("distance from the high-water line (m)", fontsize=8.5)
     ax.set_ylabel("m OD", fontsize=8.5)
-    ax.set_title("(a) The balance level climbs inland, away from the sea", fontsize=9, loc="left")
+    ax.set_title("(a) The fitted level climbs inland, away from the sea", fontsize=9, loc="left")
     ax.legend(fontsize=7, frameon=False, loc="upper left")
     lo = -0.6
     for d, mk, c in (("fwd", "o", GREEN), ("rev", "s", GREY)):
@@ -86,7 +86,7 @@ def plot(t: pd.DataFrame, mhw: float, fig_path) -> None:
         bx.axhline(t[f"nse_fitted_{d}"].median(), color=c, lw=1, ls="--", label=f"fitted floor, median, {DIRS[d]}")
     n_off = int((t[["nse_mhw_fwd", "nse_mhw_rev"]] < lo).to_numpy().sum())
     bx.set_ylim(lo - 0.05, 1)
-    bx.set_xlabel("depth of mean high water below the balance level (m)", fontsize=8.5)
+    bx.set_xlabel("depth of mean high water below the fitted level (m)", fontsize=8.5)
     bx.set_ylabel("NSE, January 2018 split", fontsize=8.5)
     bx.set_title("(b) The deeper it lies below, the worse the forecast", fontsize=9, loc="left")
     if n_off:
@@ -98,7 +98,7 @@ def plot(t: pd.DataFrame, mhw: float, fig_path) -> None:
 
 
 def main(out_dir: Path | None = None, no_fig: bool = False, per_well: Path | None = None) -> int:
-    banner(SCRIPT_ID, "The balance level from the shore inland (SQ-18)", __version__)
+    banner(SCRIPT_ID, "The fitted level from the shore inland (SQ-18)", __version__)
     out = Path(out_dir) if out_dir else DIR_48F
     out.mkdir(parents=True, exist_ok=True)
     f_well, f_fig, f_rn = (out / p.name for p in (OUT_48F_PER_WELL, OUT_48F_FIG, OUT_48F_REPORT_NUMBERS))
@@ -145,7 +145,7 @@ def main(out_dir: Path | None = None, no_fig: bool = False, per_well: Path | Non
         step(f"B, {g}, {DIRS[d]}: partial rho {r['r']:+.2f}, p {r['p_spatial']:.2g} on {r['neff']:.0f}")
     step(f"SQ-18: {v}")
 
-    phase(3, "One fixed depth at the median balance level")
+    phase(3, "One fixed depth at the median fitted level")
     grid = np.sort(sd["datum_m"].unique())
     bal = float(b["balance_depth_m"].median())
     common = float(grid[np.abs(grid - bal).argmin()])
@@ -168,14 +168,14 @@ def main(out_dir: Path | None = None, no_fig: bool = False, per_well: Path | Non
         rn.add(f"balance_shore_{k}", val, unit=u, note=n)
     add("n_wells", len(t), "wells", f"open wells tested (D-392, {OPEN_SET_NAME})")
     add("mhw_mOD", mhw, "m OD", "mean high water, the floor of Script 50b's elevation form")
-    add("a_rho", a["r"], "", "SQ-18 A: Spearman, the depth of mean high water below the balance level against distance from the high-water line")
+    add("a_rho", a["r"], "", "SQ-18 A: Spearman, the depth of mean high water below the fitted level against distance from the high-water line")
     add("a_p", a["p_spatial"], "", "its p on the effective number of wells")
     add("a_neff", a["neff"], "wells", "the effective number of wells")
     for (g, d), r in bt.items():
-        k, n = ("b", "the balance level") if g == "gap_m" else ("b_mean_level", "the mean level read (no model enters)")
+        k, n = ("b", "the fitted level") if g == "gap_m" else ("b_mean_level", "the mean level read (no model enters)")
         add(f"{k}_rho_{d}", r["r"], "", f"SQ-18 B, {DIRS[d]}: partial Spearman, the shortfall of the floor at mean high water against its depth below {n}, distance held fixed")
         add(f"{k}_p_{d}", r["p_spatial"], "", "its p on the effective number of wells")
-    add("verdict", v, "text", "SQ-18: whether the sea sets the balance level only near the shore, and the floor there fails inland for that reason")
+    add("verdict", v, "text", "SQ-18: whether the sea sets the fitted level only near the shore, and the floor there fails inland for that reason")
     for th in THIRDS:
         q = t[t["third"].eq(th)]
         nm = {"near": "nearest the shore", "middle": "in the middle", "inland": "farthest inland"}[th]
@@ -187,10 +187,10 @@ def main(out_dir: Path | None = None, no_fig: bool = False, per_well: Path | Non
     near = t[t["dist_coast_m"] <= config.BALANCE_SHORE_NEAR_M]
     add("near_n", len(near), "wells", f"wells within {config.BALANCE_SHORE_NEAR_M:g} m of the high-water line")
     for w, r in near.iterrows():
-        add(f"level_mOD_{w}", float(r["balance_level_mOD"]), "m OD", f"{w.upper()}'s balance level, {r['dist_coast_m']:.0f} m from the high-water line")
+        add(f"level_mOD_{w}", float(r["balance_level_mOD"]), "m OD", f"{w.upper()}'s fitted level, {r['dist_coast_m']:.0f} m from the high-water line")
         for d in DIRS:
             add(f"nse_mhw_{d}_{w}", float(r[f"nse_mhw_{d}"]), "", f"{w.upper()}: split NSE {DIRS[d]}, floor at mean high water")
-    add("balance_depth_median_m", bal, "m", "median balance level, depth below ground")
+    add("balance_depth_median_m", bal, "m", "median fitted level, depth below ground")
     add("common_depth_m", common, "m", "the nearest fixed depth Script 50b tested")
     for (nm, d), val in fixed.items():
         add(f"nse_{nm}_{d}", val, "", f"median split NSE {DIRS[d]}, the floor fixed at {'that depth' if nm == 'common' else f'{config.DRAINAGE_DATUM:g} m'} at every open well")
@@ -204,7 +204,7 @@ def main(out_dir: Path | None = None, no_fig: bool = False, per_well: Path | Non
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="The balance level from the shore inland (SQ-18)")
+    ap = argparse.ArgumentParser(description="The fitted level from the shore inland (SQ-18)")
     ap.add_argument("--out", type=Path, default=None, help="write here instead of DIR_48F (a trial)")
     ap.add_argument("--per-well", type=Path, default=None, help="Script 48e's per-well table to read, for a trial")
     ap.add_argument("--no-fig", action="store_true", help="write the CSV only, no figure")

@@ -517,7 +517,7 @@
   <div class="refs-sources">Clusters and cluster blocks: <!--__CITE:Paper U__-->. State-space model (fitted floor): <!--__CITE:Paper M__-->.
   Winter-peak transfer function (next winter peak): <!--__CITE:Paper 2__-->.
   Summer-minimum transfer function, P<sub>flood</sub> equations, achievability classes, ecohydrology indices (EWI, EbF, MSL5) and the wet-area model: the technical report on this site, <!--__CITE:Technical report__-->; no paper carries them yet.</div>
-  Climatology: RAF Valley 2005–2026 monthly means. Live rainfall: Met Office Historic Station Data, <a href="https://www.metoffice.gov.uk/pub/data/weather/uk/climate/stationdata/valleydata.txt" target="_blank" rel="noopener">valleydata.txt</a>
+  Climatology: the warren's rain record (Llanfaglan's gauge scaled to Newborough's total) and RAF Valley evapotranspiration, 2005–2026 monthly means. Live rainfall: RAF Valley's, scaled to the warren's total; Met Office Historic Station Data, <a href="https://www.metoffice.gov.uk/pub/data/weather/uk/climate/stationdata/valleydata.txt" target="_blank" rel="noopener">valleydata.txt</a>
   (UK Open Government License v3.0).
   <div class="refs" id="references"><strong>References</strong>
   <ul>
@@ -1293,7 +1293,8 @@ function parseValleyData(text){
     if(rainTok !== "---" && rainTok !== undefined){
       const cleaned = rainTok.replace(/[*#]/g, "");
       const v = parseFloat(cleaned);
-      if(!isNaN(v)) rain = v;
+      // the models run on the warren's rain; Valley's live total is scaled to it
+      if(!isNaN(v)) rain = v * (DATA.valley_rain_factor || 1);
     }
     rows.push({year: yr, month: mo, rain_mm: rain});
   }
@@ -1388,7 +1389,7 @@ function buildLiveBanner(rows){
     html = renderWinter('Last winter', lastWinter, lastWinterStart);
   }
 
-  status.textContent = 'Live Met Office data';
+  status.textContent = 'Live Met Office data (RAF Valley, scaled to the warren)';
   items.innerHTML = html;
 
   // Seed slider from live λ if we have a meaningful winter total

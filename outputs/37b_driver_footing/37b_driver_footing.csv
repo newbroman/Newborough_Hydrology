@@ -1,9 +1,9 @@
 component,label,driver_group,mechanism_type,gain_or_loss,observed_or_modelled,peak_mm,area_mm_ha,volume_m3,n_wells_evaluated,sd15b_crossings_worsen,sd15b_crossings_relieve,sd16_crossings_worsen,sd16_crossings_relieve,equivalent_depth_site_mean_mm,pct_of_coast
-coast_erosion,Coastal erosion (chronic drawdown),Coast,progressive,loss,modelled,-664.8,-42256.5,-148477.5,66.0,0.0,0.0,0.0,0.0,-44.515670265999475,100.0
-slr,Sea-level rise (head gain),Coast,progressive,gain,modelled,20.0,3023.9,10625.2,66.0,0.0,0.0,0.0,1.0,3.1855675533315777,7.156058831185735
-clearfell,Clearfell (canopy removed),Forest management,step,gain,observed,108.2,4733.2,13194.7,66.0,0.0,0.0,0.0,2.0,4.986252304450882,11.201116987919017
-broadleaf,Broadleaf restock (canopy added),Forest management,progressive,loss,modelled,-56.2,-3230.4,-9005.3,66.0,0.0,0.0,1.0,0.0,-3.403107716618383,7.644741045756274
-scrape_onsite,Scrape on-site (slack rise),Dune scraping,step,gain,observed,128.1,606.7,2131.8,66.0,0.0,0.0,0.0,1.0,0.6391361601264156,1.4357554459077302
-scrape_offsite,Scrape off-site (drain cone),Dune scraping,redistributive,loss,modelled,-35.8,-17688.5,-62152.4,66.0,0.0,0.0,2.0,0.0,-18.634184882802213,41.859832215162164
-climate,"Unexplained residual decline (central estimate, applied uniformly by assumption)",Unexplained (residual),assumed uniform,loss,modelled,-18.2,-17247.8,-60604.0,66.0,0.0,0.0,2.0,0.0,-18.169923623913615,40.81691574077361
-scrape_net,Scrape NET (on-site + off-site),Dune scraping,redistributive,net,observed+modelled,,-17081.8,-60020.6,,,,,,-17.995048722675797,40.424076769254434
+coast_erosion,Coastal erosion (chronic drawdown),Coast,progressive,loss,modelled,-664.2,-41735.0,-163061.1,66.0,0.0,0.0,0.0,0.0,-43.966289175665,100.0
+slr,Sea-level rise (head gain),Coast,progressive,gain,modelled,20.0,2846.8,11122.8,66.0,0.0,0.0,0.0,1.0,2.998999209902555,6.821133341320236
+clearfell,Clearfell (canopy removed),Forest management,step,gain,observed,56.5,2432.2,7689.2,66.0,0.0,0.0,0.0,1.0,2.5622333421121937,5.82772253504253
+broadleaf,Broadleaf restock (canopy added),Forest management,progressive,loss,modelled,-56.2,-3185.9,-10072.3,66.0,0.0,0.0,1.0,0.0,-3.356228601527522,7.633640829040374
+scrape_onsite,Scrape on-site (slack rise),Dune scraping,step,gain,observed,128.1,606.7,2370.4,66.0,0.0,0.0,0.0,1.0,0.6391361601264156,1.4536959386605965
+scrape_offsite,Scrape off-site (drain cone),Dune scraping,redistributive,loss,modelled,-35.3,-17392.3,-67952.9,66.0,0.0,0.0,2.0,0.0,-18.322149065051356,41.673175991374144
+climate,"Unexplained residual decline (central estimate, applied uniformly by assumption)",Unexplained (residual),assumed uniform,loss,modelled,-18.8,-17893.0,-69908.8,66.0,0.0,0.0,2.0,0.0,-18.84961811956808,42.87288846292082
+scrape_net,Scrape NET (on-site + off-site),Dune scraping,redistributive,net,observed+modelled,,-16785.6,-65582.5,,,,,,-17.68301290492494,40.21948005271355

@@ -1,0 +1,5 @@
+class,cells,cells_in_warren,wet_2021,area_wet_2021
+"seen wet, water within 0.5 m",7704,7704,0.775052,0.75945
+"seen wet, water deeper",1275,1275,0.495686,0.494086
+"never seen wet, water within 0.5 m",8063,8063,0.156889,0.194449
+"never seen wet, water deeper",7510,7510,0.0234354,0.041763

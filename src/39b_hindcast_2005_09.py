@@ -62,7 +62,7 @@ OUTPUTS (outputs/39b_hindcast_2005_09/)
 """
 from __future__ import annotations
 
-__version__ = "1.3.0"  # 2026-12-30 (changelog 2026-12-30a; Martin 2026-12-30: "We need to treat it the same as the 89 to 96 dry spell, and present the evidence the same way, only we've got slightly more wells"): 39b_04, every open-ground well's readings against its three runs, laid out as Script 39's 39_04 is for 1989-96, with the same beta_1 range; 39b_05, the long record with its periods marked and one well read in both past periods; the hc0509_beta1_*, _anom_*, _net36_*, forest per-well and _open_n_closest_* keys. Additive; no score moves. Was "1.2.1"  # 2026-12-30 (changelog 2026-12-30a; the third outside review of the Paper M redraft, Martin 2026-12-30): 39b_03's axis ends at +0.12 m. Figure only; no value moves. Was "1.2.0"  # 2026-12-30 (changelog 2026-12-29e; the outside review of the Paper M redraft: 2005-09 is not a wet period): hc0509_net_mm_yr. Additive; no score moves. Was "1.1.0"  # 2026-12-28 (changelog 2026-12-28l; Martin 2026-12-28: "And the unequal records length is also a reason why we started from 2010"): hc0509_ref_* keys, how many reference wells (03_16) were read before 2010, by year and by first reading. Additive counts; no score moves. Was "1.0.0"  # Hollingham (2026) - 2026-12-28 (changelog 2026-12-28l; SQ-10; Martin, NRG coordinator chat: "register the 2005-09 hindcast and build it"). First issue.
+__version__ = "1.3.3"  # 2026-12-31 (changelog 2026-12-31j; D-400): the text it writes says "fitted level", not "balance level"; earlier: 2026-12-30 (changelog 2026-12-30b; D-393, D-397): chart labels say "balance-level model" (was "fitted-floor model"). Labels only; no value moves. Was "1.3.1"  # 2026-12-30 (changelog 2026-12-30b; SQ-27): the fixed floor's depth in every label is read from DRAINAGE_DATUM, to one decimal, so that Script 48l can run this script at 3.0 m. No value moves. Was "1.3.0"  # 2026-12-30 (changelog 2026-12-30a; Martin 2026-12-30: "We need to treat it the same as the 89 to 96 dry spell, and present the evidence the same way, only we've got slightly more wells"): 39b_04, every open-ground well's readings against its three runs, laid out as Script 39's 39_04 is for 1989-96, with the same beta_1 range; 39b_05, the long record with its periods marked and one well read in both past periods; the hc0509_beta1_*, _anom_*, _net36_*, forest per-well and _open_n_closest_* keys. Additive; no score moves. Was "1.2.1"  # 2026-12-30 (changelog 2026-12-30a; the third outside review of the Paper M redraft, Martin 2026-12-30): 39b_03's axis ends at +0.12 m. Figure only; no value moves. Was "1.2.0"  # 2026-12-30 (changelog 2026-12-29e; the outside review of the Paper M redraft: 2005-09 is not a wet period): hc0509_net_mm_yr. Additive; no score moves. Was "1.1.0"  # 2026-12-28 (changelog 2026-12-28l; Martin 2026-12-28: "And the unequal records length is also a reason why we started from 2010"): hc0509_ref_* keys, how many reference wells (03_16) were read before 2010, by year and by first reading. Additive counts; no score moves. Was "1.0.0"  # Hollingham (2026) - 2026-12-28 (changelog 2026-12-28l; SQ-10; Martin, NRG coordinator chat: "register the 2005-09 hindcast and build it"). First issue.
 
 import argparse
 import importlib.util
@@ -93,7 +93,7 @@ T0 = pd.Timestamp(config.HC0509_START)
 T1 = pd.Timestamp(config.HC0509_END)
 FORMS = ("B", "A_3.7", "A_MHW")
 SLUG = {"B": "B", "A_3.7": "A37", "A_MHW": "AMHW"}
-LABEL = {"B": "the fitted-floor model (Model B)", "A_3.7": f"the fixed-floor model at {config.DRAINAGE_DATUM:g} m",
+LABEL = {"B": "the fitted-level model (Model B)", "A_3.7": f"the fixed-floor model at {config.DRAINAGE_DATUM:.1f} m",
          "A_MHW": "the fixed-floor model at mean high water"}
 GREEN = "#1f7a4d"
 GREY = "#6e6e6e"
@@ -170,8 +170,8 @@ def plot(tab: pd.DataFrame, band: tuple, fig_path, open_only: bool = False) -> N
                    label="mean error over the modern seven-year spans (open-ground median), range")
     ax.axvline(0.0, color="#1b1b1b", lw=0.7)
     for form, mk, off, col, fill, lab in (
-            ("B", "o", 0.0, GREEN, True, "fitted-floor model"),
-            ("A_3.7", "s", 0.22, GREY, False, f"fixed-floor model at {config.DRAINAGE_DATUM:g} m"),
+            ("B", "o", 0.0, GREEN, True, "fitted-level model"),
+            ("A_3.7", "s", 0.22, GREY, False, f"fixed-floor model at {config.DRAINAGE_DATUM:.1f} m"),
             ("A_MHW", "^", -0.22, GREY, False, "fixed-floor model at mean high water")):
         if form in piv.columns:
             x = piv.reindex(order)[form].astype(float).values
@@ -227,9 +227,9 @@ def plot_panels(ser: pd.DataFrame, tab: pd.DataFrame, band: tuple, fig_path) -> 
     for i, w in enumerate(wells):
         ax, g = ax_[i], ser[ser["well"] == w]
         ax.fill_between(g["month"], g["pred_B_lo"], g["pred_B_hi"], color=GREEN, alpha=0.20, lw=0,
-                        label=r"fitted-floor model, $\beta_1$ range")
-        ax.plot(g["month"], g["pred_B"], "-", lw=1.4, color=GREEN, label="fitted-floor model")
-        ax.plot(g["month"], g["pred_A_3.7"], "--", lw=0.8, color="#8a8a8a", label=f"fixed-floor model at {config.DRAINAGE_DATUM:g} m")
+                        label=r"fitted-level model, $\beta_1$ range")
+        ax.plot(g["month"], g["pred_B"], "-", lw=1.4, color=GREEN, label="fitted-level model")
+        ax.plot(g["month"], g["pred_A_3.7"], "--", lw=0.8, color="#8a8a8a", label=f"fixed-floor model at {config.DRAINAGE_DATUM:.1f} m")
         ax.plot(g["month"], g["pred_A_MHW"], "-.", lw=0.8, color="#8a8a8a", label="fixed-floor model at mean high water")
         ax.plot(g["month"], g["observed_m"], "o-", ms=2.2, lw=0.9, color="#1b1b1b", label="readings")
         ax.axhline(0.0, color="#777777", lw=0.6, ls=":", label="ground surface")
@@ -253,8 +253,8 @@ def plot_panels(ser: pd.DataFrame, tab: pd.DataFrame, band: tuple, fig_path) -> 
         axd.axhspan(band[0], band[1], color="#bdbdbd", alpha=0.45, lw=0,
                     label="range of the median open-ground error over the 14 modern seven-year spans")
     axd.axhline(0.0, color="#1b1b1b", lw=0.7)
-    for form, mk, off, col, fill, lab in (("B", "o", 0.0, GREEN, True, "fitted-floor model: each well's mean error"),
-                                          ("A_3.7", "s", 0.2, GREY, False, f"fixed-floor model at {config.DRAINAGE_DATUM:g} m: each well's mean error"),
+    for form, mk, off, col, fill, lab in (("B", "o", 0.0, GREEN, True, "fitted-level model: each well's mean error"),
+                                          ("A_3.7", "s", 0.2, GREY, False, f"fixed-floor model at {config.DRAINAGE_DATUM:.1f} m: each well's mean error"),
                                           ("A_MHW", "^", -0.2, GREY, False, "fixed-floor model at mean high water: each well's mean error")):
         axd.plot(x + off, piv[form].astype(float), mk, ls="none", ms=4, color=col, mfc=(col if fill else "white"), mew=0.9, label=lab)
     axd.set_xticks(x)
@@ -323,13 +323,13 @@ def plot_long_record(lr: pd.DataFrame, well_a: str, fig_path) -> None:
         a1.annotate(t_, (s_ + (e_ - s_) / 2, 1), xycoords=("data", "axes fraction"), xytext=(0, 3), textcoords="offset points",
                     ha="center", va="bottom", fontsize=7.5, linespacing=1.05)
     for c_, lab, col, ls in (("water_budget_m", "water budget", "#7b3294", "-."), ("tlm_m", "TLM", "#d95f02", ":"),
-                             ("fixed_floor_m", f"fixed-floor model, {config.DRAINAGE_DATUM:g} m", "0.5", "--"),
-                             ("fitted_floor_m", "balance-level model", GREEN, "-"), ("a_observed_m", "readings", "black", "-")):
+                             ("fixed_floor_m", f"fixed-floor model, {config.DRAINAGE_DATUM:.1f} m", "0.5", "--"),
+                             ("fitted_floor_m", "fitted-level model", GREEN, "-"), ("a_observed_m", "readings", "black", "-")):
         a1.plot(lr.index, lr[c_], color=col, ls=ls, lw=1.0, label=lab)
     a1.set_ylim(bottom=-14.5)
     a1.legend(loc="upper left", fontsize=7.5, frameon=False)
     a1.set_title(f"(a) The four models at {well_a.upper()}, month by month", fontsize=8.5, loc="left", y=0.02, x=0.008)
-    a2.plot(lr.index, lr["b_fitted_floor_12m"], color=GREEN, lw=1.6, label="balance-level model")
+    a2.plot(lr.index, lr["b_fitted_floor_12m"], color=GREEN, lw=1.6, label="fitted-level model")
     a2.plot(lr.index, lr["b_observed_12m"], color="black", lw=1.8, label="readings")
     a2.set_ylim(-1.45, 0.15)
     a2.legend(loc="upper left", fontsize=7.5, frameon=False, ncol=2)

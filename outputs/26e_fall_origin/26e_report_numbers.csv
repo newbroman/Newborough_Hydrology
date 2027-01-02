@@ -1,0 +1,109 @@
+Parameter,Well,Era,Value,Unit,Note
+fall_origin_n_wells,,,21.0,wells,wells with springs before and after the fall (26d)
+fall_origin_pm_span,,,1957-01 to 2023-12,text,months Penman-Monteith is worked out over; 3 filled
+fall_origin_loo_centre_read_m,,,0.07488434381210178,m,"left-out error of the free centre; as read, 21 wells"
+fall_origin_loo_best_line_read_m,,,0.1123295925496392,m,left-out error of the best line source; as read
+fall_origin_best_line_read,,,shore,text,which line that is; as read
+fall_origin_loo_shore_read_m,,,0.1123295925496392,m,left-out error of distance from the shore; as read
+fall_origin_centre_gain_read,,,0.333351594068946,fraction,how much smaller the free centre's left-out error is than the best line's; as read
+fall_origin_centre_E_read,,,239500.0,m,"best centre, easting (OSGB36); as read"
+fall_origin_centre_N_read,,,363150.0,m,"best centre, northing (OSGB36); as read"
+fall_origin_loo_centre_climate_m,,,0.07481723768343154,m,"left-out error of the free centre; climate taken off, Thornthwaite, 21 wells"
+fall_origin_loo_best_line_climate_m,,,0.12258411331159594,m,"left-out error of the best line source; climate taken off, Thornthwaite"
+fall_origin_best_line_climate,,,shore,text,"which line that is; climate taken off, Thornthwaite"
+fall_origin_loo_shore_climate_m,,,0.12258411331159594,m,"left-out error of distance from the shore; climate taken off, Thornthwaite"
+fall_origin_centre_gain_climate,,,0.38966611853483835,fraction,"how much smaller the free centre's left-out error is than the best line's; climate taken off, Thornthwaite"
+fall_origin_centre_E_climate,,,239500.0,m,"best centre, easting (OSGB36); climate taken off, Thornthwaite"
+fall_origin_centre_N_climate,,,363450.0,m,"best centre, northing (OSGB36); climate taken off, Thornthwaite"
+fall_origin_loo_centre_climate_pm_m,,,0.09830039773965862,m,"left-out error of the free centre; climate taken off, Penman-Monteith, 21 wells"
+fall_origin_loo_best_line_climate_pm_m,,,0.1410495528778301,m,"left-out error of the best line source; climate taken off, Penman-Monteith"
+fall_origin_best_line_climate_pm,,,shore,text,"which line that is; climate taken off, Penman-Monteith"
+fall_origin_loo_shore_climate_pm_m,,,0.1410495528778301,m,"left-out error of distance from the shore; climate taken off, Penman-Monteith"
+fall_origin_centre_gain_climate_pm,,,0.3030789837043908,fraction,"how much smaller the free centre's left-out error is than the best line's; climate taken off, Penman-Monteith"
+fall_origin_centre_E_climate_pm,,,239500.0,m,"best centre, easting (OSGB36); climate taken off, Penman-Monteith"
+fall_origin_centre_N_climate_pm,,,363600.0,m,"best centre, northing (OSGB36); climate taken off, Penman-Monteith"
+fall_origin_a_verdict,,,from a place,text,"SQ-26 A: the fall centred on a place, on a line, or not resolved (the two versions of the rule)"
+fall_origin_site_read_log_loo,,,0.09622776624581196,m,"follow-up, centre confined to the site, log distance: loo; as read"
+fall_origin_site_read_log_best_line_loo,,,0.1123295925496392,m,"follow-up, centre confined to the site, log distance: best_line_loo; as read"
+fall_origin_site_read_log_gain,,,0.14334447351183732,fraction,"follow-up, centre confined to the site, log distance: gain; as read"
+fall_origin_site_read_log_E,,,240100.0,m,"follow-up, centre confined to the site, log distance: E; as read"
+fall_origin_site_read_log_N,,,363450.0,m,"follow-up, centre confined to the site, log distance: N; as read"
+fall_origin_site_read_straight_loo,,,0.0718371576063166,m,"follow-up, centre confined to the site, straight distance: loo; as read"
+fall_origin_site_read_straight_best_line_loo,,,0.10557659184320928,m,"follow-up, centre confined to the site, straight distance: best_line_loo; as read"
+fall_origin_site_read_straight_gain,,,0.31957305732125507,fraction,"follow-up, centre confined to the site, straight distance: gain; as read"
+fall_origin_site_read_straight_E,,,240700.0,m,"follow-up, centre confined to the site, straight distance: E; as read"
+fall_origin_site_read_straight_N,,,363450.0,m,"follow-up, centre confined to the site, straight distance: N; as read"
+fall_origin_site_climate_log_loo,,,0.0790380566601132,m,"follow-up, centre confined to the site, log distance: loo; climate taken off, Thornthwaite"
+fall_origin_site_climate_log_best_line_loo,,,0.12258411331159594,m,"follow-up, centre confined to the site, log distance: best_line_loo; climate taken off, Thornthwaite"
+fall_origin_site_climate_log_gain,,,0.3552340957983131,fraction,"follow-up, centre confined to the site, log distance: gain; climate taken off, Thornthwaite"
+fall_origin_site_climate_log_E,,,240100.0,m,"follow-up, centre confined to the site, log distance: E; climate taken off, Thornthwaite"
+fall_origin_site_climate_log_N,,,363600.0,m,"follow-up, centre confined to the site, log distance: N; climate taken off, Thornthwaite"
+fall_origin_site_climate_straight_loo,,,0.07938835055442484,m,"follow-up, centre confined to the site, straight distance: loo; climate taken off, Thornthwaite"
+fall_origin_site_climate_straight_best_line_loo,,,0.11605610037129586,m,"follow-up, centre confined to the site, straight distance: best_line_loo; climate taken off, Thornthwaite"
+fall_origin_site_climate_straight_gain,,,0.3159484912862026,fraction,"follow-up, centre confined to the site, straight distance: gain; climate taken off, Thornthwaite"
+fall_origin_site_climate_straight_E,,,240100.0,m,"follow-up, centre confined to the site, straight distance: E; climate taken off, Thornthwaite"
+fall_origin_site_climate_straight_N,,,363450.0,m,"follow-up, centre confined to the site, straight distance: N; climate taken off, Thornthwaite"
+fall_origin_site_climate_pm_log_loo,,,0.10570571543537001,m,"follow-up, centre confined to the site, log distance: loo; climate taken off, Penman-Monteith"
+fall_origin_site_climate_pm_log_best_line_loo,,,0.1410495528778301,m,"follow-up, centre confined to the site, log distance: best_line_loo; climate taken off, Penman-Monteith"
+fall_origin_site_climate_pm_log_gain,,,0.2505774511250888,fraction,"follow-up, centre confined to the site, log distance: gain; climate taken off, Penman-Monteith"
+fall_origin_site_climate_pm_log_E,,,240100.0,m,"follow-up, centre confined to the site, log distance: E; climate taken off, Penman-Monteith"
+fall_origin_site_climate_pm_log_N,,,363750.0,m,"follow-up, centre confined to the site, log distance: N; climate taken off, Penman-Monteith"
+fall_origin_site_climate_pm_straight_loo,,,0.08100444497935913,m,"follow-up, centre confined to the site, straight distance: loo; climate taken off, Penman-Monteith"
+fall_origin_site_climate_pm_straight_best_line_loo,,,0.12716544087526593,m,"follow-up, centre confined to the site, straight distance: best_line_loo; climate taken off, Penman-Monteith"
+fall_origin_site_climate_pm_straight_gain,,,0.3629995349222688,fraction,"follow-up, centre confined to the site, straight distance: gain; climate taken off, Penman-Monteith"
+fall_origin_site_climate_pm_straight_E,,,240100.0,m,"follow-up, centre confined to the site, straight distance: E; climate taken off, Penman-Monteith"
+fall_origin_site_climate_pm_straight_N,,,363450.0,m,"follow-up, centre confined to the site, straight distance: N; climate taken off, Penman-Monteith"
+fall_origin_site_n_beats,,,6.0,fits,"of the 6 follow-up fits, those where the centre beats the best line by the rule's margin"
+fall_origin_centre_E_p5,,,240250.0,m,"5th percentile of the centre's easting over 1000 resamples of the wells; on the site, straight-line distance"
+fall_origin_centre_N_p5,,,363150.0,m,5th percentile of the centre's northing over the same
+fall_origin_centre_E_p95,,,240850.0,m,"95th percentile of the centre's easting over 1000 resamples of the wells; on the site, straight-line distance"
+fall_origin_centre_N_p95,,,363600.0,m,95th percentile of the centre's northing over the same
+fall_origin_centre_to_named_m,,,75.45197147855052,m,the follow-up centre (as read) to CEH3
+fall_origin_date_window_n,,,15.0,wells,n; dates by step searched 2008-07 to 2010-06 (26d)
+fall_origin_date_window_rho_centre,,,0.48597142333584337,,rho centre; dates by step searched 2008-07 to 2010-06 (26d)
+fall_origin_date_window_p_centre,,,0.0662612637004233,,p centre; dates by step searched 2008-07 to 2010-06 (26d)
+fall_origin_date_window_rho_shore,,,0.6394360833366359,,rho shore; dates by step searched 2008-07 to 2010-06 (26d)
+fall_origin_date_window_p_shore,,,0.010264877833670374,,p shore; dates by step searched 2008-07 to 2010-06 (26d)
+fall_origin_date_window_p_centre_given_shore,,,0.8362031626075782,,p centre given shore; dates by step searched 2008-07 to 2010-06 (26d)
+fall_origin_date_window_p_shore_given_centre,,,0.0834666172940336,,p shore given centre; dates by step searched 2008-07 to 2010-06 (26d)
+fall_origin_date_whole_n,,,7.0,wells,n; dates by step searched over the whole record (Script 25)
+fall_origin_date_whole_rho_centre,,,-0.7041868508280462,,rho centre; dates by step searched over the whole record (Script 25)
+fall_origin_date_whole_p_centre,,,0.0773502479544214,,p centre; dates by step searched over the whole record (Script 25)
+fall_origin_date_whole_rho_shore,,,-0.7041868508280462,,rho shore; dates by step searched over the whole record (Script 25)
+fall_origin_date_whole_p_shore,,,0.0773502479544214,,p shore; dates by step searched over the whole record (Script 25)
+fall_origin_date_whole_p_centre_given_shore,,,,,p centre given shore; dates by step searched over the whole record (Script 25)
+fall_origin_date_whole_p_shore_given_centre,,,,,p shore given centre; dates by step searched over the whole record (Script 25)
+fall_origin_date_lasting_n,,,19.0,wells,n; dates by first of six readings 0.2 m below 2006-08
+fall_origin_date_lasting_rho_centre,,,0.8901716603411737,,rho centre; dates by first of six readings 0.2 m below 2006-08
+fall_origin_date_lasting_p_centre,,,3.3218284617942344e-07,,p centre; dates by first of six readings 0.2 m below 2006-08
+fall_origin_date_lasting_rho_shore,,,0.6854321784627039,,rho shore; dates by first of six readings 0.2 m below 2006-08
+fall_origin_date_lasting_p_shore,,,0.0011994066370750816,,p shore; dates by first of six readings 0.2 m below 2006-08
+fall_origin_date_lasting_p_centre_given_shore,,,0.00013450249764111562,,p centre given shore; dates by first of six readings 0.2 m below 2006-08
+fall_origin_date_lasting_p_shore_given_centre,,,0.9813658663221696,,p shore given centre; dates by first of six readings 0.2 m below 2006-08
+fall_origin_b_verdict,,,not shown,text,SQ-26 B: dates rise from the centre with the shore's distance held (26d's dating)
+fall_origin_b_n_datings,,,1.0,datings,"of the three, those that show it"
+fall_origin_shore_dist_m,,,196.30832874774364,m,the centre to the nearest shore point
+fall_origin_retreat_near_m,,,-9.273045206216644,m,median retreat 2006 to April 2009 within 150 m of that point
+fall_origin_retreat_near_pct,,,0.0916030534351145,fraction,share of the frontage's transects that retreated less
+fall_origin_retreat_median_m,,,3.340905059388946,m,"the frontage's median, the same span"
+fall_origin_retreat_max_m,,,24.154442328654326,m,its largest
+fall_origin_retreat_max_to_centre_m,,,917.6988454190571,m,that transect to the centre
+fall_origin_storm_first_2008,,,2008-01-07,date,the first storm day of 2008 (40_10)
+fall_origin_storm_largest_2008,,,2008-03-12,date,2008's highest waves (40_10)
+fall_origin_first_step,,,2008.625,yr,"the earliest step, 26d's dating"
+fall_origin_n_between,,,1.0,wells,wells nearer the shore than the centre and near it: ceh3
+fall_origin_fall_between_m,,,-0.5169,m,their median fall
+fall_origin_fall_at_centre_m,,,-0.5169,m,"the three wells nearest the centre: ceh3, nw9, ceh4"
+fall_origin_shore_slope,,,0.01131381118881119,m/m,"water-table slope from CEH3 to mean high water, 2006 to June 2008"
+fall_origin_reach_fraction,,,0.6553845032072882,fraction,"of a sudden fall at the shore, the part reaching CEH3 by 2010-04-30 (D 99.8194 m2/day)"
+fall_origin_erosion_fall_m,,,-0.06875867067908276,m,fall at CEH3 the retreat beside the centre could cause by then
+fall_origin_erosion_fall_max_m,,,0.17910269049474942,m,the same for the frontage's largest retreat
+fall_origin_named_fall_m,,,0.5169,m,"CEH3's fall, springs of 2007-09 less those of 2010-25"
+fall_origin_c1,,,0.0,flag,retreat beside the centre in the top quarter
+fall_origin_c2,,,1.0,flag,no step before the first 2008 storm
+fall_origin_c3,,,1.0,flag,wells between the centre and the shore fell as far
+fall_origin_c4,,,0.0,flag,such a retreat makes at least half the fall
+fall_origin_c_verdict,,,not the erosion alone,text,SQ-26 C
+fall_origin_share_before_clearing,,,1.0,fraction,wells that step down before the forest edge could have been cleared (May 2012); by construction 1 in 26d's window
+fall_origin_share_before_clearing_lasting,,,1.0,fraction,"the same by the first lasting fall, searched to June 2011"
+fall_origin_d_verdict,,,excluded,text,SQ-26 D

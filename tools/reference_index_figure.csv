@@ -2,7 +2,7 @@ number,document,title
 1,report7.odt,Site topography and hydrogeological features. Digital elevation model of Newborough Warren
 2,report7.odt,Hierarchical experimental design. Spatial layout of the monitoring network showing the fiv
 3,report8.odt,"a: Data coverage and monthly observation state of the reference network (66 wells), April "
-4,report9.odt,"Climate record summary for the well-monitoring period (April 2005 – February 2026), derive"
+4,report9.odt,"Climate record summary for the well-monitoring period (April 2005 – February 2026), with r"
 5,report9.odt,"Summer maximum temperature anomaly at RAF Valley, 1931–2025, expressed as departure from t"
 6,report9.odt,Well network characterization for the 66-well reference network. Upper left: reference-net
 7,report9.odt,"Cluster validation plots for k = 2–10: Ward's merge distance (elbow), silhouette coefficie"
@@ -51,9 +51,9 @@ number,document,title
 50,report9.odt,Modelled versus satellite-observed slack-floor wet area — an out-of-sample spatial test of
 51,report9.odt,Per-cell switching levels of the Newborough Warren slack floor from 43 winter Sentinel-2 s
 52,report9.odt,Sentinel-2 switching levels tested against the kriged water table. Each wetted slack-floor
-53,report9.odt,"a: Per-well optimal SSM drainage datum across the 66-well reference network, Newborough Wa"
+53,report9.odt,"The fitted level of each reference well, Newborough Warren: the depth below ground at whic"
 54,report9.odt,"Spatial SSM coefficient atlas for the 66-well reference network, Newborough Warren. Per-we"
-55,report9.odt,"the fitted-floor drainage decay half-life (t½ = ln(2)/β₃, months) across the 66-well refer"
+55,report9.odt,"the fitted-level model’s drainage decay half-life (t½ = −ln(2)/ln(1 − β₃), months) across "
 56,report9.odt,"Mean-reversion time without the model (months, log scale) across the reference network, on"
 57,report9.odt,The water table of Newborough Warren kriged from the dipwells in (a) the wet state (the we
 58,report9.odt,"Mean water table against the ground surface, by DEM smoothing width. (a) The kriged mean-s"

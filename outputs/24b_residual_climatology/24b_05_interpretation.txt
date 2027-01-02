@@ -6,11 +6,11 @@ Winter-minus-summer SSM residual contrast by cluster
 (positive = model under-predicts the monthly rise more in winter):
 
   Cluster                   Δ(win−sum)                95% CI         p
-  C1 (Lake Edge)                7.0 mm   [   0.6,   15.3]     0.187
-  C2 (Dune)                     0.1 mm   [  -3.7,    3.4]     0.974
-  C3o (Western Dune, open)      9.2 mm   [   6.6,   12.2]     0.000
-  C4 (Main Forest)              4.0 mm   [   0.4,    7.6]     0.089
-  C3f (Western Dune, forest)     -1.1 mm   [  -1.7,   -0.4]     0.048
+  C1 (Lake Edge)                2.8 mm   [  -3.8,   10.8]     0.564
+  C2 (Dune)                    -3.3 mm   [  -7.0,   -0.0]     0.078
+  C3o (Western Dune, open)      6.0 mm   [   3.4,    8.7]     0.003
+  C4 (Main Forest)              1.4 mm   [  -2.4,    5.1]     0.543
+  C3f (Western Dune, forest)     -3.8 mm   [  -4.8,   -2.9]     0.003
 
 Reading against the three candidate mechanisms:
 
@@ -30,13 +30,13 @@ Reading against the three candidate mechanisms:
   (3) RIDGE-DERIVED LATERAL INPUT — partially consistent, not
       separable from (2) here. Within the forest
       (n = 16 wells), the contrast correlates with distance-
-      to-ridge at r = -0.77 — i.e. it strengthens toward
+      to-ridge at r = -0.74 — i.e. it strengthens toward
       the ridge, the direction ridge subsidy predicts. The small
       forest sample makes this suggestive only, and the strongest
       peak overall is open-dune C3 (several of whose wells also lie
       near the ridge), so a ridge term and a site-wide recharge term
       cannot be distinguished on this evidence.
-      (Contrast vs forest-edge distance: r = -0.10.)
+      (Contrast vs forest-edge distance: r = -0.03.)
 
 Preferred reading:
   The winter contrast is NOT forest-confined, so canopy-interception

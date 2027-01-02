@@ -1,0 +1,167 @@
+gauge,station,year,n_months,scaled_mm,valley_mm,departure_mm,departure_pct
+newborough,Newborough Forest,1961,12,1017.7,1056.6,-38.854,-3.6772
+newborough,Newborough Forest,1962,12,775.39,729.7,45.692,6.2618
+newborough,Newborough Forest,1963,12,812.13,783.8,28.326,3.6139
+newborough,Newborough Forest,1964,12,815.49,831.5,-16.011,-1.9255
+newborough,Newborough Forest,1965,12,912.5,1006,-93.498,-9.294
+newborough,Newborough Forest,1966,12,842.31,920.5,-78.19,-8.4943
+newborough,Newborough Forest,1967,12,1028.5,962.1,66.445,6.9063
+newborough,Newborough Forest,1968,12,773,814.7,-41.698,-5.1182
+newborough,Newborough Forest,1969,12,844.7,856.5,-11.801,-1.3778
+newborough,Newborough Forest,1970,12,962.6,879.1,83.502,9.4985
+newborough,Newborough Forest,1971,12,704.4,651,53.403,8.2032
+newborough,Newborough Forest,1972,12,837.97,804.6,33.372,4.1477
+newborough,Newborough Forest,1973,12,886.57,789.6,96.967,12.281
+newborough,Newborough Forest,1974,12,921.26,868.6,52.665,6.0632
+newborough,Newborough Forest,1975,12,821.86,717.6,104.26,14.529
+newborough,Newborough Forest,1976,12,773.27,691.7,81.568,11.792
+newborough,Newborough Forest,1977,12,863.29,920.8,-57.512,-6.2459
+newborough,Newborough Forest,1978,12,678.56,755.4,-76.843,-10.173
+newborough,Newborough Forest,1979,12,758.75,933.4,-174.65,-18.711
+newborough,Newborough Forest,1980,11,748.13,832.3,-84.171,-10.113
+llanfaglan,Llanfaglan,1992,12,948.22,872.4,75.818,8.6907
+llanfaglan,Llanfaglan,1993,12,785.69,805.3,-19.607,-2.4347
+llanfaglan,Llanfaglan,1994,12,983.36,908.1,75.26,8.2877
+llanfaglan,Llanfaglan,1995,12,734.28,709.1,25.182,3.5513
+llanfaglan,Llanfaglan,1996,12,657.13,683.5,-26.373,-3.8586
+llanfaglan,Llanfaglan,1997,12,724.09,712.6,11.495,1.6131
+llanfaglan,Llanfaglan,1998,12,911.42,935.5,-24.083,-2.5744
+llanfaglan,Llanfaglan,1999,12,964.01,905.6,58.412,6.4501
+llanfaglan,Llanfaglan,2000,12,1148.5,1208.8,-60.309,-4.9892
+llanfaglan,Llanfaglan,2001,12,676.4,737.8,-61.404,-8.3226
+llanfaglan,Llanfaglan,2002,12,876.98,977.6,-100.62,-10.292
+llanfaglan,Llanfaglan,2003,12,787.35,762.6,24.752,3.2457
+llanfaglan,Llanfaglan,2004,12,894.2,803.8,90.401,11.247
+llanfaglan,Llanfaglan,2005,11,846.98,720.1,126.88,17.619
+llanfaglan,Llanfaglan,2006,11,836.24,844.4,-8.1647,-0.96693
+llanfaglan,Llanfaglan,2007,12,811.36,773.7,37.659,4.8674
+llanfaglan,Llanfaglan,2008,12,1022.3,1039.7,-17.407,-1.6742
+llanfaglan,Llanfaglan,2009,12,870.51,871.3,-0.79084,-0.090765
+llanfaglan,Llanfaglan,2010,12,723.15,736.2,-13.053,-1.773
+llanfaglan,Llanfaglan,2011,12,755.29,760.6,-5.3111,-0.69828
+llanfaglan,Llanfaglan,2012,12,991.65,1021.7,-30.048,-2.9409
+llanfaglan,Llanfaglan,2013,12,811.83,844,-32.167,-3.8113
+llanfaglan,Llanfaglan,2014,12,938.74,943,-4.259,-0.45164
+llanfaglan,Llanfaglan,2015,12,954.38,974,-19.622,-2.0146
+llanfaglan,Llanfaglan,2016,12,806.38,858.4,-52.016,-6.0597
+llanfaglan,Llanfaglan,2017,12,849.82,871,-21.182,-2.4319
+llanfaglan,Llanfaglan,2018,12,786.01,873.2,-87.191,-9.9852
+llanfaglan,Llanfaglan,2019,12,824.78,832,-7.2157,-0.86727
+llanfaglan,Llanfaglan,2020,12,1037.9,944.2,93.73,9.9269
+llanfaglan,Llanfaglan,2021,12,960.22,906.6,53.621,5.9146
+llanfaglan,Llanfaglan,2022,12,802.91,747.2,55.709,7.4557
+llanfaglan,Llanfaglan,2023,11,906.76,963,-56.243,-5.8404
+llanfaglan,Llanfaglan,2024,12,890.41,911.2,-20.79,-2.2816
+llanfaglan,Llanfaglan,2025,12,855.27,969.2,-113.93,-11.755
+cefni,Cefni reservoir,1961,12,931.96,1056.6,-124.64,-11.796
+cefni,Cefni reservoir,1962,12,687.68,729.7,-42.024,-5.7591
+cefni,Cefni reservoir,1963,12,700.44,783.8,-83.358,-10.635
+cefni,Cefni reservoir,1964,12,721.43,831.5,-110.07,-13.237
+cefni,Cefni reservoir,1965,12,856.46,1006,-149.54,-14.865
+cefni,Cefni reservoir,1966,12,829.13,920.5,-91.373,-9.9265
+cefni,Cefni reservoir,1967,12,894.37,962.1,-67.73,-7.0398
+cefni,Cefni reservoir,1968,12,755.89,814.7,-58.805,-7.218
+cefni,Cefni reservoir,1969,11,702.09,784.3,-82.213,-10.482
+cefni,Cefni reservoir,1970,11,823.64,819.7,3.9443,0.48118
+cefni,Cefni reservoir,1971,12,653.21,651,2.2135,0.34001
+cefni,Cefni reservoir,1972,12,799.29,804.6,-5.3142,-0.66048
+cefni,Cefni reservoir,1973,12,791.85,789.6,2.2451,0.28434
+cefni,Cefni reservoir,1974,12,880.51,868.6,11.907,1.3708
+cefni,Cefni reservoir,1977,10,697.94,674.1,23.836,3.536
+cefni,Cefni reservoir,1978,11,673.03,685.5,-12.471,-1.8192
+cefni,Cefni reservoir,1979,12,866.57,933.4,-66.835,-7.1604
+cefni,Cefni reservoir,1980,12,904.32,903.7,0.6169,0.068264
+cefni,Cefni reservoir,1981,12,882.46,901.7,-19.235,-2.1332
+cefni,Cefni reservoir,1982,11,874.63,805.2,69.432,8.623
+cefni,Cefni reservoir,1983,10,782.68,683.2,99.481,14.561
+cefni,Cefni reservoir,1984,11,722.69,788.5,-65.814,-8.3467
+cefni,Cefni reservoir,1985,12,895.94,870,25.936,2.9812
+cefni,Cefni reservoir,1986,12,978.18,901.2,76.975,8.5414
+cefni,Cefni reservoir,1987,12,918.88,864.2,54.685,6.3278
+cefni,Cefni reservoir,1988,12,831.55,833.4,-1.8451,-0.2214
+cefni,Cefni reservoir,1989,12,788.71,753.3,35.412,4.7009
+cefni,Cefni reservoir,1990,12,780.96,778.8,2.1582,0.27712
+cefni,Cefni reservoir,1991,12,632.61,622.9,9.7146,1.5596
+cefni,Cefni reservoir,1992,12,909.09,872.4,36.695,4.2062
+cefni,Cefni reservoir,1993,12,824.74,805.3,19.441,2.4141
+cefni,Cefni reservoir,1994,12,929.93,908.1,21.829,2.4038
+cefni,Cefni reservoir,1995,12,716.34,709.1,7.2418,1.0213
+cefni,Cefni reservoir,1996,12,653.06,683.5,-30.443,-4.454
+cefni,Cefni reservoir,1997,12,760.44,712.6,47.838,6.7131
+cefni,Cefni reservoir,1998,12,978.8,935.5,43.302,4.6288
+cefni,Cefni reservoir,1999,12,920.69,905.6,15.086,1.6659
+cefni,Cefni reservoir,2000,12,1100.1,1208.8,-108.68,-8.9904
+cefni,Cefni reservoir,2001,12,672.17,737.8,-65.632,-8.8957
+cefni,Cefni reservoir,2002,12,882.46,977.6,-95.135,-9.7315
+cefni,Cefni reservoir,2003,12,782.68,762.6,20.081,2.6333
+cefni,Cefni reservoir,2004,12,968.23,803.8,164.43,20.456
+cefni,Cefni reservoir,2005,12,851.92,776.3,75.619,9.7409
+cefni,Cefni reservoir,2006,12,990.79,954,36.785,3.8559
+cefni,Cefni reservoir,2007,11,759.73,683.9,75.833,11.088
+cefni,Cefni reservoir,2008,12,1094.5,1039.7,54.785,5.2693
+cefni,Cefni reservoir,2009,12,909.64,871.3,38.343,4.4006
+cefni,Cefni reservoir,2010,10,634.34,614,20.338,3.3123
+cefni,Cefni reservoir,2011,10,639.43,617,22.429,3.6351
+cefni,Cefni reservoir,2012,12,1054.9,1021.7,33.154,3.2449
+cefni,Cefni reservoir,2013,12,827.64,844,-16.361,-1.9385
+cefni,Cefni reservoir,2014,12,891.55,943,-51.45,-5.456
+cefni,Cefni reservoir,2015,11,879.65,915,-35.355,-3.8639
+cefni,Cefni reservoir,2016,11,761.22,796.6,-35.379,-4.4413
+cefni,Cefni reservoir,2017,11,901.89,839.6,62.289,7.4189
+cefni,Cefni reservoir,2018,12,778.77,873.2,-94.435,-10.815
+cefni,Cefni reservoir,2019,12,836.02,832,4.0193,0.48309
+cefni,Cefni reservoir,2020,12,1037.2,944.2,92.953,9.8446
+cefni,Cefni reservoir,2021,12,981.7,906.6,75.1,8.2837
+cefni,Cefni reservoir,2022,12,804.06,747.2,56.864,7.6102
+cefni,Cefni reservoir,2023,12,1036.7,986.2,50.483,5.1189
+cefni,Cefni reservoir,2024,12,922.8,911.2,11.601,1.2732
+cefni,Cefni reservoir,2025,12,951.15,969.2,-18.046,-1.8619
+bangor,Bangor,1961,12,940.64,1056.6,-115.96,-10.975
+bangor,Bangor,1962,12,784.09,729.7,54.393,7.4542
+bangor,Bangor,1963,12,750.79,783.8,-33.015,-4.2121
+bangor,Bangor,1964,12,825.88,831.5,-5.6211,-0.67602
+bangor,Bangor,1965,12,878.34,1006,-127.66,-12.69
+bangor,Bangor,1966,12,930.5,920.5,9.9953,1.0859
+bangor,Bangor,1967,12,1012.3,962.1,50.151,5.2126
+bangor,Bangor,1968,12,775.08,814.7,-39.615,-4.8626
+bangor,Bangor,1969,12,790.83,856.5,-65.67,-7.6672
+bangor,Bangor,1970,12,967.51,879.1,88.412,10.057
+bangor,Bangor,1971,12,740.72,651,89.717,13.781
+bangor,Bangor,1972,12,834.13,804.6,29.53,3.6702
+bangor,Bangor,1973,12,804.99,789.6,15.386,1.9486
+bangor,Bangor,1974,12,945.18,868.6,76.581,8.8166
+bangor,Bangor,1975,12,721.41,717.6,3.814,0.53149
+bangor,Bangor,1976,12,748.14,691.7,56.436,8.159
+bangor,Bangor,1977,12,887.95,920.8,-32.848,-3.5673
+bangor,Bangor,1978,12,747.3,755.4,-8.0969,-1.0719
+bangor,Bangor,1979,12,857.45,933.4,-75.954,-8.1374
+bangor,Bangor,1980,12,869.18,903.7,-34.521,-3.82
+bangor,Bangor,1981,12,846.17,901.7,-55.534,-6.1588
+bangor,Bangor,1982,12,837.69,835.8,1.888,0.22589
+bangor,Bangor,1983,12,906.73,805.2,101.53,12.609
+bangor,Bangor,1984,12,787.35,896.5,-109.15,-12.175
+bangor,Bangor,1985,12,811.5,870,-58.504,-6.7246
+bangor,Bangor,1986,12,851.69,901.2,-49.508,-5.4935
+bangor,Bangor,1987,12,836.78,864.2,-27.42,-3.1729
+bangor,Bangor,1988,12,809.91,833.4,-23.494,-2.819
+bangor,Bangor,1989,11,824.29,741.7,82.589,11.135
+bangor,Bangor,1990,12,813.54,778.8,34.74,4.4607
+bangor,Bangor,1991,12,660.55,622.9,37.652,6.0446
+bangor,Bangor,1992,12,933.83,872.4,61.426,7.041
+bangor,Bangor,1993,12,780.01,805.3,-25.295,-3.141
+bangor,Bangor,1994,12,961.53,908.1,53.432,5.8839
+bangor,Bangor,1995,12,749.27,709.1,40.171,5.6651
+bangor,Bangor,1996,11,584.93,632.4,-47.472,-7.5066
+bangor,Bangor,1997,11,657.9,610.4,47.502,7.7822
+bangor_town,Bangor Town Hall,1961,12,971.7,1056.6,-84.9,-8.0352
+bangor_town,Bangor Town Hall,1962,12,788.78,729.7,59.081,8.0966
+bangor_town,Bangor Town Hall,1964,12,840.08,831.5,8.5821,1.0321
+bangor_town,Bangor Town Hall,1965,12,900.28,1006,-105.72,-10.509
+bangor_town,Bangor Town Hall,1966,12,932.93,920.5,12.435,1.3508
+bangor_town,Bangor Town Hall,1967,10,827.24,762.3,64.938,8.5186
+bangor_town,Bangor Town Hall,1970,10,769.13,707.9,61.227,8.6492
+bangor_town,Bangor Town Hall,1971,12,711.95,651,60.946,9.3619
+bangor_town,Bangor Town Hall,1973,12,766.19,789.6,-23.413,-2.9652
+bangor_town,Bangor Town Hall,1974,12,925.27,868.6,56.674,6.5248
+bangor_town,Bangor Town Hall,1975,11,692.14,706.5,-14.363,-2.0329
+bangor_town,Bangor Town Hall,1976,11,652.06,634.6,17.456,2.7507

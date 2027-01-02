@@ -39,8 +39,8 @@ bash tools/check_all.sh                               # must end "check_all: OK"
 **`--with-supplementary` is not optional before a commit** (D-102) — gated by `output_lag` (R01): when it
 fails, re-run the script it names; never skip the check. **Or, under D-340, a scoped run:**
 `python3 tools/run_scope.py` (the plan), then `--run` — only the steps a change reaches, judged by the same
-`check_all`. A full run is still required before a PDF ship, when Script 01 or 03 is in reach (it refuses), when the
-step list has changed, and whenever Martin asks.
+`check_all`. A full run is still required before a PDF ship, when Script 01 or 03 is in reach (it refuses), when a
+step has been removed, and whenever Martin asks; a new step runs in its place (run_scope 1.1.0, 2026-12-30). Martin's rule: scoped by day, full at night.
 
 **A new number gets its own pipeline step** (Martin, 2026-12-27): a new analysis is a new script, registered like any step, never a function buried in an existing script, even though the step count it changes has to be updated across the documents.
 

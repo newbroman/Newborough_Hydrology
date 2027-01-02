@@ -4,7 +4,7 @@ datum runs and the beta_3-bound count. Moved whole from 50_record_length.py 1.30
 """
 from __future__ import annotations
 
-__version__ = "1.4.0"  # 2026-12-27 (D-387; Martin, 27 Dec: "I prefer to actually interpolate the values across the 1 month dry gap ... Otherwise, I approve of your recommendations"): free_run() - every split and record-length forecast of the 50 suite - no longer scores a month Script 01 filled (model_utils.drop_filled; the well is the new `well` argument, else the series name). The fits still read it as a level. Was "1.3.0"  # 2026-12-10 (D-373; the Paper M v1_71 ODT build, every number a field): beta3_bound_report() also emits beta3_bound_B_n_fitted_<test>, the number of Model B fits each bound count is out of (2,222 record-length fits, 139 CCW by-length fits). Additive. Was "1.2.0"  # 2026-12-08 (D-373): the TLM form T (Model B with beta_3 held at 0): fit_frame(fixed_beta_3=), free_run runs a beta_3 = 0 fit with its alpha as drift and no datum. Additive: A, B and M are unchanged. Was "1.1.0"  # 2026-11-27 (D-349 (1)): every fit states its window - fit_frame start=None (the caller lays out the frame), _censored_well_fit start=RECORD_FIT_START unless told; load_inputs() cuts the levels at RECORD_FIT_START once (record_window=False for the 2005-09 experiments), record_dry_bounds() cuts the dry bounds the same way; describe() labels fit_start/fit_end from the months fitted. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208).
+__version__ = "1.5.0"  # 2026-12-31 (changelog 2026-12-31d, D-399; Martin 2026-12-31: "Yes, apply the correction."): the half-life t½ is -ln(2)/ln(1 - beta_3), exact for the monthly step (utils.model_utils.half_life_from_beta3), no longer ln(2)/beta_3. Column and key names unchanged. Was "1.4.0"  # 2026-12-27 (D-387; Martin, 27 Dec: "I prefer to actually interpolate the values across the 1 month dry gap ... Otherwise, I approve of your recommendations"): free_run() - every split and record-length forecast of the 50 suite - no longer scores a month Script 01 filled (model_utils.drop_filled; the well is the new `well` argument, else the series name). The fits still read it as a level. Was "1.3.0"  # 2026-12-10 (D-373; the Paper M v1_71 ODT build, every number a field): beta3_bound_report() also emits beta3_bound_B_n_fitted_<test>, the number of Model B fits each bound count is out of (2,222 record-length fits, 139 CCW by-length fits). Additive. Was "1.2.0"  # 2026-12-08 (D-373): the TLM form T (Model B with beta_3 held at 0): fit_frame(fixed_beta_3=), free_run runs a beta_3 = 0 fit with its alpha as drift and no datum. Additive: A, B and M are unchanged. Was "1.1.0"  # 2026-11-27 (D-349 (1)): every fit states its window - fit_frame start=None (the caller lays out the frame), _censored_well_fit start=RECORD_FIT_START unless told; load_inputs() cuts the levels at RECORD_FIT_START once (record_window=False for the 2005-09 experiments), record_dry_bounds() cuts the dry bounds the same way; describe() labels fit_start/fit_end from the months fitted. Was "1.0.0"  # Hollingham (2026) - 2026-11-24 (J-15, T-208).
 
 import argparse
 import importlib.util
@@ -77,7 +77,7 @@ from utils.config import (                                    # noqa: E402
     RECORD_FIT_START,
 )
 from utils.data_utils import normalize_well_name              # noqa: E402
-from utils.model_utils import (build_ssm_frame, fit_ssm, fit_ssm_intercept, simulate_ssm, get_metrics,   # noqa: E402
+from utils.model_utils import (build_ssm_frame, fit_ssm, fit_ssm_intercept, simulate_ssm, get_metrics, half_life_from_beta3,   # noqa: E402
                                sustained_monthly_response, climate_forcing_change_12, response_identified,
                                sustained_monthly_response_ddp, dry_bounds)
 from utils.model_utils import drop_filled          # noqa: E402  (1.4.0, D-387)
@@ -168,7 +168,7 @@ def describe(fit: dict, intercept: bool, frame: pd.DataFrame) -> dict:
         "beta_1": b1, "beta_2": b2, "beta_3": b3, "p_beta_3": fit["pvalue_beta_3"],
         "alpha": fit.get("alpha", np.nan), "R2": fit["R2"],
         "efold_months": efold,
-        "t_half_months": (np.log(2.0) / b3) if b3 > 0 else np.nan,
+        "t_half_months": float(half_life_from_beta3(b3)),
         "rho_ar1_expected": ((1.0 - b3) ** 12) if b3 < 1 else np.nan,
         "drainage_share": drain / (drain + et) if (drain + et) > 0 else np.nan,
         "identified": ident,

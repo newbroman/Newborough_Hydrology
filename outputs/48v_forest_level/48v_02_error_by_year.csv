@@ -1,0 +1,595 @@
+well,group,fit,period,form,year,n,mean_error_m
+nw11,under trees,paper,1989-96,still,1989,8,0.149
+nw11,under trees,paper,1989-96,still,1990,11,0.36117
+nw11,under trees,paper,1989-96,still,1991,12,0.54324
+nw11,under trees,paper,1989-96,still,1992,12,0.77524
+nw11,under trees,paper,1989-96,still,1993,12,0.99718
+nw11,under trees,paper,1989-96,still,1994,12,1.034
+nw11,under trees,paper,1989-96,still,1995,11,0.7098
+nw11,under trees,paper,1989-96,still,1996,4,0.72688
+nw11,under trees,paper,2005-09,still,2007,8,-0.013996
+nw11,under trees,paper,2005-09,still,2008,12,-0.090581
+nw11,under trees,paper,2005-09,still,2009,12,-0.010723
+nw11,under trees,paper,1989-96,dome,1989,8,0.18964
+nw11,under trees,paper,1989-96,dome,1990,11,0.38024
+nw11,under trees,paper,1989-96,dome,1991,12,0.52328
+nw11,under trees,paper,1989-96,dome,1992,12,0.71786
+nw11,under trees,paper,1989-96,dome,1993,12,0.90564
+nw11,under trees,paper,1989-96,dome,1994,12,0.96367
+nw11,under trees,paper,1989-96,dome,1995,11,0.65929
+nw11,under trees,paper,1989-96,dome,1996,4,0.74155
+nw11,under trees,paper,2005-09,dome,2007,8,-0.02954
+nw11,under trees,paper,2005-09,dome,2008,12,-0.086677
+nw11,under trees,paper,2005-09,dome,2009,12,0.004116
+nw11,under trees,paper,1989-96,ceiling,1989,8,0.18452
+nw11,under trees,paper,1989-96,ceiling,1990,11,0.32569
+nw11,under trees,paper,1989-96,ceiling,1991,12,0.40704
+nw11,under trees,paper,1989-96,ceiling,1992,12,0.57259
+nw11,under trees,paper,1989-96,ceiling,1993,12,0.86246
+nw11,under trees,paper,1989-96,ceiling,1994,12,0.93367
+nw11,under trees,paper,1989-96,ceiling,1995,11,0.62576
+nw11,under trees,paper,1989-96,ceiling,1996,4,0.63381
+nw11,under trees,paper,2005-09,ceiling,2007,8,-0.036252
+nw11,under trees,paper,2005-09,ceiling,2008,12,-0.08076
+nw11,under trees,paper,2005-09,ceiling,2009,12,-0.00041093
+nw11,under trees,other,1989-96,still,1989,8,0.088726
+nw11,under trees,other,1989-96,still,1990,11,0.29105
+nw11,under trees,other,1989-96,still,1991,12,0.48114
+nw11,under trees,other,1989-96,still,1992,12,0.6946
+nw11,under trees,other,1989-96,still,1993,12,0.89758
+nw11,under trees,other,1989-96,still,1994,12,0.91983
+nw11,under trees,other,1989-96,still,1995,11,0.593
+nw11,under trees,other,1989-96,still,1996,4,0.6745
+nw11,under trees,other,2005-09,still,2007,8,-0.12948
+nw11,under trees,other,2005-09,still,2008,12,-0.21707
+nw11,under trees,other,2005-09,still,2009,12,-0.12332
+nw11,under trees,other,1989-96,dome,1989,8,0.10697
+nw11,under trees,other,1989-96,dome,1990,11,0.27362
+nw11,under trees,other,1989-96,dome,1991,12,0.41677
+nw11,under trees,other,1989-96,dome,1992,12,0.5943
+nw11,under trees,other,1989-96,dome,1993,12,0.80267
+nw11,under trees,other,1989-96,dome,1994,12,0.85497
+nw11,under trees,other,1989-96,dome,1995,11,0.56489
+nw11,under trees,other,1989-96,dome,1996,4,0.65013
+nw11,under trees,other,2005-09,dome,2007,8,-0.11797
+nw11,under trees,other,2005-09,dome,2008,12,-0.1938
+nw11,under trees,other,2005-09,dome,2009,12,-0.086872
+nw11,under trees,other,1989-96,ceiling,1989,8,0.1265
+nw11,under trees,other,1989-96,ceiling,1990,11,0.25036
+nw11,under trees,other,1989-96,ceiling,1991,12,0.33462
+nw11,under trees,other,1989-96,ceiling,1992,12,0.48042
+nw11,under trees,other,1989-96,ceiling,1993,12,0.7774
+nw11,under trees,other,1989-96,ceiling,1994,12,0.84122
+nw11,under trees,other,1989-96,ceiling,1995,11,0.54619
+nw11,under trees,other,1989-96,ceiling,1996,4,0.57932
+nw11,under trees,other,2005-09,ceiling,2007,8,-0.11145
+nw11,under trees,other,2005-09,ceiling,2008,12,-0.17419
+nw11,under trees,other,2005-09,ceiling,2009,12,-0.07691
+wmc3,under trees,other,1989-96,still,1989,8,0.25782
+wmc3,under trees,other,1989-96,still,1990,8,0.37329
+wmc3,under trees,other,1989-96,still,1991,9,0.46925
+wmc3,under trees,other,1989-96,still,1992,7,0.59479
+wmc3,under trees,other,1989-96,still,1993,12,0.73691
+wmc3,under trees,other,1989-96,still,1994,11,0.77859
+wmc3,under trees,other,1989-96,still,1995,10,0.60008
+wmc3,under trees,other,1989-96,still,1996,2,0.66507
+wmc3,under trees,other,1989-96,dome,1989,8,0.26795
+wmc3,under trees,other,1989-96,dome,1990,8,0.36962
+wmc3,under trees,other,1989-96,dome,1991,9,0.43815
+wmc3,under trees,other,1989-96,dome,1992,7,0.53266
+wmc3,under trees,other,1989-96,dome,1993,12,0.67037
+wmc3,under trees,other,1989-96,dome,1994,11,0.72496
+wmc3,under trees,other,1989-96,dome,1995,10,0.56499
+wmc3,under trees,other,1989-96,dome,1996,2,0.65455
+wmc3,under trees,other,1989-96,ceiling,1989,8,0.27499
+wmc3,under trees,other,1989-96,ceiling,1990,8,0.35967
+wmc3,under trees,other,1989-96,ceiling,1991,9,0.39268
+wmc3,under trees,other,1989-96,ceiling,1992,7,0.46029
+wmc3,under trees,other,1989-96,ceiling,1993,12,0.62266
+wmc3,under trees,other,1989-96,ceiling,1994,11,0.70595
+wmc3,under trees,other,1989-96,ceiling,1995,10,0.56293
+wmc3,under trees,other,1989-96,ceiling,1996,2,0.63718
+wmc3,under trees,paper,1989-96,still,1989,8,0.17775
+wmc3,under trees,paper,1989-96,still,1990,8,0.24709
+wmc3,under trees,paper,1989-96,still,1991,9,0.31185
+wmc3,under trees,paper,1989-96,still,1992,7,0.4256
+wmc3,under trees,paper,1989-96,still,1993,12,0.59673
+wmc3,under trees,paper,1989-96,still,1994,11,0.66637
+wmc3,under trees,paper,1989-96,still,1995,10,0.52676
+wmc3,under trees,paper,1989-96,still,1996,2,0.54403
+wmc3,under trees,paper,1989-96,dome,1989,8,0.18648
+wmc3,under trees,paper,1989-96,dome,1990,8,0.24461
+wmc3,under trees,paper,1989-96,dome,1991,9,0.28777
+wmc3,under trees,paper,1989-96,dome,1992,7,0.3776
+wmc3,under trees,paper,1989-96,dome,1993,12,0.54576
+wmc3,under trees,paper,1989-96,dome,1994,11,0.6255
+wmc3,under trees,paper,1989-96,dome,1995,10,0.50088
+wmc3,under trees,paper,1989-96,dome,1996,2,0.53014
+wmc3,under trees,paper,1989-96,ceiling,1989,8,0.18761
+wmc3,under trees,paper,1989-96,ceiling,1990,8,0.24095
+wmc3,under trees,paper,1989-96,ceiling,1991,9,0.26476
+wmc3,under trees,paper,1989-96,ceiling,1992,7,0.33043
+wmc3,under trees,paper,1989-96,ceiling,1993,12,0.50261
+wmc3,under trees,paper,1989-96,ceiling,1994,11,0.59838
+wmc3,under trees,paper,1989-96,ceiling,1995,10,0.49333
+wmc3,under trees,paper,1989-96,ceiling,1996,2,0.52657
+nw13,beside,paper,1989-96,still,1989,8,0.027013
+nw13,beside,paper,1989-96,still,1990,11,0.25558
+nw13,beside,paper,1989-96,still,1991,12,0.52181
+nw13,beside,paper,1989-96,still,1992,12,0.86733
+nw13,beside,paper,1989-96,still,1993,12,0.8604
+nw13,beside,paper,1989-96,still,1994,12,0.74756
+nw13,beside,paper,1989-96,still,1995,11,0.48873
+nw13,beside,paper,1989-96,still,1996,4,0.54092
+nw13,beside,paper,1989-96,dome,1989,8,0.080355
+nw13,beside,paper,1989-96,dome,1990,11,0.24496
+nw13,beside,paper,1989-96,dome,1991,12,0.4469
+nw13,beside,paper,1989-96,dome,1992,12,0.73912
+nw13,beside,paper,1989-96,dome,1993,12,0.73686
+nw13,beside,paper,1989-96,dome,1994,12,0.67321
+nw13,beside,paper,1989-96,dome,1995,11,0.45981
+nw13,beside,paper,1989-96,dome,1996,4,0.59496
+nw13,beside,paper,1989-96,ceiling,1989,8,0.068842
+nw13,beside,paper,1989-96,ceiling,1990,11,0.17177
+nw13,beside,paper,1989-96,ceiling,1991,12,0.30344
+nw13,beside,paper,1989-96,ceiling,1992,12,0.56945
+nw13,beside,paper,1989-96,ceiling,1993,12,0.6949
+nw13,beside,paper,1989-96,ceiling,1994,12,0.65242
+nw13,beside,paper,1989-96,ceiling,1995,11,0.42664
+nw13,beside,paper,1989-96,ceiling,1996,4,0.46132
+nw13,beside,other,1989-96,still,1989,8,0.021954
+nw13,beside,other,1989-96,still,1990,11,0.24543
+nw13,beside,other,1989-96,still,1991,12,0.52
+nw13,beside,other,1989-96,still,1992,12,0.84536
+nw13,beside,other,1989-96,still,1993,12,0.80131
+nw13,beside,other,1989-96,still,1994,12,0.67028
+nw13,beside,other,1989-96,still,1995,11,0.40494
+nw13,beside,other,1989-96,still,1996,4,0.55473
+nw13,beside,other,1989-96,dome,1989,8,0.017064
+nw13,beside,other,1989-96,dome,1990,11,0.16539
+nw13,beside,other,1989-96,dome,1991,12,0.36847
+nw13,beside,other,1989-96,dome,1992,12,0.64552
+nw13,beside,other,1989-96,dome,1993,12,0.65412
+nw13,beside,other,1989-96,dome,1994,12,0.58249
+nw13,beside,other,1989-96,dome,1995,11,0.38035
+nw13,beside,other,1989-96,dome,1996,4,0.52312
+nw13,beside,other,1989-96,ceiling,1989,8,0.016234
+nw13,beside,other,1989-96,ceiling,1990,11,0.098187
+nw13,beside,other,1989-96,ceiling,1991,12,0.22749
+nw13,beside,other,1989-96,ceiling,1992,12,0.47312
+nw13,beside,other,1989-96,ceiling,1993,12,0.61781
+nw13,beside,other,1989-96,ceiling,1994,12,0.57124
+nw13,beside,other,1989-96,ceiling,1995,11,0.3637
+nw13,beside,other,1989-96,ceiling,1996,4,0.39664
+nw9,beside,paper,1989-96,still,1989,8,0.17406
+nw9,beside,paper,1989-96,still,1990,11,0.22211
+nw9,beside,paper,1989-96,still,1991,12,0.35745
+nw9,beside,paper,1989-96,still,1992,12,0.50373
+nw9,beside,paper,1989-96,still,1993,12,0.63884
+nw9,beside,paper,1989-96,still,1994,12,0.61802
+nw9,beside,paper,1989-96,still,1995,11,0.41326
+nw9,beside,paper,1989-96,still,1996,4,0.35644
+nw9,beside,paper,2005-09,still,2006,11,-0.60035
+nw9,beside,paper,2005-09,still,2007,12,-0.60171
+nw9,beside,paper,2005-09,still,2008,11,-0.42887
+nw9,beside,paper,2005-09,still,2009,12,-0.29446
+nw9,beside,paper,1989-96,dome,1989,8,0.19398
+nw9,beside,paper,1989-96,dome,1990,11,0.22061
+nw9,beside,paper,1989-96,dome,1991,12,0.32764
+nw9,beside,paper,1989-96,dome,1992,12,0.45083
+nw9,beside,paper,1989-96,dome,1993,12,0.58221
+nw9,beside,paper,1989-96,dome,1994,12,0.57949
+nw9,beside,paper,1989-96,dome,1995,11,0.3949
+nw9,beside,paper,1989-96,dome,1996,4,0.36121
+nw9,beside,paper,2005-09,dome,2006,11,-0.61155
+nw9,beside,paper,2005-09,dome,2007,12,-0.59925
+nw9,beside,paper,2005-09,dome,2008,11,-0.41544
+nw9,beside,paper,2005-09,dome,2009,12,-0.27285
+nw9,beside,paper,1989-96,ceiling,1989,8,0.19752
+nw9,beside,paper,1989-96,ceiling,1990,11,0.22857
+nw9,beside,paper,1989-96,ceiling,1991,12,0.32901
+nw9,beside,paper,1989-96,ceiling,1992,12,0.43633
+nw9,beside,paper,1989-96,ceiling,1993,12,0.55677
+nw9,beside,paper,1989-96,ceiling,1994,12,0.56567
+nw9,beside,paper,1989-96,ceiling,1995,11,0.38666
+nw9,beside,paper,1989-96,ceiling,1996,4,0.36351
+nw9,beside,paper,2005-09,ceiling,2006,11,-0.60784
+nw9,beside,paper,2005-09,ceiling,2007,12,-0.59588
+nw9,beside,paper,2005-09,ceiling,2008,11,-0.4139
+nw9,beside,paper,2005-09,ceiling,2009,12,-0.27686
+nw9,beside,other,1989-96,still,1989,8,0.18178
+nw9,beside,other,1989-96,still,1990,11,0.21936
+nw9,beside,other,1989-96,still,1991,12,0.34695
+nw9,beside,other,1989-96,still,1992,12,0.49016
+nw9,beside,other,1989-96,still,1993,12,0.63682
+nw9,beside,other,1989-96,still,1994,12,0.62325
+nw9,beside,other,1989-96,still,1995,11,0.42771
+nw9,beside,other,1989-96,still,1996,4,0.35816
+nw9,beside,other,2005-09,still,2006,11,-0.58685
+nw9,beside,other,2005-09,still,2007,12,-0.5838
+nw9,beside,other,2005-09,still,2008,11,-0.41147
+nw9,beside,other,2005-09,still,2009,12,-0.27561
+nw9,beside,other,1989-96,dome,1989,8,0.19824
+nw9,beside,other,1989-96,dome,1990,11,0.21454
+nw9,beside,other,1989-96,dome,1991,12,0.31329
+nw9,beside,other,1989-96,dome,1992,12,0.43389
+nw9,beside,other,1989-96,dome,1993,12,0.57686
+nw9,beside,other,1989-96,dome,1994,12,0.58144
+nw9,beside,other,1989-96,dome,1995,11,0.4066
+nw9,beside,other,1989-96,dome,1996,4,0.35702
+nw9,beside,other,2005-09,dome,2006,11,-0.59976
+nw9,beside,other,2005-09,dome,2007,12,-0.58285
+nw9,beside,other,2005-09,dome,2008,11,-0.39966
+nw9,beside,other,2005-09,dome,2009,12,-0.25611
+nw9,beside,other,1989-96,ceiling,1989,8,0.20123
+nw9,beside,other,1989-96,ceiling,1990,11,0.21426
+nw9,beside,other,1989-96,ceiling,1991,12,0.30649
+nw9,beside,other,1989-96,ceiling,1992,12,0.41516
+nw9,beside,other,1989-96,ceiling,1993,12,0.55304
+nw9,beside,other,1989-96,ceiling,1994,12,0.5678
+nw9,beside,other,1989-96,ceiling,1995,11,0.40134
+nw9,beside,other,1989-96,ceiling,1996,4,0.34698
+nw9,beside,other,2005-09,ceiling,2006,11,-0.58815
+nw9,beside,other,2005-09,ceiling,2007,12,-0.56886
+nw9,beside,other,2005-09,ceiling,2008,11,-0.38591
+nw9,beside,other,2005-09,ceiling,2009,12,-0.24265
+nw3,open,paper,1989-96,still,1989,8,-0.11965
+nw3,open,paper,1989-96,still,1990,11,0.037209
+nw3,open,paper,1989-96,still,1991,12,0.29363
+nw3,open,paper,1989-96,still,1992,12,0.49576
+nw3,open,paper,1989-96,still,1993,12,0.36335
+nw3,open,paper,1989-96,still,1994,12,0.25616
+nw3,open,paper,1989-96,still,1995,11,0.1226
+nw3,open,paper,1989-96,still,1996,4,0.42715
+nw3,open,paper,2005-09,still,2005,7,-0.23437
+nw3,open,paper,2005-09,still,2006,12,-0.1868
+nw3,open,paper,2005-09,still,2007,12,-0.07982
+nw3,open,paper,2005-09,still,2008,12,-0.15317
+nw3,open,paper,2005-09,still,2009,12,-0.084273
+nw3,open,paper,1989-96,dome,1989,8,-0.1128
+nw3,open,paper,1989-96,dome,1990,11,-0.042253
+nw3,open,paper,1989-96,dome,1991,12,0.13821
+nw3,open,paper,1989-96,dome,1992,12,0.29144
+nw3,open,paper,1989-96,dome,1993,12,0.22945
+nw3,open,paper,1989-96,dome,1994,12,0.18075
+nw3,open,paper,1989-96,dome,1995,11,0.12392
+nw3,open,paper,1989-96,dome,1996,4,0.4079
+nw3,open,paper,2005-09,dome,2005,7,-0.28097
+nw3,open,paper,2005-09,dome,2006,12,-0.18676
+nw3,open,paper,2005-09,dome,2007,12,-0.037154
+nw3,open,paper,2005-09,dome,2008,12,-0.10331
+nw3,open,paper,2005-09,dome,2009,12,-0.0067272
+nw3,open,paper,1989-96,ceiling,1989,8,-0.12435
+nw3,open,paper,1989-96,ceiling,1990,11,-0.1187
+nw3,open,paper,1989-96,ceiling,1991,12,-0.012034
+nw3,open,paper,1989-96,ceiling,1992,12,0.11478
+nw3,open,paper,1989-96,ceiling,1993,12,0.18622
+nw3,open,paper,1989-96,ceiling,1994,12,0.16439
+nw3,open,paper,1989-96,ceiling,1995,11,0.089794
+nw3,open,paper,1989-96,ceiling,1996,4,0.27293
+nw3,open,paper,2005-09,ceiling,2005,7,-0.2359
+nw3,open,paper,2005-09,ceiling,2006,12,-0.16199
+nw3,open,paper,2005-09,ceiling,2007,12,-0.038216
+nw3,open,paper,2005-09,ceiling,2008,12,-0.093864
+nw3,open,paper,2005-09,ceiling,2009,12,-0.017722
+nw3,open,other,1989-96,still,1989,8,0.0090505
+nw3,open,other,1989-96,still,1990,11,0.13289
+nw3,open,other,1989-96,still,1991,12,0.38772
+nw3,open,other,1989-96,still,1992,12,0.57886
+nw3,open,other,1989-96,still,1993,12,0.39264
+nw3,open,other,1989-96,still,1994,12,0.27615
+nw3,open,other,1989-96,still,1995,11,0.1412
+nw3,open,other,1989-96,still,1996,4,0.52383
+nw3,open,other,2005-09,still,2005,7,-0.20839
+nw3,open,other,2005-09,still,2006,12,-0.17567
+nw3,open,other,2005-09,still,2007,12,-0.065524
+nw3,open,other,2005-09,still,2008,12,-0.13763
+nw3,open,other,2005-09,still,2009,12,-0.059319
+nw3,open,other,1989-96,dome,1989,8,-0.049543
+nw3,open,other,1989-96,dome,1990,11,-0.021074
+nw3,open,other,1989-96,dome,1991,12,0.15745
+nw3,open,other,1989-96,dome,1992,12,0.30148
+nw3,open,other,1989-96,dome,1993,12,0.22575
+nw3,open,other,1989-96,dome,1994,12,0.17322
+nw3,open,other,1989-96,dome,1995,11,0.12217
+nw3,open,other,1989-96,dome,1996,4,0.40979
+nw3,open,other,2005-09,dome,2005,7,-0.28988
+nw3,open,other,2005-09,dome,2006,12,-0.19153
+nw3,open,other,2005-09,dome,2007,12,-0.041954
+nw3,open,other,2005-09,dome,2008,12,-0.11084
+nw3,open,other,2005-09,dome,2009,12,-0.0014907
+nw3,open,other,1989-96,ceiling,1989,8,-0.08052
+nw3,open,other,1989-96,ceiling,1990,11,-0.1172
+nw3,open,other,1989-96,ceiling,1991,12,-0.017703
+nw3,open,other,1989-96,ceiling,1992,12,0.10209
+nw3,open,other,1989-96,ceiling,1993,12,0.17596
+nw3,open,other,1989-96,ceiling,1994,12,0.16227
+nw3,open,other,1989-96,ceiling,1995,11,0.092662
+nw3,open,other,1989-96,ceiling,1996,4,0.23969
+nw3,open,other,2005-09,ceiling,2005,7,-0.24347
+nw3,open,other,2005-09,ceiling,2006,12,-0.15888
+nw3,open,other,2005-09,ceiling,2007,12,-0.035357
+nw3,open,other,2005-09,ceiling,2008,12,-0.094417
+nw3,open,other,2005-09,ceiling,2009,12,-0.01167
+nw4,open,paper,1989-96,still,1989,8,0.004556
+nw4,open,paper,1989-96,still,1990,11,0.10382
+nw4,open,paper,1989-96,still,1991,12,0.27051
+nw4,open,paper,1989-96,still,1992,12,0.39753
+nw4,open,paper,1989-96,still,1993,12,0.20935
+nw4,open,paper,1989-96,still,1994,12,0.062953
+nw4,open,paper,1989-96,still,1995,11,0.09515
+nw4,open,paper,1989-96,still,1996,4,0.29756
+nw4,open,paper,2005-09,still,2005,5,-0.18587
+nw4,open,paper,2005-09,still,2006,12,-0.14662
+nw4,open,paper,2005-09,still,2007,12,-0.10386
+nw4,open,paper,2005-09,still,2008,12,-0.12271
+nw4,open,paper,2005-09,still,2009,12,-0.07904
+nw4,open,paper,1989-96,dome,1989,8,-0.0058783
+nw4,open,paper,1989-96,dome,1990,11,0.0059723
+nw4,open,paper,1989-96,dome,1991,12,0.098151
+nw4,open,paper,1989-96,dome,1992,12,0.17686
+nw4,open,paper,1989-96,dome,1993,12,0.08638
+nw4,open,paper,1989-96,dome,1994,12,0.0013015
+nw4,open,paper,1989-96,dome,1995,11,0.11226
+nw4,open,paper,1989-96,dome,1996,4,0.25356
+nw4,open,paper,2005-09,dome,2005,5,-0.22555
+nw4,open,paper,2005-09,dome,2006,12,-0.12792
+nw4,open,paper,2005-09,dome,2007,12,-0.045525
+nw4,open,paper,2005-09,dome,2008,12,-0.058575
+nw4,open,paper,2005-09,dome,2009,12,0.014777
+nw4,open,paper,1989-96,ceiling,1989,8,-0.020352
+nw4,open,paper,1989-96,ceiling,1990,11,-0.06797
+nw4,open,paper,1989-96,ceiling,1991,12,-0.050272
+nw4,open,paper,1989-96,ceiling,1992,12,0.0064731
+nw4,open,paper,1989-96,ceiling,1993,12,0.049494
+nw4,open,paper,1989-96,ceiling,1994,12,-0.005773
+nw4,open,paper,1989-96,ceiling,1995,11,0.075362
+nw4,open,paper,1989-96,ceiling,1996,4,0.1276
+nw4,open,paper,2005-09,ceiling,2005,5,-0.16778
+nw4,open,paper,2005-09,ceiling,2006,12,-0.10343
+nw4,open,paper,2005-09,ceiling,2007,12,-0.046016
+nw4,open,paper,2005-09,ceiling,2008,12,-0.048173
+nw4,open,paper,2005-09,ceiling,2009,12,0.0052138
+nw4,open,other,1989-96,still,1989,8,-0.031486
+nw4,open,other,1989-96,still,1990,11,0.070121
+nw4,open,other,1989-96,still,1991,12,0.23709
+nw4,open,other,1989-96,still,1992,12,0.36393
+nw4,open,other,1989-96,still,1993,12,0.1788
+nw4,open,other,1989-96,still,1994,12,0.032228
+nw4,open,other,1989-96,still,1995,11,0.064712
+nw4,open,other,1989-96,still,1996,4,0.26638
+nw4,open,other,2005-09,still,2005,5,-0.21656
+nw4,open,other,2005-09,still,2006,12,-0.17704
+nw4,open,other,2005-09,still,2007,12,-0.13427
+nw4,open,other,2005-09,still,2008,12,-0.15343
+nw4,open,other,2005-09,still,2009,12,-0.10976
+nw4,open,other,1989-96,dome,1989,8,-0.041704
+nw4,open,other,1989-96,dome,1990,11,-0.032719
+nw4,open,other,1989-96,dome,1991,12,0.059964
+nw4,open,other,1989-96,dome,1992,12,0.13886
+nw4,open,other,1989-96,dome,1993,12,0.045085
+nw4,open,other,1989-96,dome,1994,12,-0.04094
+nw4,open,other,1989-96,dome,1995,11,0.068828
+nw4,open,other,1989-96,dome,1996,4,0.21327
+nw4,open,other,2005-09,dome,2005,5,-0.26885
+nw4,open,other,2005-09,dome,2006,12,-0.17126
+nw4,open,other,2005-09,dome,2007,12,-0.089737
+nw4,open,other,2005-09,dome,2008,12,-0.10238
+nw4,open,other,2005-09,dome,2009,12,-0.028315
+nw4,open,other,1989-96,ceiling,1989,8,-0.044896
+nw4,open,other,1989-96,ceiling,1990,11,-0.09443
+nw4,open,other,1989-96,ceiling,1991,12,-0.075778
+nw4,open,other,1989-96,ceiling,1992,12,-0.017426
+nw4,open,other,1989-96,ceiling,1993,12,0.02162
+nw4,open,other,1989-96,ceiling,1994,12,-0.034206
+nw4,open,other,1989-96,ceiling,1995,11,0.043735
+nw4,open,other,1989-96,ceiling,1996,4,0.096754
+nw4,open,other,2005-09,ceiling,2005,5,-0.19751
+nw4,open,other,2005-09,ceiling,2006,12,-0.13417
+nw4,open,other,2005-09,ceiling,2007,12,-0.077397
+nw4,open,other,2005-09,ceiling,2008,12,-0.07944
+nw4,open,other,2005-09,ceiling,2009,12,-0.024673
+nw6,open,paper,1989-96,still,1989,8,0.1107
+nw6,open,paper,1989-96,still,1990,11,0.22501
+nw6,open,paper,1989-96,still,1991,12,0.36077
+nw6,open,paper,1989-96,still,1992,12,0.502
+nw6,open,paper,1989-96,still,1993,12,0.55461
+nw6,open,paper,1989-96,still,1994,12,0.47596
+nw6,open,paper,1989-96,still,1995,11,0.22463
+nw6,open,paper,1989-96,still,1996,4,0.014955
+nw6,open,paper,2005-09,still,2005,8,-0.24437
+nw6,open,paper,2005-09,still,2006,12,-0.26684
+nw6,open,paper,2005-09,still,2007,12,-0.20824
+nw6,open,paper,2005-09,still,2008,12,-0.15189
+nw6,open,paper,2005-09,still,2009,12,-0.081997
+nw6,open,paper,1989-96,dome,1989,8,0.13161
+nw6,open,paper,1989-96,dome,1990,11,0.21533
+nw6,open,paper,1989-96,dome,1991,12,0.31344
+nw6,open,paper,1989-96,dome,1992,12,0.42689
+nw6,open,paper,1989-96,dome,1993,12,0.47772
+nw6,open,paper,1989-96,dome,1994,12,0.42618
+nw6,open,paper,1989-96,dome,1995,11,0.20195
+nw6,open,paper,1989-96,dome,1996,4,0.014161
+nw6,open,paper,2005-09,dome,2005,8,-0.26852
+nw6,open,paper,2005-09,dome,2006,12,-0.28372
+nw6,open,paper,2005-09,dome,2007,12,-0.2058
+nw6,open,paper,2005-09,dome,2008,12,-0.13552
+nw6,open,paper,2005-09,dome,2009,12,-0.056568
+nw6,open,paper,1989-96,ceiling,1989,8,0.13775
+nw6,open,paper,1989-96,ceiling,1990,11,0.19016
+nw6,open,paper,1989-96,ceiling,1991,12,0.24626
+nw6,open,paper,1989-96,ceiling,1992,12,0.33451
+nw6,open,paper,1989-96,ceiling,1993,12,0.43298
+nw6,open,paper,1989-96,ceiling,1994,12,0.41367
+nw6,open,paper,1989-96,ceiling,1995,11,0.19976
+nw6,open,paper,1989-96,ceiling,1996,4,-0.017025
+nw6,open,paper,2005-09,ceiling,2005,8,-0.25759
+nw6,open,paper,2005-09,ceiling,2006,12,-0.2682
+nw6,open,paper,2005-09,ceiling,2007,12,-0.1988
+nw6,open,paper,2005-09,ceiling,2008,12,-0.13091
+nw6,open,paper,2005-09,ceiling,2009,12,-0.06051
+nw6,open,other,1989-96,still,1989,8,0.20248
+nw6,open,other,1989-96,still,1990,11,0.33574
+nw6,open,other,1989-96,still,1991,12,0.48244
+nw6,open,other,1989-96,still,1992,12,0.62114
+nw6,open,other,1989-96,still,1993,12,0.5953
+nw6,open,other,1989-96,still,1994,12,0.49873
+nw6,open,other,1989-96,still,1995,11,0.22154
+nw6,open,other,1989-96,still,1996,4,0.11436
+nw6,open,other,2005-09,still,2005,8,-0.20296
+nw6,open,other,2005-09,still,2006,12,-0.26722
+nw6,open,other,2005-09,still,2007,12,-0.2155
+nw6,open,other,2005-09,still,2008,12,-0.14698
+nw6,open,other,2005-09,still,2009,12,-0.08134
+nw6,open,other,1989-96,dome,1989,8,0.19981
+nw6,open,other,1989-96,dome,1990,11,0.28291
+nw6,open,other,1989-96,dome,1991,12,0.38278
+nw6,open,other,1989-96,dome,1992,12,0.49141
+nw6,open,other,1989-96,dome,1993,12,0.49108
+nw6,open,other,1989-96,dome,1994,12,0.43427
+nw6,open,other,1989-96,dome,1995,11,0.19652
+nw6,open,other,1989-96,dome,1996,4,0.08529
+nw6,open,other,2005-09,dome,2005,8,-0.248
+nw6,open,other,2005-09,dome,2006,12,-0.29048
+nw6,open,other,2005-09,dome,2007,12,-0.21336
+nw6,open,other,2005-09,dome,2008,12,-0.13348
+nw6,open,other,2005-09,dome,2009,12,-0.055329
+nw6,open,other,1989-96,ceiling,1989,8,0.1893
+nw6,open,other,1989-96,ceiling,1990,11,0.23045
+nw6,open,other,1989-96,ceiling,1991,12,0.28184
+nw6,open,other,1989-96,ceiling,1992,12,0.36842
+nw6,open,other,1989-96,ceiling,1993,12,0.45168
+nw6,open,other,1989-96,ceiling,1994,12,0.42134
+nw6,open,other,1989-96,ceiling,1995,11,0.18955
+nw6,open,other,1989-96,ceiling,1996,4,0.0029808
+nw6,open,other,2005-09,ceiling,2005,8,-0.23116
+nw6,open,other,2005-09,ceiling,2006,12,-0.26748
+nw6,open,other,2005-09,ceiling,2007,12,-0.20481
+nw6,open,other,2005-09,ceiling,2008,12,-0.12644
+nw6,open,other,2005-09,ceiling,2009,12,-0.057295
+nw5,open,paper,1989-96,still,1989,8,-0.21025
+nw5,open,paper,1989-96,still,1990,11,-0.16918
+nw5,open,paper,1989-96,still,1991,12,-0.04136
+nw5,open,paper,1989-96,still,1992,12,0.066495
+nw5,open,paper,1989-96,still,1993,12,0.15286
+nw5,open,paper,1989-96,still,1994,12,0.089066
+nw5,open,paper,1989-96,still,1995,11,-0.020608
+nw5,open,paper,1989-96,still,1996,4,0.015089
+nw5,open,paper,2005-09,still,2005,7,-0.37087
+nw5,open,paper,2005-09,still,2006,11,-0.3311
+nw5,open,paper,2005-09,still,2007,12,-0.18613
+nw5,open,paper,2005-09,still,2008,11,-0.14266
+nw5,open,paper,2005-09,still,2009,12,-0.067863
+nw5,open,paper,1989-96,dome,1989,8,-0.19429
+nw5,open,paper,1989-96,dome,1990,11,-0.17881
+nw5,open,paper,1989-96,dome,1991,12,-0.083098
+nw5,open,paper,1989-96,dome,1992,12,0.00023101
+nw5,open,paper,1989-96,dome,1993,12,0.088427
+nw5,open,paper,1989-96,dome,1994,12,0.045688
+nw5,open,paper,1989-96,dome,1995,11,-0.039158
+nw5,open,paper,1989-96,dome,1996,4,0.0088005
+nw5,open,paper,2005-09,dome,2005,7,-0.38934
+nw5,open,paper,2005-09,dome,2006,11,-0.34135
+nw5,open,paper,2005-09,dome,2007,12,-0.18088
+nw5,open,paper,2005-09,dome,2008,11,-0.12702
+nw5,open,paper,2005-09,dome,2009,12,-0.043242
+nw5,open,paper,1989-96,ceiling,1989,8,-0.18813
+nw5,open,paper,1989-96,ceiling,1990,11,-0.17167
+nw5,open,paper,1989-96,ceiling,1991,12,-0.091017
+nw5,open,paper,1989-96,ceiling,1992,12,-0.026058
+nw5,open,paper,1989-96,ceiling,1993,12,0.056778
+nw5,open,paper,1989-96,ceiling,1994,12,0.030026
+nw5,open,paper,1989-96,ceiling,1995,11,-0.041496
+nw5,open,paper,1989-96,ceiling,1996,4,0.017364
+nw5,open,paper,2005-09,ceiling,2005,7,-0.3833
+nw5,open,paper,2005-09,ceiling,2006,11,-0.3346
+nw5,open,paper,2005-09,ceiling,2007,12,-0.17446
+nw5,open,paper,2005-09,ceiling,2008,11,-0.12415
+nw5,open,paper,2005-09,ceiling,2009,12,-0.04727
+nw5,open,other,1989-96,still,1989,8,-0.21577
+nw5,open,other,1989-96,still,1990,11,-0.17858
+nw5,open,other,1989-96,still,1991,12,-0.048266
+nw5,open,other,1989-96,still,1992,12,0.064799
+nw5,open,other,1989-96,still,1993,12,0.13797
+nw5,open,other,1989-96,still,1994,12,0.068487
+nw5,open,other,1989-96,still,1995,11,-0.04268
+nw5,open,other,1989-96,still,1996,4,-0.018377
+nw5,open,other,2005-09,still,2005,7,-0.38674
+nw5,open,other,2005-09,still,2006,11,-0.34842
+nw5,open,other,2005-09,still,2007,12,-0.20693
+nw5,open,other,2005-09,still,2008,11,-0.16592
+nw5,open,other,2005-09,still,2009,12,-0.093839
+nw5,open,other,1989-96,dome,1989,8,-0.19994
+nw5,open,other,1989-96,dome,1990,11,-0.1879
+nw5,open,other,1989-96,dome,1991,12,-0.089441
+nw5,open,other,1989-96,dome,1992,12,-0.00018481
+nw5,open,other,1989-96,dome,1993,12,0.07461
+nw5,open,other,1989-96,dome,1994,12,0.026135
+nw5,open,other,1989-96,dome,1995,11,-0.060536
+nw5,open,other,1989-96,dome,1996,4,-0.02474
+nw5,open,other,2005-09,dome,2005,7,-0.40451
+nw5,open,other,2005-09,dome,2006,11,-0.35798
+nw5,open,other,2005-09,dome,2007,12,-0.20114
+nw5,open,other,2005-09,dome,2008,11,-0.14987
+nw5,open,other,2005-09,dome,2009,12,-0.069214
+nw5,open,other,1989-96,ceiling,1989,8,-0.19448
+nw5,open,other,1989-96,ceiling,1990,11,-0.184
+nw5,open,other,1989-96,ceiling,1991,12,-0.10506
+nw5,open,other,1989-96,ceiling,1992,12,-0.035896
+nw5,open,other,1989-96,ceiling,1993,12,0.037684
+nw5,open,other,1989-96,ceiling,1994,12,0.0084099
+nw5,open,other,1989-96,ceiling,1995,11,-0.060934
+nw5,open,other,1989-96,ceiling,1996,4,-0.015194
+nw5,open,other,2005-09,ceiling,2005,7,-0.40053
+nw5,open,other,2005-09,ceiling,2006,11,-0.35085
+nw5,open,other,2005-09,ceiling,2007,12,-0.19531
+nw5,open,other,2005-09,ceiling,2008,11,-0.14817
+nw5,open,other,2005-09,ceiling,2009,12,-0.075198
+wmc2,open,paper,1989-96,still,1989,8,-0.14969
+wmc2,open,paper,1989-96,still,1990,11,-0.10712
+wmc2,open,paper,1989-96,still,1991,12,0.032429
+wmc2,open,paper,1989-96,still,1992,12,0.095893
+wmc2,open,paper,1989-96,still,1993,12,0.17242
+wmc2,open,paper,1989-96,still,1994,12,0.062614
+wmc2,open,paper,1989-96,still,1995,11,-0.0052013
+wmc2,open,paper,1989-96,still,1996,4,0.029928
+wmc2,open,paper,1989-96,dome,1989,8,-0.1344
+wmc2,open,paper,1989-96,dome,1990,11,-0.11982
+wmc2,open,paper,1989-96,dome,1991,12,-0.01361
+wmc2,open,paper,1989-96,dome,1992,12,0.025148
+wmc2,open,paper,1989-96,dome,1993,12,0.10664
+wmc2,open,paper,1989-96,dome,1994,12,0.019847
+wmc2,open,paper,1989-96,dome,1995,11,-0.021676
+wmc2,open,paper,1989-96,dome,1996,4,0.024248
+wmc2,open,paper,1989-96,ceiling,1989,8,-0.12798
+wmc2,open,paper,1989-96,ceiling,1990,11,-0.11793
+wmc2,open,paper,1989-96,ceiling,1991,12,-0.034259
+wmc2,open,paper,1989-96,ceiling,1992,12,-0.017184
+wmc2,open,paper,1989-96,ceiling,1993,12,0.067389
+wmc2,open,paper,1989-96,ceiling,1994,12,0.0025609
+wmc2,open,paper,1989-96,ceiling,1995,11,-0.019102
+wmc2,open,paper,1989-96,ceiling,1996,4,0.037179
+wmc2,open,other,1989-96,still,1989,8,-0.20876
+wmc2,open,other,1989-96,still,1990,11,-0.16499
+wmc2,open,other,1989-96,still,1991,12,-0.029213
+wmc2,open,other,1989-96,still,1992,12,0.039404
+wmc2,open,other,1989-96,still,1993,12,0.12508
+wmc2,open,other,1989-96,still,1994,12,0.021195
+wmc2,open,other,1989-96,still,1995,11,-0.04402
+wmc2,open,other,1989-96,still,1996,4,-0.031483
+wmc2,open,other,1989-96,dome,1989,8,-0.19746
+wmc2,open,other,1989-96,dome,1990,11,-0.18519
+wmc2,open,other,1989-96,dome,1991,12,-0.085273
+wmc2,open,other,1989-96,dome,1992,12,-0.041986
+wmc2,open,other,1989-96,dome,1993,12,0.053445
+wmc2,open,other,1989-96,dome,1994,12,-0.024847
+wmc2,open,other,1989-96,dome,1995,11,-0.060689
+wmc2,open,other,1989-96,dome,1996,4,-0.044183
+wmc2,open,other,1989-96,ceiling,1989,8,-0.19539
+wmc2,open,other,1989-96,ceiling,1990,11,-0.1894
+wmc2,open,other,1989-96,ceiling,1991,12,-0.11292
+wmc2,open,other,1989-96,ceiling,1992,12,-0.091487
+wmc2,open,other,1989-96,ceiling,1993,12,0.0092528
+wmc2,open,other,1989-96,ceiling,1994,12,-0.046072
+wmc2,open,other,1989-96,ceiling,1995,11,-0.060387
+wmc2,open,other,1989-96,ceiling,1996,4,-0.038161

@@ -1,0 +1,327 @@
+Parameter,Well,Era,Value,Unit,Note
+spring_fwd_short_fitted_spring_n_wells,,,42.0,,"fitted before January 2018, run after; short fit; the fitted level: spring_n_wells"
+spring_fwd_short_fitted_spring_n_years_median,,,8.0,,"fitted before January 2018, run after; short fit; the fitted level: spring_n_years_median"
+spring_fwd_short_fitted_spring_abs_err_median_m,,,0.04516119341099367,m,"fitted before January 2018, run after; short fit; the fitted level: spring_abs_err_median_m"
+spring_fwd_short_fitted_spring_abs_err_p90_m,,,0.09441129935505713,m,"fitted before January 2018, run after; short fit; the fitted level: spring_abs_err_p90_m"
+spring_fwd_short_fitted_spring_bias_median_m,,,0.018733878652261338,m,"fitted before January 2018, run after; short fit; the fitted level: spring_bias_median_m"
+spring_fwd_short_fitted_spring_n_within_half_gap,,,41.0,,"fitted before January 2018, run after; short fit; the fitted level: spring_n_within_half_gap"
+spring_fwd_short_fitted_spring_one_year_rmse_median_m,,,0.11846985793656373,m,"fitted before January 2018, run after; short fit; the fitted level: spring_one_year_rmse_median_m"
+spring_fwd_short_fitted_spring_yard_abs_err_median_m,,,0.03770833333333334,m,"fitted before January 2018, run after; short fit; the fitted level: spring_yard_abs_err_median_m"
+spring_fwd_short_fitted_spring_yard_n_within_half_gap,,,42.0,,"fitted before January 2018, run after; short fit; the fitted level: spring_yard_n_within_half_gap"
+spring_fwd_short_fitted_spring_n_nearer_than_yard,,,18.0,,"fitted before January 2018, run after; short fit; the fitted level: spring_n_nearer_than_yard"
+spring_fwd_short_fitted_low_n_wells,,,36.0,,"fitted before January 2018, run after; short fit; the fitted level: low_n_wells (low: the lowest level of April to November)"
+spring_fwd_short_fitted_low_n_years_median,,,8.0,,"fitted before January 2018, run after; short fit; the fitted level: low_n_years_median (low: the lowest level of April to November)"
+spring_fwd_short_fitted_low_abs_err_median_m,,,0.05616464220130583,m,"fitted before January 2018, run after; short fit; the fitted level: low_abs_err_median_m (low: the lowest level of April to November)"
+spring_fwd_short_fitted_low_abs_err_p90_m,,,0.1076562275039451,m,"fitted before January 2018, run after; short fit; the fitted level: low_abs_err_p90_m (low: the lowest level of April to November)"
+spring_fwd_short_fitted_low_bias_median_m,,,-0.05616464220130583,m,"fitted before January 2018, run after; short fit; the fitted level: low_bias_median_m (low: the lowest level of April to November)"
+spring_fwd_short_fitted_low_n_within_half_gap,,,36.0,,"fitted before January 2018, run after; short fit; the fitted level: low_n_within_half_gap (low: the lowest level of April to November)"
+spring_fwd_short_fitted_low_one_year_rmse_median_m,,,0.11709749184437182,m,"fitted before January 2018, run after; short fit; the fitted level: low_one_year_rmse_median_m (low: the lowest level of April to November)"
+spring_fwd_short_fitted_low_yard_abs_err_median_m,,,0.08000000000000002,m,"fitted before January 2018, run after; short fit; the fitted level: low_yard_abs_err_median_m (low: the lowest level of April to November)"
+spring_fwd_short_fitted_low_yard_n_within_half_gap,,,35.0,,"fitted before January 2018, run after; short fit; the fitted level: low_yard_n_within_half_gap (low: the lowest level of April to November)"
+spring_fwd_short_fitted_low_n_nearer_than_yard,,,24.0,,"fitted before January 2018, run after; short fit; the fitted level: low_n_nearer_than_yard (low: the lowest level of April to November)"
+spring_fwd_short_fixed_spring_n_wells,,,42.0,,"fitted before January 2018, run after; short fit; the floor fixed at 3.0 m: spring_n_wells"
+spring_fwd_short_fixed_spring_n_years_median,,,8.0,,"fitted before January 2018, run after; short fit; the floor fixed at 3.0 m: spring_n_years_median"
+spring_fwd_short_fixed_spring_abs_err_median_m,,,0.10347494883737687,m,"fitted before January 2018, run after; short fit; the floor fixed at 3.0 m: spring_abs_err_median_m"
+spring_fwd_short_fixed_spring_abs_err_p90_m,,,0.2465096720045769,m,"fitted before January 2018, run after; short fit; the floor fixed at 3.0 m: spring_abs_err_p90_m"
+spring_fwd_short_fixed_spring_bias_median_m,,,0.03226121035288555,m,"fitted before January 2018, run after; short fit; the floor fixed at 3.0 m: spring_bias_median_m"
+spring_fwd_short_fixed_spring_n_within_half_gap,,,33.0,,"fitted before January 2018, run after; short fit; the floor fixed at 3.0 m: spring_n_within_half_gap"
+spring_fwd_short_fixed_spring_one_year_rmse_median_m,,,0.17006310313829365,m,"fitted before January 2018, run after; short fit; the floor fixed at 3.0 m: spring_one_year_rmse_median_m"
+spring_fwd_short_fixed_spring_yard_abs_err_median_m,,,0.03770833333333334,m,"fitted before January 2018, run after; short fit; the floor fixed at 3.0 m: spring_yard_abs_err_median_m"
+spring_fwd_short_fixed_spring_yard_n_within_half_gap,,,42.0,,"fitted before January 2018, run after; short fit; the floor fixed at 3.0 m: spring_yard_n_within_half_gap"
+spring_fwd_short_fixed_spring_n_nearer_than_yard,,,8.0,,"fitted before January 2018, run after; short fit; the floor fixed at 3.0 m: spring_n_nearer_than_yard"
+spring_fwd_short_fixed_low_n_wells,,,36.0,,"fitted before January 2018, run after; short fit; the floor fixed at 3.0 m: low_n_wells (low: the lowest level of April to November)"
+spring_fwd_short_fixed_low_n_years_median,,,8.0,,"fitted before January 2018, run after; short fit; the floor fixed at 3.0 m: low_n_years_median (low: the lowest level of April to November)"
+spring_fwd_short_fixed_low_abs_err_median_m,,,0.07542138439338611,m,"fitted before January 2018, run after; short fit; the floor fixed at 3.0 m: low_abs_err_median_m (low: the lowest level of April to November)"
+spring_fwd_short_fixed_low_abs_err_p90_m,,,0.18725578487021982,m,"fitted before January 2018, run after; short fit; the floor fixed at 3.0 m: low_abs_err_p90_m (low: the lowest level of April to November)"
+spring_fwd_short_fixed_low_bias_median_m,,,-0.07542138439338611,m,"fitted before January 2018, run after; short fit; the floor fixed at 3.0 m: low_bias_median_m (low: the lowest level of April to November)"
+spring_fwd_short_fixed_low_n_within_half_gap,,,31.0,,"fitted before January 2018, run after; short fit; the floor fixed at 3.0 m: low_n_within_half_gap (low: the lowest level of April to November)"
+spring_fwd_short_fixed_low_one_year_rmse_median_m,,,0.16855926168514992,m,"fitted before January 2018, run after; short fit; the floor fixed at 3.0 m: low_one_year_rmse_median_m (low: the lowest level of April to November)"
+spring_fwd_short_fixed_low_yard_abs_err_median_m,,,0.08000000000000002,m,"fitted before January 2018, run after; short fit; the floor fixed at 3.0 m: low_yard_abs_err_median_m (low: the lowest level of April to November)"
+spring_fwd_short_fixed_low_yard_n_within_half_gap,,,35.0,,"fitted before January 2018, run after; short fit; the floor fixed at 3.0 m: low_yard_n_within_half_gap (low: the lowest level of April to November)"
+spring_fwd_short_fixed_low_n_nearer_than_yard,,,20.0,,"fitted before January 2018, run after; short fit; the floor fixed at 3.0 m: low_n_nearer_than_yard (low: the lowest level of April to November)"
+spring_fwd_short_tlm_spring_n_wells,,,42.0,,"fitted before January 2018, run after; short fit; the TLM: spring_n_wells"
+spring_fwd_short_tlm_spring_n_years_median,,,8.0,,"fitted before January 2018, run after; short fit; the TLM: spring_n_years_median"
+spring_fwd_short_tlm_spring_abs_err_median_m,,,0.3939237084863758,m,"fitted before January 2018, run after; short fit; the TLM: spring_abs_err_median_m"
+spring_fwd_short_tlm_spring_abs_err_p90_m,,,0.9918021916533604,m,"fitted before January 2018, run after; short fit; the TLM: spring_abs_err_p90_m"
+spring_fwd_short_tlm_spring_bias_median_m,,,0.07999655214650872,m,"fitted before January 2018, run after; short fit; the TLM: spring_bias_median_m"
+spring_fwd_short_tlm_spring_n_within_half_gap,,,7.0,,"fitted before January 2018, run after; short fit; the TLM: spring_n_within_half_gap"
+spring_fwd_short_tlm_spring_one_year_rmse_median_m,,,0.4487697833347743,m,"fitted before January 2018, run after; short fit; the TLM: spring_one_year_rmse_median_m"
+spring_fwd_short_tlm_spring_yard_abs_err_median_m,,,0.03770833333333334,m,"fitted before January 2018, run after; short fit; the TLM: spring_yard_abs_err_median_m"
+spring_fwd_short_tlm_spring_yard_n_within_half_gap,,,42.0,,"fitted before January 2018, run after; short fit; the TLM: spring_yard_n_within_half_gap"
+spring_fwd_short_tlm_spring_n_nearer_than_yard,,,1.0,,"fitted before January 2018, run after; short fit; the TLM: spring_n_nearer_than_yard"
+spring_fwd_short_tlm_low_n_wells,,,36.0,,"fitted before January 2018, run after; short fit; the TLM: low_n_wells (low: the lowest level of April to November)"
+spring_fwd_short_tlm_low_n_years_median,,,8.0,,"fitted before January 2018, run after; short fit; the TLM: low_n_years_median (low: the lowest level of April to November)"
+spring_fwd_short_tlm_low_abs_err_median_m,,,0.3827726007778205,m,"fitted before January 2018, run after; short fit; the TLM: low_abs_err_median_m (low: the lowest level of April to November)"
+spring_fwd_short_tlm_low_abs_err_p90_m,,,0.884627500775969,m,"fitted before January 2018, run after; short fit; the TLM: low_abs_err_p90_m (low: the lowest level of April to November)"
+spring_fwd_short_tlm_low_bias_median_m,,,0.17164525172501455,m,"fitted before January 2018, run after; short fit; the TLM: low_bias_median_m (low: the lowest level of April to November)"
+spring_fwd_short_tlm_low_n_within_half_gap,,,6.0,,"fitted before January 2018, run after; short fit; the TLM: low_n_within_half_gap (low: the lowest level of April to November)"
+spring_fwd_short_tlm_low_one_year_rmse_median_m,,,0.46413628485161246,m,"fitted before January 2018, run after; short fit; the TLM: low_one_year_rmse_median_m (low: the lowest level of April to November)"
+spring_fwd_short_tlm_low_yard_abs_err_median_m,,,0.08000000000000002,m,"fitted before January 2018, run after; short fit; the TLM: low_yard_abs_err_median_m (low: the lowest level of April to November)"
+spring_fwd_short_tlm_low_yard_n_within_half_gap,,,35.0,,"fitted before January 2018, run after; short fit; the TLM: low_yard_n_within_half_gap (low: the lowest level of April to November)"
+spring_fwd_short_tlm_low_n_nearer_than_yard,,,3.0,,"fitted before January 2018, run after; short fit; the TLM: low_n_nearer_than_yard (low: the lowest level of April to November)"
+spring_fwd_long_fitted_spring_n_wells,,,42.0,,"fitted before January 2018, run after; long fit; the fitted level: spring_n_wells"
+spring_fwd_long_fitted_spring_n_years_median,,,8.0,,"fitted before January 2018, run after; long fit; the fitted level: spring_n_years_median"
+spring_fwd_long_fitted_spring_abs_err_median_m,,,0.04597460879716889,m,"fitted before January 2018, run after; long fit; the fitted level: spring_abs_err_median_m"
+spring_fwd_long_fitted_spring_abs_err_p90_m,,,0.07323271785858236,m,"fitted before January 2018, run after; long fit; the fitted level: spring_abs_err_p90_m"
+spring_fwd_long_fitted_spring_bias_median_m,,,-0.03523961114316161,m,"fitted before January 2018, run after; long fit; the fitted level: spring_bias_median_m"
+spring_fwd_long_fitted_spring_n_within_half_gap,,,42.0,,"fitted before January 2018, run after; long fit; the fitted level: spring_n_within_half_gap"
+spring_fwd_long_fitted_spring_one_year_rmse_median_m,,,0.11386691613483743,m,"fitted before January 2018, run after; long fit; the fitted level: spring_one_year_rmse_median_m"
+spring_fwd_long_fitted_spring_yard_abs_err_median_m,,,0.09955357142857146,m,"fitted before January 2018, run after; long fit; the fitted level: spring_yard_abs_err_median_m"
+spring_fwd_long_fitted_spring_yard_n_within_half_gap,,,42.0,,"fitted before January 2018, run after; long fit; the fitted level: spring_yard_n_within_half_gap"
+spring_fwd_long_fitted_spring_n_nearer_than_yard,,,35.0,,"fitted before January 2018, run after; long fit; the fitted level: spring_n_nearer_than_yard"
+spring_fwd_long_fitted_low_n_wells,,,36.0,,"fitted before January 2018, run after; long fit; the fitted level: low_n_wells (low: the lowest level of April to November)"
+spring_fwd_long_fitted_low_n_years_median,,,8.0,,"fitted before January 2018, run after; long fit; the fitted level: low_n_years_median (low: the lowest level of April to November)"
+spring_fwd_long_fitted_low_abs_err_median_m,,,0.033082448775371504,m,"fitted before January 2018, run after; long fit; the fitted level: low_abs_err_median_m (low: the lowest level of April to November)"
+spring_fwd_long_fitted_low_abs_err_p90_m,,,0.07390607266545697,m,"fitted before January 2018, run after; long fit; the fitted level: low_abs_err_p90_m (low: the lowest level of April to November)"
+spring_fwd_long_fitted_low_bias_median_m,,,-0.012531433676846788,m,"fitted before January 2018, run after; long fit; the fitted level: low_bias_median_m (low: the lowest level of April to November)"
+spring_fwd_long_fitted_low_n_within_half_gap,,,36.0,,"fitted before January 2018, run after; long fit; the fitted level: low_n_within_half_gap (low: the lowest level of April to November)"
+spring_fwd_long_fitted_low_one_year_rmse_median_m,,,0.10045386070236244,m,"fitted before January 2018, run after; long fit; the fitted level: low_one_year_rmse_median_m (low: the lowest level of April to November)"
+spring_fwd_long_fitted_low_yard_abs_err_median_m,,,0.028928571428571304,m,"fitted before January 2018, run after; long fit; the fitted level: low_yard_abs_err_median_m (low: the lowest level of April to November)"
+spring_fwd_long_fitted_low_yard_n_within_half_gap,,,36.0,,"fitted before January 2018, run after; long fit; the fitted level: low_yard_n_within_half_gap (low: the lowest level of April to November)"
+spring_fwd_long_fitted_low_n_nearer_than_yard,,,18.0,,"fitted before January 2018, run after; long fit; the fitted level: low_n_nearer_than_yard (low: the lowest level of April to November)"
+spring_fwd_long_fixed_spring_n_wells,,,42.0,,"fitted before January 2018, run after; long fit; the floor fixed at 3.0 m: spring_n_wells"
+spring_fwd_long_fixed_spring_n_years_median,,,8.0,,"fitted before January 2018, run after; long fit; the floor fixed at 3.0 m: spring_n_years_median"
+spring_fwd_long_fixed_spring_abs_err_median_m,,,0.03632236592274865,m,"fitted before January 2018, run after; long fit; the floor fixed at 3.0 m: spring_abs_err_median_m"
+spring_fwd_long_fixed_spring_abs_err_p90_m,,,0.07160471477664852,m,"fitted before January 2018, run after; long fit; the floor fixed at 3.0 m: spring_abs_err_p90_m"
+spring_fwd_long_fixed_spring_bias_median_m,,,-0.02137918036617744,m,"fitted before January 2018, run after; long fit; the floor fixed at 3.0 m: spring_bias_median_m"
+spring_fwd_long_fixed_spring_n_within_half_gap,,,42.0,,"fitted before January 2018, run after; long fit; the floor fixed at 3.0 m: spring_n_within_half_gap"
+spring_fwd_long_fixed_spring_one_year_rmse_median_m,,,0.12380932148898832,m,"fitted before January 2018, run after; long fit; the floor fixed at 3.0 m: spring_one_year_rmse_median_m"
+spring_fwd_long_fixed_spring_yard_abs_err_median_m,,,0.09955357142857146,m,"fitted before January 2018, run after; long fit; the floor fixed at 3.0 m: spring_yard_abs_err_median_m"
+spring_fwd_long_fixed_spring_yard_n_within_half_gap,,,42.0,,"fitted before January 2018, run after; long fit; the floor fixed at 3.0 m: spring_yard_n_within_half_gap"
+spring_fwd_long_fixed_spring_n_nearer_than_yard,,,35.0,,"fitted before January 2018, run after; long fit; the floor fixed at 3.0 m: spring_n_nearer_than_yard"
+spring_fwd_long_fixed_low_n_wells,,,36.0,,"fitted before January 2018, run after; long fit; the floor fixed at 3.0 m: low_n_wells (low: the lowest level of April to November)"
+spring_fwd_long_fixed_low_n_years_median,,,8.0,,"fitted before January 2018, run after; long fit; the floor fixed at 3.0 m: low_n_years_median (low: the lowest level of April to November)"
+spring_fwd_long_fixed_low_abs_err_median_m,,,0.047666988250308975,m,"fitted before January 2018, run after; long fit; the floor fixed at 3.0 m: low_abs_err_median_m (low: the lowest level of April to November)"
+spring_fwd_long_fixed_low_abs_err_p90_m,,,0.10438291171407803,m,"fitted before January 2018, run after; long fit; the floor fixed at 3.0 m: low_abs_err_p90_m (low: the lowest level of April to November)"
+spring_fwd_long_fixed_low_bias_median_m,,,0.018324615468035058,m,"fitted before January 2018, run after; long fit; the floor fixed at 3.0 m: low_bias_median_m (low: the lowest level of April to November)"
+spring_fwd_long_fixed_low_n_within_half_gap,,,36.0,,"fitted before January 2018, run after; long fit; the floor fixed at 3.0 m: low_n_within_half_gap (low: the lowest level of April to November)"
+spring_fwd_long_fixed_low_one_year_rmse_median_m,,,0.1154576580448973,m,"fitted before January 2018, run after; long fit; the floor fixed at 3.0 m: low_one_year_rmse_median_m (low: the lowest level of April to November)"
+spring_fwd_long_fixed_low_yard_abs_err_median_m,,,0.028928571428571304,m,"fitted before January 2018, run after; long fit; the floor fixed at 3.0 m: low_yard_abs_err_median_m (low: the lowest level of April to November)"
+spring_fwd_long_fixed_low_yard_n_within_half_gap,,,36.0,,"fitted before January 2018, run after; long fit; the floor fixed at 3.0 m: low_yard_n_within_half_gap (low: the lowest level of April to November)"
+spring_fwd_long_fixed_low_n_nearer_than_yard,,,14.0,,"fitted before January 2018, run after; long fit; the floor fixed at 3.0 m: low_n_nearer_than_yard (low: the lowest level of April to November)"
+spring_fwd_long_tlm_spring_n_wells,,,42.0,,"fitted before January 2018, run after; long fit; the TLM: spring_n_wells"
+spring_fwd_long_tlm_spring_n_years_median,,,8.0,,"fitted before January 2018, run after; long fit; the TLM: spring_n_years_median"
+spring_fwd_long_tlm_spring_abs_err_median_m,,,0.2256738222183845,m,"fitted before January 2018, run after; long fit; the TLM: spring_abs_err_median_m"
+spring_fwd_long_tlm_spring_abs_err_p90_m,,,0.4351813793077038,m,"fitted before January 2018, run after; long fit; the TLM: spring_abs_err_p90_m"
+spring_fwd_long_tlm_spring_bias_median_m,,,0.2256738222183845,m,"fitted before January 2018, run after; long fit; the TLM: spring_bias_median_m"
+spring_fwd_long_tlm_spring_n_within_half_gap,,,14.0,,"fitted before January 2018, run after; long fit; the TLM: spring_n_within_half_gap"
+spring_fwd_long_tlm_spring_one_year_rmse_median_m,,,0.3948746743409153,m,"fitted before January 2018, run after; long fit; the TLM: spring_one_year_rmse_median_m"
+spring_fwd_long_tlm_spring_yard_abs_err_median_m,,,0.09955357142857146,m,"fitted before January 2018, run after; long fit; the TLM: spring_yard_abs_err_median_m"
+spring_fwd_long_tlm_spring_yard_n_within_half_gap,,,42.0,,"fitted before January 2018, run after; long fit; the TLM: spring_yard_n_within_half_gap"
+spring_fwd_long_tlm_spring_n_nearer_than_yard,,,6.0,,"fitted before January 2018, run after; long fit; the TLM: spring_n_nearer_than_yard"
+spring_fwd_long_tlm_low_n_wells,,,36.0,,"fitted before January 2018, run after; long fit; the TLM: low_n_wells (low: the lowest level of April to November)"
+spring_fwd_long_tlm_low_n_years_median,,,8.0,,"fitted before January 2018, run after; long fit; the TLM: low_n_years_median (low: the lowest level of April to November)"
+spring_fwd_long_tlm_low_abs_err_median_m,,,0.35327840045140146,m,"fitted before January 2018, run after; long fit; the TLM: low_abs_err_median_m (low: the lowest level of April to November)"
+spring_fwd_long_tlm_low_abs_err_p90_m,,,0.6543043622137084,m,"fitted before January 2018, run after; long fit; the TLM: low_abs_err_p90_m (low: the lowest level of April to November)"
+spring_fwd_long_tlm_low_bias_median_m,,,0.35327840045140146,m,"fitted before January 2018, run after; long fit; the TLM: low_bias_median_m (low: the lowest level of April to November)"
+spring_fwd_long_tlm_low_n_within_half_gap,,,5.0,,"fitted before January 2018, run after; long fit; the TLM: low_n_within_half_gap (low: the lowest level of April to November)"
+spring_fwd_long_tlm_low_one_year_rmse_median_m,,,0.5020691180737648,m,"fitted before January 2018, run after; long fit; the TLM: low_one_year_rmse_median_m (low: the lowest level of April to November)"
+spring_fwd_long_tlm_low_yard_abs_err_median_m,,,0.028928571428571304,m,"fitted before January 2018, run after; long fit; the TLM: low_yard_abs_err_median_m (low: the lowest level of April to November)"
+spring_fwd_long_tlm_low_yard_n_within_half_gap,,,36.0,,"fitted before January 2018, run after; long fit; the TLM: low_yard_n_within_half_gap (low: the lowest level of April to November)"
+spring_fwd_long_tlm_low_n_nearer_than_yard,,,3.0,,"fitted before January 2018, run after; long fit; the TLM: low_n_nearer_than_yard (low: the lowest level of April to November)"
+spring_rev_short_fitted_spring_n_wells,,,41.0,,"fitted after, run before; short fit; the fitted level: spring_n_wells"
+spring_rev_short_fitted_spring_n_years_median,,,7.0,,"fitted after, run before; short fit; the fitted level: spring_n_years_median"
+spring_rev_short_fitted_spring_abs_err_median_m,,,0.05594689279635323,m,"fitted after, run before; short fit; the fitted level: spring_abs_err_median_m"
+spring_rev_short_fitted_spring_abs_err_p90_m,,,0.14936804755579458,m,"fitted after, run before; short fit; the fitted level: spring_abs_err_p90_m"
+spring_rev_short_fitted_spring_bias_median_m,,,0.02251114661541031,m,"fitted after, run before; short fit; the fitted level: spring_bias_median_m"
+spring_rev_short_fitted_spring_n_within_half_gap,,,39.0,,"fitted after, run before; short fit; the fitted level: spring_n_within_half_gap"
+spring_rev_short_fitted_spring_one_year_rmse_median_m,,,0.14334410809182596,m,"fitted after, run before; short fit; the fitted level: spring_one_year_rmse_median_m"
+spring_rev_short_fitted_spring_yard_abs_err_median_m,,,0.04730158730158729,m,"fitted after, run before; short fit; the fitted level: spring_yard_abs_err_median_m"
+spring_rev_short_fitted_spring_yard_n_within_half_gap,,,34.0,,"fitted after, run before; short fit; the fitted level: spring_yard_n_within_half_gap"
+spring_rev_short_fitted_spring_n_nearer_than_yard,,,22.0,,"fitted after, run before; short fit; the fitted level: spring_n_nearer_than_yard"
+spring_rev_short_fitted_low_n_wells,,,36.0,,"fitted after, run before; short fit; the fitted level: low_n_wells (low: the lowest level of April to November)"
+spring_rev_short_fitted_low_n_years_median,,,8.0,,"fitted after, run before; short fit; the fitted level: low_n_years_median (low: the lowest level of April to November)"
+spring_rev_short_fitted_low_abs_err_median_m,,,0.045679476155663125,m,"fitted after, run before; short fit; the fitted level: low_abs_err_median_m (low: the lowest level of April to November)"
+spring_rev_short_fitted_low_abs_err_p90_m,,,0.0756159087998437,m,"fitted after, run before; short fit; the fitted level: low_abs_err_p90_m (low: the lowest level of April to November)"
+spring_rev_short_fitted_low_bias_median_m,,,0.03529930812260185,m,"fitted after, run before; short fit; the fitted level: low_bias_median_m (low: the lowest level of April to November)"
+spring_rev_short_fitted_low_n_within_half_gap,,,36.0,,"fitted after, run before; short fit; the fitted level: low_n_within_half_gap (low: the lowest level of April to November)"
+spring_rev_short_fitted_low_one_year_rmse_median_m,,,0.12592041661057224,m,"fitted after, run before; short fit; the fitted level: low_one_year_rmse_median_m (low: the lowest level of April to November)"
+spring_rev_short_fitted_low_yard_abs_err_median_m,,,0.15392857142857141,m,"fitted after, run before; short fit; the fitted level: low_yard_abs_err_median_m (low: the lowest level of April to November)"
+spring_rev_short_fitted_low_yard_n_within_half_gap,,,24.0,,"fitted after, run before; short fit; the fitted level: low_yard_n_within_half_gap (low: the lowest level of April to November)"
+spring_rev_short_fitted_low_n_nearer_than_yard,,,35.0,,"fitted after, run before; short fit; the fitted level: low_n_nearer_than_yard (low: the lowest level of April to November)"
+spring_rev_short_fixed_spring_n_wells,,,41.0,,"fitted after, run before; short fit; the floor fixed at 3.0 m: spring_n_wells"
+spring_rev_short_fixed_spring_n_years_median,,,7.0,,"fitted after, run before; short fit; the floor fixed at 3.0 m: spring_n_years_median"
+spring_rev_short_fixed_spring_abs_err_median_m,,,0.11747830489813059,m,"fitted after, run before; short fit; the floor fixed at 3.0 m: spring_abs_err_median_m"
+spring_rev_short_fixed_spring_abs_err_p90_m,,,0.16180034006191715,m,"fitted after, run before; short fit; the floor fixed at 3.0 m: spring_abs_err_p90_m"
+spring_rev_short_fixed_spring_bias_median_m,,,0.10250698902108016,m,"fitted after, run before; short fit; the floor fixed at 3.0 m: spring_bias_median_m"
+spring_rev_short_fixed_spring_n_within_half_gap,,,38.0,,"fitted after, run before; short fit; the floor fixed at 3.0 m: spring_n_within_half_gap"
+spring_rev_short_fixed_spring_one_year_rmse_median_m,,,0.2052019638947213,m,"fitted after, run before; short fit; the floor fixed at 3.0 m: spring_one_year_rmse_median_m"
+spring_rev_short_fixed_spring_yard_abs_err_median_m,,,0.04730158730158729,m,"fitted after, run before; short fit; the floor fixed at 3.0 m: spring_yard_abs_err_median_m"
+spring_rev_short_fixed_spring_yard_n_within_half_gap,,,34.0,,"fitted after, run before; short fit; the floor fixed at 3.0 m: spring_yard_n_within_half_gap"
+spring_rev_short_fixed_spring_n_nearer_than_yard,,,15.0,,"fitted after, run before; short fit; the floor fixed at 3.0 m: spring_n_nearer_than_yard"
+spring_rev_short_fixed_low_n_wells,,,36.0,,"fitted after, run before; short fit; the floor fixed at 3.0 m: low_n_wells (low: the lowest level of April to November)"
+spring_rev_short_fixed_low_n_years_median,,,8.0,,"fitted after, run before; short fit; the floor fixed at 3.0 m: low_n_years_median (low: the lowest level of April to November)"
+spring_rev_short_fixed_low_abs_err_median_m,,,0.11566725504719767,m,"fitted after, run before; short fit; the floor fixed at 3.0 m: low_abs_err_median_m (low: the lowest level of April to November)"
+spring_rev_short_fixed_low_abs_err_p90_m,,,0.20226130847917528,m,"fitted after, run before; short fit; the floor fixed at 3.0 m: low_abs_err_p90_m (low: the lowest level of April to November)"
+spring_rev_short_fixed_low_bias_median_m,,,0.10934862052637093,m,"fitted after, run before; short fit; the floor fixed at 3.0 m: low_bias_median_m (low: the lowest level of April to November)"
+spring_rev_short_fixed_low_n_within_half_gap,,,31.0,,"fitted after, run before; short fit; the floor fixed at 3.0 m: low_n_within_half_gap (low: the lowest level of April to November)"
+spring_rev_short_fixed_low_one_year_rmse_median_m,,,0.1679301827603728,m,"fitted after, run before; short fit; the floor fixed at 3.0 m: low_one_year_rmse_median_m (low: the lowest level of April to November)"
+spring_rev_short_fixed_low_yard_abs_err_median_m,,,0.15392857142857141,m,"fitted after, run before; short fit; the floor fixed at 3.0 m: low_yard_abs_err_median_m (low: the lowest level of April to November)"
+spring_rev_short_fixed_low_yard_n_within_half_gap,,,24.0,,"fitted after, run before; short fit; the floor fixed at 3.0 m: low_yard_n_within_half_gap (low: the lowest level of April to November)"
+spring_rev_short_fixed_low_n_nearer_than_yard,,,27.0,,"fitted after, run before; short fit; the floor fixed at 3.0 m: low_n_nearer_than_yard (low: the lowest level of April to November)"
+spring_rev_short_tlm_spring_n_wells,,,41.0,,"fitted after, run before; short fit; the TLM: spring_n_wells"
+spring_rev_short_tlm_spring_n_years_median,,,7.0,,"fitted after, run before; short fit; the TLM: spring_n_years_median"
+spring_rev_short_tlm_spring_abs_err_median_m,,,0.5912992128760433,m,"fitted after, run before; short fit; the TLM: spring_abs_err_median_m"
+spring_rev_short_tlm_spring_abs_err_p90_m,,,0.8466597436004247,m,"fitted after, run before; short fit; the TLM: spring_abs_err_p90_m"
+spring_rev_short_tlm_spring_bias_median_m,,,0.5615161342797939,m,"fitted after, run before; short fit; the TLM: spring_bias_median_m"
+spring_rev_short_tlm_spring_n_within_half_gap,,,1.0,,"fitted after, run before; short fit; the TLM: spring_n_within_half_gap"
+spring_rev_short_tlm_spring_one_year_rmse_median_m,,,0.9090693165187386,m,"fitted after, run before; short fit; the TLM: spring_one_year_rmse_median_m"
+spring_rev_short_tlm_spring_yard_abs_err_median_m,,,0.04730158730158729,m,"fitted after, run before; short fit; the TLM: spring_yard_abs_err_median_m"
+spring_rev_short_tlm_spring_yard_n_within_half_gap,,,34.0,,"fitted after, run before; short fit; the TLM: spring_yard_n_within_half_gap"
+spring_rev_short_tlm_spring_n_nearer_than_yard,,,2.0,,"fitted after, run before; short fit; the TLM: spring_n_nearer_than_yard"
+spring_rev_short_tlm_low_n_wells,,,36.0,,"fitted after, run before; short fit; the TLM: low_n_wells (low: the lowest level of April to November)"
+spring_rev_short_tlm_low_n_years_median,,,8.0,,"fitted after, run before; short fit; the TLM: low_n_years_median (low: the lowest level of April to November)"
+spring_rev_short_tlm_low_abs_err_median_m,,,0.6864468203515702,m,"fitted after, run before; short fit; the TLM: low_abs_err_median_m (low: the lowest level of April to November)"
+spring_rev_short_tlm_low_abs_err_p90_m,,,1.0302871942554526,m,"fitted after, run before; short fit; the TLM: low_abs_err_p90_m (low: the lowest level of April to November)"
+spring_rev_short_tlm_low_bias_median_m,,,0.6864468203515702,m,"fitted after, run before; short fit; the TLM: low_bias_median_m (low: the lowest level of April to November)"
+spring_rev_short_tlm_low_n_within_half_gap,,,1.0,,"fitted after, run before; short fit; the TLM: low_n_within_half_gap (low: the lowest level of April to November)"
+spring_rev_short_tlm_low_one_year_rmse_median_m,,,1.0211472001423378,m,"fitted after, run before; short fit; the TLM: low_one_year_rmse_median_m (low: the lowest level of April to November)"
+spring_rev_short_tlm_low_yard_abs_err_median_m,,,0.15392857142857141,m,"fitted after, run before; short fit; the TLM: low_yard_abs_err_median_m (low: the lowest level of April to November)"
+spring_rev_short_tlm_low_yard_n_within_half_gap,,,24.0,,"fitted after, run before; short fit; the TLM: low_yard_n_within_half_gap (low: the lowest level of April to November)"
+spring_rev_short_tlm_low_n_nearer_than_yard,,,1.0,,"fitted after, run before; short fit; the TLM: low_n_nearer_than_yard (low: the lowest level of April to November)"
+spring_rev_long_fitted_spring_n_wells,,,41.0,,"fitted after, run before; long fit; the fitted level: spring_n_wells"
+spring_rev_long_fitted_spring_n_years_median,,,7.0,,"fitted after, run before; long fit; the fitted level: spring_n_years_median"
+spring_rev_long_fitted_spring_abs_err_median_m,,,0.0718983555460546,m,"fitted after, run before; long fit; the fitted level: spring_abs_err_median_m"
+spring_rev_long_fitted_spring_abs_err_p90_m,,,0.11438199195802001,m,"fitted after, run before; long fit; the fitted level: spring_abs_err_p90_m"
+spring_rev_long_fitted_spring_bias_median_m,,,0.0718983555460546,m,"fitted after, run before; long fit; the fitted level: spring_bias_median_m"
+spring_rev_long_fitted_spring_n_within_half_gap,,,40.0,,"fitted after, run before; long fit; the fitted level: spring_n_within_half_gap"
+spring_rev_long_fitted_spring_one_year_rmse_median_m,,,0.14176207351353995,m,"fitted after, run before; long fit; the fitted level: spring_one_year_rmse_median_m"
+spring_rev_long_fitted_spring_yard_abs_err_median_m,,,0.10815476190476189,m,"fitted after, run before; long fit; the fitted level: spring_yard_abs_err_median_m"
+spring_rev_long_fitted_spring_yard_n_within_half_gap,,,40.0,,"fitted after, run before; long fit; the fitted level: spring_yard_n_within_half_gap"
+spring_rev_long_fitted_spring_n_nearer_than_yard,,,32.0,,"fitted after, run before; long fit; the fitted level: spring_n_nearer_than_yard"
+spring_rev_long_fitted_low_n_wells,,,36.0,,"fitted after, run before; long fit; the fitted level: low_n_wells (low: the lowest level of April to November)"
+spring_rev_long_fitted_low_n_years_median,,,8.0,,"fitted after, run before; long fit; the fitted level: low_n_years_median (low: the lowest level of April to November)"
+spring_rev_long_fitted_low_abs_err_median_m,,,0.07389050708181236,m,"fitted after, run before; long fit; the fitted level: low_abs_err_median_m (low: the lowest level of April to November)"
+spring_rev_long_fitted_low_abs_err_p90_m,,,0.11295840200103677,m,"fitted after, run before; long fit; the fitted level: low_abs_err_p90_m (low: the lowest level of April to November)"
+spring_rev_long_fitted_low_bias_median_m,,,0.07389050708181236,m,"fitted after, run before; long fit; the fitted level: low_bias_median_m (low: the lowest level of April to November)"
+spring_rev_long_fitted_low_n_within_half_gap,,,36.0,,"fitted after, run before; long fit; the fitted level: low_n_within_half_gap (low: the lowest level of April to November)"
+spring_rev_long_fitted_low_one_year_rmse_median_m,,,0.15479585983395797,m,"fitted after, run before; long fit; the fitted level: low_one_year_rmse_median_m (low: the lowest level of April to November)"
+spring_rev_long_fitted_low_yard_abs_err_median_m,,,0.028928571428571304,m,"fitted after, run before; long fit; the fitted level: low_yard_abs_err_median_m (low: the lowest level of April to November)"
+spring_rev_long_fitted_low_yard_n_within_half_gap,,,36.0,,"fitted after, run before; long fit; the fitted level: low_yard_n_within_half_gap (low: the lowest level of April to November)"
+spring_rev_long_fitted_low_n_nearer_than_yard,,,12.0,,"fitted after, run before; long fit; the fitted level: low_n_nearer_than_yard (low: the lowest level of April to November)"
+spring_rev_long_fixed_spring_n_wells,,,41.0,,"fitted after, run before; long fit; the floor fixed at 3.0 m: spring_n_wells"
+spring_rev_long_fixed_spring_n_years_median,,,7.0,,"fitted after, run before; long fit; the floor fixed at 3.0 m: spring_n_years_median"
+spring_rev_long_fixed_spring_abs_err_median_m,,,0.04664278742086133,m,"fitted after, run before; long fit; the floor fixed at 3.0 m: spring_abs_err_median_m"
+spring_rev_long_fixed_spring_abs_err_p90_m,,,0.10594312494812717,m,"fitted after, run before; long fit; the floor fixed at 3.0 m: spring_abs_err_p90_m"
+spring_rev_long_fixed_spring_bias_median_m,,,0.016212144659410618,m,"fitted after, run before; long fit; the floor fixed at 3.0 m: spring_bias_median_m"
+spring_rev_long_fixed_spring_n_within_half_gap,,,41.0,,"fitted after, run before; long fit; the floor fixed at 3.0 m: spring_n_within_half_gap"
+spring_rev_long_fixed_spring_one_year_rmse_median_m,,,0.17156274907245922,m,"fitted after, run before; long fit; the floor fixed at 3.0 m: spring_one_year_rmse_median_m"
+spring_rev_long_fixed_spring_yard_abs_err_median_m,,,0.10815476190476189,m,"fitted after, run before; long fit; the floor fixed at 3.0 m: spring_yard_abs_err_median_m"
+spring_rev_long_fixed_spring_yard_n_within_half_gap,,,40.0,,"fitted after, run before; long fit; the floor fixed at 3.0 m: spring_yard_n_within_half_gap"
+spring_rev_long_fixed_spring_n_nearer_than_yard,,,31.0,,"fitted after, run before; long fit; the floor fixed at 3.0 m: spring_n_nearer_than_yard"
+spring_rev_long_fixed_low_n_wells,,,36.0,,"fitted after, run before; long fit; the floor fixed at 3.0 m: low_n_wells (low: the lowest level of April to November)"
+spring_rev_long_fixed_low_n_years_median,,,8.0,,"fitted after, run before; long fit; the floor fixed at 3.0 m: low_n_years_median (low: the lowest level of April to November)"
+spring_rev_long_fixed_low_abs_err_median_m,,,0.0590418948706854,m,"fitted after, run before; long fit; the floor fixed at 3.0 m: low_abs_err_median_m (low: the lowest level of April to November)"
+spring_rev_long_fixed_low_abs_err_p90_m,,,0.09881872777338238,m,"fitted after, run before; long fit; the floor fixed at 3.0 m: low_abs_err_p90_m (low: the lowest level of April to November)"
+spring_rev_long_fixed_low_bias_median_m,,,0.03995341080473199,m,"fitted after, run before; long fit; the floor fixed at 3.0 m: low_bias_median_m (low: the lowest level of April to November)"
+spring_rev_long_fixed_low_n_within_half_gap,,,36.0,,"fitted after, run before; long fit; the floor fixed at 3.0 m: low_n_within_half_gap (low: the lowest level of April to November)"
+spring_rev_long_fixed_low_one_year_rmse_median_m,,,0.11679301843133785,m,"fitted after, run before; long fit; the floor fixed at 3.0 m: low_one_year_rmse_median_m (low: the lowest level of April to November)"
+spring_rev_long_fixed_low_yard_abs_err_median_m,,,0.028928571428571304,m,"fitted after, run before; long fit; the floor fixed at 3.0 m: low_yard_abs_err_median_m (low: the lowest level of April to November)"
+spring_rev_long_fixed_low_yard_n_within_half_gap,,,36.0,,"fitted after, run before; long fit; the floor fixed at 3.0 m: low_yard_n_within_half_gap (low: the lowest level of April to November)"
+spring_rev_long_fixed_low_n_nearer_than_yard,,,10.0,,"fitted after, run before; long fit; the floor fixed at 3.0 m: low_n_nearer_than_yard (low: the lowest level of April to November)"
+spring_rev_long_tlm_spring_n_wells,,,41.0,,"fitted after, run before; long fit; the TLM: spring_n_wells"
+spring_rev_long_tlm_spring_n_years_median,,,7.0,,"fitted after, run before; long fit; the TLM: spring_n_years_median"
+spring_rev_long_tlm_spring_abs_err_median_m,,,0.3907979740800715,m,"fitted after, run before; long fit; the TLM: spring_abs_err_median_m"
+spring_rev_long_tlm_spring_abs_err_p90_m,,,0.7597355828222343,m,"fitted after, run before; long fit; the TLM: spring_abs_err_p90_m"
+spring_rev_long_tlm_spring_bias_median_m,,,-0.3907979740800715,m,"fitted after, run before; long fit; the TLM: spring_bias_median_m"
+spring_rev_long_tlm_spring_n_within_half_gap,,,2.0,,"fitted after, run before; long fit; the TLM: spring_n_within_half_gap"
+spring_rev_long_tlm_spring_one_year_rmse_median_m,,,0.4634694640050059,m,"fitted after, run before; long fit; the TLM: spring_one_year_rmse_median_m"
+spring_rev_long_tlm_spring_yard_abs_err_median_m,,,0.10815476190476189,m,"fitted after, run before; long fit; the TLM: spring_yard_abs_err_median_m"
+spring_rev_long_tlm_spring_yard_n_within_half_gap,,,40.0,,"fitted after, run before; long fit; the TLM: spring_yard_n_within_half_gap"
+spring_rev_long_tlm_spring_n_nearer_than_yard,,,1.0,,"fitted after, run before; long fit; the TLM: spring_n_nearer_than_yard"
+spring_rev_long_tlm_low_n_wells,,,36.0,,"fitted after, run before; long fit; the TLM: low_n_wells (low: the lowest level of April to November)"
+spring_rev_long_tlm_low_n_years_median,,,8.0,,"fitted after, run before; long fit; the TLM: low_n_years_median (low: the lowest level of April to November)"
+spring_rev_long_tlm_low_abs_err_median_m,,,0.3052184191958025,m,"fitted after, run before; long fit; the TLM: low_abs_err_median_m (low: the lowest level of April to November)"
+spring_rev_long_tlm_low_abs_err_p90_m,,,0.7264611818667863,m,"fitted after, run before; long fit; the TLM: low_abs_err_p90_m (low: the lowest level of April to November)"
+spring_rev_long_tlm_low_bias_median_m,,,-0.3052184191958025,m,"fitted after, run before; long fit; the TLM: low_bias_median_m (low: the lowest level of April to November)"
+spring_rev_long_tlm_low_n_within_half_gap,,,5.0,,"fitted after, run before; long fit; the TLM: low_n_within_half_gap (low: the lowest level of April to November)"
+spring_rev_long_tlm_low_one_year_rmse_median_m,,,0.45492417707204175,m,"fitted after, run before; long fit; the TLM: low_one_year_rmse_median_m (low: the lowest level of April to November)"
+spring_rev_long_tlm_low_yard_abs_err_median_m,,,0.028928571428571304,m,"fitted after, run before; long fit; the TLM: low_yard_abs_err_median_m (low: the lowest level of April to November)"
+spring_rev_long_tlm_low_yard_n_within_half_gap,,,36.0,,"fitted after, run before; long fit; the TLM: low_yard_n_within_half_gap (low: the lowest level of April to November)"
+spring_rev_long_tlm_low_n_nearer_than_yard,,,1.0,,"fitted after, run before; long fit; the TLM: low_n_nearer_than_yard (low: the lowest level of April to November)"
+spring_2005_09_comparison_fitted_spring_n_wells,,,15.0,,2005-09; comparison fit; the fitted level: spring_n_wells
+spring_2005_09_comparison_fitted_spring_n_years_median,,,3.0,,2005-09; comparison fit; the fitted level: spring_n_years_median
+spring_2005_09_comparison_fitted_spring_abs_err_median_m,,,0.14074079816722207,m,2005-09; comparison fit; the fitted level: spring_abs_err_median_m
+spring_2005_09_comparison_fitted_spring_abs_err_p90_m,,,0.21144010883786896,m,2005-09; comparison fit; the fitted level: spring_abs_err_p90_m
+spring_2005_09_comparison_fitted_spring_bias_median_m,,,-0.14074079816722207,m,2005-09; comparison fit; the fitted level: spring_bias_median_m
+spring_2005_09_comparison_fitted_spring_n_within_half_gap,,,12.0,,2005-09; comparison fit; the fitted level: spring_n_within_half_gap
+spring_2005_09_comparison_fitted_spring_one_year_rmse_median_m,,,0.1485132580684539,m,2005-09; comparison fit; the fitted level: spring_one_year_rmse_median_m
+spring_2005_09_comparison_fitted_spring_yard_abs_err_median_m,,,0.1695833333333332,m,2005-09; comparison fit; the fitted level: spring_yard_abs_err_median_m
+spring_2005_09_comparison_fitted_spring_yard_n_within_half_gap,,,8.0,,2005-09; comparison fit; the fitted level: spring_yard_n_within_half_gap
+spring_2005_09_comparison_fitted_spring_n_nearer_than_yard,,,11.0,,2005-09; comparison fit; the fitted level: spring_n_nearer_than_yard
+spring_2005_09_comparison_fitted_low_n_wells,,,15.0,,2005-09; comparison fit; the fitted level: low_n_wells (low: the lowest level of April to November)
+spring_2005_09_comparison_fitted_low_n_years_median,,,4.0,,2005-09; comparison fit; the fitted level: low_n_years_median (low: the lowest level of April to November)
+spring_2005_09_comparison_fitted_low_abs_err_median_m,,,0.06054705828962623,m,2005-09; comparison fit; the fitted level: low_abs_err_median_m (low: the lowest level of April to November)
+spring_2005_09_comparison_fitted_low_abs_err_p90_m,,,0.1197094843600862,m,2005-09; comparison fit; the fitted level: low_abs_err_p90_m (low: the lowest level of April to November)
+spring_2005_09_comparison_fitted_low_bias_median_m,,,-0.06054705828962623,m,2005-09; comparison fit; the fitted level: low_bias_median_m (low: the lowest level of April to November)
+spring_2005_09_comparison_fitted_low_n_within_half_gap,,,14.0,,2005-09; comparison fit; the fitted level: low_n_within_half_gap (low: the lowest level of April to November)
+spring_2005_09_comparison_fitted_low_one_year_rmse_median_m,,,0.11637191419355926,m,2005-09; comparison fit; the fitted level: low_one_year_rmse_median_m (low: the lowest level of April to November)
+spring_2005_09_comparison_fitted_low_yard_abs_err_median_m,,,0.25,m,2005-09; comparison fit; the fitted level: low_yard_abs_err_median_m (low: the lowest level of April to November)
+spring_2005_09_comparison_fitted_low_yard_n_within_half_gap,,,3.0,,2005-09; comparison fit; the fitted level: low_yard_n_within_half_gap (low: the lowest level of April to November)
+spring_2005_09_comparison_fitted_low_n_nearer_than_yard,,,15.0,,2005-09; comparison fit; the fitted level: low_n_nearer_than_yard (low: the lowest level of April to November)
+spring_2005_09_comparison_fixed_spring_n_wells,,,15.0,,2005-09; comparison fit; the floor fixed at 3.0 m: spring_n_wells
+spring_2005_09_comparison_fixed_spring_n_years_median,,,3.0,,2005-09; comparison fit; the floor fixed at 3.0 m: spring_n_years_median
+spring_2005_09_comparison_fixed_spring_abs_err_median_m,,,0.14046525311176608,m,2005-09; comparison fit; the floor fixed at 3.0 m: spring_abs_err_median_m
+spring_2005_09_comparison_fixed_spring_abs_err_p90_m,,,0.20788915680116693,m,2005-09; comparison fit; the floor fixed at 3.0 m: spring_abs_err_p90_m
+spring_2005_09_comparison_fixed_spring_bias_median_m,,,-0.14046525311176608,m,2005-09; comparison fit; the floor fixed at 3.0 m: spring_bias_median_m
+spring_2005_09_comparison_fixed_spring_n_within_half_gap,,,12.0,,2005-09; comparison fit; the floor fixed at 3.0 m: spring_n_within_half_gap
+spring_2005_09_comparison_fixed_spring_one_year_rmse_median_m,,,0.15645377179566022,m,2005-09; comparison fit; the floor fixed at 3.0 m: spring_one_year_rmse_median_m
+spring_2005_09_comparison_fixed_spring_yard_abs_err_median_m,,,0.1695833333333332,m,2005-09; comparison fit; the floor fixed at 3.0 m: spring_yard_abs_err_median_m
+spring_2005_09_comparison_fixed_spring_yard_n_within_half_gap,,,8.0,,2005-09; comparison fit; the floor fixed at 3.0 m: spring_yard_n_within_half_gap
+spring_2005_09_comparison_fixed_spring_n_nearer_than_yard,,,9.0,,2005-09; comparison fit; the floor fixed at 3.0 m: spring_n_nearer_than_yard
+spring_2005_09_comparison_fixed_low_n_wells,,,15.0,,2005-09; comparison fit; the floor fixed at 3.0 m: low_n_wells (low: the lowest level of April to November)
+spring_2005_09_comparison_fixed_low_n_years_median,,,4.0,,2005-09; comparison fit; the floor fixed at 3.0 m: low_n_years_median (low: the lowest level of April to November)
+spring_2005_09_comparison_fixed_low_abs_err_median_m,,,0.03684164716211044,m,2005-09; comparison fit; the floor fixed at 3.0 m: low_abs_err_median_m (low: the lowest level of April to November)
+spring_2005_09_comparison_fixed_low_abs_err_p90_m,,,0.11595567869074368,m,2005-09; comparison fit; the floor fixed at 3.0 m: low_abs_err_p90_m (low: the lowest level of April to November)
+spring_2005_09_comparison_fixed_low_bias_median_m,,,-0.027137246113040553,m,2005-09; comparison fit; the floor fixed at 3.0 m: low_bias_median_m (low: the lowest level of April to November)
+spring_2005_09_comparison_fixed_low_n_within_half_gap,,,14.0,,2005-09; comparison fit; the floor fixed at 3.0 m: low_n_within_half_gap (low: the lowest level of April to November)
+spring_2005_09_comparison_fixed_low_one_year_rmse_median_m,,,0.09624663732496912,m,2005-09; comparison fit; the floor fixed at 3.0 m: low_one_year_rmse_median_m (low: the lowest level of April to November)
+spring_2005_09_comparison_fixed_low_yard_abs_err_median_m,,,0.25,m,2005-09; comparison fit; the floor fixed at 3.0 m: low_yard_abs_err_median_m (low: the lowest level of April to November)
+spring_2005_09_comparison_fixed_low_yard_n_within_half_gap,,,3.0,,2005-09; comparison fit; the floor fixed at 3.0 m: low_yard_n_within_half_gap (low: the lowest level of April to November)
+spring_2005_09_comparison_fixed_low_n_nearer_than_yard,,,15.0,,2005-09; comparison fit; the floor fixed at 3.0 m: low_n_nearer_than_yard (low: the lowest level of April to November)
+spring_1989_96_comparison_fitted_spring_n_wells,,,5.0,,1989-96; comparison fit; the fitted level: spring_n_wells
+spring_1989_96_comparison_fitted_spring_n_years_median,,,7.0,,1989-96; comparison fit; the fitted level: spring_n_years_median
+spring_1989_96_comparison_fitted_spring_abs_err_median_m,,,0.21640123949040252,m,1989-96; comparison fit; the fitted level: spring_abs_err_median_m
+spring_1989_96_comparison_fitted_spring_abs_err_p90_m,,,0.4907211565857627,m,1989-96; comparison fit; the fitted level: spring_abs_err_p90_m
+spring_1989_96_comparison_fitted_spring_bias_median_m,,,0.21640123949040252,m,1989-96; comparison fit; the fitted level: spring_bias_median_m
+spring_1989_96_comparison_fitted_spring_n_within_half_gap,,,2.0,,1989-96; comparison fit; the fitted level: spring_n_within_half_gap
+spring_1989_96_comparison_fitted_spring_one_year_rmse_median_m,,,0.25961774326768644,m,1989-96; comparison fit; the fitted level: spring_one_year_rmse_median_m
+spring_1989_96_comparison_fitted_spring_yard_abs_err_median_m,,,0.27449999999999997,m,1989-96; comparison fit; the fitted level: spring_yard_abs_err_median_m
+spring_1989_96_comparison_fitted_spring_yard_n_within_half_gap,,,0.0,,1989-96; comparison fit; the fitted level: spring_yard_n_within_half_gap
+spring_1989_96_comparison_fitted_spring_n_nearer_than_yard,,,4.0,,1989-96; comparison fit; the fitted level: spring_n_nearer_than_yard
+spring_1989_96_comparison_fitted_low_n_wells,,,5.0,,1989-96; comparison fit; the fitted level: low_n_wells (low: the lowest level of April to November)
+spring_1989_96_comparison_fitted_low_n_years_median,,,7.0,,1989-96; comparison fit; the fitted level: low_n_years_median (low: the lowest level of April to November)
+spring_1989_96_comparison_fitted_low_abs_err_median_m,,,0.16685701083415197,m,1989-96; comparison fit; the fitted level: low_abs_err_median_m (low: the lowest level of April to November)
+spring_1989_96_comparison_fitted_low_abs_err_p90_m,,,0.31455708337946425,m,1989-96; comparison fit; the fitted level: low_abs_err_p90_m (low: the lowest level of April to November)
+spring_1989_96_comparison_fitted_low_bias_median_m,,,0.16685701083415197,m,1989-96; comparison fit; the fitted level: low_bias_median_m (low: the lowest level of April to November)
+spring_1989_96_comparison_fitted_low_n_within_half_gap,,,3.0,,1989-96; comparison fit; the fitted level: low_n_within_half_gap (low: the lowest level of April to November)
+spring_1989_96_comparison_fitted_low_one_year_rmse_median_m,,,0.26205195815258503,m,1989-96; comparison fit; the fitted level: low_one_year_rmse_median_m (low: the lowest level of April to November)
+spring_1989_96_comparison_fitted_low_yard_abs_err_median_m,,,0.15253571428571422,m,1989-96; comparison fit; the fitted level: low_yard_abs_err_median_m (low: the lowest level of April to November)
+spring_1989_96_comparison_fitted_low_yard_n_within_half_gap,,,3.0,,1989-96; comparison fit; the fitted level: low_yard_n_within_half_gap (low: the lowest level of April to November)
+spring_1989_96_comparison_fitted_low_n_nearer_than_yard,,,3.0,,1989-96; comparison fit; the fitted level: low_n_nearer_than_yard (low: the lowest level of April to November)
+spring_1989_96_comparison_fixed_spring_n_wells,,,5.0,,1989-96; comparison fit; the floor fixed at 3.0 m: spring_n_wells
+spring_1989_96_comparison_fixed_spring_n_years_median,,,7.0,,1989-96; comparison fit; the floor fixed at 3.0 m: spring_n_years_median
+spring_1989_96_comparison_fixed_spring_abs_err_median_m,,,0.06471733647143459,m,1989-96; comparison fit; the floor fixed at 3.0 m: spring_abs_err_median_m
+spring_1989_96_comparison_fixed_spring_abs_err_p90_m,,,0.2797297298220945,m,1989-96; comparison fit; the floor fixed at 3.0 m: spring_abs_err_p90_m
+spring_1989_96_comparison_fixed_spring_bias_median_m,,,0.033696205173710296,m,1989-96; comparison fit; the floor fixed at 3.0 m: spring_bias_median_m
+spring_1989_96_comparison_fixed_spring_n_within_half_gap,,,3.0,,1989-96; comparison fit; the floor fixed at 3.0 m: spring_n_within_half_gap
+spring_1989_96_comparison_fixed_spring_one_year_rmse_median_m,,,0.16756341487500714,m,1989-96; comparison fit; the floor fixed at 3.0 m: spring_one_year_rmse_median_m
+spring_1989_96_comparison_fixed_spring_yard_abs_err_median_m,,,0.27449999999999997,m,1989-96; comparison fit; the floor fixed at 3.0 m: spring_yard_abs_err_median_m
+spring_1989_96_comparison_fixed_spring_yard_n_within_half_gap,,,0.0,,1989-96; comparison fit; the floor fixed at 3.0 m: spring_yard_n_within_half_gap
+spring_1989_96_comparison_fixed_spring_n_nearer_than_yard,,,5.0,,1989-96; comparison fit; the floor fixed at 3.0 m: spring_n_nearer_than_yard
+spring_1989_96_comparison_fixed_low_n_wells,,,5.0,,1989-96; comparison fit; the floor fixed at 3.0 m: low_n_wells (low: the lowest level of April to November)
+spring_1989_96_comparison_fixed_low_n_years_median,,,7.0,,1989-96; comparison fit; the floor fixed at 3.0 m: low_n_years_median (low: the lowest level of April to November)
+spring_1989_96_comparison_fixed_low_abs_err_median_m,,,0.07415425146722136,m,1989-96; comparison fit; the floor fixed at 3.0 m: low_abs_err_median_m (low: the lowest level of April to November)
+spring_1989_96_comparison_fixed_low_abs_err_p90_m,,,0.21791444252949826,m,1989-96; comparison fit; the floor fixed at 3.0 m: low_abs_err_p90_m (low: the lowest level of April to November)
+spring_1989_96_comparison_fixed_low_bias_median_m,,,-0.00974223548730684,m,1989-96; comparison fit; the floor fixed at 3.0 m: low_bias_median_m (low: the lowest level of April to November)
+spring_1989_96_comparison_fixed_low_n_within_half_gap,,,4.0,,1989-96; comparison fit; the floor fixed at 3.0 m: low_n_within_half_gap (low: the lowest level of April to November)
+spring_1989_96_comparison_fixed_low_one_year_rmse_median_m,,,0.16839361121820187,m,1989-96; comparison fit; the floor fixed at 3.0 m: low_one_year_rmse_median_m (low: the lowest level of April to November)
+spring_1989_96_comparison_fixed_low_yard_abs_err_median_m,,,0.15253571428571422,m,1989-96; comparison fit; the floor fixed at 3.0 m: low_yard_abs_err_median_m (low: the lowest level of April to November)
+spring_1989_96_comparison_fixed_low_yard_n_within_half_gap,,,3.0,,1989-96; comparison fit; the floor fixed at 3.0 m: low_yard_n_within_half_gap (low: the lowest level of April to November)
+spring_1989_96_comparison_fixed_low_n_nearer_than_yard,,,4.0,,1989-96; comparison fit; the floor fixed at 3.0 m: low_n_nearer_than_yard (low: the lowest level of April to November)
+spring_sq45_fwd_mark1_within,,,True,text,"SQ-45, mark 1, fitted before January 2018, run after"
+spring_sq45_fwd_mark2_better,,,False,text,"SQ-45, mark 2, fitted before January 2018, run after"
+spring_sq45_rev_mark1_within,,,True,text,"SQ-45, mark 1, fitted after, run before"
+spring_sq45_rev_mark2_better,,,False,text,"SQ-45, mark 2, fitted after, run before"
+spring_sq45_verdict,,,not predictable,text,"SQ-45: the mean spring level from 24 months of readings, both marks in both directions"
+spring_half_gap_m,,,0.175,m,half the gap between the handbook's mean spring levels of SD15b and SD16

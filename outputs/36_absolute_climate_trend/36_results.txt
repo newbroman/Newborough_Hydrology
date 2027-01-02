@@ -1,55 +1,55 @@
 
 === 2005_2025  (2005–2025) ===
-wells mapped: 30; significant: 0; bootstrap agreement: 28/30
-holding/wetting (mm/yr): L7 +10.42, ceh20 +7.44, nw11 +6.07, nw10 +4.23, ceh6 +3.24
-drying       (mm/yr): nw9 -26.96, ceh3 -26.89, ceh4 -20.93, ceh17 -16.64, nw7 -14.20
+wells mapped: 30; significant: 0; bootstrap agreement: 27/30
+holding/wetting (mm/yr): L7 +5.08, ceh6 +2.95, ceh20 +2.69, nw11 +2.05, nw10 -1.52
+drying       (mm/yr): ceh3 -29.52, nw9 -28.80, ceh4 -25.16, ceh17 -20.03, ceh18 -17.40
 
 === 2011_2025  (2011–2025) ===
-wells mapped: 55; significant: 0; bootstrap agreement: 52/55
-holding/wetting (mm/yr): ceh20 +28.53, ceh1 +27.78, nw11 +27.59, nw2 +27.01, nw1 +26.05
-drying       (mm/yr): ceh22 -10.75, ceh3 -1.72, ceh19 +3.22, ceh4 +4.51, ceh11 +4.81
+wells mapped: 55; significant: 0; bootstrap agreement: 53/55
+holding/wetting (mm/yr): ceh20 +23.39, nw11 +22.49, nw2 +22.25, nw1 +21.37, ceh1 +20.33
+drying       (mm/yr): ceh22 -15.15, ceh3 -3.57, ceh4 -0.58, ceh11 -0.27, ceh18 +0.01
 
 === 2006_2012  (2006–2012) ===
-wells mapped: 59; significant: 36; bootstrap agreement: 36/59
-holding/wetting (mm/yr): ceh6 -40.52*, ceh7 -77.20, ceh5 -82.23, ceh25 -86.14*, ceh11 -87.78
-drying       (mm/yr): D15 -520.41*, D9 -512.57*, D6 -482.15*, D5 -466.95*, ceh20 -447.40
+wells mapped: 59; significant: 44; bootstrap agreement: 44/59
+holding/wetting (mm/yr): ceh6 -36.42, ceh26 -47.37*, ceh7 -63.19, ceh5 -81.65, ceh11 -92.10
+drying       (mm/yr): ceh20 -409.97*, nw10 -406.31, ceh15 -393.76*, D5 -374.37*, D15 -372.54*
 
 === 2015_2017  (2015–2017) ===
 wells mapped: 57; significant: 57; bootstrap agreement: 57/57
-holding/wetting (mm/yr): ceh6 -14.54*, ceh3 -30.25*, ceh26 -39.60*, nw4 -87.22*, nw4b -90.33*
-drying       (mm/yr): ceh14 -461.66*, ceh15 -395.59*, ceh10 -383.93*, WMC2 -364.83*, ceh1 -357.42*
+holding/wetting (mm/yr): ceh6 -28.42*, ceh3 -41.01*, ceh26 -51.51*, nw4 -102.25*, nw4b -106.82*
+drying       (mm/yr): ceh14 -522.22*, ceh15 -446.03*, ceh10 -442.09*, WMC2 -417.14*, ceh1 -408.38*
 
 === 2017_2025  (2017–2025) ===
-wells mapped: 56; significant: 1; bootstrap agreement: 29/56
-holding/wetting (mm/yr): ceh14 +130.38, nw10 +99.70, ceh2 +94.44, ceh13 +92.56, ceh1 +84.70
-drying       (mm/yr): ceh8 -28.09*, ceh22 +2.86, ceh23 +6.40, ceh26 +10.26, nw4 +13.27
+wells mapped: 56; significant: 2; bootstrap agreement: 12/56
+holding/wetting (mm/yr): ceh14 +136.71, nw10 +104.76, ceh2 +102.79, ceh13 +98.06, ceh1 +93.25
+drying       (mm/yr): ceh8 -195.05*, ceh22 +8.21, ceh23 +10.07, ceh26 +11.70, nw4 +15.50
 
 === 2018_2025  (2018–2025) ===
-wells mapped: 55; significant: 0; bootstrap agreement: 48/55
-holding/wetting (mm/yr): ceh14 +117.73, nw10 +99.28, ceh13 +92.97, ceh2 +91.25, ceh1 +84.54
-drying       (mm/yr): ceh28 -11.49, ceh22 +4.94, ceh23 +6.40, D17 +7.78, nw4 +9.66
+wells mapped: 55; significant: 1; bootstrap agreement: 38/55
+holding/wetting (mm/yr): ceh14 +130.04, nw10 +109.22, ceh2 +105.15, ceh13 +102.31, ceh1 +98.97
+drying       (mm/yr): ceh28 -11.58, ceh23 +10.07, D17 +13.28, nw4 +13.53, ceh22 +13.54
 
 === 2005_2010  (2005–2010) ===
-wells mapped: 30; significant: 8; bootstrap agreement: 13/30
-holding/wetting (mm/yr): nw3 -6.28, nw4 -7.01, nw4b -13.41, nw2 -14.53, nw1 -16.59
-drying       (mm/yr): ceh15 -280.82*, nw10 -243.94*, ceh17 -239.15*, ceh16 -179.37*, ceh14 -178.52
+wells mapped: 30; significant: 9; bootstrap agreement: 18/30
+holding/wetting (mm/yr): nw2 +17.58, nw3 +15.49, nw1 +15.26, nw4 +6.98, nw4b +6.64
+drying       (mm/yr): ceh15 -371.82*, nw10 -340.98*, ceh17 -277.83*, ceh14 -246.22, ceh13 -216.82
 
 === 2005_2013  (2005–2013) ===
-wells mapped: 59; significant: 7; bootstrap agreement: 14/59
-holding/wetting (mm/yr): ceh7 -26.25, ceh26 -26.82, ceh6 -26.99*, nw10 -27.22, ceh14 -32.42
-drying       (mm/yr): ceh20 -435.70, WMC1 -271.95, D5 -253.99, WMC2 -253.58, D15 -249.26
+wells mapped: 59; significant: 1; bootstrap agreement: 21/59
+holding/wetting (mm/yr): ceh26 +45.64, nw10 +8.64, ceh14 +5.58, ceh7 -2.44, D8 -9.37
+drying       (mm/yr): ceh20 -302.66, WMC1 -173.80, WMC2 -166.94, ceh22 -164.86, D5 -163.68
 
 === 2005_2016  (2005–2016) ===
-wells mapped: 59; significant: 1; bootstrap agreement: 55/59
-holding/wetting (mm/yr): ceh26 +31.88, ceh27 +0.32, ceh23 +0.03, D8 -1.88, ceh6 -4.95
-drying       (mm/yr): ceh3 -89.85*, nw8 -77.18, ceh20 -76.97, nw9 -71.21, ceh4 -70.41
+wells mapped: 59; significant: 1; bootstrap agreement: 54/59
+holding/wetting (mm/yr): ceh26 +34.96, D6 +6.85, D8 +6.80, ceh27 +5.09, ceh23 +3.27
+drying       (mm/yr): ceh20 -95.78, ceh3 -93.97*, ceh17 -78.24, nw8 -70.95, ceh4 -70.32
 
 === 2005_2019  (2005–2019) ===
-wells mapped: 59; significant: 7; bootstrap agreement: 24/59
-holding/wetting (mm/yr): ceh26 -4.83, ceh6 -9.25, ceh23 -16.73, nw4 -20.91, nw4b -26.40
-drying       (mm/yr): T41a -115.15, WMC2 -112.64, ceh20 -108.97, D25 -102.39, D9 -99.29
+wells mapped: 59; significant: 17; bootstrap agreement: 45/59
+holding/wetting (mm/yr): ceh26 -1.12, ceh6 -5.52, ceh23 -8.02, ceh28 -13.78, nw4 -15.07
+drying       (mm/yr): ceh20 -113.11, WMC2 -109.36*, T41a -107.40, ceh14 -99.73*, D38 -98.95*
 
 === 2005_2022  (2005–2022) ===
-wells mapped: 59; significant: 1; bootstrap agreement: 57/59
-holding/wetting (mm/yr): D6 +20.02, D8 +18.73, T41a +18.61, D15 +17.24, D9 +17.01
-drying       (mm/yr): nw8 -77.18, ceh15 -69.54, ceh3 -43.62*, nw9 -37.19, ceh8 -31.76
+wells mapped: 59; significant: 2; bootstrap agreement: 53/59
+holding/wetting (mm/yr): D6 +10.33, D8 +8.64, ceh28 +8.47, D15 +7.20, ceh27 +6.73
+drying       (mm/yr): ceh15 -81.94, nw8 -70.95, ceh3 -52.21*, nw9 -42.26*, ceh4 -37.55

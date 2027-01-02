@@ -1,13 +1,13 @@
 # `data/wu_ianglese3_daily.csv` — provenance
 
-Martin Hollingham's own weather station at Newborough, run on Weather Underground as **IANGLESE3**. Added 2026-10-25 to check whether the warren gets more rain than RAF Valley, the station that forces the model (D-278). Read only by `tools/wu_station.py`; no pipeline step reads it.
+Martin Hollingham's own weather station at Newborough, run on Weather Underground as **IANGLESE3**. Added 2026-10-25 to check whether the warren gets more rain than RAF Valley, the station that forces the model (D-278). Read by `tools/wu_station.py` and, since 2026-12-30, by Script 48j, which reports its ratio to RAF Valley beside the forest gauge's (D-394).
 
 ## Source
 
 | | |
 |---|---|
 | **Station** | IANGLESE3, a personal weather station owned and run by Martin Hollingham |
-| **Location** | 53.1641 N, 4.3595 W (as reported by the station): Newborough village, at the north-east edge of the warren |
+| **Location** | 53.1641 N, 4.3595 W (as reported by the station): Newborough village, at the north-east edge of the warren. The gauge stood on the roof of the house, in the same place throughout (Martin, 2026-12-30), so its catch may be slightly low or uneven |
 | **Product** | Weather Underground PWS history API, daily summary (`/v2/pws/history/daily`, metric units) |
 | **Downloaded** | 2026-10-25 by Martin, with the station owner's API key (the key is not stored in the repository) |
 | **Raw form** | one JSON file per day in `data/wu_ianglese3/` (5,875 days, 2007-12-15 to 2024-01-14, 24 MB), kept on the L14 and gitignored |

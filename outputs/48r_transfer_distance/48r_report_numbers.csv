@@ -1,0 +1,126 @@
+Parameter,Well,Era,Value,Unit,Note
+transferdist_n_wells,,,43.0,wells,"open-dune wells, each a target and a donor"
+transferdist_n_pairs,,,1806.0,pairs,"well and donor pairs, a well with itself left out"
+transferdist_own_r2,,,0.8895544372408051,-,"median r2, each open-dune well on its own coefficients, over the months the borrowed runs are scored on"
+transferdist_raw_band1_r2,,,0.88201326634228,-,the donor's level as it stands: median over 15 wells of the median r2 over the donors under 100 m away
+transferdist_raw_band2_r2,,,0.8855031064394258,-,the donor's level as it stands: median over 27 wells of the median r2 over the donors 100–200 m away
+transferdist_raw_band3_r2,,,0.88369527643234,-,the donor's level as it stands: median over 33 wells of the median r2 over the donors 200–300 m away
+transferdist_raw_band4_r2,,,0.8645821329699769,-,the donor's level as it stands: median over 43 wells of the median r2 over the donors 300–500 m away
+transferdist_raw_band5_r2,,,0.8610564980789912,-,the donor's level as it stands: median over 43 wells of the median r2 over the donors 500–1000 m away
+transferdist_raw_band6_r2,,,0.8325735128734385,-,the donor's level as it stands: median over 43 wells of the median r2 over the donors over 1000 m away
+transferdist_corr1_band1_r2,,,0.8820783635810335,-,the donor's level corrected by one shared reading: median over 15 wells of the median r2 over the donors under 100 m away
+transferdist_corr1_band2_r2,,,0.8855085176115047,-,the donor's level corrected by one shared reading: median over 27 wells of the median r2 over the donors 100–200 m away
+transferdist_corr1_band3_r2,,,0.8877694228283365,-,the donor's level corrected by one shared reading: median over 33 wells of the median r2 over the donors 200–300 m away
+transferdist_corr1_band4_r2,,,0.8675355192621363,-,the donor's level corrected by one shared reading: median over 43 wells of the median r2 over the donors 300–500 m away
+transferdist_corr1_band5_r2,,,0.8628386717603523,-,the donor's level corrected by one shared reading: median over 43 wells of the median r2 over the donors 500–1000 m away
+transferdist_corr1_band6_r2,,,0.8475884453890786,-,the donor's level corrected by one shared reading: median over 43 wells of the median r2 over the donors over 1000 m away
+transferdist_within_worse_r2,,,40.0,wells,"wells where the raw r2 worsens with distance (sign of the rank correlation), of 43"
+transferdist_own_abs_bias_m,,,0.050703231109076624,m,"median size of the mean error, each open-dune well on its own coefficients, over the months the borrowed runs are scored on"
+transferdist_raw_band1_abs_bias_m,,,0.0761547735391345,m,the donor's level as it stands: median over 15 wells of the median size of the mean error over the donors under 100 m away
+transferdist_raw_band2_abs_bias_m,,,0.12856837246861064,m,the donor's level as it stands: median over 27 wells of the median size of the mean error over the donors 100–200 m away
+transferdist_raw_band3_abs_bias_m,,,0.13045132567307796,m,the donor's level as it stands: median over 33 wells of the median size of the mean error over the donors 200–300 m away
+transferdist_raw_band4_abs_bias_m,,,0.17650219262751893,m,the donor's level as it stands: median over 43 wells of the median size of the mean error over the donors 300–500 m away
+transferdist_raw_band5_abs_bias_m,,,0.13338826831482212,m,the donor's level as it stands: median over 43 wells of the median size of the mean error over the donors 500–1000 m away
+transferdist_raw_band6_abs_bias_m,,,0.23962706898838823,m,the donor's level as it stands: median over 43 wells of the median size of the mean error over the donors over 1000 m away
+transferdist_corr1_band1_abs_bias_m,,,0.06932305733879238,m,the donor's level corrected by one shared reading: median over 15 wells of the median size of the mean error over the donors under 100 m away
+transferdist_corr1_band2_abs_bias_m,,,0.0710266816766227,m,the donor's level corrected by one shared reading: median over 27 wells of the median size of the mean error over the donors 100–200 m away
+transferdist_corr1_band3_abs_bias_m,,,0.09109958469409767,m,the donor's level corrected by one shared reading: median over 33 wells of the median size of the mean error over the donors 200–300 m away
+transferdist_corr1_band4_abs_bias_m,,,0.07406794466967773,m,the donor's level corrected by one shared reading: median over 43 wells of the median size of the mean error over the donors 300–500 m away
+transferdist_corr1_band5_abs_bias_m,,,0.08378345317631859,m,the donor's level corrected by one shared reading: median over 43 wells of the median size of the mean error over the donors 500–1000 m away
+transferdist_corr1_band6_abs_bias_m,,,0.1469833825419732,m,the donor's level corrected by one shared reading: median over 43 wells of the median size of the mean error over the donors over 1000 m away
+transferdist_within_worse_abs_bias_m,,,37.0,wells,"wells where the raw size of the mean error worsens with distance (sign of the rank correlation), of 43"
+transferdist_own_nse,,,0.8594050185486455,-,"median NSE, each open-dune well on its own coefficients, over the months the borrowed runs are scored on"
+transferdist_raw_band1_nse,,,0.7879535036833991,-,the donor's level as it stands: median over 15 wells of the median NSE over the donors under 100 m away
+transferdist_raw_band2_nse,,,0.7403004970959379,-,the donor's level as it stands: median over 27 wells of the median NSE over the donors 100–200 m away
+transferdist_raw_band3_nse,,,0.6981897957839375,-,the donor's level as it stands: median over 33 wells of the median NSE over the donors 200–300 m away
+transferdist_raw_band4_nse,,,0.6009642128685146,-,the donor's level as it stands: median over 43 wells of the median NSE over the donors 300–500 m away
+transferdist_raw_band5_nse,,,0.6913889595720524,-,the donor's level as it stands: median over 43 wells of the median NSE over the donors 500–1000 m away
+transferdist_raw_band6_nse,,,0.38509800988889065,-,the donor's level as it stands: median over 43 wells of the median NSE over the donors over 1000 m away
+transferdist_corr1_band1_nse,,,0.8212833779134563,-,the donor's level corrected by one shared reading: median over 15 wells of the median NSE over the donors under 100 m away
+transferdist_corr1_band2_nse,,,0.8276950645006829,-,the donor's level corrected by one shared reading: median over 27 wells of the median NSE over the donors 100–200 m away
+transferdist_corr1_band3_nse,,,0.7862334061022425,-,the donor's level corrected by one shared reading: median over 33 wells of the median NSE over the donors 200–300 m away
+transferdist_corr1_band4_nse,,,0.7804038221800917,-,the donor's level corrected by one shared reading: median over 43 wells of the median NSE over the donors 300–500 m away
+transferdist_corr1_band5_nse,,,0.7637337952564804,-,the donor's level corrected by one shared reading: median over 43 wells of the median NSE over the donors 500–1000 m away
+transferdist_corr1_band6_nse,,,0.6034277068529117,-,the donor's level corrected by one shared reading: median over 43 wells of the median NSE over the donors over 1000 m away
+transferdist_within_worse_nse,,,38.0,wells,"wells where the raw NSE worsens with distance (sign of the rank correlation), of 43"
+transferdist_band1_n_wells,,,15.0,wells,wells with a donor under 100 m away
+transferdist_band2_n_wells,,,27.0,wells,wells with a donor 100–200 m away
+transferdist_band3_n_wells,,,33.0,wells,wells with a donor 200–300 m away
+transferdist_band4_n_wells,,,43.0,wells,wells with a donor 300–500 m away
+transferdist_band5_n_wells,,,43.0,wells,wells with a donor 500–1000 m away
+transferdist_band6_n_wells,,,43.0,wells,wells with a donor over 1000 m away
+transferdist_n_wells_off,,,5.0,wells,"wells whose median donor misses the level by more than 0.5 m uncorrected: CEH21, CEH10, NW7, L7, NW1"
+transferdist_wells_off_corrected_max_m,,,0.27712711210776153,m,the largest median miss of those wells once corrected by one reading
+transferdist_nw1_on_nw2_raw_abs_bias_m,,,0.7309314614401726,m,"NW1 on NW2's coefficients, the donor's level as it stands"
+transferdist_nw1_on_nw2_corr1_abs_bias_m,,,0.0547275449871793,m,"NW1 on NW2's coefficients, the donor's level corrected by one shared reading"
+transferdist_nw2_on_nw1_raw_abs_bias_m,,,0.861050774236838,m,"NW2 on NW1's coefficients, the donor's level as it stands"
+transferdist_nw2_on_nw1_corr1_abs_bias_m,,,0.07725852991804254,m,"NW2 on NW1's coefficients, the donor's level corrected by one shared reading"
+transferdist_nw1_nw2_distance_m,,,34.759556786590416,m,distance from NW1 to NW2
+transferdist_nearest_open_n,,,43.0,wells,open: wells run on their nearest donor
+transferdist_nearest_open_own_r2,,,0.8895544372408051,-,"open, nearest donor, own coefficients: median r2 over 43 wells"
+transferdist_nearest_open_own_abs_bias_m,,,0.050703231109076624,m,"open, nearest donor, own coefficients: median size of the mean error over 43 wells"
+transferdist_nearest_open_own_nse,,,0.8594050185486455,-,"open, nearest donor, own coefficients: median NSE over 43 wells"
+transferdist_nearest_open_raw_r2,,,0.8855031064394258,-,"open, nearest donor, the donor's level as it stands: median r2 over 43 wells"
+transferdist_nearest_open_raw_abs_bias_m,,,0.08477726993779144,m,"open, nearest donor, the donor's level as it stands: median size of the mean error over 43 wells"
+transferdist_nearest_open_raw_nse,,,0.7806788119506978,-,"open, nearest donor, the donor's level as it stands: median NSE over 43 wells"
+transferdist_nearest_open_corr1_r2,,,0.8855085176115047,-,"open, nearest donor, the donor's level corrected by 1 shared reading: median r2 over 43 wells"
+transferdist_nearest_open_corr1_abs_bias_m,,,0.06481808082805085,m,"open, nearest donor, the donor's level corrected by 1 shared reading: median size of the mean error over 43 wells"
+transferdist_nearest_open_corr1_nse,,,0.8137935398246691,-,"open, nearest donor, the donor's level corrected by 1 shared reading: median NSE over 43 wells"
+transferdist_nearest_open_corr3_r2,,,0.8855091733896774,-,"open, nearest donor, the donor's level corrected by 3 shared readings: median r2 over 43 wells"
+transferdist_nearest_open_corr3_abs_bias_m,,,0.058540727434858386,m,"open, nearest donor, the donor's level corrected by 3 shared readings: median size of the mean error over 43 wells"
+transferdist_nearest_open_corr3_nse,,,0.8270697320426026,-,"open, nearest donor, the donor's level corrected by 3 shared readings: median NSE over 43 wells"
+transferdist_nearest_open_corr6_r2,,,0.8854918145275179,-,"open, nearest donor, the donor's level corrected by 6 shared readings: median r2 over 43 wells"
+transferdist_nearest_open_corr6_abs_bias_m,,,0.05624892289869498,m,"open, nearest donor, the donor's level corrected by 6 shared readings: median size of the mean error over 43 wells"
+transferdist_nearest_open_corr6_nse,,,0.8298904944471577,-,"open, nearest donor, the donor's level corrected by 6 shared readings: median NSE over 43 wells"
+transferdist_nearest_open_corr12_r2,,,0.8852596766886188,-,"open, nearest donor, the donor's level corrected by 12 shared readings: median r2 over 43 wells"
+transferdist_nearest_open_corr12_abs_bias_m,,,0.06108039807126723,m,"open, nearest donor, the donor's level corrected by 12 shared readings: median size of the mean error over 43 wells"
+transferdist_nearest_open_corr12_nse,,,0.8333645959178599,-,"open, nearest donor, the donor's level corrected by 12 shared readings: median NSE over 43 wells"
+transferdist_nearest_open_n_corrected_better,,,26.0,wells,"open: wells whose level is nearer once corrected by one reading, of 43"
+transferdist_nearest_open_any_month_abs_bias_m,,,0.05960360870543294,m,open: median miss with the one reading taken in a typical one of the first twelve shared months
+transferdist_nearest_open_worst_month_abs_bias_m,,,0.15465013457148322,m,open: median miss with the one reading taken in the worst of the first twelve shared months
+transferdist_nearest_coastal_n,,,5.0,wells,coastal: wells run on their nearest donor
+transferdist_nearest_coastal_own_r2,,,0.8474132886982961,-,"coastal, nearest donor, own coefficients: median r2 over 5 wells"
+transferdist_nearest_coastal_own_abs_bias_m,,,0.0105890290836061,m,"coastal, nearest donor, own coefficients: median size of the mean error over 5 wells"
+transferdist_nearest_coastal_own_nse,,,0.8469933695390817,-,"coastal, nearest donor, own coefficients: median NSE over 5 wells"
+transferdist_nearest_coastal_raw_r2,,,0.8720404378253507,-,"coastal, nearest donor, the donor's level as it stands: median r2 over 5 wells"
+transferdist_nearest_coastal_raw_abs_bias_m,,,0.5908707870825882,m,"coastal, nearest donor, the donor's level as it stands: median size of the mean error over 5 wells"
+transferdist_nearest_coastal_raw_nse,,,-3.4841884920460986,-,"coastal, nearest donor, the donor's level as it stands: median NSE over 5 wells"
+transferdist_nearest_coastal_corr1_r2,,,0.8612391154490638,-,"coastal, nearest donor, the donor's level corrected by 1 shared reading: median r2 over 5 wells"
+transferdist_nearest_coastal_corr1_abs_bias_m,,,0.035676770337958186,m,"coastal, nearest donor, the donor's level corrected by 1 shared reading: median size of the mean error over 5 wells"
+transferdist_nearest_coastal_corr1_nse,,,0.8539828884030191,-,"coastal, nearest donor, the donor's level corrected by 1 shared reading: median NSE over 5 wells"
+transferdist_nearest_coastal_corr3_r2,,,0.8641316684047452,-,"coastal, nearest donor, the donor's level corrected by 3 shared readings: median r2 over 5 wells"
+transferdist_nearest_coastal_corr3_abs_bias_m,,,0.026087818504359473,m,"coastal, nearest donor, the donor's level corrected by 3 shared readings: median size of the mean error over 5 wells"
+transferdist_nearest_coastal_corr3_nse,,,0.8489536989958704,-,"coastal, nearest donor, the donor's level corrected by 3 shared readings: median NSE over 5 wells"
+transferdist_nearest_coastal_corr6_r2,,,0.865981233263895,-,"coastal, nearest donor, the donor's level corrected by 6 shared readings: median r2 over 5 wells"
+transferdist_nearest_coastal_corr6_abs_bias_m,,,0.027685977143291948,m,"coastal, nearest donor, the donor's level corrected by 6 shared readings: median size of the mean error over 5 wells"
+transferdist_nearest_coastal_corr6_nse,,,0.8356641575107934,-,"coastal, nearest donor, the donor's level corrected by 6 shared readings: median NSE over 5 wells"
+transferdist_nearest_coastal_corr12_r2,,,0.8636594342876064,-,"coastal, nearest donor, the donor's level corrected by 12 shared readings: median r2 over 5 wells"
+transferdist_nearest_coastal_corr12_abs_bias_m,,,0.022305492521708076,m,"coastal, nearest donor, the donor's level corrected by 12 shared readings: median size of the mean error over 5 wells"
+transferdist_nearest_coastal_corr12_nse,,,0.8510339907987674,-,"coastal, nearest donor, the donor's level corrected by 12 shared readings: median NSE over 5 wells"
+transferdist_nearest_coastal_n_corrected_better,,,5.0,wells,"coastal: wells whose level is nearer once corrected by one reading, of 5"
+transferdist_nearest_coastal_any_month_abs_bias_m,,,0.035676770337957964,m,coastal: median miss with the one reading taken in a typical one of the first twelve shared months
+transferdist_nearest_coastal_worst_month_abs_bias_m,,,0.0858338865418179,m,coastal: median miss with the one reading taken in the worst of the first twelve shared months
+transferdist_nearest_main_n,,,10.0,wells,main: wells run on their nearest donor
+transferdist_nearest_main_own_r2,,,0.8647037980816457,-,"main, nearest donor, own coefficients: median r2 over 10 wells"
+transferdist_nearest_main_own_abs_bias_m,,,0.12790623074811108,m,"main, nearest donor, own coefficients: median size of the mean error over 10 wells"
+transferdist_nearest_main_own_nse,,,0.7395168617119942,-,"main, nearest donor, own coefficients: median NSE over 10 wells"
+transferdist_nearest_main_raw_r2,,,0.8071512167875111,-,"main, nearest donor, the donor's level as it stands: median r2 over 10 wells"
+transferdist_nearest_main_raw_abs_bias_m,,,0.19713209414013444,m,"main, nearest donor, the donor's level as it stands: median size of the mean error over 10 wells"
+transferdist_nearest_main_raw_nse,,,0.5890526390344875,-,"main, nearest donor, the donor's level as it stands: median NSE over 10 wells"
+transferdist_nearest_main_corr1_r2,,,0.8612215488343311,-,"main, nearest donor, the donor's level corrected by 1 shared reading: median r2 over 10 wells"
+transferdist_nearest_main_corr1_abs_bias_m,,,0.16392455015416998,m,"main, nearest donor, the donor's level corrected by 1 shared reading: median size of the mean error over 10 wells"
+transferdist_nearest_main_corr1_nse,,,0.6588304818506886,-,"main, nearest donor, the donor's level corrected by 1 shared reading: median NSE over 10 wells"
+transferdist_nearest_main_corr3_r2,,,0.8619680045076468,-,"main, nearest donor, the donor's level corrected by 3 shared readings: median r2 over 10 wells"
+transferdist_nearest_main_corr3_abs_bias_m,,,0.1627571452226006,m,"main, nearest donor, the donor's level corrected by 3 shared readings: median size of the mean error over 10 wells"
+transferdist_nearest_main_corr3_nse,,,0.6769418191547539,-,"main, nearest donor, the donor's level corrected by 3 shared readings: median NSE over 10 wells"
+transferdist_nearest_main_corr6_r2,,,0.8625351920158488,-,"main, nearest donor, the donor's level corrected by 6 shared readings: median r2 over 10 wells"
+transferdist_nearest_main_corr6_abs_bias_m,,,0.16252366423628684,m,"main, nearest donor, the donor's level corrected by 6 shared readings: median size of the mean error over 10 wells"
+transferdist_nearest_main_corr6_nse,,,0.681358499833074,-,"main, nearest donor, the donor's level corrected by 6 shared readings: median NSE over 10 wells"
+transferdist_nearest_main_corr12_r2,,,0.8631288237923856,-,"main, nearest donor, the donor's level corrected by 12 shared readings: median r2 over 10 wells"
+transferdist_nearest_main_corr12_abs_bias_m,,,0.1631657369486499,m,"main, nearest donor, the donor's level corrected by 12 shared readings: median size of the mean error over 10 wells"
+transferdist_nearest_main_corr12_nse,,,0.6710945235600467,-,"main, nearest donor, the donor's level corrected by 12 shared readings: median NSE over 10 wells"
+transferdist_nearest_main_n_corrected_better,,,5.0,wells,"main: wells whose level is nearer once corrected by one reading, of 10"
+transferdist_nearest_main_any_month_abs_bias_m,,,0.17360607578086878,m,main: median miss with the one reading taken in a typical one of the first twelve shared months
+transferdist_nearest_main_worst_month_abs_bias_m,,,0.21221462705206623,m,main: median miss with the one reading taken in the worst of the first twelve shared months
+transferdist_main_unidentified_n,,,9.0,wells,main-forest wells whose beta_3 the comparison window does not identify (Script 48g)
+transferdist_main_unidentified_nse_fwd,,,0.695884,-,"their median NSE forecast past January 2018, own coefficients (Script 48g)"

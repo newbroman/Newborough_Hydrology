@@ -23,20 +23,20 @@
   RESULT
 ------------------------------------------------------------------------------
   Spearman rank correlation of peak lag vs ridge distance:
-     rho = -0.1580
-     p   = 0.2730
-     n   = 50 wells with significant peak
+     rho = -0.1171
+     p   = 0.4230
+     n   = 49 wells with significant peak
 
-  Mean peak lag (all sig wells):      2.36 months
-  Median peak lag (all sig wells):    2.0 months
-  Peak lag standard deviation:        1.48 months
+  Mean peak lag (all sig wells):      5.00 months
+  Median peak lag (all sig wells):    5.0 months
+  Peak lag standard deviation:        2.96 months
 
   By cluster (significant wells only):
-     C1 (Lake Edge)  n= 7  mean lag = 2.00  mean |r| = 0.281
-     C2 (Dune)       n=21  mean lag = 2.00  mean |r| = 0.237
-     C3o (Western Dune, open) n=11  mean lag = 2.00  mean |r| = 0.190
-     C4 (Main Forest) n= 9  mean lag = 4.00  mean |r| = 0.185
-     C3f (Western Dune, forest) n= 1  mean lag = 2.00  mean |r| = 0.161
+     C1 (Lake Edge)  n= 7  mean lag = 2.71  mean |r| = 0.202
+     C2 (Dune)       n=17  mean lag = 4.88  mean |r| = 0.172
+     C3o (Western Dune, open) n=11  mean lag = 6.64  mean |r| = 0.178
+     C4 (Main Forest) n= 9  mean lag = 4.44  mean |r| = 0.199
+     C3f (Western Dune, forest) n= 5  mean lag = 6.00  mean |r| = 0.173
 
 ------------------------------------------------------------------------------
   INTERPRETATION

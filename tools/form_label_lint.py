@@ -28,7 +28,7 @@ Usage:
 """
 from __future__ import annotations
 
-__version__ = "1.3.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: declared inputs.
+__version__ = "1.4.2"  # 2026-12-31 (D-400): "fitted-level" (and the Welsh name) names Model B, as "balance-level" did. Was "1.4.1"  # 2026-12-30 (D-393, D-397): "balance-level" (and the Welsh name) names Model B, as "fitted-floor" did. Was "1.4.0"  # 2026-12-30: "without the state-space model" and the Welsh "rhyngdoriad rhydd" (free intercept) name the form. Was "1.3.1"  # Hollingham (2026) — 2026-12-08 (T-16 Step 0; Martin 2026-12-08: "1. Do Step 0 now (tooling only)"): the report_edits path(s) come from tools/doc_paths.py, no literal. Nothing moved: declared inputs.
 # 1.3.0  # Hollingham (2026) — 2026-11-25 (D-342): the forms' names, "fixed-floor" and "fitted-floor", and "the SSM"
 #   in a paper that uses only the fitted floor (D-342 (2)), name the form as "Model A/B" did.
 # 1.2.0  # Hollingham (2026) — 2026-11-24 (T-204, D-327): declares its inputs (tools/gate_inputs.py); SKIP when they are absent by
@@ -59,8 +59,8 @@ FIELD_KEY = re.compile(r"drain(age)?_share|drain_frac|drain_pct|(^|_)ET_(pct|fra
 # DEPTH, which is L_E itself (D-316 renamed depth_dependent_pet_efold_depth -> _L_E_m; the old spelling
 # stays so a document not yet refreshed is still skipped rather than newly flagged).
 FIELD_SKIP = re.compile(r"cluster_splithalf|_ari_|scrape_|_R2_|efold_depth|_L_E_m", re.I)
-FORM = re.compile(r"Model\s*A|Model\s*B|fixed[- ]floor|fitted[- ]floor|the SSM|SSM\b|no-intercept|free-intercept|without an intercept|with an intercept|"
-                  r"free intercept|intercept form|depth-dependent|model-free|without (a|either) model|observed|"
+FORM = re.compile(r"Model\s*A|Model\s*B|fixed[- ]floor|fitted[- ]floor|balance[- ]level|fitted[- ]level|lefel cydbwysedd|lefel a ffitiwyd|the SSM|SSM\b|no-intercept|free-intercept|without an intercept|with an intercept|"
+                  r"free intercept|intercept form|depth-dependent|model-free|without (a|either|the state-space) model|rhyngdoriad rhydd|observed|"
                   r"Pastas|recession ratio|seasonal recession|lag-1|autocorrelation|both forms|either form|"
                   r"each form|two forms|three estimators|four estimators|"
                   # the water balance fixes Sy from outside the fit, so its share is neither

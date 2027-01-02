@@ -37,7 +37,7 @@ single-step inversion. For each well:
       03_cluster_peak_months.csv) with RAF Valley monthly PET and
       rainfall climatology;
     - closed-form solution for the rainfall multiplier \u03bb gives P_flood
-      in mm directly comparable to the 521 mm mean annual winter total.
+      in mm directly comparable to the mean October-March total.
 
 Wells whose cluster lacks an entry in CLUSTER_PEAK_MONTH or in the
 mechanistic coefficients table are omitted from the P_flood map (the
@@ -76,7 +76,7 @@ Dependencies
     Skeletonisation: not required (map_utils handles DEM/IDW)
 """
 
-__version__ = "1.30.0"  # 2026-12-24 (D-384 web-tools note, card 11; Martin: "web tools should cite the papers, and should say unpublished until the refs are published"): build_forecaster_html fills the template's citation tokens and References list through utils.self_refs (tools/self_citations.csv), so the forecaster cites Papers M, U and 2 and, for what no paper carries, the technical report, each "Unpublished". No number moves; the CSVs are unchanged. Was "1.29.0"  # 2026-12-07 (J-61, T-229 Figs 41-44; Martin 19:27Z card "write them"): emits the wells each map draws by network, <map>_map_n_reference / _extended for summer_min, winter_max, pflood, flood_freq, so the drafted captions bind their counts. Additive; no number moves. Was "1.28.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the cluster keys of the four maps (11b_01..04) and the P_flood colour-bar bands name the groups by config.CLUSTER_SHORT (C1, C2, C3o, C4, C3f; D-348), not C1-C5. No number moves. Was "1.27.0"  # 2026-12-04 (J-16; Martin: "Q4 a (Script 11b emits the counts)"): 11b_07_summer_bands_by_group.csv, the five summer-minimum bands by group over every mapped well, with a total row; report numbers summer_min_band_count (per group), summer_min_n_wells (the map's base, all and per group) and pflood_n_wells_mapped (the P_flood map's base). The pflood_example2_difference_mm note no longer says the gap sits in intercept_B (it sits in slope_A since D-332); it names neither. No value moves. Was "1.26.0"  # 2026-11-27 (D-348): the per-cluster P_flood summary (11b_06: medians, m_P) from cluster-level wells (boundary and set-aside out); Coastal_Forest block commented as C3f. Was "1.25.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Model B thresholds: 03_03 and
+__version__ = "1.31.0"  # 2026-12-30 (changelog 2026-12-30b, D-394): the forecaster's winter baseline comes from the warren's rain record, not a live download of RAF Valley's, and the bundle carries valley_rain_factor, by which the page scales live RAF Valley rain. MEAN_WINTER_RAINFALL_MM (unused) removed. Was "1.30.0"  # 2026-12-24 (D-384 web-tools note, card 11; Martin: "web tools should cite the papers, and should say unpublished until the refs are published"): build_forecaster_html fills the template's citation tokens and References list through utils.self_refs (tools/self_citations.csv), so the forecaster cites Papers M, U and 2 and, for what no paper carries, the technical report, each "Unpublished". No number moves; the CSVs are unchanged. Was "1.29.0"  # 2026-12-07 (J-61, T-229 Figs 41-44; Martin 19:27Z card "write them"): emits the wells each map draws by network, <map>_map_n_reference / _extended for summer_min, winter_max, pflood, flood_freq, so the drafted captions bind their counts. Additive; no number moves. Was "1.28.0"  # 2026-12-07 (J-61, T-229 group (a); Martin 2026-12-07 "go ahead with the first group"): the cluster keys of the four maps (11b_01..04) and the P_flood colour-bar bands name the groups by config.CLUSTER_SHORT (C1, C2, C3o, C4, C3f; D-348), not C1-C5. No number moves. Was "1.27.0"  # 2026-12-04 (J-16; Martin: "Q4 a (Script 11b emits the counts)"): 11b_07_summer_bands_by_group.csv, the five summer-minimum bands by group over every mapped well, with a total row; report numbers summer_min_band_count (per group), summer_min_n_wells (the map's base, all and per group) and pflood_n_wells_mapped (the P_flood map's base). The pflood_example2_difference_mm note no longer says the gap sits in intercept_B (it sits in slope_A since D-332); it names neither. No value moves. Was "1.26.0"  # 2026-11-27 (D-348): the per-cluster P_flood summary (11b_06: medians, m_P) from cluster-level wells (boundary and set-aside out); Coastal_Forest block commented as C3f. Was "1.25.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). Model B thresholds: 03_03 and
 #   03_master_data carry Model B (free intercept alpha), so every per-well and per-cluster P_flood runs pflood_lambda at
 #   the implied datum z = DRAINAGE_DATUM - alpha/beta_3 (implied_datum_m, per well from 03_master_data, per cluster from
 #   03_03), where Model B is exactly Model A. A well (or fallback cluster) whose z is not below ground is left out of the
@@ -288,9 +288,9 @@ from utils import self_refs   # 1.30.0 (D-384): the page's citations and Referen
 # ─────────────────────────────────────────────────────────────────────────────
 INT_CLUSTER_MECHANISTIC = OUT_03_MECHANISTIC_TABLE   # 03_03_cluster_mechanistic_coefficients.csv
 INT_REGIONAL_AVERAGES   = INT_REGIONAL_AVG           # 03_regional_averages.csv
+from utils.paths import INT_RAIN_RECORD  # noqa: E402  the warren's rain record (Script 01, D-394)
 
 # Mean annual winter rainfall (Oct-Mar, monitoring period 2005-2026)
-MEAN_WINTER_RAINFALL_MM = 521
 
 # Sea boundary constants — rectangular fallback mask matching script 19
 # Shoreline anchors, shared with map_utils._SEA_*. Script 20 deliberately uses
@@ -1913,7 +1913,7 @@ def export_table10_spreadsheet() -> None:
     _hz = f"Oct-{MONTH_ABBREV[int(_lr['peak_month']) - 1]} ({len(_hm)} mo)"
     _hy_era = f"{_hz}; hydrological year {_wet_hy}"
     rn.add("wettest_oct_feb_mm", _wet_mm, unit="mm", era=_hy_era,
-           note=f"Wettest complete {_hz} rainfall total on record (RAF Valley, 01_climate.csv P_m), "
+           note=f"Wettest complete {_hz} rainfall total on record (the warren's rain record, 01_climate.csv P_m), "
                 "the longest cluster recharge horizon; seasons labelled by their closing year")
     rn.add("wettest_oct_feb_over_climatology", _wet_mm / _pc_lr, unit="", era=_hy_era,
            note=f"Wettest {_hz} total divided by that horizon's climatological total "
@@ -1932,61 +1932,17 @@ def export_table10_spreadsheet() -> None:
 # ─────────────────────────────────────────────────────────────────────────────
 # FORECASTER HTML BUILD
 # ─────────────────────────────────────────────────────────────────────────────
-def _raf_valley_winter_mean(fallback: float = 521.0) -> float:
+def _winter_rain_climatology() -> tuple[float, float]:
+    """(mean October-March rain, mm, of the winters ending 2006-2025; the factor that turns RAF Valley's rain into the warren's).
+
+    Both from Script 01's rain record (utils/warren_rain.py), so the page's winter baseline is on the rain the models were
+    fitted to. The page and the Well Logger app read RAF Valley's rain live, and multiply it by the factor.
     """
-    Fetch the Met Office RAF Valley monthly record at build time and compute
-    the mean Oct-Mar winter total over complete hydrological years 2006-2025
-    (i.e., winters starting Oct 2005 through Oct 2024). This is the
-    authoritative climatology the report cites as ~521 mm.
-
-    If the fetch fails (offline build, Met Office unreachable, format
-    change), fall back to the supplied value and emit a warning. The
-    forecaster itself does its own live fetch at page load, so a missing
-    climatology constant at build time is not fatal for the tool.
-    """
-    import urllib.request, urllib.error
-    url = "https://www.metoffice.gov.uk/pub/data/weather/uk/climate/stationdata/valleydata.txt"
-    try:
-        with urllib.request.urlopen(url, timeout=15) as resp:
-            text = resp.read().decode("utf-8", errors="replace")
-    except (urllib.error.URLError, TimeoutError) as e:
-        print(f"  [INFO] Met Office fetch failed ({e}); using report-cited "
-              f"climatology {fallback} mm as fallback.")
-        return fallback
-
-    # Parse: each data line is "yyyy mm tmax tmin af rain sun"
-    totals = {}   # hy -> list of monthly mm
-    for line in text.splitlines():
-        parts = line.strip().split()
-        if len(parts) < 6:
-            continue
-        try:
-            yr, mo = int(parts[0]), int(parts[1])
-        except ValueError:
-            continue
-        if not (1900 <= yr <= 2100 and 1 <= mo <= 12):
-            continue
-        rain_tok = parts[5]
-        if rain_tok == "---":
-            continue
-        try:
-            rain = float(rain_tok.replace("*", "").replace("#", ""))
-        except ValueError:
-            continue
-        if mo in (10, 11, 12, 1, 2, 3):
-            hy = yr + 1 if mo >= 10 else yr
-            totals.setdefault(hy, []).append(rain)
-
-    complete = [sum(v) for hy, v in totals.items()
-                if 2006 <= hy <= 2025 and len(v) == 6]
-    if not complete:
-        print(f"  [INFO] Met Office data parsed but no complete winters found; "
-              f"using fallback {fallback} mm.")
-        return fallback
-    mean_mm = sum(complete) / len(complete)
-    print(f"  Met Office RAF Valley Oct-Mar mean: {mean_mm:.0f} mm "
-          f"(n={len(complete)} complete winters, 2006-2025)")
-    return float(mean_mm)
+    r = pd.read_csv(INT_RAIN_RECORD, parse_dates=["Date"]).set_index("Date")
+    w = r["P_m"][r.index.month.isin([10, 11, 12, 1, 2, 3])] * 1000.0
+    by = w.groupby(w.index.year + (w.index.month >= 10)).agg(["sum", "count"]).loc[2006:2025]
+    v = r[r["source"].str.startswith("RAF Valley")].dropna(subset=["P_m", "valley_m"])
+    return float(by.loc[by["count"] == 6, "sum"].mean()), float(v["P_m"].sum() / v["valley_m"].sum())
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -2227,12 +2183,9 @@ def _build_forecaster_data_bundle() -> dict:
     bundle["P_clim"] = {int(m): float(v) for m, v in P_clim.items()}
     bundle["PET_clim"] = {int(m): float(v) for m, v in PET_clim.items()}
 
-    # Authoritative Oct-Mar winter climatology: fetched from the Met Office
-    # RAF Valley monthly record at build time. The climatology in
-    # 03_regional_averages.csv has gaps where groundwater data is missing
-    # which biases any rainfall average computed from it downwards. The
-    # Met Office file has no such gaps for 2005-2026.
-    bundle["winter_climatology_mm"] = _raf_valley_winter_mean(fallback=521.0)
+    # The Oct-Mar winter climatology and the factor for live RAF Valley rain, from the rain record itself:
+    # 03_regional_averages.csv has gaps where groundwater data is missing, which bias an average downwards.
+    bundle["winter_climatology_mm"], bundle["valley_rain_factor"] = _winter_rain_climatology()
 
     # The displacement reference depth of the monthly recurrence
     #   h(t) = (1-b3)*h(t-1) + b1*lambda*P_clim(t) - b2*PET_clim(t) - b3*D

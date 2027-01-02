@@ -52,7 +52,7 @@ OUTPUTS (outputs/39c_hindcast_extremes/)
 """
 from __future__ import annotations
 
-__version__ = "1.0.0"  # Hollingham (2026) - 2026-12-29 (changelog 2026-12-29a; SQ-12; Martin, NRG coordinator chat: "But what we haven't done is look at the 1989 to 96 dry spell along with the 2005 to 2009 wet spell to see what there might be"). First issue.
+__version__ = "1.0.2"  # 2026-12-31 (changelog 2026-12-31j; D-400): the text it writes says "fitted level", not "balance level"; earlier: 2026-12-30 (changelog 2026-12-30b; D-393, D-397): chart labels say "balance-level model" (was "fitted-floor model"). Labels only; no value moves. Was "1.0.0"  # Hollingham (2026) - 2026-12-29 (changelog 2026-12-29a; SQ-12; Martin, NRG coordinator chat: "But what we haven't done is look at the 1989 to 96 dry spell along with the 2005 to 2009 wet spell to see what there might be"). First issue.
 
 import argparse
 import importlib.util
@@ -83,7 +83,7 @@ SCRIPT_ID = "39c"
 PERIODS = ("8996", "0509")
 PLABEL = {"8996": "1989\u201396", "0509": "2005\u201309"}
 MODELS = ("B", "TS2", "TS1")
-MLABEL = {"B": "the fitted-floor model", "TS2": "the two-store Pastas model (Script 50d's form)",
+MLABEL = {"B": "the fitted-level model", "TS2": "the two-store Pastas model (Script 50d's form)",
           "TS1": "the single-store Pastas model (Script 50d's form)"}
 GREEN = "#1f7a4d"
 DRY_FACE = "#d9a441"
@@ -190,7 +190,7 @@ def plot(yr: pd.DataFrame, cand: str, clabel: str, r: dict, fig_path) -> None:
         for x, y, t in zip(d[cand], d["error_m_B"], d["year"]):
             ax.annotate(str(int(t)), (x, y), xytext=(4, 3), textcoords="offset points", fontsize=7, color="#333333")
     ax.set_xlabel(clabel, fontsize=8.5)
-    ax.set_ylabel("annual mean error of the fitted-floor model (m),\nmedian open-ground well; positive = model too high",
+    ax.set_ylabel("annual mean error of the fitted-level model (m),\nmedian open-ground well; positive = model too high",
                   fontsize=8.5)
     ax.set_title(f"Annual hindcast error against {clabel.split(' (')[0]}: r over both periods {r['pooled']:+.2f}",
                  fontsize=9, loc="left")

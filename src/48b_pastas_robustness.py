@@ -52,7 +52,7 @@ OUTPUTS (outputs/48b_pastas_robustness/; the file names are those it had as E20)
 """
 from __future__ import annotations
 
-__version__ = "1.1.0"  # 2026-12-29 (changelog 2026-12-29b; D-392 (2), (5); Martin 2026-12-29: "I approve"). WHY: Paper M is defined on the open set config.OPEN_SET_NAME (utils/well_sets.open_set_wells(): open dune, first read in 2010 or before; 43 wells). Test 1 gains the open set as a well set (pastasrob_split_*_open43, pastasrob_n_wells_open43) and the common identified set within it (pastasrob_split_{fwd,rev}_{ff,pastas,fixed}_median_common_open43, _n_common_open43, _delta_common_open43); test 3 re-runs the falls over the open-set pair wells (50_66 gains well sets paper_open43 and common_open43; pastasrob_fall_{epoch}_{ff,pastas}_{paper,common}_p{10,50,90}_open43 and their counts). Test 2 is already on open ground (Script 39's). The verdict table, the orderings and every existing key are unchanged: no verdict row is added for the open set. Was "1.0.0"  # Hollingham (2026) - 2026-12-27 (D-387; Martin 2026-12-27: "If a script needs a new number, we should not just bury it inside an existing script"). First issue as its own step: utils/pastas_robustness.py 1.0.0 (Script 50e 1.4.0's E20) moved here whole, with main() and its own 48b_report_numbers.csv; keys and output file names unchanged. Test 1 no longer scores a month Script 01 filled (D-387), as Script 48 1.46.0's _free_run_nse does not. Was, as the module, "1.0.0"  # 2026-12-27. First issue, Script 50e 1.4.0's E20 (changelog 2026-12-27k; Martin, NRG coordinator chat: "the Pastas re-run becomes a pipeline step"). Ports scratch/pastas_rerun/{common,test1_split,test2_hindcast,test3_projection,summarise}.py and reproduces its numbers; the fixed-floor comparators are read from the committed outputs, not typed.
+__version__ = "1.1.1"  # 2026-12-30 (changelog 2026-12-30b; SQ-27): the fixed floor's depth in every label is read from DRAINAGE_DATUM, to one decimal, so that Script 48l can run this script at 3.0 m. No value moves. Was "1.1.0"  # 2026-12-29 (changelog 2026-12-29b; D-392 (2), (5); Martin 2026-12-29: "I approve"). WHY: Paper M is defined on the open set config.OPEN_SET_NAME (utils/well_sets.open_set_wells(): open dune, first read in 2010 or before; 43 wells). Test 1 gains the open set as a well set (pastasrob_split_*_open43, pastasrob_n_wells_open43) and the common identified set within it (pastasrob_split_{fwd,rev}_{ff,pastas,fixed}_median_common_open43, _n_common_open43, _delta_common_open43); test 3 re-runs the falls over the open-set pair wells (50_66 gains well sets paper_open43 and common_open43; pastasrob_fall_{epoch}_{ff,pastas}_{paper,common}_p{10,50,90}_open43 and their counts). Test 2 is already on open ground (Script 39's). The verdict table, the orderings and every existing key are unchanged: no verdict row is added for the open set. Was "1.0.0"  # Hollingham (2026) - 2026-12-27 (D-387; Martin 2026-12-27: "If a script needs a new number, we should not just bury it inside an existing script"). First issue as its own step: utils/pastas_robustness.py 1.0.0 (Script 50e 1.4.0's E20) moved here whole, with main() and its own 48b_report_numbers.csv; keys and output file names unchanged. Test 1 no longer scores a month Script 01 filled (D-387), as Script 48 1.46.0's _free_run_nse does not. Was, as the module, "1.0.0"  # 2026-12-27. First issue, Script 50e 1.4.0's E20 (changelog 2026-12-27k; Martin, NRG coordinator chat: "the Pastas re-run becomes a pipeline step"). Ports scratch/pastas_rerun/{common,test1_split,test2_hindcast,test3_projection,summarise}.py and reproduces its numbers; the fixed-floor comparators are read from the committed outputs, not typed.
 
 import argparse
 import importlib.util
@@ -356,7 +356,7 @@ def summarise(rr, d1: pd.DataFrame, h: pd.DataFrame, p3: pd.DataFrame, cw: pd.Da
         dc = vrow(1, f"split NSE {k}", "common", ffc, pac, int(idf.sum()))
         dp = vrow(1, f"split NSE {k}", "paper", ffp, pap, len(d1))
         holds = bool(pac > fixp and pac > fixc)
-        vrow(1, f"split NSE {k}: Pastas above the fixed floor at {config.DRAINAGE_DATUM:g} m", "common", fixc, pac,
+        vrow(1, f"split NSE {k}: Pastas above the fixed floor at {config.DRAINAGE_DATUM:.1f} m", "common", fixc, pac,
              int(idf.sum()), kind="order", holds=holds, note=f"fixed floor paper set {fixp:.3f}")
         W = f"{k}; {T1}; NSE over the test side's read months less its first (Script 48 _free_run_nse)"
         rr.add(f"pastasrob_split_{k}_ff_median_paper", ffp, unit="NSE", note=f"fitted floor (48_04 nse_{k}_B), all {len(d1)} wells; {W}")
@@ -369,7 +369,7 @@ def summarise(rr, d1: pd.DataFrame, h: pd.DataFrame, p3: pd.DataFrame, cw: pd.Da
         rr.add(f"pastasrob_split_{k}_delta_common", dc, unit="NSE", note=f"Pastas less fitted floor, common set; material beyond {TOL:g}")
         rr.add(f"pastasrob_split_{k}_delta_paper", dp, unit="NSE", note="Pastas less fitted floor, paper set")
         rr.add(f"pastasrob_split_{k}_share_pastas_better_common", float((cs[f"pastas_nse_{k}"] > cs[f"nse_{k}_B"]).mean()), unit="fraction", note="share of common-set wells where Pastas scores above the fitted floor")
-        rr.add(f"pastasrob_split_{k}_fixed_median_paper", fixp, unit="NSE", note=f"fixed floor at {config.DRAINAGE_DATUM:g} m (48_04 nse_{k}_A), paper set")
+        rr.add(f"pastasrob_split_{k}_fixed_median_paper", fixp, unit="NSE", note=f"fixed floor at {config.DRAINAGE_DATUM:.1f} m (48_04 nse_{k}_A), paper set")
         rr.add(f"pastasrob_split_{k}_fixed_median_common", fixc, unit="NSE", note="fixed floor, common set")
         rr.add(f"pastasrob_split_{k}_material", material(dc), unit="text", note=f"common set, |delta| > {TOL:g}")
         rr.add(f"pastasrob_split_{k}_above_fixed", "yes" if holds else "no", unit="text", note="Pastas's common-set median above the fixed floor's, paper and common sets")
@@ -385,7 +385,7 @@ def summarise(rr, d1: pd.DataFrame, h: pd.DataFrame, p3: pd.DataFrame, cw: pd.Da
         rr.add(f"pastasrob_split_{k}_pastas_median_common_{_S}", cs[f"pastas_nse_{k}"].median(), unit="NSE",
                note=f"Pastas, the same wells; {W}")
         rr.add(f"pastasrob_split_{k}_fixed_median_common_{_S}", cs[f"nse_{k}_A"].median(), unit="NSE",
-               note=f"fixed floor at {config.DRAINAGE_DATUM:g} m, the same wells; {W}")
+               note=f"fixed floor at {config.DRAINAGE_DATUM:.1f} m, the same wells; {W}")
         rr.add(f"pastasrob_split_{k}_delta_common_{_S}", cs[f"pastas_nse_{k}"].median() - cs[f"nse_{k}_B"].median(),
                unit="NSE", note=f"Pastas less fitted floor, open-set common set; {W}")
         rr.add(f"pastasrob_split_{k}_n_common_{_S}", int(idf.sum()), unit="count", note=f"open-set common identified set; {W}")
@@ -435,12 +435,12 @@ def summarise(rr, d1: pd.DataFrame, h: pd.DataFrame, p3: pd.DataFrame, cw: pd.Da
         rr.add(f"pastasrob_hind_open_{q}_pastas_common", pac, unit=unit, note=f"Pastas, common set; {T2}")
         rr.add(f"pastasrob_hind_open_{q}_delta_common", dc, unit=unit, note=f"Pastas less fitted floor, common set; material beyond {TOL:g}")
         rr.add(f"pastasrob_hind_open_{q}_material", material(dc), unit="text", note=f"common set, |delta| > {TOL:g}")
-        rr.add(f"pastasrob_hind_open_{q}_fixed_paper", fix, unit=unit, note=f"fixed floor at {config.DRAINAGE_DATUM:g} m (39_01), median; {T2}")
+        rr.add(f"pastasrob_hind_open_{q}_fixed_paper", fix, unit=unit, note=f"fixed floor at {config.DRAINAGE_DATUM:.1f} m (39_01), median; {T2}")
     pnse, pbias = opc["pastas_nse"].median(), opc["pastas_bias_m"].median()
     fixn = op["ffA37_nse"].median()
     vrow(2, "1989-96 open ground: Pastas bias positive (too high)", "common", np.nan, pbias, len(opc), kind="order", holds=bool(pbias > 0))
     vrow(2, "1989-96 open ground: Pastas NSE positive", "common", np.nan, pnse, len(opc), kind="order", holds=bool(pnse > 0))
-    vrow(2, f"1989-96 open ground: Pastas NSE above the fixed floor at {config.DRAINAGE_DATUM:g} m", "common", fixn, pnse,
+    vrow(2, f"1989-96 open ground: Pastas NSE above the fixed floor at {config.DRAINAGE_DATUM:.1f} m", "common", fixn, pnse,
          len(opc), kind="order", holds=bool(pnse > fixn))
     for r in h.itertuples():
         w = normalize_well_name(r.well)
@@ -462,7 +462,7 @@ def summarise(rr, d1: pd.DataFrame, h: pd.DataFrame, p3: pd.DataFrame, cw: pd.Da
     # ---- test 3
     p = p3.set_index(["model", "well_set", "epoch"])
     b50 = pd.read_csv(OUT_50B_REPORT_NUMBERS).set_index("Parameter")["Value"]
-    T3 = (f"UKCP18 RCP8.5, {METHOD} PET, the pair wells of 50_08 at {config.DRAINAGE_DATUM:g} m; 50th percentile over "
+    T3 = (f"UKCP18 RCP8.5, {METHOD} PET, the pair wells of 50_08 at {config.DRAINAGE_DATUM:.1f} m; 50th percentile over "
           "the samples of the median over wells; a fall quoted positive")
     falls_p = {}
     for e in config.UKCP18_SCENARIOS:
@@ -485,7 +485,7 @@ def summarise(rr, d1: pd.DataFrame, h: pd.DataFrame, p3: pd.DataFrame, cw: pd.Da
         rr.add(f"pastasrob_fall_{e}_delta_common", dc, unit="m", note=f"Pastas less fitted floor, common set; material beyond {TOL:g} m")
         rr.add(f"pastasrob_fall_{e}_delta_paper", dp, unit="m", note="Pastas less fitted floor, paper set")
         rr.add(f"pastasrob_fall_{e}_material", material(dc), unit="text", note=f"common set, |delta| > {TOL:g} m")
-        rr.add(f"pastasrob_fall_{e}_fixed_paper", fix, unit="m", note=f"fixed floor at {config.DRAINAGE_DATUM:g} m (50b_report_numbers model_a p50)")
+        rr.add(f"pastasrob_fall_{e}_fixed_paper", fix, unit="m", note=f"fixed floor at {config.DRAINAGE_DATUM:.1f} m (50b_report_numbers model_a p50)")
         vrow(3, f"summer fall {e}: Pastas below the fixed floor", "paper and common", fix, max(pac, pap), n_p,
              kind="order", holds=bool(max(pac, pap) < fix))
         falls_p[e] = (pac, pap)

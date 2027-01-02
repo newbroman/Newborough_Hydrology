@@ -1,0 +1,63 @@
+Parameter,Well,Era,Value,Unit,Note
+felledblock_felled_block_nse_window,,,0.8735143896647721,-,felled_block: median nse_window of the fitted-level model over 5 wells
+felledblock_felled_block_nse_fwd,,,0.6637585144289437,-,felled_block: median nse_fwd of the fitted-level model over 5 wells
+felledblock_felled_block_nse_rev,,,0.8593564632796936,-,felled_block: median nse_rev of the fitted-level model over 5 wells
+felledblock_felled_block_n,,,5.0,wells,felled_block: wells
+felledblock_felled_block_n_identified,,,1.0,wells,felled_block: wells whose beta_3 the window identifies
+felledblock_wmc3_nse_window,,,0.849136578913848,-,wmc3: median nse_window of the fitted-level model over 1 wells
+felledblock_wmc3_nse_fwd,,,0.8214485208221496,-,wmc3: median nse_fwd of the fitted-level model over 1 wells
+felledblock_wmc3_nse_rev,,,0.7036578153343911,-,wmc3: median nse_rev of the fitted-level model over 1 wells
+felledblock_wmc3_n,,,1.0,wells,wmc3: wells
+felledblock_wmc3_n_identified,,,1.0,wells,wmc3: wells whose beta_3 the window identifies
+felledblock_main_forest_nse_window,,,0.8304646349985612,-,main_forest: median nse_window of the fitted-level model over 10 wells
+felledblock_main_forest_nse_fwd,,,-0.7702740335704038,-,main_forest: median nse_fwd of the fitted-level model over 10 wells
+felledblock_main_forest_nse_rev,,,0.8140215434639064,-,main_forest: median nse_rev of the fitted-level model over 10 wells
+felledblock_main_forest_n,,,10.0,wells,main_forest: wells
+felledblock_main_forest_n_identified,,,1.0,wells,main_forest: wells whose beta_3 the window identifies
+felledblock_open_dune_nse_window,,,0.8956259297407214,-,open_dune: median nse_window of the fitted-level model over 43 wells
+felledblock_open_dune_nse_fwd,,,0.8680681202108098,-,open_dune: median nse_fwd of the fitted-level model over 42 wells
+felledblock_open_dune_nse_rev,,,0.8655622803434073,-,open_dune: median nse_rev of the fitted-level model over 43 wells
+felledblock_open_dune_n,,,43.0,wells,open_dune: wells
+felledblock_open_dune_n_identified,,,43.0,wells,open_dune: wells whose beta_3 the window identifies
+felledblock_fe1_nse_window,,,0.8533732156448457,-,FE1: nse_window
+felledblock_fe1_nse_fwd,,,0.18517437318900343,-,FE1: nse_fwd
+felledblock_fe1_nse_rev,,,0.8983937759088724,-,FE1: nse_rev
+felledblock_fe1_beta_3,,,0.02621574599109251,-,FE1: beta_3
+felledblock_fe1_balance_level_m,,,-2.684189495381246,-,FE1: balance_level_m
+felledblock_fe1_distance_to_block_m,,,45.56503865778269,-,FE1: distance_to_block_m
+felledblock_fe1_months_before_felling,,,29.0,-,FE1: months_before_felling
+felledblock_fe2_nse_window,,,0.8823893720234564,-,FE2: nse_window
+felledblock_fe2_nse_fwd,,,0.8085175298690755,-,FE2: nse_fwd
+felledblock_fe2_nse_rev,,,0.8045217689538431,-,FE2: nse_rev
+felledblock_fe2_beta_3,,,0.05531283038583653,-,FE2: beta_3
+felledblock_fe2_balance_level_m,,,-3.666507365577184,-,FE2: balance_level_m
+felledblock_fe2_distance_to_block_m,,,0.0,-,FE2: distance_to_block_m
+felledblock_fe2_months_before_felling,,,29.0,-,FE2: months_before_felling
+felledblock_fe3_nse_window,,,0.8872966144701522,-,FE3: nse_window
+felledblock_fe3_nse_fwd,,,0.8781461481809919,-,FE3: nse_fwd
+felledblock_fe3_nse_rev,,,0.783355208109743,-,FE3: nse_rev
+felledblock_fe3_beta_3,,,0.0810286504770941,-,FE3: beta_3
+felledblock_fe3_balance_level_m,,,-3.2704902380377225,-,FE3: balance_level_m
+felledblock_fe3_distance_to_block_m,,,36.275752436868586,-,FE3: distance_to_block_m
+felledblock_fe3_months_before_felling,,,9.0,-,FE3: months_before_felling
+felledblock_fe4_nse_window,,,0.8735143896647721,-,FE4: nse_window
+felledblock_fe4_nse_fwd,,,0.6637585144289437,-,FE4: nse_fwd
+felledblock_fe4_nse_rev,,,0.8630814680066978,-,FE4: nse_rev
+felledblock_fe4_beta_3,,,0.03907841768357847,-,FE4: beta_3
+felledblock_fe4_balance_level_m,,,-4.639969271513336,-,FE4: balance_level_m
+felledblock_fe4_distance_to_block_m,,,0.0,-,FE4: distance_to_block_m
+felledblock_fe4_months_before_felling,,,1.0,-,FE4: months_before_felling
+felledblock_lis1_nse_window,,,0.8425355485780115,-,LIS1: nse_window
+felledblock_lis1_nse_fwd,,,0.6028458705645218,-,LIS1: nse_fwd
+felledblock_lis1_nse_rev,,,0.8593564632796936,-,LIS1: nse_rev
+felledblock_lis1_beta_3,,,0.041301829376602366,-,LIS1: beta_3
+felledblock_lis1_balance_level_m,,,-2.450342359991158,-,LIS1: balance_level_m
+felledblock_lis1_distance_to_block_m,,,91.890452496675,-,LIS1: distance_to_block_m
+felledblock_lis1_months_before_felling,,,1.0,-,LIS1: months_before_felling
+felledblock_wmc3_nse_window,,,0.849136578913848,-,WMC3: nse_window
+felledblock_wmc3_nse_fwd,,,0.8214485208221496,-,WMC3: nse_fwd
+felledblock_wmc3_nse_rev,,,0.7036578153343911,-,WMC3: nse_rev
+felledblock_wmc3_beta_3,,,0.08864583939349924,-,WMC3: beta_3
+felledblock_wmc3_balance_level_m,,,-2.1374518670936675,-,WMC3: balance_level_m
+felledblock_wmc3_distance_to_block_m,,,0.0,-,WMC3: distance_to_block_m
+felledblock_wmc3_months_before_felling,,,88.0,-,WMC3: months_before_felling

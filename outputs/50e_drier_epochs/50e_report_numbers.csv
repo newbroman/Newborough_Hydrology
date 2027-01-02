@@ -5,181 +5,181 @@ beta3_bound_B_n_e13,,,6.0,count,"Model B fits with beta_3 held at its lower boun
 beta3_bound_B_n_fitted_e13,,,40.0,count,Model B fits made (the denominator of beta3_bound_B_n_e13): E13's centroid fits under each evaporation estimate (50_32)
 forest_forcing_verdict_C4,,,1.0,code,"C4: not resolved (2 supported, 1 not resolved, 0 not supported); E10, the forest forcing test, rule fixed before the run (D-260)"
 forest_forcing_best_variant_C4,,,0.0,code,"C4: best of F1-F3 by summed Model A BIC, counted only where it is below F0's (0 none: F0 stands; 1 interception, 2 interception with the canopy, 3 and a post-felling evaporation coefficient; D-349: F1 is F0 under BIC and cannot win a tie)"
-forest_forcing_dbic_F1_C4,,,0.0,BIC,"C4: summed Model A BIC of F0 minus F1's - zero up to float noise, since a constant scaling of P is absorbed by beta_1 (D-349)"
-forest_forcing_fwd_nse_F0_median_C4,,,0.18784975868140963,,"C4: median forward NSE, Model A, observed forcing"
-forest_forcing_fwd_nse_best_median_C4,,,0.18784975868140963,,"C4: median forward NSE, Model A, best forcing"
-forest_forcing_fwd_gain_F1_C4,,,4.3853809472693683e-14,,"C4: median forward NSE gain over F0, Model A, F1"
-forest_forcing_fwd_gain_F2_C4,,,0.306410195600356,,"C4: median forward NSE gain over F0, Model A, F2"
-forest_forcing_fwd_gain_F3_C4,,,0.306410195600356,,"C4: median forward NSE gain over F0, Model A, F3"
-forest_forcing_n_identified_B_best_C4,,,3.0,wells,C4: wells whose Model B beta_3 is identified under the best forcing (of 9)
-forest_forcing_n_identified_B_F0_C4,,,3.0,wells,C4: wells whose Model B beta_3 is identified under the observed forcing
-forest_forcing_season_contrast_F0_median_C4,,,-0.018764101681496993,m,"C4: median summer-minus-winter one-step residual, Model A, observed forcing"
-forest_forcing_season_contrast_best_median_C4,,,-0.018764101681496993,m,"C4: median summer-minus-winter one-step residual, Model A, best forcing"
+forest_forcing_dbic_F1_C4,,,-9.094947017729282e-13,BIC,"C4: summed Model A BIC of F0 minus F1's - zero up to float noise, since a constant scaling of P is absorbed by beta_1 (D-349)"
+forest_forcing_fwd_nse_F0_median_C4,,,0.7509050115155073,,"C4: median forward NSE, Model A, observed forcing"
+forest_forcing_fwd_nse_best_median_C4,,,0.7509050115155073,,"C4: median forward NSE, Model A, best forcing"
+forest_forcing_fwd_gain_F1_C4,,,1.3322676295501878e-15,,"C4: median forward NSE gain over F0, Model A, F1"
+forest_forcing_fwd_gain_F2_C4,,,0.0407257673043232,,"C4: median forward NSE gain over F0, Model A, F2"
+forest_forcing_fwd_gain_F3_C4,,,0.0407257673043232,,"C4: median forward NSE gain over F0, Model A, F3"
+forest_forcing_n_identified_B_best_C4,,,1.0,wells,C4: wells whose Model B beta_3 is identified under the best forcing (of 9)
+forest_forcing_n_identified_B_F0_C4,,,1.0,wells,C4: wells whose Model B beta_3 is identified under the observed forcing
+forest_forcing_season_contrast_F0_median_C4,,,-0.013001810354885653,m,"C4: median summer-minus-winter one-step residual, Model A, observed forcing"
+forest_forcing_season_contrast_best_median_C4,,,-0.013001810354885653,m,"C4: median summer-minus-winter one-step residual, Model A, best forcing"
 forest_forcing_dbic_best_C4,,,0.0,BIC,C4: summed Model A BIC of F0 minus the best forcing's (positive favours the forcing)
 forest_forcing_verdict_C5,,,1.0,code,"C5: not resolved (2 supported, 1 not resolved, 0 not supported); E10, the forest forcing test, rule fixed before the run (D-260)"
 forest_forcing_best_variant_C5,,,0.0,code,"C5: best of F1-F3 by summed Model A BIC, counted only where it is below F0's (0 none: F0 stands; 1 interception, 2 interception with the canopy, 3 and a post-felling evaporation coefficient; D-349: F1 is F0 under BIC and cannot win a tie)"
-forest_forcing_dbic_F1_C5,,,-9.094947017729282e-13,BIC,"C5: summed Model A BIC of F0 minus F1's - zero up to float noise, since a constant scaling of P is absorbed by beta_1 (D-349)"
-forest_forcing_fwd_nse_F0_median_C5,,,0.6298866008107011,,"C5: median forward NSE, Model A, observed forcing"
-forest_forcing_fwd_nse_best_median_C5,,,0.6298866008107011,,"C5: median forward NSE, Model A, best forcing"
-forest_forcing_fwd_gain_F1_C5,,,2.19824158875781e-14,,"C5: median forward NSE gain over F0, Model A, F1"
-forest_forcing_fwd_gain_F2_C5,,,0.17126083868233333,,"C5: median forward NSE gain over F0, Model A, F2"
-forest_forcing_fwd_gain_F3_C5,,,0.17126083868233333,,"C5: median forward NSE gain over F0, Model A, F3"
+forest_forcing_dbic_F1_C5,,,0.0,BIC,"C5: summed Model A BIC of F0 minus F1's - zero up to float noise, since a constant scaling of P is absorbed by beta_1 (D-349)"
+forest_forcing_fwd_nse_F0_median_C5,,,0.8721207582498971,,"C5: median forward NSE, Model A, observed forcing"
+forest_forcing_fwd_nse_best_median_C5,,,0.8721207582498971,,"C5: median forward NSE, Model A, best forcing"
+forest_forcing_fwd_gain_F1_C5,,,8.881784197001252e-16,,"C5: median forward NSE gain over F0, Model A, F1"
+forest_forcing_fwd_gain_F2_C5,,,-0.17126546555268807,,"C5: median forward NSE gain over F0, Model A, F2"
+forest_forcing_fwd_gain_F3_C5,,,-0.17126546555268807,,"C5: median forward NSE gain over F0, Model A, F3"
 forest_forcing_n_identified_B_best_C5,,,7.0,wells,C5: wells whose Model B beta_3 is identified under the best forcing (of 7)
 forest_forcing_n_identified_B_F0_C5,,,7.0,wells,C5: wells whose Model B beta_3 is identified under the observed forcing
-forest_forcing_season_contrast_F0_median_C5,,,-0.018720575038481808,m,"C5: median summer-minus-winter one-step residual, Model A, observed forcing"
-forest_forcing_season_contrast_best_median_C5,,,-0.018720575038481808,m,"C5: median summer-minus-winter one-step residual, Model A, best forcing"
+forest_forcing_season_contrast_F0_median_C5,,,-0.013163405782704234,m,"C5: median summer-minus-winter one-step residual, Model A, observed forcing"
+forest_forcing_season_contrast_best_median_C5,,,-0.013163405782704234,m,"C5: median summer-minus-winter one-step residual, Model A, best forcing"
 forest_forcing_dbic_best_C5,,,0.0,BIC,C5: summed Model A BIC of F0 minus the best forcing's (positive favours the forcing)
-forest_forcing_posthoc_fwd_nse_F0_inner_C4,,,0.18784975868140963,,"C4: POST HOC, outside the D-260 rule - median forward NSE, Model A, F0, inner wells (edge = clearfell_common.EDGE_WELLS)"
-forest_forcing_posthoc_fwd_nse_F0_edge_C4,,,0.19672620238543348,,"C4: POST HOC, outside the D-260 rule - median forward NSE, Model A, F0, edge wells (edge = clearfell_common.EDGE_WELLS)"
-forest_forcing_posthoc_fwd_nse_F2_inner_C4,,,0.5209926736747779,,"C4: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2, inner wells (edge = clearfell_common.EDGE_WELLS)"
-forest_forcing_posthoc_fwd_nse_F2_edge_C4,,,-2.1853504567586315,,"C4: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2, edge wells (edge = clearfell_common.EDGE_WELLS)"
-forest_forcing_posthoc_fwd_nse_F2e_inner_C4,,,0.18784975868145348,,"C4: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2e, inner wells (edge = clearfell_common.EDGE_WELLS)"
-forest_forcing_posthoc_fwd_nse_F2e_edge_C4,,,-2.1853504567586315,,"C4: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2e, edge wells (edge = clearfell_common.EDGE_WELLS)"
-forest_forcing_posthoc_fwd_nse_F2s_inner_C4,,,0.4816050373189765,,"C4: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2s, inner wells (edge = clearfell_common.EDGE_WELLS)"
-forest_forcing_posthoc_fwd_nse_F2s_edge_C4,,,-2.1853504567586315,,"C4: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2s, edge wells (edge = clearfell_common.EDGE_WELLS)"
-forest_forcing_posthoc_fwd_nse_F2e_C4,,,0.06837386822819991,,"C4: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2e, all wells"
-forest_forcing_posthoc_fwd_nse_F2s_C4,,,0.44639558702791404,,"C4: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2s, all wells"
-forest_forcing_posthoc_fwd_nse_F0_inner_C5,,,0.7390179171235222,,"C5: POST HOC, outside the D-260 rule - median forward NSE, Model A, F0, inner wells (edge = clearfell_common.EDGE_WELLS)"
-forest_forcing_posthoc_fwd_nse_F0_edge_C5,,,0.5985018226628428,,"C5: POST HOC, outside the D-260 rule - median forward NSE, Model A, F0, edge wells (edge = clearfell_common.EDGE_WELLS)"
-forest_forcing_posthoc_fwd_nse_F2_inner_C5,,,0.8483757317045832,,"C5: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2, inner wells (edge = clearfell_common.EDGE_WELLS)"
-forest_forcing_posthoc_fwd_nse_F2_edge_C5,,,-4.195543297959412,,"C5: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2, edge wells (edge = clearfell_common.EDGE_WELLS)"
-forest_forcing_posthoc_fwd_nse_F2e_inner_C5,,,0.7390179171235158,,"C5: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2e, inner wells (edge = clearfell_common.EDGE_WELLS)"
-forest_forcing_posthoc_fwd_nse_F2e_edge_C5,,,-4.195543297959412,,"C5: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2e, edge wells (edge = clearfell_common.EDGE_WELLS)"
-forest_forcing_posthoc_fwd_nse_F2s_inner_C5,,,0.8218833670889439,,"C5: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2s, inner wells (edge = clearfell_common.EDGE_WELLS)"
-forest_forcing_posthoc_fwd_nse_F2s_edge_C5,,,-4.195543297959412,,"C5: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2s, edge wells (edge = clearfell_common.EDGE_WELLS)"
-forest_forcing_posthoc_fwd_nse_F2e_C5,,,0.6211651382208416,,"C5: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2e, all wells"
-forest_forcing_posthoc_fwd_nse_F2s_C5,,,0.7694064327725247,,"C5: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2s, all wells"
+forest_forcing_posthoc_fwd_nse_F0_inner_C4,,,0.7509050115155073,,"C4: POST HOC, outside the D-260 rule - median forward NSE, Model A, F0, inner wells (edge = clearfell_common.EDGE_WELLS)"
+forest_forcing_posthoc_fwd_nse_F0_edge_C4,,,0.7479992133621602,,"C4: POST HOC, outside the D-260 rule - median forward NSE, Model A, F0, edge wells (edge = clearfell_common.EDGE_WELLS)"
+forest_forcing_posthoc_fwd_nse_F2_inner_C4,,,0.81176657699108,,"C4: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2, inner wells (edge = clearfell_common.EDGE_WELLS)"
+forest_forcing_posthoc_fwd_nse_F2_edge_C4,,,-3.2135747729890545,,"C4: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2, edge wells (edge = clearfell_common.EDGE_WELLS)"
+forest_forcing_posthoc_fwd_nse_F2e_inner_C4,,,0.7509050115155086,,"C4: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2e, inner wells (edge = clearfell_common.EDGE_WELLS)"
+forest_forcing_posthoc_fwd_nse_F2e_edge_C4,,,-3.2135747729890545,,"C4: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2e, edge wells (edge = clearfell_common.EDGE_WELLS)"
+forest_forcing_posthoc_fwd_nse_F2s_inner_C4,,,0.8177314922549793,,"C4: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2s, inner wells (edge = clearfell_common.EDGE_WELLS)"
+forest_forcing_posthoc_fwd_nse_F2s_edge_C4,,,-3.2135747729890545,,"C4: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2s, edge wells (edge = clearfell_common.EDGE_WELLS)"
+forest_forcing_posthoc_fwd_nse_F2e_C4,,,0.7272331492721904,,"C4: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2e, all wells"
+forest_forcing_posthoc_fwd_nse_F2s_C4,,,0.7859410364409992,,"C4: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2s, all wells"
+forest_forcing_posthoc_fwd_nse_F0_inner_C5,,,0.8479031008927885,,"C5: POST HOC, outside the D-260 rule - median forward NSE, Model A, F0, inner wells (edge = clearfell_common.EDGE_WELLS)"
+forest_forcing_posthoc_fwd_nse_F0_edge_C5,,,0.8838585982453576,,"C5: POST HOC, outside the D-260 rule - median forward NSE, Model A, F0, edge wells (edge = clearfell_common.EDGE_WELLS)"
+forest_forcing_posthoc_fwd_nse_F2_inner_C5,,,0.7570443336406024,,"C5: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2, inner wells (edge = clearfell_common.EDGE_WELLS)"
+forest_forcing_posthoc_fwd_nse_F2_edge_C5,,,-5.607584125740052,,"C5: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2, edge wells (edge = clearfell_common.EDGE_WELLS)"
+forest_forcing_posthoc_fwd_nse_F2e_inner_C5,,,0.8479031008927845,,"C5: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2e, inner wells (edge = clearfell_common.EDGE_WELLS)"
+forest_forcing_posthoc_fwd_nse_F2e_edge_C5,,,-5.607584125740052,,"C5: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2e, edge wells (edge = clearfell_common.EDGE_WELLS)"
+forest_forcing_posthoc_fwd_nse_F2s_inner_C5,,,0.7913146242541724,,"C5: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2s, inner wells (edge = clearfell_common.EDGE_WELLS)"
+forest_forcing_posthoc_fwd_nse_F2s_edge_C5,,,-5.607584125740052,,"C5: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2s, edge wells (edge = clearfell_common.EDGE_WELLS)"
+forest_forcing_posthoc_fwd_nse_F2e_C5,,,0.8422948809786553,,"C5: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2e, all wells"
+forest_forcing_posthoc_fwd_nse_F2s_C5,,,0.739378565449667,,"C5: POST HOC, outside the D-260 rule - median forward NSE, Model A, F2s, all wells"
 forest_forcing_check_max_abs_beta3_diff,,,0.0,,"identity: F0 against the record-length experiment's full-record beta_3, both forms, forest wells"
 ranwell_need_n_pairs,,,11.0,pairs,"Script 44 site-well pairings scored (E11, exploration not a test (D-261))"
-ranwell_need_nse_base_median,,,0.5733449018828471,,"median NSE after offset, coefficients as fitted (E11, exploration not a test (D-261))"
-ranwell_need_identity_max_abs_dnse,,,4.2434025737669856e-08,,"identity: k = 1 against Script 44's NSE, every pair"
+ranwell_need_nse_base_median,,,0.5417564706073201,,"median NSE after offset, coefficients as fitted (E11, exploration not a test (D-261))"
+ranwell_need_identity_max_abs_dnse,,,6.378566230758054e-09,,"identity: k = 1 against Script 44's NSE, every pair"
 ranwell_need_single_k1,,,0.6,x,"best scale of recharge beta_1 alone (others unchanged), by median NSE (E11, exploration not a test (D-261))"
-ranwell_need_single_k1_nse,,,0.6924152181712725,,"median NSE at that scale (E11, exploration not a test (D-261))"
+ranwell_need_single_k1_nse,,,0.6855061000837411,,"median NSE at that scale (E11, exploration not a test (D-261))"
 ranwell_need_joint_k1,,,0.7,x,"recharge beta_1 at the jointly best cell (E11, exploration not a test (D-261))"
 ranwell_need_near_k1_min,,,0.6,x,"recharge beta_1: lowest scale among cells within RANWELL_NEED_NSE_TOL of the joint best (E11, exploration not a test (D-261))"
-ranwell_need_near_k1_max,,,0.9,x,"recharge beta_1: highest scale among cells within RANWELL_NEED_NSE_TOL of the joint best (E11, exploration not a test (D-261))"
+ranwell_need_near_k1_max,,,0.8,x,"recharge beta_1: highest scale among cells within RANWELL_NEED_NSE_TOL of the joint best (E11, exploration not a test (D-261))"
 ranwell_need_single_k2,,,1.4,x,"best scale of atmospheric draw beta_2 alone (others unchanged), by median NSE (E11, exploration not a test (D-261))"
-ranwell_need_single_k2_nse,,,0.5947898955556097,,"median NSE at that scale (E11, exploration not a test (D-261))"
-ranwell_need_joint_k2,,,1.6,x,"atmospheric draw beta_2 at the jointly best cell (E11, exploration not a test (D-261))"
-ranwell_need_near_k2_min,,,1.6,x,"atmospheric draw beta_2: lowest scale among cells within RANWELL_NEED_NSE_TOL of the joint best (E11, exploration not a test (D-261))"
-ranwell_need_near_k2_max,,,2.0,x,"atmospheric draw beta_2: highest scale among cells within RANWELL_NEED_NSE_TOL of the joint best (E11, exploration not a test (D-261))"
+ranwell_need_single_k2_nse,,,0.5814542230062336,,"median NSE at that scale (E11, exploration not a test (D-261))"
+ranwell_need_joint_k2,,,1.8,x,"atmospheric draw beta_2 at the jointly best cell (E11, exploration not a test (D-261))"
+ranwell_need_near_k2_min,,,1.8,x,"atmospheric draw beta_2: lowest scale among cells within RANWELL_NEED_NSE_TOL of the joint best (E11, exploration not a test (D-261))"
+ranwell_need_near_k2_max,,,1.8,x,"atmospheric draw beta_2: highest scale among cells within RANWELL_NEED_NSE_TOL of the joint best (E11, exploration not a test (D-261))"
 ranwell_need_single_k3,,,0.25,x,"best scale of drainage beta_3 alone (others unchanged), by median NSE (E11, exploration not a test (D-261))"
-ranwell_need_single_k3_nse,,,0.747050587885161,,"median NSE at that scale (E11, exploration not a test (D-261))"
+ranwell_need_single_k3_nse,,,0.7230785114906394,,"median NSE at that scale (E11, exploration not a test (D-261))"
 ranwell_need_joint_k3,,,4.0,x,"drainage beta_3 at the jointly best cell (E11, exploration not a test (D-261))"
-ranwell_need_near_k3_min,,,3.0,x,"drainage beta_3: lowest scale among cells within RANWELL_NEED_NSE_TOL of the joint best (E11, exploration not a test (D-261))"
+ranwell_need_near_k3_min,,,4.0,x,"drainage beta_3: lowest scale among cells within RANWELL_NEED_NSE_TOL of the joint best (E11, exploration not a test (D-261))"
 ranwell_need_near_k3_max,,,4.0,x,"drainage beta_3: highest scale among cells within RANWELL_NEED_NSE_TOL of the joint best (E11, exploration not a test (D-261))"
-ranwell_need_joint_nse,,,0.8336475528727206,,"median NSE at the jointly best cell (E11, exploration not a test (D-261))"
-ranwell_need_k3_pairs_faster,,,7.0,pairs,pairs whose best drainage scale alone is above 1
-ranwell_need_k3_pairs_slower,,,4.0,pairs,pairs whose best drainage scale alone is below 1
-ranwell_need_nse_pipe_foot,,,0.5739419093160203,,"median NSE with the model capped at the pipe's foot, coefficients as fitted"
-ranwell_epoch_season_pct_P_summer,,,62.22222222222222,%,"1951-53 P_summer against every RANWELL_SEASON_WINDOW_YEARS window of the climate record (E11, exploration not a test (D-261))"
-ranwell_epoch_season_pct_P_winter,,,53.333333333333336,%,"1951-53 P_winter against every RANWELL_SEASON_WINDOW_YEARS window of the climate record (E11, exploration not a test (D-261))"
+ranwell_need_joint_nse,,,0.8414281439421387,,"median NSE at the jointly best cell (E11, exploration not a test (D-261))"
+ranwell_need_k3_pairs_faster,,,5.0,pairs,pairs whose best drainage scale alone is above 1
+ranwell_need_k3_pairs_slower,,,6.0,pairs,pairs whose best drainage scale alone is below 1
+ranwell_need_nse_pipe_foot,,,0.545044878029247,,"median NSE with the model capped at the pipe's foot, coefficients as fitted"
+ranwell_epoch_season_pct_P_summer,,,71.11111111111111,%,"1951-53 P_summer against every RANWELL_SEASON_WINDOW_YEARS window of the climate record (E11, exploration not a test (D-261))"
+ranwell_epoch_season_pct_P_winter,,,45.55555555555556,%,"1951-53 P_winter against every RANWELL_SEASON_WINDOW_YEARS window of the climate record (E11, exploration not a test (D-261))"
 ranwell_epoch_season_pct_PET_summer,,,67.77777777777779,%,"1951-53 PET_summer against every RANWELL_SEASON_WINDOW_YEARS window of the climate record (E11, exploration not a test (D-261))"
-ranwell_epoch_season_pct_net_summer,,,56.666666666666664,%,"1951-53 net_summer against every RANWELL_SEASON_WINDOW_YEARS window of the climate record (E11, exploration not a test (D-261))"
-ranwell_epoch_season_pct_net_winter,,,54.44444444444444,%,"1951-53 net_winter against every RANWELL_SEASON_WINDOW_YEARS window of the climate record (E11, exploration not a test (D-261))"
-ranwell_epoch_season_pct_contrast,,,43.333333333333336,%,"1951-53 contrast against every RANWELL_SEASON_WINDOW_YEARS window of the climate record (E11, exploration not a test (D-261))"
-ranwell_epoch_season_pct_min,,,43.333333333333336,%,lowest of the seasonal percentiles
-ranwell_epoch_season_pct_max,,,67.77777777777779,%,highest of the seasonal percentiles
-ranwell_epoch_antecedent_net_mm,,,1128.9369643940563,mm,P - PET over the RANWELL_ANTECEDENT_YEARS before the readings
+ranwell_epoch_season_pct_net_summer,,,62.22222222222222,%,"1951-53 net_summer against every RANWELL_SEASON_WINDOW_YEARS window of the climate record (E11, exploration not a test (D-261))"
+ranwell_epoch_season_pct_net_winter,,,45.55555555555556,%,"1951-53 net_winter against every RANWELL_SEASON_WINDOW_YEARS window of the climate record (E11, exploration not a test (D-261))"
+ranwell_epoch_season_pct_contrast,,,35.55555555555556,%,"1951-53 contrast against every RANWELL_SEASON_WINDOW_YEARS window of the climate record (E11, exploration not a test (D-261))"
+ranwell_epoch_season_pct_min,,,35.55555555555556,%,lowest of the seasonal percentiles
+ranwell_epoch_season_pct_max,,,71.11111111111111,%,highest of the seasonal percentiles
+ranwell_epoch_antecedent_net_mm,,,1814.6017672914766,mm,P - PET over the RANWELL_ANTECEDENT_YEARS before the readings
 ranwell_epoch_antecedent_pct,,,47.77777777777778,%,its percentile among all such windows
-ranwell_epoch_memory_ceh25,,,0.029243000597598597,,(1 - beta_3)^RANWELL_MEMORY_MONTHS at headline pair ceh25
-ranwell_epoch_memory_ceh27,,,0.08170873546552462,,(1 - beta_3)^RANWELL_MEMORY_MONTHS at headline pair ceh27
-ranwell_epoch_memory_nw5,,,0.3029098824925254,,(1 - beta_3)^RANWELL_MEMORY_MONTHS at headline pair nw5
-ranwell_epoch_memory_min,,,0.029243000597598597,,lowest share of a departure left after RANWELL_MEMORY_MONTHS
-ranwell_epoch_memory_max,,,0.3029098824925254,,highest share of a departure left after RANWELL_MEMORY_MONTHS
-ranwell_epoch_local_rain_nse_median,,,-0.33555100310488695,,median NSE with Parc Mawr rain in place of RAF Valley's
+ranwell_epoch_memory_ceh25,,,0.0230977442286142,,(1 - beta_3)^RANWELL_MEMORY_MONTHS at headline pair ceh25
+ranwell_epoch_memory_ceh27,,,0.0681395213184585,,(1 - beta_3)^RANWELL_MEMORY_MONTHS at headline pair ceh27
+ranwell_epoch_memory_nw5,,,0.25408013509685684,,(1 - beta_3)^RANWELL_MEMORY_MONTHS at headline pair nw5
+ranwell_epoch_memory_min,,,0.0230977442286142,,lowest share of a departure left after RANWELL_MEMORY_MONTHS
+ranwell_epoch_memory_max,,,0.25408013509685684,,highest share of a departure left after RANWELL_MEMORY_MONTHS
+ranwell_epoch_local_rain_nse_median,,,-0.26792150679075744,,median NSE with Parc Mawr rain in place of RAF Valley's
 ranwell_epoch_local_rain_n_better,,,0.0,pairs,pairs it improves (of 11)
-ranwell_epoch_swing_ratio_modern_ceh25,,,0.9061336885938294,,"SD observed / SD modelled, modern record"
-ranwell_epoch_swing_ratio_epoch_ceh25,,,0.8281315755607505,,"SD observed / SD modelled, 1951-53"
-ranwell_epoch_swing_ratio_modern_ceh27,,,0.9578185479217665,,"SD observed / SD modelled, modern record"
-ranwell_epoch_swing_ratio_epoch_ceh27,,,0.9659203425075138,,"SD observed / SD modelled, 1951-53"
-ranwell_epoch_swing_ratio_modern_nw5,,,1.057506828160917,,"SD observed / SD modelled, modern record"
-ranwell_epoch_swing_ratio_epoch_nw5,,,0.8669376617486786,,"SD observed / SD modelled, 1951-53"
-ranwell_epoch_swing_smaller_pct_min,,,-0.8458590203046512,%,"1951-53 swing relative to the model, smaller than today's by at least"
-ranwell_epoch_swing_smaller_pct_max,,,18.020608599156972,%,and by at most
-ranwell_epoch_forest_k_beta1,,,1.234949098387615,x,"open-ground wells beyond the forest's drawdown reach over those within it, median coefficient"
-ranwell_epoch_forest_k_beta2,,,0.9760134307182364,x,"open-ground wells beyond the forest's drawdown reach over those within it, median coefficient"
-ranwell_epoch_forest_k_beta3,,,1.128507663372045,x,"open-ground wells beyond the forest's drawdown reach over those within it, median coefficient"
-ranwell_epoch_forest_shift_pct_max,,,23.4949098387615,%,largest of those differences
+ranwell_epoch_swing_ratio_modern_ceh25,,,0.8444937643492805,,"SD observed / SD modelled, modern record"
+ranwell_epoch_swing_ratio_epoch_ceh25,,,0.8016407622391095,,"SD observed / SD modelled, 1951-53"
+ranwell_epoch_swing_ratio_modern_ceh27,,,0.8958623858958075,,"SD observed / SD modelled, modern record"
+ranwell_epoch_swing_ratio_epoch_ceh27,,,0.9392676174464403,,"SD observed / SD modelled, 1951-53"
+ranwell_epoch_swing_ratio_modern_nw5,,,1.0055128361935755,,"SD observed / SD modelled, modern record"
+ranwell_epoch_swing_ratio_epoch_nw5,,,0.8328975915297002,,"SD observed / SD modelled, 1951-53"
+ranwell_epoch_swing_smaller_pct_min,,,-4.8450780202397015,%,"1951-53 swing relative to the model, smaller than today's by at least"
+ranwell_epoch_swing_smaller_pct_max,,,17.166886234622304,%,and by at most
+ranwell_epoch_forest_k_beta1,,,1.247469243859171,x,"open-ground wells beyond the forest's drawdown reach over those within it, median coefficient"
+ranwell_epoch_forest_k_beta2,,,0.9721303977975122,x,"open-ground wells beyond the forest's drawdown reach over those within it, median coefficient"
+ranwell_epoch_forest_k_beta3,,,1.1133373100249184,x,"open-ground wells beyond the forest's drawdown reach over those within it, median coefficient"
+ranwell_epoch_forest_shift_pct_max,,,24.7469243859171,%,largest of those differences
 ranwell_epoch_forest_n_pairs_within,,,5.0,pairs,pairs within the drawdown reach of today's forest
 ranwell_epoch_forest_n_sites_within,,,1.0,sites,Ranwell sites with a pair within it ([4])
-ranwell_epoch_forest_nse_median,,,0.4849423266418629,,median NSE with the forest's difference removed at the pairs within its reach
-ranwell_epoch_cand_open_dune_cover_recharge_nse_at_k_low,,,0.5733449018828471,,open_dune_cover_recharge: median NSE at the low end of its range
+ranwell_epoch_forest_nse_median,,,0.4420885736522082,,median NSE with the forest's difference removed at the pairs within its reach
+ranwell_epoch_cand_open_dune_cover_recharge_nse_at_k_low,,,0.5417564706073201,,open_dune_cover_recharge: median NSE at the low end of its range
 ranwell_epoch_cand_open_dune_cover_recharge_k_low,,,1.0,x,"open_dune_cover_recharge: beta_1 scale, low end"
-ranwell_epoch_cand_open_dune_cover_recharge_nse_at_k_high,,,-0.01618101770057767,,open_dune_cover_recharge: median NSE at the high end of its range
+ranwell_epoch_cand_open_dune_cover_recharge_nse_at_k_high,,,-0.11870313496041884,,open_dune_cover_recharge: median NSE at the high end of its range
 ranwell_epoch_cand_open_dune_cover_recharge_k_high,,,1.75,x,"open_dune_cover_recharge: beta_1 scale, high end"
-ranwell_epoch_cand_open_dune_cover_evapotranspiration_nse_at_k_low,,,0.4877396732502235,,open_dune_cover_evapotranspiration: median NSE at the low end of its range
+ranwell_epoch_cand_open_dune_cover_evapotranspiration_nse_at_k_low,,,0.4528309136026689,,open_dune_cover_evapotranspiration: median NSE at the low end of its range
 ranwell_epoch_cand_open_dune_cover_evapotranspiration_k_low,,,0.41,x,"open_dune_cover_evapotranspiration: beta_2 scale, low end"
-ranwell_epoch_cand_open_dune_cover_evapotranspiration_nse_at_k_high,,,0.5733449018828471,,open_dune_cover_evapotranspiration: median NSE at the high end of its range
+ranwell_epoch_cand_open_dune_cover_evapotranspiration_nse_at_k_high,,,0.5417564706073201,,open_dune_cover_evapotranspiration: median NSE at the high end of its range
 ranwell_epoch_cand_open_dune_cover_evapotranspiration_k_high,,,1.0,x,"open_dune_cover_evapotranspiration: beta_2 scale, high end"
-ranwell_epoch_cand_young_plantation_evapotranspiration_nse_at_k_low,,,0.5733449018828471,,young_plantation_evapotranspiration: median NSE at the low end of its range
+ranwell_epoch_cand_young_plantation_evapotranspiration_nse_at_k_low,,,0.5417564706073201,,young_plantation_evapotranspiration: median NSE at the low end of its range
 ranwell_epoch_cand_young_plantation_evapotranspiration_k_low,,,1.0,x,"young_plantation_evapotranspiration: beta_2 scale, low end"
-ranwell_epoch_cand_young_plantation_evapotranspiration_nse_at_k_high,,,0.5733449018828471,,young_plantation_evapotranspiration: median NSE at the high end of its range
+ranwell_epoch_cand_young_plantation_evapotranspiration_nse_at_k_high,,,0.5417564706073201,,young_plantation_evapotranspiration: median NSE at the high end of its range
 ranwell_epoch_cand_young_plantation_evapotranspiration_k_high,,,1.0,x,"young_plantation_evapotranspiration: beta_2 scale, high end"
-ranwell_epoch_cand_sea_level_nse_at_k_low,,,0.5751034140553093,,sea_level: median NSE at the low end of its range
+ranwell_epoch_cand_sea_level_nse_at_k_low,,,0.5427825141622427,,sea_level: median NSE at the low end of its range
 ranwell_epoch_cand_sea_level_k_low,,,0.9821191954401302,x,"sea_level: beta_3 scale, low end"
-ranwell_epoch_cand_sea_level_nse_at_k_high,,,0.5763653840662838,,sea_level: median NSE at the high end of its range
+ranwell_epoch_cand_sea_level_nse_at_k_high,,,0.5435975173095501,,sea_level: median NSE at the high end of its range
 ranwell_epoch_cand_sea_level_k_high,,,0.9705497221749,x,"sea_level: beta_3 scale, high end"
-ranwell_epoch_cand_modern_forest_nse_at_k_low,,,0.4849423266418629,,modern_forest: median NSE at the low end of its range
-ranwell_epoch_cand_modern_forest_k_low,,,0.9760134307182364,x,"modern_forest: beta_1, beta_2, beta_3 scale, low end"
-ranwell_epoch_cand_modern_forest_k_high,,,1.234949098387615,x,"modern_forest: beta_1, beta_2, beta_3 scale, high end"
-ranwell_epoch_cand_on_site_rain_nse_at_k_low,,,-0.33555100310488695,,on_site_rain: median NSE at the low end of its range
-ranwell_epoch_cand_pipe_foot_nse_at_k_low,,,0.5739419093160203,,pipe_foot: median NSE at the low end of its range
+ranwell_epoch_cand_modern_forest_nse_at_k_low,,,0.4420885736522082,,modern_forest: median NSE at the low end of its range
+ranwell_epoch_cand_modern_forest_k_low,,,0.9721303977975122,x,"modern_forest: beta_1, beta_2, beta_3 scale, low end"
+ranwell_epoch_cand_modern_forest_k_high,,,1.247469243859171,x,"modern_forest: beta_1, beta_2, beta_3 scale, high end"
+ranwell_epoch_cand_on_site_rain_nse_at_k_low,,,-0.26792150679075744,,on_site_rain: median NSE at the low end of its range
+ranwell_epoch_cand_pipe_foot_nse_at_k_low,,,0.545044878029247,,pipe_foot: median NSE at the low end of its range
 e13_verdict_hargreaves,,,not supported,text,"E13 Hargreaves: the rule at C3, C4, C5, Model A (D-273)"
 e13_verdict_priestley_taylor,,,not supported,text,"E13 Priestley-Taylor: the rule at C3, C4, C5, Model A (D-273)"
 e13_verdict_makkink,,,not supported,text,"E13 Makkink: the rule at C3, C4, C5, Model A (D-273)"
 e13_verdict_penman_monteith,,,not supported,text,"E13 Penman-Monteith: the rule at C3, C4, C5, Model A (D-273)"
-e13_share_removed_hargreaves_C3,,,0.05396547653331407,fraction,"E13 Hargreaves, Model A, C3: share of the 2006-08 excess removed (D-273)"
-e13_fwd_rmse_change_hargreaves_C3,,,0.09335456426302868,fraction,"E13 Hargreaves, Model A, C3: change in forward RMSE against Thornthwaite (D-273)"
-e13_share_removed_priestley_taylor_C3,,,0.051841189267559984,fraction,"E13 Priestley-Taylor, Model A, C3: share of the 2006-08 excess removed (D-273)"
-e13_fwd_rmse_change_priestley_taylor_C3,,,-0.0034214842775991405,fraction,"E13 Priestley-Taylor, Model A, C3: change in forward RMSE against Thornthwaite (D-273)"
-e13_share_removed_makkink_C3,,,0.03175253945312828,fraction,"E13 Makkink, Model A, C3: share of the 2006-08 excess removed (D-273)"
-e13_fwd_rmse_change_makkink_C3,,,0.03527696817487902,fraction,"E13 Makkink, Model A, C3: change in forward RMSE against Thornthwaite (D-273)"
-e13_share_removed_hargreaves_C4,,,0.011306177323823441,fraction,"E13 Hargreaves, Model A, C4: share of the 2006-08 excess removed (D-273)"
-e13_fwd_rmse_change_hargreaves_C4,,,0.1867272854946369,fraction,"E13 Hargreaves, Model A, C4: change in forward RMSE against Thornthwaite (D-273)"
-e13_share_removed_priestley_taylor_C4,,,0.13655068359395284,fraction,"E13 Priestley-Taylor, Model A, C4: share of the 2006-08 excess removed (D-273)"
-e13_fwd_rmse_change_priestley_taylor_C4,,,-0.13058435358340204,fraction,"E13 Priestley-Taylor, Model A, C4: change in forward RMSE against Thornthwaite (D-273)"
-e13_share_removed_makkink_C4,,,0.01255433125611094,fraction,"E13 Makkink, Model A, C4: share of the 2006-08 excess removed (D-273)"
-e13_fwd_rmse_change_makkink_C4,,,0.012000618260503915,fraction,"E13 Makkink, Model A, C4: change in forward RMSE against Thornthwaite (D-273)"
-e13_share_removed_hargreaves_C5,,,0.02186539832363854,fraction,"E13 Hargreaves, Model A, C5: share of the 2006-08 excess removed (D-273)"
-e13_fwd_rmse_change_hargreaves_C5,,,0.023724270780088208,fraction,"E13 Hargreaves, Model A, C5: change in forward RMSE against Thornthwaite (D-273)"
-e13_share_removed_priestley_taylor_C5,,,0.01934503233749696,fraction,"E13 Priestley-Taylor, Model A, C5: share of the 2006-08 excess removed (D-273)"
-e13_fwd_rmse_change_priestley_taylor_C5,,,0.06172339519328385,fraction,"E13 Priestley-Taylor, Model A, C5: change in forward RMSE against Thornthwaite (D-273)"
-e13_share_removed_makkink_C5,,,0.012343096385410202,fraction,"E13 Makkink, Model A, C5: share of the 2006-08 excess removed (D-273)"
-e13_fwd_rmse_change_makkink_C5,,,0.0271281960564993,fraction,"E13 Makkink, Model A, C5: change in forward RMSE against Thornthwaite (D-273)"
-e13_share_removed_penman_monteith_C3,,,0.15409107565759228,fraction,"E13 Penman-Monteith, Model A, C3: share of the 2006-08 excess removed (D-273)"
-e13_fwd_rmse_change_penman_monteith_C3,,,0.3661149056482531,fraction,"E13 Penman-Monteith, Model A, C3: change in forward RMSE against Thornthwaite (D-273)"
-e13_share_removed_pm_wind_at_its_mean_C3,,,0.13193188235375042,fraction,"E13 PM, wind at its mean, Model A, C3: share of the 2006-08 excess removed (D-273)"
-e13_fwd_rmse_change_pm_wind_at_its_mean_C3,,,0.4557995618578785,fraction,"E13 PM, wind at its mean, Model A, C3: change in forward RMSE against Thornthwaite (D-273)"
-e13_share_removed_pm_humidity_at_its_mean_C3,,,-0.01474686158833416,fraction,"E13 PM, humidity at its mean, Model A, C3: share of the 2006-08 excess removed (D-273)"
-e13_fwd_rmse_change_pm_humidity_at_its_mean_C3,,,0.45320170817302285,fraction,"E13 PM, humidity at its mean, Model A, C3: change in forward RMSE against Thornthwaite (D-273)"
-e13_share_removed_penman_monteith_C4,,,0.04081330371442904,fraction,"E13 Penman-Monteith, Model A, C4: share of the 2006-08 excess removed (D-273)"
-e13_fwd_rmse_change_penman_monteith_C4,,,0.7820401330501394,fraction,"E13 Penman-Monteith, Model A, C4: change in forward RMSE against Thornthwaite (D-273)"
-e13_share_removed_pm_wind_at_its_mean_C4,,,-0.15493939348948205,fraction,"E13 PM, wind at its mean, Model A, C4: share of the 2006-08 excess removed (D-273)"
-e13_fwd_rmse_change_pm_wind_at_its_mean_C4,,,1.3022301944436645,fraction,"E13 PM, wind at its mean, Model A, C4: change in forward RMSE against Thornthwaite (D-273)"
-e13_share_removed_pm_humidity_at_its_mean_C4,,,0.2220948443865144,fraction,"E13 PM, humidity at its mean, Model A, C4: share of the 2006-08 excess removed (D-273)"
-e13_fwd_rmse_change_pm_humidity_at_its_mean_C4,,,0.7033098652061636,fraction,"E13 PM, humidity at its mean, Model A, C4: change in forward RMSE against Thornthwaite (D-273)"
-e13_share_removed_penman_monteith_C5,,,0.06223279602128806,fraction,"E13 Penman-Monteith, Model A, C5: share of the 2006-08 excess removed (D-273)"
-e13_fwd_rmse_change_penman_monteith_C5,,,0.1512745519020804,fraction,"E13 Penman-Monteith, Model A, C5: change in forward RMSE against Thornthwaite (D-273)"
-e13_share_removed_pm_wind_at_its_mean_C5,,,0.05400209017803159,fraction,"E13 PM, wind at its mean, Model A, C5: share of the 2006-08 excess removed (D-273)"
-e13_fwd_rmse_change_pm_wind_at_its_mean_C5,,,0.2624802214631783,fraction,"E13 PM, wind at its mean, Model A, C5: change in forward RMSE against Thornthwaite (D-273)"
-e13_share_removed_pm_humidity_at_its_mean_C5,,,-0.0010595746977204445,fraction,"E13 PM, humidity at its mean, Model A, C5: share of the 2006-08 excess removed (D-273)"
-e13_fwd_rmse_change_pm_humidity_at_its_mean_C5,,,0.2319881734583118,fraction,"E13 PM, humidity at its mean, Model A, C5: change in forward RMSE against Thornthwaite (D-273)"
-e13_excess_thornthwaite_full_C3,,,0.4971298878033664,m,"E13: the Thornthwaite 2006-08 excess, Model A, C3, 1941-07 to 2026-02 (D-273)"
-e13_excess_thornthwaite_full_C4,,,0.854393505266901,m,"E13: the Thornthwaite 2006-08 excess, Model A, C4, 1941-07 to 2026-02 (D-273)"
-e13_excess_thornthwaite_full_C5,,,0.9846111274743733,m,"E13: the Thornthwaite 2006-08 excess, Model A, C5, 1941-07 to 2026-02 (D-273)"
-e13_excess_thornthwaite_midas_C3,,,0.49853239061019794,m,"E13: the Thornthwaite 2006-08 excess, Model A, C3, 1957-01 to 2023-12 (D-273)"
-e13_excess_thornthwaite_midas_C4,,,0.8566489024916093,m,"E13: the Thornthwaite 2006-08 excess, Model A, C4, 1957-01 to 2023-12 (D-273)"
-e13_excess_thornthwaite_midas_C5,,,0.9855125271225782,m,"E13: the Thornthwaite 2006-08 excess, Model A, C5, 1957-01 to 2023-12 (D-273)"
+e13_share_removed_hargreaves_C3,,,0.0942097353714536,fraction,"E13 Hargreaves, Model A, C3: share of the 2006-08 excess removed (D-273)"
+e13_fwd_rmse_change_hargreaves_C3,,,-0.0026152071368408247,fraction,"E13 Hargreaves, Model A, C3: change in forward RMSE against Thornthwaite (D-273)"
+e13_share_removed_priestley_taylor_C3,,,-0.004233315606148702,fraction,"E13 Priestley-Taylor, Model A, C3: share of the 2006-08 excess removed (D-273)"
+e13_fwd_rmse_change_priestley_taylor_C3,,,-0.005225634302101323,fraction,"E13 Priestley-Taylor, Model A, C3: change in forward RMSE against Thornthwaite (D-273)"
+e13_share_removed_makkink_C3,,,0.029499438803846312,fraction,"E13 Makkink, Model A, C3: share of the 2006-08 excess removed (D-273)"
+e13_fwd_rmse_change_makkink_C3,,,-0.011898439774810754,fraction,"E13 Makkink, Model A, C3: change in forward RMSE against Thornthwaite (D-273)"
+e13_share_removed_hargreaves_C4,,,0.06480047475609063,fraction,"E13 Hargreaves, Model A, C4: share of the 2006-08 excess removed (D-273)"
+e13_fwd_rmse_change_hargreaves_C4,,,0.2014395766595629,fraction,"E13 Hargreaves, Model A, C4: change in forward RMSE against Thornthwaite (D-273)"
+e13_share_removed_priestley_taylor_C4,,,0.030974348605737223,fraction,"E13 Priestley-Taylor, Model A, C4: share of the 2006-08 excess removed (D-273)"
+e13_fwd_rmse_change_priestley_taylor_C4,,,0.09246730284344906,fraction,"E13 Priestley-Taylor, Model A, C4: change in forward RMSE against Thornthwaite (D-273)"
+e13_share_removed_makkink_C4,,,0.001180769220723188,fraction,"E13 Makkink, Model A, C4: share of the 2006-08 excess removed (D-273)"
+e13_fwd_rmse_change_makkink_C4,,,0.10812316982316594,fraction,"E13 Makkink, Model A, C4: change in forward RMSE against Thornthwaite (D-273)"
+e13_share_removed_hargreaves_C5,,,0.020600189397915747,fraction,"E13 Hargreaves, Model A, C5: share of the 2006-08 excess removed (D-273)"
+e13_fwd_rmse_change_hargreaves_C5,,,-0.1444134792067845,fraction,"E13 Hargreaves, Model A, C5: change in forward RMSE against Thornthwaite (D-273)"
+e13_share_removed_priestley_taylor_C5,,,-0.0008507135633377683,fraction,"E13 Priestley-Taylor, Model A, C5: share of the 2006-08 excess removed (D-273)"
+e13_fwd_rmse_change_priestley_taylor_C5,,,0.09560648081794598,fraction,"E13 Priestley-Taylor, Model A, C5: change in forward RMSE against Thornthwaite (D-273)"
+e13_share_removed_makkink_C5,,,0.005736479350442969,fraction,"E13 Makkink, Model A, C5: share of the 2006-08 excess removed (D-273)"
+e13_fwd_rmse_change_makkink_C5,,,-0.019135203983486893,fraction,"E13 Makkink, Model A, C5: change in forward RMSE against Thornthwaite (D-273)"
+e13_share_removed_penman_monteith_C3,,,0.3505866614868247,fraction,"E13 Penman-Monteith, Model A, C3: share of the 2006-08 excess removed (D-273)"
+e13_fwd_rmse_change_penman_monteith_C3,,,0.3317912217127146,fraction,"E13 Penman-Monteith, Model A, C3: change in forward RMSE against Thornthwaite (D-273)"
+e13_share_removed_pm_wind_at_its_mean_C3,,,0.33009709983315305,fraction,"E13 PM, wind at its mean, Model A, C3: share of the 2006-08 excess removed (D-273)"
+e13_fwd_rmse_change_pm_wind_at_its_mean_C3,,,0.36645352230683126,fraction,"E13 PM, wind at its mean, Model A, C3: change in forward RMSE against Thornthwaite (D-273)"
+e13_share_removed_pm_humidity_at_its_mean_C3,,,0.03529314621083568,fraction,"E13 PM, humidity at its mean, Model A, C3: share of the 2006-08 excess removed (D-273)"
+e13_fwd_rmse_change_pm_humidity_at_its_mean_C3,,,0.332793864060988,fraction,"E13 PM, humidity at its mean, Model A, C3: change in forward RMSE against Thornthwaite (D-273)"
+e13_share_removed_penman_monteith_C4,,,0.33004816789195934,fraction,"E13 Penman-Monteith, Model A, C4: share of the 2006-08 excess removed (D-273)"
+e13_fwd_rmse_change_penman_monteith_C4,,,0.6550526585318879,fraction,"E13 Penman-Monteith, Model A, C4: change in forward RMSE against Thornthwaite (D-273)"
+e13_share_removed_pm_wind_at_its_mean_C4,,,0.1323129217438319,fraction,"E13 PM, wind at its mean, Model A, C4: share of the 2006-08 excess removed (D-273)"
+e13_fwd_rmse_change_pm_wind_at_its_mean_C4,,,0.9400072404570043,fraction,"E13 PM, wind at its mean, Model A, C4: change in forward RMSE against Thornthwaite (D-273)"
+e13_share_removed_pm_humidity_at_its_mean_C4,,,0.23448277947862028,fraction,"E13 PM, humidity at its mean, Model A, C4: share of the 2006-08 excess removed (D-273)"
+e13_fwd_rmse_change_pm_humidity_at_its_mean_C4,,,0.6264141676353865,fraction,"E13 PM, humidity at its mean, Model A, C4: change in forward RMSE against Thornthwaite (D-273)"
+e13_share_removed_penman_monteith_C5,,,0.07500972676128959,fraction,"E13 Penman-Monteith, Model A, C5: share of the 2006-08 excess removed (D-273)"
+e13_fwd_rmse_change_penman_monteith_C5,,,-0.28462162500016863,fraction,"E13 Penman-Monteith, Model A, C5: change in forward RMSE against Thornthwaite (D-273)"
+e13_share_removed_pm_wind_at_its_mean_C5,,,0.07020669684036307,fraction,"E13 PM, wind at its mean, Model A, C5: share of the 2006-08 excess removed (D-273)"
+e13_fwd_rmse_change_pm_wind_at_its_mean_C5,,,-0.3486094145839891,fraction,"E13 PM, wind at its mean, Model A, C5: change in forward RMSE against Thornthwaite (D-273)"
+e13_share_removed_pm_humidity_at_its_mean_C5,,,0.005754694455776921,fraction,"E13 PM, humidity at its mean, Model A, C5: share of the 2006-08 excess removed (D-273)"
+e13_fwd_rmse_change_pm_humidity_at_its_mean_C5,,,-0.27491188314496706,fraction,"E13 PM, humidity at its mean, Model A, C5: change in forward RMSE against Thornthwaite (D-273)"
+e13_excess_thornthwaite_full_C3,,,0.22696330559240346,m,"E13: the Thornthwaite 2006-08 excess, Model A, C3, 1941-07 to 2026-02 (D-273)"
+e13_excess_thornthwaite_full_C4,,,0.46458374854068557,m,"E13: the Thornthwaite 2006-08 excess, Model A, C4, 1941-07 to 2026-02 (D-273)"
+e13_excess_thornthwaite_full_C5,,,0.7689819187296425,m,"E13: the Thornthwaite 2006-08 excess, Model A, C5, 1941-07 to 2026-02 (D-273)"
+e13_excess_thornthwaite_midas_C3,,,0.22821282799713552,m,"E13: the Thornthwaite 2006-08 excess, Model A, C3, 1957-01 to 2023-12 (D-273)"
+e13_excess_thornthwaite_midas_C4,,,0.4674176715409917,m,"E13: the Thornthwaite 2006-08 excess, Model A, C4, 1957-01 to 2023-12 (D-273)"
+e13_excess_thornthwaite_midas_C5,,,0.7697453308963322,m,"E13: the Thornthwaite 2006-08 excess, Model A, C5, 1957-01 to 2023-12 (D-273)"
 e13_break_verdict,,,not supported,text,"E13: the beta_1 break, by the rule (D-273)"
 e13_break_n,,,26.0,wells,E13 beta_1 break: n (D-273)
 e13_break_n_dropped,,,1.0,wells,E13 beta_1 break: n_dropped (D-273)
-e13_break_n_higher_before,,,21.0,wells,E13 beta_1 break: n_higher_before (D-273)
-e13_break_n_resolved,,,7.0,wells,E13 beta_1 break: n_resolved (D-273)
-e13_break_resolved_wells,,,CEH1 CEH15 CEH16 CEH17 CEH3 NW1 NW9,text,E13 beta_1 break: wells whose 95% interval excludes zero (D-273)
-e13_break_median_share,,,0.9895716477383982,fraction,E13 beta_1 break: median share of the excess removed; high by construction (D-273)
-e13_break_median_d_beta_1,,,0.28981520674341366,,E13 beta_1 break: median rise in beta_1 before the break (D-273)
-e13_break_median_rel_d_beta_1,,,0.06695320670631245,fraction,"E13 beta_1 break: median rise in beta_1 before the break, relative to beta_1 after (D-273)"
+e13_break_n_higher_before,,,13.0,wells,E13 beta_1 break: n_higher_before (D-273)
+e13_break_n_resolved,,,3.0,wells,E13 beta_1 break: n_resolved (D-273)
+e13_break_resolved_wells,,,CEH15 CEH17 NW9,text,E13 beta_1 break: wells whose 95% interval excludes zero (D-273)
+e13_break_median_share,,,1.2882457601125206,fraction,E13 beta_1 break: median share of the excess removed; high by construction (D-273)
+e13_break_median_d_beta_1,,,0.028186833870976785,,E13 beta_1 break: median rise in beta_1 before the break (D-273)
+e13_break_median_rel_d_beta_1,,,0.0032851617302845776,fraction,"E13 beta_1 break: median rise in beta_1 before the break, relative to beta_1 after (D-273)"
 e13_u2_early_ms,,,4.881904903125527,m/s,E13 weather and identity (D-273)
 e13_u2_later_ms,,,4.872227723696591,m/s,E13 weather and identity (D-273)
 e13_ea_early_kpa,,,1.1042276090984897,kPa,E13 weather and identity (D-273)
@@ -189,12 +189,17 @@ e13_pm_later_mm_yr,,,671.6170157370076,mm/yr,E13 weather and identity (D-273)
 e13_th_early_mm_yr,,,648.3191959400239,mm/yr,E13 weather and identity (D-273)
 e13_th_later_mm_yr,,,653.6359700444468,mm/yr,E13 weather and identity (D-273)
 e13_pm_minus_th_shift_mm_yr,,,-32.89116193124073,mm/yr,E13 weather and identity (D-273)
-e13_wind_resid_corr_C3,,,-0.0054354779344592185,r,E13 weather and identity (D-273)
-e13_wind_resid_corr_C4,,,0.024197229670755504,r,E13 weather and identity (D-273)
-e13_wind_resid_corr_C5,,,0.08342258044248108,r,E13 weather and identity (D-273)
+e13_pm_ccw_mm_yr,,,647.3505957124639,mm/yr,E13 weather and identity (D-273)
+e13_pm_fit_mm_yr,,,684.657474941524,mm/yr,E13 weather and identity (D-273)
+e13_th_ccw_mm_yr,,,642.8206071667058,mm/yr,E13 weather and identity (D-273)
+e13_th_fit_mm_yr,,,662.0367325934966,mm/yr,E13 weather and identity (D-273)
+e13_pm_minus_th_ccw_shift_mm_yr,,,-18.09075380226932,mm/yr,E13 weather and identity (D-273)
+e13_wind_resid_corr_C3,,,-0.13723620522323413,r,E13 weather and identity (D-273)
+e13_wind_resid_corr_C4,,,-0.0814374069816033,r,E13 weather and identity (D-273)
+e13_wind_resid_corr_C5,,,-0.012771657173020897,r,E13 weather and identity (D-273)
 e13_pm_months_filled,,,3.0,months,E13 weather and identity (D-273)
 e13_pm_months,,,804.0,months,E13 weather and identity (D-273)
-e13_scaled_identity_max_m,,,1.3322676295501878e-13,m,E13 weather and identity (D-273)
+e13_scaled_identity_max_m,,,2.2737367544323206e-13,m,E13 weather and identity (D-273)
 e13b_all_first_year,,,1957.0,year,E13b span (all) (D-274)
 e13b_all_last_year,,,2023.0,year,E13b span (all) (D-274)
 e13b_all_t_first_window_c,,,10.044722222222221,C,E13b span (all) (D-274)
@@ -355,101 +360,101 @@ e13b_measured_pm_month_12_mean_mm,,,22.952933337339314,mm/month,"E13b Penman-Mon
 e13b_measured_pm_month_12_ratio,,,1.1622355793143622,ratio,"E13b Penman-Monteith, measured years: month_12_ratio (D-274)"
 e13b_resid_verdict,,,does not resolve,text,E13b: does Penman-Monteith resolve Script 24's residual seasonality? The rule (D-274)
 e13b_resid_n_wells,,,57.0,wells,E13b residual seasonality (D-274)
-e13b_resid_amp_ratio_median,,,1.5168074822398696,ratio,E13b residual seasonality (D-274)
-e13b_resid_n_amp_lower,,,18.0,wells,E13b residual seasonality (D-274)
-e13b_resid_n_rmse_lower,,,5.0,wells,E13b residual seasonality (D-274)
-e13b_resid_n_phase_winter_thornthwaite,,,44.0,wells,E13b residual seasonality (D-274)
-e13b_resid_n_phase_winter_penman_monteith,,,54.0,wells,E13b residual seasonality (D-274)
-e13b_resid_penman_monteith_C1_smw_mean,,,-0.01782114296673906,m,"E13b residual seasonality, C1, penman_monteith (D-274)"
+e13b_resid_amp_ratio_median,,,2.4085653158746325,ratio,E13b residual seasonality (D-274)
+e13b_resid_n_amp_lower,,,6.0,wells,E13b residual seasonality (D-274)
+e13b_resid_n_rmse_lower,,,3.0,wells,E13b residual seasonality (D-274)
+e13b_resid_n_phase_winter_thornthwaite,,,34.0,wells,E13b residual seasonality (D-274)
+e13b_resid_n_phase_winter_penman_monteith,,,48.0,wells,E13b residual seasonality (D-274)
+e13b_resid_penman_monteith_C1_smw_mean,,,-0.015682563366628526,m,"E13b residual seasonality, C1, penman_monteith (D-274)"
 e13b_resid_penman_monteith_C1_smw_p,,,0.015625,p,"E13b residual seasonality, C1, penman_monteith (D-274)"
-e13b_resid_penman_monteith_C1_amp_median,,,0.014457105137296242,m,"E13b residual seasonality, C1, penman_monteith (D-274)"
-e13b_resid_penman_monteith_C1_rmse_median,,,0.10976613509524823,m,"E13b residual seasonality, C1, penman_monteith (D-274)"
-e13b_resid_thornthwaite_C1_smw_mean,,,-0.005603568469576132,m,"E13b residual seasonality, C1, thornthwaite (D-274)"
-e13b_resid_thornthwaite_C1_smw_p,,,0.375,p,"E13b residual seasonality, C1, thornthwaite (D-274)"
-e13b_resid_thornthwaite_C1_amp_median,,,0.00820217334555659,m,"E13b residual seasonality, C1, thornthwaite (D-274)"
-e13b_resid_thornthwaite_C1_rmse_median,,,0.1086091248361163,m,"E13b residual seasonality, C1, thornthwaite (D-274)"
-e13b_resid_thornthwaite_full_C1_smw_mean,,,-0.005618339116226548,m,"E13b residual seasonality, C1, thornthwaite_full (D-274)"
-e13b_resid_thornthwaite_full_C1_smw_p,,,0.46875,p,"E13b residual seasonality, C1, thornthwaite_full (D-274)"
-e13b_resid_thornthwaite_full_C1_amp_median,,,0.008907634430157083,m,"E13b residual seasonality, C1, thornthwaite_full (D-274)"
-e13b_resid_thornthwaite_full_C1_rmse_median,,,0.10626554162314686,m,"E13b residual seasonality, C1, thornthwaite_full (D-274)"
-e13b_resid_penman_monteith_C2_smw_mean,,,-0.01680314709989506,m,"E13b residual seasonality, C2, penman_monteith (D-274)"
-e13b_resid_penman_monteith_C2_smw_p,,,1.430511474609375e-06,p,"E13b residual seasonality, C2, penman_monteith (D-274)"
-e13b_resid_penman_monteith_C2_amp_median,,,0.015017495258944028,m,"E13b residual seasonality, C2, penman_monteith (D-274)"
-e13b_resid_penman_monteith_C2_rmse_median,,,0.09803580899415826,m,"E13b residual seasonality, C2, penman_monteith (D-274)"
-e13b_resid_thornthwaite_C2_smw_mean,,,-0.0020689694426830173,m,"E13b residual seasonality, C2, thornthwaite (D-274)"
-e13b_resid_thornthwaite_C2_smw_p,,,0.5235109329223633,p,"E13b residual seasonality, C2, thornthwaite (D-274)"
-e13b_resid_thornthwaite_C2_amp_median,,,0.012533529380098059,m,"E13b residual seasonality, C2, thornthwaite (D-274)"
-e13b_resid_thornthwaite_C2_rmse_median,,,0.09550485773437312,m,"E13b residual seasonality, C2, thornthwaite (D-274)"
-e13b_resid_thornthwaite_full_C2_smw_mean,,,-0.002791066344158931,m,"E13b residual seasonality, C2, thornthwaite_full (D-274)"
-e13b_resid_thornthwaite_full_C2_smw_p,,,0.1779801845550537,p,"E13b residual seasonality, C2, thornthwaite_full (D-274)"
-e13b_resid_thornthwaite_full_C2_amp_median,,,0.011287175606023788,m,"E13b residual seasonality, C2, thornthwaite_full (D-274)"
-e13b_resid_thornthwaite_full_C2_rmse_median,,,0.09860000860929873,m,"E13b residual seasonality, C2, thornthwaite_full (D-274)"
-e13b_resid_penman_monteith_C3_smw_mean,,,-0.02322311754259443,m,"E13b residual seasonality, C3, penman_monteith (D-274)"
+e13b_resid_penman_monteith_C1_amp_median,,,0.015129629984339543,m,"E13b residual seasonality, C1, penman_monteith (D-274)"
+e13b_resid_penman_monteith_C1_rmse_median,,,0.10883862077658733,m,"E13b residual seasonality, C1, penman_monteith (D-274)"
+e13b_resid_thornthwaite_C1_smw_mean,,,-0.001556586351883964,m,"E13b residual seasonality, C1, thornthwaite (D-274)"
+e13b_resid_thornthwaite_C1_smw_p,,,0.8125,p,"E13b residual seasonality, C1, thornthwaite (D-274)"
+e13b_resid_thornthwaite_C1_amp_median,,,0.005271165017519,m,"E13b residual seasonality, C1, thornthwaite (D-274)"
+e13b_resid_thornthwaite_C1_rmse_median,,,0.10675949909184891,m,"E13b residual seasonality, C1, thornthwaite (D-274)"
+e13b_resid_thornthwaite_full_C1_smw_mean,,,-0.0015067861494905326,m,"E13b residual seasonality, C1, thornthwaite_full (D-274)"
+e13b_resid_thornthwaite_full_C1_smw_p,,,0.8125,p,"E13b residual seasonality, C1, thornthwaite_full (D-274)"
+e13b_resid_thornthwaite_full_C1_amp_median,,,0.005416075194793599,m,"E13b residual seasonality, C1, thornthwaite_full (D-274)"
+e13b_resid_thornthwaite_full_C1_rmse_median,,,0.10523085251521429,m,"E13b residual seasonality, C1, thornthwaite_full (D-274)"
+e13b_resid_penman_monteith_C2_smw_mean,,,-0.014661916852680064,m,"E13b residual seasonality, C2, penman_monteith (D-274)"
+e13b_resid_penman_monteith_C2_smw_p,,,9.059906005859375e-06,p,"E13b residual seasonality, C2, penman_monteith (D-274)"
+e13b_resid_penman_monteith_C2_amp_median,,,0.014598274218780686,m,"E13b residual seasonality, C2, penman_monteith (D-274)"
+e13b_resid_penman_monteith_C2_rmse_median,,,0.0901588227661361,m,"E13b residual seasonality, C2, penman_monteith (D-274)"
+e13b_resid_thornthwaite_C2_smw_mean,,,0.001400779493877989,m,"E13b residual seasonality, C2, thornthwaite (D-274)"
+e13b_resid_thornthwaite_C2_smw_p,,,0.32088327407836914,p,"E13b residual seasonality, C2, thornthwaite (D-274)"
+e13b_resid_thornthwaite_C2_amp_median,,,0.006209111398322834,m,"E13b residual seasonality, C2, thornthwaite (D-274)"
+e13b_resid_thornthwaite_C2_rmse_median,,,0.0867587921985496,m,"E13b residual seasonality, C2, thornthwaite (D-274)"
+e13b_resid_thornthwaite_full_C2_smw_mean,,,0.0007224557185139933,m,"E13b residual seasonality, C2, thornthwaite_full (D-274)"
+e13b_resid_thornthwaite_full_C2_smw_p,,,0.6230943202972412,p,"E13b residual seasonality, C2, thornthwaite_full (D-274)"
+e13b_resid_thornthwaite_full_C2_amp_median,,,0.006081253426282154,m,"E13b residual seasonality, C2, thornthwaite_full (D-274)"
+e13b_resid_thornthwaite_full_C2_rmse_median,,,0.09368048264739186,m,"E13b residual seasonality, C2, thornthwaite_full (D-274)"
+e13b_resid_penman_monteith_C3_smw_mean,,,-0.02101222106631592,m,"E13b residual seasonality, C3, penman_monteith (D-274)"
 e13b_resid_penman_monteith_C3_smw_p,,,0.0009765625,p,"E13b residual seasonality, C3, penman_monteith (D-274)"
-e13b_resid_penman_monteith_C3_amp_median,,,0.01609175574947384,m,"E13b residual seasonality, C3, penman_monteith (D-274)"
-e13b_resid_penman_monteith_C3_rmse_median,,,0.09001349127831777,m,"E13b residual seasonality, C3, penman_monteith (D-274)"
-e13b_resid_thornthwaite_C3_smw_mean,,,-0.010306473082998842,m,"E13b residual seasonality, C3, thornthwaite (D-274)"
+e13b_resid_penman_monteith_C3_amp_median,,,0.014552104175415612,m,"E13b residual seasonality, C3, penman_monteith (D-274)"
+e13b_resid_penman_monteith_C3_rmse_median,,,0.08027303692392988,m,"E13b residual seasonality, C3, penman_monteith (D-274)"
+e13b_resid_thornthwaite_C3_smw_mean,,,-0.006571667801040728,m,"E13b residual seasonality, C3, thornthwaite (D-274)"
 e13b_resid_thornthwaite_C3_smw_p,,,0.0009765625,p,"E13b residual seasonality, C3, thornthwaite (D-274)"
-e13b_resid_thornthwaite_C3_amp_median,,,0.012770414194360086,m,"E13b residual seasonality, C3, thornthwaite (D-274)"
-e13b_resid_thornthwaite_C3_rmse_median,,,0.08886679317314962,m,"E13b residual seasonality, C3, thornthwaite (D-274)"
-e13b_resid_thornthwaite_full_C3_smw_mean,,,-0.009880510334284023,m,"E13b residual seasonality, C3, thornthwaite_full (D-274)"
-e13b_resid_thornthwaite_full_C3_smw_p,,,6.103515625e-05,p,"E13b residual seasonality, C3, thornthwaite_full (D-274)"
-e13b_resid_thornthwaite_full_C3_amp_median,,,0.011227044659239441,m,"E13b residual seasonality, C3, thornthwaite_full (D-274)"
-e13b_resid_thornthwaite_full_C3_rmse_median,,,0.09001975846625497,m,"E13b residual seasonality, C3, thornthwaite_full (D-274)"
-e13b_resid_penman_monteith_C4_smw_mean,,,-0.025026127489696168,m,"E13b residual seasonality, C4, penman_monteith (D-274)"
+e13b_resid_thornthwaite_C3_amp_median,,,0.007248297622367699,m,"E13b residual seasonality, C3, thornthwaite (D-274)"
+e13b_resid_thornthwaite_C3_rmse_median,,,0.07849145971745014,m,"E13b residual seasonality, C3, thornthwaite (D-274)"
+e13b_resid_thornthwaite_full_C3_smw_mean,,,-0.006142897227676514,m,"E13b residual seasonality, C3, thornthwaite_full (D-274)"
+e13b_resid_thornthwaite_full_C3_smw_p,,,0.00018310546875,p,"E13b residual seasonality, C3, thornthwaite_full (D-274)"
+e13b_resid_thornthwaite_full_C3_amp_median,,,0.00667296665485576,m,"E13b residual seasonality, C3, thornthwaite_full (D-274)"
+e13b_resid_thornthwaite_full_C3_rmse_median,,,0.08129307137890802,m,"E13b residual seasonality, C3, thornthwaite_full (D-274)"
+e13b_resid_penman_monteith_C4_smw_mean,,,-0.02434493486609525,m,"E13b residual seasonality, C4, penman_monteith (D-274)"
 e13b_resid_penman_monteith_C4_smw_p,,,0.00390625,p,"E13b residual seasonality, C4, penman_monteith (D-274)"
-e13b_resid_penman_monteith_C4_amp_median,,,0.027960927287191132,m,"E13b residual seasonality, C4, penman_monteith (D-274)"
-e13b_resid_penman_monteith_C4_rmse_median,,,0.0901299445416638,m,"E13b residual seasonality, C4, penman_monteith (D-274)"
-e13b_resid_thornthwaite_C4_smw_mean,,,-0.0038171739485385265,m,"E13b residual seasonality, C4, thornthwaite (D-274)"
-e13b_resid_thornthwaite_C4_smw_p,,,0.30078125,p,"E13b residual seasonality, C4, thornthwaite (D-274)"
-e13b_resid_thornthwaite_C4_amp_median,,,0.010962010199653217,m,"E13b residual seasonality, C4, thornthwaite (D-274)"
-e13b_resid_thornthwaite_C4_rmse_median,,,0.0869691170892145,m,"E13b residual seasonality, C4, thornthwaite (D-274)"
-e13b_resid_thornthwaite_full_C4_smw_mean,,,-0.004009962002659301,m,"E13b residual seasonality, C4, thornthwaite_full (D-274)"
-e13b_resid_thornthwaite_full_C4_smw_p,,,0.12890625,p,"E13b residual seasonality, C4, thornthwaite_full (D-274)"
-e13b_resid_thornthwaite_full_C4_amp_median,,,0.011093337794530339,m,"E13b residual seasonality, C4, thornthwaite_full (D-274)"
-e13b_resid_thornthwaite_full_C4_rmse_median,,,0.09457868382031005,m,"E13b residual seasonality, C4, thornthwaite_full (D-274)"
-e13b_resid_penman_monteith_C5_smw_mean,,,-0.009678998295080591,m,"E13b residual seasonality, C5, penman_monteith (D-274)"
-e13b_resid_penman_monteith_C5_smw_p,,,0.015625,p,"E13b residual seasonality, C5, penman_monteith (D-274)"
-e13b_resid_penman_monteith_C5_amp_median,,,0.01175246324973548,m,"E13b residual seasonality, C5, penman_monteith (D-274)"
-e13b_resid_penman_monteith_C5_rmse_median,,,0.07260852803680035,m,"E13b residual seasonality, C5, penman_monteith (D-274)"
-e13b_resid_thornthwaite_C5_smw_mean,,,0.0003125316236150867,m,"E13b residual seasonality, C5, thornthwaite (D-274)"
-e13b_resid_thornthwaite_C5_smw_p,,,0.578125,p,"E13b residual seasonality, C5, thornthwaite (D-274)"
-e13b_resid_thornthwaite_C5_amp_median,,,0.009298586188269141,m,"E13b residual seasonality, C5, thornthwaite (D-274)"
-e13b_resid_thornthwaite_C5_rmse_median,,,0.07121669264049275,m,"E13b residual seasonality, C5, thornthwaite (D-274)"
-e13b_resid_thornthwaite_full_C5_smw_mean,,,-0.0002664281110103181,m,"E13b residual seasonality, C5, thornthwaite_full (D-274)"
-e13b_resid_thornthwaite_full_C5_smw_p,,,0.375,p,"E13b residual seasonality, C5, thornthwaite_full (D-274)"
-e13b_resid_thornthwaite_full_C5_amp_median,,,0.008429838161823603,m,"E13b residual seasonality, C5, thornthwaite_full (D-274)"
-e13b_resid_thornthwaite_full_C5_rmse_median,,,0.07407227337831766,m,"E13b residual seasonality, C5, thornthwaite_full (D-274)"
+e13b_resid_penman_monteith_C4_amp_median,,,0.030851161438392685,m,"E13b residual seasonality, C4, penman_monteith (D-274)"
+e13b_resid_penman_monteith_C4_rmse_median,,,0.08423446199601992,m,"E13b residual seasonality, C4, penman_monteith (D-274)"
+e13b_resid_thornthwaite_C4_smw_mean,,,-0.0015018780973924716,m,"E13b residual seasonality, C4, thornthwaite (D-274)"
+e13b_resid_thornthwaite_C4_smw_p,,,0.8203125,p,"E13b residual seasonality, C4, thornthwaite (D-274)"
+e13b_resid_thornthwaite_C4_amp_median,,,0.012808937019500994,m,"E13b residual seasonality, C4, thornthwaite (D-274)"
+e13b_resid_thornthwaite_C4_rmse_median,,,0.08086149819808768,m,"E13b residual seasonality, C4, thornthwaite (D-274)"
+e13b_resid_thornthwaite_full_C4_smw_mean,,,-0.0013778986045160828,m,"E13b residual seasonality, C4, thornthwaite_full (D-274)"
+e13b_resid_thornthwaite_full_C4_smw_p,,,0.734375,p,"E13b residual seasonality, C4, thornthwaite_full (D-274)"
+e13b_resid_thornthwaite_full_C4_amp_median,,,0.015028138847404645,m,"E13b residual seasonality, C4, thornthwaite_full (D-274)"
+e13b_resid_thornthwaite_full_C4_rmse_median,,,0.08833220577704774,m,"E13b residual seasonality, C4, thornthwaite_full (D-274)"
+e13b_resid_penman_monteith_C5_smw_mean,,,-0.007798644507883559,m,"E13b residual seasonality, C5, penman_monteith (D-274)"
+e13b_resid_penman_monteith_C5_smw_p,,,0.03125,p,"E13b residual seasonality, C5, penman_monteith (D-274)"
+e13b_resid_penman_monteith_C5_amp_median,,,0.010722471894977034,m,"E13b residual seasonality, C5, penman_monteith (D-274)"
+e13b_resid_penman_monteith_C5_rmse_median,,,0.06763245259205639,m,"E13b residual seasonality, C5, penman_monteith (D-274)"
+e13b_resid_thornthwaite_C5_smw_mean,,,0.0029754500119491263,m,"E13b residual seasonality, C5, thornthwaite (D-274)"
+e13b_resid_thornthwaite_C5_smw_p,,,0.15625,p,"E13b residual seasonality, C5, thornthwaite (D-274)"
+e13b_resid_thornthwaite_C5_amp_median,,,0.005679347362191001,m,"E13b residual seasonality, C5, thornthwaite (D-274)"
+e13b_resid_thornthwaite_C5_rmse_median,,,0.06599223004813887,m,"E13b residual seasonality, C5, thornthwaite (D-274)"
+e13b_resid_thornthwaite_full_C5_smw_mean,,,0.0026178376701292564,m,"E13b residual seasonality, C5, thornthwaite_full (D-274)"
+e13b_resid_thornthwaite_full_C5_smw_p,,,0.296875,p,"E13b residual seasonality, C5, thornthwaite_full (D-274)"
+e13b_resid_thornthwaite_full_C5_amp_median,,,0.004563995360031197,m,"E13b residual seasonality, C5, thornthwaite_full (D-274)"
+e13b_resid_thornthwaite_full_C5_rmse_median,,,0.06971637340667193,m,"E13b residual seasonality, C5, thornthwaite_full (D-274)"
 e13b_resid_identity_vs24_max,,,9.974659986866641e-17,m,"E13b identity: Thornthwaite, full record, against 24_residual_climatology.csv (D-274)"
 e19_outcome,,,2.0,,"E19 outcome (D-292): 2 = the film's quantile map transfers, 1 = only the offset does, 0 = neither (the film keeps its map, caveated)"
 e19_rmse_cut_threshold_m,,,0.05,m,"E19 rule: RMSE must fall by at least this (config.E18_RMSE_CUT_M, D-292)"
 e19_n_months,,,67.0,months,"CCW months scored, every admitted well uncensored; film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
 e19_n_months_dropped,,,15.0,months,CCW months dropped because an admitted well was censored at its pipe base (E19)
 e19_n_wells_ccw,,,9.0,wells,"admitted CCW wells in the median (Script 39's admission, E19)"
-e19_rmse_raw_m,,,0.38998069464718127,m,"RMSE, raw run, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
-e19_bias_raw_m,,,0.34116673729987623,m,"bias (modelled minus observed), raw run, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
-e19_nse_raw,,,-1.2486113178965503,,"NSE, raw run, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
-e19_rmse_map_m,,,0.3120623319803367,m,"RMSE, mapped arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
-e19_bias_map_m,,,0.24193847591622253,m,"bias (modelled minus observed), mapped arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
-e19_nse_map,,,-0.43982886003809374,,"NSE, mapped arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
-e19_rmse_cut_map_m,,,0.07791836266684454,m,"raw RMSE less this arm's, mapped arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
+e19_rmse_raw_m,,,0.45451707547629816,m,"RMSE, raw run, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
+e19_bias_raw_m,,,0.4141298834208658,m,"bias (modelled minus observed), raw run, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
+e19_nse_raw,,,-2.054418787932534,,"NSE, raw run, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
+e19_rmse_map_m,,,0.368912751618956,m,"RMSE, mapped arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
+e19_bias_map_m,,,0.30827033529758047,m,"bias (modelled minus observed), mapped arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
+e19_nse_map,,,-1.012220222665528,,"NSE, mapped arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
+e19_rmse_cut_map_m,,,0.08560432385734218,m,"raw RMSE less this arm's, mapped arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
 e19_n_years_improved_map,,,6.0,years,hydrology years where the mapped arm lowers RMSE (E19)
 e19_pass_map,,,1.0,,"E19 rule on the mapped arm: kept (1) or not (0), D-292"
-e19_rmse_offset_m,,,0.3086705304963544,m,"RMSE, offset arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
-e19_bias_offset_m,,,0.24410509384125018,m,"bias (modelled minus observed), offset arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
-e19_nse_offset,,,-0.408699991224007,,"NSE, offset arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
-e19_rmse_cut_offset_m,,,0.08131016415082687,m,"raw RMSE less this arm's, offset arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
+e19_rmse_offset_m,,,0.3603586198663042,m,"RMSE, offset arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
+e19_bias_offset_m,,,0.30785731005548755,m,"bias (modelled minus observed), offset arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
+e19_nse_offset,,,-0.9199857486680871,,"NSE, offset arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
+e19_rmse_cut_offset_m,,,0.09415845560999397,m,"raw RMSE less this arm's, offset arm, film's warren run against the median of the admitted CCW wells, 67 months 1989-96 (E19, D-292)"
 e19_n_years_improved_offset,,,6.0,years,hydrology years where the offset arm lowers RMSE (E19)
 e19_pass_offset,,,1.0,,"E19 rule on the offset arm: kept (1) or not (0), D-292"
 e19_n_years,,,6.0,years,D-207 hydrology years with at least E19_MIN_MONTHS_PER_YEAR scored months (E19)
-e19_offset_m,,,-0.09706164345862603,m,the offset arm: mean observed minus modelled over the film's calibration months (E19)
-e19_modern_bias_raw_m,,,0.09706164345862603,m,"bias, raw: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
-e19_modern_bias_mapped_m,,,-2.4562456297016737e-19,m,"bias, mapped: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
-e19_modern_rmse_raw_m,,,0.16699281267639943,m,"RMSE, raw: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
-e19_modern_rmse_mapped_m,,,0.13854104626668265,m,"RMSE, mapped: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
-e19_modern_wet_end_bias_raw_m,,,0.018669002650867145,m,"wet-end bias, raw: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
-e19_modern_wet_end_bias_mapped_m,,,-0.037188888888888896,m,"wet-end bias, mapped: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
-e19_century_level_max_raw_m,,,0.5166034969302935,m,"highest monthly level of the film's century run, raw (Script 47's calibrate, read by E19)"
-e19_century_level_max_mapped_m,,,0.18852600058986257,m,"highest monthly level of the film's century run, mapped (Script 47's calibrate, read by E19)"
-e19_composition_mean_m,,,-0.019699805924191165,m,"modern record: the CCW wells' median less the network median, mean over 252 months (context, not scored)"
-e19_composition_sd_m,,,0.10719433883475706,m,"the same difference, standard deviation (E19 context)"
+e19_offset_m,,,-0.10627257336537829,m,the offset arm: mean observed minus modelled over the film's calibration months (E19)
+e19_modern_bias_raw_m,,,0.10627257336537829,m,"bias, raw: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
+e19_modern_bias_mapped_m,,,3.6843684445525106e-19,m,"bias, mapped: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
+e19_modern_rmse_raw_m,,,0.16016534096528745,m,"RMSE, raw: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
+e19_modern_rmse_mapped_m,,,0.11566684400586641,m,"RMSE, mapped: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
+e19_modern_wet_end_bias_raw_m,,,0.05701350130068821,m,"wet-end bias, raw: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
+e19_modern_wet_end_bias_mapped_m,,,-0.021900000000000003,m,"wet-end bias, mapped: the film's calibration over its 226 modern months (Script 47's calibrate, read by E19)"
+e19_century_level_max_raw_m,,,0.5013892761790878,m,"highest monthly level of the film's century run, raw (Script 47's calibrate, read by E19)"
+e19_century_level_max_mapped_m,,,0.07811714205071651,m,"highest monthly level of the film's century run, mapped (Script 47's calibrate, read by E19)"
+e19_composition_mean_m,,,-0.019729567828953073,m,"modern record: the CCW wells' median less the network median, mean over 252 months (context, not scored)"
+e19_composition_sd_m,,,0.1071857070645396,m,"the same difference, standard deviation (E19 context)"

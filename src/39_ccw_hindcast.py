@@ -121,7 +121,7 @@ Outputs (outputs/39_ccw_hindcast/):
 
 from __future__ import annotations
 
-__version__ = "1.33.1"  # 2026-12-30 (changelog 2026-12-30a; the third outside review of the Paper M redraft, Martin 2026-12-30): 39_04's Paper M copy, the error panel's axis runs to the 0.6 m tick. Figure only; no value moves. Was "1.33.0"  # 2026-12-30 (changelog 2026-12-29e; the second outside review of the Paper M redraft, Martin 2026-12-30): 39_04_hindcast_open43.png, plainer titles, the error axis to 0.6 m, the band named as 14 spans. Was "1.32.1"  # 2026-12-28 (Martin 2026-12-28, second round: "Add the sentence about the long spells"; Paper M Section 4.4): ccw_foresthist_n_dry_margin, the number of forest-history wells with a 1989-96 reading within CCW_DRY_MARGIN_M of the pipe base (39_10 dry_by_margin), for the clause that three of them read at the foot of the dipwell for long spells. Additive; no value moves. Was "1.32.0"  # 2026-12-28 (Martin 2026-12-28: "yes, add the dots panel and draft the sentence"; Paper M Figure 9): Figure 39_04 gains a last panel, in the empty slot beside NW9: each admitted well's mean 1989-96 error (39_10 bias_m, model less observed, run from 1930) for the fitted floor (green, filled circle), the fixed floor at 3.7 m (grey, open square) and at mean high water (grey, open triangle), wells in GROUP_ORDER, open ground above a faint divider, over a grey band for the range of the modern seven-year spans (ccw_modern_window_bias_min_m..max_m) and a zero line; the legend takes two columns below the panels. The values are passed in, never computed in the plotting code. Additive keys: ccw_1930_well_<open well>_bias_m_{B,A37,AMHW}, ccw_foresthist_n_wells, ccw_1930_foresthist_bias_m_{min,max}_B, ccw_1930_{foresthist,open}_n_both_fixed_{closer,below_B} and ccw_1930_{foresthist,open}_n_closest_{B,A37,AMHW}, for the draft sentence on the forest-history wells. Figure plus additive keys only; no value moves. Was "1.31.0"  # 2026-12-28 (changelog 2026-12-28b; D-389; Martin's card on the external review of PaperM_JoH v1_14, item 23): ccw_modern_window_last_start_year, the start year of the last of the modern 84-month windows, so Paper M can say the 14 spans start each May from 2005 to that year. A year the step already computes; no value moves. Was "1.30.0"  # 2026-12-27 (D-387; Martin, 27 Dec: "I prefer to actually interpolate the values across the 1 month dry gap ... Otherwise, I approve of your recommendations"). WHY: under D-387 a one-month gap - a missed visit or a one-month dry spell - is filled by Script 01 and read by every fit as a level, and no filled month is scored. The fits here (fixed_floor_fit, tlm_fit, wb_fit) already read wells_clean, filled months included; modern_window_bias(), the one score against the modern record, now drops the filled months (model_utils.drop_filled). The 1989-96 scores read the CCW record, which Script 01 does not fill. Was "1.29.0"  # 2026-12-27 (changelog 2026-12-27i; Martin 2026-12-27 "apply all as drafted", Gemini review of the Paper M JoH version, H3). WHY: Paper M §4.7.1 now says how the modern spans are laid out ("starting each May from 2005 to 2010 and so overlapping"); the last out-of-sample start year had no key, so ccw_modern_window_oos_last_start_year is emitted beside ccw_modern_window_first_year and _oos_last_year. Additive: no existing key moves. Was "1.28.0"  # 2026-12-21 (Martin, Paper M v1_119 Section 3.4: the starting level of a 1930 run): report keys for the equilibrium start - ccw_climate_mean_p_mm_month and ccw_climate_mean_pet_mm_month (the means equilibrium_depth uses), ccw_climate_first_month and ccw_climate_last_month (the climate record they are taken over), ccw_beta_3_median_model_b (median Model B beta_3 at the admitted wells), ccw_h0_probe_offset_m and ccw_h0_sensitivity_max_m_model_b (the start probe and the largest change it makes). Additive. Was "1.27.0"  # 2026-12-21 (Martin, Paper M Section 3: "fit the pure water budget model as well"): form WB, the water budget - the TLM without its constant (fit_ssm intercept=False, fixed_beta_3=0, on the TLM's window) - is run beside the TLM: from 1930 from its fit window's mean level, and from the first reading; rows form "WB" in 39_10 (not counted for best_form_with_dry), keys ccw_{1930,first}_*_median_WB and ccw_*_well_*_WB. Additive: no existing value moves. Was "1.26.0"  # 2026-12-21 (Martin, Paper M v1_118 review: "Tlm can be run it just needs a constant slope factor ... run the TLM from 1930"): the TLM, with its fitted constant alpha_0, is run from 1930 like the other forms. It has no equilibrium, so it starts at the well's mean observed level over the window it is fitted on (COMPARISON_WINDOW_START..REFERENCE_CUTOFF_DATE); 39_10's TLM row gains nse/bias_m, and report keys ccw_1930_*_TLM appear beside the B/A37/AMHW ones. Additive: no existing key moves. Was "1.25.0"  # 2026-12-20 (Martin, Gemini on Paper M v1_108: Figure 6's beta_1 shading undefined): report key ccw_beta1_scaling_max_pct. Additive. Was "1.24.0"  # 2026-12-20 (Gemini review of Paper M v1_108; Martin: "please address"): Figure 39_04 names the fitted-floor model in the house green (#1f7a4d, as Figures 3 and 4), its title drops "SSM", and the forest-in-1989 group says per well whether it is forest now or was clear-felled in December 2017 (inside data/geo clearfell.geojson): WMC3 no longer reads "forest in 1989 and now". Figure only; no number moves. Was "1.23.0"  # 2026-12-17 (Martin, Paper M v1_91 review note b0085: WMC3 by the pre-2018 fit "should at least be reported"): report keys ccw_fitwin_<well>_<window>_{nse,bias_m}_<form>, one per 39_08 well row. Additive. Was "1.22.0"  # 2026-12-16 (Martin, card nw13-forest-edge-2026-12-16, option 1: "Nw 13 is close to the forest similar to NW9"): open ground excludes config.FOREST_EDGE_OPEN_WELLS (NW13, 57 m from the forest edge) everywhere Script 39 takes it (_open); the edge wells get their own D-375 subset (ccw_{1930,first}_forestedge_*) and figure group; new keys ccw_{1930,first}_forestdist_{nse,bias}_{rho,p}_B (skill against distance from the forest edge, Script 20 dist_forest_m), ccw_forestedge_dist_<well>_m, ccw_open_forestdist_min_m. The open_* keys MOVE (6 -> 5 wells). Was "1.21.1"  # 2026-12-16 (Martin: "let's sort out the 117mm a year and the 110mm"): the modern windows' rainfall less PET is measured against the modern record's mean (RECORD_START_DISPLAY..REFERENCE_CUTOFF_DATE, Script 50b's baseline), not the fit window's; ccw_record_wb_rel_fit_mm -> ccw_record_wb_rel_modern_mm. Was "1.21.0"  # 2026-12-16 (Martin: "being as the modern record error is similar to what would be seen in 1989 to 1996 ... are we making too much of the difference there?"; then "make it a pipeline step"): modern_window_bias() scores the open-ground wells' Model B free run over windows of the CCW record's length across the modern record, with each window's rainfall less PET against the fit window's; report numbers ccw_modern_window_* and ccw_record_wb_rel_fit_mm. Additive. Was "1.20.0"  # 2026-12-16 (D-375; Martin on the review page, Figure 7: "make it clear to which group the wells above belong and order them by group"): Figure 39_04 orders its panels by land-cover group (GROUP_ORDER) and names the group in each panel title. Figure only; no number moves. Was "1.19.0"  # 2026-12-16 (D-375 amended; Martin: "yes, reword it in v1_82 and name nw9 separately"): report keys ccw_{1930,first}_{forest1989,canopygrown}_* (forest in 1989 and now: NW11, WMC3; open in 1989, under canopy now: NW9) and each forest well's own ccw_{1930,first}_well_<well>_{nse,bias_m}_{B,A37,AMHW,TLM}. Additive. Was "1.18.0"  # 2026-12-16 (D-375; Martin: "we should really be only counting non-forest influenced worlds for our comparison"; card paperM-1989-open-ground, option 1 "Open ground (6) as the headline; forest separate"): report keys ccw_{1930,first}_{open,forest}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_{open,forest}_n_wells. Additive: no existing key moves. Was "1.17.1"  # 2026-12-10 (the Paper M v1_71 ODT build, every number a field): report number ccw_dry_margin_m (CCW_DRY_MARGIN_M). Additive. Was "1.17.0"  # 2026-12-10 (D-373; Martin: "we need to make the coastal erosion check a proper test, but it's fine keeping it just as a simple sentence in the paper"): report numbers ccw_{1930,first}_coast_bias_{rho,p}_B (Spearman rho of the fitted-floor model's 1989-96 bias against dist_coast_m, exact permutation p) and ccw_coast_dist_{min,max}_m. Additive: no existing key moves. Was "1.16.1"  # 2026-12-09 (D-342, Martin: "Its the model A and b labels I thought we had dropped"): the fitting-window figure's panel titles and suptitle and the open-ground figure's title name the forms as D-342 does (FORM_NAME). Labels only. Was "1.16.0"  # 2026-12-09 (T-49, emit-first; Martin 2026-12-08 "starts T16 and T49"): ccw_datum_offset_n and ccw_datum_offset_max_abs_m, over the admitted wells of 39_01 (the Methods Supplement's "four of the admitted wells, at most 0.061 m"). Additive: no existing key or output moves. Was "1.15.0"  # 2026-12-09 (D-373, the approved Paper M mapping: "the dotted 2 m line is the pipe base and should say so"; the v1_71 draft's Figure 6): Figure 39_04 names the pipe base in its legend and marks each well that goes dry (dry_by_margin) in its panel title. Figure only; no number changes. Was "1.14.0"  # 2026-12-08 (D-373; Martin on cards question-2026-12-08-paperM-dry-wells, "1. Dry = any reading within 0.1 m of the pipe base (6 wells kept); report the flagged-only set too", and question-2026-12-08-paperM-tlm-hindcast, "2. Also add a 1989-96 run from the first reading, for all three models"): 39_10 gains a TLM row per well (Model B with beta_3 held at 0, tlm_fit; no 1930 run, the TLM has no equilibrium), every form run from the first reading not at the pipe base (nse_first_reading, bias_m_first_reading, n_read_first_reading), and the dry flags (min_reading_m, dry_by_margin at CCW_DRY_MARGIN_M = 0.10 m, dry_flagged); report keys ccw_{1930,first}_{all,notdry_margin,notdry_flag}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_*_n_wells. Additive: no existing column or key moves. Was "1.13.0"  # 2026-12-08 (D-373; Martin: "The legends on the graphs … mention model B. … Figure 5"): Figure 39_04 (Paper M Figure 5) and 39_09's bar legend name the models as Paper M does - "fitted-floor model" for Model B, "fixed-floor model at 3.7 m / at mean high water" for Model A (no longer "bound": in Paper M Model A is a compared model, D-373). Labels only; no number changes. Was "1.12.0"  # 2026-11-27 (D-349 (1)): every fit states its window - the fixed-floor fits and the "pre2018" /
+__version__ = "1.35.0"  # 2027-01-01 (changelog 2027-01-01b; Martin, NRG coordinator thread, 13:07 UTC: a well felled in December 2017 should be run on its 2010-17 coefficients): the mean-high-water form is refitted on the alternative windows too (39_02 predicted_a_mhw_<window>_m_bg, 39_08, ccw_fitwin_*_A_MHW), and Paper M's forest-link figure draws a felled well from its pre-2018 fits. No existing number moves. Was "1.34.1"  # 2026-12-31 (changelog 2026-12-31j; D-400): the text it writes says "fitted level", not "balance level"; earlier: 2026-12-31 (changelog 2026-12-31f; Martin, NRG coordinator thread, 15:56 UTC: "shouldn't we exclude the forest from this part and save that for the forest analysis?"): Paper M's copy of the 1989-96 figure is also drawn as two, the open-ground wells and the wells with a forest link. Figures only; no value moves. Was "1.33.3"  # 2026-12-30 (changelog 2026-12-30b; D-393, D-397): chart labels say "balance-level model" (was "fitted-floor model"). Labels only; no value moves. Was "1.33.2"  # 2026-12-30 (changelog 2026-12-30b; SQ-27): the fixed floor's depth in every label is read from DRAINAGE_DATUM, to one decimal, so that Script 48l can run this script at 3.0 m. No value moves. Was "1.33.1"  # 2026-12-30 (changelog 2026-12-30a; the third outside review of the Paper M redraft, Martin 2026-12-30): 39_04's Paper M copy, the error panel's axis runs to the 0.6 m tick. Figure only; no value moves. Was "1.33.0"  # 2026-12-30 (changelog 2026-12-29e; the second outside review of the Paper M redraft, Martin 2026-12-30): 39_04_hindcast_open43.png, plainer titles, the error axis to 0.6 m, the band named as 14 spans. Was "1.32.1"  # 2026-12-28 (Martin 2026-12-28, second round: "Add the sentence about the long spells"; Paper M Section 4.4): ccw_foresthist_n_dry_margin, the number of forest-history wells with a 1989-96 reading within CCW_DRY_MARGIN_M of the pipe base (39_10 dry_by_margin), for the clause that three of them read at the foot of the dipwell for long spells. Additive; no value moves. Was "1.32.0"  # 2026-12-28 (Martin 2026-12-28: "yes, add the dots panel and draft the sentence"; Paper M Figure 9): Figure 39_04 gains a last panel, in the empty slot beside NW9: each admitted well's mean 1989-96 error (39_10 bias_m, model less observed, run from 1930) for the fitted floor (green, filled circle), the fixed floor at 3.7 m (grey, open square) and at mean high water (grey, open triangle), wells in GROUP_ORDER, open ground above a faint divider, over a grey band for the range of the modern seven-year spans (ccw_modern_window_bias_min_m..max_m) and a zero line; the legend takes two columns below the panels. The values are passed in, never computed in the plotting code. Additive keys: ccw_1930_well_<open well>_bias_m_{B,A37,AMHW}, ccw_foresthist_n_wells, ccw_1930_foresthist_bias_m_{min,max}_B, ccw_1930_{foresthist,open}_n_both_fixed_{closer,below_B} and ccw_1930_{foresthist,open}_n_closest_{B,A37,AMHW}, for the draft sentence on the forest-history wells. Figure plus additive keys only; no value moves. Was "1.31.0"  # 2026-12-28 (changelog 2026-12-28b; D-389; Martin's card on the external review of PaperM_JoH v1_14, item 23): ccw_modern_window_last_start_year, the start year of the last of the modern 84-month windows, so Paper M can say the 14 spans start each May from 2005 to that year. A year the step already computes; no value moves. Was "1.30.0"  # 2026-12-27 (D-387; Martin, 27 Dec: "I prefer to actually interpolate the values across the 1 month dry gap ... Otherwise, I approve of your recommendations"). WHY: under D-387 a one-month gap - a missed visit or a one-month dry spell - is filled by Script 01 and read by every fit as a level, and no filled month is scored. The fits here (fixed_floor_fit, tlm_fit, wb_fit) already read wells_clean, filled months included; modern_window_bias(), the one score against the modern record, now drops the filled months (model_utils.drop_filled). The 1989-96 scores read the CCW record, which Script 01 does not fill. Was "1.29.0"  # 2026-12-27 (changelog 2026-12-27i; Martin 2026-12-27 "apply all as drafted", Gemini review of the Paper M JoH version, H3). WHY: Paper M §4.7.1 now says how the modern spans are laid out ("starting each May from 2005 to 2010 and so overlapping"); the last out-of-sample start year had no key, so ccw_modern_window_oos_last_start_year is emitted beside ccw_modern_window_first_year and _oos_last_year. Additive: no existing key moves. Was "1.28.0"  # 2026-12-21 (Martin, Paper M v1_119 Section 3.4: the starting level of a 1930 run): report keys for the equilibrium start - ccw_climate_mean_p_mm_month and ccw_climate_mean_pet_mm_month (the means equilibrium_depth uses), ccw_climate_first_month and ccw_climate_last_month (the climate record they are taken over), ccw_beta_3_median_model_b (median Model B beta_3 at the admitted wells), ccw_h0_probe_offset_m and ccw_h0_sensitivity_max_m_model_b (the start probe and the largest change it makes). Additive. Was "1.27.0"  # 2026-12-21 (Martin, Paper M Section 3: "fit the pure water budget model as well"): form WB, the water budget - the TLM without its constant (fit_ssm intercept=False, fixed_beta_3=0, on the TLM's window) - is run beside the TLM: from 1930 from its fit window's mean level, and from the first reading; rows form "WB" in 39_10 (not counted for best_form_with_dry), keys ccw_{1930,first}_*_median_WB and ccw_*_well_*_WB. Additive: no existing value moves. Was "1.26.0"  # 2026-12-21 (Martin, Paper M v1_118 review: "Tlm can be run it just needs a constant slope factor ... run the TLM from 1930"): the TLM, with its fitted constant alpha_0, is run from 1930 like the other forms. It has no equilibrium, so it starts at the well's mean observed level over the window it is fitted on (COMPARISON_WINDOW_START..REFERENCE_CUTOFF_DATE); 39_10's TLM row gains nse/bias_m, and report keys ccw_1930_*_TLM appear beside the B/A37/AMHW ones. Additive: no existing key moves. Was "1.25.0"  # 2026-12-20 (Martin, Gemini on Paper M v1_108: Figure 6's beta_1 shading undefined): report key ccw_beta1_scaling_max_pct. Additive. Was "1.24.0"  # 2026-12-20 (Gemini review of Paper M v1_108; Martin: "please address"): Figure 39_04 names the fitted-floor model in the house green (#1f7a4d, as Figures 3 and 4), its title drops "SSM", and the forest-in-1989 group says per well whether it is forest now or was clear-felled in December 2017 (inside data/geo clearfell.geojson): WMC3 no longer reads "forest in 1989 and now". Figure only; no number moves. Was "1.23.0"  # 2026-12-17 (Martin, Paper M v1_91 review note b0085: WMC3 by the pre-2018 fit "should at least be reported"): report keys ccw_fitwin_<well>_<window>_{nse,bias_m}_<form>, one per 39_08 well row. Additive. Was "1.22.0"  # 2026-12-16 (Martin, card nw13-forest-edge-2026-12-16, option 1: "Nw 13 is close to the forest similar to NW9"): open ground excludes config.FOREST_EDGE_OPEN_WELLS (NW13, 57 m from the forest edge) everywhere Script 39 takes it (_open); the edge wells get their own D-375 subset (ccw_{1930,first}_forestedge_*) and figure group; new keys ccw_{1930,first}_forestdist_{nse,bias}_{rho,p}_B (skill against distance from the forest edge, Script 20 dist_forest_m), ccw_forestedge_dist_<well>_m, ccw_open_forestdist_min_m. The open_* keys MOVE (6 -> 5 wells). Was "1.21.1"  # 2026-12-16 (Martin: "let's sort out the 117mm a year and the 110mm"): the modern windows' rainfall less PET is measured against the modern record's mean (RECORD_START_DISPLAY..REFERENCE_CUTOFF_DATE, Script 50b's baseline), not the fit window's; ccw_record_wb_rel_fit_mm -> ccw_record_wb_rel_modern_mm. Was "1.21.0"  # 2026-12-16 (Martin: "being as the modern record error is similar to what would be seen in 1989 to 1996 ... are we making too much of the difference there?"; then "make it a pipeline step"): modern_window_bias() scores the open-ground wells' Model B free run over windows of the CCW record's length across the modern record, with each window's rainfall less PET against the fit window's; report numbers ccw_modern_window_* and ccw_record_wb_rel_fit_mm. Additive. Was "1.20.0"  # 2026-12-16 (D-375; Martin on the review page, Figure 7: "make it clear to which group the wells above belong and order them by group"): Figure 39_04 orders its panels by land-cover group (GROUP_ORDER) and names the group in each panel title. Figure only; no number moves. Was "1.19.0"  # 2026-12-16 (D-375 amended; Martin: "yes, reword it in v1_82 and name nw9 separately"): report keys ccw_{1930,first}_{forest1989,canopygrown}_* (forest in 1989 and now: NW11, WMC3; open in 1989, under canopy now: NW9) and each forest well's own ccw_{1930,first}_well_<well>_{nse,bias_m}_{B,A37,AMHW,TLM}. Additive. Was "1.18.0"  # 2026-12-16 (D-375; Martin: "we should really be only counting non-forest influenced worlds for our comparison"; card paperM-1989-open-ground, option 1 "Open ground (6) as the headline; forest separate"): report keys ccw_{1930,first}_{open,forest}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_{open,forest}_n_wells. Additive: no existing key moves. Was "1.17.1"  # 2026-12-10 (the Paper M v1_71 ODT build, every number a field): report number ccw_dry_margin_m (CCW_DRY_MARGIN_M). Additive. Was "1.17.0"  # 2026-12-10 (D-373; Martin: "we need to make the coastal erosion check a proper test, but it's fine keeping it just as a simple sentence in the paper"): report numbers ccw_{1930,first}_coast_bias_{rho,p}_B (Spearman rho of the fitted-floor model's 1989-96 bias against dist_coast_m, exact permutation p) and ccw_coast_dist_{min,max}_m. Additive: no existing key moves. Was "1.16.1"  # 2026-12-09 (D-342, Martin: "Its the model A and b labels I thought we had dropped"): the fitting-window figure's panel titles and suptitle and the open-ground figure's title name the forms as D-342 does (FORM_NAME). Labels only. Was "1.16.0"  # 2026-12-09 (T-49, emit-first; Martin 2026-12-08 "starts T16 and T49"): ccw_datum_offset_n and ccw_datum_offset_max_abs_m, over the admitted wells of 39_01 (the Methods Supplement's "four of the admitted wells, at most 0.061 m"). Additive: no existing key or output moves. Was "1.15.0"  # 2026-12-09 (D-373, the approved Paper M mapping: "the dotted 2 m line is the pipe base and should say so"; the v1_71 draft's Figure 6): Figure 39_04 names the pipe base in its legend and marks each well that goes dry (dry_by_margin) in its panel title. Figure only; no number changes. Was "1.14.0"  # 2026-12-08 (D-373; Martin on cards question-2026-12-08-paperM-dry-wells, "1. Dry = any reading within 0.1 m of the pipe base (6 wells kept); report the flagged-only set too", and question-2026-12-08-paperM-tlm-hindcast, "2. Also add a 1989-96 run from the first reading, for all three models"): 39_10 gains a TLM row per well (Model B with beta_3 held at 0, tlm_fit; no 1930 run, the TLM has no equilibrium), every form run from the first reading not at the pipe base (nse_first_reading, bias_m_first_reading, n_read_first_reading), and the dry flags (min_reading_m, dry_by_margin at CCW_DRY_MARGIN_M = 0.10 m, dry_flagged); report keys ccw_{1930,first}_{all,notdry_margin,notdry_flag}_{nse,bias_m}_median_{B,A37,AMHW,TLM} and ccw_*_n_wells. Additive: no existing column or key moves. Was "1.13.0"  # 2026-12-08 (D-373; Martin: "The legends on the graphs … mention model B. … Figure 5"): Figure 39_04 (Paper M Figure 5) and 39_09's bar legend name the models as Paper M does - "fitted-floor model" for Model B, "fixed-floor model at 3.7 m / at mean high water" for Model A (no longer "bound": in Paper M Model A is a compared model, D-373). Labels only; no number changes. Was "1.12.0"  # 2026-11-27 (D-349 (1)): every fit states its window - the fixed-floor fits and the "pre2018" /
 #   "whole" window refits take start=config.RECORD_FIT_START (D-347 (6): the hindcasts run from the 2010 fits), so
 #   "pre2018" is 2010-17 and "whole" 2010-26, as they already were under model_utils 1.15.0's default; no number
 #   moves. The stale "every month available" comment, the docstring and the summary text's "fitted over 2005-2026"
@@ -327,7 +327,7 @@ MODEL_COLS = ("nse", "rmse_m", "bias_m", "pearson_r", "nse_bias_removed", "resid
 
 
 # 1.16.1 (D-342): the names figures give the forms; code keeps A / B
-FORM_NAME = {"A": f"fixed-floor model ({DATUM:g} m)", "B": "fitted-floor model"}
+FORM_NAME = {"A": f"fixed-floor model ({DATUM:.1f} m)", "B": "fitted-level model"}
 
 def model_view(pw: pd.DataFrame, form: str) -> pd.DataFrame:
     """The per-well table with one form's metrics under the shared column names, restricted to the
@@ -405,7 +405,7 @@ def write_report_numbers(pw, sr, cl, wells_clean, first_month, last_month, sens,
         rn.save(OUT_REPORT_NUMBERS); saved(OUT_REPORT_NUMBERS.name); return
     _model_keys(rn, model_view(pw, "B"), "", "Model B (the forecaster, D-332)")
     _model_keys(rn, model_view(pw, "A"), "_model_a",
-                f"Model A at the fixed {DATUM:g} m floor (tested alternative, D-332)")
+                f"Model A at the fixed {DATUM:.1f} m floor (tested alternative, D-332)")
     rn.add("epoch_shift_min", pw["epoch_shift_m"].max(), note="smallest shift (1989-96 mean less modern mean)")
     rn.add("epoch_shift_max", pw["epoch_shift_m"].min(), note="largest shift")
     rn.add("epoch_shift_median", pw["epoch_shift_m"].median(), note="all wells")
@@ -423,7 +423,7 @@ def write_report_numbers(pw, sr, cl, wells_clean, first_month, last_month, sens,
     for k, (v, unit, note_) in (extra or {}).items():
         rn.add(k, v, unit=unit, note=note_)
     if tf is not None and not tf.empty:
-        lab = {"B": "Model B", "A_3.7": f"Model A at {DATUM:g} m", "A_MHW": "Model A at mean high water"}
+        lab = {"B": "Model B", "A_3.7": f"Model A at {DATUM:.1f} m", "A_MHW": "Model A at mean high water"}
         for form, sfx in FORM_SUFFIX.items():
             g = tf[(tf["form"] == form) & tf["nse"].notna()]
             if form == "A_MHW":       # B's and A 3.7's medians are emitted from 39_01 above
@@ -540,12 +540,12 @@ def write_report_numbers(pw, sr, cl, wells_clean, first_month, last_month, sens,
                                       f"than the fitted floor, run from 1930; {what_}")
             rn.add(f"ccw_1930_{sub}_n_both_fixed_closer",
                    int(((b["A_3.7"] < b["B"]) & (b["A_MHW"] < b["B"])).sum()), unit="wells",
-                   note=f"wells at which both fixed floors (3.7 m, mean high water) have a smaller absolute 1989-96 bias "
+                   note=f"wells at which both fixed floors ({DATUM:.1f} m, mean high water) have a smaller absolute 1989-96 bias "
                         f"than the fitted floor, run from 1930; {what_}")
             for form in ("B", "A_3.7", "A_MHW"):
                 rn.add(f"ccw_1930_{sub}_n_closest_{slug[form]}", int((b.idxmin(axis=1) == form).sum()), unit="wells",
                        note=f"wells at which {lab[form]} has the smallest absolute 1989-96 bias of the three forms "
-                            f"(B, A 3.7 m, A MHW), run from 1930; {what_}")
+                            f"(B, A {DATUM:.1f} m, A MHW), run from 1930; {what_}")
         # 1.17.0 (D-373; Martin 2026-12-10, "we need to make the coastal erosion check a proper test"): if the
         # coast's retreat since 1989-96 had lowered the water table near the shore, a model fitted to the modern
         # record would hindcast the near-shore wells too low, so the fitted-floor model's 1989-96 bias would
@@ -687,7 +687,7 @@ def write_report_numbers(pw, sr, cl, wells_clean, first_month, last_month, sens,
     for sc in sorted(sens["beta1_scale"].unique()):
         ssub = sens[sens["beta1_scale"] == sc]
         tag = f"{sc:.2f}"
-        for sfx, csfx, lab in (("", "_model_b", "Model B"), ("_model_a", "", f"Model A at {DATUM:g} m")):
+        for sfx, csfx, lab in (("", "_model_b", "Model B"), ("_model_a", "", f"Model A at {DATUM:.1f} m")):
             s_f = ssub[ssub[f"nse{csfx}"].notna()]
             op_s = s_f[_open(s_f)]
             cf_s = s_f[s_f["in_forest"] == True]                         # noqa: E712
@@ -944,7 +944,7 @@ def from_first_reading(obs: pd.DataFrame, code: str, offset_m: float, cl: pd.Dat
 
 # ── figure ────────────────────────────────────────────────────────────────────
 def plot_hindcast(series: pd.DataFrame, adm: pd.DataFrame, fig_path, dry_wells=frozenset(), groups=None,
-                  felled_wells=frozenset(), dots=None, band=None) -> None:
+                  felled_wells=frozenset(), dots=None, band=None, paper_path=None) -> None:
     """The headline 1989-96 hindcast: Model B (the forecaster, D-332) with its beta_1 range.
 
     1.7.0 (D-332, brief Phase 2 "Legends off the data"): Model A's line leaves this figure -- it
@@ -959,6 +959,8 @@ def plot_hindcast(series: pd.DataFrame, adm: pd.DataFrame, fig_path, dry_wells=f
     1.15.0 (D-373, the approved mapping: "the dotted 2 m line is the pipe base and should say so"; v1_71 draft
     Figure 6): the pipe base is in the legend, and each well that goes dry (a reading within CCW_DRY_MARGIN_M of
     the pipe base, dry_wells) says so in its panel title.
+
+    1.34.0: with paper_path only Paper M's copy is drawn, to that path (fig_path is not written).
     """
     wells = list(dict.fromkeys(series["well"]))
     if not wells:
@@ -980,14 +982,14 @@ def plot_hindcast(series: pd.DataFrame, adm: pd.DataFrame, fig_path, dry_wells=f
         if has_b:
             ax.fill_between(g["month"], g["predicted_b_lo_m_bg"], g["predicted_b_hi_m_bg"],
                             color="#1f7a4d", alpha=0.20, lw=0,
-                            label=r"fitted-floor model, $\beta_1$ range")
+                            label=r"fitted-level model, $\beta_1$ range")
             ax.plot(g["month"], g["predicted_b_m_bg"], "-", lw=1.4,
-                    label="fitted-floor model", color="#1f7a4d")
+                    label="fitted-level model", color="#1f7a4d")
         # 1.11.0 (J-26, the D-334 Note of 2026-11-20): Model A's two fixed floors, thin and grey, as the drier-climate
         # BOUND beside Model B, not as further candidate models. Already in 39_02 (predicted_m_bg, predicted_mhw_m_bg).
         if "predicted_m_bg" in g and g["predicted_m_bg"].notna().any():
             ax.plot(g["month"], g["predicted_m_bg"], "--", lw=0.8, color="#8a8a8a",
-                    label=f"fixed-floor model at {DATUM:g} m")
+                    label=f"fixed-floor model at {DATUM:.1f} m")
         if "predicted_mhw_m_bg" in g and g["predicted_mhw_m_bg"].notna().any():
             ax.plot(g["month"], g["predicted_mhw_m_bg"], "-.", lw=0.8, color="#8a8a8a",   # not ":" (the pipe base)
                     label="fixed-floor model at mean high water")
@@ -996,7 +998,7 @@ def plot_hindcast(series: pd.DataFrame, adm: pd.DataFrame, fig_path, dry_wells=f
         _grp = groups.get(w)
         _felled = w in felled_wells                       # 1.24.0: inside the 2017 clearfell polygon
         _grp_t = (_grp + (", clear-felled December 2017" if _felled else ", forest now")) if _grp == GROUP_ORDER[2] else _grp
-        ax.set_title((f"{_grp_t}: " if _grp_t else "") + f"{w.upper()} (CCW {code})" + ("" if has_b else " \u2014 fitted-floor model not defined here")
+        ax.set_title((f"{_grp_t}: " if _grp_t else "") + f"{w.upper()} (CCW {code})" + ("" if has_b else " \u2014 fitted-level model not defined here")
                      + (" \u2014 goes dry" if w in dry_wells else ""),
                      fontsize=10, loc="left")
         ax.axhline(PIPE_BASE_M, color="#777777", lw=0.8, ls=":",
@@ -1026,8 +1028,8 @@ def plot_hindcast(series: pd.DataFrame, adm: pd.DataFrame, fig_path, dry_wells=f
                        label="mean error over the modern seven-year spans (open-ground median), range")
         ax.axvline(0.0, color="#1b1b1b", lw=0.7)
         for form, mk, off, col, fill, lab_ in (
-                ("B", "o", 0.0, "#1f7a4d", True, "fitted-floor model: each well's mean error"),
-                ("A_3.7", "s", 0.22, "#6e6e6e", False, f"fixed-floor model at {DATUM:g} m: each well's mean error"),
+                ("B", "o", 0.0, "#1f7a4d", True, "fitted-level model: each well's mean error"),
+                ("A_3.7", "s", 0.22, "#6e6e6e", False, f"fixed-floor model at {DATUM:.1f} m: each well's mean error"),
                 ("A_MHW", "^", -0.22, "#6e6e6e", False, "fixed-floor model at mean high water: each well's mean error")):
             if form in dots.columns:
                 ax.plot(dots.loc[dw, form].astype(float), y + off, mk, ls="none", ms=4.5, color=col,
@@ -1045,19 +1047,21 @@ def plot_hindcast(series: pd.DataFrame, adm: pd.DataFrame, fig_path, dry_wells=f
         _h, _l = _h + hh, _l + ll
     fig.legend(_h, _l, loc="lower center", ncol=2, fontsize=8.5, frameon=False,
                bbox_to_anchor=(0.5, 0.0))
-    fig.suptitle("The 1989\u201396 hindcast against the CCW record: the fitted-floor model, "
+    fig.suptitle("The 1989\u201396 hindcast against the CCW record: the fitted-level model, "
                  f"coefficients fitted on the\ncomparison window ({config.LCSC_DATA_LIMIT} months, "
                  f"{config.COMPARISON_WINDOW_START[:7].replace('-', '\u2011')} to {config.REFERENCE_CUTOFF_DATE[:7].replace('-', '\u2011')}) \u2014 its intercept is a MODERN-RECORD quantity "
                  "applied to a drier decade",
                  fontsize=9)
-    _leg_in = 0.95 if dots is None else 1.25            # 1.32.0: five legend rows in two columns with the dots panel
+    _leg_in = 0.95 if dots is None or len(wells) == len(axes) else 1.25            # 1.32.0: five legend rows in two columns with the dots panel
     fig.tight_layout(rect=(0, _leg_in / fig.get_size_inches()[1], 1, 1))   # 1.15.0: three legend rows (the pipe base)
-    render_figure(fig, fig_path)
+    if paper_path is None:
+        render_figure(fig, fig_path)
     if dots is not None:                                 # 1.33.0: Paper M's copy, plainer titles and a full error axis
         from matplotlib.ticker import MultipleLocator
         from utils.render_utils import balance_level_names
         balance_level_names(fig)
-        fig.suptitle("The 1989\u201396 readings and the hindcast. Coefficients fitted on the comparison window, January 2018 to February 2026", fontsize=9)
+        fig.suptitle("The 1989\u201396 readings and the hindcast. Coefficients fitted on the comparison window, January 2018 to February 2026"
+                     + (f";\n{', '.join(w.upper() for w in wells if w in felled_wells)} on January 2010 to December 2017, before it was felled" if felled_wells & set(wells) else ""), fontsize=9)
         for a_ in fig.axes:
             s_ = a_.get_title(loc="left") or a_.get_title()
             n_ = (s_.replace("Forest in 1989, clear-felled December 2017", "Forest, felled December 2017").replace("Forest in 1989, forest now", "Forest then and now")
@@ -1075,7 +1079,7 @@ def plot_hindcast(series: pd.DataFrame, adm: pd.DataFrame, fig_path, dry_wells=f
         for t_ in fig.legends[0].get_texts():
             t_.set_text(t_.get_text().replace("mean error over the modern seven-year spans (open-ground median), range",
                                               "range of the median open-ground error over the 14 modern seven-year spans"))
-        render_figure(fig, fig_path.with_name(f"{fig_path.stem}_open43{fig_path.suffix}"))
+        render_figure(fig, paper_path or fig_path.with_name(f"{fig_path.stem}_open43{fig_path.suffix}"))
     plt.close(fig)
 
 
@@ -1149,7 +1153,7 @@ def plot_fit_windows(series: pd.DataFrame, adm: pd.DataFrame, fw: pd.DataFrame,
         "Does the fitting window change the 1989–96 hindcast? Both forms, three windows\n"
         "panel NSE is quoted comparison / pre2018 / whole, the legend’s order\n"
         f"pooled over all paired months — fixed-floor model: {pooled['A']}\n"
-        f"fitted-floor model: {pooled['B']}",
+        f"fitted-level model: {pooled['B']}",
         fontsize=9)
     # Reserve room at the top for the four-line suptitle AND the shared legend. The fraction
     # has to scale with the figure height or the title lands on the first row of panel
@@ -1376,7 +1380,7 @@ def plot_full_hindcast(site: pd.DataFrame, epoch: pd.DataFrame,
                 fontsize=9, color="#8c3b02", va="top")
     ax.set_ylabel("anomaly vs modelled modern mean (m)", fontsize=9)
     ax.tick_params(labelsize=9)
-    ax.set_title("Open-ground water table under the observed climate record, fitted-floor model, "
+    ax.set_title("Open-ground water table under the observed climate record, fitted-level model, "
                  "modern coefficients throughout", fontsize=11, loc="left")
 
     if not epoch.empty:
@@ -1384,7 +1388,7 @@ def plot_full_hindcast(site: pd.DataFrame, epoch: pd.DataFrame,
         bx.bar(idx - 0.19, epoch["observed_epoch_anomaly_m"], width=0.38,
                color="#1b1b1b", label="observed")
         bx.bar(idx + 0.19, epoch["hindcast_epoch_anomaly_m"], width=0.38,
-               color="#2b6cb0", label="hindcast, fitted-floor model")
+               color="#2b6cb0", label="hindcast, fitted-level model")
         bx.set_xticks(idx)
         bx.set_xticklabels(epoch["well"], fontsize=9)
         bx.axhline(0.0, color="#777777", lw=0.8)
@@ -1636,6 +1640,27 @@ def main() -> int:
                                        drainage_datum=_dd)
                 wpred[(_win, _k)] = _pp
 
+        # 1.35.0: the mean-high-water form over the same windows, fitted as the two forms above are
+        if np.isfinite(d_mhw):
+            for _win in FIT_WINDOWS:
+                _pre = _win == "pre2018"
+                _h, _c = (_hh[_hh.index < _split], cl[cl.index < _split]) if _pre else (_hh, cl)
+                _fm = (fit_ssm(_h, _c, lag=0, min_obs=MIN_FIT_OBS, start=config.RECORD_FIT_START, drainage_datum=d_mhw)
+                       if len(_h) >= MIN_FIT_OBS else None)
+                if not _fm or not _fm["beta_3_drainage"] > 0:
+                    continue
+                _bm = (_fm["beta_1_recharge"], _fm["beta_2_atmospheric_draw"], _fm["beta_3_drainage"])
+                wpred[(_win, "A_MHW")], _ = hindcast_well(cl, _bm, equilibrium_depth(_bm, p_mean, pet_mean, drainage_datum=d_mhw),
+                                                          first_month, last_month, 1.0, drainage_datum=d_mhw)
+        # 1.35.0: the beta_1 range of the pre-2018 fitted level, for a felled well's panel in Paper M's figure
+        _env = {}
+        _ent = fits["pre2018"].get(r.well, {}).get("B")
+        if _ent is not None and ("pre2018", "B") in wpred:
+            _h0 = equilibrium_depth(_ent[0], p_mean, pet_mean, drainage_datum=_ent[1])
+            _runs = [hindcast_well(cl, _ent[0], _h0, first_month, last_month, _s, drainage_datum=_ent[1])[0].loc[common].values
+                     for _s in BETA1_SCALINGS]
+            _env = {"lo": np.minimum.reduce(_runs), "hi": np.maximum.reduce(_runs)}
+
         # h0 probe: restart from the equilibrium depth displaced either way and
         # confirm the comparison window has forgotten it.
         h0_spread = 0.0 if a_ok else np.nan
@@ -1785,7 +1810,11 @@ def main() -> int:
                 predicted_b_lo_m_bg=float(lo_b[common.get_loc(t)]),
                 predicted_b_hi_m_bg=float(hi_b[common.get_loc(t)]),
                 predicted_mhw_m_bg=(float(pred_m.loc[t])
-                                    if pred_m is not None and t in pred_m.index else np.nan)))
+                                    if pred_m is not None and t in pred_m.index else np.nan),
+                # 1.35.0, appended
+                **{f"predicted_a_mhw_{_win}_m_bg": (float(wpred[(_win, "A_MHW")].loc[t]) if (_win, "A_MHW") in wpred else np.nan)
+                   for _win in FIT_WINDOWS},
+                **{f"predicted_b_{_e}_pre2018_m_bg": (float(_env[_e][common.get_loc(t)]) if _env else np.nan) for _e in ("lo", "hi")}))
         result(f"{r.well} ({r.code})",
                (f"Model B NSE {bcols['nse_model_b']:+.3f}  r {bcols['pearson_r_model_b']:+.3f}  "
                 f"bias {bcols['bias_m_model_b']:+.3f} m  |  " if pred_b is not None else "Model B undefined  |  ")
@@ -1831,7 +1860,7 @@ def main() -> int:
         extra["tide_mhw_m_used"] = (mhw, "m OD", "mean high water the MHW form is run at (Script 01b tide_mhw_m)")
     if mhw_identity:
         extra["mhw_route_identity_max_abs_diff_m"] = (max(mhw_identity), "m",
-            f"identity check: the MHW form's fitting route run at {DATUM:g} m less the master-store "
+            f"identity check: the MHW form's fitting route run at {DATUM:.1f} m less the master-store "
             f"Model A run, max over {len(mhw_identity)} wells and the comparison months (expected ~0)")
 
     phase(4, "Write outputs")
@@ -1847,7 +1876,8 @@ def main() -> int:
     RUNS = (("comparison", "A", "predicted_m_bg"), ("comparison", "B", "predicted_b_m_bg"),
             ("comparison", "A_MHW", "predicted_mhw_m_bg"),                 # 1.7.0 (D-332)
             ("pre2018", "A", "predicted_a_pre2018_m_bg"), ("pre2018", "B", "predicted_b_pre2018_m_bg"),
-            ("whole", "A", "predicted_a_whole_m_bg"), ("whole", "B", "predicted_b_whole_m_bg"))
+            ("whole", "A", "predicted_a_whole_m_bg"), ("whole", "B", "predicted_b_whole_m_bg"),
+            ("pre2018", "A_MHW", "predicted_a_mhw_pre2018_m_bg"), ("whole", "A_MHW", "predicted_a_mhw_whole_m_bg"))   # 1.35.0
     fw_rows = []
     if not sr.empty:
         def _score(o_, p_):
@@ -1929,6 +1959,7 @@ def main() -> int:
     if not sr.empty:
         sr_plot = sr.copy()
         sr_plot["month"] = pd.PeriodIndex(sr_plot["month"], freq="M").to_timestamp()
+        sr_all = sr_plot
         _dry = (frozenset(tf.loc[tf["dry_by_margin"].astype(bool), "well"]) if isinstance(tf, pd.DataFrame)
                 and "dry_by_margin" in tf else frozenset())
         _grp = {w: ((GROUP_ORDER[1] if str(w).lower() in config.FOREST_EDGE_OPEN_WELLS else GROUP_ORDER[0])
@@ -1953,8 +1984,27 @@ def main() -> int:
                       felled_wells=frozenset(w for w in sr_plot["well"].unique() if str(w).lower() in _felled),
                       dots=_dots, band=_band)
         saved(OUT_FIG.name)
+        # 1.34.0: Paper M shows the open ground with its open-dune results and the wells with a forest link with the forest
+        if _dots is not None:
+            _open_w = {w for w, g_ in _grp.items() if g_ == GROUP_ORDER[0]}
+            # 1.35.0: a well felled in December 2017 is drawn from its fits on the record before the felling
+            sr_plot, _dots = sr_plot.copy(), _dots.copy()
+            _pre = {"predicted_m_bg": "predicted_a_pre2018_m_bg", "predicted_b_m_bg": "predicted_b_pre2018_m_bg",
+                    "predicted_mhw_m_bg": "predicted_a_mhw_pre2018_m_bg",
+                    "predicted_b_lo_m_bg": "predicted_b_lo_pre2018_m_bg", "predicted_b_hi_m_bg": "predicted_b_hi_pre2018_m_bg"}
+            for _w in [w for w in sr_plot["well"].unique() if str(w).lower() in _felled]:
+                _i = sr_plot["well"] == _w
+                for _a, _b in _pre.items():
+                    sr_plot.loc[_i, _a] = sr_plot.loc[_i, _b]
+                for _f, _m in (("B", "B"), ("A_3.7", "A"), ("A_MHW", "A_MHW")):
+                    _v = fw.loc[(fw["well"] == _w) & (fw["fit_window"] == "pre2018") & (fw["model"] == _m), "bias_m"]
+                    _dots.loc[_w, _f] = float(_v.iloc[0]) if len(_v) else np.nan
+            for _p, _ws in ((paths.OUT_39_FIG_OPEN, _open_w), (paths.OUT_39_FIG_FOREST, set(_grp) - _open_w)):
+                plot_hindcast(sr_plot[sr_plot["well"].isin(_ws)], admitted, OUT_FIG, dry_wells=_dry, groups=_grp,
+                              felled_wells=frozenset(w for w in _ws if str(w).lower() in _felled), dots=_dots, band=_band, paper_path=_p)
+                saved(_p.name)
         if not fw.empty:
-            plot_fit_windows(sr_plot, admitted, fw, OUT_FIT_WINDOW_FIG)
+            plot_fit_windows(sr_all, admitted, fw, OUT_FIT_WINDOW_FIG)
             saved(OUT_FIT_WINDOW_FIG.name)
 
 
@@ -2068,7 +2118,7 @@ def main() -> int:
                      f"NSE with the level offset removed {r.nse_bias_removed_model_b:+.3f}  "
                      f"bias {r.bias_m_model_b:+.3f} m  RMSE {r.rmse_m_model_b:.3f} m  "
                      f"n {r.n_months}  censored dropped {r.n_censored}")
-    lines += ["", f"Per well, Model A at the fixed {DATUM:g} m floor (tested alternative):"]
+    lines += ["", f"Per well, Model A at the fixed {DATUM:.1f} m floor (tested alternative):"]
     for r in pw.itertuples():
         lines.append(f"  {r.well:<6} ({r.code})  NSE {r.nse:+.3f}  r {r.pearson_r:+.3f}  "
                      f"NSE with the level offset removed {r.nse_bias_removed:+.3f}  "

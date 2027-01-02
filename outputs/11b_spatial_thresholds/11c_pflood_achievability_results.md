@@ -23,24 +23,24 @@ the recharge season.
 |---|---|---|---|---|
 | C1 | 8 | 0 | 0 | 8 |
 | C2 | 29 | 2 | 0 | 31 |
-| C3o | 18 | 6 | 0 | 24 |
-| C4 | 1 | 9 | 2 | 12 |
-| C3f | 1 | 4 | 4 | 9 |
-| **All clusters** | **57** | **21** | **6** | **84** |
+| C3o | 19 | 5 | 0 | 24 |
+| C4 | 2 | 10 | 0 | 12 |
+| C3f | 1 | 5 | 3 | 9 |
+| **All clusters** | **59** | **22** | **3** | **84** |
 
 ## Reading
 
 The open and forest zone tallies leave out the 10 edge wells (within the D-349 edge distance of the 2017 clearfell or the 1995 broadleaf restock); the cluster table above keeps them.
 
-- **Open dune zone (C1, C2, C3o): 54 of 61 wells achievable**, with 7 marginal and none unreachable. This is the operational domain Conclusion 6 identifies for scrape targeting.
-- **Forest zone (C4, C3f): 0 of 13 wells achievable**, with 9 marginal and 4 unreachable. Most forest wells require more than mildly-wet winters; the unreachable wells split 2 in C3f (Western Dune, forest) and 2 in C4 Main Forest.
+- **Open dune zone (C1, C2, C3o): 55 of 61 wells achievable**, with 6 marginal and none unreachable. This is the operational domain Conclusion 6 identifies for scrape targeting.
+- **Forest zone (C4, C3f): 0 of 13 wells achievable**, with 11 marginal and 2 unreachable. Most forest wells require more than mildly-wet winters; the unreachable wells split 2 in C3f (Western Dune, forest) and 0 in C4 Main Forest.
 
 The cluster pattern reflects the underlying mechanism. The open dune groups
 (C1 Lake Edge, C2 Dune, C3o Western Dune, open) sit on the shallow-substrate or
 deep-sponge aquifer parcels where summer minima respond to winter recharge
-with high efficiency (group-centroid β₁ 3.13–3.79). The forest groups (C4 Main
+with high efficiency (group-centroid β₁ 2.87–3.38). The forest groups (C4 Main
 Forest, C3f Western Dune forest) carry canopy interception losses and lower β₁
-(2.35–2.41), and C3f additionally carries the coastal-retreat gradient (Script
+(2.17–2.26), and C3f additionally carries the coastal-retreat gradient (Script
 25), pushing its summer-minimum baseline progressively further below the
 Curreli thresholds and increasing the rainfall multiplier required to recover.
 
@@ -50,7 +50,7 @@ Insert as a new paragraph in §5.9 after the topographic-scraping discussion,
 between the existing "the operational zone for this intervention" sentence and
 the prediction-equations paragraph:
 
-> *Per-well categorisation against the P_flood multiplier (Figure N; `11c_pflood_achievability_per_well.csv`) operationalises the priority criterion identified in Conclusion 6. Of 61 wells across the open-dune groups C1, C2 and C3o, 54 are in the achievable category (m_P < 1.5) and none are unreachable. By contrast, of the 13 forest-zone wells in C4 and C3f, only 0 sit in the achievable band and 4 are in the unreachable band (m_P ≥ 2.5): 2 in C3f (Western Dune, forest) (CEH17 and CEH31) and 2 in C4 Main Forest (CEH30 and CEH33). The categorisation provides a direct per-well lookup for scrape-targeting decisions: achievable wells in the C1/C2/C3 transitional zone are the operationally feasible candidates; the small number of marginal wells in the open dune (n = 7) define the upper edge of the operational envelope under current climate.*
+> *Per-well categorisation against the P_flood multiplier (Figure N; `11c_pflood_achievability_per_well.csv`) operationalises the priority criterion identified in Conclusion 6. Of 61 wells across the open-dune groups C1, C2 and C3o, 55 are in the achievable category (m_P < 1.5) and none are unreachable. By contrast, of the 13 forest-zone wells in C4 and C3f, only 0 sit in the achievable band and 2 are in the unreachable band (m_P ≥ 2.5): 2 in C3f (Western Dune, forest) (CEH17 and CEH31). The categorisation provides a direct per-well lookup for scrape-targeting decisions: achievable wells in the C1/C2/C3 transitional zone are the operationally feasible candidates; the small number of marginal wells in the open dune (n = 6) define the upper edge of the operational envelope under current climate.*
 
 ## Suggested figure caption
 

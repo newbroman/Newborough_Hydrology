@@ -801,6 +801,385 @@ Materiality: both medians differ by more than 0.02 (0.038 m; 0.039 in NSE), and 
 Budget (spent / allowed): 1 / 1. No follow-up without Martin.
 Reopen only if: Martin asks.
 
+### SQ-23 — Does the rain that fell near the warren, and not at Valley, explain 2005-09 and the peaks the model misses since 2010?
+Status: **answered** (registered 2026-12-30, before the first run).
+Asked by / date: Martin, NRG coordinator thread, 2026-12-30 01:41: "we may actually have evidence of this and it might be that there was actually
+more rainfall there than there was measured"; 08:48: "if you were to include that wet period in 2005 compared to Valley's rainfall, would it resolve
+the error and the dry spell there? Would the model then trend downwards? And also in the other parts of the modern record where the model fails to
+track the peaks shown by the observed record, is it to do with the rainfall record?"
+Why: D-278 kept Valley's rain because no gauge near the warren held 2005-09, and said to look again if one was found. Llanfaglan (MIDAS 11423, about
+6.5 km from the middle of the warren; Valley is 16 km) holds 1991-2025.
+Seen before this rule was written: the gauges against Valley by period and year (Llanfaglan 1.31 in 2005-09 and 1.25 in 2018-25; 1.49 in 2005), the
+model's 2005-09 errors by year on Valley's rain, and that beta_1 +10% takes the median error from -0.27 to -0.04 m. The model has not been run on
+any other gauge's rain for these years.
+Method: rain near the warren = the gauge's monthly rain divided by its own ratio to Valley over the comparison window (January 2018 to February
+2026), so the fitted coefficients keep their meaning; a month the gauge lacks takes Valley's. PET unchanged. The balance-level model, coefficients as
+fitted on Valley's rain (primary), and refitted on the gauge's (check). Llanfaglan is primary (nearest); Cefni reservoir is the check gauge; the mean of
+the two is reported. Part A: Script 39b's wells, readings, dry months and scores, run from 1930. Part B: the 43 open-dune wells, free run from 1930,
+January 2010 to February 2026; each winter's peak (the highest reading, October to March) against the run in the same month, median over wells.
+Rule. A: "explains the miss" if the median error over the open wells is inside the modern spans' range (above -0.19 m) with Llanfaglan, with Cefni, and
+with refitted coefficients on Llanfaglan; "explains part of it" if not, but both gauges shrink the error by at least a quarter; otherwise "does not
+explain it". The fall: the change of the yearly mean from 2005 to 2009 at the wells read in both years, readings against each run, reported without a rule.
+B: "the rain record explains the missed peaks" if both gauges cut the mean absolute error of the winter peaks by at least a fifth; "part" if Llanfaglan
+does and Cefni does not worsen it; otherwise "it does not". Reported beside it: the same for 2010-17 alone (before the fit), and the correlation of the
+month-to-month error with the rain Valley missed, intervals by resampling whole years.
+Result (2026-12-30, run once by a trial script that is not a pipeline step: SQ-25's decision overtook it, and Script 48k now compares the rains). A: explains the miss, by the rule: median error at the 16 open wells -0.27 m on
+Valley's rain, -0.13 on Llanfaglan's, -0.14 on Cefni's, -0.13 with refitted coefficients; median NSE -0.10, 0.60, 0.49. The error is halved, not
+removed: still too low at 15 of 16 wells, and by 0.25 m in 2005 (0.54 on Valley's). The fall: readings -0.19 m from 2005 to 2009 (7 wells); the run
+rises 0.33 m on Valley's rain and 0.07 on Llanfaglan's. B: it does not: mean absolute error of the winter peaks 0.087 m on Valley's rain, 0.112 on
+Llanfaglan's, 0.082 on Cefni's. Beside it: the month-to-month error follows the rain Valley missed (r 0.44, 95% 0.26 to 0.59; Cefni 0.42), and the
+2010-26 free-run error falls from 0.149 to 0.134 m (Cefni 0.130).
+Budget (spent / allowed): 1 / 1. No follow-up without Martin.
+Reopen only if: Martin asks, or a gauge on the warren with 2005-09 rain is found.
+
+### SQ-24 — How far does the rain at the warren depart from RAF Valley's?
+Status: **answered** (registered 2026-12-30, before the analysis was run).
+Asked by / date: Martin, NRG coordinator thread, 2026-12-30 08:59: "I suppose this is more for the regional studies paper, but really we should do a full
+rain gauge analysis, so including Banger's gauge as well, and comparing the records with REF Valley, so even the Newborough Warrant one, so we can see
+what the variations might have been. Of course, yes, a gauge in Newborough would be best."
+Why: the model runs on RAF Valley's rain, 16 km from the warren. SQ-23 showed that a gauge near the warren halves the 2005-09 miss.
+Seen before this was written: the station list (names, places, years); for Newborough Forest and Cefni the ratio to Valley over 1961-83 (1.13, 1.23);
+for Llanfaglan, Cefni, Llangoed, Llyn Alaw and Parc Menai the ratios of 2005-25 (SQ-23). No other gauge's readings had been looked at.
+Data: every daily gauge of MIDAS Open v202607 within 30 km of the middle of the warren with three years of record or more. Newborough Forest (11446,
+1961-83, on the warren) is the one record of rain at the site; Bangor is Pen-y-Ffridd (01165, 1961-97) and the Town Hall (11471, 1961-77).
+Method. Months a gauge holds whole (SQ-23's rule), against Valley's monthly record; a gauge's rain is scaled by its own ratio to Valley's.
+(a) Each gauge's ratio to Valley over the months both hold, 95% by resampling whole years, against distance from the warren and height; and by period
+(1961-83, 1989-96, 1998-2000, 2005-09, 2010-17, 2018-25) at gauges holding two-thirds of the period.
+(b) At Newborough Forest, 1961-83: how far a month's and a year's rain departs from Valley's scaled rain (root-mean-square, mm and per cent), and the same
+for each other gauge that shares 60 months or more with it, on the same months as Valley. The ratio is taken with the scored year left out.
+(c) What that is in water level: the balance-level model run at the 43 open-dune wells over 1961-83 on Valley's rain and on Newborough Forest's scaled
+rain (Valley's where it lacks a month). The difference between the two runs, median over the wells: its root-mean-square, and its largest yearly mean.
+No reading enters it.
+Rule for (b) only: a gauge "stands in for the warren better than Valley" if its monthly error is at least a tenth smaller than Valley's on the same months
+and the 95% interval of the difference (whole years resampled) excludes zero. The rest is description and carries no verdict.
+Result (2026-12-30, Script 48j 1.0.0; `outputs/48j_rain_gauges/`; 79 gauges). (a) The gauges catch more than Valley, least on the west coast and most inland:
+Newborough Forest 1.13 (95% 1.09 to 1.17), Llanfaglan 1.27, Cefni 1.28, Bangor 1.32, over 2 in the mountains. (b) At Newborough Forest a month departs from
+Valley's scaled rain by 14 mm and a year by 89 mm (9.6%; 19 full years; largest 208 mm, 1979). Three of 36 gauges stand in for it better by the rule, all
+inland Anglesey (Cefni, Llwydiarth Esgob, Llyn Alaw), by about a seventh; Bangor does not. Caution: from 1977 the forest gauge reads lower against all six
+of the neighbours that can be compared, by 5 to 16%, so part of the late departures may be the gauge. (c) That is worth 0.13 m of water level (root-mean-square, median of
+the 43 open-dune wells), and 0.29 m in the worst year (1980).
+Correction (2026-12-30, same day): "the one record of rain at the site" above is wrong. Two more were already in the project: Ranwell's gauge at Parc Mawr
+nursery (1950-53: 1.02 of Valley's, 95% 0.92 to 1.15; 48 months) and the author's station IANGLESE3 (2012-20: 1.04, 0.90 to 1.18; 92 months; D-278). The forest
+gauge is the longest and the steadiest. Script 48j reports all three. The total scales the rainfall coefficient and the amounts in millimetres, not the forecasts.
+Budget (spent / allowed): 1 / 1.
+
+### SQ-25 — Does Paper M stand on Llanfaglan's rain in place of RAF Valley's?
+Status: **answered** (registered 2026-12-30, before the trial was run).
+Asked by / date: Martin, NRG coordinator thread, 2026-12-30 09:03: "what will reviewers say? And I think that we should use REF Valley in paper M for
+evapotranspiration figures, and we should use the Clan-Faglan rainfall as it is available readily. We should perhaps then compare it to the REF Valley
+figures, and just point out in the paper that Clan-Faglan's rainfall may differ from Newborough's ... So really it needs a new pipeline run with
+Clan-Faglan's rainfalls over REF valleys, and then going ahead we see where the errors come."
+Seen before this was written: SQ-23's and SQ-24's results (both on coefficients scaled to Valley's total, or refitted at the 2005-09 wells only).
+Method: a trial in a copy of the project, the results tree untouched. Rain is Llanfaglan's month (July 1991 to December 2025, 411 of 414 months) and, where
+the gauge has none, Valley's times the gauges' ratio over all shared months: so everything before July 1991 (the run-up, Ranwell's seasons, the first two
+years of the 1989-96 record) and January and February 2026 still rest on Valley. PET is Valley's. The clusters and well sets stay as published. Scripts 03,
+39, 39b, 39c, 44, 48 and its lettered steps, 50a, 50b and 51 are re-run, every coefficient refitted.
+Reported, Valley beside Llanfaglan, balance-level and fixed-floor models: the split tests forward and in reverse (43 open-dune wells and the main forest), the
+2005-09 and 1989-96 hindcasts, the winter peaks and free run since 2010, Ranwell's seasons, how many wells have beta_3 identified, and the coefficients.
+Rule: "supports the change" if neither split median (balance-level model, open dune) falls by more than 0.02 and the 2005-09 median error shrinks by at least a
+quarter; "against it" if either split median falls by more than 0.05; otherwise "mixed". Whether Paper M changes its rain is Martin's decision, either way.
+Result (2026-12-30, trial trees; Script 48k repeats the comparison in the pipeline): supports the change. Median NSE, Valley, Llanfaglan, Cefni (check). Open dune,
+balance level: 0.79, 0.87, 0.88 forward and 0.81, 0.82, 0.82 in reverse; fixed floor at 3.7 m: 0.62, 0.83, 0.77 and 0.70, 0.77, 0.84. Main forest, balance
+level: 0.18, 0.72, 0.45 and 0.24, 0.50, 0.66. 2005-09, open wells: -0.10, 0.61, 0.50. 1989-96, open wells: 0.44, 0.30, 0.42 (balance level) and -0.17, 0.56,
+-0.03 (fixed floor), so the fixed floor's gain there is not seen on the check gauge. Winter peaks since 2010 are not improved (0.09 to 0.11 m).
+Decision (Martin, 2026-12-30 09:31): "I think we need to use the clan, faglan rainfall throughout the corpus", with "the RAF record" corrected "based on the
+clan faglan data" where Llanfaglan has none. The record is `src/utils/warren_rain.py`: Llanfaglan's months at the total of Newborough Forest's gauge (1961-76;
+its later years read low against every neighbour), RAF Valley corrected elsewhere.
+Budget (spent / allowed): 1 / 1.
+
+### SQ-26 — Did the 2009 fall of the water table start from one place just outside the forest, and does the 2008 coastal erosion explain it?
+Status: **answered in part** (registered 2026-12-30, before the step was written).
+Asked by / date: Martin, NRG coordinator thread, 2026-12-30 14:44: "it doesn't spread from the shore, it spreads from a point just outside the forest. We need to discuss that further"; 15:32: "looking at the
+cause, there was some coastal erosion in 2008. We'd have to look at the tidal records, but I don't think the forest edge was actually cleared till about 2012. So it should be a proper test."
+Seen before this was written (so A and B confirm, they do not discover): an exploratory look at 26d's per-well falls and step dates on 2026-12-30. Size falls with distance from CEH3 (rho 0.90) more closely than from the shore
+(0.76) or the forest edge (0.72); the best centre is near E 240,550 N 363,450; dates fit distance from the shore (0.64) and from CEH3 (0.54) alike, on 15 wells. Also the storm table: 12 March 2008 is the largest onshore storm of
+2007/08, whose event days (4) are fewer than 2006/07's (8). And the frontage's median retreat of 3.3 m from 2006 to April 2009. Also Script 25's 25_31 (since 2026-08), which fits the ARRIVAL of the fall from five sources: none, a free point included, beats a fall everywhere at once by 10 BIC. The step dates themselves depend on the method: CEH3's is August 2008 where the search opens in July 2008 (26d_fall_2009_step_window.csv) and August 2009 in Script 25's search of the whole record, so B is run on both and on the first month each well fell 0.2 m below its own 2006-08 seasonal mean and stayed there for six readings. NOT seen: retreat transect by transect beside CEH3, and any fit that holds distance from the shore and from a centre together.
+Unit: the well. Data: 26d_fall_2005_09_per_well.csv (every well, the climate left in), the same falls with the climate model's own change taken off, 26d_fall_2009_step_window.csv (the wells that step), the shoreline epochs of Script 40, its storm table.
+A. Place. Each well's fall is regressed on the log of its distance from (i) the shore, (ii) the forest edge, (iii) the lake, (iv) the ridge above 20 m, (v) a free centre on a 150 m grid (two more parameters). Leave-one-well-out error decides, the centre re-found
+   each time. "From a place" if (v) beats every line by at least 10 % in both versions of the falls; "from a line" if one of (i) to (iv) is within 10 % of (v) or better; otherwise "not resolved". The region the centre lies in is given by a bootstrap over wells.
+B. Order. The step dates on distance from A's centre and from the shore, both in one rank regression, 15 wells. "Spreads from the centre" only if the centre's term has p < 0.05 with the shore's in the model. Expected power is low; no significance is read as no evidence either way.
+C. The erosion. If the 2008 erosion caused it: (1) the retreat of 2006 to April 2009 nearest the centre is in the top quarter of the frontage's transects; (2) no well's step is earlier than the first 2008 storm; (3) the wells between the centre and the shore fell at least as far as those at the
+   centre; (4) a sudden retreat of that size, by the one-dimensional drainage solution with the published K and Sy, lowers the water at CEH3's distance by at least half the fall seen. All four: "consistent with erosion". (1) or (4) failing: "not the erosion alone".
+D. The forest edge. The clearance is dated from the imagery (Script 50d: between May 2012 and March 2017; Martin: about 2012). A cause cannot follow its effect, so it is excluded if the falls' dates lie before May 2012 at three quarters of the wells that step.
+Reported whatever comes: every number above, the wells used, and the falls on the evapotranspiration of Penman-Monteith as well as Thornthwaite.
+Result (2026-12-30; run once, with its one follow-up, by the script that becomes the pipeline step 26e). A: from a place. The free centre's left-out error is 0.075 m against 0.112 m for the best line (the shore), and as much better with the climate taken off.
+But that centre ran to the grid's western edge, out at sea, so the follow-up confined it to the site and added a straight-line shape beside the log: the centre beats the best line by the margin in all six fits, and lies at E 240,700 N 363,450 as read, 75 m from CEH3
+(E 240,100 with the climate taken off: no well stands west of CEH3, so the western side is open). B: not shown. By 26d's dating the shore does as well as the centre; only the first lasting fall spreads from the centre, and that dating favours the wells that fell most.
+C: not the erosion alone. The shore beside the centre advanced by 9 m from January 2006 to April 2009; the frontage's largest retreat, 24 m, lies 0.9 km away and would lower CEH3 by 0.18 m if it had been beside it, against 0.52 m. D: excluded, by its date.
+Budget (spent / allowed): 2 / 2.
+
+### SQ-27 — Does a fixed floor set just below the lowest reading do as well as the fitted level?
+Status: **answered** (registered 2026-12-30, before the tests listed as unseen were run).
+Asked by / date: Martin, NRG coordinator thread, 2026-12-30 17:46: "I think a reviewer is going to ask, why have we set the fixed floor so deep? Surely we've just set it at such a depth now that it's bound to fail. And really, we should be using somewhere like 2.7 meters."
+Seen before this was written, at the 43 open-dune wells on the warren's rain (Script 50b's sweep, medians): split 0.86 forward and 0.82 in reverse at 2.7 m, against 0.83 and 0.77 at 3.7 m and 0.87 and 0.82 for the fitted level; 1989-96, 5 wells, NSE 0.73 and -0.02 m at 2.7 m, against 0.30
+and +0.18 m for the fitted level; forest, 2.7 m within 0.04 of 3.7 m. So for these the step describes; it does not test. NOT seen at 2.7 m: the forecast from 24 months of record, the 2005-09 hindcast, Ranwell's seasons, the projections, and any of the tests on RAF Valley's or Cefni's rain except the 2.6 m split on RAF Valley's (0.70, 0.79).
+The floor and its rule: 2.7 m below ground at every well, the first tenth of a metre at least 0.25 m below the deepest open-dune reading (2.43 m). Set from the readings, not from a score; Martin's figure. 3.7 m is kept as the deep floor. No other depth will be tried in its place.
+Method: the published scripts (03, 39, 39b, 44, 48, 50a) run in a working copy with the floor's depth changed and nothing else; every coefficient refitted.
+Rule, over the four unseen comparisons on the warren's rain (24-month forecast NSE; 2005-09 absolute median level error; Ranwell's three headline pairings, NSE; Ranwell's nine open-ground pairings, NSE): the two are "level" on one where they differ by no more than 0.03 in NSE or 0.03 m; otherwise the better is named.
+"Fitting has an advantage" if the fitted level is better on two or more and worse on none; "the shallow fixed floor does as well" if it is level or better on three or more; otherwise "mixed". The projections and the other rains are reported, not scored.
+Amended 2026-12-30 17:55 UTC, before any of the unseen tests was run at any depth: Martin, 17:52, "isn't 2.7 meters deeper than the bottom of the forest water levels" (it is not: CEH32 was read to 2.87 m in 2012), and 17:53, "Let's use 3 meters instead of 3.7 meters." The floor is therefore 3.0 m at every well, dune and
+forest, below the deepest reading at any reference well since 2010 (2.87 m). Seen at 3.0 m (Script 50b): split 0.85 and 0.80 on the open dune, 0.76 and 0.50 in the main forest, 0.84 and 0.82 in the coastal forest. The method and the rule stand, with 3.0 m for 2.7 m; 3.7 m and 2.7 m are reported from Script 50b's sweep where it has them.
+Result (2026-12-30, trial copy, before any pipeline step): fitting has an advantage. Fitted level against 3.0 m: 24-month forecast 0.85 against 0.77 (in reverse 0.83 against 0.70), fitted better; Ranwell's three headline pairings 0.82 against 0.46 and the nine open-ground pairings 0.74 against 0.57, fitted better on both; 2005-09, 16 open wells,
+median level error -0.13 against -0.12 m, level (NSE 0.61 and 0.62). Better on three, level on one, worse on none. Beside the comparisons already seen: 1989-96 (5 wells) goes to the fixed floor, 0.70 against 0.30, and the split is close, 0.87 and 0.82 against 0.85 and 0.80. The projections follow.
+Budget (spent / allowed): 1 / 1.
+
+### SQ-28 — Does each well's balance level rise and fall with the groundwater dome, and does a model of the dome predict the shift?
+Status: **not supported** (registered 2026-12-30, before the first run).
+Asked by / date: Martin, project chat, 2026-12-30 20:58 UTC: "the balance level is bound to move with drier and wetter decades as it reflects the shape of the small dome. All we need to do is find a way of modeling that shift."; 21:00 the 2011-12 drought; 21:01 fits to 24 months; 21:02 windows of four years; 21:03 "Yes, please run both."
+Plan, as Martin read it: the dome test plan of 2026-12-30 in the project's files. Its pass marks are repeated here.
+Seen before this was written: the errors of 1989-96 (+0.18 m) and 2005-09 (-0.13 m) with the level held still; SQ-20 on the new rain; the yearly errors of Script 47's median line over 2010-26 (+0.22 m in 2011, +0.25 in 2012, +0.08 in 2013, +0.26 in 2019, -0.11 in 2021). Worked out on paper, not run: a parabola from the lake (7.76 m) to mean high water (1.88 m) 2,400 m away with its crest where the map has it, 860 m, stands 10.4 m high there, as the map does; the open dune's median recharge then gives a slowest response time of about 28 months, and a rise at the crest for a lasting change in recharge about five times what a well's own fitted model gives. So an overshoot is expected if the missed part is large.
+The dome: dH/dt = D H'' + q on a line of 2,400 m, H = the lake's mean at one end and mean high water at the other, q = b1 P - b2 PET with the 43 open wells' median coefficients (comparison window), run from 1930. D is the one number, set on the mean levels of 2018-26 at the open wells within Script 48e's corridor of the section line. A well's place on the line is 2,400 m times its distance to the lake over the sum of its distances to the lake and to the coast.
+The shift, judged: the balance-level model is fitted to the dome's own series at that place over the comparison window, all four coefficients free, and run from 1930; what it gets wrong, turned into the movement of its level that would put it right, is the well's shift. The well's own model is then refitted with that shift in place.
+Beside it, reported and not judged: the same with b3 held at the well's own value, because the dome alone has no fast local drainage and a free fit may take up its slow response whole; the same mean shift at every well; the raw dome.
+Tests: (0) the dome within 0.5 m of the section wells' mean levels at the median well; if it fails, nothing else is run. (1) 1989-96, 5 wells: median error 0.10 m or less, better at 4 or more. (2) 2005-09, 16 wells: median error 0.07 m or less in size, better at 11 or more. (3) Ranwell's three headline pairings: median NSE 0.80 or more. (4) The 2018 split, 43 wells: neither median more than 0.01 lower.
+(5) January 2011 to December 2012, open wells with 18 or more readings, run from 1930 on comparison-window coefficients: the size of the mean error falls by a third or more at the median well and at two wells in three; and the wells' own shifts (level refitted on those months, coefficients held) go with the dome's, rank correlation 0.5 or more. (6) The 24-month track at the crest wells (the third with the largest place x (2,400 - place)): eight separate blocks, 2010-11 to 2024-25, coefficients held from 2018-26 before 2018 and from 2010-17 after; group median against the dome's shift, rank correlation 0.7 or more, and the two wettest blocks above the two driest.
+Rule: all seven pass, and the median errors of (1), (2) and (5) are smaller than with the same shift everywhere: "supported"; it becomes a pipeline step. Test 0 fails: "the section is too simple". Otherwise "in part" if 1, 2 and 5 pass, else "not supported".
+Four-year blocks (2010-13, 2014-17, 2018-21, 2022-25), all coefficients free: a cross-check without a mark. If they put the movement in b3 and not in the level, that is reported as evidence against.
+Result (2026-12-30, scratch/sq28, one run): not supported. D = 23,600 m2 a month (response time 25 months); test 0 passes (0.37 m at 17 wells). Judged shift, against the level held still: 1989-96 +0.17 m against +0.18 (2 of 5 better); 2005-09 -0.10 against -0.13 (12 of 16 better); split 0.81 and 0.73 against 0.87 and 0.82; 2011-12 -0.02 against +0.12 at the median but a third better at 15 of 39 only, and the wells' own shifts against the dome's rho -0.57; track -0.05.
+Test 3 is not settled: 0.75 against 0.74, scored with four flooded months the published 0.82 leaves out. Beside the rule, b3 held at the well's own value: the pattern across the wells is right in the drought (rho 0.61) but the shift about four times too large (-0.39 m against the wells' own -0.09), so 1989-96 and 2011-12 overshoot.
+The wells' own shift in 2011-12: down at 29 of 39, median 0.09 m; 0.12 m at the crest third, 0.09 on the slope, 0.03 at the edges (rank correlation with place -0.57, and -0.61 with b3 allowed for; neighbouring wells are not independent, so no p is given). Eight two-year blocks at the crest against rainfall less PET: rho 0.60, suggestive only.
+Four-year blocks, all free: b3 0.14, 0.21, 0.17, 0.21 and the level 1.75, 1.03, 1.58, 1.12 m move together; four years does not separate them.
+Budget (spent / allowed): 1 / 1. No follow-up without Martin.
+
+### SQ-29 — Is the balance level's shift the dome's, scaled down by one number?
+Status: **supported, weakly for (2) and (3)** (registered 2026-12-30, before the run).
+Asked by / date: Martin, 2026-12-30 21:13 UTC: "is it a scaling problem, theres a shift but it is relative"; 21:23 "yes please do", to a scaled-dome test with its factor set on 2010-26 only and its pass marks written first.
+Seen before this was written, so NOT blind: from SQ-28's saved scores, with a quarter of the b3-held shift added by arithmetic, the median error is 0.00 m in 1989-96 (4 of 5 wells closer), -0.11 m in 2005-09 (12 of 16 closer) and 0.03 m in 2011-12. The quarter came from the drought. Tests 2 and 3 below can therefore fail, but passing them is weak evidence. Not seen: the factor the whole record gives, the two halves' factors, Ranwell's seasons and the 2018 split with a scaled shift, and any comparison with the same shift everywhere at its own best factor.
+Method: SQ-28's dome and its b3-held shift for each well, unchanged (D is not refitted). One number k, the same at every well, multiplies the shift. For each k from 0 to 1.5 by 0.05 the level carries k times the shift, the model is refitted on the comparison window and run from 1930; k is the value with the smallest mean, over the 43 open wells, of the mean squared error of that run over January 2010 to February 2026. "Same everywhere" is the mean shift of the 43 wells given to every well, with its own k found the same way.
+Tests:
+(1) The number is stable: k set on 2010-17 alone and on 2018-26 alone (model fitted and scored within each half) both lie between half and twice the k of the whole record, and all three are above 0.
+(2) 1989-96, 5 wells: median size of the mean error 0.10 m or less, closer than the still level at 4 or more.
+(3) 2005-09, 16 wells: closer at 11 or more, and the median size of the error smaller.
+(4) Ranwell's three headline pairings, scored as Script 44 scores them (own offset removed, capped at the surface): median NSE 0.80 or more. The still level must first give Script 44's 0.82.
+(5) The 2018 split, 43 wells, each direction with the k set on its own fitting half: neither median NSE more than 0.01 lower than with the still level.
+(6) Place matters, not only weather: the scaled dome's median size of error is smaller than "same everywhere" in both 1989-96 and 2005-09.
+Rule: all six pass: "supported, weakly for (2) and (3)"; it becomes a pipeline step and Paper M may show it as a way to carry the level into another climate. (2), (4) and (5) pass but (1), (3) or (6) fails: "in part"; the paper says the level moves and gives the size as an uncertainty, no forecast changes. Otherwise "not supported".
+Result (2026-12-30 21:33 UTC, scratch/sq29, one run): all six pass. k = 0.35 on the whole record, 0.35 on 2010-17, 0.35 on 2018-26 (same everywhere: 0.35, 0.30, 0.40). Still / scaled dome / same everywhere: 1989-96 median size 0.179 / 0.081 / 0.112 m, closer at 4 of 5; 2005-09 0.129 / 0.121 / 0.124 m, closer at 12 of 16; Ranwell 0.82 / 0.84 / 0.83; split 0.869 and 0.821 / 0.885 and 0.838 / 0.889 and 0.832. 2011-12, which helped set k: 0.121 / 0.052 / 0.069 m.
+Reading: (6) passes by 0.031 m at five wells and 0.003 m at sixteen, and forward in the split the same shift everywhere is level or better, so most of the gain is a slow memory of the weather shared by all the wells; the dome's shape adds little that can be shown. 2005-09 is not explained. The gain in fit is small (root mean square error 0.143 to 0.137 m).
+Budget (spent / allowed): 1 / 1. It becomes a pipeline step under its rule.
+
+### SQ-30 — Can the record tell a balance level that moves from one held still?
+Status: **the level moves: supported; its depth: not settled** (registered 2026-12-30, before the step's run); parts (1) and (2) were seen first in a scratch trial, part (3) was not.
+Asked by / date: Martin, 2026-12-30 21:48 UTC: "We shouldn't be hiding weaknesses, we should be exploring them"; 21:50 "it's something that we really need to cover". The weakness: with SQ-29's moving level the fitted level is 0.74 m below ground at the median open well, against 1.32 m held still.
+Method: artificial records at the 43 open wells, 200 for each case, on the real rainfall and evapotranspiration and with a reading only where the well has one. Each is made by the balance-level model with the coefficients of the real fit in that case, plus the model's own one-month errors, drawn at random in runs of 12 months, and again of 36 months, the same months at every well. Cases: the level held still; the level carrying SQ-29's share of the dome's shift; the same shift at every well. SQ-29's share is then found again on each record as it was on the real one.
+Seen before this was written: a trial with another seed gave a share of 0.35 or more in 2 of 200 still records (12 months) and 1 of 200 (36 months); in moving records the still model put the level 1.26-1.32 m deep and drainage at 0.18-0.19 a month, as it does on the real record.
+Tests: (1) At most 5 % of the still records give a share as large as the real record's, with both run lengths: the movement is not made by the method. (2) In the moving records the still model's median level and beta_3 bracket the real fit's (5th to 95th percentile), and in the still records the moving model's level is not as shallow as the real record's in at least 95 %: the half-metre difference is what holding a moving level still would do. (3) Dome or same everywhere: the difference between their best errors, against its spread in the records made each way; the record tells them apart only if the real difference lies outside the 5th to 95th percentile of one case and inside the other's.
+Rule: (1) passes: Paper M may say the record shows the level moving. (1) and (2): it may say its own levels are probably too deep. (3) decides only whether the dome may be named as the shape. No forecast changes. The artificial errors repeat the model's own, so an error slower than three years is not ruled out.
+Result (2026-12-30, Script 48n, 200 records a case): (1) passes: 0 of 200 still records reach the real share, 0.35, with either run length. (2) FAILS: the moving records' still fits bracket the real fit, but 51 of 200 (12 months) and 44 of 200 (36 months) still records put the moving model's level as shallow as the real record's, where 5 % was allowed. (3) The dome is told apart from the same movement everywhere: the real difference, 0.35 mm, lies inside the dome's 5-95 % and outside the other's, with both run lengths.
+Reading: the moving model puts the level about 0.37 m shallower than the still one even where the level is truly still, so most of the 0.57 m between the two on the real record is the method's own. By the rule the paper may say the level moves; it may NOT say that its own levels are probably too deep, only that they would be if the level moves.
+Budget (spent / allowed): 1 / 1.
+
+### SQ-31 — Does a moving balance level predict years left out of the modern record?
+Status: **not supported** (registered 2026-12-30 21:55 UTC, before any run; nothing of it seen, except that the 2011-12 error shrinks when those years are part of the record, SQ-29).
+Asked by / date: Martin, 2026-12-30 21:53 UTC: "we have enough of a record and hindcasts to surely be able to test the moving bounce level".
+Method: the modern record, January 2011 to December 2024, in seven two-year blocks, so that the 2011-12 drought is one of them. Each block in turn is left out: the wells' coefficients and the one share are set on all the other months from January 2010 to February 2026, the models are run from 1930, and each well's mean error (model less observed) is taken over the block's months, where it has at least 18 readings. Three forms: level held still; the share of the dome's shift; the same shift at every well with its own share. SQ-30's plain fit is used. The block's error is the median over its wells of the size of the mean error.
+Rule: "supported" if the moving level has the smaller block error in at least 6 of the 7 blocks (chance alone: 0.06) and a smaller median over the blocks; "in part" if only in 2011-12 or only the median; otherwise "not supported". The shares found with a block left out are reported with their range. Neighbouring blocks share weather, so this is a pattern and carries no p value.
+Result (2026-12-30, Script 48n, one run): **not supported**. Better in 4 of 7 blocks; median block error 0.050 against 0.047 m (same shift at every well: 4 of 7, 0.042 m). It halves the error in the drought left out (2011-12: 0.060 against 0.121 m, closer at 35 of 39 wells) and in 2023-24 (0.023 against 0.047), and is worse in 2015-16 (0.113 against 0.064, closer at 3 of 42) and 2021-22 (0.050 against 0.024). Shares found: 0.25 to 0.40.
+Reading: after the event, the gain is in dry years and the loss in wet ones, where the moving level is too high. A dome that can fall freely but spills once the slacks flood would do that; not tested.
+Budget (spent / allowed): 1 / 1.
+
+### SQ-32 — A balance level that sinks with the dome but stops rising once the slacks flood
+Status: **not supported by its rule; much the best in dry years** (registered 2026-12-30 22:25 UTC, before any run).
+Asked by / date: Martin, 2026-12-30 22:23 UTC: "Write down the rule ... that a level sinks with the dome but can't rise once the slacks flood, and run the test."
+Seen before this was written, so NOT blind: SQ-31's blocks. The free dome shift is too high in 2015-16 (0.113 against 0.064 m) and 2021-22 (0.050 against 0.024), both wetter; the ceiling was thought of because of them. Not seen: the height of any ceiling, how many blocks a level with one does better in, and 1989-96 and 2005-09 with one.
+Method: as SQ-31, with one more number. Each well's level carries k x min(shift, C): the dome's shift as before, but never above a ceiling C, in metres of the whole shift relative to its mean over the comparison window. k (0 to 1.5 by 0.05) and C (0 to 1.0 m by 0.1, and none) are the same at every well and are chosen together, as the pair with the smallest mean squared error of the runs from 1930 over the months kept. "None" is SQ-31's model, so the ceiling is used only if the kept months ask for it.
+Tests:
+(1) The seven two-year blocks of SQ-31, each left out of everything: a smaller block error than the still level in at least 6 of 7, and a smaller median over the blocks.
+(2) 2015-16 left out: block error at most 0.01 m above the still level's; 2011-12 left out: smaller than the still level's.
+(3) The past periods, with k and C set on 2010-26: 1989-96 (5 wells) median size of the mean error 0.10 m or less; 2005-09 (16 wells), which stood high, median size no more than 0.01 m above the still level's.
+Description, not a test: whether the ceiling is reached in the months when more of the open wells are read at or above the ground.
+Rule: all three pass: "supported", though weakly for (2). (2) and (3) pass and (1) fails: "in part". Otherwise "not supported". The marks are not moved afterwards. Fits are SQ-30's plain ones; coefficients on the kept months since 2010 for (1) and (2) and on the comparison window for (3), as SQ-29.
+Result (2026-12-30 22:25 UTC, scratch/sq32, one run): **not supported by its rule**: (1) fails, 4 of 7 blocks, though the median block error is much smaller (0.029 against 0.047 m; free dome 0.050); (2) fails, 2015-16 at 0.085 against 0.064 m (free dome 0.113), while 2011-12 falls to 0.029 against 0.121; (3) passes, 1989-96 0.026 against 0.179 m, 2005-09 0.112 against 0.116. Set on 2010-26: k 0.70 and C 0.0 m, the lowest ceiling tried, so the record asks for a level that sinks below its recent average by more than SQ-29's share and does not rise above it. RMSE 0.148 still, 0.139 free, 0.133 with the ceiling. At least half the wells' shifts are at the ceiling in 94 of 194 months; in those 22 % of the wells read stand at or above the ground, against 3 % in the others.
+Consequence, not tested, by a trial calculation: 2080s summer fall 0.83 m (0.66 free, 0.34 still, same calculation); 2050s 0.37 m (0.32, 0.17).
+Budget (spent / allowed): 1 / 1.
+
+### SQ-33 — Does the level that sinks but stops rising hold on data it has not seen?
+Status: **supported on data not seen** (registered 2026-12-30, before any run), with the reservation below.
+Asked by / date: Martin, 2026-12-30 22:41 UTC: "Are we being too strict by imposing the rule that you wrote down first, being as it has improved the model greatly?" SQ-32's verdict stands; its rule counted blocks and took no account of how large a gain or a loss was. This is a new test on data not looked at with a ceiling.
+Not seen: Ranwell's seasons and the January 2018 split with a ceiling. Seen: everything in SQ-32; and with no ceiling both tests came out a little above the still level (SQ-29), so a pass by a hair says little.
+Method: SQ-32's model. Ranwell: share and ceiling set on 2010-26, coefficients on the comparison window, scored as Script 44 scores its three headline pairings (own offset removed, capped at the surface) as SQ-29 did. Split: coefficients, share and ceiling all set on the fitting side of January 2018, the run started at the first reading of the other side and scored there; forward and in reverse, 43 wells.
+Tests, against the level held still:
+(1) Ranwell's median NSE is no more than 0.01 lower.
+(2) Split, both ways: the median NSE is no more than 0.01 lower, and the root mean square error pooled over all wells and months of both directions is smaller by at least 2 %.
+(3) Split, both ways: the median over the wells of the size of the mean error is no more than 0.01 m larger.
+Rule: all three pass: "supported on data not seen", and Paper M may give this model beside the still one as the better guide to dry years. (1) passes and one of (2), (3) fails: "in part". Otherwise "not supported". SQ-32's free dome is reported beside it.
+Result (2026-12-30, scratch/sq32/run33.py, one run): all three pass. (1) Ranwell 0.839 against 0.823 (free dome 0.840). (2) Split 0.893 and 0.861 against 0.869 and 0.821 (free 0.885, 0.838); pooled error 0.133 against 0.148 m, 10 % smaller (free 0.140). (3) Median size of the mean error 0.035 and 0.046 against 0.041 and 0.057 m. Set on each side alone: share 0.65 and 0.60, ceiling 0.0 both times.
+Reservation (raised by the project's coordinator session as the run ended, added after it): the split is out of sample for the share, the ceiling's height and the coefficients, which were fitted on one side alone, but the idea of a ceiling came from 2015-16, inside the record, so that test is not blind to it. Ranwell's 1951-53 is the cleaner test; it scores the seasons and not the level, on three wells, and its gain is small.
+Budget (spent / allowed): 1 / 1.
+
+### SQ-34 — Is it the dome or a slow shared store, and does the spill belong at the well?
+Status: **(A) passes, (B) and (C) fail** (registered 2026-12-30 23:05 UTC, before any run).
+Asked by / date: Gemini's review of the moving-level summary, sent by Martin 2026-12-30 23:03 UTC, its suggested tests 1 to 5.
+Seen before this was written: SQ-28 to SQ-33 in full, so this chooses between explanations; it is not a blind test of a moving level.
+Method: SQ-32's fits, months and scores. Two new forms. STORE: no dome; the same slow store for every well, the open wells' median b1 P - b2 PET (less its mean) smoothed exponentially, scaled to the spread of the dome's mean shift over 2010-26; its half-life (6, 12, 18, 24, 36, 48 or 72 months) and one share k are chosen together. SPILL: an extra drainage at each well, bs x (height above a shallow threshold), bs fitted at the well and not negative, the threshold z below ground (0 to 0.5 m by 0.1) one number for every well; fitted with the level still and with the dome's shift (z and k together).
+Tests:
+(A) The dome's name: STORE's mean error over the seven left-out blocks is no more than 0.005 m above the dome's, and its pooled error over the 2018 split no more than 2 % larger. Pass: the paper calls it a slow store shared by the wells and says the dome's shape is not shown.
+(B) The place of the spill: dome + SPILL has a 2015-16 error no more than 0.01 m above the still level's, a 2011-12 error no more than 0.01 m above the dome's, and a mean over the blocks no larger than the ceiling's + 0.005 m. Pass: the spill belongs at the well, and the ceiling is dropped. Fail: neither is offered as the mechanism.
+Shown, no verdict: the still model's residual against the dome's anomaly (is it bent, and where); the 2015-16 overshoot of the dome form against how near the ground each well stood; the lag 1, 6 and 12 autocorrelation of the residuals; the median coefficients of each form; signed errors and wells improved.
+Result (2026-12-30, scratch/sq32/run34.py, one run). (A) PASSES: STORE's mean block error 0.049 m against the dome's 0.049, pooled split error 0.140 against 0.140 m. Its half-life is 6 or 12 months, 6 being the shortest offered, so the memory is about a year or less and not of several years. (B) FAILS: dome + SPILL 2015-16 0.106 m (still 0.064, dome 0.113), 2011-12 0.051, mean 0.049 against the ceiling's 0.037; SPILL alone 0.060, 0.127 and 0.053.
+Shown: the still model's residual IS bent against the dome's anomaly (monthly median over the wells): slope 0.26 below today's mean and -0.16 above, difference 0.42 (95 % 0.19 to 0.60, years resampled whole; 0.17 to 0.60 in Script 48o, whose draw is the one quoted); in the driest eighth of the months the wells stood 0.14 m below the model. The record that chose the ceiling is in it. The dome form's 2015-16 error is the same at the 32 wells that flooded (0.110 m) and the 10 that did not (0.125), rho 0.03: flooding is not shown to cause it. Autocorrelation at lags 1, 6 and 12: still 0.72, 0.13, -0.19; dome 0.69, 0.11, -0.16; ceiling 0.67, 0.11, -0.16: little of it goes. Median b3 0.18 (still), 0.29 (dome), 0.28 (ceiling); level 1.30, 0.73, 0.68 m deep: the level rises because the drainage quickens.
+Budget (spent / allowed): 1 / 1.
+Second part (registered 2026-12-30 23:12 UTC, before any run; Martin 23:09 UTC: "Didn't Jim recommend some new tests?", read as Gemini; the parts of its tests 1 and 3 not yet run).
+(C) A ceiling at high water. The ceiling is not chosen: it is the 90th percentile of the dome's mean shift over January 2010 to February 2026, a winter high water; only the share is set. Pass: a mean over the left-out blocks no more than 0.005 m above the chosen ceiling's, and 2015-16 no more than 0.01 m above it. Then a physical high-water ceiling will do. Fail: the ceiling at the recent average is a description only. Beside it, no verdict: whether the balance level itself, moving both ways, ever reaches a well's ground or its own 95th percentile reading.
+(D) No verdict: where 1989-96 and 2005-09 lie on the plot of the still model's error against the dome's anomaly, and what the two lines fitted since 2010 give for them.
+Result (2026-12-30, Script 48o, one run). (C) FAILS: the high-water ceiling is 0.40 m of the whole shift; mean block error 0.048 against 0.037 m, 2015-16 0.103 against 0.085. Moving both ways, the balance level never reaches the ground, nor the well's own 95th percentile reading, at any of the 43 wells, so a physical ceiling there would never act. (D) 1989-96: observed less model -0.17 m, the lines give -0.04; 2005-09: +0.13 m, the lines give 0.00. The bend seen since 2010 does not account for either.
+Budget for this part (spent / allowed): 1 / 1.
+
+### SQ-35 — Does the depth to the wettest water table, on LiDAR heights, say which slack floors the satellite sees wet?
+Status: **in part** (registered 2026-12-31, before the run).
+Asked by / date: Martin, 2026-12-31 07:38 UTC ("it is useful to compare them to the Sentinel maps") and 07:39 UTC: "Well, let's run that analysis and put it in the report."
+Seen before this was written: the depth maps themselves (Script 47c), and Script 01b's check that each wetted cell's switching level fits the kriged surface on surveyed heights (56 % within 0.5 m). Not seen: any score of depth against wet and never-wet cells. Not fully independent: Script 01b chose its drift partly by keeping the surface below floors the satellite never saw wet; the wells' levels and the terrain do not come from the satellite.
+Data: the slack-floor cells of the Sentinel wet-area model (10 m, forest excluded), seen in at least 10 of the 43 winter scenes, within 300 m of a well used by Script 47c. A cell is "wet" if it has ever read wet floor or open water (it has a wet-floor switching level). Depth: the cell's slack floor (10th percentile of its 2 m ground) less the wettest water table on LiDAR heights.
+Rivals, using the ground alone: the floor's height above the mean ground within 300 m, and its height above sea level (a flat water table).
+Score: the area under the ROC curve (AUC), the chance that a wet cell lies nearer the water table than a never-wet one. Intervals: 250 m squares drawn whole, 1,000 draws.
+Tests:
+(A) Depth separates the two: AUC at least 0.70, its lower 95 % bound above 0.60.
+(B) The water table adds to the ground: depth's AUC is above each rival's, the 95 % interval of each difference above zero.
+(C) Among the wet cells, those nearer the water table are the first to wet: rank correlation of depth with the switching level at least 0.30, its interval above zero.
+Rule: all three: "supported". (A) and one other: "in part". Otherwise "not supported". One run; the marks are not moved.
+Shown, no verdict: the share seen wet by depth class; the same scores with the surveyed heights; how the cells with the water table above the ground compare with open water; the driest map against the cells already wet in the driest scenes.
+Result (2026-12-31 07:41 UTC, Script 47d, one run): **in part**. 24,552 cells, 8,979 seen wet. (A) PASSES: AUC 0.78 (0.74 to 0.81). (B) PASSES: 0.63 for the height above the ground around and 0.59 for height above sea level; depth is better by 0.15 (0.09 to 0.20) and 0.18 (0.13 to 0.23). (C) FAILS: rank correlation with the switching level 0.25 (0.11 to 0.39), the right sign and above zero but under the mark.
+Shown: the share seen wet falls with every step of depth, 68 % where the map puts the water table above the ground, 33 % at 0 to 0.5 m, 20 % at 0.5 to 1 m, 4 % at 2 to 3 m, none beyond 3 m. The surveyed heights do as well (0.78). Of the cells the map floods, 34 % have been seen as open water, 8 % of the others. Of the wet cells, 4 % lie where the map puts the water over 1 m down. Cells already wet in the driest scene have the driest water table at 0.84 m, never-wet cells at 1.61 m.
+Added after the result was known (Martin, 2026-12-31 10:07 and 10:12 UTC; no verdict, the scores above do not change): the four classes on the map against the wet slack floor vetted on the 24 March 2021 imagery (D-169), a month when the median well stood 0.02 m from the wettest state. Mostly wet on the image: 78 % of the cells seen wet with the mapped water within 0.5 m, 50 % of those seen wet with it deeper, 16 % and 2 % of the never-wet cells. Of the cells wet on the image, 10 % lie where the map puts the water over 0.5 m down. The largest such patch (194 cells, 220 m from the nearest well) was 72 % wet, so the map is about 0.8 m too low there. The outlines enter neither the satellite's thresholds (D-178) nor the depth map.
+Budget (spent / allowed): 1 / 1.
+
+### SQ-36 — Does the balance level still lead on Ranwell's seasons when the model is run on Ranwell's own rain?
+Status: **yes, but every score is lower** (registered 2026-12-31 AFTER a trial had shown the answer: a check, not a blind test).
+Asked by / date: Martin, 2026-12-31 16:06 UTC ("why aren't we using Ranwell's rainfall records?"); 16:10 UTC: "Yes, add the Ranwell rainfall check in a short passage in Appendix D and one sentence in para 78."
+Seen before this was written: the whole result, from a trial copy (`working/updates/drafts/rv15/ranwell_rain_try.py`), on the pairings and scoring of Script 44.
+Data: Ranwell's monthly rain at the Parc Mawr nursery, 1950 to 1953, read off his printed bars (Ranwell 1959, Fig. 2).
+Method: Script 44's pairings, coefficients, start and scoring; only the rain of 1950 to 1953 (or, for the third record, of every month before July 1991) changes. Records: the warren record; his gauge as read; his gauge scaled to the warren record's total over the 48 months; RAF Valley corrected by Llanfaglan's own ratio for each calendar month instead of one ratio.
+Rule: none; the scores are shown side by side and the paper keeps the warren record whatever they say, since choosing the rain that scores best would be choosing by the answer.
+Shown: medians at the three headline pairings and at the nine with open-ground wells, for the balance level, the 3.0 m floor and mean high water; his gauge against RAF Valley by year; the bars against his printed yearly totals.
+Result: Script 48q (`ranwellrain_*`).
+Budget (spent / allowed): 1 / 1.
+
+### SQ-37 — How far away can a well's coefficients be borrowed from?
+Status: **with the level corrected by one shared reading, up to about 1 km; raw, the shape carries but the level does not** (registered 2026-12-31 AFTER a trial had shown the answer: a description, not a blind test).
+Asked by / date: Martin, 2026-12-31 16:21 UTC ("In the neighboring well analysis, shouldn't we also have an analysis by distance?"); 18:54 UTC: "Add the neighbors by distance step."
+Seen before this was written: the whole result, from a trial (`working/updates/drafts/rv15/transfer_by_distance_try.py`).
+Data: the 43 open-dune wells, every one a donor for every other (1,806 pairs).
+Method: Script 50c's neighbour test (balance-level model fitted before 2018, run on the borrowed coefficients after it), over all donors instead of the nearest.
+Rule: none; the neighbour test's own verdict (Script 50c, nearest well only) is unchanged. No p-value over pairs, which share their wells.
+Shown: r2, size of the mean error and NSE by band of distance (the median donor of each well, then the median well); the sign of each well's own rank correlation with distance; the near band against the next two at the same wells.
+Follow-up (Martin, 19:05 and 19:10 UTC, "let's correct the reading ..."): the borrowed balance level is moved by the difference between the two wells' depths in the first month both were read after the split; raw, corrected and own runs are scored on the months after the twelfth shared one. Seen before it was added: `transfer_readings_try.py` (the correction works) and `transfer_ground_try.py` (correcting by ground height does not). The forest wells' nearest donors are run too.
+Result: Script 48r (`transferdist_*`). Nearest donor, median miss own / raw / corrected: open dune 0.05 / 0.08 / 0.06 m (nearer at 26 of 43), coastal forest 0.01 / 0.59 / 0.04 m (5 of 5), main forest 0.13 / 0.20 / 0.16 m (5 of 10).
+Budget (spent / allowed): 2 / 2.
+
+### SQ-38 — How does the balance-level model do at the wells in and beside the felled block?
+Status: **as in the main forest: it follows the record, but the level is placed at one of the five** (registered 2026-12-31 AFTER a trial had shown the answer: a description, not a blind test).
+Asked by / date: Martin, 2026-12-31 19:11 UTC (the FE wells and LIS1 in the forest section); 19:14 UTC, on adding them to the record chart "as well".
+Seen before this was written: `working/updates/drafts/rv15/fe_lis_try.py`.
+Data: FE1 to FE4 and LIS1, first read July 2015 to November 2017, on the comparison window.
+Method: Script 03's window fit and free run; then each half of the window (January 2022) fitted and run over the other, with WMC3, the main forest and the open dune the same way.
+Rule: none.
+Result: Script 48s (`felledblock_*`).
+Budget (spent / allowed): 1 / 1.
+
+### SQ-39 — Do the models, fixed at February 2026, forecast the readings taken since?
+Status: **all three marks met; it does not separate the drainage models** (planned 2026-12-31 19:30 UTC, before any reading after February 2026 was read for it; run 19:54 UTC).
+Asked by / date: Martin, 2026-12-31 19:14 UTC ("Do we bring in a year post February 2026 into analysis?"); 19:16 UTC, card, "Yes, on the ten months now".
+Seen before this was written: no reading after March 2026. The March 2026 readings are in `data/flood_calibration_levels.csv` (D-166), which calibrates a flood map; no model has used them, and their scores have not been looked at.
+Data: Martin's rounds of March to December 2026 at the 43 open-dune wells (main), and at the forest and felled-block wells (reported, no mark). They stay out of the pipeline's inputs: every fit still ends at February 2026.
+Method: each well's coefficients as the paper has them (comparison window, January 2018 to February 2026), started from the February 2026 reading and run freely on the weather to December 2026. Rain: the record's own rule after December 2025, RAF Valley's months times the site factor. PET: Thornthwaite, heat index as recorded. Models: balance level; fixed floor at 3.0 m and at mean high water; the TLM. Rulers: each well's calendar-month mean over 2018 to 2025, and its reading in the same month of 2025.
+Scored: the months read; dry, flooded and filled months are left out; a well needs 6 of the 10. Per well: root-mean-square error, mean error, and the error at the lowest reading of the year.
+Marks, all on the balance-level model's median over the open-dune wells:
+  1. its RMSE is smaller than both rulers';
+  2. its mean error lies within the range the same model gives over March to December of 2018 to 2025, started each February on coefficients fitted before 2018 (range computed and written down before the readings are opened);
+  3. its RMSE is no worse than the fixed floor's at 3.0 m by more than 0.03 m.
+Reading: all three, the forecast is supported for one year's weather; the first fails, it is not; the second or third alone fails, said so and not explained away. One year is one kind of weather: no result here bears on a changed climate.
+Result: Script 48t (`forecast26_*`), March to November, 39 wells. Median RMSE 0.109 m, against 0.264 (calendar-month mean) and 0.336 (same month of 2025); mean error +0.023 m, inside -0.13 to +0.11; floor at 3.0 m 0.098, at mean high water 0.110, TLM 0.138. In November the model stood 0.22 m too high. Added after the scores (Martin, 20:03 UTC, "They were dry."): in 10 of 13 dry months at D7, NW3 and NW6 the forecast lay at or below the depth the well had gone dry at before; the usual level in none. D25, also blank, is blocked (Martin, 20:10 UTC).
+Budget (spent / allowed): 1 / 1. The full year (January and February 2027) may be added once, with the same marks.
+Added 2026-12-31 19:50 UTC, before the readings were opened: (a) RAF Valley has published to November 2026, so March to November is scored, nine months, and a well needs six of them; the range of mark 2 is taken over the same nine months. (b) The two learnt models of SQ-40 are run beside these. Their forecasts, and these models', are written to a file before the readings are read. (c) The readings come from Martin's workbook `Newborough_well_records.ods` on Drive, the copy saved on 31 December 2026.
+
+Forecasts written 19:51 UTC on 2026-12-31, before the readings were opened: `48t_01_forecasts.csv` (sha256 260dba213c5fbac5) and `48u_02_forecasts_2026.csv` (sha256 f081ba078314e71a). Range of mark 2 at that time: -0.13 to +0.11 m.
+
+### SQ-40 — Does a model learnt from the data forecast better than the fitted-level model?
+Status: **not shown to beat it: mark 1 failed, marks 2 and 3 met, by both models** (planned 2026-12-31 19:47 UTC, run 19:50 and, on the readings, 19:54 UTC).
+Asked by / date: Martin, 2026-12-31 19:38 UTC ("could claude come up with a machine learnt model which can beat the models described?"); 19:44 UTC, "Yes, test it properly and write it up as a section."
+Seen before this was written: a quick look at eight kinds of learnt model on the 43 open-dune wells (`working/updates/drafts/rv15/ml/`): both ways across January 2018, from 24 months of record, over 1989-96 (5 wells) and over 2005-09 (16 wells). Those tests chose the two models below, so they are reported and carry no mark.
+Not seen: any learnt model on Ranwell's seasons of 1951-53, on the forest wells, or on the readings since February 2026.
+Models, both driven by weather alone:
+  L, lagged-weather regression: at each well, ridge regression of the level on the month's and the previous month's rain and PET, on their exponentially weighted means with half-lives of 1, 2, 4, 8, 16 and 32 months, and on the season (sine and cosine). One penalty for all wells, from 3, 10, 30, 100, 300, chosen by leaving out two-year blocks inside the fitting years (one-year blocks where the record is under five years).
+  T, the average of the fitted-level model's run and extremely randomized trees (200 trees, no leaf under 5 readings) fitted to all the wells of the group at once, on the same weather and on each well's mean, standard deviation and tenth percentile in the fitting years.
+Marks, each model against the fitted-level model on the same months:
+  1. March to November 2026, 43 open-dune wells: median root-mean-square error at least 10 % smaller, and smaller at two-thirds of the wells or more. (The fitted-level run starts from the February 2026 reading; the learnt models are given no starting level.)
+  2. Ranwell's seasons of 1951-53, the pairings with open-ground wells, scored as Script 44 scores them: median NSE no more than 0.02 lower.
+  3. The ten main-forest wells, each side of January 2018 forecast from the other: the mean of the two median NSEs no lower.
+Reading: a learnt model beats the fitted-level model only if it meets all three. Mark 1 alone: better in the present climate, not shown elsewhere. Mark 1 failed: not shown to beat it. The coastal forest wells and the retrospective tests are reported without a mark.
+Not tested: a changed climate. Trees cannot give a level outside those they were fitted to, so T has no projection to offer.
+Added 2026-12-31 20:00 UTC, after the marks were scored (Martin, 19:53 UTC, "We need to be able to predict the future, though."): L is linear, so it can be run on the paper's 2050s and 2080s climates. Its sustained summer change is set beside the fitted-level model's at the open-dune wells, with every penalty in the list. A check of the method goes with it: L is also fitted to the fitted-level model's own run, whose projected change is known, to show how much of a known fall it recovers. A comparison, no mark: neither figure can be tested yet.
+Result: Script 48u (`learnt_*`). 2026: L 0.112 m, nearer at 18 of 39 wells; T 0.104 m, 26 of 39; fitted level 0.109. Ranwell, 9 pairings: 0.84, 0.79, against 0.74. Main forest forward / reverse: L 0.65 / 0.79, T 0.77 / 0.65, against 0.72 / 0.50. Projection, 2080s summer: L 0.59 m, against 0.35; trained on the fitted-level run L returns 0.87 for a known 0.35 (rain 0.06 for 0.06, PET 0.82 for 0.29), so its projection is not evidence.
+Budget (spent / allowed): 1 / 1.
+
+### SQ-41 — Does a fitted level that moves explain the 1989-96 error under the forest?
+Status: **mark 1 not met; mark 2 met, by a hair at WMC3** (planned 2027-01-01 13:35 UTC, run once the same hour).
+Asked by / date: Martin, 2027-01-01 13:24 UTC, on WMC3 and NW11 doing better with a floor at mean high water ("Maybe that indicates the effects" of the forest); 13:28 UTC, "Yes, please run that test."
+Seen before this was written: the still level's error year by year at the nine wells (too high by 0.15 m in 1989 and 1.00 m in 1993 at NW11; 0.18 and 0.60 m at WMC3; the same pattern, smaller, at the open wells), and the moving forms' results at the five open wells (SQ-29, SQ-32: typical error 0.18 m still, 0.08 and 0.03 m moving). So the build-up is known; what the moving forms do to it at the forest wells is not.
+Wells: NW11 and WMC3 (under trees in 1989-96) carry the marks. The five open-dune wells are the comparison. NW13 (open, 57 m from the forest) and NW9 (open then, trees now) are reported.
+Forms: the level held still; moving with the dome (Script 48m); sinking with the dome without rising above its recent average (Script 48n). The share and the ceiling are those set on the 43 open-dune wells on 2010-26 (0.35; 0.70 and 0). Nothing is set on a forest well but its own four coefficients: 2018-26, and for WMC3 2010-17, before it was felled.
+Measure: the build-up, the mean error over 1992-94 less the mean error over 1989-90, read months only.
+Marks:
+  1. Movement explains it: the build-up is at least halved at both NW11 and WMC3, in both moving forms.
+  2. Something is left that the open dune does not have: what remains at both NW11 and WMC3 is larger than at every one of the five open wells, in both moving forms.
+Reading: 1 met and 2 not: slow movement is enough, and no forest effect is shown. 2 met: an extra is left under the trees; it may be the trees, but two wells cannot show that it is. Neither met, or the forms disagree: not resolved.
+Limits: NW11 and WMC3 were often read at or near the bottom of the dipwell, so their errors are lower limits. The dome is a line from the lake to the shore; a forest well's place on it is by its distances to both, and the line knows nothing of the bedrock ridge.
+Reported, no mark: the mean error and NSE of each run; the same at NW11 and NW9 over 2005-09, where the still level was already right at NW11; every well fitted on 2010-17 as well.
+Result: Script 48v (`forestlevel_*`). Build-up still / with the dome / sinking: NW11 0.66 / 0.56 / 0.52 m, WMC3 0.37 / 0.32 / 0.28 m; the moving forms remove 14 to 24 %, not half. The five open wells keep at most 0.31 / 0.28 m (NW3), so NW11 is clear of them and WMC3 only by about 0.01 m; with the level still WMC3's build-up (0.37) is smaller than NW3's (0.40). NW13, in the open, keeps as much as NW11 (0.54 / 0.51 m), so what is left is not shown to belong to the trees overhead. 2005-09 is unchanged at NW11 (-0.04 m, NSE 0.89). The chart was redrawn after the run; no number changed.
+Budget (spent / allowed): 1 / 1.
+
+### SQ-42 — What would the weather alone have done to the open dune while the forest grew up?
+Status: **described, no mark** (2027-01-01).
+Asked by / date: Martin, 2027-01-01 13:53 UTC, that on the rainfall record alone the forest "might have appeared to people" to be draining the water table from about 1955 to 1980 or the 1990s; 13:58 UTC, "make it a pipeline step".
+Seen before this was written: the same run at four wells (NW3 to NW6): five-year means of 0.29 m below ground in 1957-61 and 0.74 m in 1972-76. So this is a description and not a test, and it has no mark.
+Method: the fitted-level model at the 43 open-dune wells, 2018-26 fits, run from December 1930; between 1951 and 1996 the shallowest mean of five calendar years and the deepest that follows it.
+Result: Script 48w (`weatherlevel_*`). 0.36 m below ground in 1957-61, 0.79 m in 1972-76: a fall of 0.43 m (0.18 to 1.06 m over the wells) in fifteen years with no trees in the model; rain less PET 523 and 265 mm a year. The 1980s recovered to 0.58 m, 1990-97 stood at 0.76 m.
+Limits: no readings between 1953 and 1989 to check it; rain before July 1991 is RAF Valley's, scaled. It does not show that the forest had no effect.
+
+### SQ-43 — Do the drainage models beat a levelled TLM, and the usual level for the month?
+Status: **described, no mark** (2027-01-01).
+Asked by / date: Martin, 2027-01-01 14:02 UTC, whether a better score would be "comparing the errors of both models to the TLM, but the TLM set so that it's constant is level across from 1930 through to February 2026"; 14:06 UTC, agreed, the NSE staying the main score.
+Seen before this was written: a quick look at the same runs, with the same ordering. So this is a description and not a test, and it has no mark.
+Method: one less the ratio of mean square errors, model over yardstick, on the same readings. Yardsticks: the TLM with its constant set so that the run ends where it begins over the climate record, and the well's mean level for the calendar month over the comparison window. Tests 1989-96 (5 open wells), 2005-09 (16), 2010-17 (43); 2018-26 fits run from December 1930.
+Result: Script 48x (`benchmark_*`). Both drainage models are nearer the readings than the levelled TLM at every well in every test. Against the usual level the fitted level scores a median 0.58, 0.58 and 0.70 and is nearer at every well.
+Limits: the levelled TLM wanders, so beating it is weak evidence.
+
+### SQ-44 — How firm is the first split of the cluster tree?
+Status: **described, no mark** (2027-01-01).
+Asked by / date: Martin, 2027-01-01 14:25 UTC (card): keep the same groups, and reword the text that reads the first split as east against west.
+Seen before this was written: a quick look with 300 redrawn trees (174 east-west, 98 forest first, 28 other, at a tolerance of 8 wells). So this is a description and not a test, and it has no mark.
+Method: Script 02's clustering frame redrawn on 12-month blocks (1,000 times), and with each month and each well left out; each first split named for the nearer of the Main Forest against the rest and C1 with C2 against the rest, on the published groups.
+Result: Script 31c (`treeorder_*`). Blocks: nearer east-west in 663 of 1,000, forest first in 337. One month left out: forest first in 130 of 194. The height ratio picks two clusters in 486 block trees, three in 283, four in 177.
+Limits: how settled the order of the splits is, not whether the groups are real.
+
+### SQ-45 — Can two years of readings predict a well's mean spring level?
+Status: **not supported as set** (2027-01-01): near enough, but no nearer than the two springs themselves. Registered before the first run of Script 48y.
+Asked by / date: Martin, NRG coordinator thread, 2027-01-01 17:55 UTC: the dune managers' handbook makes the nine-year mean spring level (MSL9, March to May) the key measure for the ecology of the slacks, and "should we do an analysis to see if we can predict that"; 17:59 UTC: "register the MSL9 question and make it a pipeline step, and keep it out of paper M".
+Seen before this was written: a quick look at the January 2018 split on about eight years of record (spring_level_try.py): the fitted level's mean over 7 or 8 springs was out by a median 0.05 m forward and 0.07 m in reverse, the past mean by 0.10 m. So the eight-year fits are a description. The fits on 24 months had not been looked at, and they decide.
+Deciding test: the 43 open-dune wells. The fitted-level model is fitted on the 24 months before January 2018 and run freely over 2018 to 2026, and fitted on the 24 months from January 2018 and run over 2010 to 2017. At each well, the mean spring level over the run's springs (at least 7 springs, the handbook window's own completeness rule; each spring all three months read) against the readings.
+Yardstick: the mean spring level of the same 24 months, which is what a manager with two years of readings would otherwise assume.
+Rule: **predictable** if, in both directions, (1) at least 90 % of the wells are within 0.175 m, half the gap between the handbook's two slack communities (SD15b 0.13 m, SD16 0.48 m below ground), and (2) the median error is at least 20 % smaller than the yardstick's. One direction only: partly. Neither: no.
+Beside it, no mark: the fits on eight years; the fixed floor at Paper M's depth and the TLM; the error of a single spring; the lowest level of April to November; the springs of 1989-96 and 2005-09.
+Limits: the runs use the weather that was measured, so the forecast of the weather is not tested; 7 or 8 springs, not nine; open dune only; a level, not the vegetation.
+Budget: 1 run. No follow-up without Martin. (A first start stopped before any 24-month fit was made: 24 readings give 23 monthly changes, one short of the least a fit accepts. The fits are on 24 monthly changes.)
+Result: Script 48y (`spring_*`). Mark 1 passed both ways: 41 of 42 wells forward and 39 of 41 in reverse within 0.175 m; median error 0.045 and 0.056 m. Mark 2 failed both ways: the mean of the 24 months' own springs was 0.038 and 0.047 m out. So the model adds nothing to the long-term mean spring level within a steady climate. Beside it: fitted on eight years it was 0.046 and 0.072 m out, against 0.100 and 0.108 m for those years' own mean; in 1989-96 (5 wells) 0.22 against 0.27 m, in 2005-09 (15 wells, 3 springs) 0.14 against 0.17 m; one spring at a time it was 0.12 and 0.14 m out.
+
+### SQ-46 — Does the fitted level's ceiling matter in a drier climate?
+Status: **described, no mark** (2027-01-01).
+Asked by / date: Martin, NRG coordinator thread, 2027-01-01 21:19 UTC: "does the ceiling of the floor matter in 2080 when the water table is going to fall then?"; 21:20 UTC: the water table stood higher in 2000; 21:22 UTC, yes to the wording and the step.
+Seen before this was written: a quick look with the same answer (ceiling_2080s_try.py). So this is a description and not a test, and it has no mark.
+Method: Script 48n's second moving form as it stands (share 0.70, ceiling the level's mean over 2018-26). The well-months since January 2010 spent at the ceiling, now and with the UKCP18 factors; the summer fall with the ceiling raised or taken away, the share kept.
+Result: Script 48z (`ceilahead_*`). At the ceiling 49 % of well-months now, 12 % in the 2050s, 0.7 % in the 2080s. The 2080s fall is 0.83 m as set, 0.90 m with the ceiling 0.2 m higher and 0.95 m with none. The modelled dome peaked at 0.84 m in December 2000, against 0.74 m at most since 2010; no well was read in 1997-2004.
+Limits: the form as given; it is exploratory, and nothing here tests it.
+
+### SQ-47 — Did the fitted level stand lower in 1989-96 and higher in 2005-09?
+Status: **described, no mark** (2027-01-01).
+Asked by / date: Martin, NRG coordinator thread, 2027-01-01 21:33 UTC: "the object is to see if we can detect shifts big enough to predict the falls in the 2080s. So let's look back at the 2005-09 period"; 21:35 UTC, yes to the step and a paragraph.
+Seen before this was written: a quick look with the same answer (level_track_0509_try.py). So this is a description and not a test, and it has no mark.
+Method: coefficients fitted on 2010-26 and held; each period's mean unexplained monthly change over beta_3 is the shift of the level; 1,000 invented records with a still level for each of two run lengths of error (12 and 36 months) give what errors alone can show.
+Result: Script 57 (`levelperiod_*`). 1989-96: -0.17 m, median of 5 wells (still level -0.11 to +0.09), rainfall less PET 276 mm a year against 362 since 2010; NW3, NW4 and NW6 moved, NW5 and WMC2 did not. 2005-09: +0.11 m, 16 wells (still level -0.12 to +0.12). No later period stands outside its band. Scaled to the 2080s (134 mm a year) the 1989-96 shift is -0.44 m, and the summer fall 0.78 m.
+Limits: five wells, the same five and readings as Script 48m's 1989-96 check, so not independent of it; the rain before July 1991 is Valley's, corrected; the 2080s step is a straight line far outside the record; wells' datum offsets for 1989-96 are at most 0.06 m, and WMC2's is not known.
+
 ---
 
 ## Process items agreed in chat 2026-12-02 (logged as D-356)

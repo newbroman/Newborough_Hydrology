@@ -5,11 +5,11 @@
 
 *Derived live from the ODT captions, `tools/table_configs.py`, `tools/figure_map.csv` and the papers' own exhibit manifests. Keyed by OUTPUT FILE, so the question it answers is: this script's output changed — which exhibits, in which documents, have to be re-checked?*
 
-**167 exhibit(s)** across the corpus, drawing on **180 output file(s)**.
+**168 exhibit(s)** across the corpus, drawing on **183 output file(s)**.
 
 | Output file | Document | Exhibit | Caption |
 |---|---|---|---|
-| `00_01_annual_climate_summary_short.csv` | report9.odt | Table 1.1 | Annual climate summary for RAF Valley station over the well-monitoring period. A |
+| `00_01_annual_climate_summary_short.csv` | report9.odt | Table 1.1 | Annual climate summary of the climate record (Llanfaglan rainfall; PET from RAF |
 | `00_01_climate_timeseries_short.png` | Paper 1 | Figure 2 | Climate forcing — P, PET, cumulative surplus |
 |  | report9.odt | Figure 4 | Figure 1.1: Climate record summary for the well-monitoring period (April 2005 – |
 | `00_02_well_network_summary_short.png` | report9.odt | Figure 6 | Figure 1.3: Well network characterization for the 66-well reference network. Upp |
@@ -119,8 +119,8 @@
 | `14_summer_trend_stats.csv` | Paper 1 | Table 7 | Trend in the annual summer minimum by cluster (mm/yr), full record and from 2011 |
 |  | report9.odt | Table 1.38 | Linear trend in each group&apos;s annual summer minimum and winter maximum: the |
 | `14_winter_trend_stats.csv` | report9.odt | Table 1.38 | Linear trend in each group&apos;s annual summer minimum and winter maximum: the |
-| `15_03_benchmark_table.csv` | report9.odt | Table 1.18 | Depth-dependent PET grid search by cluster (Script 15, fitted-floor model): iter |
-| `15_report_numbers.csv` | report9.odt | Table 1.18 | Depth-dependent PET grid search by cluster (Script 15, fitted-floor model): iter |
+| `15_03_benchmark_table.csv` | report9.odt | Table 1.18 | Depth-dependent PET grid search by cluster (Script 15, fitted-level model): iter |
+| `15_report_numbers.csv` | report9.odt | Table 1.18 | Depth-dependent PET grid search by cluster (Script 15, fitted-level model): iter |
 | `16_water_bal_bar_ms.png` | Paper 1 | Figure 5 | Water-balance decomposition by cluster (was row 9 until the D-380 split; T-217 2 |
 |  | report9.odt | Figure 11 | Figure 1.8: Water balance decomposition by hydrogeological cluster, Newborough W |
 | `16_water_bal_rec_table.csv` | report9.odt | Table 1.10 | Seasonal-recession partition of water-table losses by cluster (Section 3.7.2). W |
@@ -136,10 +136,10 @@
 | `18_wtf_03_sy_contour.png` | Paper 1 | Figure 6 | Interpolated Sₐ surface (was row 10 until the D-380 split; T-217 2026-12-25) |
 | `18_wtf_04_sy_contour_extended.png` | report9.odt | Figure 13 | Figure 1.10: Interpolated WTF Sₐ surface for the combined reference and extended |
 | `18_wtf_05_halflife_map.png` | report9.odt | Figure 55 | Figure 1.51: the fitted-floor drainage decay half-life (t½ = ln(2)/β₃, months) a |
-| `18_wtf_05_storage_drainage_index.csv` | Paper 1 | Figure 10 | Mean-reversion time 1/β₃ under Model B, atlas style, C4 marked (2026-11-22) (was |
-| `18_wtf_06_mean_reversion_atlas.png` | Paper 1 | Figure 10 | Mean-reversion time 1/β₃ under Model B, atlas style, C4 marked (2026-11-22) (was |
+| `18_wtf_05_storage_drainage_index.csv` | Paper 1 | Figure 10 | Mean-reversion time t_R = −1/ln(1 − β₃) under Model B, atlas style, C4 marked (2 |
+| `18_wtf_06_mean_reversion_atlas.png` | Paper 1 | Figure 10 | Mean-reversion time t_R = −1/ln(1 − β₃) under Model B, atlas style, C4 marked (2 |
 |  | report9.odt | Figure 56 | Figure 0: Mean-reversion time without the model (months, log scale) across the r |
-| `18_wtf_08_cluster_half_life_summary.csv` | report9.odt | Table 1.43 | Drainage decay half-life t½ = ln(2)/β₃ by group, per-well values on each well&ap |
+| `18_wtf_08_cluster_half_life_summary.csv` | report9.odt | Table 1.43 | Drainage decay half-life t½ = −ln(2)/ln(1 − β₃) by group, per-well values on eac |
 | `20_clearfell_baseline_drawdown.png` | report9.odt | Figure 69 | Figure 1.64: Combined drawdown imposed on the clearfell pre-fell baseline (Oct 2 |
 | `20_clearfell_gain.png` | report9.odt | Figure 70 | Figure 1.65: Clearfell step-change map — climate-corrected mean water-table shif |
 | `20_coastal_erosion.png` | report9.odt | Figure 64 | Figure 1.59: Coastal-erosion drawdown at the western dune margin, Newborough War |
@@ -197,6 +197,9 @@
 | `45_01_wet_area_model.png` | report9.odt | Figure 49 | Figure 1.46: Slack-floor wet area against the modelled water table. Near-infrare |
 | `45_02_ssm_through_nir_curves.png` | report9.odt | Figure 50 | Figure 1.47: Modelled versus satellite-observed slack-floor wet area — an out-of |
 | `45_03_switching_levels_map.png` | report9.odt | Figure 51 | Figure 1.48: Per-cell switching levels of the Newborough Warren slack floor from |
+| `48w_01_years.csv` | Paper 1 | Figure 20 | The open dune's level on the weather alone, 1931–2025 (Section 5.5; row added 20 |
+| `48w_02_spells.csv` | Paper 1 | Figure 20 | The open dune's level on the weather alone, 1931–2025 (Section 5.5; row added 20 |
+| `48w_03_weather_level.png` | Paper 1 | Figure 20 | The open dune's level on the weather alone, 1931–2025 (Section 5.5; row added 20 |
 | `51_04_gapfill_scores.csv` | report9.odt | Table 1.15 | Median error (m) in the held-out spring level by donor rule (Script 51), twin we |
 | `51_07_cluster_gap_fill.png` | report9.odt | Figure 16 | Figure 0: Filling gaps from cluster-mates. (a) The error in the held-out spring |
 | `55_02_drainage_law.png` | Paper 1 | Figure 17 | The residual drainage law: k above the threshold against h₀, and the share of we |
@@ -215,7 +218,7 @@
 | `fig_scraping_summer_minima.jpg` | Paper 2 | Figure 2 | CEH36 vs CEH4 paired summer minima |
 | `fig_summer_minima_violin.jpg` | Paper 2 | Figure 4 | Summer-minimum distributions by tier |
 
-## Outputs no exhibit renders (732)
+## Outputs no exhibit renders (887)
 
 *Not a fault on its own — most outputs are intermediates. Listed so that an output which SHOULD be on a page is visible when it is not.*
 
@@ -235,6 +238,7 @@
 - `01_dry_one_month.csv`
 - `01_observation_state_conflicts.csv`
 - `01_observation_states.csv`
+- `01_rain_record.csv`
 - `01_report_numbers.csv`
 - `01_well_elevations.csv`
 - `01_wells_all.csv`
@@ -318,6 +322,7 @@
 - `07_06_coeff_cluster_test.csv`
 - `07_07_coeff_cluster_sweep.csv`
 - `07_cluster_coeff_means.csv`
+- `07_coeff_06_balance_level.png`
 - `07_coefficient_summary.csv`
 - `07_report_numbers.csv`
 - `08_lcsc_03_nse_improvement_map.png`
@@ -326,6 +331,9 @@
 - `08_lcsc_06_three_model_free_run.png`
 - `08_lcsc_07_wellset_mean_free_run.csv`
 - `08_lcsc_07_wellset_mean_free_run.png`
+- `08_lcsc_07_wellset_mean_free_run_forest.png`
+- `08_lcsc_07_wellset_mean_free_run_open43.csv`
+- `08_lcsc_07_wellset_mean_free_run_open43.png`
 - `08_perwell_nse.csv`
 - `08_report_numbers.csv`
 - `08_wellset_nse_medians.csv`
@@ -614,17 +622,12 @@
 - `26d_fall_prefall_beta3_map.png`
 - `26d_fall_ridge_catchment_map.png`
 - `26d_fall_ridge_distances.csv`
-- `26d_group_summary.csv`
-- `26d_long_record.csv`
-- `26d_per_well.csv`
-- `26d_report_numbers.csv`
-- `26d_robustness.csv`
 
 ## Cited values and symbols, by output file
 
 *Was `VALUE_REGISTER.md` (T-82, 2026-12-08). Derived live from `tools/citation_index.csv` and `tools/symbol_register.csv`. The exhibits above are keyed by output file; so are the VALUES and SYMBOLS here, so one output file's change names every table, figure, cited value and glyph downstream of it.*
 
-**203 output file(s)** supply **4592 cited quantity(ies)**; **53 symbol sense(s)** registered, 29 bound to an output column, 24 not.
+**203 output file(s)** supply **4592 cited quantity(ies)**; **54 symbol sense(s)** registered, 30 bound to an output column, 24 not.
 
 ### Cited quantities by output file
 
@@ -5238,6 +5241,7 @@
 | d | `d_coast` | perpendicular distance to the eroding shoreline | `01_dist_coast_validation.csv`, `01_locations.csv`, `01_well_elevations.csv`, `07_05_clusters_vs_covariates.csv`, `10a_09_control_well_spread.csv`, `25_02_per_well_spring_mean_slopes.csv` … |
 | d | `d_days` | number of days in the month, Thornthwaite PET K-correction K | `48_10_pet_oudin.csv`, `48_10_pet_oudin_monthly.csv`, `48_12_water_budget.csv`, `50_19_event_stress_by_cluster.csv`, `50_31_pet_alternatives_monthly.csv`, `50_39_midas_annual_inputs.csv` |
 | d | `d_depth` | depth of the water table below ground (all uses: P_flood inp | `11_forecast_pflood_summary.csv`, `11_forecast_pflood_threshold_equations.csv`, `11b_05_table10_pflood_spreadsheet.csv`, `21_forestry_02_distributions_means.csv`, `21_forestry_03_scraping_era_means.csv`, `21_forestry_04_baci_zone_means.csv` |
+| t | `t_R_response` | response (recession e-folding) time: the months a departure  | `00_01_annual_climate_summary.csv`, `00_01_annual_climate_summary_short.csv`, `01_dist_coast_validation.csv`, `02_06_k_sweep_validation.csv`, `02_11_month_stability.csv`, `05_pear_membership_audit.csv` … |
 | z | `z_datum` | drainage datum, 3.7 m below ground — the replacement D_datum | `03_03_cluster_mechanistic_coefficients.csv`, `03_16_model_b_persistence.csv`, `03_18_datum_invariance.csv`, `03_22_warren_open_dune_coefficients.csv` |
 | ̄ | `mean_bar_prose` | an inline bar (combining macron U+0304, or a precomposed bar | `00_01_annual_climate_summary.csv`, `00_01_annual_climate_summary_short.csv`, `00_02_well_network_summary.csv`, `00_02_well_network_summary_short.csv`, `00_03_summer_warming_stats.csv`, `00_04_climatology.csv` … |
 | α | `alpha_intercept` | SSM water-balance intercept (Model B) | `11_forecast_pflood_threshold_equations.csv` |

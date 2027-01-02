@@ -88,7 +88,7 @@ Full per-script methodology: see chapter S.3 of the Methods Supplement
 (docs/report/Supplementary_Material_Methods.pdf).
 """
 
-__version__ = "1.37.0"  # 2026-12-28 (P4, changelog 2026-12-28a; Martin's coordinator card on the Gemini review of PaperM_JoH v1_13, m4): per_well_window_sensitivity() appends fit_method, n_censored, fit_method_model_a and n_censored_model_a to 03_15 (the path each fit took, read from the fit), and _censored_fit_report_numbers() emits fit_ml_n_wells_<basis>_<form>, fit_ml_n_censored_months_<basis>_<form> and fit_ml_n_wells_fitted_<basis>, the wells named in the note. Additive: no coefficient moves. Was "1.36.0"  # 2026-12-10 (D-373; Martin: "Paper M version 1-7.1 should report the 0001 limit"): report number model_b_beta3_min, the bound MODEL_B_BETA3_MIN itself, so Paper M quotes it as a field. Additive: no existing key moves. Was "1.35.0"  # 2026-11-27 (D-349): every fit states start=RECORD_FIT_START (_fit_b requires it); the bootstrap, leave-one-out, C1 split and n_wells on cluster-level wells (A6); the m AOD series and mean elevations from cluster-level wells, the scalar from 2010 (A6). Was "1.34.0"  # 2026-11-27 (D-348): centroids, the composition check and the open-dune warren fit from cluster-level members only; 03_master_data.csv carries the D-348 membership columns. Was "1.33.0"  # Hollingham (2026) - 2026-11-22. cluster_well_median_beta_3_drainage per cluster (03_report_numbers):
+__version__ = "1.39.0"  # 2026-12-31 (changelog 2026-12-31d, D-399; Martin 2026-12-31: "Yes, apply the correction."): the half-life t½ is -ln(2)/ln(1 - beta_3), exact for the monthly step (utils.model_utils.half_life_from_beta3), no longer ln(2)/beta_3. Column and key names unchanged. Was "1.38.0"  # 2026-12-31 (changelog 2026-12-31c; Martin 2026-12-31: "go ahead with T-R on that basis and correct the 1/B3 [approximations] where necessary"): the persistence table and the per-cluster recession times: t_R is -1/ln(1 - beta_3), the exact monthly e-folding time (utils.model_utils.efold_from_beta3), no longer its small-beta_3 approximation 1/beta_3. Column and key names unchanged. Was "1.37.0"  # 2026-12-28 (P4, changelog 2026-12-28a; Martin's coordinator card on the Gemini review of PaperM_JoH v1_13, m4): per_well_window_sensitivity() appends fit_method, n_censored, fit_method_model_a and n_censored_model_a to 03_15 (the path each fit took, read from the fit), and _censored_fit_report_numbers() emits fit_ml_n_wells_<basis>_<form>, fit_ml_n_censored_months_<basis>_<form> and fit_ml_n_wells_fitted_<basis>, the wells named in the note. Additive: no coefficient moves. Was "1.36.0"  # 2026-12-10 (D-373; Martin: "Paper M version 1-7.1 should report the 0001 limit"): report number model_b_beta3_min, the bound MODEL_B_BETA3_MIN itself, so Paper M quotes it as a field. Additive: no existing key moves. Was "1.35.0"  # 2026-11-27 (D-349): every fit states start=RECORD_FIT_START (_fit_b requires it); the bootstrap, leave-one-out, C1 split and n_wells on cluster-level wells (A6); the m AOD series and mean elevations from cluster-level wells, the scalar from 2010 (A6). Was "1.34.0"  # 2026-11-27 (D-348): centroids, the composition check and the open-dune warren fit from cluster-level members only; 03_master_data.csv carries the D-348 membership columns. Was "1.33.0"  # Hollingham (2026) - 2026-11-22. cluster_well_median_beta_3_drainage per cluster (03_report_numbers):
 #   report9 quotes the C4 per-well median beta_3 beside NW10's, and it had no key (Martin: "creae one").
 __version_prev__ = "1.32.0"  # Hollingham (2026) - 2026-11-13 (J-9 phase 3, first step; Martin 2026-11-13 "Yes to both
 #   questions"). Every Model B row also carries se_alpha and corr_alpha_beta_3 (fit_ssm's with_corr, now on for the
@@ -349,7 +349,7 @@ from utils.config import (
     DATUM_SWEEP_MIN_M, DATUM_SWEEP_MAX_M, DATUM_SWEEP_STEP_M, DATUM_RAW_DEPTH_M,
     DATUM_AOD_SWEEP_MIN_M, DATUM_AOD_SWEEP_MAX_M, DATUM_AOD_SWEEP_STEP_M, DATUM_AOD_NONPOS_CHECK_M, LAKE_GAUGE_KEYS,
 )
-from utils.model_utils import (fit_ssm, fit_ssm_intercept, assert_physical_signs,
+from utils.model_utils import (efold_from_beta3, half_life_from_beta3, fit_ssm, fit_ssm_intercept, assert_physical_signs,
                                build_ssm_frame, dry_bounds, donor_censored_fill)
 from utils.render_utils import render_figure
 
@@ -1165,9 +1165,9 @@ def _persistence_row(fit_a, fit_b) -> dict:
     non-positive (a half-life of a non-decaying term is undefined) — the
     CEH13/CEH14 rule: keep the row, never guess."""
     def _hl(b3):
-        return (np.log(2.0) / b3) if (b3 is not None and np.isfinite(b3) and b3 > 0) else np.nan
+        return float(half_life_from_beta3(b3)) if b3 is not None else np.nan
     def _ef(b3):
-        return (1.0 / b3) if (b3 is not None and np.isfinite(b3) and b3 > 0) else np.nan
+        return float(efold_from_beta3(b3)) if b3 is not None else np.nan
     b3a = fit_a["beta_3_drainage"] if fit_a else np.nan
     b3b = fit_b["beta_3_drainage"] if fit_b else np.nan
     row = {
@@ -1207,9 +1207,9 @@ def model_b_persistence(centroids: dict[int, pd.Series],
     Datum-free persistence beside the datum-carried one (D-109; R3 route a).
 
     Model A (no intercept, the published form) carries the datum in beta_3, so
-    t½ = ln2/beta_3 is the recession constant of the drainage term AT the
+    t½ = -ln2/ln(1 - beta_3) is the recession constant of the drainage term AT the
     datum. Model B frees the intercept, which absorbs the datum shift, and its
-    beta_3 is datum-invariant: ln2/beta_3_B is the persistence of a fluctuation
+    beta_3 is datum-invariant: -ln2/ln(1 - beta_3_B) is the persistence of a fluctuation
     about the mean, which is what "how long a spring anomaly lasts" asks. Both
     are fitted here on the SAME series and the SAME basis as the committed
     Model A fits - centroids on the full record (RB-03), wells on the
@@ -3109,11 +3109,11 @@ def _t96_report_numbers(rpt, master_df: pd.DataFrame, sens_df: pd.DataFrame,
                     note=f"median of per-well {col} over the {len(v)} member wells, comparison "
                          f"window (03_master_data.csv)")
         b3 = pd.to_numeric(g["beta_3_drainage"], errors="coerce")
-        tr = (1.0 / b3[b3 > 0]).dropna()
+        tr = pd.Series(efold_from_beta3(b3), index=b3.index).dropna()
         if len(tr):
             for stat, val in (("min", tr.min()), ("median", tr.median()), ("max", tr.max())):
                 rpt.add(f"cluster_well_recession_time_{stat}_months", float(val), unit="months", well=lab,
-                        note=f"{stat} of 1/beta_3_drainage over the {len(tr)} member wells with "
+                        note=f"{stat} of t_R = -1/ln(1 - beta_3_drainage) over the {len(tr)} member wells with "
                              f"beta_3 > 0 (of {len(b3)}), comparison window (03_master_data.csv)")
 
     # The cluster that holds the network's lowest-mean well, without it
@@ -3377,7 +3377,7 @@ def per_well_recession_table(pw_df: pd.DataFrame, master_df: pd.DataFrame) -> pd
 
     A recession slower than the comparison window cannot be seen in the window —
     on 100 months none of the nine C4 wells identifies a response time, on the
-    full record six do (Script 48) — so t½ = ln(2)/β₃ and 1/β₃ are reported at
+    full record six do (Script 48) — so t½ = −ln(2)/ln(1 − β₃) and t_R are reported at
     each well on its own record. This is the full_record half of the 03_15 fit,
     not a new fit: the same rows, with the constants derived and the Script 48
     identifiability flag joined when 48_01 exists. Script 18 reads this file
@@ -3396,8 +3396,8 @@ def per_well_recession_table(pw_df: pd.DataFrame, master_df: pd.DataFrame) -> pd
     geo = master_df.set_index("Name_Original")[["Easting", "Northing"]]
     out = out.join(geo, on="Name_Original")
     pos = out["beta_3_drainage"] > 0
-    out["t_half_months"] = np.where(pos, np.log(2) / out["beta_3_drainage"], np.nan)
-    out["t_efold_months"] = np.where(pos, 1.0 / out["beta_3_drainage"], np.nan)
+    out["t_half_months"] = half_life_from_beta3(out["beta_3_drainage"])
+    out["t_efold_months"] = efold_from_beta3(out["beta_3_drainage"])
     out["reason"] = np.where(pos, "", "beta_3 <= 0: recession undefined")
     # Script 48's identifiability flag (a second-pass read: 48 runs after 03)
     out["pastas_identified"] = np.nan

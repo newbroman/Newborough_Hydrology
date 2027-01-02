@@ -1,0 +1,11 @@
+test,unit,balance_level,fixed_3p0m,fixed_3p7m,fixed_mean_high_water,better,scored_by_rule
+"fitted before 2018, run after",NSE,0.8686,0.84897,0.83171,0.79543,level,False
+"fitted from 2018, run before",NSE,0.82116,0.80382,0.7679,0.68337,level,False
+fitted on 24 months before 2018,NSE,0.85813,0.77407,0.70152,0.63315,fitted level,True
+"fitted on 24 months after 2018, run before",NSE,0.83219,0.69522,0.54841,0.2052,fitted level,False
+1989-96,NSE,0.30311,0.70404,0.5644,0.15291,3.0 m,False
+"1989-96, level",m,0.17926,-0.051667,-0.10984,-0.14738,3.0 m,False
+2005-09,NSE,0.60778,0.62413,0.60661,0.40107,level,False
+"2005-09, level",m,-0.12906,-0.11882,-0.11481,-0.097213,level,True
+"Ranwell 1951-53, three headline pairings",NSE,0.82257,0.45955,0.4088,0.52883,fitted level,True
+"Ranwell 1951-53, open-ground pairings",NSE,0.74361,0.56848,0.54067,0.58304,fitted level,True

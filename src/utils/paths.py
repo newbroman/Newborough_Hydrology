@@ -11,7 +11,7 @@ Intermediate files (read by downstream scripts) live in OUT_DIR root.
 Final outputs (figures, tables, reports) live in per-script subfolders.
 """
 
-__version__ = "2.53.0"  # 2026-12-30 (changelog 2026-12-30a; Martin 2026-12-30): OUT_39B_OPEN_SERIES, OUT_39B_LONG_RECORD and their figures. Was "2.52.0"  # 2026-12-30 (changelog 2026-12-30a): OUT_48_PERIODS_FIG. Was "2.51.0"  # 2026-12-30 (changelog 2026-12-30a; SQ-22): DIR_48I and OUT_48I_*. Was "2.50.0"  # 2026-12-30 (changelog 2026-12-29e; Martin 2026-12-29: "Do we need to include that graphic to show why the balance fits?"): OUT_48E_DOME_FIG. Was "2.49.0"  # 2026-12-29 (changelog 2026-12-29e; D-393, SQ-19, SQ-20): DIR_48G and DIR_48H and the outputs of Scripts 48g and 48h; the open-set figure variants of Scripts 08, 48, 50a and 50b. Additive; no value moves. Was "2.48.0"  # 2026-12-29 (changelog 2026-12-29d; SQ-18; Martin 2026-12-29: "Yes, add the new step"): DIR_48F and the outputs of Script 48f. Additive; no value moves. Was "2.47.0"  # 2026-12-29 (changelog 2026-12-29d; SQ-14 to SQ-17; Martin 2026-12-29: "Yes, build the one pipeline step covering the one-way flow and the vapor transpiration and lake checks"): DIR_48E and the outputs of the new step Script 48e. Additive; no value moves. Was "2.46.0"  # 2026-12-29 (changelog 2026-12-29c; SQ-13; Martin 2026-12-29: "yes, register the 2000 rainfall test and build it"): DIR_39D and the outputs of the new step Script 39d (39d_hindcast_wet2000/39d_01_wet2000_per_tau.csv, 39d_02_wet2000_per_well.csv, 39d_03_wet2000_per_year.csv, 39d_04_wet2000.png, 39d_report_numbers.csv). Additive. Was "2.45.0"  # 2026-12-29 (changelog 2026-12-29a; SQ-12; Martin 2026-12-29: "look at the 1989 to 96 dry spell along with the 2005 to 2009 wet spell"): DIR_39C and the outputs of the new step Script 39c (39c_hindcast_extremes/39c_01_extremes_per_year.csv, 39c_02_extremes_per_well.csv, 39c_03_extremes_driver.png, 39c_report_numbers.csv); DATA_NAO_HURRELL, a private input. Additive. Was "2.44.0"  # 2026-12-29 (changelog 2026-12-28m; SQ-11 addition; Martin 2026-12-29: "to make the comparison proper, you would only use the Open Gene wells and the 30 wells"): OUT_48D_OPEN (48d_split_early_wells/48d_03_split_open_medians.csv), Script 48d 1.1.0's open-ground comparison. Additive. Was "2.43.0"  # 2026-12-28 (changelog 2026-12-28m; SQ-11; Martin 2026-12-28: "Build the register and check the January 2018 split medians at the 30 wells with records from January 2010 against all 66"): DIR_48D and the outputs of the new step Script 48d (48d_split_early_wells/48d_01_split_subset_medians.csv, 48d_02_subset_wells.csv, 48d_report_numbers.csv). Additive. Was "2.42.0"  # 2026-12-28 (changelog 2026-12-28l; SQ-10; Martin 2026-12-28: "register the 2005-09 hindcast and build it"): DIR_39B and the outputs of the new step Script 39b (39b_hindcast_2005_09/39b_01_hindcast_per_well.csv, 39b_02_hindcast_bias.png, 39b_report_numbers.csv). Additive. Was "2.41.0"  # 2026-12-28 (changelog 2026-12-28a; Martin's card Q7 on the Gemini review of PaperM_JoH v1_13: "Add it and build the synthetic test"): DIR_48C and the outputs of the new step Script 48c (48c_estimator_synthetic/48c_01_estimator_runs.csv, 48c_02_estimator_summary.csv, 48c_03_estimator_bias.png, 48c_report_numbers.csv). Additive. Was "2.40.0"  # 2026-12-27 (D-387; Martin 2026-12-27: "If a script needs a new number, we should not just bury it inside an existing script"): DIR_48B and OUT_48B_REPORT_NUMBERS (48b_pastas_robustness/48b_report_numbers.csv) for the new step Script 48b, the Pastas robustness check moved out of Script 50e; OUT_50_PASTAS_SPLIT, _HINDCAST, _PROJECTION, _CW_FITS and _VERDICTS keep their names and file names (50_64..50_68) and move to DIR_48B. Was "2.39.0"  # 2026-12-27 (changelog 2026-12-27m; Martin, 27 Dec, option (b): measure whether the split test's handling of dry months matters): OUT_48_SPLIT_CENSORED (48_pastas_crosscheck/48_15_split_censored.csv), Script 48 1.45.0's censored split test beside the published one (D-281). Additive. Was "2.38.0"  # 2026-12-27 (changelog 2026-12-27k; Martin, NRG coordinator chat: "the Pastas re-run becomes a pipeline step"): OUT_50_PASTAS_SPLIT, _HINDCAST, _PROJECTION, _CW_FITS and _VERDICTS (50e_drier_epochs/50_64..50_68), Script 50e 1.4.0's E20: Paper M's three out-of-sample tests with Pastas's own coefficients. Additive. Was "2.37.0"  # 2026-12-27 (changelog 2026-12-27c; Martin, 2026-12-27: Figure 15 site-free for the JoH version, and two graphical-abstract candidates, "fig 6 panel a and fig 8 panel a" or Figure 4): OUT_50_DECISION_FIG_GENERIC (50c_transfer/50_55b_decision_tree_generic.png, Script 50c 1.14.0), OUT_50_GRAPHICAL_ABSTRACT (50a_record_length/50_63_graphical_abstract.png, Script 50a 1.15.0) and OUT_48_GRAPHICAL_ABSTRACT_FIG4 (48_pastas_crosscheck/50_63b_graphical_abstract_fig4.png, Script 48 1.43.0). Additive. Was "2.36.0"  # 2026-12-26 (Martin, Paper M v1_140 structure review, coordinator cards 5 and 6): OUT_50_FIG_PAPER (50a_record_length/50_06_record_length_paper.png, Script 50a 1.14.0) and OUT_50_PROJ_METHODS_FIG (50b_datum_bases/50_61_projection_by_pet_method.png, Script 50b 1.11.0). Additive. Was "2.35.0"  # 2026-12-23 (Martin, Paper M review page, Section 3.6: "i wonder if an example of a filled record using neighbouring values should be shown in the results"): OUT_51_FIG_EXAMPLE (51_11_gap_fill_example.png) and OUT_51_EXAMPLE (51_11_gap_fill_example.csv), Script 51 1.10.0: one hold-out target per window, its record with the hidden months filled. Additive. Was "2.34.0"  # 2026-12-23 (changelog 2026-12-23c, D-383 (5); Martin: "yes, publish the UKCP 18-factor file and its derivation scripts"): UKCP18_SAMPLE_FACTORS now the public copy, data/ukcp18/ukcp18_b8110_sample_factors.csv (byte-identical, SHA-256 6fb7bb9d...; scripts in tools/ukcp18/); was working/data/ukcp18/derived/ (private). No number moves. Was "2.33.0"  # 2026-12-23 (changelog 2026-12-23a; Martin, Paper M Section 3.2, on the 3.7 m floor: "should we have a figure here.. where is it!"): OUT_48_FLOOR_DEPTH (48_14_floor_depth.csv), OUT_48_FLOOR_DEPTH_WELLS (48_14_floor_depth_wells.csv) and OUT_48_FLOOR_DEPTH_FIG (48_14_floor_depth.png), Script 48 1.40.0: the fixed-floor model refitted at every floor depth of the datum sweep. Additive. Was "2.32.0"  # 2026-12-22 (Martin: "yes, build the Table 2 figure and refit Figures 4 and 5"): OUT_08_WELLSET_MEAN_FIG (08_lcsc_07_wellset_mean_free_run.png) and OUT_08_WELLSET_MEAN (08_lcsc_07_wellset_mean_free_run.csv), Script 08 2.9.0: Paper M Table 2's figure, each well set's mean observed level against the mean of the free runs Table 2 scores. Additive. Was "2.31.0"  # 2026-12-22 (Martin: "Think we should show the fitted against the average observed records"; "From 1930"): OUT_48_OPEN_DUNE_MEAN_1930_FIG (48_13_open_dune_mean_1930.png) and OUT_48_OPEN_DUNE_MEAN_1930 (48_13_open_dune_mean_1930.csv), Script 48 1.37.0: the open-dune mean observed level against the mean free runs of the four forms from 1930. Was "2.30.0"  # 2026-12-21 (Martin, Paper M v1_119: "we need a gant chart of well records"): OUT_48_RECORD_CHART (48_11_well_records.png) and OUT_48_RECORDS (48_11_well_records.csv), Paper M Figure 2; OUT_48_WATER_BUDGET_FIG (48_12_water_budget.png) and OUT_48_WATER_BUDGET (48_12_water_budget.csv), Paper M's water-budget figure: monthly rainfall less PET above observed levels and the water budget's free run, 2010 to the cutoff (Martin: "just show the water budget and wells from 2010 to 2026"). Additive. Was "2.29.0"  # 2026-12-21 (D-382; Martin card r7 "Update, and give it a CSV"): OUT_19_SCENARIO_PRESETS (19_scenario_presets.csv), the scenario viewer's preset table. Additive. Was "2.28.0"  # 2026-12-20 (D-382): OUT_50_PROJ_METHODS (50_60) and UKCP18_SAMPLE_FACTORS (private, per-sample UKCP18 factors) for Script 50b 1.10.0. Was "2.27.0"  # 2026-12-20 (Martin: "approve the restructure"): OUT_48_DATA_SOURCES (48_09), Paper M Table 1. Additive. Was "2.26.0"  # 2026-12-18 (D-378; Martin: "treat the 5 as missed and cap the 24"): INT_DRY_ONE_MONTH (01_dry_one_month.csv). Additive. Was "2.25.0"  # 2026-12-10 (Martin: "panel b to the supplementary"): OUT_18_MEAN_REVERSION_SSM and OUT_18_MEAN_REVERSION_CSV. Additive. Was "2.24.0"  # 2026-12-10 (D-362; Martin: "build the map as v1_73"): OUT_48_SITE_MAP (48_08), Paper M's site map. Additive. Was "2.23.0"  # 2026-12-09 (D-373; Martin 10:08Z, option 1: "Redraw Figure 2 as the split-sample forecast"): OUT_48_SPLIT_FREE_RUN_FIG (48_07) and OUT_48_SPLIT_FREE_RUN. Additive. Was "2.22.0"  # 2026-12-09 (D-373, Paper M v1_71 Figure 2): OUT_08_FREE_RUN_FIG (08_lcsc_06) and OUT_08_FREE_RUN_WELLS. Additive. Was "2.21.0"  # 2026-12-07 (coordinator, Martin "Option 1" and "1. Restyle 44_07; add a paper-style copy of 47_06"): OUT_50_SPLIT_FIG_B (50_56), OUT_50_SPLIT_EVERY_WELL (50_57 stem), OUT_44_HINDCAST_PAPER_FIG (44_07c), OUT_47_FREE_RUN_PAPER_FIG (47_06b). Additive. Was "2.20.0"  # 2026-12-07 (J-58, T-181): DATA_DEM_WIDE_10M_TILES, OUT_01B_LIDAR_VS_DGPS. Additive. Was "2.19.0"  # 2026-12-04 (J-16 Q4a): OUT_11B_SUMMER_BANDS_BY_GROUP. Additive. Was "2.18.0"  # 2026-12-03 (J-42): OUT_25_DISTANCE_BANDS_FIG (25_35). Additive. Was "2.17.0"  # 2026-12-03 (J-40, D-362): OUT_16_REC_PER_WELL (16_water_bal_rec_per_well.csv), OUT_51_FIG_NEAREST (51_10), OUT_48_WELLSETS (48_06), OUT_08_WELLSET_NSE, OUT_50_DECISION_FIG_WELLS (50_55), OUT_55_LAW_FIG_LC (55_19), OUT_55_ET_VS_PET_FIG_LC (55_20). Additive. Was "2.16.0"  # 2026-12-02 (J-36): DIR_56 and the Script 56 outputs. Additive. Was "2.15.0"  # 2026-11-30: OUT_25_RECHARGE_SHIFT (25_33) and OUT_25_RECHARGE_FIG (25_34). Additive. Was "2.14.0"  # 2026-11-30: OUT_55_FALL_PER_WELL (55_17) and OUT_55_FALL_FIG (55_18), Script 55 Stage L. Additive. Was "2.13.0"  # 2026-11-30: OUT_25_REF_CHECK (25_30), OUT_25_SOURCE_MODELS/_GRID/_WELLS (25_31) and OUT_25_SOURCE_FIG (25_32). Additive. Was "2.12.0"  # 2026-11-30: OUT_25_FALL_WINDOWS (25_29). Additive. Was "2.11.0"  # 2026-11-30: OUT_25_DISTANCE_BANDS_SPRING (25_17c). Additive. Was "2.10.0"  # 2026-11-30: OUT_25_FALL_* (Script 25, the 2009 fall decomposed), OUT_38_CEH21_22, OUT_40_SEA_LEVEL, OUT_40_STORM_EXCESS, OUT_09E_BASELINE, OUT_09C_BASELINE. Additive. Was "2.9.0"  # 2026-11-28: OUT_26D_TABLE (Paper 1 Table 7). Was "2.8.0"  # 2026-11-27 (D-347 (4) Note): DIR_26D and the OUT_26D_* outputs of Script 26d (spring level against summer minimum). Additive. Was "2.7.0"  # Hollingham (2026) - 2026-11-26. OUT_07_COEFF_CLUSTER_TEST (Script 07 1.10.0, D-347). Additive.
+__version__ = "2.75.0"  # 2027-01-01 (changelog 2027-01-01zf; SQ-47): DIR_57 and OUT_57_*. Was "2.74.0"  # 2027-01-01 (changelog 2027-01-01ze; SQ-46): DIR_48Z and OUT_48Z_*. Was "2.73.0"  # 2027-01-01 (changelog 2027-01-01y; SQ-45): DIR_48Y and OUT_48Y_*. Was "2.72.0"  # 2027-01-01 (changelog 2027-01-01g; SQ-44): DIR_31C and OUT_31C_*. Was "2.71.0"  # 2027-01-01 (changelog 2027-01-01f; SQ-43): DIR_48X and OUT_48X_*. Was "2.70.0"  # 2027-01-01 (changelog 2027-01-01e; SQ-42): DIR_48W and OUT_48W_*. Was "2.69.0"  # 2027-01-01 (changelog 2027-01-01c; SQ-41): DIR_48V and OUT_48V_*. Was "2.68.0"  # 2026-12-31 (changelog 2026-12-31k; SQ-39, SQ-40; Martin, NRG coordinator thread, 19:44 UTC): DIR_48T, DIR_48U and their files, FORECAST_2026_WEATHER and FORECAST_2026_READINGS. Was "2.67.0"  # 2026-12-31 (changelog 2026-12-31j): OUT_48R_TREE_FIG. Was "2.66.0"  # 2026-12-31 (changelog 2026-12-31i; SQ-38; Martin, NRG coordinator thread, 19:11 and 19:14 UTC): DIR_48S and OUT_48S_*. Was "2.65.0"  # 2026-12-31 (changelog 2026-12-31h; SQ-37; Martin, NRG coordinator thread, 16:21 and 18:54 UTC): DIR_48R and OUT_48R_*. Was "2.64.0"  # 2026-12-31 (changelog 2026-12-31g; SQ-36; Martin, NRG coordinator thread, 16:06 and 16:10 UTC): DIR_48Q and OUT_48Q_*. Was "2.63.0"  # 2026-12-31 (changelog 2026-12-31f): OUT_39_FIG_OPEN and OUT_39_FIG_FOREST. Was "2.62.0"  # 2026-12-31 (changelog 2026-12-31e): DIR_48P and OUT_48P_*. Was "2.61.0"  # 2026-12-31 (changelog 2026-12-31a): DATA_KML_FLOOD_2021, DATA_KML_WARREN, OUT_47D_AERIAL and OUT_47D_FIG_AERIAL. Was "2.60.0"  # 2026-12-31 (changelog 2026-12-31a): DIR_47C, DIR_47D and their outputs. Was "2.59.0"  # 2026-12-30 (changelog 2026-12-30b; SQ-34): DIR_48O and OUT_48O_*. Was "2.58.0"  # 2026-12-30 (changelog 2026-12-30b; SQ-30): OUT_48M_SHIFTS, DIR_48N and OUT_48N_*. Was "2.57.0"  # 2026-12-30 (changelog 2026-12-30b; SQ-29): DIR_48M and OUT_48M_*. Was "2.56.0"  # 2026-12-30 (changelog 2026-12-30b; SQ-27; Martin, NRG coordinator thread: "Let's use 3 meters instead of 3.7 meters"): DIR_48L and OUT_48L_*. Was "2.55.0"  # 2026-12-30 (changelog 2026-12-30b; SQ-26; Martin, NRG coordinator thread: "it should be a proper test"): DIR_26E and OUT_26E_*. Was "2.54.0"  # 2026-12-30 (SQ-23 to SQ-25): INT_RAIN_RECORD (Script 01), DIR_48J and OUT_48J_* (the rain gauges), DIR_48K and OUT_48K_* (the main tests on other rain), MIDAS_GAUGES_*, COAST_NW_WALES; OUT_DIR honours NRG_OUT_DIR, set only by Script 48k. Was "2.53.0"  # 2026-12-30 (changelog 2026-12-30a; Martin 2026-12-30): OUT_39B_OPEN_SERIES, OUT_39B_LONG_RECORD and their figures. Was "2.52.0"  # 2026-12-30 (changelog 2026-12-30a): OUT_48_PERIODS_FIG. Was "2.51.0"  # 2026-12-30 (changelog 2026-12-30a; SQ-22): DIR_48I and OUT_48I_*. Was "2.50.0"  # 2026-12-30 (changelog 2026-12-29e; Martin 2026-12-29: "Do we need to include that graphic to show why the balance fits?"): OUT_48E_DOME_FIG. Was "2.49.0"  # 2026-12-29 (changelog 2026-12-29e; D-393, SQ-19, SQ-20): DIR_48G and DIR_48H and the outputs of Scripts 48g and 48h; the open-set figure variants of Scripts 08, 48, 50a and 50b. Additive; no value moves. Was "2.48.0"  # 2026-12-29 (changelog 2026-12-29d; SQ-18; Martin 2026-12-29: "Yes, add the new step"): DIR_48F and the outputs of Script 48f. Additive; no value moves. Was "2.47.0"  # 2026-12-29 (changelog 2026-12-29d; SQ-14 to SQ-17; Martin 2026-12-29: "Yes, build the one pipeline step covering the one-way flow and the vapor transpiration and lake checks"): DIR_48E and the outputs of the new step Script 48e. Additive; no value moves. Was "2.46.0"  # 2026-12-29 (changelog 2026-12-29c; SQ-13; Martin 2026-12-29: "yes, register the 2000 rainfall test and build it"): DIR_39D and the outputs of the new step Script 39d (39d_hindcast_wet2000/39d_01_wet2000_per_tau.csv, 39d_02_wet2000_per_well.csv, 39d_03_wet2000_per_year.csv, 39d_04_wet2000.png, 39d_report_numbers.csv). Additive. Was "2.45.0"  # 2026-12-29 (changelog 2026-12-29a; SQ-12; Martin 2026-12-29: "look at the 1989 to 96 dry spell along with the 2005 to 2009 wet spell"): DIR_39C and the outputs of the new step Script 39c (39c_hindcast_extremes/39c_01_extremes_per_year.csv, 39c_02_extremes_per_well.csv, 39c_03_extremes_driver.png, 39c_report_numbers.csv); DATA_NAO_HURRELL, a private input. Additive. Was "2.44.0"  # 2026-12-29 (changelog 2026-12-28m; SQ-11 addition; Martin 2026-12-29: "to make the comparison proper, you would only use the Open Gene wells and the 30 wells"): OUT_48D_OPEN (48d_split_early_wells/48d_03_split_open_medians.csv), Script 48d 1.1.0's open-ground comparison. Additive. Was "2.43.0"  # 2026-12-28 (changelog 2026-12-28m; SQ-11; Martin 2026-12-28: "Build the register and check the January 2018 split medians at the 30 wells with records from January 2010 against all 66"): DIR_48D and the outputs of the new step Script 48d (48d_split_early_wells/48d_01_split_subset_medians.csv, 48d_02_subset_wells.csv, 48d_report_numbers.csv). Additive. Was "2.42.0"  # 2026-12-28 (changelog 2026-12-28l; SQ-10; Martin 2026-12-28: "register the 2005-09 hindcast and build it"): DIR_39B and the outputs of the new step Script 39b (39b_hindcast_2005_09/39b_01_hindcast_per_well.csv, 39b_02_hindcast_bias.png, 39b_report_numbers.csv). Additive. Was "2.41.0"  # 2026-12-28 (changelog 2026-12-28a; Martin's card Q7 on the Gemini review of PaperM_JoH v1_13: "Add it and build the synthetic test"): DIR_48C and the outputs of the new step Script 48c (48c_estimator_synthetic/48c_01_estimator_runs.csv, 48c_02_estimator_summary.csv, 48c_03_estimator_bias.png, 48c_report_numbers.csv). Additive. Was "2.40.0"  # 2026-12-27 (D-387; Martin 2026-12-27: "If a script needs a new number, we should not just bury it inside an existing script"): DIR_48B and OUT_48B_REPORT_NUMBERS (48b_pastas_robustness/48b_report_numbers.csv) for the new step Script 48b, the Pastas robustness check moved out of Script 50e; OUT_50_PASTAS_SPLIT, _HINDCAST, _PROJECTION, _CW_FITS and _VERDICTS keep their names and file names (50_64..50_68) and move to DIR_48B. Was "2.39.0"  # 2026-12-27 (changelog 2026-12-27m; Martin, 27 Dec, option (b): measure whether the split test's handling of dry months matters): OUT_48_SPLIT_CENSORED (48_pastas_crosscheck/48_15_split_censored.csv), Script 48 1.45.0's censored split test beside the published one (D-281). Additive. Was "2.38.0"  # 2026-12-27 (changelog 2026-12-27k; Martin, NRG coordinator chat: "the Pastas re-run becomes a pipeline step"): OUT_50_PASTAS_SPLIT, _HINDCAST, _PROJECTION, _CW_FITS and _VERDICTS (50e_drier_epochs/50_64..50_68), Script 50e 1.4.0's E20: Paper M's three out-of-sample tests with Pastas's own coefficients. Additive. Was "2.37.0"  # 2026-12-27 (changelog 2026-12-27c; Martin, 2026-12-27: Figure 15 site-free for the JoH version, and two graphical-abstract candidates, "fig 6 panel a and fig 8 panel a" or Figure 4): OUT_50_DECISION_FIG_GENERIC (50c_transfer/50_55b_decision_tree_generic.png, Script 50c 1.14.0), OUT_50_GRAPHICAL_ABSTRACT (50a_record_length/50_63_graphical_abstract.png, Script 50a 1.15.0) and OUT_48_GRAPHICAL_ABSTRACT_FIG4 (48_pastas_crosscheck/50_63b_graphical_abstract_fig4.png, Script 48 1.43.0). Additive. Was "2.36.0"  # 2026-12-26 (Martin, Paper M v1_140 structure review, coordinator cards 5 and 6): OUT_50_FIG_PAPER (50a_record_length/50_06_record_length_paper.png, Script 50a 1.14.0) and OUT_50_PROJ_METHODS_FIG (50b_datum_bases/50_61_projection_by_pet_method.png, Script 50b 1.11.0). Additive. Was "2.35.0"  # 2026-12-23 (Martin, Paper M review page, Section 3.6: "i wonder if an example of a filled record using neighbouring values should be shown in the results"): OUT_51_FIG_EXAMPLE (51_11_gap_fill_example.png) and OUT_51_EXAMPLE (51_11_gap_fill_example.csv), Script 51 1.10.0: one hold-out target per window, its record with the hidden months filled. Additive. Was "2.34.0"  # 2026-12-23 (changelog 2026-12-23c, D-383 (5); Martin: "yes, publish the UKCP 18-factor file and its derivation scripts"): UKCP18_SAMPLE_FACTORS now the public copy, data/ukcp18/ukcp18_b8110_sample_factors.csv (byte-identical, SHA-256 6fb7bb9d...; scripts in tools/ukcp18/); was working/data/ukcp18/derived/ (private). No number moves. Was "2.33.0"  # 2026-12-23 (changelog 2026-12-23a; Martin, Paper M Section 3.2, on the 3.7 m floor: "should we have a figure here.. where is it!"): OUT_48_FLOOR_DEPTH (48_14_floor_depth.csv), OUT_48_FLOOR_DEPTH_WELLS (48_14_floor_depth_wells.csv) and OUT_48_FLOOR_DEPTH_FIG (48_14_floor_depth.png), Script 48 1.40.0: the fixed-floor model refitted at every floor depth of the datum sweep. Additive. Was "2.32.0"  # 2026-12-22 (Martin: "yes, build the Table 2 figure and refit Figures 4 and 5"): OUT_08_WELLSET_MEAN_FIG (08_lcsc_07_wellset_mean_free_run.png) and OUT_08_WELLSET_MEAN (08_lcsc_07_wellset_mean_free_run.csv), Script 08 2.9.0: Paper M Table 2's figure, each well set's mean observed level against the mean of the free runs Table 2 scores. Additive. Was "2.31.0"  # 2026-12-22 (Martin: "Think we should show the fitted against the average observed records"; "From 1930"): OUT_48_OPEN_DUNE_MEAN_1930_FIG (48_13_open_dune_mean_1930.png) and OUT_48_OPEN_DUNE_MEAN_1930 (48_13_open_dune_mean_1930.csv), Script 48 1.37.0: the open-dune mean observed level against the mean free runs of the four forms from 1930. Was "2.30.0"  # 2026-12-21 (Martin, Paper M v1_119: "we need a gant chart of well records"): OUT_48_RECORD_CHART (48_11_well_records.png) and OUT_48_RECORDS (48_11_well_records.csv), Paper M Figure 2; OUT_48_WATER_BUDGET_FIG (48_12_water_budget.png) and OUT_48_WATER_BUDGET (48_12_water_budget.csv), Paper M's water-budget figure: monthly rainfall less PET above observed levels and the water budget's free run, 2010 to the cutoff (Martin: "just show the water budget and wells from 2010 to 2026"). Additive. Was "2.29.0"  # 2026-12-21 (D-382; Martin card r7 "Update, and give it a CSV"): OUT_19_SCENARIO_PRESETS (19_scenario_presets.csv), the scenario viewer's preset table. Additive. Was "2.28.0"  # 2026-12-20 (D-382): OUT_50_PROJ_METHODS (50_60) and UKCP18_SAMPLE_FACTORS (private, per-sample UKCP18 factors) for Script 50b 1.10.0. Was "2.27.0"  # 2026-12-20 (Martin: "approve the restructure"): OUT_48_DATA_SOURCES (48_09), Paper M Table 1. Additive. Was "2.26.0"  # 2026-12-18 (D-378; Martin: "treat the 5 as missed and cap the 24"): INT_DRY_ONE_MONTH (01_dry_one_month.csv). Additive. Was "2.25.0"  # 2026-12-10 (Martin: "panel b to the supplementary"): OUT_18_MEAN_REVERSION_SSM and OUT_18_MEAN_REVERSION_CSV. Additive. Was "2.24.0"  # 2026-12-10 (D-362; Martin: "build the map as v1_73"): OUT_48_SITE_MAP (48_08), Paper M's site map. Additive. Was "2.23.0"  # 2026-12-09 (D-373; Martin 10:08Z, option 1: "Redraw Figure 2 as the split-sample forecast"): OUT_48_SPLIT_FREE_RUN_FIG (48_07) and OUT_48_SPLIT_FREE_RUN. Additive. Was "2.22.0"  # 2026-12-09 (D-373, Paper M v1_71 Figure 2): OUT_08_FREE_RUN_FIG (08_lcsc_06) and OUT_08_FREE_RUN_WELLS. Additive. Was "2.21.0"  # 2026-12-07 (coordinator, Martin "Option 1" and "1. Restyle 44_07; add a paper-style copy of 47_06"): OUT_50_SPLIT_FIG_B (50_56), OUT_50_SPLIT_EVERY_WELL (50_57 stem), OUT_44_HINDCAST_PAPER_FIG (44_07c), OUT_47_FREE_RUN_PAPER_FIG (47_06b). Additive. Was "2.20.0"  # 2026-12-07 (J-58, T-181): DATA_DEM_WIDE_10M_TILES, OUT_01B_LIDAR_VS_DGPS. Additive. Was "2.19.0"  # 2026-12-04 (J-16 Q4a): OUT_11B_SUMMER_BANDS_BY_GROUP. Additive. Was "2.18.0"  # 2026-12-03 (J-42): OUT_25_DISTANCE_BANDS_FIG (25_35). Additive. Was "2.17.0"  # 2026-12-03 (J-40, D-362): OUT_16_REC_PER_WELL (16_water_bal_rec_per_well.csv), OUT_51_FIG_NEAREST (51_10), OUT_48_WELLSETS (48_06), OUT_08_WELLSET_NSE, OUT_50_DECISION_FIG_WELLS (50_55), OUT_55_LAW_FIG_LC (55_19), OUT_55_ET_VS_PET_FIG_LC (55_20). Additive. Was "2.16.0"  # 2026-12-02 (J-36): DIR_56 and the Script 56 outputs. Additive. Was "2.15.0"  # 2026-11-30: OUT_25_RECHARGE_SHIFT (25_33) and OUT_25_RECHARGE_FIG (25_34). Additive. Was "2.14.0"  # 2026-11-30: OUT_55_FALL_PER_WELL (55_17) and OUT_55_FALL_FIG (55_18), Script 55 Stage L. Additive. Was "2.13.0"  # 2026-11-30: OUT_25_REF_CHECK (25_30), OUT_25_SOURCE_MODELS/_GRID/_WELLS (25_31) and OUT_25_SOURCE_FIG (25_32). Additive. Was "2.12.0"  # 2026-11-30: OUT_25_FALL_WINDOWS (25_29). Additive. Was "2.11.0"  # 2026-11-30: OUT_25_DISTANCE_BANDS_SPRING (25_17c). Additive. Was "2.10.0"  # 2026-11-30: OUT_25_FALL_* (Script 25, the 2009 fall decomposed), OUT_38_CEH21_22, OUT_40_SEA_LEVEL, OUT_40_STORM_EXCESS, OUT_09E_BASELINE, OUT_09C_BASELINE. Additive. Was "2.9.0"  # 2026-11-28: OUT_26D_TABLE (Paper 1 Table 7). Was "2.8.0"  # 2026-11-27 (D-347 (4) Note): DIR_26D and the OUT_26D_* outputs of Script 26d (spring level against summer minimum). Additive. Was "2.7.0"  # Hollingham (2026) - 2026-11-26. OUT_07_COEFF_CLUSTER_TEST (Script 07 1.10.0, D-347). Additive.
 # 2.6.0  # Hollingham (2026) - 2026-11-26. OUT_10A_CTRL_STEP_2014 (Script 10a 1.28.0). Additive.
 # 2.5.0  # Hollingham (2026) - 2026-11-25 (latest). DATA_TIDES_BARMOUTH and DATA_WAVES_ERA5 (Script 40
 #   1.11.0). Additive.
@@ -306,6 +306,7 @@ __version__ = "2.53.0"  # 2026-12-30 (changelog 2026-12-30a; Martin 2026-12-30):
 #   retired in Script 30 v2.1.0 — its archived outputs remain in
 #   outputs/30_c4_constrained_fit/ as the reported-only triangulation source).
 
+import os
 from pathlib import Path
 
 # ==========================================
@@ -316,7 +317,9 @@ SRC_DIR = _UTILS_DIR.parent
 ROOT_DIR = SRC_DIR.parent
 
 DATA_DIR = ROOT_DIR / "data"
-OUT_DIR = ROOT_DIR / "outputs"
+# NRG_OUT_DIR (2.54.0): Script 48k runs the main tests on another rain in a working copy of outputs/, which this names.
+# Unset in every ordinary run, so nothing else reads or writes anywhere but outputs/.
+OUT_DIR = Path(os.environ["NRG_OUT_DIR"]) if os.environ.get("NRG_OUT_DIR") else ROOT_DIR / "outputs"
 
 # Geographic inputs (DEM, KML/KMZ overlays, scrape footprints) live in a
 # dedicated subfolder so the data/ root holds only the model-input and
@@ -438,6 +441,8 @@ DATA_KML_RANWELL_FEATURES    = data_geo("ranwell_features.kml")               # 
 DATA_KML_RANWELL_RIDGE       = data_geo("ranwell_ridge.kml")                  # Martin's traced ridge (overlay only)
 DATA_KML_STREAMS       = data_geo("streams.kml")
 DATA_KML_CLEARFELL     = data_geo("clearfell.kml")
+DATA_KML_FLOOD_2021    = data_geo("flood_extent_2021-03-24_vetted.kml")   # wet slack floor on the 24 March 2021 image, vetted by Martin (D-169)
+DATA_KML_WARREN        = data_geo("warren.kml")
 DATA_KML_CLAY          = data_geo("clay.kml")      # Martin: the mapped clay exposure (one LineString), 2026-11-25
 DATA_KML_SITE_BOUNDARY = data_geo("site_boundary.kml")
 # OSM-derived Caernarfon Bay + Menai Strait High Water Mark coastline,
@@ -490,6 +495,7 @@ DATA_DIST_COAST     = DATA_WELL_METADATA  # consolidated; was well_distance_to_c
 # Script 01
 INT_LOCATIONS       = OUT_DIR / "01_locations.csv"
 INT_CLIMATE         = OUT_DIR / "01_climate.csv"
+INT_RAIN_RECORD     = OUT_DIR / "01_rain_record.csv"      # the rain that drives the models, its source each month, and RAF Valley beside it
 INT_WELLS_CLEAN     = OUT_DIR / "01_wells_clean.csv"
 # EVERY well in the cleaned monthly frame, BEFORE any record-length threshold.
 # INT_WELLS_CLEAN is cut at MIN_MONTHS_THRESH (a reference-network admission
@@ -1118,6 +1124,14 @@ OUT_26D_LONG_RECORD     = DIR_26D / "26d_long_record.csv"
 OUT_26D_REPORT_NUMBERS  = DIR_26D / "26d_report_numbers.csv"
 OUT_26D_RESULTS         = DIR_26D / "26d_results.txt"
 OUT_26D_FIG             = DIR_26D / "26d_spring_summer_gap.png"
+# 26e (SQ-26): where the 2009 fall started, and the 2008 erosion
+DIR_26E = OUT_DIR / "26e_fall_origin"
+OUT_26E_FALLS           = DIR_26E / "26e_01_falls_per_well.csv"
+OUT_26E_PLACE           = DIR_26E / "26e_02_place.csv"         # the left-out error of each source, three versions of the fall
+OUT_26E_ORDER           = DIR_26E / "26e_03_order.csv"         # the date each well fell, three datings
+OUT_26E_RETREAT         = DIR_26E / "26e_04_shore_retreat.csv" # per point of the 2009 shore: its retreat since 2006
+OUT_26E_FIG             = DIR_26E / "26e_05_fall_origin.png"
+OUT_26E_REPORT_NUMBERS  = DIR_26E / "26e_report_numbers.csv"
 DIR_34 = OUT_DIR / "34_window_sensitivity"
 OUT_34_MATRIX               = DIR_34 / "34_window_matrix.csv"
 OUT_34_RESULTS              = DIR_34 / "34_results.txt"
@@ -1391,6 +1405,11 @@ DATA_CCW_SIMILARITY_MARTIN = DATA_DIR / "ccw_similarity_groups_martin.csv"   # M
 # Script 44 (D-145; provenance in data/RANWELL_PROVENANCE.md).
 RANWELL_LEVELS          = DATA_DIR / "ranwell_1951_53_water_levels.csv"
 MIDAS_RAIN_DIR          = DATA_DIR / "midas_rain"   # Met Office MIDAS Open daily rain gauges (E8d, D-234)
+WU_IANGLESE3            = DATA_DIR / "wu_ianglese3_daily.csv"   # the author's weather station at Newborough village (D-278)
+NEWBOROUGH_STATION_2000_08 = DATA_DIR / "newborough_station_2000_08_daily.csv"   # the same station's own logger files, October 2000 to February 2008
+MIDAS_GAUGES_MONTHLY    = MIDAS_RAIN_DIR / "gauges_monthly_v202607.csv"    # tools/midas_monthly.py (SQ-24)
+COAST_NW_WALES          = DATA_DIR / "geo" / "coast_nw_wales_ne10m.geojson"          # Natural Earth, public domain; Script 48j's map
+MIDAS_GAUGES_STATIONS   = MIDAS_RAIN_DIR / "gauges_stations_v202607.csv"
 DATA_TIDES_HOLYHEAD     = DATA_DIR / "tides" / "holyhead"   # BODC processed 15-min Holyhead files (Script 40 1.10.0; may be absent)
 DATA_TIDES_BARMOUTH     = DATA_DIR / "tides" / "barmouth"   # BODC processed 15-min Barmouth files (Script 40 1.11.0; may be absent)
 DATA_WAVES_ERA5         = DATA_DIR / "waves" / "era5_waves_frontage_hourly.csv.gz"   # ERA5 hourly waves, 53.0 N 4.5 W (Script 40 1.11.0; data/WAVES_PROVENANCE.md)
@@ -1409,6 +1428,8 @@ OUT_39_PER_WELL           = DIR_39 / "39_01_hindcast_per_well.csv"
 OUT_39_SERIES             = DIR_39 / "39_02_hindcast_series.csv"
 OUT_39_BETA1_SENSITIVITY  = DIR_39 / "39_03_beta1_sensitivity.csv"
 OUT_39_FIG                = DIR_39 / "39_04_hindcast.png"
+OUT_39_FIG_OPEN           = DIR_39 / "39_04_hindcast_open_ground.png"   # Paper M: the open-ground wells alone
+OUT_39_FIG_FOREST         = DIR_39 / "39_04_hindcast_forest_link.png"   # Paper M: the wells with a forest link
 OUT_39_FULL_SITE          = DIR_39 / "39_05_full_hindcast_site.csv"
 OUT_39_FULL_DECADAL       = DIR_39 / "39_06_full_hindcast_decadal.csv"
 OUT_39_FULL_FIG           = DIR_39 / "39_07_full_hindcast.png"
@@ -1552,6 +1573,25 @@ OUT_47_BACKGROUND      = DIR_47 / "47_00_background_2021-04-04.png"
 OUT_47_FREE_RUN_FIG    = DIR_47 / "47_06_free_run_vs_wells.png"   # the weather-only run against the wells (slide 1)
 OUT_47_FREE_RUN_PAPER_FIG = DIR_47 / "47_06b_free_run_vs_wells_paper.png"   # 2026-12-07: the same, paper style (white ground, 50_56 colours), English only
 OUT_47_REPORT_NUMBERS  = DIR_47 / "47_report_numbers.csv"   # T-129: the film's bound numbers (the wet-decade ratio)
+
+# ── Script 47c — depth to the water table at its wettest and driest (2026-12-31) ──
+DIR_47C = OUT_DIR / "47c_depth_to_water"
+OUT_47C_WELLS          = DIR_47C / "47c_01_wells.csv"                 # one row per well: DEM against survey, levels, depths, leave-one-out misses, used or not
+OUT_47C_GRID           = DIR_47C / "47c_02_sentinel_grid_10m.tif"     # ten named bands on config.WET_AREA_GRID, cell for cell with data/sentinel/cell_thresholds.npz
+OUT_47C_DEPTH_WET      = DIR_47C / "47c_03_depth_wettest_2m.tif"      # whole centimetres
+OUT_47C_DEPTH_DRY      = DIR_47C / "47c_04_depth_driest_2m.tif"
+OUT_47C_FIG_DEPTH      = DIR_47C / "47c_05_depth_wettest_and_driest.png"
+OUT_47C_FIG_DROP       = DIR_47C / "47c_06_wettest_less_driest.png"
+OUT_47C_REPORT_NUMBERS = DIR_47C / "47c_report_numbers.csv"
+
+# ── Script 47d — the depth to water against the Sentinel wet cells (2026-12-31, SQ-35) ──
+DIR_47D = OUT_DIR / "47d_sentinel_depth"
+OUT_47D_SCORES         = DIR_47D / "47d_01_scores.csv"          # one row per measure: AUC and rank correlation with intervals
+OUT_47D_CLASSES        = DIR_47D / "47d_02_wet_share_by_depth.csv"
+OUT_47D_FIG            = DIR_47D / "47d_03_depth_against_sentinel.png"
+OUT_47D_AERIAL         = DIR_47D / "47d_04_aerial_check.csv"      # after the test: each class of cell against the March 2021 flood outlines
+OUT_47D_FIG_AERIAL     = DIR_47D / "47d_05_aerial_check.png"
+OUT_47D_REPORT_NUMBERS = DIR_47D / "47d_report_numbers.csv"
 
 # ── Script 48 — the Pastas cross-check of the per-well SSM (2026-09-24) ──────
 # Analytical tier, default. Created by the script when it runs (the DIR_43/44/47 rule).
@@ -1748,6 +1788,143 @@ DIR_48I = OUT_DIR / "48i_pastas_past_climates"
 OUT_48I_REPORT_NUMBERS = DIR_48I / "48i_report_numbers.csv"
 OUT_48I_2005_09        = DIR_48I / "48i_01_2005_09_per_well.csv"      # per scored well: Pastas beside the three SSM forms, 2005-09
 OUT_48I_RANWELL        = DIR_48I / "48i_02_ranwell_per_pairing.csv"   # per site and well: the same, 1951-53
+DIR_48J = OUT_DIR / "48j_rain_gauges"
+OUT_48J_REPORT_NUMBERS = DIR_48J / "48j_report_numbers.csv"
+OUT_48J_GAUGES         = DIR_48J / "48j_01_gauges.csv"                # per gauge: place, years, ratio to RAF Valley
+OUT_48J_PERIODS        = DIR_48J / "48j_02_ratio_by_period.csv"
+OUT_48J_STAND_INS      = DIR_48J / "48j_03_stand_ins.csv"             # per gauge: how well it repeats Newborough Forest
+OUT_48J_YEARLY         = DIR_48J / "48j_04_yearly.csv"
+OUT_48J_LEVEL          = DIR_48J / "48j_05_level_difference.csv"      # the run on the forest's rain less the run on Valley's
+OUT_48J_FIG            = DIR_48J / "48j_06_rain_gauges.png"
+DIR_48K = OUT_DIR / "48k_rain_check"
+OUT_48K_REPORT_NUMBERS = DIR_48K / "48k_report_numbers.csv"
+OUT_48K_TESTS          = DIR_48K / "48k_01_tests_by_rain.csv"         # the main tests on each rain, every well group and model
+OUT_48K_RAIN           = DIR_48K / "48k_02_rain_series.csv"           # the monthly rain each run used
+OUT_48K_YEARS          = DIR_48K / "48k_03_error_by_year.csv"         # the open dune's yearly error on each rain
+OUT_48K_2005_09        = DIR_48K / "48k_04_2005_09_by_year.csv"       # the open wells' yearly error in 2005-09 on each rain
+# 48l (SQ-27): Paper M's tests with its own fixed floor
+DIR_48L = OUT_DIR / "48l_paper_floor"
+OUT_48L_DEPTHS          = DIR_48L / "48l_01_depths.csv"        # the main tests at 3.0 m beside the published depth
+OUT_48L_REPORT_NUMBERS  = DIR_48L / "48l_report_numbers.csv"
+DIR_48M = OUT_DIR / "48m_dome_level"
+OUT_48M_GRID            = DIR_48M / "48m_01_share_grid.csv"             # one row per share tried: RMSE on the record and each half
+OUT_48M_SCORES          = DIR_48M / "48m_02_scores_per_well.csv"        # one row per test and well: level held still, scaled dome, same shift everywhere
+OUT_48M_WELLS           = DIR_48M / "48m_03_measured_dome_wells.csv"    # one row per open well: place, mean level, swing
+OUT_48M_HEIGHT          = DIR_48M / "48m_04_measured_dome_height.csv"   # one row per month: the dome's height at the median well
+OUT_48M_DOME_FIG        = DIR_48M / "48m_05_measured_dome.png"
+OUT_48M_PROJ            = DIR_48M / "48m_06_projection_per_well.csv"    # one row per scenario and well: summer change, still and scaled
+OUT_48M_ERR_FIG         = DIR_48M / "48m_07_errors_and_projection.png"
+OUT_48M_AHEAD_FIG       = DIR_48M / "48m_08_dome_2080s.png"
+OUT_48M_SHIFTS          = DIR_48M / "48m_09_shift_series.csv"            # one row per month: each open well's whole shift, before the share
+OUT_48M_REPORT_NUMBERS  = DIR_48M / "48m_report_numbers.csv"
+DIR_48N = OUT_DIR / "48n_level_check"
+OUT_48N_RECORDS         = DIR_48N / "48n_01_artificial_records.csv"       # one row per artificial record: the share and the fitted level it gives
+OUT_48N_FIG             = DIR_48N / "48n_02_share_recovered.png"
+OUT_48N_HOLDOUT         = DIR_48N / "48n_03_years_left_out.csv"            # one row per two-year block, form and well: mean error with the block left out
+OUT_48N_PAST            = DIR_48N / "48n_04_past_periods.csv"             # one row per past period, form and well: mean error
+OUT_48N_FRESH           = DIR_48N / "48n_05_fresh_tests.csv"              # one row per test (Ranwell, split each way), form and well
+OUT_48N_REPORT_NUMBERS  = DIR_48N / "48n_report_numbers.csv"
+
+DIR_48O = OUT_DIR / "48o_level_shape"
+OUT_48O_SCORES          = DIR_48O / "48o_01_scores_per_well.csv"          # one row per test, form and well
+OUT_48O_FIG             = DIR_48O / "48o_02_error_against_wetness.png"
+OUT_48O_SHAPE           = DIR_48O / "48o_03_error_against_wetness.csv"    # one row per month: the still model's error and the dome's anomaly
+OUT_48O_FORMS           = DIR_48O / "48o_04_forms.csv"                    # one row per form: coefficients and what is left in its errors
+OUT_48O_REPORT_NUMBERS  = DIR_48O / "48o_report_numbers.csv"
+
+# ── Script 48p — the weather of the test periods (2026-12-31) ──
+DIR_48P = OUT_DIR / "48p_test_period_weather"
+OUT_48P_PERIODS         = DIR_48P / "48p_01_periods.csv"     # one row per period: yearly, winter and summer rain, PET and their difference
+OUT_48P_YEARS           = DIR_48P / "48p_02_years.csv"       # one row per complete calendar year
+OUT_48P_FIG             = DIR_48P / "48p_03_weather.png"
+OUT_48P_REPORT_NUMBERS  = DIR_48P / "48p_report_numbers.csv"
+
+# ── Script 48q — Ranwell's seasons on his own gauge's rain (2026-12-31, SQ-36) ──
+DIR_48Q = OUT_DIR / "48q_ranwell_rain"
+OUT_48Q_PAIRS           = DIR_48Q / "48q_01_scores_per_pairing.csv"   # one row per rain record, pairing and model
+OUT_48Q_YEARS           = DIR_48Q / "48q_02_gauges_by_year.csv"       # his gauge and RAF Valley, 1950-53
+OUT_48Q_REPORT_NUMBERS  = DIR_48Q / "48q_report_numbers.csv"
+
+# ── Script 48r — borrowed coefficients against the distance to the donor (2026-12-31, SQ-37) ──
+DIR_48R = OUT_DIR / "48r_transfer_distance"
+OUT_48R_PAIRS           = DIR_48R / "48r_01_pairs.csv"         # one row per well and donor, the well itself included
+OUT_48R_BANDS           = DIR_48R / "48r_02_by_distance.csv"   # one row per band of distance
+OUT_48R_FIG             = DIR_48R / "48r_03_transfer_distance.png"
+OUT_48R_NEAREST         = DIR_48R / "48r_04_nearest_donor.csv"  # each well on its nearest donor, forest wells included
+OUT_48R_TREE_FIG        = DIR_48R / "48r_05_decision_tree.png"  # what the model lets you predict, the neighbour with its level corrected
+OUT_48R_REPORT_NUMBERS  = DIR_48R / "48r_report_numbers.csv"
+
+# ── Script 48s — the wells in and beside the block felled in December 2017 (2026-12-31, SQ-38) ──
+DIR_48S = OUT_DIR / "48s_felled_block"
+OUT_48S_PER_WELL        = DIR_48S / "48s_01_per_well.csv"   # FE1-FE4 and LIS1, with WMC3, the main forest and the open dune beside them
+OUT_48S_REPORT_NUMBERS  = DIR_48S / "48s_report_numbers.csv"
+
+# ── Script 48t — the models fixed at February 2026 against the readings since (2026-12-31, SQ-39) ──
+FORECAST_2026_WEATHER   = DATA_DIR / "forecast_test_2026_weather.csv"    # RAF Valley, March to November 2026, as published (provisional)
+FORECAST_2026_READINGS  = DATA_DIR / "forecast_test_2026_readings.csv"   # a TEST SET: no fit reads it (D-166)
+DIR_48T = OUT_DIR / "48t_forecast_2026"
+OUT_48T_FORECASTS       = DIR_48T / "48t_01_forecasts.csv"        # every model's and ruler's forecast, by well and month
+OUT_48T_YEARS           = DIR_48T / "48t_02_ordinary_years.csv"   # the same months of 2018 to 2025, from each February, fitted before 2018
+OUT_48T_SCORES          = DIR_48T / "48t_03_scores.csv"
+OUT_48T_REPORT_NUMBERS  = DIR_48T / "48t_report_numbers.csv"
+
+# ── Script 48u — two models learnt from the data (2026-12-31, SQ-40) ──
+DIR_48U = OUT_DIR / "48u_learnt_models"
+OUT_48U_SCORES          = DIR_48U / "48u_01_scores_per_well.csv"
+OUT_48U_FORECASTS       = DIR_48U / "48u_02_forecasts_2026.csv"
+OUT_48U_SUMMARY         = DIR_48U / "48u_03_summary.csv"
+OUT_48U_PROJECTION      = DIR_48U / "48u_04_projection_per_well.csv"   # the regression beside the fitted-level model, 2050s and 2080s
+OUT_48U_FIG             = DIR_48U / "48u_05_forecast_2026.png"
+OUT_48U_REPORT_NUMBERS  = DIR_48U / "48u_report_numbers.csv"
+
+# Script 48v (SQ-41): the moving fitted level at the wells with a forest link, 1989-96
+DIR_48V = OUT_DIR / "48v_forest_level"
+OUT_48V_PER_WELL        = DIR_48V / "48v_01_per_well.csv"
+OUT_48V_YEARS           = DIR_48V / "48v_02_error_by_year.csv"
+OUT_48V_FIG             = DIR_48V / "48v_03_error_by_year.png"
+OUT_48V_REPORT_NUMBERS  = DIR_48V / "48v_report_numbers.csv"
+
+
+# Script 48w (the open dune's level on the weather alone; SQ-42)
+DIR_48W = OUT_DIR / "48w_weather_level"
+OUT_48W_YEARS           = DIR_48W / "48w_01_years.csv"
+OUT_48W_SPELLS          = DIR_48W / "48w_02_spells.csv"
+OUT_48W_FIG             = DIR_48W / "48w_03_weather_level.png"
+OUT_48W_REPORT_NUMBERS  = DIR_48W / "48w_report_numbers.csv"
+
+
+# Script 48x (the drainage models against a levelled TLM and the usual level; SQ-43)
+DIR_48X = OUT_DIR / "48x_benchmark_scores"
+OUT_48X_PER_WELL        = DIR_48X / "48x_01_per_well.csv"
+OUT_48X_SUMMARY         = DIR_48X / "48x_02_summary.csv"
+OUT_48X_REPORT_NUMBERS  = DIR_48X / "48x_report_numbers.csv"
+
+
+# Script 31c (how firm the first split of the cluster tree is; SQ-44)
+DIR_31C = OUT_DIR / "31c_tree_order"
+OUT_31C_SPLITS          = DIR_31C / "31c_01_top_split.csv"
+OUT_31C_REPORT_NUMBERS  = DIR_31C / "31c_report_numbers.csv"
+
+
+# Script 48y (the mean spring level from a short record; SQ-45)
+DIR_48Y = OUT_DIR / "48y_spring_level"
+OUT_48Y_PER_WELL        = DIR_48Y / "48y_01_per_well.csv"
+OUT_48Y_SUMMARY         = DIR_48Y / "48y_02_summary.csv"
+OUT_48Y_FIG             = DIR_48Y / "48y_03_spring_level.png"
+OUT_48Y_REPORT_NUMBERS  = DIR_48Y / "48y_report_numbers.csv"
+
+# Script 48z (the fitted level's ceiling in a drier climate; SQ-46)
+DIR_48Z = OUT_DIR / "48z_ceiling_ahead"
+OUT_48Z_TABLE           = DIR_48Z / "48z_01_ceiling_ahead.csv"
+OUT_48Z_FIG             = DIR_48Z / "48z_02_ceiling_ahead.png"
+OUT_48Z_REPORT_NUMBERS  = DIR_48Z / "48z_report_numbers.csv"
+
+# Script 57 (the fitted level in 1989-96 and 2005-09; SQ-47)
+DIR_57 = OUT_DIR / "57_level_past_periods"
+OUT_57_PERIODS          = DIR_57 / "57_01_shift_by_period.csv"
+OUT_57_PER_WELL         = DIR_57 / "57_02_shift_per_well.csv"
+OUT_57_FIG              = DIR_57 / "57_03_shift_by_period.png"
+OUT_57_REPORT_NUMBERS   = DIR_57 / "57_report_numbers.csv"
 OUT_03_WELL_OPTIMAL_DATUMS  = DIR_03 / "03_09_well_optimal_datums.csv"     # read by Script 50 E17 (written by Script 03)
 OUT_50_E13_PET       = DIR_50E / "50_32_e13_pet_by_cluster.csv"        # E13, D-273
 OUT_50_E13_BREAK     = DIR_50E / "50_33_e13_beta1_break_by_well.csv"   # E13, D-273

@@ -37,7 +37,7 @@ Read-only on pipeline outputs; writes to outputs/29_within_c3_variance/.
 
 from __future__ import annotations
 
-__version__ = "1.12.0"  # 2026-11-27 (D-349 A12): "C3" is the hydrogeological cluster, Hydro_Cluster == 3 (C3o and C3f, every well: per-well work), not the group Cluster == 3 (C3o only, which left out C3f's wells); the coefficients of the 1.11.0 note are values of their day. Was "1.11.0"  # Hollingham (2026) - 2026-09-28. T-91: the coefficient on the exponential
+__version__ = "1.13.0"  # 2026-12-31 (changelog 2026-12-31c; Martin 2026-12-31: "go ahead with T-R on that basis and correct the 1/B3 [approximations] where necessary"): recession_time_months: t_R is -1/ln(1 - beta_3), the exact monthly e-folding time (utils.model_utils.efold_from_beta3), no longer its small-beta_3 approximation 1/beta_3. Column and key names unchanged. Was "1.12.0"  # 2026-11-27 (D-349 A12): "C3" is the hydrogeological cluster, Hydro_Cluster == 3 (C3o and C3f, every well: per-well work), not the group Cluster == 3 (C3o only, which left out C3f's wells); the coefficients of the 1.11.0 note are values of their day. Was "1.11.0"  # Hollingham (2026) - 2026-09-28. T-91: the coefficient on the exponential
 #   coastal predictor for slope_m_yr is emitted — univariate and in the full five-predictor model
 #   (C3_slope_coast_coef_univariate / _full, with n) — and the memo's "Reading" states them instead
 #   of asserting the full-model coefficient is "near +1, validating Script 25's exponential form".
@@ -123,6 +123,7 @@ def main():
     from utils.render_utils import render_figure
     from utils.config import CEH36_E as _CEH36_E, CEH36_N as _CEH36_N
     from utils.config import SUMMER_MINIMUM_MONTHS
+    from utils.model_utils import efold_from_beta3
 
     paths.make_all_dirs()
 
@@ -247,7 +248,7 @@ def main():
             rec["beta_2_atmospheric_draw"] = float(br["beta_2_atmospheric_draw"].iloc[0])
             rec["beta_3_drainage"]         = float(br["beta_3_drainage"].iloc[0])
             rec["model_R2"]                = float(br["Model_R2"].iloc[0])
-            rec["recession_time_months"]     = 1.0 / rec["beta_3_drainage"]  # recession e-folding time t_R (Sy-free)
+            rec["recession_time_months"]     = float(efold_from_beta3(rec["beta_3_drainage"]))  # recession e-folding time t_R (Sy-free)
         else:
             for k in ["beta_1_recharge","beta_2_atmospheric_draw","beta_3_drainage","model_R2","recession_time_months"]:
                 rec[k] = np.nan
@@ -518,7 +519,7 @@ Nine per-well metrics describing different facets of C3 well behaviour:
 
 - **Trend:** `slope_m_yr` (Script 25 per-well summer-minimum slope).
 - **SSM coefficients (Script 07):** `beta_1_recharge`, `beta_2_atmospheric_draw`,
-  `beta_3_drainage`, `recession_time_months` (= 1/β₃, the recession e-folding time; Sy-free,
+  `beta_3_drainage`, `recession_time_months` (t_R = −1/ln(1 − β₃), the recession e-folding time; Sy-free,
   and NOT the storage-drainage index tau = Sy/beta_3).
 - **State:** `mean_head_maod`, `summer_min_depth_m`, `winter_max_depth_m`,
   `seasonal_amplitude_m`.

@@ -1,35 +1,35 @@
 Parameter,Well,Era,Value,Unit,Note
 balance_n_wells,,,43.0,wells,"open wells tested (D-392, open43)"
-balance_n_wells_below,,,22.0,wells,wells with a comparison-window month starting below the balance level
-balance_n_wells_below_since_2010,,,24.0,wells,wells with a reading below the balance level since January 2010
-balance_returned_pct_median,,,1.5738619232008122,%,"water returned below the balance level against water drained above it, median affected well"
-balance_returned_pct_max,,,29.308950142345648,%,"the same, the largest (CEH28)"
-balance_nse_fwd_median_fitted,,,0.7946998240732317,,"median split NSE, fitted before January 2018, scored after: the fitted floor"
-balance_nse_rev_median_fitted,,,0.807181902827629,,"median split NSE, fitted after, scored before: the fitted floor"
-balance_nse_fwd_median_oneway,,,0.8123434293401439,,"median split NSE, fitted before January 2018, scored after: the one-way floor (no drainage below it)"
-balance_nse_rev_median_oneway,,,0.7183138464407774,,"median split NSE, fitted after, scored before: the one-way floor (no drainage below it)"
-balance_nse_fwd_median_pet,,,0.8109187092416693,,"median split NSE, fitted before January 2018, scored after: the fitted floor with PET fading with depth"
-balance_nse_rev_median_pet,,,0.8211677602226817,,"median split NSE, fitted after, scored before: the fitted floor with PET fading with depth"
-balance_nse_fwd_median_pet_oneway,,,0.8161798637785729,,"median split NSE, fitted before January 2018, scored after: the one-way floor with PET fading with depth"
-balance_nse_rev_median_pet_oneway,,,0.789788996435759,,"median split NSE, fitted after, scored before: the one-way floor with PET fading with depth"
-balance_months_below,,,233.0,months,"well-months starting below the balance level, comparison window"
-balance_months_below_pet,,,96.0,months,the same with PET fading with depth (Script 15's cluster L_E)
-balance_n_wells_below_pet,,,7.0,wells,"wells with such a month, PET fading with depth"
-balance_months_below_pet_c1,,,96.0,months,"of those months, at C1, where Script 15's best fit has no fading"
-balance_sq14a_verdict,,,can explain it,text,SQ-14 A: whether evapotranspiration can explain the returned water
-balance_sq14b_n_calendar_months,,,40.0,months,calendar months in SQ-14 B's pooled regression
-balance_sq14b_coef_inflow,,,-0.32553002677305165,,SQ-14 B: the unexplained rise on the depth below the balance level
-balance_sq14b_coef_inflow_lo,,,-0.851541742312849,,"95 % interval, low"
-balance_sq14b_coef_inflow_hi,,,0.25370358337766724,,"95 % interval, high"
-balance_sq14b_coef_pet,,,0.2446711550470305,,SQ-14 B: the unexplained rise on that depth times PET over its mean
-balance_sq14b_coef_pet_lo,,,-0.12955814360907444,,"95 % interval, low"
-balance_sq14b_coef_pet_hi,,,0.5813330769080038,,"95 % interval, high"
-balance_sq14b_coef_corr,,,-0.95521305658996,,correlation of the two estimates over the bootstrap
+balance_n_wells_below,,,15.0,wells,wells with a comparison-window month starting below the fitted level
+balance_n_wells_below_since_2010,,,18.0,wells,wells with a reading below the fitted level since January 2010
+balance_returned_pct_median,,,2.5624677648895497,%,"water returned below the fitted level against water drained above it, median affected well"
+balance_returned_pct_max,,,19.144295807578967,%,"the same, the largest (CEH28)"
+balance_nse_fwd_median_fitted,,,0.8686007652907903,,"median split NSE, fitted before January 2018, scored after: the fitted floor"
+balance_nse_rev_median_fitted,,,0.8211553275630246,,"median split NSE, fitted after, scored before: the fitted floor"
+balance_nse_fwd_median_oneway,,,0.8719484032279771,,"median split NSE, fitted before January 2018, scored after: the one-way floor (no drainage below it)"
+balance_nse_rev_median_oneway,,,0.7539304326139598,,"median split NSE, fitted after, scored before: the one-way floor (no drainage below it)"
+balance_nse_fwd_median_pet,,,0.8686007652907906,,"median split NSE, fitted before January 2018, scored after: the fitted floor with PET fading with depth"
+balance_nse_rev_median_pet,,,0.821155327563013,,"median split NSE, fitted after, scored before: the fitted floor with PET fading with depth"
+balance_nse_fwd_median_pet_oneway,,,0.8719484032279771,,"median split NSE, fitted before January 2018, scored after: the one-way floor with PET fading with depth"
+balance_nse_rev_median_pet_oneway,,,0.7555171147533633,,"median split NSE, fitted after, scored before: the one-way floor with PET fading with depth"
+balance_months_below,,,162.0,months,"well-months starting below the fitted level, comparison window"
+balance_months_below_pet,,,162.0,months,the same with PET fading with depth (Script 15's cluster L_E)
+balance_n_wells_below_pet,,,15.0,wells,"wells with such a month, PET fading with depth"
+balance_months_below_pet_c1,,,82.0,months,"of those months, at C1, where Script 15's best fit has no fading"
+balance_sq14a_verdict,,,cannot explain it,text,SQ-14 A: whether evapotranspiration can explain the returned water
+balance_sq14b_n_calendar_months,,,35.0,months,calendar months in SQ-14 B's pooled regression
+balance_sq14b_coef_inflow,,,-0.35688231029287304,,SQ-14 B: the unexplained rise on the depth below the fitted level
+balance_sq14b_coef_inflow_lo,,,-1.0918615778174559,,"95 % interval, low"
+balance_sq14b_coef_inflow_hi,,,0.3308358879974799,,"95 % interval, high"
+balance_sq14b_coef_pet,,,0.2395751485291555,,SQ-14 B: the unexplained rise on that depth times PET over its mean
+balance_sq14b_coef_pet_lo,,,-0.19273179786589797,,"95 % interval, low"
+balance_sq14b_coef_pet_hi,,,0.702651524535243,,"95 % interval, high"
+balance_sq14b_coef_corr,,,-0.975415876263097,,correlation of the two estimates over the bootstrap
 balance_sq14b_verdict,,,cannot be told apart,text,SQ-14 B: which of the two the record shows
-balance_sq15_rho_ground,,,0.36821102193675587,,"SQ-15: partial Spearman, share of months below against ground_rel_m, mean depth held fixed"
-balance_sq15_p_ground,,,0.016429374258542198,,its two-sided p
-balance_sq15_rho_curvature,,,-0.11103398864022439,,"SQ-15: partial Spearman, share of months below against wt_curvature_per_km, mean depth held fixed"
-balance_sq15_p_curvature,,,0.48390499669483744,,its two-sided p
+balance_sq15_rho_ground,,,0.37247058295300867,,"SQ-15: partial Spearman, share of months below against ground_rel_m, mean depth held fixed"
+balance_sq15_p_ground,,,0.015133873134607852,,its two-sided p
+balance_sq15_rho_curvature,,,-0.23948240074091046,,"SQ-15: partial Spearman, share of months below against wt_curvature_per_km, mean depth held fixed"
+balance_sq15_p_curvature,,,0.12663421505662523,,its two-sided p
 balance_sq15_verdict,,,not supported,text,SQ-15: whether the returned water lies where water should gather
 balance_lake_mean_mOD,,,7.757544146471846,m OD,"Llyn Rhos-Ddu gauge, mean since January 2010"
 balance_lake_sd_m,,,0.07826821566679457,m,its standard deviation
@@ -39,26 +39,26 @@ balance_lake_minus_well_max_m,,,0.08899999999999952,m,the most the gauge ever st
 balance_lake_months_higher,,,0.0,months,well-months with the gauge more than 0.1 m above the well
 balance_sq16a_verdict,,,not supported,text,SQ-16 A: whether the lake can feed the lake-edge wells
 balance_lake_base_n_better,,,0.0,wells,lake-edge wells whose one-month error falls with the gauge's level as the base
-balance_lake_base_error_fall_pct_median,,,-5.144435560720839,%,median fall in that error at the lake-edge wells (negative: it rises)
+balance_lake_base_error_fall_pct_median,,,-4.224853984934551,%,median fall in that error at the lake-edge wells (negative: it rises)
 balance_sq16b_verdict,,,not supported,text,SQ-16 B: whether the gauge's level serves better as their base than a constant
-balance_level_mOD_ceh6,,,7.763435364551617,m OD,CEH6's balance level
+balance_level_mOD_ceh6,,,7.766811392017139,m OD,CEH6's fitted level
 balance_lake_distance_m_ceh6,,,113.96559567256114,m,CEH6 to the lake gauge
-balance_level_mOD_ceh25,,,8.218203280396423,m OD,CEH25's balance level
+balance_level_mOD_ceh25,,,8.16901285307907,m OD,CEH25's fitted level
 balance_lake_distance_m_ceh25,,,188.4577017715454,m,CEH25 to the lake gauge
-balance_level_mOD_ceh5,,,8.640249718528667,m OD,CEH5's balance level
+balance_level_mOD_ceh5,,,8.643149944423127,m OD,CEH5's fitted level
 balance_lake_distance_m_ceh5,,,357.21079054534994,m,CEH5 to the lake gauge
-balance_level_mOD_ceh23,,,9.324404807026674,m OD,CEH23's balance level
+balance_level_mOD_ceh23,,,9.281679949164793,m OD,CEH23's fitted level
 balance_lake_distance_m_ceh23,,,457.6377444278656,m,CEH23 to the lake gauge
-balance_level_mOD_ceh26,,,9.788024642067594,m OD,CEH26's balance level
+balance_level_mOD_ceh26,,,9.732497641046495,m OD,CEH26's fitted level
 balance_lake_distance_m_ceh26,,,600.7100857568765,m,CEH26 to the lake gauge
-balance_level_mOD_ceh27,,,9.904240413536964,m OD,CEH27's balance level
+balance_level_mOD_ceh27,,,9.863566139217411,m OD,CEH27's fitted level
 balance_lake_distance_m_ceh27,,,740.615686294875,m,CEH27 to the lake gauge
 balance_dome_crest_distance_m_mean,,,860.0,m,"SQ-17, mean state: distance from the gauge to the highest point on the line"
-balance_dome_crest_mOD_mean,,,10.391032218933105,m OD,"SQ-17, mean state: its level"
-balance_dome_rise_m_mean,,,2.633488072461259,m,"SQ-17, mean state: above the lake's mean"
-balance_dome_fall_m_mean,,,8.515292167663574,m,"SQ-17, mean state: the fall beyond it, to the lowest point before the surface ends"
-balance_dome_cross_nw_change_m_mean,,,0.869755744934082,m,"SQ-17, mean state, reported beside the rule: the change in level 600 m to the north-west of the crest, across the line"
-balance_dome_cross_se_change_m_mean,,,-2.2033004760742188,m,"SQ-17, mean state, reported beside the rule: the change in level 600 m to the south-east of the crest, across the line"
+balance_dome_crest_mOD_mean,,,10.391027450561523,m OD,"SQ-17, mean state: its level"
+balance_dome_rise_m_mean,,,2.633483304089677,m,"SQ-17, mean state: above the lake's mean"
+balance_dome_fall_m_mean,,,8.515287399291992,m,"SQ-17, mean state: the fall beyond it, to the lowest point before the surface ends"
+balance_dome_cross_nw_change_m_mean,,,0.8697605133056641,m,"SQ-17, mean state, reported beside the rule: the change in level 600 m to the north-west of the crest, across the line"
+balance_dome_cross_se_change_m_mean,,,-2.203136444091797,m,"SQ-17, mean state, reported beside the rule: the change in level 600 m to the south-east of the crest, across the line"
 balance_dome_line_end_m_mean,,,2400.0,m,"SQ-17, mean state: where the surface ends"
 balance_dome_crest_distance_m_dry,,,820.0,m,"SQ-17, dry state: distance from the gauge to the highest point on the line"
 balance_dome_crest_mOD_dry,,,9.84428882598877,m OD,"SQ-17, dry state: its level"
@@ -68,10 +68,10 @@ balance_dome_cross_nw_change_m_dry,,,1.0260791778564453,m,"SQ-17, dry state, rep
 balance_dome_cross_se_change_m_dry,,,-2.092257499694824,m,"SQ-17, dry state, reported beside the rule: the change in level 600 m to the south-east of the crest, across the line"
 balance_dome_line_end_m_dry,,,2400.0,m,"SQ-17, dry state: where the surface ends"
 balance_line_n_wells,,,15.0,wells,open wells within the corridor of the line
-balance_line_level_max_mOD,,,10.012743120611514,m OD,their highest balance level
-balance_line_level_min_mOD,,,2.083154438199685,m OD,their lowest balance level
-balance_line_gap_min_m,,,0.09878450829506136,m,least depth of the balance level below the well's own mean head
-balance_line_gap_max_m,,,1.5371263844393193,m,greatest such depth
-balance_line_gap_median_m,,,0.5989682292892784,m,median such depth
+balance_line_level_max_mOD,,,9.940541422647101,m OD,their highest fitted level
+balance_line_level_min_mOD,,,1.6652478756194262,m OD,their lowest fitted level
+balance_line_gap_min_m,,,0.16170613066784512,m,least depth of the fitted level below the well's own mean head
+balance_line_gap_max_m,,,1.7544138111891048,m,greatest such depth
+balance_line_gap_median_m,,,0.6737729147443385,m,median such depth
 balance_lake_edge_head_rises,,,True,text,SQ-17: the measured mean head rises from each lake-edge well to the next away from the lake
 balance_sq17_verdict,,,"a dome: the water table rises from the lake to a crest and falls again beyond it, in both states",text,SQ-17: whether a dome stretches from the lake into the warren

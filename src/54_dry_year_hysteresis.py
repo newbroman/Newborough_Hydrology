@@ -44,7 +44,7 @@ Run directly:  python3 src/54_dry_year_hysteresis.py [--no-fig]
 """
 from __future__ import annotations
 
-__version__ = "1.2.0"  # 2026-11-27 (D-348): the member-mean centroids from cluster-level wells (boundary and set-aside out). Was "1.1.1"  # 2026-11-26 (D-347 (5)): the residual fit keeps the full record, as E13 (Script 50e) does. Was "1.1.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). The response model is Model B (fit_ssm
+__version__ = "1.3.0"  # 2026-12-30 (D-394): 2005 is not a dry year on the warren's own rain record, so the verdict says the question cannot be asked instead of the script stopping. Was "1.2.0"  # 2026-11-27 (D-348): the member-mean centroids from cluster-level wells (boundary and set-aside out). Was "1.1.1"  # 2026-11-26 (D-347 (5)): the residual fit keeps the full record, as E13 (Script 50e) does. Was "1.1.0"  # Hollingham (2026) - 2026-11-12 (D-332, J-9 phase 2b). The response model is Model B (fit_ssm
 #   intercept=True, beta_3 bounded below, free run with its alpha): every e15_* key and 54_03/54_04/54_05 column keeps its
 #   name and now carries Model B. Model A (no intercept) runs beside it through the same rule: e15_*_model_a keys, rows
 #   with form="model_a" in 54_03/54_04, columns C*_model_a in 54_05. The E13 check reads Script 50's own per-form
@@ -183,15 +183,16 @@ def judge(resp: pd.DataFrame, win: pd.DataFrame):
     sc = resp[resp["scored"]]
     seqs = win[win["kind"] == "sequence"]
     seqs = seqs[seqs["label"].isin(sc["label"])]
-    if seqs.empty or not (seqs["dry_year"] == 2005).any():
-        raise RuntimeError("the 2005 sequence is not scored: nothing to replicate")
-    ref = seqs[seqs["dry_year"] == 2005]["label"].iloc[0]
+    # 1.3.0 (D-394): on the warren's own rain record 2005 is not a dry year, so the sequence the question was
+    # asked about does not exist. That is a result, not a crash: the responses are still tabled, with no reference.
+    has_ref = bool((seqs["dry_year"] == 2005).any())
+    ref = seqs[seqs["dry_year"] == 2005]["label"].iloc[0] if has_ref else None
     later = [l_ for l_ in seqs["label"] if l_ != ref]
     rows, rep = [], {}
     for k in E15_CLUSTERS_JUDGED:
         c = f"C{k}"
         s = sc[sc["cluster"] == c].set_index("label")["response_m"]
-        row = dict(cluster=c, ref_response_m=s.get(ref, np.nan))
+        row = dict(cluster=c, ref_response_m=s.get(ref, np.nan) if has_ref else np.nan)
         for l_ in later:
             v = s.get(l_, np.nan)
             row[f"{l_} response_m"] = v
@@ -210,7 +211,9 @@ def judge(resp: pd.DataFrame, win: pd.DataFrame):
         rep[l_] = int(t[f"{l_} replicates"].sum()) >= E15_MIN_CLUSTERS
     test2 = int(t["test2_pass"].sum()) >= E15_MIN_CLUSTERS
     n_rep = sum(rep.values())
-    if test2 and len(later) >= 2 and n_rep == len(later):
+    if not has_ref:
+        verdict = "not testable: 2005 is not a dry year on this rain record"
+    elif test2 and len(later) >= 2 and n_rep == len(later):
         verdict = "supported"
     elif test2 and n_rep >= 1:
         verdict = "partial"
@@ -313,7 +316,7 @@ def main() -> int:
            note="the 2006-08 excess reproduced against Script 50's 50_32, Model B (D-332)")
     rr.add("e15_check_vs_e13_max_abs_diff_model_a", chk_a, unit="m",
            note="the 2006-08 excess reproduced against Script 50's 50_32, Model A (sensitivity, D-332)")
-    rr.add("e15_n_sequences_scored", int(len([l_ for l_ in [ref] + later])), unit="count", note=N)
+    rr.add("e15_n_sequences_scored", int(len([l_ for l_ in [ref] + later if l_ is not None])), unit="count", note=N)
     rr.add("e15_n_controls", int((win["kind"] == "control").sum()), unit="count",
            note="control wet years in the whole climate record (scored only where the record covers them)")
     rr.add("e15_later_sequences", "; ".join(later), unit="text", note=N)

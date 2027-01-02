@@ -30,7 +30,7 @@ OUTPUTS (outputs/48e_balance_level/, paths.DIR_48E; --out writes elsewhere, for 
 """
 from __future__ import annotations
 
-__version__ = "1.1.0"  # 2026-12-30 (changelog 2026-12-29e; Martin 2026-12-29: the map of the dome "which showed the positions of the wells around the lake and how they fit the surface", and "the map needs to draw the KMLs of the lake"): 48e_06, the dome with each open well's balance level, and balance_line_* keys. No existing number moves. Was "1.0.0"  # Hollingham (2026) - 2026-12-29 (changelog 2026-12-29d; SQ-14 to SQ-17; Martin, NRG coordinator thread: "Yes, build the one pipeline step"). First issue.
+__version__ = "1.1.1"  # 2026-12-31 (changelog 2026-12-31j; D-400): the text it writes says "fitted level", not "balance level"; earlier: 2026-12-30 (changelog 2026-12-29e; Martin 2026-12-29: the map of the dome "which showed the positions of the wells around the lake and how they fit the surface", and "the map needs to draw the KMLs of the lake"): 48e_06, the dome with each open well's balance level, and balance_line_* keys. No existing number moves. Was "1.0.0"  # Hollingham (2026) - 2026-12-29 (changelog 2026-12-29d; SQ-14 to SQ-17; Martin, NRG coordinator thread: "Yes, build the one pipeline step"). First issue.
 
 import argparse
 import sys
@@ -186,7 +186,7 @@ def plot(t, lk, tr, tw, edge, fig_path) -> None:
         bx.plot(q["distance_m"], q["head_mOD"], color=c, lw=1.4, label=lab)
     bx.plot(tw["along_m"], tw["mean_head_mOD"], "o", ms=3.5, mfc="white", mec="#444444", label="wells near the line, mean head")
     e = lk.loc[edge].assign(along_m=tw.set_index("well")["along_m"])
-    bx.plot(e["along_m"], e["balance_level_mOD"], "v", color=GREEN, ms=5, label="lake-edge wells, balance level")
+    bx.plot(e["along_m"], e["balance_level_mOD"], "v", color=GREEN, ms=5, label="lake-edge wells, fitted level")
     for w, r in e.iterrows():
         bx.annotate(w.upper(), (r["along_m"], r["balance_level_mOD"]), fontsize=6, xytext=(2, -9), textcoords="offset points")
     bx.set_xlabel("distance along the line from the lake gauge (m)", fontsize=8.5)
@@ -309,7 +309,7 @@ def plot_dome(lk, tr, tw, maod, loc, lake_name, dome_mean, fig_path) -> None:
     bx.plot(dr["distance_m"], dr["head_mOD"], color="#c08a1e", lw=1.2, label="the same, dry state")
     bx.vlines(j["along_m"], j["balance_level_mOD"], j["mean_head_mOD"], color="#777777", lw=0.8)
     bx.plot(j["along_m"], j["mean_head_mOD"], "o", ms=4.5, mfc="white", mec="k", label=f"open-dune wells within {config.BALANCE_DOME_CORRIDOR_M:g} m of the line, mean level")
-    bx.plot(j["along_m"], j["balance_level_mOD"], "v", ms=6, color=GREEN, label="their balance level")
+    bx.plot(j["along_m"], j["balance_level_mOD"], "v", ms=6, color=GREEN, label="their fitted level")
     bx.axhline(mhw, color="#555555", lw=1, ls=(0, (5, 2, 1, 2)), label="mean high water at the shore")
     off = {"ceh23": (3, -11), "ceh26": (-6, -13), "ceh27": (-12, -21), "ceh28": (9, -9), "d6": (-1, -11), "nw3": (4, 7), "d5": (-10, -11), "d15": (6, -5)}
     for q in j.itertuples():
@@ -330,7 +330,7 @@ def plot_dome(lk, tr, tw, maod, loc, lake_name, dome_mean, fig_path) -> None:
 
 
 def main(out_dir: Path | None = None, no_fig: bool = False) -> int:
-    banner(SCRIPT_ID, "The fitted floor as a balance level (SQ-14 to SQ-17)", __version__)
+    banner(SCRIPT_ID, "The fitted floor as a fitted level (SQ-14 to SQ-17)", __version__)
     out = Path(out_dir) if out_dir else DIR_48E
     out.mkdir(parents=True, exist_ok=True)
     f_well, f_lake, f_tr, f_tw, f_fig, f_rn = (out / p.name for p in (
@@ -511,19 +511,19 @@ def main(out_dir: Path | None = None, no_fig: bool = False) -> int:
         rn.add(f"balance_{k_}", v, unit=u_, note=n_)
     below = t[t["months_below"] > 0]
     add("n_wells", len(t), "wells", f"open wells tested (D-392, {OPEN_SET_NAME})")
-    add("n_wells_below", int((t["months_below"] > 0).sum()), "wells", "wells with a comparison-window month starting below the balance level")
-    add("n_wells_below_since_2010", int((t["months_below_since_2010"] > 0).sum()), "wells", "wells with a reading below the balance level since January 2010")
-    add("returned_pct_median", float(below["returned_pct_of_drained"].median()), "%", "water returned below the balance level against water drained above it, median affected well")
+    add("n_wells_below", int((t["months_below"] > 0).sum()), "wells", "wells with a comparison-window month starting below the fitted level")
+    add("n_wells_below_since_2010", int((t["months_below_since_2010"] > 0).sum()), "wells", "wells with a reading below the fitted level since January 2010")
+    add("returned_pct_median", float(below["returned_pct_of_drained"].median()), "%", "water returned below the fitted level against water drained above it, median affected well")
     add("returned_pct_max", float(below["returned_pct_of_drained"].max()), "%", f"the same, the largest ({below['returned_pct_of_drained'].idxmax().upper()})")
     for (f, d), v in med.items():
         add(f"nse_{d}_median_{f}", v, "", f"median split NSE, {'fitted before January 2018, scored after' if d == 'fwd' else 'fitted after, scored before'}: {FORMS[f]}")
-    add("months_below", n_b, "months", "well-months starting below the balance level, comparison window")
+    add("months_below", n_b, "months", "well-months starting below the fitted level, comparison window")
     add("months_below_pet", n_e, "months", "the same with PET fading with depth (Script 15's cluster L_E)")
     add("n_wells_below_pet", int((t["pet_months_below"] > 0).sum()), "wells", "wells with such a month, PET fading with depth")
     add("months_below_pet_c1", int(t.loc[t["cluster"] == 1, "pet_months_below"].sum()), "months", "of those months, at C1, where Script 15's best fit has no fading")
     add("sq14a_verdict", v14a, "text", "SQ-14 A: whether evapotranspiration can explain the returned water")
     add("sq14b_n_calendar_months", n_m, "months", "calendar months in SQ-14 B's pooled regression")
-    for i, (nm, n_) in enumerate((("inflow", "the depth below the balance level"), ("pet", "that depth times PET over its mean"))):
+    for i, (nm, n_) in enumerate((("inflow", "the depth below the fitted level"), ("pet", "that depth times PET over its mean"))):
         add(f"sq14b_coef_{nm}", float(cf[i]), "", f"SQ-14 B: the unexplained rise on {n_}")
         add(f"sq14b_coef_{nm}_lo", float(lo[i]), "", "95 % interval, low")
         add(f"sq14b_coef_{nm}_hi", float(hi[i]), "", "95 % interval, high")
@@ -544,7 +544,7 @@ def main(out_dir: Path | None = None, no_fig: bool = False) -> int:
     add("lake_base_error_fall_pct_median", float(e["lake_base_error_fall_pct"].median()), "%", "median fall in that error at the lake-edge wells (negative: it rises)")
     add("sq16b_verdict", v16b, "text", "SQ-16 B: whether the gauge's level serves better as their base than a constant")
     for w, r in e.iterrows():
-        add(f"level_mOD_{w}", float(r["balance_level_mOD"]), "m OD", f"{w.upper()}'s balance level")
+        add(f"level_mOD_{w}", float(r["balance_level_mOD"]), "m OD", f"{w.upper()}'s fitted level")
         add(f"lake_distance_m_{w}", float(r["distance_m"]), "m", f"{w.upper()} to the lake gauge")
     for s, r in dome.items():
         add(f"dome_crest_distance_m_{s}", r["crest_m"], "m", f"SQ-17, {s} state: distance from the gauge to the highest point on the line")
@@ -556,8 +556,8 @@ def main(out_dir: Path | None = None, no_fig: bool = False) -> int:
         add(f"dome_line_end_m_{s}", r["end_m"], "m", f"SQ-17, {s} state: where the surface ends")
     _j = tw.set_index("well").join(lk["balance_level_mOD"], how="inner")
     _g = _j["mean_head_mOD"] - _j["balance_level_mOD"]
-    for _k, _v, _u, _nt in (("line_n_wells", len(_j), "wells", "open wells within the corridor of the line"), ("line_level_max_mOD", _j["balance_level_mOD"].max(), "m OD", "their highest balance level"),
-                            ("line_level_min_mOD", _j["balance_level_mOD"].min(), "m OD", "their lowest balance level"), ("line_gap_min_m", _g.min(), "m", "least depth of the balance level below the well's own mean head"),
+    for _k, _v, _u, _nt in (("line_n_wells", len(_j), "wells", "open wells within the corridor of the line"), ("line_level_max_mOD", _j["balance_level_mOD"].max(), "m OD", "their highest fitted level"),
+                            ("line_level_min_mOD", _j["balance_level_mOD"].min(), "m OD", "their lowest fitted level"), ("line_gap_min_m", _g.min(), "m", "least depth of the fitted level below the well's own mean head"),
                             ("line_gap_max_m", _g.max(), "m", "greatest such depth"), ("line_gap_median_m", _g.median(), "m", "median such depth")):
         add(_k, float(_v), _u, _nt)
     add("lake_edge_head_rises", str(flank), "text", "SQ-17: the measured mean head rises from each lake-edge well to the next away from the lake")
@@ -571,7 +571,7 @@ def main(out_dir: Path | None = None, no_fig: bool = False) -> int:
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="The fitted floor as a balance level (SQ-14 to SQ-17)")
+    ap = argparse.ArgumentParser(description="The fitted floor as a fitted level (SQ-14 to SQ-17)")
     ap.add_argument("--out", type=Path, default=None, help="write here instead of DIR_48E (a trial)")
     ap.add_argument("--no-fig", action="store_true", help="write the CSVs only, no figure")
     args = ap.parse_args()

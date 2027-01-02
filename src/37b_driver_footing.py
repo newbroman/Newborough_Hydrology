@@ -278,7 +278,7 @@ def load_uniform_residual() -> float:
     """The unexplained residual decline this footing carries at every well, mm/yr, negative.
 
     NOT the panel's fitted constant c. c is not separately identified — it
-    trades off exactly against the cumulative-water-balance covariate and only
+    trades off exactly against the panel's climate covariate and only
     their sum is recovered (D-039) — so a driver row computed from it ranks a
     quantity that has no rate. This function reads the MEASURED residual
     instead: per open-dune cluster, the balanced observed decline minus the

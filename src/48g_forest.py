@@ -26,7 +26,7 @@ OUTPUTS (outputs/48g_forest/, paths.DIR_48G; --out writes elsewhere, for a trial
 """
 from __future__ import annotations
 
-__version__ = "1.0.0"  # Hollingham (2026) - 2026-12-29 (changelog 2026-12-29e; D-393, SQ-19; Martin, NRG coordinator thread: "Yes, do the full pipeline run."). First issue.
+__version__ = "1.0.2"  # 2026-12-31 (changelog 2026-12-31j; D-400): the text it writes says "fitted level", not "balance level"; earlier: 2026-12-30 (changelog 2026-12-30b; SQ-27): the fixed floor's depth in every label is read from DRAINAGE_DATUM, to one decimal, so that Script 48l can run this script at 3.0 m. No value moves. Was "1.0.0"  # Hollingham (2026) - 2026-12-29 (changelog 2026-12-29e; D-393, SQ-19; Martin, NRG coordinator thread: "Yes, do the full pipeline run."). First issue.
 
 import argparse
 import json
@@ -135,8 +135,8 @@ def plot(t: pd.DataFrame, sd: pd.DataFrame, off: pd.DataFrame, fig_path) -> None
             ax.plot([6.45 if d == "fwd" else 6.75], [t.loc[wells, f"nse_balance_{d}"].median()], "o" if d == "fwd" else "s",
                     color=c, mfc=c if d == "fwd" else "white", ms=5.5)
     ax.axvline(config.DRAINAGE_DATUM, color="#8a8a8a", lw=0.9, ls=":")
-    ax.text(config.DRAINAGE_DATUM + 0.05, -0.55, f"{config.DRAINAGE_DATUM:g} m", fontsize=7, color="#6e6e6e")
-    ax.set_xticks([1, 2, 3, 4, 5, 6, 6.6]); ax.set_xticklabels(["1", "2", "3", "4", "5", "6", "balance\nlevel"])
+    ax.text(config.DRAINAGE_DATUM + 0.05, -0.55, f"{config.DRAINAGE_DATUM:.1f} m", fontsize=7, color="#6e6e6e")
+    ax.set_xticks([1, 2, 3, 4, 5, 6, 6.6]); ax.set_xticklabels(["1", "2", "3", "4", "5", "6", "fitted\nlevel"])
     ax.set_xlabel("depth of the fixed floor below ground (m)", fontsize=8.5)
     ax.set_ylabel("median NSE, January 2018 split", fontsize=8.5)
     ax.set_ylim(-0.62, 1)
@@ -183,7 +183,8 @@ def main(out_dir: Path | None = None, no_fig: bool = False) -> int:
         t[f"nse_balance_{d}"] = ab[f"nse_{d}_B"].reindex(wells)
         t[f"nse_tlm_{d}"] = ab[f"nse_{d}_T"].reindex(wells)
         for z in config.FOREST_FLOOR_DEPTHS_M:
-            q = sd[np.isclose(sd["datum_m"], z) & sd["direction"].eq(d)].set_index("well")["nse"]
+            at = config.DRAINAGE_DATUM if z == max(config.FOREST_FLOOR_DEPTHS_M) else z    # the deepest is the project's own floor, or Script 48l's
+            q = sd[np.isclose(sd["datum_m"], at) & sd["direction"].eq(d)].set_index("well")["nse"]
             t[f"nse_{dkey(z)}_{d}"] = q.reindex(wells)
         for f, nm in (("B", "balance"), ("A", "3p7m"), ("M", "mhw")):
             t[f"bias_{nm}_{d}_m"] = bias[f, d].reindex(wells)
@@ -193,21 +194,21 @@ def main(out_dir: Path | None = None, no_fig: bool = False) -> int:
         add(f"{g}_n", len(ws), "wells", f"wells in {lab} (D-393)" if g == "main" else f"wells in {lab}")
         for d in DIRS:
             for nm in ("balance", "tlm", *floors):
-                add(f"{g}_nse_{nm}_{d}", float(t.loc[ws, f"nse_{nm}_{d}"].median()), "", f"{lab}: median split NSE {DIRS[d]}, {'the balance level' if nm == 'balance' else 'the TLM' if nm == 'tlm' else 'the floor fixed at ' + nm.replace('p', '.').replace('m', ' m')}")
+                add(f"{g}_nse_{nm}_{d}", float(t.loc[ws, f"nse_{nm}_{d}"].median()), "", f"{lab}: median split NSE {DIRS[d]}, {'the fitted level' if nm == 'balance' else 'the TLM' if nm == 'tlm' else 'the floor fixed at ' + nm.replace('p', '.').replace('m', ' m')}")
             for nm in floors:
-                add(f"{g}_n_{nm}_beats_balance_{d}", int((t.loc[ws, f"nse_{nm}_{d}"] > t.loc[ws, f"nse_balance_{d}"]).sum()), "wells", f"{lab}: wells at which the floor fixed at {nm.replace('p', '.').replace('m', ' m')} scores above the balance level, {DIRS[d]}")
+                add(f"{g}_n_{nm}_beats_balance_{d}", int((t.loc[ws, f"nse_{nm}_{d}"] > t.loc[ws, f"nse_balance_{d}"]).sum()), "wells", f"{lab}: wells at which the floor fixed at {nm.replace('p', '.').replace('m', ' m')} scores above the fitted level, {DIRS[d]}")
     rest = [w for w in MAIN if w != "nw11"]
     for d, too in (("fwd", "low"), ("rev", "high")):
-        add(f"nw11_nse_balance_{d}", float(t.at["nw11", f"nse_balance_{d}"]), "", f"NW11: split NSE {DIRS[d]}, the balance level")
+        add(f"nw11_nse_balance_{d}", float(t.at["nw11", f"nse_balance_{d}"]), "", f"NW11: split NSE {DIRS[d]}, the fitted level")
         add(f"nw11_nse_3p7m_{d}", float(t.at["nw11", f"nse_3p7m_{d}"]), "", f"NW11: split NSE {DIRS[d]}, the floor at 3.7 m")
-        add(f"main_other9_nse_balance_max_{d}", float(t.loc[rest, f"nse_balance_{d}"].max()), "", f"the best of the other nine main-forest wells, split NSE {DIRS[d]}, the balance level")
+        add(f"main_other9_nse_balance_max_{d}", float(t.loc[rest, f"nse_balance_{d}"].max()), "", f"the best of the other nine main-forest wells, split NSE {DIRS[d]}, the fitted level")
         q = t.loc[MAIN, [f"bias_{nm}_{d}_m" for nm in ("balance", "3p7m", "mhw")]]
         q = (q < 0) if too == "low" else (q > 0)
-        add(f"main_n_too_{too}_{d}", int(q.all(axis=1).sum()), "wells", f"main-forest wells run too {too} {DIRS[d]} by the balance level and both fixed floors")
+        add(f"main_n_too_{too}_{d}", int(q.all(axis=1).sum()), "wells", f"main-forest wells run too {too} {DIRS[d]} by the fitted level and both fixed floors")
         for g, ws, lab in (("open", openw, "the open wells (D-392)"),):
             fx = sd[np.isclose(sd["datum_m"], config.DRAINAGE_DATUM) & sd["direction"].eq(d)].set_index("well")["nse"].reindex(ws)
-            add(f"{g}_share_balance_beats_3p7m_{d}", float((ab[f"nse_{d}_B"].reindex(ws) > fx).mean() * 100), "%", f"{lab}: share at which the balance level scores above the floor at 3.7 m, {DIRS[d]}")
-    step(f"main forest medians: balance level {t.loc[MAIN, 'nse_balance_fwd'].median():.2f} / {t.loc[MAIN, 'nse_balance_rev'].median():.2f}, "
+            add(f"{g}_share_balance_beats_3p7m_{d}", float((ab[f"nse_{d}_B"].reindex(ws) > fx).mean() * 100), "%", f"{lab}: share at which the fitted level scores above the floor at 3.7 m, {DIRS[d]}")
+    step(f"main forest medians: fitted level {t.loc[MAIN, 'nse_balance_fwd'].median():.2f} / {t.loc[MAIN, 'nse_balance_rev'].median():.2f}, "
          f"3.7 m {t.loc[MAIN, 'nse_3p7m_fwd'].median():.2f} / {t.loc[MAIN, 'nse_3p7m_rev'].median():.2f}")
 
     phase(2, "Whether the record identifies the drainage")
@@ -224,28 +225,28 @@ def main(out_dir: Path | None = None, no_fig: bool = False) -> int:
         t[f"beta3_{nm}_{bs}"] = b.reindex(wells)
         t[f"beta3_identified_{nm}_{bs}"] = (b.reindex(wells) > 0) & (p.reindex(wells) < P_IDENT)
         for g, ws, lab in groups:
-            add(f"{g}_n_beta3_identified_{nm}_{bs}", int(t.loc[ws, f"beta3_identified_{nm}_{bs}"].sum()), "wells", f"{lab}: wells at which beta_3 is above zero with p < {P_IDENT:g}, {'the balance level' if nm == 'balance' else 'the floor at 3.7 m'}, fitted on {'the comparison window' if bs == 'window' else 'the full record'}")
+            add(f"{g}_n_beta3_identified_{nm}_{bs}", int(t.loc[ws, f"beta3_identified_{nm}_{bs}"].sum()), "wells", f"{lab}: wells at which beta_3 is above zero with p < {P_IDENT:g}, {'the fitted level' if nm == 'balance' else 'the floor at 3.7 m'}, fitted on {'the comparison window' if bs == 'window' else 'the full record'}")
     shift = (ab["base_depth_B_m"] - m["implied_datum_m"]).abs()
     t["balance_depth_window_m"] = m["implied_datum_m"].reindex(wells)
     t["balance_depth_full_m"] = ab["base_depth_B_m"].reindex(wells)
     t["balance_shift_m"] = shift.reindex(wells)
-    add("main_balance_shift_median_m", float(t.loc[MAIN, "balance_shift_m"].median()), "m", "the main forest: median distance the balance level moves between the comparison-window and full-record fits")
+    add("main_balance_shift_median_m", float(t.loc[MAIN, "balance_shift_m"].median()), "m", "the main forest: median distance the fitted level moves between the comparison-window and full-record fits")
     add("open_balance_shift_median_m", float(shift.reindex(openw).median()), "m", "the open wells (D-392): the same")
-    add("main_beta3_balance_window_min", float(t.loc[rest, "beta3_balance_window"].min()), "/month", "the nine main-forest wells other than NW11: lowest beta_3, the balance level, comparison window")
-    add("main_beta3_balance_window_max", float(t.loc[rest, "beta3_balance_window"].max()), "/month", "the nine main-forest wells other than NW11: highest beta_3, the balance level, comparison window")
+    add("main_beta3_balance_window_min", float(t.loc[rest, "beta3_balance_window"].min()), "/month", "the nine main-forest wells other than NW11: lowest beta_3, the fitted level, comparison window")
+    add("main_beta3_balance_window_max", float(t.loc[rest, "beta3_balance_window"].max()), "/month", "the nine main-forest wells other than NW11: highest beta_3, the fitted level, comparison window")
     for bs in ("window", "full"):
-        add(f"nw11_beta3_balance_{bs}", float(t.at["nw11", f"beta3_balance_{bs}"]), "/month", f"NW11: beta_3, the balance level, {'comparison window' if bs == 'window' else 'full record'}")
-    add("main_identified_balance_full_wells", ", ".join(w.upper() for w in MAIN if t.at[w, "beta3_identified_balance_full"]), "text", "the main-forest wells at which the balance level identifies beta_3 on the full record")
-    add("ceh14_balance_height_above_ground_m", -float(m.at["ceh14", "implied_datum_m"]), "m", "CEH14: height of the fitted balance level above the ground, comparison window")
-    add("ceh14_alpha_m_per_month", float(m.at["ceh14", "alpha"]), "m/month", "CEH14: the constant of the balance-level fit, the rise a month beyond what its rain, evapotranspiration and drainage terms supply")
-    step(f"beta_3 identified in the main forest, balance level / 3.7 m: window {int(t.loc[MAIN, 'beta3_identified_balance_window'].sum())} / {int(t.loc[MAIN, 'beta3_identified_3p7m_window'].sum())}, "
+        add(f"nw11_beta3_balance_{bs}", float(t.at["nw11", f"beta3_balance_{bs}"]), "/month", f"NW11: beta_3, the fitted level, {'comparison window' if bs == 'window' else 'full record'}")
+    add("main_identified_balance_full_wells", ", ".join(w.upper() for w in MAIN if t.at[w, "beta3_identified_balance_full"]), "text", "the main-forest wells at which the fitted level identifies beta_3 on the full record")
+    add("ceh14_balance_height_above_ground_m", -float(m.at["ceh14", "implied_datum_m"]), "m", "CEH14: height of the fitted level above the ground, comparison window")
+    add("ceh14_alpha_m_per_month", float(m.at["ceh14", "alpha"]), "m/month", "CEH14: the constant of the fitted-level fit, the rise a month beyond what its rain, evapotranspiration and drainage terms supply")
+    step(f"beta_3 identified in the main forest, fitted level / 3.7 m: window {int(t.loc[MAIN, 'beta3_identified_balance_window'].sum())} / {int(t.loc[MAIN, 'beta3_identified_3p7m_window'].sum())}, "
          f"full record {int(t.loc[MAIN, 'beta3_identified_balance_full'].sum())} / {int(t.loc[MAIN, 'beta3_identified_3p7m_full'].sum())}")
 
     phase(3, "By months fitted, and year by year")
     fc = rl[rl["experiment"].eq("forecast") & rl["form"].eq("B") & rl["well"].isin(MAIN)]
     for L in config.FOREST_LENGTHS:
         q = fc[fc["length"].astype(str).eq(L)]["nse"].dropna()
-        add(f"main_nse_balance_fwd_fit_{L}", float(q.median()), "", f"the main forest: median forward NSE, the balance level fitted on {'every month' if L == 'full' else L + ' months'} before the split ({len(q)} wells)")
+        add(f"main_nse_balance_fwd_fit_{L}", float(q.median()), "", f"the main forest: median forward NSE, the fitted level fitted on {'every month' if L == 'full' else L + ' months'} before the split ({len(q)} wells)")
     r = s[s["form"].eq("B") & s["direction"].eq("rev")].groupby(["year", "well"])["error"].mean().unstack()
     gs = {**config.FOREST_STANDS, "main": MAIN, "coastal": COASTAL, "open": openw}
     off = pd.concat([pd.DataFrame({"group": k, "year": r.index, "error_m": r[list(ws)].median(axis=1).to_numpy(),
@@ -254,15 +255,15 @@ def main(out_dir: Path | None = None, no_fig: bool = False) -> int:
     for k in gs:
         q = off[off["group"].eq(k)].set_index("year")["error_m"]
         for y in (y0, y1):
-            add(f"offset_rev_{y}_{k}_m", float(q[y]), "m", f"the balance-level model run backward: median error (model less observed) in {y}, {STAND_LABELS.get(k, k)}")
+            add(f"offset_rev_{y}_{k}_m", float(q[y]), "m", f"the fitted-level model run backward: median error (model less observed) in {y}, {STAND_LABELS.get(k, k)}")
 
     phase(4, "The wells with a forest link in 1989-96")
     tf = by_well(paths.OUT_39_THREE_FORMS)
     for w in CCW_PAIRS:
         q = tf[tf["well"].eq(w)].set_index("form")
         for f, nm in CCW_FORMS:
-            add(f"ccw_nse_{nm}_{w}", float(q.at[f, "nse"]), "", f"{w.upper()}: NSE over 1989-96, coefficients of 2018-26, {'the balance level' if nm == 'balance' else 'the floor at 3.7 m' if nm == '3p7m' else 'the floor at mean high water'}")
-        add(f"ccw_bias_balance_{w}_m", float(q.at["B", "bias_m"]), "m", f"{w.upper()}: mean error over 1989-96, the balance level (model less observed)")
+            add(f"ccw_nse_{nm}_{w}", float(q.at[f, "nse"]), "", f"{w.upper()}: NSE over 1989-96, coefficients of 2018-26, {'the fitted level' if nm == 'balance' else 'the floor at 3.7 m' if nm == '3p7m' else 'the floor at mean high water'}")
+        add(f"ccw_bias_balance_{w}_m", float(q.at["B", "bias_m"]), "m", f"{w.upper()}: mean error over 1989-96, the fitted level (model less observed)")
 
     phase(5, "Before and after the 1993 felling (SQ-19)")
     loc = pd.read_csv(paths.INT_LOCATIONS)

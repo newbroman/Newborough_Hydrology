@@ -1,35 +1,35 @@
 test,quantity,well_set,fitted_floor,pastas,n_wells,delta,threshold,material,ordering_holds,note
-1,split NSE fwd,common,0.774817,0.774514,60,-0.000302773,0.02,False,,
-1,split NSE fwd,paper,0.769014,0.766923,66,-0.0020917,0.02,False,,
-1,split NSE fwd: Pastas above the fixed floor at 3.7 m,common,0.611637,0.774514,60,,,,True,fixed floor paper set 0.602
-1,split NSE rev,common,0.807077,0.80805,50,0.000973035,0.02,False,,
-1,split NSE rev,paper,0.793635,0.792344,66,-0.00129076,0.02,False,,
-1,split NSE rev: Pastas above the fixed floor at 3.7 m,common,0.712941,0.80805,50,,,,True,fixed floor paper set 0.688
-1,"split NSE fwd, open_dune",paper (set),0.786121,0.781331,50,-0.00479,0.02,False,,secondary; identified 50 of 50
-1,"split NSE rev, open_dune",paper (set),0.80236,0.806235,50,0.0038742,0.02,False,,secondary; identified 46 of 50
-1,"split NSE fwd, forest",paper (set),0.513212,0.506043,16,-0.00716944,0.02,False,,secondary; identified 10 of 16
-1,"split NSE rev, forest",paper (set),0.42233,0.472202,16,0.0498723,0.02,True,,secondary; identified 4 of 16
-1,"split NSE fwd, main_forest",paper (set),0.12537,0.441457,9,0.316087,0.02,True,,secondary; identified 3 of 9
-1,"split NSE rev, main_forest",paper (set),0.224118,0.451371,9,0.227252,0.02,True,,secondary; identified 0 of 9
-1,"split NSE fwd, coastal_forest",paper (set),0.777286,0.789433,5,0.0121468,0.02,False,,secondary; identified 5 of 5
-1,"split NSE rev, coastal_forest",paper (set),0.794828,0.782193,5,-0.0126355,0.02,False,,secondary; identified 3 of 5
-2,1989-96 open-ground nse,common,0.442915,0.445889,5,0.00297382,0.02,False,,
-2,1989-96 open-ground nse,paper,0.442915,0.445889,5,0.00297382,0.02,False,,
-2,1989-96 open-ground bias,common,0.138718,0.110065,5,-0.0286525,0.02,True,,
-2,1989-96 open-ground bias,paper,0.138718,0.110065,5,-0.0286525,0.02,True,,
-2,1989-96 open ground: Pastas bias positive (too high),common,,0.110065,5,,,,True,
-2,1989-96 open ground: Pastas NSE positive,common,,0.445889,5,,,,True,
-2,1989-96 open ground: Pastas NSE above the fixed floor at 3.7 m,common,-0.174635,0.445889,5,,,,True,
-2,1989-96 nw11: fixed floor at mean high water above Pastas,single well,-0.0755391,-2.61482,1,,,,True,
-2,1989-96 nw11: bias sign unchanged,single well,0.514697,0.43094,1,,,,True,
-2,1989-96 nw13: bias sign unchanged,single well,0.443362,0.400043,1,,,,True,
-2,1989-96 nw9: bias sign unchanged,single well,0.351586,0.282043,1,,,,True,
-2,1989-96 wmc3: fixed floor at mean high water above Pastas,single well,-0.178191,-5.6934,1,,,,True,
-2,1989-96 wmc3: bias sign unchanged,single well,0.519256,0.418892,1,,,,True,
-3,summer fall 2050s,common,0.173945,0.187176,50,0.0132309,0.02,False,,
-3,summer fall 2050s,paper,0.177761,0.194477,56,0.0167165,0.02,False,,
-3,summer fall 2050s: Pastas below the fixed floor,paper and common,0.224054,0.194477,56,,,,True,
-3,summer fall 2080s,common,0.360103,0.38921,50,0.0291068,0.02,True,,
-3,summer fall 2080s,paper,0.366782,0.40308,56,0.0362983,0.02,True,,
-3,summer fall 2080s: Pastas below the fixed floor,paper and common,0.460898,0.40308,56,,,,True,
+1,split NSE fwd,common,0.864812,0.868307,59,0.00349477,0.02,False,,
+1,split NSE fwd,paper,0.853766,0.862304,66,0.00853767,0.02,False,,
+1,split NSE fwd: Pastas above the fixed floor at 3.7 m,common,0.836901,0.868307,59,,,,True,fixed floor paper set 0.830
+1,split NSE rev,common,0.819988,0.824997,62,0.00500902,0.02,False,,
+1,split NSE rev,paper,0.816796,0.820317,66,0.00352069,0.02,False,,
+1,split NSE rev: Pastas above the fixed floor at 3.7 m,common,0.769182,0.824997,62,,,,True,fixed floor paper set 0.764
+1,"split NSE fwd, open_dune",paper (set),0.865826,0.871215,50,0.00538885,0.02,False,,secondary; identified 50 of 50
+1,"split NSE rev, open_dune",paper (set),0.821203,0.831124,50,0.00992118,0.02,False,,secondary; identified 50 of 50
+1,"split NSE fwd, forest",paper (set),0.797753,0.806734,16,0.00898089,0.02,False,,secondary; identified 9 of 16
+1,"split NSE rev, forest",paper (set),0.612833,0.720612,16,0.107778,0.02,True,,secondary; identified 12 of 16
+1,"split NSE fwd, main_forest",paper (set),0.695884,0.744969,9,0.0490848,0.02,True,,secondary; identified 2 of 9
+1,"split NSE rev, main_forest",paper (set),0.500588,0.620337,9,0.119749,0.02,True,,secondary; identified 5 of 9
+1,"split NSE fwd, coastal_forest",paper (set),0.848275,0.854848,5,0.00657363,0.02,False,,secondary; identified 5 of 5
+1,"split NSE rev, coastal_forest",paper (set),0.824941,0.804636,5,-0.0203045,0.02,True,,secondary; identified 5 of 5
+2,1989-96 open-ground nse,common,0.303105,0.430062,5,0.126956,0.02,True,,
+2,1989-96 open-ground nse,paper,0.303105,0.430062,5,0.126956,0.02,True,,
+2,1989-96 open-ground bias,common,0.179262,0.161115,5,-0.0181464,0.02,False,,
+2,1989-96 open-ground bias,paper,0.179262,0.161115,5,-0.0181464,0.02,False,,
+2,1989-96 open ground: Pastas bias positive (too high),common,,0.161115,5,,,,True,
+2,1989-96 open ground: Pastas NSE positive,common,,0.430062,5,,,,True,
+2,1989-96 open ground: Pastas NSE above the fixed floor at 3.7 m,common,0.5644,0.430062,5,,,,False,
+2,1989-96 nw11: fixed floor at mean high water above Pastas,single well,-0.951572,-5.43569,1,,,,True,
+2,1989-96 nw11: bias sign unchanged,single well,0.683859,0.601029,1,,,,True,
+2,1989-96 nw13: bias sign unchanged,single well,0.567467,0.541832,1,,,,True,
+2,1989-96 nw9: bias sign unchanged,single well,0.429558,0.335203,1,,,,True,
+2,1989-96 wmc3: fixed floor at mean high water above Pastas,single well,-4.11685,-6.46034,1,,,,True,
+2,1989-96 wmc3: bias sign unchanged,single well,0.56976,0.432323,1,,,,True,
+3,summer fall 2050s,common,0.169295,0.177918,56,0.00862262,0.02,False,,
+3,summer fall 2050s,paper,0.169295,0.177918,56,0.00862262,0.02,False,,
+3,summer fall 2050s: Pastas below the fixed floor,paper and common,0.191333,0.177918,56,,,,True,
+3,summer fall 2080s,common,0.349348,0.371018,56,0.0216699,0.02,True,,
+3,summer fall 2080s,paper,0.349348,0.371018,56,0.0216699,0.02,True,,
+3,summer fall 2080s: Pastas below the fixed floor,paper and common,0.395555,0.371018,56,,,,True,
 3,"summer fall: positive, and growing epoch on epoch",paper and common,,,0,,,,True,

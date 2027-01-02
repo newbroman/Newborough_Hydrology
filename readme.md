@@ -52,18 +52,18 @@ All documents are in [`docs/`](docs/) and linked from the
 
 | Option | Description |
 |--------|-------------|
-| **1 — Run full pipeline** | Runs the default pass (<!--PL:default-->55<!--/PL:default--> of <!--PL:total-->82<!--/PL:total--> registered steps) in order from the beginning |
+| **1 — Run full pipeline** | Runs the default pass (<!--PL:default-->57<!--/PL:default--> of <!--PL:total-->97<!--/PL:total--> registered steps) in order from the beginning |
 | **2 — Resume from step** | Skips completed steps; useful after a partial run |
 | **3 — Run a single step** | Runs one script in isolation for debugging or re-running |
 | **4 — Prepare scenario viewer** | Runs script 19 to build the self-contained HTML viewer |
 | **5 — Run supplementary diagnostics** | Runs scripts 22–24 (residual lag, ridge recharge, seasonality) |
 | **6 — Convert figures to greyscale** | Journal-ready B&W conversion (sub-options 6a quick / 6b full B&W re-run / 6h help) |
-| **7 — Show step list** | Lists all <!--PL:total-->82<!--/PL:total--> registered steps with script names and availability status |
+| **7 — Show step list** | Lists all <!--PL:total-->97<!--/PL:total--> registered steps with script names and availability status |
 
 For non-interactive use (e.g. in a batch job):
 
 ```bash
-python run_analysis.py --full          # run the default pass (<!--PL:default-->55<!--/PL:default--> steps)
+python run_analysis.py --full          # run the default pass (<!--PL:default-->57<!--/PL:default--> steps)
 python run_analysis.py --from 14       # resume from step 14
 python run_analysis.py --viewer        # build scenario viewer only
 python run_analysis.py --supplementary # run supplementary diagnostics (22–24) only
@@ -103,7 +103,7 @@ Newborough_Hydrology/
 │   │   └── scenario_viewer.html        ← self-contained interactive viewer (standalone)
 │   ├── outputs_bw/                      ← greyscale figure tree (Script 27, on demand; local only, not committed)
 │   └── [other output directories]
-├── src/                         Analysis scripts (<!--PL:total-->82<!--/PL:total--> steps; script 19 also builds the viewer)
+├── src/                         Analysis scripts (<!--PL:total-->97<!--/PL:total--> steps; script 19 also builds the viewer)
 │   ├── utils/
 │   │   ├── config.py            Cluster colours, labels, DRAINAGE_DATUM, HEADLINE_LAG, FOREST_INTERCEPTION
 │   │   ├── data_utils.py        Cleaning and normalisation helpers
@@ -144,14 +144,14 @@ Newborough_Hydrology/
 
 ## Pipeline Phases
 
-The pipeline comprises **<!--PL:total-->82<!--/PL:total--> registered steps across <!--PL:phases-->22<!--/PL:phases--> phases** (the committed
+The pipeline comprises **<!--PL:total-->97<!--/PL:total--> registered steps across <!--PL:phases-->22<!--/PL:phases--> phases** (the committed
 `outputs/pipeline_manifest.json` is the count; these numbers are stamped from it by
 `tools/sync_index_counts.py`). Those steps are classified two independent ways: by
-tier — <!--PL:analytical-->45<!--/PL:analytical--> analytical, <!--PL:display-->9<!--/PL:display--> display/utility
-(Scripts <!--PL:display_scripts-->09f, 09g, 26c, 27, 43, 45, 46, 47 and 47b<!--/PL:display_scripts-->) and <!--PL:diagnostic-->28<!--/PL:diagnostic--> diagnostic; and by execution — <!--PL:default-->55<!--/PL:default--> run in a
-default pass, <!--PL:optin-->24<!--/PL:optin--> (Scripts <!--PL:optin_scripts-->24b, 31, 31b, 39b–39d, 48b–48i, 50a–50e, 51, 53, 54, 55 and 56<!--/PL:optin_scripts-->) only under `--with-supplementary`, and <!--PL:ondemand-->3<!--/PL:ondemand-->
+tier — <!--PL:analytical-->46<!--/PL:analytical--> analytical, <!--PL:display-->10<!--/PL:display--> display/utility
+(Scripts <!--PL:display_scripts-->09f, 09g, 26c, 27, 43, 45, 46, 47, 47b and 47c<!--/PL:display_scripts-->) and <!--PL:diagnostic-->41<!--/PL:diagnostic--> diagnostic; and by execution — <!--PL:default-->57<!--/PL:default--> run in a
+default pass, <!--PL:optin-->37<!--/PL:optin--> (Scripts <!--PL:optin_scripts-->24b, 26e, 31, 31b, 39b–39d, 48b–48u, 50a–50e, 51, 53, 54, 55 and 56<!--/PL:optin_scripts-->) only under `--with-supplementary`, and <!--PL:ondemand-->3<!--/PL:ondemand-->
 (Scripts <!--PL:ondemand_scripts-->14b, 27 and 47<!--/PL:ondemand_scripts-->) only on demand.
-The two breakdowns each account for the same <!--PL:total-->82<!--/PL:total--> steps and are not additive with
+The two breakdowns each account for the same <!--PL:total-->97<!--/PL:total--> steps and are not additive with
 one another. Current values are written to `outputs/pipeline_manifest.json` on
 every run — cite that file if it disagrees with this text. Validation
 checkpoints run after Phases 1, 3, 9, and 10.
@@ -200,11 +200,11 @@ colours and labels are centralised in `src/utils/config.py`.
 | 15 | 32, 33, 35, 36, 37, 37b (observed differential change, envelope, and driver validation) | 38–43 | Secular differential water-table drift (32, report Fig 74); climate-swing amplification + drought-floor surface (33, report Figs 76 and 59); per-well climate-sensitivity coefficient (35); absolute climate-removed per-well secular trend (36, Figure 75); predicted-vs-observed driver validation (37); comparative driver footing across forest/scrape/coast on common currencies (37b) — all analytical-default |
 | 16 | 24b, 31, 31b (opt-in), 34, 38, 39, 40, 41 (analytical-default) | 44–51 | Cluster-stratified residual climatology (24b), independent k=4 partition validation (31, D-348) and its separation-vs-recoverability companion (31b) — opt-in supplementary diagnostics; the MSL5 two-window sensitivity demonstration figure for §5.7.5 (34), the coast-to-inland MAM transect observational δ₀ diagnostic for §4.10.4 (38), the SSM hindcast against the 1989–96 CCW record (39), shoreline retreat from the digitised coastline epochs (40) and canopy-cover change from the dated aerial series (41) — analytical-default |
 | 17 | 09f, 09g, 27, 43, 44 | 52–56 | Management-interventions-vs-coastal-retreat spatial-reach synthesis figure for §5.8 (09f, display/utility, two-pass — reads Scripts 20/25/09d/10a); mechanism grid + coastal reach for §5.8 (09g, display/utility — reads 09f/10m/10a); greyscale figure conversion utility (27, journal-ready B&W, on demand); Ranwell's 1959 water-table sites placed and basin-tested (43, display/utility) and his 1951–53 record set against the modern network and the SSM hindcast (44, analytical) |
-| 18 | 45, 46, 47b, 47 | 57–60 | Sentinel-2 wet-area model (D-178), all display tier: the two Band-8 slack-floor area curves against the median well level (45), its public feed `living/wet_area_model.json` (46), the century hindcast's numbers and paper figure without the film, inside every full run (47b, D-383), and the century hindcast film rendered on demand (47) — an illustration of the area–level relationship, not a flood map |
-| 19 | 48, 50a–50e, 48b, 48c, 39b, 48d, 39c, 39d, 48e, 48f, 48g, 48h, 48i (opt-in) | 61–77 | The Pastas cross-check of the per-well SSM (an implementation check: Pastas fits a free base as the fitted-floor model does) and the evidence of D-217 for the fitted-floor model against the fixed-floor model — split-sample skill, model-free memory, identification, loss partition, and the fixed-floor model at each well's depth to mean high water (48, analytical-default); and five opt-in diagnostics of what the record supports — what the record length decides (50a, D-222), which datum and drainage base (50b), transfer between wells (50c), two stores and non-climatic change (50d), and drier epochs and forcing (50e); then the Pastas robustness check (48b, D-387): Paper M's three out-of-sample tests repeated with Pastas's own coefficients; and the estimator synthetic test (48c, D-388): least squares on the monthly changes against Pastas on records simulated from known coefficients |
-| 20 | 51 (opt-in) | 78 | Filling gaps in the record from cluster-mates (D-275): the CCW wells' 1989–96 grouping against the modern clusters, a hold-out test of five donor rules over an early and a late window (rule adopted by a rule fixed before the run), and every well's gaps filled by it — tested and partial products, flagged reconstructed and read by no other step |
-| 21 | 53, 54, 56 (opt-in) | 79–81 | Testing the departures from the climate model: whether the water table near the forest fell through the CCW 1989–96 epoch (53, E14, D-276) and whether a dry year primes the warren, the 2006–08 excess as hysteresis (54, E15, D-277) — both by rules fixed before the run, both not supported; and forest against warren, the water years in which one group responded and the other did not (56, D-359) |
-| 22 | 55 (opt-in) | 82 | The water-balance residual analysis (D-303): rainfall less PET with the storage change taken as the water table through Script 18's fixed per-well Sy, so the remainder is drainage; that residual regressed on head as a line and as a threshold; the winter law used to back AET out of every month and read the drainage share of the annual loss — the Paper M §7.1 basis — across the Sy bracket of a winter joint fit that borrows no Sy at all; with the canopy-interception closure scan (D-304), a split-sample forecast on windowed Sy, the CCW 1989–96 hindcast and the dry-month law. A diagnostic, not a forecaster |
+| 18 | 45, 46, 47b, 47, 47c, 47d | 57–62 | The depth to the water table at its wettest and driest on LiDAR heights (47c, display), and whether it says which slack floors the satellite sees wet (47d, SQ-35, analytical); the Sentinel-2 wet-area model (D-178), all display tier: the two Band-8 slack-floor area curves against the median well level (45), its public feed `living/wet_area_model.json` (46), the century hindcast's numbers and paper figure without the film, inside every full run (47b, D-383), and the century hindcast film rendered on demand (47) — an illustration of the area–level relationship, not a flood map |
+| 19 | 48, 50a–50e, 48b, 48c, 39b, 48d, 39c, 39d, 48e, 48f, 48g, 48h, 48i, 48j, 48k, 26e, 48l, 48m, 48n, 48o, 48p, 48q, 48r, 48s, 48t, 48u, 48v, 48w, 48x, 31c, 48y, 48z, 57 (opt-in) | 63–99 | The Pastas cross-check of the per-well SSM (an implementation check: Pastas fits a free base as the fitted-floor model does) and the evidence of D-217 for the fitted-floor model against the fixed-floor model — split-sample skill, model-free memory, identification, loss partition, and the fixed-floor model at each well's depth to mean high water (48, analytical-default); and five opt-in diagnostics of what the record supports — what the record length decides (50a, D-222), which datum and drainage base (50b), transfer between wells (50c), two stores and non-climatic change (50d), and drier epochs and forcing (50e); then the Pastas robustness check (48b, D-387): Paper M's three out-of-sample tests repeated with Pastas's own coefficients; and the estimator synthetic test (48c, D-388): least squares on the monthly changes against Pastas on records simulated from known coefficients |
+| 20 | 51 (opt-in) | 100 | Filling gaps in the record from cluster-mates (D-275): the CCW wells' 1989–96 grouping against the modern clusters, a hold-out test of five donor rules over an early and a late window (rule adopted by a rule fixed before the run), and every well's gaps filled by it — tested and partial products, flagged reconstructed and read by no other step |
+| 21 | 53, 54, 56 (opt-in) | 101–103 | Testing the departures from the climate model: whether the water table near the forest fell through the CCW 1989–96 epoch (53, E14, D-276) and whether a dry year primes the warren, the 2006–08 excess as hysteresis (54, E15, D-277) — both by rules fixed before the run, both not supported; and forest against warren, the water years in which one group responded and the other did not (56, D-359) |
+| 22 | 55 (opt-in) | 104 | The water-balance residual analysis (D-303): rainfall less PET with the storage change taken as the water table through Script 18's fixed per-well Sy, so the remainder is drainage; that residual regressed on head as a line and as a threshold; the winter law used to back AET out of every month and read the drainage share of the annual loss — the Paper M §7.1 basis — across the Sy bracket of a winter joint fit that borrows no Sy at all; with the canopy-interception closure scan (D-304), a split-sample forecast on windowed Sy, the CCW 1989–96 hindcast and the dry-month law. A diagnostic, not a forecaster |
 <!--/PL:phase_table-->
 
 Phases 1–11 produce the main analytical results documented in the report. Phase 12
@@ -248,9 +248,9 @@ the greyscale figure-conversion utility (Script 27, step 54, on demand) as a cal
 post-processing step, retained in `run_analysis.py` but not treated as an analytical
 phase, then Ranwell's 1959 sites placed and basin-tested (Script 43, step 55,
 display) and his 1951–53 record set against the modern network and the SSM
-hindcast (Script 44, step 56, §5.7.9). Phase 18 (Scripts 45–47, steps 57–60) is
-the Sentinel-2 wet-area line and Phase 19 (Script 48, step 61) the Pastas
-cross-check of the per-well SSM (§3.4), with the opt-in record-length experiment (Scripts 50a–50e, steps 62–66). Two further post-review diagnostics added in the same cascade slot into
+hindcast (Script 44, step 56, §5.7.9). Phase 18 (Scripts 45–47, steps 57–62) is
+the Sentinel-2 wet-area line and Phase 19 (Script 48, step 63) the Pastas
+cross-check of the per-well SSM (§3.4), with the opt-in record-length experiment (Scripts 50a–50e, steps 64–68). Two further post-review diagnostics added in the same cascade slot into
 earlier phases as successors to their data source: `11c_pflood_achievability.py`
 (Phase 3, step 14, the per-well categorical priority map for §5.9 / Conclusion 4
 reading Script 11b's per-well m_P table) and `14b_year_of_crossing.py` (Phase 4,

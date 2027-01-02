@@ -1,57 +1,57 @@
 start,direction,model,model_label,well_set,n_wells,median_nse,n_negative,diff_from_open_all,material
-first_reading,fwd,B,fitted floor,open_all,50,0.786121,0,0,
-first_reading,fwd,B,fitted floor,open_early,19,0.762992,0,-0.0231289,yes
-first_reading,fwd,B,fitted floor,open_late,31,0.795556,0,0.00943547,no
-first_reading,fwd,B,fitted floor,open43,43,0.7947,0,0.00857895,no
-first_reading,fwd,A,fixed floor at 3.7 m,open_all,50,0.611637,2,0,
-first_reading,fwd,A,fixed floor at 3.7 m,open_early,19,0.619169,0,0.00753246,no
-first_reading,fwd,A,fixed floor at 3.7 m,open_late,31,0.610836,2,-0.000800387,no
-first_reading,fwd,A,fixed floor at 3.7 m,open43,43,0.619792,0,0.00815539,no
-first_reading,fwd,M,fixed floor at mean high water,open_all,50,0.509683,7,0,
-first_reading,fwd,M,fixed floor at mean high water,open_early,19,0.49561,2,-0.0140725,no
-first_reading,fwd,M,fixed floor at mean high water,open_late,31,0.523755,5,0.0140725,no
-first_reading,fwd,M,fixed floor at mean high water,open43,43,0.535472,3,0.0257893,yes
-first_reading,fwd,T,TLM,open_all,50,0.0122745,24,0,
-first_reading,fwd,T,TLM,open_early,19,-0.0303882,10,-0.0426627,
-first_reading,fwd,T,TLM,open_late,31,0.016929,14,0.00465451,
-first_reading,fwd,T,TLM,open43,43,0.101186,17,0.088912,
-first_reading,rev,B,fitted floor,open_all,50,0.80236,0,0,
-first_reading,rev,B,fitted floor,open_early,19,0.801903,0,-0.000456907,no
-first_reading,rev,B,fitted floor,open_late,31,0.802817,0,0.000456907,no
-first_reading,rev,B,fitted floor,open43,43,0.807182,0,0.00482154,no
-first_reading,rev,A,fixed floor at 3.7 m,open_all,50,0.704717,0,0,
-first_reading,rev,A,fixed floor at 3.7 m,open_early,19,0.692992,0,-0.0117249,no
-first_reading,rev,A,fixed floor at 3.7 m,open_late,31,0.704817,0,0.000100485,no
-first_reading,rev,A,fixed floor at 3.7 m,open43,43,0.704817,0,0.000100485,no
-first_reading,rev,M,fixed floor at mean high water,open_all,50,0.529552,7,0,
-first_reading,rev,M,fixed floor at mean high water,open_early,19,0.607192,2,0.0776403,yes
-first_reading,rev,M,fixed floor at mean high water,open_late,31,0.520143,5,-0.00940957,no
-first_reading,rev,M,fixed floor at mean high water,open43,43,0.533996,7,0.00444399,no
-first_reading,rev,T,TLM,open_all,50,-0.212876,35,0,
-first_reading,rev,T,TLM,open_early,19,-0.145832,10,0.0670433,
-first_reading,rev,T,TLM,open_late,31,-0.265464,25,-0.0525883,
-first_reading,rev,T,TLM,open43,43,-0.199299,31,0.0135767,
-1930,fwd,B,fitted floor,open_all,50,0.78896,0,0,
-1930,fwd,B,fitted floor,open_early,19,0.761562,0,-0.0273971,
-1930,fwd,B,fitted floor,open_late,31,0.796416,0,0.00745603,
-1930,fwd,B,fitted floor,open43,43,0.796416,0,0.00745603,
-1930,fwd,A,fixed floor at 3.7 m,open_all,50,0.580143,3,0,
-1930,fwd,A,fixed floor at 3.7 m,open_early,19,0.604706,1,0.0245628,
-1930,fwd,A,fixed floor at 3.7 m,open_late,31,0.561971,2,-0.0181719,
-1930,fwd,A,fixed floor at 3.7 m,open43,43,0.594224,1,0.0140807,
-1930,fwd,M,fixed floor at mean high water,open_all,50,0.448337,10,0,
-1930,fwd,M,fixed floor at mean high water,open_early,19,0.444008,3,-0.00432921,
-1930,fwd,M,fixed floor at mean high water,open_late,31,0.452666,7,0.00432921,
-1930,fwd,M,fixed floor at mean high water,open43,43,0.500437,5,0.0520996,
-1930,rev,B,fitted floor,open_all,50,0.801137,0,0,
-1930,rev,B,fitted floor,open_early,19,0.796975,0,-0.00416289,
-1930,rev,B,fitted floor,open_late,31,0.801147,0,9.86733e-06,
-1930,rev,B,fitted floor,open43,43,0.810495,0,0.00935742,
-1930,rev,A,fixed floor at 3.7 m,open_all,50,0.678543,0,0,
-1930,rev,A,fixed floor at 3.7 m,open_early,19,0.684452,0,0.00590917,
-1930,rev,A,fixed floor at 3.7 m,open_late,31,0.667215,0,-0.0113277,
-1930,rev,A,fixed floor at 3.7 m,open43,43,0.684452,0,0.00590917,
-1930,rev,M,fixed floor at mean high water,open_all,50,0.49544,9,0,
-1930,rev,M,fixed floor at mean high water,open_early,19,0.566698,3,0.071258,
-1930,rev,M,fixed floor at mean high water,open_late,31,0.439765,6,-0.0556751,
-1930,rev,M,fixed floor at mean high water,open43,43,0.546194,9,0.050754,
+first_reading,fwd,B,fitted floor,open_all,50,0.865826,0,0,
+first_reading,fwd,B,fitted floor,open_early,19,0.865856,0,3.00839e-05,no
+first_reading,fwd,B,fitted floor,open_late,31,0.865796,0,-3.00839e-05,no
+first_reading,fwd,B,fitted floor,open43,43,0.868601,0,0.00277456,no
+first_reading,fwd,A,fixed floor at 3.7 m,open_all,50,0.832695,0,0,
+first_reading,fwd,A,fixed floor at 3.7 m,open_early,19,0.846991,0,0.0142965,no
+first_reading,fwd,A,fixed floor at 3.7 m,open_late,31,0.828837,0,-0.00385798,no
+first_reading,fwd,A,fixed floor at 3.7 m,open43,43,0.83171,0,-0.00098495,no
+first_reading,fwd,M,fixed floor at mean high water,open_all,50,0.792029,0,0,
+first_reading,fwd,M,fixed floor at mean high water,open_early,19,0.826459,0,0.0344305,yes
+first_reading,fwd,M,fixed floor at mean high water,open_late,31,0.767673,0,-0.0243554,yes
+first_reading,fwd,M,fixed floor at mean high water,open43,43,0.795425,0,0.00339636,no
+first_reading,fwd,T,TLM,open_all,50,-0.0846164,29,0,
+first_reading,fwd,T,TLM,open_early,19,-0.284647,11,-0.20003,
+first_reading,fwd,T,TLM,open_late,31,-0.0433454,18,0.041271,
+first_reading,fwd,T,TLM,open43,43,-0.33355,28,-0.248933,
+first_reading,rev,B,fitted floor,open_all,50,0.821203,0,0,
+first_reading,rev,B,fitted floor,open_early,19,0.83928,0,0.0180765,no
+first_reading,rev,B,fitted floor,open_late,31,0.820739,0,-0.000464188,no
+first_reading,rev,B,fitted floor,open43,43,0.821155,0,-4.79161e-05,no
+first_reading,rev,A,fixed floor at 3.7 m,open_all,50,0.782976,0,0,
+first_reading,rev,A,fixed floor at 3.7 m,open_early,19,0.79712,0,0.0141441,no
+first_reading,rev,A,fixed floor at 3.7 m,open_late,31,0.770314,0,-0.0126616,no
+first_reading,rev,A,fixed floor at 3.7 m,open43,43,0.767904,0,-0.0150712,no
+first_reading,rev,M,fixed floor at mean high water,open_all,50,0.686657,6,0,
+first_reading,rev,M,fixed floor at mean high water,open_early,19,0.689939,2,0.00328209,no
+first_reading,rev,M,fixed floor at mean high water,open_late,31,0.676969,4,-0.0096884,no
+first_reading,rev,M,fixed floor at mean high water,open43,43,0.683375,6,-0.00328209,no
+first_reading,rev,T,TLM,open_all,50,-0.71153,35,0,
+first_reading,rev,T,TLM,open_early,19,-0.77197,15,-0.0604402,
+first_reading,rev,T,TLM,open_late,31,-0.607847,20,0.103683,
+first_reading,rev,T,TLM,open43,43,-0.829346,35,-0.117816,
+1930,fwd,B,fitted floor,open_all,50,0.861946,0,0,
+1930,fwd,B,fitted floor,open_early,19,0.861913,0,-3.31614e-05,
+1930,fwd,B,fitted floor,open_late,31,0.861979,0,3.31614e-05,
+1930,fwd,B,fitted floor,open43,43,0.864386,0,0.00244025,
+1930,fwd,A,fixed floor at 3.7 m,open_all,50,0.78648,0,0,
+1930,fwd,A,fixed floor at 3.7 m,open_early,19,0.832568,0,0.0460885,
+1930,fwd,A,fixed floor at 3.7 m,open_late,31,0.773032,0,-0.0134479,
+1930,fwd,A,fixed floor at 3.7 m,open43,43,0.787444,0,0.000964211,
+1930,fwd,M,fixed floor at mean high water,open_all,50,0.709872,1,0,
+1930,fwd,M,fixed floor at mean high water,open_early,19,0.799284,0,0.0894117,
+1930,fwd,M,fixed floor at mean high water,open_late,31,0.701843,1,-0.00802898,
+1930,fwd,M,fixed floor at mean high water,open43,43,0.72263,1,0.012758,
+1930,rev,B,fitted floor,open_all,50,0.815983,0,0,
+1930,rev,B,fitted floor,open_early,19,0.827181,0,0.0111978,
+1930,rev,B,fitted floor,open_late,31,0.813004,0,-0.00297859,
+1930,rev,B,fitted floor,open43,43,0.8155,0,-0.000482504,
+1930,rev,A,fixed floor at 3.7 m,open_all,50,0.747228,1,0,
+1930,rev,A,fixed floor at 3.7 m,open_early,19,0.765175,1,0.0179465,
+1930,rev,A,fixed floor at 3.7 m,open_late,31,0.729043,0,-0.0181857,
+1930,rev,A,fixed floor at 3.7 m,open43,43,0.731459,1,-0.0157689,
+1930,rev,M,fixed floor at mean high water,open_all,50,0.655022,6,0,
+1930,rev,M,fixed floor at mean high water,open_early,19,0.70068,2,0.0456577,
+1930,rev,M,fixed floor at mean high water,open_late,31,0.635571,4,-0.0194517,
+1930,rev,M,fixed floor at mean high water,open43,43,0.652138,6,-0.00288408,

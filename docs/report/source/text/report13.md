@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/source/odt/report13.odt — do not edit. source-sha256=356cc0ceda9baf82 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/source/odt/report13.odt — do not edit. source-sha256=d275e562e5d09dfa pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
@@ -24,8 +24,6 @@ Beven, K. (2012) Rainfall-Runoff Modelling: The Primer. 2nd edn. Chichester: Wil
 Bristow, C.S. and Bailey, S.D. (2001) Non-invasive investigation of water table and structures in coastal dunes using ground-penetrating radar (GPR): implications for dune management. In: Houston, J.A., Edmondson, S.E. and Rooney, P.J. (eds) **Coastal Dune Management: Shared Experience of European Conservation Practice.** Liverpool University Press, pp. 408--417.
 
 ****Buglife (2019)**** **Coastal sand dunes.** Habitat management guidance. Buglife -- The Invertebrate Conservation Trust, Peterborough.
-
-Burnham, K.P. and Anderson, D.R. (2002) Model Selection and Multimodel Inference: A Practical Information-Theoretic Approach. 2nd edn. New York: Springer.
 
 Calder, I.R. (2007) \"Forests and water --- Ensuring forest benefits outweigh water costs.\" **Forest Ecology and Management** 251, 110--120. doi:10.1016/j.foreco.2007.06.015
 
@@ -128,6 +126,8 @@ JNCC (2026) Y Twyni o Abermenai i Aberffraw / Abermenai to Aberffraw Dunes, Spec
 Jordahl, K., Van den Bossche, J., Fleischmann, M., Wasserman, J., McBride, P., Gerard, J., \... & Ward, B. (2020). *geopandas/geopandas: v0.8.1*. Zenodo. **https://doi.org/10.5281/zenodo.3946761**
 
 Kiflai, M. E. and Whitman, D. (2023) Morphologic, atmospheric, and oceanic drivers cause multi-temporal saltwater intrusion on a remote, sand island. **Water Resources Research**, 59. <https://doi.org/10.1029/2022WR033582>
+
+Knotters, M. and Bierkens, M.F.P. (1998) The relationship between time series models for water table depth and physical information. Report 167. Wageningen: DLO Winand Staring Centre. [**https://edepot.wur.nl/363139**](https://edepot.wur.nl/363139)
 
 Knotters, M. and Bierkens, M.F.P. (2000) Physical basis of time series models for water table depths. Water Resources Research, 36(1), pp. 181--188. [**https://doi.org/10.1029/1999WR900288**](https://doi.org/10.1029/1999WR900288)
 

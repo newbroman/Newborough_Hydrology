@@ -1,68 +1,68 @@
 Parameter,Well,Era,Value,Unit,Note
 trend_annual_pet,,2007-2025,1.9564598501113912,mm/yr,"OLS trend in annual Thornthwaite PET; complete seasons only, n=19"
 trend_annual_pet_t,,2007-2025,2.673237276776031,,t-statistic of trend_annual_pet
-trend_winter_rainfall,,2007-2025,4.630237358101083,mm/yr,"OLS trend in Oct-Mar rainfall, winter keyed to its October year; complete seasons only, n=18"
-trend_winter_rainfall_t,,2007-2025,1.0480355902750942,,t-statistic of trend_winter_rainfall
-trend_summer_balance,,2007-2025,-4.185612555877525,mm/yr,"OLS trend in Jun-Sep (JJAS) water balance P-PET; complete seasons only, n=19"
-trend_summer_balance_t,,2007-2025,-1.2816823146577725,,t-statistic of trend_summer_balance
-trend_winter_balance,,2007-2025,3.7396279761948574,mm/yr,"OLS trend in Oct-Mar water balance P-PET; complete seasons only, n=18"
-trend_winter_balance_t,,2007-2025,0.838783112076383,,t-statistic of trend_winter_balance
-trend_annual_balance,,2007-2025,1.1017857639235102,mm/yr,"OLS trend in annual water balance P-PET; complete seasons only, n=19"
-trend_annual_balance_t,,2007-2025,0.2726930878968045,,t-statistic of trend_annual_balance
+trend_winter_rainfall,,2007-2025,4.235059149305809,mm/yr,"OLS trend in Oct-Mar rainfall, winter keyed to its October year; complete seasons only, n=18"
+trend_winter_rainfall_t,,2007-2025,0.7930391748172738,,t-statistic of trend_winter_rainfall
+trend_summer_balance,,2007-2025,-3.9067950946245587,mm/yr,"OLS trend in Jun-Sep (JJAS) water balance P-PET; complete seasons only, n=19"
+trend_summer_balance_t,,2007-2025,-1.0344152315086523,,t-statistic of trend_summer_balance
+trend_winter_balance,,2007-2025,3.34444976739958,mm/yr,"OLS trend in Oct-Mar water balance P-PET; complete seasons only, n=18"
+trend_winter_balance_t,,2007-2025,0.6359186735689919,,t-statistic of trend_winter_balance
+trend_annual_balance,,2007-2025,0.22937577280583674,mm/yr,"OLS trend in annual water balance P-PET; complete seasons only, n=19"
+trend_annual_balance_t,,2007-2025,0.048734975843881215,,t-statistic of trend_annual_balance
 trend_annual_pet_1931_2025,,1931-2025,0.31987906145719347,mm/yr,"OLS trend in annual Thornthwaite PET over the 1931-2025 window, n=95. Nested with the other PET windows and sharing an end year: evidence that the rise is of long standing and steepening, NOT a test of acceleration."
 trend_annual_pet_1931_2025_t,,1931-2025,4.513203464811712,,t-statistic of trend_annual_pet_1931_2025
 trend_annual_pet_1960_2025,,1960-2025,0.5850515068522284,mm/yr,"OLS trend in annual Thornthwaite PET over the 1960-2025 window, n=66. Nested with the other PET windows and sharing an end year: evidence that the rise is of long standing and steepening, NOT a test of acceleration."
 trend_annual_pet_1960_2025_t,,1960-2025,5.03105236145866,,t-statistic of trend_annual_pet_1960_2025
 trend_annual_pet_1990_2025,,1990-2025,0.6656128988029741,mm/yr,"OLS trend in annual Thornthwaite PET over the 1990-2025 window, n=36. Nested with the other PET windows and sharing an end year: evidence that the rise is of long standing and steepening, NOT a test of acceleration."
 trend_annual_pet_1990_2025_t,,1990-2025,2.2023913237616326,,t-statistic of trend_annual_pet_1990_2025
-mean_annual_rain_long_record,,1931-2025,857.7702127659572,mm,"mean annual rainfall, RAF Valley, complete years only (n=94). This is the 'long-run average' the discussion of the 1990s attribution work is read against."
-sd_annual_rain_long_record,,1931-2025,111.66788106846049,mm,standard deviation of the annual totals over the same years
+mean_annual_rain_long_record,,1931-2025,995.6183456744673,mm,"mean annual rainfall, RAF Valley, complete years only (n=94). This is the 'long-run average' the discussion of the 1990s attribution work is read against."
+sd_annual_rain_long_record,,1931-2025,126.73773254769512,mm,standard deviation of the annual totals over the same years
 n_years_annual_rain_complete,,1931-2025,94.0,,years with all twelve monthly rainfall values
 n_years_annual_rain_incomplete,,1931-2025,1.0,,"calendar years present in the record but missing at least one monthly rainfall value, and therefore excluded from every annual rainfall statistic here"
 rain_months_missing_in_source,,1931-2025,1.0,,"months the Met Office marks '---' (more than two days unmeasured): Jun 1941. Carried as NaN, not as zero — see D-070."
-wettest_year_rain,,2000,1208.8,mm,highest annual total in the record
-driest_year_rain,,1945,592.1999999999998,mm,lowest annual total in the record
-mean_annual_rain_1930s,,1930s,859.1999999999999,mm,decade-mean annual rainfall over its usable years (n=9); NOT ranked — the record does not cover the whole decade
-mean_annual_rain_1940s,,1940s,819.0555555555553,mm,decade-mean annual rainfall over its usable years (n=9); ranked
-mean_annual_rain_1950s,,1950s,892.4599999999998,mm,decade-mean annual rainfall over its usable years (n=10); ranked
-mean_annual_rain_1960s,,1960s,900.6599999999999,mm,decade-mean annual rainfall over its usable years (n=10); ranked
-mean_annual_rain_1970s,,1970s,801.1799999999998,mm,decade-mean annual rainfall over its usable years (n=10); ranked
-mean_annual_rain_1980s,,1980s,856.4999999999998,mm,decade-mean annual rainfall over its usable years (n=10); ranked
-mean_annual_rain_1990s,,1990s,793.3799999999999,mm,decade-mean annual rainfall over its usable years (n=10); ranked
-mean_annual_rain_2000s,,2000s,890.5599999999998,mm,decade-mean annual rainfall over its usable years (n=10); ranked
-mean_annual_rain_2010s,,2010s,871.4099999999999,mm,decade-mean annual rainfall over its usable years (n=10); ranked
-mean_annual_rain_2020s,,2020s,910.7666666666665,mm,decade-mean annual rainfall over its usable years (n=6); NOT ranked — the record does not cover the whole decade
-driest_decade_mean_rain,,1990s,793.3799999999999,mm,"the driest decade in the record on complete years; the era field IS the answer to 'which decade'. Ranked against the 8 COMPLETE decades, not asserted; the part-decades 1930s, 2020s are excluded from the ranking but keep their own keys."
-wettest_decade_mean_rain,,1960s,900.6599999999999,mm,"the wettest COMPLETE decade, on the same basis"
-trend_annual_rain_1931_2025,,1931-2025,0.2404404655517075,mm/yr,"OLS trend in annual rainfall over the 1931-2025 window, n=94. Nested with the other rainfall windows and sharing an end year, exactly as the PET windows are: evidence about long standing, NOT a test of acceleration."
-trend_annual_rain_1931_2025_t,,1931-2025,0.5678262117532022,,t-statistic of trend_annual_rain_1931_2025
-trend_annual_rain_1960_2025,,1960-2025,0.5663730299551362,mm/yr,"OLS trend in annual rainfall over the 1960-2025 window, n=66. Nested with the other rainfall windows and sharing an end year, exactly as the PET windows are: evidence about long standing, NOT a test of acceleration."
-trend_annual_rain_1960_2025_t,,1960-2025,0.8018990477231848,,t-statistic of trend_annual_rain_1960_2025
-trend_annual_rain_1990_2025,,1990-2025,3.6217374517374514,mm/yr,"OLS trend in annual rainfall over the 1990-2025 window, n=36. Nested with the other rainfall windows and sharing an end year, exactly as the PET windows are: evidence about long standing, NOT a test of acceleration."
-trend_annual_rain_1990_2025_t,,1990-2025,1.9744066089780061,,t-statistic of trend_annual_rain_1990_2025
-mean_annual_rain_well_record,,2006-2025,890.8699999999997,mm,"mean annual precipitation over the complete calendar years of the well record (n=20); the report8 §3.1.2 headline, which until 2026-09-21 traced to nothing (the 2000s decade mean happens to round the same)."
-mean_annual_rain_pre_felling,,2006-2017,887.2999999999998,mm,mean annual precipitation over complete well-record years up to and including the 2017 clearfell (n=12); split derived from config.CLEARFELL_DATE_ISO.
-mean_annual_rain_post_felling,,2018-2025,896.2249999999999,mm,mean annual precipitation over complete well-record years after the clearfell (n=8).
-mean_annual_rain_record_fit_window,,2010-2025,886.1687499999998,mm,mean annual precipitation over the complete calendar years from RECORD_FIT_START (D-347; n=16): the window of Script 16's volumetric balance (16_water_bal_vol_table P_mm_yr)
-rain_pre_post_felling_diff,,2018-2025 vs 2006-2017,8.925000000000068,mm,"post minus pre; small relative to interannual variability, the basis for 'no meaningful rainfall difference' either side of the fell."
+wettest_year_rain,,2000,1333.0593112787205,mm,highest annual total in the record
+driest_year_rain,,1945,687.369618964949,mm,lowest annual total in the record
+mean_annual_rain_1930s,,1930s,997.2779071507671,mm,decade-mean annual rainfall over its usable years (n=9); NOT ranked — the record does not cover the whole decade
+mean_annual_rain_1940s,,1940s,950.6820417651923,mm,decade-mean annual rainfall over its usable years (n=9); ranked
+mean_annual_rain_1950s,,1950s,1035.8829620760864,mm,decade-mean annual rainfall over its usable years (n=10); ranked
+mean_annual_rain_1960s,,1960s,1045.4007447095087,mm,decade-mean annual rainfall over its usable years (n=10); ranked
+mean_annual_rain_1970s,,1970s,929.9337914933094,mm,decade-mean annual rainfall over its usable years (n=10); ranked
+mean_annual_rain_1980s,,1980s,994.144003112933,mm,decade-mean annual rainfall over its usable years (n=10); ranked
+mean_annual_rain_1990s,,1990s,947.4572476895885,mm,decade-mean annual rainfall over its usable years (n=10); ranked
+mean_annual_rain_2000s,,2000s,1037.2753883674336,mm,decade-mean annual rainfall over its usable years (n=10); ranked
+mean_annual_rain_2010s,,2010s,979.8714661100455,mm,decade-mean annual rainfall over its usable years (n=10); ranked
+mean_annual_rain_2020s,,2020s,1059.4714862612047,mm,decade-mean annual rainfall over its usable years (n=6); NOT ranked — the record does not cover the whole decade
+driest_decade_mean_rain,,1970s,929.9337914933094,mm,"the driest decade in the record on complete years; the era field IS the answer to 'which decade'. Ranked against the 8 COMPLETE decades, not asserted; the part-decades 1930s, 2020s are excluded from the ranking but keep their own keys."
+wettest_decade_mean_rain,,1960s,1045.4007447095087,mm,"the wettest COMPLETE decade, on the same basis"
+trend_annual_rain_1931_2025,,1931-2025,0.1925765213642305,mm/yr,"OLS trend in annual rainfall over the 1931-2025 window, n=94. Nested with the other rainfall windows and sharing an end year, exactly as the PET windows are: evidence about long standing, NOT a test of acceleration."
+trend_annual_rain_1931_2025_t,,1931-2025,0.40036109148616356,,t-statistic of trend_annual_rain_1931_2025
+trend_annual_rain_1960_2025,,1960-2025,0.40438469543720634,mm/yr,"OLS trend in annual rainfall over the 1960-2025 window, n=66. Nested with the other rainfall windows and sharing an end year, exactly as the PET windows are: evidence about long standing, NOT a test of acceleration."
+trend_annual_rain_1960_2025_t,,1960-2025,0.5088569093271185,,t-statistic of trend_annual_rain_1960_2025
+trend_annual_rain_1990_2025,,1990-2025,2.6438826563538425,mm/yr,"OLS trend in annual rainfall over the 1990-2025 window, n=36. Nested with the other rainfall windows and sharing an end year, exactly as the PET windows are: evidence about long standing, NOT a test of acceleration."
+trend_annual_rain_1990_2025_t,,1990-2025,1.2708153572290748,,t-statistic of trend_annual_rain_1990_2025
+mean_annual_rain_well_record,,2006-2025,1019.6057041962746,mm,"mean annual precipitation over the complete calendar years of the well record (n=20); the report8 §3.1.2 headline, which until 2026-09-21 traced to nothing (the 2000s decade mean happens to round the same)."
+mean_annual_rain_pre_felling,,2006-2017,1013.8024101067875,mm,mean annual precipitation over complete well-record years up to and including the 2017 clearfell (n=12); split derived from config.CLEARFELL_DATE_ISO.
+mean_annual_rain_post_felling,,2018-2025,1028.310645330505,mm,mean annual precipitation over complete well-record years after the clearfell (n=8).
+mean_annual_rain_record_fit_window,,2010-2025,1009.7214736667303,mm,mean annual precipitation over the complete calendar years from RECORD_FIT_START (D-347; n=16): the window of Script 16's volumetric balance (16_water_bal_vol_table P_mm_yr)
+rain_pre_post_felling_diff,,2018-2025 vs 2006-2017,14.508235223717406,mm,"post minus pre; small relative to interannual variability, the basis for 'no meaningful rainfall difference' either side of the fell."
 var_annual_pet_mean,,2007-2025,651.9939101030369,mm,"mean of the annual series, n=19"
 var_annual_pet_sd,,2007-2025,20.23759876694094,mm,standard deviation of the annual series
 var_annual_pet_cv_pct,,2007-2025,3.103955183222911,%,coefficient of variation: sd as a percentage of the mean. This is why PET separates from zero and a larger winter rainfall trend does not.
-var_winter_rainfall_mean,,2007-2025,511.01666666666654,mm,"mean of the annual series, n=18"
-var_winter_rainfall_sd,,2007-2025,97.52750592404537,mm,standard deviation of the annual series
-var_winter_rainfall_cv_pct,,2007-2025,19.08499512554295,%,coefficient of variation: sd as a percentage of the mean. This is why PET separates from zero and a larger winter rainfall trend does not.
+var_winter_rainfall_mean,,2007-2025,600.2661304330458,mm,"mean of the annual series, n=18"
+var_winter_rainfall_sd,,2007-2025,116.25701697181424,mm,standard deviation of the annual series
+var_winter_rainfall_cv_pct,,2007-2025,19.36757899166221,%,coefficient of variation: sd as a percentage of the mean. This is why PET separates from zero and a larger winter rainfall trend does not.
 pet_warming_dT,,1931-1960 vs 1996-2025,0.7288888888888874,degC,change in mean annual temperature between the first and last 30 complete years of the station record
 pet_warming_pct_T,,,7.204041291456176,%,"same comparison, as a percentage of the early-period mean"
 pet_warming_pct_PET,,,3.0029602360953422,%,change in mean annual Thornthwaite PET over the same comparison
 pet_warming_elasticity,,,0.4168438400896984,,"pct_PET / pct_T: the fraction of the warming signal the Thornthwaite PET series carries, I being in the denominator"
-winter_rainfall,,Oct-Mar,517.7249999999999,mm,"sum of monthly climatology, full-years well period 2006-2025"
-summer_rainfall,,Apr-Sep,373.145,mm,"sum of monthly climatology, full-years well period"
-rain_peak_mm,,month 12,108.59999999999998,mm,rainfall climatology peak
-rain_trough_mm,,month 4,45.66,mm,rainfall climatology trough
+winter_rainfall,,Oct-Mar,607.3416331032519,mm,"sum of monthly climatology, full-years well period 2006-2025"
+summer_rainfall,,Apr-Sep,412.2640710930225,mm,"sum of monthly climatology, full-years well period"
+rain_peak_mm,,month 12,128.15903706692865,mm,rainfall climatology peak
+rain_trough_mm,,month 4,47.28909431951397,mm,rainfall climatology trough
 pet_peak_mm,,month 7,106.92819617625867,mm,PET climatology peak
-centring_constant,,,19.50950509661819,mm/month,"cumulative-balance centring = mean monthly net (P-PET), Dec2004-Dec2025"
-cumbal_wl_r2,,,0.52831901111223,,"R^2, network-mean WL vs cumulative balance, lag 0, n=252"
-cumbal_wl_slope,,,0.00217023082712362,m/mm,regression slope (well level per mm cumulative balance)
+centring_constant,,,30.864667208969184,mm/month,"cumulative-balance centring = mean monthly net (P-PET), Dec2004-Dec2025"
+cumbal_wl_r2,,,0.6197724579892787,,"R^2, network-mean WL vs cumulative balance, lag 0, n=252"
+cumbal_wl_slope,,,0.0019769732402507003,m/mm,regression slope (well level per mm cumulative balance)
 reference_n_wells,,,66.0,count,reference-network wells in 00_02_well_network_summary.csv (full record)
 raf_valley_distance_km,,,16.271449904664305,km,straight-line distance from the centre of the canonical site map extent (config SITE_MAP_*) to RAF Valley (config RAF_VALLEY_OSGB_*)
 raf_valley_bearing_deg,,,315.9711063222463,deg,"bearing from the site centre to RAF Valley, degrees clockwise from grid north"
@@ -77,7 +77,7 @@ reference_summer_min_zone_count,shallower than SD15b,,0.0,wells,"reference netwo
 reference_summer_min_zone_count,SD15b to SD16 (dry slack zone),,27.0,wells,"reference network n=66, per-well mean annual summer minimum (00_02)"
 reference_summer_min_zone_count,at or deeper than SD16,,39.0,wells,"reference network n=66, per-well mean annual summer minimum (00_02)"
 reference_summer_min_zone_count,at or deeper than SD16_REC,,21.0,wells,"reference network n=66, per-well mean annual summer minimum (00_02)"
-reference_network_mean_wl_m,,,-0.7681143683660907,m,"pooled mean over every valid well-month of the reference network (n=16632 well-months, 66 wells; = the N_months-weighted mean of Mean_WL_m in 00_02); negative = below ground. report9 §4.1.2"
+reference_network_mean_wl_m,,,-0.7680797037089694,m,"pooled mean over every valid well-month of the reference network (n=16632 well-months, 66 wells; = the N_months-weighted mean of Mean_WL_m in 00_02); negative = below ground. report9 §4.1.2"
 reference_seasonal_amplitude_median_m,,,-0.6828361928104574,m,"median of Seasonal_amplitude_m (mean August minus mean February, signed; negative = deeper in August), reference network n=66 (00_02). report9 §4.1.2"
 reference_winter_max_above_ground_n,,,11.0,wells,"reference wells whose mean annual winter maximum (Oct-Mar) is above ground (Mean_Winter_Max_m > 0), of n=66 (00_02). report9 §4.1.2"
 reference_summer_min_zone_count_by_source,shallower than SD15b,curreli,0.0,wells,"reference network n=66, per-well mean annual summer minimum (00_02); levels 0.61 / 0.98 m below ground (curreli; D-242)"
@@ -101,8 +101,8 @@ pet_warming_early_mean_mm,,1931-1960,630.7934988742837,mm,mean annual Thornthwai
 pet_warming_late_mean_mm,,1996-2025,649.735976817353,mm,mean annual Thornthwaite PET over the last 30 complete years (00_05 period == late). report11 §6.4
 trend_summer_pet_full_record,,1931-2025,0.14817771853420522,mm/yr,"OLS trend in total Jun-Sep (JJAS) PET on year, complete seasons of the full record, n=95"
 trend_summer_pet_full_record_p,,1931-2025,0.00669918721514286,,two-sided p of trend_summer_pet_full_record. report10 §5.7.5
-trend_summer_rain_full_record,,1931-2025,-0.06574337862862864,mm/yr,"OLS trend in total Jun-Sep (JJAS) rainfall on year, complete seasons of the full record, n=94"
-trend_summer_rain_full_record_p,,1931-2025,0.8068888252586174,,two-sided p of trend_summer_rain_full_record. report10 §5.7.5
-wettest_winter_rain,,2000/01,744.9999999999999,mm,highest Oct-Mar rainfall total over the 94 complete winters of the full record (winters 1931/32 to 2024/25); the era field is the winter. report10 §5.8.1
-mean_winter_rain_full_record,,winters 1931/32 to 2024/25,494.1329787234043,mm,mean Oct-Mar rainfall total over the same 94 complete winters
-wettest_winter_rain_ratio,,2000/01,1.5076913140359751,,wettest_winter_rain / mean_winter_rain_full_record. report10 §5.8.1
+trend_summer_rain_full_record,,1931-2025,-0.19741350301028082,mm/yr,"OLS trend in total Jun-Sep (JJAS) rainfall on year, complete seasons of the full record, n=94"
+trend_summer_rain_full_record_p,,1931-2025,0.5188008086367563,,two-sided p of trend_summer_rain_full_record. report10 §5.7.5
+wettest_winter_rain,,1959/60,861.0111167649432,mm,highest Oct-Mar rainfall total over the 94 complete winters of the full record (winters 1931/32 to 2024/25); the era field is the winter. report10 §5.8.1
+mean_winter_rain_full_record,,winters 1931/32 to 2024/25,579.7051406291381,mm,mean Oct-Mar rainfall total over the same 94 complete winters
+wettest_winter_rain_ratio,,1959/60,1.4852569977739225,,wettest_winter_rain / mean_winter_rain_full_record. report10 §5.8.1

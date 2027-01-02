@@ -8,7 +8,7 @@ Transect_gradient_mm_per_100m,,,-0.4527941767678762,mm/100m,p=0.141
 Transect_gradient_p,,,0.14094484338340807,,p-value of the step-vs-distance regression through the impact and edge wells
 Transect_gradient_n_wells,,,5.0,wells,impact and edge wells the gradient is fitted on
 Transect_control_baseline_m,,,0.08949792494618314,m,"mean post-fell step of the control and reference wells, n=2"
-Rolling_b1_impact_pre,,,2.495833787992492,,
-Rolling_b1_impact_post,,,2.669484500543987,,
-Rolling_b1_shift,,,0.173650712551495,,toward C3
-Rolling_b1_c3_post,,,3.2200146869260498,,
+Rolling_b1_impact_pre,,,2.3642761120761264,,
+Rolling_b1_impact_post,,,2.4152163553980968,,
+Rolling_b1_shift,,,0.050940243321970335,,toward C3
+Rolling_b1_c3_post,,,2.916354305457662,,

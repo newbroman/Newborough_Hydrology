@@ -16,7 +16,7 @@ Requirements:
     pandas, numpy
 """
 
-__version__ = "1.34.0"  # 2026-12-27 (D-387; Martin, 27 Dec: "I prefer to actually interpolate the values across the 1 month dry gap. And this won't be too much of a stretch as shown by our analysis. Otherwise, I approve of your recommendations."): every one-month gap, a missed visit or a one-month dry spell, takes the straight-line fill between its neighbours with NO cap at the pipe bottom. _resolve_one_month_dry() now fills all of them and sets their observation state to "interpolated" (the 25 D-378 "dry, capped" months join its 5 "missed"); the D-378 test is kept in 01_dry_one_month.csv column d378_test as a record. Being interpolated, they leave the censored set (model_utils.CENSORED_STATES), so every fit reads them as levels and no score scores them (model_utils.filled_months). Longer dry spells are unchanged. Was "1.33.0"  # 2026-12-18 (D-378; Martin: "The pipeline fills gaps of one missing month, dry spells of one month should be treated similarly" / "That suggests that the reading isn't dry just missed if above the pipe bottom" / "approve, treat the 5 as missed and cap the 24"): _resolve_one_month_dry() - a one-month dry spell carries the one-month bridge like any missed visit, then is tested: if reaching the pipe bottom (model_utils.dry_bounds) needs a dip below the line through its neighbours deeper than the well has ever shown in that calendar month (measured triples), the dry record is doubtful and the month is a missed visit (state interpolated, value kept); otherwise it stays dry_recorded and its value is capped at the pipe bottom. 01_dry_one_month.csv lists every case. wells_all, wells_clean, wells_reference, wells_extended and observation_states are rewritten. Was "1.32.0"  # 2026-12-09 (T-49, emit-first; Martin 2026-12-08 "starts T16 and T49"): pet_trailing_vs_calendar_max_abs_pct, the largest monthly difference between the two heat-index forms (the Methods Supplement's "up to 16.6%"). Additive: no existing key or output moves. Was "1.31.0"  # 2026-11-27 (D-348): the record-coverage strip iterates over CLUSTER_LABELS (the five groups), not range(1, 6); no value change. Was "1.30.0"  # Hollingham (2026) - 2026-11-23 (J-31 follow-up). Emit-only: 01_report_numbers.csv gains the
+__version__ = "1.35.0"  # 2026-12-30 (changelog 2026-12-30b; SQ-25; Martin 2026-12-30: "we need to use the clan, faglan rainfall throughout the corpus"): 01_climate.csv's rain is the warren record (utils/warren_rain.py), and 01_rain_record.csv holds it beside RAF Valley's; the annual rainfall trend stays RAF Valley's. Was "1.34.0"  # 2026-12-27 (D-387; Martin, 27 Dec: "I prefer to actually interpolate the values across the 1 month dry gap. And this won't be too much of a stretch as shown by our analysis. Otherwise, I approve of your recommendations."): every one-month gap, a missed visit or a one-month dry spell, takes the straight-line fill between its neighbours with NO cap at the pipe bottom. _resolve_one_month_dry() now fills all of them and sets their observation state to "interpolated" (the 25 D-378 "dry, capped" months join its 5 "missed"); the D-378 test is kept in 01_dry_one_month.csv column d378_test as a record. Being interpolated, they leave the censored set (model_utils.CENSORED_STATES), so every fit reads them as levels and no score scores them (model_utils.filled_months). Longer dry spells are unchanged. Was "1.33.0"  # 2026-12-18 (D-378; Martin: "The pipeline fills gaps of one missing month, dry spells of one month should be treated similarly" / "That suggests that the reading isn't dry just missed if above the pipe bottom" / "approve, treat the 5 as missed and cap the 24"): _resolve_one_month_dry() - a one-month dry spell carries the one-month bridge like any missed visit, then is tested: if reaching the pipe bottom (model_utils.dry_bounds) needs a dip below the line through its neighbours deeper than the well has ever shown in that calendar month (measured triples), the dry record is doubtful and the month is a missed visit (state interpolated, value kept); otherwise it stays dry_recorded and its value is capped at the pipe bottom. 01_dry_one_month.csv lists every case. wells_all, wells_clean, wells_reference, wells_extended and observation_states are rewritten. Was "1.32.0"  # 2026-12-09 (T-49, emit-first; Martin 2026-12-08 "starts T16 and T49"): pet_trailing_vs_calendar_max_abs_pct, the largest monthly difference between the two heat-index forms (the Methods Supplement's "up to 16.6%"). Additive: no existing key or output moves. Was "1.31.0"  # 2026-11-27 (D-348): the record-coverage strip iterates over CLUSTER_LABELS (the five groups), not range(1, 6); no value change. Was "1.30.0"  # Hollingham (2026) - 2026-11-23 (J-31 follow-up). Emit-only: 01_report_numbers.csv gains the
 #   intervention and era dates as ISO rows - scraping_month, rescraping_month (SCRAPING_DATE_ISO, _2_ISO),
 #   scraping_era_last_month (the month before CLEARFELL_DATE_ISO), clearfell_era_split (CLEARFELL_ERA_SPLIT),
 #   clearfell_early_era_last_month (the month before it) - and cwb_detrend_start / _end (DETREND_START / _END).
@@ -170,7 +170,7 @@ from utils.paths import (
     DATA_WELLS_RAW, DATA_LOCATIONS_RAW, DATA_CLIMATE_RAW,
     DATA_WELL_ELEVATIONS, OUT_01_REPORT_NUMBERS,
     DATA_DIR,
-    INT_LOCATIONS, DATA_FOREST_BOUNDARY, INT_CLIMATE, INT_WELLS_CLEAN, INT_WELLS_ALL, INT_WELLS_CLEAN_MAOD,
+    INT_LOCATIONS, DATA_FOREST_BOUNDARY, INT_CLIMATE, INT_RAIN_RECORD, INT_WELLS_CLEAN, INT_WELLS_ALL, INT_WELLS_CLEAN_MAOD,
     DATA_FELLING_1998_1, DATA_FELLING_1998_2, DATA_FELLING_1998_3,
     DATA_BROADLEAF_RESTOCK, DATA_CLEARFELL,
     INT_WELLS_PROVENANCE,
@@ -182,6 +182,7 @@ from utils.paths import (
     DATA_WELL_METADATA, DATA_COASTLINE_ERODING, INT_DIST_COAST_VALIDATION,
 )
 from utils.buckets import month_bucket
+from utils.warren_rain import warren_rain
 from utils.data_utils import normalize_well_name, parse_met_date, clean_well_series
 from utils.comment_states import parse_comment_states, assemble_observation_states
 from utils.config import (SCRAPING_DATE_ISO, SCRAPING_DATE_2_ISO, CLEARFELL_ERA_SPLIT, DETREND_START, DETREND_END)
@@ -1157,11 +1158,19 @@ if __name__ == "__main__":
         + pd.to_numeric(climate["Min Temp (C)"], errors="coerce")
     ) / 2
     climate["PET"] = thornthwaite_pet_m(t_mean)
+    # THE RAIN (2026-12-30, Martin): Llanfaglan's months at Newborough's total, RAF Valley corrected elsewhere
+    # (utils/warren_rain.py). Valley's own rain stays in 01_rain_record.csv, and the annual trend below is its.
+    valley_rain = climate["P_m"].copy()
+    rain_table, rain_k = warren_rain(valley_rain)
+    climate["P_m"] = rain_table["P_m"]
+    rain_table.to_csv(INT_RAIN_RECORD, float_format="%.6g")
+    info(f"rain: Llanfaglan {rain_k['timing_first']:%b %Y} to {rain_k['timing_last']:%b %Y} ({rain_k['n_timing']} months) at Newborough's total "
+         f"({rain_k['ratio_total']:.3f} of Valley's); RAF Valley x {rain_k['ratio_total']:.3f} elsewhere")
     climate[["P_m", "PET"]].to_csv(INT_CLIMATE)
     # Annual-rainfall trend over the full record (report9 §4.1.1): complete calendar
     # years only — a year with any missing month (1941) or outside the record drops out.
     from scipy.stats import linregress
-    _ann = climate["P_m"].groupby(climate.index.year).agg(["sum", "count"])
+    _ann = valley_rain.groupby(climate.index.year).agg(["sum", "count"])
     _ann = _ann[_ann["count"] == 12]
     _lr = linregress(_ann.index.values.astype(float), _ann["sum"].values * 1000.0)
     rain_trend = {"slope": float(_lr.slope), "t": float(_lr.slope / _lr.stderr),

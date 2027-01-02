@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Supplementary_Material_v1_110.odt — do not edit. source-sha256=2cc7ae1e9ff1ada9 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Supplementary_Material_v1_111.odt — do not edit. source-sha256=0dd267c10ec19ac9 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Supplementary Material
@@ -39,15 +39,15 @@ The groundwater model of Betson et al. (2002) provides the single calibrated est
 
 The physical interpretation of β₁ is the fraction of a unit rainfall pulse that reaches the water table as a head rise, integrated over the monthly timestep. In an unconfined aquifer, this is governed by the depth of the unsaturated zone and the specific yield: a thick unsaturated zone above a large storage volume attenuates the rainfall-to-head transfer, producing a low β₁. A shallow, low-storage aquifer (thin unsaturated zone, low Sy) produces a high β₁ --- rainfall arrives at the water table quickly and raises it sharply. Although β₁ cannot be inverted algebraically to yield aquifer thickness without independent knowledge of the recharge flux and specific yield, its spatial pattern is a reliable proxy for the relative contrast in aquifer thickness across the site.
 
-The Eastern Block (C1: β₁ = 3.791; C2: β₁ = 3.513) and Western Dune open wells (C3o: β₁ = 3.130) contrast is consistent with the geological interpretation of Stratford et al. (2007): the Eastern Block sits on shallow till and estuarine deposits, producing a thin, storage-limited aquifer with a flashy response; the Western Dune occupies deep, clean aeolian sand, producing a capacious, buffered aquifer with an attenuated response. The Main Forest cluster (C4: β₁ = 2.407) is anomalously low even relative to C3o, reflecting canopy interception rather than additional aquifer depth --- consistent with the depth-dependent PET analysis (Script 15), which finds only weak depth coupling at C4 (best 1/L_E = 0.20 m⁻¹, against 0.90 and 1.05 m⁻¹ at C3o and C3f, and 0.00 m⁻¹ at C1). At C4 that best fit holds β₃ at its lower bound, so the record does not separate depth coupling from drainage there, and the result cannot rule capillary disconnection in or out. C3f (Western Dune, forest: β₁ = 2.352) shows a comparable value to C4, consistent with both clusters carrying the same Corsican pine canopy on the same deep sand substrate.
+The Eastern Block (C1: β₁ = 3.381; C2: β₁ = 3.166) and Western Dune open wells (C3o: β₁ = 2.871) contrast is consistent with the geological interpretation of Stratford et al. (2007): the Eastern Block sits on shallow till and estuarine deposits, producing a thin, storage-limited aquifer with a flashy response; the Western Dune occupies deep, clean aeolian sand, producing a capacious, buffered aquifer with an attenuated response. The Main Forest cluster (C4: β₁ = 2.264) is anomalously low even relative to C3o, reflecting canopy interception rather than additional aquifer depth --- consistent with the depth-dependent PET analysis (Script 15), which finds only weak depth coupling at C4 (best 1/L_E = 0.20 m⁻¹, against 0.55 and 1.05 m⁻¹ at C3o and C3f, and 0.00 m⁻¹ at C1). At C4 that best fit holds β₃ at its lower bound, so the record does not separate depth coupling from drainage there, and the result cannot rule capillary disconnection in or out. C3f (Western Dune, forest: β₁ = 2.167) shows a comparable value to C4, consistent with both clusters carrying the same Corsican pine canopy on the same deep sand substrate.
 
   --------- ---------------------------- ------- ------- ------- -----------------------------------------------------------------------------------
   Cluster   Label                        β₁      β₂      β₃      Geological context
-  C1        Lake Edge                    3.791   3.089   0.360   Shallow till/estuarine substrate (NH1, NH2 boreholes: 6.5 m); rapid lake exchange
-  C2        Dune                         3.513   2.568   0.178   Shallow till substrate consistent with C1; mature open dune
-  C3        C3o (Western Dune, open)     3.130   1.920   0.086   Deep aeolian sand; Water borehole ≥12.8 m; DEM ridge geometry
-  C4        Main Forest                  2.407   2.484   0.014   Same deep sand substrate as C3; low β₁ reflects 24% canopy interception
-  C5        C3f (Western Dune, forest)   2.352   1.288   0.081   Pine canopy on coastal sand; geomorphological thinning toward Menai Strait
+  C1        Lake Edge                    3.381   2.929   0.362   Shallow till/estuarine substrate (NH1, NH2 boreholes: 6.5 m); rapid lake exchange
+  C2        Dune                         3.166   2.378   0.175   Shallow till substrate consistent with C1; mature open dune
+  C3        C3o (Western Dune, open)     2.871   1.718   0.079   Deep aeolian sand; Water borehole ≥12.8 m; DEM ridge geometry
+  C4        Main Forest                  2.264   2.319   0.007   Same deep sand substrate as C3; low β₁ reflects 24% canopy interception
+  C5        C3f (Western Dune, forest)   2.167   1.128   0.072   Pine canopy on coastal sand; geomorphological thinning toward Menai Strait
   --------- ---------------------------- ------- ------- ------- -----------------------------------------------------------------------------------
 
 **Table S2.2.*** Cluster mechanistic coefficients (from Table 5, displacement-formulation SSM) and geological context. The β₁ contrast between Eastern Block (C1/C2) and the Western Dune (C3) is consistent with the stratigraphic interpretation of Stratford et al. (2007). C3 and C4 share the same deep aeolian sand body, confirmed by β₁ similarity after correcting for canopy interception and by Pearson affinity persistence post-felling. Borehole 3 (3.65 m, eastern margin) confirms progressive thinning toward the coast.*
@@ -64,7 +64,7 @@ The borehole constraints in Table S2.1 and the geological contrasts summarised i
 
 Several wells occupy geological settings that depart from their cluster's typical substrate. These are noted here for reference, as they would serve as boundary constraints for any future spatial model.
 
-CEH14 (241,292 E, 364,488 N), classified as C4, sits at the crest of the bedrock ridge at 14.4 m AOD with a mean water table head of 13.3 m AOD. The water table is approximately 1.1 m below ground surface here. CEH14 overlies irregular bedrock topography on the elevated ridge flank, where buried ridges impede lateral drainage --- consistent with its anomalous negative β₃. That coefficient is not significant, however (β₃ = −0.016, p = 0.24), and six of the nine C4 wells likewise carry a non-significant β₃ on the hundred-month per-well window, so CEH14 sits at the imprecise end of a cluster that is imprecisely resolved on that window; the negative sign should not be read as a result in its own right. Refitting each well on its full record leaves seven of the nine significant, with CEH13 and CEH14 the two that still fail, so the imprecision is largely a property of the window rather than of the cluster. Its water-balance residual is −0.010 m/month, the most negative in the network (§4.9.6, Figure 60).
+CEH14 (241,292 E, 364,488 N), classified as C4, sits at the crest of the bedrock ridge at 14.4 m AOD with a mean water table head of 13.3 m AOD. The water table is approximately 1.1 m below ground surface here. CEH14 overlies irregular bedrock topography on the elevated ridge flank, where buried ridges impede lateral drainage --- consistent with its very small β₃. That coefficient is not significant (0.005 month⁻¹, p = 0.84), and neither is β₃ at any other of the nine C4 wells under the fitted-level model, on the per-well comparison window or on the full record, so CEH14 is the clearest case of a cluster whose drainage is not identified. Its water-balance residual is not reported, because its fitted level lies above ground.
 
 Wells CEH7 (243,386 E, 363,613 N) and CEH8 (243,150 E, 363,382 N) sit at the far eastern estuarine margin of the site, where the DEM confirms ground elevation of 1.2--5.2 m AOD. Both represent coastal pinch-out positions where the aquifer thins to approximately 4.0 m. and their records are intermittent.
 
@@ -110,9 +110,9 @@ However, the PDE solver produced near-zero site-wide differences for forest mana
 
 First, the forest management scenarios modify β coefficients only for the C4 and C3f forest wells. These per-well β values are then IDW-interpolated to the 4,235-cell grid. Because the forest wells constitute a small minority of the 88-dipwell network, the modified β values are heavily diluted by the surrounding clusters during interpolation. The source term β₁·P_eff − β₂·PET therefore changes by only a small amount at each cell, and the resulting change in the steady-state head solution is proportionally small.
 
-Second, the internal drainage term β₃·h provides a stabilising feedback in the Helmholtz equation. C4 has the lowest β₃ in the network (0.018, compared with 0.057 for C3 and 0.064 for C2; Table 5). This means that in the C4 zone the drainage feedback is weak, and a moderate source term change produces only a small equilibrium head change.
+Second, the internal drainage term β₃·h provides a stabilising feedback in the Helmholtz equation. C4 has the lowest β₃ in the network (0.007, not distinguishable from zero, compared with 0.079 for C3o and 0.175 for C2; Table 5). This means that in the C4 zone the drainage feedback is weak, and a moderate source term change produces only a small equilibrium head change.
 
-Third, and most fundamentally, the steady-state PDE does not represent the elevated boundary condition at the ridge margin. The observed mean head at C4 (9.24 m AOD) is substantially higher than the mean at C3 (7.00 m AOD), and this contrast is not a product of C4's β coefficients: the C4 wells occupy the highest topographic positions in the dune system, on and against the bedrock ridge flank. The PDE source terms are parameterised from the SSM β coefficients alone and carry no representation of that boundary, so the solution understates the C4 water table under both baseline and scenario conditions and the difference between the two solutions is correspondingly small. The argument rests on topographic position, which is directly observed. It does not rest on a ridge-derived lateral flux: the corrected water-balance residual field (§4.9.6, Figure 60) provides no evidence for one, since CEH14 --- the well most proximal to the ridge --- carries the most negative residual in the network (−0.010 m/month), no well exceeds +0.02 m/month, and residual magnitude is uncorrelated with position on either axis (Spearman ρ = −0.14 on easting, p = 0.27; ρ = +0.16 on northing, p = 0.20). Whether any lateral flux exists at all cannot be resolved from the water-level record, and the rejection of the PDE approach does not depend on it.
+Third, and most fundamentally, the steady-state PDE does not represent the elevated boundary condition at the ridge margin. The observed mean head at C4 (9.24 m AOD) is substantially higher than the mean at C3 (7.00 m AOD), and this contrast is not a product of C4's β coefficients: the C4 wells occupy the highest topographic positions in the dune system, on and against the bedrock ridge flank. The PDE source terms are parameterised from the SSM β coefficients alone and carry no representation of that boundary, so the solution understates the C4 water table under both baseline and scenario conditions and the difference between the two solutions is correspondingly small. The argument rests on topographic position, which is directly observed. It does not rest on a ridge-derived lateral flux: the corrected water-balance residual field (§4.9.6, Figure 60) provides no evidence for one: the C4 median is −0.006 m/month, a small deficit where a lateral supply would leave a surplus; only 1 well in the network (NW3, on the open dune) exceeds +0.02 m/month; and neither the size of the residual (Spearman ρ = −0.06, p = 0.66) nor its sign (ρ = −0.10, p = 0.41) changes with northing, the direction of the ridge. Whether any lateral flux exists at all cannot be resolved from the water-level record, and the rejection of the PDE approach does not depend on it.
 
 A fully calibrated continuous-flow model would require, at minimum: (i) slug tests at two to three representative wells per cluster to constrain the spatial distribution of K (currently constrained only by the single calibrated value of Betson et al., 2002); and (ii) a ground-penetrating radar survey of aquifer thickness, with coring, to replace the indirect β₁-proxy constraints with direct measurements of thickness and specific yield. These are the same parameter-sparsity constraints that produced calibration difficulties in the Betson et al. (2002) MODFLOW model at this site.
 
@@ -120,7 +120,7 @@ For these reasons, the PDE approach was judged to overclaim relative to the data
 
 ## S3.4 Climate Scenarios in the Per-Well Framework
 
-Climate scenarios applied under the per-well framework are based on the UKCP18 Regional 12 km projections for Wales (Met Office, 2018) and the CHESS-SCAPE bias-corrected projections of Robinson et al. (2023). Two scenarios are carried forward into the Results (Section 4.13): UKCP18 2050s (2040--2069) applies a winter precipitation increase of +10%, summer precipitation decrease of −15%, winter PET increase of +5% and summer PET increase of +20%; UKCP18 2080s (2070--2099) applies +20%, −30%, +10% and +35% respectively for the same four terms. Both scenarios use RCP8.5 central-estimate (50th-percentile) values. Perturbations are applied per season, with winter defined as November--March and summer as May--September; the climatological baselines against which the perturbations are applied are the 2005--2026 monthly means from the RAF Valley climate record. The resulting Δh for each well is computed for each season separately, and the annual Δh is reported as the 0.5-weighted mean of the winter and summer equilibrium responses --- this convention captures the physically significant seasonal asymmetry between winter recharge and summer evaporative loss that an annual-mean forcing would obscure.
+Climate scenarios applied under the per-well framework are based on the UKCP18 Regional 12 km projections for Wales (Met Office, 2018) and the CHESS-SCAPE bias-corrected projections of Robinson et al. (2023). Two scenarios are carried forward into the Results (Section 4.13): UKCP18 2050s (2040--2069) applies a winter precipitation increase of +10%, summer precipitation decrease of −15%, winter PET increase of +5% and summer PET increase of +20%; UKCP18 2080s (2070--2099) applies +20%, −30%, +10% and +35% respectively for the same four terms. Both scenarios use RCP8.5 central-estimate (50th-percentile) values. Perturbations are applied per season, with winter defined as November--March and summer as May--September; the climatological baselines against which the perturbations are applied are the 2005--2026 monthly means of the climate record (rainfall from Llanfaglan\'s gauge and RAF Valley\'s, scaled to the warren\'s total; PET from RAF Valley\'s temperature; report Section 3.1.2). The resulting Δh for each well is computed for each season separately, and the annual Δh is reported as the 0.5-weighted mean of the winter and summer equilibrium responses --- this convention captures the physically significant seasonal asymmetry between winter recharge and summer evaporative loss that an annual-mean forcing would obscure.
 
 Three limitations on the interpretation of these outputs apply. First, the perturbations used are central-estimate values; the UKCP18 probabilistic range at the 10th and 90th percentiles spans roughly half to twice the central perturbation for precipitation and a broader range still for PET, so the Δh values reported here are a central point within a substantially wider envelope of plausible responses. Users of the interactive scenario viewer (scenario_viewer.html) can explore perturbations across the full 0.5--1.5× range of the seasonal sliders to visualise this envelope. Second, the equilibrium framework computes the steady-state response to sustained seasonal perturbations and does not resolve within-year dynamical propagation of recharge between winter and summer --- for example, the effect of a wetter winter on the summer minimum through carry-over storage is captured only to the extent that the SSM β₃ drainage coefficient encodes it in the fitted mean. Third, the framework holds the SSM β coefficients themselves fixed at their historical values; it does not allow for structural changes in the β coefficients under future climate (for example, a higher β₂ under consistently warmer summers through increased vapour pressure deficit). Within these limitations, the climate scenario output is the most quantitatively defensible use of the equilibrium framework: every cluster's response is derived from its own fitted β coefficients under a uniform climate perturbation that reflects the current best estimate for the site's regional climate trajectory, and the result reflects the physical partition of rainfall and PET sensitivity that the SSM has estimated from 21 years of observation.
 
@@ -128,11 +128,11 @@ Three limitations on the interpretation of these outputs apply. First, the pertu
 
 Forest management scenarios (full clearfell, 50% thinning, broadleaf conversion) apply canopy parameter changes only to the C4 and C3f forest wells, and the framework correctly produces a response confined to the C4/C3f zone. This is a feature of the framework, not a bug: under the SSM parameterisation, canopy management directly affects only the wells beneath the canopy, and there is no structural mechanism for canopy effects to propagate into the open dune clusters beyond the hydraulic gradient already implicit in the baseline heads. The BACI record is consistent with this structural feature: no well outside the felled compartment shows a detectable felling-specific response once common-mode climate variability is accounted for (§4.6.4), and the step at the felled well itself is an inconclusive trial.
 
-The clearfell scenario leaves β₂ unchanged and is anchored instead on the control-differenced BACI step at the felled well (WMC3 against the Forest controls, Script 10a): +0.108 m over the year and +0.128 m over October--March, at the scale of the 4.2 ha compartment. The winter step is suggestive, and the annual step lies between −0.090 and +0.108 m across the drift and climate models, a trial the record leaves inconclusive. Its flux sensitivity returns a share f of the canopy interception as recharge (30%, the share that reproduces that step), carried to a level only where Model B identifies β₃ (C3f, not C4). The 4.2 ha compartment is narrower than the drawdown reach, so a recharge gain there would spread into the surrounding forest: at WMC3 a disc of its size keeps about 15% of a full local gain (Script 20), which the felled well's β₁ cannot distinguish from none. Removing the canopy entirely is bounded by the open-dune end state (+0.535 m at C3f, +0.820 m at C4).
+The clearfell scenario leaves β₂ unchanged and is anchored instead on the control-differenced BACI step at the felled well (WMC3 against the Forest controls, Script 10a): +0.057 m over the year and +0.065 m over October--March, at the scale of the 4.2 ha compartment. The winter step is not significant, and the annual step lies between −0.034 and +0.057 m across the drift and climate models, a trial the record leaves inconclusive. Its flux sensitivity returns a share f of the canopy interception as recharge (12%, the share that reproduces that step), carried to a level only where Model B identifies β₃ (C3f, not C4). The 4.2 ha compartment is narrower than the drawdown reach, so a recharge gain there would spread into the surrounding forest: at WMC3 a disc of its size keeps about 15% of a full local gain (Script 20), which the felled well's β₁ cannot distinguish from none. Removing the canopy entirely is bounded by the open-dune end state (+0.542 m at C3f, +0.441 m at C4).
 
 A thinning gives a share of the clearfell step and of its returned share in proportion to the canopy removed; the scenarios assume 50% of the canopy removed, again with β₂ unchanged. After thinning, the remaining trees and the understorey take up part of the water released, so the saving shrinks as the stand recovers (Gebhardt et al., 2014).
 
-The broadleaf conversion scenario applies the seasonal β₂ profile (winter ×0.882, summer ×1.075) with interception unchanged. Weighted by evaporative demand, the summer increase outweighs the winter saving, and the framework predicts a small fall in level at C3f (−0.019 m). With the lower interception of a broadleaf canopy (15%, following the temperate deciduous meta-analysis of Komatsu et al., 2011) returned as recharge, it predicts a rise instead (+0.161 m at C3f). C4 is not projected, because its drainage term is not identified; catchment modelling on sandy soils favours that end (Sonnenborg et al., 2017). The phenological mechanism of §5.5.2 --- a larger winter recharge pulse under leafless canopy, drained before summer --- is a dynamical trajectory response that the equilibrium framework does not resolve.
+The broadleaf conversion scenario applies the seasonal β₂ profile (winter ×0.882, summer ×1.075) with interception unchanged. Weighted by evaporative demand, the summer increase outweighs the winter saving, and the framework predicts a small fall in level at C3f (−0.018 m). With the lower interception of a broadleaf canopy (15%, following the temperate deciduous meta-analysis of Komatsu et al., 2011) returned as recharge, it predicts a rise instead (+0.184 m at C3f). C4 is not projected, because its drainage term is not identified; catchment modelling on sandy soils favours that end (Sonnenborg et al., 2017). The phenological mechanism of §5.5.2 --- a larger winter recharge pulse under leafless canopy, drained before summer --- is a dynamical trajectory response that the equilibrium framework does not resolve.
 
 The Figure 83 hydrograph (§5.7.4) draws no broadleaf scenario: it shows the clearfell step at the felled well on the observed C4 cycle, and no scenario is carried to a C4 level because C4's drainage coefficient is not identified. The annual-mean output in 19_scenario_summary.csv remains the quantitatively citeable framework result.
 
@@ -173,72 +173,72 @@ The per-well equilibrium framework and climate/forestry scenario calculations ar
 **Table S4.1.** Individual Well WTF Specific Yield Estimates --- Newborough Warren 2005--2026: event-based median apparent storage coefficient (Sₐ) derived from the water table fluctuation (WTF) method (Healy and Cook, 2002) for the 66 reference-network wells. Cl. = cluster group under the k = 4 partition (C1 Lake Edge, C2 Dune, C3 Western Dune open wells (C3o), C4 Main Forest, C5 Western Dune forest wells (C3f)). n = number of qualifying monthly rising-limb events (criteria: Δh \> 5 mm, net recharge P − PET \> 10 mm). Q25/Q75 = interquartile range; a wide IQR reflects month-to-month variability in event estimates rather than measurement error. Wells in the forest groups C4 and C5 (C3f), marked Int. corr. = Yes, have net recharge adjusted for 24% canopy interception (Freeman, 2008). CEH12 (bedrock ridge --- WTF response reflects fractured rock) and CEH15 (forest slack floor --- slack topography dominates water table dynamics) are excluded from the IDW interpolation surface and do not appear here. Source: 18_wtf_01_well_sy_estimates.csv.
 
   ------- ---- ---- ------- ------- ------- -----
-  CEH11   C1   48   0.236   0.164   0.315   
-  CEH23   C1   42   0.206   0.111   0.252   
-  CEH25   C1   55   0.179   0.132   0.267   
-  CEH26   C1   48   0.212   0.114   0.271   
-  CEH27   C1   55   0.225   0.144   0.315   
-  CEH5    C1   57   0.208   0.165   0.277   
-  CEH6    C1   56   0.207   0.120   0.345   
-  D10     C2   49   0.277   0.224   0.377   
-  D15     C2   54   0.290   0.237   0.363   
-  D17     C2   55   0.273   0.204   0.362   
-  D38     C2   53   0.222   0.180   0.288   
-  D41     C2   46   0.248   0.204   0.317   
-  D43     C2   61   0.295   0.212   0.347   
-  D44     C2   50   0.228   0.163   0.319   
-  D5      C2   50   0.279   0.215   0.348   
-  D6      C2   58   0.268   0.200   0.365   
-  D7      C2   52   0.290   0.237   0.331   
-  D8      C2   47   0.262   0.200   0.381   
-  D9      C2   50   0.273   0.207   0.373   
-  L7      C2   62   0.290   0.236   0.349   
-  T41A    C2   55   0.245   0.178   0.336   
-  T41B    C2   46   0.233   0.174   0.322   
-  T41C    C2   47   0.229   0.200   0.316   
-  T41D    C2   47   0.268   0.204   0.339   
-  WMC1    C2   48   0.286   0.228   0.413   
-  CEH10   C2   54   0.266   0.168   0.373   
-  CEH24   C2   52   0.252   0.179   0.327   
-  CEH28   C2   41   0.244   0.189   0.313   
-  CEH40   C2   28   0.286   0.247   0.320   
-  CEH41   C2   38   0.307   0.261   0.355   
-  NW3     C2   42   0.278   0.199   0.355   
-  NW4     C2   46   0.253   0.181   0.338   
-  NW4B    C2   47   0.246   0.167   0.328   
-  D25     C3   46   0.312   0.262   0.396   
-  WMC2    C3   51   0.353   0.306   0.421   
-  CEH1    C3   56   0.287   0.227   0.378   
-  CEH18   C3   52   0.377   0.288   0.441   
-  CEH21   C3   27   0.400   0.353   0.440   
-  CEH36   C3   36   0.366   0.311   0.428   
-  CEH39   C3   37   0.350   0.302   0.403   
-  CEH4    C3   44   0.352   0.247   0.409   
-  CEH42   C3   35   0.352   0.290   0.386   
-  CEH9    C3   42   0.343   0.271   0.387   
-  NW1     C3   58   0.254   0.206   0.363   
-  NW13    C3   48   0.253   0.214   0.344   
-  NW2     C3   57   0.264   0.212   0.360   
-  NW5     C3   45   0.311   0.246   0.350   
-  NW6     C3   37   0.282   0.221   0.387   
-  NW7     C3   40   0.333   0.284   0.397   
-  WMC4    C3   52   0.257   0.210   0.349   
-  CEH32   C4   50   0.242   0.181   0.355   Yes
-  CEH13   C4   42   0.228   0.170   0.320   Yes
-  CEH14   C4   45   0.204   0.120   0.278   Yes
-  CEH2    C4   47   0.233   0.194   0.285   Yes
-  CEH20   C4   49   0.252   0.214   0.323   Yes
-  CEH30   C4   50   0.274   0.215   0.350   Yes
-  CEH33   C4   50   0.259   0.204   0.348   Yes
-  CEH34   C4   51   0.261   0.211   0.340   Yes
-  NW10    C4   58   0.252   0.194   0.338   Yes
-  CEH16   C5   47   0.285   0.240   0.397   Yes
-  CEH17   C5   34   0.331   0.247   0.402   Yes
-  CEH19   C5   38   0.349   0.280   0.427   Yes
-  CEH31   C5   43   0.294   0.234   0.384   Yes
-  NW11    C5   57   0.180   0.148   0.245   Yes
-  NW9     C5   51   0.327   0.247   0.401   Yes
-  WMC3    C5   39   0.302   0.227   0.384   Yes
+  CEH11   C1   44   0.275   0.212   0.328   
+  CEH23   C1   41   0.237   0.182   0.286   
+  CEH25   C1   52   0.224   0.174   0.292   
+  CEH26   C1   45   0.236   0.191   0.301   
+  CEH27   C1   50   0.258   0.193   0.352   
+  CEH5    C1   55   0.255   0.207   0.346   
+  CEH6    C1   49   0.232   0.162   0.285   
+  D10     C2   39   0.321   0.290   0.407   
+  D15     C2   45   0.351   0.291   0.417   
+  D17     C2   51   0.350   0.280   0.417   
+  D38     C2   51   0.274   0.220   0.343   
+  D41     C2   42   0.339   0.263   0.395   
+  D43     C2   48   0.330   0.286   0.414   
+  D44     C2   44   0.292   0.236   0.370   
+  D5      C2   42   0.346   0.281   0.413   
+  D6      C2   50   0.348   0.259   0.395   
+  D7      C2   43   0.333   0.269   0.386   
+  D8      C2   42   0.339   0.274   0.389   
+  D9      C2   46   0.334   0.279   0.415   
+  L7      C2   51   0.328   0.290   0.389   
+  T41A    C2   47   0.279   0.233   0.369   
+  T41B    C2   43   0.311   0.247   0.370   
+  T41C    C2   44   0.300   0.262   0.372   
+  T41D    C2   38   0.326   0.267   0.371   
+  WMC1    C2   35   0.352   0.271   0.392   
+  CEH10   C2   45   0.326   0.246   0.385   
+  CEH24   C2   47   0.299   0.225   0.349   
+  CEH28   C2   40   0.301   0.245   0.411   
+  CEH40   C2   25   0.383   0.324   0.439   
+  CEH41   C2   31   0.375   0.298   0.418   
+  NW3     C2   38   0.328   0.247   0.414   
+  NW4     C2   45   0.342   0.240   0.392   
+  NW4B    C2   46   0.330   0.242   0.378   
+  D25     C3   34   0.367   0.305   0.438   
+  WMC2    C3   35   0.394   0.337   0.442   
+  CEH1    C3   45   0.339   0.282   0.401   
+  CEH18   C3   29   0.387   0.301   0.449   
+  CEH21   C3   12   0.426   0.401   0.469   
+  CEH36   C3   24   0.413   0.380   0.448   
+  CEH39   C3   25   0.414   0.349   0.462   
+  CEH4    C3   29   0.396   0.310   0.450   
+  CEH42   C3   25   0.394   0.338   0.431   
+  CEH9    C3   29   0.362   0.312   0.421   
+  NW1     C3   49   0.304   0.264   0.375   
+  NW13    C3   42   0.309   0.250   0.374   
+  NW2     C3   52   0.308   0.267   0.377   
+  NW5     C3   33   0.357   0.285   0.436   
+  NW6     C3   31   0.332   0.292   0.402   
+  NW7     C3   28   0.366   0.300   0.424   
+  WMC4    C3   50   0.324   0.268   0.397   
+  CEH32   C4   43   0.273   0.222   0.380   Yes
+  CEH13   C4   43   0.278   0.187   0.343   Yes
+  CEH14   C4   42   0.216   0.154   0.294   Yes
+  CEH2    C4   45   0.292   0.237   0.349   Yes
+  CEH20   C4   46   0.310   0.253   0.391   Yes
+  CEH30   C4   47   0.299   0.262   0.386   Yes
+  CEH33   C4   47   0.298   0.265   0.391   Yes
+  CEH34   C4   50   0.317   0.253   0.399   Yes
+  NW10    C4   51   0.274   0.220   0.362   Yes
+  CEH16   C5   41   0.363   0.282   0.421   Yes
+  CEH17   C5   28   0.367   0.293   0.428   Yes
+  CEH19   C5   28   0.348   0.310   0.438   Yes
+  CEH31   C5   41   0.360   0.273   0.413   Yes
+  NW11    C5   59   0.239   0.188   0.312   Yes
+  NW9     C5   37   0.355   0.277   0.420   Yes
+  WMC3    C5   30   0.322   0.282   0.409   Yes
   ------- ---- ---- ------- ------- ------- -----
 
 ## S4.2 Reproducibility
@@ -249,11 +249,11 @@ The per-well WTF specific yield estimates tabulated in Table S4.1 are computed b
 
 ## S5.1 Purpose
 
-An earlier boundary-subsidy argument attributed a persistent water-balance residual at forest-margin wells --- most visibly a positive residual at CEH14 --- to lateral recharge derived from the northern rock ridge. It rested on two lines of evidence: a spatially structured pattern of positive residuals concentrated along the forest--dune boundary, and a closure argument that no other plausible flux could account for the monthly deficit. The corrected residual field (Script 20, 2026-08-06; §4.9.6, Figure 60) removes both. Sixty-five of the sixty-six reference wells now fall within ±0.01 m/month, the field shows no gradient on either axis, no well exceeds +0.02 m/month, and CEH14 is the most negative well in the network at −0.010 m/month. The balance closes without requiring an additional flux. The residual-lag analysis described below was designed as an independent, falsifiable test of the transport mechanism and is retained as a bound on what the 21-year monthly record could have detected: if ridge-derived recharge is delivered as a time-varying pulse, then water travelling from the ridge to successive dune wells must arrive at those wells with travel times that increase as a function of distance. The time structure of the SSM residuals, cross-correlated against rainfall, should therefore carry a distance-dependent lag signature. This Note documents the test and reports the null result.
+An earlier boundary-subsidy argument attributed a persistent water-balance residual at forest-margin wells --- most visibly a positive residual at CEH14 --- to lateral recharge derived from the northern rock ridge. It rested on two lines of evidence: a spatially structured pattern of positive residuals concentrated along the forest--dune boundary, and a closure argument that no other plausible flux could account for the monthly deficit. The corrected residual field (Script 20, 2026-08-06; §4.9.6, Figure 60) removes both. In the present field 57 of the 65 wells with a residual fall within ±0.01 m/month, the residual shows no gradient towards the ridge (on northing, ρ = −0.10, p = 0.41; it falls from west to east, ρ = −0.42), only 1 well (NW3, on the open dune) exceeds +0.02 m/month, and the C4 median is slightly negative (−0.006 m/month). CEH14 itself carries no residual under the fitted-level model, because its fitted level lies above ground. The balance closes without requiring an additional flux. The residual-lag analysis described below was designed as an independent, falsifiable test of the transport mechanism and is retained as a bound on what the 21-year monthly record could have detected: if ridge-derived recharge is delivered as a time-varying pulse, then water travelling from the ridge to successive dune wells must arrive at those wells with travel times that increase as a function of distance. The time structure of the SSM residuals, cross-correlated against rainfall, should therefore carry a distance-dependent lag signature. This Note documents the test and reports the null result.
 
 ## S5.2 Extended State-Space Model
 
-The single-period SSM fitted in Section 3.4.3 expresses the water table increment as a function of contemporaneous rainfall, where h_disp_prev(t) = DRAINAGE_DATUM + h(t−1) is the displacement above the 3.7 m drainage datum at the start of month t:
+The single-period SSM fitted in Section 3.4.3 expresses the water table increment as a function of contemporaneous rainfall, where h_disp_prev(t) = DRAINAGE_DATUM + h(t−1) is the displacement above the model's 3.7 m reference depth at the start of month t:
 
 Δh(t) = α_B + β₁·P(t) − β₂·PET(t) − β₃·h_disp_prev(t) + ε(t)
 
@@ -263,11 +263,11 @@ To remove this confound, the residual-lag test uses an extended model that expli
 
 Δh(t) = α_B + β₁₀·P(t) + β₁₁·P(t−1) − β₂·PET(t) − β₃·h_disp_prev(t) + ε′(t)
 
-The β₁₀ and β₁₁ coefficients absorb the vadose-zone response between them; any remaining lag structure in ε′(t) is therefore post-vadose and is the candidate ridge-transport signal. Fitted coefficients show that the extended parameterisation is only partly identified: β₁₁ is statistically significant (p \< 0.05) at 32 of the 66 wells, and its sign is mixed (negative at 33 wells, positive at 33), so the two rainfall terms do not partition the vadose-zone response cleanly at every well. The cluster-median lagged-response fraction β₁₁ / (β₁₀ + β₁₁) nonetheless rises across the open-dune-to-forest sequence, from −0.08 in C1 and −0.03 in C2 to +0.08 in C3 and +0.27 in C4 (C5 +0.16), consistent with the slower drainage of forest soils. Mean R² rises only marginally, from 0.758 under the single-period model to 0.768 under the extended model across the 63 wells fitted by both: the second rainfall term buys very little explanatory power, which is consistent with β₁₀ and β₁₁ dividing one vadose-zone response between them rather than capturing two distinct processes. Per-well fits are in 23_ridge_lag_fits.csv and 22_model_b_fits.csv. The extended model is used solely for this diagnostic test; the β₁, β₂, β₃ and α_B values reported in the main text remain the authoritative parameterisation for all other analyses.
+The β₁₀ and β₁₁ coefficients absorb the vadose-zone response between them; any remaining lag structure in ε′(t) is therefore post-vadose and is the candidate ridge-transport signal. Fitted coefficients show that the extended parameterisation is only partly identified: β₁₁ is statistically significant (p \< 0.05) at 39 of the 66 wells, and its sign is mixed (negative at 25 of those wells, positive at 14), so the two rainfall terms do not partition the vadose-zone response cleanly at every well. The cluster-median lagged-response fraction β₁₁ / (β₁₀ + β₁₁) nonetheless rises across the open-dune-to-forest sequence, from −0.20 in C1 and −0.12 in C2 to +0.07 in C3o and +0.21 in C4 (C3f +0.09), consistent with the slower response of the forest wells. Mean R² rises only marginally, from 0.788 under the single-period model to 0.796 under the extended model across the 63 wells fitted by both: the second rainfall term buys very little explanatory power, which is consistent with β₁₀ and β₁₁ dividing one vadose-zone response between them rather than capturing two distinct processes. Per-well fits are in 23_ridge_lag_fits.csv and 22_model_b_fits.csv. The extended model is used solely for this diagnostic test; the β₁, β₂, β₃ and α_B values reported in the main text remain the authoritative parameterisation for all other analyses.
 
 ## S5.3 Cross-Correlation and Pre-Whitening
 
-For each well with at least 140 months of data (n = 63 after excluding CEH3, CEH4, CEH7, CEH8, CEH37 and llynrhos for reasons noted below), the Pearson cross-correlation r(ε′(t), P(t − N)) was computed for lags N = 0 to 12 months. Prior to cross-correlation, both the rainfall and residual series were pre-whitened using a first-order autoregressive filter: x′(t) = x(t) − φ·x(t−1), where φ is the AR(1) coefficient of the rainfall series (+0.207 at RAF Valley). Wells whose residuals retained AR(1) structure above \|φ\| = 0.2 were additionally pre-whitened against their own residual autocorrelation before the common filter was applied. Statistical significance was evaluated using the Bartlett 95% confidence interval for a white-noise series, \|r\| ≥ 1.96/√N, which for typical series lengths gives a threshold of approximately 0.15.
+For each well with at least 140 months of data (n = 66 after excluding CEH3, CEH4, CEH7, CEH8, CEH37 and llynrhos for reasons noted below), the Pearson cross-correlation r(ε′(t), P(t − N)) was computed for lags N = 0 to 12 months. Prior to cross-correlation, both the rainfall and residual series were pre-whitened using a first-order autoregressive filter: x′(t) = x(t) − φ·x(t−1), where φ is the AR(1) coefficient of the rainfall series. Wells whose residuals retained AR(1) structure above \|φ\| = 0.2 were additionally pre-whitened against their own residual autocorrelation before the common filter was applied. Statistical significance was evaluated using the Bartlett 95% confidence interval for a white-noise series, \|r\| ≥ 1.96/√N, which for typical series lengths gives a threshold of approximately 0.15.
 
 Wells excluded from the test: CEH3 (tidal boundary --- outside the SSM operational domain), CEH4 (coastal erosion drift plus post-2017 clearfell drawdown confounding any lag signal), CEH7, CEH8, CEH37 (standard upstream exclusions carried over from §4.10.5); llynrhos (lake-stage well, not a dune-aquifer observation). Wells beyond the 140-month minimum were retained without further filtering.
 
@@ -275,13 +275,13 @@ Wells excluded from the test: CEH3 (tidal boundary --- outside the SSM operation
 
 The test metric is the Spearman rank correlation between each well's peak-correlation lag N\* and its Euclidean distance from the ridge reference point at (E = 241750, N = 364500, OSGB36) --- a representative coordinate for the nearest point of the northern rock ridge to the dune field. Under the ridge-transport hypothesis, Spearman ρ should be significantly positive.
 
-Of 66 wells fitted, 50 had a peak cross-correlation that exceeded the Bartlett significance threshold. Across these 50 wells the peak lag has a mean of 2.36 months, a median of 2 months and a standard deviation of 1.48 months: 43 wells peak at lag 2, 5 at lag 3, 1 at lag 5 and 1 at lag 12, with no systematic geographic pattern. The Spearman rank correlation between peak lag and ridge distance was ρ = −0.158 (p = 0.27) --- no distance structure whatever. Cluster mean peak lags are 2.00 months at C1, 2.00 at C2, 2.00 at C3o and 4.00 at C4; one C3f well reaches the significance threshold, at lag 2. Of the 50, 49 carry a cluster assignment --- CEH22 is fitted and significant but sits outside the k = 4 partition, so the per-cluster counts sum to 49. A Mann-Whitney comparison of the C4 ridge-adjacent wells against the C2 and C3o dune-body wells does return significantly longer lags at C4 (4.00 against 2.00 months; U = 184.0, p \< 0.001, computed from the peak lags in 23_ridge_lag_fits.csv), but that ordering is a cluster-level contrast in drainage behaviour rather than a distance effect: within the network as a whole, lag is uncorrelated with ridge distance. The hypothesis of distance-dependent ridge transport is not supported.
+Of 66 wells fitted, 49 had a peak cross-correlation that exceeded the Bartlett significance threshold. Across these 49 wells the peak lag has a mean of 5.00 months, a median of 5 months and a standard deviation of 2.96 months: 15 wells peak at lag 2, 6 at lag 3, 7 at lag 5 and 2 at lag 12, with no systematic geographic pattern. The Spearman rank correlation between peak lag and ridge distance was ρ = −0.117 (p = 0.42) --- no distance structure whatever. Cluster mean peak lags are 2.71 months at C1, 4.88 at C2, 6.64 at C3o and 4.44 at C4; the 5 C3f wells above the threshold average 6 months. All 49 carry a cluster assignment. A Mann-Whitney comparison of the C4 ridge-adjacent wells against the C2 and C3o dune-body wells returns no difference in lag (4.44 against 4.67 months; U = 85.5, p = 0.83, computed from the peak lags in 23_ridge_lag_fits.csv): within the network as a whole, lag is uncorrelated with ridge distance. The hypothesis of distance-dependent ridge transport is not supported.
 
-The magnitude of coupling does not single out the ridge margin. Mean peak \|r\| among significant wells is highest at C1 (0.281) and C2 (0.237), and the ridge-adjacent C4 wells (0.185) sit within the same narrow band as the geologically separate C3o wells (0.190). At the individual wells previously highlighted, CEH13 peaks at r = +0.23, CEH34 at +0.21, CEH14 at +0.19, NW10 at +0.19 and CEH2 at +0.15, all in C4, against NW1 at +0.15 in C3o --- a spread too narrow to support a ridge-specific coupling signal. Neither the strength of rainfall coupling nor its timing is distance-structured.
+The magnitude of coupling does not single out the ridge margin. Mean peak \|r\| among significant wells lies in a narrow band across the clusters: 0.202 at C1, 0.199 at the ridge-adjacent C4 wells, 0.178 at the geologically separate C3o wells and 0.172 at C2. At the individual wells previously highlighted, CEH13 peaks at r = +0.21, CEH34 at +0.20, CEH14 at +0.18, NW10 at +0.26 and CEH2 at −0.16, all in C4, against NW1 at −0.18 in C3o: no common sign or size that would mark a ridge-specific coupling signal. Neither the strength of rainfall coupling nor its timing is distance-structured.
 
 ## S5.5 Interpretation
 
-The null distance-lag result does not rule out ridge-derived recharge. It rules out one specific form of it: event-driven, pulse-delivered transport in which monthly rainfall on the ridge propagates to the dune field with travel times that scale with distance. The alternative interpretation --- that ridge recharge is delivered as a near-steady baseflow, sufficiently smoothed by its transit through fractured bedrock that its month-to-month variance falls below the detection threshold of monthly water-level records --- is consistent with the null. A steady baseflow of this kind would manifest observationally as a constant positive contribution to the local water balance at wells along the flow path, which is precisely what the SSM residual α_B already absorbs. That predicted signature is, however, absent from the corrected residual field: the C4 median is −0.007 m/month and no forest well carries a residual above +0.02 m/month. The steady-baseflow reading is therefore consistent with the lag-test null but unsupported by the water balance, and the two mechanisms remain indistinguishable from water-level data alone only in the weak sense that neither is evidenced.
+The null distance-lag result does not rule out ridge-derived recharge. It rules out one specific form of it: event-driven, pulse-delivered transport in which monthly rainfall on the ridge propagates to the dune field with travel times that scale with distance. The alternative interpretation --- that ridge recharge is delivered as a near-steady baseflow, sufficiently smoothed by its transit through fractured bedrock that its month-to-month variance falls below the detection threshold of monthly water-level records --- is consistent with the null. A steady baseflow of this kind would manifest observationally as a constant positive contribution to the local water balance at wells along the flow path, which is precisely what the SSM residual α_B already absorbs. That predicted signature is, however, absent from the corrected residual field: the C4 median is −0.006 m/month and no forest well carries a residual above +0.02 m/month. The steady-baseflow reading is therefore consistent with the lag-test null but unsupported by the water balance, and the two mechanisms remain indistinguishable from water-level data alone only in the weak sense that neither is evidenced.
 
 The main report's treatment of the water-balance residual (§5.2.1) no longer advances a ridge contribution: with the corrected field the balance closes without requiring an additional flux, and the residual is discussed there as a model-adequacy diagnostic rather than as evidence of a boundary subsidy. Definitive resolution of the transport mechanism would require either a ridge-crest rain gauge paired with bedrock piezometers, or direct geochemical tracer work on the ridge--dune flow path. Both are identified as priority further work in §5.9.
 
@@ -303,23 +303,23 @@ Three complementary tests are computed from the residuals ε(t) produced by Scri
 
 **(ii) Independent PET proxy.** A correlation of the residual against PET itself would be trivially zero because OLS fitting makes residuals orthogonal to every regressor by construction. Instead, the residual is correlated against monthly sunshine hours from the RAF Valley record --- a direct radiation-based measurement that is not in the regression. If Thornthwaite underestimates summer PET in a way that β₂ has not absorbed, high-insolation months should carry disproportionately negative residuals, yielding a systematic negative Pearson r.
 
-**(iii) Spatial pattern within clusters.** For C3 (Western-block open dune), the cluster is split by Euclidean distance from the ridge reference point used in S5 at a 1 km threshold (7 forest-adjacent wells, 10 warren-interior wells), and a Mann-Whitney test asks whether forest-adjacent wells have systematically smaller seasonal amplitudes than warren-interior wells --- as would be expected if a steady ridge baseflow were flattening the residual at ridge-proximal locations.
+**(iii) Spatial pattern within clusters.** For C3 (Western-block open dune), the cluster is split by Euclidean distance from the ridge reference point used in S5 at a 1 km threshold (2 forest-adjacent wells, 8 warren-interior wells, all C3o), and the comparison asks whether forest-adjacent wells have systematically smaller seasonal amplitudes than warren-interior wells --- as would be expected if a steady ridge baseflow were flattening the residual at ridge-proximal locations.
 
 ## S6.3 Result: the PET Hypothesis Is Not Supported
 
-The sunshine-hours correlation is consistently negative in sign across every cluster, with network mean r = −0.036 and per-cluster means ranging from −0.015 (C4 Main Forest) to −0.064 (C1 Lake Edge). None of the 63 wells exceeds the Bartlett 95% significance threshold of \|r\| = 0.15 --- all 63 fall inside the null band. The sign is directionally consistent with Thornthwaite slightly underestimating radiation-driven PET, but the magnitude of the bias is below the resolution of the monthly water-level data to detect.
+The sunshine-hours correlation has no consistent sign across the clusters, with network mean r = 0.014 and per-cluster means ranging from −0.016 (C1 Lake Edge) to +0.037 (C3o, Western Dune open). None of the 63 wells exceeds the Bartlett 95% significance threshold of \|r\| = 0.15 --- all 63 fall inside the null band. If Thornthwaite\'s index misses radiation-driven PET, the bias is below the resolution of the monthly water-level data to detect.
 
-The winter-minus-summer residual is small and of either sign, from −1 mm in C3f to +9 mm in C3o (C1 +7 mm, C2 0 mm, C4 +4 mm). These are an order of magnitude smaller than the month-to-month variability of the residuals themselves (typical well-level residual standard deviation of order 0.1 m) and should not be read as a summer-AET signal, although the C3o difference is distinguishable from zero (p = 0.0002). Notably, C4 --- the cluster where canopy interception would most plausibly produce Thornthwaite miscalibration --- has the weakest sunshine correlation of any cluster, indicating that the cluster-mean β₂ has absorbed forest-specific AET behaviour reasonably well despite the simplicity of the fitted model.
+The winter-minus-summer residual is small and of either sign, from −4 mm in C3f to +6 mm in C3o (C1 +3 mm, C2 −3 mm, C4 +1 mm). These are an order of magnitude smaller than the month-to-month variability of the residuals themselves (typical well-level residual standard deviation of order 0.1 m) and should not be read as a summer-AET signal, although the C3o and C3f differences, which are of opposite sign, are each distinguishable from zero (p = 0.0026 at both). Notably, C4 --- the cluster where canopy interception would most plausibly produce Thornthwaite miscalibration --- has a sunshine correlation inside the same null band as every other cluster, and of the opposite sign to the one that missed summer demand would leave, indicating that the cluster-mean β₂ has absorbed forest-specific AET behaviour reasonably well despite the simplicity of the fitted model.
 
-The C3 within-cluster split also returns a null: forest-adjacent C3 wells (n = 8) have smaller seasonal amplitudes than warren-interior wells (n = 14) --- 0.0109 m against 0.0118 m; Mann-Whitney U = 50.0, p = 0.36, alternative "adjacent \< interior". The direction is the one a steady-ridge-baseflow mechanism would predict, but the difference is under a millimetre and not significant, so it carries no evidential weight either way.
+The C3o within-cluster split gives no support to a steady ridge baseflow either. The forest-adjacent wells have the larger mean seasonal amplitude, 0.011 m against 0.008 m, the opposite of what a flattening baseflow would produce; with only two wells in the forest-adjacent group (and eight in the interior) the difference cannot be tested and carries no evidential weight.
 
 ## S6.4 What the Residuals Actually Look Like
 
-The per-cluster seasonal climatologies reveal a structure that fits none of the candidate mechanisms cleanly: the annual cycle is bimodal, with positive residuals in January--February AND June--July, and negative troughs in April--May and September--October. The sinusoidal fit captures this poorly, which is why the fitted amplitudes appear modest relative to the visible annual range. The fitted sinusoid peaks in late autumn or winter in every open-dune cluster --- C1, C2 and C3 all in December, C5 in November --- and later, in February, at C4, the shift at the forest cluster being consistent with its slower drainage. Across the network, 50 of the 63 wells peak between November and March and not one peaks in the May--August summer band.
+The per-cluster seasonal climatologies reveal a structure that fits none of the candidate mechanisms cleanly: the annual cycle is bimodal, with negative troughs in April and September in every cluster (September the deeper except at C1) and positive residuals between them, in winter and in early to mid summer. The sinusoidal fit captures this poorly, which is why the fitted amplitudes appear modest relative to the visible annual range. The fitted sinusoid peaks between midwinter and early spring in every cluster, earliest at C3f and latest at C4. Of the 49 cluster-level wells, 30 peak between November and March and 0 in the May--August summer band.
 
 This bimodal structure is not the signature of unmodelled summer AET, which would produce a single summer trough. It is not the signature of flat steady ridge baseflow, which would produce no annual cycle at all. And it is not a simple winter-recharge-nonlinearity signature, which would produce a single winter peak. Its most parsimonious interpretation is that a linear lumped-parameter model with time-invariant β coefficients is a rough approximation of a system whose soil-moisture storage operates nonlinearly across the annual cycle --- wet-winter saturation increasing recharge efficiency beyond what the cluster-mean β₁ represents, shoulder-season soil drying reducing it below, and the whole cycle modulated by seasonal variation in vegetation water use that a constant β₂ cannot track.
 
-The spatial pattern of seasonal amplitude nonetheless shows a coherent structure: the two largest amplitudes in the network are CEH14 (0.040 m) and CEH13 (0.026 m), both C4 forest-margin wells, against a network median of order 0.010 m; C4 has the largest cluster-mean amplitude (0.015 m) of any cluster. The two fields do not coincide, however: CEH14 carries the most negative water-balance residual in the network (−0.010 m/month; Figure 60, §4.9.6), at the opposite end of that distribution from the open-dune wells that lead it (NW3, CEH23, NW6). The rest of the C4 cluster sits within the general network spread rather than standing out. The elevated seasonal variance at CEH14 and CEH13 is therefore not accompanied by an elevated water-balance residual, which weakens the reading that larger seasonal boundary fluxes are responsible and leaves the alternative --- that cluster-mean β values are a worse approximation at ridge-margin wells than at dune-interior wells --- as the better-supported of the two. Water-level data alone cannot settle it.
+The spatial pattern of seasonal amplitude nonetheless shows a coherent structure: the two largest amplitudes in the network are at CEH14 and CEH13, both C4 forest-margin wells, and C4 has the largest cluster-mean amplitude (0.020 m) of any cluster, against 0.004 m at C3f, the smallest. The two fields do not coincide, however: the C4 median water-balance residual is slightly negative (−0.006 m/month; Figure 60, §4.9.6), and the largest positive residuals are at NW3, CEH4 and NW6, none of them in the forest. The elevated seasonal variance at CEH14 and CEH13 is therefore not accompanied by an elevated water-balance residual, which weakens the reading that larger seasonal boundary fluxes are responsible and leaves the alternative --- that cluster-mean β values are a worse approximation at ridge-margin wells than at dune-interior wells --- as the better-supported of the two. Water-level data alone cannot settle it.
 
 ## S6.5 Combined Conclusion from S5 and S6
 
@@ -329,7 +329,7 @@ The residual does not show the distance-dependent lag signature of event-driven 
 
 The residual does not show the summer-negative signature of unmodelled Thornthwaite underestimation of atmospheric demand (S6).
 
-The main text of §5.2.1 has been framed accordingly: the model explains 50--70% of month-to-month variance in Δh depending on cluster, and the unexplained portion is real and spatially structured (concentrated at the forest margin) but cannot be uniquely attributed to any single physical mechanism from water-level data alone. The fitted residual α_B remains the most defensible summary statistic for the steady-state boundary contribution; the underlying mechanism is most plausibly a combination of steady ridge baseflow, nonlinear soil-moisture storage dynamics not captured by the linear SSM, and minor β coefficient miscalibration, in proportions that cannot be resolved without additional measurement of the kind identified as priority further work in §5.9.
+The main text of §5.2.1 has been framed accordingly: the model explains 77--87% of month-to-month variance in Δh depending on cluster, and the unexplained portion is real and spatially structured (concentrated at the forest margin) but cannot be uniquely attributed to any single physical mechanism from water-level data alone. The fitted residual α_B remains the most defensible summary statistic for the steady-state boundary contribution; the underlying mechanism is most plausibly a combination of steady ridge baseflow, nonlinear soil-moisture storage dynamics not captured by the linear SSM, and minor β coefficient miscalibration, in proportions that cannot be resolved without additional measurement of the kind identified as priority further work in §5.9.
 
 ## S6.6 Reproducibility
 
@@ -341,97 +341,97 @@ This analysis is implemented in 24_residual_seasonality.py, which like Scripts 2
 
 The equilibrium wetness index (EWI) is the steady-state water-table level implied by each well\'s fitted state-space coefficients under long-term mean climate. Because its forcing is the long-term normal rather than a specific observation window, it is climate-window-independent and computable from a shorter record than the five-year mean spring level (MSL5) requires. Section 3.7.6 of the main report defines the index and its uncertainty; Section 4.8.4 reports its calibration onto the MSL5 scale and its cross-validation against the Ellenberg-F vegetation data. This note carries the full per-well reconstruction that Section 4.8.4 refers to.
 
-The calibration is scoped to the open-dune network (clusters C1--C3, reference and extended wells). Of the 63 open-dune wells carrying an index, 61 also carry an observed MSL5 and set the calibration; the remaining two have no valid five-year spring window and are reconstructed only. The 21 forest wells (C4, C5) are reconstructed but held out of scope: their coefficients are the least constrained on the site, and the reconstruction there is too coarse to place a well across a Curreli et al. (2013) slack threshold. All 84 wells are listed, with the scoping carried explicitly in the Status column, so that the boundary of the calibration is visible rather than implied. CEH13 and CEH14 do not appear: the drainage coefficient is the denominator of the equilibrium expression and is near zero or negative at both, leaving the index undefined.
+The calibration is scoped to the open-dune network (clusters C1--C3, reference and extended wells). Of the 61 open-dune wells carrying an index, 60 also carry an observed MSL5 and set the calibration; the remaining one has no valid five-year spring window and is reconstructed only. The 22 wells marked out of scope (the C4 and C5 forest wells, NW1 and NW2) are reconstructed but held out of scope: their coefficients are the least constrained on the site, and the reconstruction there is too coarse to place a well across a Curreli et al. (2013) slack threshold. All 83 wells are listed, with the scoping carried explicitly in the Status column, so that the boundary of the calibration is visible rather than implied. CEH13 and CEH14 do not appear: the drainage coefficient is the denominator of the equilibrium expression and is near zero or negative at both, leaving the index undefined.
 
-Standard errors propagate uncertainty in the fitted coefficients through the equilibrium expression. The variant tabulated here propagates the drainage coefficient alone, which is the dominant term because the equilibrium displacement is inversely proportional to it; a first-order propagation over all three coefficients is carried alongside it in the source CSV. The propagation is anchored on the equilibrium displacement rather than on the datum-referenced index value: subtracting the constant drainage datum shifts the value but not its uncertainty, and anchoring on the shifted value understates the error, severely so at wells whose equilibrium level sits close to the datum. These standard errors are substantially larger than the sampling error on a five-year MSL5 mean at every well, which is the basis for treating the index as a complement to MSL5 rather than a replacement for it.
+Standard errors propagate uncertainty in the fitted coefficients through the equilibrium expression. The variant tabulated here propagates the drainage coefficient alone, which is the dominant term because the equilibrium displacement is inversely proportional to it; a first-order propagation over all three coefficients is carried alongside it in the source CSV. The propagation is anchored on the equilibrium displacement rather than on the index value: subtracting the constant reference depth shifts the value but not its uncertainty, and anchoring on the shifted value understates the error, severely so at wells whose equilibrium level sits close to that depth. These standard errors are substantially larger than the sampling error on a five-year MSL5 mean at every well, which is the basis for treating the index as a complement to MSL5 rather than a replacement for it.
 
-**Table S7.**1. Equilibrium wetness index and MSL5 reconstruction, per well (n = 84). Levels are metres below ground surface, negative below the surface. The index is reconstructed from the open-dune calibration MSL5 = +0.392 + 0.955·EWI (r = 0.96, RMSE = 76 mm), fitted on the 61 in-scope wells carrying an observed five-year mean spring level. A further 2 open-dune well(s) carry an index but no valid five-year spring window and are reconstructed only; the 21 C4/C5 forest wells are reconstructed but held out of scope, their coefficients being the least constrained on the site. Status reads: \'Calibration\', an in-scope well that entered the fit; \'Reconstructed\', in scope but with no observed spring level; \'Out of scope\', a forest well outside the calibration\'s scope. Standard errors on the index propagate the drainage coefficient alone, the dominant term; the full three-coefficient variant is carried in 26_equilibrium_wetness_index_per_well.csv. Source: 26_equilibrium_wetness_index_per_well.csv, 26_ewi_msl5_comparison.csv.
+**Table S7.**1. Equilibrium wetness index and MSL5 reconstruction, per well (n = 83). Levels are metres below ground surface, negative below the surface. The index is reconstructed from the open-dune calibration MSL5 = +0.305 + 0.985·EWI (r = 0.95, RMSE = 92 mm), fitted on the 60 in-scope wells carrying an observed five-year mean spring level. One further open-dune well carries an index but no valid five-year spring window and is reconstructed only; the 22 wells marked out of scope (the C4/C5 forest wells, NW1 and NW2) are reconstructed but held out of scope, their coefficients being the least constrained on the site. Status reads: \'Calibration\', an in-scope well that entered the fit; \'Reconstructed\', in scope but with no observed spring level; \'Out of scope\', a forest well outside the calibration\'s scope. Standard errors on the index propagate the drainage coefficient alone, the dominant term; the full three-coefficient variant is carried in 26_equilibrium_wetness_index_per_well.csv. Source: 26_equilibrium_wetness_index_per_well.csv, 26_ewi_msl5_comparison.csv.
 
-  ------- ----------- ---------------------------- -------- -------- ------ -------- -------- ------ ---------------
-  CEH11   Reference   C1 (Lake Edge)               0.2495   -0.549   530    -0.233   -0.220   14     Calibration
-  CEH23   Reference   C1 (Lake Edge)               0.3613   -0.382   439    -0.159   -0.059   101    Calibration
-  CEH25   Reference   C1 (Lake Edge)               0.3874   -0.396   446    -0.107   -0.073   34     Calibration
-  CEH26   Reference   C1 (Lake Edge)               0.3472   -0.388   440    -0.149   -0.064   85     Calibration
-  CEH27   Reference   C1 (Lake Edge)               0.2652   -0.356   489    -0.045   -0.034   12     Calibration
-  CEH5    Reference   C1 (Lake Edge)               0.2689   -0.423   463    -0.114   -0.099   15     Calibration
-  CEH6    Reference   C1 (Lake Edge)               0.4145   -0.274   394    -0.049   0.045    95     Calibration
-  P2      Extended    C1 (Lake Edge)               0.5390   -0.336   408    -0.205   -0.014   191    Calibration
-  CEH10   Reference   C2 (Dune)                    0.1572   -1.301   629    -0.880   -0.944   -64    Calibration
-  CEH24   Reference   C2 (Dune)                    0.1907   -0.359   699    0.015    -0.037   -52    Calibration
-  CEH28   Reference   C2 (Dune)                    0.2410   -0.439   612    -0.128   -0.114   14     Calibration
-  CEH40   Reference   C2 (Dune)                    0.1467   -0.582   823    -0.309   -0.251   58     Calibration
-  CEH41   Reference   C2 (Dune)                    0.1290   -0.472   840    -0.143   -0.145   -3     Calibration
-  D10     Reference   C2 (Dune)                    0.1524   -0.413   754    -0.050   -0.088   -38    Calibration
-  D15     Reference   C2 (Dune)                    0.1371   -0.361   762    0.055    -0.038   -93    Calibration
-  D17     Reference   C2 (Dune)                    0.2040   -0.345   797    -0.035   -0.023   12     Calibration
-  D38     Reference   C2 (Dune)                    0.1909   -0.673   613    -0.257   -0.339   -82    Calibration
-  D41     Reference   C2 (Dune)                    0.2226   -0.402   605    -0.097   -0.078   19     Calibration
-  D43     Reference   C2 (Dune)                    0.1594   -0.606   578    -0.207   -0.275   -68    Calibration
-  D44     Reference   C2 (Dune)                    0.2258   -0.664   548    -0.305   -0.330   -25    Calibration
-  D5      Reference   C2 (Dune)                    0.1766   -0.537   722    -0.168   -0.208   -40    Calibration
-  D6      Reference   C2 (Dune)                    0.1730   -0.517   620    -0.138   -0.189   -51    Calibration
-  D7      Reference   C2 (Dune)                    0.1492   -0.520   690    -0.108   -0.192   -84    Calibration
-  D8      Reference   C2 (Dune)                    0.1583   -0.384   780    -0.058   -0.061   -3     Calibration
-  D9      Reference   C2 (Dune)                    0.1130   -0.534   914    -0.130   -0.206   -76    Calibration
-  L7      Reference   C2 (Dune)                    0.1402   -1.578   389    -1.137   -1.212   -75    Calibration
-  NW3     Reference   C2 (Dune)                    0.1912   -0.575   513    -0.178   -0.245   -67    Calibration
-  NW4     Reference   C2 (Dune)                    0.2193   -0.369   697    -0.102   -0.047   55     Calibration
-  NW4B    Reference   C2 (Dune)                    0.2391   -0.389   627    -0.118   -0.065   53     Calibration
-  T41A    Reference   C2 (Dune)                    0.1795   -0.428   727    0.017    -0.103   -120   Calibration
-  T41B    Reference   C2 (Dune)                    0.2045   -0.340   709    -0.053   -0.018   35     Calibration
-  T41C    Reference   C2 (Dune)                    0.1914   -0.380   645    -0.073   -0.057   15     Calibration
-  T41D    Reference   C2 (Dune)                    0.2288   -0.577   560    -0.269   -0.247   22     Calibration
-  WMC1    Reference   C2 (Dune)                    0.1644   -0.545   745    -0.235   -0.216   18     Calibration
-  CEH37   Extended    C2 (Dune)                    0.1699   -0.460   515    0.037    -0.134   -171   Calibration
-  CEH7    Extended    C2 (Dune)                    0.2385   -0.528   522    -0.162   -0.200   -38    Calibration
-  CEH8    Extended    C2 (Dune)                    0.1445   -0.573   606    -0.299   -0.243   56     Calibration
-  PE      Extended    C2 (Dune)                    0.2082   -0.759   659    -0.511   -0.423   89     Calibration
-  PW      Extended    C2 (Dune)                    0.1431   -0.669   780    -0.402   -0.336   66     Calibration
-  CEH1    Reference   C3o (Western Dune, open)     0.0572   -0.731   1466   -0.165   -0.396   -231   Calibration
-  CEH18   Reference   C3o (Western Dune, open)     0.1269   -0.919   823    -0.586   -0.576   10     Calibration
-  CEH21   Reference   C3o (Western Dune, open)     0.0911   -1.126   862    -0.848   -0.776   72     Calibration
-  CEH36   Reference   C3o (Western Dune, open)     0.1402   -0.670   755    -0.393   -0.337   56     Calibration
-  CEH39   Reference   C3o (Western Dune, open)     0.0679   -0.528   1276   -0.174   -0.199   -25    Calibration
-  CEH4    Reference   C3o (Western Dune, open)     0.1243   -0.810   736    -0.493   -0.472   21     Calibration
-  CEH42   Reference   C3o (Western Dune, open)     0.1363   -0.445   823    -0.082   -0.120   -38    Calibration
-  CEH9    Reference   C3o (Western Dune, open)     0.0593   -0.747   1336   -0.371   -0.411   -39    Calibration
-  D25     Reference   C3o (Western Dune, open)     0.1158   -0.580   817    -0.133   -0.250   -116   Calibration
-  NW1     Reference   C3o (Western Dune, open)     0.1261   -1.616   621    -1.165   -1.248   -83    Out of scope
-  NW13    Reference   C3o (Western Dune, open)     0.1352   -0.770   761    -0.334   -0.433   -99    Calibration
-  NW2     Reference   C3o (Western Dune, open)     0.1102   -0.835   897    -0.348   -0.496   -148   Out of scope
-  NW5     Reference   C3o (Western Dune, open)     0.0789   -0.737   1266   -0.290   -0.401   -111   Calibration
-  NW6     Reference   C3o (Western Dune, open)     0.1142   -0.576   857    -0.199   -0.246   -47    Calibration
-  NW7     Reference   C3o (Western Dune, open)     0.0569   -1.377   1009   -0.923   -1.018   -95    Calibration
-  WMC2    Reference   C3o (Western Dune, open)     0.0938   -0.627   932    -0.233   -0.295   -62    Calibration
-  WMC4    Reference   C3o (Western Dune, open)     0.1248   -0.812   774    -0.369   -0.473   -105   Calibration
-  CEH22   Extended    C3o (Western Dune, open)     0.1720   -0.607   411    -0.473   -0.276   198    Calibration
-  CEH3    Extended    C3o (Western Dune, open)     0.2396   -1.132   395    -1.027   -0.782   245    Calibration
-  CEH35   Extended    C3o (Western Dune, open)     0.1671   -0.692   762    -0.552   -0.358   194    Calibration
-  CEH38   Extended    C3o (Western Dune, open)     0.1309   -0.714   640    -0.499   -0.379   120    Calibration
-  NW8     Extended    C3o (Western Dune, open)     0.1111   -1.489   826    -1.322   -1.126   196    Calibration
-  NW8B    Extended    C3o (Western Dune, open)     0.0844   -1.544   670    -1.125   -1.179   -54    Calibration
-  P1      Extended    C3o (Western Dune, open)     0.1474   -0.347   1115            -0.025          Reconstructed
-  CEH2    Reference   C4 (Main Forest)             0.0370   -1.233   1825   -0.733   -0.879   -146   Out of scope
-  CEH20   Reference   C4 (Main Forest)             0.0271   -1.253   2435   -0.857   -0.898   -42    Out of scope
-  CEH30   Reference   C4 (Main Forest)             0.0367   -1.691   1512   -1.353   -1.321   32     Out of scope
-  CEH32   Reference   C4 (Main Forest)             0.0106   -1.504   5575   -1.281   -1.140   141    Out of scope
-  CEH33   Reference   C4 (Main Forest)             0.0233   -1.679   2361   -1.350   -1.309   41     Out of scope
-  CEH34   Reference   C4 (Main Forest)             0.0118   -0.683   5660   -0.411   -0.349   62     Out of scope
-  NW10    Reference   C4 (Main Forest)             0.0244   -1.119   2499   -0.560   -0.770   -210   Out of scope
-  CEH15   Extended    C4 (Main Forest)             0.0457   -1.326   1324   -0.698   -0.969   -271   Out of scope
-  FE1     Extended    C4 (Main Forest)             0.0236   -0.857   2656   -0.355   -0.517   -162   Out of scope
-  FE4     Extended    C4 (Main Forest)             0.0385   -1.645   1645   -1.153   -1.277   -124   Out of scope
-  LIS1    Extended    C4 (Main Forest)             0.0441   -0.871   2008   -0.319   -0.530   -212   Out of scope
-  CEH16   Reference   C3f (Western Dune, forest)   0.0554   -0.972   1439   -0.646   -0.628   18     Out of scope
-  CEH17   Reference   C3f (Western Dune, forest)   0.1003   -2.161   520    -1.893   -1.774   119    Out of scope
-  CEH19   Reference   C3f (Western Dune, forest)   0.1037   -1.008   879    -0.761   -0.662   99     Out of scope
-  CEH31   Reference   C3f (Western Dune, forest)   0.1271   -1.577   664    -1.300   -1.211   89     Out of scope
-  NW11    Reference   C3f (Western Dune, forest)   0.0925   -0.867   996    -0.382   -0.526   -144   Out of scope
-  NW9     Reference   C3f (Western Dune, forest)   0.0887   -0.899   1097   -0.592   -0.557   34     Out of scope
-  WMC3    Reference   C3f (Western Dune, forest)   0.0996   -1.217   799    -0.877   -0.863   14     Out of scope
-  FE2     Extended    C3f (Western Dune, forest)   0.0502   -1.705   957    -1.269   -1.334   -65    Out of scope
-  FE3     Extended    C3f (Western Dune, forest)   0.1066   -1.984   539    -1.641   -1.603   38     Out of scope
-  ------- ----------- ---------------------------- -------- -------- ------ -------- -------- ------ ---------------
+  ------- ----------- ---------------------------- -------- -------- ------- -------- -------- ------ ---------------
+  CEH11   Reference   C1 (Lake Edge)               0.2659   -0.538   447     -0.233   -0.224   9      Calibration
+  CEH23   Reference   C1 (Lake Edge)               0.3695   -0.378   408     -0.159   -0.066   93     Calibration
+  CEH25   Reference   C1 (Lake Edge)               0.3975   -0.388   407     -0.107   -0.077   30     Calibration
+  CEH26   Reference   C1 (Lake Edge)               0.3504   -0.382   410     -0.149   -0.071   78     Calibration
+  CEH27   Reference   C1 (Lake Edge)               0.2756   -0.345   433     -0.045   -0.034   11     Calibration
+  CEH5    Reference   C1 (Lake Edge)               0.2838   -0.410   421     -0.114   -0.099   15     Calibration
+  CEH6    Reference   C1 (Lake Edge)               0.4390   -0.265   343     -0.049   0.044    94     Calibration
+  P2      Extended    C1 (Lake Edge)               0.5592   -0.338   355     -0.205   -0.028   178    Calibration
+  CEH10   Reference   C2 (Dune)                    0.1649   -1.284   572     -0.880   -0.959   -79    Calibration
+  CEH24   Reference   C2 (Dune)                    0.1852   -0.351   631     0.015    -0.041   -56    Calibration
+  CEH28   Reference   C2 (Dune)                    0.2331   -0.430   595     -0.128   -0.118   10     Calibration
+  CEH40   Reference   C2 (Dune)                    0.1439   -0.574   800     -0.309   -0.260   50     Calibration
+  CEH41   Reference   C2 (Dune)                    0.1254   -0.461   815     -0.143   -0.148   -6     Calibration
+  D10     Reference   C2 (Dune)                    0.1582   -0.396   705     -0.050   -0.085   -35    Calibration
+  D15     Reference   C2 (Dune)                    0.1397   -0.343   711     0.055    -0.032   -87    Calibration
+  D17     Reference   C2 (Dune)                    0.1853   -0.334   689     -0.035   -0.024   12     Calibration
+  D38     Reference   C2 (Dune)                    0.2204   -0.649   519     -0.257   -0.334   -77    Calibration
+  D41     Reference   C2 (Dune)                    0.2193   -0.396   554     -0.097   -0.084   12     Calibration
+  D43     Reference   C2 (Dune)                    0.1779   -0.585   505     -0.207   -0.271   -64    Calibration
+  D44     Reference   C2 (Dune)                    0.2323   -0.653   495     -0.305   -0.338   -32    Calibration
+  D5      Reference   C2 (Dune)                    0.1820   -0.523   673     -0.168   -0.210   -42    Calibration
+  D6      Reference   C2 (Dune)                    0.1749   -0.503   586     -0.138   -0.190   -52    Calibration
+  D7      Reference   C2 (Dune)                    0.1693   -0.493   578     -0.108   -0.181   -73    Calibration
+  D8      Reference   C2 (Dune)                    0.1600   -0.372   724     -0.058   -0.061   -3     Calibration
+  D9      Reference   C2 (Dune)                    0.1214   -0.511   812     -0.130   -0.198   -68    Calibration
+  L7      Reference   C2 (Dune)                    0.1554   -1.556   342     -1.137   -1.227   -90    Calibration
+  NW3     Reference   C2 (Dune)                    0.1979   -0.557   480     -0.178   -0.243   -65    Calibration
+  NW4     Reference   C2 (Dune)                    0.2263   -0.358   639     -0.102   -0.047   55     Calibration
+  NW4B    Reference   C2 (Dune)                    0.2416   -0.382   591     -0.118   -0.071   47     Calibration
+  T41A    Reference   C2 (Dune)                    0.1956   -0.407   642     0.017    -0.096   -112   Calibration
+  T41B    Reference   C2 (Dune)                    0.2001   -0.333   647     -0.053   -0.022   30     Calibration
+  T41C    Reference   C2 (Dune)                    0.1973   -0.369   571     -0.073   -0.058   15     Calibration
+  T41D    Reference   C2 (Dune)                    0.2303   -0.569   519     -0.269   -0.255   14     Calibration
+  WMC1    Reference   C2 (Dune)                    0.1676   -0.533   699     -0.235   -0.220   15     Calibration
+  CEH37   Extended    C2 (Dune)                    0.1729   -0.455   458     0.037    -0.143   -180   Calibration
+  CEH7    Extended    C2 (Dune)                    0.2448   -0.487   476     -0.162   -0.174   -12    Calibration
+  CEH8    Extended    C2 (Dune)                    0.1331   -0.528   650     -0.299   -0.215   84     Calibration
+  PE      Extended    C2 (Dune)                    0.2085   -0.770   582     -0.511   -0.453   59     Calibration
+  PW      Extended    C2 (Dune)                    0.1551   -0.673   708     -0.402   -0.357   45     Calibration
+  CEH1    Reference   C3o (Western Dune, open)     0.0653   -0.675   1263    -0.165   -0.360   -195   Calibration
+  CEH18   Reference   C3o (Western Dune, open)     0.1284   -0.903   766     -0.586   -0.584   2      Calibration
+  CEH21   Reference   C3o (Western Dune, open)     0.0822   -1.117   837     -0.848   -0.795   53     Calibration
+  CEH36   Reference   C3o (Western Dune, open)     0.1445   -0.659   714     -0.393   -0.343   50     Calibration
+  CEH39   Reference   C3o (Western Dune, open)     0.0667   -0.505   1201    -0.174   -0.192   -18    Calibration
+  CEH4    Reference   C3o (Western Dune, open)     0.1444   -0.786   631     -0.493   -0.468   24     Calibration
+  CEH42   Reference   C3o (Western Dune, open)     0.1387   -0.435   740     -0.082   -0.123   -41    Calibration
+  CEH9    Reference   C3o (Western Dune, open)     0.0592   -0.719   1255    -0.371   -0.403   -31    Calibration
+  D25     Reference   C3o (Western Dune, open)     0.1266   -0.611   706     -0.133   -0.296   -163   Calibration
+  NW1     Reference   C3o (Western Dune, open)     0.1353   -1.589   587     -1.165   -1.260   -95    Out of scope
+  NW13    Reference   C3o (Western Dune, open)     0.1530   -0.740   675     -0.334   -0.423   -89    Calibration
+  NW2     Reference   C3o (Western Dune, open)     0.1236   -0.799   825     -0.348   -0.482   -134   Out of scope
+  NW5     Reference   C3o (Western Dune, open)     0.0843   -0.710   1112    -0.290   -0.394   -104   Calibration
+  NW6     Reference   C3o (Western Dune, open)     0.1225   -0.549   774     -0.199   -0.235   -36    Calibration
+  NW7     Reference   C3o (Western Dune, open)     0.0615   -1.335   917     -0.923   -1.010   -87    Calibration
+  WMC2    Reference   C3o (Western Dune, open)     0.0961   -0.610   825     -0.233   -0.295   -62    Calibration
+  WMC4    Reference   C3o (Western Dune, open)     0.1429   -0.779   677     -0.369   -0.462   -93    Calibration
+  CEH22   Extended    C3o (Western Dune, open)     0.1682   -0.595   396     -0.473   -0.280   193    Calibration
+  CEH3    Extended    C3o (Western Dune, open)     0.2370   -1.122   406     -1.027   -0.800   227    Calibration
+  CEH35   Extended    C3o (Western Dune, open)     0.1722   -0.645   633     -0.552   -0.330   221    Calibration
+  CEH38   Extended    C3o (Western Dune, open)     0.1293   -0.657   560     -0.499   -0.342   157    Calibration
+  NW8     Extended    C3o (Western Dune, open)     0.1034   -1.420   788     -1.322   -1.093   229    Calibration
+  NW8B    Extended    C3o (Western Dune, open)     0.0779   -1.510   672     -1.125   -1.182   -57    Calibration
+  P1      Extended    C3o (Western Dune, open)     0.1419   -0.436   983              -0.124          Reconstructed
+  CEH2    Reference   C4 (Main Forest)             0.0300   -1.185   2131    -0.733   -0.861   -129   Out of scope
+  CEH20   Reference   C4 (Main Forest)             0.0211   -1.189   2974    -0.857   -0.866   -9     Out of scope
+  CEH30   Reference   C4 (Main Forest)             0.0352   -1.653   1552    -1.353   -1.323   30     Out of scope
+  CEH32   Reference   C4 (Main Forest)             0.0064   -1.154   10296   -1.281   -0.831   451    Out of scope
+  CEH33   Reference   C4 (Main Forest)             0.0211   -1.611   2605    -1.350   -1.281   69     Out of scope
+  CEH34   Reference   C4 (Main Forest)             0.0101   -0.518   6648    -0.411   -0.205   207    Out of scope
+  NW10    Reference   C4 (Main Forest)             0.0227   -1.029   2584    -0.560   -0.708   -148   Out of scope
+  CEH15   Extended    C4 (Main Forest)             0.0292   -1.239   1856    -0.698   -0.915   -217   Out of scope
+  FE1     Extended    C4 (Main Forest)             0.0154   -0.714   3912    -0.355   -0.398   -43    Out of scope
+  FE4     Extended    C4 (Main Forest)             0.0391   -1.602   1587    -1.153   -1.272   -120   Out of scope
+  LIS1    Extended    C4 (Main Forest)             0.0422   -0.841   2018    -0.319   -0.523   -204   Out of scope
+  CEH16   Reference   C3f (Western Dune, forest)   0.0556   -0.945   1390    -0.646   -0.626   20     Out of scope
+  CEH17   Reference   C3f (Western Dune, forest)   0.0937   -2.148   550     -1.893   -1.811   83     Out of scope
+  CEH19   Reference   C3f (Western Dune, forest)   0.0958   -0.998   899     -0.761   -0.677   84     Out of scope
+  CEH31   Reference   C3f (Western Dune, forest)   0.1234   -1.570   660     -1.300   -1.241   59     Out of scope
+  NW11    Reference   C3f (Western Dune, forest)   0.1063   -0.828   879     -0.382   -0.510   -128   Out of scope
+  NW9     Reference   C3f (Western Dune, forest)   0.0880   -0.882   1060    -0.592   -0.563   29     Out of scope
+  WMC3    Reference   C3f (Western Dune, forest)   0.0886   -1.204   837     -0.877   -0.881   -3     Out of scope
+  FE2     Extended    C3f (Western Dune, forest)   0.0462   -1.647   996     -1.269   -1.317   -48    Out of scope
+  FE3     Extended    C3f (Western Dune, forest)   0.1003   -1.970   547     -1.641   -1.635   6      Out of scope
+  ------- ----------- ---------------------------- -------- -------- ------- -------- -------- ------ ---------------
 
 ## S7.2 Datum offsets against the van Willegen quadrats
 
@@ -652,7 +652,7 @@ At the scraped well CEH36, the spring mean shifts post-scraping by +95 mm agains
 
 ## S8.3 Clearfell BACI (Scripts 10d, 10l)
 
-The clearfell tier-mean spring shifts against the Forest control (Script 10d) are Impact −2, Edge −107, Forest-control −9 and Climate-control −63 mm, none individually significant. The four-zone spring model (Script 10l; 14-year panel, R² = 0.59) returns the differential felling steps in Table S8.1. The Impact (−2 mm, p = 0.88) and C3/Warren (−11 mm, p = 0.56) steps are not significant, and the Impact step agrees with the per-well comparison against the same control (WMC3 −2 mm, p = 0.97; Script 10d). The Edge step is −53 mm (p = 0.027): negative, and so not a felling benefit; it is consistent with the maturing-replant confound at the Edge wells (main report Section 4.6.8) and rests on cluster-robust standard errors over very few clusters, so it is reported for completeness, not as a felling effect. In summer the felling signal sits at the Impact zone in the monthly ANCOVA, and neither seasonal branch of the four-zone model resolves a positive felling step. The spring panel spans 14 years (2011 + 2013--2025) against the summer panel\'s 13, because WMC3\'s Mar--May record is near-complete and 2019 --- unusable in summer --- is fully measured in spring, even under the stricter 3-of-3 rule.
+The clearfell tier-mean spring shifts against the Forest control (Script 10d) are Impact −2, Edge −107, Forest-control −9 and Climate-control −63 mm, none individually significant. The four-zone spring model (Script 10l; 14-year panel, R² = 0.59) returns the differential felling steps in Table S8.1. The Impact (−2 mm, p = 0.88) and C3/Warren (−11 mm, p = 0.56) steps are not significant, and the Impact step agrees with the per-well comparison against the same control (WMC3 −2 mm, p = 0.97; Script 10d). The Edge step is −53 mm (p = 0.027): negative, and so not a felling benefit; it is consistent with the maturing-replant confound at the Edge wells (main report Section 4.6.8) and rests on cluster-robust standard errors over very few clusters, so it is reported for completeness, not as a felling effect. Neither seasonal branch of the four-zone model resolves a positive felling step. The spring panel spans 14 years (2011 + 2013--2025) against the summer panel\'s 13, because WMC3\'s Mar--May record is near-complete and 2019 --- unusable in summer --- is fully measured in spring, even under the stricter 3-of-3 rule.
 
 Table S8.1. Four-zone differential felling step relative to the Forest control zone, spring mean versus summer minimum (Scripts 10l_06, 10l_01). Steps in mm; C3/Warren is the second control zone, expected near zero.
 
@@ -665,49 +665,49 @@ Table S8.1. Four-zone differential felling step relative to the Forest control z
 
 ## S8.4 Cluster Trends and the Coastal Gradient (Scripts 14, 25)
 
-The spring-mean cluster-centroid trend (Script 14) is flat for every cluster except C5 Coastal Forest (−0.038 m yr⁻¹, p = 0.021); C1--C4 lie between −0.004 and +0.008 m yr⁻¹, none significant. The contrast with the summer minimum is the substantive result (Table S8.2, Figure S8.1): summer minima decline across every cluster (−7 to −36 mm yr⁻¹), but spring means are essentially stable inland --- the inland summer-minimum decline is a growing-season phenomenon, not a fall in the baseline water table. C5 is the exception: it declines in both seasons (fixed-effects cluster summer −29.1, spring −23.5 mm yr⁻¹; on the balanced basis the decomposition uses, −31.98 and −23.91 mm yr⁻¹), and applying the all-season coastal-retreat gradient (Script 25, Methods Supplement S.15) to the spring metric attributes most of C5\'s spring decline to coastal retreat (coastal gradient −17.07 mm yr⁻¹ against a balanced basis of −23.91 mm yr⁻¹, or 71 %, which leaves −9.50 mm yr⁻¹ unexplained); at a four-well cluster the share is not resolvable more finely. The coastal term is present in both seasons, consistent with the view that C5\'s decline is a year-round coastal-boundary effect rather than a drought-season artefact. What the decomposition does not contain is a far-field climate rate. The panel carries a constant term c_far alongside a cumulative-water-balance (CWB) covariate, and although the CWB carries a trend over the panel\'s own fitted span, the two are separately identified: the variance inflation factor of c_far against the covariate is 1.01 (Methods Supplement S.15). What disqualifies the constant is not confounding but instability. Refitting the same specification over a different window moves the constant across a range of some 24 mm yr⁻¹ with the well set held fixed (25_12_window_sweep.csv) and reverses its sign --- the committed matched-window sensitivity (25_11_matched_window_sensitivity.csv, emitted for inspection and not adopted) returns c_far between −8.39 and +6.65 mm yr⁻¹ and their sum between −5.31 and +9.48 mm yr⁻¹ --- and the MAM-only refit in 25_01_panel_fit_parameters.csv shifts it again with the well set unchanged. The constant is therefore a property of the window the panel is fitted over, not a rate: no far-field climate background should be read from it in either direction. What the fit does support is the distance dependence. The coast-edge anomaly δ₀ and the inland reach L_cg are identified by the shape of the gradient rather than by its level, and it is those two, not the constant, on which the C5 attribution above rests; the matched-window sensitivity moves them as well, which is why it is reported rather than adopted.
+The spring-mean cluster-centroid trend (Script 14) is not significant in any cluster: C1, C2, C3o and C4 lie between −0.011 and +0.009 m yr⁻¹ (p ≥ 0.21), and C3f is the steepest at −0.024 m yr⁻¹ (p = 0.067). The contrast with the summer minimum is the substantive result (Table S8.2, Figure S8.1): summer-minimum centroids decline over the whole record in every cluster (−11 to −29 mm yr⁻¹; on the from-2010 balanced basis of Table S8.2, C2 and C4 do not), but spring means are essentially stable inland --- the inland summer-minimum decline is a growing-season phenomenon, not a fall in the baseline water table. C3f falls in both seasons (centroid slopes −29.1 mm yr⁻¹ in summer and −23.5 mm yr⁻¹ in spring), but its coastal share cannot be estimated, because too few of its wells are in the coastal panel. At C3o the coastal gradient (Script 25, Methods Supplement S.15) contributes −7.2 mm yr⁻¹ to the spring level. What the decomposition does not contain is a far-field climate rate. The panel carries a constant term c_far alongside a climate covariate, the water-balance anomaly with a memory that fades with a half-life of eight months, and although the covariate carries a trend over the panel\'s own fitted span, the two are separately identified: the variance inflation factor of c_far against the covariate is 1.00 (Methods Supplement S.15). What disqualifies the constant is not confounding but instability. Refitting the same specification over a different window moves the constant between +1.8 and +14.9 mm yr⁻¹ with the well set held fixed (25_12_window_sweep.csv), and the MAM-only refit in 25_01_panel_fit_parameters.csv shifts it again, from +5.3 to +8.2 mm yr⁻¹. The constant is therefore a property of the window the panel is fitted over, not a rate: no far-field climate background should be read from it in either direction. What the fit does support is the distance dependence. The coast-edge anomaly δ₀ and the inland reach L_cg are identified by the shape of the gradient rather than by its level, and it is those two, not the constant, on which the coastal column of Table S8.2 rests. They move with the window as well (the reach between 431 and 898 m over the same sweep), so they too belong to the window fitted.
 
-The full-panel season × δ(d)·t interaction test (Methods Supplement S.15) qualifies this at the gradient level: on the forest-free panel (9,905 observations, one model) the spring modulation of the gradient drift rate is γ = +1.061 ± 0.183 (t = 5.81, p \< 0.001) for the linear-capped form and +1.101 ± 0.192 (t = 5.73, p \< 0.001) for the exponential. Both forms reject season-independence, and both put γ above zero: the coastal-retreat drift rate is about twice as steep in Mar--May as over the rest of the year. That the estimate is significant, of the same sign and of compatible magnitude under both decay forms indicates a seasonal modulation of the gradient itself rather than an artefact of the assumed functional form. The MAM-only refit of the gradient panel (a sensitivity block in 25_01_panel_fit_parameters.csv) points the same way: it loses power as expected --- the coast-edge anomaly δ₀ fitted standard error roughly doubles (3.56 to 6.43 mm yr⁻¹) --- but returns a steeper spring coast-edge anomaly than the all-season fit (δ₀ −41.13 against −33.24 mm yr⁻¹, L_cg 462 and 483 m), in the same direction as γ. The all-season gradient is therefore a season-averaged quantity, not a season-independent one. Where it is applied unchanged to a spring metric --- as in the C5 decomposition above and in Table S8.2 --- it understates the spring coastal contribution, and those spring coastal-gradient figures should be read as lower bounds.
+The full-panel season × δ(d)·t interaction test (Methods Supplement S.15) qualifies this at the gradient level: on the forest-free panel (9,905 observations, one model) the spring modulation of the gradient drift rate is γ = +0.990 ± 0.125 (t = 7.93, p \< 0.001) for the linear-capped form and +0.990 ± 0.126 (t = 7.85, p \< 0.001) for the exponential. Both forms reject season-independence, and both put γ above zero: the coastal-retreat drift rate is about twice as steep in Mar--May as over the rest of the year. That the estimate is significant, of the same sign and of compatible magnitude under both decay forms indicates a seasonal modulation of the gradient itself rather than an artefact of the assumed functional form. The MAM-only refit of the gradient panel (a sensitivity block in 25_01_panel_fit_parameters.csv) points the same way: it loses power as expected --- the coast-edge anomaly δ₀ fitted standard error roughly doubles (2.41 to 4.85 mm yr⁻¹) --- but returns a steeper spring coast-edge anomaly than the all-season fit (δ₀ −40.19 against −33.21 mm yr⁻¹, L_cg 458 and 478 m), in the same direction as γ. The all-season gradient is therefore a season-averaged quantity, not a season-independent one. Where it is applied unchanged to a spring metric --- as in Table S8.2 --- it understates the spring coastal contribution, and those spring coastal-gradient figures should be read as lower bounds.
 
-Table S8.2. Observed cluster slope on the declared balanced basis (observed_balanced_annual_mean_mm_yr, named in the file\'s own decomposition_basis column) --- the slope of the annual cross-well mean of the per-well seasonal metric --- summer minimum versus spring mean, with the spring-mean decomposition under the all-season forest-free linear-capped gradient (Scripts 25_08, 25_03_cluster_partition_spring). Slopes in mm yr⁻¹. The cluster-centroid slopes from Script 14 are retained as context columns (observed_centroid_mm_yr, beside observed_per_well_mean_mm_yr) in 25_03_cluster_partition_spring.csv and are quoted in the text above. Beyond the coastal gradient the modelled total carries two cluster-independent terms, both taken from the committed file: the contribution of the cumulative-water-balance covariate (climate_cwb_mm_yr) and the fitted far-field asymptote c_far (far_field_offset_mm_yr). The asymptote is a window statistic rather than a rate --- the fit recovers only their sum --- and that sum is a property of the fit window rather than a rate (S8.4), so neither is reported as a climate background. The unexplained column (unexplained_mm_yr) is the basis less the coastal gradient less that sum. The gradient applied here is the all-season fit, and the interaction test reported above finds the gradient significantly steeper in spring (γ = +1.061, p \< 0.001), so the spring coastal-gradient column is a lower bound on the spring coastal contribution rather than a point estimate of it.
+Table S8.2. Observed cluster slope on the declared balanced basis (observed_balanced_annual_mean_mm_yr, named in the file\'s own decomposition_basis column) --- the slope of the annual cross-well mean of the per-well seasonal metric --- summer minimum versus spring mean, with the spring-mean decomposition under the all-season forest-free linear-capped gradient (Scripts 25_08, 25_03_cluster_partition_spring). Slopes in mm yr⁻¹. The cluster-centroid slopes from Script 14 are retained as context columns (observed_centroid_mm_yr, beside observed_per_well_mean_mm_yr) in 25_03_cluster_partition_spring.csv and are quoted in the text above. Beyond the coastal gradient the modelled total carries two cluster-independent terms, both taken from the committed file: the contribution of the fading-memory water-balance covariate (climate_cwb_mm_yr) and the fitted far-field asymptote c_far (far_field_offset_mm_yr). The asymptote changes with the window fitted (S8.4), so neither it nor the sum is reported as a climate background. The unexplained column (unexplained_mm_yr) is the basis less the coastal gradient less that sum. The gradient applied here is the all-season fit, and the interaction test reported above finds the gradient significantly steeper in spring (γ = +0.990, p \< 0.001), so the spring coastal-gradient column is a lower bound on the spring coastal contribution rather than a point estimate of it.
 
   -------------------------- -------------------- -------------------- ------------------------- --------------------
   Cluster                    Summer obs (basis)   Spring obs (basis)   Spring coastal gradient   Spring unexplained
-  C1 (Lake Edge)             −7.3                 +12.6                0.0                       +2.0
-  C2 (Dune)                  +2.1                 +18.9                0.0                       +8.3
-  C3o (Western Dune, open)   −4.9                 +8.3                 −7.3                      +5.0
-  C4 (Main Forest)           +21.9                +43.5                0.0                       +33.0
+  C1 (Lake Edge)             −7.3                 +12.6                0.0                       +2.2
+  C2 (Dune)                  +2.1                 +18.9                0.0                       +8.5
+  C3o (Western Dune, open)   −4.9                 +8.3                 −7.2                      +5.1
+  C4 (Main Forest)           +21.9                +43.5                0.0                       +33.1
   -------------------------- -------------------- -------------------- ------------------------- --------------------
 
 Figure S8.1 (25_08_spring_vs_summer_comparison.png) shows the observed centroid slope by cluster, summer minimum versus spring mean, with the all-season gradient marked. Figure S8.2 (14_climate_trajectory_spring.png) shows the observed spring-mean trajectories by cluster with per-cluster OLS trends.
 
 ## S8.5 Conclusion
 
-The spring-mean analysis confirms most of the summer-minimum conclusions and revises one. Scraping raises spring levels as it does summer minima; the qualitative clearfell-BACI picture does not depend on the choice of summer minimum over spring mean; and the inland summer-minimum decline is growing-season specific (spring flat). The revision concerns the coastal-retreat gradient. The C5 signal is present year-round, but the season × gradient interaction test finds the gradient itself significantly steeper in spring (γ = +1.061, p \< 0.001 for the linear-capped form; +1.101, p \< 0.001 for the exponential), so the all-season gradient is a season-averaged quantity rather than a season-independent one, and applying it unchanged to a spring metric understates the spring coastal contribution. The one nominally significant spring-only result, the Edge four-zone step, is not robust to a single pre-felling year and is not interpreted as a felling effect.
+The spring-mean analysis confirms most of the summer-minimum conclusions and revises one. Scraping raises spring levels as it does summer minima; the qualitative clearfell-BACI picture does not depend on the choice of summer minimum over spring mean; and the inland summer-minimum decline is growing-season specific (spring flat). The revision concerns the coastal-retreat gradient. The season × gradient interaction test finds the gradient significantly steeper in spring (γ = +0.990, p \< 0.001 for the linear-capped form; +0.990, p \< 0.001 for the exponential), so the all-season gradient is a season-averaged quantity rather than a season-independent one, and applying it unchanged to a spring metric understates the spring coastal contribution. The one nominally significant spring-only result, the Edge four-zone step, is not robust to a single pre-felling year and is not interpreted as a felling effect.
 
 ## S8.6 Reproducibility
 
-Scripts 09c (v1.5.0), 10d (v1.7.0), 10l (v1.2.0), 14 (v1.4.x), 25 (v1.6.x). Every spring output is additive and the committed summer outputs reproduce byte-identically. The spring season and completeness rule are config.MSL_SPRING_MONTHS and config.MSL_MIN_MONTHS_PER_SPRING; the interaction test and MAM sensitivity are described in Methods Supplement S.15.
+Scripts 09c (v1.11.0), 10d (v1.15.0), 10l (v1.3.0), 14 (v1.18.0), 25 (v1.56.1). Every spring output is additive and the committed summer outputs reproduce byte-identically. The spring season and completeness rule are config.MSL_SPRING_MONTHS and config.MSL_MIN_MONTHS_PER_SPRING; the interaction test and MAM sensitivity are described in Methods Supplement S.15.
 
-# Supplementary Note S9: Drainage-Datum Regime and the Loss Partition
+# Supplementary Note S9: What a Drainage Level Fixed in Advance Does to the Loss Partition
 
 ## S9.1 Purpose
 
-The SSM drainage term is β₃·(z₀ + h), where z₀ is the drainage datum (report Section 3.4). Because the fitted β₂ and β₃ trade against one another as z₀ moves, the drainage/AET partition of the cluster water balance (report Section 4.2.3, Figure 11) is conditional on the datum. This note documents the datum-regime diagnostic introduced in Script 03 v1.5.0, which shows that the conditionality is confined to shallow datums: the partition is datum-conditional only when the datum lies within the water-table fluctuation range, and stabilises once it does not.
+The report measures drainage from a level fitted to each record (report Section 3.4.1). This note shows what happens to the split of losses between drainage and atmospheric draw if that level is fixed in advance, at one depth for every cluster, and why the report does not do so.
 
 ## S9.2 Construction
 
-From the committed cluster-centroid datum sweep (03_08_datum_sensitivity.csv; 0.5--8.0 m in 0.1 m steps), Script 03 computes, at each swept datum z₀ and cluster, the fitted drainage flux β₃(D) × (z₀ + mean h) and its share of modelled losses against the atmospheric draw β₂(D) × mean PET. Here mean h is the end-of-previous-month water level averaged over the aligned SSM frame --- the drainage term's own regressor --- and mean PET the monthly PET averaged over the same rows; both are datum-independent, so the datum dependence of the fluxes comes entirely from the fitted coefficients. The shallow-regime boundary is computed live from the sweep's own β₃ positivity and significance flags (1.5 m under the current record), not hardcoded. Every plotted value is traced in 03_12_partition_vs_datum.csv.
+From the committed cluster-centroid datum sweep (03_08_datum_sensitivity.csv; 0.5--8.0 m in 0.1 m steps), Script 03 computes, at each swept datum z₀ and cluster, the fitted drainage flux β₃(D) × (z₀ + mean h) and its share of modelled losses against the atmospheric draw β₂(D) × mean PET. Here mean h is the end-of-previous-month water level averaged over the aligned SSM frame --- the drainage term's own regressor --- and mean PET the monthly PET averaged over the same rows; both are datum-independent, so the datum dependence of the fluxes comes entirely from the fitted coefficients. The shallow-regime boundary is computed live from the sweep's own β₃ positivity and significance flags (1.7 m under the current record), not hardcoded. Every plotted value is traced in 03_12_partition_vs_datum.csv.
 
 ## S9.3 Reading
 
-In the shaded shallow regime the datum sits within the water-table fluctuation range: the drainage term reduces to mean-reversion of anomalies, β₃ estimates are unstable or negative, and almost no steady flux is attributed to drainage. Beyond the boundary --- the Darcy regime --- the term represents outflow above a fixed base: the fitted drainage flux plateaus and the drainage/AET partition stabilises, so the exact choice of datum is second-order. The canonical 3.7 m datum sits on this plateau. Two features corroborate the physical reading. C3f, the Western Dune's forest wells, converges with the open C3o wells in the Darcy regime despite diverging strongly under shallow datums, consistent with the elevation-dominated coefficient structure of report Section 4.9.4: C3f's drainage behaviour is set by its low-lying coastal position rather than its canopy. The unconstrained C4 remains the lone low outlier.
+The drainage share follows the depth chosen. With the level inside the range the water table moves through (shaded), the drainage term describes only the return to the mean: β₃ is unstable or negative and almost no steady flux is given to drainage. With the level below that range the share is larger and changes little as the level goes deeper. That steadiness does not show that a deep level is right. As the level is lowered β₃ falls in step, so their product hardly changes, and drainage comes to act as a loss of nearly the same size every month. The water levels alone therefore do not fix the split. The report quotes the split of the fitted-level model, with the seasonal recession estimate beside it (report Section 4.2.3).
 
-Figure S9.1 (03_12_datum_regime.png). Datum-regime diagnostic: fitted drainage flux β₃ × (z₀ + mean h) (top) and drainage share of modelled losses (bottom) against the reference datum, one line per cluster, with the shallow mean-reversion regime shaded and the canonical 3.7 m datum marked.
+Figure S9.1 (03_12_datum_regime.png). Fitted drainage flux β₃ × (z₀ + mean h) (top) and drainage share of modelled losses (bottom) against the level fixed in advance, one line per cluster. The shaded depths lie within the range the water table moves through. The line at 3.7 m marks the reference depth used in the calculations.
 
 ## S9.4 Reproducibility
 
-Script 03 (v1.5.0); outputs 03_12_partition_vs_datum.csv and 03_12_datum_regime.png. The diagnostic is additive: all pre-existing Script 03 outputs reproduce byte-identically under the v1.5.0 edit. Shares evaluated at the 3.7 m datum reproduce the Table 10 partition of the main report to within about 0.1% (the window convention for mean h).
+Script 03 (v1.37.0; the diagnostic was added at v1.5.0); outputs 03_12_partition_vs_datum.csv and 03_12_datum_regime.png. The diagnostic is additive: all pre-existing Script 03 outputs reproduce byte-identically under the v1.5.0 edit.
 
 # Supplementary Note S10: Reading the Network-Change Maps (Figures 74--77)
 

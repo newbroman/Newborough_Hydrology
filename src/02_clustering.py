@@ -14,7 +14,7 @@ Outputs (final — outputs/02_clustering/):
     02_02_validation_plots.png
 """
 
-__version__ = "1.33.0"  # 2026-12-27 (D-387; Martin, 27 Dec: "I prefer to actually interpolate the values across the 1 month dry gap ... Otherwise, I approve of your recommendations"): Script 01 now fills a one-month dry spell and marks it interpolated, so the clustering frame blanks the spells D-378 recorded as dry by name, from 01_dry_one_month.csv (d378_test "dry, capped"), with the dry_recorded and dry_inferred months as before: the frame, and the partition, are those of 1.32.0. Blanking every filled month (missed visits too) dissolved the Western Dune cluster into the Dune group and Ward's anchors collided; that reading of D-387 rule 4 is left to Martin. Was "1.32.0"  # 2026-12-24 (Paper 1 plain guide refresh, J2; Martin approved the refresh: "then build the Paper 1 plain guide refresh"): 02_report_numbers.csv gains boundary_n_wells per hydrogeological cluster (Well = the cluster label; C1 1, C2 7, C3 6, C4 0 on today's outputs), so the plain guide's "7 of them are in the Dune and 6 in the Western Dune" are fields. The unqualified boundary_n_wells row is unchanged. Additive: no existing value moves. Was "1.31.0"  # 2026-12-19 (D-379; Martin: "approve D-379, run it"): a boundary well is one whose consensus margin is not significantly above zero - margin / its leave-one-year-out jackknife SE at or below the one-sided BOUNDARY_ONE_SIDED_LEVEL quantile of the normal (95%). D-352's largest-gap rule chose between gaps 0.015 apart and moved up to seven wells at once on a few hundredths of margin; tested on four data states, this rule gives the same 14 boundary wells in each. New columns Consensus_Margin_SE and Consensus_Z; new keys boundary_z_max, member_z_min, boundary_z_line; boundary_gap_lo / _hi stay as information. Was "1.30.0"  # 2026-12-18 (D-378; Martin: "Option 2"): the partition is formed on readings only - a dry month (dry_recorded or dry_inferred in 01_observation_states) is blank in the clustering frame, since its value is a bound at the pipe bottom, not a reading. Membership at k = 4-7 is unchanged from 1.29.0 (tested 2026-12-18). Was "1.29.0"  # 2026-12-05 (J-49; Martin 2026-12-05 on the push card: "Let's turn them into fields"): report keys for the values the Methods Supplement quoted as text - height_ratio_k{k} (merge height that ends the k-partition over the one that starts it, 02_06 column height_ratio), mojena_k_c1p25 / mojena_k_c2p75 (Mojena's upper-tail rule on the 2010 tree, sample sd), cluster_min_size at the chosen k, and <C>_k{k}_subgroup_size_{j} for the next-cut split sizes. Additive: no existing value moves. Was "1.28.0"  # 2026-11-29 (Martin: "fix the CEH10 placement"): consensus placement is repeated until no well has a negative margin (was one pass: a well tested while mis-cut neighbours still shared its Ward group kept its place, CEH10 from 2018). Was "1.27.0"  # 2026-11-29 (Martin's Paper 1 notes on the v18 page): the period split places each half by bootstrap consensus, as the 2010-2025 partition is (raw Ward cut kept beside it; new keys cluster_period_ari_*_full_ward, cluster_period_n_moved_*[_boundary]); the dendrogram colours by Ward's cut and stars consensus-placed wells (D9); 02_03 panel (b) draws from the first reading with a line at the 2010 start; boundary wells in the spaghetti figure are drawn dark and dashed. Was "1.26.0"  # 2026-11-29 (D-352; Martin: "I approve D-352"): the boundary wells are those whose consensus margin lies below the largest gap in the sorted margins (boundary_gap(), searched at or below config.BOUNDARY_GAP_BELOW_QUANTILE); no cutoff is typed; boundary_gap_lo / _hi replace boundary_margin; the core/weak tiers leave the membership map (member or boundary). Was "1.25.0"  # 2026-11-28 (Martin: "Redraw figure 5 markers on the consensus margin, and add the spaghetti plot to paper 1"; BOUNDARY_MARGIN 0.40): new 02_17_membership_margin_map.png, every well marked core / weak / boundary by its consensus margin, edge wells ringed (Paper 1 Figure 5); the spaghetti figure states its own window and quantity, and draws boundary wells dashed (Paper 1 Figure 7, beside 02_03 as Figure 6); _water_balance_panel_series() is 02_03 panel (a)'s series, moved into a function, unchanged. Was "1.24.0"  # 2026-11-27 (D-349 A11): 02_13 and the cluster_mean_level rows carry the group labels (C3o, C3f) and count In_Cluster_Level members. Was "1.23.0"  # 2026-11-27 (D-349): the Edge flag (50 m from the clearfell or broadleaf restock) and its rule for mixed clusters; consensus-placed wells are boundary wells; silhouette key named for the chosen k. Was "1.22.0"  # 2026-11-27 (D-348): k = 4 (pipeline_params), anchors for four clusters, membership by bootstrap consensus, the Boundary flag, land cover and the cluster-level groups (C3o, C3f), the k = 7 sub-group. Was "1.21.0"  # 2026-11-27: Ward on sqrt(2(1 - r)), the Euclidean distance between standardized series, not 1 - r (Fable review; Martin: "decide after a full test"). Was "1.20.0"  # Hollingham (2026) — 2026-11-26 (D-347): the partition and every diagnostic is
+__version__ = "1.34.0"  # 2027-01-01 (changelog 2027-01-01g): the dendrogram labels a block only where one merge joins exactly its wells, and its note moves under the legend; the clustering frame is a function, clustering_frame(), which Script 31c reads too. No number changes. Was "1.33.0"  # 2026-12-27 (D-387; Martin, 27 Dec: "I prefer to actually interpolate the values across the 1 month dry gap ... Otherwise, I approve of your recommendations"): Script 01 now fills a one-month dry spell and marks it interpolated, so the clustering frame blanks the spells D-378 recorded as dry by name, from 01_dry_one_month.csv (d378_test "dry, capped"), with the dry_recorded and dry_inferred months as before: the frame, and the partition, are those of 1.32.0. Blanking every filled month (missed visits too) dissolved the Western Dune cluster into the Dune group and Ward's anchors collided; that reading of D-387 rule 4 is left to Martin. Was "1.32.0"  # 2026-12-24 (Paper 1 plain guide refresh, J2; Martin approved the refresh: "then build the Paper 1 plain guide refresh"): 02_report_numbers.csv gains boundary_n_wells per hydrogeological cluster (Well = the cluster label; C1 1, C2 7, C3 6, C4 0 on today's outputs), so the plain guide's "7 of them are in the Dune and 6 in the Western Dune" are fields. The unqualified boundary_n_wells row is unchanged. Additive: no existing value moves. Was "1.31.0"  # 2026-12-19 (D-379; Martin: "approve D-379, run it"): a boundary well is one whose consensus margin is not significantly above zero - margin / its leave-one-year-out jackknife SE at or below the one-sided BOUNDARY_ONE_SIDED_LEVEL quantile of the normal (95%). D-352's largest-gap rule chose between gaps 0.015 apart and moved up to seven wells at once on a few hundredths of margin; tested on four data states, this rule gives the same 14 boundary wells in each. New columns Consensus_Margin_SE and Consensus_Z; new keys boundary_z_max, member_z_min, boundary_z_line; boundary_gap_lo / _hi stay as information. Was "1.30.0"  # 2026-12-18 (D-378; Martin: "Option 2"): the partition is formed on readings only - a dry month (dry_recorded or dry_inferred in 01_observation_states) is blank in the clustering frame, since its value is a bound at the pipe bottom, not a reading. Membership at k = 4-7 is unchanged from 1.29.0 (tested 2026-12-18). Was "1.29.0"  # 2026-12-05 (J-49; Martin 2026-12-05 on the push card: "Let's turn them into fields"): report keys for the values the Methods Supplement quoted as text - height_ratio_k{k} (merge height that ends the k-partition over the one that starts it, 02_06 column height_ratio), mojena_k_c1p25 / mojena_k_c2p75 (Mojena's upper-tail rule on the 2010 tree, sample sd), cluster_min_size at the chosen k, and <C>_k{k}_subgroup_size_{j} for the next-cut split sizes. Additive: no existing value moves. Was "1.28.0"  # 2026-11-29 (Martin: "fix the CEH10 placement"): consensus placement is repeated until no well has a negative margin (was one pass: a well tested while mis-cut neighbours still shared its Ward group kept its place, CEH10 from 2018). Was "1.27.0"  # 2026-11-29 (Martin's Paper 1 notes on the v18 page): the period split places each half by bootstrap consensus, as the 2010-2025 partition is (raw Ward cut kept beside it; new keys cluster_period_ari_*_full_ward, cluster_period_n_moved_*[_boundary]); the dendrogram colours by Ward's cut and stars consensus-placed wells (D9); 02_03 panel (b) draws from the first reading with a line at the 2010 start; boundary wells in the spaghetti figure are drawn dark and dashed. Was "1.26.0"  # 2026-11-29 (D-352; Martin: "I approve D-352"): the boundary wells are those whose consensus margin lies below the largest gap in the sorted margins (boundary_gap(), searched at or below config.BOUNDARY_GAP_BELOW_QUANTILE); no cutoff is typed; boundary_gap_lo / _hi replace boundary_margin; the core/weak tiers leave the membership map (member or boundary). Was "1.25.0"  # 2026-11-28 (Martin: "Redraw figure 5 markers on the consensus margin, and add the spaghetti plot to paper 1"; BOUNDARY_MARGIN 0.40): new 02_17_membership_margin_map.png, every well marked core / weak / boundary by its consensus margin, edge wells ringed (Paper 1 Figure 5); the spaghetti figure states its own window and quantity, and draws boundary wells dashed (Paper 1 Figure 7, beside 02_03 as Figure 6); _water_balance_panel_series() is 02_03 panel (a)'s series, moved into a function, unchanged. Was "1.24.0"  # 2026-11-27 (D-349 A11): 02_13 and the cluster_mean_level rows carry the group labels (C3o, C3f) and count In_Cluster_Level members. Was "1.23.0"  # 2026-11-27 (D-349): the Edge flag (50 m from the clearfell or broadleaf restock) and its rule for mixed clusters; consensus-placed wells are boundary wells; silhouette key named for the chosen k. Was "1.22.0"  # 2026-11-27 (D-348): k = 4 (pipeline_params), anchors for four clusters, membership by bootstrap consensus, the Boundary flag, land cover and the cluster-level groups (C3o, C3f), the k = 7 sub-group. Was "1.21.0"  # 2026-11-27: Ward on sqrt(2(1 - r)), the Euclidean distance between standardized series, not 1 - r (Fable review; Martin: "decide after a full test"). Was "1.20.0"  # Hollingham (2026) — 2026-11-26 (D-347): the partition and every diagnostic is
 #   formed on config.RECORD_FIT_START onward (January 2010); the C3 anchor was ceh10 then (ceh18 and ceh4 since D-348; nw1 joins C2 on that record);
 #   C3 is named Western Dune (config). The period split now reads 2010-17 against 2018-26.
 # 1.19.0  # Hollingham (2026) — 2026-11-25 (D-343; Martin: "I want to see the pre 2018 cluster results and
@@ -766,6 +766,37 @@ def _block_sample(n_rows: int, block: int, rng, n_blocks: int | None = None):
     starts = rng.integers(0, max(1, n_rows - block + 1), size=n_blocks)
     idx = np.concatenate([np.arange(s, min(s + block, n_rows)) for s in starts])
     return idx[:n_rows]
+
+
+def clustering_frame() -> pd.DataFrame:
+    """1.34.0: the frame the partition is formed on (month x reference well), read by main() and by Script 31c."""
+    wells_ref = pd.read_csv(INT_WELLS_REFERENCE, index_col=0, parse_dates=True)
+    wells_ref = wells_ref.apply(pd.to_numeric, errors="coerce").dropna(axis=1, how="all")
+    # D-378 (2026-12-18): cluster on readings. A dry month holds a bound (capped at the pipe bottom) or a bridge, never
+    # a reading, and a bound correlates as if it were one; blank it here. Without this, capping 21 one-month dry
+    # spells moved five boundary wells (NW1, NW2, NW11, NW13, WMC4) from C4 to C2.
+    _states = pd.read_csv(INT_OBSERVATION_STATES, index_col=0, parse_dates=True)
+    # 1.33.0 (D-387): Script 01 now fills a one-month dry spell (state "interpolated"); the partition still reads the
+    # frame it read under D-378, so the spells D-378 recorded as dry (01_dry_one_month.csv, d378_test "dry, capped")
+    # stay blank, and a missed visit's fill is read, as it always was. Blanking EVERY filled month (the first reading
+    # of D-387 rule 4, run 2026-12-27) dissolved the Western Dune cluster into the Dune group (10 reference wells,
+    # C3o and C3f, moved) and Ward's anchors collided: a change of the published partition, left to Martin.
+    _d1 = pd.read_csv(INT_DRY_ONE_MONTH, dtype=str)
+    _d1 = _d1[_d1["d378_test"] == "dry, capped"]
+    _d1_months = {}
+    for _w, _m in zip(_d1["well"], _d1["month"]):
+        _d1_months.setdefault(_w, []).append(pd.Period(_m, freq="M").to_timestamp())
+    for _c in wells_ref.columns.intersection(_states.columns):
+        _dry = _states.index[_states[_c].isin(("dry_recorded", "dry_inferred"))].intersection(wells_ref.index)
+        _one = pd.DatetimeIndex(_d1_months.get(_c, [])).intersection(wells_ref.index)
+        wells_ref.loc[_dry.union(_one), _c] = np.nan
+    # D-347 (2026-11-26): the partition is formed on config.RECORD_FIT_START onward (January 2010). 2005-09 is the
+    # high stand that ended in the 2009 drop, and a shared step makes the wells carrying it correlate. Every
+    # diagnostic below (k sweep, bootstrap, month blocks, the period split at MODEL_AB_SPLIT_DATE, which now gives
+    # 2010-17 against 2018-26) reads this same frame.
+    from utils.config import RECORD_FIT_START
+    wells_ref = wells_ref[wells_ref.index >= pd.Timestamp(RECORD_FIT_START)].dropna(axis=1, how="all")
+    return wells_ref
 
 
 def month_bootstrap_stability(
@@ -2252,32 +2283,8 @@ if __name__ == "__main__":
         print(f"Reference data not found: {INT_WELLS_REFERENCE}. Run 01 first.")
         sys.exit(1)
 
-    wells_ref = pd.read_csv(INT_WELLS_REFERENCE, index_col=0, parse_dates=True)
-    wells_ref = wells_ref.apply(pd.to_numeric, errors="coerce").dropna(axis=1, how="all")
-    # D-378 (2026-12-18): cluster on readings. A dry month holds a bound (capped at the pipe bottom) or a bridge, never
-    # a reading, and a bound correlates as if it were one; blank it here. Without this, capping 21 one-month dry
-    # spells moved five boundary wells (NW1, NW2, NW11, NW13, WMC4) from C4 to C2.
-    _states = pd.read_csv(INT_OBSERVATION_STATES, index_col=0, parse_dates=True)
-    # 1.33.0 (D-387): Script 01 now fills a one-month dry spell (state "interpolated"); the partition still reads the
-    # frame it read under D-378, so the spells D-378 recorded as dry (01_dry_one_month.csv, d378_test "dry, capped")
-    # stay blank, and a missed visit's fill is read, as it always was. Blanking EVERY filled month (the first reading
-    # of D-387 rule 4, run 2026-12-27) dissolved the Western Dune cluster into the Dune group (10 reference wells,
-    # C3o and C3f, moved) and Ward's anchors collided: a change of the published partition, left to Martin.
-    _d1 = pd.read_csv(INT_DRY_ONE_MONTH, dtype=str)
-    _d1 = _d1[_d1["d378_test"] == "dry, capped"]
-    _d1_months = {}
-    for _w, _m in zip(_d1["well"], _d1["month"]):
-        _d1_months.setdefault(_w, []).append(pd.Period(_m, freq="M").to_timestamp())
-    for _c in wells_ref.columns.intersection(_states.columns):
-        _dry = _states.index[_states[_c].isin(("dry_recorded", "dry_inferred"))].intersection(wells_ref.index)
-        _one = pd.DatetimeIndex(_d1_months.get(_c, [])).intersection(wells_ref.index)
-        wells_ref.loc[_dry.union(_one), _c] = np.nan
-    # D-347 (2026-11-26): the partition is formed on config.RECORD_FIT_START onward (January 2010). 2005-09 is the
-    # high stand that ended in the 2009 drop, and a shared step makes the wells carrying it correlate. Every
-    # diagnostic below (k sweep, bootstrap, month blocks, the period split at MODEL_AB_SPLIT_DATE, which now gives
-    # 2010-17 against 2018-26) reads this same frame.
+    wells_ref = clustering_frame()
     from utils.config import RECORD_FIT_START
-    wells_ref = wells_ref[wells_ref.index >= pd.Timestamp(RECORD_FIT_START)].dropna(axis=1, how="all")
     step(f"Clustering {len(wells_ref.columns)} reference wells from {RECORD_FIT_START[:7]}...")
 
     # Build the correlation-distance matrix via the shared helper. The previous
@@ -2506,11 +2513,12 @@ if __name__ == "__main__":
     _n = len(wells_ref.columns)
     _wc = {normalize_well_name(r["Name_Original"]): int(r["Ward_Cluster"]) for _, r in cluster_df.iterrows()}
     _leaf_c = [_wc.get(normalize_well_name(c)) for c in wells_ref.columns]
-    _link_c = {}
+    _link_c, _under = {}, {k: {k} for k in range(_n)}
     for _i, (_a, _b) in enumerate(Z[:, :2].astype(int)):
         _ca = _leaf_c[_a] if _a < _n else _link_c[_a]
         _cb = _leaf_c[_b] if _b < _n else _link_c[_b]
         _link_c[_n + _i] = _ca if (_ca == _cb and _ca is not None) else None
+        _under[_n + _i] = _under[_a] | _under[_b]
     dendro = dendrogram(
         Z, labels=wells_ref.columns, leaf_rotation=90.0, leaf_font_size=8.0,
         link_color_func=lambda i: _clr.get(_link_c.get(i), "#BBBBBB"),
@@ -2545,9 +2553,9 @@ if __name__ == "__main__":
         tick.set_color(_old.get_color()); tick.set_fontweight(_old.get_fontweight())
         tick.set_rotation(90); tick.set_fontsize(8)
     if placed_in:
-        ax.text(0.01, 0.98, "* placed by bootstrap consensus in " + ", ".join(
-            f"C{c} ({w.upper()})" for w, c in sorted(placed_in.items())) + ";\n  its branch shows Ward's cut",
-            transform=ax.transAxes, ha="left", va="top", fontsize=9)
+        ax.text(0.99, 0.76, "* placed by bootstrap consensus in\n" + "; ".join(
+            f"C{c}: " + ", ".join(w.upper() for w, k in sorted(placed_in.items()) if k == c) for c in sorted(set(placed_in.values())))
+            + "\n(its branch shows Ward's cut)", transform=ax.transAxes, ha="right", va="top", fontsize=9)
 
     leaf_clusters = [label_to_cluster.get(normalize_well_name(lbl), None) for lbl in dendro["ivl"]]
     leaf_idx_to_cluster = {i: cid for i, cid in enumerate(leaf_clusters) if cid is not None}
@@ -2622,20 +2630,13 @@ if __name__ == "__main__":
                 all_xs.extend(cluster_leaf_xs[cid])
         if not all_xs:
             continue
-        x_min_b = min(all_xs) - 5
-        x_max_b = max(all_xs) + 5
-        # Find the highest merge spanning all leaves in this block
-        best_y = 0
-        best_x_left = min(all_xs)
-        for ixs, iys in zip(dendro["icoord"], dendro["dcoord"]):
-            span_min = min(ixs)
-            span_max = max(ixs)
-            top_y = max(iys)
-            if span_min >= x_min_b and span_max <= x_max_b:
-                if top_y > best_y:
-                    best_y = top_y
-                    # Place label on the left side of the horizontal line
-                    best_x_left = ixs[0]
+        # The merge that joins exactly this block's wells. When one of its clusters leaves the tree on its own (the Main
+        # Forest, since D17's January 2021 reading was corrected) there is none, and the block gets no label.
+        want = {k for k, c in enumerate(_leaf_c) if c in cids_in_block}
+        best_y = next((float(Z[k, 2]) for k in range(len(Z)) if _under[_n + k] == want), 0)
+        best_x_left = next((xs_[0] for xs_, ys_ in zip(dendro["icoord"], dendro["dcoord"]) if max(ys_) == best_y), min(all_xs))
+        if best_y == 0:
+            continue
 
         ax.annotate(
             block_name,

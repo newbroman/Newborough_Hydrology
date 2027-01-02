@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/web_tools/NRG_Web_Tools_Technical_Note.odt — do not edit. source-sha256=ec3329505c96774d pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/web_tools/NRG_Web_Tools_Technical_Note.odt — do not edit. source-sha256=f6d57c6a689cddf9 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 **Newborough Warren**
@@ -19,21 +19,21 @@ October 2026
 
 # A1. Overview
 
-Document version --- updated 2026-10-04.
+Document version --- updated 2026-12-30.
 
-The Groundwater Flooding Forecaster (forecaster.html) is a single-page application built from a Jinja-style template (forecaster_template.html) and a JSON data bundle injected by Script 11b (11b_spatial_thresholds.py, v1.18.0). From the May 2026 simplification onwards, the forecaster presents the report's cluster-block equations (Tables 6, 7, and 10) with inline value substitution. From v1.2.0 it additionally presents an ecohydrology block (EWI, tiered EbF, and live MSL5 --- see A11). The per-well SSM iteration path (ssmIterate, horizonMonths, FORECAST_SOURCE tabs, and per-well SSM/P_flood coefficient exports) has been removed.
+The Groundwater Flooding Forecaster (forecaster.html) is a single-page application built from a Jinja-style template (forecaster_template.html) and a JSON data bundle injected by Script 11b (11b_spatial_thresholds.py, v1.31.0). From the May 2026 simplification onwards, the forecaster presents the report's cluster-block equations (Tables 6, 7, and 10) with inline value substitution. From v1.2.0 it additionally presents an ecohydrology block (EWI, tiered EbF, and live MSL5 --- see A11). The per-well SSM iteration path (ssmIterate, horizonMonths, FORECAST_SOURCE tabs, and per-well SSM/P_flood coefficient exports) has been removed.
 
 # A2. Data Bundle Structure
 
-  ----------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  ----------------------- -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   **Key**                 **Contents**
   cluster_coeffs          Per-cluster: label, peak_month, trough_month, P_flood slope A and intercept B, P_clim_total_mm, horizon_months, monthly_clim (12-month depth climatology). Five cluster groups, keyed C1--C5: C3 holds C3o and C5 holds C3f, the Western Dune's open and forest wells.
   block_tf                Seasonal transfer-function coefficients (b1, b2, c, R²) for each geographic block, split into winter and summer sub-models. Each block lists its member clusters.
-  P_clim / PET_clim       Monthly climatological precipitation and PET (mm), keyed 1--12, from RAF Valley 2005--2026 means.
-  winter_climatology_mm   Mean Oct--Mar cumulative rainfall (\~516 mm), the denominator for m_P.
+  P_clim / PET_clim       Monthly climatological precipitation and PET (mm), keyed 1--12, 2005--2026 means: precipitation from the warren\'s rain record (01_rain_record.csv: Llanfaglan\'s gauge, RAF Valley\'s where Llanfaglan has no reading, both scaled to the warren\'s total) and PET from RAF Valley\'s temperature.
+  winter_climatology_mm   Mean Oct--Mar cumulative rainfall in the warren\'s rain record (about 610 mm), the denominator for m_P. The bundle also carries valley_rain_factor (1.16), the ratio of the warren\'s rain to RAF Valley\'s.
   wells                   Array of well objects with: name, display_name, E/N (OSGB), ground_elev, cluster, nearest_cluster_only, default_h_prev, default_h_max, and (from the simplification) monthly_clim (per-well 12-month depth climatology), trough_month, and peak_month.
   base_layer              Map extent (OSGB: E 240100--243900, N 362100--365900 --- a 3800 m × 3800 m square), Base64 hillshade PNG, and KML feature polylines with styling.
-  ----------------------- ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  ----------------------- -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 # A3. Model Equations
 
@@ -49,7 +49,7 @@ Forecast 2 (summer minimum; technical report, Table 7):
 
 **h_min = a_P · P_summer + a_h · h_max(winter) + intercept**
 
-R² values range from 0.46 (Lake Edge summer) to 0.93 (Forest summer). When R² \< 0.50 the forecast card displays a low-explanatory-power caveat. P_winter is the climatological Oct--peak_month total scaled by m_P; P_summer is the climatological Apr--Sep total (always at m_P = 1.00).
+For the summer equation R² ranges from 0.60 (Lake Edge) to 0.94 (Forest); for the winter equation it is lowest at Lake Edge, just above one half. When R² \< 0.50 the forecast card displays a low-explanatory-power caveat. P_winter is the climatological Oct--peak_month total scaled by m_P; P_summer is the climatological Apr--Sep total (always at m_P = 1.00).
 
 ## A3.2 P_flood linear form (technical report, Table 10)
 
@@ -64,7 +64,7 @@ where d_w is depth below ground (m, positive), A is slope (mm/m), and B is inter
   ------------- ---------------------------- ---------------- ---------- -------------
   **Cluster**   **Label**                    **Block TF**     **Peak**   **Horizon**
   C1            Lake Edge                    Lake_Edge        Jan        4 mo
-  C2            Dune                         Eastern_Block    Jan        4 mo
+  C2            Dune                         Eastern_Block    Feb        5 mo
   C3            Western Dune, open (C3o)     Western_Block    Feb        5 mo
   C4            Main Forest                  Forest           Feb        5 mo
   C5            Western Dune, forest (C3f)   Coastal_Forest   Feb        5 mo
@@ -89,7 +89,7 @@ Forecast 1 includes an amber timing note when the current calendar month falls b
 
 # A8. Live Met Office Integration
 
-On initialisation, loadLiveData() fetches RAF Valley station data. The parser handles estimated values (asterisk-suffixed) and missing data ("\-\--"). buildLiveBanner() computes Oct--Mar cumulative totals for current and prior hydrological winters, deriving λ = observed / climatological. The display adapts by calendar month (Oct--Dec emphasises the previous winter; Jan--Apr the current; May--Sep the most recently completed).
+On initialisation, loadLiveData() fetches RAF Valley station data and multiplies its monthly rainfall by valley_rain_factor, which puts the live rain on the record the models were fitted to. The parser handles estimated values (asterisk-suffixed) and missing data ("\-\--"). buildLiveBanner() computes Oct--Mar cumulative totals for current and prior hydrological winters, deriving λ = observed / climatological. The display adapts by calendar month (Oct--Dec emphasises the previous winter; Jan--Apr the current; May--Sep the most recently completed).
 
 If the fetch fails, a manual fallback modal accepts pasted valleydata.txt and parses it identically.
 
@@ -119,7 +119,7 @@ Feeds are optional. If they do not load (for example the standalone file opened 
 
 # A12. Build Provenance
 
-Script 11b assembles block transfer-function coefficients (Tables 6/7/10), cluster metadata, per-well monthly climatology (from 01_wells_clean.csv), hillshade, KML features, and RAF Valley climatology into a single .html file from the forecaster_template.html template. Google Fonts (Libre Baskerville, Source Sans 3, JetBrains Mono) are the only external resource; the tool degrades gracefully without them.
+Script 11b assembles block transfer-function coefficients (Tables 6/7/10), cluster metadata, per-well monthly climatology (from 01_wells_clean.csv), hillshade, KML features, and the rainfall and PET climatology into a single .html file from the forecaster_template.html template. Google Fonts (Libre Baskerville, Source Sans 3, JetBrains Mono) are the only external resource; the tool degrades gracefully without them.
 
 **Part B**
 
@@ -127,7 +127,7 @@ Script 11b assembles block transfer-function coefficients (Tables 6/7/10), clust
 
 # B1. Overview
 
-The Scenario Viewer (scenario_viewer.html) is generated by Script 19 (19_spatial_groundwater.py, v2.31.0). All computation is client-side JavaScript; no server requests are made after the initial page load.
+The Scenario Viewer (scenario_viewer.html) is generated by Script 19 (19_spatial_groundwater.py, v2.45.3). All computation is client-side JavaScript; no server requests are made after the initial page load.
 
 # B2. Physical Constants
 
@@ -145,7 +145,7 @@ The Scenario Viewer (scenario_viewer.html) is generated by Script 19 (19_spatial
 
 # B3. Δh Model Equation
 
-The Δh model is the fitted-floor state-space model of Hollingham (2026), One model for a dune water table (unpublished). For each well, baseline equilibrium net recharge is:
+The Δh model is the fitted-level state-space model of Hollingham (2026), One model for a dune water table (unpublished). For each well, baseline equilibrium net recharge is:
 
 **net₀ = b₁ · P_eff₀ − b₂ · PET₀ − b₃ · \|h\|**
 
@@ -159,17 +159,17 @@ where P_eff_sc = P × sP + P × sP × (I₀ − I_scenario) at forest wells (a r
 
 The UKCP18 presets follow Hollingham (2026), One model for a dune water table (unpublished); the clearfell, thinning and broadleaf presets and the felled well's β₂ change follow Hollingham (2026), Hydrological response of a coastal dune aquifer to plantation clearfell and dune scraping (unpublished). From v2.6.0, the β₂ scaling is seasonally resolved: separate sB2_w (winter) and sB2_s (summer) multipliers replace the former per-cluster sB2_c4/sB2_c5 controls. Both are applied identically to C4 and C3f.
 
-  -------------- ---------- ---------- ------------ ------------ ------------- ----------- -----------
-  **Scenario**   **sP_w**   **sP_s**   **sPET_w**   **sPET_s**   **I_c4/c5**   **sB2_w**   **sB2_s**
-  Baseline       1.00       1.00       1.00         1.00         0.24          1.00        1.00
-  UKCP18 2050s   1.10       0.85       1.05         1.20         0.24          1.00        1.00
-  UKCP18 2080s   1.20       0.70       1.10         1.35         0.24          1.00        1.00
-  Clearfell      1.00       1.00       1.00         1.00         0.24          per run\*   per run\*
-  Broadleaf      1.00       1.00       1.00         1.00         0.24          0.882†      1.075†
-  Thinning       1.00       1.00       1.00         1.00         0.24          per run\*   per run\*
-  -------------- ---------- ---------- ------------ ------------ ------------- ----------- -----------
+  -------------- ---------- ---------- ------------ ------------ ------------------ ----------- -----------
+  **Scenario**   **sP_w**   **sP_s**   **sPET_w**   **sPET_s**   **I_c4/c5**        **sB2_w**   **sB2_s**
+  Baseline       1.00       1.00       1.00         1.00         0.24               1.00        1.00
+  UKCP18 2050s   1.10       0.85       1.05         1.20         0.24               1.00        1.00
+  UKCP18 2080s   1.20       0.70       1.10         1.35         0.24               1.00        1.00
+  Clearfell      1.00       1.00       1.00         1.00         0.24 / per run\*   1.00        1.00
+  Broadleaf      1.00       1.00       1.00         1.00         0.24               0.882†      1.075†
+  Thinning       1.00       1.00       1.00         1.00         0.24 / per run\*   1.00        1.00
+  -------------- ---------- ---------- ------------ ------------ ------------------ ----------- -----------
 
-\** Clearfell and thinning change no β₂. The clearfell returns a share of the canopy's interception as recharge, 30%, the share that reproduces the step observed at the felled well (clearfell_return_fraction() in clearfell_common.py, computed on each run). That step is an inconclusive trial. A thinning returns a share of it in proportion to the canopy removed; the preset assumes 50% of the canopy removed. Both act at C3f wells only: C4's drainage coefficient is not identified, so no level is given there. Exact values vary with each pipeline run.*
+\** Clearfell and thinning change no β₂. The clearfell returns a share of the canopy's interception as recharge, 12%, the share that reproduces the step observed at the felled well (clearfell_return_fraction() in clearfell_common.py, computed on each run). That step is an inconclusive trial. A thinning returns a share of it in proportion to the canopy removed; the preset assumes 50% of the canopy removed. Both act at C3f wells only: C4's drainage coefficient is not identified, so no level is given there. Exact values vary with each pipeline run.*
 
 *† Broadleaf sB2 values derive from the Script 21 deciduous phenology profile: winter 0.882× reflects reduced transpiration during the leaf-off period, summer 1.075× reflects elevated transpiration during the growing season. This seasonal split is new in v2.6.0.*
 
@@ -207,7 +207,7 @@ Linear features. kml_to_bng already read LineStrings from Features.kml but had n
 
 # C1. Overview
 
-The seasonal extremes scatter (14_seasonal_extremes_scatter.html) is generated by Script 14 (14_climate_projections.py, v1.10.0). It reads per-well summary statistics from the well network table (00_02_well_network_summary.csv) and cluster assignments from 02_cluster_stats.csv.
+The seasonal extremes scatter (14_seasonal_extremes_scatter.html) is generated by Script 14 (14_climate_projections.py, v1.18.0). It reads per-well summary statistics from the well network table (00_02_well_network_summary.csv) and cluster assignments from 02_cluster_stats.csv.
 
 # C2. Data Sources
 
@@ -219,13 +219,13 @@ The seasonal extremes scatter (14_seasonal_extremes_scatter.html) is generated b
 
 Ecological thresholds from Curreli et al. (2013), imported from utils/config.py:
 
-  ---------------- --------------- ----------------------------------------------------
+  ---------------- --------------- ----------------------------------------------------------------------------
   **Constant**     **Value (m)**   **Meaning**
   SD15b (summer)   0.61            Summer minimum viability limit for wet dune slack.
   SD16 (summer)    0.98            Summer minimum viability limit for dry dune slack.
-  SD15b_WINTER     0.10            Winter maximum flooding threshold for wet slack.
+  SD15b_WINTER     −0.21           Winter maximum flooding level for wet slack (negative: above the surface).
   SD16_WINTER      0.25            Winter maximum flooding threshold for dry slack.
-  ---------------- --------------- ----------------------------------------------------
+  ---------------- --------------- ----------------------------------------------------------------------------
 
 # C4. Chart Implementation
 

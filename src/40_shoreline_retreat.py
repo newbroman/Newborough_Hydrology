@@ -47,7 +47,7 @@ Reading order for anyone picking this up
 """
 from __future__ import annotations
 
-__version__ = "1.14.0"  # 2026-12-03 (J-42; Martin's review note b0088: "The individual coasts in the diff years we can't tell apart"): 40_08 gains panel (b), a zoom on the stretch of fastest retreat with the five coastlines in one sequential scale by year; display only, no number moves. Was "1.13.0"  # Hollingham (2026) - 2026-11-30 (the replacement Paper C; Martin: "Add every number marked into the pipeline"): phase 10 - Holyhead annual mean level and mean surge residual (40_12), and the winter-by-winter change in Script 25's near-minus-far fall residual against the storm table (40_13); report keys sealevel_* and stormexcess_*. Was "1.12.0"  # Hollingham (2026) - 2026-11-29 (Martin: "the storm of 2014 was quite severe and hasn't had a lasting impact"): storm_max_surge_m_<winter>, storm_record_surge_m and _spring_year, and storm_after_record_nearer_* (the nearer-shore springs after the record-surge winter, read from Script 26d's 26d_fall_2005_09_by_year.csv). Additive. Was "1.11.0"  # Hollingham (2026) - 2026-11-25. Storm table gains ERA5 WAVES (data/waves/,
+__version__ = "1.16.0"  # 2026-12-30 (D-354, D-394): 40_06 gives the headline coastal fit its own window (from 2010) and its own overlap with the retreat epochs; it was labelled 2005-03 with the matched window's overlap. No published value moves. Was "1.15.0"  # 2026-12-30 (D-394): the step group is read as text (see Script 26d 1.14.0). Was "1.14.0"  # 2026-12-03 (J-42; Martin's review note b0088: "The individual coasts in the diff years we can't tell apart"): 40_08 gains panel (b), a zoom on the stretch of fastest retreat with the five coastlines in one sequential scale by year; display only, no number moves. Was "1.13.0"  # Hollingham (2026) - 2026-11-30 (the replacement Paper C; Martin: "Add every number marked into the pipeline"): phase 10 - Holyhead annual mean level and mean surge residual (40_12), and the winter-by-winter change in Script 25's near-minus-far fall residual against the storm table (40_13); report keys sealevel_* and stormexcess_*. Was "1.12.0"  # Hollingham (2026) - 2026-11-29 (Martin: "the storm of 2014 was quite severe and hasn't had a lasting impact"): storm_max_surge_m_<winter>, storm_record_surge_m and _spring_year, and storm_after_record_nearer_* (the nearer-shore springs after the record-surge winter, read from Script 26d's 26d_fall_2005_09_by_year.csv). Additive. Was "1.11.0"  # Hollingham (2026) - 2026-11-25. Storm table gains ERA5 WAVES (data/waves/,
 #   data/WAVES_PROVENANCE.md; hourly Hs, mean direction and peak period at 53.0 N 4.5 W, Caernarfon Bay): per event
 #   day hs_max_m and the period / direction at that hour; per winter max_hs_m, its date, the record's 95th-percentile
 #   daily Hs (hs_threshold_m, STORM_HS_PERCENTILE) and the days, and gale days, above it. BARMOUTH tides beside Holyhead
@@ -817,7 +817,9 @@ def _coastal_sensitivity(measured, epoch_date):
 
         h0 = COAST_RETREAT_M * (delta_0 / COAST_RETREAT_RATE)
 
-    where delta_0 is fitted over the WHOLE record (2005-03 to 2026-02) and the
+    where delta_0 was, when this was written, fitted over the WHOLE record
+    (2005-03 to 2026-02; since D-354 the headline fit starts in 2010,
+    config.COASTAL_FIT_START, and its own overlap is emitted beside it) and the
     committed COAST_RETREAT_RATE = 8.3 m/yr is a SIX-YEAR window (2014-2020).
     The ratio asserts "the water table fell delta_0 per year while the shore
     retreated R per year, so this much head per metre of retreat" - which is only
@@ -865,21 +867,25 @@ def _coastal_sensitivity(measured, epoch_date):
         lo, hi = max(ws, r_start), min(we, r_end)
         span = max((we - ws).days, (r_end - r_start).days)
         overlap = max((hi - lo).days, 0) / span if span else float("nan")
+    # the headline fit's own window (D-354), so its label and overlap are its own, not the matched window's
+    hs, he = pd.Timestamp(str(config.COASTAL_FIT_START)[:7] + "-01"), pd.Timestamp("2026-02-01")
+    h_start, h_end = f"{hs:%Y-%m}", f"{he:%Y-%m}"
+    h_overlap = max((min(he, r_end) - max(hs, r_start)).days, 0) / max((he - hs).days, (r_end - r_start).days)
 
     rate = m["rate_m_yr"]
-    for label, d0, note in (("headline", d0_head, "Script 25 forest-free linear_capped, whole record"),
+    for label, d0, note in (("headline", d0_head, f"Script 25 forest-free linear_capped, from {h_start} (D-354)"),
                             ("window_matched", d0_match,
                              f"Script 25 window sweep, {w_start} to {w_end}")):
         if d0 != d0:
             continue
         rows.append({
             "delta0_basis": label, "delta0_mm_yr": d0,
-            "delta0_window_start": w_start if label == "window_matched" else "2005-03",
-            "delta0_window_end": w_end if label == "window_matched" else "2026-02",
+            "delta0_window_start": w_start if label == "window_matched" else h_start,
+            "delta0_window_end": w_end if label == "window_matched" else h_end,
             "retreat_interval": f"{FLOOR_INTERVAL[0]}-{FLOOR_INTERVAL[1]}",
             "retreat_rate_m_yr": rate,
             "retreat_years": m["years"],
-            "window_overlap_fraction": overlap,
+            "window_overlap_fraction": overlap if label == "window_matched" else h_overlap,
             "sensitivity_mm_per_m": d0 / rate,
             "h0_single_event_mm": config.COAST_RETREAT_M * d0 / rate,
             "note": note,
@@ -887,7 +893,7 @@ def _coastal_sensitivity(measured, epoch_date):
     # and the committed constant, for the comparison the documents need
     rows.append({
         "delta0_basis": "headline", "delta0_mm_yr": d0_head,
-        "delta0_window_start": "2005-03", "delta0_window_end": "2026-02",
+        "delta0_window_start": h_start, "delta0_window_end": h_end,
         "retreat_interval": "config COAST_RETREAT_RATE (2014-2020)",
         "retreat_rate_m_yr": config.COAST_RETREAT_RATE,
         "retreat_years": 6.0, "window_overlap_fraction": float("nan"),
@@ -1433,7 +1439,7 @@ def _drop_windows():
         return {}
     out = {}
     for lab in STORM_DROP_GROUPS:
-        s = st[(st["first_step_group"].astype(str) == lab) & st["prefers_drop"].astype(bool)
+        s = st[(st["first_step_group"].astype(str).str.replace(".0", "", regex=False) == lab) & st["prefers_drop"].astype(bool)
                & (st["group"] == "coastal")]
         if len(s):
             d = pd.to_datetime(s["step_date"] + "-01")

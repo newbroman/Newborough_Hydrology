@@ -1,11 +1,11 @@
 {
- "source_sha256": "b1e72a800613eae9c4f52e9d8ec26b09028b41d499b16c9e92aa6c51664d3549",
+ "source_sha256": "b0c9503e4c7ad04f4552141f82fbcbb7601fbc86ebd56540a83278164893d2ab",
  "page_sha256": "ae99af87a7d1b7cf419474c22bf063a2522675064cc494d9491aa9b051780a2f",
  "builder": "tools/build_chat_corpus.py 1.3.0",
  "counts": {
-  "sources": 148,
-  "chunks": 1575,
-  "numbers": 20506,
+  "sources": 149,
+  "chunks": 1577,
+  "numbers": 20537,
   "references": 25
  },
  "sources": [
@@ -152,6 +152,7 @@
   "outputs/55_water_balance_drainage/55_report_numbers.csv",
   "outputs/56_forest_warren_divergence/56_report_numbers.csv",
   "outputs/57_level_past_periods/57_report_numbers.csv",
+  "outputs/58_lake_gauge/58_report_numbers.csv",
   "tools/figure_map.csv",
   "outputs/02_cluster_stats.csv",
   "outputs/pipeline_manifest.json",

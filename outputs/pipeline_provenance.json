@@ -1,6 +1,6 @@
 {
- "generated": "2027-01-02T09:29:47",
- "orchestrator": "2.68.0",
+ "generated": "2027-01-02T10:49:51",
+ "orchestrator": "2.69.0",
  "steps": {
   "00_climate_summary.py": {
    "emitted": {
@@ -2925,6 +2925,20 @@
    "inputs_unresolved": [],
    "seconds": 12.6,
    "started": "2027-01-02T06:00:15",
+   "version": "1.0.0"
+  },
+  "58_lake_gauge.py": {
+   "emitted": {
+    "outputs/58_lake_gauge/58_01_wells_against_lake.csv": "e90243521fc6f548550b6fd5eb9f4ffd0838b06b8095a72845c9263a00f020d8",
+    "outputs/58_lake_gauge/58_02_divide.csv": "6e1d7f888384e38bde3224f8306df46fe06925e21e8911a689985e8e15f8941c",
+    "outputs/58_lake_gauge/58_03_wells_against_lake.png": "6d00000e0b6bf760d7621ccf0c0d69b6ad1dde2624b574f955f859044b28dbbd",
+    "outputs/58_lake_gauge/58_report_numbers.csv": "622e2cff1e4a54a3b82cd63a185ce76bba79cb1bc8a0e3bed3fa7fbceb6cbb11"
+   },
+   "fallbacks": [],
+   "inputs": {},
+   "inputs_unresolved": [],
+   "seconds": 2.5,
+   "started": "2027-01-02T10:49:48",
    "version": "1.0.0"
   },
   "run_09_scraping.py": {

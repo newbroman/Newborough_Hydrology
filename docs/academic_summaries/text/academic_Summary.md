@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/academic_summaries/academic_Summary_v1_64.odt — do not edit. source-sha256=469b342c6512f8c7 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/academic_summaries/academic_Summary_v1_64.odt — do not edit. source-sha256=eebc656b759159f6 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 Newborough Warren Groundwater Study
@@ -11,7 +11,7 @@ Full report, methods supplement and data: github.com/newbroman/Newborough_Hydrol
 
 Study design and methods
 
-A 21-year dipwell monitoring dataset (2005--2026) covering 88 wells (66 reference, 22 extended) across Newborough Warren SAC was analysed using a 104-step reproducible Python pipeline. Monthly water levels were combined with a monthly climate record: rainfall from the gauge at Llanfaglan, 6 km away, and from RAF Valley before July 1991, scaled to the warren\'s total, and Thornthwaite PET from RAF Valley\'s temperature. The core analytical tool is a state-space model (SSM) fitted independently to each well, estimating three physical coefficients: recharge sensitivity (β₁), atmospheric draw (β₂) and drainage (β₃). SSM performance was benchmarked against a traditional linear model (TLM) lacking the drainage term; the SSM achieved positive Nash--Sutcliffe efficiency in iterative forecast mode at 64 of 64 fitted reference wells (vs 62 for the traditional linear model).
+A 21-year dipwell monitoring dataset (2005--2026) covering 88 wells (66 reference, 22 extended) across Newborough Warren SAC was analysed using a 105-step reproducible Python pipeline. Monthly water levels were combined with a monthly climate record: rainfall from the gauge at Llanfaglan, 6 km away, and from RAF Valley before July 1991, scaled to the warren\'s total, and Thornthwaite PET from RAF Valley\'s temperature. The core analytical tool is a state-space model (SSM) fitted independently to each well, estimating three physical coefficients: recharge sensitivity (β₁), atmospheric draw (β₂) and drainage (β₃). SSM performance was benchmarked against a traditional linear model (TLM) lacking the drainage term; the SSM achieved positive Nash--Sutcliffe efficiency in iterative forecast mode at 64 of 64 fitted reference wells (vs 62 for the traditional linear model).
 
 Cluster analysis (hierarchical Ward, k=4) partitioned the reference network into four clusters; the Western Dune is reported by land cover, as open (C3o) and forest (C3f), which gives five hydrogeological zones. Management interventions were assessed via ANCOVA-BACI with five-tier experimental design and three independent control groups. Climate projections used UKCP18 RCP8.5 50th-percentile forcing. Community water levels follow Curreli et al. (2013): wet slack (SD15b) −0.61 m and dry slack (SD16) −0.98 m on the four-year mean annual minimum, applied at the surveyed van Willegen quadrats. Spring baseline change was assessed using the van Willegen et al. (2025) MSL5 metric.
 

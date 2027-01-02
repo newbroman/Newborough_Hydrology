@@ -1,0 +1,31 @@
+Parameter,Well,Era,Value,Unit,Note
+lakegauge_n_months,,,184.0,months,"months the gauge was read, November 2010 to February 2026"
+lakegauge_radius_m,,,750.0,m,how near the gauge a well must be
+lakegauge_n_wells,,,10.0,wells,dipwells of any cluster within that distance
+lakegauge_n_always_above,,,9.0,wells,those above the lake in every month both were read
+lakegauge_always_above_lowest_m,,,0.24600000000000044,m,the least any of those ever stood above it
+lakegauge_bearing_min_deg,,,147.35841576875856,deg,"bearing of the wells from the gauge, lowest"
+lakegauge_bearing_max_deg,,,228.51712400389883,deg,"bearing of the wells from the gauge, highest"
+lakegauge_nearest_distance_m,,,113.96559567256114,m,"the nearest well, CEH6"
+lakegauge_nearest_months_below,,,8.0,months,CEH6: months below the lake
+lakegauge_nearest_months_below_jun_sep,,,8.0,months,those of them in June to September
+lakegauge_nearest_deficit_max_m,,,0.08899999999999952,m,CEH6: the most it stood below the lake
+lakegauge_edge_n_wells,,,6.0,wells,lake-edge wells (cluster C1) among them
+lakegauge_divide_n_lines,,,8.0,lines,bearings 150 to 220 degrees
+lakegauge_divide_wet_m,,,890.0,m,wet state: gauge to the divide on the line through the lake-edge wells
+lakegauge_divide_wet_above_lake_m,,,3.196736350165474,m,"wet state: the divide above the lake's level in that state, same line"
+lakegauge_divide_wet_above_lake_min_m,,,2.212027564154732,m,wet state: lowest over the fan of bearings
+lakegauge_divide_wet_n_found,,,8.0,lines,wet state: bearings on which the line reaches a divide
+lakegauge_divide_mean_m,,,890.0,m,mean state: gauge to the divide on the line through the lake-edge wells
+lakegauge_divide_mean_above_lake_m,,,2.643586529797685,m,"mean state: the divide above the lake's level in that state, same line"
+lakegauge_divide_mean_above_lake_min_m,,,1.5089849367801067,m,mean state: lowest over the fan of bearings
+lakegauge_divide_mean_n_found,,,8.0,lines,mean state: bearings on which the line reaches a divide
+lakegauge_divide_dry_m,,,810.0,m,dry state: gauge to the divide on the line through the lake-edge wells
+lakegauge_divide_dry_above_lake_m,,,2.1407705409950744,m,"dry state: the divide above the lake's level in that state, same line"
+lakegauge_divide_dry_above_lake_min_m,,,0.9549137218422423,m,dry state: lowest over the fan of bearings
+lakegauge_divide_dry_n_found,,,8.0,lines,dry state: bearings on which the line reaches a divide
+lakegauge_divide_dry_shift_m,,,80.0,m,"how much nearer the lake the divide is in the dry state than the mean, lake-edge line"
+lakegauge_divide_dry_shift_wet_m,,,80.0,m,"the same, dry against wet"
+lakegauge_divide_dry_shift_min_m,,,-20.0,m,dry against mean: least over the fan (negative: farther from the lake)
+lakegauge_divide_dry_shift_max_m,,,30.0,m,dry against mean: most over the fan
+lakegauge_divide_dry_shift_n_nearer,,,1.0,lines,"of 8 bearings, those on which the divide is nearer the lake in the dry state than in the mean"

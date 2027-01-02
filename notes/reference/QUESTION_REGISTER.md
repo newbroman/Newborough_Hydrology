@@ -1180,6 +1180,14 @@ Method: coefficients fitted on 2010-26 and held; each period's mean unexplained 
 Result: Script 57 (`levelperiod_*`). 1989-96: -0.17 m, median of 5 wells (still level -0.11 to +0.09), rainfall less PET 276 mm a year against 362 since 2010; NW3, NW4 and NW6 moved, NW5 and WMC2 did not. 2005-09: +0.11 m, 16 wells (still level -0.12 to +0.12). No later period stands outside its band. Scaled to the 2080s (134 mm a year) the 1989-96 shift is -0.44 m, and the summer fall 0.78 m.
 Limits: five wells, the same five and readings as Script 48m's 1989-96 check, so not independent of it; the rain before July 1991 is Valley's, corrected; the 2080s step is a straight line far outside the record; wells' datum offsets for 1989-96 are at most 0.06 m, and WMC2's is not known.
 
+### SQ-48 — Do the wells near Llyn Rhos-Ddu stand above the lake, and does the divide to its south move?
+Status: **described, no mark** (2027-01-02).
+Asked by / date: Martin, Paper 1 editor chat, 2027-01-02: "Tell the coordinator to build a comparison step and push when ready". For Paper 1's lake paragraph.
+Seen before this was written: most of the head comparison, in SQ-16 and SQ-17 (Script 48e) and in the paragraph Martin drafted. So this is a description and not a test, and it has no mark.
+Method: every well within 750 m of the gauge, whatever its cluster, against the gauge in the same month; on Script 01b's wet, mean and dry maps, the first crest on lines from the gauge, every 10 degrees across the bearings the wells span, and on Script 48e's line.
+Result: Script 58 (`lakegauge_*`). Ten wells, not six: the six lake-edge wells and L7, D7, D10 and CEH28. Nine stood above the lake in every month of November 2010 to February 2026, by 0.25 m at the least (CEH25). CEH6, 114 m off, stood below it in eight of 184 months, all in June to September, by at most 0.09 m. The divide stands 3.2, 2.6 and 2.1 m above the lake on Script 48e's line (wet, mean, dry), and at its lowest bearing 2.2, 1.5 and 1.0 m. Its place hardly changes: on the eight bearings it moves between 20 m away from the lake and 30 m towards it from the mean state to the dry, and is nearer on one. On Script 48e's line the crest is flat, so its 80 m is not a measured move.
+Limits: the maps are interpolated from the same wells; 30 m is within what they can place; no well stands north or east of the lake; monthly readings; the wells were read in 153 to 184 of the 184 months.
+
 ---
 
 ## Process items agreed in chat 2026-12-02 (logged as D-356)

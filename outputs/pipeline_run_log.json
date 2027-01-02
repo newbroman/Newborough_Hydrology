@@ -618,6 +618,12 @@
    "status": "ok",
    "step": "99/104  Did the fitted level stand lower in 1989-96 and higher in 2005-09 (SQ-47). Reads Scripts 39, 39b and 48m. Opt-in diagnostic"
   },
+  "58_lake_gauge.py": {
+   "last_run": "2027-01-02T10:49:51",
+   "seconds": 2.5,
+   "status": "ok",
+   "step": "100/105  Do the wells near Llyn Rhos-Ddu stand above the lake, and where is the divide to its south (SQ-48). Reads Scripts 01, 01b and 48e. Opt-in diagnostic"
+  },
   "run_09_scraping.py": {
    "last_run": "2027-01-02T03:02:58",
    "seconds": 16.3,
@@ -631,5 +637,5 @@
    "step": "11/104  Clear-fell BACI analysis suite (10a\u201310n)"
   }
  },
- "updated": "2027-01-02T09:29:47"
+ "updated": "2027-01-02T10:49:51"
 }

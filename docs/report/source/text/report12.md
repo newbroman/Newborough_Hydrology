@@ -1,9 +1,9 @@
-<!-- GENERATED MIRROR of docs/report/source/odt/report12.odt — do not edit. source-sha256=de81bc6121e8b1f7 pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/source/odt/report12.odt — do not edit. source-sha256=aa220d5a54dc2907 pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}Conclusions
 
-This study provides the first network-wide, multi-method quantitative characterization of groundwater behaviour at Newborough Warren, integrating 88 wells, monitoring from 2005 to 2026 and an analytical pipeline of 104 steps. The principal conclusions are:
+This study provides the first network-wide, multi-method quantitative characterization of groundwater behaviour at Newborough Warren, integrating 88 wells, monitoring from 2005 to 2026 and an analytical pipeline of 105 steps. The principal conclusions are:
 
 1.  **Four hydrogeological clusters govern site hydrology.** They are C1 Lake Edge, C2 Dune, C3 Western Dune and C4 Main Forest; bootstrap stability confirms three of them, and the Western Dune, the least stable, is reported by land cover as C3o (open) and C3f (forest). The eastern open dune responds rapidly to rainfall (β₁ = 3.38 at C1, 3.17 at C2); drainage is fastest at the lake-coupled C1 (β₃ = 0.362 month⁻¹) and slower at C2 (0.175, a longer turnover). C3o is more buffered (β₁ = 2.87, β₃ = 0.079). Under the plantation recharge sensitivity is lowest (C4 2.26, C3f 2.17), so 44--46 mm of rain is needed to raise the water table 10 cm, against 30--35 mm in the open dune, consistent with canopy interception.
 

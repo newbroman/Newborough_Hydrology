@@ -1745,7 +1745,7 @@ Step 52 — `09f_management_effects.py` — the spatial-reach synthesis figure (
 
 **Reads.** the heads (m OD) and well positions of Script 01, Script 01b's wet, mean and dry water-table maps and lake levels, and Script 48e's list of lake-edge wells.
 
-**Writes.** `outputs/58_lake_gauge/`: 58_01_wells_against_lake.csv, 58_02_divide.csv, 58_report_numbers.csv (lakegauge_*) and `58_03_wells_against_lake.png`.
+**Writes.** `outputs/58_lake_gauge/`: 58_01_wells_against_lake.csv, 58_02_divide.csv, 58_04_months_below_lake.csv, 58_report_numbers.csv (lakegauge_*) and `58_03_wells_against_lake.png`.
 
 ### Phase 20 — Filling Gaps from Cluster-Mates (Script 51)
 

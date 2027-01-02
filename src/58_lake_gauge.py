@@ -17,11 +17,13 @@ METHOD
   Limits: the maps are interpolated from the same wells and the gauge. No well stands on the lake's northern or eastern side.
 
 OUTPUTS (outputs/58_lake_gauge/, paths.DIR_58; --out writes elsewhere, for a trial)
-  58_01_wells_against_lake.csv, 58_02_divide.csv, 58_03_wells_against_lake.png, 58_report_numbers.csv (lakegauge_*)
+  58_01_wells_against_lake.csv, 58_02_divide.csv, 58_03_wells_against_lake.png, 58_04_months_below_lake.csv,
+  58_report_numbers.csv (lakegauge_*)
 """
 from __future__ import annotations
 
-__version__ = "1.0.0"  # 2027-01-02 (changelog 2027-01-02d; SQ-48; Martin, Paper 1 editor chat). First issue.
+__version__ = "1.1.0"  # 2027-01-02 (changelog 2027-01-02g; J-66; Martin, Paper 1 editor chat: "Yes, please include the dates"): 58_04 lists the months
+# the nearest well stood below the lake, with four date keys. Was "1.0.0" (changelog 2027-01-02d; SQ-48): first issue.
 
 import argparse
 import importlib.util
@@ -149,6 +151,14 @@ def main(out_dir: Path | None = None) -> int:
         ("lakegauge_divide_n_lines", len(fan), "lines", f"bearings {fan[0]:g} to {fan[-1]:g} degrees"),
     ):
         rn.add(key, float(v), unit=unit, note=note)
+    below = -diff.loc[diff[w0] < 0, w0]                          # the months of lakegauge_nearest_months_below, as depths
+    for key, v, unit, note in (
+        ("lakegauge_nearest_below_first", str(below.index.min().date()), "", f"{w0.upper()}: first month below the lake"),
+        ("lakegauge_nearest_below_last", str(below.index.max().date()), "", f"{w0.upper()}: last month below the lake"),
+        ("lakegauge_nearest_below_n_summers", int(below.index.year.nunique()), "years", "calendar years with such a month"),
+        ("lakegauge_nearest_deficit_max_month", str(below.idxmax().date()), "", f"{w0.upper()}: the month it stood furthest below the lake"),
+    ):
+        rn.add(key, v, unit=unit, note=note)
     for s in STATES:
         q = d[d["state"].eq(s)]
         e, f = q[q["edge_line"]].iloc[0], q[~q["edge_line"]]
@@ -165,10 +175,12 @@ def main(out_dir: Path | None = None) -> int:
     rn.add("lakegauge_divide_dry_shift_n_nearer", float((mv > 0).sum()), unit="lines", note=f"of {len(mv)} bearings, those on which the divide is nearer the lake in the dry state than in the mean")
     t.to_csv(out / paths.OUT_58_PER_WELL.name, float_format="%.6g")
     d.to_csv(out / paths.OUT_58_DIVIDE.name, index=False, float_format="%.6g")
+    pd.DataFrame({"well": w0, "month": below.index.strftime("%Y-%m-%d"), "below_lake_m": below.to_numpy()}).to_csv(
+        out / paths.OUT_58_MONTHS_BELOW.name, index=False, float_format="%.6g")
     rn.save(out / paths.OUT_58_REPORT_NUMBERS.name)
     figure(diff, t, out / paths.OUT_58_FIG.name)
     step(f"{int((t['months_below'] == 0).sum())} of {len(t)} wells above the lake in every month; {w0.upper()} below it in {int(n['months_below'])}")
-    saved(f"{out.name}: 2 tables, 1 figure, report numbers")
+    saved(f"{out.name}: 3 tables, 1 figure, report numbers")
     done(SCRIPT_ID)
     return 0
 

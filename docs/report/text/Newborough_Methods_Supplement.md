@@ -1,4 +1,4 @@
-<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_275.odt — do not edit. source-sha256=740492416d320b8e pandoc=3.1.3 -->
+<!-- GENERATED MIRROR of docs/report/Newborough_Methods_Supplement_v2_0_275.odt — do not edit. source-sha256=942d60af134fbe8d pandoc=3.1.3 -->
 <!--      Regenerate with: python3 tools/refresh_mirrors.py -->
 
 # []{#anchor}[]{#anchor-1}[]{#anchor-2}Newborough Warren Methods Supplement
@@ -4985,7 +4985,7 @@ End of chapter S.23.
 
 **Limits.** A description, much of it already seen in Script 48e. The maps are interpolated from the same wells, so a move of the divide of a few tens of metres is within their error. No well stands on the lake's northern or eastern side.
 
-**Outputs.** *outputs/58_lake_gauge/* carries *58_01_wells_against_lake.csv*, *58_02_divide.csv*, *58_03_wells_against_lake.png* and *58_report_numbers.csv* (the *lakegauge\_* keys).
+**Outputs.** *outputs/58_lake_gauge/* carries *58_01_wells_against_lake.csv*, *58_02_divide.csv*, *58_03_wells_against_lake.png*, *58_04_months_below_lake.csv* (the months the nearest well stood below the lake) and *58_report_numbers.csv* (the *lakegauge\_* keys).
 
 ## []{#anchor-675}[]{#anchor-676}[]{#anchor-677}S.24 Appendices
 

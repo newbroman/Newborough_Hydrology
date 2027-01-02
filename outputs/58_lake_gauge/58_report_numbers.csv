@@ -12,6 +12,10 @@ lakegauge_nearest_months_below_jun_sep,,,8.0,months,those of them in June to Sep
 lakegauge_nearest_deficit_max_m,,,0.08899999999999952,m,CEH6: the most it stood below the lake
 lakegauge_edge_n_wells,,,6.0,wells,lake-edge wells (cluster C1) among them
 lakegauge_divide_n_lines,,,8.0,lines,bearings 150 to 220 degrees
+lakegauge_nearest_below_first,,,2011-07-01,,CEH6: first month below the lake
+lakegauge_nearest_below_last,,,2025-08-01,,CEH6: last month below the lake
+lakegauge_nearest_below_n_summers,,,6.0,years,calendar years with such a month
+lakegauge_nearest_deficit_max_month,,,2025-08-01,,CEH6: the month it stood furthest below the lake
 lakegauge_divide_wet_m,,,890.0,m,wet state: gauge to the divide on the line through the lake-edge wells
 lakegauge_divide_wet_above_lake_m,,,3.196736350165474,m,"wet state: the divide above the lake's level in that state, same line"
 lakegauge_divide_wet_above_lake_min_m,,,2.212027564154732,m,wet state: lowest over the fan of bearings
